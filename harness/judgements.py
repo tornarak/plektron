@@ -219,3 +219,27 @@ def _another(root: Path, form: str, code: str) -> bool:
     from .rulings import UNDETERMINED, languages
     lang = languages(root).get(form, ("",))[0] or alias_langs(alias_index(load(root))).get(form)
     return bool(lang) and lang != UNDETERMINED and not set(code.split()) & set(lang.split())
+
+
+def said_of_words(ref: str, root: Path) -> dict[tuple[str, str], dict[str, str]]:
+    """`{(line @ID, form): {field: what}}`: what the page's reader recorded it as saying of
+    each native word (`OF_A_WORD`)."""
+    from .lines import page_lines
+    from .paths import proposal_path
+    from .readings import text_source
+    from .review import load_proposal
+    if not proposal_path(ref, root).exists():
+        return {}
+    said = {i: rec for i, rec in load_proposal(ref, root).items()
+            if any(rec.get(f) for f in OF_A_WORD)}
+    path = text_source(ref, root)[0]
+    if not said or not path.exists():
+        return {}
+    ids = {r["index"]: r["line_id"] for r in page_lines(path, root, ref=ref)}
+    out: dict[tuple[str, str], dict[str, str]] = {}
+    for i, rec in said.items():
+        for f in OF_A_WORD:
+            for form, what in (rec.get(f) or {}).items():
+                if i in ids:
+                    out.setdefault((ids[i], _nfd(form)), {})[f] = what
+    return out

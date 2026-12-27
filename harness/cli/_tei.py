@@ -327,12 +327,13 @@ def _dead_and_moved(a, r: dict) -> None:
 
 def run_blocks(a) -> int:
     """Measurement: always exit 0. The worklist a block ruling is written from."""
-    from ..rulings import block_pending
+    from ..rulings import bands_pending
 
     refs = page_refs(a) or _generatable(a.root)
     with progress("reading bands") as tick:
-        rows = block_pending(a.root, refs, tick)
-    out(a, rows)
+        rows, notes = bands_pending(a.root, refs, tick)
+    out(a, rows, "bands")
+    out(a, notes, "notes with no marker")
     return 0
 
 

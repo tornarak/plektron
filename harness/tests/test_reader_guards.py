@@ -550,3 +550,81 @@ def test_the_blind_reader_writes_no_file():
 def test_a_page_reader_cannot_answer_for_the_blind_one():
     blocked(GT_GUARD, "Bash", command=ANSWER)
     blocked(MAT_GUARD, "Bash", command=ANSWER)
+
+
+# --- the layout agent and the word agent ------------------------------------
+#
+# Each has its own lists, and both write rows only through `ruling add`.
+
+RULINGS_GUARD = REPO / ".claude/hooks/rulings-agent-guard.sh"
+LAYOUT, WORD = (RULINGS_GUARD, "layout"), (RULINGS_GUARD, "word")
+BATCH = str(REPO / "scratch/rulings/r1-01.md")
+ROOT = "--root jesup/bogoras-chukchi"
+
+
+@pytest.mark.parametrize("who, cmd", [
+    (LAYOUT, f"uv run harness tei blocks 3-031 3-032 {ROOT}"),
+    (LAYOUT, f"uv run harness tei gaps 3-031 3-032 {ROOT}"),
+    (LAYOUT, f"uv run harness tei compounds 3-031 {ROOT}"),
+    (LAYOUT, f"uv run harness reading zoom 3-109 49 --store gt --reason 'small; type?' {ROOT}"),
+    (WORD, f"uv run harness lexicon pending 1-038 --size 50 --batch 1 --json {ROOT}"),
+    (WORD, f"uv run harness text hyphens 1-038 {ROOT}"),
+    (WORD, f"uv run harness reading lookup \"{{ke'let}}\" --context 2 {ROOT}"),
+    (WORD, f"uv run harness entity list {ROOT}"),
+    (WORD, f"uv run harness ruling query \"select form from language where form = '{{k}}'\" {ROOT}"),
+    (WORD, f"uv run harness ruling change scratch/rulings/r1-01-change.md --by model:x {ROOT}"),
+    *((w, c) for w in (LAYOUT, WORD) for c in (
+        f"uv run harness text show 1-038 1-039 {ROOT}",
+        f"uv run harness ruling add scratch/rulings/r1-01.md --by model:x --round r1 {ROOT}",
+        f"uv run harness ruling add scratch/rulings/r1-01.md --by model:x --round r1 --commit {ROOT}")),
+])
+def test_each_rulings_agent_s_surface_runs_without_a_prompt(who, cmd):
+    allowed(who, "Bash", command=cmd)
+
+
+@pytest.mark.parametrize("cmd", [
+    f"uv run harness ruling withdraw language ke'let --commit {ROOT}",
+    f"uv run harness ruling review --round r1 --by model:x --commit {ROOT}",
+    f"uv run harness ruling ratify language ke'let --commit {ROOT}",
+    f"uv run harness ruling change scratch/rulings/r1.md --by model:x --commit {ROOT}",
+    f"uv run harness ruling push --commit {ROOT}",
+    f"uv run harness tei generate 1-038 {ROOT}",
+    f"uv run harness text show 1-038 {ROOT} | head",
+    "python3 -c 1",
+])
+def test_a_rulings_agent_only_adds(cmd):
+    for who in (LAYOUT, WORD):
+        blocked(who, "Bash", command=cmd)
+
+
+def test_each_rulings_agent_keeps_to_its_own_lists():
+    blocked(WORD, "Bash", command=f"uv run harness tei blocks 3-031 {ROOT}")
+    blocked(WORD, "Bash", command=f"uv run harness reading zoom 3-109 49 {ROOT}")
+    blocked(LAYOUT, "Bash", command=f"uv run harness lexicon pending 1-038 {ROOT}")
+    blocked((RULINGS_GUARD,), "Bash", command=f"uv run harness text show 1-038 {ROOT}")
+
+
+@pytest.mark.parametrize("by", ["--by ed", "--by=ed", "--by 'ed'", '--by "ed"'])
+def test_a_rulings_agent_names_itself(by):
+    for who in (LAYOUT, WORD):
+        assert "names itself" in blocked(who, "Bash", command=(
+            f"uv run harness ruling add scratch/rulings/r1-01.md {by} --commit {ROOT}"))
+
+
+def test_a_rulings_agent_writes_its_batch_and_nothing_else():
+    env = {"file_path": "scratch/rulings/r1-01.md"}
+    for who in (LAYOUT, WORD):
+        allowed(who, "Write", **env)
+        allowed(who, "Read", file_path=BATCH)
+        for p in ("jesup/rulings/x.md", "jesup/bogoras-chukchi/edition/entities/place/x.md",
+                  "scratch/rulings/../../CLAUDE.md", "scratch/glosses/x.md"):
+            blocked(who, "Write", file_path=p)
+        for p in ("jesup/bogoras-chukchi/gt/ocr/chukchi-1-031.xml",
+                  "jesup/bogoras-chukchi/scans/chukchi-1-031.png"):
+            blocked(who, "Read", file_path=p)
+
+
+def test_only_the_layout_agent_looks_at_a_zoom():
+    zoom = "jesup/bogoras-chukchi/review/3-109/zoom/l49.png"
+    allowed(LAYOUT, "Read", file_path=zoom)
+    blocked(WORD, "Read", file_path=zoom)

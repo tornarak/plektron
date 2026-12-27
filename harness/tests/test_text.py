@@ -185,7 +185,7 @@ def test_a_word_list_reads_whole_corrected_words_captions_in_and_running_heads_o
     assert book.passages("1-049") == ["A Gondatti sled."]
 
 
-@pytest.mark.parametrize("sweep", ["language_pending", "compound_candidates", "dead",
+@pytest.mark.parametrize("sweep", ["words_pending", "compound_candidates", "dead",
                                    "generate"])
 def test_a_sweep_looks_for_a_change_once_and_not_once_a_page(tmp_path, monkeypatch, sweep):
     """Looking takes longer than reading the page: it was half of `lexicon pending --all`."""

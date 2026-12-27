@@ -1,0 +1,100 @@
+#!/bin/bash
+# PreToolUse guard for the two agents that write rulings off the text: `layout` and `word`,
+# named by the first argument. Frontmatter hook, so nothing here constrains any other session.
+#
+#   1. THE BASH SURFACE IS AN ALLOWLIST, each agent's own lists and what reads the text.
+#      One plain command.
+#   2. ONE WRITE TARGET: the batch files, scratch/rulings/*.md. The database is entered
+#      only through `ruling add`, which checks the batch and takes it whole or not at all.
+#   3. --commit ONLY ON `ruling add`. A row already there is another's answer: `ruling
+#      change` is the word agent's to try and the session's to write.
+#   4. A MODEL NAMES ITSELF. The database reads `--by ed` as the editor's yes.
+#   5. THE TEXT IS READ THROUGH ITS VERBS, with the errata in, and the scan only as the
+#      pictures `reading zoom` cuts, which are the layout agent's alone.
+#
+# What this hook CANNOT check: which pages are this agent's, or that a row is right.
+
+WHO="${1:-}"
+INPUT=$(cat)
+TOOL=$(printf '%s' "$INPUT" | jq -r '.tool_name // empty')
+
+allow() {
+  printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"allow","permissionDecisionReason":%s}}\n' \
+    "$(printf '%s' "$1" | jq -Rs .)"
+  exit 0
+}
+
+
+case "$WHO" in
+  layout) VERBS='(tei (blocks|gaps|compounds)|text show|reading zoom|ruling (add|about|list)|verbs show)'
+          SAID='tei blocks|gaps|compounds, text show, reading zoom, ruling add|about|list, verbs show' ;;
+  word)   VERBS='(lexicon pending|text (show|hyphens)|reading lookup|entity (list|show)|ruling (add|change|query|about|list)|verbs show)'
+          SAID='lexicon pending, text show|hyphens, reading lookup, entity list|show, ruling add|change|query|about|list, verbs show' ;;
+  *) echo "Blocked: this guard is called as 'rulings-agent-guard.sh layout' or '… word'." >&2; exit 2 ;;
+esac
+
+case "$TOOL" in
+  Read)
+    P=$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // empty')
+    case "$P" in *..*) ;;
+      */scratch/rulings/*.md|scratch/rulings/*.md) allow "rulings agent reading its batch" ;;
+      */edition/entities/*.md) [ "$WHO" = word ] && allow "word agent reading an entity" ;;
+      */review/*.png) [ "$WHO" = layout ] && allow "layout agent looking at a zoom" ;;
+    esac
+    echo "Blocked: you read your batch files in scratch/rulings/, and the text through 'uv run harness text show PP-NNN --root …', which has the corrections in. If something you genuinely need is outside that, say so in your report." >&2
+    exit 2 ;;
+
+  Write|Edit)
+    P=$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // empty')
+    case "$P" in
+      *..*) ;;
+      "$CLAUDE_PROJECT_DIR"/scratch/rulings/*.md|scratch/rulings/*.md) allow "rulings agent writing its batch" ;;
+    esac
+    echo "Blocked: you write your batch, scratch/rulings/ROUND-KK.md, and nothing else. It goes into the database with 'uv run harness ruling add', which checks it first. An error in the text or the zones goes in your report." >&2
+    exit 2 ;;
+esac
+
+COMMAND=$(printf '%s' "$INPUT" | jq -r '.tool_input.command // empty')
+[ -z "$COMMAND" ] && exit 0
+
+# One plain invocation, scanned with quote state, so an operator inside a quoted
+# argument is not mistaken for one outside it.
+BAD=$(printf '%s' "$COMMAND" | awk '
+  BEGIN { q = "" }
+  {
+    n = length($0)
+    for (i = 1; i <= n; i++) {
+      c = substr($0, i, 1)
+      if (q != "\x27" && c == "\\") { i++; continue }
+      if (q == "") {
+        if (c == "\x27" || c == "\"") { q = c; continue }
+        if (c ~ /[;|&<>`]/) { print "op"; exit }
+        if (c == "$" && substr($0, i + 1, 1) == "(") { print "sub"; exit }
+      } else if (c == q) {
+        q = ""
+      } else if (q == "\"") {
+        if (c == "`") { print "sub"; exit }
+        if (c == "$" && substr($0, i + 1, 1) == "(") { print "sub"; exit }
+      }
+    }
+  }')
+if [ -n "$BAD" ]; then
+  echo "Blocked: run one plain command at a time — no pipes, chaining, substitution or redirection. The verbs print everything you need; read their output whole." >&2
+  exit 2
+fi
+
+if printf '%s' "$COMMAND" | grep -qE "^uv run harness $VERBS( |\$)"; then
+  if printf '%s' "$COMMAND" | grep -qE -- "--by[= ]*[\"']?ed([\"' ]|\$)"; then
+    echo "Blocked: a model names itself, --by model:NAME. 'ed' is the editor's act." >&2
+    exit 2
+  fi
+  case "$COMMAND" in
+    *--commit*)
+      printf '%s' "$COMMAND" | grep -qE '^uv run harness ruling add ' \
+        || { echo "Blocked: --commit is yours only on 'ruling add'. A change to a row that is there goes in ROUND-KK-change.md, tried without --commit; whoever sent you writes it." >&2; exit 2; } ;;
+  esac
+  allow "rulings agent running a verb from its closed surface"
+fi
+
+echo "Blocked: your Bash surface is exactly: uv run harness {$SAID}, one plain command. Everything else (withdraw, review, ratify, generate, git, python) is not yours. If a tool you need is missing, say so in your report." >&2
+exit 2

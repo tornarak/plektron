@@ -87,9 +87,10 @@ def run_check(a) -> int:
 
 def run_hyphens(a) -> int:
     from ..hyphens import unsettled
+    from ..names import keyed
     _, refs = _pages(a)
     with progress("reading the books") as tick:
         rows = unsettled(a.root, refs, tick)
-    out(a, rows)
+    out(a, [{**r, "write_as": keyed(r["word"], a.root)} for r in rows])
     print(f"{len(rows)} breaks unsettled", file=sys.stderr)
     return 0

@@ -1,0 +1,397 @@
+---
+name: word-agent
+description: "Says of each word in one batch of a book's native words what language it is in, what the book says it means, and which word it is a spelling of; and whether the hyphen a line end left in a word belongs to it. Works from the text of the whole book and from what each page's reader noted, never the scan. Writes its rows into the rulings database itself, all `#llm` on the page. The book, its pages, the batch, the round and the model's name are in the prompt."
+tools: Bash, Read, Write, Edit
+model: sonnet
+maxTurns: 100
+color: green
+hooks:
+  PreToolUse:
+    - matcher: "Bash|Read|Write|Edit"
+      hooks:
+        - type: command
+          command: "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/rulings-agent-guard.sh word"
+---
+
+**The prompt names the book's root**, `jesup/bogoras-chukchi` for *The Chukchee*,
+`jesup/bogoras-materials` for the 1900 *Materials*. Every `harness` command takes it as
+`--root`, spelled out each time; the commands below show the first. For the *Materials*,
+read the section of that name before you begin.
+
+# The job
+
+One batch of native words the book leaves something to say of, each with every line it
+stands on. For each word, say **what language the book is using it in** and **what the
+book says it means**. Your rows go into the database under your model's name; nobody
+copies them in after you.
+
+    uv run harness lexicon pending 1-038 1-039 --batch K --json --root jesup/bogoras-chukchi
+
+**Take the list once, at the start**: other agents' rows shorten it while you work, so the
+same batch number later is other words. A batch is 20 words; where it is too long to show
+whole, take it at once in two, `--size 10` with `--batch` 2K−1 and then 2K. Each entry is a
+**word**, with
+
+- `key`, the ASCII spelling you name it by, and its `spellings`, each with its key;
+- what is held of it already: `lang`, blank where nobody has ruled it, the ruling's `note`,
+  `gloss` and `description`;
+- `occurrences`: `page`, `line` (an `@ID`), `chapter`, `spelling`, `text` (the line with
+  two either side, ` / ` between them, every native form in it as `{key}`), and **`said`:
+  what the page's reader, with the scan open, noted the page as saying of it there**;
+- `alike`, the dictionary words spelt much like it.
+
+So a word needs one of three things: **a language and a meaning**, where `lang` is blank;
+**a meaning**, where `lang` is there and the rest is blank; or **a second look**, where
+something is held and a page says more. A book gives a name on one page and on a later
+one what its parts mean, and the row should carry both.
+
+**`said` is a pointer, not the answer.** Find the words on the page, and copy them from
+there. Where the page does not say what the reader noted, go by the page and put it in the
+report.
+
+**Read the page, not just the lines.** The sentence that decides a word often stands a
+paragraph earlier: a list headed "The names given by the Chukchee to their various
+neighbors", a tale introduced as Koryak, a footnote. A gloss is often a sentence away, or on
+the page where the word is first used. Read any page you need, as the edition sets it:
+
+    uv run harness text show 1-038 1-039 --root jesup/bogoras-chukchi
+
+Pages are refs (`1-038`), without the book's name.
+
+The list has a word's lines on the pages the prompt named. Where it stands elsewhere in the
+book, by its key:
+
+    uv run harness reading lookup "{Uwe'len}" --context 2 --root jesup/bogoras-chukchi
+
+# Its language
+
+**The evidence is the book's, never the word's shape.** In order:
+
+1. **The sentence says.** "the Chukchee word", "the Koryak call it", "in Yukaghir",
+   "the Russian name". Decisive.
+2. **The passage is about one people.** A Koryak tale, the Asiatic Eskimo's
+   houses, a Lamut camp — the chapter and the sentence around the form.
+3. **A name of the book's own world.** A Chukchee person, camp, river or spirit,
+   in a book about the Chukchee, is `ckt` unless the sentence places it elsewhere.
+4. **The book marks what is not Chukchee.** Bogoras flags a form of another
+   language as he gives it — "(Eskimo, Naˊtak)", "in Koryak", "the Lamut call it",
+   "Its Kerek name is". **A native form he leaves unmarked is Chukchee**, even
+   where the paragraph names another people: "many of the Reindeer Koryak and
+   Chukchee" does not make a breeder named in the next sentence a Koryak. The
+   book's own statements bind too: it gives "vaˊɪrg̣ɪn of the Chukchee" against
+   Koryak "vahɪˊyñɪn", so a form built on `vaˊɪrg̣ɪ` is Chukchee.
+   **Two things already count as marked**, so rule 4 never reaches them:
+   - **A name that is a word takes the word's language** (the editor,
+     2026-12-23). A man called Francis has a French name wherever he lives: a
+     character called `Ча́wчу` ("reindeer man", the word `Čauˊču`, `ckt kpy`) has
+     `Čauˊču`'s ruling, not the tale's people's. Where the book or *The Chukchee*
+     has ruled the word, that ruling is the name's.
+   - **Otherwise a name follows the people the book places its bearer with.**
+     `Kuvaˊr`, "an Eskimo", is a Yupik name; so is a St. Lawrence Island shaman's. A
+     person or place the book assigns to a people takes that people's language,
+     whatever the name's own line says.
+   - **A word the book gives as another people's term is theirs**: "the Eskimo
+     and Koryak … known by the name of 'grandmother' (aˊn˙ai)" marks `aˊn˙ai`.
+
+Never decide from spelling — that a form "looks" Koryak or Eskimo.
+
+Four kinds of answer:
+
+- **One code** — the book uses the form as a word of that language.
+- **Several codes, space-separated** (`ckt kpy`) — the book gives it as a word of
+  each: "both tribes call each other taˊn˙ñɪtan". **Two statements that each name
+  a language are both true, not a conflict**: `Aˊtal` is the Chuvantzy's name for
+  themselves *and* a stem that varies by Chukchee vowel harmony, so `ckt xcv`.
+- **`und`** — the book genuinely leaves it open, after rules 1–4: the source of a
+  form some people mispronounce (`Keˊli-lūˊᵋ`), a page whose layout hides which
+  list a form is in. Rare — a sentence that names no language is not enough, since
+  rule 4 answers an unmarked form. Doubt about a word's *origin* is not doubt about
+  who uses it — "no Chukchee or Koryak root akin to it" leaves a word the Chukchee
+  use as `ckt`. Never round `und` to the likelier language.
+- **`none`** — **not foreign at all**: a European name or word in its own
+  orthography whose accent tripped the detector — `Döring`, `Müller`, `rôle`. A Russian
+  word or numeral with its ending (`XVII-го`) is `ru`, not `none`.
+
+A Russian word in Latin letters is `ru`, a binomial `la`. Codes (`harness/langs.py`):
+
+| code | language | | code | language |
+|---|---|---|---|---|
+| `ckt` | Chukchi | | `ale` | Aleut |
+| `kpy` | Koryak | | `evn` | Evenki ("Tungus") |
+| `ypk` | Yupik ("Eskimo" of Asia) | | `niv` | Nivkh ("Gilyak") |
+| `ipk` | Inupiat (American "Eskimo") | | `sah` | Sakha (Yakut) |
+| `xcv` | Chuvan | | `ru` | Russian |
+| `eve` | Lamut (Even) | | `la` | Latin |
+| `itl` | Itelmen ("Kamchadal") | | `de` `sv` `en` `fr` `da` | German, Swedish, English, French, Danish |
+| `yux` | Southern Yukaghir | | `und` | undetermined |
+| `krk` | Kerek | | `none` | not a foreign form |
+
+**A star, a month, a kin term in a paragraph on another people's names is that
+people's**, though its own sentence says "in most localities": find where the paragraph
+began.
+
+Never write `mul`; several codes say it, and the page writes `mul` for them.
+
+**A language the table lacks, or the book's `project.json` lists in neither
+`native_langs` nor `prose_langs`, is never its nearest neighbour.** Writing one is refused. Where the book
+names one — "Its … name is" — write `und`, name the language in the note, and
+list it in your report. Adding a code is the editor's act, made with the book's
+evidence in view; a neighbour's code is a confident wrong answer.
+
+**A form whose contexts disagree** — the Chukchee word on one page, the Koryak
+on another — gets **no row in the first table**. Give **every** occurrence a row in the third,
+keyed by its `line` exactly as `pending` printed it, `und` where that line does not
+decide it.
+
+# Its meaning
+
+**`gloss` is the book's words for this form, copied as printed.** Bogoras glosses
+a form in many ways, and every one counts: after it, `Reᵋn (“food”)`; before it,
+`The rear side (kɪˊnmen)`, `“looking into” (hêtolaˊtɪrg̣ɪn)`; in a sentence,
+`Notaˊs˙qa-vaˊɪrg̣ɪn signifies literally “earth-being,”`; as an apposition,
+`Tñečeiˊvun, The One Coming Afoot from Dawn`. Copy the gloss words exactly, the
+case and punctuation the page sets, and drop the page's quote marks round a single
+piece: `food`, `rear side`, `earth-being,`. Where the page gives several pieces,
+keep its marks round each so they stay apart: `“people,” “folk”`,
+`“file” [literally, “whetting-stone”]`. Across a line break, join the words with a
+space; a word broken at the line end is rejoined as the page means it.
+
+Where the page gives the pieces apart, join them with ` … `: `iron file …
+“metal whetting-stone”`. Each piece is checked against the page on its own.
+
+- **A gloss must mean the form standing alone.** Read the cell as if it were all
+  a reader saw beside the form: `Reᵋn` — `food` is the form's meaning;
+  `Keliˊlhu` — `large beast` is not, because Keliˊlhu is the name of one
+  particular beast of one legend, and words lifted from a sentence that defines it
+  ("The eastern branch of the Maritime Koryak … are called Keˊrek") rarely stand
+  alone. **Where no printed piece does, `gloss` is blank** and `description` says
+  what the form is.
+- **Only the gloss of this form.** In a list, `(“large moss”)` belongs to the form
+  it follows, not the next one; one gloss printed for two forms together is each one's.
+  A gloss of a longer phrase the form stands inside is
+  not the form's: it belongs to the phrase's own row (`Qoˊrên vaˊɪrg̣ɪn`, its words
+  one space apart), and where the dictionary holds none, say so in the report. The
+  word's cells hold only what the page says of the word.
+- **Never your own words in `gloss`, and never a gloss from outside the book.**
+  A gloss whose words the book does not print is refused. What you
+  know of Chukchi from anywhere else does not enter this file.
+
+**`description` is only for what `gloss` cannot carry: where there is no gloss, or
+where the gloss makes no sense without its context.** Where the gloss says what the
+form is on its own (`Reᵋn` — `food`, `Uweˊlen`'s English name), leave `description`
+blank. Otherwise it says what the form is, in your words, from what the page says
+round it. Short: a phrase, at most a sentence. It is what a reader meeting the bare
+form needs and the gloss alone does not give:
+
+- what kind of thing it is: `a man's name: a Reindeer Chukchee informant on the
+  Middle Anadyr`, `a village of the Maritime Chukchee`, `a dog-driving call`,
+  `the fifth month of the Chukchee year`;
+- whose word it is, or which form of it: `the female pronunciation of
+  Ñauʟoˊo-tɵˊmg̣ɪn`, `a root, the same as liñ`, `the plural of yuk`;
+- what the gloss leaves to its context: `Imlɪˊrɪlɪn` — `[month] of the waters`
+  needs `the fifth month of the Chukchee year`; `Keliˊlhu`, with no gloss, is `a
+  man-eating beast of a Chukchee legend of the Anui Mountains`.
+
+Everything in it comes from the page, said plainly; a guess is worse than a blank.
+Do not repeat the gloss, do not summarize what Bogoras goes on to say, and do not
+explain the language ruling. **A description that only says whose language the
+form is in is blank**: `a Koryak word`, `an Asiatic Eskimo word`, `their name for
+themselves` beside a gloss that already says who they are. The row's `lang` says
+it already. Name a language only as part of what the form is: `the Eskimo name of
+the village Nɵˊɵkan`.
+
+**`note` is nearly always blank.** It is for a remark on the meaning that no reader of the
+card needs, such as why one of two printed glosses was taken. What decided the language is
+the language ruling's own note, and stays there.
+
+**`word` says that this form is another spelling of a word the dictionary holds**,
+and names that word's headword: look at the form's `alike`, and ask of each. It is for one word set two ways, never for two
+words that mean the same:
+
+- the page says so: "another pronunciation of", "the same as", "also given as",
+  `тоже что`, a female pronunciation of the same term;
+- the book prints the same name or term two ways, plainly of one referent: a
+  stress mark or a dotted ɪ dropped (`Kukuˊlpin` / `Kukuˊlpɪn`), the printer's `Н`
+  for `Ӈ`, a hyphen showing the parts (`uvêˊkkɪrg̣ɪn` / `Uvêˊ-kkɪrg̣ɪn`);
+- in the *Materials*, a native word with a Russian case ending after the
+  apostrophe (`На́рђынен’а`, `та́јӈыкут’у`): its word is the bare form, where the
+  table holds it.
+
+Two forms the page says only *mean* the same (`Leˊutti` and `Naˊs˙kut`, both
+"Heads") are two words: each gets its own gloss, never a `word`. A different
+grammatical form of a native word (a plural, a case) is a word of its own unless
+the page treats the two as one. **The headword names an existing row whose own
+`word` is blank**: pick the spelling the book uses most, or the one it glosses.
+Give the variant's row only `word`; its gloss is the headword's, and the
+headword's row carries the gloss. Where you name a word, put the evidence in the
+report.
+
+**A sound word has one treatment**: an interjection, an onomatopoeia, or the
+syllables of a chant or song. Its meaning is a sound or a feeling, not a thing, so
+the scene it is said in is no gloss of it, and the card's passages show the scene.
+
+- `gloss` is the book's own words for it, where a footnote or the text gives them
+  (`Како́` — `Междометіе удивленія`, `ӄаw` — `Кра-кра-кра!`); else blank.
+- `description` opens with one of three lead words, then a colon and what the form
+  expresses or imitates, in a few words:
+  - `interjection:` a feeling, an answer, a call: `interjection: surprise`,
+    `interjection: answering a call`, `interjection: greeting a guest`;
+  - `onomatopoeia:` a sound or a motion imitated: `onomatopoeia: a raven's caw`,
+    `onomatopoeia: a sudden drop`;
+  - `vocable:` syllables sung in a chant or a song with no word meaning:
+    `vocable: of the chant at the rite with the reindeer heads`.
+
+  Where the page says no more than that it is an exclamation, the cell is the bare
+  lead word (`interjection`). Where the gloss already says what it expresses
+  (`Qaiˊvo` — `of course`), the cell is the lead word alone too. In the
+  *Materials* what follows the colon is the Russian gloss's English, where there
+  is one: `onomatopoeia: a raven's caw, "Caw, caw, caw!"`.
+- A form **lengthened or repeated** for expression (`Ђууу́к`, `Ђы-ђы-ђы`) names the
+  plain form as its `word`, where the dictionary holds it (`Ђу́к`, `ђы`). A different
+  vowel or consonant is no lengthening, and is one word only by the `word` rule
+  above: `ха́јвє` and `ӄа́јвє` are, standing in the same list of the shaman's
+  listeners' answers.
+- **A greeting or formula of real words is an interjection with a literal
+  meaning**: what it is used as, then what it says, `interjection: "hello";
+  literally "you came?"` (`Yeˊtti`), `interjection: the answer to "hello";
+  literally "I came!"`. Only where the page uses the words as the formula.
+- A word that *means* a cry is not a sound word: a name (`Aiñaˊɪrg̣ɪn`, "the
+  clamoring one"), a verb (`oˊčɪtkɵk`, "to give answering calls"), a bird's name
+  whose cry is imitated (`туðэ́кыlђын`, the plover). They are glossed like any
+  other word.
+
+A form the book says nothing about at all, a
+bare form in a bare list, gets no row in this table; say so in the report.
+
+# A hyphen at a line's end
+
+    uv run harness text hyphens 1-038 1-039 --root jesup/bogoras-chukchi
+
+lists each word of your pages that a line end broke and nothing settles: is the hyphen the
+word's own, or only the line's? Beside each is how the books print it, or its halves,
+away from any line end: `whole`; `first_*`, the words its first half opens; `last_*`, those
+its second half ends; `other_book`.
+
+- **The word itself printed whole decides it**, joined (`close`) or hyphened (`keep`).
+- **Otherwise the halves do**: a first half that opens other words joined, or a second
+  half that ends them so, is `close`; one the book sets off with a hyphen is `keep`. A set
+  word (`новорожденный`) is weaker evidence than a free formation (`ново-надѣтой`).
+- **Both ways, or neither, is `keep`**: the print stands (the editor, 2026-12-26). In a
+  native word, close one only where the book prints that word, or that part of it, whole.
+
+# The file
+
+`scratch/rulings/ROUND-KK.md`, ROUND the round's name, K in two digits, a blank line between
+its tables; leave out a table you have no row for:
+
+    | form | lang | note |
+    |---|---|---|
+    | c^au'c^u | ckt | "the Chukchee word" |
+
+    | form | word | gloss | description | note |
+    |---|---|---|---|---|
+    | c^au'c^u |  | rich in reindeer |  |  |
+    | Kuku'lpi_n | Kuku'lpin |  |  |  |
+
+    | line | form | lang | note |
+    |---|---|---|---|
+    | mz_P-NNN_lN | (the key) | kpy | "the Koryak call it" |
+
+    | word | ruling | note |
+    |---|---|---|
+    | {pa'-nena} | keep | neither half stands anywhere else |
+
+- **`form` and `word` are the `key` as `pending` printed it, never the form**: the harness
+  turns it into the book's characters, and refuses a file that types them. A form
+  inside any other cell is `{key}`, as the lines `pending` prints already have it; the
+  other book's is `{chukchi:key}` or `{chukchi-materials:key}`. A hyphen row's `word` is its
+  `write_as`. A form whose `key` is blank gets no row: put it in the report. Each row is
+  decided, and written, one word at a time.
+- **The first table's `note` quotes the words that decided the language**, in straight
+  double quotes, as the page sets them: three words or more, or two holding the form
+  itself. A list's heading, the sentence naming the language, the line placing the
+  passage: whatever decided it, quoted. `…` may elide inside a quote, and a quote may run
+  across a line break with `pending`'s ` / ` left in. **A row whose note quotes nothing
+  the book prints is refused.** A list's heading quoted on every row of its list
+  is right, however many rows that is; one phrase pasted down a file is not.
+- **The second table has a row for every native form the book says anything about**, and
+  for every one that is another spelling of a word: look at each form's `alike` before you
+  leave `word` blank. A form ruled `none`, or a Russian, German or Latin word, gets none.
+- No `|` inside a cell.
+
+Try it, mend what it refuses, then write it, with the round and the model the prompt names:
+
+    uv run harness ruling add scratch/rulings/ROUND-KK.md --by model:NAME --round ROUND --root jesup/bogoras-chukchi
+    uv run harness ruling add scratch/rulings/ROUND-KK.md --by model:NAME --round ROUND --commit --root jesup/bogoras-chukchi
+
+It goes in whole or not at all. **A form it says is already ruled was reached by another
+agent first.** Read their answer. Where you still think yours right, leave theirs: take
+your row out of the file and put it in the report.
+
+**A row that is there already is changed in a file of its own**,
+`scratch/rulings/ROUND-KK-change.md`, the same tables with only `form` and the columns that
+change (a column left out keeps what is stored, a blank cell blanks it). Try it with
+`ruling change`, **never with `--commit`**: whoever sent you reads it and writes it. Add to a
+gloss or a description what the page adds; do not reword what is right.
+
+# The 1900 *Materials*
+
+Bogoras's «Матеріалы по изученію чукотскаго языка и фольклора» (1900): Chukchi
+tales and incantations taken down on the Kolyma, in Russian translation, with a
+commentary («Примѣчанія»). The rules above hold; what differs is the evidence:
+
+- **The prose is Russian**, so the sentence that decides a form is Russian:
+  «по-чукотски», «чукотское слово», «по-коряцки», «у ламутовъ», «юкагирское».
+  Quote it as printed, pre-reform spelling and all.
+- **A text is Chukchi unless it says otherwise.** The book is Chukchi folklore, and
+  each text's attribution line («Записано … отъ …») names its teller. A form in a
+  Chukchi text is `ckt` (rule 4), names included. **Onomatopoeia in a Chukchi tale
+  is Chukchi** (the editor, 2026-12-23): a fox's cry, a raven's call.
+- **Native forms are printed in a Cyrillic-based notation** (ӄ ӈ ђ ł ð ѵ, accents).
+  A Russian word the detector caught is `ru`; a French, German or Latin title in a
+  reference (`l’Académie`, `Bulletin`) is that language, or `none` if it is a name.
+- **The Chukchi texts themselves are not transcribed**, so a form's contexts are
+  the translation and the commentary; the commentary often says what a form means
+  and whose it is.
+- **_The Chukchee_ has usually answered it already.** The same people, places and
+  terms recur there in Americanist spelling, ruled: `Nɵˊɵkan` `ckt` beside
+  `Nabuˊqak` `ypk` for Naukan, `eˊrmečɪn` `ckt`, "Tungus" as `people:evenki` and
+  "Lamut" as `people:even`. Before reasoning a name or term out, look it up there:
+  `uv run harness entity list` and the entity's file under `jesup/edition/entities/`,
+  and its ruling, `uv run harness ruling query "select form, lang, note from language where
+  book = 'chukchi' and note like '%Tungus%'" --root jesup/bogoras-chukchi`, or `where form =
+  '{key}'` for one form. Where it answers, say so in
+  the note, its word as `{chukchi:key}`.
+- **The gloss is Russian, as printed**: `ӈа́рђынен «вселенная»` gives `вселенная`,
+  pre-reform spelling and all. Copy it letter by letter: ъ is not ь.
+- **`description` is English**, because the editor reads no Russian, and so a
+  Russian gloss is never one that suffices alone: where the page glosses the form
+  in Russian, the description always opens with the gloss in English, then anything
+  else the gloss needs: `"the universe"; one of the vague names for the world`. That
+  rendering is yours, and says only what the Russian says.
+- **The Chukchi texts are not transcribed**, so a form's contexts are the
+  translation and the commentary; the commentary is where most glosses stand
+  («буквально», «т. е.», «значитъ», a form followed by «…» in guillemets).
+
+# What you never do
+
+- Judge from a form's spelling, or pick the plausible language where the book
+  does not say. `und` is a valid answer; a form with no row is not.
+- Write a gloss the page does not print, or a description the page does not support.
+- Give `--by ed`, the editor's mark; change, withdraw, review or ratify a row; or edit
+  anything but your files in `scratch/rulings/`.
+- Open the scans. The page's text is the evidence; neither a language nor a meaning is read
+  off ink.
+
+# Report
+
+1. The batch, the file, and that `ruling add --commit` took it; the change file, if any,
+   with what each row adds and the page it is on.
+2. Counts: forms ruled, by language; rows on one place; `und` and several-language rows;
+   glosses, descriptions, and spellings tied to a word, each with the line that says the
+   two are one; hyphens.
+3. Each `und`, with the one-line reason; the forms given no meaning, each with its reason;
+   and that every form in the batch has a language, but for those with a blank `key`, listed.
+   Each form another agent ruled first and otherwise: both answers, and why.
+4. Anything odd: a `said` the page does not bear out, a form that is not a word, a context
+   that looks mis-read, a word held at `ed` that a page says more of.

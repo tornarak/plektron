@@ -319,7 +319,7 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 ```
 
 ### tei blocks [REF ...]
-**Does** lists the `MainZone-Other` bands no ruling answers: per band its `ref`, the `first` and `last` line `@ID`, the `seen` hash, how many lines it sets, whether a ToC milestone stands at its front, and its text with ` / ` at each line end. These are what a `band` row is written against (`ruling add`).
+**Does** two lists, the layout agent's. `bands`: the `MainZone-Other` bands no ruling answers, each with its `ref`, the `first` and `last` line `@ID`, the `seen` hash, how many lines it sets, whether a ToC milestone stands at its front, its text with ` / ` at each line end, and `small`, whether its lines stand as close as an extract's small type: under 0.88 of the step between the lines of body type on the nearest pages, blank for a single line. These are what a `band` row is written against (`ruling add`). `notes with no marker`: each foot-text with no number or star at its head, by its first `line`, which a `note_runover` row names where the note runs on from the page before.
 **Reads** every store `tei generate` reads.
 **Writes** —
 **Exit** always 0.
@@ -518,7 +518,7 @@ The one text of a book, built from its lines (`harness/text.py`; the design is
 ```
 
 ### text hyphens [PP-NNN ...]
-**Does** the words a line end broke whose hyphen nothing has settled, each with how the workspace's books print its two halves elsewhere: the evidence for a row in `rulings/hyphen`. `whole` is the word itself, joined or hyphenated; `first_*` the words its first half opens, `last_*` those its second half ends; `other_book` the word in the other text's notation, where `config/counterpart.json` maps one; `native` a word in the book's notation, whose hyphen no rule may close.
+**Does** the words a line end broke whose hyphen nothing has settled, each with how the workspace's books print its two halves elsewhere: the evidence for a row in `rulings/hyphen`. `whole` is the word itself, joined or hyphenated; `first_*` the words its first half opens, `last_*` those its second half ends; `other_book` the word in the other text's notation, where `config/counterpart.json` maps one; `native` a word in the book's notation, whose hyphen no rule may close. `write_as` is the word as a row names it, its native letters by key.
 **Reads** what `text check` reads, for every text of the workspace. **Writes** —. **Exit** always 0.
 **Note** only words no line end cut are counted, so no break is evidence for another, and a half under three letters is not looked for. **It decides nothing**: a set word (`новорожденный`) is weaker evidence than a free formation (`ново-надѣтой`), and where the books set both the hyphen stays as printed (the editor, 2026-12-26).
 ```
@@ -1663,15 +1663,14 @@ entry.
 ```
 
 ### lexicon pending [REF ...]
-**Does** the language pass's worklist: every Tier-1 form on the named pages, their captions and a plate's included, that no `language` row, no `language_here` row on that line and no ratified single-language alias covers, each with every line it stands on — the line and its neighbours, the page, the line's ALTO `@ID` and the chapter — in the order the forms first occur, cut into batches of `--size`. Under `--batch`, each form also has `alike`: the dictionary words spelt most like it, marks and case dropped, for the reader to say whether it is one of them.
-**Reads** `gt/ocr/`, `gt/fig/`, the entity store, `edition/toc.json`, and the rulings database where there is one, else its files: a round's rows count at once. **Writes** — **Exit** 0.
-**Note** **by form, because the question is the form's.** Three quarters of the untagged forms are set once, and where a form recurs the reader sees every context at once — which is also how a form set in two languages shows itself, and why each occurrence carries the line a `language_here` row would be keyed by.
-**Note** **`--glosses` is the gloss pass's worklist, by word**: the native forms with a language ruling (a Tier-1 language; not `none`, German, Russian), everywhere or on that line, that stand on the named pages and that the dictionary says nothing of, on their row or their `word`'s — two lines either side because a gloss is often the sentence before the form, each with its ruling's `lang`, `status` and `note`. A spelling is listed under its word, its occurrences joined to the word's with the `spelling` each is, so a word is read once. A phrase row (several words) is listed too, found by its words in order over the page's lines and placed on the line it opens, since no handle is ever a phrase. A name the entity store gives a language is not asked about: its entry says what it is.
+**Does** the word agent's worklist, by word: every Tier-1 word on the named pages, their captions and a plate's included, of which something is left to say. Its language: no `language` row, no `language_here` row on that line and no ratified single-language alias has it (`lang` blank). Its meaning: it is native and the dictionary says nothing of it, on its row or its `word`'s. Or a page's reader noted it as saying something the rows lack (`said`, on that line: a language, a meaning, a breakdown). Each comes with what is held of it, and every line it stands on: two lines either side, the page, the line's ALTO `@ID` and the chapter. In the order the words first occur, cut into batches of `--size`. Under `--batch`, each word also has `alike`: the dictionary words spelt most like it, marks and case dropped.
+**Reads** the book's text, unreviewed pages too, `gt/fig/`, `review/PP-NNN/proposal.json`, the entity store, `edition/toc.json`, and the rulings database: a round's rows count at once. **Writes** — **Exit** 0.
+**Note** **by word, because the question is the word's.** Three quarters of the untagged forms are set once, and where a form recurs its reader sees every context at once, which is also how a form set in two languages shows itself, and why each occurrence carries the line a `language_here` row would be keyed by. A spelling is listed under its word, its occurrences joined to the word's with the `spelling` each is. A phrase row (several words) is found by its words in order over the page's lines and placed on the line it opens, since no handle is ever a phrase. A name the entity store gives a language is not asked about: its entry says what it is.
+**Note** **what a reader noted counts as held once its words are**: a language by its code, a meaning or a breakdown by its words standing somewhere in the row's gloss or description. A word listed for that alone may need nothing.
 ```
---all      every page gt/ocr/ holds, and every leaf with a caption
---size N   forms per batch [50]
---batch K  emit batch K's forms, 1-based [none — the summary alone, which counts them all]
---glosses  the gloss pass's worklist instead of the language pass's
+--all      every page with a text, and every leaf with a caption
+--size N   words per batch [20]
+--batch K  emit batch K's words, 1-based [none — the summary alone, which counts them all]
 --root --json --toon --pager
 ```
 
@@ -1776,8 +1775,7 @@ going back to an older commit does not bring back its rulings.
 `by` says who made a row, and `review` the highest reading over it has had: `mz`, only the
 checks every row must pass to get in; `model:NAME`, a coordinator's; `ed`, the editor's yes.
 Changing a row sets it back to `mz`. Only `ed` raises a row's rank on the page, `#llm` to
-`#gt`; nothing is held back for being unread but a meaning asked of a form whose language is
-(`lexicon pending --glosses`). A row is called `ratified` where `review` is `ed`, else
+`#gt`; nothing is held back for being unread. A row is called `ratified` where `review` is `ed`, else
 `proposed`. A TABLE is one
 of those named above. A ROW is what it judges, `/` between the parts, a form by its key:
 `ke'let`; `mz_1-147_l8/Toy`; `ruling list` prints each one's.

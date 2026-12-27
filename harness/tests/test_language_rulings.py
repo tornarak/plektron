@@ -8,6 +8,7 @@ tables is `test_rulings_db.py`'s.
 """
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -15,6 +16,7 @@ import pytest
 
 from harness import generate as gen
 from harness import rulings
+from harness.lines import page_lines
 from harness.tests.test_entities import entry
 from harness.tests.test_generate import lines_at, ruled, stores
 from harness.tests.test_lexicon_tokens import nfd
@@ -195,50 +197,74 @@ def test_a_phrase_spaced_twice_is_refused(tmp_path):
 # --- the pass: pending, and a reader's batch merged ---------------------------
 
 
+def pending(root) -> list[dict]:
+    return rulings.words_pending(root, ["1-021"])
+
+
 def test_pending_lists_an_unruled_form_with_its_line(tmp_path):
     stores(tmp_path, "1-021", BLOCKS)
-    got = rulings.language_pending(tmp_path, ["1-021"])
-    assert [f["form"] for f in got] == [FORM]
-    occ = got[0]["occurrences"][0]
+    got, = pending(tmp_path)
+    assert (got["form"], got["lang"]) == (FORM, "")
+    occ, = got["occurrences"]
     assert occ["page"] == "chukchi-1-021" and occ["line"] == "mz_1-021_l1_1"
     assert "came to" in occ["text"]
 
 
-def test_pending_skips_a_ruled_form_and_an_alias_language(tmp_path):
+def test_pending_skips_a_form_an_alias_gives_a_language(tmp_path):
+    """The entry says what it is."""
     stores(tmp_path, "1-021", BLOCKS)
-    ruled(tmp_path, "language", "Uweˊlen | ckt")
-    assert rulings.language_pending(tmp_path, ["1-021"]) == []
-    ruled(tmp_path, "language")
     entry(tmp_path, "place:uelen", aliases=[("Uweˊlen", "yes", "ckt")])
-    assert rulings.language_pending(tmp_path, ["1-021"]) == []
+    assert pending(tmp_path) == []
 
 
 def test_pending_lists_what_the_dictionary_says_nothing_of(tmp_path):
     stores(tmp_path, "1-021", BLOCKS)
     ruled(tmp_path, "language", "Uweˊlen | ckt")
-    got = rulings.gloss_pending(tmp_path, ["1-021"])
-    assert [f["form"] for f in got] == [FORM] and got[0]["lang"] == "ckt"
-    assert "came to" in got[0]["occurrences"][0]["text"]
+    got, = pending(tmp_path)
+    assert (got["form"], got["lang"], got["gloss"]) == (FORM, "ckt", "")
+    assert "came to" in got["occurrences"][0]["text"]
     ruled(tmp_path, "dictionary", "Uweˊlen | | | a village")
-    assert rulings.gloss_pending(tmp_path, ["1-021"]) == []
+    assert pending(tmp_path) == []
+
+
+@pytest.mark.parametrize("said, asked", [
+    ({"language": "ckt"}, False), ({"language": "kpy"}, True),
+    ({"meaning": "the village"}, False), ({"meaning": "a camp"}, True),
+    ({"breakdown": "uwe village"}, True)])
+def test_pending_lists_a_word_a_page_says_more_of_than_its_rows(tmp_path, said, asked):
+    """Later on the book gives `XY` again, with what its parts are."""
+    stores(tmp_path, "1-021", BLOCKS)
+    ruled(tmp_path, "language", "Uweˊlen | ckt")
+    ruled(tmp_path, "dictionary", "Uweˊlen | | | the village")
+    p = tmp_path / "review/1-021/proposal.json"
+    p.parent.mkdir(parents=True)
+    first = min(r["index"] for r in page_lines(
+        tmp_path / "gt/ocr/chukchi-1-021.xml", tmp_path) if FORM in r["text"])
+    p.write_text(json.dumps({"ref": "1-021", "lines": {str(first): {
+        "text": "x", **{f: {FORM: v} for f, v in said.items()}}}}), encoding="utf-8")
+    got = pending(tmp_path)
+    assert bool(got) is asked
+    if asked:
+        assert got[0]["description"] == "the village"
+        assert got[0]["occurrences"][0]["said"] == said
 
 
 def test_a_form_ruled_only_at_its_place_is_asked_its_meaning_there(tmp_path):
     stores(tmp_path, "1-021", BLOCKS)
+    ruled(tmp_path, "language", "Uweˊlen | none")
     ruled(tmp_path, "language_here", "mz_1-021_l1_1 | came | ckt", by="ed")
-    got = rulings.gloss_pending(tmp_path, ["1-021"])
-    assert [(f["form"], f["lang"], f["status"]) for f in got] == [("came", "ckt", "ratified")]
+    assert [(f["form"], f["lang"]) for f in pending(tmp_path)] == [("came", "ckt")]
 
 
 def test_an_unglossed_phrase_is_listed_on_the_line_it_opens(tmp_path):
     """A phrase is no handle, so its words are found in order, across the line too."""
     stores(tmp_path, "1-021", PHRASE_BLOCKS)
-    ruled(tmp_path, "language", "Qoˊrên vaˊɪrg̣ɪn | ckt", "Qoˊrên | ckt")
-    ruled(tmp_path, "dictionary", "Qoˊrên | | x |")
-    got = rulings.gloss_pending(tmp_path, ["1-021"])
-    assert [w["form"] for w in got] == [nfd("Qoˊrên vaˊɪrg̣ɪn")]
-    assert len(got[0]["occurrences"]) == 1
-    assert "He keeps the" in got[0]["occurrences"][0]["text"]
+    ruled(tmp_path, "language", "Qoˊrên vaˊɪrg̣ɪn | ckt", "Qoˊrên | ckt", "vaˊɪrg̣ɪn | ckt")
+    ruled(tmp_path, "dictionary", "Qoˊrên | | x |", "vaˊɪrg̣ɪn | | y |")
+    got, = pending(tmp_path)
+    assert got["form"] == nfd("Qoˊrên vaˊɪrg̣ɪn")
+    assert len(got["occurrences"]) == 1
+    assert "He keeps the" in got["occurrences"][0]["text"]
 
 
 VARIANT = nfd("Uweˊlɪn")
@@ -251,14 +277,14 @@ def test_a_spelling_is_asked_about_as_its_word_and_means_what_it_does(tmp_path):
     stores(tmp_path, "1-021", TWO_SPELLINGS)
     ruled(tmp_path, "language", "Uweˊlen | ckt", "Uweˊlɪn | ckt")
     ruled(tmp_path, "dictionary", "Uweˊlen | | |", "Uweˊlɪn | Uweˊlen | |")
-    got = rulings.gloss_pending(tmp_path, ["1-021"])
-    assert [w["form"] for w in got] == [FORM]
-    assert sorted(got[0]["spellings"]) == sorted([FORM, VARIANT])
-    assert {o["spelling"] for o in got[0]["occurrences"]} == {FORM, VARIANT}
+    got, = pending(tmp_path)
+    assert got["form"] == FORM
+    assert sorted(got["spellings"]) == sorted([FORM, VARIANT])
+    assert {o["spelling"] for o in got["occurrences"]} == {FORM, VARIANT}
     ruled(tmp_path, "dictionary", "Uweˊlen | | in the spring |", "Uweˊlɪn | Uweˊlen | |")
     rows = rulings.dictionary(tmp_path)
     assert rulings.meaning(rows, VARIANT).form == FORM
-    assert rulings.gloss_pending(tmp_path, ["1-021"]) == []
+    assert pending(tmp_path) == []
 
 
 def test_only_native_forms_are_asked_their_meaning(tmp_path):
@@ -267,7 +293,7 @@ def test_only_native_forms_are_asked_their_meaning(tmp_path):
     stores(tmp_path, "1-021", BLOCKS)
     for lang in ("none", "de"):
         ruled(tmp_path, "language", f"Uweˊlen | {lang}")
-        assert rulings.gloss_pending(tmp_path, ["1-021"]) == []
+        assert pending(tmp_path) == []
 
 
 def test_a_form_is_shown_beside_the_words_it_is_spelt_like(tmp_path):

@@ -95,3 +95,12 @@ def test_a_translators_unit_names_its_native_forms(capsys):
             assert e.text == nfd(plain[r["src"]]["text"])
             for f in plain[r["src"]]["native"]:
                 assert f"{f} {{" in r["native"]
+
+
+def test_a_word_a_line_end_broke_is_listed_as_its_row_names_it(tmp_path, capsys):
+    """A row of `rulings/hyphen` names the word with its native letters by key."""
+    (tmp_path / "config/marks.json").write_text((CHUKCHEE / "config/marks.json").read_text())
+    small(tmp_path, nfd("They came to the reindeer keˊlet-"), nfd("vaˊɪrg̣ɪn in the spring."))
+    row, = _rows(_json(capsys, tmp_path, "text", "hyphens", REF), "write_as")
+    assert row["write_as"].startswith("{") and expand(row["write_as"], tmp_path).refused == []
+    assert expand(row["write_as"], tmp_path).text == row["word"]

@@ -12,8 +12,6 @@ load. See `harness/lexicon.py`.
 """
 from __future__ import annotations
 
-import sys
-
 import click
 
 from .. import lexicon as lex
@@ -66,21 +64,17 @@ def register(cli):
 
 
     p = action(g, "pending", run_pending,
-            help="the Tier-1 forms no language ruling, here or everywhere, and no ratified alias "
-            "covers yet, each with every line it stands on (with its neighbours), its page, "
-            "line @ID and chapter, and the dictionary words spelt much like it — the "
-            "language pass's worklist, read off the database, in batches of --size forms "
-            "in the order they first occur")
-    refs_arg(p, all_="every page gt/ocr/ holds")
-    opt(p, "--size", type=int, default=50, metavar="N",
-        help="forms per batch [50]")
+            help="the word agent's worklist: every Tier-1 word of the pages whose language "
+            "nothing rules, or that the dictionary says nothing of, or of which a page's reader "
+            "recorded more than its rows hold. Each with every line it stands on (two either "
+            "side), its page, line @ID and chapter, what is held of it already, and the "
+            "dictionary words spelt much like it. In batches of --size words, in the order "
+            "they first occur")
+    refs_arg(p, all_="every page with a text, and every leaf with a caption")
+    opt(p, "--size", type=int, default=20, metavar="N",
+        help="words per batch [20]")
     opt(p, "--batch", type=int, default=None, metavar="K",
         help="emit batch K only, 1-based; the summary counts them all [all]")
-    opt(p, "--glosses", is_flag=True,
-        help="the gloss pass's worklist instead, by word: the ruled native "
-        "forms the dictionary says nothing of, on their row or their word's, "
-        "a spelling's lines under its word, two lines either side, each with "
-        "its ruling's lang, status and note")
 
 
     p = action(g, "counterpart", run_counterpart,
@@ -388,19 +382,15 @@ def run_misses(a) -> int:
 def run_pending(a) -> int:
     from ..paths import all_refs
     from ..readings import text_refs
-    from ..rulings import alike, gloss_pending, language_pending
+    from ..rulings import alike, words_pending
     # A plate has captions and no page of text.
     refs = page_refs(a) or sorted({*text_refs(a.root), *all_refs(a.root, "gt/fig")})
-    waiting: list[str] = []
     with progress("reading the pages") as tick:
-        rows = (gloss_pending(a.root, refs, tick=tick, waiting=waiting) if a.glosses
-                else language_pending(a.root, refs, tick=tick))
-    if waiting:
-        print(f"{len(waiting)} forms left out: nobody has read their language over "
-              "(`ruling review`)", file=sys.stderr)
+        rows = words_pending(a.root, refs, tick=tick)
     size = max(1, a.size)
     batches = [rows[i:i + size] for i in range(0, len(rows), size)]
-    out(a, {"forms": len(rows), "occurrences": sum(r["count"] for r in rows),
+    out(a, {"words": len(rows), "no_language": sum(not r["lang"] for r in rows),
+            "occurrences": sum(r["count"] for r in rows),
             "batches": len(batches), "size": size})
     if a.batch is not None:
         if not 1 <= a.batch <= len(batches):
@@ -408,7 +398,7 @@ def run_pending(a) -> int:
         batch = batches[a.batch - 1]
         near = alike(a.root, [r["form"] for r in batch])
         out(a, [{**_worklist_row(r, a.root),
-                 "alike": with_key(near.get(r["form"], []), a.root)} for r in batch], "forms")
+                 "alike": with_key(near.get(r["form"], []), a.root)} for r in batch], "words")
     return 0
 
 
@@ -417,12 +407,11 @@ def _worklist_row(r: dict, root) -> dict:
     from, so they carry `{key}` where the page has the form."""
     from ..names import key_of, keyed
     row, = with_key([r], root)
-    if "spellings" in row:
-        row["spellings"] = [f"{f} {{{key_of(f, root)}}}" for f in row["spellings"]]
-        row["note"] = keyed(row["note"], root)
+    row["spellings"] = [f"{f} {{{key_of(f, root)}}}" for f in row["spellings"]]
+    row["note"] = keyed(row["note"], root)
     row["occurrences"] = [
-        {**o, "text": keyed(o["text"], root),
-         **({"spelling": key_of(o["spelling"], root)} if "spelling" in o else {})}
+        {**o, "text": keyed(o["text"], root), "spelling": key_of(o["spelling"], root),
+         "said": "; ".join(f"{f}: {keyed(v, root)}" for f, v in o["said"].items())}
         for o in row["occurrences"]]
     return row
 

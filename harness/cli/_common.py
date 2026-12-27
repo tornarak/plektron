@@ -557,7 +557,7 @@ RENAMED_FLAGS = {
     ("lexicon", "--marks"): "reading counts marks",
     ("lexicon", "--suffixes"): "reading counts suffixes",
     ("lexicon", "--digraphs"): "reading counts digraphs",
-    ("lexicon", "--glosses"): "lexicon glosses",
+    ("lexicon", "--glosses"): "lexicon pending",
     ("corpus", "--path"): "corpus normalize REF|PATH [REF|PATH ...]  (or --all)",
     # `check_renamed` skips a flag the named action really has, so this fires only on the
     # `tei` actions without `--all`, and the message must read sensibly for each.

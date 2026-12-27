@@ -1,6 +1,6 @@
 """Which languages are native is each book's manifest's (`layout.native_langs`), and what
 restates it agrees: the languages its `tei/corpus-header.xml` declares, and the table in
-`.claude/agents/lang-reader.md`, which gives the codes the language pass may write.
+`.claude/agents/word-agent.md`, which gives the codes the word agent may write.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from harness.langs import LANGS, NOT_LANGUAGES, base, is_tier1, name, script
 from harness.layout import native_langs, prose_langs, texts
 
 REPO = Path(__file__).resolve().parent.parent.parent
-READER = REPO / ".claude" / "agents" / "lang-reader.md"
+READER = REPO / ".claude" / "agents" / "word-agent.md"
 NATIVE = frozenset({"ckt"})
 
 
@@ -29,24 +29,24 @@ def test_the_corpus_header_agrees_with_the_manifest(text):
 
 
 def _reader_codes() -> set[str]:
-    """Every code in the language reader's table: `| `ckt` | Chukchi | …`."""
+    """Every code in the word agent's table: `| `ckt` | Chukchi | …`."""
     import re
     body = READER.read_text(encoding="utf-8")
     return {c for row in re.findall(r"^\|.*\|$", body, re.MULTILINE)
             for c in re.findall(r"`([a-z]{2,4})`", row)}
 
 
-def test_the_language_reader_can_write_every_code():
+def test_the_word_agent_can_write_every_code():
     """All but `mul`, which the page writes for a ruling of several codes."""
     listed = frozenset().union(*map(native_langs, texts(REPO)))
     missing = sorted((listed | {"und"}) - _reader_codes())
-    assert not missing, f"the language reader's table omits {missing}"
+    assert not missing, f"the word agent's table omits {missing}"
 
 
 def test_the_reader_offers_no_code_langs_does_not_know():
     """The store refuses such a code, after the pass has done its reading."""
     unknown = sorted(_reader_codes() - set(LANGS) - {"none"})
-    assert not unknown, f"the language reader offers codes langs.py lacks: {unknown}"
+    assert not unknown, f"the word agent offers codes langs.py lacks: {unknown}"
 
 
 # --- a tag with a script subtag is still its language ----------------------

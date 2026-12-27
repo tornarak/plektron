@@ -37,7 +37,9 @@ import unicodedata
 from bisect import bisect_right
 from dataclasses import dataclass, field
 from functools import wraps
+from itertools import pairwise
 from pathlib import Path
+from statistics import median
 from typing import NamedTuple
 
 from .langs import LANGS
@@ -760,77 +762,75 @@ def compound_candidates(root: Path, refs: list[str], tick=None) -> list[dict]:
     return sorted(acc.values(), key=lambda r: (-r["count"], r["form"]))
 
 
-def language_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
-    """Every Tier-1 form on `refs` that nothing rules yet, with every place it
-    stands: `{form, count, occurrences: [{page, line, chapter, text}]}`, in the
-    order the forms first occur.
+def words_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
+    """The word agent's worklist: every Tier-1 word on `refs` with something still to say
+    of it, in the order the words first occur, with every place it stands. A word is here
+    where nothing rules its language (`lang` blank); where it is native and the dictionary
+    says nothing of it; and where a page's reader recorded something of it that its rows do
+    not hold (`said`, on the line it was said of).
 
-    By form, so the reader sees every context at once, which is also how a form set in
-    two languages shows itself. `text` is the line with its neighbours; `line` is the
-    ALTO `@ID` a `language_here` row is keyed by. A form ruled, ruled at that place, or
-    given a single language by its ratified aliases is not pending.
-    """
+    By form, so every context is seen at once, which is also how a form set in two
+    languages shows itself. **By word, once its language is ruled**: a spelling's
+    occurrences join its word's, each saying which `spelling` it is, so a word is read once.
+
+    Not asked about: a form ruled to be no native word (`rôle`, `Hälfte`), nor one that a
+    ratified alias gives a language, whose entry says what it is."""
     from .entities import alias_index, alias_langs, load
-
-    forms = {r["form"] for r in stored(root, "language")}
-    here = {(r["line"], r["form"]) for r in stored(root, "language_here")}
-    aliases = alias_langs(alias_index(load(root)))
-    return _occurrences(
-        root, refs, lambda form, _page, lid: not (
-            (lid, form) in here or form in forms or form in aliases),
-        near=1, tick=tick)
-
-
-def gloss_pending(root: Path, refs: list[str], tick=None,
-                  waiting: list[str] | None = None) -> list[dict]:
-    """The meanings nobody has given: every form with a language ruling that stands on
-    `refs` and that neither its own dictionary row nor its word's says anything of, with
-    every place it stands, as `language_pending` gives them, and its ruling's `lang`,
-    `status` and `note`. Two lines either side rather than one: a gloss is often the
-    sentence before the form.
-
-    **Only a form whose ruling names a Tier-1 language is asked about**: the book
-    glosses no `rôle` (`none`), nor `Hälfte` in a German title.
-
-    **Nor one whose language nobody has read over** (`review` still `mz`): a mistake there
-    would go into its meaning. Those that stand on `refs` are named in `waiting`.
-
-    **By word, not by spelling.** A spelling's occurrences join its word's, each saying
-    which `spelling` it is, so the word is glossed once. The word is listed even where
-    only a spelling of it stands on these pages."""
+    from .generate import phrase_matcher
+    from .judgements import said_of_words
     from .langs import is_tier1
     from .layout import native_langs
     native = native_langs(root)
-    rows = {r["form"]: r for r in stored(root, "language")
-            if any(is_tier1(c, native) for c in r["lang"].split())}
-    here = {(r["line"], r["form"]): r for r in stored(root, "language_here")
-            if any(is_tier1(c, native) for c in r["lang"].split())}
-    said = {r["form"]: Meaning(r["form"], r["word"], r["gloss"], r["description"])
+    rows = {r["form"]: r for r in stored(root, "language")}
+    here = {(r["line"], r["form"]): r for r in stored(root, "language_here")}
+    aliases = alias_langs(alias_index(load(root)))
+    held = {r["form"]: Meaning(r["form"], r["word"], r["gloss"], r["description"])
             for r in stored(root, "dictionary")}
+    said: dict[tuple[str, str], dict[str, str]] = {}
+    for ref in refs:
+        said |= said_of_words(ref, root)
 
     def wanted(form, _p, lid):
-        return (form in rows or (lid, form) in here) and meaning(said, form) is None
+        r = here.get((lid, form)) or rows.get(form)
+        if r is None:
+            return form not in aliases
+        if not any(is_tier1(c, native) for c in r["lang"].split()):
+            return False
+        return (m := meaning(held, form)) is None or _news(said.get((lid, form)), r["lang"], m)
 
-    from .generate import phrase_matcher
     matcher = phrase_matcher({f: (r["lang"], status_of(r)) for f, r in rows.items()
-                              if is_phrase(f) and meaning(said, f) is None})
+                              if is_phrase(f) and meaning(held, f) is None
+                              and any(is_tier1(c, native) for c in r["lang"].split())})
     out: dict[str, dict] = {}
     for f in _occurrences(root, refs, wanted, near=2, tick=tick, phrases=matcher):
-        head = headword(said, f["form"])
-        r = rows.get(head) or rows.get(f["form"]) or here[
-            next((o["line"], f["form"]) for o in f["occurrences"])]
-        if r["review"] == UNREAD:
-            if waiting is not None:
-                waiting.append(f["form"])
-            continue
-        w = out.setdefault(head, {"form": head, "spellings": [], "occurrences": [],
-                                  "lang": r["lang"], "status": status_of(r),
-                                  "note": r["note"]})
-        w["spellings"].append(f["form"])
-        w["occurrences"] += [{**o, "spelling": f["form"]} for o in f["occurrences"]]
+        form = f["form"]
+        at = [{**o, "spelling": form, "said": said.get((o["line"], form), {})}
+              for o in f["occurrences"]]
+        r = rows.get(form) or next((here[o["line"], form] for o in at
+                                    if (o["line"], form) in here), None)
+        head = headword(held, form) if r else form
+        r = rows.get(head) or r
+        m = meaning(held, head) if r else None
+        w = out.setdefault(head, {
+            "form": head, "lang": r["lang"] if r else "", "note": r["note"] if r else "",
+            "gloss": m.gloss if m else "", "description": m.description if m else "",
+            "spellings": [], "occurrences": []})
+        w["spellings"].append(form)
+        w["occurrences"] += at
     for w in out.values():
         w["count"] = len(w["occurrences"])
     return list(out.values())
+
+
+def _news(said: dict[str, str] | None, lang: str, held: Meaning) -> bool:
+    """Does what a page's reader recorded of a word say more than its rows do?"""
+    if not said:
+        return False
+    if set(said.get("language", "").split()) - set(lang.split()):
+        return True
+    have = set(re.findall(r"\w+", _norm(f"{held.gloss} {held.description}")))
+    return any(w not in have for f in ("meaning", "breakdown")
+               for w in re.findall(r"\w+", _norm(said.get(f, ""))))
 
 
 #: How alike two reductions must be for one to be shown beside the other, and how many are.
@@ -938,18 +938,17 @@ _ELLIPSIS = re.compile(r"\s*(?:\.\.\.|…)\s*")
 
 
 def _book_text(root: Path) -> tuple[str, str, str]:
-    """`gt/ocr/`, every page, as one string three times: lines joined by a
+    """The book's text, every page, as one string three times: lines joined by a
     space; with a line-end hyphen closed; and with it kept and the space dropped
     (`entrance-` / `room`) — so a quote is found whichever way the reader rejoined a
     broken word. Normalized by `_norm`, casefolding included: a quote begun
     mid-sentence with its first word's case changed is not a misquotation."""
-    from .layout import stem_for
     from .lines import page_lines
-    from .paths import all_refs
+    from .readings import text_refs, text_source
     spaced, closed, kept = [], [], []
-    for ref in all_refs(root, "gt/ocr"):
-        alto = Path(root) / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
-        lines = [r.get("text") or "" for r in page_lines(alto, root, ref=ref)]
+    for ref in text_refs(root):
+        lines = [r.get("text") or ""
+                 for r in page_lines(text_source(ref, root)[0], root, ref=ref)]
         spaced.append(" ".join(lines))
         closed.append(re.sub(r"-\s+(?=\S)", "", " ".join(lines)))
         kept.append(re.sub(r"-\s+(?=\S)", "-", " ".join(lines)))
@@ -972,7 +971,7 @@ def quotes(note: str) -> list[str]:
 
 
 def unprinted(gloss: str, book: tuple[str, ...]) -> bool:
-    """True when a form row's gloss is not, word for word, in `gt/ocr/`.
+    """True when a form row's gloss is not, word for word, in the book.
 
     A floor like `unquoted`: the book printing these words says nothing about whether
     they gloss this form. Pieces the page gives apart are joined by `…`, and each must
@@ -986,7 +985,7 @@ def unprinted(gloss: str, book: tuple[str, ...]) -> bool:
 
 def unquoted(note: str, form: str, book: tuple[str, ...]) -> bool:
     """True when the note quotes nothing the book prints: no straight-quoted span
-    whose every piece (between ellipses) stands in `gt/ocr/`, of three words or
+    whose every piece (between ellipses) stands in the book, of three words or
     more — or two, where the span holds the form itself, `"(Eskimo, Iqaˊluwhak)"`.
 
     A floor that proves nothing: it stops rows written by script with one stock note,
@@ -1100,7 +1099,7 @@ def audit(root: Path, rows: list[dict]) -> dict:
       the Chukchee one);
     - `shared_quotes` — a quote more than three rows carry.
     """
-    from .paths import all_refs
+    from .readings import text_refs
     sorts, peoples = key_sorts(root), _peoples()
     ruled: dict[str, set[str]] = {}
     for r in [*stored(root, "language"), *stored(root, "language_here")]:
@@ -1115,7 +1114,7 @@ def audit(root: Path, rows: list[dict]) -> dict:
         if rare:
             by_sort.append({"form": f, "sorts": "; ".join(rare)})
     near = []
-    for f in _occurrences(root, all_refs(root, "gt/ocr"), lambda form, _p, _l: form in ckt,
+    for f in _occurrences(root, text_refs(root), lambda form, _p, _l: form in ckt,
                           near=1) if ckt else []:
         named = sorted({m.group(1) for o in f["occurrences"]
                         for m in peoples.finditer(o["text"])})
@@ -1160,6 +1159,9 @@ class Consulted:
     #: block ruling answered — what a patch for it is checked against
     #: (`tei patch`).
     bands: dict[tuple[str, str, str], tuple[str, str]] = field(default_factory=dict)
+    #: `{ref, line, text}` for every foot-text the generator found no marker at the head
+    #: of, by its first line: a note running over from the page before, or a marker lost.
+    unmarked: list[dict] = field(default_factory=list)
     #: `{(ref, line, printed)}` — the errata the generator set as `<choice>`.
     errata: set[tuple[str, str, str]] = field(default_factory=set)
     #: `{(ref, line, printed): why}` — an erratum whose line the generator
@@ -1207,12 +1209,55 @@ def _consult(root: Path, refs: list[str], tick=None) -> tuple[Consulted, list[di
     return used, unbuilt
 
 
-def block_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
-    """The `MainZone-Other` bands no ruling answers, each with the `first`,
-    `last` and `seen` a `rulings/band` row is written against. The generator's
-    own list: a band it resolved by the ToC, or by a ruling, is not here."""
+def bands_pending(root: Path, refs: list[str], tick=None) -> tuple[list[dict], list[dict]]:
+    """The `MainZone-Other` bands no ruling answers, each with the `first`, `last` and
+    `seen` a `rulings/band` row is written against, and `small`, whether it is set in the
+    type the book sets an extract in; and the notes with no marker. The generator's own
+    lists: a band it resolved by the ToC, or by a ruling, is not here."""
     used, _ = _consult(root, refs, tick)
-    return used.asked
+    return [{**b, "small": _small(root, b)} for b in used.asked], used.unmarked
+
+
+#: The zones the book's body type is measured in.
+_BODY = ("MainZone-P", "MainZone-Continued")
+#: A band's lines stand closer than this share of the body's where its type is small.
+#: Measured 2026-12-27 on *The Chukchee*'s ruled bands of more than one line: the small-type
+#: ones 45 to 49 px, the body 57 to 63, none between.
+SMALL = 0.88
+
+
+def _small(root: Path, band: dict) -> str:
+    """`yes` or `no`; blank for a band of one line, which has no step to measure."""
+    from .text import book
+    b = book(root)
+    here = b.lines(band["ref"])
+    ids = [r["line_id"] for r in here]
+    step = _step(here[ids.index(band["first"]):ids.index(band["last"]) + 1])
+    if not step:
+        return ""
+    at, body = b.refs.index(band["ref"]), []
+    for d in range(len(b.refs)):                    # the nearest pages that set body type
+        for i in {at - d, at + d}:
+            if 0 <= i < len(b.refs):
+                body += _steps([r for r in b.lines(b.refs[i]) if r.get("zone") in _BODY])
+        if len(body) >= 20:
+            break
+    return ("yes" if step < SMALL * median(body) else "no") if body else ""
+
+
+def _step(lines: list[dict]) -> float:
+    got = _steps(lines)
+    return median(got) if got else 0
+
+
+def _steps(lines: list[dict]) -> list[float]:
+    """From each line's baseline to the next, down the page, a skipped line left out."""
+    ys = []
+    for r in lines:
+        n = [float(x) for x in str(r.get("baseline") or "").replace(",", " ").split()]
+        ys.append(sum(n[1::2]) / len(n[1::2]) if n else None)
+    got = [b - a for a, b in pairwise(ys) if a is not None and b is not None and b > a]
+    return [g for g in got if g < 1.5 * median(got)]
 
 
 #: The edge kinds a seam's witnesses read. `zones opens` measures, and

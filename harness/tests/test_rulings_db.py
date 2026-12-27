@@ -169,17 +169,12 @@ def test_the_same_meaning_described_in_other_words_is_the_same_answer(book, caps
 
 
 def test_what_is_still_to_rule_is_asked_of_the_database(book):
-    """An agent's rows count at once."""
-    from harness.rulings import gloss_pending, language_pending
-    asked = lambda f: [r["form"] for r in f(book, ["1-021"])]
-    assert nfd("Uweˊlen") in asked(language_pending)
+    """An agent's rows count at once, though nobody has read them over."""
+    from harness.rulings import words_pending
+    lang = lambda: {r["form"]: r["lang"] for r in words_pending(book, ["1-021"])}
+    assert lang()[nfd("Uweˊlen")] == ""
     assert add(book, UWELEN) == 0
-    assert nfd("Uweˊlen") not in asked(language_pending)
-    waiting = []
-    assert gloss_pending(book, ["1-021"], waiting=waiting) == []
-    assert waiting == [nfd("Uweˊlen")]                     # nobody has read its language over
-    assert run(book, "review", "language", "Uwe'len", "--by", "model:c", "--commit") == 0
-    assert asked(gloss_pending) == [nfd("Uweˊlen")]
+    assert lang()[nfd("Uweˊlen")] == "ckt"
 
 
 def test_a_word_the_encyclopedia_gives_a_language_may_be_given_a_meaning(book, capsys):

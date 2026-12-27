@@ -2783,7 +2783,7 @@ order, across a line too, with each word's own `<foreign>` inside, and the rank
 re-derives from the row as an erratum's does. `<phr>` carries no `xml:lang`: the
 words carry theirs. The words' rows still hold the phrase as "a word of …" in
 their descriptions, from before phrases had rows; moving those onto phrase rows is
-the proofreaders'. `lexicon pending --glosses` asks about an unglossed phrase row,
+the proofreaders'. `lexicon pending` asks about an unglossed phrase row,
 found by its words in order over the page's lines, on the line it opens.
 
 **The reading view shows what the dictionary says, as a model's reading.** A form's
@@ -2811,9 +2811,8 @@ the words does not prove they gloss this form, and the pairing stays a reading.
 **The gloss pass reads; nothing detects.** A gloss stands before the form or
 after it, in parentheses, quotes, an apposition or a sentence ("signifies
 literally"), or a paragraph away in a list's heading, and no pattern finds them
-all without finding much else. The `lang-reader` gives a form's meaning with its
-language; `lexicon pending --glosses` lists every ruled form still without one, for a
-reader under `.claude/agents/gloss-reader.md`.
+all without finding much else. The word agent gives a form's meaning with its
+language, and what a page's reader noted, scan open, is put in front of it (`said`).
 
 **Where no ruling stands, the entity store may answer.** An alias already says
 what language a name is in; where every claim on a form is ratified and names
@@ -2836,8 +2835,8 @@ their stores on every run, so a ruling withdrawn or an alias un-ratified fails
 the page rather than standing.
 
 **The proposals come by form, from a reader that sees every context.**
-`lexicon pending` lists every form nothing rules yet with each line it stands on, and the
-dictionary words spelt like it; the `lang-reader` agent (`.claude/agents/lang-reader.md`)
+`lexicon pending` lists every word something is left to say of, with each line it stands on
+and the dictionary words spelt like it; the word agent (`.claude/agents/word-agent.md`)
 takes one batch and puts its rows in with `ruling add`, whole or not at all. The evidence
 is the book's — the sentence that names the language, the people the passage is about —
 and never a form's shape: deciding from spelling is the firewall's failure one category

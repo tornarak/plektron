@@ -50,6 +50,8 @@ DOCS = [
     ".claude/agents/leaf-reader.md",
     ".claude/agents/materials-reader.md",
     ".claude/agents/translator.md",
+    ".claude/agents/layout-agent.md",
+    ".claude/agents/word-agent.md",
     ".claude/agents/zones-reviewer.md",
     ".claude/skills/curate-entities/SKILL.md",
     ".claude/skills/read-b1937-page/SKILL.md",
@@ -57,6 +59,7 @@ DOCS = [
     ".claude/skills/read-leaves/SKILL.md",
     ".claude/skills/read-materials-page/SKILL.md",
     ".claude/skills/review-zones/SKILL.md",
+    ".claude/skills/rule-pages/SKILL.md",
     ".claude/skills/take-on-a-volume/SKILL.md",
     ".claude/skills/translate-materials/SKILL.md",
 ]
@@ -90,6 +93,9 @@ EXPECTED_ABSENT = {
     "ocr/chukchi-PP-NNN.xml",
     "tei/chukchi-PP-NNN.xml",
     "gt/zones/_ink_cache.json",
+    # An agent's own batch, in git-ignored scratch.
+    "scratch/rulings/ROUND-KK.md",
+    "scratch/rulings/ROUND-KK-change.md",
     # Retired: the store of generated drafts (`docs/decisions.md`, "The TEI is a
     # join") and the collation contract.
     "mz/tei",

@@ -174,9 +174,9 @@ def _keep_as_printed(ref: str, line: int, line_id: str, now: str, root: Path) ->
     """A word the reader said is printed so, a second read otherwise, and the editor's
     answer leaves standing: it is as printed on their word, and no check asks again."""
     from . import rulings_db as db
-    said = load_proposal(ref, root).get(line, {})
     split = {_nfd(w["form"]) for w in kept(ref, root)
              if int(w["line"]) == line and w["agrees"] is False}
+    said = load_proposal(ref, root)[line] if split else {}
     for form, why in (said.get("as_printed") or {}).items():
         if (f := _nfd(form)) in split and f in now and not keeps_a_mark(f, now):
             db.rule(root, "as_printed", {"line": line_id, "form": f, "note": why})

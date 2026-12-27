@@ -2052,6 +2052,10 @@ def build(ref: str, root: Path = Path("."),
                 if consulted is not None:
                     consulted.notes.add((ref, line_ids[head]))
             elif not n:
+                if consulted is not None:
+                    consulted.unmarked.append(
+                        {"ref": ref, "line": line_ids.get(head) or "",
+                         "text": next((r["text"] for r in recs if r["index"] == head), "")})
                 body.append(
                     '      <!-- note (no marker): no marker at the head of this '
                     'note. Either the recognizer dropped it, which is a gt/ocr/ '

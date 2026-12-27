@@ -52,7 +52,7 @@ proposal until ratified; no index entry is minted unreviewed.
 # Environment
 
 - `uv` project, **Python 3.14.3**; torch 2.12.0+cu130, `cuda.is_available()`
-  True in the env. `uv.lock` committed. A doc still saying 3.13 is stale.
+  True in the env. `uv.lock` committed.
 - `kraken` 7.0.3, pinned. **The CLI was reorganized across the 3→5→6→7 majors and
   nearly every tutorial online is 4.x-era.** Verify flags against `kraken --help` /
   `ketos --help` rather than trusting remembered or documented syntax, including
@@ -229,6 +229,7 @@ every byte of this file on every page.
 | `harness/README.md` | the package: modules, stores, caller invariants |
 | `concordance.md` | the evidence behind the spec: aligned pairs, flags, attestation |
 | `docs/segmentation.md` | the second segmentation attempt: the design and why each piece is shaped as it is |
+| `.claude/skills/rule-pages/` | the two agents that rule off the text; their rows read over |
 | `.claude/skills/take-on-a-volume/` | a volume, scans to pages: order, what to look at, when to stop |
 | `docs/pipeline.md` | the pipeline stage by stage |
 | `docs/text.md` | the one text of a book: steps, authority, migration |
@@ -280,8 +281,7 @@ validate`) → `harness edition serve`, the reading view.
 rule can decide — what language a form is, what a `MainZone-Other` band is — as a
 row in that judgement's store, at `proposed`; a human ratifies,
 and `tei rulings` says which rows no longer reach anything. The stores are
-`harness/rulings.py`'s; here, the detector formula and the measurements that
-shaped the tools.
+`harness/rulings.py`'s.
 
 **Transcription Detection** (speculative, mechanical, no judgement): inventory-glyph
 match ∪ word-medial `[AEIL]` ∪ dot-above-g ∪ apostrophe-adjacency ∪ **English-lexicon
