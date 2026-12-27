@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6@0,6@30,8@75,20@0,22@60,22@85,25@90,28@15,28@85,29@85,39@0,40@0,40@10,41@0,44@55,44@85,47@0", "images": 4, "reason": "verify quote curliness/nesting, bracket type, footnote-marker rendering, spelling of 'fcelings' and 'be may kill'"}
+{"action": "zoom", "zoom": 2, "only": "12@75,25@78", "images": 1, "reason": "confirm footnote marker rendering: 'elsewhere' superscript 1, 'work' superscript 2"}
+{"action": "zoom", "zoom": 2, "only": "25@15", "images": 1, "reason": "confirm footnote marker after 'work.' is superscript 2 not ASCII digit"}

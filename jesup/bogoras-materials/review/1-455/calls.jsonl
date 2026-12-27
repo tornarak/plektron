@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@5,3@70,6@50,10@50,16@70,17@0,18@10,18@60,24@85,32@0,31@40,2@85", "images": 6, "reason": "natives, dashes, ь/ъ"}
+{"action": "zoom", "zoom": 2, "only": "32@75,32@100,31@75", "images": 2, "reason": "dash between quotes"}
+{"action": "zoom", "zoom": 2, "only": "10@94", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "10@94", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "10@94", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 4, "only": "3@32", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "7@7", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "35@73", "images": 1, "reason": "ь or ъ, context sweep"}

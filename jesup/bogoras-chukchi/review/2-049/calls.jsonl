@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-3,24-25,28,38-43", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@62,2@78,3@22,28@2,28@20,41@8", "images": 2, "reason": "check ke'let/va'irgit marks, ya'nra-va'rat marks, eiqnipcikit word marks, an-na-arkin word marks"}
+{"action": "zoom", "zoom": 4, "only": "2@73,25@62", "images": 1, "reason": "check for dot below g in va'irgit, both occurrences"}
+{"action": "zoom", "zoom": 4, "only": "28@4,28@10,28@16", "images": 2, "reason": "read every mark in eiqnipcikit precisely: onglide e, laryngeal, small-cap i, palatalized n, c-caron, stress"}
+{"action": "zoom", "zoom": 4, "only": "28@14", "images": 1, "reason": "is vowel after c-caron a dotted i or a dotless small-cap i, before the stress mark"}
+{"action": "zoom", "zoom": 4, "only": "41@14,41@20", "images": 1, "reason": "read an-na-arkin word precisely: palatalization dot placement, stress mark, final vowel dotted or small-cap"}
+{"action": "zoom", "zoom": 2, "only": "35@0", "images": 1, "reason": "check word spacing in hunt the Chukchee reindeer herds line, looks cramped in composite"}
+{"action": "zoom", "zoom": 2, "only": "2,3,28", "images": 2, "reason": "review pass: tier-1 rows incl. the edited i in enipcikit"}
+{"action": "zoom", "zoom": 2, "only": "25,41", "images": 1, "reason": "review pass: remaining tier-1 rows"}

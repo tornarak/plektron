@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "16@50,33@22", "images": 1, "reason": "line16: read Cyrillic phrase in parens (pre-reform Russian, word-final hard sign); line33: check quote mark after 'herring' before 'were charred'"}
+{"action": "zoom", "zoom": 2, "only": "22@100", "images": 1, "reason": "check for line-final comma after 'certain' (R9 - wrapped line should end bare)"}
+{"action": "zoom", "zoom": 2, "only": "40@5", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "15@10", "images": 1, "reason": "loanword mark check"}

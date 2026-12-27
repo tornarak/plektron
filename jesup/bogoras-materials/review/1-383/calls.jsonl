@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "5@20,5@60,12@40,12@70,14@10,14@40,14@70,22@85,25@60,30@70,35@50,36@20,9@50", "images": 5, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 4, "only": "5@18", "images": 1, "reason": "К hooked or plain, accents on Кака"}
+{"action": "zoom", "zoom": 2, "only": "22@52,27@12,28@85,29@72,31@35,32@12", "images": 3, "reason": "dash vs hyphen, quote marks"}
+{"action": "zoom", "zoom": 4, "only": "22@12,22@72", "images": 2, "reason": "single or double low quote opening each nested quotation"}
+{"action": "zoom", "zoom": 4, "only": "22@80", "images": 1, "reason": "re-aim: opener before Эђэ́ј, single or double"}
+{"action": "zoom", "zoom": 4, "only": "2@6", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "30@46", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "10", "images": 2, "reason": "blind witness j162"}
+{"action": "zoom", "zoom": 4, "only": "10@21", "images": 2, "reason": "blind witness j162"}

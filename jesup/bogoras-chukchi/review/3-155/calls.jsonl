@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@40,4@50,9@12,9@58,12@85,13@98,16@50,16@58,22@60", "images": 3, "reason": "check Cyrillic parentheticals, Ni'tkal stress mark, footnote superscript markers"}
+{"action": "zoom", "zoom": 2, "only": "15@45,15@60", "images": 1, "reason": "read Cyrillic parenthetical in judicial chamber phrase"}
+{"action": "zoom", "zoom": 2, "only": "19@10,19@22,30@95,31@0,41@85", "images": 1, "reason": "verify bracket [Popov], quote mark placement at end of embedded quotes"}
+{"action": "zoom", "zoom": 2, "only": "41@90,41@100,41@0", "images": 1, "reason": "check for closing quote mark at end of quoted report, and check leading dot before close"}
+{"action": "zoom", "zoom": 2, "only": "27@40,27@55", "images": 1, "reason": "check quote marks around 'walking' Chukchee"}
+{"action": "zoom", "zoom": 2, "only": "8@95,8@100", "images": 1, "reason": "check stray mark after 'taken' at line end"}
+{"action": "zoom", "zoom": 2, "only": "24@60,24@75,29@45,29@60", "images": 1, "reason": "check ellipsis spacing style"}

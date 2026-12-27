@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@8,43@0", "images": 1, "reason": "confirm footnote marker after Eskimo (superscript digit) and footnote opener at line 43 start"}
+{"action": "zoom", "zoom": 2, "only": "27@75,28@40", "images": 1, "reason": "check stray mark after 'time' on line 27 and dot inside 'and' on line 28"}
+{"action": "zoom", "zoom": 2, "only": "33@100", "images": 1, "reason": "verify whether line 33 ends with a comma after 'Each time'"}
+{"action": "zoom", "zoom": 4, "only": "43@0", "images": 1, "reason": "check for a small superscript digit before the footnote text, possibly obscured near the divider rule"}
+{"action": "zoom", "zoom": 2, "only": "43@0,2@100", "images": 1, "reason": "verify the reader's claim that the footnote opener carries no marker"}
+{"action": "zoom", "zoom": 4, "only": "2@0", "images": 1, "reason": "confirm the footnote reference exists at the head of line 2"}

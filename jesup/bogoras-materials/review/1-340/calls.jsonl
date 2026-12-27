@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@0,2@90,5@30,21@50,21@90,23@50,26@20,27@50,34@90,39@40", "images": 6, "reason": "differ lines, quotes"}
+{"action": "zoom", "zoom": 2, "only": "21@0,21@35,5@0,18@20", "images": 3, "reason": "nested quote open, dash"}
+{"action": "zoom", "zoom": 4, "only": "21@5", "images": 1, "reason": "Куркыль accent"}
+{"action": "zoom", "zoom": 2, "only": "21@15", "images": 1, "reason": "coordinator body check"}
+{"action": "zoom", "zoom": 4, "only": "30@69", "images": 1, "reason": "blind witness j137"}
+{"action": "zoom", "zoom": 2, "only": "30", "images": 2, "reason": "blind witness j137, whole line"}
+{"action": "zoom", "zoom": 4, "only": "30@62", "images": 1, "reason": "blind witness doubtful letter"}
+{"action": "zoom", "zoom": 4, "only": "30@45", "images": 1, "reason": "blind witness doubtful letter"}

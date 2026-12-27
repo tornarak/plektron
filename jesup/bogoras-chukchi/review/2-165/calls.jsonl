@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "6-9,14,20,32,34,42", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "32@45,32@60", "images": 1, "reason": "check dotless i shapes in moomga'tirgin - i vs small-cap I"}
+{"action": "zoom", "zoom": 4, "only": "42@0,42@40,42@75", "images": 1, "reason": "read footnote markers and punctuation precisely: superscript digits, comma vs period after Fig. 105"}
+{"action": "sheets", "only": "43", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "32@38", "images": 1, "reason": "confirm dot-below on first g in moomga(')tirgin"}

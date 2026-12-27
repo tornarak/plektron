@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "5,8-11,17,24-25,37-39,42-45", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "24@55,24@75,24@95", "images": 1, "reason": "read Cyrillic коча/pl./кочи precisely"}
+{"action": "zoom", "zoom": 4, "only": "8@27", "images": 1, "reason": "b-for-h in 'There be staid': set wrong letter or damaged h"}
+{"action": "zoom", "zoom": 2, "only": "20@4,30@66", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 4, "only": "30@66", "images": 1, "reason": "loanword mark check"}

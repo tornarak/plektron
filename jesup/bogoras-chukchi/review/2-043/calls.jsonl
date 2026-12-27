@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "0-2,44", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "9@0,9@30", "images": 1, "reason": "check ke'lE word - small cap E or plain e"}
+{"action": "zoom", "zoom": 2, "only": "8@40", "images": 1, "reason": "small mark above 'called a shield' - check if ink or artifact"}
+{"action": "zoom", "zoom": 2, "only": "5@100", "images": 1, "reason": "check if line 5 ends with comma or period"}
+{"action": "zoom", "zoom": 2, "only": "7,8,9", "images": 2, "reason": "review pass: the kelet/kelE singular-plural contrast on adjacent lines"}
+{"action": "zoom", "zoom": 2, "only": "2,4,10", "images": 2, "reason": "review pass: Keretkun occurrences"}
+{"action": "zoom", "zoom": 2, "only": "11,14,25,29", "images": 2, "reason": "review pass: remaining Keretkun and kelet rows"}

@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "13-17,24-38", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "14@60,16@65,25@20,25@60,27@20,27@70,30@20,30@70,34@20,34@70", "images": 2, "reason": "verify pre-reform Cyrillic letterforms (ѣ, і, ъ) in embedded Russian quotations and footnote citations"}
+{"action": "zoom", "zoom": 4, "only": "30@45,30@85", "images": 1, "reason": "confirm spelling of Плениснеромъ and Морского/Морскаго ending"}
+{"action": "zoom", "zoom": 2, "only": "19@85,20@0", "images": 1, "reason": "check for closing quotation mark on the quoted passage started at line 16"}
+{"action": "zoom", "zoom": 2, "only": "19@0", "images": 1, "reason": "check for closing quotation mark after 'tribute.' opening the quoted passage"}
+{"action": "zoom", "zoom": 2, "only": "6@95,15@90,22@30", "images": 1, "reason": "check footnote marker superscripts after Kolymsk), after Suponev, and after sedentary]"}
+{"action": "zoom", "zoom": 2, "only": "23@55,40@25", "images": 1, "reason": "confirm Cyrillic spelling of чюхча (line 23) and воеводы (line 40)"}

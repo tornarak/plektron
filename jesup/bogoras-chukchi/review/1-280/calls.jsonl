@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "27@78,27@88,43@0", "images": 1, "reason": "check rette'm mark (stress vs apostrophe) and footnote marker/superscript at line 43 opener"}
+{"action": "zoom", "zoom": 2, "only": "43@0", "images": 1, "reason": "check for footnote marker at very start of note line, may be clipped"}
+{"action": "zoom", "zoom": 4, "only": "43@5", "images": 1, "reason": "check immediately left of 'See' for a footnote numeral possibly merged with the rule"}
+{"action": "zoom", "zoom": 2, "only": "23@80,30@75", "images": 1, "reason": "check quote/comma order after bath, and check waterproof/apostrophe smudge near 'waterproo(f' on line 30"}
+{"action": "zoom", "zoom": 2, "only": "30@8", "images": 1, "reason": "check mark after 'waterproof' visible in composite"}
+{"action": "sheets", "only": "41-43", "images": 1}

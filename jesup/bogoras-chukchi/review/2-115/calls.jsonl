@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "11-13,17-19,20-22,27-31,35-37,41-43", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "18@70,30@58,30@70,30@82,12@45", "images": 2, "reason": "check g-dot on Nu'nligren, apostrophe/stress mark on Wute'en, g-dot+small-cap i on Ye'rgin, stress mark shape on Oopla'nto"}
+{"action": "zoom", "zoom": 2, "only": "28@10,35@88,41@45,41@62,42@40", "images": 2, "reason": "check caron on Cibu'kak, stress mark on Kihi'ni, tilde+caron on Uni'sak and Ce'cin"}
+{"action": "zoom", "zoom": 2, "only": "9@100", "images": 1, "reason": "verify line-final comma before wrap to 'family who remains'"}

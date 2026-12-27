@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "5,16-18,29-30", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "5@0,5@15,30@10,17@25", "images": 2, "reason": "check Kavra'lit for small-caps/mark on lit, check Alaska for spurious diacritic on A, confirm spririts spelling as printed"}
+{"action": "zoom", "zoom": 4, "only": "5@8", "images": 1, "reason": "letter identity in Kavra'lit - dotted i vs dotless small-cap ɪ, and raised mark shape stress vs apostrophe"}
+{"action": "zoom", "zoom": 2, "only": "24@20,14@85", "images": 1, "reason": "check stray mark after 'the' near Arctic on line 24; check closing quote shape after use. on line 14"}
+{"action": "zoom", "zoom": 4, "only": "17@40", "images": 1, "reason": "spririts: printer doubling or OCR artifact"}
+{"action": "zoom", "zoom": 2, "only": "17", "images": 1, "reason": "spririts: whole line"}

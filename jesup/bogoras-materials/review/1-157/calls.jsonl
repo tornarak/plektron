@@ -1,0 +1,13 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@10,4@30,6@0,6@25,10@40,10@75,20@70,21@0,27@0,27@50,26@0", "images": 4, "reason": "native forms, hooks, marks"}
+{"action": "zoom", "zoom": 2, "only": "27@0,6@60,6@85,1@0,1@30,12@15,15@50", "images": 3, "reason": "tail of native form, line 27 head, Russian words"}
+{"action": "zoom", "zoom": 4, "only": "27@0", "images": 1, "reason": "head of line 27"}
+{"action": "zoom", "zoom": 2, "only": "2@25,2@55,37@10", "images": 1, "reason": "По/Но, accents"}
+{"action": "zoom", "zoom": 2, "only": "1@0-50,4@0-40,6@0-60,10@40-100,20@60-100,21@0-30,27", "images": 4, "reason": "coordinator check: hand-keyed ӄӈђ and doubts"}
+{"action": "zoom", "zoom": 4, "only": "8@84", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "9@89", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "13@18", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "21@53", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "36@55", "images": 1, "reason": "ь or ъ, context sweep"}

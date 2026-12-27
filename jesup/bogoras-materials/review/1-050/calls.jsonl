@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "11@20,11@50,11@80,12@0,12@20,14@50,14@80,17@80,22@0,22@60,25@0,25@80,28@0,34@0,34@60,4@0", "images": 6, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "11@30,11@42,14@30", "images": 1, "reason": "word start of native forms, кавра́lыт"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "20@60,21@70,24@60,27@40,28@50,30@55,32@50,35@30,35@60,36@30", "images": 4, "reason": "ъ vs ь in verb endings"}
+{"action": "zoom", "zoom": 2, "only": "21@10,24@25,32@85,36@10,7@0,3@55,30@80,38@10,38@85", "images": 4, "reason": "ъ endings, hyphens, spacing"}
+{"action": "zoom", "zoom": 2, "only": "11", "images": 1, "reason": "hooked К: attached or detached"}
+{"action": "zoom", "zoom": 4, "only": "13@54", "images": 1, "reason": "ь or ъ, context sweep"}

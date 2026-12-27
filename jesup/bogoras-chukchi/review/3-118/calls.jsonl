@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-10,13-24,39-42", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "2@0,2@8,13@62", "images": 1, "reason": "check raised mark and letterforms in Yi'nki-ne'ut (line 2) and Yaku'nnin stress mark (line 13)"}
+{"action": "zoom", "zoom": 4, "only": "4@84,10@97,14@37,15@22", "images": 2, "reason": "confirm footnote superscript markers (lines 4,10,14) and read Cyrillic pre-reform name (line 15)"}
+{"action": "zoom", "zoom": 4, "only": "15@35", "images": 1, "reason": "read Cyrillic pre-reform name printed in small caps, need exact letters and word-final glyph"}
+{"action": "zoom", "zoom": 4, "only": "22@100", "images": 1, "reason": "verify line-final punctuation after 'In some' - comma or none"}

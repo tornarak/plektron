@@ -1,0 +1,16 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-4,8-10,11-13,13-15,23-24,27-31,32-33,36-38,41-43", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "2@8,2@20,2@100,9@10,9@50,12@30,27@10,27@45,27@60,30@8,30@60,37@60", "images": 4, "reason": "verify dotless-i/small-cap-I distinctions in native names, capital A vs small-cap A in Naw-ri'rka, T-vowel in Tilu'wge vs Telu'wge, circumflex vs stress placement in Ya'tirgin, trailing stress on Peri', stray mark after living.3"}
+{"action": "zoom", "zoom": 4, "only": "27@33,27@52", "images": 1, "reason": "compare accent mark on second Ya'tirgin (looks like circumflex vs serif-ɪ) against the circumflex on ê in Koko'lê on same line"}
+{"action": "zoom", "zoom": 4, "only": "11@60,11@88,27@75,30@8,30@22", "images": 3, "reason": "check g-dot in Tatk-omru'wge and Tilu'wge, dotless-letter identity in Rih-no'inin and head of Tilu'wge"}
+{"action": "zoom", "zoom": 4, "only": "29@42,29@78,37@65", "images": 2, "reason": "read Notai'me-naw / Notai'men vowel marks; identify stray mark after living.3"}
+{"action": "sheets", "only": "39-40", "images": 1}
+{"action": "sheets", "only": "7,26", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "27@52,30@8,30@60", "images": 2, "reason": "check for dot below g in the three bare Ya'tirgin/Tilu'wge-Ya'tirgin occurrences flagged as advisory"}
+{"action": "zoom", "zoom": 4, "only": "27@14", "images": 1, "reason": "check dot below g in first (compound) Koko'le-Ya'tirgin on this page, since standalone Ya'tirgin later on the line prints bare"}
+{"action": "zoom", "zoom": 4, "only": "27@15,27@40,30@18", "images": 2, "reason": "second witness on bare vs dotted g in Ya'tirgin against the same lines' dotted g., and the alleged circumflex"}
+{"action": "zoom", "zoom": 2, "only": "2,4,8,9", "images": 2, "reason": "second pass over Tier-1 lines on 2-246"}
+{"action": "zoom", "zoom": 2, "only": "11,13,23", "images": 2, "reason": "second pass over Tier-1 lines on 2-246, batch 2"}
+{"action": "zoom", "zoom": 2, "only": "28,29,36", "images": 2, "reason": "second pass over Tier-1 lines on 2-246, batch 3"}
+{"action": "zoom", "zoom": 2, "only": "28@30", "images": 1, "reason": "circumflex outside the inventory"}
+{"action": "zoom", "zoom": 2, "only": "27", "images": 1, "reason": "circumflex outside the inventory"}

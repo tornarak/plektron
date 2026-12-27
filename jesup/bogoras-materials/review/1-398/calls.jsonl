@@ -1,0 +1,21 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "5@35,5@45,18@20,9@60,13@80,16@50,19@10,20@50,28@60,29@80,30@40,32@50,34@40,36@80", "images": 7, "reason": "cries, dashes, low quotes, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "12@5,12@60,13@85,20@40,22@50,24@40,24@90,29@45", "images": 5, "reason": "line 12/13 split, dots, dashes, nested low quote open"}
+{"action": "zoom", "zoom": 4, "only": "18@8,19@55,45@40,37@0", "images": 4, "reason": "Г mark; dots; dash"}
+{"action": "zoom", "zoom": 2, "only": "2@70,7@70,3@75,8@38,28@4,45@25", "images": 3, "reason": "ь vs ъ at verb/noun endings; line 45 dash"}
+{"action": "zoom", "zoom": 2, "only": "39@72,45@3", "images": 1, "reason": "ущли vs ушли; dash after стадо"}
+{"action": "zoom", "zoom": 2, "only": "18@0-30,19@0-40,37@0-35", "images": 2, "reason": "coordinator: Го-ок capital, ellipsis, dash"}
+{"action": "zoom", "zoom": 4, "only": "13@10", "images": 1, "reason": "ь or ъ, sample"}
+{"action": "zoom", "zoom": 4, "only": "2@6", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "11@18", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "13@10", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "14@65", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "26@44", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "39@28", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "14@15", "images": 1, "reason": "proofread"}
+{"action": "zoom", "zoom": 2, "only": "9@15", "images": 1, "reason": "proofread"}
+{"action": "zoom", "zoom": 2, "only": "9", "images": 2, "reason": "blind witness j170"}
+{"action": "zoom", "zoom": 4, "only": "9@9", "images": 1, "reason": "blind witness j170"}
+{"action": "zoom", "zoom": 2, "only": "39", "images": 2, "reason": "blind witness j171"}
+{"action": "zoom", "zoom": 4, "only": "39@83", "images": 1, "reason": "blind witness j171"}

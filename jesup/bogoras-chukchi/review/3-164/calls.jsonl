@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "36@15,36@20,36@25,36@30,39@75,39@80,39@85,39@90", "images": 3, "reason": "read the two italic Russian words: line 36 (станичные казаки) and line 39 (мѣщане), garbled by CATMuS as 'craununme rasaru' and 'Mbmane'"}
+{"action": "zoom", "zoom": 2, "only": "12@8,12@12,43@0,43@2", "images": 1, "reason": "check footnote marker shape after 'recalled.' on line 12, and footnote opener at start of line 43 'Archives.'"}
+{"action": "zoom", "zoom": 2, "only": "8@25,8@30,13@8,13@12", "images": 1, "reason": "verify unusual punctuation: comma after 'its' on line 8, comma after 'was' on line 13"}
+{"action": "zoom", "zoom": 2, "only": "30@92,30@98", "images": 1, "reason": "check line-final word: 'thirties ot' vs 'of' at right edge, printer error or wear"}

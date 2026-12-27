@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "13-16,29-32,38-41,20-22,42-45", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "22@95,23@85,25@0,26@95,20@95,13@95,29@95,35@95,31@45", "images": 2, "reason": "check curly quote nesting and footnote marker punctuation"}
+{"action": "zoom", "zoom": 2, "only": "42@0,43@0,44@0,45@0", "images": 1, "reason": "confirm footnote opener markers are superscript digits, especially line 45 which may be missing its 3"}
+{"action": "zoom", "zoom": 4, "only": "2@95", "images": 1, "reason": "confirm end punctuation of line 2 - exclamation, semicolon, or colon"}
+{"action": "zoom", "zoom": 2, "only": "17@100", "images": 1, "reason": "check whether line 17 truly ends with a comma per fabrication check"}

@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "11-13,26-29,42-43", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "27@45,28@10", "images": 1, "reason": "check raised mark shape after 'pe' and after 'u' — stress U+02CA vs apostrophe, Tier-1 forms pe'qul/u'laq"}
+{"action": "zoom", "zoom": 2, "only": "12@22,43@0", "images": 1, "reason": "confirm footnote marker is raised superscript digit not baseline ASCII 1"}
+{"action": "zoom", "zoom": 2, "only": "7@75,32@70", "images": 1, "reason": "verify italic b vs digit 6 in Fig. captions — mz OCR draft shows '6' where composite looks like italic b"}
+{"action": "zoom", "zoom": 2, "only": "7@5", "images": 1, "reason": "verify italic b vs digit 6 in '138, b)' at start of line 7"}
+{"action": "zoom", "zoom": 2, "only": "20@8", "images": 1, "reason": "check WOMAN'S WORK heading — small caps vs italic title case, and apostrophe shape"}

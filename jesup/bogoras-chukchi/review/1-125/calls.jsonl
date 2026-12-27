@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "20@85,21@0,22@95,23@25", "images": 1, "reason": "check quote marks and odd '?' character near 'enduring' and heading dash"}
+{"action": "zoom", "zoom": 2, "only": "20@10,20@30", "images": 1, "reason": "check punctuation after 'enduring' - machine text shows a stray question mark"}
+{"action": "zoom", "zoom": 2, "only": "13@45", "images": 1, "reason": "check stray period between 'not' and 'more' in line 13"}
+{"action": "zoom", "zoom": 2, "only": "16@65", "images": 1, "reason": "check small mark before 'Therefore' on line 16 - possibly stray ink or apostrophe"}
+{"action": "zoom", "zoom": 2, "only": "5@100", "images": 1, "reason": "verify whether line 5 ends with a comma before wrapping to 'who wants'"}

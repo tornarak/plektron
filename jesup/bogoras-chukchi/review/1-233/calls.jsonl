@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@10,2@45,5@8,6@95,7@8,9@90,16@8,25@8,29@35,30@65,33@55,34@65", "images": 3, "reason": "Tier-1 forms wa'lkar/wa'lkarat/E'nmilin/Eu'nmun/Wute'en/Ce'cin/Nu'nligren apostrophe vs stress mark and small-caps check; also old-style figures 7 1/2 and Fig. 100"}
+{"action": "zoom", "zoom": 4, "only": "5@5,5@15,33@50", "images": 2, "reason": "confirm small-cap E and dotless i letterforms in E'nmilin; confirm 7 1/2 feet figure"}
+{"action": "zoom", "zoom": 4, "only": "33@18", "images": 1, "reason": "confirm fraction 7 1/2 feet vs machine text 74 feet"}
+{"action": "zoom", "zoom": 2, "only": "10@10", "images": 1, "reason": "check whether 'at. Indian' has a stray period or is 'at Indian'"}
+{"action": "zoom", "zoom": 4, "only": "30@48", "images": 1, "reason": "check for dot below on g in Nu'nligren, ground truth on 1-051 has g-dot"}
+{"action": "zoom", "zoom": 4, "only": "30@60", "images": 1, "reason": "confirm dot below g in Nu'nligren, full letter visible"}
+{"action": "zoom", "zoom": 2, "only": "31@100", "images": 1, "reason": "check whether line 31 ends with a comma before the wrap"}

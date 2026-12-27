@@ -1,0 +1,7 @@
+{"action": "zoom", "zoom": 2, "only": "2@30", "images": 1, "reason": "Hilder or Gilder: authorities.json holds W. H. Gilder and no Hilder; deciding whether to mint person:hilder"}
+{"action": "crops", "images": 49}
+{"action": "numbered", "images": 1}
+{"action": "crops", "images": 49}
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "all", "images": 3}
+{"action": "zoom", "zoom": 2, "only": "3", "images": 1, "reason": "smoke test of the provenance chunk"}

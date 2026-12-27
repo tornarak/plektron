@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "5-9,41-43", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "5@62,42@25", "images": 1, "reason": "identify raised mark in place name 'Lu?ren' before apostrophe - superscript glyph shape"}
+{"action": "sheets", "only": "10-16,29", "images": 1}
+{"action": "sheets", "only": "17-29", "images": 1}
+{"action": "sheets", "only": "30-40", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "31@15", "images": 1, "reason": "mark above 'when' - stray artifact or genuine diacritic on English word"}
+{"action": "zoom", "zoom": 4, "only": "8@78,22@40", "images": 1, "reason": "line8: comma or period before em-dash after 'left'; line22: chahged vs changed"}
+{"action": "zoom", "zoom": 2, "only": "25@85", "images": 1, "reason": "loanword mark check"}

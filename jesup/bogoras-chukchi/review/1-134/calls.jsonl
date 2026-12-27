@@ -1,0 +1,11 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-5,9-11", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "2@88,3@8,3@40,3@62,4@28,5@2,10@80", "images": 4, "reason": "check Tier-1 marks: kei'nin nasal, ve'LE small-cap L, nene'n, titi'ni, pappa'lhin, eli'hiki, Poqa'c caron"}
+{"action": "zoom", "zoom": 4, "only": "4@32,5@8,10@92", "images": 1, "reason": "pappa'lhin ending, eli'hiki letterforms (i vs ɪ), Poqa'c caron shape"}
+{"action": "zoom", "zoom": 2, "only": "5@4", "images": 1, "reason": "isolate eli word start to check i vs dotless small-cap I"}
+{"action": "zoom", "zoom": 4, "only": "10@90", "images": 1, "reason": "confirm caron on c in Poqa'c"}
+{"action": "zoom", "zoom": 4, "only": "3@14", "images": 1, "reason": "check whether E in ve'LE is ASCII cap or small-cap E (obscure vowel)"}
+{"action": "zoom", "zoom": 4, "only": "30@92,43@2", "images": 1, "reason": "confirm footnote markers: superscript 1 after walk. and opening 1 of footnote"}
+{"action": "zoom", "zoom": 4, "only": "16@60", "images": 1, "reason": "check Plate vi roman numeral casing"}
+{"action": "zoom", "zoom": 4, "only": "16@78", "images": 1, "reason": "check Plate vi roman numeral casing, next segment"}
+{"action": "zoom", "zoom": 2, "only": "25@57,27@2", "images": 1, "reason": "check stray marks near 'the ground' line25 and start of line27 apostrophe-looking mark"}

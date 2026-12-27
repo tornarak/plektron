@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "20,33,41-43", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "42@8,42@22", "images": 1, "reason": "read Cyrillic pre-reform sorts in быкъ рыба precisely"}
+{"action": "zoom", "zoom": 4, "only": "42@84", "images": 1, "reason": "check final vowel of qaña'yolhin: plain i or small-cap ɪ"}
+{"action": "zoom", "zoom": 4, "only": "42@58", "images": 1, "reason": "check final vowel shape of qaña'yolhin (plain i vs small-cap ɪ)"}
+{"action": "zoom", "zoom": 4, "only": "42@42", "images": 1, "reason": "check final vowel shape of qaña'yolhin (plain i vs small-cap ɪ)"}
+{"action": "zoom", "zoom": 2, "only": "30@90", "images": 1, "reason": "comma or period after Salmonidae before capital A"}
+{"action": "zoom", "zoom": 2, "only": "29@90", "images": 1, "reason": "comma or period after Salmonidae before capital A"}

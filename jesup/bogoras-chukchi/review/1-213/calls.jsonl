@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "5-9,22-24,27-33,36-39", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "6@60,7@65,23@10,28@55,31@5,31@100,36@50,37@10,37@65", "images": 2, "reason": "check Tier-1 diacritics: lɪ-ê-ran, yara-ñɪ, te-wrɪril, va-rêt, učvi-čɪt, u-ttamɪt, li-i-yi-liil footnote, li-i-nɪ-mnɪm, li-ê-ora-wêʟat capitalization of L"}
+{"action": "zoom", "zoom": 2, "only": "23@20,36@48,37@12,37@65", "images": 1, "reason": "check dotted vs dotless i in wrIril second vowel, li'i-yi'liil, li'i-nI'mnIm, li'e-ora'weLat capital L"}
+{"action": "zoom", "zoom": 4, "only": "36@50,37@8", "images": 1, "reason": "confirm dotted vs dotless i in li'i-yi'liil and li'i-nI'mnIm footnote forms"}
+{"action": "zoom", "zoom": 4, "only": "37@72", "images": 1, "reason": "check capital vs small-cap L in wêLat"}
+{"action": "zoom", "zoom": 4, "only": "37@60", "images": 1, "reason": "confirm dotted i in li'e-ora prefix, second occurrence at line start"}
+{"action": "zoom", "zoom": 2, "only": "14@100", "images": 1, "reason": "check for trailing comma at end of line 14 per detector flag"}

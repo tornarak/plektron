@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "20@100,29@60,29@80,43@0", "images": 1, "reason": "check footnote marker superscript at line 20 end, fig number text at line 29, footnote opener digit at line 43 start"}
+{"action": "zoom", "zoom": 2, "only": "29@75,29@90,30@50", "images": 1, "reason": "read full figure number and closing punctuation after Fig. at line 29/30, box for line 30 is only 15px wide"}
+{"action": "zoom", "zoom": 2, "only": "24@60,28@80", "images": 1, "reason": "check spacing in 'off the track' at line 24 and end-of-line word at line 28"}
+{"action": "zoom", "zoom": 2, "only": "41@25", "images": 1, "reason": "check stray dot after 'passes' before 'along' - machine draft has period, verify if it's ink or artifact"}

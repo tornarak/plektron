@@ -1,0 +1,16 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@70,22@60,20@95,27@40,28@85,25@20", "images": 3, "reason": "native form, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "4@25,22@25", "images": 1, "reason": "native form head"}
+{"action": "zoom", "zoom": 4, "only": "20@97", "images": 1, "reason": "се vs ее"}
+{"action": "zoom", "zoom": 2, "only": "13@16", "images": 1, "reason": "ь or ъ: пробують"}
+{"action": "zoom", "zoom": 2, "only": "13@67,13@16", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "13@67", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "13@16", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "13@67", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 4, "only": "12@7", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "6@20", "images": 1, "reason": "proofread"}
+{"action": "zoom", "zoom": 2, "only": "6@5", "images": 1, "reason": "proofread"}
+{"action": "zoom", "zoom": 2, "only": "6@85,18@45,19@75", "images": 2, "reason": "proofread"}
+{"action": "zoom", "zoom": 2, "only": "10@75", "images": 1, "reason": "proofread"}
+{"action": "zoom", "zoom": 2, "only": "6,10,18,19", "images": 5, "reason": "blind witness whole lines"}

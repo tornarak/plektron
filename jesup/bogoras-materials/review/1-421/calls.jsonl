@@ -1,0 +1,13 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@10,4@40,5@75,7@10,7@70,9@10,9@50,11@60,11@85,12@60,22@70,22@90,23@0,23@20,28@50,30@70,33@0,33@40,34@0,34@20,8@50,32@50", "images": 9, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "5@30,7@80,9@25,12@100,18@22,20@45,22@20", "images": 3, "reason": "native form heads/tails, footnote marks"}
+{"action": "zoom", "zoom": 2, "only": "21@12,20@62,17@22,27@12", "images": 2, "reason": "dash vs hyphen and spacing"}
+{"action": "zoom", "zoom": 4, "only": "23@35", "images": 1, "reason": "barred l vs forked d in -кытоwа?ан"}
+{"action": "zoom", "zoom": 4, "only": "23@22", "images": 1, "reason": "barred l vs forked d in -кытоwа́?а̂н"}
+{"action": "zoom", "zoom": 2, "only": "18@72", "images": 1, "reason": "footnote mark 4 raised or full-size"}
+{"action": "zoom", "zoom": 2, "only": "25@100,10@75,14@25,14@62,24@80,35@45", "images": 3, "reason": "differ lines: dash, final ъ/ь"}
+{"action": "zoom", "zoom": 2, "only": "23@85,16@92,36@18", "images": 2, "reason": "final ъ/ь in differ-prone Russian words, quote spacing"}
+{"action": "zoom", "zoom": 2, "only": "31@10,31@40", "images": 1, "reason": "footnote 1 native form Нымытванноат, marks"}
+{"action": "zoom", "zoom": 2, "only": "23@0,17@50", "images": 1, "reason": "coordinator: ł vs ð against 1-044; unzoomed hyphen"}
+{"action": "zoom", "zoom": 2, "only": "23@8", "images": 1, "reason": "ł-census-for-editor"}

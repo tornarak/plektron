@@ -1,0 +1,11 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@0,1@100,7@0,7@50,8@50,12@80,16@40,19@40,23@50,26@40,32@40,24@50,15@40", "images": 8, "reason": "native forms, Эђэй, quotes, line 24 dash"}
+{"action": "zoom", "zoom": 2, "only": "8@0,15@20,16@10,26@80,4@92,12@100,23@100,7@80", "images": 5, "reason": "low quotes, footnote mark, Эђэй, Eló"}
+{"action": "zoom", "zoom": 2, "only": "17@80,6@60,3@80,4@30", "images": 3, "reason": "accent on Кичэтунъ, Нэтэнѣ, Энур-мынъ"}
+{"action": "zoom", "zoom": 2, "only": "28@40,35@30,27@80,33@5", "images": 3, "reason": "period vs comma before на, утесѣ/утесь, Сталъ, quote"}
+{"action": "zoom", "zoom": 2, "only": "3@95,4@5,6@36,6@66,8@45,8@73,11@6,15@18,17@55,17@92,19@45,22@6,28@62,29@10,31@5", "images": 9, "reason": "coordinator check: accents on place names, н/п in Нэтэн, Ӄо, the period in l28"}
+{"action": "zoom", "zoom": 2, "only": "3@95,4@5,6@36,6@66,8@45,8@73,11@6,15@18,17@55,17@92,19@45,22@6,28@62,29@10,31@5", "images": 9, "reason": "coordinator check: list of sheets"}
+{"action": "zoom", "zoom": 4, "only": "8@40", "images": 2, "reason": "mark over у in Энурмына: acute or speck"}
+{"action": "zoom", "zoom": 2, "only": "4@97,16@20,26@97", "images": 2, "reason": "й or ј in Эђэ́й"}
+{"action": "zoom", "zoom": 2, "only": "17@0-30,18@0-30", "images": 2, "reason": "proofread: period or comma, line break"}

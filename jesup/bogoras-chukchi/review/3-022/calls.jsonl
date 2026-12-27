@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "17-19,23-25,28-30,37-39,40-42,43-44", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "42@8,41@70,44@8,29@72,18@8,24@95,38@8", "images": 2, "reason": "check 'Northly'->Northern?, g-dot on Aina'irgin, g-dot on Kinta'-va'irgin, e'un-mi'lhilin small-cap i, footnote marker spacing at 18/24/38"}
+{"action": "zoom", "zoom": 4, "only": "41@62,44@18,42@10", "images": 2, "reason": "g-dot check on Aina'irgin and Kinta'-va'irgin; confirm 'Northly' spelling"}
+{"action": "zoom", "zoom": 4, "only": "41@55", "images": 1, "reason": "isolate just the g in rgin (Aina'irgin) to check for dot below, compare against confirmed dot in Kinta'-va'irgin"}
+{"action": "zoom", "zoom": 2, "only": "20@100", "images": 1, "reason": "verify whether line 20 ends with a comma after 'Thus,' per proposal check flag"}
+{"action": "zoom", "zoom": 2, "only": "43", "images": 1, "reason": "is 'Northly' printed so"}

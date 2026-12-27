@@ -1,0 +1,13 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "5,17-18,36-38", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "5@10,5@45", "images": 1, "reason": "check small-caps in Qo'tergin and Mi's-qan, folio line"}
+{"action": "zoom", "zoom": 4, "only": "5@8,5@75", "images": 1, "reason": "check g-dot in tergin and final letter of Mi's-qan"}
+{"action": "zoom", "zoom": 4, "only": "5@30", "images": 1, "reason": "check for dot below g in Qo'tergin"}
+{"action": "zoom", "zoom": 4, "only": "17@35,17@60", "images": 1, "reason": "check Karpai'nin for marks and n-tilde shape"}
+{"action": "zoom", "zoom": 4, "only": "10@95,18@33,23@95,36@57", "images": 2, "reason": "confirm footnote marker digits are superscript, not ASCII"}
+{"action": "zoom", "zoom": 4, "only": "37@0,38@0,39@0,40@0", "images": 2, "reason": "confirm footnote opener markers are superscript digits, especially line 40 which ALTO text shows as an escaped quote"}
+{"action": "zoom", "zoom": 4, "only": "17@2", "images": 1, "reason": "confirm italic letter in parens is f not slash, per ALTO's slash reading"}
+{"action": "zoom", "zoom": 4, "only": "26@40,30@42", "images": 1, "reason": "confirm Ku'urkil spelling and dotless small-cap i before l"}
+{"action": "zoom", "zoom": 4, "only": "33@75", "images": 1, "reason": "check for closing quote after 'do?' before Then the"}
+{"action": "zoom", "zoom": 4, "only": "21@95,28@50,30@78", "images": 2, "reason": "check quote curliness at body., before Oh!, before You in these lines"}
+{"action": "zoom", "zoom": 4, "only": "17@22", "images": 1, "reason": "unattested bird name Karpai'n~in: verify tilde and the i after n~"}

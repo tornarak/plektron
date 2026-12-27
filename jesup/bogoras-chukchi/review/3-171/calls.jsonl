@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "30-46", "images": 1}
+{"action": "sheets", "only": "47-68", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "12@100,19@100", "images": 1, "reason": "verify line-final comma flagged by proposal check against draft"}
+{"action": "zoom", "zoom": 4, "only": "12@100,19@100", "images": 1, "reason": "confirm trailing comma presence at 4x, ambiguous at 2x"}
+{"action": "zoom", "zoom": 2, "only": "2@20", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "37,38,41", "images": 1, "reason": "what the lines keyed as a bare full stop are"}
+{"action": "zoom", "zoom": 2, "only": "36-39", "images": 1, "reason": "the dot lines between gray fox and its price"}

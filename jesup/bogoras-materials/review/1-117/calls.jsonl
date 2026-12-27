@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "23@50,25@90,22@50", "images": 1, "reason": "line 23 speck, line numbers, spaced punctuation"}
+{"action": "zoom", "zoom": 2, "only": "22@78", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "22@78", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "22@78", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "22@78", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 4, "only": "20@77", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "21@12", "images": 1, "reason": "ь or ъ, context sweep"}

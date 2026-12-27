@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "5@70,8@75,9@20,14@65,43@0", "images": 2, "reason": "footnote marker shape (L5,L43), fraction glyphs 4½/2½ (L8,L9), toponym Meči'wmɪn diacritics (L14)"}
+{"action": "zoom", "zoom": 4, "only": "14@60", "images": 1, "reason": "confirm diacritics in Meči'wmɪn: stress mark shape and small-cap ɪ vs i"}
+{"action": "zoom", "zoom": 2, "only": "17@80,37@45", "images": 1, "reason": "check roman numeral case: 'Plate xI' should be small-caps XI per book convention"}
+{"action": "zoom", "zoom": 4, "only": "37@80", "images": 1, "reason": "Fig. numeral shape in 'Plate xI, Fig. 1)': roman I or arabic 1"}
+{"action": "sheets", "only": "6,9", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "36@45", "images": 1, "reason": "confirm 'Fig. 45, 6)' vs 'Fig. 45, b)' - machine text has digit 6"}

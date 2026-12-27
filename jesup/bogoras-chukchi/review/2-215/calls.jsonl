@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "0-1,41-43", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "5@75", "images": 1, "reason": "confirm roman numeral plate number, small-cap setting to key as plain ASCII caps"}
+{"action": "zoom", "zoom": 2, "only": "23@98", "images": 1, "reason": "check trailing character after Eskimo. -- mz text shows stray ']', composite suggests footnote superscript marker"}
+{"action": "zoom", "zoom": 2, "only": "41@45", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 4, "only": "41@45", "images": 1, "reason": "loanword mark check"}

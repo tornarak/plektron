@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@35,2@42,2@50,6@52,6@58,6@65", "images": 2, "reason": "check aiwa'Lon and kr'nmen: apostrophe vs stress mark, capital L shape"}
+{"action": "zoom", "zoom": 4, "only": "2@88,6@57", "images": 1, "reason": "aiwa'Lon capital L shape vs small-cap; kr'nmen second letter r vs ɪ"}
+{"action": "zoom", "zoom": 4, "only": "2@42", "images": 1, "reason": "aiwa'Lon: capital L height vs small-cap, compare with 'These' T on same line"}
+{"action": "zoom", "zoom": 4, "only": "6@60", "images": 1, "reason": "kr'nmen: confirm second letter r vs ɪ, contrast against 'rear' r on same line"}
+{"action": "sheets", "only": "3,7,11,43", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "26@100", "images": 1, "reason": "check line-final comma after 'Such changes'"}

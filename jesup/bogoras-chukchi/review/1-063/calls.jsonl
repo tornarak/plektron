@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "12-15,20-22,32-35", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "13@30,13@85,21@5,21@22,33@0,33@70", "images": 2, "reason": "Tier-1 notation check: a'tal-va'irgin marks, ku'rgu li'n-yo dot/mark, t-e/i-ninnu'pet-hit opener, t-imipca'k-git g-dot and c-caron"}
+{"action": "zoom", "zoom": 4, "only": "21@8,21@18", "images": 1, "reason": "close check: ku'rgu g-dot presence, and lI'n-yo second letter I-vs-r plus mid dot mark"}
+{"action": "zoom", "zoom": 4, "only": "33@5,33@90", "images": 1, "reason": "close check: superscript marks in t-e/i-ninnu'pet-hit opener, and g-dot in -k-git suffix"}
+{"action": "sheets", "only": "43-45", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@25,15@75,20@62", "images": 1, "reason": "check stray marks: 'make .this', 'obtaining .the', 'considered .as' - artifact or real punctuation"}
+{"action": "zoom", "zoom": 2, "only": "1@50", "images": 1, "reason": "coordinator check: proposal keys folio 141, run is 36..40 and box holds one digit"}
+{"action": "zoom", "zoom": 2, "only": "13@40", "images": 1, "reason": "test a legitimate target"}

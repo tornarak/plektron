@@ -1,0 +1,15 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@50,4@30,5@30,12@50,16@40,16@85,18@30,30@30,31@30,34@50,35@50,29@10", "images": 5, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "12@95,18@0", "images": 1, "reason": "line end, head Э accent"}
+{"action": "zoom", "zoom": 2, "only": "26@40,26@55", "images": 1, "reason": "footnote mark"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "13@46", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "23@49", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "28@97", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "18", "images": 1, "reason": "does the section number print a full stop the keying lacks"}
+{"action": "zoom", "zoom": 2, "only": "17", "images": 1, "reason": "does the section number print a full stop the keying lacks"}
+{"action": "zoom", "zoom": 2, "only": "17", "images": 1, "reason": "does the moved box hold the whole number and its full stop"}
+{"action": "zoom", "zoom": 2, "only": "11", "images": 2, "reason": "blind witness whole lines"}
+{"action": "zoom", "zoom": 4, "only": "11@21,11@32,11@92", "images": 3, "reason": "blind witness spot check"}
+{"action": "zoom", "zoom": 4, "only": "11@82", "images": 1, "reason": "blind witness spot check"}
+{"action": "zoom", "zoom": 2, "only": "12@5", "images": 1, "reason": "is the first letter п or н in пожахъ"}

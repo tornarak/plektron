@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "25@50,27@10,28@25,36@0,38@85", "images": 2, "reason": "differ lines: dash, вынесъ/выпесъ, -ть/-тъ, наконецъ"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "19@100,23@80", "images": 1, "reason": "line-end comma after дочь; mark after хозяину"}
+{"action": "zoom", "zoom": 2, "only": "30@97", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "30@97", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "36@71", "images": 1, "reason": "ь or ъ, context sweep"}

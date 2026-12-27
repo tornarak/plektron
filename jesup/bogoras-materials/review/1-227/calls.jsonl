@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@50,2@100,4@20,5@100,6@70,18@50,19@80,21@30,30@100,31@40,35@50,36@60", "images": 5, "reason": "native forms, dashes, footnote mark, differ lines"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "11@12,11@28,18@28,18@60", "images": 2, "reason": "low quote and short dash"}
+{"action": "zoom", "zoom": 2, "only": "26@79", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "26@79", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "12@91", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "33@28", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "33@97", "images": 1, "reason": "ь or ъ, context sweep"}

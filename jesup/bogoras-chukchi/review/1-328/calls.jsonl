@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@55,34@85,42@95,43@0", "images": 1, "reason": "verify Fig. I roman-vs-arabic on L4; b-e ligature on L34; footnote marker shape end of L42; footnote opener shape L43"}
+{"action": "zoom", "zoom": 2, "only": "37@75", "images": 1, "reason": "verify hyphen presence in 'Fig. 186, f-h' vs mz's unhyphenated 'fh'"}
+{"action": "zoom", "zoom": 2, "only": "4", "images": 1, "reason": "the other half of the Fig. I / Fig. 1 disagreement; each page must be read on its own evidence"}
+{"action": "zoom", "zoom": 4, "only": "4@62", "images": 1, "reason": "confirming the Fig. I call at the 4x ceiling before asking for a page to be reopened"}
+{"action": "zoom", "zoom": 2, "only": "10", "images": 1, "reason": "named contrast: a known arabic 1 in Fig. 188 on the same page, against the disputed mark on line 4"}

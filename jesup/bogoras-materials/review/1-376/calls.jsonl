@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "39@10,39@30,10@10,12@40,34@30,29@20,22@10", "images": 4, "reason": "native form, Russian differ lines, hyphens"}
+{"action": "zoom", "zoom": 2, "only": "18@75", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "18@75", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "22@77", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "31", "images": 2, "reason": "blind witness j160"}
+{"action": "zoom", "zoom": 4, "only": "31@71", "images": 1, "reason": "blind witness j160"}
+{"action": "zoom", "zoom": 4, "only": "31@54", "images": 1, "reason": "blind witness j160"}

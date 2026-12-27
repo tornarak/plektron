@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "12-16,22-26,36-37", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "14@15,24@10,24@58", "images": 1, "reason": "check Hiyewte'hin dotless-i/small-cap letters and Ke'?ulin / Ce'cin raised marks"}
+{"action": "zoom", "zoom": 2, "only": "4@85,33@10,33@45,37@0", "images": 1, "reason": "check line4 ending (bracket vs footnote marker), line33 nested quote marks, footnote opener marker"}
+{"action": "zoom", "zoom": 2, "only": "28@25", "images": 1, "reason": "check Iying vs lying - possible OCR capital I error"}

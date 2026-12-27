@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@0,2@50,2@100,17@0,17@50,30@50,30@80", "images": 4, "reason": "native forms, differ lines, dashes"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "39@25,39@55", "images": 1, "reason": "ъ at end of тотъ/безъ, Russian"}
+{"action": "zoom", "zoom": 4, "only": "11@64", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "29@4", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "29@24", "images": 1, "reason": "ь or ъ, context sweep"}

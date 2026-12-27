@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "33-36,43-45", "images": 1}
+{"action": "sheets", "only": "13-15,19-21,29-32,40-42", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "34@20", "images": 1, "reason": "circumflex outside the inventory"}
+{"action": "zoom", "zoom": 2, "only": "33", "images": 1, "reason": "circumflex outside the inventory"}

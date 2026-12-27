@@ -1,0 +1,3 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "15-22,38-43", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "23@90-100", "images": 1, "reason": "check trailing comma at end of line 23, 'wrap the body,'"}

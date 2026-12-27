@@ -1,0 +1,14 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "8@30,10@50,12@50,13@50,27@50,28@50,28@100,39@100,42@50,17@10", "images": 5, "reason": "differ/alone lines, hyphen/dash, ё"}
+{"action": "zoom", "zoom": 2, "only": "25@60,26@22,8@0,24@50", "images": 3, "reason": "Ко interjection hook, line 8 leading speck, low quote check"}
+{"action": "zoom", "zoom": 4, "only": "25@45-80,26@0-35", "images": 6, "reason": "coordinator: Ђо against Ӄо"}
+{"action": "zoom", "zoom": 4, "only": "25@45-80,26@0-35", "images": 6, "reason": "coordinator: Ђо against Ӄо (listing)"}
+{"action": "zoom", "zoom": 2, "only": "6@41,2@93", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "6@41", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "2@93", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "6@41", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "39@52", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "41@61", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "2@88", "images": 1, "reason": "check flagged word"}
+{"action": "zoom", "zoom": 2, "only": "6@35", "images": 1, "reason": "check flagged word"}

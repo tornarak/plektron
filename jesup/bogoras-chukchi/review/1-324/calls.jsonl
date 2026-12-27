@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@45,20@65", "images": 1, "reason": "confirm mark in ma'kI (line4) and Russian gloss ma'ka (line20) - stress vs apostrophe, and I vs small-cap i/dotless"}
+{"action": "zoom", "zoom": 4, "only": "20@55", "images": 1, "reason": "check for stress mark over Cyrillic мака"}
+{"action": "zoom", "zoom": 4, "only": "4@52", "images": 1, "reason": "check shape of I/ɪ in ma'kI - small-cap vs capital I"}
+{"action": "zoom", "zoom": 2, "only": "31@80,42@10,38@92", "images": 1, "reason": "confirm roman numeral setting Plate XXVI Fig I; confirm LOIN-BREECHES small-cap heading; check stray mark after 'Koryak camps.'"}
+{"action": "zoom", "zoom": 2, "only": "31", "images": 1, "reason": "two readers in this batch reached opposite calls on the Fig. I / Fig. 1 shape; coordinator check per rebuild-groundtruth"}

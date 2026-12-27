@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "3-9,12-14,19-24,30-34,36-38,42-44", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "22@95,37@75,37@85,43@35,43@45", "images": 1, "reason": "check ke'lE apostrophe presence at 22, exact letters+stress of pene'elin at 37, and peni'nelin at 43"}
+{"action": "zoom", "zoom": 4, "only": "22@92", "images": 1, "reason": "confirm presence/absence of stress mark between ke and lE"}
+{"action": "zoom", "zoom": 4, "only": "37@72,43@40", "images": 1, "reason": "near-minimal pair pene'elin / peni'nelin on one page; confirm each independently"}
+{"action": "zoom", "zoom": 2, "only": "20@90,22@92,31@50,33@10", "images": 1, "reason": "second pass: ke'le and Iu'metun on 2-248"}

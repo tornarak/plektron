@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "3-4,6,16-22,27-36", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "3@25,4@60,6@35,18@58,21@50,27@27,31@20,33@55,35@27", "images": 2, "reason": "check native proper names: small-cap i (ɪ) vs r vs i, stress mark placement, small-cap L"}
+{"action": "zoom", "zoom": 4, "only": "3@21,3@23", "images": 1, "reason": "letterform detail on the small-caps name Ettihin: is E full-cap or small-cap, are the two i's dotless small-cap"}
+{"action": "zoom", "zoom": 4, "only": "31@10,33@60,35@22", "images": 2, "reason": "check g dot-below, small-cap L vs l, and final vowel ɪ vs i in Mêwêˊtirgɪn, Nomgaˊlê, Tomganêˊntiñ"}
+{"action": "zoom", "zoom": 4, "only": "31@18,35@30", "images": 1, "reason": "check g dot-below and final vowel ɪ vs i in Mêwêˊtirgɪn and Tomganêˊntiñ"}
+{"action": "zoom", "zoom": 4, "only": "29@80", "images": 1, "reason": "check possessive apostrophe shape on Eiˊheli's, distinct from the stress mark within the name"}
+{"action": "zoom", "zoom": 2, "only": "11@100", "images": 1, "reason": "check for a fabricated line-final comma after 'two and' per the known fabrication class"}
+{"action": "zoom", "zoom": 4, "only": "3@20-50", "images": 1, "reason": "Etti'hin initial E vs small-cap and stress position"}

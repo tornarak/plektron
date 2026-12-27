@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "22-29", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "27@75,23@95", "images": 1, "reason": "line27: confirm čɪ́kɪl letterforms (small-cap ɪ vs i, stress mark); line23: footnote marker after 'poles.'"}
+{"action": "zoom", "zoom": 4, "only": "23@100,22@0", "images": 1, "reason": "footnote marker location: end of line23 'poles.' vs start of line22 'Rein-'"}
+{"action": "sheets", "only": "15-21,30-37", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "20@60,33@40", "images": 1, "reason": "line20: confirm no comma after 'with'; line33: confirm missing space 'ofthe' is print, not artifact"}

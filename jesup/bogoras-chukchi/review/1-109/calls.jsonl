@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "14,44", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "14@42", "images": 1, "reason": "check raised mark in Tineimit - stress vs apostrophe, and n-tilde shape"}
+{"action": "zoom", "zoom": 2, "only": "9@25,20@60", "images": 1, "reason": "check stray marks: dot before 'When' on line 9, mark near 'to men' on line 20 - printer artifacts or real punctuation"}
+{"action": "zoom", "zoom": 2, "only": "20@30", "images": 1, "reason": "check stray mark near 'conveyed to men' - possible printer artifact or real punctuation"}
+{"action": "zoom", "zoom": 4, "only": "23@60", "images": 1, "reason": "check apparent accent mark above O in 'Occasionally' - artifact or real mark"}

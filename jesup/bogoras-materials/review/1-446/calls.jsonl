@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "17@50,20@80,27@80,28@20,36@50,5@90", "images": 3, "reason": "differ lines, dash, hyphen, names, low quotes"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "21@75,35@55,36@100,26@92", "images": 2, "reason": "name Увэургинъ stress, Леутъ, line end hyphen, ellipsis"}
+{"action": "zoom", "zoom": 4, "only": "5@31", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "26@45", "images": 1, "reason": "proofread"}
+{"action": "zoom", "zoom": 2, "only": "26@15", "images": 1, "reason": "proofread"}
+{"action": "zoom", "zoom": 2, "only": "26", "images": 2, "reason": "blind witness whole lines"}

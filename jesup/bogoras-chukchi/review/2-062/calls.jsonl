@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "24-26,39", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "24@92,24@97", "images": 1, "reason": "check for footnote marker between 'world.' and 'I' at line 24 end"}
+{"action": "sheets", "only": "22-24", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "22@62,23@40,32@73", "images": 2, "reason": "check shape/position of raised mark in 'ke'let' - stress tick vs apostrophe"}
+{"action": "zoom", "zoom": 4, "only": "32@45,32@50", "images": 1, "reason": "read 'ke le' word in line 32 - check for stress mark and small-cap E"}
+{"action": "zoom", "zoom": 2, "only": "22,32", "images": 1, "reason": "review pass: kelet and kelE"}

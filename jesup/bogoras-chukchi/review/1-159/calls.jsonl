@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "10@40,10@50", "images": 1, "reason": "check raised mark in Wute'en - stress vs apostrophe"}
+{"action": "zoom", "zoom": 2, "only": "5@0,21@45", "images": 1, "reason": "check stray mark at start of line 5 and semicolon spacing line 21"}
+{"action": "zoom", "zoom": 4, "only": "5@2", "images": 1, "reason": "identify shape of mark at very start of line 5 - dash vs ornament vs blot"}

@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "9@55,11@85,12@25,13@75,15@0,23@60,25@45,28@90,29@0,33@25,35@25,42@0,43@0", "images": 3, "reason": "verify: feat hyphen artifact, ke'let/ka'mak/ke'lE stress+small-cap, footnote markers 1/2 at body and note openers, name Aki'mlake spelling"}
+{"action": "zoom", "zoom": 4, "only": "33@30,33@40", "images": 1, "reason": "confirm exact case of A/i in Aki'mlake name - small-cap vs capital vs dotless i"}
+{"action": "zoom", "zoom": 2, "only": "13@10", "images": 1, "reason": "confirm footnote marker 1 placement after colon on line 13"}
+{"action": "zoom", "zoom": 4, "only": "33@20,15@5", "images": 1, "reason": "compare cap-height of A in Aki'mlake (both initial and medial) against confirmed small-cap E in ke'lE on line 15, to judge medial A as ASCII cap vs small-cap"}

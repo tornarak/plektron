@@ -1,0 +1,18 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "9-19", "images": 1}
+{"action": "sheets", "only": "20-31", "images": 1}
+{"action": "sheets", "only": "32-45", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "9@45,9@60,9@80,11@50,11@65", "images": 2, "reason": "verify Russian pre-reform spelling: издан(н)ые/собранныя, Археографической, Коммисіей endings"}
+{"action": "zoom", "zoom": 4, "only": "9@50", "images": 1, "reason": "confirm изданные vs издаииые - is that нн or ии, pre-reform Russian spelling"}
+{"action": "zoom", "zoom": 4, "only": "9@37,9@40,9@43", "images": 2, "reason": "letter-by-letter: does издан(н)ые have н (crossbar) or и (diagonal) in middle, compare against нные earlier same line"}
+{"action": "zoom", "zoom": 2, "only": "0@95,0@100,4@0", "images": 1, "reason": "check footnote marker: superscript numeral at end of title line 0 and opening of note line 4"}
+{"action": "zoom", "zoom": 4, "only": "3@55,3@65", "images": 1, "reason": "read Cyrillic word in parentheses, winter hamlet gloss"}
+{"action": "zoom", "zoom": 4, "only": "14@30,14@45,16@10,16@55", "images": 2, "reason": "verify Исторіи ending and Вѣка yat spelling; verify Сводъ Законовъ Россійской Имперіи word endings"}
+{"action": "zoom", "zoom": 4, "only": "20@75,20@85,21@75", "images": 2, "reason": "check dash type in 1850-52 date range, and roman vs arabic numeral for '11' (parts)"}
+{"action": "zoom", "zoom": 4, "only": "24@60,30@30,30@75,34@75,38@10,41@10,43@30", "images": 3, "reason": "confirm С.-Петербургъ abbreviation, мѣсяцесловов ending, оффиціальнымъ spelling, Хронологическій, Андриевичъ vs Андреевичъ, Сибирь въ XVII spelling"}
+{"action": "zoom", "zoom": 4, "only": "30@45,30@50", "images": 1, "reason": "check for word-final hard sign after мѣсяцесловов before различныхъ"}
+{"action": "zoom", "zoom": 4, "only": "30@22", "images": 1, "reason": "isolate the word мѣсяцесловов for careful letter reading"}
+{"action": "zoom", "zoom": 4, "only": "30@26", "images": 1, "reason": "isolate single glyph after мѣс to determine н vs я"}
+{"action": "zoom", "zoom": 4, "only": "16@75", "images": 1, "reason": "get clear я glyph from Изданія for comparison against ambiguous letter in line 30"}
+{"action": "zoom", "zoom": 4, "only": "9@50,30@40", "images": 1, "reason": "adjudicate ии/нн and я/н letterforms against facing English"}
+{"action": "zoom", "zoom": 4, "only": "20@55,21@55", "images": 1, "reason": "Roman II vs Arabic 11 in item 6, Russian and its facing English"}

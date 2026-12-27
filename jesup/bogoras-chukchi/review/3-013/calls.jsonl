@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@60,2@75,3@0,5@75,7@70", "images": 2, "reason": "check Ne'us qat tu'ri diacritics, aqu'like, and ke'lE small-cap/stress marks"}
+{"action": "zoom", "zoom": 2, "only": "30@0,30@100,34@0", "images": 1, "reason": "check quote marks around Ugh! lines 30 and 34"}
+{"action": "zoom", "zoom": 2, "only": "8@100,43@0", "images": 1, "reason": "check footnote marker after Go to him and serve him, and footnote opener digit"}
+{"action": "zoom", "zoom": 4, "only": "7@0,8@85", "images": 1, "reason": "confirm nested quote marks: single opening quote before That ke'lE, and closing quote sequence before footnote 1"}
+{"action": "zoom", "zoom": 4, "only": "7@30", "images": 1, "reason": "confirm single opening quote mark before That"}

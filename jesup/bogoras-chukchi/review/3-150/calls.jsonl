@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "8@88,9@10,40@85,40@100,42@0,41@0", "images": 2, "reason": "check footnote marker glyphs, Cyrillic word line 9, footnote reference marks line 40"}
+{"action": "zoom", "zoom": 2, "only": "8@20,43@0", "images": 1, "reason": "footnote marker after Anauli line 8, footnote 3 opener glyph"}
+{"action": "zoom", "zoom": 2, "only": "40@40,40@60", "images": 1, "reason": "check comma placement 'more, than' and verst marker digit"}
+{"action": "zoom", "zoom": 2, "only": "40@10", "images": 1, "reason": "check comma after 'more' at line start"}
+{"action": "zoom", "zoom": 2, "only": "11@70,36@0,12@70,17@75", "images": 1, "reason": "check '160th'/'163d' digit shapes for 0 vs o"}
+{"action": "zoom", "zoom": 2, "only": "9@85", "images": 1, "reason": "check stray mark near 'axes put on long'"}
+{"action": "zoom", "zoom": 2, "only": "19@25,17@60", "images": 1, "reason": "check period after Reindeer line 19; check 163d digit rendering line 17"}

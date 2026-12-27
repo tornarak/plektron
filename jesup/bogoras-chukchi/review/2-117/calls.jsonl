@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "8-9,11-12,15-16,18-19,23,26", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "11@60,15@60,15@75", "images": 2, "reason": "check subscript comma-mark before Ce'cin on L11; check I/l and ırgın/irgin marks in parenthetical gloss on L15"}
+{"action": "zoom", "zoom": 4, "only": "15@62,15@68,11@66", "images": 2, "reason": "identify first letter of parenthetical gloss word (I vs l vs small-cap I) on L15 and the tiny subscript mark before Ce'cin on L11"}
+{"action": "zoom", "zoom": 4, "only": "11@79,15@90", "images": 1, "reason": "identify subscript mark before Ce'cin (L11) and check g for dot-below in suffix -irgin (L15)"}
+{"action": "zoom", "zoom": 4, "only": "18@85,18@100,19@0,19@8", "images": 3, "reason": "read Kara'tko-va'irgin compound spelling across line 18-19 wrap"}
+{"action": "zoom", "zoom": 2, "only": "34@88,42@0,43@0,8@62", "images": 1, "reason": "confirm footnote marker superscript placement on L34 body ref and L42/L43 openers; confirm L8 body marker shape"}
+{"action": "zoom", "zoom": 4, "only": "15@86,15@92", "images": 1, "reason": "check whether g in -irgin has dot below on L15 gloss word ıˊê-mñêˊırgın, per S5.1 strong prior toward g-dot"}
+{"action": "zoom", "zoom": 4, "only": "19@10,19@14", "images": 2, "reason": "check dot below g in va'irgin on L19 at high magnification, comparing against the ratified corpus form which carries the dot"}
+{"action": "zoom", "zoom": 4, "only": "15@78,15@35,19@0,19@72", "images": 3, "reason": "bare or dotted g in ɪˊê-mñêˊɪrgɪn and vaˊɪrgɪn, against 'genuine' and 'villages' on the same lines"}

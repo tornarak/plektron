@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "31@55,25@60,42@0", "images": 1, "reason": "line31: comma or period before em-dash after victim's body; line25: confirm footnote marker superscript tight to mentions; line42: confirm footnote opener marker"}
+{"action": "zoom", "zoom": 2, "only": "25@20", "images": 1, "reason": "confirm footnote marker superscript tight after 'mentions'"}
+{"action": "zoom", "zoom": 2, "only": "18@100", "images": 1, "reason": "confirm trailing comma after 'which' at line end, flagged by proposal check as commonest fabrication"}

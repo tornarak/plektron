@@ -1,0 +1,15 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@0", "margins": true, "images": 1, "reason": "folio digits at margin, box covers only 21px, need full number"}
+{"action": "zoom", "zoom": 2, "only": "1@50", "margins": true, "images": 1, "reason": "folio digits, first attempt was blank"}
+{"action": "zoom", "zoom": 4, "only": "1@50", "images": 1, "reason": "folio digits close look, non-margin"}
+{"action": "zoom", "zoom": 4, "only": "1@0-100", "images": 1, "reason": "folio digits, full number"}
+{"action": "zoom", "zoom": 2, "only": "1@10", "margins": true, "images": 1, "reason": "folio number, scanning near left margin after blank at @0"}
+{"action": "zoom", "zoom": 2, "only": "1@30", "margins": true, "images": 1, "reason": "folio digits, between blank 0-24pct strip and text-bearing 38-83pct strip"}
+{"action": "sheets", "only": "20-24", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "21@45,22@8-30,23@85", "images": 2, "reason": "Kulu'či stress+caron; Re superscript mark shape and Ot-Enmita small-cap E/dotless i; E'nmilin small-cap E and stress"}
+{"action": "zoom", "zoom": 4, "only": "22@12", "images": 1, "reason": "superscript mark shape after Re in Reᵍn/Reᵋn - g vs laryngeal epsilon"}
+{"action": "zoom", "zoom": 4, "only": "22@75-100,23@0-20", "images": 1, "reason": "Ku'kun, Če'nlin, Wu'kwên - stress marks and caron letters"}
+{"action": "zoom", "zoom": 4, "only": "22@40-58", "images": 1, "reason": "Palo'nnan stress mark position"}
+{"action": "zoom", "zoom": 4, "only": "8@88", "images": 1, "reason": "mark under s in 'six' - check if ink speck or genuine diacritic"}
+{"action": "sheets", "only": "2-9", "images": 1}
+{"action": "sheets", "only": "10-19", "images": 1}

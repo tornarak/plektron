@@ -1,0 +1,12 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@45,17@30,21@75,34@75", "images": 1, "reason": "check apostrophe shape in proper names Attowa'k, Qergu'wgi, Keute'hin - stress mark vs straight apostrophe"}
+{"action": "zoom", "zoom": 2, "only": "21@22", "images": 1, "reason": "check for raised mark in Keute hin, machine draft shows space with no apostrophe"}
+{"action": "zoom", "zoom": 4, "only": "21@35", "images": 1, "reason": "check dotless i vs dotted i in -hin suffix of Keute'hin"}
+{"action": "zoom", "zoom": 2, "only": "17@22,22@10,31@22,34@62,38@42", "images": 2, "reason": "check consistency of hin/wgi spelling (dotted i vs small-cap I) across all Qergu'wgi and Keute'hin occurrences"}
+{"action": "zoom", "zoom": 2, "only": "36@40,36@62", "images": 1, "reason": "check actual quote mark glyphs in you.\" — «I will take that girl with me,ꝯ repeated"}
+{"action": "zoom", "zoom": 2, "only": "34@5,35@8,35@42,42@62", "images": 1, "reason": "check quote glyphs at line starts, spacing before exclamation in Eh eh!, apostrophe in woman's"}
+{"action": "zoom", "zoom": 2, "only": "22@45", "images": 1, "reason": "check possessive apostrophe shape after Qergu'wgi's"}
+{"action": "zoom", "zoom": 2, "only": "11@100", "images": 1, "reason": "check for line-final comma fabrication after 'One of them was'"}
+{"action": "zoom", "zoom": 2, "only": "33@100", "images": 1, "reason": "check for line-final comma fabrication after 'nothing unusual'"}
+{"action": "zoom", "zoom": 4, "only": "17@23", "images": 1, "reason": "check for dot below under both g letters in Qergu'wgi"}
+{"action": "zoom", "zoom": 4, "only": "35@0-35,34@30-70", "images": 2, "reason": "space before ! on L35 against closed !\" on L34, same page: French spacing or justification gap"}

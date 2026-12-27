@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@2,10@10,13@95,17@15,22@8,26@85,28@8,37@0,38@0,40@0,45@0", "images": 3, "reason": "check footnote marker style (superscript vs ASCII digit), 'names' circumflex, Ele'ndi apostrophe, Pavlutsky accent"}
+{"action": "zoom", "zoom": 4, "only": "17@60,26@55,28@25", "images": 2, "reason": "Ele'ndi apostrophe/stress mark shape at 4x; perished.3 marker; Jochelson-4 spacing"}
+{"action": "zoom", "zoom": 2, "only": "10@15", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 4, "only": "10@15", "images": 1, "reason": "loanword mark check"}

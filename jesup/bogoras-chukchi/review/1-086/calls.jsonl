@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "7-11", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "8@62,9@70,10@75", "images": 1, "reason": "read Cyrillic pre-reform spelling and ending -ій vs -ий for Cherkasskii/Cherkasy/Cherkesskii"}
+{"action": "zoom", "zoom": 2, "only": "9@50", "images": 1, "reason": "read Cyrillic word Черкасы clearly, letter count and spelling"}
+{"action": "zoom", "zoom": 2, "only": "34@0,34@30,6@0", "images": 1, "reason": "check ačai'kelat marks and line 6 opening quote glyph"}
+{"action": "zoom", "zoom": 4, "only": "34@10", "images": 1, "reason": "confirm small-cap E vs ASCII E in ačai'kElat, and mark shape after ai"}
+{"action": "zoom", "zoom": 2, "only": "10@8,42@0", "images": 1, "reason": "confirm footnote reference marker shape on line 10 and opener digit on line 42"}
+{"action": "zoom", "zoom": 2, "only": "33@85,27@90", "images": 1, "reason": "confirm closing quote glyphs after tea-shunners and bricks"}
+{"action": "zoom", "zoom": 4, "only": "10@0", "images": 1, "reason": "settle whether a marker before a close-paren is genuinely spaced off the word in print"}

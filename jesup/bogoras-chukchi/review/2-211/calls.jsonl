@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "18@85,18@100,22@90,22@100,25@0,25@20,29@85,29@100,13@50,42@0,43@0,44@0", "images": 3, "reason": "check ke'let stress mark+footnote ref line18; Eskimo footnote ref line22; name Rı'ntew/Rr'ntew line25; yours footnote ref line29; stray mark near similar line13; footnote opener digits lines42-44"}
+{"action": "zoom", "zoom": 4, "only": "25@8", "images": 1, "reason": "settle the letter after R in Rr'ntew/Rɪ'ntew name - r vs dotless small-cap i"}
+{"action": "zoom", "zoom": 2, "only": "19@70,19@100,22@0,22@100,6@60,30@0,30@25", "images": 2, "reason": "verify curly vs straight quote rendering around 'spells' quotation spanning lines 19-22, and check line6 doomed-to-anger quotes and line30 A spell opening"}
+{"action": "zoom", "zoom": 2, "only": "32@90,32@100", "images": 1, "reason": "verify line-final comma after 'appropriated' flagged by proposal check as possible fabrication"}

@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "10@60", "images": 1, "reason": "check whether 'f1' near Fig. 17 is a superscript numeral or footnote-style raised 1"}
+{"action": "zoom", "zoom": 2, "only": "10@30", "images": 1, "reason": "check the raised numeral after 'Fig. 17,' — italic f with superscript 1 or plain"}
+{"action": "zoom", "zoom": 2, "only": "3@8,27@8", "images": 1, "reason": "confirm roman-numeral case for Plate references: 'Plate v.' line 3 and 'Plate IV' line 27 — keying spec requires ASCII capitals regardless of printed case"}
+{"action": "zoom", "zoom": 2, "only": "27@75,20@100", "images": 1, "reason": "check odd hyphen before 'the reindeer' on line 27, and stray mark after 'along.' on line 20"}
+{"action": "zoom", "zoom": 4, "only": "27@82", "images": 1, "reason": "closer look at the mark between 'which' and 'the' on line 27 — hyphen or ink speck"}
+{"action": "zoom", "zoom": 2, "only": "23@100", "images": 1, "reason": "check whether line 23 genuinely ends with a comma after 'large family'"}
+{"action": "zoom", "zoom": 4, "only": "10@40", "images": 1, "reason": "checking whether the superscript after 'f' in 'Fig. 17, f' is a figure-part label or a footnote reference; Fig. 17's caption on 1-118 lists parts a-g only"}

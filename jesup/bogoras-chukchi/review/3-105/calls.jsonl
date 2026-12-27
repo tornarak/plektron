@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "1,9-11,19,22,25,27,37-38", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "8@10,37@0", "images": 1, "reason": "line8 mark after 'chapter,' possibly superscript 1 footnote marker misread as lowercase l; line37 footnote opener marker shape"}
+{"action": "zoom", "zoom": 4, "only": "25@75,27@10", "images": 1, "reason": "verify diacritics on native name Tumgane'nti: breve on u, umlaut on a, circumflex on e, stress mark placement, final small-cap i"}
+{"action": "zoom", "zoom": 2, "only": "20@100", "images": 1, "reason": "check whether line 20 ends in comma per draft mismatch - verify final punctuation before 'they'"}
+{"action": "zoom", "zoom": 4, "only": "20@85,21@0", "images": 1, "reason": "confirm trailing mark after 'they' on L20 is a genuine comma vs a blot/artifact, and check L21 opening word for continuity"}
+{"action": "zoom", "zoom": 4, "only": "25@62", "images": 1, "reason": "dot below the g in Tumganenti: present or not"}

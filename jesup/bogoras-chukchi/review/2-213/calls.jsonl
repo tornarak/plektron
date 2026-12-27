@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-4,6-9,19-21,32-34,38-41", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@35,2@45,20@90,33@25,40@40", "images": 2, "reason": "check raised mark on Wute'l x2, Pe'tki name, Rr'ntew/Rı'ntew name letter, and 'mattcr' spelling"}
+{"action": "zoom", "zoom": 4, "only": "33@18", "images": 1, "reason": "letter after R in Rr'ntew/Rintew - small-cap I vs r vs i"}
+{"action": "zoom", "zoom": 2, "only": "16@100,45@0", "images": 1, "reason": "check trailing comma after 'believed to' and leading mark before 'been able'"}
+{"action": "zoom", "zoom": 2, "only": "11@100,12@100,13@100", "images": 1, "reason": "check trailing comma at end of lines 11,12,13 flagged by proposal check"}

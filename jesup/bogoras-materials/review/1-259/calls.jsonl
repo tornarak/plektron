@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "24@50,31@75,1@50,12@50,13@50,28@50,30@10,35@50,37@50,40@10,38@50", "images": 7, "reason": "native form, differs, dashes, quotes"}
+{"action": "zoom", "zoom": 2, "only": "24@65,35@100,37@100,38@25", "images": 3, "reason": "acute on name, line-end dashes"}
+{"action": "zoom", "zoom": 2, "only": "40@85,40@100", "images": 1, "reason": "line end hyphen/dash"}
+{"action": "zoom", "zoom": 2, "only": "37@92,40@92", "images": 1, "reason": "line-final dash after «Смотрѣлъ». and «Что-же?»"}
+{"action": "zoom", "zoom": 4, "only": "34@19", "images": 1, "reason": "ь or ъ, context sweep"}

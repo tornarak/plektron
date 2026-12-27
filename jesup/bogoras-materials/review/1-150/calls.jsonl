@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6@90,12@10,12@40,15@5,15@40,16@40,16@75,17@25,17@55,19@10,19@50,20@50", "images": 5, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "6@5,5@97,10@97", "images": 1, "reason": "head of Јакуннін line, line-end punctuation"}
+{"action": "zoom", "zoom": 4, "only": "15@3,17@27,19@6", "images": 2, "reason": "capital Е: plain or Є; А diaeresis/circumflex"}
+{"action": "zoom", "zoom": 2, "only": "6@64,6@78", "images": 1, "reason": "Јакуннін head, diaeresis/accent"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "29@40,29@50", "images": 1, "reason": "native name Баде: letters and marks"}
+{"action": "zoom", "zoom": 2, "only": "15@15,17@55,17@75,19@50", "images": 2, "reason": "coordinator check: curled capital Е, circumflex on Ӓ̂ in title"}
+{"action": "zoom", "zoom": 2, "only": "19@15", "images": 1, "reason": "coordinator: initial Ӓ̂ of the title"}

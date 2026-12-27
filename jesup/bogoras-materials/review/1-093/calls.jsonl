@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "29@90,39@50,39@100,30@50,34@50,35@80", "images": 3, "reason": "differ lines, ь/ъ on verbs"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "30@49", "images": 1, "reason": "ь or ъ, context sweep"}

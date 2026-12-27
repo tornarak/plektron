@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "42@0,42@100,8@95,24@95,34@95,41@95", "images": 1, "reason": "footnote markers: confirm superscript digits 1-4 and missing '4' opener in note line 42"}
+{"action": "zoom", "zoom": 2, "only": "8@75,24@5,42@45", "images": 1, "reason": "footnote marker at 'tent,' line8; 'before,' line24; and superscript 3 in note line 42 middle"}
+{"action": "zoom", "zoom": 2, "only": "8@35", "images": 1, "reason": "footnote marker after 'tent,' on line 8"}

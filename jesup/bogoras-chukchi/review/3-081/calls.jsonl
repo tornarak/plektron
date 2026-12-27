@@ -1,0 +1,15 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-3,6-9,16-18,22-24,26-29,37,40-50", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "3@85,42@25,42@55,46@25,46@65,49@22", "images": 2, "reason": "check Ai'ginto vowel (i vs ɪ), Ye'tti/Tiye'ttyäᵋq laryngeal mark, Me'ñin, Êlo'/güm marks, toro'ma apostrophe"}
+{"action": "zoom", "zoom": 4, "only": "46@85", "images": 1, "reason": "check diacritic on güm: breve or diaeresis"}
+{"action": "zoom", "zoom": 2, "only": "37@25,40@25", "images": 1, "reason": "check Ele'ndi vowel shapes (i vs ɪ) and apostrophe/stress mark"}
+{"action": "zoom", "zoom": 4, "only": "40@35", "images": 1, "reason": "check for mark over 'sent' - stray accent or dust"}
+{"action": "zoom", "zoom": 2, "only": "7@0,7@25,7@45,24@60", "images": 1, "reason": "distinguish quotation marks (curly single quotes) from stress apostrophe in Ai'ginto; check footnote marker after came!'"}
+{"action": "zoom", "zoom": 4, "only": "24@0", "images": 1, "reason": "check footnote marker superscript 2 after came!'"}
+{"action": "zoom", "zoom": 2, "only": "49@60", "images": 1, "reason": "read Russian word rendered as '340poBo' in machine text - likely Cyrillic здорово"}
+{"action": "sheets", "only": "9-15", "images": 1}
+{"action": "sheets", "only": "19-21,30-31", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "16@60", "images": 1, "reason": "confirm exact quote nesting sequence in 'at once?' area"}
+{"action": "zoom", "zoom": 2, "only": "25@0", "images": 1, "reason": "confirm quote mark type opening 'Then let the sons of the guest enter'"}
+{"action": "zoom", "zoom": 4, "only": "3@85,7@60", "images": 1, "reason": "check for dot below the g in Ai'ginto - ground truth elsewhere on the page's chapter spells it Aig̣ɪnto with dot"}
+{"action": "zoom", "zoom": 4, "only": "46@80,45@30", "images": 1, "reason": "dot below g in gum, against plain g in follows on the line above"}

@@ -1,0 +1,13 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@5,4@25,19@75,19@90,34@40,37@40,39@100,40@5,35@50,21@85", "images": 6, "reason": "native Эlэнді marks, dashes, differ words"}
+{"action": "zoom", "zoom": 2, "only": "39@57", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "39@57", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "39@57", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 4, "only": "5@23", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "35@45", "images": 1, "reason": "does the print set this word as keyed, or is it a misreading"}
+{"action": "zoom", "zoom": 2, "only": "1", "images": 2, "reason": "blind witness j178"}
+{"action": "zoom", "zoom": 4, "only": "1@11", "images": 1, "reason": "blind witness j178"}
+{"action": "zoom", "zoom": 2, "only": "38", "images": 2, "reason": "blind witness j179"}
+{"action": "zoom", "zoom": 4, "only": "38@26", "images": 1, "reason": "blind witness j179"}

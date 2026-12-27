@@ -1,0 +1,12 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@8,5@8,11@72,17@92,23@58,26@94,27@8,39@55", "images": 4, "reason": "name Айдынто/Айӄынто: hook, accent, ђ vs ӄ vs д"}
+{"action": "zoom", "zoom": 2, "only": "23@25,23@45", "images": 1, "reason": "word before мђынто: Амђынто or А́йђынто"}
+{"action": "zoom", "zoom": 2, "only": "3@70,4@30,12@0,13@50,19@80,26@30,31@20", "images": 3, "reason": "ь vs ъ on finite verbs; low quotes"}
+{"action": "zoom", "zoom": 2, "only": "23@45,26@97", "images": 1, "reason": "coordinator body check"}
+{"action": "zoom", "zoom": 2, "only": "23@51", "images": 1, "reason": "check: А́мђынто"}
+{"action": "zoom", "zoom": 4, "only": "5@56", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "11@14", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "40@25", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "40@76", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "23@40", "images": 1, "reason": "А́мђынто or А́йђынто"}

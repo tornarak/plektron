@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@10,3@30,4@25,4@55,12@25,12@60,25@0,31@70,32@0,41@25", "images": 3, "reason": "verify Tier-1 diacritics: Cawcuwa't, Ro'chilit, Ai'wanat/Ai'wan spellings, Ca'wcu, Ele'ndi, Eiwhue'n"}
+{"action": "zoom", "zoom": 4, "only": "4@45", "images": 1, "reason": "confirm stress mark position in Ai'wanat, line 4"}
+{"action": "zoom", "zoom": 4, "only": "4@72", "images": 1, "reason": "confirm stress mark position in Ai'wanat, line 4, tail of line"}
+{"action": "zoom", "zoom": 2, "only": "11@100,28@100,34@100", "images": 1, "reason": "verify line-final commas flagged by check: lines 11,28,34"}

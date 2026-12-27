@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "16-20,22,25,27", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "17@0,19@55,22@8,22@30,25@22,27@10", "images": 3, "reason": "check ř/breve on line17; kĕlên breve identity line19; ɪna'n-tam-va'ɪrgɪn small-cap I and g-dot line22; A'ñqalo stress mark line25 vs line27"}
+{"action": "zoom", "zoom": 4, "only": "19@72,19@85", "images": 1, "reason": "verify breve mark identity on ayaa'kelen — e+breve unlicensed vs i+breve ĭ (§2.6)"}
+{"action": "zoom", "zoom": 4, "only": "19@80", "images": 1, "reason": "isolate the mark over the vowel after k in kElen - breve, macron, or tilde shape, and whether base is E or small-cap E"}
+{"action": "sheets", "only": "6,12,24,36", "images": 1}
+{"action": "sheets", "only": "3-4,28-34,42-44", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "44@0,43@0", "images": 1, "reason": "confirm footnote opener markers are superscript digits, not baseline"}
+{"action": "zoom", "zoom": 2, "only": "27@55,27@75", "images": 1, "reason": "verify dash and quote sequence between daughter and No it is impossible"}

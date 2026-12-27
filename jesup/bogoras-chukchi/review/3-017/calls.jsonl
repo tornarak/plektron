@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "0-1,12-14,15-21,36-37,41-43", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "15@10,20@75,41@62", "images": 2, "reason": "Girgo'l capital letter + possible dot-below-g diacritic shape; Moro'n apostrophe/stress mark shape"}
+{"action": "zoom", "zoom": 4, "only": "15@18", "images": 1, "reason": "check for second dot-below under g in 'rgo' of Girgo'l"}
+{"action": "zoom", "zoom": 4, "only": "18@38,41@62", "images": 1, "reason": "Girgo'l occurrence in line18 for g-dot check; Moro'n apostrophe/stress mark shape in line41"}
+{"action": "zoom", "zoom": 4, "only": "36@88,43@0", "images": 1, "reason": "footnote marker shape: reference end of line36 and opener of line43 note"}
+{"action": "zoom", "zoom": 4, "only": "34@92", "images": 1, "reason": "check for line-final comma after 'sons' - fabrication class check"}
+{"action": "zoom", "zoom": 4, "only": "18@45,18@75", "images": 2, "reason": "medial g of G,irgo'l against plain g in grown-up, same line"}

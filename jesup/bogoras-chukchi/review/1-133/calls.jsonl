@@ -1,0 +1,12 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "42@30,42@55,42@75,42@95", "images": 1, "reason": "Tier-1 forms wute'l, uwe'lE, ê'lhar: verify stress marks vs apostrophe, small-cap E, circumflex e"}
+{"action": "zoom", "zoom": 4, "only": "42@60", "images": 1, "reason": "confirm small-cap E vs lowercase e in uwe'lE, and shape of l before it"}
+{"action": "zoom", "zoom": 2, "only": "23@95,24@0,33@95,34@95,8@60,25@55,43@0,44@0,44@15", "images": 2, "reason": "check line-final punctuation (23/24 wrap, 33/34 wrap), footnote markers (8,25 body refs; 43,44 openers), and Nordenskiold spelling"}
+{"action": "zoom", "zoom": 4, "only": "34@100", "images": 1, "reason": "confirm whether mark after 'bodies' at line 34 end is a printed period or dust"}
+{"action": "zoom", "zoom": 4, "only": "23@100", "images": 1, "reason": "confirm whether mark after 'their' at end of line 23 is a printed period or dust, comparing to genuine periods nearby"}
+{"action": "zoom", "zoom": 4, "only": "8@60", "images": 1, "reason": "confirm footnote marker shape after 'being,' superscript digit"}
+{"action": "zoom", "zoom": 4, "only": "8@35", "images": 1, "reason": "confirm footnote marker shape after 'being,' superscript digit"}
+{"action": "zoom", "zoom": 4, "only": "25@30", "images": 1, "reason": "confirm footnote marker shape after Nordenskiold, superscript digit"}
+{"action": "zoom", "zoom": 4, "only": "25@10", "images": 1, "reason": "confirm footnote marker shape after Nordenskiold, superscript digit"}
+{"action": "zoom", "zoom": 4, "only": "25@21", "images": 1, "reason": "confirm footnote marker digit after Nordenskiold comma"}
+{"action": "zoom", "zoom": 4, "only": "30@100", "images": 1, "reason": "confirm whether line 30 ends with a comma after 'and'"}

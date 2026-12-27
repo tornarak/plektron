@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2,5-8,15-18,30-36,41-44", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "6@10,6@25,31@50,35@25", "images": 2, "reason": "check stress mark shape on tetke'yuñ (lines 6,35) and Ña'rgɪnên (line 31) - stress vs apostrophe, and letterforms"}
+{"action": "zoom", "zoom": 2, "only": "2@90,6@40,16@70,32@95,41@75", "images": 2, "reason": "check footnote marker digits (line2 opener after INCANTATIONS., line6 after comma, line16 after top., line32 after Arcturus)) vs quote mark at line41 after people."}
+{"action": "zoom", "zoom": 2, "only": "32@80", "images": 1, "reason": "confirm footnote marker digit after Arcturus)"}
+{"action": "zoom", "zoom": 2, "only": "32@35", "images": 1, "reason": "confirm footnote marker digit after Arcturus)"}
+{"action": "zoom", "zoom": 2, "only": "7@100,9@100", "images": 1, "reason": "check line-final punctuation on line 7 (spurious comma?) and confirm 'piece ot' wear on line 9"}
+{"action": "zoom", "zoom": 4, "only": "31@33", "images": 1, "reason": "confirm exact letterforms in Na'rginen - check for dot under g, and I vs small-cap i"}
+{"action": "zoom", "zoom": 4, "only": "31@43", "images": 1, "reason": "confirm rest of Na'rginen word: g dot presence, i vs small-cap i"}

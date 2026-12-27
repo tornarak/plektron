@@ -1,0 +1,20 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@0,1@30,3@50,3@80,4@0,4@50,4@85,5@50,6@0,6@40,6@75,7@50", "images": 6, "reason": "low quotes, native Како/Ко and marks, speck lines"}
+{"action": "zoom", "zoom": 2, "only": "3@55,6@55,12@0,14@40,15@50,16@25,25@45,30@55,8@0", "images": 5, "reason": "low quotes single/double, Ко accent"}
+{"action": "zoom", "zoom": 2, "only": "10@95,11@20,11@55,13@25,17@20,17@45,18@75,19@15,19@40,16@45,27@80,24@55", "images": 7, "reason": "dash vs none between replies, closing single quote, colon after Скажи"}
+{"action": "zoom", "zoom": 2, "only": "20@55,22@35,31@20,2@25", "images": 2, "reason": "ь vs ъ in брать, говоритъ, Кричитъ; Хозяинъ line 2"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "31@85,31@100", "images": 1, "reason": "line-end mark ; or ,"}
+{"action": "zoom", "zoom": 2, "only": "6@58,12@3", "images": 1, "reason": "coordinator body check"}
+{"action": "zoom", "zoom": 2, "only": "22@33,25@4", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "22@33", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "25@4", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "22@33", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 4, "only": "30@16", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "34@75,40@10", "images": 1, "reason": "proofreading p20"}
+{"action": "zoom", "zoom": 4, "only": "15@28", "images": 1, "reason": "blind witness j128"}
+{"action": "zoom", "zoom": 4, "only": "15@85", "images": 1, "reason": "blind witness j129"}
+{"action": "zoom", "zoom": 4, "only": "33@86", "images": 1, "reason": "blind witness j130"}
+{"action": "zoom", "zoom": 4, "only": "39@4", "images": 1, "reason": "blind witness j131"}
+{"action": "zoom", "zoom": 2, "only": "15,15,33,39", "images": 5, "reason": "blind witness j128,j129,j130,j131, whole line"}
+{"action": "zoom", "zoom": 4, "only": "15@55", "images": 1, "reason": "blind witness doubtful letter"}

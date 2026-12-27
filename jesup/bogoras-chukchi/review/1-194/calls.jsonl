@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "9-12", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "11@0,11@100", "images": 1, "reason": "line 11 box shows a diagram leader-line and letter label near Fig.68 illustration; determine if this is printed apparatus text or figure ink"}
+{"action": "zoom", "zoom": 2, "only": "34@70", "images": 1, "reason": "line 34 'Arctic type.' has footnote marker superscript before 'Small' - confirm superscript 1 glyph and check period placement"}
+{"action": "zoom", "zoom": 2, "only": "37@85", "images": 1, "reason": "line 37 'represented by Nelson' - confirm superscript 2 footnote marker present and its exact position"}

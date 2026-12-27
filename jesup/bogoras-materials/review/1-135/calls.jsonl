@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@10,2@40,2@70,2@95,22@85", "images": 2, "reason": "native heading, differ line"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@50,20@15", "images": 1, "reason": "coordinator: heading ђ/ӈ; трстій"}
+{"action": "zoom", "zoom": 4, "only": "20@6", "images": 1, "reason": "coordinator: трстій vs третій"}
+{"action": "zoom", "zoom": 2, "only": "21@27", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "21@27", "images": 1, "reason": "ь or ъ at word end"}

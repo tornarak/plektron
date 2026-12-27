@@ -1,0 +1,13 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@50,2@50,8@60,11@50,12@50,16@50,18@70,19@50,21@50,24@60,27@80,31@40,35@60,36@50,41@10,41@50", "images": 8, "reason": "native forms, differ/alone lines, dashes, quotes"}
+{"action": "zoom", "zoom": 2, "only": "20@40,20@60,31@90,28@30,37@10,37@30", "images": 4, "reason": "dash between quotations"}
+{"action": "zoom", "zoom": 2, "only": "20@12,20@28", "images": 1, "reason": "dash after Правда есть"}
+{"action": "zoom", "zoom": 2, "only": "24@85", "images": 1, "reason": "coordinator body check"}
+{"action": "zoom", "zoom": 2, "only": "10@83", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "10@83", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "10@83", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "10@83", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 4, "only": "29@48", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "1@96", "images": 1, "reason": "blind witness j136"}
+{"action": "zoom", "zoom": 2, "only": "1", "images": 2, "reason": "blind witness j136, whole line"}

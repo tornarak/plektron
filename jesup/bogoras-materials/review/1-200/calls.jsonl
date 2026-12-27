@@ -1,0 +1,22 @@
+{"action": "sheets", "only": "1-12", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@30,4@85,9@20,9@50,9@80,11@10,11@30,13@10,16@40,29@10,29@40,8@60", "images": 5, "reason": "native forms, differ lines"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "13@70,13@90,24@25,24@45", "images": 2, "reason": "native эӈэнэӈэ, dash/hyphen in Калъ-великаго"}
+{"action": "zoom", "zoom": 2, "only": "13@0-80", "images": 1, "reason": "coordinator-check"}
+{"action": "zoom", "zoom": 2, "only": "9@0-40", "images": 1, "reason": "Ӄ vs Ђ capital, cf. 1-199 l7"}
+{"action": "zoom", "zoom": 4, "only": "9@47", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "23@43", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "23@80", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "23@11", "images": 1, "reason": "blind witness j067"}
+{"action": "zoom", "zoom": 4, "only": "24@49", "images": 1, "reason": "blind witness j068"}
+{"action": "zoom", "zoom": 4, "only": "23", "images": 4, "reason": "blind witness j067"}
+{"action": "zoom", "zoom": 4, "only": "24", "images": 6, "reason": "blind witness j068"}
+{"action": "zoom", "zoom": 2, "only": "23", "images": 2, "reason": "blind witness j067"}
+{"action": "zoom", "zoom": 2, "only": "24", "images": 2, "reason": "blind witness j068"}
+{"action": "zoom", "zoom": 4, "only": "23@11", "images": 1, "reason": "blind witness j067 spot"}
+{"action": "zoom", "zoom": 4, "only": "24@49", "images": 1, "reason": "blind witness j068 spot"}
+{"action": "zoom", "zoom": 4, "only": "24@32", "images": 1, "reason": "blind witness recheck"}
+{"action": "zoom", "zoom": 4, "only": "24@38", "images": 1, "reason": "blind witness j068 word"}
+{"action": "zoom", "zoom": 2, "only": "24@50", "images": 1, "reason": "dash spacing"}

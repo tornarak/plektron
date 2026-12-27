@@ -1,0 +1,17 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-5,6-9,10-13,14-18,19-23", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "2@10,2@27,2@62,3@73,4@20,6@5,6@25,6@52,8@28,8@62,9@42,10@8,11@62,12@13,12@62,13@28,13@62,13@78,14@33,17@62,18@5,21@10,22@28", "images": 6, "reason": "batch check of Tier-1 marks across star-name lines: underdot on l/r, breve/diaeresis on i, small-cap letters, superscript-g candidate, various stress marks"}
+{"action": "zoom", "zoom": 4, "only": "3@72,3@75,3@78,12@13,12@16,12@19,4@18,4@21,4@24,6@5,6@9,6@13,17@60,17@64,17@68", "images": 7, "reason": "confirm superscript mark after -la-/Ya- (laryngeal vs uncatalogued g), small-cap I in Cici'lo-xma, dotted vs dotless i in Pehi'ttin, and the raised dot between Na's and kut"}
+{"action": "zoom", "zoom": 4, "only": "17@46,17@49,17@52", "images": 2, "reason": "confirm whether the raised mark between Na's and kut is a middle dot (s-palatalization U+02D9) or an ordinary hyphen"}
+{"action": "zoom", "zoom": 2, "only": "20@95,21@0", "images": 1, "reason": "check for open parenthesis at end of line 20 before wolva'kı-r-imti'lın) opens on line 21"}
+{"action": "zoom", "zoom": 4, "only": "8@60,8@63,8@66,15@10,15@13", "images": 3, "reason": "confirm letter order breve-i in Klıu' vs Kılu', and confirm dot-under-l in Rulte'yet on line 15"}
+{"action": "zoom", "zoom": 4, "only": "15@55,15@58,15@61", "images": 2, "reason": "confirm dot-under-l in Rulte'yet on line 15 (celestial archer Rulte'yet takes aim)"}
+{"action": "zoom", "zoom": 4, "only": "16@3,16@6,16@9", "images": 2, "reason": "confirm raised mark in Ai'wan is stress not something else"}
+{"action": "zoom", "zoom": 2, "only": "6", "images": 1, "reason": "rare-arm bare g in Pegeten"}
+{"action": "zoom", "zoom": 2, "only": "2,3,4", "images": 1, "reason": "review pass: verify every tier-1 row against the raster"}
+{"action": "zoom", "zoom": 2, "only": "8,9", "images": 1, "reason": "review pass: tier-1 rows, incl. the overridden Kilu typo"}
+{"action": "zoom", "zoom": 2, "only": "10,11,12", "images": 2, "reason": "review pass: tier-1 rows"}
+{"action": "zoom", "zoom": 2, "only": "13,14", "images": 1, "reason": "review pass: tier-1 rows"}
+{"action": "zoom", "zoom": 2, "only": "15,16,17", "images": 1, "reason": "review pass: tier-1 rows"}
+{"action": "zoom", "zoom": 2, "only": "18,21,22", "images": 1, "reason": "review pass: tier-1 rows incl. the double r-dot in Arnarayeit"}
+{"action": "zoom", "zoom": 2, "only": "20@95,21@5", "images": 1, "reason": "unmatched bracket across the note break"}

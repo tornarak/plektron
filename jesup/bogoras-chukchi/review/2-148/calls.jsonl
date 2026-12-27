@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "12@75,12@85,12@95,30@30,38@25", "images": 2, "reason": "read Tier-1 forms: tur-eñe'ñɪtvɪllɪn parenthetical, Rike'whi proper name, Aiñanwa't stress mark"}
+{"action": "zoom", "zoom": 2, "only": "16@0,29@90,29@100,32@92,32@100,35@92,36@0", "images": 2, "reason": "check stray marks: leading mark before 'Some' L16, trailing mark after 'assured' L29, 'slept it' line-end L32, 'corroborated' L35, leading mark L36"}
+{"action": "zoom", "zoom": 4, "only": "29@40,29@50,16@2,32@98", "images": 2, "reason": "read 'assured' punctuation L29 at right position; confirm stray mark before 'Some' L16 and after 'it' L32 are artifacts not marks"}
+{"action": "zoom", "zoom": 2, "only": "12@0,12@15", "images": 1, "reason": "check for stray mark after 'even' at start of line 12"}
+{"action": "zoom", "zoom": 2, "only": "20@100,32@100", "images": 1, "reason": "verify whether lines 20 and 32 end with a comma, per proposal check defect"}

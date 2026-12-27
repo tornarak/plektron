@@ -1,0 +1,14 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@50,11@80,12@85,16@10,21@0,30@10,30@70,33@0,33@50,34@0,34@40", "images": 5, "reason": "native forms, differ lines, notes"}
+{"action": "zoom", "zoom": 4, "only": "34@38,33@40", "images": 2, "reason": "ӄ vs к curl in Јо́wка; ӄ vs ђ in јаӄтаlе́н̀ву"}
+{"action": "zoom", "zoom": 2, "only": "2@30,2@50", "images": 2, "reason": "dash vs hyphen between quotes"}
+{"action": "zoom", "zoom": 2, "only": "30@15,30@80,33,34@12", "images": 3, "reason": "coordinator check: footnote native forms, ђ/ӄ, а/ӓ, к/ӄ, л/l"}
+{"action": "zoom", "zoom": 4, "only": "1@71", "images": 1, "reason": "ь or ъ, sample"}
+{"action": "zoom", "zoom": 4, "only": "1@71", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "26@6", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "16@50-100,18@0-45", "images": 2, "reason": "proofread-dashes"}
+{"action": "zoom", "zoom": 2, "only": "15@50-100,17@0-45", "images": 2, "reason": "proofread-dashes"}
+{"action": "zoom", "zoom": 4, "only": "15@91", "images": 1, "reason": "blind witness j111"}
+{"action": "zoom", "zoom": 4, "only": "17@9", "images": 1, "reason": "blind witness j112"}
+{"action": "zoom", "zoom": 2, "only": "15,17", "images": 3, "reason": "blind witness j111,j112, whole line"}

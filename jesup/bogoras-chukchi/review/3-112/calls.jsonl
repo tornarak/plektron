@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "8-11,36-39", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "10@45,10@60,37@0,37@10,38@75,38@85", "images": 3, "reason": "check caron/stress marks on čiˊčin (L10) and Ta'n·ñm / Ta'n·ñit (L37,38)"}
+{"action": "zoom", "zoom": 4, "only": "37@20", "images": 1, "reason": "confirm ɪ vs i in italic 'n˙ñɪm' of Ta'n˙ñɪm heading, compare against roman ɪ in line 38"}
+{"action": "zoom", "zoom": 4, "only": "37@22", "images": 1, "reason": "isolate exact final letter shape after ñɪ in italic heading, m vs t vs n"}
+{"action": "sheets", "only": "1-7", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "19@95", "images": 1, "reason": "check whether line 19 ends with comma after 'the' before wrap to 'spear'"}
+{"action": "zoom", "zoom": 2, "only": "16@95", "images": 1, "reason": "check whether line 16 ends with comma after 'long' before wrap to 'distances'"}
+{"action": "zoom", "zoom": 4, "only": "37@6", "images": 1, "reason": "final letter of the italic subheading Tan.nim: m or t"}

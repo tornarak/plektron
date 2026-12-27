@@ -1,0 +1,3 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@30,26@25,39@10", "images": 1, "reason": "check odd mid-line marks: dot near 'far away' L3, capital B in 'would Be easy' L26, dot before 'go' L39"}
+{"action": "zoom", "zoom": 4, "only": "3@35,26@27,39@8", "images": 2, "reason": "confirm: stray dot between far/away L3, capital-shaped B in 'would Be easy' L26, stray dot before go L39"}

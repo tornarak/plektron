@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "12-14", "images": 1}
+{"action": "sheets", "only": "7,8,14", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "14@0,14@50,14@100", "images": 1, "reason": "line 14 sits between prose line 7 and the blotted figure; sheet shows a grainy fragment, need to see if this is a figure caption or just the figure's edge"}
+{"action": "zoom", "zoom": 4, "only": "13@20,13@30", "images": 1, "reason": "toponym E'nmilin: check for small-cap E, stress vs apostrophe, dotted vs undotted i"}

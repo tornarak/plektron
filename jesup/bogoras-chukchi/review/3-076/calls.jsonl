@@ -1,0 +1,15 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "20-25,31-33,37-39", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "23@70,23@90,24@0,24@15,24@30,38@55", "images": 2, "reason": "read Tier-1 marks: Imilo' re'mkin, ra'le gene'?in, Tumn-a'lvalag"}
+{"action": "zoom", "zoom": 4, "only": "24@10,24@22", "images": 1, "reason": "read exact letterform after apostrophe in gene'?in and vowel in ra'l?"}
+{"action": "zoom", "zoom": 4, "only": "23@72,23@94,24@14", "images": 2, "reason": "check dotless i vs dotted i in Imilo, re'mkin, and gene'?in ending; check dot below g in gene"}
+{"action": "zoom", "zoom": 4, "only": "24@18", "images": 1, "reason": "check for dot below g in gene'?in, and check i vs ?i after L-with-dot"}
+{"action": "zoom", "zoom": 4, "only": "21@18,21@40,32@25", "images": 2, "reason": "confirm caron on C/c in Ce'cin and Uwe'len marks; confirm ~ on n in Uni'sak"}
+{"action": "zoom", "zoom": 2, "only": "9@70,11@75,11@95,18@92", "images": 1, "reason": "confirm footnote marker shapes: purpose superscript, them./Ainu. superscript, Chukchee. superscript"}
+{"action": "zoom", "zoom": 2, "only": "11@8", "images": 1, "reason": "confirm superscript 2 after them."}
+{"action": "zoom", "zoom": 2, "only": "11@22", "images": 1, "reason": "confirm superscript 2 after them."}
+{"action": "zoom", "zoom": 4, "only": "38@62", "images": 1, "reason": "check dot below final g in Tumn-a'lvalag"}
+{"action": "zoom", "zoom": 4, "only": "24@16,38@95", "images": 1, "reason": "recheck dot below g in gene- (line24) and confirm closing quote shape after difference (line38)"}
+{"action": "zoom", "zoom": 4, "only": "38@64", "images": 1, "reason": "isolate the g in lvalag to check for dot below, avoiding neighbor-line bleed"}
+{"action": "zoom", "zoom": 4, "only": "24@0-35", "images": 1, "reason": "initial g in gene'L.in"}
+{"action": "zoom", "zoom": 2, "only": "26@92", "images": 1, "reason": "loanword mark check"}

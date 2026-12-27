@@ -1,0 +1,13 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-4,9-13,28-30,37", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "2@38,3@20,10@13,10@23,29@8,29@45,37@62", "images": 4, "reason": "check Tier-1 forms: gêtɪ'nvilênat, gequli'linet, eñe'ñilinä, lo'ᵉo mark, ge'mge-kuli'lɪn, ga'mga-êtɪ'nvɪlɪn, ke'lᴇ small-cap"}
+{"action": "zoom", "zoom": 4, "only": "3@14,3@24,29@14", "images": 2, "reason": "contrast i vs ɪ in kuli/gequli and lin/lɪn suffix, lines 3 and 29"}
+{"action": "zoom", "zoom": 4, "only": "2@32,2@42,29@52", "images": 2, "reason": "check dotless ɪ vs dotted i in gêtɪ'nvilênat (tɪ, vi/vɪ) and êtɪ'nvɪl in line 29"}
+{"action": "zoom", "zoom": 4, "only": "29@62,10@16,22@92,44@0", "images": 2, "reason": "line29 tail nvɪlɪn, line10 lo mark, footnote marker superscript at line22 end and line44 opener"}
+{"action": "zoom", "zoom": 2, "only": "6@100,17@100", "images": 1, "reason": "verify line-final comma on lines 6 and 17 against the draft mismatch"}
+{"action": "zoom", "zoom": 4, "only": "2@15,3@15", "images": 1, "reason": "coordinator check: ge-/gê- prefix g, dotted or bare"}
+{"action": "zoom", "zoom": 4, "only": "29@30,29@60", "images": 2, "reason": "coordinator check: geˊmge-kuliˊlɪn / gaˊmga-êtɪˊnvɪlɪn g dotted or bare"}
+{"action": "zoom", "zoom": 4, "only": "29@5", "images": 1, "reason": "coordinator check: geˊmge-kuliˊlɪn g dotted or bare"}
+{"action": "zoom", "zoom": 2, "only": "19@50", "images": 1, "reason": "circumflex outside the inventory"}
+{"action": "zoom", "zoom": 2, "only": "18", "images": 1, "reason": "circumflex outside the inventory"}
+{"action": "zoom", "zoom": 2, "only": "18@48", "images": 1, "reason": "loanword mark check"}

@@ -1,0 +1,18 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "33@55,25@35,38@55,7@25,5@35,6@30,26@95,12@60,13@50,16@45,19@70,20@30,10@40", "images": 7, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "7@15,25@96,25@6", "images": 2, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "7@15", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "7@15", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "25@96", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "25@6", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "7@15", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 4, "only": "15@78", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "34@75", "images": 1, "reason": "does the print set this word as keyed, or is it a misreading"}
+{"action": "zoom", "zoom": 2, "only": "12@10", "images": 1, "reason": "proofread"}
+{"action": "zoom", "zoom": 2, "only": "12", "images": 2, "reason": "blind witness j188"}
+{"action": "zoom", "zoom": 4, "only": "12@10", "images": 1, "reason": "blind witness j188"}
+{"action": "zoom", "zoom": 2, "only": "38", "images": 2, "reason": "blind witness j189"}
+{"action": "zoom", "zoom": 4, "only": "38@54", "images": 1, "reason": "blind witness j189"}
+{"action": "zoom", "zoom": 4, "only": "38@22", "images": 1, "reason": "blind witness j189"}
+{"action": "zoom", "zoom": 2, "only": "38@10-32", "images": 1, "reason": "blind witness j189"}

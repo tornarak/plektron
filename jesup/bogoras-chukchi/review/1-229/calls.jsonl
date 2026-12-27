@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@60", "images": 1, "reason": "check casing of roman numeral in 'Plate xv, Fig. 4)'"}
+{"action": "zoom", "zoom": 2, "only": "3@25", "images": 1, "reason": "check comma after 'larger' before 'than' - printer artifact or real"}
+{"action": "zoom", "zoom": 2, "only": "2@100", "images": 1, "reason": "stray mark after 'Fig. 4).' at line end"}
+{"action": "zoom", "zoom": 2, "only": "11@100", "images": 1, "reason": "check terminal comma after 'burning lamps' - flagged by proposal check as commonest fabrication shape"}

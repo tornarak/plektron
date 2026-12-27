@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "16-23,25-27", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "17@60,20@10,22@85,26@0", "images": 1, "reason": "confirm small-cap E and dotless small-cap ɪ letterforms, and raised mark shape (stress vs apostrophe) in ᴇ'ttɪhɪn / Kɪ'mɪlhɪn"}
+{"action": "zoom", "zoom": 4, "only": "20@8", "images": 1, "reason": "distinguish ɪ vs r after capital K in Kɪ'mɪlhɪn — CATMuS draft read 'Kr'"}
+{"action": "zoom", "zoom": 4, "only": "17@88", "images": 1, "reason": "check E height/shape - small-cap ᴇ vs full-height E - in ᴇ'ttɪhɪn"}
+{"action": "zoom", "zoom": 2, "only": "41@100", "images": 1, "reason": "confirm line-final punctuation after 'but he was' — check for fabricated comma"}

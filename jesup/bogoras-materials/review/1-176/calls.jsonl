@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@20,2@80,3@10,3@40,5@10,5@45,5@70,7@10,10@10,10@25,18@10,18@35,18@55,20@10,20@25,27@10,27@25,29@45,29@60,29@90,30@5,30@20,43@10,43@30,43@55", "images": 10, "reason": "native forms, hooks, accents, low quotes"}
+{"action": "zoom", "zoom": 2, "only": "29@30,29@88,29@100,5@40,5@58,10@100", "images": 3, "reason": "kэlі́lын start, line-end of 29, ђ/ӄ in паакы-, э/е at end of 10"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@55,8@50,14@50,16@88,22@80,23@92,26@12,36@85,39@20", "images": 3, "reason": "Sb. эпы; ъ/ь on finite verbs; смертью; рѣдкости"}
+{"action": "zoom", "zoom": 2, "only": "36@12,36@28,46@78,43@85", "images": 2, "reason": "native forms on 36, 46, 43 end"}
+{"action": "zoom", "zoom": 2, "only": "46@55,46@70", "images": 1, "reason": "ны́мным accent"}
+{"action": "zoom", "zoom": 2, "only": "3@0-40,5@0-90,7@0-40,10@0-70,18@0-70,27@0-50,36@0-60,43@0-90", "images": 6, "reason": "coordinator-check"}
+{"action": "zoom", "zoom": 4, "only": "3@0-40", "images": 2, "reason": "editor note п/н on энэ́ӄӓј"}

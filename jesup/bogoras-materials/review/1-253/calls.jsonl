@@ -1,0 +1,19 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@50,6@10,8@30,13@80,16@90,20@50,23@90,27@50,28@40,30@30,29@90,38@10", "images": 7, "reason": "differ lines, footnote marks, dashes"}
+{"action": "zoom", "zoom": 2, "only": "20@100,23@100,27@100,1@0", "images": 3, "reason": "line-end dashes, hyphen at line 1"}
+{"action": "zoom", "zoom": 4, "only": "11@69", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "22@61", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "1@51", "images": 1, "reason": "blind witness j085"}
+{"action": "zoom", "zoom": 4, "only": "18@40", "images": 1, "reason": "blind witness j086"}
+{"action": "zoom", "zoom": 4, "only": "21@94", "images": 1, "reason": "blind witness j087"}
+{"action": "zoom", "zoom": 4, "only": "1", "images": 6, "reason": "blind witness j085"}
+{"action": "zoom", "zoom": 4, "only": "18", "images": 6, "reason": "blind witness j086"}
+{"action": "zoom", "zoom": 4, "only": "21", "images": 6, "reason": "blind witness j087"}
+{"action": "zoom", "zoom": 2, "only": "1", "images": 2, "reason": "blind witness j085"}
+{"action": "zoom", "zoom": 2, "only": "18", "images": 2, "reason": "blind witness j086"}
+{"action": "zoom", "zoom": 2, "only": "21", "images": 2, "reason": "blind witness j087"}
+{"action": "zoom", "zoom": 4, "only": "1@51", "images": 2, "reason": "blind witness j085 spot"}
+{"action": "zoom", "zoom": 4, "only": "18@40", "images": 1, "reason": "blind witness j086 spot"}
+{"action": "zoom", "zoom": 4, "only": "21@94", "images": 2, "reason": "blind witness j087 spot"}
+{"action": "zoom", "zoom": 2, "only": "21@100", "images": 1, "reason": "blind witness j087 tail"}

@@ -1,0 +1,14 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@10,1@40,3@15,8@10,8@30,15@5,15@20,19@85,20@5,20@15,22@5,22@20,24@45,31@5,33@5,33@25,36@5,36@25,41@5,41@30,42@20,42@45,44@10,9@85,13@70,14@75,37@0,38@25,46@50,2@5", "images": 11, "reason": "native forms and differ lines"}
+{"action": "zoom", "zoom": 2, "only": "1@22,11@12,31@30,41@78,24@18,15@52,19@92,34@75", "images": 4, "reason": "native forms remaining"}
+{"action": "zoom", "zoom": 4, "only": "31@27", "images": 1, "reason": "ӄ vs ђ after чі"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@82", "images": 1, "reason": "глагола біркын"}
+{"action": "zoom", "zoom": 2, "only": "3@35,8@27,11@25,15@30,19@93,20@8,22@33,31@28,33@32,36@30,44@28", "images": 5, "reason": "coordinator batch check: hand-keyed ђ/ӄ/ӈ/ł"}
+{"action": "zoom", "zoom": 4, "only": "33@40,1@93,1@25", "images": 3, "reason": "coordinator: ђ vs ӄ after ө; і́іркын; ре́ечһатја̂"}
+{"action": "zoom", "zoom": 2, "only": "15@25,11@25", "images": 1, "reason": "ł-census-for-editor"}
+{"action": "zoom", "zoom": 4, "only": "4@22", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "5@83", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "17@6", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "17@68", "images": 1, "reason": "ь or ъ, context sweep"}

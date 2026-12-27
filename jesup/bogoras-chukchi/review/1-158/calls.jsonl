@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@92,15@55,22@0,33@100,41@0,42@0", "images": 1, "reason": "check footnote marker glyphs (superscript vs ASCII), bracket after Eskimo., opening/closing quote marks around Ross quotation"}
+{"action": "zoom", "zoom": 4, "only": "15@45,22@2", "images": 1, "reason": "confirm footnote-2 marker glyph after 'Ross,' and confirm opening quote mark shape before 'In some places'"}
+{"action": "sheets", "only": "4-5,21-23", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "15@33,4@2,34@2", "images": 2, "reason": "confirm footnote-2 marker shape after 'Ross,' and check paragraph-initial marks on lines 4 and 34 for consistency with line 22's mark"}
+{"action": "zoom", "zoom": 4, "only": "15@18", "images": 1, "reason": "locate footnote-2 marker glyph after 'Ross,'"}
+{"action": "zoom", "zoom": 4, "only": "42@38", "images": 1, "reason": "check mark between 'a' and 'North' in footnote 2 - possible quote mark or artifact"}

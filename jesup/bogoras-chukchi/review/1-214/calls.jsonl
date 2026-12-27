@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "21@15,21@20,40@75,40@80", "images": 2, "reason": "check apostrophe/stress mark shape in rette'm (L21) and yoro'ñi (L40) Tier-1 forms"}
+{"action": "zoom", "zoom": 4, "only": "40@73", "images": 1, "reason": "confirm final letter of yoro'ñ_ is small-cap ɪ vs dotted i"}
+{"action": "zoom", "zoom": 2, "only": "9@25,9@35,34@45,34@55", "images": 1, "reason": "check 'The-tent' hyphen (print error?) L9, and 'Plate xII' roman numeral case L34"}
+{"action": "zoom", "zoom": 2, "only": "39@55,39@65", "images": 1, "reason": "check 'fill, in' vs 'fill in' - punctuation or artifact dot before 'in the holes'"}

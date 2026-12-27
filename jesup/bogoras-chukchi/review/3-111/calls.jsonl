@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "30@70,30@85,33@20,33@35,33@45,37@65,37@80,38@45", "images": 3, "reason": "check native forms: e'rmecin, aqalile'tkin, pr'nilte diacritics, Ta'lo/Ta'n-nin marks"}
+{"action": "zoom", "zoom": 4, "only": "33@40", "images": 1, "reason": "confirm exact letters in pr'nilte - check for hidden vowel between p/r and stress mark"}
+{"action": "zoom", "zoom": 4, "only": "33@38", "images": 1, "reason": "stress mark after the pr cluster in prnilte: is there a vowel"}

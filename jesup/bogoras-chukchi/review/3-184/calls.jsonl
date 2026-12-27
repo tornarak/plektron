@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "17@80,27@75,41@0,42@10,16@15,19@95", "images": 2, "reason": "verify quote glyphs (curly vs straight), footnote marker superscript at body ref and note opener, and check 'Russi?n' spelling in note line 42"}
+{"action": "zoom", "zoom": 2, "only": "17@0,27@60", "images": 1, "reason": "line 17 opening for closing quote glyph after 'often.'; line 27 footnote marker shape after belt-knives"}
+{"action": "zoom", "zoom": 2, "only": "6@35", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "42", "images": 1, "reason": "which letter is set upside down"}

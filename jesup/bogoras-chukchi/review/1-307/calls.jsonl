@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "26@85,43@0,39@75", "images": 1, "reason": "confirm footnote marker shape (superscript digit vs exclamation) on line 26 and opener line 43; confirm Fig. 171 locant letter on line 39"}
+{"action": "zoom", "zoom": 2, "only": "26@8", "images": 1, "reason": "confirm footnote marker after 'dress,' is superscript digit not exclamation point"}
+{"action": "zoom", "zoom": 4, "only": "30@25", "images": 1, "reason": "check odd punctuation between 'them' and 'out' - period, mid-dot, or artifact"}

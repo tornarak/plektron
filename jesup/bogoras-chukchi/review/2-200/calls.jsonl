@@ -1,0 +1,2 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "10@100,26@55,26@70,27@0,42@0,43@0", "images": 2, "reason": "check footnote markers (ASCII digit vs superscript) at lines 10,26,42,43; verify line 26 punctuation and line 27 caption start"}

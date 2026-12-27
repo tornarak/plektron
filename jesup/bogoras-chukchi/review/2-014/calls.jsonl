@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "8@20,14@60,42@0,42@100,17@0,17@100", "images": 2, "reason": "footnote marker at L8, Cyrillic word at L14, footnote opener+page cite at L42, curly-quote check L17 quote marks rendered as ? in draft"}
+{"action": "zoom", "zoom": 2, "only": "39@0,39@100,41@60,41@100", "images": 1, "reason": "check nested quote type in L39 'the old man.' and single-vs-double quote in L41 masters,"}
+{"action": "zoom", "zoom": 2, "only": "35@25,28@55", "images": 1, "reason": "verify spelling: natives on L35, angry on L28"}
+{"action": "zoom", "zoom": 4, "only": "17@100", "images": 1, "reason": "check for trailing comma after 'of' at end of L17"}

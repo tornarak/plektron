@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "17-19,24-26,41-43", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@100", "images": 1, "reason": "check for fabricated trailing comma after 'and' at line 3 end, per spec warning"}
+{"action": "zoom", "zoom": 2, "only": "5@100", "images": 1, "reason": "check for fabricated trailing comma after 'bites' at line 5 end"}
+{"action": "zoom", "zoom": 4, "only": "5@100", "images": 1, "reason": "confirm whether line 5 ends in comma or semicolon after 'bites'"}
+{"action": "sheets", "only": "5-6", "images": 1}
+{"action": "sheets", "only": "0-15", "images": 1}
+{"action": "sheets", "only": "16-30", "images": 1}
+{"action": "sheets", "only": "31-43", "images": 1}

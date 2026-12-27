@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "18,22-23,40,43-45", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "22@55,22@60,40@45,43@0", "images": 1, "reason": "check yikirga'ulit letterforms, footnote marker after ulit, Cyrillic word in line 40, mystery mark line 43"}
+{"action": "zoom", "zoom": 4, "only": "22@40,22@45,22@50", "images": 2, "reason": "letterforms of yikirga'ulit: dotless i shapes and raised mark"}
+{"action": "zoom", "zoom": 2, "only": "2@0,13@0,16@8,16@60,18@95,21@42,21@68,28@65,29@70", "images": 2, "reason": "verify curly quote glyphs, bracket around [sedentary], line-end punctuation"}
+{"action": "zoom", "zoom": 2, "only": "28@5,28@20", "images": 1, "reason": "quote marks around Nikon at start of line 28"}
+{"action": "zoom", "zoom": 2, "only": "29@88,29@0", "images": 1, "reason": "quote mark before Nokon at line 29 wrap point"}
+{"action": "zoom", "zoom": 4, "only": "40@28,40@33", "images": 2, "reason": "verify Cyrillic letters in burghess class word, check for yat vs e"}
+{"action": "zoom", "zoom": 4, "only": "43@0,43@50", "images": 1, "reason": "identify stray mark in line 43, empty predicted box"}

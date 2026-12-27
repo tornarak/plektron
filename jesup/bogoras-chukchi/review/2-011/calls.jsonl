@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "16-19,27-29,36-38", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "17@0,17@30,18@25,18@35,28@25,28@55,29@10,29@35,37@75", "images": 3, "reason": "check raised marks pê'rkat/pêrka'pêr stress ticks, pêrka(mark)-la'ul superscript identity, ɪ vs i in êtɪ'nvɪt/ê'tɪn/aunra'lɪt/aunra'lɪn, ke'let stress mark"}
+{"action": "zoom", "zoom": 4, "only": "18@30,18@33", "images": 1, "reason": "confirm exact shape of superscript mark(s) between pêrka and -la'ul: laryngeal U+1D4B + stress U+02CA, or single mark"}
+{"action": "zoom", "zoom": 2, "only": "21@100,22@100", "images": 1, "reason": "verify trailing comma at line end for lines 21 and 22, flagged by proposal check as absent from draft"}
+{"action": "zoom", "zoom": 4, "only": "22@100", "images": 1, "reason": "confirm presence/absence of trailing comma at very end of line 22 after 'view'"}
+{"action": "zoom", "zoom": 4, "only": "21@100", "images": 1, "reason": "confirm presence of trailing comma at very end of line 21 after Bowlder-Men"}

@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "3-7,22-29,31-34", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "5@0-15", "images": 1, "reason": "check raised mark shape in Kuva'r, personal name, stress vs acute-over-vowel"}
+{"action": "zoom", "zoom": 4, "only": "32@80,32@0", "images": 1, "reason": "check punctuation after 'just now.' before em dash - literal ? or closing curly quote; and opening mark of line 33 guillemet vs curly quote"}
+{"action": "zoom", "zoom": 2, "only": "11@100", "images": 1, "reason": "verify trailing comma after 'Of course' at line end, flagged as commonest fabrication"}

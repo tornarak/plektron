@@ -1,0 +1,12 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@0,1@100,2@70,7@50,28@0,29@100,34@50,36@50,40@80,43@0,44@0,44@50", "images": 5, "reason": "native forms, differ lines, dashes"}
+{"action": "zoom", "zoom": 2, "only": "40@30,40@45,8@0", "images": 2, "reason": "native name on line 40; 8 line head"}
+{"action": "zoom", "zoom": 2, "only": "10@50,21@50,23@50,30@50,36@25,27@65,43@85", "images": 2, "reason": "stray hyphen boxes; ellipsis; line-43 tail"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "1@30", "images": 1, "reason": "coordinator: first letter of Ӄо́"}
+{"action": "zoom", "zoom": 4, "only": "1@12", "images": 1, "reason": "coordinator: first letter of Ӄо́, re-aimed"}
+{"action": "zoom", "zoom": 4, "only": "2@22", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "11@34", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "17@83", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "25@84", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "33@30", "images": 1, "reason": "ь or ъ, context sweep"}

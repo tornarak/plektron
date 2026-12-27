@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "9-11,18-20,42-43", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "19@60", "images": 1, "reason": "check mark between 'of' and 'the' - hyphen, dot, or artifact"}
+{"action": "zoom", "zoom": 2, "only": "43@40,43@0", "images": 1, "reason": "confirm footnote figures list digits and superscript opener"}
+{"action": "zoom", "zoom": 2, "only": "3@55", "images": 1, "reason": "check mark between 'bark' and 'with' - possible artifact like line 19"}

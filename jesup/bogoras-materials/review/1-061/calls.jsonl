@@ -1,0 +1,14 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@10,10@25,15@20,16@20,16@45,19@85,20@25,22@35,22@75,25@25,28@20,30@25,31@50,32@10,35@70,37@25,37@80,38@85,39@85,41@25,42@80", "images": 8, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 4, "only": "16@12,16@38,20@28,30@38,30@58,37@58,38@82,28@27", "images": 8, "reason": "marks: circumflex/acute, ђ vs ӄ, caron, о́ vs б, п vs и, с cedilla"}
+{"action": "zoom", "zoom": 2, "only": "1@92,19@80,31@25,41@15,15@38", "images": 2, "reason": "tail of 1, comma on 19, head of tыныӄоӄ, талаӄун, кэlílы"}
+{"action": "zoom", "zoom": 2, "only": "6@58,33@5,34@20,34@38,12@45,42@42", "images": 2, "reason": "dash in 5-8 and 33; marks in эвічууррыка, Выниманіе; иголъ"}
+{"action": "zoom", "zoom": 4, "only": "7@19", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "8@41", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "13@42", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "35@39", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "19@80", "images": 1, "reason": "check translator-flagged misprint"}
+{"action": "zoom", "zoom": 4, "only": "19@81", "images": 1, "reason": "blind witness j026"}
+{"action": "zoom", "zoom": 2, "only": "19", "images": 1, "reason": "blind witness j026"}

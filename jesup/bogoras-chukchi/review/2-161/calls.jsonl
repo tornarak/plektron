@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "19@0,19@35,31@60", "images": 1, "reason": "line19 opening single-quote before 'faculties' with no visible close; line31 'mav' vs printed 'may'"}
+{"action": "zoom", "zoom": 2, "only": "15@22,15@95,16@64,14@88,17@95", "images": 2, "reason": "check quote-mark shapes/placement around 'fatigued?' close, 'I do' open, exertion close, Why open, bashful close"}
+{"action": "zoom", "zoom": 2, "only": "16@15,16@30", "images": 1, "reason": "check single-quote shape around 'spirits' - curly vs straight"}
+{"action": "zoom", "zoom": 2, "only": "20@13,27@54", "images": 1, "reason": "loanword mark check"}

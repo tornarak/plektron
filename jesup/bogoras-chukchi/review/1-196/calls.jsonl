@@ -1,0 +1,3 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "15@80,31@75,41@0,43@0,22@75,42@50", "images": 2, "reason": "verify footnote marker glyphs (lines 15,31,41,43), stray mark after 'by' on line 22, hyphenation 'length-of' on line 42"}
+{"action": "zoom", "zoom": 2, "only": "41@85,41@100", "images": 1, "reason": "check hyphenation 'length-of' at end of line 41, printer error or line-break hyphen"}

@@ -1,0 +1,3 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6@55,6@65", "images": 1, "reason": "check qe'pel mark: stress U+02CA vs apostrophe, per §4 default is stress"}
+{"action": "zoom", "zoom": 2, "only": "5@55,5@70", "images": 1, "reason": "check 'hand-bal(l)s' spelling — mz draft reads hand-balss, verify against print"}

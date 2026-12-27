@@ -1,0 +1,11 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "10@25,1@0,1@50,1@100,13@70,21@70,28@10,30@40,32@5,32@60,36@10,37@5,38@50,39@30", "images": 6, "reason": "native form l10, differ lines, dashes, quotes, footnote"}
+{"action": "zoom", "zoom": 2, "only": "10@40,10@55,1@85,13@10", "images": 2, "reason": "native form Эђэ́ј; отця/отня; dash after ?"}
+{"action": "zoom", "zoom": 2, "only": "11@28,2@85", "images": 1, "reason": "native form Эђэ́ј; отця/отня"}
+{"action": "zoom", "zoom": 2, "only": "39", "images": 1, "reason": "w and acute in footnote name"}
+{"action": "zoom", "zoom": 2, "only": "10@33", "images": 1, "reason": "recheck: typed key against the print"}
+{"action": "zoom", "zoom": 2, "only": "1@3,9@3,10@3,20@3,30@3,38@3", "images": 2, "reason": "does each box hold the text keyed at its index"}
+{"action": "zoom", "zoom": 2, "only": "2@3,11@3,38@3,40@3", "images": 2, "reason": "after the shift: does each box hold its keyed text"}
+{"action": "zoom", "zoom": 2, "only": "10@3,40@3", "images": 1, "reason": "restored pairing check"}
+{"action": "zoom", "zoom": 4, "only": "32@36", "images": 1, "reason": "ь or ъ, context sweep"}

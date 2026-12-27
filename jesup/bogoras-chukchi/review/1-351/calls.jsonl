@@ -1,0 +1,13 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "11-13,42-45", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "12@18,12@22,12@38,12@42,43@30,43@34", "images": 3, "reason": "check stress mark and small-cap letterforms in A'ni vai (line 12) and mñê-ga'LE (line 43)"}
+{"action": "zoom", "zoom": 4, "only": "43@36,43@40", "images": 1, "reason": "check LE letterforms in mñê-ga'LE, line 43"}
+{"action": "zoom", "zoom": 2, "only": "43@20", "images": 1, "reason": "confirm whether closing quote after ceremonial bird is single or double curly"}
+{"action": "zoom", "zoom": 2, "only": "42@0,45@0,3@100,7@100,29@100", "images": 1, "reason": "confirm footnote markers superscript vs ascii digit, at openers and references"}
+{"action": "zoom", "zoom": 2, "only": "19@0,28@30", "images": 1, "reason": "confirm apostrophe glyph shape in CHILDREN'S and elk's"}
+{"action": "zoom", "zoom": 2, "only": "27@55", "images": 1, "reason": "confirm apostrophe glyph in elk's track, line 27"}
+{"action": "zoom", "zoom": 4, "only": "13@45", "images": 1, "reason": "check odd mark between that and the on line 13"}
+{"action": "zoom", "zoom": 4, "only": "13@60", "images": 1, "reason": "check odd mark between that and the on line 13, further right"}
+{"action": "zoom", "zoom": 4, "only": "43@33", "images": 1, "reason": "compare LE height against full-cap T in The immediately following, to confirm small-cap status"}
+{"action": "zoom", "zoom": 4, "only": "43@38", "images": 1, "reason": "see LE and following The for height comparison"}
+{"action": "zoom", "zoom": 4, "only": "43@36", "images": 1, "reason": "check g in mñê-ga'LE for dot below, contrast against g in Anthropologist same footnote block"}

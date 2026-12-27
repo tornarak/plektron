@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "38@27,38@31,44@26,44@31", "images": 2, "reason": "check raised mark in wa_pak / e-lhi-wa_pak footnote forms, stress vs apostrophe"}
+{"action": "zoom", "zoom": 4, "only": "14@65", "images": 1, "reason": "check whalebone! vs whalebone with superscript footnote 1 marker"}
+{"action": "zoom", "zoom": 4, "only": "38@0", "images": 1, "reason": "check footnote opener marker at start of line 38, ASCII digit vs superscript"}
+{"action": "zoom", "zoom": 4, "only": "35@100", "images": 1, "reason": "check line-final comma after 'animal' on line 35"}

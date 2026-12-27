@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "7,35,43", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "7@22,43@8", "images": 1, "reason": "read Cyrillic pre-reform word boyar-son title (line7) and footnote 4 opening Cyrillic word (line43) precisely"}
+{"action": "zoom", "zoom": 4, "only": "43@11", "images": 1, "reason": "distinguish last letters of Cyrillic word after Полтретья- : дцать vs дцзть"}
+{"action": "zoom", "zoom": 2, "only": "33@75", "images": 1, "reason": "check punctuation after 'Ivan Zerkalnikov' - period vs comma before Athanase"}
+{"action": "zoom", "zoom": 2, "only": "4@85", "images": 1, "reason": "check spacing between colon and footnote marker 1 at end of line 4"}
+{"action": "zoom", "zoom": 2, "only": "21@100", "images": 1, "reason": "verify line-final punctuation after 'The next day'"}
+{"action": "zoom", "zoom": 4, "only": "43@12", "images": 1, "reason": "Cyrillic numeral: з or а in -дцать"}

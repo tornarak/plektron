@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-4,14-16,29-32,34-38", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "15@75,35@5,35@45,36@60,37@5,37@75", "images": 2, "reason": "read Tier-1 diacritics: Ta'n.nin dot/small-cap i, Cawcuwa't caron+stress, En.ke'kinet small-cap E, eigi'sqilit small-caps, aiva'Laet small-cap L and superscript mark"}
+{"action": "zoom", "zoom": 4, "only": "37@8,36@52", "images": 1, "reason": "check dot-below on g in eigi'sqilit and capital vs small-cap E in En.ke'kinet"}
+{"action": "zoom", "zoom": 4, "only": "37@10", "images": 1, "reason": "confirm dot-below on g in eigi'sqilit, close crop on the g itself"}
+{"action": "zoom", "zoom": 2, "only": "20@45,27@30", "images": 1, "reason": "check odd apostrophe in poorest'of and stray dot before their"}
+{"action": "zoom", "zoom": 4, "only": "35@62", "images": 1, "reason": "confirm exact stress mark position in Ai'wanat"}
+{"action": "zoom", "zoom": 2, "only": "40@97", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "35@100,36@0", "images": 1, "reason": "hyphen after wotênqa at line end"}

@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "5-9,12-14,19-24,33-39", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "7@64,13@70,21@8,22@12,36@22,36@66,37@18,37@75,38@60,39@2,39@10,39@38", "images": 3, "reason": "read Tier-1 raised-mark forms: I'lla, Eme'mqut, Kilu', Eti'nvala?n, eti'nvilin, e'tin, ka'la, ke'lE, ke'let, and stray mark before line 39"}
+{"action": "zoom", "zoom": 4, "only": "39@5,36@24,38@65", "images": 2, "reason": "resolve stray mark before heading KE'LET, superscript mark in Eti'nvala?n, and final vowel case in ke'lE"}
+{"action": "zoom", "zoom": 4, "only": "36@20", "images": 1, "reason": "check for dot-below diacritic on t in Eti'nvala(?)n word-initial cluster"}
+{"action": "sheets", "only": "2,7,16,23,33,40-45", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "23@68", "images": 1, "reason": "check spacing between closing quote, footnote marker 4, and following word on line 23"}
+{"action": "zoom", "zoom": 2, "only": "21@3", "images": 1, "reason": "loanword mark check"}

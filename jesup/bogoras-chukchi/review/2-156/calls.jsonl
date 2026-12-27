@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "18-20,21-23,23-26,26-28,30-32,40-42", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "19@58,21@22,23@19,23@36,25@13,27@68,31@66,41@49", "images": 2, "reason": "read Tier-1 forms: Gıyewte'hın, Ye'tılın, ke'lᴇ + tıle'ᵋkele'lın, Kı'mıqäi, Te'lpıñä, Kora'whê, ke'let"}
+{"action": "zoom", "zoom": 4, "only": "23@20", "images": 1, "reason": "confirm small-cap E vs regular E in ke'lE, and shape of superscript mark before kele in tıle'?kele'lın"}
+{"action": "zoom", "zoom": 2, "only": "26@100,43@0", "images": 1, "reason": "confirm footnote marker shape (superscript digit vs bracket) at line-end cause. and note opener"}
+{"action": "zoom", "zoom": 2, "only": "15@100", "images": 1, "reason": "confirm printer's error 'ot' vs 'of' at line end"}
+{"action": "zoom", "zoom": 4, "only": "15@96", "images": 1, "reason": "line-final ot vs of: recognizer f/t slip corrected on 2-142 and 2-150, kept as printer's error here"}

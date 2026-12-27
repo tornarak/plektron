@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "0-2,9-11,15-17,23-25,37-39,41-43", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "40@0,40@25,40@50,40@75,40@100", "images": 2, "reason": "line 40 mz text has many spurious commas (relatives, in, the place, nor, had he any team, of his, own with,) - verify actual punctuation against raster"}
+{"action": "zoom", "zoom": 4, "only": "16@15,16@25", "images": 1, "reason": "check stray dot between 'adopted' and 'exclusively' - punctuation or artifact"}
+{"action": "zoom", "zoom": 4, "only": "43@30,43@50", "images": 1, "reason": "verify 'Materlals' vs 'Materials' spelling in footnote 3"}
+{"action": "zoom", "zoom": 2, "only": "30@85,30@100", "images": 1, "reason": "verify trailing comma after 'while' at end of line 30 - draft has none, flagged as commonest fabrication"}

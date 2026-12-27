@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "33@40,33@50,33@60,16@95,32@25,35@60", "images": 2, "reason": "native word 'gina'n/gmna'n' at line 33; footnote marker 1 after 'prosperity.' line 16; footnote marker 2 after 'biting' line 32; check 'amohg' spelling line 35"}
+{"action": "zoom", "zoom": 2, "only": "16@55,16@60", "images": 1, "reason": "locate footnote marker 1 after 'prosperity.' mid-line 16"}
+{"action": "zoom", "zoom": 2, "only": "42@0,43@0", "images": 1, "reason": "check footnote opener markers are superscript sorts on lines 42 and 43"}
+{"action": "zoom", "zoom": 4, "only": "33@34", "images": 1, "reason": "check word-initial g in gɪna'n for dot-below at 4x per advisory prompt"}
+{"action": "zoom", "zoom": 4, "only": "33@45,32@22", "images": 1, "reason": "bare g in ginan against plain g in biting on the line above"}

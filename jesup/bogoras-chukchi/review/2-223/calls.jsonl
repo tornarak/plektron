@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@100,4@100,29@55,31@95,39@70,39@78,41@0,41@25,41@50,41@75,41@95", "images": 3, "reason": "confirm footnote marker shapes (superscript vs ASCII) at lines 3,4,29,31,41; confirm curly-quote pair around Being on line 39"}
+{"action": "zoom", "zoom": 2, "only": "39@20,39@30,39@40", "images": 1, "reason": "confirm quote mark shapes (curly vs straight) around Being on line 39"}
+{"action": "sheets", "only": "41-42", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "23@38", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 4, "only": "23@38", "images": 1, "reason": "loanword mark check"}

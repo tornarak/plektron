@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "0-1,8-11,40-44", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "0@10,8@92", "images": 1, "reason": "check stray vertical mark after 'head' on line 0 and after 'instrument' on line 8 - artifact or letter"}
+{"action": "zoom", "zoom": 2, "only": "41@55", "images": 1, "reason": "confirm 'Koryak' spelling in footnote citation"}

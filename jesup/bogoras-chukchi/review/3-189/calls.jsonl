@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "16@65,18@95,29@55,32@60,43@100,46@45,46@55,41@10", "images": 2, "reason": "check nested quote marks (16,18), possible diacritic on 'stopped' (29), possible printer error 'corcerning' (32), stray mark after Jochelson (43), Yukaghir term ma'rxid-u'o apostrophes (46), opening quote style line 41 (41)"}
+{"action": "zoom", "zoom": 4, "only": "18@25,31@60,29@60,46@40", "images": 2, "reason": "closing quote after 'back.' line18 (need exact placement); 'corcerning' spelling check line31; diacritic-looking mark over stopped line29; Yukaghir apostrophe/stress-mark shape line46"}
+{"action": "zoom", "zoom": 2, "only": "19@55,41@95,46@95", "images": 1, "reason": "check stray dot after 'water.' line19; closing quote shape line41; footnote marker superscript after maiden) line46"}
+{"action": "zoom", "zoom": 2, "only": "43@98", "images": 1, "reason": "verify line-final comma after Jochelson against draft mismatch flagged by proposal check"}
+{"action": "zoom", "zoom": 2, "only": "29@54,35@39,36@33", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 4, "only": "29@54", "images": 1, "reason": "loanword mark check"}

@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "10-14,37-41", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "12@8,12@14,12@20,39@2,39@8", "images": 2, "reason": "verify Tier-1 forms: E'rmec in ti'myo (line12) and li'n~ilit (line39) - check ı vs ɪ, stress marks, caron"}
+{"action": "zoom", "zoom": 4, "only": "12@45,12@55,39@8", "images": 2, "reason": "confirm dotless-I glyph height/serif: small-cap I (inventory ɪ) vs plain i, in 'ın' and 'tı'myo' and 'lıñılıt'"}
+{"action": "zoom", "zoom": 2, "only": "14@0,8@55", "images": 1, "reason": "check stray mark after 'feel' line14 (artifact or real punctuation) and punctuation mark after 'blood-revenge' line8"}

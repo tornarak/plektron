@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "7@30,21@55,27@10,27@35,6@100,38@0,10@75,34@75", "images": 2, "reason": "verify native forms Ainanwa't/Va'irgin/Kesute'hin/O'nmilin, footnote marker superscript, quote curliness"}
+{"action": "zoom", "zoom": 4, "only": "27@15,21@62", "images": 1, "reason": "confirm raised mark shape in Ke[?]ute'hin (ᵋ vs modifier-s) and g-dot in Va'irgin"}
+{"action": "zoom", "zoom": 4, "only": "21@48", "images": 1, "reason": "check g-dot in Va'irgin word, need earlier position in line"}
+{"action": "zoom", "zoom": 2, "only": "4@95,34@92,35@0", "images": 1, "reason": "check line-end punctuation: trailing comma after 'returned to', closing quote after 'who are you'"}
+{"action": "zoom", "zoom": 2, "only": "34@45", "images": 1, "reason": "check closing quote mark after 'who are you' on line 34"}
+{"action": "zoom", "zoom": 4, "only": "27@22", "images": 1, "reason": "unattested name Ke+raised mark: laryngeal U+1D4B or the U+02E2 lookalike"}

@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "3-5,11-14,25-27", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "4@18,12@63,13@48,14@10,6@7,7@45", "images": 3, "reason": "check Tier-1 forms gi'Li-qai'ut, kirne'-tu'mgit, taka'lhit for small-cap letters; check footnote marker shapes at lines 6,7,14"}
+{"action": "zoom", "zoom": 4, "only": "12@78,13@63", "images": 1, "reason": "read full Tier-1 forms kirne'-tu'mgit (line12) and taka'lhit (line13) - need the word itself past what previous crop showed"}
+{"action": "zoom", "zoom": 4, "only": "12@82", "images": 1, "reason": "check for dot below g in word-final -mgit (kirne'-tu'mgit) per section 5.1 prior"}
+{"action": "zoom", "zoom": 2, "only": "37@95,40@95", "images": 1, "reason": "check trailing comma at line end for lines 37 and 40 - suspect fabricated terminal punctuation per known bug pattern"}
+{"action": "zoom", "zoom": 2, "only": "31@100", "images": 1, "reason": "verify trailing comma after 'hearth' at line 31 flagged by proposal check as fabricated"}
+{"action": "zoom", "zoom": 4, "only": "4@8-35", "images": 1, "reason": "g in gi'Li-qai'ut: bare or dotted"}

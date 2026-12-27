@@ -1,0 +1,11 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "12-26,27-36,40-43", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "13@25,21@8,25@4,29@12,29@40,31@30,31@58,32@15,34@88,35@35,42@15", "images": 3, "reason": "verify Tier-1 forms: small-cap I vs i, middle dot, onglide mark, stress placement"}
+{"action": "zoom", "zoom": 4, "only": "21@6,25@2,42@8", "images": 2, "reason": "confirm raised mark after lu' (onglide vs laryngeal) and check for diacritic under r in kama'gritin"}
+{"action": "zoom", "zoom": 2, "only": "3@55,5@25", "images": 1, "reason": "check spurious hyphen after 'branch' and apostrophe after 'Fig.' - print or artifact"}
+{"action": "zoom", "zoom": 4, "only": "34@85,35@42", "images": 1, "reason": "confirm dotted i vs dotless small-cap ɪ in gukin and tu'mgin suffixes"}
+{"action": "zoom", "zoom": 2, "only": "29@8,32@22,34@84,35@30,35@46,42@14", "images": 2, "reason": "check for dot below g in bare -gɪn/-mgɪn suffixes and g in gɪnrɪre-/kama'gritin, per §5.1 bare-g prior"}
+{"action": "zoom", "zoom": 4, "only": "29@8,33@30,36@40", "images": 2, "reason": "check the g of gi_nri_re'ti_li_n, -tu'mgi_n, lei'gu- for a dot below"}
+{"action": "zoom", "zoom": 4, "only": "12,13,15,21,24,25", "images": 7, "reason": "second witness over tier-1 lines"}
+{"action": "zoom", "zoom": 2, "only": "21,24,25,29,31,32,34,35", "images": 3, "reason": "second witness over tier-1 lines"}
+{"action": "zoom", "zoom": 2, "only": "40,41,42", "images": 1, "reason": "second witness"}

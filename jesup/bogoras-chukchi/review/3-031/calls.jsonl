@@ -1,0 +1,12 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "7-19,32-34,41", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "8@6,8@10,16@0", "images": 2, "reason": "check small-cap letters and apostrophe/stress mark in name Eli'hiki / ELI'HIKI"}
+{"action": "zoom", "zoom": 4, "only": "8@9", "images": 1, "reason": "check dot on first i and whether h/k are small-cap in Eli'hiki"}
+{"action": "zoom", "zoom": 4, "only": "11@73,12@10,15@0,7@92", "images": 2, "reason": "check raised marks in Rultu'wgi, U'nkuul, Ainanwa't for stress vs apostrophe and n-tilde"}
+{"action": "zoom", "zoom": 4, "only": "3@100,33@62,45@0,48@0", "images": 2, "reason": "confirm footnote marker superscript digits at wrath[1], father[2], and note openers 1/2"}
+{"action": "zoom", "zoom": 4, "only": "33@40", "images": 1, "reason": "confirm superscript 2 after father comma"}
+{"action": "zoom", "zoom": 4, "only": "24@78,24@88,32@42,32@84", "images": 2, "reason": "check curly single-quote marks around nested speech 'Tighten it on me' and 'turn the knife aside'"}
+{"action": "zoom", "zoom": 4, "only": "24@60", "images": 1, "reason": "check opening quote mark before Tighten"}
+{"action": "zoom", "zoom": 4, "only": "32@66", "images": 1, "reason": "check closing quote mark after aside"}
+{"action": "zoom", "zoom": 4, "only": "39@60", "images": 1, "reason": "check punctuation mark after father in line 39, comma or period"}
+{"action": "zoom", "zoom": 4, "only": "8@10,8@42", "images": 1, "reason": "E,L,i'hi_ki_: small-cap initials and whether the stressed vowel is dotted, against quantity"}

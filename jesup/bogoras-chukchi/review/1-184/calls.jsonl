@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "15@60,15@75,21@88", "images": 1, "reason": "check Kei'ñu-we'em apostrophes/tilde and Fig. 51 b locant"}
+{"action": "zoom", "zoom": 2, "only": "27@95,43@0", "images": 1, "reason": "check footnote marker glyph at line 27 end and line 43 opener"}
+{"action": "zoom", "zoom": 4, "only": "15@43,15@52", "images": 1, "reason": "confirm Kei'nu-we'em raised marks are stress U+02CA not straight apostrophe"}

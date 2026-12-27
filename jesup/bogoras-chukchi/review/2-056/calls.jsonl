@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "6-7,17-20,26-27,30-31", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6@15,6@25,26@88,30@85", "images": 1, "reason": "check Ku'rgu-ne'ut marks (stress vs apostrophe, g-dot) and vice versa diacritic (acute vs circumflex)"}
+{"action": "zoom", "zoom": 4, "only": "30@88", "images": 1, "reason": "distinguish acute vs circumflex on vice versa, line 30, compare with circumflex on line 26"}
+{"action": "sheets", "only": "28-29,32-33,40-42", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "7@60,26@85,30@90,6@25", "images": 2, "reason": "verify role vs role-circumflex and vice versa vs versa-circumflex, all edited to plain"}
+{"action": "zoom", "zoom": 2, "only": "19", "images": 1, "reason": "review pass: kelet"}
+{"action": "zoom", "zoom": 2, "only": "7@53,26@95,30@95", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 4, "only": "30@95", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "26@95,30@95", "images": 1, "reason": "versâ vs versá: which accent the print sets"}

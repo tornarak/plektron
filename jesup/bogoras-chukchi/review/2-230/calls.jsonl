@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-4,6-9,13,27-31,35-37", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "7@55,9@8,9@70,13@30,36@8", "images": 2, "reason": "check tilde on rekken final n / qo'tergin ending / misqan small caps / attack-by capitalization / ne'ut tilde"}
+{"action": "zoom", "zoom": 4, "only": "13@48", "images": 1, "reason": "check case of 'by' after ATTACK - small caps or mixed case bY"}
+{"action": "zoom", "zoom": 2, "only": "34@0", "images": 1, "reason": "check quote mark style at start of line 34 - angled guillemet or curly open quote"}
+{"action": "zoom", "zoom": 2, "only": "25@8,27@45", "images": 1, "reason": "verify question mark after 'Where from' and check odd period before 'a Woman' on line 27"}
+{"action": "zoom", "zoom": 2, "only": "33@60,34@55", "images": 1, "reason": "verify punctuation after 'Who is there' and 'Where from' on lines 33-34"}
+{"action": "zoom", "zoom": 4, "only": "9@25", "images": 1, "reason": "check for dot below g in Qo'tergin, and confirm i vs ɪ shape"}
+{"action": "zoom", "zoom": 4, "only": "3@72", "images": 1, "reason": "confirm small-cap E vs ASCII E in ke'lE"}
+{"action": "zoom", "zoom": 4, "only": "7@32,28@8,30@58", "images": 2, "reason": "rekken vs corpus rekken~; and two names that disagree with 2-206's spellings"}

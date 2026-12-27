@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "7@70,7@95,10@10,10@25,34@5,34@12,39@50,5@95,13@0,29@95,33@90", "images": 4, "reason": "native forms Кэlє, Кalє, Карађэлэн, Нэўміріт; differ lines"}
+{"action": "zoom", "zoom": 2, "only": "33@45,14@40,19@60", "images": 2, "reason": "comma spacing, hyphen in изъ-подъ, dash spacing"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6@0,6@85,16@45", "images": 2, "reason": "possible accent on Како in line 6, stray marks"}
+{"action": "zoom", "zoom": 2, "only": "6@5,6@62,16@45,39@20", "images": 2, "reason": "Kako acute, breve over a in Russian, mark over P, hooked N in footnote"}
+{"action": "zoom", "zoom": 2, "only": "34@20", "images": 1, "reason": "second vowel of Karawgelen, a or a-diaeresis"}
+{"action": "zoom", "zoom": 4, "only": "34@14", "images": 1, "reason": "dots under the acute on second vowel"}
+{"action": "zoom", "zoom": 4, "only": "23@7", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "32@6", "images": 1, "reason": "ь or ъ, context sweep"}

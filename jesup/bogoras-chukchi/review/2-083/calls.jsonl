@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2,9,19-22", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@75,9@10,9@35,19@45,21@25", "images": 2, "reason": "read Tier-1 forms: ora'wêrat mark, Ena'attè accent+small-cap, ve'lvi-le'ut small-cap i, wolf's-head onglide+ring mark"}
+{"action": "zoom", "zoom": 4, "only": "21@30,2@62", "images": 1, "reason": "identify superscript mark between i and h in (ei_h-le'ut); confirm dot-below l in wêrat"}
+{"action": "zoom", "zoom": 2, "only": "9@0,23@55,32@22", "images": 1, "reason": "confirm Ena'atte initial small-cap+accent shape; read Fig 237/249 sub-letter (digit vs italic b); check stray mark after 'and' in line 32"}
+{"action": "zoom", "zoom": 2, "only": "26@75,29@75", "images": 1, "reason": "verify Fig. 252 and Fig. 249 sub-letter identity, since 237/249 b was misread as digit 5/6 elsewhere"}
+{"action": "zoom", "zoom": 2, "only": "28@95,35@60,37@30", "images": 1, "reason": "check stray marks near line-end of 28 (after 'the'), near comma in 35, and after 'chance' in 37"}
+{"action": "zoom", "zoom": 4, "only": "2@68", "images": 1, "reason": "distinguish lowercase l+dot-below vs small-cap L+dot-below in ora'we_at, cf. lexicon match oraˊwêʟ̣at 'genuine men'"}
+{"action": "zoom", "zoom": 2, "only": "2,9,19,21", "images": 2, "reason": "second witness"}

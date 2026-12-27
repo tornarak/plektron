@@ -1,0 +1,21 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@50,3@50,6@60,8@60,9@50,11@60,12@70,15@50,17@0,18@50,19@80,20@40,22@60,25@60,37@40,40@10", "images": 8, "reason": "native Кэӈычвэў lines, differ lines, accents"}
+{"action": "zoom", "zoom": 2, "only": "15@62,17@5", "images": 1, "reason": "Кэӈычвэў accent and hook"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "14@62,16@0,5@85", "images": 2, "reason": "Кэӈычвэў lines in numbered indices; надо"}
+{"action": "zoom", "zoom": 2, "only": "2@3,3@3,10@3,20@3,27@3,28@3,35@3", "images": 4, "reason": "does each box hold the text keyed at its index"}
+{"action": "zoom", "zoom": 2, "only": "11@5,12@5,45@5,13@5,43@50,41@20", "images": 3, "reason": "what each box holds after the editor's corrections"}
+{"action": "zoom", "zoom": 2, "only": "2@3,8@3,13@3,26@3", "images": 2, "reason": "after the move: each box holds its keyed text"}
+{"action": "zoom", "zoom": 4, "only": "40@89", "images": 1, "reason": "ь or ъ, sample"}
+{"action": "zoom", "zoom": 4, "only": "8@51", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "16@55", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "39@97", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "13@80", "images": 1, "reason": "check translator-flagged misprint"}
+{"action": "zoom", "zoom": 4, "only": "13@82", "images": 1, "reason": "с or е in се"}
+{"action": "zoom", "zoom": 4, "only": "13@74", "images": 1, "reason": "blind witness j071"}
+{"action": "zoom", "zoom": 4, "only": "13", "images": 6, "reason": "blind witness j071"}
+{"action": "zoom", "zoom": 2, "only": "13", "images": 2, "reason": "blind witness j071"}
+{"action": "zoom", "zoom": 4, "only": "13@74", "images": 2, "reason": "blind witness j071 spot"}
+{"action": "zoom", "zoom": 4, "only": "13@84", "images": 1, "reason": "blind witness recheck"}
+{"action": "zoom", "zoom": 2, "only": "13@75", "images": 1, "reason": "Схватилъ се or ее"}

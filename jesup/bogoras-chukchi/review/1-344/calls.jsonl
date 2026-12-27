@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "19@15,19@55,35@100,43@0,9@30", "images": 2, "reason": "line19: Tier-1 forms u'lvɪlɪn/viri'tɪlɪn - check ɪ small-caps vs i, apostrophe vs stress; line35: footnote marker at tail (superscript vs '!'); line43: footnote opener digit; line9: mid-dot between who/compete"}
+{"action": "zoom", "zoom": 4, "only": "19@22,19@62", "images": 1, "reason": "confirm i vs small-cap ɪ in u'lvɪlɪn and viri'tɪlɪn, and apostrophe vs stress mark shape"}
+{"action": "zoom", "zoom": 2, "only": "37@20", "images": 1, "reason": "check for stray period after 'man' before 'having' — composite appears to show 'A man. having' but machine draft has no period"}
+{"action": "zoom", "zoom": 2, "only": "36@35", "images": 1, "reason": "check for stray dot between 'usual' and 'method' matching artifacts seen on lines 9 and 37"}

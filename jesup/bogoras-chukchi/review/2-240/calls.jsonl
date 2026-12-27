@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@100,27@85,27@100,42@0", "images": 1, "reason": "check footnote marker after 'removed.', closing quote shape after 'warm water.', and footnote opener marker"}
+{"action": "zoom", "zoom": 2, "only": "2@45,2@50,27@5,27@10,27@15", "images": 2, "reason": "locate footnote marker after 'removed.' and closing quote after 'warm water.'"}
+{"action": "zoom", "zoom": 4, "only": "42@0", "images": 1, "reason": "confirm footnote opener marker is superscript 1"}
+{"action": "sheets", "only": "3-7", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "3@12,3@16", "images": 1, "reason": "check stray mark after 'but' - artifact or apostrophe"}

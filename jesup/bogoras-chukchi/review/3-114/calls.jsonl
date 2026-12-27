@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-5,13-21,30-33,37-40", "images": 2}
+{"action": "zoom", "zoom": 4, "only": "2@32,3@2,15@66,17@34,17@48,19@60,21@63,30@65,30@86,32@19,37@85", "images": 6, "reason": "identify raised mark after E in Eole'nnut / A-forms (stress vs laryngeal vs uncatalogued), caron+stress in Cr'mkil, stress placement in Nankacha't and Omva'an, palatalization dot in Ta'n-nit, mark in Yirkitowa'Laen"}
+{"action": "sheets", "only": "34-44", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "37@70-100", "images": 1, "reason": "compare height of L in Yirkitowa'Laen against initial Y and body text capitals, to decide ASCII capital L vs small-cap L (section 2.3 medial rule)"}
+{"action": "zoom", "zoom": 2, "only": "37@0,37@85", "images": 1, "reason": "compare cap heights of Y (word-initial) and L (word-medial) in same line at consistent scale"}

@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "9-14,21,29-30", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "10@8", "images": 1, "reason": "check stray mark after 'to' - period or artifact"}
+{"action": "zoom", "zoom": 4, "only": "29@60,29@75", "images": 2, "reason": "confirm quote curliness and footnote marker spacing around assistants/guardians"}
+{"action": "zoom", "zoom": 2, "only": "29@35", "images": 1, "reason": "confirm curly opening quote before guardians"}

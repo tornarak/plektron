@@ -1,0 +1,23 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "24-36", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "26@0-40,28@0-40", "images": 1, "reason": "read exact letters/marks in Atci'irgin and Ro'chilin"}
+{"action": "sheets", "only": "37-53", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "44@0-40,48@0-40,53@0-40", "images": 1, "reason": "check small-cap A in Pe'lqAnti, umlaut in Hi'uqai, and g-dot in Girgo'l"}
+{"action": "zoom", "zoom": 4, "only": "53@30-70", "images": 1, "reason": "check whether second g in Girgo'l carries a dot below, medial g not the initial one"}
+{"action": "sheets", "only": "55-72", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "70@0-30,72@0-20", "images": 1, "reason": "confirm circumflex vs grave accent on e in Qê'rginto / Qêrgukwa't"}
+{"action": "zoom", "zoom": 2, "only": "66@0-30,67@0-30,68@0-35,69@0-30", "images": 1, "reason": "confirm stress mark placement and n-tilde in Tñe- name compounds"}
+{"action": "zoom", "zoom": 2, "only": "2@0-20,17@30-70,73@0-100,74@85-100", "images": 2, "reason": "check footnote marker superscript, men-whom punctuation, Uni'sak stress, and closing quote before (I, p. 218)"}
+{"action": "zoom", "zoom": 4, "only": "26@50-90,50@0-40", "images": 1, "reason": "check for dot below g in -rgin suffix (Atci'irgin, Vaa'lirgin)"}
+{"action": "zoom", "zoom": 4, "only": "26@10-35", "images": 1, "reason": "check for dot below g in Atci'irgin suffix -rgin"}
+{"action": "zoom", "zoom": 2, "only": "12@40-70,15@55-85", "images": 1, "reason": "check apostrophe glyph shape (curly vs straight) in child's / mother's"}
+{"action": "zoom", "zoom": 2, "only": "7@90-100,12@90-100", "images": 1, "reason": "verify whether line 7 and line 12 actually end with a comma in print"}
+{"action": "zoom", "zoom": 4, "only": "66@18", "images": 1, "reason": "the page's one bare g; 2-244 sits at 83% dotted against a 94% prior"}
+{"action": "zoom", "zoom": 2, "only": "24,26,27,28,30,33,35,38,39", "images": 2, "reason": "second pass over every Tier-1 name on the table page"}
+{"action": "zoom", "zoom": 2, "only": "39,43,44,45,48,50,53,55", "images": 1, "reason": "second pass over every Tier-1 name on the table page, batch 2"}
+{"action": "zoom", "zoom": 2, "only": "58,59,60,63,67,68,69", "images": 2, "reason": "second pass over every Tier-1 name on the table page, batch 3"}
+{"action": "zoom", "zoom": 4, "only": "63@12", "images": 1, "reason": "is the vowel in H_'une dotted i or dotless smallcap"}
+{"action": "zoom", "zoom": 2, "only": "69,70,72,17", "images": 1, "reason": "second pass over remaining Tier-1 lines"}
+{"action": "zoom", "zoom": 2, "only": "24,26", "images": 1, "reason": "l27 width spans the right column; check whether 'The Hidden One.' is missing, and men, vs men."}
+{"action": "zoom", "zoom": 2, "only": "23", "images": 1, "reason": "gt has 'for men. —'; scan looks like a comma"}
+{"action": "numbered", "images": 1}

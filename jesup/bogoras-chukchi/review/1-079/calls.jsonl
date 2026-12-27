@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "1,34-41", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "35@22,38@75,38@88,39@8,39@88", "images": 2, "reason": "read Kavra'lit / A?tti-kavra'lit / Dog-kavra'lit / Ya'qan Tier-1 forms, check for stress mark vs apostrophe and small-cap letters"}
+{"action": "zoom", "zoom": 4, "only": "38@64", "images": 1, "reason": "confirm compound mark on A - stress U+02CA + laryngeal U+1D4B vs uncatalogued superscript 3 shape"}
+{"action": "zoom", "zoom": 4, "only": "38@73", "images": 1, "reason": "locate the A-word with compound mark, previous point landed on 'called'"}
+{"action": "zoom", "zoom": 4, "only": "42@0", "images": 1, "reason": "confirm footnote opener is superscript 1 not plain digit"}

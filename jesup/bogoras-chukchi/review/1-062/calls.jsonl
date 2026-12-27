@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-4,7-8,10-11", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "2@45,2@60,4@20,7@20,10@30,10@50", "images": 4, "reason": "distinguish small-cap ɪ vs i vs breve-ĭ, and check for small-cap ᴀ in 'rrAqên' forms"}
+{"action": "sheets", "only": "23-25", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "24@75", "images": 1, "reason": "check whether 'Plate xx' numeral is genuinely lowercase or small-cap X"}
+{"action": "sheets", "only": "29-31", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "23@0,36@0", "images": 1, "reason": "printed treatment of two level-2 run-in headings keyed title-case"}

@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "10-12,22-25,42-44", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "11@20-45", "images": 1, "reason": "count occurrences of 'hok' in the quoted call, machine text says three, sheet looks like two"}
+{"action": "zoom", "zoom": 2, "only": "35@55-75", "images": 1, "reason": "check for stray period between 'is' and 'sprinkled' - possible artifact vs real punctuation"}

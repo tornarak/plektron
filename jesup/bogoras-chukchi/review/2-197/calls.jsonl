@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "31-40", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "31@62,31@85,32@45,32@62,33@45,33@70,35@75,35@85,39@30,39@75", "images": 3, "reason": "verify small-cap vs plain letters, epsilon/stress order, dot-below/middle-dot marks in vocabulary items lines 31-39"}
+{"action": "zoom", "zoom": 4, "only": "35@30", "images": 1, "reason": "check for dot-below diacritic on g in Kele'wgi"}
+{"action": "zoom", "zoom": 4, "only": "35@58", "images": 1, "reason": "check for dot-below diacritic on g in Kele'wgi, word located further right on the line"}
+{"action": "zoom", "zoom": 2, "only": "32@20,8@78,9@8,37@62", "images": 1, "reason": "confirm Kei'nin initial i shape, ke'lE spelling lines 8-9, vice versa diacritic line 37"}
+{"action": "zoom", "zoom": 2, "only": "42@0,33@90", "images": 1, "reason": "confirm footnote marker superscript shape at opener and body reference"}
+{"action": "zoom", "zoom": 2, "only": "37@80", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 4, "only": "37@80", "images": 1, "reason": "loanword mark check"}

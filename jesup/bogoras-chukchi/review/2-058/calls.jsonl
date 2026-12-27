@@ -1,0 +1,14 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "1-4,7-9,15-20,22-24,33-37,40-43", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "4@45,9@60,19@25,19@60,23@50,23@70", "images": 2, "reason": "check small-caps casing on Hito-Lap, superscript mark after Ye, dot-below on g in ta'gin/Ga'lha, dot-below on g in Atti'gitki"}
+{"action": "zoom", "zoom": 4, "only": "9@62", "images": 1, "reason": "letter-by-letter case check on star name Hito-Lap: is T/O actual small-cap or just serif style"}
+{"action": "zoom", "zoom": 4, "only": "19@34,23@62", "images": 1, "reason": "identify superscript mark after Ye in Yes-pket-tagin; confirm dot-below on g in ta'gin ending"}
+{"action": "zoom", "zoom": 4, "only": "19@8", "images": 1, "reason": "identify superscript mark after Ye in Yes-pket-tagin word opening"}
+{"action": "zoom", "zoom": 2, "only": "34@40,34@75,35@50,35@75,36@25", "images": 2, "reason": "read soul-vocabulary Tier-1 forms uvi'rit uve'kkirgin uvi'k Uve'-kkirgin Tetke'yun clearly"}
+{"action": "zoom", "zoom": 2, "only": "12@72,34@0,41@0", "images": 1, "reason": "check possessive apostrophe shape (man's), SOUL heading casing, and pertainig spelling"}
+{"action": "zoom", "zoom": 2, "only": "32@25,21@60", "images": 1, "reason": "check rarefur vs rare fur spacing and belief vs beliefs"}
+{"action": "zoom", "zoom": 4, "only": "34@62,35@88", "images": 1, "reason": "check for dot-below on g in kkirgin suffix, contrast against g-dot forms elsewhere on page"}
+{"action": "zoom", "zoom": 2, "only": "34,35", "images": 1, "reason": "coordinator check: g-dot arm low on this page; reader claimed bare g by same-page contrast"}
+{"action": "zoom", "zoom": 2, "only": "2,4,8,9", "images": 2, "reason": "review pass: tier-1 rows incl. edited Hito-Lap"}
+{"action": "zoom", "zoom": 2, "only": "16,19,23,36", "images": 2, "reason": "review pass: tier-1 rows incl. Ye'-pket-tagin and capital G-dot"}
+{"action": "zoom", "zoom": 2, "only": "36", "images": 1, "reason": "review pass: Tetke'yun"}

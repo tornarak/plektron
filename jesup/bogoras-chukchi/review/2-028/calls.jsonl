@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "17-20,25-30,31-33,39-42", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "18@62,19@30,32@60,40@5", "images": 1, "reason": "confirm A'ñika stress+small-cap I, Nu'nligren stress, Ce'cin C-caron, opening quote style before Two Rival Shamans"}
+{"action": "zoom", "zoom": 2, "only": "32@45", "images": 1, "reason": "confirm C-caron and stress mark in Ce'cin place name"}
+{"action": "zoom", "zoom": 2, "only": "36@100,12@78", "images": 1, "reason": "check final word of line 36 (they vs thev, print error?) and single-quote shape wrapping 'spirits' on line 12"}
+{"action": "zoom", "zoom": 4, "only": "19@42", "images": 1, "reason": "check for dot-below on g in Nu'nligren, ground truth elsewhere spells it Nu'nlig-with-dot-ren"}
+{"action": "zoom", "zoom": 4, "only": "19@27", "images": 1, "reason": "check for dot-below on g in Nu'nligren specifically, aim corrected to actual word position"}
+{"action": "zoom", "zoom": 4, "only": "6@42", "images": 1, "reason": "review: dotted g then plain r in Nu'nlig.ren"}

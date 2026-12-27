@@ -1,0 +1,13 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "11-13,19-20,25-26,37-38", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "12@22,12@70", "images": 1, "reason": "confirm i vs dotless-cap-ɪ in Kavra'lin, both occurrences"}
+{"action": "zoom", "zoom": 4, "only": "11@48,11@66", "images": 1, "reason": "confirm caron on C/c, circumflex on e, and stress mark shape in Cepa't and Qanciu'"}
+{"action": "sheets", "only": "40-45", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "12@88,26@80,33@78,34@92,36@10", "images": 2, "reason": "footnote marker shapes/spacing and quote curliness"}
+{"action": "zoom", "zoom": 2, "only": "36@2", "images": 1, "reason": "confirm closing quote glyph after 'use.'"}
+{"action": "zoom", "zoom": 2, "only": "35@3", "images": 1, "reason": "confirm closing quote glyph after 'use.' opening line 35"}
+{"action": "zoom", "zoom": 4, "only": "42@62,42@78", "images": 1, "reason": "read Cyrillic parenthetical exactly, including pre-reform hard sign"}
+{"action": "zoom", "zoom": 4, "only": "42@45", "images": 1, "reason": "read start of Cyrillic word for private commander"}
+{"action": "zoom", "zoom": 4, "only": "42@57", "images": 1, "reason": "distinguish final letter of the Cyrillic adjective - и-kratkoe breve vs plain н"}
+{"action": "zoom", "zoom": 2, "only": "18@95", "images": 1, "reason": "confirm whether line 18 ends with a comma after 'stature'"}
+{"action": "zoom", "zoom": 2, "only": "3@35", "images": 1, "reason": "loanword mark check"}

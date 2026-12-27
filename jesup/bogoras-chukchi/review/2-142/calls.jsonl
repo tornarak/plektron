@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "3-6,19-25,31,36,39-46", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "21@95,24@22,39@35,39@75", "images": 1, "reason": "line21 end 'of' vs 'ot'; line24 Ke'rek stress mark shape; line39 native form eñe'ñilit letterforms; line39 e'ñeñ stress+footnote6"}
+{"action": "zoom", "zoom": 4, "only": "39@45,39@50", "images": 2, "reason": "confirm dotted i vs dotless ɪ in eñe'ñilit"}
+{"action": "zoom", "zoom": 4, "only": "21@98", "images": 1, "reason": "confirm final word of line 21 reads 'of' not 'ot'"}

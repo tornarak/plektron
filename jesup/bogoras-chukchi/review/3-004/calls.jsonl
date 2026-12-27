@@ -1,0 +1,32 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-9", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "5@0,5@25", "images": 1, "reason": "read small-cap E and raised marks in (Enna'n-yı'nlaᵍt) parenthetical Tier-1 form"}
+{"action": "zoom", "zoom": 4, "only": "5@8", "images": 1, "reason": "distinguish ı/ɪ/i letterform in yı of Enna'n-yı'nlaᵍt, and shape of raised mark before final t"}
+{"action": "sheets", "only": "10-20", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "11@0,11@45,12@0,12@40,13@0,13@45,14@0,14@40,15@0,16@0", "images": 4, "reason": "settle capital vs small-cap letterforms (A/L/E) and g-dot status in headwords lines 11-16"}
+{"action": "zoom", "zoom": 4, "only": "11@18,12@15", "images": 1, "reason": "confirm theta-like vowel in uLeᵍn/aLaᵍn as ɵ (U+0275) vs e, and confirm L is small-cap ʟ"}
+{"action": "zoom", "zoom": 4, "only": "13@10,14@30", "images": 1, "reason": "check for dot below g in mi'rgin / examine whether i after r is ɪ or i"}
+{"action": "zoom", "zoom": 4, "only": "15@0,16@0,20@0,22@0", "images": 2, "reason": "determine whether word-initial E in Endi'w/Eccai' is ASCII capital or small-cap ᴇ, versus the small-cap ᴇ in ELI'hin/ELa'"}
+{"action": "sheets", "only": "20-30", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "26@28,27@0,30@0", "images": 1, "reason": "check g-dot in tu'mgin (L26), initial letter case in Ine'elin (L27), and ELe'ñi small caps (L30)"}
+{"action": "zoom", "zoom": 4, "only": "27@25", "images": 1, "reason": "check dot on final i in Ine'elin (elin ending)"}
+{"action": "sheets", "only": "31-37", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "34@0,33@15,36@10", "images": 2, "reason": "check Ñê ligature at start of L34, ä umlaut in wu'thitcä (L33), and g-dot in tɵ'mgin (L36)"}
+{"action": "sheets", "only": "38-43", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "38@22,38@62", "images": 1, "reason": "check g-dot in mi'rgin and mê'rgin within footnote 1, and superscript ɪ vs I letterform"}
+{"action": "sheets", "only": "44-49", "images": 1}
+{"action": "sheets", "only": "50-61", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "50@45,51@40,57@15", "images": 1, "reason": "check g-dot in tu'mgitum family (L50), umlaut on u in gümni'n (L51), and read êna'n-ina'alin precisely (L57)"}
+{"action": "zoom", "zoom": 4, "only": "51@78", "images": 1, "reason": "check g-dot and initial letter in Getu'mgilin (L51 end)"}
+{"action": "zoom", "zoom": 2, "only": "17@0,17@100", "images": 1, "reason": "see what content line 17 (isolated dot-leader box) actually contains"}
+{"action": "zoom", "zoom": 4, "only": "56@15,60@0,60@62", "images": 2, "reason": "check dotless ɪ vs dotted i in ine'elit/ine'elin/ini'nelin footnote 6 occurrences"}
+{"action": "zoom", "zoom": 4, "only": "38@0,44@0", "images": 1, "reason": "check whether footnote opener digits (1, 2 at line start) are superscript or full-size baseline digits"}
+{"action": "zoom", "zoom": 4, "only": "27@0,32@0,37@0,50@0", "images": 2, "reason": "word-initial small-cap iota vs ordinary capital I: marks ratio arm reads high"}
+{"action": "zoom", "zoom": 4, "only": "32@0,31@0,26@0,34@0", "images": 2, "reason": "initial iota against capitals in the same table row type: C^akihet, Yicemit, Wuthitca"}
+{"action": "zoom", "zoom": 4, "only": "51@52,51@90,51@30", "images": 2, "reason": "word-initial g in gumni'n and Getu'mg,ilin against plain g in speaking"}
+{"action": "zoom", "zoom": 4, "only": "11@4,11@22", "images": 1, "reason": "the recurring raised loop: laryngeal or something else"}
+{"action": "zoom", "zoom": 2, "only": "17,18", "images": 1, "reason": "stray one-glyph line 'A' between the Eččai' leader and Aunt"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "12,19,27", "images": 1, "reason": "are the dots after these terms punctuation or leaders"}
+{"action": "zoom", "zoom": 2, "only": "12@100,19@100,27@100", "images": 1, "reason": "punctuation or leader after these terms"}
+{"action": "zoom", "zoom": 2, "only": "51@70", "images": 1, "reason": "opening quote before my mate"}

@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "3-6,12-14,43", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "5@0,5@30,5@60,5@90,13@55,13@70", "images": 3, "reason": "Tier-1 notation: verify raised marks (stress vs middle dot) on line 5, and the compound mark after ä in line 13 (laryngeal vs other)"}
+{"action": "zoom", "zoom": 4, "only": "5@8,5@18", "images": 1, "reason": "isolate the raised dot between ñaus and qa on line 5 - middle dot U+00B7 vs postposed palatalization U+02D9"}
+{"action": "zoom", "zoom": 4, "only": "13@62,13@68", "images": 1, "reason": "identify the raised mark after ä (laryngeal ᵋ vs uncatalogued shape) and whether L is ASCII capital or small-cap ʟ in êčva'k-ä?La'"}

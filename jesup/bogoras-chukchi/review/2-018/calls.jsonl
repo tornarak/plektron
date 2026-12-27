@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "8-11,14-16,19-21,27", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "9@55,9@65,10@10,10@25", "images": 2, "reason": "check tei'n dot mark and ñɪčɪt letterforms; check pagčê'm-va'ɪrgɪt g-dot presence"}
+{"action": "zoom", "zoom": 4, "only": "10@20,10@2", "images": 1, "reason": "confirm g-dot absence/presence in pagčê'm and va'ɪrgɪt, compare with attested vaˊɪrg̣ɪt elsewhere"}
+{"action": "zoom", "zoom": 2, "only": "8@62,12@60,20@22,33@0,34@0", "images": 1, "reason": "confirm footnote marker glyphs (superscript vs machine garble) at body references and note openers"}
+{"action": "zoom", "zoom": 2, "only": "12@20", "images": 1, "reason": "confirm footnote marker 2 location after 'shunning.'"}
+{"action": "zoom", "zoom": 4, "only": "10@20,10@60", "images": 1, "reason": "coordinator check: g in pagčêˊm-vaˊɪrgɪt, dotted or bare"}
+{"action": "zoom", "zoom": 2, "only": "33", "images": 1, "reason": "coordinator check: two footnote openers on one line, §2.10 spacing gate"}

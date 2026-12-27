@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "10@85,14@35,14@60,16@25,16@60,17@55,18@40,19@35,24@80,25@90,26@25,28@50,32@45,36@75,2@45,40@10", "images": 7, "reason": "differ lines: footnote digits, ъ/ь endings, dashes"}
+{"action": "zoom", "zoom": 2, "only": "6@45,24@40,18@5", "images": 2, "reason": "скоть/убить: ь vs ъ"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@88,3@55,9@62,12@20,13@85,14@8,15@50,20@10,29@28,29@45,31@25,33@92", "images": 5, "reason": "verb endings -ть vs -тъ, shared engine habit"}
+{"action": "zoom", "zoom": 2, "only": "12@52,18@82,10@40", "images": 2, "reason": "говоритъ vs говорить"}
+{"action": "zoom", "zoom": 2, "only": "10@78", "images": 1, "reason": "говорить ъ/ь"}
+{"action": "zoom", "zoom": 2, "only": "10@50-90", "images": 1, "reason": "говорить with ь, unlike the page's говоритъ"}
+{"action": "zoom", "zoom": 2, "only": "9@97", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "9@97", "images": 1, "reason": "ь or ъ at word end"}

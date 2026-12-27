@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "8-14,18,26,31-40,42-45", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "11@0,11@20,11@50,11@75,33@25,36@45", "images": 2, "reason": "confirm l-with-dot-below vs small-cap L, laryngeal vs superscript s shape, and word-initial E case in Elpu'rirkin/vêl'tko-qla'ul"}
+{"action": "zoom", "zoom": 4, "only": "11@22", "images": 1, "reason": "confirm superscript shape after ma' in Celo'-ma'?qim: laryngeal ᵋ U+1D4B vs modifier-s U+02E2 lookalike"}
+{"action": "zoom", "zoom": 2, "only": "35@42,37@48", "images": 1, "reason": "confirm vili'urkin and vili'vikin apostrophe-as-stress and no capital/small-cap ambiguity"}
+{"action": "zoom", "zoom": 4, "only": "33@27", "images": 1, "reason": "measure cap height of E in Elpu'rirkin against adjacent lowercase l ascender to confirm small-cap vs ASCII capital"}
+{"action": "zoom", "zoom": 2, "only": "2@62,13@18,23@78", "images": 1, "reason": "confirm sühse umlaut, diälects diaeresis mark, and dexteritv/dexterity ending"}
+{"action": "sheets", "only": "41", "images": 1}

@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "10-14,30-34,38-42,43-44", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "12@20", "images": 1, "reason": "check mark shape in 'te?ntin' - stress U+02CA vs straight apostrophe"}
+{"action": "zoom", "zoom": 2, "only": "8@90,9@5,12@70,14@75,27@75,27@100,28@90", "images": 2, "reason": "check quote mark shapes (curly vs straight) and wording near line 27-28"}
+{"action": "zoom", "zoom": 4, "only": "27@85", "images": 1, "reason": "check whether word is 'to' or 'too' before 'easily done'"}
+{"action": "zoom", "zoom": 2, "only": "9@0,26@75", "images": 1, "reason": "check quote style at start of line 9 and single/double quote around 'spirits of disease' line 26-27"}
+{"action": "zoom", "zoom": 2, "only": "27@0", "images": 1, "reason": "check open quote style before 'spirits of disease'"}
+{"action": "zoom", "zoom": 2, "only": "26@45", "images": 1, "reason": "check open quote style before 'spirits of disease'"}
+{"action": "zoom", "zoom": 2, "only": "12", "images": 1, "reason": "second witness"}

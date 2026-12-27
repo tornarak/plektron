@@ -1,0 +1,11 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "9@50,14@50,16@0,16@100,26@50,31@50,21@50", "images": 4, "reason": "differ lines, native form Кэ́lє, dashes/quotes"}
+{"action": "zoom", "zoom": 2, "only": "26@93,31@20,31@60", "images": 2, "reason": "Кэє native form; dash and quotes"}
+{"action": "zoom", "zoom": 2, "only": "31@85", "images": 1, "reason": "dash before Нѣтъ"}
+{"action": "zoom", "zoom": 2, "only": "9@2,9@20,34@45,35@35", "images": 2, "reason": "final ъ vs ь in видитъ стоятъ стоитъ сидитъ"}
+{"action": "zoom", "zoom": 2, "only": "36@90", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "36@90", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "36@90", "images": 1, "reason": "ь or ъ, check a ъ call"}
+{"action": "zoom", "zoom": 4, "only": "2@61", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "16@96", "images": 1, "reason": "ь or ъ, context sweep"}

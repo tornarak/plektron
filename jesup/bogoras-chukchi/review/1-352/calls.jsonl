@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@100,11@88,12@23,18@68,22@90,30@78,40@87,41@93,43@0", "images": 3, "reason": "check line-final punctuation (curly quotes), footnote marker superscript, bracket vs paren"}
+{"action": "zoom", "zoom": 2, "only": "17@68", "images": 1, "reason": "confirm closing quote after 'ankle;' on line 17 (previously mistargeted line 18)"}
+{"action": "zoom", "zoom": 2, "only": "35@20", "images": 1, "reason": "check stray mark before 'plans' visible on composite"}

@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@0,2@50,4@0,4@50,11@0,11@50,20@70,28@50,32@0,35@50,1@80", "images": 6, "reason": "native forms, Russian ь/ъ endings"}
+{"action": "zoom", "zoom": 2, "only": "33@0,7@75", "images": 2, "reason": "dash vs none after line-start quote; dash"}
+{"action": "zoom", "zoom": 4, "only": "5@29", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "18@73", "images": 1, "reason": "ь or ъ, context sweep"}

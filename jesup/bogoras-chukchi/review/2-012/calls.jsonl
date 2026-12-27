@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "4-6,8,10-11,15,18,21-23,29", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6@16,15@64,22@14,29@21", "images": 1, "reason": "check diacritic/mark shape on Tier-1 forms hitha'-kal, a'nqa-kal, Pičvu'čin"}
+{"action": "zoom", "zoom": 4, "only": "22@6,29@10", "images": 1, "reason": "confirm dotted i vs dotless ɪ in Pičvu(')čin"}
+{"action": "zoom", "zoom": 2, "only": "21@45,7@0", "images": 1, "reason": "check specks: dot under 'place' on L21, mark under 'Bay' initial B on L7"}

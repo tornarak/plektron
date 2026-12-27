@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2,9-13,20-22,39-42,46-53", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "39@85,39@100", "images": 1, "reason": "check closing punctuation after 'nothing' at end of first paragraph — single quote only or single+double"}
+{"action": "sheets", "only": "36-37,43,48-50", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "42@38,53@0", "images": 1, "reason": "confirm footnote marker is superscript numeral 1, not exclamation; confirm footnote opener marker glyph"}
+{"action": "zoom", "zoom": 2, "only": "33@100", "images": 1, "reason": "check whether line ends in a comma - defect flag raised"}
+{"action": "zoom", "zoom": 4, "only": "18@30", "images": 1, "reason": "Chuckchee: set c or blot"}

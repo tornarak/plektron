@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "37@30,38@20,39@15,6@95,9@70,18@30,33@25,36@70,1@70", "images": 5, "reason": "native footnotes, dashes, line 6 start, quotes"}
+{"action": "zoom", "zoom": 2, "only": "37@0,39@100,33@25,27@30", "images": 2, "reason": "footnote 37 head, 39 tail, dashes"}
+{"action": "zoom", "zoom": 2, "only": "4@85,30@45,32@85,19@60,15@95,36@30", "images": 4, "reason": "ъ vs ь in verb endings"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "37@15,38@12,39@15", "images": 2, "reason": "coordinator check: hand-keyed footnote forms"}

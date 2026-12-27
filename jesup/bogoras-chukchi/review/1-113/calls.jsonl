@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "27-35,43", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "34@100,43@0,32@60", "images": 1, "reason": "confirm footnote marker placement at tail of line 34, footnote opener glyph at line 43, and Plate numeral small-caps VI vs Fig digit on line 32"}
+{"action": "zoom", "zoom": 2, "only": "31@55", "images": 1, "reason": "confirm Plate numeral small-caps rendering, VI vs vi vs vI"}

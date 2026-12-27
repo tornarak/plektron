@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "4-6,12-14,28-30,36-38", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "13@25,29@58,37@85,5@10", "images": 2, "reason": "check raised mark after Omrelqo't and Ainanwa't: stress U+02CA vs apostrophe"}
+{"action": "zoom", "zoom": 2, "only": "9@100", "images": 1, "reason": "check line-final comma after 'given' - flagged as possible fabrication"}
+{"action": "zoom", "zoom": 2, "only": "21@56,23@42", "images": 1, "reason": "loanword mark check"}

@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "5-9,27-33", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "29@30,31@25", "images": 1, "reason": "read Quik-nn-a'qu: check second vowel (dotless i vs small-cap ɪ) and the raised dot mark between nn and a"}
+{"action": "zoom", "zoom": 2, "only": "32@95,43@0", "images": 1, "reason": "check footnote marker: superscript digit after closing quote on line 32, and opening marker on note line 43"}

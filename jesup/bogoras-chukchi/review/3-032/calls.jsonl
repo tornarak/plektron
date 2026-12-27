@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "4-6,12-14,18-20,31-32,34-36,38-39,44-46,50-51", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "7@100", "images": 1, "reason": "check for fabricated line-final comma after 'going to'"}
+{"action": "zoom", "zoom": 2, "only": "22@100,29@100", "images": 1, "reason": "check trailing comma authenticity at line wraps 'turned,'/'exerts,'"}
+{"action": "zoom", "zoom": 2, "only": "10@100,14@100,24@100,25@100,33@100,38@100,40@100,50@100", "images": 2, "reason": "verify authenticity of trailing commas at line wraps across page"}
+{"action": "sheets", "only": "7-9,12", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "54@0", "images": 1, "reason": "check footnote opener marker shape (superscript vs plain digit)"}

@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "19@85,21@50,26@50,32@50,34@50,31@95,37@50", "images": 4, "reason": "native form, differs, dashes, ends"}
+{"action": "zoom", "zoom": 2, "only": "19@55,26@85,32@5,34@30,37@92", "images": 3, "reason": "native form Ајнанвата; замѣнѣ/замѣнъ; dash vs hyphen; dash length"}
+{"action": "zoom", "zoom": 2, "only": "19@30,19@44", "images": 1, "reason": "native form Ајнанвата marks"}
+{"action": "zoom", "zoom": 2, "only": "26@40,34@50", "images": 1, "reason": "coordinator: замѣнъ, ellipsis spacing"}
+{"action": "zoom", "zoom": 4, "only": "20@87", "images": 1, "reason": "ь or ъ, context sweep"}

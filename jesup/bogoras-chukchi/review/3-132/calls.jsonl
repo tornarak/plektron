@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "8-11,16-18,32-35,38-40,43-45,51-54", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "39@70,39@78,46@75,47@5", "images": 1, "reason": "line 39 quote mark before 'Now we leave' - single or double curly open quote; line 46-47 closing quote to East Cape."}
+{"action": "zoom", "zoom": 2, "only": "40@10,40@18", "images": 1, "reason": "closing quote mark after 'killed by us!]' - single or double curly"}
+{"action": "zoom", "zoom": 2, "only": "51@0,53@0,54@0", "images": 1, "reason": "footnote opener digits - check if superscript per settled 2.10"}
+{"action": "zoom", "zoom": 2, "only": "46@10,46@60", "images": 1, "reason": "check quote type opening 'We are going to East Cape' on line 46 - single or double"}
+{"action": "zoom", "zoom": 2, "only": "23@62,25@78,4@0,10@10", "images": 1, "reason": "verify quote type: line23 'He left his winter place' opener, line25 closing after return, line4 paragraph opening quote, line10 opening quote before Your"}
+{"action": "zoom", "zoom": 2, "only": "22@85,24@10", "images": 1, "reason": "opening quote before 'He left his winter place' (end of line22/start23), and closing quote after 'return.' on line24"}
+{"action": "zoom", "zoom": 2, "only": "22@58", "images": 1, "reason": "opening quote before 'He left his winter place' on line 22"}

@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "21@0,23@40,23@85,35@85,31@75", "images": 2, "reason": "differ lines, final ь/ъ"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "19@50,20@93,21@92,22@38,24@38,24@68,25@40,26@40,36@92", "images": 4, "reason": "final ъ vs ь on verbs"}
+{"action": "zoom", "zoom": 4, "only": "24@8", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "32@65", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "38@21", "images": 1, "reason": "ь or ъ, context sweep"}

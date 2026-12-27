@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "7,20,24,43", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "7@60,24@100", "images": 1, "reason": "check stray mark after 'rabies' on line 7, and mark after 'I' at end of line 24"}
+{"action": "zoom", "zoom": 2, "only": "30@0", "images": 1, "reason": "check whether DOG-DRIVING heading is set as small caps (second-level) or title case (third-level), per keying_spec 2.13"}

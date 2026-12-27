@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "22@100,23@0,25@70,26@50,34@50,28@100", "images": 2, "reason": "differ lines, ь/ъ, dashes"}
+{"action": "zoom", "zoom": 2, "only": "36@45", "images": 1, "reason": "check translator-flagged misprint"}

@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "12@70,5@85,19@75,30@70,8@0", "images": 2, "reason": "check Chukchee for stray mark under k line12; confirm footnote superscript markers lines 5/19/30; confirm ANUI FAIR small-caps heading"}
+{"action": "zoom", "zoom": 2, "only": "19@30", "images": 1, "reason": "confirm superscript footnote marker 2 after Czarina,"}
+{"action": "zoom", "zoom": 2, "only": "25@85", "images": 1, "reason": "check 'be?ause' - cedilla-looking OCR artifact in English word because"}
+{"action": "zoom", "zoom": 2, "only": "24@85", "images": 1, "reason": "check 'be?ause' cedilla-looking OCR artifact - index 24 is the beçause line"}

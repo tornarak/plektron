@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@60,7@25,9@95,13@60,16@0,20@100,40@0,41@0", "images": 2, "reason": "check Tier-1 apostrophes e'ñeñ/eñe'ñilin, stray mark after writers, quote+footnote marker after interficiunt, dash style, stray mark near misdeeds, footnote opener numerals"}
+{"action": "zoom", "zoom": 2, "only": "13@10,13@20,21@90,21@100,7@50", "images": 1, "reason": "check quote+footnote marker after interficiunt on line 13, footnote marker after Chukchee on line 21, ɪ vs i in eñe'ñilin"}
+{"action": "zoom", "zoom": 2, "only": "6@55,17@60,37@85,38@0,39@0", "images": 2, "reason": "verify quote curliness on 'image of a saint', dash artifact on Melikoff line, quote marks around These/Wars"}
+{"action": "zoom", "zoom": 2, "only": "8@0", "images": 1, "reason": "printed treatment of a level-2 run-in heading keyed all-caps"}
+{"action": "zoom", "zoom": 2, "only": "4@62,7@12,8@10,12@45", "images": 1, "reason": "face of native forms, Latin quote, head"}

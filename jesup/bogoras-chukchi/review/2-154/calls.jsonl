@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "9-13,20-22,24-26,38-40", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "11@30,11@62,11@78,25@62,21@35,39@5", "images": 3, "reason": "Telka'p diacritic/stress, Kele'wgi stress+g dot, Ke'lE-man smallcap E, Tilu'u smallcap I, repeated Kele'wgi stress and g"}
+{"action": "zoom", "zoom": 4, "only": "11@72,24@45", "images": 1, "reason": "wgi g-dot check against contrast g in 'great'"}
+{"action": "sheets", "only": "37-38,43-44", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "16@95", "images": 1, "reason": "check word 'ot' vs 'of' at line end"}
+{"action": "zoom", "zoom": 4, "only": "16@96", "images": 1, "reason": "line-final ot vs of: recognizer f/t slip corrected on 2-142 and 2-150, kept as printer's error here"}
+{"action": "zoom", "zoom": 4, "only": "16@62", "images": 1, "reason": "named contrast: a confirmed 'of' earlier on the same line, to test the line-final o+ascender against it"}

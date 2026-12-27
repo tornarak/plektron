@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "17-20,0-1,24", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "17@75,18@0,19@45,19@75,20@0", "images": 3, "reason": "check apostrophe/stress shape and small-cap E in kayu'r, o'shtol, ke'yux, o'cxtlEnañ, t-ocxta'l-ick"}
+{"action": "zoom", "zoom": 4, "only": "19@88", "images": 1, "reason": "check whether -ick suffix is small-caps or ordinary lowercase in t-ocxta'l-ick"}
+{"action": "zoom", "zoom": 2, "only": "42@0", "images": 1, "reason": "check footnote opener raised digit shape"}

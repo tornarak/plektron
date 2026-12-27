@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "4-8,19-25,36-40", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "36@85,40@55", "images": 1, "reason": "check footnote marker glyph after 'here.\" ' on line36 (expect superscript 3) and check for period after 'p' before '53' on footnote line 40"}
+{"action": "zoom", "zoom": 4, "only": "16@88", "images": 1, "reason": "confirm stress mark position and glyph on ke'let"}
+{"action": "sheets", "only": "29-35", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@80", "images": 1, "reason": "check punctuation before the em-dash: comma or period after 'continues'"}
+{"action": "zoom", "zoom": 2, "only": "14@74", "images": 1, "reason": "loanword mark check"}

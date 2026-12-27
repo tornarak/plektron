@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@100,2@0,2@25,7@50,9@30,9@60,9@90,10@50,11@10,11@70,12@50,13@5,13@40,13@60,13@85", "images": 7, "reason": "native forms, differ/alone lines"}
+{"action": "zoom", "zoom": 2, "only": "9@5,9@20,11@40,11@52,16@45,2@85", "images": 3, "reason": "line 9 head, valvyjnyn, line 12 box, no 124, sostoit"}
+{"action": "zoom", "zoom": 2, "only": "1,2,9,13", "images": 5, "reason": "batch check: grave on е vs і, circumflexes, chants"}
+{"action": "zoom", "zoom": 4, "only": "16@53", "images": 1, "reason": "ь or ъ, context sweep"}

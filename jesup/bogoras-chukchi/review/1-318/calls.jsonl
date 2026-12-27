@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "17@68,18@58,43@0", "images": 1, "reason": "check rette'm apostrophe mark (stress vs curly quote) on 17, footnote reference mark after 'wetted.' on 18, footnote opener marker on 43"}
+{"action": "zoom", "zoom": 2, "only": "11@45", "images": 1, "reason": "check punctuation after 'in' - comma or period, 'handsome furs, in, the summer'"}
+{"action": "zoom", "zoom": 2, "only": "11@30", "images": 1, "reason": "check punctuation after 'in' - comma or period"}
+{"action": "zoom", "zoom": 2, "only": "41@92", "images": 1, "reason": "check stray mark after 'leather.' at end of line 41"}
+{"action": "zoom", "zoom": 2, "only": "40@45", "images": 1, "reason": "check mark after 'but,' - stray hyphen or dash before curiously"}
+{"action": "zoom", "zoom": 4, "only": "41@95", "images": 1, "reason": "disambiguate period vs comma after 'leather' at end of line 41 - blot may be obscuring true mark"}
+{"action": "zoom", "zoom": 2, "only": "42@3", "images": 1, "reason": "check capitalization of word starting line 42: Or vs or"}
+{"action": "zoom", "zoom": 2, "only": "9@100,36@100", "images": 1, "reason": "verify line-final comma is genuinely printed, not fabricated"}

@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "25-30", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "26@55,26@70,27@15,27@25,28@70,28@85,29@60,29@75", "images": 2, "reason": "read Tier-1 forms: yirka'e-la'ul-va'irgin (26), yirka'e-la'ul (27), ne'uchicha (28), qa'chikichecha (29) - check stress marks, g-dot, small-caps I"}
+{"action": "zoom", "zoom": 4, "only": "28@75,29@62", "images": 1, "reason": "read exact letters in ne'uchicha (28) and qa'chikichecha (29) - check for h vs c-caron, small-cap I"}
+{"action": "zoom", "zoom": 4, "only": "26@62,26@78,27@18", "images": 2, "reason": "check dotless i vs small-cap I in yirka, laryngeal mark shape after apostrophe, and dot-below on g in va'irgin"}
+{"action": "zoom", "zoom": 4, "only": "26@82", "images": 1, "reason": "check for dot below g in va'irgin ending"}
+{"action": "zoom", "zoom": 4, "only": "28@78", "images": 1, "reason": "confirm h vs no-h in ne'uchicha - is there a genuine h glyph between the two c-carons"}
+{"action": "zoom", "zoom": 4, "only": "29@68", "images": 1, "reason": "confirm sequence h-e-circumflex vs just e-circumflex in qa'chikichecha, and dotless i's"}
+{"action": "zoom", "zoom": 4, "only": "17@100,30@0", "images": 1, "reason": "confirm superscript footnote marker shape at reference and opener"}
+{"action": "zoom", "zoom": 2, "only": "22@75", "images": 1, "reason": "confirm word is spirits not espirits - mz draft shows espirits"}

@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "21@0,21@30,31@85,34@60,34@75", "images": 1, "reason": "line21 Tier-1 term marks; line31 footnote marker shape; line34 quote+footnote marker shape"}
+{"action": "zoom", "zoom": 4, "only": "21@45", "images": 1, "reason": "check for dot-below on g in mne^'irgin, and precise shape of raised mark after e-circumflex"}
+{"action": "zoom", "zoom": 2, "only": "43@0,44@0", "images": 1, "reason": "check footnote opener marker shape (superscript vs plain digit)"}

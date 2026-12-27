@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2,5,9-10,20-26,29-33,38-39", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@20,5@75,10@40", "images": 1, "reason": "confirm raised mark shape on A'mce, Pe'plu, and small-cap E in ke'lE"}
+{"action": "zoom", "zoom": 2, "only": "2@55", "images": 1, "reason": "confirm raised mark and caron+circumflex on A'mce name"}
+{"action": "zoom", "zoom": 2, "only": "14@100", "images": 1, "reason": "confirm trailing comma at end of line 14, per checklist"}

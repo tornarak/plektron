@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "20@85,21@100,23@80,31@40,34@10,34@40,38@0,22@10", "images": 4, "reason": "native forms, differ lines, low quotes"}
+{"action": "zoom", "zoom": 4, "only": "34@17", "images": 1, "reason": "ӄ vs к hook, glyph after ӓ"}
+{"action": "zoom", "zoom": 4, "only": "34@30", "images": 1, "reason": "second native word"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "39@60,37@88,40@20", "images": 1, "reason": "одѣжда vs одежда, Мѣхо-, Здѣсь"}
+{"action": "zoom", "zoom": 2, "only": "34@0-70,37,39@40-100", "images": 3, "reason": "coordinator-check"}
+{"action": "zoom", "zoom": 2, "only": "37@96", "images": 1, "reason": "check: Мъхо"}
+{"action": "zoom", "zoom": 4, "only": "35@99", "images": 1, "reason": "ь or ъ, context sweep"}

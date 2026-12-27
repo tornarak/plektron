@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "26@0,26@30,36@0,36@40,37@0,37@30,39@0,2@80,5@80,9@50,11@30,11@60", "images": 6, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "11@0,11@25,9@85,26@55,26@75,17@30", "images": 4, "reason": "footnote mark 2 vs 3, Нарђынен, footnote asterisk"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "3@72", "images": 1, "reason": "ь or ъ, context sweep"}

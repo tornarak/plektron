@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6@50,8@50,13@10,22@70,24@80,28@50,33@30,33@80,35@40,36@20,9@80", "images": 5, "reason": "native forms, ligature marks, circumflex"}
+{"action": "zoom", "zoom": 2, "only": "22@45,35@5,35@25", "images": 1, "reason": "Kэlє line22; Ђ/Б first letter, ӄ vs к"}
+{"action": "zoom", "zoom": 4, "only": "36@12", "images": 1, "reason": "mark over initial Е"}
+{"action": "zoom", "zoom": 2, "only": "1@40,3@15,14@92,15@40,21@65,2@75,22@25,27@75,25@70", "images": 4, "reason": "dash vs hyphen, ъ/ь on finite verbs"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "20@8,31@20,32@80", "images": 2, "reason": "footnote mark digits raised"}
+{"action": "zoom", "zoom": 2, "only": "13@5,33@40,35@25,36@35", "images": 2, "reason": "coordinator: ӄ/accent in Ӄа-ӄа́, grave on ті̀рк, ђ in Ђыlђын, Емӈо̀l"}
+{"action": "zoom", "zoom": 4, "only": "24@7", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "27@40", "images": 1, "reason": "ь or ъ, context sweep"}

@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-10,35-37", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "5@55,6@45,8@25,9@60,9@75", "images": 3, "reason": "check raised marks: me'mel stress, keli'lin mark+ɪ, ve'hil-keli'lin mark, u'?nel raised glyph before nel"}
+{"action": "zoom", "zoom": 2, "only": "0@60,0@100,5@30,6@25,7@55", "images": 2, "reason": "check heading punctuation VI dash/semicolon, and Cyrillic words акипка/ларга/крылатая нерпа"}
+{"action": "zoom", "zoom": 4, "only": "35@0", "images": 1, "reason": "confirm superscript footnote marker shape at start of note"}
+{"action": "zoom", "zoom": 4, "only": "5@98", "images": 1, "reason": "confirm footnote reference marker after macrodens is superscript"}
+{"action": "zoom", "zoom": 4, "only": "32@55", "images": 1, "reason": "confirm Fig. 30 letter is italic b not digit 6"}
+{"action": "zoom", "zoom": 4, "only": "32@12", "images": 1, "reason": "confirm Fig. 30 letter b vs digit 6"}
+{"action": "sheets", "only": "29-32", "images": 1}

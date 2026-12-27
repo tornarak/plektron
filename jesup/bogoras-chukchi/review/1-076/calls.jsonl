@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "5@100,22@100,29@100,30@20,41@100", "images": 1, "reason": "check footnote markers (line5,22), Poi'tin apostrophe/vowel, Cyrillic Парень spelling, Sühsemen diaeresis"}
+{"action": "zoom", "zoom": 4, "only": "29@95", "images": 1, "reason": "confirm Poi'tin last vowel: ASCII i or small-cap ɪ"}
+{"action": "zoom", "zoom": 2, "only": "41@42", "images": 1, "reason": "confirm Sühsemen diaeresis over u and full spelling"}
+{"action": "sheets", "only": "7-14", "images": 1}

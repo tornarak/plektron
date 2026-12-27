@@ -1,0 +1,13 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "1,28-29,31-33,36-38", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "28@80,28@90,31@25,31@45,31@65,31@85,32@55,32@65,37@15,37@30", "images": 3, "reason": "read Tier-1 color-term notation: dot-below g on gutturals, small-cap vs ascii letters, breve on u, stress marks"}
+{"action": "zoom", "zoom": 4, "only": "28@85,31@30,31@62", "images": 2, "reason": "confirm ɪ vs i (dot absence) in niñi-word, small-cap A in lhAqin, dot-below on ʟ in ničêʟoqên"}
+{"action": "zoom", "zoom": 4, "only": "31@33,31@58,32@58,37@8", "images": 2, "reason": "settle i-vs-ɪ in ni'lhAqin, dot-below on ʟoqên, small-cap ɪ run in ɪplɪ'lɪ, breve+small-cap A in nŭwtɪčɪ'rrAqên"}
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "26-33,36-39", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "28@90,31@30,31@48,31@65,31@88,32@58,37@25", "images": 2, "reason": "check Tier-1 diacritics: line28 nIñI'rñuqin; line31 ni'lhAqin/nu'uqin/nIce'Loqen/cevaro; line32 IplI'lI; line37 nuwtIcI'rrAqen"}
+{"action": "zoom", "zoom": 4, "only": "31@68", "images": 1, "reason": "close look at nIce-Loqen: confirm L is small-cap or lowercase, dot below present?"}
+{"action": "zoom", "zoom": 4, "only": "37@40,31@36", "images": 1, "reason": "confirm small-cap A height and breve shape: nuwtIcI'rrAqen small-cap A; ni'lhAqin small-cap A"}
+{"action": "zoom", "zoom": 4, "only": "37@22", "images": 1, "reason": "confirm breve mark on u in nuwtIcI'rrAqen opening"}
+{"action": "zoom", "zoom": 2, "only": "2@42", "images": 1, "reason": "check odd punctuation before She declared - stray period or normal spacing"}
+{"action": "zoom", "zoom": 2, "only": "20@52", "images": 1, "reason": "colon vs semicolon after provisions"}

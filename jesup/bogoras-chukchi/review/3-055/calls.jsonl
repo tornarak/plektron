@@ -1,0 +1,15 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "51@50,51@60,51@70", "images": 1, "reason": "read the Chukchee word ñaungintewe'erkin closely, check for small-cap I vs ASCII, dot below g, stress marks"}
+{"action": "zoom", "zoom": 2, "only": "51@0,51@10", "images": 1, "reason": "read the start of the word: ñaung- with tilde on n and dot below g"}
+{"action": "sheets", "only": "2-11", "images": 1}
+{"action": "sheets", "only": "12-21", "images": 1}
+{"action": "sheets", "only": "22-31", "images": 1}
+{"action": "sheets", "only": "32-43", "images": 1}
+{"action": "sheets", "only": "44-53", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "46@85,46@100", "images": 1, "reason": "check final mark after 'home.' - superscript footnote 1 or bracket"}
+{"action": "zoom", "zoom": 2, "only": "11@95,11@100", "images": 1, "reason": "check for trailing comma after 'weeping' at end of line 11"}
+{"action": "zoom", "zoom": 2, "only": "25@25,25@40", "images": 1, "reason": "check for opening quote before 'Where is your sister'"}
+{"action": "zoom", "zoom": 2, "only": "16@15,16@25", "images": 1, "reason": "check stray mark before 'face' - artifact or apostrophe"}
+{"action": "zoom", "zoom": 2, "only": "48@10,48@20", "images": 1, "reason": "check mark under 'e' in Besides - bleed-through or real mark"}
+{"action": "zoom", "zoom": 2, "only": "30@75,30@85", "images": 1, "reason": "check stray mark before 'deprive'"}
+{"action": "zoom", "zoom": 2, "only": "15@35,15@45", "images": 1, "reason": "check comma vs semicolon after 'furthermore'"}

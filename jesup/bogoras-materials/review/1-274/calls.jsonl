@@ -1,0 +1,17 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "40@10,40@50,8@85,11@95,13@80,14@40,22@30,23@20,28@40,28@75", "images": 5, "reason": "native form, low quotes, footnote marks, dashes"}
+{"action": "zoom", "zoom": 2, "only": "4@100,8@40,15@25,22@70,22@100,23@45,23@72,28@5,28@22,29@100", "images": 5, "reason": "low quote opens/closes, bracket, footnote marks"}
+{"action": "zoom", "zoom": 2, "only": "4@45,12@88,18@5,25@45,26@40,39@55,41@55,23@5,23@50,31@85,32@5,4@25", "images": 7, "reason": "ъ vs ь endings, opening low quote, Эрэй/Эдэй"}
+{"action": "zoom", "zoom": 2, "only": "10@72,29@25,30@22,16@25", "images": 3, "reason": "dash with period, quote close before », dash spacing"}
+{"action": "zoom", "zoom": 2, "only": "26@30,26@60", "images": 1, "reason": "closing low quote after убивайте, ellipsis"}
+{"action": "zoom", "zoom": 2, "only": "40", "images": 1, "reason": "Рӓ́нут circumflex?; ӄо́ ӄ vs ђ vs к"}
+{"action": "zoom", "zoom": 2, "only": "10@30-60", "images": 1, "reason": "«плачу» — «Э-ээ!»: full stop before the dash?"}
+{"action": "zoom", "zoom": 2, "only": "8@8,8@40", "images": 1, "reason": "opening ( and closing ] around что именно? не знаю!"}
+{"action": "zoom", "zoom": 2, "only": "27@32", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "27@32", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "27@32", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 2, "only": "7@60,13@85", "images": 1, "reason": "proofread"}
+{"action": "zoom", "zoom": 4, "only": "7@51", "images": 1, "reason": "blind witness j097"}
+{"action": "zoom", "zoom": 4, "only": "13@94", "images": 1, "reason": "blind witness j098"}
+{"action": "zoom", "zoom": 2, "only": "7,13", "images": 3, "reason": "blind witness j097,j098, whole line"}

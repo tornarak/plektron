@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "39@50,38@0,19@0,24@50", "images": 2, "reason": "line 39 lone quote; hyphens, quote marks, ь/ъ"}
+{"action": "zoom", "zoom": 2, "only": "21@27", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "21@27", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "21@27", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 4, "only": "20@79", "images": 1, "reason": "ь or ъ, context sweep"}

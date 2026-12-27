@@ -1,0 +1,11 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@0,1@30,17@0,17@50,17@100,15@0,15@50,21@0,21@100,22@50,29@0,29@50,36@0,36@50,27@0,27@40,28@0,28@100,20@100", "images": 11, "reason": "native forms, differ lines, line 21/22 order, quotes"}
+{"action": "zoom", "zoom": 2, "only": "36@70,36@100,28@25,28@60,27@70,27@100,15@0,15@25,1@100,38@0,40@0,24@100", "images": 7, "reason": "native tails, quotes, footnote marks"}
+{"action": "zoom", "zoom": 4, "only": "27@0,27@30,28@40,28@60", "images": 7, "reason": "27 head Эwы; 28 ута diaeresis, утуу mark"}
+{"action": "zoom", "zoom": 2, "only": "27@50,27@57,28@72,28@82", "images": 3, "reason": "27 Эwы footnote, 28 ута and утуу"}
+{"action": "zoom", "zoom": 4, "only": "28@68", "images": 1, "reason": "ута: diaeresis under acute on а?"}
+{"action": "zoom", "zoom": 2, "only": "15@59", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "15@59", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "7@83", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "2", "images": 2, "reason": "blind witness whole lines"}

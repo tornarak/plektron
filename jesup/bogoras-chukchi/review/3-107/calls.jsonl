@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@80,16@0,29@0,30@40,37@45,38@25", "images": 2, "reason": "verify native/proper names: Cepa't circumflex+stress, Qanciu' caron, Akimlu'ke, e'rmecin caron on c, Valka'Len spelling, Ca'nla caron on C"}
+{"action": "zoom", "zoom": 2, "only": "30@0,32@60,36@50", "images": 1, "reason": "verify caron on c in e'rmecin word, three occurrences"}
+{"action": "zoom", "zoom": 2, "only": "13@0,13@30,13@100", "images": 1, "reason": "verify quote marks around dog! and Do it! - draft shows escaped backslash-quote and guillemet, need actual glyphs"}
+{"action": "zoom", "zoom": 2, "only": "23@85,41@0", "images": 1, "reason": "verify closing punctuation after bad and opening quote before rich"}
+{"action": "zoom", "zoom": 2, "only": "25@15", "images": 1, "reason": "loanword mark check"}

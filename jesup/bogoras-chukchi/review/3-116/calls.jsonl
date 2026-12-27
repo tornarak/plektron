@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "5@20,5@30,7@45,10@30,15@80,22@8,22@15,24@45,24@60,25@10,27@50,29@10,29@75,30@0,33@70,34@78,43@0", "images": 5, "reason": "verify native-word diacritics (E'irgin, Ta'n.nit, wui'wun/wui'wut), rôle loanword mark, footnote marker glyphs"}
+{"action": "zoom", "zoom": 2, "only": "33@25,33@35,43@0", "images": 1, "reason": "check footnote marker glyph after 'Koryak,' and footnote opener numeral"}
+{"action": "zoom", "zoom": 2, "only": "16@15", "images": 1, "reason": "verify 'han been given' vs 'have been given' - possible printer's error"}
+{"action": "zoom", "zoom": 2, "only": "15@96", "images": 1, "reason": "loanword mark check"}

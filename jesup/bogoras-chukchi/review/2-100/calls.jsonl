@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "19@85,20@70,22@75,23@30,23@75,24@30,24@75,38@0,38@100", "images": 3, "reason": "read Tier-1 forms: poya'acen, qaanma'tirgin, wu'lha-qaanma'tirgin, teetawnr'irgin; check footnote marker and trailing punctuation"}
+{"action": "zoom", "zoom": 4, "only": "22@62,23@20,23@55,24@65", "images": 3, "reason": "check dotless-i vs small-cap ɪ, g-dot-below, breve on u, ñ sequence in qaanma'tirgin / wu'lha- / teetawni'irgin"}
+{"action": "zoom", "zoom": 4, "only": "24@45,24@50", "images": 2, "reason": "read teetawni'irgin - the n-tilde plus dotless-i sequence and stress mark placement"}
+{"action": "zoom", "zoom": 4, "only": "38@100", "images": 1, "reason": "check final punctuation after 'p. 90' - period or comma"}
+{"action": "zoom", "zoom": 2, "only": "17@60,12@85,13@0,13@45,15@60", "images": 2, "reason": "check punctuation: comma-vs-semicolon before 'where a small'; quote direction around 'be-longing to the sleeping-room'; closing punctuation on 'outward sacrifice'"}
+{"action": "zoom", "zoom": 4, "only": "17@72", "images": 1, "reason": "confirm comma vs semicolon after 'tent' before 'where a small'"}
+{"action": "zoom", "zoom": 2, "only": "18@100,26@100", "images": 1, "reason": "verify trailing comma after 'charms' and after 'thinner skins' - flagged as possible fabrication"}

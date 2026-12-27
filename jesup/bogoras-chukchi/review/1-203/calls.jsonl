@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@78,13@30,13@45,13@60,15@10,15@25,15@40,15@85", "images": 2, "reason": "check stray mark after comma L4; Tier-1 name Amrak'wurgin small-cap/dotless-i L13; Tier-1 word re'sqan-va'le small-caps and marks L15; quote escape after cutlass L15"}
+{"action": "zoom", "zoom": 4, "only": "13@46,13@58,15@33,15@42", "images": 2, "reason": "confirm stress mark shape and gin/gɪn ending on Amrak'wurgin L13; confirm sqAN small-caps vs ASCII on re'sqan-va'le L15"}
+{"action": "zoom", "zoom": 2, "only": "16@25,16@40", "images": 1, "reason": "check stray subscript mark near 'hip,' on L16"}
+{"action": "zoom", "zoom": 4, "only": "23@60,23@75", "images": 2, "reason": "confirm Fig. 83 letter (b vs digit 6) on L23"}
+{"action": "zoom", "zoom": 4, "only": "13@62", "images": 1, "reason": "check for dot below g in wurgɪn (bare g vs g-dot, §5.1)"}
+{"action": "zoom", "zoom": 2, "only": "13@60", "images": 1, "reason": "stress mark position in Amrakwurgin"}

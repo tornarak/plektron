@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "11-15,19-21,28-30,36-37", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "12@30,12@75,20@75,21@5,29@10,37@60", "images": 3, "reason": "verify Tier-1 diacritics: u'ttɪ-ñew / ñew-e'rmečɪn stress+caron+ɪ, otta'?-la'ul onglide mark, ora'wêɭan dot-below l, u'ttɪ-le'ut, kama-ña'ut footnote marker"}
+{"action": "zoom", "zoom": 4, "only": "21@20", "images": 1, "reason": "identify the L-shaped letter with dot below in wê?an - small-cap L vs plain l"}
+{"action": "zoom", "zoom": 4, "only": "36@80", "images": 1, "reason": "confirm footnote marker after kama-ña'ut is superscript numeral not ASCII digit"}
+{"action": "zoom", "zoom": 2, "only": "41@25", "images": 1, "reason": "check punctuation after 'wrapped' - comma or period before 'in skin are female'"}
+{"action": "zoom", "zoom": 2, "only": "12,20,21,29,36", "images": 2, "reason": "second witness"}

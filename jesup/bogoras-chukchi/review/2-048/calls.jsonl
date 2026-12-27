@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@0,4@60,5@10", "images": 1, "reason": "line2 opening bracket vs I; qera'lhin diacritics; ene'nene diacritics"}
+{"action": "zoom", "zoom": 2, "only": "8@100", "images": 1, "reason": "verify line-final comma after 'border' is really printed, not fabricated"}
+{"action": "zoom", "zoom": 2, "only": "4,5", "images": 1, "reason": "review pass: tier-1 rows"}

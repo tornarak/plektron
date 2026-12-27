@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "1-2,6-9,15,20-24,28,33-38,40,43", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "15@70,20@72,37@85,37@100", "images": 2, "reason": "Ke'rek apostrophe shape twice; end-of-quote dash and closing punctuation on line 37"}
+{"action": "zoom", "zoom": 2, "only": "13@90", "images": 1, "reason": "check whether line 13 ends with a comma after 'extermination of' or the type ends bare"}

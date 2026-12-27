@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "22@50,25@20,35@50,39@20", "images": 2, "reason": "differ lines"}
+{"action": "zoom", "zoom": 2, "only": "25@0,30@60,32@12", "images": 1, "reason": "coordinator: leading hyphen, Омрувія, ellipsis spacing"}
+{"action": "zoom", "zoom": 4, "only": "23@15", "images": 1, "reason": "ь or ъ, context sweep"}

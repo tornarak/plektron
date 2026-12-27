@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "20@60,20@75,21@20,21@40", "images": 1, "reason": "check e'un mi'lhilin apostrophe/stress and small-cap letters"}
+{"action": "zoom", "zoom": 2, "only": "9@100,43@0", "images": 1, "reason": "check line 9 tail for stray comma; check footnote opener marker glyph"}
+{"action": "zoom", "zoom": 2, "only": "20,21", "images": 1, "reason": "second witness"}

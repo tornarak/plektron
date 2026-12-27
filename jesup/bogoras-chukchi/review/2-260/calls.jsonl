@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "8@60,26@85,11@30", "images": 1, "reason": "check ke'let apostrophe/stress mark; check closing quote after magic-flight; check spells opening quote style"}
+{"action": "zoom", "zoom": 2, "only": "10@10", "images": 1, "reason": "check spells quote mark style, straight vs curly"}
+{"action": "zoom", "zoom": 2, "only": "9@100", "images": 1, "reason": "check whether line 9 ends with a comma or no punctuation"}
+{"action": "zoom", "zoom": 2, "only": "14@23,21@66,25@10,27@39,42@72", "images": 2, "reason": "loanword mark check"}

@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "25@85,30@50,31@10,31@90,28@100,25@50", "images": 3, "reason": "differ lines: quote close, dash, ь/ъ"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "23@12,32@25,32@50,29@85", "images": 2, "reason": "ь vs ъ on finite verbs"}

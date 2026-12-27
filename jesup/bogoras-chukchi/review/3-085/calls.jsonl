@@ -1,0 +1,11 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "6-16", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "8@45,8@78,11@5,12@60,13@70,15@45", "images": 3, "reason": "check apostrophe/stress marks and diacritics in embedded Tier-1 proper names"}
+{"action": "zoom", "zoom": 4, "only": "12@65,8@72", "images": 1, "reason": "check for dot below g in 'wgi'/'wgê', distinguishing from loop tail"}
+{"action": "zoom", "zoom": 4, "only": "13@66,15@43", "images": 1, "reason": "read eti'lhin letterforms (i vs dotless ɪ) and confirm Pe'nelqut has n-tilde and stress position"}
+{"action": "zoom", "zoom": 4, "only": "13@68", "images": 1, "reason": "read eti'lhin initial letter (small-cap E vs lowercase e) and second i (dotted vs dotless ɪ) closely"}
+{"action": "zoom", "zoom": 4, "only": "23@85,23@100,47@0", "images": 2, "reason": "check footnote marker superscript vs ASCII digit, and terminal quote nesting at end of quoted narrative"}
+{"action": "zoom", "zoom": 2, "only": "14@0,14@25,14@45,14@65", "images": 1, "reason": "verify quote nesting (single vs double curly) around three short reported utterances"}
+{"action": "zoom", "zoom": 2, "only": "36@100,29@25", "images": 1, "reason": "check line-final punctuation after 'did not' and confirm 'dark' reading"}
+{"action": "zoom", "zoom": 2, "only": "24@100", "images": 1, "reason": "check line-final punctuation after 'herdsman were'"}
+{"action": "zoom", "zoom": 4, "only": "12@57", "images": 1, "reason": "stress position and g-dot in Einewgi, against the ratified form"}

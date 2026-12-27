@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "38@45,41@88,43@0,10@45", "images": 2, "reason": "footnote marker shape line38, closing quote/backslash artifact line41, footnote opener+spacing line43, roman numeral case in Plate xx line10"}
+{"action": "zoom", "zoom": 2, "only": "40@60", "images": 1, "reason": "confirm i.e. punctuation - period or comma between i and e"}
+{"action": "zoom", "zoom": 2, "only": "40@25", "images": 1, "reason": "confirm i.e. punctuation - period or comma between i and e"}
+{"action": "zoom", "zoom": 2, "only": "3@35", "images": 1, "reason": "confirm punctuation after 'simply' - comma or period"}
+{"action": "zoom", "zoom": 4, "only": "3@33", "images": 1, "reason": "check if mark after simply has a comma tail or is a plain period/blot"}

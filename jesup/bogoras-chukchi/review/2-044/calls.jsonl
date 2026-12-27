@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "4-6,16,19-20,31-32,35-36,43", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "19@25,19@30,19@35,31@22,31@27,31@75,31@80,5@60,5@70", "images": 3, "reason": "check g-dot on vairgit/olvairgin, apostrophe vs stress on Ka'cak, and c-hacek in Vetca-neut"}
+{"action": "zoom", "zoom": 4, "only": "19@32,31@25", "images": 1, "reason": "check for dot below g in va'irgit and Olva'irgin"}
+{"action": "zoom", "zoom": 2, "only": "36@100", "images": 1, "reason": "check line-final punctuation after Then"}
+{"action": "zoom", "zoom": 4, "only": "5@30", "images": 1, "reason": "check for missed diacritic on Ka'cak, advisory rare-form flag"}
+{"action": "zoom", "zoom": 4, "only": "5@52", "images": 1, "reason": "check for missed diacritic on Ka'cak"}
+{"action": "zoom", "zoom": 2, "only": "5,16,19", "images": 2, "reason": "review pass: Kacak, the r-dot added to Nulirahak, and yara-vairgit"}
+{"action": "zoom", "zoom": 2, "only": "31,35,12", "images": 2, "reason": "review pass: Olvairgin, Vetca-neut, kelet, Keretkun"}

@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "8@10,8@20,9@2,11@97,13@88,15@97,19@95,33@8", "images": 2, "reason": "check Russian pre-reform word (родъ), va'rat opening mark, and footnote marker glyphs (superscript vs ASCII substitution)"}
+{"action": "zoom", "zoom": 2, "only": "35@0,39@0,40@0", "images": 1, "reason": "check footnote opener markers 1/2/3 — superscript sort vs plain digit"}
+{"action": "zoom", "zoom": 2, "only": "8@25,9@2", "images": 1, "reason": "Cyrillic gloss and the one native form"}

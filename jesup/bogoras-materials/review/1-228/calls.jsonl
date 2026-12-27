@@ -1,0 +1,12 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@50,3@50,17@10,18@95,28@50,28@0,35@100,39@40,31@30,7@5", "images": 6, "reason": "low quotes, dashes, line 31 missing space, line 35 end"}
+{"action": "zoom", "zoom": 2, "only": "8@50,3@85,2@95,18@95", "images": 2, "reason": "stray box 8, closing single quotes at line ends of 2,3,18"}
+{"action": "zoom", "zoom": 2, "only": "35@5", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "35@5", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "35@5", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "35@5", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 4, "only": "10@4", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "12@94", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "32@60", "images": 1, "reason": "proofread"}
+{"action": "zoom", "zoom": 2, "only": "31@75", "images": 1, "reason": "proofread"}

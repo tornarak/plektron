@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "5,8-10,31,34,42-43", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "5@8,5@45,10@8,31@8,31@33", "images": 3, "reason": "check ɪ vs dotless-i and stress vs apostrophe marks in To'liño/Ya'tirgin/ei'?ut/yitko'mk-u'kwun"}
+{"action": "zoom", "zoom": 4, "only": "5@50,8@62", "images": 1, "reason": "check for dot below g in Ya'tirgin (word-final -gin suffix, contrast with g elsewhere)"}
+{"action": "zoom", "zoom": 4, "only": "5@20", "images": 1, "reason": "reader's crop missed; the g-dot rests on corpus attestation not this page's ink"}

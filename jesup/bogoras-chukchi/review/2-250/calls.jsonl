@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "22@100,29@50,35@35,44@0,42@0,43@0", "images": 1, "reason": "footnote marker shapes: superscript digit vs ascii, at reindeer's foot(22), hood(29), animals.(35), and three note openers"}
+{"action": "zoom", "zoom": 2, "only": "41@100", "images": 1, "reason": "check for footnote marker 3 at end of last body line before page break"}
+{"action": "zoom", "zoom": 2, "only": "23@0", "images": 1, "reason": "check odd mark under c in 'be?ause' - printer defect or cedilla-like smudge"}
+{"action": "sheets", "only": "24-32", "images": 1}
+{"action": "sheets", "only": "2-21", "images": 1}
+{"action": "sheets", "only": "33-41", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "29@52", "images": 1, "reason": "confirm exact digit shape of footnote marker after 'hood,' - is it 1 or 3"}
+{"action": "zoom", "zoom": 4, "only": "38@100", "images": 1, "reason": "does the print carry a superscript 3 at the end of line 38"}
+{"action": "zoom", "zoom": 4, "only": "38@80", "images": 1, "reason": "is there a superscript 3 after 'family.' on line 38"}

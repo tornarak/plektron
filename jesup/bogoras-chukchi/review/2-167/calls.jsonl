@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "17-22,36-40", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "38@8,38@14,39@57", "images": 2, "reason": "check letterforms: Tilu'wgi (i vs ɪ, apostrophe=stress?) on L38; ke'le ending small-cap E on L39"}
+{"action": "zoom", "zoom": 4, "only": "38@23", "images": 1, "reason": "check for dot below g in Tiluˊwgi - advisory flagged bare g as rare"}

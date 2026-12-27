@@ -1,0 +1,13 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@40,5@30,6@20,6@75,7@45,8@30,10@45,11@40,12@60,13@25,14@25,15@25,17@25,20@10,22@45,24@30,34@25", "images": 4, "reason": "read Tier-1 Chukchee forms: taka'lhin, va'rat, va'rkin, Ena'n-vara'tken, re'mkin, ci'n-yirin, li'nlin, li'nilin, Kra'tichin niko'raqen, kuwli'kilin, and footnote symbols"}
+{"action": "zoom", "zoom": 4, "only": "3@55,10@60,11@75,22@30,22@75,24@55", "images": 3, "reason": "confirm dotted vs dotless i in Tier-1 suffixes: taka'lhin, re'mkin, ci'n-yirin, Kra'tichin, niko'raqen, kuwli'kilin"}
+{"action": "zoom", "zoom": 4, "only": "3@38,10@45", "images": 1, "reason": "confirm dot status of i in taka'lhin (L3) and re'mkin (L10)"}
+{"action": "zoom", "zoom": 4, "only": "6@30,7@10,7@25,34@45", "images": 2, "reason": "confirm va'rkin dot status, small-cap E in Ena'n-vara'tken, and the footnote's second symbol (c-caron and ? mark)"}
+{"action": "zoom", "zoom": 4, "only": "6@33", "images": 1, "reason": "isolate the i in va'rkin to check dot presence"}
+{"action": "zoom", "zoom": 4, "only": "7@28", "images": 1, "reason": "check whether E in Ena'n-vara'tken is small-cap or full capital"}
+{"action": "zoom", "zoom": 4, "only": "7@60", "images": 1, "reason": "isolate initial E of Ena'n-vara'tken to check small-cap vs full capital height"}
+{"action": "zoom", "zoom": 4, "only": "34@48", "images": 1, "reason": "isolate the single letter between 'and' and 'often' in the footnote to identify its shape"}
+{"action": "zoom", "zoom": 4, "only": "12@45", "images": 1, "reason": "check dot status of i's in li'nlin (heart) at line 12"}
+{"action": "zoom", "zoom": 4, "only": "12@78", "images": 1, "reason": "isolate li'nlin word (heart) near end of line 12 to check i dot status"}
+{"action": "zoom", "zoom": 2, "only": "3@45,5@35,6@30,7@60,8@25,10@40,11@70,12@60", "images": 2, "reason": "coordinator Tier-1 sweep: every native form on the page"}
+{"action": "zoom", "zoom": 2, "only": "13@25,14@10,15@35,17@55,20@5,22@40,24@45,34@40", "images": 2, "reason": "coordinator Tier-1 sweep: remaining native forms"}

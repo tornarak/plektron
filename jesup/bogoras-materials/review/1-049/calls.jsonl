@@ -1,0 +1,21 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@50,12@50,14@70,18@50,22@50,23@50,24@50,25@50,26@50,28@50,30@50,34@50,37@70,42@50", "images": 5, "reason": "differ/alone lines, hyphens and marks"}
+{"action": "zoom", "zoom": 2, "only": "30@5,34@20,34@95", "images": 2, "reason": "line 30 ':—' dash, line 34 'Чати ;' 'Мц' comma/space"}
+{"action": "zoom", "zoom": 2, "only": "34@0,14@30,20@50", "images": 1, "reason": "line 34 head 'Чати ;', 14 mid 'Кънарушенію', 20 [и]"}
+{"action": "zoom", "zoom": 2, "only": "22,23,34,42", "images": 3, "reason": "batch check"}
+{"action": "zoom", "zoom": 2, "only": "25,26,27,35,36", "images": 2, "reason": "dot leaders: content or rule?"}
+{"action": "zoom", "zoom": 2, "only": "25,26,34,35", "images": 3, "reason": "count the omission dots, no strip overlap"}
+{"action": "zoom", "zoom": 2, "only": "25@45-100", "images": 1, "reason": "second count of the omission dots, different strip edges"}
+{"action": "zoom", "zoom": 2, "only": "41@81", "images": 1, "reason": "check: Пекрасовъ"}
+{"action": "zoom", "zoom": 4, "only": "41@81", "images": 1, "reason": "ь or ъ, letter shape"}
+{"action": "zoom", "zoom": 4, "only": "10@19", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "12@18", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "18@22", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "28@99", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "29@57", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "40@96", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "32@38", "images": 1, "reason": "first letter of пркутске (п or И)"}
+{"action": "zoom", "zoom": 4, "only": "32@36", "images": 1, "reason": "4x: first letter of пркутске, п top bar or и diagonal"}
+{"action": "zoom", "zoom": 4, "only": "41@100", "images": 1, "reason": "first letter of Nекрасовъ: Н, П or other"}
+{"action": "zoom", "zoom": 4, "only": "41@68", "images": 1, "reason": "re-aim: first capital of Nекрасовъ"}

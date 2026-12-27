@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2,3-13,15-19,26", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@63,2@90,4@55,4@85,6@35,9@25,9@55,9@75,11@92,12@10,12@30,13@45,26@88,18@42,19@8", "images": 4, "reason": "read Tier-1 forms: mata'lit/mata'li-ra'mkin, taka'lhin x2, Pitka'-taka'lhin, kirna'-ye'camet-tomge'pu pa'roc, Enna'n, hi'thilinki rilte'l-to'mgin, taka'lhin, taka'lhit, ra'yirin, yara'-to'mgit — checking stress marks, dotted-i vs small-cap i, schwa/e-breve"}
+{"action": "zoom", "zoom": 4, "only": "9@62,12@45,19@15", "images": 2, "reason": "identify the vowel in -tomge'/-to'mgin/-to'mgit suffix: small-cap E, schwa, or e with breve"}
+{"action": "zoom", "zoom": 4, "only": "9@58,12@28", "images": 1, "reason": "confirm the vowel in -tomge'pu and rilte'l-to'mgin matches the barred-o (U+0275) seen in yara'-to'mgit"}
+{"action": "zoom", "zoom": 4, "only": "9@50", "images": 1, "reason": "see the vowel in -to-mge'pu, cut off in previous crop"}
+{"action": "zoom", "zoom": 4, "only": "11@88", "images": 1, "reason": "confirm small-cap letters in Enna'n- at end of line 11"}
+{"action": "zoom", "zoom": 4, "only": "9@58,12@38,19@22", "images": 2, "reason": "check for dot below the g in -tomge'pu/-to'mgin/-to'mgit, since proposal check flagged bare -gin/-git as advisory"}
+{"action": "zoom", "zoom": 4, "only": "9@48,8@70,12@32,12@92,19@16,20@5", "images": 3, "reason": "three g-dots keyed on prior without sight; contrast plain English g on neighbouring lines"}

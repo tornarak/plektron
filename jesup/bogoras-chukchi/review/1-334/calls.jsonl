@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "33@0,33@30,33@60", "images": 1, "reason": "check 'Figs. 188, a, i; 190, 4' — is that a digit 4 or letter b for the figure sub-part locant"}
+{"action": "zoom", "zoom": 2, "only": "20@60,20@90", "images": 1, "reason": "check '(Fig. 187, 6)' — is that digit 6 or italic letter b, matching the pattern in line 33"}
+{"action": "zoom", "zoom": 2, "only": "20@0,20@15", "images": 1, "reason": "check '(Fig. 187, 6)' beginning of line 20 for digit vs italic letter b"}
+{"action": "zoom", "zoom": 2, "only": "12@60,12@75", "images": 1, "reason": "check punctuation after 'women' in line 12 — comma or period before 'embellish'"}

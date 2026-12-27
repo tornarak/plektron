@@ -1,0 +1,2 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "29@30,29@100,30@0,30@100,31@0,31@30,40@30,41@70,41@100", "images": 3, "reason": "check quote marks near line-end backslash artifacts (29-31), No.1 a/b italic letters (40), reindeer-luck footnote marker (41)"}

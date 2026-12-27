@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "8-9,31,36", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "8@70,9@85,31@45,31@60,36@25", "images": 2, "reason": "check Tier-1 diacritics: Kulu'ci Bay caron+stress, Kavra'lit small-cap/dot, t-nirke'urkin, vi'linrir"}
+{"action": "sheets", "only": "0-1", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "32@75,36@60,5@85,16@95,25@95", "images": 2, "reason": "confirm closing curly quote after trade/sale, footnote marker shapes at 1300/reindeer/time"}
+{"action": "zoom", "zoom": 2, "only": "32@8,5@100", "images": 1, "reason": "confirm closing curly quote after trade, and footnote marker 1 after 1300 at line end"}
+{"action": "zoom", "zoom": 2, "only": "5@38", "images": 1, "reason": "confirm footnote marker 1 shape after 1300 period"}

@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@5,3@100,9@60,23@30,40@45,43@0", "images": 2, "reason": "check Yäku'nnin mark, footnote marker tail L3, Telqä'p mark L9, A'niqai mark L23, She-had L40, footnote opener digit L43"}
+{"action": "zoom", "zoom": 4, "only": "40@38", "images": 1, "reason": "confirm dot/hyphen between She and had on L40"}
+{"action": "zoom", "zoom": 4, "only": "40@66", "images": 1, "reason": "confirm dot/hyphen between She and had on L40, correct position"}
+{"action": "zoom", "zoom": 2, "only": "6@100,19@100,22@100", "images": 1, "reason": "verify line-final commas flagged by proposal check on L6, L19, L22"}
+{"action": "zoom", "zoom": 2, "only": "3@30,9@40,23@40,28@30,30@40,35@30", "images": 2, "reason": "coordinator sweep: every native form on the page"}

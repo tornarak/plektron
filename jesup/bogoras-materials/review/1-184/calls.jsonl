@@ -1,0 +1,15 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@85,9@75,16@15,16@50,17@70,18@45,20@10,20@25,22@5,22@25,24@5,24@30,24@50,25@85,26@5,26@30,28@10,28@30,28@50,30@75,31@40", "images": 8, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "4@50,9@62,9@72,16@0,17@20,18@12,18@62,22@24,22@42,22@62,31@12,17@45", "images": 5, "reason": "native forms: heads, acute/circumflex/diaeresis, words not yet seen"}
+{"action": "zoom", "zoom": 4, "only": "24@7,20@37,16@22,28@36,26@45,30@81", "images": 6, "reason": "ӄ vs ђ, forked d with curl, one mark each"}
+{"action": "zoom", "zoom": 2, "only": "20@88,30@45", "images": 1, "reason": "line 20 tail; мнѣ"}
+{"action": "zoom", "zoom": 2, "only": "21@50,26@90", "images": 1, "reason": "сушествен/существенной; line 26 tail dash"}
+{"action": "zoom", "zoom": 2, "only": "4@40-100,9@50-100,16@0-60,20@0-50,22@0-60,24@0-70,28@0-70,30@60-100,31@30-80", "images": 6, "reason": "coordinator-check"}
+{"action": "zoom", "zoom": 2, "only": "10@71", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "10@71", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "21@49", "images": 1, "reason": "blind witness j062"}
+{"action": "zoom", "zoom": 4, "only": "21", "images": 4, "reason": "blind witness j062"}
+{"action": "zoom", "zoom": 2, "only": "21", "images": 1, "reason": "blind witness j062"}
+{"action": "zoom", "zoom": 4, "only": "21@49", "images": 1, "reason": "blind witness j062 spot"}

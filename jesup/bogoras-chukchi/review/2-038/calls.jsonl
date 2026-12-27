@@ -1,0 +1,14 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-5,6-11,12-19,20,21-24", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "2@25,2@35,2@45,2@85,3@0,6@30,6@45,8@25,11@20,11@75,12@45,13@0,13@60,14@30,14@80,15@60,16@60,19@40,19@75", "images": 5, "reason": "check underdots on l/r, small-cap E, superscript g in aᵍlka'p-aña'i, native forms for lexicon match"}
+{"action": "zoom", "zoom": 4, "only": "12@50,15@0", "images": 1, "reason": "check for dot under g in va'ırgın (l12) vs Tña'ırgın (l14-15 boundary)"}
+{"action": "zoom", "zoom": 4, "only": "14@88", "images": 1, "reason": "check for dot under r/g in Tña'ırgın at end of line 14"}
+{"action": "zoom", "zoom": 4, "only": "12@55", "images": 1, "reason": "re-verify dot-under-g absence on va'ırgın, second look at different center"}
+{"action": "zoom", "zoom": 4, "only": "13@70,19@35,19@72", "images": 2, "reason": "check dot under r in kıya'rnarak, and shape of the raised g-like mark in aᵍlka'p-aña'i / aᵍčka'p-aña'i"}
+{"action": "zoom", "zoom": 4, "only": "19@25,19@62", "images": 1, "reason": "single mark: is the raised sort before lka'/čka' an open-curl laryngeal ᵋ or a closed-loop g shape"}
+{"action": "zoom", "zoom": 2, "only": "5@95,20@0,20@33,20@62,21@0", "images": 2, "reason": "confirm footnote markers are superscript digits at reference and opener positions"}
+{"action": "zoom", "zoom": 4, "only": "5@25", "images": 1, "reason": "check stray mark between 'a' and opening quote before legendary"}
+{"action": "zoom", "zoom": 4, "only": "5@62", "images": 1, "reason": "check stray mark between 'a' and the opening quote before legendary"}
+{"action": "zoom", "zoom": 4, "only": "6@35,7@22", "images": 1, "reason": "review: velar r dots in tornirak/tornak"}
+{"action": "zoom", "zoom": 4, "only": "8@14,8@52", "images": 1, "reason": "review: bare r in mira'xpak/mira'xpahit beside dotted torn.ak"}
+{"action": "zoom", "zoom": 4, "only": "13@62", "images": 1, "reason": "review: velar r pair in kIya'r.nar.ak"}

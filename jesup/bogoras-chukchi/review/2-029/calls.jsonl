@@ -1,0 +1,18 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-9,17-25,28-32,36-38", "images": 2}
+{"action": "sheets", "only": "33-35", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@35,4@20,4@60,7@88,8@10,18@62,21@15,21@50,22@8", "images": 3, "reason": "check g-dot, stress vs apostrophe, small caps on native forms"}
+{"action": "zoom", "zoom": 2, "only": "24@78,29@38,29@70,30@10,30@60,31@75,32@60,34@62,37@10,37@35,37@55", "images": 3, "reason": "check native forms: small caps, breve/caron, palatalization dot, g-dot"}
+{"action": "zoom", "zoom": 4, "only": "29@42,34@50,37@62", "images": 2, "reason": "confirm small-cap A/E vs regular capital height in qAn and E'rri"}
+{"action": "zoom", "zoom": 4, "only": "37@24", "images": 1, "reason": "confirm small-cap E height in E'rri vs regular capital"}
+{"action": "zoom", "zoom": 4, "only": "21@52,22@4", "images": 2, "reason": "check whether gino'n g carries dot-below or is plain g, contrast with rg-dotted forms on same lines"}
+{"action": "zoom", "zoom": 4, "only": "32@10,3@5", "images": 1, "reason": "compare English g in 'given'/'beings' shape against native-word g to determine if loop is font style or true dot-below diacritic"}
+{"action": "zoom", "zoom": 4, "only": "3@10,32@6", "images": 1, "reason": "check plain English g shape (beings, given) for baseline loop comparison"}
+{"action": "zoom", "zoom": 4, "only": "4@15", "images": 1, "reason": "confirm It vs It (capital I vs small-cap dotless i) in t-it-va'rkin"}
+{"action": "zoom", "zoom": 2, "only": "10@100", "images": 1, "reason": "check for trailing comma at end of line 10, flagged by proposal check"}
+{"action": "zoom", "zoom": 4, "only": "18@66,18@78", "images": 1, "reason": "settle which g(s) in taaro'ñgirgit carry the dot-below, first (after n) or second (suffix -git) or both"}
+{"action": "zoom", "zoom": 4, "only": "37@42,37@60,30@55", "images": 2, "reason": "coordinator check: rare-arm bare g in gi'thilin/genewtu'mga, and ch in Na'chi-"}
+{"action": "zoom", "zoom": 4, "only": "30@82", "images": 1, "reason": "coordinator check: ch vs c-caron in Na'chi-tna'irgin"}
+{"action": "zoom", "zoom": 4, "only": "4@92,6@55", "images": 1, "reason": "review: n vs n-tilde in taaro'nyo against taaro'ng.irg.it"}
+{"action": "zoom", "zoom": 4, "only": "7@88,18@50", "images": 1, "reason": "review: n vs n-tilde in taaro'nyo against taaro'ng.irg.it"}
+{"action": "zoom", "zoom": 4, "only": "30@100", "images": 1, "reason": "language-pass net: Ñaˊchɪ- has ch where the key prints čh; is there a caron on the c"}

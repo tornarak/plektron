@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "9-11,38-44", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "10@8,10@18,42@8,42@30,43@0,43@12", "images": 2, "reason": "check ñaund/o'urgin marks, Ye'tiläqäi apostrophe+diaeresis, Atkai'ñau apostrophe, Inta'irinkên letterforms"}
+{"action": "zoom", "zoom": 4, "only": "10@12,10@20,42@20,42@80,43@35", "images": 3, "reason": "resolve palatalization dot on d in ñaund, g-dot in urgɪn, letterforms in Ye'tiläqäi, Atkai'ñau, Inta'ırınkên"}
+{"action": "zoom", "zoom": 4, "only": "10@19", "images": 1, "reason": "check for dot below g in urgɪn, sub-baseline detail"}
+{"action": "zoom", "zoom": 4, "only": "42@22,43@30", "images": 1, "reason": "resolve letterforms in Ye'tiläqäi and Inta'ırınkên: dotless ɪ vs i, diaeresis placement"}
+{"action": "zoom", "zoom": 2, "only": "40@45,44@92", "images": 1, "reason": "check odd dot before 'Some' in line 40 and stray mark after 'customary.' in line 44"}
+{"action": "zoom", "zoom": 2, "only": "25@55", "images": 1, "reason": "check punctuation after 'overcoming' - comma or period"}

@@ -1,0 +1,22 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "17-20", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "18@25,18@60,19@0,19@25", "images": 1, "reason": "check rite'qau spelling: initial letter r vs ɪ, and raised mark type; check r'cve-tei'kin initial letter and marks"}
+{"action": "zoom", "zoom": 2, "only": "17@70,18@22,19@8", "images": 1, "reason": "contrast plain r in 'reindeer' against first two letters of rite'qau (r + dotless i, is it r+ɪ) and first letter of r'cve-tei'kin"}
+{"action": "zoom", "zoom": 2, "only": "19@5,22@60", "images": 1, "reason": "confirm first glyph of r'cve-tei'kin (r vs small-cap ɪ) and check rite qau spelling in line 22 for apostrophe/mark"}
+{"action": "zoom", "zoom": 4, "only": "19@2", "images": 1, "reason": "isolate single first glyph of word before apostrophe-cve-tei-kin: r (with shoulder) or small-cap ɪ (bare stem)"}
+{"action": "zoom", "zoom": 4, "only": "19@70", "images": 1, "reason": "read tei'kin ending clearly: dotted i or small-cap ɪ, plain n"}
+{"action": "zoom", "zoom": 4, "only": "19@55", "images": 1, "reason": "read tei'kin ending: dotted i or dotless small-cap ɪ before n"}
+{"action": "zoom", "zoom": 4, "only": "19@35", "images": 1, "reason": "read tei'kin ending: dotted i or dotless small-cap ɪ before n"}
+{"action": "sheets", "only": "32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "42@10,45@60,49@10,50@10", "images": 2, "reason": "identify recurring raised superscript mark before apostrophe in Iᵍpirgin/Uuᵍpli-lE/Ipli-lE/Ilh-ipli-lE: laryngeal U+1D4B vs uncatalogued superscript g"}
+{"action": "zoom", "zoom": 4, "only": "49@8,42@8,50@18", "images": 2, "reason": "compare word-initial I-shaped glyph against interior dotless ı in same word: ASCII capital I or small-cap ɪ"}
+{"action": "zoom", "zoom": 4, "only": "32@10,32@22", "images": 1, "reason": "compare shape of final E in uwe-lE (item1) against word-initial capital T in Ten to determine ASCII E vs small-cap ᴇ"}
+{"action": "zoom", "zoom": 4, "only": "42@9,34@9", "images": 1, "reason": "compare height of word-initial I glyph in item5 (Ipirgin) against capital U in item2 (Uu'rgilin) to rule ASCII capital vs small-cap ɪ"}
+{"action": "zoom", "zoom": 4, "only": "42@7", "images": 1, "reason": "isolate exact sequence and order of the two raised marks between I and pirgin in item 5"}
+{"action": "zoom", "zoom": 4, "only": "37@30,37@70", "images": 1, "reason": "read yi-li-lu apostrophe ending in item4 and check capital A in Uw-ya-qAchin item10 for small-cap ᴀ vs ASCII"}
+{"action": "zoom", "zoom": 4, "only": "45@8,45@20", "images": 1, "reason": "read item6 Uu-loop-pli-tick-lE mark positions precisely"}
+{"action": "zoom", "zoom": 2, "only": "53@55", "images": 1, "reason": "check spelling: early or eaily"}
+{"action": "zoom", "zoom": 4, "only": "42@15", "images": 1, "reason": "check for dot below g in pirgin suffix, contrast against plain g if any nearby"}
+{"action": "zoom", "zoom": 4, "only": "34@22", "images": 1, "reason": "check for dot below g in rgilin"}
+{"action": "zoom", "zoom": 2, "only": "53@0,42@0", "images": 1, "reason": "worn r in early; mark order on item 5"}
+{"action": "zoom", "zoom": 2, "only": "53@100", "images": 1, "reason": "worn r in early, tail of line"}

@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "23@40,25@10,25@50,26@50,5@50,11@50,7@30", "images": 4, "reason": "native forms, line 26 mark, dashes"}
+{"action": "zoom", "zoom": 2, "only": "25@12", "images": 1, "reason": "coordinator body check"}
+{"action": "zoom", "zoom": 4, "only": "14@56", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "17@35", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "19@65", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "19@92,20@5", "images": 1, "reason": "is the prefix printed twice"}

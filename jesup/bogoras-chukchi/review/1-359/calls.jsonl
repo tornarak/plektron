@@ -1,0 +1,21 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "7-30", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "7@0,7@100,11@30,19@30,22@30,25@60", "images": 1, "reason": "check apostrophe/stress mark shape and letterforms on native place-names"}
+{"action": "zoom", "zoom": 4, "only": "22@30", "images": 1, "reason": "confirm dot-below diacritic under l in Tı'llıran"}
+{"action": "zoom", "zoom": 4, "only": "7@20,7@80", "images": 1, "reason": "compare initial dotted i vs later dotless small-cap letterform in Ki'chin"}
+{"action": "sheets", "only": "31-53", "images": 2}
+{"action": "sheets", "only": "54-71", "images": 1}
+{"action": "sheets", "only": "72-84", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "74@20,74@45,74@65,82@45", "images": 1, "reason": "confirm dotless-i vs apostrophe placement in Hatı'ykan/Hatı'rkan/Vatı'rkan and the mark in Buks·unda"}
+{"action": "zoom", "zoom": 2, "only": "72@60,72@70,73@30", "images": 1, "reason": "confirm I'lpi apostrophe and Хатырка Cyrillic spelling in footnote text"}
+{"action": "zoom", "zoom": 2, "only": "60@0,62@0,65@0,67@0", "images": 1, "reason": "confirm pre-reform Cyrillic letterforms: decimal i (і) and yat (ѣ) vs modern е/и"}
+{"action": "zoom", "zoom": 2, "only": "38@0,38@25,38@40,52@0,57@60", "images": 1, "reason": "confirm apostrophes/marks in Kei'ñu-we'em, Ega'c, and footnote marker on Karbaschan"}
+{"action": "zoom", "zoom": 2, "only": "15@10,18@10,33@10,45@10", "images": 1, "reason": "confirm letterforms in Ewle'wun, Ce'cin, Qa'yılın, Vai'kenan"}
+{"action": "zoom", "zoom": 4, "only": "16@0", "images": 1, "reason": "confirm exact Cyrillic spelling of line 16 place name (hard sign vs yat mid-word)"}
+{"action": "zoom", "zoom": 2, "only": "72@0,75@0,77@0,78@0,80@0", "images": 1, "reason": "confirm footnote opener markers are superscript digits"}
+{"action": "zoom", "zoom": 4, "only": "82@55,82@60,17@0,21@0", "images": 2, "reason": "confirm exact mark shape between Buks and unda, and brace glyph on Checinskaya guba lines"}
+{"action": "zoom", "zoom": 4, "only": "1@0", "images": 1, "reason": "identify the opening mark before 'Names of native villages' - paragraph symbol or quote"}
+{"action": "zoom", "zoom": 4, "only": "52@15", "images": 1, "reason": "check for dot-below under g in Ega'c per rare-form advisory"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "17,18,21,58", "images": 1, "reason": "Cecin Bay brace order; trailing dot after Small Boat"}
+{"action": "zoom", "zoom": 2, "only": "68", "images": 1, "reason": "is the full stop after Small Boat a speck"}

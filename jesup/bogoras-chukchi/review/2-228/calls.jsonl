@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "3-5,12-13,20,26-27,32-37", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "4@45,12@45,26@25,32@25,20@25", "images": 3, "reason": "verify stress-mark shape and letter identity (I vs small-cap ɪ vs plain i) in ke'lE, Tahra'tirgɪn, Rite'hrew, A'niqai, Wiyê'nto"}
+{"action": "zoom", "zoom": 4, "only": "32@30,32@45,26@50,12@50", "images": 2, "reason": "contrast dotless small-cap ɪ against dotted lowercase i within same name: A'niqai (nɪ vs final ai), Rite'hrew, Tahra'tirgin g-dot check"}
+{"action": "zoom", "zoom": 4, "only": "32@38", "images": 1, "reason": "check final letter of A'niqai — dotted i or dotless small-cap ɪ"}
+{"action": "zoom", "zoom": 4, "only": "26@12,20@12", "images": 1, "reason": "confirm dotless small-cap ɪ vs dotted i as first vowel of Rite'hrew and Wiye'nto"}
+{"action": "zoom", "zoom": 4, "only": "20@18", "images": 1, "reason": "resolve whether Wiye_nto carries a circumflex over e plus separate stress mark, or one mark only"}
+{"action": "zoom", "zoom": 4, "only": "4@62", "images": 1, "reason": "check the shape of the apostrophe in ke'lE's possessive — stress mark vs plain english apostrophe"}
+{"action": "zoom", "zoom": 4, "only": "12@42", "images": 1, "reason": "settle g-dot: does tirgɪn carry a dot below the g, per §5.1 prior favoring g̣ɪn"}
+{"action": "zoom", "zoom": 4, "only": "20@22,26@22,32@22", "images": 1, "reason": "three unattested attribution names hand-keyed with dotted-i vs iota contrasts"}

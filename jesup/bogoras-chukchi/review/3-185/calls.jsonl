@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "22@55,35@92", "images": 1, "reason": "check 'thé' accent on line 22 and speck near 'Chukchee' end of line 35"}
+{"action": "zoom", "zoom": 2, "only": "2@0,9@30", "images": 1, "reason": "check stray dot after 'a' start of line 2, and mark near 'twenty cents' line 9"}
+{"action": "zoom", "zoom": 2, "only": "8@100,24@100", "images": 1, "reason": "check whether line-final comma is real print or fabricated, lines 8 and 24"}
+{"action": "zoom", "zoom": 4, "only": "22@50", "images": 1, "reason": "acute over 'the': set sort or verso bleed-through"}
+{"action": "zoom", "zoom": 2, "only": "10@96,19@63,22@4,30@28", "images": 1, "reason": "loanword mark check"}

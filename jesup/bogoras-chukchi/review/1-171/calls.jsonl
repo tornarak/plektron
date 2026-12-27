@@ -1,0 +1,3 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "0-1,25-27,31-34,42-44", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "43@55,43@60", "images": 1, "reason": "check case of roman numeral in 'Plate xI' - is it printed lowercase x + capital I, and per keying_spec 2.12 should be keyed ASCII caps XI regardless"}

@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@10,4@50,4@85,5@10,6@10,7@10,11@20,12@10,14@10,14@60,38@90,8@90", "images": 5, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "4@30,4@58,8@15,9@40,10@10,11@72,11@88,12@85,14@100", "images": 4, "reason": "native forms: ђ vs ӄ, accents, endings"}
+{"action": "zoom", "zoom": 2, "only": "28@45,29@30,30@55,32@8,32@40,34@5", "images": 3, "reason": "ъ vs ь after т in third-person verbs; copies read ь"}
+{"action": "zoom", "zoom": 2, "only": "10@62,11@40", "images": 1, "reason": "accent on second кыткыт; native words in line 11"}
+{"action": "zoom", "zoom": 2, "only": "12@100", "images": 1, "reason": "check flagged form"}
+{"action": "zoom", "zoom": 2, "only": "10@5", "images": 1, "reason": "check flagged word"}
+{"action": "zoom", "zoom": 2, "only": "12@95,9@40", "images": 1, "reason": "к or н in а́нок"}

@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2,6-9,10-15,27,30,33-36,40-42", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "6@62,8@18,10@52,11@65,33@66,41@20-70,42@60", "images": 2, "reason": "check ɪ vs ASCII I/i in mid-word position for čɪmče'kin, Yu'ɪt, Nɵ'ɵkan, Nɵ'ɵkalɪt, Eiwhue'lɪt, nɪpê'whaqên, Ro'wtɪn, Pee'kiñei"}
+{"action": "sheets", "only": "37-39,43-45", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@0-100", "margins": true, "images": 1, "reason": "read folio digits clearly in RunningTitleZone, appears to show 1/20/0 split oddly"}

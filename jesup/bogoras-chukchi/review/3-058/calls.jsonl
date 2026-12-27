@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6@40,6@50", "images": 1, "reason": "check for diacritic on 'harness'"}
+{"action": "zoom", "zoom": 2, "only": "6@15,2@60", "images": 1, "reason": "check 'harness' full word; check 'very' vs 'verv' on line 2"}
+{"action": "zoom", "zoom": 2, "only": "14@100", "images": 1, "reason": "check line-final comma after 'men'"}
+{"action": "zoom", "zoom": 2, "only": "33@82", "images": 1, "reason": "loanword mark check"}

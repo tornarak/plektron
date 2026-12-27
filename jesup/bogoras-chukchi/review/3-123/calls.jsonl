@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "4-9,17-24,37-40,44-47", "images": 2}
+{"action": "zoom", "zoom": 4, "only": "5@60,5@65", "images": 1, "reason": "confirm 'St.' abbreviation glyph before Lawrence, line 5"}
+{"action": "zoom", "zoom": 4, "only": "39@25,39@30,45@75,45@80,46@0,46@5", "images": 3, "reason": "confirm Tier-1 forms: Ve'emilit stress+small-cap i, Telqa'p a-umlaut+apostrophe, Ye'lkelit initial+small-cap i"}
+{"action": "zoom", "zoom": 4, "only": "45@55,45@60", "images": 1, "reason": "confirm Telqa'p diacritics: a-umlaut and apostrophe placement"}
+{"action": "zoom", "zoom": 4, "only": "47@85,47@100,38@80,38@95,45@75,45@82", "images": 3, "reason": "confirm closing quote after bad (line-end), footnote marker after brother (line38), and footnote marker 2 placement after tundra (line45)"}

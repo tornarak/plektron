@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "28@80,28@95,32@0,43@92,8@0", "images": 2, "reason": "check odd mark after 'with.' on L28, opening quote glyph on L32 vs L8, and apostrophe/stress mark on Ele'ndi L43"}
+{"action": "sheets", "only": "27-29", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "28@38", "images": 1, "reason": "confirm closing-quote glyph after 'with.' resembles superscript question mark at 2x; check it's curly right double quote U+201D not a real punctuation mark"}

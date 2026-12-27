@@ -1,0 +1,25 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@100", "margins": true, "images": 1, "reason": "read folio digits at right margin, gaps band flags covered continuation beyond box"}
+{"action": "sheets", "only": "0-1", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@50", "margins": true, "images": 1, "reason": "read full folio digits, box clipped at 31px width per <30px clipping heuristic, gaps band flags covered continuation"}
+{"action": "zoom", "zoom": 2, "only": "1@20", "margins": true, "images": 1, "reason": "check for a digit to the left of 29, box may clip a leading 1"}
+{"action": "zoom", "zoom": 4, "only": "1@100", "margins": true, "images": 1, "reason": "check for extra digit or mark right after 29, gaps band flags covered ink at hpos 2139-2151"}
+{"action": "zoom", "zoom": 2, "only": "1@0", "margins": true, "images": 1, "reason": "confirm whether printed folio is one digit '1' plus '29' or just '29' - check left of the 29 within full print space"}
+{"action": "zoom", "zoom": 4, "only": "1@60", "margins": true, "images": 1, "reason": "read folio digits precisely at print-space 60%, since @50 crop showed 29 near there mixed with title text"}
+{"action": "zoom", "zoom": 4, "only": "1@66", "margins": true, "images": 1, "reason": "read second folio digit clearly, first zoom cut off after showing 2"}
+{"action": "sheets", "only": "2-12", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "2@8,12@75", "images": 1, "reason": "check Valka'Len small-cap L for dot below, and r9/19 digit at line 12"}
+{"action": "zoom", "zoom": 2, "only": "5@20", "images": 1, "reason": "check E'nmilin small-cap E and TikI'vak small-cap letters"}
+{"action": "sheets", "only": "14-24", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "14@35,17@10,22@25", "images": 2, "reason": "check dot-below r in Čeri'nak, medial small-cap I in Wute'elit, dot-below R at word-initial and medial r in Ri'rak"}
+{"action": "sheets", "only": "25-36", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "29@62,35@75", "images": 1, "reason": "check Čeči'kin diacritic (c-caron vs dotted-r) and Ci'rluk dot-below r"}
+{"action": "sheets", "only": "37-51", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "49@2", "images": 1, "reason": "check whether '6! or 7' is actually a fraction 6 1/2 or literal exclamation mark"}
+{"action": "zoom", "zoom": 4, "only": "22@2,26@52", "images": 1, "reason": "confirm laryngeal mark shape in I'en, compare both occurrences on the page"}
+{"action": "zoom", "zoom": 4, "only": "27@95", "images": 1, "reason": "check punctuation after Register, 16 - comma or period before line wraps to houses on next line"}
+{"action": "zoom", "zoom": 4, "only": "27@100", "images": 1, "reason": "check for period or comma immediately after 16 at line end"}
+{"action": "zoom", "zoom": 2, "only": "28", "images": 1, "reason": "check comma after 16 in the Eu'nmun entry"}
+{"action": "zoom", "zoom": 2, "only": "27", "images": 1, "reason": "check comma after 16 in the Eu'nmun entry"}
+{"action": "zoom", "zoom": 2, "only": "27@95", "images": 1, "reason": "check the comma after 16 an agent reported"}
+{"action": "numbered", "images": 1}

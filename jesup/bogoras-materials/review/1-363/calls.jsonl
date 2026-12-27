@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "9@50,11@50,20@80,24@5,35@10,35@50,35@90,36@10,37@10,37@60,8@50,13@60", "images": 6, "reason": "differ lines, native forms, low quotes, footnotes"}
+{"action": "zoom", "zoom": 2, "only": "36@10,36@32,36@54,36@76,36@92,37@10,38@5,38@25,8@5", "images": 5, "reason": "footnote native forms at real indices, Бо-о initial"}
+{"action": "zoom", "zoom": 2, "only": "36@45,36@65,36@85", "images": 2, "reason": "footnote 1 native words"}
+{"action": "zoom", "zoom": 4, "only": "28@67", "images": 1, "reason": "ь or ъ, sample"}
+{"action": "zoom", "zoom": 4, "only": "23@44", "images": 1, "reason": "ь or ъ, context sweep"}

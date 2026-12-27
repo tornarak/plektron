@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@95,13@90,14@50,15@50,16@10,16@60,17@75,24@70,25@5,26@50,40@10,40@50,41@10", "images": 7, "reason": "native forms, dashes, quotes"}
+{"action": "zoom", "zoom": 2, "only": "14@70,14@95,34@45,4@28,25@92,24@45,26@85,19@15", "images": 5, "reason": "dashes and quotes"}
+{"action": "zoom", "zoom": 4, "only": "20@53", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "30@99", "images": 1, "reason": "blind witness j123"}
+{"action": "zoom", "zoom": 4, "only": "31@1", "images": 1, "reason": "blind witness j124"}
+{"action": "zoom", "zoom": 2, "only": "30,31", "images": 3, "reason": "blind witness j123,j124, whole line"}
+{"action": "zoom", "zoom": 4, "only": "31@45", "images": 1, "reason": "blind witness doubtful letter"}

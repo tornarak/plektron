@@ -1,0 +1,23 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@50", "margins": true, "images": 1, "reason": "folio digits at right margin, box width 35px reads as clipped; composite shows a gap mid-number"}
+{"action": "zoom", "zoom": 2, "only": "1@100", "margins": true, "images": 1, "reason": "folio digits at right margin, need full number incl any digit outside narrow box"}
+{"action": "zoom", "zoom": 2, "only": "1@60", "margins": true, "images": 1, "reason": "middle segment of folio number, between title text and rightmost digit 5 already seen"}
+{"action": "zoom", "zoom": 4, "only": "1@85", "margins": true, "images": 1, "reason": "isolate folio digit(s) immediately left of the '5' already seen at line tail, to read full folio number"}
+{"action": "zoom", "zoom": 4, "only": "1@95", "margins": true, "images": 1, "reason": "isolate the tail digit(s) of the folio number at far right margin"}
+{"action": "zoom", "zoom": 4, "only": "1@80", "margins": true, "images": 1, "reason": "narrow in on the digit ink located between 76-88pct of printspace width, seen previously in a wider 2x crop"}
+{"action": "sheets", "only": "19-32", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "19@18", "images": 1, "reason": "read Pi'lhaqai toponym precisely: apostrophe/stress mark shape, ä diaeresis count, q vs g in second syllable"}
+{"action": "zoom", "zoom": 4, "only": "19@33", "images": 1, "reason": "read Pi'lhaqai toponym: apostrophe/stress shape, diaeresis count, q vs g"}
+{"action": "zoom", "zoom": 4, "only": "19@40", "images": 1, "reason": "read remainder of toponym: aqai vowels and q/g letterform"}
+{"action": "sheets", "only": "5-18", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "7@45", "images": 1, "reason": "check spacing between degree sign and unit letter C, and minus-sign glyph shape/width"}
+{"action": "zoom", "zoom": 4, "only": "3@95", "images": 1, "reason": "check for footnote-1 marker after 'June. 4.' at end of line 3"}
+{"action": "zoom", "zoom": 4, "only": "18@98", "images": 1, "reason": "confirm footnote-2 marker superscript at end of line 18"}
+{"action": "zoom", "zoom": 4, "only": "48@2,50@2,51@2", "images": 2, "reason": "confirm superscript footnote opener digits 1,2,3 at start of notes"}
+{"action": "sheets", "only": "48-53", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "20@90,21@90,22@90,23@90,25@90,26@90,27@90,29@90,30@90,31@90", "images": 3, "reason": "check for ditto/unit mark after degree value in second temperature table rows"}
+{"action": "zoom", "zoom": 4, "only": "21@100,29@100", "images": 1, "reason": "confirm absence of ditto mark at tail of November and May rows"}
+{"action": "zoom", "zoom": 4, "only": "14@40", "images": 1, "reason": "confirm exact spacing of degree-unit in Average summary row"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "21@60,29@60,8@50,22@60", "images": 1, "reason": "ditto marks: present after 16.58 and 6.79? glyph shape of the ditto"}
+{"action": "numbered", "images": 1}

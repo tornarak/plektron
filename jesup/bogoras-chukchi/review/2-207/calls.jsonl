@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@100,19@100,21@0,35@0,38@0,39@100,41@75,41@100,42@0,43@0", "images": 3, "reason": "footnote markers (3,19 body refs; 42,43 openers), Ku'rkil apostrophe, quote curliness on 35/38/39/41, dot near 'yield' on 41"}
+{"action": "zoom", "zoom": 2, "only": "19@0,39@0,41@0", "images": 1, "reason": "footnote-2 marker position (start of line, not tail as first aim assumed); closing quotes on 'morsels!' and 'immediately killed.\"' both near line start"}
+{"action": "zoom", "zoom": 4, "only": "21@8", "images": 1, "reason": "Ku'rkil - confirm raised mark shape (stress vs apostrophe) and whether the second vowel is dotted i or dotless ɪ"}
+{"action": "zoom", "zoom": 2, "only": "26@45,10@40", "images": 1, "reason": "line26: check whether machine 'No. I, a, 6)' 6 is actually printed b; line10: stray tick mark after 'the' before 'cleansing'"}
+{"action": "zoom", "zoom": 2, "only": "41@50", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 4, "only": "41@50", "images": 1, "reason": "loanword mark check"}

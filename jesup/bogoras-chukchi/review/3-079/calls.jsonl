@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "5-7,14-16,18-21", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "19@30,20@70", "images": 2, "reason": "check kit- initial vowel shape (capital I vs small-cap ɪ) on L19, and -lin final vowel shape on L20 cumna-pera'lin"}
+{"action": "zoom", "zoom": 4, "only": "20@20,20@35", "images": 2, "reason": "read cumna-pera'lin fully: breve on u, tilde n, final vowel shape (i vs small-cap ɪ)"}
+{"action": "zoom", "zoom": 4, "only": "6@45,6@60", "images": 1, "reason": "read poia'acen fully: check i vowel (plain i vs small-cap ɪ), c-caron, e-circumflex, final n"}
+{"action": "zoom", "zoom": 2, "only": "13@100", "images": 1, "reason": "verify line-final comma after 'In most cases,' matches print, per proposal check advisory"}
+{"action": "zoom", "zoom": 4, "only": "19@40,18@32", "images": 1, "reason": "doubled g in kit-poiaace-gget, against plain g on the line above"}

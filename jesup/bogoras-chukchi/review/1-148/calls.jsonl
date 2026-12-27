@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-3,5-7,22-24,28-30", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6@45", "images": 1, "reason": "mark after 'the' in 'checks the, motion' - comma, period, or something else"}
+{"action": "zoom", "zoom": 2, "only": "2@88,23@75", "images": 1, "reason": "line2: confirm superscript numeral after italic a in '(Fig. 21, a1)'; line23: confirm fig number '29' vs '20' and punctuation after Fig"}
+{"action": "zoom", "zoom": 2, "only": "2@68", "images": 1, "reason": "confirm superscript numeral shape after italic a in '(Fig. 21, a1)'"}
+{"action": "zoom", "zoom": 2, "only": "29@62", "images": 1, "reason": "confirm figure part letter after 'Fig. 29,' - italic b or digit 6"}

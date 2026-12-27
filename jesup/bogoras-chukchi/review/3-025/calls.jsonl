@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2,6-10,13-15,17-20,26,27,29-32,40-41", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "6@25,6@30", "images": 1, "reason": "stray apostrophe-looking mark after 'new-comer' - check if it's ink or artifact"}
+{"action": "zoom", "zoom": 4, "only": "2@20,2@27,7@13,13@3,40@15", "images": 3, "reason": "check raised mark shape (stress vs apostrophe) and palatalization dot in Ta'n-nin/Ta'lo/Omrita'hin/Yaku'nnin"}
+{"action": "zoom", "zoom": 4, "only": "19@60,19@95", "images": 1, "reason": "check nested quote punctuation around 'neighbor in the camp' - single vs double quote marks and their order"}
+{"action": "zoom", "zoom": 4, "only": "34@0,34@15", "images": 1, "reason": "verify 'your' vs 'vour' - possible printer error or OCR misread"}
+{"action": "zoom", "zoom": 2, "only": "2@40,9@50,13@30,14@30,26@40,31@30,40@60,41@10", "images": 2, "reason": "coordinator sweep: every native form on the page"}

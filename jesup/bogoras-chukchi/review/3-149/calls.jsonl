@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "3-4,8-9,11-12,15,24,29-32,34-39,43-47", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "29@55,35@75,43@72,45@80,46@70,32@98", "images": 2, "reason": "check accent over e in exterminated (L29), dash style in 9-27 (L35), stress+caron mark shape in Poqa'c river name (L43/45/46), closing quote curliness (L32)"}
+{"action": "zoom", "zoom": 4, "only": "3@85,4@8", "images": 1, "reason": "read Cyrillic pre-reform Russian phrase precisely (yat, hard sign) in parenthetical"}
+{"action": "zoom", "zoom": 4, "only": "29@47", "images": 1, "reason": "raised tick over 'exterminated': blot or mark"}
+{"action": "zoom", "zoom": 2, "only": "34@44", "images": 1, "reason": "verify Cossack capitalization in footnote against the print"}
+{"action": "zoom", "zoom": 2, "only": "29@48", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 4, "only": "29@48", "images": 1, "reason": "loanword mark check"}

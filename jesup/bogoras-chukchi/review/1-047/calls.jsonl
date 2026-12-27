@@ -1,0 +1,20 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "0@90", "margins": true, "images": 1, "reason": "read folio number in RunningTitleZone correction box, distinguish from any other number printed there"}
+{"action": "zoom", "zoom": 2, "only": "0@60", "margins": true, "images": 1, "reason": "read leading digit of folio in RunningTitleZone correction box"}
+{"action": "zoom", "zoom": 2, "only": "45@50", "margins": true, "images": 1, "reason": "read full folio digits in the RunningTitleZone correction box (index 45)"}
+{"action": "zoom", "zoom": 2, "only": "45@95", "margins": true, "images": 1, "reason": "read folio digits in the RunningTitleZone correction box, far right of printspace"}
+{"action": "zoom", "zoom": 2, "only": "45@85", "margins": true, "images": 1, "reason": "read digit(s) preceding the 7 in folio, left-adjacent crop"}
+{"action": "sheets", "only": "4-9,18-31", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "4@88,6@38,20@42,23@8,26@30,27@12,28@15,29@62", "images": 2, "reason": "verify stress mark vs apostrophe, small-cap L, middle dot, and ê in Tier-1 forms embedded in English prose"}
+{"action": "zoom", "zoom": 4, "only": "23@80,27@30", "images": 1, "reason": "check for raised mark after aiva-Lat before t (laryngeal vs stress) and dot below g in ai'g-epu"}
+{"action": "zoom", "zoom": 2, "only": "26@42", "images": 1, "reason": "read full words Ai'wan and Eiwhue'n"}
+{"action": "zoom", "zoom": 2, "only": "26@70", "images": 1, "reason": "read Eiwhue'n stress mark placement"}
+{"action": "zoom", "zoom": 4, "only": "31@22", "images": 1, "reason": "confirm nmɪ small-cap i vs plain i"}
+{"action": "zoom", "zoom": 2, "only": "31@100", "images": 1, "reason": "check for footnote superscript marker after country"}
+{"action": "zoom", "zoom": 4, "only": "31@100", "margins": true, "images": 1, "reason": "check for a superscript footnote 2 possibly outside the line box after the closing punctuation"}
+{"action": "sheets", "only": "1,30-34,43-45", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "43@50", "images": 1, "reason": "read footnote 2 text precisely: O'nmilin vs U'nmi-lin spelling"}
+{"action": "sheets", "only": "10-17,32-42", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "2@50,3@50", "images": 1, "reason": "search for footnote 2 superscript marker in remainder of first paragraph"}
+{"action": "zoom", "zoom": 4, "only": "27@10", "images": 1, "reason": "confirm whether aiva-Lat on line 27 carries the laryngeal superscript seen on line 23's aiva-Laᵋt"}
+{"action": "zoom", "zoom": 2, "only": "5@85", "images": 1, "reason": "Peˊqul-ñei: is there a final stress"}

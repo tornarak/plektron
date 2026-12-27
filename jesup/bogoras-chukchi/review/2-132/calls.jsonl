@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6@40,12@55,29@75", "images": 1, "reason": "line6 check odd mark over 'heavy'; line12 confirm curly quotes around direction; line29 confirm 'amout' misprint"}
+{"action": "zoom", "zoom": 2, "only": "24@100,28@100", "images": 1, "reason": "check trailing comma at end of line, flagged by proposal check as possible fabrication"}
+{"action": "zoom", "zoom": 4, "only": "24@100,28@100", "images": 1, "reason": "closer look at true line end for trailing punctuation"}

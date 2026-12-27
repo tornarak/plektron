@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "1-2,5-7,10-12,16-19,23-25,36-38,40-45", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "2@95,19@88", "images": 1, "reason": "check footnote-1 marker at end of line 2 (machine text shows stray ']'); check apostrophe/tilde shape on U'pune line 19"}
+{"action": "zoom", "zoom": 4, "only": "3@95,19@85", "images": 1, "reason": "footnote-1 marker at tail of line 3 (was mis-OCRed as ']'); shape of raised mark before puñe in U'puñe"}
+{"action": "zoom", "zoom": 4, "only": "24@88,37@10", "images": 1, "reason": "confirm tilde present on final n of U'pune at lines 24 and 37 (third occurrence looked bare in the 2x sheet)"}
+{"action": "zoom", "zoom": 4, "only": "37@25", "images": 1, "reason": "see U'pune word itself on line 37, right after 'practised by'"}
+{"action": "zoom", "zoom": 4, "only": "40@60", "images": 1, "reason": "check stray mark over 'are' on line 40 - accent or artifact"}
+{"action": "zoom", "zoom": 4, "only": "29@55", "images": 1, "reason": "check quote mark style around 'sink' - straight vs curly"}
+{"action": "zoom", "zoom": 4, "only": "27@72,27@100", "images": 1, "reason": "check stray marks near 'to' and 'under-' on line 27 - apostrophes or ink specks"}

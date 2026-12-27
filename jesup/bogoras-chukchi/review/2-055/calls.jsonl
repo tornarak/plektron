@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "3-6,9-11,25-27,29-31,37-39", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@90,4@96,5@76,5@82,10@2,10@7,26@30,26@37,30@73,30@79,38@50,38@58", "images": 3, "reason": "check Tier-1 forms: stress marks, dotless i vs small-cap I, mystery vowel before ttI on line 30, Ta-umlaut"}
+{"action": "zoom", "zoom": 4, "only": "30@72", "images": 1, "reason": "confirm rounded vowel shape before 'ttI on line 30 -- Greek-theta-like bar through circle vs plain o"}
+{"action": "zoom", "zoom": 4, "only": "24@0,24@6", "images": 1, "reason": "check footnote marker shape after 'tions' - superscript digit vs exclamation mark"}
+{"action": "zoom", "zoom": 4, "only": "38@8,38@14", "images": 1, "reason": "check mark after 'black beetle,' -- footnote-like raised mark or plain punctuation"}
+{"action": "zoom", "zoom": 2, "only": "26,30,38", "images": 2, "reason": "review pass: Enmi-taan, Otti-taan, Taqi-neut"}
+{"action": "zoom", "zoom": 2, "only": "4,5,10", "images": 2, "reason": "review pass: Kanaolhin vs Kanayolhin, Vaamen"}

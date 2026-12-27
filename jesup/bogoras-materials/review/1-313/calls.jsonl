@@ -1,0 +1,12 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "37@50,38@15,38@50,38@85,2@50,10@85,12@80,18@90,23@50,23@100,28@50,30@25", "images": 7, "reason": "native lines, footnote marks, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "2@100,8@75,10@40,3@30", "images": 2, "reason": "line 2 tail dash, footnote marks, colon"}
+{"action": "zoom", "zoom": 2, "only": "20@22", "images": 1, "reason": "coordinator body check"}
+{"action": "zoom", "zoom": 2, "only": "9@77,29@46,36@31", "images": 2, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "9@77", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "29@46", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "36@31", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "9@77", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 4, "only": "29@46", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 4, "only": "36@31", "images": 1, "reason": "ь or ъ at word end, close"}

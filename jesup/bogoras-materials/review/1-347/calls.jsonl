@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "16@60,16@85,17@35,17@60,19@30,19@50,27@10,27@30,2@85,3@20,12@100,25@50,40@50", "images": 7, "reason": "native forms, quotes, dashes, speck lines"}
+{"action": "zoom", "zoom": 2, "only": "3@40,3@75,7@15,21@15,35@90,32@10", "images": 3, "reason": "dash in l3; ъ/ь of finite verbs"}
+{"action": "zoom", "zoom": 4, "only": "19@40", "images": 1, "reason": "ь or ъ, context sweep"}

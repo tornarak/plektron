@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "2-3,12,17,24,29,31,34", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "12@24,24@45,31@62,34@88", "images": 1, "reason": "check Tilu'wgi and Ya'tirgin for dot-below-g and small-cap letterforms"}
+{"action": "zoom", "zoom": 4, "only": "12@30,24@48", "images": 1, "reason": "confirm g dot-below and i/ɪ shape in Tilu'wgi and Ya'tirgin"}
+{"action": "sheets", "only": "0-1,4,9,13-14,44", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "13@52", "images": 1, "reason": "check accent mark over 'a' in 'at a small' - printer's error or ink speck"}
+{"action": "zoom", "zoom": 2, "only": "2@38,3@62", "images": 1, "reason": "confirm Kuku'lpin spelling and ke'lE-wife small-cap E boundary"}

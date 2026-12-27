@@ -1,0 +1,6 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "11@0,16@0,16@100,22@0,21@0,21@25,39@0,39@25,31@0,31@50", "images": 3, "reason": "check letter locants (j)(l), name Hiyewte'hin letterforms, and quote/dash usage"}
+{"action": "zoom", "zoom": 4, "only": "21@10-35", "images": 1, "reason": "confirm letterforms in name Hiyewte'hin: dotless i / small-cap ɪ, and raised mark shape"}
+{"action": "zoom", "zoom": 2, "only": "7@85-100,8@0-15,8@85-100,10@85-100,15@85-100,24@60-75,33@85-100,34@60-100,36@70-100,40@0,41@0", "images": 3, "reason": "confirm curly quote placement, O vs 0, footnote marker glyphs (superscript vs bracket/ASCII)"}
+{"action": "zoom", "zoom": 2, "only": "7@10-25", "images": 1, "reason": "confirm closing quote shape after 'First Creation.'"}
+{"action": "zoom", "zoom": 2, "only": "36@0-20,23@85-100", "images": 1, "reason": "confirm closing quote after 'wife!' and O vs 0 in O Dawn"}

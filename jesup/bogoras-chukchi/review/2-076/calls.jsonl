@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "7-9", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "7@80,8@3,8@33,8@55", "images": 2, "reason": "read Tier-1 forms: gr'rgir/pl. (L7); gi'rgitti, Koryak gr'cgic, qa'a-me'lhimel (L8) - check g dot-below, small-cap ɪ vs r vs I, stress marks"}
+{"action": "zoom", "zoom": 4, "only": "7@78", "images": 1, "reason": "4x check for dot-below under g in gr'rgir, and identity of raised i-glyph (small-cap ɪ vs plain i) and mark shape (stress vs apostrophe)"}
+{"action": "zoom", "zoom": 4, "only": "8@5,8@33", "images": 1, "reason": "4x check dot-below g and ɪ vs i in gi'rgitti (L8 start) and Koryak gr'cgic"}
+{"action": "zoom", "zoom": 4, "only": "8@7", "images": 1, "reason": "4x isolate gi'rgitti to distinguish dotted i vs small-cap dotless ɪ throughout the word"}
+{"action": "zoom", "zoom": 4, "only": "8@30", "images": 1, "reason": "4x re-check Koryak gr'cgic: dot-below status on both g's and whether vowels are dotless small-cap ɪ"}
+{"action": "zoom", "zoom": 4, "only": "8@50", "images": 1, "reason": "4x check qa'a-me'lhimel: apostrophe/stress marks, vowel ê circumflex, and dotless vs dotted i in lhimel"}
+{"action": "zoom", "zoom": 2, "only": "16@80", "images": 1, "reason": "check apostrophe shape in years' - curly vs straight"}
+{"action": "zoom", "zoom": 2, "only": "7,8", "images": 1, "reason": "second witness"}

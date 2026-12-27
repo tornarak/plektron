@@ -1,0 +1,11 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "32@60,32@75,33@0,33@30,33@55,33@75,34@0", "images": 2, "reason": "Tier-1 toponyms: Mi'sqan, Re'tken, Ye'rgin, Kihi'ni - check stress marks vs apostrophe, g-dot, i vs ɪ"}
+{"action": "zoom", "zoom": 4, "only": "32@62,32@62,33@58,33@58", "images": 1, "reason": "check Mi'sqan (dot on s? small caps qan) and Ye'rgin (small cap I?) at 4x"}
+{"action": "zoom", "zoom": 4, "only": "32@62", "images": 1, "reason": "check Mi'sqan word - dot on s, small caps qAN"}
+{"action": "zoom", "zoom": 4, "only": "32@88", "images": 1, "reason": "check Mi'sqan word - dot on s, small caps qAN"}
+{"action": "zoom", "zoom": 4, "only": "33@62", "images": 1, "reason": "check for dot below g in Ye'rgin, and shape of final ɪn"}
+{"action": "zoom", "zoom": 4, "only": "32@90", "images": 1, "reason": "isolate qan ending of Mi'sqan to compare letter case against following word and"}
+{"action": "zoom", "zoom": 4, "only": "34@8", "images": 1, "reason": "verify second Kihi'ni occurrence on line 34"}
+{"action": "zoom", "zoom": 2, "only": "36@60", "images": 1, "reason": "check Plate x roman numeral casing"}
+{"action": "zoom", "zoom": 4, "only": "32@80", "images": 1, "reason": "check first vowel of Mi'sqan - dotted i vs small-cap dotless ɪ, compare against lexicon match Mɪˊs˙qᴀn on 1-048"}
+{"action": "zoom", "zoom": 4, "only": "32@84", "images": 1, "reason": "isolate just the i/ɪ letter in Mi'sqan tightly"}

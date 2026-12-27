@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "8-12,34,42", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "34@45,34@70", "images": 1, "reason": "verify Cyrillic pre-reform spelling of поклонный ясакъ"}
+{"action": "zoom", "zoom": 2, "only": "43@0,6@85", "images": 1, "reason": "check footnote opener marker superscript and odd mark after line 6 end"}

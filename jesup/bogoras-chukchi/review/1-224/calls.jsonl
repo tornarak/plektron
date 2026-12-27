@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "10@30,10@45", "images": 1, "reason": "read parenthetical Tier-1 term ti'LI-ran, check stress mark and small-cap forms"}
+{"action": "zoom", "zoom": 2, "only": "10@35", "images": 1, "reason": "compare cap height of LI against t/i base letters and parenthesis, is this small-caps or full ASCII caps"}
+{"action": "zoom", "zoom": 2, "only": "26@45,27@85", "images": 1, "reason": "check digit '5' vs OCR's 's', and 'of' vs OCR's 'ot' in rear of/ot"}
+{"action": "zoom", "zoom": 2, "only": "7@30", "images": 1, "reason": "confirm Plate v roman numeral letterform"}
+{"action": "zoom", "zoom": 2, "only": "5@0", "images": 1, "reason": "small mark left margin near line 5 before figure, check if stray ink or something to note"}
+{"action": "zoom", "zoom": 2, "only": "31@100", "images": 1, "reason": "check line-final comma after 'sheaves' against draft which has none"}
+{"action": "zoom", "zoom": 4, "only": "31@97", "images": 1, "reason": "final confirmation of comma vs stray mark after sheaves, ceiling zoom"}
+{"action": "sheets", "only": "30-32", "images": 1}

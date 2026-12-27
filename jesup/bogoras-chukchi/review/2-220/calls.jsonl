@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "20-24,26-30", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "23@20,23@40,23@60,23@80", "images": 2, "reason": "check rê'tı-taa'ññırgın diacritics: ê accent, apostrophe vs stress, ı/ɪ dotting, ññ tilde-tilde"}
+{"action": "sheets", "only": "17-19,41-45", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "27@45,27@60", "images": 1, "reason": "check dot below g in va'irgit, and stress/apostrophe shape in ke'let and va'irgit"}
+{"action": "zoom", "zoom": 4, "only": "5@70,5@100", "images": 1, "reason": "check footnote marker at end of line 5, mz read as ']'"}
+{"action": "zoom", "zoom": 4, "only": "42@75", "images": 1, "reason": "check dash type between page range 143-165"}
+{"action": "zoom", "zoom": 4, "only": "23@88,23@95", "images": 1, "reason": "re-check for dot below g in ññirgin suffix, flagged by advisory as against strong corpus prior"}

@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "22@0,22@50,25@70,32@50,36@70,39@70,24@90", "images": 3, "reason": "differ lines, hyphen/ъ"}
+{"action": "zoom", "zoom": 2, "only": "34@75,35@55,21@35,24@5,38@30,19@60", "images": 3, "reason": "Бдущіе, вѣточкѣ, ъ endings"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "20@97", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "20@97", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "20@97", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "24@94", "images": 1, "reason": "ь or ъ, context sweep"}

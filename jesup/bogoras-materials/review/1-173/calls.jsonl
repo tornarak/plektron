@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "27@50,28@50,29@50,31@50,32@50,36@50,37@50,38@50,39@50", "images": 4, "reason": "differ lines, spacing, quote and dash check"}
+{"action": "zoom", "zoom": 2, "only": "38@50-100", "images": 1, "reason": "coordinator-check"}
+{"action": "zoom", "zoom": 4, "only": "38@93", "images": 1, "reason": "blind witness j056"}
+{"action": "zoom", "zoom": 4, "only": "38", "images": 4, "reason": "blind witness j056"}
+{"action": "zoom", "zoom": 2, "only": "38", "images": 2, "reason": "blind witness j056"}
+{"action": "zoom", "zoom": 4, "only": "38@93", "images": 1, "reason": "blind witness j056 spot"}

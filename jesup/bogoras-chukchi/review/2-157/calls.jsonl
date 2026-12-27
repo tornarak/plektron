@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "30@0,30@45,38@55", "images": 1, "reason": "confirm quote glyphs (guillemet vs curly) at line 30 start/mid, footnote superscript marker at line 38"}
+{"action": "zoom", "zoom": 2, "only": "2@40,7@65,31@60", "images": 1, "reason": "confirm stray middle-dot marks (artifact vs real) on lines 2 and 7; confirm closing bracket vs letter l after 'shaman' on line 31"}
+{"action": "zoom", "zoom": 2, "only": "16@45,43@0", "images": 1, "reason": "confirm curly single quote style around 'spirits' on line 16, and superscript footnote marker digit style opening line 43"}

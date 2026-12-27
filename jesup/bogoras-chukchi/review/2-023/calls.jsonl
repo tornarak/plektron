@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6@60,9@85,16@75,18@12,20@5,21@55,27@12,31@10", "images": 2, "reason": "distinguish lowercase e vs small-cap ᴇ in ke'le/ke'let forms, and check stress mark on Te'ggi/Pi'ti/E'tel"}
+{"action": "zoom", "zoom": 4, "only": "21@62", "images": 1, "reason": "check for dot-below diacritic on g in Te'ggi"}
+{"action": "zoom", "zoom": 2, "only": "6@70,13@95,14@45,16@88,42@60,42@80,43@0", "images": 2, "reason": "check ranson vs ransom spelling, footnote marker shapes, re'kkeñ spelling in body and margin note"}
+{"action": "zoom", "zoom": 2, "only": "41@0,42@0,16@92", "images": 1, "reason": "check footnote opener marker shape (superscript vs baseline) and spacing before superscript 2 after ke'lE"}
+{"action": "zoom", "zoom": 4, "only": "6@38", "images": 1, "reason": "confirm spelling ranson vs ransom, printer error check"}
+{"action": "zoom", "zoom": 4, "only": "21@58,27@45", "images": 1, "reason": "review: double dotted g in Te'g.g.i, and i vs small-cap I in Pi'ti"}

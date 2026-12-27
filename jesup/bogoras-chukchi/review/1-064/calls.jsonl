@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "8-10,14-16,33-35,39-40", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "9@45,14@5,16@53,34@25,34@55,34@85,39@27", "images": 2, "reason": "check raised marks (stress vs apostrophe) and capital I vs small-cap ɪ in ite'yun, iu'metun, ilhIteu'kä-re'mkin, ta'Irgin"}
+{"action": "zoom", "zoom": 4, "only": "39@32", "images": 1, "reason": "check for dot below g in ta'ırgın suffix -rgın"}
+{"action": "zoom", "zoom": 4, "only": "16@57", "images": 1, "reason": "identify stray mark between comma and 'a' in iu'metun, a kind"}

@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "43@85", "images": 1, "reason": "check period vs comma before em dash: numerous[.,] — as, for"}
+{"action": "zoom", "zoom": 2, "only": "3@100", "images": 1, "reason": "check line-final comma after 'keeps' - line wraps to next line 'the boat much steadier'"}
+{"action": "zoom", "zoom": 2, "only": "23@0", "images": 1, "reason": "check small mark at line start before 'is the advantage'"}

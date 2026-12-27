@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@5,1@30,1@55,4@5,4@30,7@5,7@30,11@10,11@50,27@75,34@50", "images": 5, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "1@30,4@25,7@22,11@50", "images": 2, "reason": "coordinator-check:hand-keyed-hooked-letters"}
+{"action": "zoom", "zoom": 2, "only": "11@8", "images": 1, "reason": "coordinator: Кэ́ј start of heading"}
+{"action": "zoom", "zoom": 4, "only": "26@98", "images": 1, "reason": "ь or ъ, context sweep"}

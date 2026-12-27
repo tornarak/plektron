@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "18@55,18@70,38@97,43@2,41@88", "images": 2, "reason": "check Girgo'l-va'ɪrgɪn stress/small-cap ɪ; footnote marker after 'here!' line38; footnote opener marker line43; ke'let apostrophe line41"}
+{"action": "zoom", "zoom": 2, "only": "13@72,19@30,20@10,21@40,3@60,14@25", "images": 2, "reason": "check quote glyphs: guillemet vs curly quote; single-quote style around 'assistant'"}
+{"action": "zoom", "zoom": 2, "only": "9@0-30,12@30-60,17@85-100,18@60-80,26@0-20,26@85-100", "images": 2, "reason": "verify curly-quote closure and Rulte'nnin apostrophe type across dialogue lines"}
+{"action": "zoom", "zoom": 2, "only": "19@0-20,20@0-15,21@30-50", "images": 1, "reason": "confirm guillemet-look chars are actually opening curly double quotes"}

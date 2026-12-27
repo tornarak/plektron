@@ -1,0 +1,23 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@50,9@50,15@50,19@60,21@50,18@90", "images": 3, "reason": "commas, dashes, quote spacing, ъ"}
+{"action": "zoom", "zoom": 2, "only": "1@15", "images": 1, "reason": "comma after нарту"}
+{"action": "zoom", "zoom": 4, "only": "4@97", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "14@9", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "12@55", "images": 1, "reason": "fourth letter of огрожное: ж or м"}
+{"action": "zoom", "zoom": 2, "only": "12@40,20@57", "images": 1, "reason": "does the print set this word as keyed, or is it a misreading"}
+{"action": "zoom", "zoom": 2, "only": "31@80", "images": 1, "reason": "proofread"}
+{"action": "zoom", "zoom": 2, "only": "12", "images": 2, "reason": "blind witness j172"}
+{"action": "zoom", "zoom": 4, "only": "12@52", "images": 1, "reason": "blind witness j172"}
+{"action": "zoom", "zoom": 2, "only": "13", "images": 2, "reason": "blind witness j173"}
+{"action": "zoom", "zoom": 4, "only": "13@96", "images": 1, "reason": "blind witness j173"}
+{"action": "zoom", "zoom": 2, "only": "14", "images": 2, "reason": "blind witness j174"}
+{"action": "zoom", "zoom": 4, "only": "14@89", "images": 1, "reason": "blind witness j174"}
+{"action": "zoom", "zoom": 2, "only": "20", "images": 2, "reason": "blind witness j175"}
+{"action": "zoom", "zoom": 4, "only": "20@62", "images": 1, "reason": "blind witness j175"}
+{"action": "zoom", "zoom": 2, "only": "30", "images": 2, "reason": "blind witness j176"}
+{"action": "zoom", "zoom": 4, "only": "30@92", "images": 1, "reason": "blind witness j176"}
+{"action": "zoom", "zoom": 2, "only": "31", "images": 2, "reason": "blind witness j177"}
+{"action": "zoom", "zoom": 4, "only": "31@91", "images": 1, "reason": "blind witness j177"}
+{"action": "zoom", "zoom": 4, "only": "12@23", "images": 1, "reason": "blind witness j172"}
+{"action": "zoom", "zoom": 2, "only": "18@94", "images": 1, "reason": "is a hyphen printed at the line end"}

@@ -1,0 +1,3 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "12@95,20@0", "images": 1, "reason": "check footnote marker 1 - superscript style, at end of line 12 and opening line 20"}
+{"action": "zoom", "zoom": 2, "only": "14@100", "images": 1, "reason": "verify presence of trailing comma after consists at line 14"}

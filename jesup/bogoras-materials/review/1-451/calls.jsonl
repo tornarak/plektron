@@ -1,0 +1,13 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6@50,9@50,14@50,15@50,16@50,18@50,20@50,29@10,37@60,5@80", "images": 6, "reason": "differ lines, low quotes, native name"}
+{"action": "zoom", "zoom": 4, "only": "37@62,37@72", "images": 2, "reason": "name Јутјі marks"}
+{"action": "zoom", "zoom": 2, "only": "37@56", "images": 1, "reason": "name Јутјі letters, line-height crop"}
+{"action": "zoom", "zoom": 2, "only": "37@0-30", "images": 1, "reason": "coordinator: name letters"}
+{"action": "zoom", "zoom": 4, "only": "7@83", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "17@16", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "26@58", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "25@20", "images": 1, "reason": "proofread"}
+{"action": "zoom", "zoom": 2, "only": "25", "images": 2, "reason": "blind witness whole lines"}
+{"action": "zoom", "zoom": 4, "only": "25@0,25@45", "images": 1, "reason": "blind witness spot check"}

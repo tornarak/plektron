@@ -1,0 +1,16 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "1-2,16-20,24,26-29,36-37,41-43", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@55,16@75,17@5,19@50,24@20,24@60,26@85,27@55,27@85,29@75,41@70,42@20,42@45", "images": 4, "reason": "batch check of raised marks (stress vs apostrophe) and native-form letters across Tier-1 spans: Ke'rek, Pe'qul-ñei', ke'let, ya'nra-ka'lat/ko'let (r-caron?), ene'nit/enen family, iwcu'wgi, wake'tva-ta'-iocgin bracket and vowel"}
+{"action": "zoom", "zoom": 4, "only": "42@33,42@40,42@48", "images": 2, "reason": "confirm shape of vowel after 'wak' (o-with-stroke vs plain e) and final vowel before -n in wake'tva-ta'-iocgin"}
+{"action": "zoom", "zoom": 4, "only": "26@88,41@50", "images": 2, "reason": "confirm exact diacritic on i in ene'nit (circumflex vs something else) and confirm c-caron at head of iwcu'wgi"}
+{"action": "zoom", "zoom": 2, "only": "3@62,34@78", "images": 1, "reason": "check stray period between even/the on line 3, and apostrophe shape after shamans on line 34"}
+{"action": "zoom", "zoom": 4, "only": "27@18,27@28", "images": 2, "reason": "check whether the two i's in ene'nilin are dotted (i) or dotless small-cap (ɪ) — advisory flagged against 1-066's eñeˊñɪlɪn"}
+{"action": "zoom", "zoom": 4, "only": "27@32", "images": 1, "reason": "zoom directly on the i's in ene-nilin to check dotted i vs dotless small-cap ɪ"}
+{"action": "zoom", "zoom": 4, "only": "26@83", "images": 1, "reason": "close look at the i-with-mark in ene-nit to determine dotless small-cap I base vs dotted i, matching the enenilin pattern found earlier on same line block"}
+{"action": "zoom", "zoom": 4, "only": "41@62,42@50", "images": 2, "reason": "check for dot below g in iwcu'wgi (line 41) and in the -gin suffix of wake'tva-ta'-iocgin (line 42), per s5.1's strong bare-vs-dotted g prior"}
+{"action": "zoom", "zoom": 4, "only": "41@100,42@62", "images": 2, "reason": "isolate the g in wgi (end of line 41) and the g in iocgin (mid line 42) to check for dot below"}
+{"action": "zoom", "zoom": 4, "only": "41@62,42@50", "images": 2, "reason": "coordinator check: bare g in iwcu'wgi and -iocgin, answered advisories"}
+{"action": "zoom", "zoom": 4, "only": "41@46,42@78", "images": 2, "reason": "coordinator check: bare g in iwcu'wgi and -iocgin, re-aimed"}
+{"action": "zoom", "zoom": 4, "only": "42@62", "images": 1, "reason": "coordinator check: bare g in -iocgin"}
+{"action": "zoom", "zoom": 2, "only": "24@65", "images": 1, "reason": "vioces spelling"}
+{"action": "zoom", "zoom": 2, "only": "16,17", "images": 1, "reason": "Peˊqul-ñeiˊ: is the final stress printed"}

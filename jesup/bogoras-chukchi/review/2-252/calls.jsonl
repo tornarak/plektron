@@ -1,0 +1,4 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "6-12,17-20,28-30,40-43", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "11@88,17@88", "images": 1, "reason": "shape of raised mark in ena'al - apostrophe vs stress U+02CA"}
+{"action": "zoom", "zoom": 4, "only": "11@88", "images": 1, "reason": "ena'al: is the initial vowel plain e or small-cap E"}

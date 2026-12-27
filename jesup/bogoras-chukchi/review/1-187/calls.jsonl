@@ -1,0 +1,3 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "14@78,15@6", "images": 1, "reason": "check apostrophe-like mark in Wute'en/Eu'nmun: stress U+02CA vs ASCII apostrophe vs curly"}
+{"action": "zoom", "zoom": 4, "only": "14@75,15@8", "images": 1, "reason": "4x check: mark above W in Wute'en (stray ink vs diacritic), and apostrophe shape after e/u in Wute'en, Eu'nmun (stress U+02CA vs apostrophe)"}

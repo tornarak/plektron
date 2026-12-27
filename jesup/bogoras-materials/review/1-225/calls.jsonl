@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@50,4@85,8@40,10@85,14@30,14@75,24@50,24@75,26@20,26@60,29@10,30@10,36@10,1@45", "images": 6, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "14@12,4@30,29@90,30@65,32@30,34@45,8@12,30@95,15@50", "images": 4, "reason": "first Кэлє, dashes, punctuation, Обыщите"}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@20,31@50", "images": 1, "reason": "coordinator: unzoomed doubt and dash"}
+{"action": "zoom", "zoom": 2, "only": "4@78,31@8", "images": 1, "reason": "coordinator: re-aim"}
+{"action": "zoom", "zoom": 4, "only": "4@90", "images": 1, "reason": "ь or ъ, context sweep"}

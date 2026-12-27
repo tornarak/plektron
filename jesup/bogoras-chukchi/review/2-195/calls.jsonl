@@ -1,0 +1,10 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "6-11,15-17,30-32", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6@48,9@58,9@70,16@78,17@85,17@95", "images": 2, "reason": "check small-cap letters and marks in Tier-1 forms: Kuku'lpin, Perru'per/Brünnichi, tu'mgAqäi, tumge-neli'lIN"}
+{"action": "zoom", "zoom": 4, "only": "6@62,16@62,17@92", "images": 2, "reason": "4x: confirm dotless small-cap letters vs plain i/A in Kuku'lpin, tu'mgAqai, tumge-neli'lin"}
+{"action": "zoom", "zoom": 2, "only": "44@0,43@0", "images": 1, "reason": "check footnote opener markers: superscript digit vs colon/other punctuation"}
+{"action": "sheets", "only": "2,4,16,17,22,23,24", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "12@100,13@0", "images": 1, "reason": "check line-final punctuation after 'through the middle of'"}
+{"action": "zoom", "zoom": 2, "only": "15@100,18@100,19@100,27@100,28@100,30@100,34@100,41@100", "images": 2, "reason": "verify line-final commas are printed, not fabricated (known defect class)"}
+{"action": "zoom", "zoom": 2, "only": "28@100", "images": 1, "reason": "verify trailing punctuation after 'in a way'"}
+{"action": "sheets", "only": "26,42", "images": 1}

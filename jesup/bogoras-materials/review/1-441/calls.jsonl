@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@10,4@50,7@10,7@40,7@85,1@30,22@80,24@85,29@50", "images": 5, "reason": "native forms, dash, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "24@10,24@50,27@75,28@50,28@90,29@45,30@75", "images": 4, "reason": "ъ/ь on finite verbs, голосъ"}
+{"action": "zoom", "zoom": 4, "only": "9@12", "images": 1, "reason": "ь or ъ, context sweep"}

@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "2@10,2@40,2@70,2@95,3@50,4@30,4@70,5@20,5@45,7@50,24@60", "images": 5, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 4, "only": "7@2,7@12,24@10", "images": 3, "reason": "first letter of line 7 ђ vs ӄ; line 24 word"}
+{"action": "zoom", "zoom": 2, "only": "5@30-80,7", "images": 1, "reason": "coordinator-check"}
+{"action": "zoom", "zoom": 4, "only": "4@46", "images": 1, "reason": "ь or ъ, sample"}
+{"action": "zoom", "zoom": 4, "only": "23@96", "images": 1, "reason": "ь or ъ, context sweep"}

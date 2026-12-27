@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "31@85,37@0,43@0,44@0", "images": 1, "reason": "confirm closing curly quote + footnote marker placement; opening curly quotes on quoted testimony; footnote line text"}
+{"action": "zoom", "zoom": 2, "only": "31@45,31@50,31@55", "images": 1, "reason": "locate closing quote mark and footnote superscript after 'ruinous!'"}
+{"action": "zoom", "zoom": 4, "only": "32@45", "images": 1, "reason": "check dash type in date range (1820-24)"}
+{"action": "zoom", "zoom": 2, "only": "32@75,32@80", "images": 1, "reason": "locate dash in date range (1820-24)"}
+{"action": "zoom", "zoom": 4, "only": "32@62", "images": 1, "reason": "date-range dash: en or em against the corpus's zero en dashes"}
+{"action": "zoom", "zoom": 4, "only": "32@86", "images": 1, "reason": "re-aim: the date-range dash fell outside the previous strip"}
+{"action": "zoom", "zoom": 2, "only": "15@59,36@83", "images": 1, "reason": "loanword mark check"}

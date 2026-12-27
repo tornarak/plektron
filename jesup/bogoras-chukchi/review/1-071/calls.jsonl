@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "13-14,17-21,32-33,36,39,41-44", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "13@37,14@17,17@95,18@2,20@51,20@92", "images": 3, "reason": "letterforms: dotless-i vs small-cap ɪ in tı-tule'erkın/tı-ngıntıwe'erkın, Ñıre'-čei'vun, and laryngeal mark on second Latu'wgê occurrence"}
+{"action": "zoom", "zoom": 4, "only": "20@68", "images": 1, "reason": "check Ê'nnɪčhɪ letterforms before second Latu'wgê occurrence, and circumflex/stress mark identity"}
+{"action": "zoom", "zoom": 2, "only": "31@88,33@10,41@0,43@0", "images": 1, "reason": "confirm footnote reference markers are superscript digits not baseline, at body-text refs (31,33) and note openers (41,43)"}
+{"action": "zoom", "zoom": 4, "only": "14@24,20@60,20@88", "images": 2, "reason": "check for dot-below on g in ngɪntɪwe and both wgê occurrences per §5.1 prior toward g̣"}
+{"action": "zoom", "zoom": 4, "only": "20@57", "images": 1, "reason": "confirm dot-below on g in first Latu'wgê occurrence (Necklaced Latu'wgê)"}

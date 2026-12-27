@@ -1,0 +1,5 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "34@0,34@100,11@85,12@0,37@75,41@55", "images": 2, "reason": "verify Ce'lqar diacritics (caron+stress), quote mark styles at line 11-12 end and 37/41 quotes"}
+{"action": "zoom", "zoom": 2, "only": "12@78,41@10", "images": 1, "reason": "confirm closing quote glyph after 'dress.' and after 'GOOD.' is curly right double quote not straight"}
+{"action": "zoom", "zoom": 2, "only": "39@0,39@30", "images": 1, "reason": "check spacing around periods in NOO . GOOD . MAI POOI printed line"}
+{"action": "zoom", "zoom": 2, "only": "2@66,22@65", "images": 1, "reason": "loanword mark check"}

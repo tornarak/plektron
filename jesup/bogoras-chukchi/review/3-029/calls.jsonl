@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "12-14,16-18,25-27,31-33,39-44", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "14@3,13@97,26@10,40@13", "images": 2, "reason": "Ai'ginto: raised mark shape (stress vs apostrophe) and i vs ɪ after g; footnote-2 gloss tɵ'mgɪn: circle-glyph identity (ɵ vs Cyrillic ө vs o)"}
+{"action": "zoom", "zoom": 4, "only": "14@45", "images": 1, "reason": "checking whether parenthetical 'kelet' on line 14 carries the stress mark seen elsewhere as ke'let, or is genuinely unmarked"}
+{"action": "zoom", "zoom": 4, "only": "7@18", "images": 1, "reason": "machine draft shows 'beçause' with cedilla-c; check for stray mark under c or clean ASCII 'because'"}
+{"action": "zoom", "zoom": 4, "only": "40@15", "images": 1, "reason": "checking sub-baseline of the g in tɵˊmgɪn for a dot-below (g̣) per §5.1's word-final -gɪn skew"}
+{"action": "zoom", "zoom": 4, "only": "14@8", "images": 1, "reason": "checking sub-baseline of the g in Ai'ginto for dot-below, per §5.1's dotted-g prior"}
+{"action": "zoom", "zoom": 4, "only": "13@88,14@8", "images": 1, "reason": "Ai'g,into g-dot, caught only on a reader's second pass; contrast against tale/wishing"}

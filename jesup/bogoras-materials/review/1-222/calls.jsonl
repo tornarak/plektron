@@ -1,0 +1,12 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@30,16@85,17@40,17@80,19@70,21@30,27@85,28@20,28@50,34@0,9@50,30@50,29@50", "images": 5, "reason": "native forms, differ lines"}
+{"action": "zoom", "zoom": 2, "only": "8@60,14@55,15@50,27@40,33@75,35@60,36@12,29@0,16@10,19@25,28@2,28@78", "images": 5, "reason": "ъ vs ь in verbs, native word heads"}
+{"action": "zoom", "zoom": 2, "only": "16@68,19@48,12@62", "images": 2, "reason": "acute on та, Рэ; мажутъ"}
+{"action": "zoom", "zoom": 2, "only": "14@72,15@19", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "14@72", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "15@19", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 4, "only": "14@72", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 4, "only": "15@19", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 4, "only": "8@55", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "32@94", "images": 1, "reason": "ь or ъ, context sweep"}

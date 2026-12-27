@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "4@45,4@60,6@60,14@62,17@30,17@62,18@62,20@62,21@62,22@45,26@30,30@62,31@30,43@10,44@30", "images": 4, "reason": "verify Ñĭroˊn diacritics across occurrences, eñeˊñɪlɪn gloss, Kaˊtek/Uñiˊsak marks, footnote openers"}
+{"action": "zoom", "zoom": 2, "only": "2@0,3@85,3@100,43@0,44@0", "images": 1, "reason": "check opening/closing bracket on continuation lines, footnote marker 1 exact form and position, footnote opener digits raised or not"}
+{"action": "zoom", "zoom": 4, "only": "22@30,22@40,39@62", "images": 2, "reason": "4x check: small-cap I vs dotted i in eñeˊñɪlɪn, and confirm Kaˊtek spelling second occurrence"}
+{"action": "zoom", "zoom": 4, "only": "4@57,31@25", "images": 1, "reason": "4x confirm breve (not diaeresis) shape on Ñĭroˊn, and check Uñiˊsak diacritics"}
+{"action": "zoom", "zoom": 4, "only": "21@90", "images": 1, "reason": "check 'himself' vs 'himselt' - possible printer's error at line end"}
+{"action": "zoom", "zoom": 2, "only": "10@100", "images": 1, "reason": "check line-final comma after 'carcass' - draft does not have it"}

@@ -1,0 +1,7 @@
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "3@85,5@0,6@15,14@70,14@95,15@0,15@95,16@95,17@55,18@0,21@25,22@0,38@95,40@10,44@95,50@0,51@15,51@55", "images": 4, "reason": "verify footnote marker glyph, quote nesting (curly single vs double vs guillemet), 'lying' vs 'Iving' OCR error, colon spacing before em-dash, footnote low-quote style"}
+{"action": "zoom", "zoom": 4, "only": "38@95-100", "images": 1, "reason": "confirm quote glyph closing 'give back' inner speech - single or double curly"}
+{"action": "zoom", "zoom": 4, "only": "40@5-15", "images": 1, "reason": "confirm apparent diacritic mark on Chukchee - ink speck or real mark"}
+{"action": "zoom", "zoom": 4, "only": "38@5", "images": 1, "reason": "confirm quote glyph closing the inner speech after 'give back.'"}
+{"action": "zoom", "zoom": 4, "only": "40@75,41@95", "images": 1, "reason": "confirm quote glyph opening 'Oh, but I am a fool' inner speech and its closing after 'her!'"}
+{"action": "zoom", "zoom": 2, "only": "26@95,32@95", "images": 1, "reason": "verify line-final comma at line wrap for lines 26 and 32"}

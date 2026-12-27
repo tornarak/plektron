@@ -1,0 +1,9 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "5-8,13,17-18,42", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "5@78,6@8,6@16,13@22,17@15,18@45,18@62,42@3", "images": 2, "reason": "check raised mark shape (stress vs apostrophe) on Ei'heli, Amra'kwurgin, kwurgin dotless-i/small-cap, Kuvár accent, tımñê mark, wa'wa-qor, wa'waq, footnote Ei'heli"}
+{"action": "zoom", "zoom": 4, "only": "6@10", "images": 1, "reason": "check for dot below g in kwurgin, and whether i after g is dotted i or small-cap ɪ"}
+{"action": "zoom", "zoom": 4, "only": "17@18", "images": 1, "reason": "check whether the letter after t in tımñê is dotless lowercase i or small-cap ɪ"}
+{"action": "zoom", "zoom": 4, "only": "17@50", "images": 1, "reason": "check whether the letter after t in tımñê is dotless lowercase i or small-cap ɪ"}
+{"action": "sheets", "only": "44", "images": 1}
+{"action": "zoom", "zoom": 4, "only": "13@0", "images": 1, "reason": "Kuvar: accent or postposed stress"}
+{"action": "zoom", "zoom": 4, "only": "13@45", "images": 1, "reason": "Kuvar: accent or postposed stress"}

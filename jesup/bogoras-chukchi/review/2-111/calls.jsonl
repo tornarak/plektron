@@ -1,0 +1,12 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "4,14,22-25,42-43", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "14@50,14@70,23@55,23@75,24@10,24@20,24@35", "images": 2, "reason": "confirm stress marks, small-cap L (ʟ), and palatalization dot in Tier-1 parentheticals on lines 14/23/24"}
+{"action": "zoom", "zoom": 4, "only": "23@62,23@66", "images": 2, "reason": "confirm small-cap L height in ve*la'lit vs full capital, line 23"}
+{"action": "zoom", "zoom": 2, "only": "23@0,23@8", "images": 1, "reason": "confirm mniniču'lit spelling - n-tilde, c-caron, stress mark placement"}
+{"action": "zoom", "zoom": 2, "only": "14@2,14@10", "images": 1, "reason": "confirm gloss word 'thin' vs 'skin' in quoted English gloss on line 14"}
+{"action": "zoom", "zoom": 4, "only": "14@42", "images": 1, "reason": "check for dot below g in tewla'irgin"}
+{"action": "zoom", "zoom": 2, "only": "4@25,42@0", "images": 1, "reason": "confirm footnote marker superscript at heir and at footnote opener"}
+{"action": "zoom", "zoom": 2, "only": "43@0", "images": 1, "reason": "confirm footnote opener marker is superscript 1"}
+{"action": "zoom", "zoom": 2, "only": "16@62", "images": 1, "reason": "check whether two-sets uses hyphen or another mark"}
+{"action": "zoom", "zoom": 2, "only": "10@100,11@100", "images": 1, "reason": "verify trailing comma at line end, lines 10 and 11, flagged by proposal check as commonest fabrication"}
+{"action": "zoom", "zoom": 2, "only": "14@20", "images": 1, "reason": "shaking-off thin or thing"}

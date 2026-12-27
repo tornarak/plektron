@@ -1,0 +1,27 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "3-4,9-13,16-20,26-36,38-49", "images": 2}
+{"action": "zoom", "zoom": 2, "only": "3@62,9@15,10@15,11@15,12@10,16@58,16@97,17@18,17@40,18@13,19@62,19@92,20@5,20@45,31@8,34@30,36@10,38@80,39@13,39@52,40@55,40@80,49@62", "images": 5, "reason": "verify i/ɪ, small caps, laryngeal/palatalization marks, breve, mark order across dense Tier-1 vocabulary lines"}
+{"action": "zoom", "zoom": 4, "only": "39@66,42@38,19@85", "images": 2, "reason": "confirm final vowel dot in -qin, qora'ñi ending, and stray mark above wgi in line 19"}
+{"action": "zoom", "zoom": 4, "only": "9@30,10@30,11@35,12@25", "images": 2, "reason": "check for dot below g in -rgin suffix, contra strong prior toward g-dot"}
+{"action": "zoom", "zoom": 4, "only": "3@66,4@8,18@88,38@85,40@8,42@10,46@72", "images": 3, "reason": "check dot-below-g across every remaining g-bearing Tier-1 word on the page, given confirmed prior on -rgin words"}
+{"action": "zoom", "zoom": 4, "only": "38@42,19@88", "images": 1, "reason": "check dot-below-g on -tegin/-ta'gin suffix pair and confirm below Aqa'wgi"}
+{"action": "zoom", "zoom": 4, "only": "38@50", "images": 1, "reason": "check dot-below-g on -ta'gin, the second half of the suffix pair"}
+{"action": "zoom", "zoom": 4, "only": "38@60", "images": 1, "reason": "check dot-below-g on -ta'gin specifically"}
+{"action": "zoom", "zoom": 2, "only": "15@95,23@78,51@0,52@0", "images": 1, "reason": "verify footnote marker shapes: body references and note openers"}
+{"action": "zoom", "zoom": 2, "only": "15@22", "images": 1, "reason": "locate footnote 1 body reference marker after 'shamanism.'"}
+{"action": "zoom", "zoom": 4, "only": "38@57", "images": 1, "reason": "confirm dot-above-i (or its absence) specifically on -tegin -ta'gin suffix pair"}
+{"action": "zoom", "zoom": 4, "only": "28@10,29@8,32@8", "images": 1, "reason": "check dotted vs dotless i in -qai/-qäi/-hin endings"}
+{"action": "zoom", "zoom": 4, "only": "29@10", "images": 1, "reason": "resolve exact position of macron(s) over a in U'ttaqai"}
+{"action": "zoom", "zoom": 4, "only": "32@15", "images": 1, "reason": "resolve dotted vs dotless i in Poi'hin"}
+{"action": "zoom", "zoom": 4, "only": "16@98", "images": 1, "reason": "recheck Kei'ñin ending against advisory: corpus holds Keiˊñɪn dotless elsewhere"}
+{"action": "zoom", "zoom": 4, "only": "16@23", "images": 1, "reason": "check dotted vs dotless i in Ta'n-nitan against advisory: corpus holds Ta'n-nitan dotless elsewhere"}
+{"action": "zoom", "zoom": 2, "only": "3,4,9,10,11,12,13", "images": 2, "reason": "second pass over Tier-1 lines, batch A"}
+{"action": "zoom", "zoom": 2, "only": "16,17,18", "images": 2, "reason": "second pass over Tier-1 lines, batch B"}
+{"action": "zoom", "zoom": 2, "only": "19,20,22", "images": 2, "reason": "second pass over Tier-1 lines, batch B2"}
+{"action": "zoom", "zoom": 4, "only": "19@33,20@22", "images": 1, "reason": "final vowel of Ke'lenna and of A'qanna: plain a or diaeresis"}
+{"action": "zoom", "zoom": 2, "only": "26,28,29,31,32,34,36", "images": 1, "reason": "second pass over Tier-1 lines, batch C"}
+{"action": "zoom", "zoom": 2, "only": "38,39,40", "images": 2, "reason": "second pass over Tier-1 lines, batch D1: the suffix list"}
+{"action": "zoom", "zoom": 2, "only": "41,42,43", "images": 2, "reason": "second pass over Tier-1 lines, batch D2"}
+{"action": "zoom", "zoom": 2, "only": "46,47,49", "images": 2, "reason": "second pass over Tier-1 lines, batch D3"}
+{"action": "zoom", "zoom": 2, "only": "38,42,49", "images": 2, "reason": "gt has a comma after 'compounds' the scan seems not to set; and a mark under Q in Qoraˊwg̣ê and Qlaˊul"}
+{"action": "numbered", "images": 1}

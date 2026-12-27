@@ -1,0 +1,8 @@
+{"action": "numbered", "images": 1}
+{"action": "sheets", "only": "17-21,26-29", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "17@95,20@62,27@88,28@8", "images": 1, "reason": "read exact letterforms/marks in Ne'ekalit, Ne'ekan, Uwe'len — obscure vowel base and raised mark identity"}
+{"action": "zoom", "zoom": 4, "only": "17@97,20@15", "images": 1, "reason": "check dot presence and shape on final vowel of Ne'ekalit -lit/-lɪt, and confirm raised mark shape between the two obscure vowels"}
+{"action": "zoom", "zoom": 4, "only": "27@85,28@5", "images": 1, "reason": "confirm vowel shape (obscure-vowel small cap vs plain e) and mark shape in Ne'ekan and Uwe'len"}
+{"action": "zoom", "zoom": 2, "only": "16@97,37@0", "images": 1, "reason": "confirm footnote marker is superscript vs ASCII digit, and any stray mark after slave.1"}
+{"action": "zoom", "zoom": 2, "only": "29@97,6@95", "images": 1, "reason": "check trailing punctuation after 'adopted in' and stray mark after 'present day.'"}
+{"action": "zoom", "zoom": 2, "only": "6@40", "images": 1, "reason": "check stray dot mark near 'present day.' before On the American side"}

@@ -1,0 +1,16 @@
+{"action": "numbered", "images": 1}
+{"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "1@50,2@50,3@50,4@90,6@50,8@50,16@80,19@10,19@90,21@30,23@50,27@50,29@50,30@10,37@50,38@10,38@50,39@50,18@90,22@20", "images": 11, "reason": "native forms, differ lines, punctuation"}
+{"action": "zoom", "zoom": 2, "only": "29@75,29@100,37@100,38@45,39@90,39@100", "images": 3, "reason": "native forms ends of lines; т vs г in нутэнут"}
+{"action": "zoom", "zoom": 4, "only": "38@36,38@44,38@10", "images": 2, "reason": "т vs г in нутэнут, н/п, l"}
+{"action": "zoom", "zoom": 4, "only": "38@22", "images": 1, "reason": "т vs г after у́ in нутэнут"}
+{"action": "zoom", "zoom": 2, "only": "29@45,37@25,8@22,8@45,23@10,23@30", "images": 4, "reason": "Пэррупэр accent, Wуу́п, dashes at differ lines"}
+{"action": "zoom", "zoom": 2, "only": "29@22,38@6", "images": 1, "reason": "Пэррупэр accent; Lэl start of footnote"}
+{"action": "zoom", "zoom": 2, "only": "1@12,30@45,30@60,1@25", "images": 3, "reason": "Эђэ́й native forms; ђ vs ӄ and accents"}
+{"action": "zoom", "zoom": 2, "only": "1@60,1@70", "images": 1, "reason": "Эђэ-э́-й form"}
+{"action": "zoom", "zoom": 2, "only": "1@55,19@3,29@35,30@3,37@28,38@15,39@92", "images": 3, "reason": "coordinator check: hand-keyed ђ/ӄ, н/п, г/т, э/е in native forms"}
+{"action": "zoom", "zoom": 4, "only": "38@28", "images": 1, "reason": "г vs broken т after у́, and н/п, in ну́гэнут"}
+{"action": "zoom", "zoom": 2, "only": "30@62", "images": 1, "reason": "й or ј in Эђэ́й"}
+{"action": "zoom", "zoom": 4, "only": "19@33", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "23@62", "images": 1, "reason": "blind witness j099"}
+{"action": "zoom", "zoom": 2, "only": "23", "images": 2, "reason": "blind witness j099, whole line"}
