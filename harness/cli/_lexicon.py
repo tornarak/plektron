@@ -2,8 +2,8 @@
 
 **The reports** are frequency arms over restored ground truth in `gt/ocr/`, plus
 `glosses`, which reads `tei/`. They are report-only and exit 0. `conflicts` is the only
-one that consults a *ruling*, `rulings/as_printed`; it is not beside `proposal
-marks` because what may be exempted is the corpus's spelling, never a reader's.
+one that consults a *ruling*, `rulings/as_printed`; it is not beside `reading
+check --pool` because what may be exempted is the corpus's spelling, never a reader's.
 
 **The store** is `new` / `check` / `show` / `ratify` / `link`, over `edition/lexicon/`.
 An entry holds what an editor wrote and nothing else: the rest of a card (the
@@ -18,16 +18,11 @@ import click
 
 from .. import lexicon as lex
 from ..detectors import (
-    digraph_frequency,
-    mark_base_frequency,
-    suffix_frequency,
     suggest_lexicon,
     suggest_native_forms,
 )
 from ..ids import glossary
 from ..ipa import rows as ipa_rows
-from ..lookup import search
-from ..marks import gt_conflicts
 from ..render import progress
 from ._common import action, arg, group, opt, out, page_refs, refs_arg, verdict, with_key
 
@@ -67,35 +62,10 @@ def register(cli):
              "conditions, since either alone loses a real name silently. "
              "Bare, it means 1000 [off]")
 
-    action(g, "native", lambda a: _emit(a, suggest_native_forms, "form"),
-        help="invert: the most frequent native (Tier-1) word forms "
-            "in restored gt/ocr/, for spotting a likely misspelling by "
-            "comparison rather than by dictionary")
 
-    add("marks", mark_base_frequency,
-        help="bare-vs-marked frequency per base letter across the "
-            "native corpus — e.g. is a bare g or a dotted g̣ the more likely "
-            "reading, prior to opening the raster")
 
-    add("suffixes", suffix_frequency,
-        help="weighted suffix frequency (length 2-8) over the "
-            "native corpus, diacritics and stress marks stripped before counting")
 
-    add("digraphs", digraph_frequency,
-        help="weighted digraph/trigraph frequency over the native "
-            "corpus, with marks and the corpus's own top suffixes stripped first "
-            "so stems aren't drowned by the suffix family repeating itself")
 
-    action(g, "conflicts", lambda a: _emit(a, gt_conflicts, "form"),
-        help="one word spelled two ways in gt/ocr/ — the ground-truth arm "
-            "of `proposal marks`' conflict check, corpus-wide. Rows are one per "
-            "(fold, form, page) and carry the line numbers, so a fold is a "
-            "worklist rather than a notification. Where the book itself sets a "
-            "word two ways, each spelling takes an `as_printed` row for its "
-            "line (`ruling add`); a row ruled on every line it stands on still "
-            "appears, flagged and carrying its reason. Nothing here is exempted in "
-            "`proposal marks`: a proposal records what a reader wrote, and that "
-            "is the measurement rather than a defect to silence")
 
     p = action(g, "pending", run_pending,
             help="the Tier-1 forms no language ruling, here or everywhere, and no ratified alias "
@@ -114,39 +84,6 @@ def register(cli):
         "a spelling's lines under its word, two lines either side, each with "
         "its ruling's lang, status and note")
 
-    p = action(g, "lookup", run_lookup,
-               help="a ratified native form by a typeable key, with the lines it "
-               "was printed on. **The key is marked ASCII and deliberately not "
-               "pretty** — `Kuluˊči` is `Kulu'c^i` — because a plain-ASCII key "
-               "would spell `Kavraˊlɪt` as `kavralit` and teach an `i` that is not "
-               "there, which is the corpus's largest correction family. Match is a "
-               "substring of the key, the fold, the form or the key's bare "
-               "reduction, so `kulu` finds it. **A word the book spells more than "
-               "one way yields no key at all**, and a ruling in "
-               "rulings/as_printed does not restore it: that ruling says the "
-               "ambiguity is real. The key is what a reader writes in braces for "
-               "`proposal set` to expand. Reports; never gates"
-               "\n\nQUERY: any substring; several are an OR, and a page's whole "
-               "unglossed vocabulary belongs in one call — `lexicon lookup kelet "
-               "vairgin kulu` is one index build answering three questions, where "
-               "three calls are three builds")
-    # The metavar carries the arity: a caller reads it off `-h`'s usage line, and a bare
-    # `QUERY` had readers looking up one form a command, an index build each.
-    arg(p, "queries", nargs=-1, required=True, metavar="QUERY [QUERY ...]")
-    opt(p, "--min-pages", type=int, default=1,
-        help="withhold the key from a word attested on fewer pages than this. "
-             "Counted per fold over all its spellings, so the floor can never hide "
-             "a conflict. Defaults to 1 — a hapax the corpus adjudicated once still "
-             "gets a key, because most of this vocabulary is rare and withholding "
-             "one only sends a reader to retype the form by hand [1]")
-    opt(p, "--context", type=int, default=2,
-        help="lines of surrounding text per matched form, which is what makes a "
-             "form's sense readable without opening the page [2]")
-    opt(p, "--for", "for_ref", metavar="PP-NNN", default=None,
-        help="the page these queries are for: each query and the forms it reached "
-             "are appended to review/PP-NNN/lookups.jsonl, so what a reader asked "
-             "and was told can be read back. A reader's guard refuses a lookup "
-             "without it [none]")
 
     p = action(g, "counterpart", run_counterpart,
                help="each FORM's counterpart in the text the manifest's "
@@ -381,21 +318,6 @@ def run_link(a) -> int:
             "wrote": bool(a.commit) and new != text,
             "means": ("unchanged" if new == text else "written" if a.commit
                       else "would write — pass --commit")})
-    return 0
-
-
-def run_lookup(a) -> int:
-    with progress("indexing the corpus") as tick:
-        r = search(list(a.queries), a.root, min_pages=a.min_pages,
-                   context=a.context, tick=tick)
-    if a.for_ref:
-        from ..lookup import record_lookup
-        from ..refs import norm_ref
-        record_lookup(norm_ref(a.for_ref), a.root, list(a.queries), r)
-    out(a, [{k: v for k, v in r.items() if k not in ("matches", "context")}],
-        name="scope")
-    out(a, r["matches"], name="matches", heading=True)
-    out(a, r["context"], name="context", heading=True)
     return 0
 
 

@@ -12,8 +12,6 @@ from __future__ import annotations
 
 import click
 
-from ..dispatch import sync_all
-from ..layout import repo_root
 from ..usage import (
     PLANS,
     batch,
@@ -74,18 +72,6 @@ def register(cli):
              "published allowance — adds pct_5h, pct_week and usd to the cost "
              "section [credits only]")
 
-    p = action(g, "sync", run_sync,
-               help="refill the groundtruth-reader's transcluded blocks from "
-               "the files they name. The reader's whole contract has to sit in "
-               "its system prompt and `keying_spec.md` has to stay one file, so "
-               "the spec is copied in and `test_transclusion.py` fails on a "
-               "copy that disagrees with its source. **Edit the source, then "
-               "run this** — `ocr queue` does it too, but on the way out of a "
-               "dispatch, which is no help to a spec edit made between batches. "
-               "Bare form names the stale blocks and writes nothing")
-    opt(p, "--commit", is_flag=True,
-        help="actually rewrite the agent file — bare form only reports which "
-             "sources its blocks have drifted from")
 
     p = action(g, "transcript", run_transcript,
                help="one named agent's requests, and what each one added to "
@@ -118,16 +104,6 @@ def register(cli):
     opt(p, "--tasks", type=str, default=None,
         help="the task-transcript directory [the newest session for --root's "
              "project that has any]")
-
-
-def run_sync(a) -> int:
-    out(a, [{"agent": r["agent"],
-             # A missing agent file is no contract at all, not zero stale blocks.
-             "stale": "ABSENT" if not r["exists"] else len(r["updated"]),
-             "sources": ", ".join(r["updated"]) or "—",
-             "commit": bool(a.commit)}
-            for r in sync_all(repo_root(), commit=a.commit)], name="transclusions")
-    return 0
 
 
 def run_transcript(a) -> int:

@@ -202,7 +202,7 @@ is held to the page, like the English**:
   page prints; the gate fails any other.
 - **cite a form in Bogoras's notation only as it is printed**: on this page, or as
   *The Chukchee* prints it, always by key: `{key}` for this book's, `{chukchi:key}`
-  for that one's (`uv run harness lexicon lookup KEY --root jesup/bogoras-chukchi`
+  for that one's (`uv run harness reading lookup KEY --root jesup/bogoras-chukchi`
   finds its forms and the lines they are on). The gate fails a form neither prints: a
   note cites a form, it never writes one.
 - **say where a claim comes from** when it is not this page: "as *The Chukchee*

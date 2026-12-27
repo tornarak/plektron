@@ -127,7 +127,7 @@ is a second normative text with a shorter half-life than the first.
 **The template is not in the Python.** It sits below, delimited by the `page`
 marker pair, and `entry_bounds.py` only substitutes and refuses. A template copied into code is a second normative text
 that drifts from the first, and the drift is invisible because both look
-authoritative. The same reasoning put the reading prompt in `harness ocr
+authoritative. The same reasoning put the reading prompt in `harness reading
 queue`/`claim`.
 
 A marker counts **only on a line of its own**, because this file explains its own

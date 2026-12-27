@@ -8,7 +8,7 @@ confusable set.
 **Book-internal evidence, not a corpus pattern.** Every cell is cut from a line of
 `gt/ocr/`, which a human ratified against the scan, and is used only with `ruled`, the
 editor's approval of that crop as an example of that letter. A cell without `ruled` is a
-draft: `ocr key` shows it, marked, for the editor to judge, and `ocr zoom` never attaches
+draft: `reading key` shows it, marked, for the editor to judge, and `reading zoom` never attaches
 it. `cell_image` checks that the letter is on the ratified line; that the crop holds
 *that* occurrence of it, only the editor's look at the rendered key can say.
 
@@ -26,7 +26,7 @@ from lxml import etree
 from .layout import dpi
 
 KEY = "config/glyph_key.json"
-#: Where `ocr key` renders: beside the pages, as `_queue.txt` and `_claims/` are,
+#: Where `reading key` renders: beside the pages, as `_queue.txt` and `_claims/` are,
 #: and not ref-shaped, so `paths.page_dirs` never takes it for one.
 KEY_DIR = "review/_key"
 GT_STORE = "gt/ocr"
@@ -74,7 +74,7 @@ def load(root: Path) -> dict | None:
         sid = s.get("id")
         if not (isinstance(sid, str) and sid and sid.isascii() and "," not in sid):
             raise GlyphKeyError(f"{p}: sets[{k}]: an id is a short ASCII name "
-                                "without a comma, since `ocr zoom --key` lists them")
+                                "without a comma, since `reading zoom --key` lists them")
         if sid in ids:
             raise GlyphKeyError(f"{p}: set id {sid!r} twice")
         ids.add(sid)
@@ -193,7 +193,7 @@ def strip(root: Path, zoom: int, width: int, sets: list[dict], *,
     Each row is cut to the ink its cells hold, measured from the baseline they are aligned
     on. The first cell of a set carries its id.
 
-    `drafts` is `ocr key`'s: cells without `ruled` shown and marked. A sheet's footer
+    `drafts` is `reading key`'s: cells without `ruled` shown and marked. A sheet's footer
     must never carry one (the firewall): with `drafts` off an unruled cell is dropped.
     None when nothing is left to draw.
     """
@@ -215,7 +215,7 @@ def strip(root: Path, zoom: int, width: int, sets: list[dict], *,
                 continue
             im, foot = cell_image(c, root, cache)
             src = f"{c['ref']} l{c['line']}" + (f" · {c['note']}" if c["note"] else "")
-            # The draft mark rides on the tag line, so `ocr key` shows the packing the
+            # The draft mark rides on the tag line, so `reading key` shows the packing the
             # ruled key will have.
             tag = " ".join(t for t in (f"set {s['id']}" if first else "",
                                        "" if c.get("ruled") else "DRAFT") if t)
@@ -249,7 +249,7 @@ def strip(root: Path, zoom: int, width: int, sets: list[dict], *,
     draw = ImageDraw.Draw(sheet)
     draw.line([(0, 1), (width, 1)], fill=0, width=3)
     draw.text((left, 6), note or f"KEY at {zoom}x — the face's own print, cut from "
-              "ratified lines. Other sets: `ocr zoom --key ID` (`ocr key` lists them)",
+              "ratified lines. Other sets: `reading zoom --key ID` (`reading key` lists them)",
               fill=0, font=small)
     y = title_h
     for r, (up, down), h in zip(rows, bands, heights, strict=True):
@@ -274,7 +274,7 @@ def strip(root: Path, zoom: int, width: int, sets: list[dict], *,
 
 
 def footer(root: Path, zoom: int, width: int, wanted: list[str] | None):
-    """What `ocr zoom` attaches under each sheet: the ruled cells of `wanted` sets.
+    """What `reading zoom` attaches under each sheet: the ruled cells of `wanted` sets.
 
     `wanted=None` is the key's `default`. None when the text has no key or
     nothing ruled.

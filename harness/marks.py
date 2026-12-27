@@ -1,6 +1,6 @@
 """Is this batch's character distribution plausible — before a human opens it.
 
-`harness proposal marks`, the per-page issues of `proposal check`, `lexicon conflicts`,
+`harness reading check --pool`, the per-page issues of `reading check`, `reading check --text`,
 and the ASCII key table a native form is addressed by.
 
 **Four arms, not equally strong:**
@@ -932,7 +932,7 @@ def marks(refs: list[str], root: Path = Path("."), decisions: bool = False,
              for hit in trap_hits(_source_path(ref, root, decisions), known, rules)]
 
     # No exemptions on this side: a proposal is a **record of what a reader wrote**, so a
-    # conflict here is the measurement. Exemptions belong to `lexicon conflicts`, over
+    # conflict here is the measurement. Exemptions belong to `reading check --text`, over
     # ground truth, where a fold can be the book's own inconsistency.
     return {"refs": " ".join(refs),
             "source": "decisions" if decisions else "proposals",
@@ -990,7 +990,7 @@ def page_issues(path: Path, ref: str, root: Path = Path("."),
     Never `ratio`: one page is a poor sample, and that arm cannot decide.
 
     One issue per form: `line` is the first line it appears on and the detail names the
-    rest. Empty when the config is absent, so `proposal check` still runs the checks that
+    rest. Empty when the config is absent, so `reading check` still runs the checks that
     do not need it; a malformed one raises, or it would read as a clean page.
 
     **`cohort` is the leave-one-out set, and must be the whole batch**: after `restore`

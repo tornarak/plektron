@@ -7,7 +7,7 @@ misread folio.
 """
 from __future__ import annotations
 
-from harness.cli._ocr import apparatus_hits
+from harness.cli._reading import apparatus_hits
 from harness.lines import parse_spans
 from harness.refs import FOLIO_ZONES
 
@@ -39,7 +39,7 @@ def test_one_apparatus_line_in_a_batch_refuses_the_whole_call():
 
 def test_a_discarded_line_is_refused_and_the_prose_beside_it_is_not():
     """The 1900 *Materials*' Chukchi stream is not transcribed."""
-    from harness.cli._ocr import discard_hits
+    from harness.cli._reading import discard_hits
     p = page("RunningTitleZone", "DiscardZone", "DiscardZone", "MainZone-Continued")
     assert discard_hits(p, parse_spans("1@50,3@20")) == [1]
     assert discard_hits(p, parse_spans("3@20")) == []

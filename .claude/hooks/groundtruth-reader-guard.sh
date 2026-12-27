@@ -44,7 +44,7 @@ TOOL=$(printf '%s' "$INPUT" | jq -r '.tool_name // empty')
 
 PROPOSAL='proposal.json'
 # Which reader this is: its agent file passes its own name. The two differ in
-# their memory, their pass doc, and two verbs (`ocr witness`, the Materials'
+# their memory, their pass doc, and two verbs (`reading witness`, the Materials'
 # second copy, and `lexicon counterpart`, its matches in The Chukchee); every
 # refusal below is the same for both.
 AGENT="${1:-groundtruth-reader}"
@@ -113,10 +113,10 @@ case "$TOOL" in
         echo "Blocked: keying_spec.md is TRANSCLUDED WHOLE into your system prompt — scroll up, it is already in your context under 'The keying spec'. Reading it buys nothing and pays for ~5k tokens of it twice. Cite the section you need by number; if a rule you expect is genuinely missing from what you were given, that is a finding for your report, not a file to go looking for." >&2
         exit 2 ;;
       */harness/VERBS.md|harness/VERBS.md)
-        echo "Blocked: ask the verb, don't read the reference — 'uv run harness verbs show ocr zoom' prints that one entry, and bare 'verbs show' lists every action name. Reading the whole file cost one page 33,251 tokens, a fifth of its context, for two lookups it could have made in a few hundred." >&2
+        echo "Blocked: ask the verb, don't read the reference — 'uv run harness verbs show reading zoom' prints that one entry, and bare 'verbs show' lists every action name. Reading the whole file cost one page 33,251 tokens, a fifth of its context, for two lookups it could have made in a few hundred." >&2
         exit 2 ;;
       */scans/*)
-        echo "Blocked: the raster comes to you through the image ladder, not off the disk. 'ocr numbered' gives you the whole page with every line indexed, and it is the rung you are meant to start on; the full-resolution scan is the same pixels with nothing to key them against." >&2
+        echo "Blocked: the raster comes to you through the image ladder, not off the disk. 'reading numbered' gives you the whole page with every line indexed, and it is the rung you are meant to start on; the full-resolution scan is the same pixels with nothing to key them against." >&2
         exit 2 ;;
     esac
     readable "$P" && allow "$AGENT reading its working directory, the spec, or its own memory"
@@ -157,7 +157,7 @@ COMMAND=${COMMAND% 2>&1}
 # the question it asks is "are both allowed", and that has an answer.
 #
 # Measured over the fifty readers of 2026-08-07: 26 of 50 refusals were a chain of
-# two allowlisted verbs, `ocr gaps X && ocr lines X` and `proposal fix X && proposal
+# two allowlisted verbs, `reading gaps X && ocr lines X` and `reading set --fix X && reading
 # check X` being most of them. Readers reach for it because turns are the budget
 # they can see — the ladder tells them images are expensive and the cap is 80 — so
 # joining two cheap verbs is exactly the economy the contract asks for, and refusing
@@ -287,19 +287,18 @@ esac
 # what they were missing, and two of them re-tried the same file with `Read`
 # only after burning the turn.
 case "$COMMAND" in
-  # **`lexicon native` was the hole in this allowlist, and it was open for four
+  # **`reading counts native` was the hole in this allowlist, and it was open for four
   # batches.** The arm used to read `lexicon [a-z]+` under a comment calling the
   # group "measurement" — true of `marks`, `digraphs` and `suffixes`, which report
   # distributions, and false of `native`, which emits 490 ratified forms in a bare
   # list. A prior says *look again*; a list of spellings says *write this*, and the
-  # difference is the whole of what the firewall is about. `lexicon lookup` is the
+  # difference is the whole of what the firewall is about. `reading lookup` is the
   # same corpus behind a discipline: a floor, an ambiguity refusal, and a handle
   # that records in the proposal that the corpus supplied the glyphs.
-  # Both spellings and no trailing glob: `native*` also caught `nativeish`, which
-  # is not a verb and would be refused anyway — but with a message explaining a
-  # rule it does not break, which is how a reader learns the wrong lesson.
-  uv\ run\ harness\ lexicon\ native|uv\ run\ harness\ lexicon\ native\ *)
-    echo "Blocked: 'lexicon native' hands you 490 ratified spellings as a bare list — no attestation counts, no context, and no record anywhere that you saw it. Use 'uv run harness lexicon lookup QUERY': same corpus, plus the pages and the lines each form was printed on, a key you can write in braces for 'proposal set' to expand, and a refusal where the book spells a word two ways. A form you copy out of a list is indistinguishable from a form you read; a handle says which it was, which is the only reason you are allowed the corpus at all." >&2
+  # The surface below also spells out the three kinds that are allowed, so a
+  # `native` this pattern cannot see (split by quotes) is refused there.
+  uv\ run\ harness\ reading\ counts\ *native*)
+    echo "Blocked: 'reading counts native' hands you 490 ratified spellings as a bare list — no attestation counts, no context, and no record anywhere that you saw it. Use 'uv run harness reading lookup QUERY': same corpus, plus the pages and the lines each form was printed on, a key you can write in braces for 'reading set' to expand, and a refusal where the book spells a word two ways. A form you copy out of a list is indistinguishable from a form you read; a handle says which it was, which is the only reason you are allowed the corpus at all." >&2
     exit 2 ;;
 esac
 
@@ -309,10 +308,10 @@ esac
 # disproved. `--for` names the page, and the verb appends what was asked and
 # what came back to review/PP-NNN/lookups.jsonl.
 case "$COMMAND" in
-  uv\ run\ harness\ lexicon\ lookup\ *)
+  uv\ run\ harness\ reading\ lookup\ *)
     case " $COMMAND " in
       *" --for "*) ;;
-      *) echo "Blocked: name your page — 'uv run harness lexicon lookup --for PP-NNN QUERY ...'. Every lookup is recorded on the page it was for (review/PP-NNN/lookups.jsonl), so what you asked and what you were told can be read back." >&2
+      *) echo "Blocked: name your page — 'uv run harness reading lookup --for PP-NNN QUERY ...'. Every lookup is recorded on the page it was for (review/PP-NNN/lookups.jsonl), so what you asked and what you were told can be read back." >&2
          exit 2 ;;
     esac ;;
 esac
@@ -386,7 +385,7 @@ esac
 # reader's own spending visible to the reader.
 # **`echo` is on the surface because it is half of how readers chain.** The
 # commonest spelling in the 2026-08-07 batch was
-# `ocr gaps X --store mz && echo "---LINES---" && ocr lines X` — a label between two
+# `reading gaps X --store mz && echo "---LINES---" && ocr lines X` — a label between two
 # reports, so the reader can tell one table from the other in a single turn's
 # output. Splitting chains without allowing the separator would have fixed the
 # minority spelling and left the majority refused.
@@ -398,26 +397,50 @@ if printf '%s' "$COMMAND" | grep -qE '^echo( |$)'; then
   allow "$AGENT labelling its own output"
 fi
 
-if printf '%s' "$COMMAND" | grep -qE "^uv run harness (ocr (claim|calls|gaps|lines|numbered|sheets|zoom$EXTRA)|proposal (fix|check|codepoints|set|replace|marks)|corpus normalize|lexicon (conflicts|digraphs|glosses|lookup|marks|misses|suffixes$LEXTRA)|find [a-z]+|verbs show)( |\$)"; then
+# `check` and `witness` each took in a verb that was never on this surface, so each
+# is held to what a reader had. `check --text` and `--decisions` print adjudicated
+# readings, and `--commit` rewrites them; `witness` without `--witness` is the
+# coordinator's comparison of a finished proposal. The kinds `counts` takes are
+# named, and `check` takes no quotes, so neither can be spelled past the test.
+case "$COMMAND" in
+  "uv run harness reading check "*" --text"*|"uv run harness reading check "*" --decisions"*|\
+  "uv run harness reading check --text"*|"uv run harness reading check --decisions"*|\
+  "uv run harness reading check "*"--commit"*)
+    echo "Blocked: 'check --text', '--decisions' and '--commit' are over adjudicated readings — a human's, made after you finish. Yours is 'uv run harness reading check PP-NNN', over your own proposal." >&2
+    exit 2 ;;
+  "uv run harness reading witness "*)
+    case "$COMMAND " in
+      *" --witness "*|*" --witness="*) ;;
+      *) echo "Blocked: name the printed copy — 'uv run harness reading witness PP-NNN --witness b'. Without it the verb compares a finished proposal with the machine's reading, which is the coordinator's." >&2
+         exit 2 ;;
+    esac ;;
+esac
+
+READING="claim|calls|gaps|numbered|sheets|zoom|set|codepoints|lookup$EXTRA"
+KINDS="( (marks|suffixes|digraphs|--json|--toon|--root[ =][^ ]+))+"
+if printf '%s' "$COMMAND" | grep -qE "^uv run harness (ocr lines|reading ($READING)|corpus normalize|lexicon (glosses|misses$LEXTRA)|find [a-z]+|verbs show)( |\$)|^uv run harness reading check [^\"'\\\\]*\$|^uv run harness reading counts$KINDS *\$"; then
   case "$COMMAND" in
     *--all*)
       echo "Blocked: no --all form of anything; you have exactly one page." >&2
       exit 2 ;;
-    # **The Read arm's `gt/ocr/` refusal, by the verb route.** Five verbs here take
+    # `set` has no `--store`, and a `case` cannot see quotes: a note that names the
+    # flag is not the flag.
+    "uv run harness reading set "*) ;;
+    # **The Read arm's `gt/ocr/` refusal, by the verb route.** Several verbs here take
     # `--store gt`, and the allowlist names verbs, not stores, so `ocr lines 1-030
     # --store gt` served a neighbour's adjudicated text that a Read of the same
     # file is refused. The hook cannot tell which page is the reader's — but it
     # does not need to: a reader is only sent to a page with no ground truth, so
-    # every `--store gt` it could run reads another page's. Scoped to `ocr`, the
-    # only group on this surface with a `--store`: a `case` cannot see quotes, so
-    # unscoped it refused a `proposal set` whose quoted note named the flag.
+    # every `--store gt` it could run reads another page's.
     "uv run harness ocr "*" --store gt"|"uv run harness ocr "*" --store gt "*|\
-    "uv run harness ocr "*" --store=gt"|"uv run harness ocr "*" --store=gt "*)
-      echo "Blocked: --store gt is adjudicated ground truth for OTHER pages — your page has none, which is why you were sent, so this flag can only ever read a neighbour's answers. Deriving a convention from a neighbouring page is what the firewall forbids. Your store is mz, the default: drop the flag. If a spelling question needs the corpus, 'lexicon lookup' is the licensed reach, and it records that the corpus supplied the glyphs." >&2
+    "uv run harness ocr "*" --store=gt"|"uv run harness ocr "*" --store=gt "*|\
+    "uv run harness reading "*" --store gt"|"uv run harness reading "*" --store gt "*|\
+    "uv run harness reading "*" --store=gt"|"uv run harness reading "*" --store=gt "*)
+      echo "Blocked: --store gt is adjudicated ground truth for OTHER pages — your page has none, which is why you were sent, so this flag can only ever read a neighbour's answers. Deriving a convention from a neighbouring page is what the firewall forbids. Your store is mz, the default: drop the flag. If a spelling question needs the corpus, 'reading lookup' is the licensed reach, and it records that the corpus supplied the glyphs." >&2
       exit 2 ;;
   esac
   allow "$AGENT running a verb from its closed surface, on one page"
 fi
 
-echo "Blocked: Glob answers existence, Read answers content, and the verbs answer everything else — reach for those three before the shell. Your Bash surface is exactly: uv run harness {ocr calls|gaps|lines|numbered|sheets|zoom, proposal fix|check|codepoints|set|replace|marks, corpus normalize, lexicon *, find *, verbs show}, plus 'ls'/'cat' over review/ and your own memory, and 'echo'. Chain them with '&&' or ';' as much as you like — each segment is checked on its own — but no pipes, redirection or substitution, and no --all. If you want to know what a command does, that is 'verbs show ocr zoom', not a Read of the reference. Everything else (restore, review, clean, views, git, python3) is not yours. If a tool you genuinely need is missing from this list, say so in your report rather than working around it." >&2
+echo "Blocked: Glob answers existence, Read answers content, and the verbs answer everything else — reach for those three before the shell. Your Bash surface is exactly: uv run harness {ocr lines, reading claim|calls|gaps|numbered|sheets|zoom|lookup|counts|set|codepoints|check, corpus normalize, lexicon glosses|misses, find *, verbs show}, plus 'ls'/'cat' over review/ and your own memory, and 'echo'. Chain them with '&&' or ';' as much as you like — each segment is checked on its own — but no pipes, redirection or substitution, and no --all. If you want to know what a command does, that is 'verbs show reading zoom', not a Read of the reference. Everything else (restore, review, clean, views, git, python3) is not yours. If a tool you genuinely need is missing from this list, say so in your report rather than working around it." >&2
 exit 2

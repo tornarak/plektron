@@ -19,14 +19,14 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | path | what | written by |
 |---|---|---|
 | `scans/` | 832 rasters at 300 dpi, bitonal where the page has no photograph, each carrying a PNG `tEXt` chunk naming the PDF it was cut from. **Derived** from `pdfs/`, not in git | `scans extract --all --rasters DIR`, then `scans swap DIR` |
-| `gt/ocr/` | human ground truth — the pages a reader has been through and an adjudicator has signed. **Bare lines**: one unlabelled block a page, a line's zone derived by containment against `gt/zones/` on every read and never stored here. **The lines stand in reading order**, which is stored and never re-derived (`line_order.py`) | `ocr restore --commit`, and a restored page's repairs: `ocr split`, `ocr move`, `ocr box` |
-| `gt/lines/` | the **corrections overlay**: boxes a human drew over ink the segmenter left unboxed, per page, in raster coordinates, `+ gt/lines/_ink_exempt.json`. Folded into every page's lines by `lines.page_lines`, so a correction is reachable on the pages that have no ground truth at all. **Staging, for a page with ground truth**: `restore` lays each correction into `gt/ocr/` as a line and takes it out of here | `ocr edit` (geometry), `ocr restore --commit` (into `gt/ocr/`) |
+| `gt/ocr/` | human ground truth — the pages a reader has been through and an adjudicator has signed. **Bare lines**: one unlabelled block a page, a line's zone derived by containment against `gt/zones/` on every read and never stored here. **The lines stand in reading order**, which is stored and never re-derived (`line_order.py`) | `reading restore --commit`, and a restored page's repairs: `reading split`, `reading move`, `reading box` |
+| `gt/lines/` | the **corrections overlay**: boxes a human drew over ink the segmenter left unboxed, per page, in raster coordinates, `+ gt/lines/_ink_exempt.json`. Folded into every page's lines by `lines.page_lines`, so a correction is reachable on the pages that have no ground truth at all. **Staging, for a page with ground truth**: `restore` lays each correction into `gt/ocr/` as a line and takes it out of here | `reading add` (geometry), `reading restore --commit` (into `gt/ocr/`) |
 | `mz/ocr/` | what the models emitted: lines from `blla`, text from CATMuS, the same bare-lines shape as `gt/ocr/` — `restore` copies this skeleton into it. Derived, ignored | `ocr predict` |
 | `gt/fig/` | figure ALTOs: boxes for pictures and captions, each caption block holding its adjudicated text | `zones edit`'s figure track (`zones_ui._save_figs` → `figures.save_figs`) for the boxes, `fig restore --commit` for the text |
 | `gt/zones/` | the **current** segmentation: the types the text's `config/zones.json` declares, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json` | `zones edit` |
 | `mz/zones/` | the machine's bands: configured-width ones, `dp_` ids off the segmenter or `rule_` off a text layer. Under `--decode raw`, kraken's own free polygons and ids. Derived, ignored | `zones predict`, `zones propose` |
 | `mz/fig/` | figure boxes as a model emitted them. Derived, ignored | `fig predict` |
-| `llm/ocr/` `llm/zones/` `llm/fig/` | published unreviewed, under the manifest's `*_publish` rulings only, and never ground truth (`readings.py`). Tracked | `ocr publish`, `zones publish`, `leaf publish` |
+| `llm/ocr/` `llm/zones/` `llm/fig/` | published unreviewed, under the manifest's `*_publish` rulings only, and never ground truth (`readings.py`). Tracked | `reading publish`, `zones publish`, `leaf publish` |
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `tei patch --commit` |
 | `rulings/` | the rulings database, the workspace's (`rulings_db.py`): the judgements `tei generate` joins, one table per kind, keyed by what each judges. No branch holds it: Dolt tracks it, in the git remote under a ref of its own (`ruling push`) | every `ruling` write, `ruling create --commit`, `ruling pull --commit`, `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit`, `translation note --commit` |
@@ -34,14 +34,14 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `edition/lexicon/` `edition/annotations/` | the editor's note on a form (`lexicon.py`), and the editor's own voice (`annotations.py`) | `lexicon new --commit`, `annotation new --commit`, `edition serve` |
 | `edition/translations/` | a non-English text's English at `#llm` | the translator agent |
 | `edition/` | the book's apparatus, amended and so no part of `gt/`: `edition/toc.json` `edition/loi.json` `edition/authorities.json` `edition/alphabet.json` `edition/runs.json` `edition/chapter_images.json`, and for a text of recorded folklore `edition/informants.json` | by hand |
-| `config/` | what a pass is tuned by — `config/zones.json` `config/lines.json` (the workspace's, `layout.shared`) `config/marks.json`, validated at load — and the words the English check takes on the editor's say, `config/lexicon_extra.txt` | by hand |
+| `config/` | what a pass is tuned by — `config/zones.json` `config/marks.json`, validated at load — and the words the English check takes on the editor's say, `config/lexicon_extra.txt` | by hand |
 | `data/` | nothing authored: `data/pdf_images.json`, `data/_migrated.json` and `data/opens.json` are machine receipts, `data/tei_all.rng` the vendored TEI schema | `scans extract --commit`, `zones opens --commit`, and not by hand |
 | `edition/page-img/` | an editor's own version of a whole leaf, `edition/fig-img/`'s doctrine one level up. Resolved by `edition_ui.leaf_source`, **reading view only and ruled leaves only** (any `LEAF_KINDS` member, not `map` alone). **Derived but tracked**, `edition/geo/`'s split: `1-361`'s master is ChaiNNer work no script here rebuilds | by hand |
 | `mz/page-img/` | what a leaf is *delivered* as — an anti-aliased linework PNG over a colour JPEG at a third scale, Mixed Raster Content. Derived and gitignored, `tei/`'s pages' disposition; `edition_ui.leaf_layers` returns both or neither | `tools/build_leaf_layers.py` |
 | `mz/names.json` | the words of the book's text by key, so that loading a file that names one need not read every page (`names.py`). Derived, ignored | whatever reads a key first |
 | `edition/geo/` | the compiled shape store the atlas draws: watersheds, language areas, coastline, `+ index.json SOURCES.md`. **Derived but tracked** — its sources are outside the repository, so a clone cannot rebuild it | `tools/build_geo.py --commit` |
 | `data/pdf_images.json` | the source PDFs' own embedded-image geometry: each page's master, the photographs on it, the shift from the legacy render space, and `_sources`, which digests the PDFs themselves. **Derived but tracked**, `edition/geo/`'s split and for its reason. The one witness to a figure's place that no person and no model produced | `scans extract --all --commit` |
-| `review/<ref>/` | `proposal.json` + `decision.json` authored; crops/sheets/zoom/html derived | `ocr review`, `ocr crops`, `ocr zoom` |
+| `review/<ref>/` | `proposal.json` + `decision.json` authored; crops/sheets/zoom/html derived | `reading review`, `ocr crops`, `reading zoom` |
 | `scans/w-figs-blotted/` | training rasters: figures painted **white**. Derived, ignored; the 580 figure-less pages are symlinks | `zones blot`, `views build w-figs-blotted` |
 | `scans/w-figs/` | the raster of every page carrying a `gt/fig/` ALTO — a selection, not a view. Derived, ignored | `views build w-figs` |
 | `scans/w-ocr/` | raster beside ALTO for every page a human has been through. Membership is `gt/ocr/`, and so is the ALTO the link names. Derived, ignored | `views build w-ocr` |
@@ -78,7 +78,7 @@ report is measurement and always exits 0, because nothing there is ratified.
 ## Modules
 
 **`cli/`** — the two-tier command tree, **click**, one module per group: `_tei _ocr
-_proposal _leaf _zones _fig _lexicon _ruling _entity _annotation _geo _edition _site _find _corpus
+_reading _leaf _zones _fig _lexicon _ruling _entity _annotation _geo _edition _site _find _corpus
 _scans _text _views _train _agents _translation _verbs`, each exposing `register(cli)` and
 one `run_*` handler per action, which returns the exit code. `__init__.py` holds
 `main`, `build_parser` (separate so the surface test can walk the tree without
@@ -107,9 +107,9 @@ a few hours meant hand-rolled checks in `_namespace` and in `run_seam` — the
 convention's own anti-pattern ("argument validation is the parser's, not an
 if-chain's") with better manners. `exclusive(...)` and `require_exactly_one(...)`
 put it back at the declaration: `--json`/`--toon` on **every** action, `tei seam
---continues`/`--resumes`/`--fresh` (exactly one), `ocr review
+--continues`/`--resumes`/`--fresh` (exactly one), `reading review
 --issues`/`--html`/`--doubts`, and two in `agents`. The plain-click conversion had
-silently dropped the `ocr review` group it replaced, which is the reason to be glad
+silently dropped the `reading review` group it replaced, which is the reason to be glad
 of the gate.
 
 Two mechanical notes. Click's own paired-flag form (`--continues` with `--fresh` as its off switch) was tried
@@ -180,7 +180,7 @@ This splitting used to be a second function, and `out_per_ref` *raised* on a lis
 field to make the caller choose. That was the wrong trade — the split is exactly
 what the thinking caller writes, so refusing bought nothing and left every plural
 verb whose payload happened to carry a list broken until somebody ran it with two
-refs. `ocr clean` was found that way, in use, with its tests green.
+refs. `reading clean` was found that way, in use, with its tests green.
 
 **The field set is decided over every payload, never `pairs[0]`** — a field absent
 from page one and a list on page five reached `_pool` unsplit and tripped its guard
@@ -192,7 +192,7 @@ records the same hazard permuting a model's class map.
 **A list inside a record of a list-valued payload is deliberately not handled.**
 Where a payload is already one row per finding, a list in a cell means the verb is
 emitting a shape that is not a table, and `_pool`'s guard firing is the right
-outcome rather than something to absorb. `proposal check` was found that way and
+outcome rather than something to absorb. `reading check` was found that way and
 fixed at the source — its six detectors now share one key set
 (`proposal_check.ISSUE_FIELDS`, built only through `issue()`), where before they
 each named their own fields and a corpus sweep printed 265 findings as 51 KB of
@@ -260,7 +260,7 @@ relative path) and `site_base`, the static site's prefix from the folders.
 rows rebuilt by rule, provenance `kind=model` with the PDF as its checkpoint.
 `docs/multitext.md` has why the PDF is the model.
 
-**`witness.py`** — `ocr pair` and `ocr witness`: a second copy's text layer set
+**`witness.py`** — `ocr pair` and `reading witness`: a second copy's text layer set
 beside the master's, pages paired and lines aligned by text, never by index. An
 ambiguous page is named for the editor's `map` in `project.json`, never chosen;
 the receipt is `data/witness-b.json`. Both copies were read by one engine, so
@@ -337,7 +337,7 @@ file and witness nothing.
 `farms.require` to tell an unbuilt derived tree from an empty store, which a leaf
 must not carry.
 
-**`context.py`** — `build_context`, the per-page contract `tei context` prints and
+**`context.py`** — `build_context`, the per-page contract `reading context` prints and
 `tei validate` checks a page against, and `tier1_terms`, the Tier-1 tokens a human
 has keyed on a page, which `tei generate` copies into it and stamps `#gt`.
 Everything in it is deterministic and precomputed: a reader that re-derived any of
@@ -568,7 +568,7 @@ page's *successor*, which is what `tei ledger` reports and wants. `entry_state`
 needs two bounded things: a backward walk stopping at the first untranscribed page,
 and the milestone fold over its **own part** up to itself. It used to get them by
 building the whole ledger, which is quadratic once `tei validate --all` and every
-`tei context` pay it per page. The only memo is a dict local to one call, so the
+`reading context` pay it per page. The only memo is a dict local to one call, so the
 walk and the fold do not parse a page twice; nothing is stored, so nothing needs
 invalidating. The narrowing is invisible in the output — the answers are
 byte-identical — so `test_folio_fold.py` holds it by spying on `_tei_facts` and
@@ -637,22 +637,22 @@ the file: `page_lines` reads it so and never re-sorts it, where an `mz/` page is
 ordered by geometry (`lines.reading_order`). Two halves every act that moves a line
 shares — `lay_out`, setting a tree's lines in an order, and `rekey`, moving every
 key that names a line by index (`decision.json`, `proposal.json`, `covered_by`) with
-its line by `@ID` — and `move_line`, `ocr move`. Caller invariant: **a write that
+its line by `@ID` — and `move_line`, `reading move`. Caller invariant: **a write that
 moves a line moves its keys in the same act**; a key left behind names whatever line
 comes to stand at its index, which is what `2-068`'s review held for seven weeks.
 An `mz/` read of a checked page takes the checked page's indices by `@ID`
-(`lines.renumber`), so `ocr review`'s and `ocr diff`'s default witness joins the
+(`lines.renumber`), so `reading review`'s and `reading witness`'s default witness joins the
 lines its keys mean.
 
-**`reading_order.py`** — `ocr order`: the unread pages in the order that
+**`reading_order.py`** — `reading queue --order`: the unread pages in the order that
 front-loads the lexicon, greedily, re-derived from the stores on every call. Each
 step takes the page whose not-yet-seen forms recur most on the other unread pages;
 the forms are the text layer's, merged by `marks.reduction`, so the numbers are an
 order's evidence and never a census of the lexicon.
 
 **`glyph_key.py`** — a text's glyph key, `config/glyph_key.json`: crops of the
-face's confusable letters cut from `gt/ocr/` lines, which `ocr zoom` hangs under
-its sheets and `ocr key` renders. A cell without the editor's `ruled` is a draft
+face's confusable letters cut from `gt/ocr/` lines, which `reading zoom` hangs under
+its sheets and `reading key` renders. A cell without the editor's `ruled` is a draft
 and reaches no sheet; the loader holds each cell to its ratified line (the glyph
 in the line's text, the crop inside its box) and aligns cells on a baseline
 measured off each line's ink.
@@ -772,9 +772,9 @@ no write.
 
 **`calls.py`** — what a page's reading cost, written by the tool rather than
 recalled: one line per image-producing call, appended to
-`review/<ref>/calls.jsonl`, which `ocr calls` hands the adjudicator. A reader's own
+`review/<ref>/calls.jsonl`, which `reading calls` hands the adjudicator. A reader's own
 tally comes out flattering, so the count is never the reader's. Append-only,
-gitignored, and outside `paths.DERIVED`, so `ocr clean` leaves it.
+gitignored, and outside `paths.DERIVED`, so `reading clean` leaves it.
 
 **`intertext.py`** — links from one text of the workspace into another. An entity
 card's `link: text:NAME` says which sibling text is a source's edition (and
@@ -863,18 +863,6 @@ with their keys and colours, the per-part text measure and anchor calibration, t
 declarative order rules. `order_warnings` is pure and is transcribed into the
 editor's JS, with `harness/tests/test_zones_order.py` holding the two together. Every rule
 here is a *warning* — nothing in this config can refuse a save.
-
-**`lines_config.py`** — the same for `config/lines.json`: the line editor's
-layers with their colours, its keybindings, its zoom. Deliberately the same shape,
-so a human moving between the two editors configures one tool with two subjects
-rather than learning a second format. The overlay's stylesheet (`layer_css`) and
-the panel's key list are *generated* from it — written out beside it they would be
-a second place the colours and keys lived, free to disagree with what the editor
-actually binds, and a help panel that lies about the tool is worse than none.
-Validation is at load and by name, because every fault here would otherwise
-present as a **broken editor**: a key bound twice fires one of its two jobs, and a
-layer the drawing code asks for and the config omits simply stops being painted —
-on an editor whose whole subject is a mark you have to be able to see.
 
 **`zones.py`** — the zone stores: the ALTO writer (eScriptorium dialect, no
 `TextLine`, `mz_` ids, atomic with a `.prev` and a journal), the split lists, the
@@ -975,7 +963,7 @@ store rule.
 
 **`corrections.py`** — human line corrections, and the line half of the ink
 question. Two checks run over these pages: `zones check --ink` asks whether ink is
-inside any zone, `ocr gaps` asks whether *in-zone* ink is inside any line. They
+inside any zone, `reading gaps` asks whether *in-zone* ink is inside any line. They
 shared one exemption file, so a band ruled "scanner smudge" while zoning — a claim
 about what the zoning need not cover — also stopped the line check from ever
 reporting that strip again, and a folio dropped inside a `RunningTitleZone` is
@@ -986,7 +974,7 @@ midpoint-matched — with `zones.py` calling it for its own directory; what diff
 is only which question the file answers, which is what each file's `_about` says.
 
 **`web/`** — the web layer: one FastAPI app, one process, one socket per editor.
-The four browser tools were four hand-rolled `http.server` handlers with their
+The browser tools were hand-rolled `http.server` handlers with their
 HTML in f-strings and their CSS and JS in Python string constants; they are one
 app with templates (`harness/web/templates/`), static files (`harness/web/static/`) and declared
 request bodies. Four things in it are load-bearing:
@@ -1007,7 +995,7 @@ request bodies. Four things in it are load-bearing:
   * **Each door admits one editor.** `port_editor` reads the receiving socket out
     of `scope["server"]`, and a request for another editor's prefix is refused
     naming the port that owns it — every route used to answer on every port, so
-    `:8732` served `/lines/save` exactly as `:8733` did. The routers are still all
+    one editor's port served another's save route. The routers are still all
     mounted, because four apps would mean four `uvicorn.Server`s and lose
     everything the shared process buys; the isolation is per request instead.
     `/static` and the shell's `/`, `/session/{editor}` and `/stop` stay reachable
@@ -1081,13 +1069,6 @@ route because a full page as a data URI is ~10 MB of markup.
 The client sends a column index and never an x — the geometry is re-measured
 server-side on save, so a zone of the wrong measure has no field to travel in.
 
-**`lines_ui.py`** — the line-correction editor, `ocr edit`, one stage below the
-zones editor: it gives a box to a line the segmenter dropped inside a zone, or
-rules a band not type. **It draws and never keys** — a recovered line's text is
-adjudicated in `ocr review` and written by `restore`. A box in no zone is refused,
-loudly: that ink is a zoning defect, for `zones edit`. Routes and script are
-`harness/web/lines.py`; `save_payload`, which holds the refusal, stays here.
-
 **`authorities.py`** — search over the book's own bibliography. Returns every hit
 ranked and resolves nothing: sigla outnumber the names they share, so one answer
 would be manufactured, and no hit at all is legitimate because the list is
@@ -1123,7 +1104,7 @@ teach a reader an `i` that is not there.
 Marking distinguishes, so the two spellings have different keys — which is why the
 ambiguity refusal lives on the bucket, and a precise key pointing into a contested
 one is refused all the same. Three invariants for callers: expansion happens **on
-write**, so the proposal and the decision compare like with like and `ocr
+write**, so the proposal and the decision compare like with like and `reading
 corrections` never sees a correction the tooling manufactured; `as_typed` is the
 provenance record and the review badge is **derived** from it, never asserted by the
 reader whose claim it describes; and **nothing half-expands** — one refused handle
@@ -1339,7 +1320,7 @@ columns and neither has to say so. Four properties bind callers:
   sections through, so every print reaches it, including `tei validate`'s prose,
   which never went through `out()`; `less` renders progressively, so a long
   multi-ref run still shows its first report immediately. An absent pager falls
-  back to printing rather than failing. **`zones edit` and `ocr review` refuse it
+  back to printing rather than failing. **`zones edit` and `reading review` refuse it
   at registration** (`pageable=False`), because they print a URL and block on a
   server.
   Consequence that bites: **`mode(a)` is resolved and cached before the
@@ -1368,7 +1349,7 @@ columns and neither has to say so. Four properties bind callers:
 - **A page's non-empty texts are not its lines**: a list that drops empty lines
   and `@ID` has positions that are *not* ALTO indices. Join through
   `lines.page_lines`. `detector_flags` carries `index`, the ALTO identity, so a
-  flag joins `ocr_lines` and resolves with `ocr zoom --only` (`detectors.detect_all`).
+  flag joins `ocr_lines` and resolves with `reading zoom --only` (`detectors.detect_all`).
 - **A line polygon can exclude printed text.** `1-074` prints `5.` and `9.` outside
   their boxes; `1-073` puts its `5.` and its folio outside *every* box on the page.
   The omission is horizontal, so vertical padding never reaches it — `PAD_X` is
@@ -1475,8 +1456,8 @@ work rather than the answer.
 ## No ad-hoc Python
 
 If a one-off script is the answer, an action is missing or an existing one is being
-under-used. `harness proposal codepoints` instead of `python3 -c "...ord(ch)..."`;
-`harness ocr zoom` instead of a crop script; `harness proposal set` instead of a
+under-used. `harness reading codepoints` instead of `python3 -c "...ord(ch)..."`;
+`harness reading zoom` instead of a crop script; `harness reading set` instead of a
 heredoc patching one JSON field — a hand-typed `Edit` can silently fail to match the
 file's own NFD form. This has been stated and not followed more than once here, and
 part of why is that the surface was hard to search: 21 verbs, most carrying several

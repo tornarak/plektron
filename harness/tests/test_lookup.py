@@ -264,7 +264,7 @@ def test_a_handle_expands_inline_inside_english_prose(tmp_path):
 
 # --- the path a reader actually takes -------------------------------------
 #
-# Readers write proposal.json whole and seldom call `proposal set`, so `fix`, which
+# Readers write proposal.json whole and seldom call `reading set`, so `fix`, which
 # runs on every page, expands handles too.
 
 
@@ -437,7 +437,7 @@ def test_a_diaeresis_on_an_unnamed_base_is_still_asked_about(tmp_path):
 
 def test_an_expansion_is_not_a_correction(tmp_path):
     """Why handles expand on write and not when the page is served: the proposal and
-    the decision then hold the same text, and `ocr corrections` counts no edit that
+    the decision then hold the same text, and `reading corrections` counts no edit that
     nobody made."""
     from harness.review import corrections
 

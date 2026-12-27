@@ -1,4 +1,4 @@
-"""`harness ocr order`: the unread pages in the order that front-loads the lexicon.
+"""`harness reading queue --order`: the unread pages in the order that front-loads the lexicon.
 
 A native form ratified on one page is a ✓ *seen* on every later page that prints it, so
 the reading order decides how soon the repeats are cheap. Most forms are printed once

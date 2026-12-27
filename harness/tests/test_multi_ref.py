@@ -153,7 +153,7 @@ def test_proposal_check_pools_across_refs(tmp_path, capsys):
         d.mkdir(parents=True)
         (d / "proposal.json").write_text(json.dumps(
             {"lines": {"1": {"text": text, "resolved": ""}}}), encoding="utf-8")
-    code, out, _err = _run(capsys, "proposal", "check", "1-048", "1-049",
+    code, out, _err = _run(capsys, "reading", "check", "1-048", "1-049",
                            "--root", str(tmp_path))
     # The bare suffix is an advisory and would not have gated alone.
     assert code == 1
@@ -192,13 +192,13 @@ def test_a_per_page_flag_refuses_a_second_ref(tmp_path, capsys):
     """With `--out`, the second page would overwrite the first's images."""
     for ref in ("1-048", "1-049"):
         _alto(tmp_path, "gt/ocr", ref)
-    code, _out, err = _run(capsys, "proposal", "codepoints", "1-048", "1-049", "22",
+    code, _out, err = _run(capsys, "reading", "codepoints", "1-048", "1-049", "22",
                            "--root", str(tmp_path))
     assert code == 2
 
-    # `ocr sheets` takes a line selection positionally, so `1-049` could be read as
+    # `reading sheets` takes a line selection positionally, so `1-049` could be read as
     # lines 1 through 49 of `1-048`.
-    code, _out, err = _run(capsys, "ocr", "sheets", "1-048", "1-049", "--store", "gt",
+    code, _out, err = _run(capsys, "reading", "sheets", "1-048", "1-049", "--store", "gt",
                    "--out", str(tmp_path / "x"), "--root", str(tmp_path))
     assert code == 2
     assert "one ref at a time" in err
@@ -207,7 +207,7 @@ def test_a_per_page_flag_refuses_a_second_ref(tmp_path, capsys):
 def test_path_refuses_a_second_ref(tmp_path, capsys):
     for ref in ("1-048", "1-049"):
         _proposal(tmp_path, ref)
-    code, _out, err = _run(capsys, "proposal", "check", "1-048", "1-049",
+    code, _out, err = _run(capsys, "reading", "check", "1-048", "1-049",
                    "--path", str(tmp_path / "review" / "1-048" / "proposal.json"),
                    "--root", str(tmp_path))
     assert code == 2
@@ -218,9 +218,9 @@ def test_path_refuses_a_second_ref(tmp_path, capsys):
 def test_exit_is_the_worst_across_refs(tmp_path, capsys):
     _proposal(tmp_path, "1-048", texts=("clean text",))
     _proposal(tmp_path, "1-049", texts=("has an ' apostrophe",))
-    clean, _o1, _e1 = _run(capsys, "proposal", "check", "1-048", "--root", str(tmp_path))
-    dirty, _o2, _e2 = _run(capsys, "proposal", "check", "1-049", "--root", str(tmp_path))
-    both, _o3, _e3 = _run(capsys, "proposal", "check", "1-048", "1-049",
+    clean, _o1, _e1 = _run(capsys, "reading", "check", "1-048", "--root", str(tmp_path))
+    dirty, _o2, _e2 = _run(capsys, "reading", "check", "1-049", "--root", str(tmp_path))
+    both, _o3, _e3 = _run(capsys, "reading", "check", "1-048", "1-049",
                    "--root", str(tmp_path))
     assert (clean, dirty) == (0, 1)
     assert both == 1

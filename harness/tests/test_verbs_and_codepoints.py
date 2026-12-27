@@ -52,14 +52,14 @@ def test_a_group_lookup_carries_the_conventions_block():
 
 
 def test_a_single_action_lookup_is_one_entry():
-    out = verbs.lookup("ocr zoom")
-    assert out["actions"] == ["ocr zoom"]
-    assert out["text"].startswith("### ocr zoom")
+    out = verbs.lookup("reading zoom")
+    assert out["actions"] == ["reading zoom"]
+    assert out["text"].startswith("### reading zoom")
     assert out["text"].count("\n### ") == 0
 
 
 def test_an_extra_space_in_the_query_still_resolves():
-    assert verbs.lookup("  ocr   zoom ")["text"] == verbs.lookup("ocr zoom")["text"]
+    assert verbs.lookup("  reading   zoom ")["text"] == verbs.lookup("reading zoom")["text"]
 
 
 def test_an_unknown_verb_raises_and_names_the_near_misses():
@@ -120,14 +120,14 @@ def test_conventions_is_empty_rather_than_wrong_when_absent(tmp_path):
 
 def test_a_bare_group_heading_does_not_shadow_its_own_group(tmp_path):
     """`HEAD` requires both words: `lookup` tries an action before a group, so an action
-    named `ocr` would answer for the whole group."""
+    named `reading` would answer for the whole group."""
     doc = tmp_path / "harness" / "VERBS.md"
     doc.parent.mkdir(parents=True)
-    doc.write_text("### ocr\n\nthe group blurb\n\n### ocr zoom\n\nbody\n",
+    doc.write_text("### reading\n\nthe group blurb\n\n### reading zoom\n\nbody\n",
                    encoding="utf-8")
-    out = verbs.lookup("ocr", root=tmp_path)
-    assert out["actions"] == ["ocr zoom"]
-    assert "ocr zoom" in out["text"]
+    out = verbs.lookup("reading", root=tmp_path)
+    assert out["actions"] == ["reading zoom"]
+    assert "reading zoom" in out["text"]
 
 
 def test_a_digit_in_an_action_name_does_not_overwrite_its_sibling(tmp_path):

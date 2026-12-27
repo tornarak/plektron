@@ -1,7 +1,7 @@
 """Unreviewed text: what a page publishes on a model's reading, and what a human sees.
 
 Under a text's `readings_publish` ruling (`layout.readings_publish`) a page need not
-wait for a human. `ocr publish` lays its proposal into **`llm/ocr/`**, a store of its
+wait for a human. `reading publish` lays its proposal into **`llm/ocr/`**, a store of its
 own, and `tei generate` builds from there where `gt/ocr/` holds no page, at `#llm`.
 
 **A store of its own, never a flag on `gt/ocr/`**: every frequency table, training split

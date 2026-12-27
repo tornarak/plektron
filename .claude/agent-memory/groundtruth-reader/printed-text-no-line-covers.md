@@ -18,8 +18,8 @@ Three arrangements, all seen, all on running-title rows:
 **The rule that decides all three: nothing you key may describe ink outside the
 line you are keying.** Ground truth is a correspondence between a box and the text
 in it, and `restore` writes a line's `text` into the `TextLine` with that index. So
-case 2 has no legitimate home: report it, key nothing, stop. A human gives the band
-a box in `harness ocr edit` — not your surface — and it then arrives as an ordinary
+case 2 has no legitimate home: report it, key nothing, stop. The coordinator gives the band
+a box with `harness reading add` — not your surface — and it then arrives as an ordinary
 line.
 
 **This note exists because the advice used to say the opposite.** An earlier version
@@ -31,7 +31,7 @@ one defect no text-level check can see, because nothing disagrees with anything.
 **How to apply:** the whole-page composite you already opened for orientation shows
 the folio in the ordinary case, and costs nothing. A contact sheet of that line is
 the fallback — crops run well past the box, so a strangled folio comes back whole
-and there is no flag to reach for. Beyond that, `ocr gaps` reports the band with
+and there is no flag to reach for. Beyond that, `reading gaps` reports the band with
 measured geometry — quote it if it is there, and say `gaps` was silent if it is not.
 
 Distrust digits recovered from a crop of a near-empty box: that is exactly where a

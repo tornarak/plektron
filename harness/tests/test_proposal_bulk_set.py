@@ -1,4 +1,4 @@
-"""`proposal set` without a LINE writes many lines in one call.
+"""`reading set` without a LINE writes many lines in one call.
 
 A reader has a cap on turns, and a vocabulary page can want forty corrections. It
 passes `--values` because its guard refuses `<` and `|`; stdin is for a human.
@@ -88,7 +88,7 @@ def _run(tmp_path, argv: list[str], stdin: str = ""):
     sys.stdin = io.StringIO(stdin)
     try:
         return build_parser().main(
-            ["proposal", "set", "1-048", "--path", str(p), *argv],
+            ["reading", "set", "1-048", "--path", str(p), *argv],
             standalone_mode=False)
     finally:
         sys.stdin = old

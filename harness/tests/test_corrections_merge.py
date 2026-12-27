@@ -126,7 +126,7 @@ def test_reading_order_places_it_while_the_index_does_not(corrected):
 
 def test_the_zone_comes_from_containment(corrected):
     """The fragment stores no label, which would go stale when the page was re-zoned. A
-    recovered folio needs its `RunningTitleZone` for `tei context` to know it."""
+    recovered folio needs its `RunningTitleZone` for `reading context` to know it."""
     tmp_path, alto = corrected
     _zones(tmp_path, "1-048", 280, 360)
     added = next(r for r in page_lines(alto, tmp_path) if r["src"] == "corr")
@@ -134,7 +134,7 @@ def test_the_zone_comes_from_containment(corrected):
 
 
 def test_a_correction_stranded_by_rezoning_resolves_to_no_zone(corrected):
-    """`ocr gaps` reports a line in no zone."""
+    """`reading gaps` reports a line in no zone."""
     tmp_path, alto = corrected
     _zones(tmp_path, "1-048", 1200, 1400)
     added = next(r for r in page_lines(alto, tmp_path) if r["src"] == "corr")

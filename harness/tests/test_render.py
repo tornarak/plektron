@@ -387,7 +387,7 @@ def test_the_pager_is_opt_in(monkeypatch, tmp_path):
 
 
 def test_an_opted_out_action_refuses_the_flag(monkeypatch, tmp_path):
-    """`zones edit` and `ocr review` print a URL and block on a server, so they declare
+    """`zones edit` and `reading review` print a URL and block on a server, so they declare
     `pageable=False`: in a pager the URL would sit unread."""
     sink = tmp_path / "paged"
     monkeypatch.setenv("PAGER", f"tee {sink}")

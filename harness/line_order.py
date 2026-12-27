@@ -2,7 +2,7 @@
 
 `lines.page_lines` reads a `gt/` page in file order and never re-sorts it; only `mz/` is
 ordered by geometry (`lines.reading_order`). Order is changed by writing the file:
-`restore` sets it when it builds the page, `ocr move` moves one line, `ocr split` sets a
+`restore` sets it when it builds the page, `reading move` moves one line, `reading split` sets a
 new line beside its source.
 
 **A line's `index` is its place in that order**, and `index` keys every
@@ -230,7 +230,7 @@ def move_line(ref: str, index: int, side: str, anchor: int, note: str,
     from . import corrections as corr
     if corr.load_lines(ref, root):
         raise ValueError(f"{ref}: gt/lines/ holds corrections not yet laid into the "
-                         f"page; `harness ocr restore {ref} --store gt --force "
+                         f"page; `harness reading restore {ref} --store gt --force "
                          "--commit` first, so every line has a place in the file")
     tree = etree.parse(str(path))
     _, lines = _block(tree)

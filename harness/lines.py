@@ -275,7 +275,7 @@ def reading_order(recs: list[dict]) -> list[dict]:
 
     A vertical test alone reorders prose: `2-049`'s two footnotes, 28 px apart, came out
     2 before 1 on a 2 px difference in left edge. **Where the two conflict the table
-    loses**: a misaligned table shows against the scan and is corrected in `gt/ocr/` (`ocr
+    loses**: a misaligned table shows against the scan and is corrected in `gt/ocr/` (`reading
     move`), while rearranged prose carries no signal.
 
     Records with no geometry sort last, in index order.
@@ -358,7 +358,7 @@ def renumber(recs: list[dict], gt, ref: str, root: Path) -> list[dict]:
 
     `index` keys the page's `decision.json` and `proposal.json`, and on a page with
     ground truth those are keyed to `gt/ocr/`'s order. So an `mz/` read of it —
-    `ocr review`'s and `ocr diff`'s default witness — numbers each line by its place
+    `reading review`'s and `reading witness`'s default witness — numbers each line by its place
     there, and a line the checked page lacks (a caption since moved to `gt/fig/`)
     after every line it holds, where no key names it.
     """
@@ -677,8 +677,11 @@ def line_box(rec: dict, sx: float, sy: float, size: tuple[int, int],
 
 
 def line_crops(ref: str, root: Path, store: str,
-               scans: str = "scans"):
+               scans: str = "scans", drawn: list | None = None):
     """Yield `(record, PIL.Image)` per line on one page, cropped from the raster.
+
+    `drawn` takes one `[index, x0, y0, x1, y1]` per crop as it is yielded: its rectangle on
+    the raster, which the image log keeps (`calls.log_call`).
 
     Scaled by `_scale_for`, never assuming the two spaces agree (docs/rasters.md): a
     mis-scaled crop looks like a recognition error. Never rotated: a caption may be set
@@ -699,6 +702,8 @@ def line_crops(ref: str, root: Path, store: str,
         if int(rec["index"]) in annexed:
             box = _annexed_box(box, annexed[int(rec["index"])], page, sx, sy,
                                img.size)
+        if drawn is not None:
+            drawn.append([int(rec["index"]), *map(int, box)])
         yield rec, img.crop(box)
 
 
@@ -836,7 +841,7 @@ def annexed_bands(ref: str, root: Path = Path(".")) -> dict[int, list[dict]]:
     """Per line index, the ruled bands a human has said that line's box is short of.
 
     A `covered_by` ruling is an instruction to look wider at that line, so it must reach
-    whoever reads the line and not only `ocr gaps`: `1-073`'s line 1 has an 11 px box
+    whoever reads the line and not only `reading gaps`: `1-073`'s line 1 has an 11 px box
     holding `5` where the page prints `51`.
     """
     ref = norm_ref(ref)
@@ -1251,8 +1256,8 @@ def figure_boxes(ref: str, root: Path, size: tuple[int, int]) -> list[tuple]:
 # A model sees an image as 28x28 patches (`ceil(w/28) * ceil(h/28)` visual tokens), and
 # anything over the per-image ceiling (2576 px long edge, 4784 tokens) is downscaled. So a
 # 2550x3525 page arrives at about 0.64x and **cannot be made sharper by sending more
-# pixels**. The ladder is this image, then `ocr sheets --only` for the lines it leaves in
-# doubt, then `ocr zoom --only` for the marks those leave in doubt.
+# pixels**. The ladder is this image, then `reading sheets --only` for the lines it leaves in
+# doubt, then `reading zoom --only` for the marks those leave in doubt.
 #
 # The label sits just left of the type, not out at the canvas edge: the gutter is only
 # headroom for a line that starts near x=0. The font is serif, since at 0.64x a sans `1`
@@ -1282,7 +1287,7 @@ def _numbered_producer(ref: str, root: Path, store: str, scans: str,
     The early exit is a page whose ALTO has no drawable line. `--zones` is in the step,
     since it changes what the image shows.
     """
-    step = "harness ocr numbered" + (f" --zones {zone_store}" if zone_store else "")
+    step = "harness reading numbered" + (f" --zones {zone_store}" if zone_store else "")
     inputs = {"ref": ref, "store": store, "lines": lines, "bands": bands,
               "in_figures": dropped}
     if zone_store:
@@ -1297,10 +1302,11 @@ def write_numbered_page(ref: str, out_path: Path, root: Path,
                         gutter: int = NUMBER_GUTTER,
                         font_size: int = NUMBER_FONT,
                         zones: list[dict] | None = None,
-                        zone_store: str = "") -> dict:
+                        zone_store: str = "",
+                        drawn: list | None = None) -> dict:
     """The page raster with every line's ALTO `index` drawn in a left gutter.
 
-    The label is the `page_lines` **index**, which `ocr sheets`, `ocr zoom --only`,
+    The label is the `page_lines` **index**, which `reading sheets`, `reading zoom --only`,
     `proposal.json` and `restore` all join on, never a position in reading order. So the
     numbers may legitimately not be consecutive down the page (docs/segmentation.md).
 
@@ -1395,6 +1401,9 @@ def write_numbered_page(ref: str, out_path: Path, root: Path,
             dropped += 1
             continue
         rows.append((top, top + h, x0, x1, rec["index"]))
+        if drawn is not None:
+            drawn.append([int(rec["index"]), round(x0 - gutter), round(top),
+                          round(x1 - gutter), round(top + h)])
     rows.sort(key=lambda r: (r[0] + r[1], r[2]))
     if not rows:
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1486,7 +1495,8 @@ def write_line_sheets(ref: str, out_dir: Path, root: Path,
                       store: str, scans: str = "scans",
                       per_sheet: int = 8,
                       sheet_h: int | None = LINE_SHEET_H,
-                      only: set[int] | None = None) -> list[dict]:
+                      only: set[int] | None = None,
+                      drawn: list | None = None) -> list[dict]:
     """Compose the page's line crops into labelled contact sheets, in `out_dir` itself.
 
     `out_dir` is the destination itself (`paths.sheets_dir(ref)`), as in `write_line_zoom`
@@ -1503,10 +1513,12 @@ def write_line_sheets(ref: str, out_dir: Path, root: Path,
     never rendered.
     """
     from .figures import LABEL_W, _sheet_producer, compose_sheets
-    items, seen = [], []
-    for rec, crop in line_crops(ref, root, store, scans):
+    items, seen, boxes = [], [], []
+    for rec, crop in line_crops(ref, root, store, scans, boxes):
         if only is not None and rec["index"] not in only:
             continue
+        if drawn is not None:
+            drawn.append(boxes[-1])
         seen.append(rec["index"])
         items.append((str(rec["index"]), crop))
     if only:
@@ -1521,7 +1533,7 @@ def write_line_sheets(ref: str, out_dir: Path, root: Path,
                                   name_for=sheet_namer("lines"),
                                   sheet_w=width, max_h=sheet_h,
                                   producer=_sheet_producer(
-                                      "harness ocr sheets",
+                                      "harness reading sheets",
                                       "line crops tiled for reading",
                                       {"ref": norm_ref(ref), "store": store,
                                        "scans": scans}))
@@ -1604,7 +1616,8 @@ def _snap_to_white(crop, a: int, b: int, budget: int) -> tuple[int, int]:
 
 
 def _crop_to_span(img, asked: tuple[int, int], window: int, overlap: int):
-    """One line image narrowed to one requested place. Returns `(crop, lo, hi)`.
+    """One line image narrowed to one requested place. Returns `(crop, lo, hi, a)`,
+    `a` the px of the line image it starts at.
 
     A percentage is a share of *this line's* crop, not of the measure.
 
@@ -1616,7 +1629,7 @@ def _crop_to_span(img, asked: tuple[int, int], window: int, overlap: int):
     """
     lo, hi = asked
     if (lo, hi) == FULL_SPAN:
-        return img, lo, hi
+        return img, lo, hi, 0
     full = img.width
     a = int(full * lo / 100)
     b = max(a + 1, int(full * hi / 100))
@@ -1633,7 +1646,7 @@ def _crop_to_span(img, asked: tuple[int, int], window: int, overlap: int):
     a, b = _snap_to_white(img, a, b, budget=window // 4)
     b = fill_last_strip(a, b, full, window, overlap)
     return (img.crop((a, 0, b, img.height)),
-            round(max(0, a) * 100 / full), round(min(full, b) * 100 / full))
+            round(max(0, a) * 100 / full), round(min(full, b) * 100 / full), a)
 
 
 def parse_spans(spec: str) -> dict[int, list[tuple[int, int]]]:
@@ -1701,11 +1714,13 @@ def write_line_zoom(ref: str, out_dir: Path,
                     client_w: int = ZOOM_CLIENT_W, *,
                     root: Path, store: str,
                     scans: str = "scans",
-                    smooth: bool = False, footer=None) -> list[dict]:
+                    smooth: bool = False, footer=None,
+                    drawn: list | None = None) -> list[dict]:
     """Magnified lines, sliced into overlapping strips and packed into few sheets.
 
     `footer` is hung under every sheet within `sheet_h` — the glyph key, which
-    the caller renders at this `zoom` (`glyph_key.footer`).
+    the caller renders at this `zoom` (`glyph_key.footer`). `drawn` takes one
+    `[index, x0, y0, x1, y1]` per place, its rectangle on the raster.
 
     Strips from every selected line share the sheets, packed to `sheet_h`: a reader pays
     per image, so select every line in **one** call.
@@ -1725,14 +1740,17 @@ def write_line_zoom(ref: str, out_dir: Path,
     resample = (Image.Resampling.LANCZOS if smooth
                 else Image.Resampling.NEAREST)
     spans = only if isinstance(only, dict) else None
-    strips, seen = [], []
-    for rec, line_img in line_crops(ref, root, store, scans):
+    strips, seen, boxes = [], [], []
+    for rec, line_img in line_crops(ref, root, store, scans, boxes):
         if only is not None and rec["index"] not in only:
             continue
         seen.append(rec["index"])
         places = spans.get(rec["index"], [FULL_SPAN]) if spans else [FULL_SPAN]
         for asked in places:
-            crop, lo, hi = _crop_to_span(line_img, asked, window, overlap)
+            crop, lo, hi, at = _crop_to_span(line_img, asked, window, overlap)
+            if drawn is not None:
+                n, x0, y0, _, y1 = boxes[-1]
+                drawn.append([n, x0 + at, y0, x0 + at + crop.width, y1])
             for k, x in enumerate(range(0, max(1, crop.width - overlap), step)):
                 s = crop.crop((x, 0, min(crop.width, x + window), crop.height))
                 # The label is line index and strip position within that line. The span
@@ -1752,7 +1770,7 @@ def write_line_zoom(ref: str, out_dir: Path,
                                   sheet_w=client_w, max_h=sheet_h, footer=footer,
                                   name_for=sheet_namer(f"zoom{zoom}", smooth),
                                   producer=_sheet_producer(
-                                      "harness ocr zoom",
+                                      "harness reading zoom",
                                       "line crops magnified in strips",
                                       {"ref": norm_ref(ref), "store": store,
                                        "scans": scans, "zoom": zoom,

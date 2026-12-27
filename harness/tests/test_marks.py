@@ -103,7 +103,7 @@ def test_a_mark_on_an_unnamed_base_still_selects():
 
 
 def test_both_halves_of_the_comparison_select_the_same_way():
-    """`proposal marks` compares a batch with a prior, so both must select tokens by
+    """`reading check --pool` compares a batch with a prior, so both must select tokens by
     one rule."""
     import inspect
 

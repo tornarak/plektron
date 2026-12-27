@@ -1,4 +1,4 @@
-"""`ocr omit`: a column of type deliberately not transcribed, the third
+"""`reading omit`: a column of type deliberately not transcribed, the third
 disposition of `gt/lines/_ink_exempt.json`, and the `<gap>` it sets.
 
 `1-203`'s oath is printed in two columns, the Chukchi beside its Russian, and only
@@ -18,6 +18,7 @@ from harness.tests.test_generate import LINE_H, lines_at, stores
 from harness.tests.test_lexicon_tokens import nfd
 
 NOTE = "the Chukchi column, not transcribed (the editor)"
+COLUMN = {"x0": 590, "x1": 1400, "y0": 900, "y1": 1300}
 
 
 def _alto(tmp_path: Path, ref: str, lines: list[tuple[int, int, str]]) -> None:
@@ -58,7 +59,7 @@ def test_a_column_answers_only_the_ink_inside_it():
 def test_a_keyed_line_inside_the_column_refuses_the_ruling(tmp_path):
     _alto(tmp_path, "1-203", [(600, 700, "Гумъ"), (1500, 600, "Я,")])
     with pytest.raises(ValueError, match="line.s. 0 are keyed inside the column"):
-        corr.omit_column("1-203", 590, 1400, 900, 1300, NOTE, tmp_path)
+        corr.omit_ink("1-203", COLUMN, "column", NOTE, tmp_path)
 
 
 def test_empty_lines_and_lines_running_across_the_gutter_stand(tmp_path):
@@ -66,10 +67,10 @@ def test_empty_lines_and_lines_running_across_the_gutter_stand(tmp_path):
     line keeps its box in the margin for its `<lb n>`, across the column."""
     _alto(tmp_path, "1-204", [(600, 700, ""), (580, 1600, "5 лаевичу"),
                               (1500, 600, "Я прямо")])
-    rep = corr.omit_column("1-204", 590, 1400, 900, 1300, NOTE, tmp_path, commit=True)
+    rep = corr.omit_ink("1-204", COLUMN, "column", NOTE, tmp_path, commit=True)
     assert rep["ruling"]["untranscribed"] is True
     assert corr.untranscribed("1-204", tmp_path) == [rep["ruling"]]
-    again = corr.omit_column("1-204", 590, 1400, 900, 1300, NOTE, tmp_path,
+    again = corr.omit_ink("1-204", COLUMN, "column", NOTE, tmp_path,
                              commit=True)
     assert again.get("already") and len(corr.untranscribed("1-204", tmp_path)) == 1
 

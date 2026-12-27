@@ -156,7 +156,7 @@ def test_patch_will_not_invent_a_ruling(tmp_path):
 
 
 def test_the_key_shape_is_what_says_which_rules_apply():
-    """`proposal check`'s line rules would fire on every caption."""
+    """`reading check`'s line rules would fire on every caption."""
     assert caption_keyed({"lines": {KEY: {}, OTHER: {}}})
     assert not caption_keyed({"lines": {"0": {}, "1": {}}})
     assert not caption_keyed({"lines": {}})

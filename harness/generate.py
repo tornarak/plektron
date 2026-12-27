@@ -1332,7 +1332,7 @@ def page_blocks(ref: str, root: Path = Path("."), shared: Stores | None = None,
     lines, or across the page turn, is whole on the line it starts on, and nothing
     here joins one. Each verdict carries `line`; `build` asks about the open ones.
 
-    A block is the unit an alias is matched over, here and in `tei context`.
+    A block is the unit an alias is matched over, here and in `reading context`.
     """
     from .text import book
     text = shared.text if shared is not None else book(root)
@@ -1367,7 +1367,7 @@ def build(ref: str, root: Path = Path("."),
 
     by_line: dict[int, list[dict]] = {}
     # `keys=False`: the generator buckets by `line` and writes `index`; the
-    # `key` column is `tei context`'s and costs a corpus walk to build.
+    # `key` column is `reading context`'s and costs a corpus walk to build.
     for t in tier1_terms(ref, root, keys=False, text=sh.text):
         by_line.setdefault(t["line"], []).append(t)
 
@@ -1771,7 +1771,7 @@ def build(ref: str, root: Path = Path("."),
         body.extend(held)
         held.clear()
 
-    #: Columns a human ruled deliberately not transcribed (`ocr omit`), each set
+    #: Columns a human ruled deliberately not transcribed (`reading omit`), each set
     #: as a <gap> at the first band it stands in.
     from .corrections import untranscribed
     omitted = untranscribed(ref, root)

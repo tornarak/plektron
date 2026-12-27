@@ -175,7 +175,7 @@ class TestNFD:
         assert unicodedata.normalize("NFD", "ñ") == "ñ"
 
     def test_precomposed_and_decomposed_are_invisible_to_each_other(self):
-        """Why `proposal set` normalizes on write: a hand-typed precomposed letter does not
+        """Why `reading set` normalizes on write: a hand-typed precomposed letter does not
         compare equal to the file's own."""
         assert "ñ" != "ñ"
         assert unicodedata.normalize("NFD", "ñ") == "ñ"

@@ -1,7 +1,7 @@
 """`harness scans` — the rasters: what the PDFs hold, what the tree holds, the swap.
 
 A verb belongs here if it opens PDFs, PNGs and the geometry manifest. What does not
-land here: cropping (`ocr zoom` and `fig crops`; a third cropper would be a third set
+land here: cropping (`reading zoom` and `fig crops`; a third cropper would be a third set
 of padding and scaling rules to keep in step), rebuilding the derived farms (`views
 build`, whose command `swap` names rather than calls), and blotting (`zones`).
 """
@@ -137,7 +137,7 @@ def register(cli):
                "ruled**, if `gt/zones/` rules one. For sorting what a leaf "
                "*is* — blank, cover, title, contents, prose — which is a "
                "question about its shape and is answered at a glance; never "
-               "for reading type, which `ocr sheets` and `ocr zoom` are for. "
+               "for reading type, which `reading sheets` and `reading zoom` are for. "
                "The same sheet audits leaves already ruled. Named for the "
                "first and last ref on it. Reports; never gates")
     refs_arg(p, all_="every page the manifest holds")

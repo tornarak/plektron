@@ -3,4 +3,4 @@
 - [Uncatalogued second mark: flag, don't key](uncatalogued-second-mark-flag-dont-key.md) — key the catalogued sort and flag the shape doubt where one fits; where none fits without breaking a validated rule, key nothing and describe it
 - [Tier-1 forms in English-prose pages](tier1-forms-in-english-prose-pages.md) — an ordinary narrative page still embeds marked ethnonyms; genre is a prior, not a licence
 - [Printed text no line covers](printed-text-no-line-covers.md) — where the folio hides, and the rule for all of it: nothing you key may describe ink outside the line you are keying
-- [Coordinator message can name wrong ref](coordinator-message-can-name-wrong-ref.md) — a mid-task nudge can cite a page you did not claim; only your own `ocr claim` names your page
+- [Coordinator message can name wrong ref](coordinator-message-can-name-wrong-ref.md) — a mid-task nudge can cite a page you did not claim; only your own `reading claim` names your page

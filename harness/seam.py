@@ -16,7 +16,7 @@ end after it — and TEI spells the four combinations as nothing / I / M / F:
     began earlier, runs past    M   (medial fragment)
 
 What stays here is what reads a seam back: the flow elements a seam marks, the
-neighbouring refs, and the predecessor's tail `tei context` hands a reader.
+neighbouring refs, and the predecessor's tail `reading context` hands a reader.
 """
 from __future__ import annotations
 

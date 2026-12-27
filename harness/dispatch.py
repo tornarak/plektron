@@ -132,7 +132,7 @@ def survey(ref: str, root: Path = Path(".")) -> dict:
         recs = page_lines(alto, root)
         out["lines"] = len(recs)
         out["blocks"] = len({r["block_id"] for r in recs if r.get("block_id")})
-        # The zoom geometry, given before the first image: `ocr zoom` prints it too, but by
+        # The zoom geometry, given before the first image: `reading zoom` prints it too, but by
         # then the reader has already chosen a line, a magnification and a span. Measured
         # off this page's own lines.
         out["zoom"] = zoom_capacity([r["width"] for r in recs],
@@ -142,7 +142,7 @@ def survey(ref: str, root: Path = Path(".")) -> dict:
 
 def _zoom_lines(s: dict) -> str:
     """What a crop of the page shows, as sentences (`survey`'s `zoom`)."""
-    # Sentences, not `ocr zoom`'s table: the reader needs the consequence, not figures to
+    # Sentences, not `reading zoom`'s table: the reader needs the consequence, not figures to
     # do arithmetic on.
     return "\n".join(
         f"  - at {c['zoom']}x one crop shows ~{c['covers_pct']}% of a line "
@@ -221,8 +221,8 @@ def _refuse_unreadable(s: dict, r: str, root: Path) -> None:
         raise Unready(
             f"{r}: mz/ocr/{stem_for(r, root)}.xml holds no lines — the segmenter found no "
             "baseline on this page, so a reader has nothing to key against. "
-            f"Re-predicting gives the same answer; draw them in `uv run harness "
-            f"ocr edit {r}`, which is a human's act, then queue it.")
+            f"Re-predicting gives the same answer; give each its box with `uv run "
+            f"harness reading add {r}`, then queue it.")
 
 
 def build(ref: str, root: Path = Path("."), note: str | None = None) -> dict:
@@ -336,11 +336,11 @@ def sync_transcludes(root: Path = Path("."), agent: Path = AGENT,
 
     Returns the sources that changed: the agent file is tracked, so a changed block is a
     commit somebody makes. `commit=False` computes the same answer and writes nothing
-    (`agents sync`).
+    (`reading sync`).
     """
     p = root / agent
     if not p.exists():
-        # Reported, not raised: `agents sync` runs over every track, and one missing file
+        # Reported, not raised: `reading sync` runs over every track, and one missing file
         # must not lose the whole report. `queue` turns it into a refusal.
         return {"agent": str(agent), "updated": [], "exists": False}
     text = p.read_text(encoding="utf-8")

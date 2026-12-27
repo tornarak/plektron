@@ -1,9 +1,9 @@
-"""`proposal shift` moves a run of lines' entries one box, whole.
+"""`reading shift` moves a run of lines' entries one box, whole.
 
 The text layer can set a block of rows a whole line off its print: one box of the run
 lies on blank paper, and one printed line has no box until the editor draws it in `ocr
 edit`, which appends it after the page's last index. Moving the entries by hand with
-`proposal set` drops `as_typed` and leaves the notes behind.
+`reading set` drops `as_typed` and leaves the notes behind.
 """
 from __future__ import annotations
 
@@ -85,7 +85,7 @@ def test_it_is_journalled_and_reversible(tmp_path):
     shift_lines(p, 1, 3, 5, 1)
     assert p.with_name("proposal.json.prev").read_text() == before
     act = json.loads(p.with_name("proposal.jsonl").read_text().splitlines()[-1])
-    assert act["by"] == "proposal shift" and act["moves"]["3"] == "5"
+    assert act["by"] == "reading shift" and act["moves"]["3"] == "5"
 
 
 @pytest.mark.parametrize("first,last,into,by,known,match", [

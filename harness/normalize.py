@@ -166,7 +166,7 @@ SCOPE_GLOBS = ("gt/ocr/*.xml", "llm/ocr/*.xml", "gt/fig/*.xml", "tei/*.xml",
                "review/*/decision.json",
                # The caption pass's pair (`captions.py`). **The proposal too, unlike a
                # line proposal**: `fig witness` compares it byte for byte with the caption
-               # in `gt/fig/`, and nothing else folds it (`proposal fix` only swaps one
+               # in `gt/fig/`, and nothing else folds it (`reading set --fix` only swaps one
                # mark against `resolved`).
                "review/captions/proposal.json",
                "review/captions/decision.json")
@@ -266,7 +266,7 @@ def _quote_hits(p: Path, root: Path) -> list[dict]:
 
     Flags and never pairs or fixes: a printed gloss can wrap across lines, so which close
     belongs to which open would be a guess. One record per occurrence. XML hits are keyed
-    by **ALTO order index**, not `TextLine/@ID`, so `harness ocr zoom PP-NNN --only
+    by **ALTO order index**, not `TextLine/@ID`, so `harness reading zoom PP-NNN --only
     <index>` takes them directly.
     """
     rel = _rel(p, root)

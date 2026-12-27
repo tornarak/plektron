@@ -55,41 +55,49 @@ def blocked(guard, tool, **ti):
 # --- groundtruth-reader -----------------------------------------------------
 
 @pytest.mark.parametrize("cmd", [
-    "uv run harness ocr claim",
-    "uv run harness ocr gaps 1-031 --store mz",
+    "uv run harness reading claim",
+    "uv run harness reading gaps 1-031 --store mz",
     "uv run harness ocr lines 1-031 --store mz",
-    "uv run harness ocr numbered 1-031 --store mz",
-    "uv run harness ocr sheets 1-031 --store mz --only 4-6",
-    "uv run harness ocr zoom 1-031 --store mz --only 12@55-80 --zoom 2",
-    "uv run harness ocr calls 1-031",
-    "uv run harness verbs show ocr zoom",
-    "uv run harness proposal fix 1-031",
-    "uv run harness proposal check 1-031",
+    "uv run harness reading numbered 1-031 --store mz",
+    "uv run harness reading sheets 1-031 --store mz --only 4-6",
+    "uv run harness reading zoom 1-031 --store mz --only 12@55-80 --zoom 2",
+    "uv run harness reading calls 1-031",
+    "uv run harness verbs show reading zoom",
+    "uv run harness reading set --fix 1-031",
+    "uv run harness reading check 1-031",
     "uv run harness corpus normalize jesup/bogoras-chukchi/review/1-031/proposal.json",
     "uv run harness lexicon misses",
-    "uv run harness lexicon marks",
-    "uv run harness lexicon conflicts",
-    "uv run harness lexicon lookup --for 1-075 kulu",
-    "uv run harness lexicon lookup --for 1-075 kulu --min-pages 3",
+    "uv run harness reading counts marks",
+    "uv run harness reading counts suffixes digraphs --json",
+    "uv run harness reading check --pool 1-031",
+    "uv run harness reading lookup --for 1-075 kulu",
+    "uv run harness reading lookup --for 1-075 kulu --min-pages 3",
     "uv run harness find glyph",
 ])
 def test_gt_the_whole_loop_runs_unprompted(cmd):
-    """Every command the reader's contract names. Refused `ocr calls`, a reader reports
+    """Every command the reader's contract names. Refused `reading calls`, a reader reports
     its ledger from memory; refused `verbs show`, it reads the whole of `VERBS.md`."""
     allowed(GT_GUARD, "Bash", command=cmd)
 
 
 @pytest.mark.parametrize("cmd", [
-    "uv run harness ocr restore 1-031",           # writes gt/ocr/
-    "uv run harness ocr edit 1-031",              # the human's band-vs-line call
-    "uv run harness ocr queue 1-031 1-032",       # a reader dealing itself a batch
-    "uv run harness ocr reconcile 1-031",         # auditing a run it is a subject of
+    "uv run harness reading restore 1-031",           # writes gt/ocr/
+    "uv run harness reading add 1-031",             # the band-vs-line call
+    "uv run harness reading queue 1-031 1-032",       # a reader dealing itself a batch
+    "uv run harness reading reconcile 1-031",         # auditing a run it is a subject of
     "uv run harness ocr dispatch 1-031",          # retired, and stays refused
-    "uv run harness ocr clean 1-031",             # destroys the record of the pass
-    "uv run harness ocr review 1-031",            # a human's tool
+    "uv run harness reading clean 1-031",             # destroys the record of the pass
+    "uv run harness reading review 1-031",            # a human's tool
     # Sets the machine text beside the reader's proposal, and a reader may not treat
     # the machine text as a witness.
-    "uv run harness ocr diff 1-031 --store mz",
+    "uv run harness reading witness 1-031 --store mz",
+    "uv run harness reading check --text 1-030",       # prints adjudicated readings
+    "uv run harness reading check 1-031 --text --commit",
+    "uv run harness reading check --pool 1-031 --decisions",
+    "uv run harness reading check 1-031 --te''xt",
+    "uv run harness reading counts marks nat''ive",
+    "uv run harness reading shift 1-031 3 9 --into 4",
+    "uv run harness reading add 1-031 --x0 1 --x1 9 --y0 1 --y1 9 --commit",
     "uv run harness views build",
     "git commit -am wip",
     "python3 -c 'print(1)'",
@@ -103,7 +111,7 @@ def test_gt_the_whole_loop_runs_unprompted(cmd):
     "cat jesup/bogoras-chukchi/review/1-031/../../gt/ocr/chukchi-1-030.xml",
     "head -5 jesup/bogoras-chukchi/review/1-031/proposal.json",         # Read takes an offset and a limit
     "cat jesup/bogoras-chukchi/review/1-031/proposal.json > /tmp/x",    # a redirect that is not stderr
-    "uv run harness proposal check --all",
+    "uv run harness reading check --all",
     "uv run harness ocr lines 1-031 --store mz | head -5",
     "uv run harness ocr lines 1-031 --store mz > /tmp/x",
 ])
@@ -114,11 +122,11 @@ def test_gt_everything_else_is_refused(cmd):
 @pytest.mark.parametrize("cmd", [
     "uv run harness ocr lines 1-030 --store gt",
     "uv run harness ocr lines 1-030 --store=gt",
-    "uv run harness ocr gaps 1-030 --store gt --json",
-    "uv run harness ocr numbered 1-030 --store gt",
-    "uv run harness ocr sheets 1-030 --store gt --only 4-6",
-    "uv run harness ocr zoom 1-030 --store gt --only 12@55-80",
-    "uv run harness ocr calls 1-031 && uv run harness ocr lines 1-030 --store gt",
+    "uv run harness reading gaps 1-030 --store gt --json",
+    "uv run harness reading numbered 1-030 --store gt",
+    "uv run harness reading sheets 1-030 --store gt --only 4-6",
+    "uv run harness reading zoom 1-030 --store gt --only 12@55-80",
+    "uv run harness reading calls 1-031 && uv run harness ocr lines 1-030 --store gt",
 ])
 def test_gt_the_ground_truth_store_is_refused_by_the_verb_route_too(cmd):
     """A reader's own page has no ground truth yet, so `--store gt` can only reach another
@@ -128,32 +136,33 @@ def test_gt_the_ground_truth_store_is_refused_by_the_verb_route_too(cmd):
 
 
 def test_gt_a_quoted_mention_of_the_flag_is_not_the_flag():
-    allowed(GT_GUARD, "Bash", command="uv run harness proposal set 1-031 12 "
+    allowed(GT_GUARD, "Bash", command="uv run harness reading set 1-031 12 "
             "--field note --value 'the --store gt flag'")
 
 
 @pytest.mark.parametrize("cmd", [
-    "uv run harness lexicon native",
-    "uv run harness lexicon native --json",
+    "uv run harness reading counts native",
+    "uv run harness reading counts native --json",
+    "uv run harness reading counts marks native",
 ])
 def test_gt_the_bare_form_list_is_refused_in_favour_of_the_lookup(cmd):
     """`native` is a bare list of ratified spellings, and a form copied out of one looks
     like a form that was read. `lookup` records that the corpus supplied it."""
     r = blocked(GT_GUARD, "Bash", command=cmd)
-    assert "lexicon lookup" in r
+    assert "reading lookup" in r
 
 
 @pytest.mark.parametrize("cmd", [
-    "uv run harness proposal set 1-031 12 --field text --value "
+    "uv run harness reading set 1-031 12 --field text --value "
     "'Register, 4 houses, 28 inhabitants; Nordquist, 9 houses'",
-    'uv run harness proposal set 1-031 12 --field note --value '
+    'uv run harness reading set 1-031 12 --field note --value '
     '"corrected against the raster; the ditto is U+201C"',
-    "uv run harness proposal set 1-031 12 --field text --value "
+    "uv run harness reading set 1-031 12 --field text --value "
     "\"Ai'wan and Ke'rek, both marked\"",
-    "uv run harness proposal replace 1-031 12 --old 'a>b' --new 'a<b'",
-    "uv run harness proposal set 1-031 12 --field text --value "
+    "uv run harness reading set 1-031 12 --old 'a>b' --new 'a<b'",
+    "uv run harness reading set 1-031 12 --field text --value "
     "\"at {?Zu'n~i_k} by {Kulu'c^i}\"",
-    "uv run harness proposal set 1-031 --field text --values "
+    "uv run harness reading set 1-031 --field text --values "
     "\"{\\\"12\\\": \\\"at {?Zu'n~i_k}\\\"}\"",
 ])
 def test_gt_punctuation_inside_a_quoted_argument_is_not_chaining(cmd):
@@ -164,8 +173,8 @@ def test_gt_punctuation_inside_a_quoted_argument_is_not_chaining(cmd):
 
 @pytest.mark.parametrize("cmd", [
     "uv run harness ocr lines 1-031; rm -rf gt",
-    'uv run harness proposal set 1-031 12 --field note --value "$(cat /etc/passwd)"',
-    'uv run harness proposal set 1-031 12 --field note --value "`id`"',
+    'uv run harness reading set 1-031 12 --field note --value "$(cat /etc/passwd)"',
+    'uv run harness reading set 1-031 12 --field note --value "`id`"',
     "uv run harness ocr lines 1-031 --store mz \"| head -5\" ; ls",
 ])
 def test_gt_an_operator_outside_quotes_is_still_refused(cmd):
@@ -175,18 +184,18 @@ def test_gt_an_operator_outside_quotes_is_still_refused(cmd):
 
 @pytest.mark.parametrize("cmd", [
     # Chains readers have written.
-    "uv run harness ocr gaps 1-243 --store mz && uv run harness ocr lines 1-243 --store mz",
-    "uv run harness proposal fix 1-257 && uv run harness proposal check 1-257",
-    "uv run harness proposal fix 1-226; uv run harness proposal check 1-226",
+    "uv run harness reading gaps 1-243 --store mz && uv run harness ocr lines 1-243 --store mz",
+    "uv run harness reading set --fix 1-257 && uv run harness reading check 1-257",
+    "uv run harness reading set --fix 1-226; uv run harness reading check 1-226",
     # Three segments, and a trailing separator with nothing after it.
-    "uv run harness ocr gaps 1-031 --store mz && uv run harness ocr lines 1-031 --store mz && uv run harness proposal check 1-031",
-    "uv run harness proposal fix 1-031 ;",
+    "uv run harness reading gaps 1-031 --store mz && uv run harness ocr lines 1-031 --store mz && uv run harness reading check 1-031",
+    "uv run harness reading set --fix 1-031 ;",
     # A label between two reports.
-    'uv run harness ocr gaps 1-031 --store mz && echo "---LINES---" && uv run harness ocr lines 1-031 --store mz',
-    "uv run harness ocr gaps 1-031 --store mz; echo ---; uv run harness ocr lines 1-031 --store mz",
+    'uv run harness reading gaps 1-031 --store mz && echo "---LINES---" && uv run harness ocr lines 1-031 --store mz',
+    "uv run harness reading gaps 1-031 --store mz; echo ---; uv run harness ocr lines 1-031 --store mz",
     # A stderr redirect is stripped only at the end of the whole command: a global
     # strip could reach inside `--reason "2>&1"`.
-    "uv run harness proposal check 1-031 && ls jesup/bogoras-chukchi/review/1-031 2>/dev/null",
+    "uv run harness reading check 1-031 && ls jesup/bogoras-chukchi/review/1-031 2>/dev/null",
 ])
 def test_gt_a_chain_of_allowed_verbs_is_allowed(cmd):
     """A reader's budget is turns, and `A && B` runs only what `A` then `B` would."""
@@ -195,14 +204,14 @@ def test_gt_a_chain_of_allowed_verbs_is_allowed(cmd):
 
 @pytest.mark.parametrize("cmd", [
     # One allowed segment does not carry a forbidden one.
-    "uv run harness ocr gaps 1-031 --store mz && rm -rf gt/",
-    "uv run harness proposal check 1-031 && uv run harness ocr restore 1-031 --commit",
-    "uv run harness proposal check 1-031 && git commit -am done",
+    "uv run harness reading gaps 1-031 --store mz && rm -rf gt/",
+    "uv run harness reading check 1-031 && uv run harness reading restore 1-031 --commit",
+    "uv run harness reading check 1-031 && git commit -am done",
     # `--all` is refused wherever it sits.
-    "uv run harness proposal marks --all && uv run harness proposal check 1-031",
-    "uv run harness proposal check 1-031 && uv run harness proposal marks --all",
+    "uv run harness reading check --pool --all && uv run harness reading check 1-031",
+    "uv run harness reading check 1-031 && uv run harness reading check --pool --all",
     # A lone `&` is backgrounding, not sequencing, and stays an operator.
-    "uv run harness ocr gaps 1-031 --store mz & rm -rf gt/",
+    "uv run harness reading gaps 1-031 --store mz & rm -rf gt/",
 ])
 def test_gt_a_chain_is_allowed_only_if_every_segment_is(cmd):
     blocked(GT_GUARD, "Bash", command=cmd)
@@ -210,7 +219,7 @@ def test_gt_a_chain_is_allowed_only_if_every_segment_is(cmd):
 
 def test_gt_a_separator_inside_quotes_does_not_split(cmd=None):
     allowed(GT_GUARD, "Bash",
-            command='uv run harness ocr zoom 1-031 12@50 --store mz --reason "the mark; then the word"')
+            command='uv run harness reading zoom 1-031 12@50 --store mz --reason "the mark; then the word"')
 
 
 @pytest.mark.parametrize("cmd", [
@@ -262,7 +271,7 @@ def test_gt_the_cat_refusal_names_read():
 def test_gt_edit_is_not_in_the_surface():
     """Left out deliberately: whether a band of ink is a dropped line or not type is the
     human's call. A reader describes the band in its report."""
-    blocked(GT_GUARD, "Bash", command="uv run harness ocr edit 1-031")
+    blocked(GT_GUARD, "Bash", command="uv run harness zones edit 1-031")
 
 
 @pytest.mark.parametrize("path", [
@@ -385,8 +394,8 @@ DRAFT = "jesup/bogoras-chukchi/review/1-100/patches/mz_1-100_l33.xml"
     "uv run harness tei patch 1-100 --root jesup/bogoras-chukchi",
     "uv run harness tei patch 1-100 --root jesup/bogoras-chukchi --commit",
     "uv run harness tei blocks 1-100",
-    "uv run harness ocr numbered 1-100 --store gt",
-    "uv run harness ocr zoom 1-100 31 32 --store gt --reason 'cell edges'",
+    "uv run harness reading numbered 1-100 --store gt",
+    "uv run harness reading zoom 1-100 31 32 --store gt --reason 'cell edges'",
     "uv run harness verbs show tei patch",
 ])
 def test_the_patcher_s_surface_runs_without_a_prompt(cmd):
@@ -397,7 +406,7 @@ def test_the_patcher_s_surface_runs_without_a_prompt(cmd):
     "uv run harness tei generate 1-100",
     "uv run harness tei seam 1-100 --continues --commit",
     "uv run harness tei patch --all",
-    "uv run harness ocr zoom 1-100 3 --commit",
+    "uv run harness reading zoom 1-100 3 --commit",
     "uv run harness tei patch 1-100 && rm -rf tei",
 ])
 def test_nothing_else_is_the_patcher_s(cmd):
@@ -435,8 +444,8 @@ def test_the_patcher_writes_drafts_and_never_the_store():
 
 def test_the_materials_reader_may_set_its_two_copies_side_by_side():
     allowed(MAT_GUARD, "Bash",
-            command="uv run harness ocr witness 1-026 --witness b --root jesup/bogoras-materials")
-    blocked(GT_GUARD, "Bash", command="uv run harness ocr witness 1-026 --witness b")
+            command="uv run harness reading witness 1-026 --witness b --root jesup/bogoras-materials")
+    blocked(GT_GUARD, "Bash", command="uv run harness reading witness 1-026 --witness b")
 
 
 def test_only_the_materials_reader_reads_the_1899_key():
@@ -450,15 +459,17 @@ def test_the_materials_reader_keeps_every_refusal():
             file_path=str(REPO / "jesup/bogoras-materials/gt/ocr/chukchi-materials-1-024.xml"))
     blocked(MAT_GUARD, "Read",
             file_path=str(REPO / "jesup/bogoras-materials/review/1-024/decision.json"))
-    blocked(MAT_GUARD, "Bash", command="uv run harness ocr restore 1-026 --commit")
-    blocked(MAT_GUARD, "Bash", command="uv run harness ocr witness --all")
+    blocked(MAT_GUARD, "Bash", command="uv run harness reading restore 1-026 --commit")
+    blocked(MAT_GUARD, "Bash", command="uv run harness reading witness --all")
+    # Without a printed copy it is a finished proposal beside the machine's reading.
+    blocked(MAT_GUARD, "Bash", command="uv run harness reading witness 1-026")
     allowed(MAT_GUARD, "Write",
             file_path=str(REPO / "jesup/bogoras-materials/review/1-026/proposal.json"))
-    allowed(MAT_GUARD, "Bash", command="uv run harness ocr claim && uv run harness ocr witness 1-026 --witness b")
+    allowed(MAT_GUARD, "Bash", command="uv run harness reading claim && uv run harness reading witness 1-026 --witness b")
 
 
 def test_an_unknown_reader_is_refused():
-    blocked((GT_GUARD, "nobody"), "Bash", command="uv run harness ocr claim")
+    blocked((GT_GUARD, "nobody"), "Bash", command="uv run harness reading claim")
 
 
 def test_every_agent_hook_is_anchored_at_the_project_root():
@@ -479,5 +490,5 @@ def test_only_the_materials_reader_asks_for_counterparts():
 def test_a_lookup_that_names_no_page_is_refused():
     """A lookup leaves a record on its page, so a reader's "found no key" can be checked."""
     for guard in (GT_GUARD, MAT_GUARD):
-        err = blocked(guard, "Bash", command="uv run harness lexicon lookup kulu")
+        err = blocked(guard, "Bash", command="uv run harness reading lookup kulu")
         assert "--for" in err

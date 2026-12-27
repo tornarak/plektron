@@ -115,10 +115,10 @@ def test_restoring_twice_needs_force(page):
 
 
 def test_mz_satisfies_the_span_diffs_second_witness_rule(page, capsys):
-    """`ocr diff` refuses a source that resolves to the ground truth the proposal
+    """`reading witness` refuses a source that resolves to the ground truth the proposal
     produced."""
     restore("1-060", page, "mz/ocr", commit=True)
-    diff = ["ocr", "diff", "1-060", "--root", str(page), "--store"]
+    diff = ["reading", "witness", "1-060", "--root", str(page), "--store"]
     assert main([*diff, "gt"]) == 1
     assert "independent witness" in capsys.readouterr().err
     assert main([*diff, "mz"]) == 0

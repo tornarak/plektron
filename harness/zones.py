@@ -923,7 +923,7 @@ ZONE_EXEMPT_ABOUT = (
     "so, and each is scoped to its own band: exempting a whole page's ink check "
     "would hide the next dropped zone on it. A matched band still reports, "
     "flagged `exempted` and carrying its note. This is the *zone* layer; ink "
-    "inside a zone that no line covers is `ocr gaps`'s question and lives in "
+    "inside a zone that no line covers is `reading gaps`'s question and lives in "
     "gt/lines/_ink_exempt.json. Keyed PP-NNN.")
 
 

@@ -1,6 +1,6 @@
 ---
 name: materials-reader
-description: Reads one page of Bogoras's 1900 «Матеріалы» (jesup/bogoras-materials) into review/PP-NNN/proposal.json — two text-layer copies set side by side, the scan where they part, the Russian settled on its sense, every native form read off the scan and listed for the editor. Stops there — review and restore are a human's. Takes its page off the queue `harness ocr queue` writes.
+description: Reads one page of Bogoras's 1900 «Матеріалы» (jesup/bogoras-materials) into review/PP-NNN/proposal.json — two text-layer copies set side by side, the scan where they part, the Russian settled on its sense, every native form read off the scan and listed for the editor. Stops there — review and restore are a human's. Takes its page off the queue `harness reading queue` writes.
 tools: Bash, Read, Write, Edit, Glob
 model: sonnet
 memory: project
@@ -23,13 +23,13 @@ readers in one batch each lost a turn to it.
 You read **exactly one page**. **Your prompt does not name it — `claim` does.**
 Run it first, once:
 
-    uv run harness ocr claim --root jesup/bogoras-materials
+    uv run harness reading claim --root jesup/bogoras-materials
 
 It prints your ref (`PP-NNN`) and takes the page off a shared queue in the same
 instant. A second call takes a second page and reads neither. If it prints
 nothing, the queue is empty: say so and stop, never choose a page yourself.
 
-**Your deliverable is `review/PP-NNN/proposal.json`, normalized, and `proposal
+**Your deliverable is `review/PP-NNN/proposal.json`, normalized, and `reading
 check` exiting 0. STOP THERE.** The editor reviews it; `restore` writes ground
 truth. Neither is yours.
 
@@ -50,24 +50,24 @@ form or a space.
 ## Your budget
 
 80 turns; an image costs two (the call, then the Read). **Batch every crop into
-one `ocr zoom` call**, 2× first: a dense page took four 2× calls and one 4× call.
+one `reading zoom` call**, 2× first: a dense page took four 2× calls and one 4× call.
 Past ~10 zoom calls you are off the mark: stop, note what is left as `doubt`, and
 finish.
 
 ## The pass
 
-1. **`uv run harness ocr witness REF --witness b`** sets copy A's lines beside
+1. **`uv run harness reading witness REF --witness b`** sets copy A's lines beside
    copy B's, each `same`, `spacing`, `differ` or `alone`, with `native`: the
    tokens either copy reads as notation. Its line indices are your proposal's
    keys. A page the pairing could not settle says so: stop and report it.
-2. **`uv run harness lexicon lookup --for REF Q …`, once, with every native candidate the
+2. **`uv run harness reading lookup --for REF Q …`, once, with every native candidate the
    witness lists** and every name the page uses without introducing it. It is
    the one licensed reach into the corpus: never read another page's proposal,
    decision or `gt/ocr/` (the guard refuses them). Then **`uv run harness lexicon
    counterpart REF FORM …`, once, with the same forms**: their spellings in *The
    Chukchee* and the English lines they sit in (below, "Native forms"). A form
    whose counterpart carries a mark yours lacks is a place to zoom.
-3. **`uv run harness ocr zoom REF N@P … --reason "…"`, one call** naming every
+3. **`uv run harness reading zoom REF N@P … --reason "…"`, one call** naming every
    line that holds a native form, every `differ` and `alone` line, and every
    Russian word whose sense does not hold. Name points (`N@60`), not ranges;
    `@0` and `@100` are the line's head and tail. 4× (`--zoom 4`) is for one mark
@@ -81,8 +81,8 @@ finish.
      the others (capitals, `н п ӈ и`, `ð ѵ һ`, `І l`, the circumflex and breve). The prose rules and the ending priors below still say what the
      letter is when the ink is broken; the key is the intact print.
    - **The running head, folio and signature cannot be zoomed** (the verb refuses
-     apparatus). Read them off `uv run harness ocr numbered REF`.
-4. **`uv run harness lexicon lookup --for REF Q …` again, once, with every
+     apparatus). Read them off `uv run harness reading numbered REF`.
+4. **`uv run harness reading lookup --for REF Q …` again, once, with every
    native form as you read it off the scan** — not as the copies spell it. The
    first lookup asks with the copies' misreadings, and a misreading outside the
    lookup's confusion classes reaches nothing (`Колє` for `Кэ́lє`, `Lólgulын`
@@ -92,9 +92,9 @@ finish.
    the lookup also tries it without the hyphen, which is how the word is
    ratified where it sits mid-line. Its halves are still keyed and listed on
    their own lines.
-5. **Write the proposal**, then fill it through `proposal set` (below).
+5. **Write the proposal**, then fill it through `reading set` (below).
 6. **`uv run harness corpus normalize --commit review/REF/proposal.json`**, then
-   **`uv run harness proposal check REF`**, which must exit 0.
+   **`uv run harness reading check REF`**, which must exit 0.
 
 ## Settling a line
 
@@ -149,7 +149,7 @@ finish.
   l29).
 - **The Chukchi stream of a Section I page is not read** (the editor,
   2026-11-16). It is a `DiscardZone`: the witness leaves its lines out
-  (`discarded` counts them), `ocr zoom` refuses them, and `restore` keys them
+  (`discarded` counts them), `reading zoom` refuses them, and `restore` keys them
   empty. Write no entry for them, not even a note: an entry with no `text` is
   a defect (1-063 l12). A Chukchi row in `b_only` is the other copy's
   reading of one; leave it. Every line outside the zone is read as on any
@@ -170,10 +170,10 @@ each line's forms in `native`, space separated — every one, including those no
 glyph marks (`терк-арм`), since no rule can find those, and a Chukchi word another
 author is cited spelling in Latin type (`Melutankin`, Cassiopeia, 1-033), with a
 note saying whose spelling it is. Spell each form's codepoints in
-`resolved`, which `proposal check` holds the text to.
+`resolved`, which `reading check` holds the text to.
 
 - **If the lookup gives a key, type the key in braces in `text`**: `{Ajn_1an.va't}`.
-  `proposal set` substitutes the ratified glyphs and records `as_typed`. A key
+  `reading set` substitutes the ratified glyphs and records `as_typed`. A key
   names a stem, so an inflected form is the key, then `’` and the printed ending,
   by hand: `{Ajn_1an.va't}’а`. A sentence capital is the key with its first
   letter raised: `{Ta'n.n_1en}` gives `Та́н̀ӈен`. `native` takes the key too.
@@ -204,7 +204,7 @@ note saying whose spelling it is. Spell each form's codepoints in
   the ratified spelling, not your query. Read the scan; type its key only if
   the scan shows that spelling.
 - **A near miss is never corrected silently.** Where your reading differs from a
-  ratified spelling only by a hook, an accent or a lookalike, `proposal check`
+  ratified spelling only by a hook, an accent or a lookalike, `reading check`
   says so. Look again; if the scan is what you keyed, keep it and put a `doubt`
   on the line naming both spellings.
 - Where the prose glosses a form, say so in a `semantic` note, with the gloss in
@@ -232,7 +232,7 @@ note saying whose spelling it is. Spell each form's codepoints in
   letters are `l`, `L`, `w`.
 - **Barred o is two letters by language**: `ѳ` (fita, U+0473) in a Russian word
   (`миѳологическаго`), `ө` (U+04E9) in a native form (`Тенантө́мӈы`). They are one
-  shape on the page, so `proposal codepoints` is how you check which you typed.
+  shape on the page, so `reading codepoints` is how you check which you typed.
 - **Ruled by the editor off the scan**, so no `doubt` for the letter itself:
   - hooked `К` is `ӄ`, hooked `Н` is `ӈ`, the layers' `ә` is `э`, the palochka
     `Ӏ` is the tall `l`, the forked `d` (a serif D with two spurs) is `ð`, `ä` is
@@ -257,7 +257,7 @@ note saying whose spelling it is. Spell each form's codepoints in
   l1), both corrected by the editor. Zoom every one. **Where the ink will not
   answer, the ending gives a prior**, as *The Chukchee*'s `-g̣ɪn` against `-gɪn`
   does (R2 there). Counted 2026-11-16 over the ratified pages, recomputed by
-  `harness lexicon suffixes` (`--root` each text):
+  `harness reading counts suffixes` (`--root` each text):
 
   | ending | Materials | *The Chukchee* | prior |
   |---|---|---|---|
@@ -287,7 +287,7 @@ note saying whose spelling it is. Spell each form's codepoints in
   respell to match: the book sets one word both ways, and both stand as
   printed (`Пэрру́нэр` 1-273 l12 and `Пэрру́пэр` l32, a guillemot; `һѵні́lыт`
   against `ђѵпі́lын`). Frequency decides nothing either. At the head of a word
-  there is no prior (counted 2026-11-29 by `harness lexicon native`:
+  there is no prior (counted 2026-11-29 by `harness reading counts native`:
   *Materials* `н` 105 / `п` 77 types, *The Chukchee* `n` 83 / `p` 79), and
   inside a word `н`'s lead (852 / 105 types; *The Chukchee* 816 / 130) did not
   hold for `ђрэ́п`.
@@ -330,33 +330,33 @@ the only class that asks the editor for a ruling; say what the readings are, nev
 which "should" be right), **`semantic`** (a gloss), **`print`** (the compositor set
 it wrong; keyed as set), **`draft`** (both copies set wrong what the page sets
 right, where the editor would not see why from the line alone), **`layout`**,
-**`artifact`**. Never set a class without its note; `proposal set` with an empty
+**`artifact`**. Never set a class without its note; `reading set` with an empty
 value clears either.
 
 ## The proposal file
 
     {"ref": "PP-NNN",
      "contamination": {"blind": false, "why": "this pass reads both text-layer
-       copies (ocr witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's
+       copies (reading witness) by design, and two lexicon lookups (the copies' spellings, then the scan's); no other page's
        proposal, decision or gt/ocr/ was read"},
      "lines": {"0": {"text": ""}, "1": {"text": ""}, …}}
 
 Write that skeleton with `Write`, one key per witness index (and nothing in
-`text`), then send every field through `proposal set` so it is NFD:
+`text`), then send every field through `reading set` so it is NFD:
 
-    uv run harness proposal set REF --values '{"0": "…", "1": "…"}' --root jesup/bogoras-materials
-    uv run harness proposal set REF --field native --values '{"12": "…"}' --root …
+    uv run harness reading set REF --values '{"0": "…", "1": "…"}' --root jesup/bogoras-materials
+    uv run harness reading set REF --field native --values '{"12": "…"}' --root …
     … --field note, --field class, --field resolved
 
 `resolved` is free text naming each notation codepoint as `U+XXXX`, with what it
-is and where it sits; `proposal check` reads the `U+` numbers out of it and holds
+is and where it sits; `reading check` reads the `U+` numbers out of it and holds
 the line to them:
 
     "пы́ӈыlте: U+0301 acute on ы, U+04C8 ӈ, U+006C tall l"
 
 `--values` takes the JSON inline: the guard refuses redirection and pipes. **Type
 the characters themselves**, never `\u` escapes, and check after each write that
-no Latin letter reached a Cyrillic word: `proposal codepoints REF N` spells a
+no Latin letter reached a Cyrillic word: `reading codepoints REF N` spells a
 line out. A value holding an apostrophe — a handle's stress, `{Katta'm}` — ends a
 single-quoted argument, so put that call's object in double quotes and escape its
 own: `--values "{\"20\": \"… {Katta'm} …\"}"`.

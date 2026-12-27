@@ -2486,7 +2486,7 @@ def _forms(root: Path) -> list[dict]:
 def _attested_forms(native: dict) -> list[dict]:
     """Every Tier-1 form `gt/ocr/` attests, addressable or not (`lookup.attested`).
 
-    `lexicon lookup` reaches a form with no key only by its exact spelling, and the index
+    `reading lookup` reaches a form with no key only by its exact spelling, and the index
     says so in the row.
     """
     return lookup.attested(native)
@@ -2510,7 +2510,7 @@ def _form_at(request: Request, name: str) -> str:
 
     **Found by the hash, then the whole name checked**, so a wrong stem is a 404 and not a
     second spelling of one card. Nothing else is an address: not the form, not its handle
-    key (a typing aid for `lexicon lookup`), not `lang:form`.
+    key (a typing aid for `reading lookup`), not `lang:form`.
     """
     h = addresses.lexicon_hash(name)
     try:

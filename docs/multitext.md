@@ -27,7 +27,7 @@ so the first text's manifest needed no edit. `layout._project` checks them all.
 | `figures_publish` | every page waits for a human | the same for figure boxes and caption text, off the scan (`harness leaf`). What a leaf *is* stays a human's ruling under it (`docs/decisions.md`, "Unreviewed figures publish, marked; a leaf's kind never does") |
 | `image` | no picture | the editor's picture for the text, on the landing page, its index and link previews. One source, with a `caption`: `fig` (`PP-NNN/key`, the figure's crop), `leaf` (`PP-NNN`, the whole raster) or `file` (a path inside the text's tree, with the `source` it came from) |
 | `hyphen_leads` | false | the printer sets a compound broken at its own hyphen with the hyphen opening the next line (`тен` / `-ко́јӈын`), so the line join takes the `-`-opened token whole and records no cut (`detectors.joined_words`), `tier1_terms` offers the compound on the line it starts on, and a hyphen at both ends is one printed twice (`Чело-` / `-вѣкъ`). The *Materials*' print, read off `1-091`'s scan: 20 compounds, each given a language row and its readers' `native` lists rejoined when it was set (2026-12-23). The Chukchee sets a cited suffix there instead (`the word` / `-ret`) |
-| `reader` | `groundtruth-reader` | the agent `ocr queue`, `ocr claim` and `ocr reconcile` dispatch for this text, which a pass's own `dispatch.md` names in a `<!-- reader: NAME -->` line (`dispatch.reading_tracks`) |
+| `reader` | `groundtruth-reader` | the agent `reading queue`, `reading claim` and `reading reconcile` dispatch for this text, which a pass's own `dispatch.md` names in a `<!-- reader: NAME -->` line (`dispatch.reading_tracks`) |
 
 `omit` and `masterless` are two rules, not one with two names. A QR code or a
 Google usage notice is no part of the book or of the copy, so it is never read.
@@ -63,7 +63,7 @@ path and digest. `fig propose` is a rule because an image placement is a fact of
 the PDF; a glyph in its text layer is a guess.
 
 **The boxes are font metrics, not ink.** Checked on printed p. 144 (`1-200`)
-with `ocr sheets`: every crop holds its whole line. The running head splits —
+with `reading sheets`: every crop holds its whole line. The running head splits —
 "В." falls out of its row, being set in another size — and the layer's own
 space before punctuation comes through as the OCR read it.
 
@@ -120,7 +120,7 @@ notation, and a name beside them would be the same fact stated twice.
 
 ### The lexicon key, a table of its own
 
-`lexicon lookup` addresses a ratified form by an ASCII key, and the key scheme is
+`reading lookup` addresses a ratified form by an ASCII key, and the key scheme is
 `config/handle.json`, read **whole**, the text's else its workspace's, like
 `config/keyboard.json`. Not key by key as `keying.json` is: the two books' schemes
 spend the same ASCII characters on different things (`.` is a dot below in one and
@@ -167,7 +167,7 @@ a grave in the other), so neither can inherit from the other.
   follow shape. So the classes are declared, each with its attestation: the hooks,
   the forked `d`, the tall and barred `l`, and the shapes both scripts share.
   `lookup.standing_of` reports a form *seen*, *near* (with the ratified spelling)
-  or *new*, and `proposal check` and `ocr review` show it. `ocr review` adds
+  or *new*, and `reading check` and `reading review` show it. `reading review` adds
   *parts* for a hyphened compound new whole whose every part is ratified on
   another page, as a form or as a part of a ratified compound
   (`lookup.parts_standing`). Only the compositor's hyphen splits: Bogoras hyphens a
@@ -193,7 +193,7 @@ Copy B (`pdfs/witness/`) is a second reading of the same print by the same
 engine on another scan. `ocr pair` maps each copy-A page to its copy-B page by
 the text alone, never by index; a page that matches two (copy B scanned pp. 2–3
 twice, so 1-058 and 1-059 do) is named and settled by the editor in the witness's
-`map` in `project.json`, never chosen. `ocr witness` then sets the two copies'
+`map` in `project.json`, never chosen. `reading witness` then sets the two copies'
 lines side by side and names the native forms in each.
 
 The reading over that: where both copies agree and the Russian is sound, the
@@ -209,7 +209,7 @@ and never a native form.
 
 **The prose reaches ground truth on the reading.** The editor ruled it for this
 text on 2026-11-07, and the ruling sits in `project.json` as `prose_stands`.
-`ocr restore` lets a proposal line stand without a decision when it lists no
+`reading restore` lets a proposal line stand without a decision when it lists no
 `native` form, carries no `doubt`, and holds only letters of the
 `prose_alphabet` (`review.standing`, `detectors.prose_only`). A human decision
 always overrules a standing line, and the restore report's `stood` names every
@@ -223,7 +223,7 @@ keeps such a form for the editor.
 
 **Built:** the table (`config/counterpart.json`), the match
 (`harness/counterpart.py`), the reader's verb (`lexicon counterpart`, logged per
-page), the flag and context in `ocr review`, and the confirmed link in the lexicon
+page), the flag and context in `reading review`, and the confirmed link in the lexicon
 (`lexicon link`, the entry's `counterpart:`).
 
 The 1900 *Materials* and *The Chukchee* are one author's transcriptions, set from
@@ -298,13 +298,13 @@ rank.
 **Candidates are rule output.** A native form is expanded through the table and
 matched against *The Chukchee*'s ratified index, exactly or by the lookup's near
 miss. A candidate is `#mz`, re-derived on every run and stored nowhere. It is
-shown in `ocr review` beside the reading, with the other text's line, and a
+shown in `reading review` beside the reading, with the other text's line, and a
 disagreement (≈) is a flag. It is never a key and never enters a proposal.
 
 **A reader may see it before keying, recorded** (the editor, 2026-11-16): the
 English line is the best context a `semantic` note can have. `lexicon counterpart`
 appends what it showed to `review/PP-NNN/counterparts.jsonl`, written by the verb
-and never by the reader, and `ocr review` marks each form whose counterpart that
+and never by the reader, and `reading review` marks each form whose counterpart that
 page's reader saw ("reader saw it"). Its agreement is then no check, since a
 reading made with the other spelling in view agrees by construction: two
 witnesses collapsed into one, and the page says so. The reader's contract keeps
@@ -723,7 +723,7 @@ folds to one `ð`. The 1900 text's, each with its capital: `қ`→`ӄ`, `ң`→`
 `ә`→`э`, the palochka `ӏ`→`l`, `ď`→`ð`, `ę`→`є` and Latin `ä`→Cyrillic `ӓ`. Each fold is
 an identity, so only the editor's ruling may add one. It takes the longest key
 first, and it never chains or lands on a lookalike trap. It is applied wherever text enters
-a store: `ocr import` (and its producer records the folds), `ocr witness` for
+a store: `ocr import` (and its producer records the folds), `reading witness` for
 both copies, and `corpus normalize`, which reports an unwritten fold as blocking
 and writes it under `--commit`. Normalize never folds `config/`, whose rulings
 name the codepoints they fold.

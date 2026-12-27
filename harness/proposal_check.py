@@ -447,7 +447,7 @@ def _expanded(value: str, field: str, root: Path | None) -> tuple[str, str | Non
 
     **Expand on write, never when the review server serves the line**: expanded at serve
     time, every handled line would differ from its proposal and count as a human edit in
-    `save_decisions` and `ocr corrections`.
+    `save_decisions` and `reading corrections`.
 
     `as_typed` is the provenance record. A reader copying a corpus spelling has collapsed
     two witnesses into one, and this field says so; the review UI's badge is **derived from
@@ -495,7 +495,7 @@ def set_field(path: Path, line: str, field: str, value: str,
     _put(rec, field, unicodedata.normalize("NFD", text))
     _set_as_typed(rec, field, typed)
     _write_json(path, data, _src,
-                {"by": "proposal set", "field": field,
+                {"by": "reading set", "field": field,
                  "edits": [{"line": line, "from": before, "to": rec.get(field)}]})
     return {"path": str(path), "line": line, "field": field,
             "expanded": typed or ""}
@@ -564,7 +564,7 @@ def set_fields(path: Path, values: dict, field: str,
             expanded.append(str(line))
     # The journal gets only the lines that changed.
     _write_json(path, data, _src,
-                {"by": "proposal set (bulk)", "field": field, "edits": edits})
+                {"by": "reading set (bulk)", "field": field, "edits": edits})
     return {"path": str(path), "field": field, "set": len(values),
             "changed": ",".join(changed), "unchanged": ",".join(same),
             "expanded": ",".join(expanded)}
@@ -577,15 +577,15 @@ def shift_lines(path: Path, first: int, last: int, into: int, by: int,
 
     **The shape it repairs.** A text layer can set a block of rows a whole line off its
     print (`1-432`, `1-342`): one box of the run lies on blank paper or a rule, and one
-    printed line has no box until the editor draws it (`ocr edit`), which appends it after
+    printed line has no box until `reading add` gives it one, which appends it after
     the page's last index. `by=1` is a run set a line high: each entry moves down a box,
     the last into the drawn one, and the first is left empty. `by=-1` is a run set a line
     low: each moves up, the first into the drawn one, the last left empty.
 
     **Whole entries, not fields.** `class`, `note`, `native`, `resolved` and `as_typed`
-    travel with their text, which `proposal set` cannot do: a text written there is a new
+    travel with their text, which `reading set` cannot do: a text written there is a new
     reading and drops `as_typed`. The vacated box gets an empty `text` and nothing else;
-    saying what it is (an `artifact`, and why) is the caller's, with `proposal set`.
+    saying what it is (an `artifact`, and why) is the caller's, with `reading set`.
 
     `decision`, when it exists, moves by the same map: left in place, an adjudication would
     be restored onto the neighbouring line. Every check runs before either file is written.
@@ -603,8 +603,8 @@ def shift_lines(path: Path, first: int, last: int, into: int, by: int,
     if known is not None:
         missing = [k for k in [*run, str(into)] if k not in known]
         if missing:
-            raise ValueError(f"no line {', '.join(missing)} on the page — draw the "
-                             "missing box in `ocr edit` first; its index is the "
+            raise ValueError(f"no line {', '.join(missing)} on the page — give the "
+                             "missing line its box with `reading add` first; its index is the "
                              "one it is given there")
     # The map, old index -> new. The end that leaves the run goes into the drawn
     # box; the other end is vacated.
@@ -642,7 +642,7 @@ def shift_lines(path: Path, first: int, last: int, into: int, by: int,
         return dict(sorted(d.items(), key=lambda kv: (len(kv[0]), kv[0])))
 
     data["lines"] = ordered(new_lines)
-    act = {"by": "proposal shift", "first": first, "last": last, "into": into,
+    act = {"by": "reading shift", "first": first, "last": last, "into": into,
            "by_lines": by, "moves": moves, "vacated": vacated}
     _write_json(path, data, _src, act)
     moved_decisions = []
@@ -805,7 +805,7 @@ def replace_in_field(path: Path, line: str, field: str, old: str, new: str,
     before = rec[field]
     rec[field] = unicodedata.normalize("NFD", new_text)
     _write_json(path, data, _src,
-                {"by": "proposal replace", "field": field, "which": which,
+                {"by": "reading set --old", "field": field, "which": which,
                  "edits": [{"line": line, "from": before, "to": rec[field]}]})
     return {"path": str(path), "line": line, "field": field, "old": old,
             "new": new, "which": which, "occurrences": len(positions),
@@ -977,7 +977,7 @@ def _segmenter_missed_issues(data: dict) -> list[dict]:
                        "upstream source of truth and a proposal may not propose "
                        "a line into existence. Printed matter with no box is "
                        "upstream human action: report it to the human, key "
-                       "nothing, and let a box be drawn in `harness ocr edit` "
+                       "nothing, and let it be given a box with `harness reading add` "
                        "before the page is read against it.",
                   detail=f"block holds {len(block)}")]
 
@@ -1094,10 +1094,10 @@ SPACED_HEAD_REF = re.compile(r"\b[IVX]+,(?: \d| ?[IVX]+\.)")
 def _running_head_issues(data: dict, ref: str, root: Path) -> list[dict]:
     """A running head's `II,134.` keyed with a space after the comma.
 
-    The reader keys the head from the text-layer copies, which space the comma (`ocr zoom`
+    The reader keys the head from the text-layer copies, which space the comma (`reading zoom`
     refuses every line in a folio zone). All 29 heads of the 1900 *Materials* keyed spaced
     print tight on the scan (counted 2026-12-08), so it is a defect; the head is legible on
-    `ocr numbered`.
+    `reading numbered`.
 
     Only lines whose zone, derived by containment, is a folio zone are asked:
     a comma after a roman numeral is ordinary in running text.
@@ -1250,5 +1250,5 @@ def fix(path: Path, root: Path | None = None) -> dict:
                         "replaced": f"U+{ord(wrong):04X}", "with": f"U+{ord(right):04X}"})
     if changed:
         _write_json(path, data, _src,
-                    {"by": "proposal fix", "field": "text", "edits": edits})
+                    {"by": "reading set --fix", "field": "text", "edits": edits})
     return {"path": str(path), "changed": changed}

@@ -123,7 +123,7 @@ separates them; only the licence does.
 
 **The list is closed and enforced as such.** The workspace's `config/keying.json`
 holds it as `mark_license`; `harness corpus normalize` exits 1, `tei validate`
-raises an ERROR and `ocr restore` refuses to write on a violation. No tool
+raises an ERROR and `reading restore` refuses to write on a violation. No tool
 rewrites one — choosing the intended glyph is the editor's act. So a breve above a
 dotless i-form is **ĭ**, never ɪ̆; further bases are licensed only on attestation
 the editor has stamped. *Attested:* `1-074` `Am-g̣roˊkĭ`; `1-073` `Neǰ-` ×3
@@ -185,8 +185,8 @@ U+2074–U+2079 — at both. A marker keyed `1` is the right number and reads as
 correct in every view; counting is the only mechanical witness.
 
 Gate: `detectors.footnote_report`, reported by `harness corpus normalize` and
-`harness proposal check`. A note straddling a page seam breaks the pairing with
-nothing miskeyed, so `corpus normalize` only reports it and `proposal check` stops
+`harness reading check`. A note straddling a page seam breaks the pairing with
+nothing miskeyed, so `corpus normalize` only reports it and `reading check` stops
 on it until `footnotes.note` says why. Numbering restarts on every page, so:
 
 1. the marker values present form a continuous run 1..N;
@@ -226,7 +226,7 @@ print; three settings occur:
 |---|---|---|
 | run-in heading | spaced both sides | `LANGUAGE. — The Chukchee language` (§2.13) |
 | list introduction | spaced left, line-final | `are as follows: —` |
-| quire mark / signature line | unspaced | `82—JESUP NORTH PACIFIC EXPED., VOL. VII.` — the number is the signature, read by `tei context` |
+| quire mark / signature line | unspaced | `82—JESUP NORTH PACIFIC EXPED., VOL. VII.` — the number is the signature, read by `reading context` |
 
 ### 2.12 Roman numerals and folio slots — plain ASCII, always (SETTLED, editor ruling)
 
@@ -287,7 +287,7 @@ Exactly three shapes:
 
 The notation is a closed set, so a form inside it that merely surprises is
 evidence, and a form outside it is a compositor's slip with no reading to
-preserve. Tier-1 glyphs are not only training data: `proposal marks` and
+preserve. Tier-1 glyphs are not only training data: `reading check --pool` and
 `concordance.md` measure every later reader against the store, so keying the
 slip would enter it into the evidence. **A reader keys what is set and puts the
 provision it falls outside in `note`; the correction is the adjudicator's**, a
@@ -301,7 +301,7 @@ any reader's flag has to.
 
 ### 2.15 The lexicon key — how a ratified form is addressed (SETTLED, derived)
 
-**A key is not a spelling and must never be read back as one.** `lexicon lookup`
+**A key is not a spelling and must never be read back as one.** `reading lookup`
 prints one beside every ratified form; `{key}` in a reading is replaced by the
 corpus's own characters. The ASCII letters, `-` and `!` pass through unchanged,
 and case is significant; every other character leaves a visible marker, so that
@@ -405,21 +405,21 @@ says only what the count says.
    whether or not the dot is visible, and do not note that you could not see
    it. In every other position the dot is a large majority and not a constant:
    a bare `g` there is a reading to make, never a default. `detectors.SUFFIX_MARK_DROPS`
-   flags a bare token ending `-gɪ`/`-gɪn`/`-gɪt` in `proposal check`, report-only.
+   flags a bare token ending `-gɪ`/`-gɪn`/`-gɪt` in `reading check`, report-only.
    Recompute: `harness ocr grep 'g̣ɪ[nt]' --all --store gt` against `'gɪ[nt]'`
-   (under NFD the second matches only the undotted form); `harness lexicon marks`
+   (under NFD the second matches only the undotted form); `harness reading counts marks`
    for the overall share. *Attested:* `3-006` L19 `yaraˊ-tɵˊmg̣ɪt`.
 2. **`ɪ` over `i`.** Tier-1 `ɪ` outnumbers plain `i`, and `-ɪn`/`-ɪt` are the
    commonest suffixes; plain `-in` is rare and chiefly in proper nouns and loans.
    A suffixal dotted `i` is the reading that needs a reason. Recompute:
-   `harness lexicon suffixes`.
+   `harness reading counts suffixes`.
 3. **`ä` is a minority of Tier-1 `a`**, so the prior runs against the mark; a
    bare `a` is still a candidate, because the diaeresis is small. Recompute:
-   `harness lexicon marks`.
+   `harness reading counts marks`.
 4. **Capital vs small-cap is decided by position, not height.** Word-medially
    an ASCII capital is never right — `detectors.medial_cap_positions` refuses
    it. Word-initially both are ordinary and **the store supports no prior in
-   either direction**; `harness proposal marks` says so in its `outside` column.
+   either direction**; `harness reading check --pool` says so in its `outside` column.
 5. **Stress is culminative per root.** Every polysyllabic Tier-1 root carries
    exactly one U+02CA (§2.1); one with none is not a plausible reading but a flag
    (§2.14). **A hyphen bounds a root here**, so a hyphenated compound carries one

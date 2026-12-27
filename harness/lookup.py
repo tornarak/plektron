@@ -5,7 +5,7 @@ each with its pages and the lines it was printed on. **`gt/ocr/` only**: a list 
 `mz/` would offer garbled forms to be copied verbatim.
 
 **The handle** is how a reader names one without keying it: `{Kulu'c^i}` in a proposal,
-expanded by `proposal set` on write. `text` then holds the real form and `as_typed` the
+expanded by `reading set` on write. `text` then holds the real form and `as_typed` the
 line as the reader wrote it, so the review UI shows a corpus match and never an
 independent reading: a reader that copies a corpus spelling is not a second witness to it.
 
@@ -497,7 +497,7 @@ def nearby(ref: str, root: Path = Path("."), span: int = NEARBY_SPAN,
       * **The handle is the offer, so leaning on it is recorded** in `as_typed`. A form
         pasted from a prompt without one would pass for an independent reading.
       * The preceding `span` scan indices of the same part, and nothing after. A global
-        list is `lexicon native`.
+        list is `reading counts native`.
 
     The window is arithmetic on the ref, so a clone with no `scans/` still renders a
     prompt.
@@ -619,7 +619,7 @@ def _scan(idx: dict, terms: list[tuple[str, str]], rows: list, seen: set,
     return found
 
 
-#: What `lexicon lookup --for PP-NNN` asked and was told, one record per call, beside
+#: What `reading lookup --for PP-NNN` asked and was told, one record per call, beside
 #: `counterparts.jsonl`: it makes a reader's "the lookup found nothing" checkable.
 ASKED = "lookups.jsonl"
 

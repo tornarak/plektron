@@ -124,7 +124,7 @@ def test_ocr_lines_omits_what_no_facs_could_point_at(tmp_path):
     # `index` is ALTO document order, not a position in this list, so dropping records
     # does not renumber the survivor.
     assert got[0]["index"] == 2
-    # It is the only handle offered: `ocr zoom --only` takes an index, not an ALTO
+    # It is the only handle offered: `reading zoom --only` takes an index, not an ALTO
     # `@ID`.
     assert set(got[0]) == {"index", "text"}
 

@@ -238,7 +238,7 @@ def check(root: Path = Path(".")) -> dict:
             handle_key(rec["form"], handle_table(root))
         except ValueError as e:
             # Reported, never an error: the entry is fine, but with no typeable key
-            # `lexicon lookup` cannot find it by one.
+            # `reading lookup` cannot find it by one.
             unkeyable.append({"form": rec["form"], "slug": p.stem,
                               "why": str(e)})
         store[rec["form"]] = rec

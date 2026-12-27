@@ -41,9 +41,9 @@ def root(tmp_path):
 
 
 @pytest.mark.parametrize("argv, column", [
-    (("lexicon", "native"), "form"),
+    (("reading", "counts", "native"), "form"),
     (("lexicon", "pending", REF, "--batch", "1"), "form"),
-    (("tei", "context", REF), "text"),
+    (("reading", "context", REF), "text"),
     (("tei", "compounds", REF), "form"),
     (("text", "show", REF, "--words"), "text"),
     (("entity", "show", "place:uelen"), "form")])
@@ -58,7 +58,7 @@ def test_each_listed_form_has_its_key(root, capsys, argv, column):
 
 
 def test_a_word_spelled_two_ways_has_a_key_for_each_in_a_pages_terms(root, capsys):
-    rows = [r for r in _rows(_json(capsys, root, "tei", "context", REF), "text")
+    rows = [r for r in _rows(_json(capsys, root, "reading", "context", REF), "text")
             if "key" in r]
     assert {"ke'let", "ke'li_t"} <= {r["key"] for r in rows}
 

@@ -13,7 +13,6 @@ from __future__ import annotations
 import pytest
 
 from harness.web import edition as E
-from harness.web import lines as L
 from harness.web import review as R
 from harness.web import zones as Z
 
@@ -43,11 +42,6 @@ CASES = [
     ("zones /predict (list)", Z.Predict,
      {"ref": "1-097", "force": False}, ("ref", "force")),
     ("zones /delete", Z.Delete, {"ref": "1-097"}, ("ref",)),
-    # static/js/lines.js `save()`.
-    ("lines /save", L.Save,
-     {"ref": "1-097", "lines": [{"y0": 1}], "ink_exempt": [{"y0": 2}],
-      "withdraw": False},
-     ("ref", "lines", "ink_exempt", "withdraw")),
     # static/js/review.js `save()` — `lines` is an object keyed by line number.
     ("review /save", R.Save,
      {"ref": "1-080", "lines": {"1": {"text": "a", "note": ""}}},

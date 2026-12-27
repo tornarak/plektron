@@ -57,7 +57,7 @@
 /*/review/*/zoom/
 /*/review/*/review.html
 # A structure patch's draft, until `tei patch --commit` installs it in tei/patches/,
-# the tracked store. Ignored but kept, as `*.prev` is — work, which `ocr clean` must
+# the tracked store. Ignored but kept, as `*.prev` is — work, which `reading clean` must
 # not remove — so it is not in `paths.DERIVED`, and `**` keeps it out of the
 # `review/*/NAME` shape `test_layout.py` holds to that list.
 /*/review/**/patches/
@@ -86,7 +86,7 @@
 # The dispatch queue and the claims taken off it. Not `review/*/…` and so not
 # `DERIVED`'s business (test_layout.py holds that pair over the per-page names
 # alone): these are the batch's working state, live only while readers are out,
-# and cleared by the next `ocr queue`. A claim is a statement that one agent took
+# and cleared by the next `reading queue`. A claim is a statement that one agent took
 # one page in one run — committing it would deal that page to nobody in the next
 # clone. `harness/paths.py:page_dirs` is what stops the sweeps reading them as
 # pages.

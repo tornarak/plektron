@@ -35,7 +35,7 @@ from .russian import lemma
 # `tier1_traps`: what a trap glyph *displaces* inside a Tier-1 form, so a check can
 # reconstruct the form that was meant and look it up. Without it a form keyed with U+2019
 # carries no inventory member, and its page reads as plain English to every arm of
-# `proposal marks` (`3-024`, `3-199`). `test_lookalike_scope.py` holds it to
+# `reading check --pool` (`3-024`, `3-199`). `test_lookalike_scope.py` holds it to
 # `validate.LOOKALIKE_GREPS`. U+02E2 is absent because it traps U+1D4B *or* U+1D49 and a
 # reconstruction needs one target. U+0027 is in because §2.1/§3 allow no straight
 # apostrophe in a Tier-1 span; U+2013 because a numeric range is a compound joiner, not a
@@ -52,7 +52,7 @@ from .russian import lemma
 #   is an entry rather than a "Latin bases only" test, which would skip unforeseen bases
 #   silently.
 #   U+0308 must have **no** row. The licence is a hard gate (`corpus normalize`, `tei
-#   validate`, `ocr restore`), and ö/ü/ï are ordinary in the European names the book
+#   validate`, `reading restore`), and ö/ü/ï are ordinary in the European names the book
 #   prints. keying_spec.md at `Nordenskiöld`: "Gate: none."
 #
 # `orthographic_bases`: the bases on which a mark is ordinary European or Russian spelling
@@ -140,7 +140,7 @@ def medial_cap_positions(text: str, rules: Rules) -> list[int]:
     return sorted(set(out))
 
 # (mark, base letter, suffix continuations straight after that base) where the corpus
-# (`harness lexicon marks`) sets the base marked so consistently that a bare reading is
+# (`harness reading counts marks`) sets the base marked so consistently that a bare reading is
 # presumptively suspect (keying_spec.md §5.1). `g` + U+0323 before `-ɪ`/`-ɪn`/`-ɪt`, a
 # noun-forming suffix family, is the only class measured strongly enough.
 SUFFIX_MARK_DROPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
@@ -745,7 +745,7 @@ def detect_all(lines: list[str], root: Path = Path("."),
     (emit.py).
 
     **`index` is the line's ALTO identity, never a position**: apparatus zones and figdesc
-    lines are dropped from this text, so on `1-151` position 6 is ALTO index 4, and `ocr
+    lines are dropped from this text, so on `1-151` position 6 is ALTO index 4, and `reading
     zoom --only 6` would reach another line. `indices` is positional to `lines`; omitted,
     or of the wrong length, it leaves `index` null.
 
@@ -941,7 +941,7 @@ def _restored_refs(root: Path = Path(".")) -> list[str]:
     """Refs whose `gt/ocr/` ALTO actually holds text — empty export shells excluded.
 
     **Never `mz/ocr/`**: `keying_spec.md` §5.1 cites every frequency table this feeds
-    (`lexicon native`, `marks`, `suffixes`, `digraphs`).
+    (`reading counts`).
     """
     from .paths import all_refs
 
@@ -1069,7 +1069,7 @@ def bears_inventory(token: str, rules: Rules) -> bool:
     Chukchi. `orthographic_bases` is the discount; `ä`, `ë`, `ŭ`, `ĭ` and any mark on a
     base it does not name still count.
 
-    **Both halves of `proposal marks` must apply this**, the prior
+    **Both halves of `reading check --pool` must apply this**, the prior
     (`native_corpus_context`) and the batch, or they compare two populations selected by
     different rules.
     """

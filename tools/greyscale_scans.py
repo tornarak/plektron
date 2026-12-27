@@ -9,7 +9,7 @@ actually does, i.e. the decode *is* the sweep.
 
 Measured on `1-048`: 109 ms -> 32 ms (3.4x), 0.60 MB -> 0.37 MB, and the boolean
 ink mask `lines.ink_mask` derives is bit-identical. Every raster verb inherits
-that — `zones check --ink`, `zones paragraphs`, `ocr gaps`, both blots, the crops
+that — `zones check --ink`, `zones paragraphs`, `reading gaps`, both blots, the crops
 and the review sheets.
 
 THREE PAGES ARE GENUINELY COLOUR AND ARE LEFT ALONE. `pdfimages -list` over the

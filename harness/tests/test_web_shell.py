@@ -141,12 +141,12 @@ def test_the_registry_is_populated_before_anything_reads_it():
     server."""
     from harness.web import load_editors
 
-    assert "lines" in load_editors()
-    assert serve.url_for("lines").startswith("http://127.0.0.1:")
+    assert "zones" in load_editors()
+    assert serve.url_for("zones").startswith("http://127.0.0.1:")
 
 
 def test_a_port_override_reaches_the_url_that_is_printed():
-    assert ":8790/" in serve.url_for("lines", "/?ref=1-048", port=8790)
+    assert ":8790/" in serve.url_for("zones", "/?ref=1-048", port=8790)
 
 
 def test_the_socket_binds_loopback_only():

@@ -1,4 +1,4 @@
-/* The frame `zones edit` and `ocr edit` share: the top bar and its pills, the scrolling
+/* The frame of `zones edit`: the top bar and its pills, the scrolling
  * stage with the raster in it, the overlay, the right-hand panel, the issue strip. None
  * of it knows what is being drawn.
  */

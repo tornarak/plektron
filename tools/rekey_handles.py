@@ -1,7 +1,7 @@
 """One-time: re-spell the `{key}` handles in a text's review records under its new
 key table.
 
-`as_typed` keeps a line as the reader typed it, handles included, and `proposal
+`as_typed` keeps a line as the reader typed it, handles included, and `reading
 check` re-expands it against `text` (`proposal_check._handle_issues`), so a handle
 spelled in a retired key alphabet reads as a reading that disagrees with its own
 record. The reader's act was the same; only its spelling has changed, and this

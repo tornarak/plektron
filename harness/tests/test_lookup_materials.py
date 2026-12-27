@@ -1,4 +1,4 @@
-"""`lexicon lookup` over a 1900 *Materials*-shaped text: Cyrillic keys, the stem
+"""`reading lookup` over a 1900 *Materials*-shaped text: Cyrillic keys, the stem
 boundary, and the reading pass's `native` list as a selector."""
 from __future__ import annotations
 

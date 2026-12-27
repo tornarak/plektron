@@ -16,7 +16,7 @@
 <li><a class='tier1 lex'{% if r.lang %} lang='{{ r.lang }}'{% endif %}
        data-key='{{ r.form }}'
        href='{{ base }}/{{ addr.lexicon(r.form) }}'>{{ r.form }}</a>
-{#- The typeable key, which `lexicon lookup` finds a form by; it is not the address. A form
+{#- The typeable key, which `reading lookup` finds a form by; it is not the address. A form
     the handle key cannot spell, Cyrillic mostly, has none, and the row says so. #}
     {% if r.key %}<code class='dim'>{{ r.key }}</code>
     {%- else %}<span class='dim' title='no typeable key: this form carries a

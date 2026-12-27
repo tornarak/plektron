@@ -1,4 +1,4 @@
-"""`harness ocr order`: the greedy step, on hand-built pages."""
+"""`harness reading queue --order`: the greedy step, on hand-built pages."""
 from __future__ import annotations
 
 from collections import Counter

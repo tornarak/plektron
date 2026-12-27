@@ -98,7 +98,7 @@ class TestItStaysQuiet:
 
     def test_a_lookup_that_returned_nothing(self):
         # As on `3-087`, `3-091` and `3-098`: the note names no key.
-        assert _issues("gɪnaˊn", "lexicon lookup returned no match; keyed by "
+        assert _issues("gɪnaˊn", "reading lookup returned no match; keyed by "
                                  "hand from the raster.") == []
 
     @pytest.mark.parametrize("note", ["", None])
@@ -184,7 +184,7 @@ class TestTheIndexIsLazy:
 
 
 class TestANoteMayNameTheQueryNotTheKey:
-    """`3-142`: "lexicon lookup 'Cepa't' returned no key" beside five hand-typed
+    """`3-142`: "reading lookup 'Cepa't' returned no key" beside five hand-typed
     `Čêpaˊt`, though that query returns the key `C^e+pa't`.
 
     `expand` needs the key itself; `search` also takes the query. Only a single usable
@@ -199,20 +199,20 @@ class TestANoteMayNameTheQueryNotTheKey:
     def test_the_query_spelling_still_finds_it(self):
         out = self._issues(
             "Čêpaˊt lost a few animals",
-            "lexicon lookup 'Cepa't' returned no key.")
+            "reading lookup 'Cepa't' returned no key.")
         assert len(out) == 1
 
     def test_it_names_what_the_note_wrote_and_the_key_both(self):
         out = self._issues(
             "Čêpaˊt lost a few animals",
-            "lexicon lookup 'Cepa't' returned no key.")
+            "reading lookup 'Cepa't' returned no key.")
         assert "C^e+pa't" in out[0]["issue"]
         assert "Cepa" in out[0]["issue"]
         assert "reaches the key" in out[0]["issue"]
 
     def test_a_query_whose_form_the_line_lacks_is_silent(self):
         assert self._issues("Cepat lost a few animals",
-                            "lexicon lookup 'Cepa't' returned no key.") == []
+                            "reading lookup 'Cepa't' returned no key.") == []
 
 
 class TestTheCorpusIsWalkedOncePerRun:

@@ -358,7 +358,7 @@ def test_a_store_that_cannot_answer_refuses_before_the_socket_is_bound(two, caps
 
     (two / "mz" / "ocr" / "chukchi-2-047.xml").unlink()
     # Through the CLI, where the check lives: before `serve` is reached at all.
-    assert main(["ocr", "review", "2-046", "2-047",
+    assert main(["reading", "review", "2-046", "2-047",
                  "--root", str(two)]) == 2
     msg = capsys.readouterr().err
     assert "2-047" in msg and "2-046" not in msg, "names the pages that are missing"

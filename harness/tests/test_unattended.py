@@ -154,7 +154,7 @@ def test_a_restore_sweep_goes_past_a_damaged_decision(tmp_path, capsys):
         _proposal(tmp_path, ("one", "two"), ref)
         save_decisions(ref, {0: {"text": "one"}, 1: {"text": "two"}}, tmp_path)
     (tmp_path / "review/1-060/decision.json").write_text('{"lines": {"0', encoding="utf-8")
-    assert main(["ocr", "restore", "--all", "--commit", "--root", str(tmp_path)]) == 1
+    assert main(["reading", "restore", "--all", "--commit", "--root", str(tmp_path)]) == 1
     assert (tmp_path / "gt/ocr/chukchi-1-061.xml").exists()
     assert "decision.json" in capsys.readouterr().out
 
@@ -304,7 +304,7 @@ def test_a_reading_with_a_printed_line_missing_is_not_published(tmp_path, capsys
     """A line missing from the machine text and the reading alike shows only on the scan."""
     _reading(tmp_path)
     _printed(tmp_path, _line(900))
-    argv = ["ocr", "publish", "--all", "--commit", "--root", str(tmp_path)]
+    argv = ["reading", "publish", "--all", "--commit", "--root", str(tmp_path)]
     assert main(argv) == 1
     assert "y 900" in capsys.readouterr().out
     assert not (tmp_path / "llm/ocr/chukchi-1-060.xml").exists()
@@ -316,13 +316,13 @@ def test_a_reading_with_a_printed_line_missing_is_not_published(tmp_path, capsys
 def test_dirt_and_the_leafs_edge_hold_no_page(tmp_path):
     _reading(tmp_path)
     _printed(tmp_path, (300, 900, 322, 922), (100, 3860, 1800, 3890))
-    assert main(["ocr", "publish", "--all", "--commit", "--root", str(tmp_path)]) == 0
+    assert main(["reading", "publish", "--all", "--commit", "--root", str(tmp_path)]) == 0
 
 
 def test_a_reading_with_no_scan_to_check_it_against_is_not_published(tmp_path):
     _reading(tmp_path)
     (tmp_path / "scans/chukchi-1-060.png").unlink(missing_ok=True)
-    assert main(["ocr", "publish", "--all", "--root", str(tmp_path)]) == 1
+    assert main(["reading", "publish", "--all", "--root", str(tmp_path)]) == 1
 
 
 def test_a_page_that_stands_on_its_reading_alone_is_checked_and_a_reviewed_one_is_not(

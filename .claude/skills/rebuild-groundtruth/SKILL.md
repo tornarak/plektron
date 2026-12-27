@@ -28,12 +28,12 @@ why each refusal exists, what the two templates carry, and what to check when th
 batch returns. In short:
 
     uv run harness ocr predict PP-NNN ...     in the parent — it wants the GPU
-    uv run harness ocr queue PP-NNN ...       validates, writes the queue, prints
+    uv run harness reading queue PP-NNN ...       validates, writes the queue, prints
                                               THE prompt
     …spawn one groundtruth-reader per page with that prompt, unedited and
       identical, staggering the first launch about ten seconds…
-    uv run harness ocr reconcile PP-NNN ...   what came back
-    uv run harness proposal marks PP-NNN ...  the batch read distributionally
+    uv run harness reading reconcile PP-NNN ...   what came back
+    uv run harness reading check --pool PP-NNN ...  the batch read distributionally
     uv run harness agents usage               what the fan-out actually paid,
                                               and what its context was made of
 
@@ -42,7 +42,7 @@ every change to the prompt or the guard is an experiment whose control arm was
 the batch before it. `dispatch.md`'s "Profile the batch" section names the five
 rows worth reading and what a rise in each one means.
 
-**The prompt names no page.** Each reader runs `ocr claim`, which takes the next ref
+**The prompt names no page.** Each reader runs `reading claim`, which takes the next ref
 off the queue atomically and prints that page's survey. Identity of the first turn
 is what caches, so a ref written into a prompt costs every sibling the whole shared
 context.
@@ -56,14 +56,14 @@ batch.
 This half is a human's, with you assisting. Nothing here is a reader's job, which
 is why none of it is in the agent body.
 
-1. **`harness proposal marks PP-NNN ...` over every ref at once**, the moment the
+1. **`harness reading check --pool PP-NNN ...` over every ref at once**, the moment the
    agents return, and read the per-ref rows against `scope: ALL`. One page adrift is
    a page to re-read; all of them leaning the same way is *systemic* — the prompt or
    the spec, not the readers. `dispatch.md` holds what each arm means.
 2. **Start the review server yourself** and hand over a URL — don't ask for a
    command to be run. It serves on loopback and blocks, so run it in the background:
 
-       uv run harness ocr review 2-046 2-047      (run_in_background: true)
+       uv run harness reading review 2-046 2-047      (run_in_background: true)
 
    Then give them `http://127.0.0.1:8731/` and report what the readers flagged.
    **Several pages go in one server**, which is the normal shape after a fan-out.
@@ -83,7 +83,7 @@ is why none of it is in the agent body.
    adjudicator can introduce the same drift classes typing corrections in the
    browser — composed accents, French spacing, a stray lookalike — and it is
    `decision.json`, not the proposal, that becomes ground truth.
-4. **`harness ocr restore PP-NNN ... --store mz`** — and run it; **a save is not the
+4. **`harness reading restore PP-NNN ... --store mz`** — and run it; **a save is not the
    end of the pass.** A page can sit adjudicated-but-unwritten and look finished
    from outside. Bare `restore` previews `edits`, `geometry_drift` and
    `text_mismatch` and writes nothing; `--commit` writes `gt/ocr/`. `geometry_drift`
@@ -98,7 +98,7 @@ is why none of it is in the agent body.
    full proposal-vs-decision diff, so it names which class from `keying_spec.md` §5
    each miss belonged to. A recurring class is the signal to strengthen the
    checklist — §5's own text is the record of past diffs doing exactly that.
-5. **`harness ocr clean PP-NNN ...`** last, and only then. The images are the record
+5. **`harness reading clean PP-NNN ...`** last, and only then. The images are the record
    of what the readers actually looked at.
 
 **Do not rewrite an adjudicated proposal's `text` fields.** `edited` is computed

@@ -278,7 +278,7 @@ table { width: 100%; border-collapse: collapse } td { padding: 3px 8px 3px 0; bo
 <div class="stack">
 <section class="p"><header><s>3</s>Lines<span>{{#mz}} → {{#gt}}</span></header><div>{{lines}}</div>
 <footer>The machine misreads Bogoras’s phonetic alphabet. Agents re-read each line off the scan; a person
-settles them in <code>ocr review</code>.</footer></section>
+settles them in <code>reading review</code>.</footer></section>
 <section class="p"><header>Rulings<span>one answer, kept for every page</span></header><div>{{rulings}}</div>
 <footer>What no rule can decide: a form’s language and meaning, line-end hyphens, misprints, paragraphs that
 cross a page.</footer></section>

@@ -1,4 +1,4 @@
-"""`ocr corrections`: what readers get wrong, aggregated across adjudicated pages.
+"""`reading corrections`: what readers get wrong, aggregated across adjudicated pages.
 
 The diff runs over NFD characters, so a dropped mark is one row whatever word it was
 dropped from. `--since` leaves out pages keyed under older rules, and names a page

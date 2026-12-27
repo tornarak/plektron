@@ -21,7 +21,7 @@ figure box and not a pixel more, since body text sits hard against an inset figu
 (`1-283`). Captions go with the pictures; they live in `gt/fig/`.
 
 **Every line `blla` finds is kept.** Junk in a draft is visible to the human reading it; a
-dropped line is a hole that no detector sees. `ocr gaps` and `zones check --ink` ask which
+dropped line is a hole that no detector sees. `reading gaps` and `zones check --ink` ask which
 lines and bands disagree.
 
 ## What work remains is read off `mz/ocr/`, not off an input

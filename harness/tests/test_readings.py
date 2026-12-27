@@ -191,5 +191,5 @@ def test_the_unattended_run_reports_a_bad_page_and_lays_the_rest(tmp_path):
     doc = json.loads(p.read_text(encoding="utf-8"))
     del doc["lines"]["1"]
     p.write_text(json.dumps(doc), encoding="utf-8")
-    assert main(["ocr", "publish", "--all", "--commit", "--root", str(tmp_path)]) == 1
+    assert main(["reading", "publish", "--all", "--commit", "--root", str(tmp_path)]) == 1
     assert R.text_refs(tmp_path) == [REF]

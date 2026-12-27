@@ -7,7 +7,7 @@ not. One agent per page, each stopping at a normalized `proposal.json`; the huma
 then reviews the pages one at a time. `2-045`/`2-046`/`2-047` were run this way,
 three Sonnet readers at once.
 
-**Hand the whole batch to one server**: `harness ocr review 2-046 2-047`.
+**Hand the whole batch to one server**: `harness reading review 2-046 2-047`.
 One page on screen at a time, Done advancing to the next and stopping the server
 only on the last, so the background task exiting still means the batch is finished.
 A server per page put the human's half back to waiting on the tooling between
@@ -28,7 +28,7 @@ to remove. The reading is parallel; the batches are a queue.
 indices, so an agent sent at it has nothing to key against and will either stall or
 invent a numbering — and so does a page whose prediction found no baseline, since
 `predict` writes the file either way; `queue` refuses both, and the second wants
-`ocr edit`, not another `predict`. `harness ocr predict` also wants the GPU, and five agents racing
+`reading add`, not another `predict`. `harness ocr predict` also wants the GPU, and five agents racing
 for it is slower than one loop. Survey the batch across four stores first —
 `gt/zones/`, `gt/fig/`, `gt/ocr/`, `mz/ocr/` — because each answers a different
 question about the dispatch:
@@ -58,7 +58,7 @@ free; a `queue` refusal after the fact is not.
   reading and the two witnesses the span diff exists to compare have collapsed into
   one. Substitute the next page with zones and no gt, and say in the report that you
   did and why.
-- **`gt/fig/`** — decides whether the agent's `ocr gaps` result means anything, and
+- **`gt/fig/`** — decides whether the agent's `reading gaps` result means anything, and
   the *figure track is complete at 252 pages*, so absence is information rather than
   a gap in the segmentation: no figure ALTO means the page has no figures, so every
   band `gaps` reports is a genuine candidate. Where one exists the figures are
@@ -162,7 +162,7 @@ ahead of the first varying byte.
 **The spec is transcluded, not read.** `keying_spec.md` cannot move here — it binds
 the human keying track too — but a `Read` of it costs ~5k
 tokens per reader per page, behind the varying turn, where nothing can share it. So
-the agent file carries a copy between markers, `harness ocr queue` re-syncs it from
+the agent file carries a copy between markers, `harness reading queue` re-syncs it from
 the source before every batch, and `test_transclusion.py` fails if the committed
 copy and the source disagree. Two copies with a gate between them, which is what
 this repo already does for `VERBS.md` and the CLI tree; what it forbids is two
@@ -184,7 +184,7 @@ assertion inside it could never catch the case it exists for.
   the default; written out, the call log says which witness the reader read.
 - **Name the deliverable and where it stops.** "Your deliverable is
   `review/PP-NNN/proposal.json`, normalized and clean. STOP THERE." Then bar the
-  rest by name: no `ocr review`, no `restore`, no `gt/ocr/` write, no
+  rest by name: no `reading review`, no `restore`, no `gt/ocr/` write, no
   `--all` form of anything, no git commit. A prohibition that names the verb is
   checkable; "don't overstep" is not. `--all` is worth naming as a class now that
   every corpus-wide form is spelled that way: one flag stands between a per-page
@@ -195,8 +195,8 @@ assertion inside it could never catch the case it exists for.
   their own `proposal.json` existed and parsed. That case *feels* like verification
   rather than editing, so it reads as exempt from a rule written about editing.
   Say it covers existence and parse checks, and say what answers them instead:
-  Glob for existence, Read for content, `proposal fix` for parse (it reads the file
-  and fails loudly), `proposal codepoints` / `set` / `replace` for everything else.
+  Glob for existence, Read for content, `reading set --fix` for parse (it reads the file
+  and fails loudly), `reading codepoints` / `set` for everything else.
 - **CATMuS is not a witness to any glyph.** 0% of the inventory. Say the proposal
   must be the agent's own reading of the raster and must never be seeded from the
   machine text, or the two witnesses the span diff exists to compare collapse into
@@ -255,7 +255,7 @@ Every one was dotted on the raster.
 **Do not read this as a gap in the instruction, and do not answer it by writing
 more of one.** R2 already owns how an absence-shaped call is read — the glyph's own
 ink, then the prior, then `doubt` — and §5.1 gives the prior it falls back to. All
-four readers had that text in their prompt. `2-009`'s was additionally flagged by `proposal check`'s `rare`
+four readers had that text in their prompt. `2-009`'s was additionally flagged by `reading check`'s `rare`
 arm, quoted the 93.9% prior back in its note, and keyed bare anyway; `2-018`'s cited
 the dotted attestations on `2-031`/`2-033` and invoked the firewall to decline
 "harmonizing" toward them — a rule about provenance used to override the reader's own
@@ -277,10 +277,10 @@ one fold, the batch's `vaˊɪrgɪt` against five store attestations of `vaˊɪrg
 handle instead would have produced the same text with no row to find it by.
 
 So the check belongs here rather than in the prompt, because **the instrument that
-actually catches this is one no reader can run**: `harness proposal marks` over the
+actually catches this is one no reader can run**: `harness reading check --pool` over the
 whole batch pooled. Its `rare` arm names every bare-`g` occurrence and its `conflict`
 arm finds the same word spelled both ways against the store — both without opening a
-scan. A reader sees one page and cannot pool anything. Run `marks` *before* reading
+scan. A reader sees one page and cannot pool anything. Run it *before* reading
 any report, and treat its rows as the worklist for the raster checks above; run it
 after, as this batch did, and you will have found by hand what it would have handed
 you.
@@ -295,8 +295,8 @@ apostrophe a comma-shape whose tail curls down-left, the stress mark a straight
 stroke slanting up-right.
 
 What makes it worth its own entry is the *reporting*. U+2019 is not a Tier-1 glyph,
-so the mis-keying left the page carrying no Tier-1 tokens at all, and `proposal
-marks` returned it as `tokens: 0, types: 0` — silent on `rare`, `conflict` and
+so the mis-keying left the page carrying no Tier-1 tokens at all, and `reading
+check --pool` returned it as `tokens: 0, types: 0` — silent on `rare`, `conflict` and
 `ratio` alike, indistinguishable from a page of plain English. "Check `pages`
 first" above was written against exactly this and had never fired; this is the
 first batch where it had something to find, and it was found instead by comparing
@@ -314,7 +314,7 @@ to carry native forms, and `3-199` sat among **sixteen** pages in its batch that
 genuinely carry none. There was nothing to notice. It was caught by reading the
 reader's own account of what it had done.
 
-So the check is now mechanical, and it is `proposal marks`' fourth arm. **`traps`
+So the check is now mechanical, and it is `reading check --pool`'s fourth arm. **`traps`
 runs over every token rather than the Tier-1 ones**, folds the text's `tier1_traps`
 — the curly and straight apostrophes to U+02CA, `·` to U+02D9, `ı` to U+026A, the
 en dash and U+2010 to the hyphen — and reports where the folded form is one
@@ -378,17 +378,17 @@ at that delivered size a sans `1` is a bare stroke.
 
 ## Check the batch distributionally, before the human sees it
 
-**Run `harness proposal marks` over every ref of the pass at once**, the moment
+**Run `harness reading check --pool` over every ref of the pass at once**, the moment
 the subagents return:
 
-    uv run harness proposal marks 2-031 2-032 2-033 2-035 2-036
+    uv run harness reading check --pool 2-031 2-032 2-033 2-035 2-036
 
 This is the only check in the loop that needs neither a raster nor a reader's
 cooperation, and it is the one that would have caught the most. Every other
 safeguard here asks somebody to remember something, and the record is that they
 remember it, restate it correctly, and get it wrong anyway.
 
-It used to say "run `harness lexicon marks` and compare by eye". That verb is
+It used to say "run `harness reading counts marks` and compare by eye". That verb is
 corpus-wide only and groups by base letter, so it cannot express `ɪ`/`i` at all —
 not a mark on a base — and the comparison was left to a human holding five pages
 in their head.
@@ -420,7 +420,7 @@ rank rather than a probability.
 Tier-1 tokens, so every arm goes silent on it and the report looks clean. `types:
 0` beside a page whose zones promise Tier-1 content is itself the finding.
 
-**The two deterministic arms also run inside `harness proposal check`**, so a
+**The two deterministic arms also run inside `harness reading check`**, so a
 reader that ran its own check should not be shipping either class. If one arrives
 anyway, that is worth noting in the pass's report — it means the reader skipped
 its gate, which is a different problem from misreading a glyph.
@@ -433,11 +433,11 @@ and every report says so in `prior_note`.
 **And ask what the readers get wrong across passes**, which is a different
 question from what this batch did:
 
-    uv run harness ocr corrections --since <a date after the last rule change>
+    uv run harness reading corrections --since <a date after the last rule change>
 
 Unscoped it is partly archaeology — its top class is 117 straight apostrophes on
 two pages keyed before a bare apostrophe became its own unconditional error. It
-also undercounts by construction: a repair you make with `proposal set`/`replace`
+also undercounts by construction: a repair you make with `reading set`
 before adjudication leaves no proposal→decision diff at all, so what it measures
 is what reached the adjudicator, not what the reader wrote.
 
@@ -564,7 +564,7 @@ record. The report is what you relay to the human before handing them the URL.
 
 ## The two templates
 
-**Do not transcribe either by hand — `harness ocr queue` and `harness ocr claim`
+**Do not transcribe either by hand — `harness reading queue` and `harness reading claim`
 render them.** The blocks below are the source and this section is their reasoning;
 the verbs substitute, and are the only things that should ever produce a prompt.
 

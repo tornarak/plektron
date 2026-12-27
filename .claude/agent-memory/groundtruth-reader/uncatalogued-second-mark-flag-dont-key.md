@@ -29,10 +29,10 @@ visible raised mark didn't cleanly fit the inventory:
 plausibly *is* what was meant (ñ is licensed, common, and the word needs some
 nasal); case 2 has no catalogued sort that fits the position without breaking a
 validated rule (culminative stress), so keying anything there would either fail
-`proposal check` or silently assert something false. When a catalogued fallback
+`reading check` or silently assert something false. When a catalogued fallback
 exists and is phonologically sensible, use it and flag the shape doubt. When no
 catalogued option can be made to fit without violating a validated rule, don't
-force one in — describe what you saw in `note` and move on; `proposal check`
+force one in — describe what you saw in `note` and move on; `reading check`
 stays clean either way if you get this right (it did, on both counts, at first
 pass on case 1 and case 2 immediately).
 
@@ -41,4 +41,4 @@ catalogued sort fit here phonologically/positionally, and (b) would keying it
 violate a validated rule (culminative stress, mark-licensing table §2.6)? If
 (a) yes and (b) no: key the catalogued sort, flag the doubt. If (a) no or (b)
 yes: don't key it, describe it in `note`, let the human resolve it in
-`harness ocr edit`.
+`harness reading review`.

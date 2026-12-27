@@ -1,7 +1,7 @@
 """The glyph key: editor-ruled crops of the face's confusable letters.
 
 A cell reaches a zoom sheet only once it carries `ruled` and its ratified line bears it
-out. The key's height comes out of the sheet's budget, so the capacity `ocr zoom` prints
+out. The key's height comes out of the sheet's budget, so the capacity `reading zoom` prints
 stays true.
 """
 from __future__ import annotations
@@ -88,7 +88,7 @@ def test_the_loader_refuses_a_malformed_key(tmp_path, change, says):
 ])
 def test_a_cell_the_ratified_line_does_not_bear_out_is_refused(tmp_path, cell, says):
     """The letter must be on the line, and the crop inside it. That the crop holds that
-    letter is the editor's to see in `ocr key`."""
+    letter is the editor's to see in `reading key`."""
     _page(tmp_path)
     _key(tmp_path, [{**cell, "ruled": "the editor"}])
     with pytest.raises(G.GlyphKeyError, match=says):
@@ -160,17 +160,17 @@ def test_ocr_key_and_the_zoom_footer_through_the_cli(tmp_path, capsys):
     _page(tmp_path)
     _page(tmp_path, store="mz/ocr")
     _key(tmp_path)
-    assert cli_main(["ocr", "key", "--root", str(tmp_path), "--json"]) == 0
+    assert cli_main(["reading", "key", "--root", str(tmp_path), "--json"]) == 0
     assert (tmp_path / G.KEY_DIR / "key2.png").exists()
-    assert cli_main(["ocr", "key", "--root", str(tmp_path), "--ruler", REF, "0",
+    assert cli_main(["reading", "key", "--root", str(tmp_path), "--ruler", REF, "0",
                      "--json"]) == 0
     assert (tmp_path / G.KEY_DIR / f"ruler-{REF}-l0.png").exists()
-    assert cli_main(["ocr", "key", "--root", str(tmp_path), "--set", "zz"]) == 2
+    assert cli_main(["reading", "key", "--root", str(tmp_path), "--set", "zz"]) == 2
     # 4x carries no key unless a set is named, and says which sets there are.
     capsys.readouterr()
-    assert cli_main(["ocr", "zoom", REF, "0@10", "--root", str(tmp_path),
+    assert cli_main(["reading", "zoom", REF, "0@10", "--root", str(tmp_path),
                      "--zoom", "4", "--reason", "t", "--json"]) == 0
     assert "--key q" in capsys.readouterr().err
-    assert cli_main(["ocr", "zoom", REF, "0@10", "--root", str(tmp_path),
+    assert cli_main(["reading", "zoom", REF, "0@10", "--root", str(tmp_path),
                      "--zoom", "4", "--key", "q", "--reason", "t", "--json"]) == 0
     assert "No key on this sheet" not in capsys.readouterr().err

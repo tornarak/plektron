@@ -1,6 +1,6 @@
 """A sheet is named for what is on it, so overlapping calls agree instead of clash.
 
-`ocr zoom` and `ocr sheets` write into one directory per page. With numbered sheets, a
+`reading zoom` and `reading sheets` write into one directory per page. With numbered sheets, a
 second call would silently replace the images the first call's index describes. So
 different content never shares a name, and identical content always does.
 """
@@ -194,7 +194,7 @@ def test_zoom_above_the_ceiling_is_refused_by_the_parser():
     from harness.cli import build_parser
 
     r = CliRunner().invoke(build_parser(),
-                           ["ocr", "zoom", "1-038", "16",
+                           ["reading", "zoom", "1-038", "16",
                             "--reason", "x", "--zoom", "6"])
     assert r.exit_code == 2
     assert "'6' is not one of" in r.output
@@ -207,7 +207,7 @@ def test_a_zoom_needs_a_stated_reason():
     from harness.cli import build_parser
 
     r = CliRunner().invoke(build_parser(),
-                           ["ocr", "zoom", "1-038", "16"])
+                           ["reading", "zoom", "1-038", "16"])
     assert r.exit_code == 2
     assert "--reason" in r.output
 
@@ -258,6 +258,6 @@ def test_the_ceiling_itself_is_allowed():
 
     assert ZOOM < ZOOM_MAX == 4
     assert ZOOM_STEPS == (ZOOM, ZOOM_MAX)
-    zoom = build_parser().commands["ocr"].commands["zoom"]
+    zoom = build_parser().commands["reading"].commands["zoom"]
     kind = next(p.type for p in zoom.params if "--zoom" in getattr(p, "opts", []))
     assert list(kind.choices) == [2, 4]

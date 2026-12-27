@@ -72,7 +72,7 @@ def test_an_mz_page_is_ordered_by_geometry(page):
 
 
 def test_an_mz_read_of_a_checked_page_takes_its_indices_by_id(page):
-    """So `ocr review`'s and `ocr diff`'s default witness joins the lines the
+    """So `reading review`'s and `reading witness`'s default witness joins the lines the
     review files mean, not the ones at the same place in another file."""
     root, _, mz = page
     got = {r["line_id"]: r["index"] for r in page_lines(mz, root, ref=REF)}

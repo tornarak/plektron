@@ -4,7 +4,7 @@
 #
 # Four rules, each one this pass needs:
 #
-#   1. THE BASH SURFACE IS AN ALLOWLIST: tei patch, tei blocks, ocr numbered,
+#   1. THE BASH SURFACE IS AN ALLOWLIST: tei patch, tei blocks, reading numbered,
 #      zoom and lines, verbs show. One plain command, no --all.
 #   2. ONE WRITE TARGET: a draft under review/PP-NNN/patches/. The store,
 #      tei/patches/, is entered only through `tei patch --commit`, which checks
@@ -81,7 +81,7 @@ if [ -n "$BAD" ]; then
   exit 2
 fi
 
-if printf '%s' "$COMMAND" | grep -qE '^uv run harness (tei (patch|blocks)|ocr (numbered|zoom|lines)|verbs show)( |$)'; then
+if printf '%s' "$COMMAND" | grep -qE '^uv run harness (tei (patch|blocks)|ocr lines|reading (numbered|zoom)|verbs show)( |$)'; then
   case "$COMMAND" in
     *--all*)
       echo "Blocked: no --all form of anything; you set the pages your prompt names, one at a time." >&2
@@ -96,5 +96,5 @@ if printf '%s' "$COMMAND" | grep -qE '^uv run harness (tei (patch|blocks)|ocr (n
   allow "structure patcher running a verb from its closed surface"
 fi
 
-echo "Blocked: your Bash surface is exactly: uv run harness {tei patch|blocks, ocr numbered|zoom|lines, verbs show}, one plain command, no --all. Everything else (generate, seam, rulings, git, python) is not yours. If a tool you need is missing, say so in your report." >&2
+echo "Blocked: your Bash surface is exactly: uv run harness {tei patch|blocks, ocr lines, reading numbered|zoom, verbs show}, one plain command, no --all. Everything else (generate, seam, rulings, git, python) is not yours. If a tool you need is missing, say so in your report." >&2
 exit 2

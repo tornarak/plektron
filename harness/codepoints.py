@@ -1,7 +1,7 @@
 """Name every non-ASCII character in a string, to tell a typed mark from a lookalike
 (U+0131 dotless ı for U+026A small-cap ɪ, combining ring for combining dot-below).
 
-Exposed as `harness proposal codepoints`.
+Exposed as `harness reading codepoints`.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def _foreign_letter(ch: str) -> bool:
 
 def spot_check(s: str) -> list[dict]:
     """`non_ascii`, plus each ASCII letter inside a word that holds a letter of
-    another script — the line as `proposal codepoints` spells it out.
+    another script — the line as `reading codepoints` spells it out.
 
     **An ASCII letter is the thing in doubt there.** The 1900 *Materials* key the tall l
     and w as Latin inside Cyrillic words (`пы́ӈыlте`), and a Latin lookalike in a Russian

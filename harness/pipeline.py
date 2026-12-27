@@ -80,7 +80,7 @@ def english(ref: str, root: Path) -> tuple[str, int, int]:
 
 
 #: The steps that are the editor's, as `next` names them. No session takes one for them.
-EDITORS = {s: f"{s} (editor)" for s in ("leaf mark", "zones edit", "ocr review")}
+EDITORS = {s: f"{s} (editor)" for s in ("leaf mark", "zones edit", "reading review")}
 
 
 def _next(ref: str, root: Path, row: dict, has: dict) -> str:
@@ -110,10 +110,10 @@ def _next(ref: str, root: Path, row: dict, has: dict) -> str:
     if row["ocr"] in ("gt", "llm"):
         return "tei generate"
     if row["decision"]:
-        return "ocr restore"
+        return "reading restore"
     if not row["proposal"]:
-        return "ocr queue"
-    return "ocr publish" if readings_publish(root) else EDITORS["ocr review"]
+        return "reading queue"
+    return "reading publish" if readings_publish(root) else EDITORS["reading review"]
 
 
 def page_state(ref: str, root: Path = Path("."),

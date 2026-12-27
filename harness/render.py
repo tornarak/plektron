@@ -196,7 +196,7 @@ def _table(obj) -> str | None:
 def _sections(obj) -> str | None:
     """A payload built of named sections, drawn as a head block then one table each.
 
-    The same picture as a verb that calls `out()` once per section (`proposal marks`
+    The same picture as a verb that calls `out()` once per section (`reading check --pool`
     hands its sections over in one dict). **Every** value must be a scalar or a
     renderable record list, and at least one a list; else None, and TOON.
     """
@@ -364,7 +364,7 @@ def pager(a):
     Redirects `sys.stdout`, so every print reaches the pager, including `tei validate`'s
     prose, which does not go through `out()`.
 
-    An action declared `pageable=False` is never paged. The servers (`zones edit`, `ocr
+    An action declared `pageable=False` is never paged. The servers (`zones edit`, `reading
     review`) must be: they print a URL and block, and it would sit unread in the pager.
     """
     cmd = os.environ.get("PAGER", DEFAULT_PAGER)

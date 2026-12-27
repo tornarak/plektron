@@ -1,4 +1,4 @@
-"""Routes for the adjudication queue, `harness ocr review`.
+"""Routes for the adjudication queue, `harness reading review`.
 
 The judgement is `harness/review.py`'s: what a span is, what a decision means, and the
 guard that a save names the page it belongs to. The markup is
@@ -38,7 +38,7 @@ def _store(request: Request) -> str:
     store = _session(request).get("store")
     if not store:
         raise HTTPException(500, "no store in this session — a review session is "
-                                 "opened on gt/ocr or mz/ocr by `harness ocr review`")
+                                 "opened on gt/ocr or mz/ocr by `harness reading review`")
     return store
 
 
@@ -89,7 +89,7 @@ def index(request: Request):
     state = _state(request)
     if not state:
         raise HTTPException(404, "no review session — start one with "
-                                 "`harness ocr review PP-NNN`")
+                                 "`harness reading review PP-NNN`")
     cur = next((q["ref"] for q in state if not q["done"]), state[0]["ref"])
     return _render(request, cur)
 
@@ -113,7 +113,7 @@ def issues(request: Request):
     items = _issues(request)
     if not items:
         raise HTTPException(404, "no issue list in this session — start one with "
-                                 "`harness ocr review --issues -`")
+                                 "`harness reading review --issues -`")
     s = _session(request)
     ctx = rv.issues_context(items, _root(request), _store(request),
                             crop_base=f"{BASE}/crop",

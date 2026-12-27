@@ -114,7 +114,7 @@ def find_tasks(root: Path, tasks: Path | None = None) -> list[Path]:
 # when tokens tie. Named for *what arrived*, not for which tool asked.
 #
 # A `refused` call never ran (the guard hook stopped it), so its tokens bought nothing. A
-# `failed` one ran and exited non-zero, which includes a gate doing its job (`proposal
+# `failed` one ran and exited non-zero, which includes a gate doing its job (`reading
 # check`) and is not waste. Never fold the two together.
 CLASSES = ("opening", "raster", "text", "command", "write", "refused", "failed",
            "message", "none")
@@ -432,7 +432,7 @@ def batch(root: Path, tasks: Path | None = None, *, session: str | None = None,
     Scope is the newest session by default, every session under `--all`, and one named
     session under `--session`, which matches the slug or the id, by prefix.
 
-    `--since` sorts ISO stamps lexicographically, as `ocr corrections` does. An agent with
+    `--since` sorts ISO stamps lexicographically, as `reading corrections` does. An agent with
     no stamp is **kept**, its `first` blank, never dropped.
     """
     found = find_tasks(root, tasks)

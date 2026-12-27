@@ -1781,7 +1781,7 @@ def test_a_tier1_alias_links_to_its_card_only_where_the_lexicon_holds_it(server)
 
 
 def test_the_index_links_the_address_and_shows_the_key(server):
-    """The handle key is what a reader types into `lexicon lookup`; it opens nothing."""
+    """The handle key is what a reader types into `reading lookup`; it opens nothing."""
     base, root = server
     _gt(root, "1-042", ["south of Kuluˊči Bay lies the"])
     got = get(base + "/lexicon")

@@ -172,7 +172,7 @@ fingerprint of it as ruled."""),
 # Odd spellings the book does print
 
 `form` stands on `line` just so, however much it looks like a slip: a word the book spells
-two ways, or one quoted in another author's notation. `lexicon conflicts` marks it and
+two ways, or one quoted in another author's notation. `reading check --text` marks it and
 `tei validate` no longer asks about its lookalikes, on that line alone. `note` says how it
 is known."""),
     "figure_number": Table(("page", "box"), ("number",), """\

@@ -1,4 +1,4 @@
-"""`proposal marks`, the character-distribution check. Four traps in it:
+"""`reading check --pool`, the character-distribution check. Four traps in it:
 
 - `g̣` is `g` + U+0323, so every dotted `g` also contains a bare one, which has to be
   subtracted or the `rare` arm switches itself off.
@@ -447,7 +447,7 @@ def test_the_shipped_config_loads_and_is_nfd():
     assert cfg["contrasts"][0]["expected"] == G_DOT
 
 
-# --- folded into `proposal check` ---------------------------------------------
+# --- folded into `reading check` ---------------------------------------------
 
 def test_check_gates_on_a_rare_form(tmp_path):
     from harness.proposal_check import check

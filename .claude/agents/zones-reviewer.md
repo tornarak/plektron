@@ -35,7 +35,7 @@ exits 1 (the queue is out): say so and stop, never pick a page yourself.
    indices whose vertical centre it holds, the lines **no band** holds, any
    **uncovered** ink, and the declared types. **The types' descriptions are the rules**,
    with your prompt's conventions over them. Read both whole the first time.
-2. **`uv run harness ocr numbered REF --zones mz --root ROOT`**, then Read
+2. **`uv run harness reading numbered REF --zones mz --root ROOT`**, then Read
    `review/REF/numbered.png`. Line indices are in the left gutter; each band is a
    bracket in the right gutter with its number and its type's key.
 3. **Go down the page and judge every band yourself, from the image:**
@@ -51,7 +51,7 @@ exits 1 (the queue is out): say so and stop, never pick a page yourself.
    - Is every printed line in a band, and the right one? Text left outside every band
      would be missing from the page, and nothing later can see that.
 4. **Where the composite is too small to settle it, look closer**:
-   `uv run harness ocr zoom REF N@0 --reason "indent?" --root ROOT`. `N@0` is the head
+   `uv run harness reading zoom REF N@0 --reason "indent?" --root ROOT`. `N@0` is the head
    of line N, where an indent shows.
 5. **Write `review/REF/zones.json`** (below) with the Write tool.
 6. **`uv run harness zones verdict REF --root ROOT`** must exit 0; it prints why it does

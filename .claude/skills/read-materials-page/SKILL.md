@@ -10,10 +10,10 @@ root with `--root jesup/bogoras-materials`, which is where the readers inherit i
 
 **The reading contract is `.claude/agents/materials-reader.md`, whole**: the pass,
 the keying conventions and the editor's rulings. It is not repeated here. To do
-a page yourself, follow it as written, skipping only `ocr claim`.
+a page yourself, follow it as written, skipping only `reading claim`.
 
-**Dispatching a batch** is `dispatch.md` beside this file: `ocr queue`, one
-`materials-reader` per page with the one prompt it prints, `ocr reconcile`. The
+**Dispatching a batch** is `dispatch.md` beside this file: `reading queue`, one
+`materials-reader` per page with the one prompt it prints, `reading reconcile`. The
 text's manifest names its reader (`project.json` `reader`), which is how those
 verbs know this track from *The Chukchee*'s.
 
@@ -22,7 +22,7 @@ verbs know this track from *The Chukchee*'s.
 The readers cannot see each other, and the editor reads no Russian, so this is
 the last look a Russian line gets. Per page:
 
-- `proposal check REF` exits 0, and `corpus normalize` is clean on the batch.
+- `reading check REF` exits 0, and `corpus normalize` is clean on the batch.
 - Every `doubt` is one the contract allows: a mark or letter the rules do not
   cover, or a native form the scan leaves open. A `doubt` on a ruled letter, or
   on Russian, is the reader handing its work on: settle it at the scan.
@@ -40,7 +40,7 @@ the last look a Russian line gets. Per page:
   the contract forbids a key where the scan leaves the form open. Read that
   letter yourself and key what the print sets. 1-220 l4 reached the editor as
   the key `Кэ́lє` with a doubt on its vowel; the print has `Кє́lє`. Read each
-  against the glyph key under the sheet (`ocr key`; at 4× name the set,
+  against the glyph key under the sheet (`reading key`; at 4× name the set,
   `--key q` or `--key Q`), which is the face's print, not a description of it.
 - **A lone mark is a speck until its shape and seat match the face's accent**,
   which is the key's set `a` under every 2× sheet.
@@ -54,9 +54,9 @@ the last look a Russian line gets. Per page:
   whose dot a reader keyed and the coordinator let stand.
 - **Every `н` and `п` in a native form gets a corpus check** (the editor,
   2026-11-29; the contract's rule, run again across the batch).
-  `proposal marks` folds the pair (`en-pe` in `config/marks.json`), so its
+  `reading check --pool` folds the pair (`en-pe` in `config/marks.json`), so its
   `conflict` rows are the batch's н/п spellings against the store and against
-  each other; `lexicon conflicts` is the same over all of `gt/ocr/`. For each
+  each other; `reading check --text` is the same over all of `gt/ocr/`. For each
   form, look up both spellings and the stem, and read the counterpart. A split
   goes to the editor as a `doubt` naming both spellings and their pages, and the
   editor keys what the print sets: the check finds the question, it does not
@@ -68,11 +68,11 @@ the last look a Russian line gets. Per page:
 - The same name across the batch's pages is spelled one way, or the difference
   is in a `doubt`. Readers in one batch do not see each other's forms, so this is
   the only place two spellings meet before the editor's queue.
-- No block of boxes sits a line off its print. `ocr gaps` shows it as a
+- No block of boxes sits a line off its print. `reading gaps` shows it as a
   full-width band in the text column: one printed line with no box, and one box
-  of the block on blank paper or a rule. The editor draws the missing box in
-  `ocr edit`; then `proposal shift REF FIRST LAST --into N --move down|up` moves
-  the block's entries, and `proposal set` gives the vacated box `artifact` and
+  of the block on blank paper or a rule. Give it its box
+  with `reading add`; then `reading shift REF FIRST LAST --into N --move down|up` moves
+  the block's entries, and `reading set` gives the vacated box `artifact` and
   why. `1-432`, `1-342`; a sweep on 2026-12-01 found `1-361` and `1-423` (body)
   and `1-363` (footnotes) among the unread pages. Draw the page first: a block
   only *half* a line high (`1-387`'s footnotes) has every box on its own line,
@@ -81,11 +81,11 @@ the last look a Russian line gets. Per page:
 Then the editor reviews the batch **in two passes, doubts first** (the editor,
 2026-11-21):
 
-1. `ocr review --doubts REF …` — every `doubt` line of the batch on one
+1. `reading review --doubts REF …` — every `doubt` line of the batch on one
    document, each under the reader's note, each needing a ruling. A doubt read
    mid-page is one the editor has to carry through everything else on it; here
    it is the only question on screen. The save is a *partial* decision.
-2. `ocr review REF …` — each page whole, in its natural flow, with the doubt
+2. `reading review REF …` — each page whole, in its natural flow, with the doubt
    rulings shown as decided. This save completes the decision.
 
 **Never hand over one pass without the other**, and say in the hand-off which
@@ -98,7 +98,7 @@ editor, 2026-11-24). A note is often a request — "corpus check again", "check
 graphs", "scan for barred l occurrences" — and one asked in the doubts pass is
 answered before the page pass opens. Report each with what you did about it.
 1-083 l6, 1-107 l16 and 1-146 l9 asked for checks across three batches, and none
-was read until the editor said so. Then `ocr restore … --commit` once the
+was read until the editor said so. Then `reading restore … --commit` once the
 editor has saved the second pass. **Restore before dispatching the next batch**: the next lookup
 sees only restored pages.
 
@@ -110,7 +110,7 @@ against the scan (`#llm` until then, whatever both copies say). What a page
 contributes to this text's own dictionary is its `native` list, with the gloss
 where the prose gives one, in a `semantic` note.
 
-`harness ocr review` shows each line's `native` forms and confines the page's
+`harness reading review` shows each line's `native` forms and confines the page's
 queue to those lines, the `doubt` lines and any line outside the prose alphabet;
 the standing prose is shown dimmed and never saved as the editor's. Its keyboard
 is this text's `config/keyboard.json`, phonetic Cyrillic with the notation's

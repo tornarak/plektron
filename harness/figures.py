@@ -200,7 +200,7 @@ def read_blocks(path: Path, with_points: bool = False) -> list[dict]:
 
     `with_points` adds the block's raw `Shape/Polygon@POINTS` string, for the validators
     that check a block really is the rectangle its bbox implies. Off by default, or it
-    would surface in `harness tei context`'s figure list.
+    would surface in `harness reading context`'s figure list.
     """
     if not Path(path).exists():
         return []
@@ -2771,7 +2771,7 @@ def compose_sheets(items, out_dir: Path, per_sheet: int = 10, prefix: str = "she
     `max_h` caps a sheet's height as well as its strip count; see `_chunk_sheets`.
 
     `footer`, an image as wide as the sheet, is pasted under the strips of every sheet and
-    paid for out of `max_h`: `ocr zoom` hangs the glyph key there (`glyph_key.footer`).
+    paid for out of `max_h`: `reading zoom` hangs the glyph key there (`glyph_key.footer`).
 
     **`producer` is the caller's, because only the caller knows what was cut.** Each sheet
     takes that record with its own `n` and its first and last label, which join a sheet

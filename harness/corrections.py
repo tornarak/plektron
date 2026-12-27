@@ -4,7 +4,7 @@ Two ink checks run over these pages and ask **different questions**:
 
 - `zones check --ink`: is this ink inside any zone? Ink outside every zone is a defect
   in the zoning.
-- `ocr gaps`: is this ink inside any line? Ink no `TextLine` covers is a dropped line,
+- `reading gaps`: is this ink inside any line? Ink no `TextLine` covers is a dropped line,
   invisible to every text-level check because the text that is there is correct.
 
 **So each has its own exemption file, never merged**: in one file, a band marked "scanner
@@ -15,9 +15,9 @@ editor shows the other's layer.
 not; a zone-layer ruling settles only what is outside every zone. A line ruling is not
 confined to zones because the two checks do not see the same ink: `zones.uncovered_ink`
 masks coverage by row and `lines.line_gaps` by box, so a band *beside* a zone (`1-034`)
-is reported only by the second, and `ocr edit` is the only place to rule on it.
+is reported only by the second, and `reading omit` is the only place to rule on it.
 
-But `ocr edit` refuses a *correction* (a drawn line) outside every zone, naming
+But `reading add` refuses a *correction* (a drawn line) outside every zone, naming
 `zones edit`: a line inside no region would mean a region is missing.
 
 The mechanism both layers share lives here, and `zones.py` calls it for its own
@@ -40,7 +40,7 @@ INK_EXEMPT_JSON = "_ink_exempt.json"
 
 
 # Provenance travelling with the data, as `zones.ID_PREFIX` does. A line whose id starts
-# with this was made by a human: drawn in `ocr edit` over ink the segmenter left unboxed,
+# with this was given its box by hand: `reading add` over ink the segmenter left unboxed,
 # or split off by `split_line`.
 CORR_ID_PREFIX = "corr_"
 
@@ -183,6 +183,91 @@ def save_lines(ref: str, boxes: list[dict], root: Path = Path("."),
     return {"ref": ref, "path": str(p), "lines": len(boxes), "removed": False}
 
 
+# --------------------------------------------------------------- adding a line
+
+def _page_alto(ref: str, root: Path) -> Path:
+    """The page's own lines, `gt/ocr/`'s where a human has been through them."""
+    name = f"{stem_for(ref, root)}.xml"
+    gt = Path(root) / "gt" / "ocr" / name
+    return gt if gt.exists() else Path(root) / "mz" / "ocr" / name
+
+
+def _raster_lines(ref: str, root: Path) -> list[dict]:
+    """The page's lines with their boxes in raster coordinates, `added` where one is a
+    correction's."""
+    from .lines import page_lines
+    from .zones import raster_size
+    alto = _page_alto(ref, root)
+    if not alto.exists():
+        return []
+    page = etree.parse(str(alto)).find(".//{*}Page")
+    w, h = raster_size(ref, root)
+    sx, sy = w / float(page.get("WIDTH") or w), h / float(page.get("HEIGHT") or h)
+    return [{"index": int(r["index"]), "added": r["src"] == "corr",
+             "x0": r["hpos"] * sx, "x1": (r["hpos"] + r["width"]) * sx,
+             "y0": r["vpos"] * sy, "y1": (r["vpos"] + r["height"]) * sy}
+            for r in page_lines(alto, root, ref=ref) if r.get("hpos") is not None]
+
+
+def _centre_in(a: dict, b: dict) -> bool:
+    return (b["x0"] <= (a["x0"] + a["x1"]) / 2 <= b["x1"]
+            and b["y0"] <= (a["y0"] + a["y1"]) / 2 <= b["y1"])
+
+
+def _box(edges: dict[str, int]) -> dict[str, int]:
+    box = {k: int(edges[k]) for k in ("x0", "x1", "y0", "y1")}
+    if not (0 <= box["x0"] < box["x1"] and 0 <= box["y0"] < box["y1"]):
+        raise ValueError(f"an empty box, {box}")
+    return box
+
+
+def add_line(ref: str, edges: dict[str, int], root: Path = Path("."),
+             commit: bool = False, withdraw: bool = False) -> dict:
+    """Give a printed line the segmenter missed a box in `gt/lines/`, holding no text.
+
+    **Refused in no zone**: ink no region covers means the zoning missed a region, and a
+    line recorded inside none would leave it missing. Refused too over a line that is
+    there, whose box `box_line` moves. `withdraw` takes back the added line with this
+    centre, unless it holds text by now. Report by default; `commit` writes.
+    """
+    from .lines import _band_zone
+    from .zones import has_zones, raster_size, read_zones
+    ref, box = norm_ref(ref), _box(edges)
+    have = load_lines(ref, root)
+    rep = {"ref": ref, **box, "commit": commit}
+    if withdraw:
+        hit = [r for r in have if _centre_in(box, r)]
+        if not hit:
+            raise ValueError(f"{ref}: no added line at {box}")
+        if any(r["text"] for r in hit):
+            raise ValueError(f"{ref}: the line there is keyed, {hit[0]['text']!r}; a line "
+                             "that is read is not withdrawn")
+        if commit:
+            save_lines(ref, [r for r in have if r not in hit], root, withdraw=True)
+        return {**rep, "withdrawn": len(hit)}
+    w, h = raster_size(ref, root)
+    if box["x1"] > w or box["y1"] > h:
+        raise ValueError(f"{ref}: {box} leaves the page, {w}×{h}")
+    if not has_zones(ref, root):
+        raise ValueError(f"{ref} has no zoning, and a line is added inside a zone: key it "
+                         f"in `harness zones edit {ref}` first")
+    zone = _band_zone({"hpos": box["x0"], "vpos": box["y0"],
+                       "width": box["x1"] - box["x0"],
+                       "height": box["y1"] - box["y0"]}, read_zones(ref, root))
+    if not zone:
+        raise ValueError(f"{ref}: {box} lies in no zone, so it is the zoning that is short: "
+                         f"draw the zone in `harness zones edit {ref}`, or say the ink is "
+                         "no type with `harness reading omit --kind ink`")
+    over = [r["index"] for r in _raster_lines(ref, root)
+            if _centre_in(box, r) or _centre_in(r, box)]
+    if over:
+        raise ValueError(f"{ref}: {box} lies over line {', '.join(map(str, over))}, which "
+                         "is there already; `harness reading box` moves its edges")
+    if commit:
+        save_lines(ref, [*have, box], root)
+    return {**rep, "zone": zone}
+
+
 # --------------------------------------------------------------- splitting a line
 
 #: Half-width of the strip at the cut that must hold no ink: a cut through a
@@ -197,13 +282,13 @@ def split_line(ref: str, index: int, at: int, before: str, root: Path = Path("."
     `1-100`'s colour list is the case: two columns, four rows boxed across both. **The
     left part keeps the line's identity** (`index`, `@ID`), its box cut at x `at` and its
     text cut before `before`; **the right part becomes a line of its own**, under a
-    `corr_` id, straight after the left, from where `ocr move` can take it.
+    `corr_` id, straight after the left, from where `reading move` can take it.
 
     **Nothing is retyped**: the text is divided at a substring that must occur once in
     the line and not at its start. **The cut must fall on bare paper**: no ink in the
     strip `SPLIT_CLEAR_PX` either side of `at` across the line's height, on the scan.
 
-    `review/<ref>/decision.json` is split with it, each half noted, or a revision `ocr
+    `review/<ref>/decision.json` is split with it, each half noted, or a revision `reading
     restore` would put the merged line back; every key after the line moves down one
     (`line_order.rekey`). Report by default; `commit` writes.
     """
@@ -413,27 +498,43 @@ def box_line(ref: str, index: int, edges: dict[str, int | None], note: str,
     return rep
 
 
-def omit_column(ref: str, x0: int, x1: int, y0: int, y1: int, note: str,
-                root: Path = Path("."), commit: bool = False) -> dict:
-    """Rule a column of type deliberately not transcribed: `untranscribed`, the
-    third disposition of `gt/lines/_ink_exempt.json`.
+def omit_ink(ref: str, edges: dict[str, int], kind: str, note: str,
+             root: Path = Path("."), commit: bool = False, by: int | None = None,
+             withdraw: bool = False) -> dict:
+    """Say why a patch of ink has no line of its own: `clean_regions`' three dispositions.
 
-    `1-203`'s oath sets the Chukchi beside its Russian, and the edition keys only the
-    Russian. A zone is a full-width band, so a `DiscardZone` cannot say this of one
-    column; `tei generate` sets a `<gap>` where it stands.
+    `ink` is no type at all; `keyed` is type line `by` already holds; `column` is type
+    deliberately not transcribed. `1-203`'s oath sets the Chukchi beside its Russian, and
+    the edition keys only the Russian. A zone is a full-width band, so a `DiscardZone`
+    cannot say this of one column; `tei generate` sets a `<gap>` where it stands.
 
-    **Refused where a line with text lies wholly inside the column**, which would say it
-    was transcribed. An empty line there may stand, and so may one whose box runs across
-    the gutter into the keyed column (`1-204`'s margin numbers).
+    **A column is refused where a line with text lies wholly inside it**, which would say
+    it was transcribed. An empty line there may stand, and so may one whose box runs across
+    the gutter into the keyed column (`1-204`'s margin numbers). `withdraw` takes back the
+    ruling with this box.
     """
-    ref = norm_ref(ref)
-    region = clean_regions(ref, [{"x0": x0, "x1": x1, "y0": y0, "y1": y1,
-                                  "note": note, "untranscribed": True}])[0]
-    alto = Path(root) / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
-    if not alto.exists():
-        raise ValueError(f"{ref}: no gt/ocr/ page")
+    ref, box = norm_ref(ref), _box(edges)
+    have = load_ink_exempt(root).get(ref, [])
+    if withdraw:
+        hit = [r for r in have if {k: r.get(k) for k in box} == box]
+        if not hit:
+            raise ValueError(f"{ref}: no such ruling, at {box}")
+        if commit:
+            set_ink_exempt(ref, [r for r in have if r not in hit], root)
+        return {"ref": ref, "withdrawn": hit, "commit": commit}
+    if (kind == "keyed") != (by is not None):
+        raise ValueError("--by names the line that holds the ink, and goes with "
+                         "--kind keyed alone")
+    said = {"ink": {}, "keyed": {"covered_by": by}, "column": {"untranscribed": True}}[kind]
+    region = clean_regions(ref, [{**box, "note": note, **said}])[0]
+    alto = _page_alto(ref, root)
+    if kind != "ink" and not alto.exists():
+        raise ValueError(f"{ref}: no page of lines to check this against")
+    if kind == "keyed" and by not in {r["index"] for r in _raster_lines(ref, root)}:
+        raise ValueError(f"{ref} has no line {by}")
     inside = []
-    for i, tl in enumerate(etree.parse(str(alto)).iter("{*}TextLine")):
+    for i, tl in enumerate(etree.parse(str(alto)).iter("{*}TextLine")
+                           if kind == "column" else ()):
         x, w = int(tl.get("HPOS")), int(tl.get("WIDTH"))
         cy = int(tl.get("VPOS")) + int(tl.get("HEIGHT")) / 2
         text = "".join(s.get("CONTENT") or "" for s in tl.iter("{*}String")).strip()
@@ -444,7 +545,6 @@ def omit_column(ref: str, x0: int, x1: int, y0: int, y1: int, note: str,
         raise ValueError(f"{ref}: line(s) {', '.join(map(str, inside))} are keyed "
                          "inside the column — a transcribed line there contradicts "
                          "the ruling")
-    have = load_ink_exempt(root).get(ref, [])
     rep = {"ref": ref, "ruling": region, "commit": commit}
     if region in have:
         rep["already"] = True
@@ -495,7 +595,7 @@ def clean_regions(ref: str, regions: list[dict] | None) -> list[dict]:
     **Three dispositions.** Bare, a ruling says *not type*: a smudge, a gutter blob,
     offset from the facing page. `covered_by: N` says *type, and already keyed*: ink of
     line N that N's box cut off, for a box a human leaves as it is (one that plainly
-    misses its ink can be corrected with `ocr box`). `untranscribed` says *type, and
+    misses its ink can be corrected with `reading box`). `untranscribed` says *type, and
     deliberately not keyed*, and needs `x0`/`x1`.
     """
     clean = []

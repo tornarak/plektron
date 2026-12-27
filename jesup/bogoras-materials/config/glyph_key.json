@@ -1,5 +1,5 @@
 {
-  "_doc": "The glyph key `ocr zoom` hangs under its sheets (harness/glyph_key.py): the face's own print of the letters readers confuse, each cell cut from a line of gt/ocr/. `x` is [x0, x1] in ALTO coordinates, read off `ocr key --ruler REF N`; the height is the line's, cut to the row's ink. A cell without `ruled` is a draft, shown by `ocr key` and attached to no sheet. `default` is the sets a 2x sheet carries unasked, one row's worth; the others are `ocr zoom --key ID`. Only intact shapes: a н whose crossbar the scan lost is not a key to anything.",
+  "_doc": "The glyph key `reading zoom` hangs under its sheets (harness/glyph_key.py): the face's own print of the letters readers confuse, each cell cut from a line of gt/ocr/. `x` is [x0, x1] in ALTO coordinates, read off `reading key --ruler REF N`; the height is the line's, cut to the row's ink. A cell without `ruled` is a draft, shown by `reading key` and attached to no sheet. `default` is the sets a 2x sheet carries unasked, one row's worth; the others are `reading zoom --key ID`. Only intact shapes: a н whose crossbar the scan lost is not a key to anything.",
   "default": ["q", "l", "a"],
   "sets": [
     {"id": "q", "label": "ӄ ђ к", "cells": [

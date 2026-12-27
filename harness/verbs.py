@@ -51,7 +51,7 @@ def lookup(query: str, root: Path | None = None) -> dict:
     """One action, or a whole group, or the list of what there is.
 
     `""` lists every action name and nothing else. `"ocr"` returns that group's entries
-    plus Conventions, the rules that hold across every action. `"ocr zoom"` returns one
+    plus Conventions, the rules that hold across every action. `"reading zoom"` returns one
     entry. An unknown name raises, naming the near misses.
     """
     all_ = entries(root)

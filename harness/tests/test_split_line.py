@@ -1,4 +1,4 @@
-"""`ocr split`: one gt/ocr/ line the segmenter ran across a gutter, parted in two."""
+"""`reading split`: one gt/ocr/ line the segmenter ran across a gutter, parted in two."""
 from __future__ import annotations
 
 import json

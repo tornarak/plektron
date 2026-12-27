@@ -131,7 +131,7 @@ def register(cli):
                help="adjudicate the captions the two readings disagree on, in "
                "the browser — every one in a single document, each with its own "
                "strip and what the store already holds beside the box. This is "
-               "`ocr review --issues` with a different block builder and a "
+               "`reading review --issues` with a different block builder and a "
                "different store: same page, same palette, same keyboard, same "
                "all-or-nothing and prior-text guards, because adjudicating "
                "flagged fields from many pages at once is the same act whatever "
@@ -158,7 +158,7 @@ def register(cli):
              "caption, so a whole one costs several images")
     opt(p, "--reason", required=True,
         help="which glyph, and what you are trying to settle — in a few words, "
-             "recorded with the call. Required for `ocr zoom`'s reason: a zoom "
+             "recorded with the call. Required for `reading zoom`'s reason: a zoom "
              "nobody has to justify is one nobody counts, and the pages that "
              "failed there did so at 59 and 81 crops apiece, each individually "
              "plausible. Naming the question before the call is also what "

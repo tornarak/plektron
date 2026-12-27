@@ -23,7 +23,7 @@ mentioned on, and `entity occurrences --all` shows an unwitnessed entry as 0 and
 **This store is also the corpus's proper-noun dictionary.** It suppresses `lexicon_miss`
 and no other detector.
 
-**One matcher** (`match`): `harness tei generate` links what clears the bar, `harness tei
+**One matcher** (`match`): `harness tei generate` links what clears the bar, `harness reading
 context` shows every hit, and `harness tei validate` re-derives each `#mz` link on every
 run. A second implementation of the rule could drift from it unseen.
 """
@@ -845,7 +845,7 @@ def auto_forms(idx: dict[str, list[dict]]) -> dict[str, str]:
     - **the claim is ratified.** No machine link rests on a proposed entry.
 
     What fails any of the three is still surfaced, as a candidate comment in the
-    generated page and a row in `tei context`.
+    generated page and a row in `reading context`.
     """
     out = {}
     for form, claims in idx.items():

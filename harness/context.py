@@ -1,5 +1,5 @@
 """Assemble the per-page input contract: everything about a page that is not in
-the page itself (`tei context`, and what `tei validate` reads back).
+the page itself (`reading context`, and what `tei validate` reads back).
 
 Everything here is deterministic. A reader consumes this; it never re-derives it.
 Repo layout assumed:  scans/chukchi-PP-NNN.png   gt/fig/chukchi-PP-NNN.xml
@@ -163,14 +163,14 @@ def _ocr_lines(ocr_path: Path, root: Path = Path("."),
     """OCR lines by ALTO `index`, the targets an optional Tier-1 `@facs` cites.
 
     Read from the ALTO the page was built from; a pointer is resolved with
-    `harness ocr zoom REF <index>`.
+    `harness reading zoom REF <index>`.
 
     **`APPARATUS_ZONES` are omitted**: `@facs` cites the line a Tier-1 span was read from,
     and a running head, a folio and a signature line are not in the body. A caption line
     stays: it leaves the body, but it is citable.
 
     `index` is an identity assigned by ALTO document order, never a position in this list,
-    and is the key `ocr zoom` and `detector_flags` use. It does not resolve as a TEI URI:
+    and is the key `reading zoom` and `detector_flags` use. It does not resolve as a TEI URI:
     the corpus has no `<facsimile>`.
     """
     from .lines import page_lines
@@ -202,7 +202,7 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     **One token per handle**; no span in the corpus runs over several.
 
     `line` is the ALTO line index, the same identity `ocr_lines` and `detector_flags`
-    carry, so a term resolves with `harness ocr zoom REF <line> --store gt`.
+    carry, so a term resolves with `harness reading zoom REF <line> --store gt`.
 
     **`keys=False` omits the `key` column**, which is then absent rather than empty:
     `key: ""` is a claim that the form has none (`_with_keys`).
@@ -281,7 +281,7 @@ def _with_keys(rows: list[dict], root: Path) -> list[dict]:
 
     **`index` addresses this page and `key` addresses the corpus**: `{key}` is what a
     ruling, a note or an alias names the form by. A word the book spells two ways has a
-    key for each spelling; only a page reader's `lexicon lookup` declines to choose."""
+    key for each spelling; only a page reader's `reading lookup` declines to choose."""
     from .names import key_of
     return [{**r, "key": key_of(r["text"], root)} for r in rows]
 

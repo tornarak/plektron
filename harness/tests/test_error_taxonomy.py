@@ -44,7 +44,6 @@ def test_the_walk_actually_finds_the_known_classes():
     found = {n for n, _ in _project_exceptions()}
     for expected in ("harness.entities.Malformed", "harness.lexicon.Malformed",
                      "harness.dispatch.Unready", "harness.generate.Unready",
-                     "harness.lines_config.ConfigError",
                      "harness.zones_config.ConfigError",
                      "harness.marks.MarksConfigError",
                      "harness.speech.Unspeakable"):

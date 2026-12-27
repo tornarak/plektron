@@ -45,7 +45,7 @@ def test_a_call_that_named_no_line_still_counts_as_a_call(tmp_path):
 
 
 def test_an_empty_page_summarises_rather_than_failing(tmp_path):
-    """`ocr calls` runs over pages nobody has opened; the ref comes back normalised."""
+    """`reading calls` runs over pages nobody has opened; the ref comes back normalised."""
     s = calls.call_summary("3-4", root=tmp_path)
     assert s == {"ref": "3-004", "calls": 0, "zooms": 0, "at_4x": 0,
                  "lines_opened": 0, "repeats": 0, "no_reason": 0}

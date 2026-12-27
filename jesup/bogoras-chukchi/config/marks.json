@@ -1,5 +1,5 @@
 {
-  "_provenance": "Contrast pairs and thresholds for harness proposal marks. Priors are NOT here: they are derived from gt/ocr/ at run time (detectors.native_corpus), so the check recalibrates as the store grows rather than carrying a number that goes stale unnoticed — and it did: the shares below were first measured over 29 Tier-1-carrying pages and the store now holds 476, while the check itself needed no edit. Every share is a DATED observation supporting the decision to list a contrast, never a threshold the code reads. Re-measured 2026-08-21 over 476 Tier-1-carrying pages, 1488 distinct folded forms.",
+  "_provenance": "Contrast pairs and thresholds for harness reading check --pool. Priors are NOT here: they are derived from gt/ocr/ at run time (detectors.native_corpus), so the check recalibrates as the store grows rather than carrying a number that goes stale unnoticed — and it did: the shares below were first measured over 29 Tier-1-carrying pages and the store now holds 476, while the check itself needed no edit. Every share is a DATED observation supporting the decision to list a contrast, never a threshold the code reads. Re-measured 2026-08-21 over 476 Tier-1-carrying pages, 1488 distinct folded forms.",
   "contrasts": [
     {
       "name": "g-dot",

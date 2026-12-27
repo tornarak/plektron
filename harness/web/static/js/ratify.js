@@ -12,7 +12,7 @@ document.addEventListener('click', async ev => {
   const r = await fetch(B + '/ratify', {method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({id: b.dataset.id})});
-  // Status before parsing, as `save()` in `lines.js` does: a refusal is JSON
+  // Status before parsing, as every save here does: a refusal is JSON
   // (`{"error": …}`), but anything that raises on the server may answer with a page.
   if (!r.ok) {
     let why = r.statusText;

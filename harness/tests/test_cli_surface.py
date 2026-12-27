@@ -33,7 +33,7 @@ _FENCE = re.compile(r"^```\n(.*?)^```", re.M | re.S)
 _FLAG = re.compile(r"^(--[\w-]+)", re.M)
 # On every action by construction, and held by test_every_action_takes_the_globals.
 # Only a flag that means something on every action belongs here; `--jobs` does not
-# (`_common.add_jobs`). `--pager` is on `zones edit` and `ocr review` too, which
+# (`_common.add_jobs`). `--pager` is on `zones edit` and `reading review` too, which
 # refuse it because they block on a server.
 GLOBALS = {"--root", "--json", "--toon", "--pager"}
 
@@ -177,7 +177,7 @@ def test_the_output_modes_are_exclusive(capsys):
         assert {"json", "toon"} in pairs, \
             f"{gname} {aname}: --json/--toon are not constrained"
 
-    assert main(["lexicon", "marks", "--json", "--toon"]) == 2
+    assert main(["reading", "counts", "marks", "--json", "--toon"]) == 2
     err = capsys.readouterr().err
     assert "--json" in err and "--toon" in err and "mutually exclusive" in err
 
@@ -242,8 +242,8 @@ def test_a_flag_retired_under_a_live_action_is_still_caught(parser_surface):
     s = parser_surface
     assert check_renamed(["ocr", "lines", "1-048", "--from", "gt/ocr"], s) == \
         "ocr lines --store gt|mz"
-    assert check_renamed(["ocr", "review", "1-048", "--from", "mz/ocr"], s) == \
-        "ocr review --store gt|mz"
+    assert check_renamed(["ocr", "text", "1-048", "--from", "mz/ocr"], s) == \
+        "ocr text --store gt|mz"
     # No action named: the placeholder degrades rather than crashing.
     assert "<action>" in check_renamed(["ocr", "--from", "gt/ocr"], s)
 
@@ -262,38 +262,36 @@ SINGLE_REF_OK = {
     ("lexicon", "counterpart"):
         "the ref says whose record the counterparts shown are appended to, and "
         "a reader holds one page; the forms after it are the plural",
-    ("tei", "context"):
+    ("reading", "context"):
         "the payload is one page's collation prompt, built to hand to one model "
         "for one page; a merged stream is not consumable by what it exists for",
-    ("ocr", "dispatch"):
-        "the same — one page's reading prompt, handed to one agent. Concatenating "
-        "two would produce a text that names two refs and instructs on neither",
-    ("proposal", "set"):
-        "LINE/--field/--value name one entry of one proposal",
+    ("reading", "set"):
+        "LINE/--field/--value name one entry of one proposal, and a line index is "
+        "an identity belonging to exactly one page",
     ("tei", "transpose"):
         "--first and --second name two lines of one page, which a second ref "
         "could not hold",
     ("tei", "erratum"):
         "--line/--printed/--corrected name one string on one line of one page; a "
         "second ref would need its own line and correction, which is a second call",
-    ("ocr", "split"):
+    ("reading", "split"):
         "LINE/--at/--before name one cut in one line of one page; a second ref "
         "would need its own line, x and text, which is a second call",
-    ("ocr", "move"):
+    ("reading", "move"):
         "LINE and --before/--after name two lines of one page, and a line index "
         "is an identity belonging to exactly one page",
-    ("ocr", "box"):
+    ("reading", "box"):
         "LINE and its edges are one box on one page; a second ref would need its "
         "own line and its own measurements, which is a second call",
     ("translation", "note"):
         "--unit and --after name one unit and a phrase of one page's English; "
         "another page's is a second call",
-    ("ocr", "omit"):
-        "the edges are one column measured on one page; another page's column is "
+    ("reading", "add"):
+        "the edges are one line measured on one page, which `omit`'s are too",
+    ("reading", "omit"):
+        "the edges are one patch measured on one page; another page's patch is "
         "its own measurement, which is a second call",
-    ("proposal", "replace"):
-        "the same; a line index is an identity belonging to exactly one page",
-    ("proposal", "shift"):
+    ("reading", "shift"):
         "the same; FIRST, LAST and --into are line indices of one page",
 }
 
@@ -307,21 +305,18 @@ NO_ALL_OK = {
     ("ocr", "crops"):
         "expensive in time and disk, and written per page by a pass working on "
         "that page; a corpus form is a great many bytes nobody asked for",
-    ("ocr", "sheets"): "the same as crops",
-    ("ocr", "numbered"):
+    ("reading", "sheets"): "the same as crops",
+    ("reading", "numbered"):
         "the same as crops — one composite per page, written by the pass reading "
         "that page. 832 of them is a gigabyte nobody asked for",
-    ("ocr", "zoom"): "magnifies selected lines *of* a page",
+    ("reading", "zoom"): "magnifies selected lines *of* a page",
     ("zones", "bands"):
         "one page's rule file, numbered for the agent about to edit it; every "
         "band of the book at once is a table no reviewer reads, and `propose` "
         "already reports the corpus",
-    ("ocr", "witness"):
-        "sets the lines of a page side by side for the reader working on that "
-        "page; every line of the book at once is a reading nobody is doing",
     ("zones", "delete"):
         "un-keying the whole ground-truth store must not be one flag away from a "
-        "command someone types. `ocr clean` has --all because it deletes only "
+        "command someone types. `reading clean` has --all because it deletes only "
         "derived output; this deletes authored work",
     ("zones", "mark"):
         "one kind for the whole book is not a ruling anyone means, and a leaf "
@@ -336,19 +331,19 @@ NO_ALL_OK = {
     ("tei", "seam"):
         "--continues/--fresh asserts something about THIS seam; a corpus-wide "
         "'everything continues' is not a claim anyone could mean",
-    ("ocr", "queue"):
+    ("reading", "queue"):
         "a batch is what you are about to spend that many agents on, so it is "
         "named page by page and never implied. `--all` here would deal out every "
         "unread page in the corpus to however many readers happened to be "
         "dispatched, and the ones nobody claimed would sit in the queue looking "
         "queued",
-    ("ocr", "reconcile"):
+    ("reading", "reconcile"):
         "it checks the batch that was just dealt, and the refs are the claim "
         "being made — that THESE pages went out. Reconciling 'everything' cannot "
         "distinguish a page this batch lost from one never sent",
-    ("tei", "queue"): "the same as `ocr queue`, and for the same reason",
-    ("tei", "reconcile"): "the same as `ocr reconcile`",
-    ("zones", "reconcile"): "the same as `ocr reconcile`",
+    ("tei", "queue"): "the same as `reading queue`, and for the same reason",
+    ("tei", "reconcile"): "the same as `reading reconcile`",
+    ("zones", "reconcile"): "the same as `reading reconcile`",
 }
 
 
@@ -384,6 +379,7 @@ def test_a_plural_action_has_a_corpus_form_unless_declared_otherwise(parser_surf
 # Actions whose empty invocation is a cheap default and not a sweep of the corpus.
 STAR_WITHOUT_ALL_OK = {
     ("verbs", "show"): "lists the action names; touches no store",
+    ("reading", "queue"): "refused without --order, whose no refs is every unread page",
     ("ruling", "review"): "refused: it takes named rows or a --round",
     ("find", "authority"): "lists edition/authorities.json; walks no store",
 }

@@ -7,7 +7,7 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
 
 ## Before reading
 
-- [ ] `ocr gaps PP-NNN` run; each `exempted` band read **with its `reason`** —
+- [ ] `reading gaps PP-NNN` run; each `exempted` band read **with its `reason`** —
       `not_type` taken as settled, `covered` taken as "line `covered_by` is
       printed wider than its box, key all of it" — and the rest ruled
       line-or-not and **reported, never repaired**
@@ -52,8 +52,8 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
 
 ## Mechanical — run these, read the output
 
-- [ ] `proposal fix PP-NNN`, then re-run: zero output
-- [ ] `proposal check PP-NNN`: verdict row reads **exit 0** — a defect is yours to fix, never to explain
+- [ ] `reading set --fix PP-NNN`, then re-run: zero output
+- [ ] `reading check PP-NNN`: verdict row reads **exit 0** — a defect is yours to fix, never to explain
 - [ ] every `advisory` row read and answered in `note`
 - [ ] `resolved/text mismatch` repeating down the page treated as systematic — R4
 - [ ] `corpus normalize --commit review/PP-NNN/proposal.json`, then again without: verdict exit 0
@@ -70,7 +70,7 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
       artifact — `print` is the compositor's error, `draft` the recognizer's
 - [ ] Every `{key}` names a form you *read* and would have retyped — never one
       the raster left in doubt, which is a flag and not a lookup
-- [ ] …and the converse: no Tier-1 form retyped by hand that `lexicon lookup`
+- [ ] …and the converse: no Tier-1 form retyped by hand that `reading lookup`
       offered a key for
 - [ ] …and its precondition: every native term or proper name the page uses
       **without introducing it** was searched, in one call

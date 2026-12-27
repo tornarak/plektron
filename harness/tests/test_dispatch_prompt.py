@@ -137,7 +137,7 @@ def test_a_prediction_with_no_lines_is_refused(tmp_path):
         '<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#"><Layout>'
         '<Page WIDTH="2550" HEIGHT="3525"><PrintSpace><TextBlock ID="b1"/>'
         '</PrintSpace></Page></Layout></alto>', encoding="utf-8")
-    with pytest.raises(Unready, match="ocr edit 3-063"):
+    with pytest.raises(Unready, match="reading add 3-063"):
         build("3-063", tmp_path)
 
 
@@ -244,7 +244,7 @@ def test_queue_warns_when_not_run_from_the_repo_root(tmp_path, capsys, monkeypat
     from harness import cli
     make_page(tmp_path, "3-063")
     monkeypatch.chdir(tmp_path)
-    assert cli.main(["ocr", "queue", "3-063", "--root", str(tmp_path)]) == 0
+    assert cli.main(["reading", "queue", "3-063", "--root", str(tmp_path)]) == 0
     assert "not the repo root" in capsys.readouterr().err
 
 

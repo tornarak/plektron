@@ -49,12 +49,12 @@ def test_each_agent_carries_the_texts_it_says_it_does(agent):
                          [(a, s) for a, ss in sorted(CARRIES.items()) for s in sorted(ss)],
                          ids=lambda v: getattr(v, "name", v))
 def test_every_transcluded_block_matches_its_source_byte_for_byte(agent, src):
-    """An edit to the source fails this until `ocr queue` or `agents sync --commit`
+    """An edit to the source fails this until `reading queue` or `reading sync --commit`
     copies it in."""
     text = (REPO / agent).read_text(encoding="utf-8")
     body = dict(blocks(text))[src]
     assert body == (REPO / src).read_text(encoding="utf-8").strip("\n"), (
-        f"{src} and its copy in {agent} disagree. Run `harness agents sync "
+        f"{src} and its copy in {agent} disagree. Run `harness reading sync "
         "--commit` and commit the result.")
 
 
@@ -108,6 +108,6 @@ def test_the_sync_verb_finds_every_agent_whichever_text_it_is_run_for(capsys):
     """The agents are the repo's, not the text's."""
     from harness.cli import main
     root = Path(__file__).resolve().parents[2] / "jesup/bogoras-materials"
-    assert main(["agents", "sync", "--root", str(root)]) == 0
+    assert main(["reading", "sync", "--root", str(root)]) == 0
     got = capsys.readouterr().out
     assert "materials-reader" in got and "ABSENT" not in got

@@ -112,7 +112,7 @@ EXPECTED_ABSENT = {
     "models/text-rec",
     # Not there yet: remove with the first touched-up picture.
     "edition/fig-img",
-    # Written by `ocr queue`, `zones queue` and `leaf queue`; there only while a batch
+    # Written by `reading queue`, `zones queue` and `leaf queue`; there only while a batch
     # is out.
     "review/_queue.txt",
     "review/_zones_queue.txt",
@@ -147,7 +147,6 @@ EXPECTED_ABSENT = {
     "b1937-md/translation-conventions.md",
     # Derived raster farms: `ocr blot`'s output and the line editor's copy.
     "scans/w-blotted",
-    "scans/w-blotted-edit",
     # Named relative to the web root; the file is under `harness/web/`.
     "static/js/edition.js",
     # Prose, not a path, and no pattern tells it from `gt/seg`.

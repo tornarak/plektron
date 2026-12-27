@@ -115,7 +115,7 @@ DERIVED = ("crops", "sheets", "zoom", "review.html", "numbered.png")
 
 #: The one *working* directory under `review/` that is not a page (`LEAVES`, below,
 #: holds derived images only). The caption pass has one proposal and one adjudication for
-#: the whole corpus (`captions.py`), so `harness proposal check captions` takes the word
+#: the whole corpus (`captions.py`), so `harness reading check captions` takes the word
 #: where a page's takes a ref.
 #:
 #: **It is not a ref**: only `review_dir` knows the word, `norm_ref` refuses it and
@@ -212,7 +212,7 @@ def page_link(ref: str, root: Path = Path(".")) -> Path:
 def ensure_page_link(ref: str, root: Path = Path(".")) -> Path | None:
     """Symlink the page's raster into its own review directory, for a human.
 
-    **Ignored but not in `DERIVED`**, so `harness ocr clean` leaves it. Never tracked:
+    **Ignored but not in `DERIVED`**, so `harness reading clean` leaves it. Never tracked:
     `scans/` is gitignored, so a committed link would dangle in every clone.
 
     The link is relative, so it survives the repo being moved. Returns the link path, or

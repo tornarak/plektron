@@ -7,7 +7,7 @@ commits corrected 23 lines in `gt/ocr/` and none in their decisions (`cdc3af7b`,
 nothing said so for seven weeks: the drift has no symptom until the restore that
 reverts it, and that restore reports success. A fault with no symptom needs
 something that looks, which is why this runs over the tree on every suite and
-`ocr drift` is only how to see it and fix it.
+`reading check --text` is only how to see it and fix it.
 """
 from __future__ import annotations
 
@@ -89,6 +89,6 @@ def test_every_decision_in_the_tree_says_what_gt_says(root):
         "restore of their page writes the decision back: "
         + "; ".join(f"{r['ref']}:{r['line']} {r['decision']!r} ≠ {r['gt']!r}"
                     for r in rows[:6])
-        + ". `harness ocr drift --all` lists them. Restore the page if the "
+        + ". `harness reading check --text --all` lists them. Restore the page if the "
         "decision is the later act; `--commit` if gt/ocr/ is."
     )

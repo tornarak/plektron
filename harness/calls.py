@@ -5,11 +5,14 @@ known and understates the search (`1-043`'s said "roughly 14 targeted zoom calls
 images). A reason typed at the moment of the call holds up, which is what `--reason` is
 for.
 
-One line per image-producing call, so `ocr calls` can hand the adjudicator the series:
-which lines were opened, at what scale, in what order, and, for a zoom, why.
+One line per image-producing call, so `reading calls` can hand the adjudicator the series:
+which lines were opened, at what scale, in what order, and, for a zoom, why. Each also
+holds what drawing that image again takes: the store the lines came from, `boxes` (one
+`[index, x0, y0, x1, y1]` on the raster per crop, as the lines stood at the call), the
+layout, and the ids of the glyph-key sets under it (`key`).
 
 Gitignored (`review/*/*.jsonl`) and outside `paths.DERIVED`, so it is neither committed
-nor swept by `ocr clean`. Append-only: nothing here may rewrite a line.
+nor swept by `reading clean`. Append-only: nothing here may rewrite a line.
 """
 from __future__ import annotations
 

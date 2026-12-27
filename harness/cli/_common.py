@@ -509,7 +509,7 @@ def _pool(a, pairs, name: str | None = None, heading: bool = False) -> None:
 
 # Retired tier-1 verbs -> where each went. Keys are what `argv[1]` used to be.
 RENAMED_VERBS = {
-    "context": "tei context REF",
+    "context": "reading context REF",
     "validate": "tei validate REF",
     "state": "tei state REF",
     "ids": "tei ids REF",
@@ -517,15 +517,14 @@ RENAMED_VERBS = {
     "header": "tei header",
     "ledger": "tei ledger",
     "pages": "ocr pages",
-    "lines": "ocr lines REF  (--gaps/--crops/--sheets/--blot are now `ocr gaps`/"
-             "`ocr crops`/`ocr sheets`/`ocr blot`; --adopt-gap is retired — a "
-             "human gives a dropped line its box in `ocr edit`)",
-    "zoom": "ocr zoom REF",
-    "review": "ocr review REF",
-    "restore": "ocr restore REF",
-    "clean": "ocr clean REF",
-    "proposal-check": "proposal check REF  (--fix/--codepoints/--set/--replace "
-                      "are now `proposal fix`/`codepoints`/`set`/`replace`)",
+    "lines": "ocr lines REF  (--gaps/--crops/--sheets/--blot are now `reading gaps`/"
+             "`ocr crops`/`reading sheets`/`ocr blot`; --adopt-gap is `reading add`)",
+    "zoom": "reading zoom REF",
+    "review": "reading review REF",
+    "restore": "reading restore REF",
+    "clean": "reading clean REF",
+    "proposal-check": "reading check REF  (--set/--fix/--replace are now `reading set`, "
+                      "--codepoints `reading codepoints`)",
     "toc-search": "find toc QUERY",
     "toc-near": "find folio N",
     "authority": "find authority QUERY",
@@ -550,20 +549,20 @@ RENAMED_FLAGS = {
     ("zones", "--ink"): "zones check --ink",
     ("zones", "--lines"): "zones check --lines",
     ("zones", "--from"): "zones check --store gt|mz",
-    ("ocr", "--ref"): "ocr corrections PP-NNN [PP-NNN ...]  (or --all)",
+    ("ocr", "--ref"): "reading corrections PP-NNN [PP-NNN ...]  (or --all)",
     # `{action}` is filled in from what was typed: a group-wide flag rename has no
     # single action to name.
     ("ocr", "--from"): "ocr {action} --store gt|mz",
-    ("lexicon", "--native"): "lexicon native",
-    ("lexicon", "--marks"): "lexicon marks",
-    ("lexicon", "--suffixes"): "lexicon suffixes",
-    ("lexicon", "--digraphs"): "lexicon digraphs",
+    ("lexicon", "--native"): "reading counts native",
+    ("lexicon", "--marks"): "reading counts marks",
+    ("lexicon", "--suffixes"): "reading counts suffixes",
+    ("lexicon", "--digraphs"): "reading counts digraphs",
     ("lexicon", "--glosses"): "lexicon glosses",
     ("corpus", "--path"): "corpus normalize REF|PATH [REF|PATH ...]  (or --all)",
     # `check_renamed` skips a flag the named action really has, so this fires only on the
     # `tei` actions without `--all`, and the message must read sensibly for each.
-    ("tei", "--all"): "tei ledger  (the corpus form of `state`; `context` and "
-                      "`seam` have none by design)",
+    ("tei", "--all"): "tei ledger  (the corpus form of `state`; `seam` has "
+                      "none by design)",
     # Covers `entity new` as well as `entity locate`.
     ("entity", "--area"): "entity locate ID --geo KIND:SLUG  (--geo takes a "
                           "point, a shape or another entity, and repeats)",
@@ -589,6 +588,46 @@ RENAMED_ACTIONS = {
     ("fig", "score"): "train score fig",
     ("ocr", "remark-eval"): "train remark-eval ocr",
     ("ocr", "assemble"): "train assemble ocr",
+    # The page-reading commands, one group since 2026-12-27.
+    ("ocr", "gaps"): "reading gaps",
+    ("ocr", "split"): "reading split",
+    ("ocr", "move"): "reading move",
+    ("ocr", "box"): "reading box",
+    ("ocr", "omit"): "reading omit",
+    ("ocr", "queue"): "reading queue",
+    ("ocr", "claim"): "reading claim",
+    ("ocr", "reconcile"): "reading reconcile",
+    ("ocr", "numbered"): "reading numbered",
+    ("ocr", "sheets"): "reading sheets",
+    ("ocr", "calls"): "reading calls",
+    ("ocr", "zoom"): "reading zoom",
+    ("ocr", "key"): "reading key",
+    ("ocr", "review"): "reading review",
+    ("ocr", "triage"): "reading triage",
+    ("ocr", "restore"): "reading restore",
+    ("ocr", "publish"): "reading publish",
+    ("ocr", "corrections"): "reading corrections",
+    ("ocr", "clean"): "reading clean",
+    ("ocr", "witness"): "reading witness",
+    ("ocr", "order"): "reading queue --order",
+    ("ocr", "drift"): "reading check --text",
+    ("ocr", "diff"): "reading witness",
+    ("ocr", "edit"): "reading add",
+    ("lexicon", "lookup"): "reading lookup",
+    ("lexicon", "conflicts"): "reading check --text",
+    ("lexicon", "native"): "reading counts native",
+    ("lexicon", "marks"): "reading counts marks",
+    ("lexicon", "suffixes"): "reading counts suffixes",
+    ("lexicon", "digraphs"): "reading counts digraphs",
+    ("agents", "sync"): "reading sync",
+    ("tei", "context"): "reading context",
+    ("proposal", "check"): "reading check",
+    ("proposal", "marks"): "reading check --pool",
+    ("proposal", "fix"): "reading set --fix",
+    ("proposal", "set"): "reading set",
+    ("proposal", "replace"): "reading set --old TEXT --new TEXT",
+    ("proposal", "shift"): "reading shift",
+    ("proposal", "codepoints"): "reading codepoints",
 }
 
 
@@ -684,7 +723,7 @@ def check_renamed(argv: list[str], surface: dict[tuple[str, str], set[str]]
 def die_renamed(new: str) -> int:
     print(f"That spelling is gone. This is now:\n\n    harness {new}\n\n"
           "The verbs are two-tier since the reorganization: a group "
-          "(tei/ocr/proposal/zones/lexicon/find/corpus) then an action. "
+          "(tei/ocr/reading/zones/lexicon/find/corpus) then an action. "
           "`harness --help`, or harness/VERBS.md for the full reference.",
           file=sys.stderr)
     return 2

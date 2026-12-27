@@ -233,7 +233,7 @@ rows of one book's dictionary, there is no `pending` batch. Instead:
 3. Write a row only where the treatment above changes a cell: the lead word, a
    description that told the scene, a gloss the footnote gives, a `word` for a
    lengthened form. A row already right gets no row. **The `key` for each form**
-   stands beside it in `uv run harness lexicon native --root …`, that book's root.
+   stands beside it in `uv run harness reading counts native --root …`, that book's root.
 
 One file, one table, only the columns it changes and `form` (a column left out keeps what
 is stored; a blank cell blanks it): `scratch/glosses/sound-SS.md`, or

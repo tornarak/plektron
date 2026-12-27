@@ -561,7 +561,7 @@ are mechanical:
    the store's unread half into the edition.
 
 Everything failing the second or third is still surfaced — as an `<!-- entity
-candidate -->` comment in the generated page and a row in `tei context` — and the
+candidate -->` comment in the generated page and a row in `reading context` — and the
 comment names what answers it: `entity ratify` for an unaudited entry, else a row
 of `rulings/entity_link` against its line, naming the entry or `none`, which
 links at the row's rank. What is refused is the *silent* link. **Failing the
@@ -882,7 +882,7 @@ store's own spelling is ordered first so its `auto` and `scope` are the ones tha
 hold.
 
 **One matcher, three callers.** `entities.match` is what `tei generate` links
-with, what `tei context` reports to the reviewer, and what `validate` re-derives
+with, what `reading context` reports to the reviewer, and what `validate` re-derives
 `#mz` against. Three implementations would be three witnesses that are one, and
 they would drift in the direction that hides the drift. `generate.page_blocks`
 exists for the same reason: the generator and the context field must join the
@@ -1690,8 +1690,8 @@ own route and the page says which it is showing.
 The store is tracked: a vouched-for artefact a clone does not get is not vouched
 for. Drop a file in and the route serves it.
 
-**Served by the shared web layer**, with the three editors: one FastAPI app in
-one process listening on four ports, mounted at `/edition`. Its routes are
+**Served by the shared web layer**, with the two editors: one FastAPI app in
+one process listening on three ports, mounted at `/edition`. Its routes are
 `harness/web/edition.py` and its markup the templates beside them;
 `harness/edition_ui.py` keeps what a different front end would still need — the
 little markup a gloss may use, what an imputed pronunciation may claim, which
@@ -2872,7 +2872,7 @@ its TEI bytes, so a key written into a page would go on being served after the
 table changed. The links sent the form instead, percent-encoded to twice its
 length, and the site held both. A hash of the form is in those bytes. So is the
 stem, which is why its table is code and not the keying config. The key stays
-what it is good for: a typeable handle that `lexicon lookup` finds a form by, shown
+what it is good for: a typeable handle that `reading lookup` finds a form by, shown
 beside each row of the index.
 
 **Collisions are measured, not assumed.** Over the attested population a stem may

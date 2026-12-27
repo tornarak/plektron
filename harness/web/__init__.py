@@ -1,13 +1,13 @@
 """The web layer: one app, one process, one socket per editor.
 
-Four browser tools live here: the reading view (`edition serve`) and the three editors
-(`zones edit`, `ocr edit`, `ocr review`).
+Three browser tools live here: the reading view (`edition serve`) and the two editors
+(`zones edit`, `reading review`).
 
 **Endpoints are declared `def`, not `async def`.** Every handler body blocks (lxml, PIL, a
 torch forward pass). Starlette runs a *sync* endpoint in a worker thread; the same work in
 an `async def` stalls the event loop for every editor at once.
 
-**One process, several ports, and each port answers for one editor only.** The four share
+**One process, several ports, and each port answers for one editor only.** The three share
 the templates, a store cache and a `Sessions`, and a second invocation can hand its work
 to the process already running. A request for another editor's prefix is refused
 (`_install_port_scope`), so a stale tab cannot write through a tool nobody opened.
@@ -53,7 +53,7 @@ class Editor:
 
 
 # Filled by `register`:
-#   8731 review · 8732 zones · 8733 lines (ocr edit) · 8734 edition
+#   8731 review · 8732 zones · 8734 edition
 EDITORS: dict[str, Editor] = {}
 
 
@@ -71,7 +71,7 @@ def load_editors() -> dict[str, Editor]:
 
     Imported here rather than at module scope because each editor module imports this one.
     """
-    from . import edition, lines, review, zones  # noqa: F401 — registration
+    from . import edition, review, zones  # noqa: F401 — registration
 
     return EDITORS
 
@@ -105,8 +105,8 @@ def port_editor(app, port: int | None) -> str | None:
 class Sessions:
     """Per-invocation state, the part that is not a store.
 
-    `zones edit` is started with an itinerary, `ocr review` with a queue, `ocr edit` with a
-    walk: one slot per editor, which a second invocation can replace.
+    `zones edit` is started with an itinerary, `reading review` with a queue:
+    one slot per editor, which a second invocation can replace.
     """
 
     root: Path = field(default_factory=lambda: Path("."))

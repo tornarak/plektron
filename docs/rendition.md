@@ -143,7 +143,7 @@ by key as `config/keying.json` is.
   text's own layer is a full set, not additions to its workspace's: the
   *Materials* set small capitals only in whole running heads, which are the zone's
   (above), so a run of `sc` there would be a slip to refuse.
-- `proposal check` and restore refuse a face the text does not declare.
+- `reading check` and restore refuse a face the text does not declare.
 - `tei generate` writes each run as `<hi rend="…">`.
 - **Superscript is in no set.** Footnote marks stay characters, as §2.10 and the
   *Materials* ruling of 2026-11-16 key them, so one fact never has two encodings.
@@ -187,7 +187,7 @@ The order keeps the corpus valid at each step:
 2. `corrections.load_lines` reads through it.
 3. normalize reads lines, not Strings.
 4. Captions group by `TextLine`.
-5. Restore and `build_fragment` write runs, and `proposal check` learns the
+5. Restore and `build_fragment` write runs, and `reading check` learns the
    notation.
 6. The review editor renders and accepts it.
 7. `tei generate` emits `<hi>`.

@@ -1,4 +1,4 @@
-"""`ocr box`: one gt/ocr/ line's box moved onto its ink, its identity kept."""
+"""`reading box`: one gt/ocr/ line's box moved onto its ink, its identity kept."""
 from __future__ import annotations
 
 import json

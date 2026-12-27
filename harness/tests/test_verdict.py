@@ -33,7 +33,7 @@ def run(tmp_path, capsys, lines):
     d.mkdir(parents=True)
     (d / "proposal.json").write_text(json.dumps({"lines": lines}),
                                      encoding="utf-8")
-    code = main(["--root", str(tmp_path), "proposal", "check", "1-064",
+    code = main(["--root", str(tmp_path), "reading", "check", "1-064",
                  "--json"])
     return code, json.loads(capsys.readouterr().out)["verdict"]
 
@@ -75,7 +75,7 @@ def test_the_verdict_is_the_last_section_whatever_it_says(tmp_path, capsys,
     d.mkdir(parents=True)
     (d / "proposal.json").write_text(json.dumps({"lines": lines}),
                                      encoding="utf-8")
-    assert main(["--root", str(tmp_path), "proposal", "check", "1-064",
+    assert main(["--root", str(tmp_path), "reading", "check", "1-064",
                  "--json"]) == expect
     assert list(json.loads(capsys.readouterr().out))[-1] == "verdict"
 

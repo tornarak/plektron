@@ -460,7 +460,7 @@ def standing(ref: str, root: Path = Path(".")) -> dict[int, dict]:
     Only under the text's `prose_stands` ruling (`layout.prose_stands`), and only a
     line that is plainly prose: no `native` form listed, no `doubt` note, and every
     letter in the prose alphabet (`detectors.prose_only`). A decision on the line
-    always wins, so the editor can overrule any of them in `ocr review`.
+    always wins, so the editor can overrule any of them in `reading review`.
 
     **Derived, never stored**: nothing may write a model's line into `decision.json`,
     which is a human's.
@@ -550,8 +550,8 @@ def decision_drift(ref: str, root: Path = Path(".")) -> list[dict]:
 def sync_decisions(ref: str, root: Path = Path("."), commit: bool = False,
                    stamp: str | None = None) -> list[dict]:
     """Write `gt/ocr/`'s text into each decision that `decision_drift` finds differs,
-    keeping what the decision read in its note: `ocr drift --commit`. Right only where
-    `gt/ocr/` is the later act; a decision saved and not yet restored wants `ocr
+    keeping what the decision read in its note: `reading check --text --commit`. Right only where
+    `gt/ocr/` is the later act; a decision saved and not yet restored wants `reading
     restore`, so never run this for the caller. A `no line` row is reported and left.
     Returns the drift rows, `synced` on each."""
     import time
@@ -648,7 +648,7 @@ def restore(ref: str, root: Path, store: str,
         (`detectors.MARK_LICENSE`, keying spec §2.6), which a human pass can miss:
         `1-073` prints the same ǰ three times and review corrected two.
 
-    **`reading` is `ocr publish`: the same write without a human**, into `llm/ocr/`
+    **`reading` is `reading publish`: the same write without a human**, into `llm/ocr/`
     (`readings`). The proposal supplies every line, what a human did rule is laid over
     it, and `stood` names the rest. The mechanical refusals above still hold. It touches
     no review file and no `gt/lines/` fragment, and refuses a page `gt/ocr/` holds.
@@ -661,7 +661,7 @@ def restore(ref: str, root: Path, store: str,
         raise ValueError(
             f"{ref}: decision.json holds only the doubt pass's lines — the page "
             f"has not been reviewed whole. Go over it first: "
-            f"`harness ocr review {ref}`.")
+            f"`harness reading review {ref}`.")
     dec = load_decisions(ref, root)
     decided = bool(dec)
     # Prose that stands fills only what the human left undecided: their record is laid
@@ -672,12 +672,12 @@ def restore(ref: str, root: Path, store: str,
     dec = {**stood, **dec}
     if not dec:
         raise ValueError(f"no decisions for {ref}: adjudicate it first "
-                         f"(harness ocr review {ref})")
+                         f"(harness reading review {ref})")
 
     src = alto_for_lines(ref, root, store)
     tree = etree.parse(str(src))
 
-    # A line a human drew in `ocr edit` lives in `gt/lines/` until a restore lays it into
+    # A line a human drew in `reading add` lives in `gt/lines/` until a restore lays it into
     # `gt/ocr/`; `page_lines` folds it in after the ALTO's last index, and it needs a
     # decision like any other. `ref` is passed explicitly here and in the verification
     # below, since `tmp`'s stem parses as no ref and would fold no corrections.
@@ -709,8 +709,8 @@ def restore(ref: str, root: Path, store: str,
             f"{len(recs)} (indices {min(held, default=0)}–{max(held, default=0)}, "
             "corrections included). "
             "A reading with no box to land in is not a reading; if it is printed "
-            "matter the segmenter missed, give the band a box in `harness ocr edit` "
-            "and adjudicate it there, otherwise drop the key")
+            "matter the segmenter missed, give the band a box with `harness reading add` "
+            "and adjudicate it, otherwise drop the key")
 
     # Where the page goes in on a model's reading alone, nobody has looked for a line the
     # segmenter missed, and the machine's text and the reading lack it together.
@@ -719,8 +719,8 @@ def restore(ref: str, root: Path, store: str,
             at = ", ".join(f"y {b['vpos']} ({b['width']}x{b['height']} px)" for b in lost[:6])
             raise ValueError(
                 f"{ref}: print no line holds, at {at}{', …' if len(lost) > 6 else ''}. A "
-                f"line may be missing from the text: in `harness ocr edit {ref}` give it a "
-                "box, or rule what the mark is")
+                f"line may be missing from the text: give it a box with `harness reading "
+                f"add {ref}`, or say what the mark is with `reading omit`")
 
     rules = keying.rules(root)
     bad = [f"line {i}: {h['mark']} on {h['base']} (licensed on "
@@ -731,7 +731,7 @@ def restore(ref: str, root: Path, store: str,
             f"{ref}: {len(bad)} unlicensed mark(s) in the adjudicated text; "
             "refusing to write. These are sequences the notation does not contain "
             "(keying spec 2.6), not readings to weigh, so re-key them in "
-            f"harness ocr review {ref}:\n  " + "\n  ".join(bad))
+            f"harness reading review {ref}:\n  " + "\n  ".join(bad))
 
     target = (root / (LLM_STORE if reading else GT_STORE)
               / f"{stem_for(ref, root)}.xml")
@@ -795,7 +795,7 @@ def restore(ref: str, root: Path, store: str,
     prop = load_proposal(ref, root)
 
     # Computed against the proposal, never read off the decision's `edited` flag: a
-    # decision revised through `proposal replace --path` changes `text` and leaves the
+    # decision revised through `reading set --old --path` changes `text` and leaves the
     # flag as it was.
     def _changed(i, v) -> bool:
         if i in discarded:
@@ -1145,7 +1145,7 @@ def page_context(ref: str, root: Path,
     lines = []
     for idx in order:
         rec = recs[idx]
-        # A line with no proposal entry (one recovered in `ocr edit` has geometry before
+        # A line with no proposal entry (one recovered by `reading add` has geometry before
         # it has a reading) is rendered empty and says so, never skipped.
         mine = prop.get(idx) or {"text": ""}
         proposed = _nfd(mine["text"])
@@ -1403,7 +1403,7 @@ def patch_decisions(edits: list[dict], root: Path = Path("."),
                 f"adjudicated page and cannot make one. Saving here would write "
                 f"the proposal's text for every line nobody listed, which reads "
                 f"downstream as a human having accepted them. Adjudicate the page "
-                f"first: `harness ocr review {ref}`.")
+                f"first: `harness reading review {ref}`.")
         # A first pass, or a second doubt pass over one: the file holds only what
         # a doubt pass ruled, so a listed line it lacks is added, not refused.
         partial = not has_file or is_partial(ref, root)

@@ -44,7 +44,7 @@ pilot pages carry text, and `gt/ocr/` now holds **30** — the balance restored
 from `mz/ocr/` predictions rather than from eScriptorium shells, which is the
 standing route now that the shells are gone. **The reading half now fans out to
 a subagent per page** (`.claude/skills/rebuild-groundtruth/dispatch.md`), each
-stopping at a normalized `proposal.json`, with one `harness ocr review` server
+stopping at a normalized `proposal.json`, with one `harness reading review` server
 over the whole batch; `2-045`–`2-047` and `2-031`–`2-036` went that way.
 **`2-030` was the one page with ground truth and no `proposal.json`**, and is
 not any more — it was adjudicated by the eScriptorium route before the review
@@ -70,14 +70,14 @@ to be one — arriving through provenance nobody wrote down.
 What that measured is worth carrying: **the residual error classes are
 `keying_spec.md` §5.1's dropped `g̣` and §5.2's `ɪ`-as-`i`, they survive readers who explicitly report
 checking them, and the only safeguard that does not depend on a reader
-remembering anything is distributional** — `harness lexicon marks` puts `g̣` at
+remembering anything is distributional** — `harness reading counts marks` puts `g̣` at
 93.9% of Tier-1 `g` and `ɪ` at nearly 2:1 over `i`, so a page against the grain
 is visible without opening a scan.
 
 **That claim is now measured rather than asserted, and computed rather than
-eyeballed.** `harness ocr corrections` aggregates what adjudicators actually
+eyeballed.** `harness reading corrections` aggregates what adjudicators actually
 changed across all 29 reviewed pages: scoped past 2026-07-31 the only class
-recurring across pages is `i`→`ɪ`. And `harness proposal marks` runs the
+recurring across pages is `i`→`ɪ`. And `harness reading check --pool` runs the
 comparison `dispatch.md` used to ask a coordinator to do by eye — pass a whole
 pass's refs, since most pages carry a handful of Tier-1 terms and one page is
 rarely a sample worth a verdict. Its `scope: ALL` row against the per-ref rows
@@ -85,7 +85,7 @@ is what separates **one reader's slip from a lean every job shares**, and the
 second is the dispatch prompt or the keying spec rather than anybody's reading
 — the one finding nothing else in the loop can reach.
 
-Two of its three arms are deterministic and also run inside `harness proposal
+Two of its three arms are deterministic and also run inside `harness reading
 check`, so a reader meets them on its own page. Its prior is leave-one-out
 (after `restore` a page's gt **is** the adjudicated descendant of its own
 proposal, so including it would be the two-witnesses-that-are-one collapse in
@@ -111,7 +111,7 @@ the paper does. `1-053` reached restored ground truth missing a two-line closing
 paragraph, found only because the footnote-marker check reported a marker whose
 body reference did not exist.
 
-`harness ocr gaps PP-NNN` is the detector: row-wise ink off the raster, masked
+`harness reading gaps PP-NNN` is the detector: row-wise ink off the raster, masked
 by the existing line boxes *and* by `gt/fig/` zones, contiguous bands reported with
 measured geometry. It found **three** of the 20 restored pages and was silent on
 the other seventeen. All three are now repaired and the corpus reports **zero**:
@@ -147,7 +147,7 @@ printed rules, a handful of unknowns. That is a different problem from the one
 Three things were wrong with it at that scale, and only the first is about
 convenience. It resolved its target to `gt/ocr/` explicitly, so it could not run
 on the ~690 pages holding only machine output — and a dropped folio matters most
-exactly there, because `tei context` turns the folio into the page's `<pb n>`
+exactly there, because `reading context` turns the folio into the page's `<pb n>`
 witness and nothing infers a page number. Its full route (adopt → review →
 restore) was a whole-page adjudication cycle bought to key one marginal numeral.
 And it was used **once**, on three pages, in its entire life: the orchestration
@@ -157,14 +157,14 @@ human remembering this file.
 What replaces it is a store and an editor. `gt/lines/` holds boxes a human drew
 over ink the segmenter left unboxed, in raster coordinates, folded into every
 page's lines by `lines.page_lines` — so a correction is reachable whichever store
-answers for the page. `harness ocr edit` is where a human draws them, or rules
+answers for the page. `harness reading add` is where one is given its box, or rules
 that a band is not a line at all; it draws and never keys, because the text of a
-recovered line is adjudicated in `ocr review` and written by `restore` like any
+recovered line is adjudicated in `reading review` and written by `restore` like any
 other line's. The three lines `adopt-gap` did create stay exactly as they are:
 ratified, adjudicated ALTO. The mechanism died; the data stands.
 
 The same census forced the two ink checks apart. `zones check --ink` asks whether
-ink is inside any zone; `ocr gaps` asks whether *in-zone* ink is inside any line.
+ink is inside any zone; `reading gaps` asks whether *in-zone* ink is inside any line.
 They had been sharing one exemption file, so a band ruled "scanner smudge" while
 zoning — a claim about what the zoning need not cover — also stopped the line
 check from ever reporting that strip again. A folio dropped inside a
@@ -195,13 +195,13 @@ raster to settle what is on the paper, never to file the oddity as authorial and
 publish the raw whitespace-delimited token and strip `EDGE_PUNCT` only inside
 the one check that needed it, so a flag reached the collation payload as
 `"mêˊmêl),"` — the printer's parentheses glommed onto a Tier-1 form in the one
-field a reader acts on. It sent `proposal codepoints` and a raster look after
+field a reader acts on. It sent `reading codepoints` and a raster look after
 characters that are not in the word, and it meant the string did not compare
 equal to the *same form* in `tier1_terms`, which is what let one page's evidence
 reach the pass twice in two spellings. U+0027 survives the cut deliberately: it
 is the spirant mark, not punctuation.
 
-**`tei context` then suppresses a flag on a token that page has already
+**`reading context` then suppresses a flag on a token that page has already
 ratified**, on the `(line, token)` pair rather than the token alone, so
 `detector_flags` is the *residue* — Tier-1 material with no adjudicated reading
 behind it, plus the ordinary English triage. `1-151` goes 4 flags → 0. What
@@ -301,7 +301,7 @@ method — both `2-033` and `2-035` corrections came from holding the doubtful
 `g` against a plain English `g` on the same line (`danger`/`ger.`,
 `representing`) after their readers had looked hard and got it wrong. A sixth
 instance, `1-042`'s `Nɪg̣čɪˊen`, was caught at adjudication in 2026-08 by
-`proposal marks`' distributional arm (g-dot at 0.0% across 3 types against the
+`reading check --pool`' distributional arm (g-dot at 0.0% across 3 types against the
 corpus prior) after four clean mechanical gates had passed the page.
 
 **The corrections themselves, 2026-08 onward.** Moved out of `keying_spec.md`
@@ -314,7 +314,7 @@ two clauses. The rule is a count; these are what the count was built from.
 survived, including a reader that quoted the prior and the trap word, then
 bare-keyed it on the page it was writing about. Both `2-033` and `2-035`
 were corrected to dotted after 4× stares had failed; `1-042`'s was caught by
-`proposal marks` after four clean mechanical gates. Then `2-104`
+`reading check --pool` after four clean mechanical gates. Then `2-104`
 (`vaˊɪrgɪn`) and `2-117` (`vaˊɪrgɪn`, `ɪˊê-mñêˊɪrg̣ɪn`) in the chapter-XIV
 pass, all three overturned the same way. Each of those corrections was
 credited at the time to a contrast crop; §5.13 says why that credit was
@@ -325,7 +325,7 @@ line — which is why the rule above is now a count and not an exhortation:
 the disciplined disposition still produced the wrong character. Fifteen more
 followed across five part-3 batches (`3-004` ×2, `3-005` ×3, `3-011`,
 `3-017` ×3, `3-018`, `3-023`, `3-042`, `3-050`, `3-062`, `3-076`), **none of them
-word-final** and none caught by a crop: fourteen were named by `proposal marks`
+word-final** and none caught by a crop: fourteen were named by `reading check --pool`
 before a scan was opened, and the fifteenth fell inside the same crop as one that
 was. `3-042`'s reader wrote in its own note that *both* `g` in the gloss carried
 the dot and then keyed only the second — the class survives even a reader that
@@ -339,7 +339,7 @@ adjudication ran the other way once, and that is the more useful half:
 is scoped to word-final and says where it stops.
 
 The suffix-frequency snapshot that §5.1 used to carry (recompute with `harness
-lexicon suffixes` / `lexicon digraphs` before citing — 11/20 pilot pages
+reading counts suffixes` / `reading counts digraphs` before citing — 11/20 pilot pages
 restored):
 
 | Suffix | Weighted count | | Digraph | Count | | Trigraph | Count |
@@ -380,7 +380,7 @@ confident negative here carries no more weight than an unexamined one.
 **§5.5, stress reasoned in `resolved` and not typed in `text`.** `3-004`'s
 proposal reasoned "post-vowel, not-in-b/p/d/t/g/k, not V_V → stress U+02CA, not
 apostrophe" correctly in `resolved` on line after line — and `text` kept the
-literal `'` anyway, on 33 of 71 lines. `proposal check` reported the exact
+literal `'` anyway, on 33 of 71 lines. `reading check` reported the exact
 signature (`resolved/text mismatch`, `in resolved not text: U+02CA`) on nearly
 every affected line, and the reader dismissed it as narrative-formatting noise.
 The same diff class repeating across many lines is the tool reporting something
@@ -1209,7 +1209,7 @@ nothing left to resolve, in front of the one layer whose subject is rank. And th
 hazard was live where it was quietest: `proposal_check`'s punctuation arm read the
 view for "the recognizer's draft", and on a finished corpus that was this
 proposal's own restored text, so the check compared a reading with itself and went
-silent — the shape `ocr diff` refuses outright, one verb over.
+silent — the shape `reading witness` refuses outright, one verb over.
 
 **The default was sized to the census, and that was the wrong measure.** The first
 replacement put `gt/ocr` where the view had been, because every page was restored.
@@ -1670,7 +1670,7 @@ it as a trap for the stress mark, and with `'` as the stress marker a form
 carrying one would have keyed as the stressed form it imitates.
 
 The handles already typed in the old alphabet were re-spelled rather than kept,
-because `proposal check` re-expands `as_typed` against `text`. The reader's act
+because `reading check` re-expands `as_typed` against `text`. The reader's act
 was the same; only its spelling changed. `tools/rekey_handles.py` read the old
 table out of git rather than retyping it.
 
@@ -1838,9 +1838,9 @@ each pointed at the line two after it, for seven weeks. Nothing noticed: `restor
 refused the page, and the review editor would have shown the wrong text against
 each line. The cure was the rule this kept out of reach: **an act that moves a line
 moves its keys, in the same act, joined by `@ID`** (`line_order.rekey`). `restore`,
-`ocr split` and `ocr move` all do it.
+`reading split` and `reading move` all do it.
 
-**One numbering per page, whichever store is read.** `ocr review` and `ocr diff`
+**One numbering per page, whichever store is read.** `reading review` and `reading witness`
 read `mz/` by default, even on a checked page, because it is the independent
 witness. They join it to the review files by index. So an `mz/` read of a page
 with ground truth takes the checked page's indices by `@ID` (`lines.renumber`).
@@ -1852,7 +1852,7 @@ was: `cdc3af7b` (the chapter read's 22) and `d7aa647a` (`3-129`, where the decis
 carried line 13's dot on line 0). The join was right and the decisions were stale,
 so a revision `restore` would have put the old readings back, and reported
 success. They were synced to `gt/ocr/`, each keeping its old reading in its note
-(`ocr drift --commit`). Since a fault with no symptom needs something that looks,
+(`reading check --text --commit`). Since a fault with no symptom needs something that looks,
 `test_decision_drift.py` now holds every decision in both texts to its line, on
 every suite run.
 
@@ -1901,7 +1901,7 @@ truth by each of them. The generator takes text and rank together
 
 **The mark is on `<body>`**, since a page's prose carries no rank of its own, and `tei
 validate` holds it to the store both ways. The Tier-1 firewall is unchanged: the glyphs
-are proposals, say so, and rise by `ocr restore` alone.
+are proposals, say so, and rise by `reading restore` alone.
 
 **`undecided` is not `pass`.** Forty clean lines are consistent with a 9% error rate.
 Publishing goes on while the sample is undecided, because the pages say what they are.

@@ -81,7 +81,7 @@ The manifest supplements the store; it does not replace it.
 
 **A store keeps every line the page sets; a consumer filters by zone label.**
 That rule has been derived three times from scratch — for `mz/ocr/`, for
-`tei context`'s `ocr_lines`, and for the reading proposal — so it is stated
+`reading context`'s `ocr_lines`, and for the reading proposal — so it is stated
 here once. **Which side a thing is on is decided by what it writes, not by what it
 looks like**: the proposal → `decision.json` → `restore` chain *writes*
 `gt/ocr/`, so it is a store path and keys the apparatus like everything else. A

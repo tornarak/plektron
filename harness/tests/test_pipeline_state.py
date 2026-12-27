@@ -248,7 +248,7 @@ def test_next_walks_a_text_a_human_checks(tmp_path):
                  "review/1-151/proposal.json", "review/1-151/decision.json",
                  "gt/ocr/chukchi-1-151.xml", "tei/chukchi-1-151.xml") == [
         "zones queue", "zones edit (editor)",
-        "ocr queue", "ocr review (editor)", "ocr restore", "tei generate", ""]
+        "reading queue", "reading review (editor)", "reading restore", "tei generate", ""]
 
 
 def test_next_walks_a_text_that_publishes_and_nothing_reads_as_skipped(tmp_path):
@@ -260,7 +260,7 @@ def test_next_walks_a_text_that_publishes_and_nothing_reads_as_skipped(tmp_path)
                  "llm/zones/chukchi-1-151.xml", "review/1-151/proposal.json",
                  "llm/ocr/chukchi-1-151.xml", "tei/chukchi-1-151.xml") == [
         "leaf publish", "ocr predict", "zones predict", "zones queue", "zones publish",
-        "ocr queue", "ocr publish", "tei generate", ""]
+        "reading queue", "reading publish", "tei generate", ""]
     row = page_state("1-151", tmp_path)
     assert (row["fig"], row["zones"], row["ocr"]) == ("llm", "llm", "llm")
     assert (row["stage"], row["skipped"]) == ("generated", "")

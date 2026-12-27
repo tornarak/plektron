@@ -5,7 +5,7 @@ A model's reading of a fixed ten-page sample a book, off the 300 dpi scans, 2026
 ## Typeface tally — Bogoras, *The Chukchee*, ten-page sample
 
 **Status: a model's reading of a sample (`#llm`-rank), not ratified.** Read off
-`scans/chukchi-PP-NNN.png` directly, with `harness ocr zoom` (2x, gt store) on
+`scans/chukchi-PP-NNN.png` directly, with `harness reading zoom` (2x, gt store) on
 1-066 (native forms, Latin quote, side-head), 1-350 (plate numerals) and 3-166
 (heavy-looking words). Line = ALTO index from `harness ocr lines --store gt`.
 
@@ -15,7 +15,7 @@ Conventions of this tally:
 - The Latin quotation on 1-066 l12–13 is roman.
 - Folios are roman old-style figures: ordinary roman, not counted.
 - Running head "BOGORAS, THE CHUKCHEE." is all capitals, visibly smaller than
-  body capitals — probably small caps throughout, but `ocr zoom` refuses
+  body capitals — probably small caps throughout, but `reading zoom` refuses
   apparatus lines, so not settled at 2x; recorded as `other (running head)`.
 - Footnotes (and the 3-094 extract) are a **reduced-size roman** body. Recorded
   as one row per block, counted separately from the face runs.
@@ -147,7 +147,7 @@ Superscripts: 34 footnote marks, 6 figure locants, 5 notation ᵋ.
 
 **Provenance: a model's (`#llm`) reading of a fixed sample, read off the 300 dpi
 scans with 2x zooms where in doubt.** Not ratified. Pages: 1-021 1-022 1-023 1-064 1-154 1-178 1-200 1-246 1-336 1-426.
-Machine text is `mz/ocr/` as printed by `harness ocr witness REF --witness b` (column a). Line indices are that store's.
+Machine text is `mz/ocr/` as printed by `harness reading witness REF --witness b` (column a). Line indices are that store's.
 
 Two things about the book's typography decide how to read the tables:
 

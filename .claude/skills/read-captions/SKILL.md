@@ -36,7 +36,7 @@ in the file you write.
 | `tei/` | `<figDesc>` transcludes every caption into the generated pages |
 | `review/<ref>/proposal.json`, `review/<ref>/decision.json` | the line pass's reading of the same pages, same shared ancestor |
 
-Also out: `harness tei context` (prints captions), `harness zones edit`,
+Also out: `harness reading context` (prints captions), `harness zones edit`,
 `harness edition serve`, `harness corpus figures`.
 
 **If you have already opened any of them in this session, stop and say so.** The
@@ -72,7 +72,7 @@ produces a table that looks exactly like a clean one.
 3. **Write the file, once.**
 
    Accumulate every strip as you go and make a **single `Write`** of
-   `review/captions/proposal.json` at the end. Do not `proposal set` a key at a
+   `review/captions/proposal.json` at the end. Do not `reading set` a key at a
    time — that is 395 tool calls for a file you can compose in memory.
 
    ```json
@@ -98,7 +98,7 @@ produces a table that looks exactly like a clean one.
      field catches your own typing, because it and the characters can disagree.
      Only ~34 captions need it, and they are the ones worth the care. A form may be
      named by its key, `{key}`, or spelled in the key alphabet (keying_spec §2.15),
-     `{?Un~i'sak}` for `Uñiˊsak`; `proposal fix` makes both the form.
+     `{?Un~i'sak}` for `Uñiˊsak`; `reading set --fix` makes both the form.
    - `note` is free text; `class` is one of `doubt`, `semantic`, `print`,
      `draft`, `layout`, `artifact`.
    - **Write it indented — one field per physical line** (`json.dumps(…,
@@ -117,10 +117,10 @@ produces a table that looks exactly like a clean one.
    target's name, exactly as `1-151` names a page's:
 
        uv run harness corpus normalize review/captions/proposal.json --commit
-       uv run harness proposal check captions
+       uv run harness reading check captions
 
    **`corpus normalize` is what folds to NFD**, and `--commit` writes the fold.
-   `proposal fix` does **not** fold the file: it applies one narrow correction —
+   `reading set --fix` does **not** fold the file: it applies one narrow correction —
    a single mark `resolved` names that `text` lacks, swapped for the single mark
    `text` has that `resolved` does not — and touches nothing else. Run it when
    `check` reports that mismatch, not as a normalisation pass.
@@ -129,7 +129,7 @@ produces a table that looks exactly like a clean one.
    cross-checks `resolved` against `text`, and runs the apostrophe and mark
    rules. Exit 1 means defects you must fix; advisories alone do not gate.
 
-   `harness proposal codepoints captions` names every non-ASCII character you
+   `harness reading codepoints captions` names every non-ASCII character you
    wrote, per key — a useful last look over the Tier-1 ones.
 
 ## Reading rules

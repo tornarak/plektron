@@ -153,12 +153,11 @@ the same way a per-page normalize names its page rather than sweeping the corpus
     train/zones-seg/data/      reported, never built here: assemble's scratch —
                                  the laid-out set; the checkpoints go to model/
 
-**Two more trees under `scans/` are deliberately *not* farms**, and saying so is the
-point: `scans/w-blotted/` (`ocr blot`, pink and blue for a human to read) and
-`scans/w-blotted-edit/` (the line editor's per-session cache). Both are built on
-demand and are legitimately absent until someone asks, so registering them would
+**One more tree under `scans/` is deliberately *not* a farm**, and saying so is the
+point: `scans/w-blotted/` (`ocr blot`, pink and blue for a human to read) is built on
+demand and is legitimately absent until someone asks, so registering it would
 make `views check` report a fault for a cache nobody has needed yet — and `absent`
-in that table means "should be here and is not". They went with the old raster tree
+in that table means "should be here and is not". It went with the old raster tree
 in the master-space rebuild and neither was missed, which is the argument confirming
 itself. Anything that must survive a rebuild belongs in `farms.FARMS`; these do not.
 

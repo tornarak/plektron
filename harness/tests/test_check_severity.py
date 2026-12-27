@@ -1,4 +1,4 @@
-"""`proposal check` gates on defects; advisories report without gating.
+"""`reading check` gates on defects; advisories report without gating.
 
 A gate must be satisfiable by the actor it gates. A defect the reader can put right;
 an advisory is a measurement ("this shape is rare, go look"), and a rare but correct
@@ -60,7 +60,7 @@ def test_advisories_alone_do_not_gate_unless_strict(tmp_path, capsys, strict,
     from harness.tests.test_multi_ref import _run  # the shared CLI harness
 
     _proposal(tmp_path, "1-048", ADVISORY_ONLY)
-    args = ["proposal", "check", "1-048", "--root", str(tmp_path)]
+    args = ["reading", "check", "1-048", "--root", str(tmp_path)]
     if strict:
         args.append("--strict")
     code, out, _err = _run(capsys, *args)
@@ -99,7 +99,7 @@ def _keyed(tmp_path, keys, ref="1-048"):
 
 
 def test_a_line_index_the_store_lacks_is_not_this_checks_finding(tmp_path):
-    """The remedy is a box drawn in `ocr edit`, which is not the reader's to do.
+    """The remedy is a box drawn in `reading add`, which is not the reader's to do.
     `restore` refuses the orphan key (`test_mz_to_gt.py`)."""
     root = _alto(tmp_path, indices=(0, 1))
     path = _keyed(tmp_path, ["0", "1", "7"])

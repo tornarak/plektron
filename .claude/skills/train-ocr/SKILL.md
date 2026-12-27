@@ -55,7 +55,7 @@ argument for the whole track:
 Two of those four are *not* accuracy problems in the usual sense. `ˊ → '` and
 `” → "` produce text that reads correctly and is wrong at exactly the codepoint
 this project's firewall is built around — fluent nonsense with the error signal
-removed. `harness proposal marks`' `traps` arm exists because a human made that
+removed. `harness reading check --pool`'s `traps` arm exists because a human made that
 same substitution twice, two hundred pages apart, and neither was findable.
 
 ## The three things that are not a segmenter's

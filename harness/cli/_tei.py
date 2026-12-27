@@ -26,7 +26,6 @@ from ..state import build_ledger, entry_state, ledger_rows
 from ..text import held
 from ..validate import check_corpus_header, validate
 from ._common import (
-    REF_HELP,
     action,
     arg,
     group,
@@ -49,15 +48,6 @@ def register(cli):
               sections=("The edition", "Structure", "Seam state"),
               section="The passes")
 
-    p = action(g, "context", run_context, section="The edition",
-               help="the whole per-page contract, on stdout — seam state, ToC "
-               "neighbourhood, figure zones and their captions, OCR line ids, "
-               "detector flags: everything about the page not in its tei/ file, "
-               "and what `tei validate` checks the page against. Deterministic "
-               f"and precomputed"
-               f"\n\nPP-NNN: {REF_HELP}.")
-    # Singular: the payload is one page's whole contract.
-    arg(p, "ref", metavar="PP-NNN")
 
     p = action(g, "generate", run_generate, section="The edition",
                help="build the edition's TEI page from gt/zones/, gt/ocr/ and the "
@@ -247,11 +237,6 @@ def _schema_opt(p) -> None:
         help="also check the file is conformant TEI, against the "
              "committed data/tei_all.rng. Catches what project rules cannot — an "
              "invented attribute, a value of the wrong datatype [on]")
-
-
-def run_context(a) -> int:
-    out(a, build_context(a.ref, a.root))
-    return 0
 
 
 def _render_gate(a, rep, name: str | None = None) -> int:

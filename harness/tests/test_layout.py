@@ -99,7 +99,7 @@ def test_builders_reject_a_bare_integer():
 
 
 def test_page_link_is_not_derived():
-    """`page.png` is ignored but must survive `ocr clean`, which deletes DERIVED."""
+    """`page.png` is ignored but must survive `reading clean`, which deletes DERIVED."""
     assert "page.png" not in DERIVED
 
 
@@ -226,7 +226,7 @@ def _figured_page(tmp_path, ref: str = "1-048", w: int = 900, h: int = 700):
 
 
 def test_a_masked_figure_carries_its_placard(tmp_path):
-    """`ocr numbered` paints figures out, because the artwork eats the image's token budget
+    """`reading numbered` paints figures out, because the artwork eats the image's token budget
     and raises false baselines. Left blank, the gap would read as empty paper."""
     from PIL import Image
 

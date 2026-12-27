@@ -57,7 +57,7 @@ proposal until ratified; no index entry is minted unreviewed.
   nearly every tutorial online is 4.x-era.** Verify flags against `kraken --help` /
   `ketos --help` rather than trusting remembered or documented syntax, including
   anything asserted in this file.
-- eScriptorium is **out of the loop** — keying is `zones edit`/`ocr edit` in the
+- eScriptorium is **out of the loop** — keying is `zones edit` in the
   browser. The ALTO stores keep its shape and `corpus mets` still exports any
   of them for it.
 - GPU: Turing card, ~100× over CPU.
@@ -147,7 +147,7 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             entity-images.json  the picture ledger, derived but tracked for
               geo/'s reason; tools/entity_images.py writes it.
     config/ what a pass is tuned by, validated at load — zones.json
-            marks.json (lines.json is the workspace's) — and lexicon_extra.txt, the
+            marks.json — and lexicon_extra.txt, the
             words the English check takes on the editor's say. keying.json
             is the notation's tables: the workspace's, with a text's attested
             overrides laid over key by key (`docs/multitext.md`).
@@ -183,7 +183,7 @@ modules are open.
 `harness/` is a console script; every path resolves against the text's
 directory: `--root`, else the one the cwd is in.
 
-**Two tiers: a group, then an action** — `tei`, `text`, `ocr`, `proposal`, `leaf`, `zones`, `fig`,
+**Two tiers: a group, then an action** — `tei`, `text`, `ocr`, `reading`, `leaf`, `zones`, `fig`,
 `scans`, `views`, `train`, `lexicon`, `ruling`, `entity`, `annotation`, `geo`, `edition`,
 `site`, `find`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
 action what it does.
@@ -203,8 +203,8 @@ bare integer; **a corpus run is `--all`, never an omission**; one meaning per
 flag name; argument validation is the parser's.
 
 **No ad-hoc Python for anything the harness already does** — not `python3 -c`
-for a codepoint (`proposal codepoints`), not a crop script (`ocr zoom`), not a
-heredoc onto a JSON field (`proposal set`). A one-off script is a tell that a
+for a codepoint (`reading codepoints`), not a crop script (`reading zoom`), not a
+heredoc onto a JSON field (`reading set`). A one-off script is a tell that a
 tool is missing or under-used; reach for the verb, or extend it. The cases are in the `groundtruth-reader` agent.
 
 **Doc precedence.** This file is authoritative on the project's invariants and

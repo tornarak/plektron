@@ -15,7 +15,7 @@ def register(cli):
               section="Apparatus and reports")
 
     p = action(g, "show", run_show,
-               help="one action's entry from VERBS.md (`verbs show ocr zoom`), a "
+               help="one action's entry from VERBS.md (`verbs show reading zoom`), a "
                "whole group's plus the Conventions that bind every action "
                "(`verbs show ocr`), or — with nothing named — the list of every "
                "action there is. Reach for this instead of reading the reference: "
