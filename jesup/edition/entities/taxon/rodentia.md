@@ -18,6 +18,14 @@
 |---|---|---|---|
 | mice | en | once | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| мышь | ru | once | |
+
 ## gloss
 
 **`mice`** is chukchi-1-250, where the herdsmen of the {Telqa:'p} are "accused by their

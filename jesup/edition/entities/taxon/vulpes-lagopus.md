@@ -22,6 +22,18 @@
 | blue fox | en | yes | |
 | blue foxes | en | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| бѣлая лисица | ru | yes | |
+| песецъ | ru | once | |
+| песца | ru | once | |
+| песцовъ | ru | once | |
+| песцомъ | ru | once | |
+
 ## gloss
 
 The book says *white fox* and never *arctic fox*, and sets no binomial for it.

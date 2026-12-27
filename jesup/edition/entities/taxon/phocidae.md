@@ -19,6 +19,14 @@
 | seal | en | once | |
 | seals | en | once | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| тюлень | ru | once | |
+
 ## gloss
 
 (unwritten)

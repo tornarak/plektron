@@ -9,6 +9,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| лахтакъ | ru | yes | |
 
 ## aliases: chukchi
 
@@ -19,7 +20,14 @@
 | Erignathus barbatus | | yes | |
 | thong-seal | | yes | |
 | ground-seal | | yes | |
-| лахтакъ | ru | yes | |
+
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Phoca barbata | la | yes | |
 
 ## gloss
 

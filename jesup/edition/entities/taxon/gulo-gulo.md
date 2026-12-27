@@ -19,6 +19,14 @@
 | wolverine | en | yes | |
 | wolverene | en | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| россомаха | ru | yes | |
+
 ## gloss
 
 (unwritten)

@@ -20,6 +20,14 @@
 | elks | en | yes | at chukchi-1-178 and chukchi-2-034, the constellation Castor and Pollux, not the animal |
 | moose | en | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| лось | ru | yes | |
+
 ## gloss
 
 (unwritten)

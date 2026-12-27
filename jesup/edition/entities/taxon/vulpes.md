@@ -19,6 +19,14 @@
 | fox | en | once | |
 | foxes | en | once | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| лисица | ru | once | |
+
 ## gloss
 
 **The genus is where a fox the page does not colour belongs.** The book names two

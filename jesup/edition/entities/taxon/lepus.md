@@ -20,6 +20,15 @@
 | hares | en | once | |
 | polar hare | en | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| заяцъ | ru | once | |
+| зайца | ru | once | |
+
 ## gloss
 
 The book says *hare* and sets no binomial. The entry stops at the genus: which

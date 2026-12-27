@@ -19,6 +19,14 @@
 | bear | en | no | the word runs to either species and only the sentence says which; also the verb, first on about 23 of its pages |
 | bears | en | no | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| медвѣдь | ru | once | |
+
 ## gloss
 
 **Where a bear the page does not colour belongs.** The book names two, and both

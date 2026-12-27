@@ -21,6 +21,14 @@
 | black bear | en | yes | |
 | black bears | en | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| черный медвѣдь | ru | yes | |
+
 ## gloss
 
 The bear of the forest border.

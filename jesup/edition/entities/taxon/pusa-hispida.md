@@ -22,6 +22,14 @@
 | rough-seal | | yes | |
 | акипка | ru | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| нерпа | ru | yes | |
+
 ## gloss
 
 The ringed seal.

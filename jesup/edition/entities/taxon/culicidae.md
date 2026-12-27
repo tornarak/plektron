@@ -19,6 +19,14 @@
 | mosquito | | once | |
 | mosquitoes | | once | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| комаръ | ru | once | |
+
 ## gloss
 
 (unwritten)

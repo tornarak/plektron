@@ -17,6 +17,16 @@
 | form | lang | auto | note |
 |---|---|---|---|
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| гусь | ru | once | |
+| утка | ru | once | |
+| лебедь | ru | once | |
+
 ## gloss
 
 (unwritten)

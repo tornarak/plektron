@@ -22,6 +22,14 @@
 | intoxicating mushroom | en | yes | |
 | intoxicating mushrooms | en | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| мухоморъ | ru | yes | |
+
 ## gloss
 
 The fly-agaric. The book's *Agaricus* is the old genus of nearly every gilled

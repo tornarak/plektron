@@ -18,6 +18,14 @@
 |---|---|---|---|
 | fish | en | once | the English word names no clade |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| рыба | ru | once | |
+
 ## gloss
 
 (unwritten)

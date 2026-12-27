@@ -25,6 +25,15 @@
 | gray fox | en | yes | |
 | gray foxes | en | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| красная лисица | ru | yes | |
+| черная лисица | ru | yes | |
+
 ## gloss
 
 The book's *red fox*, and it sets no binomial. chukchi-1-179 names the two foxes

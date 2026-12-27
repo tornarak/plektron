@@ -19,6 +19,14 @@
 | walrus | en | once | |
 | walruses | en | once | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| моржъ | ru | once | |
+
 ## gloss
 
 (unwritten)

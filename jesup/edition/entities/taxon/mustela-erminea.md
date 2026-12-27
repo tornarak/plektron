@@ -19,6 +19,14 @@
 | ermine | en | yes | |
 | ermines | en | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| горностай | ru | yes | |
+
 ## gloss
 
 **Trapped as vermin, invoked as a guardian.** The white winter coat, the speed, and the mouse-killing are all one animal.

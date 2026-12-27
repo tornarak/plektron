@@ -20,6 +20,14 @@
 | reindeer-fly | en | yes | |
 | reindeer-flies | en | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| оводъ | ru | once | |
+
 ## gloss
 
 (unwritten)

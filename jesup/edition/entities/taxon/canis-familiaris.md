@@ -19,6 +19,14 @@
 | dog | en | once | |
 | dogs | en | once | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| собака | ru | once | |
+
 ## gloss
 
 (unwritten)

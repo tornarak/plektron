@@ -28,6 +28,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Spermophylus Eversmanni | | yes | |
+| евражка | ru | yes | |
 
 ## gloss
 

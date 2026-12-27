@@ -21,6 +21,14 @@
 | polar-bear | en | yes | |
 | white bear | en | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| бѣлый медвѣдь | ru | yes | |
+
 ## gloss
 
 (unwritten)

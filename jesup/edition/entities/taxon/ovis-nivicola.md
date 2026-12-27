@@ -21,6 +21,14 @@
 | mountain-sheep | en | yes | |
 | wild sheep | en | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| баранъ | ru | yes | |
+
 ## gloss
 
 (unwritten)

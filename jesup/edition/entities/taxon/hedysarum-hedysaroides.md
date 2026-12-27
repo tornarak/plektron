@@ -18,6 +18,14 @@
 |---|---|---|---|
 | Hedisarum obscurum | la | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Hedysarum obscurum | la | yes | |
+
 ## gloss
 
 Alpine sweetvetch, a plant of the pea family.

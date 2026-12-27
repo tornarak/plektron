@@ -20,6 +20,17 @@
 | eagle | en | yes | polyphyletic within Accipitridae, and the page names no species |
 | eagles | | yes | |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| орелъ | ru | once | |
+| орла | ru | once | |
+| орловъ | ru | once | |
+| орломъ | ru | once | |
+
 ## gloss
 
 A rank the corpus never prints, carrying two English forms that name no clade

@@ -18,6 +18,14 @@
 |---|---|---|---|
 | whale | en | once | the page names no species |
 
+## aliases: chukchi-materials
+
+- status: ratified
+
+| form | lang | auto | note |
+|---|---|---|---|
+| китъ | ru | once | |
+
 ## gloss
 
 (unwritten)
