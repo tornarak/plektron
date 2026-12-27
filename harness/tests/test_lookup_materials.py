@@ -140,7 +140,7 @@ def test_proposal_check_warns_on_a_near_miss_and_a_listed_form_not_in_text(text)
         "2": {"text": nfd("ничего"), "native": nfd("Ӄора")}}},
         ensure_ascii=False), encoding="utf-8")
     got = {(i["line"], i["issue"]) for i in check(p, "1-023", text)}
-    assert ("0", "native form differs from a ratified spelling") in got
+    assert ("0", "native form differs from a spelling the book has") in got
     assert ("2", "native form not in the line's text") in got
     assert not any(line == "1" and "native" in what for line, what in got)
 

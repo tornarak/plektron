@@ -1,8 +1,11 @@
-"""Find a ratified native form, and name it without retyping its glyphs.
+"""Find a native form the book has, and name it without retyping its glyphs.
 
-**The lookup** searches the Tier-1 forms a human has adjudicated in `gt/ocr/`, returning
-each with its pages and the lines it was printed on. **`gt/ocr/` only**: a list built from
-`mz/` would offer garbled forms to be copied verbatim.
+**The lookup** searches the Tier-1 forms of every page read, returning each with its pages
+and the lines it was printed on, and how many of those sightings are **confirmed**: on a page
+in `gt/ocr/`. A book read by models alone would else teach its readers nothing. An
+unconfirmed spelling never contests a confirmed one. **Never `mz/`**, whose garbled forms
+would be copied verbatim, and never the batch being read. What is not a reader's lookup
+(`index`'s default) sees confirmed pages alone.
 
 **The handle** is how a reader names one without keying it: `{Kulu'c^i}` in a proposal,
 expanded by `reading set` on write. `text` then holds the real form and `as_typed` the
@@ -28,7 +31,7 @@ import unicodedata
 from collections.abc import Callable, Collection
 from pathlib import Path
 
-from .detectors import native_corpus_context, native_unmatched
+from .detectors import native_corpus_context, native_unmatched, unconfirmed_context
 from .marks import (
     fold,
     form_from_key,
@@ -51,8 +54,11 @@ SPELLED = re.compile(r"\{\?([A-Za-z0-9!\-_'.:~)=^*+]+)\}")
 
 def index(root: Path = Path("."),
           exclude: str | Collection[str] | None = None,
-          tick: Callable | None = None) -> dict:
+          tick: Callable | None = None, over: str = "confirmed") -> dict:
     """Every attested form, bucketed, keyed, and carrying the lines it occurs on.
+
+    `over` is which pages: `confirmed`; `read`, those and every page read by a model but the
+    batch being read; `all`, that batch too. Each form counts its `confirmed` sightings.
 
     `exclude` drops those refs' own rows: leave-one-out, for a caller checking a page
     against the corpus. After `restore` a page's ground truth *is* the adjudicated
@@ -72,7 +78,10 @@ def index(root: Path = Path("."),
     table = handle_table(root)
     buckets: dict[str, dict] = {}
     unkeyable: dict[str, dict] = {}
-    for r in native_corpus_context(root, tick):
+    rows = [(r, 1) for r in native_corpus_context(root, tick)]
+    if over != "confirmed":
+        rows += [(r, 0) for r in unconfirmed_context(root, batch=over == "all")]
+    for r, sure in rows:
         if r["ref"] in drop:
             continue
         tok = r["token"]
@@ -80,20 +89,23 @@ def index(root: Path = Path("."),
             key = handle_key(tok, table)
         except ValueError as e:
             u = unkeyable.setdefault(tok, {
-                "form": tok, "key": None, "count": 0, "refs": set(),
+                "form": tok, "key": None, "count": 0, "confirmed": 0, "refs": set(),
                 "lines": [], "why": str(e)})
             u["count"] += 1
+            u["confirmed"] += sure
             u["refs"].add(r["ref"])
             u["lines"].append({"ref": r["ref"], "line": r["line"],
-                               "text": r["text"]})
+                               "text": r["text"], "confirmed": bool(sure)})
             continue
         b = buckets.setdefault(fold(tok, contrasts),
                                {"forms": {}, "refs": set(), "count": 0})
         f = b["forms"].setdefault(key, {"form": tok, "key": key, "count": 0,
-                                        "refs": set(), "lines": []})
+                                        "confirmed": 0, "refs": set(), "lines": []})
         f["count"] += 1
+        f["confirmed"] += sure
         f["refs"].add(r["ref"])
-        f["lines"].append({"ref": r["ref"], "line": r["line"], "text": r["text"]})
+        f["lines"].append({"ref": r["ref"], "line": r["line"], "text": r["text"],
+                           "confirmed": bool(sure)})
         b["refs"].add(r["ref"])
         b["count"] += 1
     by_key = {k: bk for bk, b in buckets.items() for k in b["forms"]}
@@ -120,8 +132,21 @@ def spellings(bucket: dict) -> set[str]:
     `KEˊLET` as a run-in heading are one word, and `_resolve_cased` lets a handle name any
     of them. The ambiguity refusal is for the book disagreeing about *marks* (`vaˊɪrgɪt`
     beside `vaˊɪrg̣ɪt`), which no tool may settle.
+
+    Where any sighting is confirmed, only the confirmed spellings are counted: a reader's slip
+    must not make a settled word look contested.
     """
-    return {f["form"].casefold() for f in bucket["forms"].values()}
+    forms = bucket["forms"].values()
+    return {f["form"].casefold() for f in [f for f in forms if f["confirmed"]] or forms}
+
+
+def _outranked(f: dict, bucket: dict) -> str:
+    """Why an unconfirmed spelling gets no key where the word has a confirmed one, or `""`."""
+    known = spellings(bucket)
+    if f["confirmed"] or f["form"].casefold() in known:
+        return ""
+    return "only unconfirmed pages spell it so; the confirmed spelling is " + ", ".join(sorted(
+        g["form"] for g in bucket["forms"].values() if g["confirmed"]))
 
 
 def resolve(key: str, root: Path = Path("."), min_pages: int = 1,
@@ -131,11 +156,13 @@ def resolve(key: str, root: Path = Path("."), min_pages: int = 1,
     Refuses an unknown key (a typo or an unattested form), an ambiguous one (the book
     disagrees with itself) and one below the floor.
     """
-    idx = idx if idx is not None else index(root)
+    idx = idx if idx is not None else index(root, over="read")
     bucket = idx["by_key"].get(key)
     if bucket is None:
-        return None, f"no ratified form has the key {key!r}"
+        return None, f"no form read so far has the key {key!r}"
     b = idx["buckets"][bucket]
+    if key in b["forms"] and (why := _outranked(b["forms"][key], b)):
+        return None, f"{key!r}: {why}"
     # Case variants are one spelling, and the key picks among them.
     if len(spellings(b)) > 1:
         spelt = ", ".join(sorted(f["form"] for f in b["forms"].values()))
@@ -320,7 +347,7 @@ def expand(text: str, root: Path = Path("."), min_pages: int = 1,
     brace: the one 1-359 prints is recorded in a note.
     """
     if idx is None and HANDLE.search(text):         # a walk of the whole corpus
-        idx = index(root)
+        idx = index(root, over="read")
     text, refusals = spell(text, root)
 
     def sub(m: re.Match) -> str:
@@ -379,7 +406,7 @@ def standing_of(form: str, root: Path = Path("."), idx: dict | None = None) -> d
     if table.reduces:
         want = reduction(form, table)
         near = sorted(({"form": f["form"], "key": f["key"], "pages": len(f["refs"]),
-                        "refs": sorted(f["refs"])}
+                        "confirmed": f["confirmed"], "refs": sorted(f["refs"])}
                        for f in forms.values()
                        if f["form"] != form and reduction(f["form"], table) == want),
                       key=lambda n: (-n["pages"], n["form"]))
@@ -508,7 +535,7 @@ def nearby(ref: str, root: Path = Path("."), span: int = NEARBY_SPAN,
     if not window:
         return []
 
-    idx = index(root)
+    idx = index(root, over="read")
     groups = []
     for bucket, b in idx["buckets"].items():
         # On the fold, never on key equality, which would let a reader name one side by
@@ -517,10 +544,11 @@ def nearby(ref: str, root: Path = Path("."), span: int = NEARBY_SPAN,
         rows = []
         for key, f in sorted(b["forms"].items()):
             here = [ln for ln in f["lines"] if ln["ref"] in window]
-            if not here:
+            if not here or _outranked(f, b):
                 continue
             rows.append({"key": "" if ambiguous else key, "form": f["form"],
                          "count": len(here),
+                         "confirmed": sum(ln["confirmed"] for ln in here),
                          "pages": len({ln["ref"] for ln in here}),
                          "refs": " ".join(sorted({ln["ref"] for ln in here})),
                          "bucket": bucket, "ambiguous": ambiguous})
@@ -597,17 +625,20 @@ def _scan(idx: dict, terms: list[tuple[str, str]], rows: list, seen: set,
                         or any(qb and qb in reduced for _, qb in terms)):
                     continue
             found = True
-            usable = not ambiguous and pages >= min_pages
+            slip = _outranked(f, b)
+            usable = not ambiguous and pages >= min_pages and not slip
             seen.add(bucket)
             rows.append({
                 "key": key if usable else "",
                 "form": f["form"],
                 "count": f["count"],
+                "confirmed": f["confirmed"],
                 "pages": pages,
                 "refs": " ".join(sorted(f["refs"])),
                 "ambiguous": ambiguous,
                 "near": near is not None,
-                "why": ("the book sets this word more than one way" if ambiguous
+                "why": (slip if slip else
+                        "the book sets this word more than one way" if ambiguous
                         else f"attested on {pages} page(s), below the floor "
                              f"of {min_pages}" if not usable
                         else "a near spelling of the query, not the query: it "
@@ -655,7 +686,7 @@ def search(queries: list[str], root: Path = Path("."), min_pages: int = 1,
     `split` names a hyphenated query's elements when the whole missed and they were
     searched instead, so a widened search says it widened.
     """
-    idx = idx if idx is not None else index(root, tick=tick)
+    idx = idx if idx is not None else index(root, tick=tick, over="read")
     table = handle_table(root)
     # **Each query runs the whole cascade on its own** (whole, then its elements, then a
     # near spelling) and the rows are merged: run once per call, one query's exact hit

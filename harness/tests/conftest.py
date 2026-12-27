@@ -142,6 +142,7 @@ def _memoised_corpus_index():
         return real(root, *a, **k)
 
     def index_(root=Path("."), *a, **k):
+        # `over` changes nothing there, where every page is confirmed.
         if a or "exclude" in k or Path(root).resolve() != PROJECT:
             return build(root, *a, **k)
         if "v" not in memo:

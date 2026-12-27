@@ -1169,6 +1169,44 @@ def native_corpus_context(root: Path = Path("."),
     return out
 
 
+def unconfirmed_context(root: Path = Path("."), batch: bool = False) -> list[dict]:
+    """`native_corpus_context`'s rows for every page read and not confirmed: the page's
+    unconfirmed text where it has one, else its reading as it stands in `review/`.
+
+    **Never a page of the batch being read** (`dispatch.QUEUE`) unless `batch`: two readers
+    of one pass who make up the same word are no witness to each other. In a reading, a word
+    a line end breaks is left out, neither half being one."""
+    from .dispatch import batch_refs
+    from .marks import stemmer
+    from .paths import page_refs_under
+    from .review import load_proposal, proposal_path
+    from .text import book
+    rules, cut, text = keying.rules(root), stemmer(root), book(root)
+    skip = {*_restored_refs(root), *(() if batch else batch_refs(root))}
+    out = []
+    for ref in sorted({*text.refs, *page_refs_under(root)} - skip):
+        read = load_proposal(ref, root) if proposal_path(ref, root).exists() else {}
+        listed = {i: {cut(unicodedata.normalize("NFD", f).strip(EDGE_PUNCT))
+                      for f in (v.get("native") or "").split()} for i, v in read.items()}
+        if ref in text.refs:
+            lines = [(i, [w["text"] for w in ws]) for i, ws in text.by_line(ref)]
+        else:
+            lines, broken = [], False
+            for i, v in sorted(read.items()):
+                words = unicodedata.normalize("NFD", v.get("text") or "").split()
+                whole = words[broken:]
+                broken = bool(words) and words[-1].endswith("-")
+                lines.append((i, whole[:-1] if broken else whole))
+        for i, words in lines:
+            for w in words:
+                tok = cut(w.strip(EDGE_PUNCT))
+                if tok and not tier2(tok, rules) and (
+                        bears_inventory(tok, rules) or tok in listed.get(i, ())):
+                    out.append({"ref": ref, "line": str(i), "token": tok,
+                                "text": " ".join(words)})
+    return out
+
+
 def _listed_by_id(text, ref: str, listed: dict) -> dict[str, set]:
     """`native_listed`'s forms for one page, by line `@ID`."""
     ids = {r["index"]: r["line_id"] for r in text.lines(ref)}

@@ -50,7 +50,7 @@ from ..lines import (
     write_numbered_page,
     zoom_window,
 )
-from ..lookup import search
+from ..lookup import index, search
 from ..marks import gt_conflicts
 from ..marks import marks as marks_report
 from ..parallel import ptrack
@@ -1391,12 +1391,15 @@ def run_clean(a) -> int:
 
 
 def run_lookup(a) -> int:
+    from ..refs import norm_ref
     with progress("indexing the corpus") as tick:
+        # A page's own reading is no evidence about it.
+        idx = (index(a.root, exclude=norm_ref(a.for_ref), tick=tick, over="read")
+               if a.for_ref else None)
         r = search(list(a.queries), a.root, min_pages=a.min_pages,
-                   context=a.context, tick=tick)
+                   context=a.context, idx=idx, tick=tick)
     if a.for_ref:
         from ..lookup import record_lookup
-        from ..refs import norm_ref
         record_lookup(norm_ref(a.for_ref), a.root, list(a.queries), r)
     out(a, [{k: v for k, v in r.items() if k not in ("matches", "context")}],
         name="scope")

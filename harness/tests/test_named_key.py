@@ -29,7 +29,7 @@ def nfd(s: str) -> str:
 def _bucket(key: str, form: str, refs: list[str]) -> dict:
     """One bucket in `lookup.index`'s full shape: `expand` reads only `form`, but the
     `search` fallback reads `count` too."""
-    entry = {"form": nfd(form), "count": len(refs) * 2,
+    entry = {"form": nfd(form), "count": len(refs) * 2, "confirmed": len(refs) * 2,
              "refs": refs, "lines": []}
     return {"forms": {key: entry}, "refs": refs}
 
@@ -225,7 +225,7 @@ class TestTheCorpusIsWalkedOncePerRun:
 
         builds: list[int] = []
 
-        def counted(root, exclude=None):
+        def counted(root, exclude=None, over="confirmed"):
             builds.append(1)
             return LEX
 

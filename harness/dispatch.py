@@ -179,7 +179,8 @@ def _nearby_lines(r: str, root: Path) -> str:
                       " here settles it. Key what your page sets.")
             else:
                 lines.append(f"  - {{{w['key']}}} -> {w['form']}  "
-                             f"({w['count']} on {w['pages']} pp)")
+                             f"({w['count']} on {w['pages']} pp"
+                             + (", none confirmed" if not w["confirmed"] else "") + ")")
         near = "\n".join(lines) or \
             "  - (none: no page in the preceding span holds a native form)"
     except (MarksConfigError, HandleTableError, OSError) as e:
@@ -487,6 +488,15 @@ def reading_track(root: Path = Path(".")) -> Track:
 
 def queue_path(root: Path = Path("."), track: Track = READING) -> Path:
     return root / track.queue
+
+
+def batch_refs(root: Path = Path("."), track: Track = READING) -> frozenset[str]:
+    """The pages of the batch last queued."""
+    p = queue_path(root, track)
+    if not p.exists():
+        return frozenset()
+    return frozenset(norm_ref(ln.split("\t")[0]) for ln in
+                     p.read_text(encoding="utf-8").splitlines() if ln.strip())
 
 
 def claims_dir(root: Path = Path("."), track: Track = READING) -> Path:

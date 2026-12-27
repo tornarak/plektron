@@ -239,7 +239,8 @@ def _new_word_issues(idx: str, rec: dict, text: str, root: Path, lex) -> list[di
     out = []
     for w in words:
         if near := close_to(w, root, corpus):
-            seen = "; ".join(f"{{{n['key']}}} {n['form']} ({len(n['refs'])} p.)"
+            seen = "; ".join(f"{{{n['key']}}} {n['form']} ({len(n['refs'])} p."
+                             + ("" if n["confirmed"] else ", unconfirmed") + ")"
                              for n in near[:4])
             out.append(issue(idx, "close to a word the book has", token=w,
                              detail=f"{seen} — look at the marks on the scan",
@@ -319,10 +320,11 @@ def _native_issues(idx, rec: dict, text: str, root: Path, lex) -> list[dict]:
         return out
     for f, s in found:
         if s["status"] == "near":
-            seen = "; ".join(f"{{{n['key']}}} {n['form']} ({n['pages']} p.)"
+            seen = "; ".join(f"{{{n['key']}}} {n['form']} ({n['pages']} p."
+                             + ("" if n["confirmed"] else ", unconfirmed") + ")"
                              for n in s["near"])
-            out.append(issue(idx, "native form differs from a ratified spelling",
-                             token=f, detail=f"ratified: {seen} — look at the scan",
+            out.append(issue(idx, "native form differs from a spelling the book has",
+                             token=f, detail=f"{seen} — look at the scan",
                              severity=ADVISORY))
     return out
 
@@ -338,7 +340,8 @@ def _lexicon_loader(root: Path, exclude: Collection[str]):
         if "idx" not in cache:
             from .lookup import index
 
-            cache["idx"] = index(root, exclude=exclude)
+            cache["idx"] = (index(root, exclude=exclude, over="read") if exclude
+                            else index(root, over="all"))
         return cache["idx"]
 
     return load
