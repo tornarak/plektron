@@ -74,7 +74,7 @@ ADVISORY = "advisory"
 # must not be pushed toward silence.
 NOTE_CLASSES = ("doubt", "semantic", "print", "draft", "layout", "artifact")
 
-# What `_added_terminal_punctuation` questions at the end of a line. Never a closing
+# What `added_ends` questions at the end of a line. Never a closing
 # bracket or quote: those routinely span a line break, and disagreeing with the draft
 # about one is ordinary work.
 TERMINAL_PUNCTUATION = ",.;:"
@@ -324,13 +324,9 @@ def changed_words(lines: dict, ref: str, root: Path) -> list[dict]:
     from difflib import SequenceMatcher
 
     from .detectors import TOKEN, bears_inventory, tier2
-    from .lines import alto_for_lines, page_lines
-    from .recognize import MZDIR
-    alto = alto_for_lines(ref, root, MZDIR)
-    if not alto.exists():
+    if not (draft := _draft(ref, root)):
         return []
     rules, kept = keying.rules(root), _kept(lines)
-    draft = {str(r["index"]): r.get("text") or "" for r in page_lines(alto, root)}
     seen: list[tuple[tuple[str, str], dict]] = []
     for idx, rec in sorted(lines.items(), key=key_order):
         text = unicodedata.normalize("NFD", rec.get("text") or "")
@@ -1019,7 +1015,6 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
         if ref is not None:
             from .marks import page_issues
 
-            out += _added_terminal_punctuation(data, ref, root)
             out += _running_head_issues(data, ref, root)
             out += [i for i in page_issues(path, ref, root, cohort, corpus)
                     if _bare(i["token"]) not in kept]
@@ -1044,6 +1039,9 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
     reading = ref is not None and not captions and not gt_alto(ref, root).exists()
     out += _new_form_issues(new_forms(data.get("lines", {}), root, lex), odd,
                             DEFECT if reading else ADVISORY)
+    if ref is not None and not captions:
+        out += _added_end_issues(added_ends(data.get("lines", {}), ref, root),
+                                 DEFECT if reading else ADVISORY)
     if reading:
         out += _changed_word_issues(changed_words(data.get("lines", {}), ref, root))
     for idx, rec in sorted(data.get("lines", {}).items(), key=key_order):
@@ -1139,49 +1137,85 @@ def _segmenter_missed_issues(data: dict) -> list[dict]:
                   detail=f"block holds {len(block)}")]
 
 
-def _added_terminal_punctuation(data: dict, ref: str, root: Path) -> list[dict]:
-    """A line ending in punctuation the machine draft does not end in.
+#: How alike two texts of one line are, at least, however much of it was corrected.
+SAME_LINE = 0.6
 
-    **The commonest fabrication this pass produces**: a line-final comma that is neither on
-    the page nor in `mz/ocr` (`1-079`, `1-103` L4), always terminal, cause unknown. The
-    recognizer is a competent witness to ASCII punctuation, so a disagreement is worth one
-    look at `@100`; a comma it dropped may still be restored.
 
-    **`mz/ocr/` by name**, never `gt/ocr/`: a restored page's text was written from this
-    proposal's own decisions, and the check would compare a reading with itself.
-
-    A defect when the line says nothing about it, an advisory once the line carries a
-    `note`, so a reader who looked and found the comma printed is not stuck.
-    """
-    lines = data.get("lines")
-    if not isinstance(lines, dict) or not lines:
-        return []
+def _draft(ref: str, root: Path) -> dict[str, str]:
+    """`mz/ocr/`'s lines by index, by name and never `gt/ocr/`: a finished page's text was
+    written from its own reading, and a check would compare a reading with itself."""
     from .lines import alto_for_lines, page_lines
     from .recognize import MZDIR
     alto = alto_for_lines(ref, root, MZDIR)
     if not alto.exists():
+        return {}
+    return {str(r["index"]): (r.get("text") or "").rstrip()
+            for r in page_lines(alto, root, ref=ref)}
+
+
+def added_ends(lines: dict, ref: str, root: Path) -> list[dict]:
+    """Lines ending in punctuation the machine's draft does not end in: `{line, text,
+    form, draft}`, `form` the last word with its mark.
+
+    **The commonest fabrication this pass produces**: a line-final comma that is neither on
+    the page nor in `mz/ocr`. The recognizer is a competent witness to ASCII punctuation, so
+    a disagreement is worth one look at `@100`; a comma it dropped may still be restored.
+
+    **Only the ends are compared.** This once asked only where the rest of the line matched
+    the draft, and let any note answer it: 99 commas went into finished pages so, found
+    2026-12-27. The answer is `as_printed`, naming the word with its mark.
+    """
+    draft, out = _draft(ref, root), []
+    for idx, rec in sorted(lines.items(), key=key_order):
+        text = unicodedata.normalize("NFD", (rec or {}).get("text") or "").rstrip()
+        # An empty draft line is a recognizer that returned nothing: no witness.
+        if not text or text[-1] not in TERMINAL_PUNCTUATION or not (was := draft.get(idx)):
+            continue
+        if was[-1] in TERMINAL_PUNCTUATION:
+            continue
+        said = rec.get("as_printed")
+        if isinstance(said, dict) and any(
+                k[-1:] == text[-1] and text.endswith(unicodedata.normalize("NFD", k))
+                for k in said):
+            continue
+        out.append({"line": idx, "text": text, "form": text.split()[-1], "draft": was})
+    return out
+
+
+def _added_end_issues(asked: list[dict], severity: str) -> list[dict]:
+    return [issue(q["line"], f"line ends {q['text'][-1]!r}, the draft does not",
+                  token=q["text"][-1], context=q["text"][-40:],
+                  detail="the commonest invention of all, on no page and in no draft: look at "
+                         "the pairs image or `@100`; take it out, or keep "
+                         f"{q['form']!r} with `as_printed`, saying what the scan shows",
+                  severity=severity) for q in asked]
+
+
+def gt_commas(ref: str, root: Path) -> list[dict]:
+    """A finished page's lines ending in a comma its draft lacks: `{ref, line, text, draft}`.
+
+    Each is held against the draft line most like it, since a finished page's lines may
+    have been put in another order, and only where that is nearly as long: a draft that lost
+    the end of a line says nothing about its comma (1-299 l15). Commas alone: both books' stood at none once the 99 of
+    `added_ends` went, while a printed full stop is one the draft drops some 30 times.
+    """
+    from difflib import SequenceMatcher
+
+    from .line_order import gt_alto
+    from .lines import page_lines
+    draft = [t for t in _draft(ref, root).values() if t]
+    if not draft or not (alto := gt_alto(ref, root)).exists():
         return []
-    draft = {str(r["index"]): (r.get("text") or "") for r in page_lines(alto, root)}
     out = []
-    for k, rec in sorted(lines.items(), key=lambda kv: (len(kv[0]), kv[0])):
-        text = (rec or {}).get("text", "").rstrip()
-        was = draft.get(str(k), "").rstrip()
-        # Only when the draft has a line to disagree with: an empty one is a
-        # recognizer that returned nothing, which is no witness at all.
-        if not text or not was or text[-1] not in TERMINAL_PUNCTUATION:
+    for r in page_lines(alto, root, ref=ref):
+        text = (r.get("text") or "").rstrip()
+        if not text.endswith(","):
             continue
-        if was and was[-1] == text[-1]:
-            continue
-        # The bodies must match apart from the mark; otherwise the line was rekeyed,
-        # which the reader is entitled to do.
-        if text[:-1].rstrip() != was:
-            continue
-        out.append(issue(k, f"line ends {text[-1]!r}, the draft does not — the "
-                         "commonest fabrication on this pass is a line-final "
-                         "comma that is on no page and in no draft. Look at "
-                         "`@100` before keeping it",
-                         token=text[-1], context=text[-28:],
-                         severity=ADVISORY if (rec or {}).get("note") else DEFECT))
+        alike = {t: SequenceMatcher(None, text, t, autojunk=False).ratio() for t in draft}
+        was = max(alike, key=alike.__getitem__)
+        if (alike[was] >= SAME_LINE and was[-1] not in TERMINAL_PUNCTUATION
+                and len(was) >= 0.8 * len(text)):
+            out.append({"ref": ref, "line": r["index"], "text": text, "draft": was})
     return out
 
 

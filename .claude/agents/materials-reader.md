@@ -237,6 +237,9 @@ note saying whose spelling it is. Spell each form's codepoints in
   Read it. Correct the line, or keep the word with `reading set REF LINE --field
   as_printed --value 'WORD => what the scan shows'`. A kept word is read again by
   someone who is not told what you wrote.
+- **A line ends where the type ends.** A comma at a line's end that copy A lacks is the
+  commonest thing a reader invents. Look at `LINE@100` before you key one; `reading check`
+  asks about each, and a printed one is kept with `as_printed`: `были, => a comma`.
 - **An ordinary word you changed from copy A by a letter or two is shown back to you** on
   the same image. Read it a letter at a time. If copy A had it, copy A was right however
   odd the word: key that, with its `misprint`. If the scan shows your letters, leave it.

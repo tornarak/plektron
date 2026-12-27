@@ -222,7 +222,8 @@ The spec below owns the inventory (§2), the forbidden codepoints (§3) and the 
 - **R8 — The priors are Chukchee's.** For a word the page calls Koryak, Eskimo or anything
   else, none applies: key what is printed, and give its `language`.
 - **R9 — A line ends where the type ends.** Look at `@100` before you end one with a comma
-  or a full stop the draft lacks.
+  or a full stop the draft lacks. `reading check` asks about each; a printed one is kept
+  with `as_printed`: `were, => a comma`.
 - **R10 — Read only your own page.** `reading lookup` and the pairs image are the only sight
   of another. If you want a precedent, the rule is missing: say so in your report.
 

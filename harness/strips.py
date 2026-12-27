@@ -151,8 +151,9 @@ def _same(form: str, read: str, root: Path) -> bool:
     """Did the second reader read this word? Case aside, and a prose ending with it."""
     from .detectors import EDGE_PUNCT
     from .marks import stemmer
+    from .proposal_check import TERMINAL_PUNCTUATION
     form, read = _nfd(form).casefold(), _nfd(read).casefold()
-    if " " in form:
+    if " " in form or form[-1:] in TERMINAL_PUNCTUATION:    # the mark is what was asked
         return form in read
     cut = stemmer(root)
     words = {w.strip(EDGE_PUNCT) for w in read.split()}

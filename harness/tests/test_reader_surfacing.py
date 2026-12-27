@@ -7,6 +7,7 @@ character: `Kuvár` on 1-099 carries U+0301, which is in none.
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 from harness.proposal_check import ADVISORY, DEFECT, NOTE_CLASSES, check
@@ -211,20 +212,63 @@ def test_punctuation_the_draft_also_has_raises_nothing(tmp_path):
     assert not _terminal(_check_with(tmp_path, {"0": {"text": "the herd was large."}}))
 
 
-def test_a_rekeyed_line_is_not_this_finding(tmp_path):
-    """Only a line identical to the draft but for the mark qualifies."""
-    assert not _terminal(_check_with(
-        tmp_path, {"0": {"text": "afraid of nothing at all,"}},
-        {"0": "afraid of anything unusual"}))
+def test_a_line_corrected_elsewhere_is_asked_about_its_end(tmp_path):
+    """The *Materials* draft is wrong somewhere on nearly every line (`говорить` for
+    `говоритъ`), and 64 commas went in unasked behind it."""
+    hit = _terminal(_check_with(
+        tmp_path, {"0": {"text": "«Чѣмъ-же васъ кормитъ» говоритъ,"}},
+        {"0": "«Чѣмъ-же васъ кормить » говорить"}))
+    assert [(i["token"], i["severity"]) for i in hit] == [(",", DEFECT)]
 
 
-def test_a_noted_line_drops_to_advisory(tmp_path):
-    """The note is how a reader says it looked and the comma is printed."""
-    hit = _terminal(_checked(tmp_path, {
-        "0": {"text": "afraid of anything unusual,",
-              "note": "comma confirmed at 4x, @100"}}))
-    assert len(hit) == 1
-    assert hit[0]["severity"] == ADVISORY
+def test_a_note_is_no_answer_and_as_printed_is(tmp_path):
+    """23 commas went in on lines whose note was about something else."""
+    line = {"text": "afraid of anything unusual,", "note": "a speck above f",
+            "class": "artifact"}
+    assert [i["severity"] for i in _terminal(_checked(tmp_path, {"0": line}))] == [DEFECT]
+    line["as_printed"] = {"unusual,": "a comma, its tail below the line"}
+    assert not _terminal(_checked(tmp_path, {"0": line}))
+    line["as_printed"] = {"unusual": "a clear a"}
+    assert _terminal(_checked(tmp_path, {"0": line})), "the word kept is not the comma kept"
+
+
+def _finished(root: Path, lines: list[str], draft: list[str]) -> None:
+    """A page of `gt/ocr/` over its draft."""
+    _rendered(root, {str(i): {"text": t} for i, t in enumerate(lines)},
+              draft={str(i): t for i, t in enumerate(draft)})
+    mz = (root / "mz/ocr/chukchi-1-048.xml").read_text(encoding="utf-8")
+    for was, now in zip(draft, lines, strict=True):
+        mz = mz.replace(f'CONTENT="{was}"', f'CONTENT="{now}"')
+    (root / "gt/ocr").mkdir(parents=True, exist_ok=True)
+    (root / "gt/ocr/chukchi-1-048.xml").write_text(mz, encoding="utf-8")
+
+
+def test_a_finished_page_may_hold_no_comma_its_draft_lacks(tmp_path, capsys):
+    from harness.cli import main
+    _finished(tmp_path, ["on the sandy shore were,", "the ruins, and"],
+              ["on tbe sandy shore were", "the ruins, and"])
+    from harness.tests.conftest import PROJECT
+    (tmp_path / "config").mkdir(exist_ok=True)
+    shutil.copy(PROJECT / "config" / "marks.json", tmp_path / "config")
+    argv = ["reading", "check", "--text", "1-048", "--root", str(tmp_path), "--json"]
+    assert main(argv) == 1
+    assert "sandy shore were," in capsys.readouterr().out
+    _finished(tmp_path, ["on the sandy shore were", "the ruins, and"],
+              ["on tbe sandy shore were", "the ruins, and"])
+    assert main(argv) == 0
+
+
+def test_a_finished_page_whose_lines_were_put_in_order_is_compared_by_likeness(tmp_path):
+    from harness.proposal_check import gt_commas
+    _finished(tmp_path, ["at the end of the valley,", "among the reindeer people"],
+              ["among the reindeer people", "at the end of the valley,"])
+    assert not gt_commas("1-048", tmp_path)
+
+
+def test_a_draft_that_lost_the_end_of_a_line_is_no_witness_to_it(tmp_path):
+    from harness.proposal_check import gt_commas
+    _finished(tmp_path, ["the master of that place is asleep,"], ["the master of that place"])
+    assert not gt_commas("1-048", tmp_path)
 
 
 def test_a_closing_bracket_is_not_sentence_punctuation(tmp_path):

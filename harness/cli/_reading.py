@@ -507,7 +507,7 @@ def register(cli):
     opt(c, "--decisions", is_flag=True,
         help="with --pool, read decision.json instead of proposal.json")
     opt(c, "--text", "text", is_flag=True,
-        help="check the accepted text instead: every decision that does not say what its "
+        help="check the accepted text instead: every line-end comma the draft lacks, every decision that does not say what its "
              "gt/ocr/ line says, which the next restore would undo (exit 1), and every "
              "word the book sets two ways (listed). A pair the book itself prints both "
              "ways takes `as_printed` rows")
@@ -1585,17 +1585,17 @@ def run_check(a) -> int:
 
 
 def _draw_pairs(a, refs, lex) -> None:
-    """Each new word over the one it is near, and each ordinary word the reader changed from
-    the draft, on one image a page."""
+    """Each new word over the one it is near, each ordinary word the reader changed from the
+    draft, and each line's end it has a mark at that the draft lacks, on one image a page."""
     from ..line_order import gt_alto
-    from ..proposal_check import changed_words, new_forms
+    from ..proposal_check import added_ends, changed_words, new_forms
     from ..strips import write_pairs
     for r in refs:
         if gt_alto(r, a.root).exists():
             continue
         lines = json.loads(_path(a, r).read_text(encoding="utf-8")).get("lines", {})
         if not (asked := new_forms(lines, a.root, lex)
-                + changed_words(lines, r, a.root)):
+                + changed_words(lines, r, a.root) + added_ends(lines, r, a.root)):
             continue
         sheets, drawn = write_pairs(r, a.root, asked)
         log_call(r, "pairs", a.root, **drawn)
@@ -1629,18 +1629,22 @@ def run_blind(a) -> int:
 
 
 def _check_text(a) -> int:
-    """`check --text`: the decisions against `gt/ocr/`, then the words set two ways."""
+    """`check --text`: the decisions against `gt/ocr/`, the commas at line ends against the
+    draft, then the words set two ways."""
     from ..line_order import gt_alto
     from ..paths import page_refs_under
+    from ..proposal_check import gt_commas
     from ..review import sync_decisions
     named = set(page_refs(a))
     refs = sorted(named) or [r for r in page_refs_under(a.root)
                              if gt_alto(r, a.root).exists()]
-    rows = []
+    rows, commas = [], []
     with progress("syncing" if a.commit else "checking") as tick:
         for r in ptrack(refs, tick):
             rows += sync_decisions(r, a.root, a.commit)
+            commas += gt_commas(r, a.root)
     out(a, rows, name="drift")
+    out(a, commas, name="commas the draft lacks", heading=True)
     # The fold is the whole book's, so a pair set on two pages is found from either.
     twice = gt_conflicts(a.root)["conflict"]
     if named:
@@ -1650,6 +1654,9 @@ def _check_text(a) -> int:
     if left:
         return verdict(a, 1, f"{len(left)} decision(s) differ from gt/ocr/: restore "
                              "the page if the decision is the later act, else --commit")
+    if commas:
+        return verdict(a, 1, f"{len(commas)} line(s) of gt/ocr/ end in a comma the draft "
+                             "lacks: look at `reading zoom REF LINE@100` for each")
     return verdict(a, 0, f"synced {len(rows)} decision(s) to gt/ocr/" if rows
                    else "every decision says what its gt/ocr/ line says")
 
