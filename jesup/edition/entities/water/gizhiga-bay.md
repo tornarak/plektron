@@ -2,7 +2,7 @@
 
 - status: ratified
 - within: water:okhotsk-sea
-- geo: 61.367 158.152
+- geo: marine:gizhiga-bay
 - link: geonames:2125556
 
 ## aliases

@@ -62,6 +62,12 @@ TRACED_SHAPES = {
         "Kihiˊni (island)": ("region:kihini", "Kihiˊni",
                              "traced by the editor in QGIS"),
     },
+    "bogoras_bays.geojson": {
+        "Gizhiga Bay": ("marine:gizhiga-bay", "Gizhiga Bay",
+                        "traced by the editor in QGIS"),
+        "Penzhina Bay": ("marine:penzhina-bay", "Penzhina Bay",
+                         "traced by the editor in QGIS"),
+    },
 }
 
 #: The Natural Earth **10m** gazetteer layers, and the named features this edition takes

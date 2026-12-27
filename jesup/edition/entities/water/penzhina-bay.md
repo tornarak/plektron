@@ -2,7 +2,7 @@
 
 - status: ratified
 - within: water:okhotsk-sea
-- geo: 61.25 163
+- geo: marine:penzhina-bay
 - link: wikipedia:Penzhina_Bay
 - link: wikidata:Q786805
 

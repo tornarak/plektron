@@ -333,6 +333,22 @@
    ]
   },
   {
+   "id": "marine:gizhiga-bay",
+   "kind": "marine",
+   "name": "Gizhiga Bay",
+   "attests": "",
+   "basis": "traced by the editor in QGIS",
+   "source": "editor",
+   "file": "marine/gizhiga-bay.json",
+   "points": 44,
+   "bounds": [
+    156.607,
+    60.936,
+    160.412,
+    61.957
+   ]
+  },
+  {
    "id": "marine:karagha-bay",
    "kind": "marine",
    "name": "Karaginskiy Gulf",
@@ -364,6 +380,22 @@
     43.28,
     157.136,
     59.77
+   ]
+  },
+  {
+   "id": "marine:penzhina-bay",
+   "kind": "marine",
+   "name": "Penzhina Bay",
+   "attests": "",
+   "basis": "traced by the editor in QGIS",
+   "source": "editor",
+   "file": "marine/penzhina-bay.json",
+   "points": 104,
+   "bounds": [
+    160.167,
+    60.312,
+    165.103,
+    62.712
    ]
   },
   {

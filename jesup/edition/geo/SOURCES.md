@@ -20,7 +20,7 @@ conditions.
 | `watershed/*.json` | Global Watersheds (mghydro.com), over MERIT-Hydro and HydroSHEDS | **CC BY-NC 4.0 or ODbL 1.0 — see below, and it is a live question** |
 | `base/*.json` | Natural Earth 1:50m `land` and `lakes`, with 1:10m grafted in over the book's own coast | public domain |
 | `region/*.json` `marine/*.json` | Natural Earth 1:10m `geography_regions_polys` and `geography_marine_polys` | public domain |
-| `region/ipekut.json` `region/kihini.json` | **the editor**, traced in QGIS | this edition's |
+| `region/ipekut.json` `region/kihini.json` `marine/gizhiga-bay.json` `marine/penzhina-bay.json` | **the editor**, traced in QGIS | this edition's |
 
 ### Asher & Moseley 2007, via Glottography
 
@@ -198,8 +198,8 @@ book names it once, quoting Kroeber, and a comparandum is not a subject.
 eleven double-duty bays the encyclopedia now holds, the 1:10m marine gazetteer
 draws four — Chaun, Anadyr, Karaginskiy and, as their parent, Shelikhov. It has
 no Kolyuchin, Kresta, Provideniya, Lavrentiya, Tkachen, Konyam, Korf, Gizhiga or
-Penzhina bay, and no cape at all. Those stay unlocated rather than being placed
-from anywhere else.
+Penzhina bay, and no cape at all. None is placed from this layer; Gizhiga and
+Penzhina the editor drew (below).
 
 A declared name the layer does not carry is a build **note**, not a silence: the
 source may re-spell one, and a table that quietly matched nothing would leave an
@@ -271,6 +271,12 @@ Two islands off the south coast of the Chukchi Peninsula — `region:ipekut` and
 names both, and locates three villages by them (1-051, 1-052), so the shape has
 work to do that a point cannot: what "on the southwestern end of the island
 Kihiˊni" means is a *place inside a boundary*.
+
+Two bays, `marine:gizhiga-bay` and `marine:penzhina-bay`, the arms of Shelikhov
+Gulf either side of the Taygonos peninsula. Natural Earth draws the gulf whole
+and neither arm. Drawn by hand against the coast, they overlap the store's land
+by 5–6% of their area. The layer was saved without names; the working copy in
+`scratch/geojson/` names each by which peninsula side it lies on.
 
 **Every other polygon in this store carries a citation, and these do not.** The
 warrant behind them is a human's act and nothing else — the same rank the `geo:`
