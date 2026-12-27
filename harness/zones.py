@@ -359,6 +359,12 @@ def measure_frame(ref: str, root: Path = Path("."),
     then the left edge corrected by the calibrated pad, which is the systematic gap
     between an ink edge and a line box's edge.
 
+    **Ink as wide as the measure places the column; any other width only bounds it.** A
+    photograph running past the measure (`1-137`) or too little type to fill it (`1-248`)
+    leaves the left and right edges naming different columns. The window then carries
+    `x0_range`, the span between the two, and `_position_error` accepts a zone anywhere
+    in it. `x0` stays the left edge's answer.
+
     With too little ink to measure (`1-330`) it falls back to the part's `fallback_x0`
     and reports `measured: false`, so the editor can say so.
     """
@@ -400,7 +406,12 @@ def measure_frame(ref: str, root: Path = Path("."),
         # The width is the invariant, so it comes from the config; the page's ink only
         # places it.
         x0 = max(0, min(x0, w - measure))
-        return {"ref": ref, "columns": [{"x0": x0, "x1": x0 + measure}],
+        right = int(wide[-1][1]) + int(a["ink_pad_right"]) - measure
+        right = max(0, min(right, w - measure))
+        win = {"x0": x0, "x1": x0 + measure}
+        if abs(right - x0) > cfg["width_tolerance_px"]:
+            win["x0_range"] = [min(x0, right), max(x0, right)]
+        return {"ref": ref, "columns": [win],
                 "measured": True, "source": "ink", "content": content,
                 "detected": {"x0": int(wide[0][0]), "x1": int(wide[-1][1])},
                 "runs_rejected": len(runs) - len(wide)}
@@ -1241,10 +1252,18 @@ def _width_error(z: dict, measure: int, tol: float) -> str | None:
 
 
 def _position_error(z: dict, windows: list[dict], tol: float) -> str | None:
-    """Whether this zone sits on the page's own measured column."""
+    """Whether this zone sits on the page's own measured column, or, where the ink only
+    bounds the column (`x0_range`), on any column it allows."""
     if not windows:
         return "no column could be measured or configured for this page"
-    offs = [max(abs(z["x0"] - w["x0"]), abs(z["x1"] - w["x1"])) for w in windows]
+
+    def off(w: dict) -> float:
+        lo, hi = w.get("x0_range", (w["x0"], w["x0"]))
+        width = w["x1"] - w["x0"]
+        at = min(max(z["x0"], lo), hi)
+        return max(abs(z["x0"] - at), abs(z["x1"] - (at + width)))
+
+    offs = [off(w) for w in windows]
     best_off = min(offs)
     best = windows[offs.index(best_off)]
     if best_off <= tol:

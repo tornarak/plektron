@@ -168,14 +168,16 @@ What the findings are worth, read against the scans:
 - `1-033`'s four `column-position` errors were **the anchor's fault, not the
   zones'**, and fixing them rebuilt the anchor — the runs-not-edges derivation
   above.
-- `1-137` is the anchor's fault too, and is **left standing**. Its column is 68 px
-  out because fig. 21's photographic background extends left of the measure and sits
-  near enough the block that `max_run_gap_px` bridges it into one 1817 px run —
-  wider than the 1778 px measure, which is the tell nothing currently reads. Masking
-  `gt/fig/` zones out of the anchor band fixes this page and breaks others: over the
-  148 keyed pages, 5 better, **21 worse**, and `1-153` ceases to be measurable. A
-  per-ref `overrides` entry would silence it, at the cost of switching off the width
-  check on the one page whose column is known wrong. So it reports.
+- `1-137` was the anchor's fault too: fig. 21's photographic background extends left
+  of the measure and sits near enough the block that `max_run_gap_px` bridges it into
+  one run wider than the 1778 px measure. **That width is the tell.** Over the 717
+  keyed pages (2026-12-26) the ink's span is within tolerance of the measure on 710,
+  and the anchor is right on all 710; it is not on 7, which hold every wrong anchor
+  there was (`1-137`, `1-248`, `1-278`, `2-198`). On such a page the left and right
+  edges name two columns and the ink does not choose, so the window carries both as
+  `x0_range` and a zone anywhere between them stands. Masking `gt/fig/` out of the
+  anchor band was tried first and is worse: over 148 keyed pages, 5 better, **21
+  worse**, and `1-153` ceases to be measurable.
 
 A caution recorded because it was nearly acted on: reading `1-035`'s band off a
 downscaled crop, this assistant concluded the footnotes zone had clipped a second

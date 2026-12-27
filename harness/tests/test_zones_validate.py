@@ -142,6 +142,30 @@ def test_too_little_ink_falls_back_and_says_so(tmp_path):
             == cfg["columns"]["parts"]["1"]["fallback_x0"])
 
 
+@pytest.mark.parametrize("ink0, ink1", [
+    (INK0 - 70, INK1),    # 1-137: a photograph runs past the measure on the left
+    (INK0 + 280, INK1 - 300),  # 1-248: short of the measure on both sides
+    (INK0 + 110, INK1),   # 2-198: a figure hides the left edge
+])
+def test_ink_of_another_width_bounds_the_column(tmp_path, ink0, ink1):
+    """The two edges name different columns, so a zone at or between them stands, and
+    one outside them is still an error."""
+    write_scan(tmp_path, "1-048", (2824, 3897),
+               ink=tuple((ink0, y0, ink1, y1) for y0, y1 in BODY))
+    windows = zn.page_windows("1-048", tmp_path, cfg_for())
+    lo, hi = windows[0]["x0_range"]
+    tol = cfg_for()["width_tolerance_px"]
+    assert zn._position_error(zone("MainZone-P", 600, 700), windows, tol) is None
+    for x0 in (lo - tol - 5, hi + tol + 5):
+        z = zone("MainZone-P", 600, 700, x0=x0, x1=x0 + V1 - V0)
+        assert zn._position_error(z, windows, tol) is not None
+
+
+def test_ink_as_wide_as_the_measure_leaves_no_range(tmp_path):
+    make_scan(tmp_path)
+    assert "x0_range" not in zn.page_windows("1-048", tmp_path, cfg_for())[0]
+
+
 def test_a_blank_page_falls_back_rather_than_raising(tmp_path):
     make_scan(tmp_path, ink=[])
     assert zn.measure_columns("1-048", tmp_path, cfg_for())["measured"] is False

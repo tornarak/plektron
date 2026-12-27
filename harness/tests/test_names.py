@@ -1,0 +1,220 @@
+"""Naming a book form by its key (`harness/names.py`): what resolves, what is refused."""
+from __future__ import annotations
+
+import json
+import unicodedata
+from pathlib import Path
+
+import pytest
+
+from harness import layout, lookup, names, rulings
+from harness.names import Unnamed, anywhere, expand, key_of, keyed, on_line, ordinary
+from harness.tests.test_generate import lines_at, stores
+from harness.text import book
+
+REPO = Path(__file__).resolve().parents[2]
+MATERIALS = REPO / "jesup" / "bogoras-materials"
+CHUKCHEE = REPO / "jesup" / "bogoras-chukchi"
+REF = "1-048"
+
+
+def nfd(s: str) -> str:
+    return unicodedata.normalize("NFD", s)
+
+
+def small(root: Path, *lines: str) -> list[str]:
+    """A book of one page; its line ids."""
+    stores(root, REF, [("MainZone-P", lines_at([nfd(t) for t in lines]))])
+    return [r["line_id"] for r in book(root).lines(REF)]
+
+
+def test_a_word_is_named_by_its_line_and_key(tmp_path):
+    a, _ = small(tmp_path, "They came to Uweˊlen in spring.", "Nobody was there.")
+    assert on_line(tmp_path, REF, a, "Uwe'len") == nfd("Uweˊlen")
+    assert on_line(tmp_path, f"chukchi-{REF}", a, "{Uwe'len}") == nfd("Uweˊlen")
+
+
+def test_a_key_not_on_the_line_is_refused(tmp_path):
+    _, b = small(tmp_path, "They came to Uweˊlen in spring.", "Nobody was there.")
+    with pytest.raises(Unnamed, match="not on"):
+        on_line(tmp_path, REF, b, "Uwe'len")
+    with pytest.raises(Unnamed, match="no line"):
+        on_line(tmp_path, REF, "nope", "Uwe'len")
+
+
+@pytest.mark.parametrize("line, name, form", [
+    ("the suffix -ñaˊut means", "-n~a'ut", "-ñaˊut"),
+    ("they shout Ho! at dogs", "Ho", "Ho"),
+    ("they shout Q!x! at dogs", "Q!x!", "Q!x!"),
+    ("then a bear, came", "bear", "bear"),
+    ("near Nat-ᴇnmɪtaˊhɪn there", "e_nmi_ta'hi_n", "ᴇnmɪtaˊhɪn"),
+    ("my “Chukchee Materials,” p. 3", "Chukchee Materials", "Chukchee Materials"),
+    ("of Yaˊtirg̣ɪn keˊlet, he said", "Ya'tirg.i_n ke'let", "Yaˊtirg̣ɪn keˊlet"),
+    ("Kereˊtkun’s net", "Kere'tkun", "Kereˊtkun")])
+def test_any_word_part_or_run_can_be_named(tmp_path, line, name, form):
+    lid, = small(tmp_path, line)
+    assert on_line(tmp_path, REF, lid, name) == nfd(form)
+    assert anywhere(tmp_path, name) == nfd(form)
+
+
+def test_a_run_goes_on_to_the_next_line(tmp_path):
+    a, _ = small(tmp_path, "it is in my Chukchee", "Materials, he said.")
+    assert on_line(tmp_path, REF, a, "Chukchee Materials") == "Chukchee Materials"
+
+
+def test_a_capital_and_a_small_letter_are_two_names(tmp_path):
+    a, b = small(tmp_path, "Keˊlet came.", "The keˊlet went.")
+    assert on_line(tmp_path, REF, a, "Ke'let") == nfd("Keˊlet")
+    with pytest.raises(Unnamed):
+        on_line(tmp_path, REF, b, "Ke'let")
+
+
+def test_a_word_the_book_spells_two_ways_has_a_key_for_each():
+    for form in (nfd("Čeˊwɪn"), nfd("Čeˊwin")):
+        assert anywhere(CHUKCHEE, key_of(form, CHUKCHEE)) == form
+
+
+def test_a_word_is_named_as_corrected_and_a_misprint_as_printed(tmp_path):
+    lid, = small(tmp_path, "the reinder ran home")
+    d = tmp_path / "rulings"
+    d.mkdir(exist_ok=True)
+    (d / "errata.md").write_text(
+        "| ref | line | printed | corrected | status | by | note |\n|---|---|---|---|---|---|---|\n"
+        f"| {REF} | {lid} | reinder | reindeer | ratified | ed | |\n")
+    assert on_line(tmp_path, REF, lid, "reindeer") == "reindeer"
+    with pytest.raises(Unnamed):
+        on_line(tmp_path, REF, lid, "reinder")
+    assert on_line(tmp_path, REF, lid, "reinder", printed=True) == "reinder"
+
+
+def test_plain_russian_is_its_own_name():
+    assert anywhere(MATERIALS, "медвѣдь") == nfd("медвѣдь")
+
+
+@pytest.mark.parametrize("word, plain", [
+    ("Nordenskiöld", True), ("Чукотскій", True), ("don’t", True), ("“a” — b…", True),
+    ("Kuluˊči", False), ("Kuvár", False), ("кэlílђу", False), ("Eŋi", False)])
+def test_what_counts_as_notation(word, plain):
+    assert ordinary(word, CHUKCHEE) is plain
+    assert ordinary(word, MATERIALS) is plain
+
+
+def test_an_unreviewed_page_gives_keys_here_and_none_to_a_page_reader(tmp_path):
+    lid, = small(tmp_path, "They came to Uweˊlen in spring.")
+    (tmp_path / "config/marks.json").write_text((CHUKCHEE / "config/marks.json").read_text())
+    (tmp_path / "llm").mkdir(exist_ok=True)
+    (tmp_path / "gt" / "ocr").rename(tmp_path / "llm" / "ocr")
+    (tmp_path / "gt" / "ocr").mkdir()
+    p = tmp_path / "project.json"
+    p.write_text(json.dumps({**json.loads(p.read_text()), "readings_publish": {
+        "ruling": "test", "sample": 0.5, "max_error": 0.01}}))
+    layout._project.cache_clear()            # one process reads a manifest once
+    if not book(tmp_path).refs:
+        pytest.fail("the page is not published, so the test shows nothing")
+    assert on_line(tmp_path, REF, lid, "Uwe'len") == nfd("Uweˊlen")
+    assert lookup.index(tmp_path)["by_key"] == {}
+
+
+@pytest.mark.parametrize("root", [CHUKCHEE, MATERIALS], ids=lambda r: r.name)
+def test_no_two_words_of_a_book_share_a_name(root):
+    assert {n: f for n, f in names._vocabulary(root).items() if len(f) > 1} == {}
+
+
+@pytest.mark.parametrize("root", [CHUKCHEE, MATERIALS], ids=lambda r: r.name)
+def test_every_override_and_occurrence_row_can_be_named_on_its_line(root):
+    own = layout.stem(root)
+    rows = list(rulings.occurrences(root))
+    rows += [(p.removeprefix(own + "-"), ln, f)
+             for p, ln, f in rulings.language_overrides(root)
+             if p.rsplit("-", 2)[0] == own]
+    assert len(rows) > 20
+    bad = []
+    for ref, line, form in rows:
+        try:
+            if on_line(root, ref, line, key_of(form, root)) != nfd(form):
+                bad.append((ref, line, form))
+        except Unnamed as e:
+            bad.append((ref, line, form, str(e)))
+    assert bad == []
+
+
+# ------------------------------------------------------------------ prose
+
+LINES = ["the word Kuluˊči and Kereˊtkun’s net", "with ñ, by Nordenskiöld"]
+
+
+@pytest.mark.parametrize("typed, stored", [
+    ("the word {Kulu'c^i} here", "the word Kuluˊči here"),
+    ("{Kere'tkun}’s net", "Kereˊtkun’s net"),
+    ("{Kere'tkun}'s net", "Kereˊtkun's net"),
+    ("by {=Bergström-Łódź}", "by Bergström-Łódź"),
+    ("the letter {n~}", "the letter ñ"),
+    ("“the {Kulu'c^i} and” {Kulu'c^i}.", "“the Kuluˊči and” Kuluˊči."),
+    ("«Чукотскій» and Nordenskiöld don't", "«Чукотскій» and Nordenskiöld don't")])
+def test_a_name_in_prose_becomes_the_form(tmp_path, typed, stored):
+    small(tmp_path, *LINES)
+    e = expand(typed, tmp_path)
+    assert (e.text, e.refused) == (nfd(stored), [])
+
+
+@pytest.mark.parametrize("typed, says", [
+    ("the word Kuluˊči", "{Kulu'c^i}"),
+    ("the word Kulučˊi", "no book"),
+    ("the word Kulu'c^i here", "braces"),
+    ("of Kere'tkun.", "braces"),
+    ("the word {Kulu'x^i}", "no word"),
+    ("the word {?Kulu'c^i}", "reading a page"),
+    ("by {=Kulŭči}", "{Kulu'c^i}"),
+    ("the {koryak:Kulu'c^i}", "no word"),
+    ("a { stray", "brace"),
+    ("{{таньга|Kulu}}", "brace")])
+def test_a_refusal_says_what_to_write(tmp_path, typed, says):
+    small(tmp_path, *LINES)
+    e = expand(typed, tmp_path)
+    assert says in " ".join(e.refused)
+    assert e.text == typed, "nothing is half expanded"
+
+
+def test_what_is_let_through_unprinted_is_reported(tmp_path):
+    small(tmp_path, *LINES)
+    assert expand("by {=Bergström-Łódź}", tmp_path).unprinted == [nfd("Bergström-Łódź")]
+
+
+def test_another_books_form():
+    assert expand("the {chukchi:Ta'n*n~i_n} lad", MATERIALS).text == nfd("the Taˊn˙ñɪn lad")
+
+
+def test_a_case_ending_stays_outside_the_braces():
+    key = key_of("Ајӈан̀ва́т", MATERIALS)
+    assert expand("{" + key + "}’омъ", MATERIALS).text == nfd("Ајӈан̀ва́т’омъ")
+
+
+def test_a_printed_word_with_no_key_may_be_typed_exactly():
+    assert expand("the м҃ц there", MATERIALS).refused == []
+    assert expand("the т҃ц there", MATERIALS).refused != []
+
+
+def test_notation_already_stored_there_may_stand(tmp_path):
+    small(tmp_path, *LINES)
+    assert expand("so Zoˊñɪk is", tmp_path, allowed="old Zoˊñɪk, note").refused == []
+
+
+def test_an_entity_marker_may_hold_names():
+    key = key_of("Ајӈан̀ва́т", MATERIALS)
+    e = expand("the {{{" + key + "}|{chukchi:Ta'n*n~i_n}}} lad", MATERIALS, markers=True)
+    assert e.refused == []
+    assert e.text == nfd("the {{Ајӈан̀ва́т|Taˊn˙ñɪn}} lad")
+
+
+@pytest.mark.parametrize("root", [CHUKCHEE, MATERIALS], ids=lambda r: r.name)
+def test_keyed_prose_comes_back_the_same(root):
+    b = book(root)
+    lines = [nfd(r["text"]) for ref in b.refs[::3] for r in b.lines(ref)[3:20]
+             if r.get("text") and not ordinary(r["text"], root)
+             and r["zone"] and not r["text"].rstrip().endswith("-")
+             and not r["text"].startswith("-")][:200]
+    assert len(lines) > 100
+    bad = [(t, keyed(t, root), expand(keyed(t, root), root).refused) for t in lines
+           if expand(keyed(t, root), root).text != t]
+    assert len(bad) <= len(lines) // 20, bad[:5]
+    # What fails is a raw line's: a word the line end cut, which the text has whole.
