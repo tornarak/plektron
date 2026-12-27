@@ -1886,7 +1886,7 @@ or another commit's file: exit 1, until `ruling files` has been told which side 
 ### ruling add FILE...
 **Does** puts a batch in, whole or not at all, `proposed` unless `--by ed`. A FILE is markdown tables, each known by its header: `form | lang | note`; `form | word | gloss | description | note`; `line | form | lang | note`; `form | part | note`. A form is its key and prose takes `{key}` (Conventions). `lang` needs a note quoting the book in straight double quotes; `gloss` is the book's own words; a meaning needs its form's language ruled, here or in the batch, and a `word` that has a row and is no spelling itself.
 **Reads** the files, the book's text. **Writes** the database, with `--commit`: one commit under the maker's name. **Exit** 0; 1 where any row is refused, and then none is written.
-**Note** the same answer as a row already there is counted `same` and is no error. A different one is refused with the row that is there. `elsewhere` lists what another book rules for the same letters: to be looked at, never applied.
+**Note** the same answer as a row already there is counted `same` and is no error; a description in other words is the same answer, and the first stays. A different one is refused with the row that is there. `elsewhere` lists what another book rules for the same letters: to be looked at, never applied.
 ```
 --by WHO    whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
 --round ID  the round this batch belongs to, which `ruling round` opened [none]

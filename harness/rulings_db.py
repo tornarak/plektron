@@ -415,7 +415,10 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                 if why := _bad_row(t, new):
                     errors.append(f"{what}: {why}")
                     continue
-                if was and all(new[c] == was[c] for c in TABLES[t].answer) and (
+                # Two agents never describe a word alike: that is no disagreement.
+                judged = [c for c in TABLES[t].answer
+                          if change or c != "description" or not was or not was[c]]
+                if was and all(new[c] == was[c] for c in judged) and (
                         not change or (new["note"], by == "ed")
                         == (was["note"], was["status"] == "ratified")):
                     rep["same"] += 1

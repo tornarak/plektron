@@ -161,6 +161,14 @@ def test_the_same_answer_is_one_row_and_a_different_one_is_refused(book, capsys)
     assert rows(book, "language")[nfd("Uweˊlen")]["lang"] == "ckt"
 
 
+def test_the_same_meaning_described_in_other_words_is_the_same_answer(book, capsys):
+    assert add(book, SPIRITS, MEANS) == 0
+    assert add(book, MEANS.replace("the plural", "many of them"), by="model:b") == 0
+    assert rows(book, "dictionary")[nfd("keˊlet")]["description"] == "the plural"
+    assert add(book, MEANS.replace("| spirits |", "| or spirits |"), by="model:b") == 1
+    assert "already ruled" in capsys.readouterr().out
+
+
 def test_one_place_is_ruled_by_its_line(book):
     here = ('| line | form | lang | note |\n'
             '| mz_1-021_l1_4 | Toy | mul | "He called Toy to the dogs" |')
