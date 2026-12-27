@@ -2976,7 +2976,7 @@ was already the box and poppler smeared 247 grey values out of a 2-value source,
 and part 3's was jammed onto A4 so the render was **cropped** ~35 px a side. Part 3
 was segmented and OCR'd on that raster for twenty months. `extract` cuts from the
 PDF's own MRC layers instead: the 1-bit JBIG2 master, with the embedded JPEGs
-pasted back nearest at their integral scale.
+pasted back by repeating their own pixels, none blended.
 
 **The group exists because none of this was reachable.** The cut was
 `tools/extract_scans.py`, a script outside the package that no test could import,
@@ -3008,7 +3008,7 @@ against itself. `audit` re-reads the PDFs and makes a fuss if one changed.
 **Emits** `extract` (`pages`, `bitonal`, `composite`, `rendered`, `photographs`, `refused`, `manifest`, `rasters`) and `refused` where there is one.
 **Note** **`--commit` and `--rasters` require `--all`, and refs are report-only.** A manifest is a statement about the whole corpus; written from three refs it would be a file that looks complete and holds three pages, which is worse than no file. The tree has the sharper version: a three-page tree carries a three-page manifest, so it would pass `swap`'s audit against its own manifest and install itself as `scans/`.
 **Note** **it never writes `scans/`.** `swap` does. A raster is cheap and a bad one costs a re-run, but a raster in `scans/` whose geometry differs from the space the stores are keyed to is the defect this group exists to make impossible.
-**Note** the refusals, each of which was a way of producing something plausible: two full-page images, a master not at scale 1.0, a photo rect outside its master, a non-integral paste, a decode whose size disagrees with the placement, and **a page named in `MASTERLESS` that turns out to carry a master**. That last is new. The set of three RGB leaves was asserted in two files and checked in neither, and it is exactly the set of pages whose two coordinate spaces differ by a *scale* — so a wrong member is every coordinate on that page wrong by a factor.
+**Note** the refusals, each of which was a way of producing something plausible: two full-page images, a master not at scale 1.0, a photo rect outside its master, a photo finer than its page (pasting it would drop samples) or stretched one way, a decode whose size disagrees with the placement, and **a page named in `MASTERLESS` that turns out to carry a master**. That last is new. The set of three RGB leaves was asserted in two files and checked in neither, and it is exactly the set of pages whose two coordinate spaces differ by a *scale* — so a wrong member is every coordinate on that page wrong by a factor.
 **Note** the `render` field is a **historical** number: the size poppler produced, recorded so that a store's old coordinates can still be recognised. It is not master + offset — that arithmetic misses by the right-hand margin — and it is read, never computed.
 **Note** **`--jobs` is processes, not threads**: a `pymupdf.Document` is not safe across threads.
 

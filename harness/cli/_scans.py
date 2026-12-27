@@ -42,7 +42,7 @@ def register(cli):
                "master is 2824x3897 among 357 neighbours at 2781x3866. "
                "**Refuses rather than guesses** — two full-page images, a "
                "master not at scale 1.0, a photo rect outside its master, a "
-               "non-integral paste, or a page named masterless that turns out "
+               "photo finer than its page or stretched one way, or a page named masterless that turns out "
                "to have one. Exit 1 if any page was refused")
     refs_arg(p, all_="every page of every PDF in pdfs/")
     opt(p, "--rasters", metavar="DIR",

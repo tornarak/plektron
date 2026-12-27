@@ -10,8 +10,8 @@ own placement and **never against the page box**. Coordinates keyed to the legac
 each part's.
 
 A page is refused, named and left unwritten when it has two full-page images; a master
-not at scale 1.0; an embedded image whose rect falls outside its master; a photo whose
-paste ratio is not near-integral; or a place in `project.json`'s `masterless` while
+not at scale 1.0; an embedded image whose rect falls outside its master; a photo finer
+than its page, or stretched one way; or a place in `project.json`'s `masterless` while
 carrying a master after all. The masterless pages (*The Chukchee*'s covers `1-001`,
 `1-002` and foldout `1-361`) are each one photograph of a whole leaf, written at its own
 size.
@@ -48,7 +48,10 @@ DPI = 300
 PT = DPI / 72.0                      # device px per PostScript point at 300 dpi
 
 SCALE_TOL = 0.001      # a master's px-per-pt against dpi/72
-PASTE_TOL = 0.02       # a photo's paste ratio against the nearest integer
+PASTE_TOL = 0.02       # a photo's scale: across against down, and short of 1
+#: Page pixels a photo's placement may be out by on its short side before that is a
+#: stretch: `1-202`'s second, 57 samples wide, is out by one and a half.
+PASTE_SLACK = 2
 #: Tolerance, in px, for treating a rect edge as landing on an integer. PyMuPDF parses
 #: PDF numbers at float32 precision, so an edge that is exactly 435 computes as
 #: 434.9999897 (`1-037`): `1e-6` would not catch it, and a bare `floor` would grow the
@@ -341,9 +344,15 @@ def page_record(page, ref: str, masterless: frozenset[str] = frozenset(),
                 or rect[2] > m["w"] or rect[3] > m["h"]):
             rec["refuse"] = f"image xref {im['xref']} falls outside the master"
             return rec
-        ratio = (rect[2] - rect[0]) / max(1, im["w"])
-        if abs(ratio - round(ratio)) > PASTE_TOL:
-            rec["refuse"] = f"image xref {im['xref']} pastes at {ratio:.4f}x"
+        across = (x1 - x0) * PT / max(1, im["w"])
+        down = (y1 - y0) * PT / max(1, im["h"])
+        if abs(across - down) > max(PASTE_TOL, PASTE_SLACK / max(1, min(im["w"], im["h"]))):
+            rec["refuse"] = (f"image xref {im['xref']} is stretched: "
+                             f"{across:.4f}x across, {down:.4f}x down")
+            return rec
+        if max(across, down) < 1 - PASTE_TOL:
+            rec["refuse"] = (f"image xref {im['xref']} is finer than the page and would "
+                             f"lose samples: {across:.4f}x")
             return rec
         rec["images"].append({
             "xref": im["xref"], "w": im["w"], "h": im["h"], "bpc": im["bpc"],
@@ -364,9 +373,9 @@ def cut_page(doc, rec: dict, out_dir: Path, source: dict | None = None,
     """Write one page's raster: the master, with its photographs pasted back.
 
     Mode `1` where the page has no photograph, as the master is; `L` where it has one,
-    since a halftone is not two-valued. The photographs go back **nearest at their
-    integral scale**, so every native JPEG sample survives as an exact block and nothing
-    is invented between them.
+    since a halftone is not two-valued. The photographs go back **by repeating their own
+    pixels**: at 2x every JPEG sample is an exact block, at 1.5x it is shown once or twice,
+    and at neither is a value invented between two of them.
     """
     import pymupdf
     from PIL import Image

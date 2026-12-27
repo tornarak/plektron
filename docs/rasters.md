@@ -43,7 +43,9 @@ beginning. Those 35 px are verified blank on all 202 pages; nothing was lost.
 8-bit `L` where it does, 236 of them. The remaining three are the RGB foldouts
 this file describes below; 593 + 236 + 3 is the whole store. Photographs are pasted back **nearest at
 their integral 2×**, so every native JPEG sample survives as an exact block and a
-crop from the composite shows the same pixels as the embedded original.
+crop from the composite shows the same pixels as the embedded original. Other Jesup
+volumes set 400 ppi photographs on 600 dpi pages; there each sample is shown once or
+twice, and still none is blended.
 **484 MB → 180 MB** over the page files.
 
 **The 3 with no master are written at their own size**, not the page's. `1-001` and

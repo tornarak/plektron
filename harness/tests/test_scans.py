@@ -24,7 +24,8 @@ def _pdf(path: Path, pages: list[dict]) -> Path:
     """Write a PDF whose pages hold images at exact 300 dpi placements.
 
     Each page is `{"box": (w, h), "images": [(kind, (w, h, x, y, scale)), ...]}` in
-    device pixels, the manifest's units, converted to points here.
+    device pixels, the manifest's units, converted to points here. A `scale` that is a
+    pair stretches the image, across and down.
     """
     import pymupdf
     from PIL import Image
@@ -43,9 +44,10 @@ def _pdf(path: Path, pages: list[dict]) -> Path:
                 im = im.convert("1")
             buf = path.parent / f"_{kind}_{w}x{h}.png"
             im.save(buf)
+            across, down = scale if isinstance(scale, tuple) else (scale, scale)
             rect = pymupdf.Rect(x * PT, y * PT,
-                                (x + w * scale) * PT, (y + h * scale) * PT)
-            page.insert_image(rect, filename=str(buf))
+                                (x + w * across) * PT, (y + h * down) * PT)
+            page.insert_image(rect, filename=str(buf), keep_proportion=False)
     doc.save(str(path))
     doc.close()
     return path
@@ -117,6 +119,23 @@ def test_a_photograph_pastes_nearest_at_its_integral_scale(tmp_path):
         assert im.getpixel((117, 217)) != 0
 
 
+def test_a_photograph_coarser_than_its_page_repeats_its_pixels_and_blends_none(tmp_path):
+    """A 400 ppi photograph on a 600 dpi page, as in twelve Jesup volumes: each sample is
+    shown once or twice, and no value the photograph does not hold appears."""
+    _one_page(tmp_path, master=(400, 600), box=(400, 600), at=(0, 0),
+              photos=[(50, 40, 100, 200, 1.5)])
+    manifest, records = scans.extract(tmp_path, rasters=tmp_path / "cut")
+    assert records[0]["refuse"] == ""
+    assert manifest["2-001"]["images"][0]["rect"] == [100, 200, 175, 260]
+
+    from PIL import Image
+    with Image.open(tmp_path / "cut" / "chukchi-2-001.png") as im:
+        photo = im.crop((100, 200, 175, 260))
+    assert {v for _, v in photo.getcolors()} == {0, 255}
+    # The source's 8x8 ink corner, one and a half times over.
+    assert photo.point(lambda v: 255 - v).getbbox() == (0, 0, 12, 12)
+
+
 # --- the refusals -------------------------------------------------------------
 
 def test_a_master_not_at_scale_one_is_refused_not_resampled(tmp_path):
@@ -141,11 +160,27 @@ def test_a_photo_outside_its_master_is_refused(tmp_path):
     assert "falls outside the master" in records[0]["refuse"]
 
 
-def test_a_non_integral_paste_is_refused(tmp_path):
+def test_a_photograph_finer_than_its_page_is_refused(tmp_path):
+    """Pasting it would drop samples."""
     _one_page(tmp_path, master=(400, 600), box=(400, 600), at=(0, 0),
-              photos=[(50, 40, 100, 200, 1.7)])
+              photos=[(100, 80, 100, 200, 0.75)])
     _, records = scans.extract(tmp_path)
-    assert "pastes at" in records[0]["refuse"]
+    assert "finer than the page" in records[0]["refuse"]
+
+
+def test_a_photograph_stretched_one_way_is_refused(tmp_path):
+    _one_page(tmp_path, master=(400, 600), box=(400, 600), at=(0, 0),
+              photos=[(50, 40, 100, 200, (1.5, 2.0))])
+    _, records = scans.extract(tmp_path)
+    assert "stretched" in records[0]["refuse"]
+
+
+def test_a_thin_photograph_a_pixel_off_its_scale_is_no_stretch(tmp_path):
+    """`1-202`'s second photograph, 57 samples wide: 1.9737x across and 1.9982x down is a
+    placement a pixel and a half short, and not a stretch."""
+    _one_page(tmp_path, master=(400, 600), box=(400, 600), at=(0, 0),
+              photos=[(57, 200, 100, 100, (1.9737, 1.9982))])
+    assert scans.extract(tmp_path)[1][0]["refuse"] == ""
 
 
 def test_a_masterless_page_that_has_a_master_is_refused(tmp_path):
