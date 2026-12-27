@@ -236,3 +236,48 @@ def test_a_footnote_mark_is_no_part_of_the_word_it_hangs_on():
     back = names.expand(shown, CHUKCHEE)
     assert (back.text, back.refused) == (line, [])
     assert names.expand("peneˊelɪn⁵", CHUKCHEE).refused
+
+
+@pytest.mark.parametrize("said", [
+    "Kere'tkun's net", "Kere'tkun’s", "`Kere'tkun`", "Kere'tkun/x", "'Kere'tkun'",
+    "Kere'tkun… and", "<Kere'tkun>", "_Kere'tkun_", "Kere'tkun-like", "two Kere'tkuns"])
+def test_a_key_without_braces_is_seen_through_what_hangs_on_it(said):
+    (why,) = expand(said, CHUKCHEE).refused
+    assert "{Kere'tkun}" in why
+
+
+def test_english_is_not_taken_for_a_key_without_braces():
+    said = ("The men's boats, o'clock, don't, rock-'n'-roll, a/b, 1:2, e.g. the well-known "
+            "(see p. 12*), _italic_, the 'old' one's")
+    assert expand(said, CHUKCHEE).refused == []
+
+
+@pytest.mark.parametrize("root", [CHUKCHEE, MATERIALS], ids=lambda r: r.name)
+def test_a_line_that_breaks_a_word_may_be_quoted(root):
+    """A listing prints the page's lines, so a word broken across two stands in two
+    parts, each with its own key; a copied quote holds them."""
+    b = book(root)
+    lines = {r["line_id"]: r.get("text") or "" for ref in b.refs for r in b.lines(ref)}
+    broken = [lines[p[0]] for ref in b.refs for bl in b.page(ref)["blocks"]
+              for w in bl["words"] if len(w["at"]) > 1 and not ordinary(w["text"], root)
+              for p in w["at"] if p[0] in lines]
+    assert broken
+    for said in broken:
+        shown = keyed(said, root)
+        back = expand(shown, root)
+        assert (back.text, back.refused) == (unicodedata.normalize("NFD", said), [])
+
+
+def test_a_part_of_a_broken_word_is_no_form_of_its_own():
+    key, part = next(iter(names._broken(MATERIALS).items()))
+    assert expand("{" + key + "}", MATERIALS).text == part
+    for field_ in (anywhere, names.form):
+        with pytest.raises(Unnamed, match="broken at the end of a line"):
+            field_(MATERIALS, key)
+
+
+def test_modern_russian_yo_is_russian():
+    said = unicodedata.normalize("NFD", "пошёл, Ёлка")
+    assert ordinary(said, CHUKCHEE) and ordinary(said, MATERIALS)
+    assert expand(said, MATERIALS).refused == []
+    assert not ordinary(unicodedata.normalize("NFD", "ӓ"), MATERIALS)

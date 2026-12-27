@@ -680,7 +680,8 @@ def put(root: Path, ref: str, commit: bool = False) -> dict:
 
     Each unit's `en` and its note's `text` take `{key}` (`names.expand`); a form the stored
     unit of the same `src` already has may stand, so a correction can start from the stored
-    English. What comes out must pass `check`, or nothing is written. The draft goes once
+    English; but a draft is the whole page, and one that leaves out a stored unit the page
+    still has is refused. What comes out must pass `check`, or nothing is written. The draft goes once
     it is installed."""
     from .atomic import write_atomic
     from .names import expand
@@ -713,6 +714,12 @@ def put(root: Path, ref: str, commit: bool = False) -> dict:
             row["named"] += len(e.named)
             row["unprinted"] += e.unprinted
             where[k] = e.text
+    here = {u["src"] for u in units(root, ref)}
+    left = [s for s in stored if s in here and s not in {u.get("src") for u in doc["units"]}]
+    if left:
+        row["errors"].append(
+            "the draft leaves out units the stored file holds, and installing it would drop "
+            f"their English: {', '.join(left)} — start from a copy of the stored file")
     if not row["errors"]:
         row["errors"] = check(root, ref, data=doc)["errors"]
     if commit and not row["errors"]:

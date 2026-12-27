@@ -31,7 +31,8 @@ from .refs import norm_ref
 #: Russian prose, the letters dropped in 1918 included.
 _RU = "абвгдежзиклмнопрстуфхцчшщъыьэюяіѣѳѵ"
 RUSSIAN = frozenset(_RU + _RU.upper())
-_SHORT_I = frozenset(unicodedata.normalize("NFD", c) for c in "йЙ")
+#: The two Russian letters NFD takes apart; no form of either book sets a ё of its own.
+_TWO_PART = frozenset(unicodedata.normalize("NFD", c) for c in "йЙёЁ")
 _PUNCT = "".join(c for c in EDGE_PUNCT if c not in "-!")
 _NAME = re.compile(r"\{([^{}|\n]*)\}")
 _MARKER = re.compile(r"\{\{[^{}|]+\|[^{}]+\}\}")
@@ -76,7 +77,7 @@ class _Script:
             return True
         for i, c in enumerate(text):
             if c.isascii() or c in RUSSIAN or (i and (
-                    text[i - 1] in self.bases.get(c, "") or text[i - 1:i + 1] in _SHORT_I)):
+                    text[i - 1] in self.bases.get(c, "") or text[i - 1:i + 1] in _TWO_PART)):
                 continue
             if c in self.tokens or unicodedata.category(c)[0] in "LM":
                 return False
@@ -163,6 +164,24 @@ def _vocabulary(root: Path) -> dict[str, set[str]]:
                 out.setdefault(n, set()).add(form)
         b.__dict__["names"] = out
     return b.__dict__["names"]
+
+
+def _broken(root: Path) -> dict[str, str]:
+    """`{name: part}` for each part of a word broken across lines that is no word itself.
+    A listing shows the page's lines, so a quote copied from one names the parts."""
+    from .text import book
+    b = book(root)
+    if "broken" not in b.__dict__:
+        out: dict[str, str] = {}
+        for ref in b.refs:
+            for block in b.page(ref)["blocks"]:
+                for w in block["words"]:
+                    for _, _, chars, *_ in w["at"] if len(w["at"]) > 1 else ():
+                        for part in _pieces(_nfd(chars), root):
+                            if not ordinary(part, root) and (n := key_of(part, root)):
+                                out.setdefault(n, part)
+        b.__dict__["broken"] = {n: p for n, p in out.items() if n not in _vocabulary(root)}
+    return b.__dict__["broken"]
 
 
 def _runs(b) -> list[tuple[str, list[str]]]:
@@ -289,6 +308,9 @@ def anywhere(root: Path, name: str) -> str:
         letters = [c for c in form if not unicodedata.category(c).startswith("M")]
         if len(letters) == 1 and unicodedata.category(letters[0])[0] == "L":
             return form
+    if not forms and name in _broken(root):
+        raise Unnamed(f"{{{name}}} is part of a word broken at the end of a line: name the "
+                      "whole word")
     return _one(name, forms, where)
 
 
@@ -375,10 +397,29 @@ def _typed_in(text: str, root: Path, printed_ok: bool = False,
     return out
 
 
+def _bare_keys(typed: str, root: Path, allowed: str) -> list[str]:
+    """Each key standing in prose without its braces, whatever hangs on it: a possessive, a
+    plural, a quote mark, a hyphen and an English word. Only a key some form of the book
+    has, so English holding an apostrophe or a colon is not one."""
+    out, words = [], _vocabulary(root)
+    for run in re.findall(r"[^\s\0{}|\[\]\"“”«»‘’`<>/…]+", typed):
+        w = run.strip(EDGE_PUNCT)
+        if not w.isascii() or w in allowed or not any(c in MARK_TOKENS + "_" for c in w):
+            continue
+        core = w.strip("_'")
+        tries = [w, core, core.removesuffix("'s"), core.removesuffix("s"), *core.split("-")]
+        if k := next((t for t in tries if any(c in MARK_TOKENS + "_" for c in t)
+                      and any(not ordinary(f, root) for f in words.get(t, ()))), ""):
+            out.append(f"{k} is a key without its braces: write {{{k}}}")
+    return out
+
+
 def form(root: Path, name: str) -> str:
     """The form a field holds the name of: this book's, or `chukchi:key`, braces or none."""
     if not (name := _unbraced(name)):
         raise Unnamed("the form is empty")
+    if name in _broken(root):
+        return anywhere(root, name)         # refused there: no form of its own
     return _resolve(name, root)[0]
 
 
@@ -402,6 +443,8 @@ def _resolve(name: str, root: Path, old: frozenset[str] = frozenset(),
             return anywhere(r, name[len(stem) + 1:]), False
     if line:
         return on_line(root, *line, name, printed=True), False
+    if name not in _vocabulary(root) and (part := _broken(root).get(name)):
+        return part, False                  # a line quoted as the page breaks it
     return anywhere(root, name), False
 
 
@@ -452,12 +495,7 @@ def _expand(text: str, root: Path, allowed: str, markers: bool, in_place: bool,
     rest.append(text[at:])
     typed = "".join(rest)
     refused += _typed_in(typed, root, in_place, old)
-    for w in re.findall(r"[^\s\0{}|\[\]\"“”«»]+", typed):
-        w = w.strip(EDGE_PUNCT)
-        if w.isascii() and any(c in MARK_TOKENS + "_" for c in w) and w not in allowed:
-            forms = _vocabulary(root).get(w, set())
-            if any(not ordinary(f, root) for f in forms):
-                refused.append(f"{w} is a key without its braces: write {{{w}}}")
+    refused += _bare_keys(typed, root, allowed)
     done = "".join(out)
     left = _MARKER.sub("", done) if markers else done
     if not refused and ("{" in left or "}" in left):

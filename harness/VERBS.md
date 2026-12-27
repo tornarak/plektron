@@ -2312,7 +2312,7 @@ design is `docs/multitext.md`, "The English translation".
 ### translation put PP-NNN [PP-NNN ...]
 **Does** installs a page's draft, `review/PP-NNN/translation.json`, in `edition/translations/`. Each unit's `en` and `note.text` names a form by its key (Conventions), which is made the form; the result is then held to what `translation check` checks. The draft is removed once installed.
 **Reads** the draft, what `translation check` reads, every text of the workspace. **Writes** `edition/translations/`, with `--commit`. **Exit** 0; 1 on any error, and that page is not written; 2 where a page has no draft.
-**Note** a form the stored unit of the same `src` already holds may stand as typed, so a correction can start from a copy of the stored file.
+**Note** a form the stored unit of the same `src` already holds may stand as typed, so a correction can start from a copy of the stored file. A draft is the whole page: one that leaves out a stored unit the page still has is an error.
 ```
 --commit  write edition/translations/; report otherwise
 --root --json --toon --pager

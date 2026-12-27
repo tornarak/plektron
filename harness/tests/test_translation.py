@@ -683,3 +683,16 @@ def test_put_from_the_command_line(workspace, capsys):
     p.write_text(p.read_text()[:50])
     assert main([*argv, "--commit"]) == 1
     assert "not JSON" in capsys.readouterr().out
+
+
+def test_a_draft_that_leaves_out_a_stored_unit_is_refused(workspace):
+    """Installed, it would replace the file and the rest of the page's English with it."""
+    units = _keyed_units(workspace)
+    _draft(workspace, units)
+    assert translation.put(workspace, "1-061", commit=True)["committed"]
+    before = translation.path_for(workspace, "1-061").read_text()
+    _draft(workspace, units[:1])
+    rep = translation.put(workspace, "1-061", commit=True)
+    assert not rep["committed"] and units[1]["src"] in " ".join(rep["errors"])
+    assert translation.path_for(workspace, "1-061").read_text() == before
+    assert translation.draft_path(workspace, "1-061").exists()
