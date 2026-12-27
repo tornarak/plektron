@@ -358,8 +358,12 @@ telling where; `--out` is for a one-off outside the pass, and is not yours.
   - **A form the corpus does not have is yours to write as you like**: its characters,
     or spelled in the key alphabet (§2.15) with a question mark, `{?Zu'n~i_k}` for
     `Zuˊñɪk`, which cannot slip into a lookalike. `text` and `native` take both. A
-    mark you doubt is a `doubt` either way. `reading check` says when a new word is
-    close to one the book has: look at its marks again, and keep it if the scan has it.
+    mark you doubt is a `doubt` either way.
+  - **A new word close to one the book has must be answered.** `reading check` names it
+    and draws `zoom/pairs-*.png`, your word over the known one, each off its own page:
+    Read it. Correct the line, or keep the word with `reading set PP-NNN LINE --field
+    as_printed --value 'WORD => what the scan shows'`. A kept word is read again by
+    someone who is not told what you wrote.
   - **A handle is a claim that the corpus supplied these characters** — recorded
     in `as_typed`, shown to the adjudicator beside what it resolved to — and so it
     is never how a doubt is settled: use one for a form you have read and would

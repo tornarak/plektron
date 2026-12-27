@@ -204,52 +204,95 @@ def _handle_issues(idx: str, rec: dict, text: str, root: Path,
     return out
 
 
-def _new_word_issues(idx: str, rec: dict, text: str, root: Path, lex) -> list[dict]:
-    """Two advisories about a word the corpus did not supply, `{?key}` or typed.
+def new_forms(lines: dict, root: Path, lex) -> list[dict]:
+    """The page's words that are a letter or a mark away from one the book has
+    (`lookup.near_forms`), each once: `{line, text, form, near}`.
 
-    **Spelled, and the corpus has it**: `{key}` would say so. **Close to a form the corpus
-    has** (`lookup.close_to`): the same letters under other marks, which a dropped or
-    guessed mark leaves. Neither decides: a page may well print the word its own way.
-
-    A text whose key table declares confusion classes has its typed words checked through
-    its `native` list (`_native_issues`); only what `{?key}` spells is asked here.
+    Asked of a word with a character of the inventory, one `{?key}` spells and one on a
+    `native` list. A word broken at a line's end is asked about whole, on its first line.
+    One kept with `as_printed` anywhere on the page has its answer and is left out.
     """
     from .detectors import TOKEN, bears_inventory, tier2
-    from .lookup import SPELLED, _resolve_cased, close_to, spell
-    from .marks import HandleTableError, MarksConfigError, handle_table
+    from .lookup import SPELLED, near_forms, spell
+    from .marks import HandleTableError, MarksConfigError, handle_table, stemmer
     if lex is None:
         return []
-    spelled = {spell(m.group(0), root)[0]: m.group(1)
-               for m in SPELLED.finditer(rec.get("as_typed") or "")}
     try:
-        rules, reduces = keying.rules(root), handle_table(root).reduces
+        rules = keying.rules(root)
+        handle_table(root)
     except HandleTableError:
         return []                       # a text with no key table has nothing to be near
-    tokens = [] if reduces else [
-        t for m in TOKEN.finditer(unicodedata.normalize("NFD", text))
-        if (t := m.group().strip(EDGE_PUNCT)) and not tier2(t, rules)
-        and bears_inventory(t, rules)]
-    words = dict.fromkeys([*spelled, *tokens])
-    if not words:
+    cut = stemmer(root)
+    kept = {unicodedata.normalize("NFD", f).casefold() for rec in lines.values()
+            if isinstance(p := rec.get("as_printed"), dict) for f in p}
+    found: dict[str, tuple[str, str]] = {}
+    tail = ""                           # what the line before left for this one
+    for idx, rec in sorted(lines.items(), key=key_order):
+        text = unicodedata.normalize("NFD", rec.get("text") or "")
+        after = unicodedata.normalize("NFD", (lines.get(
+            str(int(idx) + 1)) or {}).get("text") or "") if idx.isdigit() else ""
+        words = [m.group() for m in TOKEN.finditer(text)]
+        if tail and words:
+            words = words[1:]
+        tail = after.split()[0] if words and text.endswith("-") and after.split() else ""
+        if tail:
+            words[-1] = words[-1].rstrip("-") + tail
+        listed = {f.strip(EDGE_PUNCT) for f in
+                  unicodedata.normalize("NFD", rec.get("native") or "").split()}
+        asked = [spell(m.group(0), root)[0]
+                 for m in SPELLED.finditer(rec.get("as_typed") or "")]
+        for w in words:
+            w = w.strip(EDGE_PUNCT)
+            if w in listed or cut(w) in listed or (
+                    not tier2(w, rules) and bears_inventory(w, rules)):
+                asked.append(cut(w))
+        for w in asked:
+            if w.casefold() not in kept:
+                found.setdefault(w.casefold(), (idx, text, w))
+    if not found:
         return []
     try:
         corpus = lex() if callable(lex) else lex
     except MarksConfigError:
         return []
+    return [{"line": idx, "text": text, "form": w, "near": near}
+            for idx, text, w in found.values() if (near := near_forms(w, root, corpus))]
+
+
+def _new_form_issues(asked: list[dict], odd: Collection[str], severity: str) -> list[dict]:
+    """What `new_forms` asks, as issues. The answer is the reader's: the line corrected, or
+    the word kept with `as_printed`."""
     out = []
-    for w in words:
-        if near := close_to(w, root, corpus):
-            seen = "; ".join(f"{{{n['key']}}} {n['form']} ({len(n['refs'])} p."
-                             + ("" if n["confirmed"] else ", unconfirmed") + ")"
-                             for n in near[:4])
-            out.append(issue(idx, "close to a word the book has", token=w,
-                             detail=f"{seen} — look at the marks on the scan",
-                             severity=ADVISORY))
-        elif w in spelled and _resolve_cased(spelled[w], root, 1, corpus)[0] == w:
-            out.append(issue(idx, "spelled as new, and the book already has it",
-                             token=w, detail=f"write {{{spelled[w]}}}",
-                             severity=ADVISORY))
+    for q in asked:
+        if q["form"] in odd:
+            continue
+        seen = "; ".join((f"{{{n['key']}}} " if n["key"] else "")
+                         + f"{n['form']} ({len(n['refs'])} p."
+                         + ("" if n["confirmed"] else ", unconfirmed") + ")"
+                         for n in q["near"][:4])
+        out.append(issue(q["line"], "close to a word the book has", token=q["form"],
+                         detail=f"{seen} — look at both; correct the line, or keep the "
+                                "word with `as_printed`, saying what the scan shows",
+                         severity=severity))
     return out
+
+
+def _spelled_issues(idx: str, rec: dict, root: Path, lex) -> list[dict]:
+    """A word spelled with `{?key}` that the book already has: `{key}` would say so."""
+    from .lookup import SPELLED, _resolve_cased, spell
+    from .marks import MarksConfigError
+    spelled = {spell(m.group(0), root)[0]: m.group(1)
+               for m in SPELLED.finditer(rec.get("as_typed") or "")}
+    if lex is None or not spelled:
+        return []
+    try:
+        corpus = lex() if callable(lex) else lex
+    except MarksConfigError:
+        return []
+    return [issue(idx, "spelled as new, and the book already has it", token=w,
+                  detail=f"write {{{key}}}", severity=ADVISORY)
+            for w, key in spelled.items()
+            if _resolve_cased(key, root, 1, corpus)[0] == w]
 
 
 #: A token in a `note` shaped like a lexicon key — bare ASCII carrying at least
@@ -281,24 +324,15 @@ def could_name_key(note: str) -> bool:
             or bool(_KEY_MARK.search(note)))
 
 
-def _native_issues(idx, rec: dict, text: str, root: Path, lex) -> list[dict]:
-    """Two advisories about a line's `native` list, the reading pass's own field.
-
-    **A listed form the text does not contain** was mistyped in one of the two places; the
-    editor's queue and the lexicon read the list.
-
-    **A listed form that nearly matches a ratified one** differs from it only within the
-    text's confusion classes and accents (`lookup.standing_of`), as a dropped hook does. It
-    warns and never decides: the corpus may be what is wrong, and the scan settles it.
-    Leave-one-out, so a page is never told it has seen its own forms. A text whose key
-    table declares no `reduce` gets only the first check.
-    """
+def _native_issues(idx, rec: dict, text: str, root: Path) -> list[dict]:
+    """A form on the line's `native` list, the reading pass's own field, that the text does
+    not contain: it was mistyped in one of the two places, and the editor's queue and the
+    lexicon read the list. Whether it is spelled as the book spells it is `new_forms`'."""
     forms = unicodedata.normalize("NFD", rec.get("native") or "").split()
     if not forms:
         return []
     from .detectors import TOKEN
-    from .lookup import standing_of
-    from .marks import HandleTableError, MarksConfigError, stemmer
+    from .marks import stemmer
     cut = stemmer(root)
     # A reader may list a form as its stem (`э́рмэчын` for `э́рмэчын’омъ`): the stem
     # is what is native, so the text's tokens count stemmed as well as whole.
@@ -310,21 +344,6 @@ def _native_issues(idx, rec: dict, text: str, root: Path, lex) -> list[dict]:
         if f.strip(EDGE_PUNCT) not in tokens:
             out.append(issue(idx, "native form not in the line's text", token=f,
                              detail="`native` lists it, `text` does not set it",
-                             severity=ADVISORY))
-    # A text with no marks config or key table has no corpus to compare against:
-    # that is the absence of the second check, not a fault in the page.
-    try:
-        corpus = lex()
-        found = [(f, standing_of(f, root, corpus)) for f in forms]
-    except (HandleTableError, MarksConfigError):
-        return out
-    for f, s in found:
-        if s["status"] == "near":
-            seen = "; ".join(f"{{{n['key']}}} {n['form']} ({n['pages']} p."
-                             + ("" if n["confirmed"] else ", unconfirmed") + ")"
-                             for n in s["near"])
-            out.append(issue(idx, "native form differs from a spelling the book has",
-                             token=f, detail=f"{seen} — look at the scan",
                              severity=ADVISORY))
     return out
 
@@ -900,7 +919,7 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
                  "mistyped stress)",
     }
     data = json.loads(path.read_text(encoding="utf-8"))
-    out, close = [], set()
+    out = []
     # **Which arms run is decided by the target, not by a flag.** A caption proposal has no
     # page, no line indices and no footnotes, so only the arms about the *text* apply.
     captions = caption_keyed(data)
@@ -931,6 +950,11 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
     from .rulings import meant
     odd = meant(root, ref or "")
     out += judgement_issues(data.get("lines", {}), root)
+    # A page being read has to answer; one already confirmed is only told.
+    from .line_order import gt_alto
+    reading = ref is not None and not captions and not gt_alto(ref, root).exists()
+    out += _new_form_issues(new_forms(data.get("lines", {}), root, lex), odd,
+                            DEFECT if reading else ADVISORY)
     for idx, rec in sorted(data.get("lines", {}).items(), key=key_order):
         # A line with no `text` key is not a blank line, which is keyed `""`: some other
         # field was set on it and it was never keyed (a note on a line, `1-063` l12).
@@ -961,11 +985,8 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
                                         "word unfolded; key what the scan shows"))
         out += _handle_issues(idx, rec, text, root, lex_all)
         out += _named_key_issues(idx, rec, text, root, lex)
-        out += _native_issues(idx, rec, text, root, lex or lex_all)
-        for hit in _new_word_issues(idx, rec, text, root, lex):
-            if hit["token"] not in close | odd:       # once a page, not once a line
-                close.add(hit["token"])
-                out.append(hit)
+        out += _native_issues(idx, rec, text, root)
+        out += _spelled_issues(idx, rec, root, lex)
         for hit in apostrophe_flags(text, rules):
             if hit["token"].strip(EDGE_PUNCT) in odd:
                 continue

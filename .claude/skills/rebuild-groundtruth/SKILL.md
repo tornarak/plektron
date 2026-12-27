@@ -60,7 +60,11 @@ is why none of it is in the agent body.
    agents return, and read the per-ref rows against `scope: ALL`. One page adrift is
    a page to re-read; all of them leaning the same way is *systemic* — the prompt or
    the spec, not the readers. `dispatch.md` holds what each arm means.
-2. **Start the review server yourself** and hand over a URL — don't ask for a
+2. **`harness reading blind PP-NNN ...`**, and send each page's prompt to one
+   `blind-reader`, unedited: it reads the words the page's reader kept (`as_printed`),
+   told nothing. Run it again when they return. A row that does not agree goes to the
+   editor with both readings.
+3. **Start the review server yourself** and hand over a URL — don't ask for a
    command to be run. It serves on loopback and blocks, so run it in the background:
 
        uv run harness reading review 2-046 2-047      (run_in_background: true)

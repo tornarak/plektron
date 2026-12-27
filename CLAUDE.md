@@ -242,6 +242,7 @@ every byte of this file on every page.
 | `bd list` | issues: what is open or to do. Never `bd dolt push` |
 | `README.md` | the four provenance levels, and the edition for a reader |
 | `.claude/agents/materials-reader.md` | the 1900 *Materials* reading contract, whole: two text-layer copies, the scan, the Russian; native forms listed for the editor |
+| `.claude/agents/blind-reader.md` | the second reading of a word a reader kept: strips, told nothing (`reading blind`) |
 | `.claude/skills/read-materials-page/` | dispatching and checking a batch of Materials readers |
 | `.claude/agents/translator.md` | the *Materials*' Russian→English contract, whole: units by digest, native forms verbatim, no gloss the source lacks |
 | `.claude/skills/translate-materials/` | dispatching and gating a batch of translators |

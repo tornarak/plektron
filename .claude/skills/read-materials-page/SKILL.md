@@ -23,6 +23,9 @@ The readers cannot see each other, and the editor reads no Russian, so this is
 the last look a Russian line gets. Per page:
 
 - `reading check REF` exits 0, and `corpus normalize` is clean on the batch.
+- `reading blind REF`, its prompt sent unedited to one `blind-reader` a page, reads over
+  every word a reader kept (`as_printed`). Run it again when they return: a row that does
+  not agree goes to the editor with both readings.
 - Every `doubt` is one the contract allows: a mark or letter the rules do not
   cover, or a native form the scan leaves open. A `doubt` on a ruled letter, or
   on Russian, is the reader handing its work on: settle it at the scan.

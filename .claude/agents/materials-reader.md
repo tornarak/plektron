@@ -203,10 +203,11 @@ note saying whose spelling it is. Spell each form's codepoints in
   lookup trying the copies' misreadings for you (`Нардынен` finds `Ӈа́рђынен`):
   the ratified spelling, not your query. Read the scan; type its key only if
   the scan shows that spelling.
-- **A near miss is never corrected silently.** Where your reading differs from a
-  ratified spelling only by a hook, an accent or a lookalike, `reading check`
-  says so. Look again; if the scan is what you keyed, keep it and put a `doubt`
-  on the line naming both spellings.
+- **A new word close to one the book has must be answered.** `reading check` names it
+  and draws `zoom/pairs-*.png`, your word over the known one, each off its own page:
+  Read it. Correct the line, or keep the word with `reading set REF LINE --field
+  as_printed --value 'WORD => what the scan shows'`. A kept word is read again by
+  someone who is not told what you wrote.
 - Where the prose glosses a form, say so in a `semantic` note, with the gloss in
   English: `«настоящія сказки», real tales`. That gloss is the page's
   contribution to this text's dictionary.

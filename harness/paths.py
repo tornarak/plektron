@@ -15,6 +15,7 @@ was generated:
     review/1-074/sheets/           labelled contact sheets. Derived.
     review/1-074/crops/            one PNG per line. Derived.
     review/1-074/zoom/             magnified strips. Derived.
+    review/1-074/blind/            the words a second reader looks at. Derived.
 
 Three dispositions: **tracked** (the authored files), **derived** (`DERIVED` below:
 ignored, and removed by `clean`), and **ignored but kept** — `*.prev`/`*.tmp`/`*.jsonl`,
@@ -110,7 +111,7 @@ def scan_for(ref: str, root: Path = Path(".")) -> Path:
 # Everything under `review/<ref>/` that any verb may recreate from the ALTO and the
 # rasters, files and directories both. `.gitignore` must mirror it;
 # `harness/tests/test_layout.py` holds the two to each other.
-DERIVED = ("crops", "sheets", "zoom", "review.html", "numbered.png")
+DERIVED = ("crops", "sheets", "zoom", "blind", "review.html", "numbered.png")
 
 
 #: The one *working* directory under `review/` that is not a page (`LEAVES`, below,
@@ -195,6 +196,11 @@ def sheets_dir(ref: str, root: Path = Path(".")) -> Path:
 
 def zoom_dir(ref: str, root: Path = Path(".")) -> Path:
     return review_dir(ref, root) / "zoom"
+
+
+def blind_dir(ref: str, root: Path = Path(".")) -> Path:
+    """The strips a second reader is shown, who may open nothing else."""
+    return review_dir(ref, root) / "blind"
 
 
 def numbered_path(ref: str, root: Path = Path(".")) -> Path:

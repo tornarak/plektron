@@ -448,6 +448,51 @@ def close_to(form: str, root: Path, idx: dict) -> list[dict]:
     return sorted(got, key=lambda f: (-len(f["refs"]), f["form"]))
 
 
+#: The fewest letters a word is asked about at: a shorter one is a letter from many.
+NEAR_LETTERS = 4
+
+
+def near_forms(form: str, root: Path, idx: dict) -> list[dict]:
+    """The forms the book has that a new one is a letter or a mark away from, or that have
+    its letters under other marks (`close_to`), the commonest first. Empty for a form the
+    book has, in any case.
+
+    Of the forms found on one page alone, 1 in 12 of *The Chukchee*'s and 1 in 6 of the
+    *Materials*' is so near another (2026-12-27): 100 words in 718 pages, 219 in 451."""
+    form = unicodedata.normalize("NFD", form).casefold()
+    if sum(c.isalpha() for c in form) < NEAR_LETTERS:
+        return []
+    if "_less" not in idx:
+        less: dict[str, list[dict]] = {}
+        for f in _ratified_forms(idx).values():
+            for s in _one_less(f["form"].casefold()):
+                less.setdefault(s, []).append(f)
+        idx["_less"] = less
+    got: dict[str, dict] = {}
+    for s in _one_less(form):
+        for f in idx["_less"].get(s, ()):
+            known = f["form"].casefold()
+            if known == form:
+                return []
+            if _one_away(form, known):
+                got[f["form"]] = f
+    got |= {f["form"]: f for f in close_to(form, root, idx)}
+    return sorted(got.values(), key=lambda f: (-len(f["refs"]), f["form"]))
+
+
+def _one_less(s: str) -> set[str]:
+    """`s`, and `s` without each of its characters: two words one change apart share one."""
+    return {s, *(s[:i] + s[i + 1:] for i in range(len(s)))}
+
+
+def _one_away(a: str, b: str) -> bool:
+    """Is one character added, dropped or changed all that parts them?"""
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b, strict=True)) == 1
+    short, long = sorted((a, b), key=len)
+    return len(long) - len(short) == 1 and short in _one_less(long)
+
+
 def compound_parts(form: str) -> list[str]:
     """A hyphened form's elements, as the compositor hyphened it: the pieces of
     two letters or more. Bogoras's hyphen marks a compound whose parts are

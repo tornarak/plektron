@@ -55,6 +55,7 @@
 /*/review/*/crops/
 /*/review/*/sheets/
 /*/review/*/zoom/
+/*/review/*/blind/
 /*/review/*/review.html
 # A structure patch's draft, until `tei patch --commit` installs it in tei/patches/,
 # the tracked store. Ignored but kept, as `*.prev` is — work, which `reading clean` must

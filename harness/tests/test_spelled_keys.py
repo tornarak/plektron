@@ -116,7 +116,7 @@ def test_the_materials_near_word_names_its_key(page):
         pytest.skip("the unaccented form is printed too")
     set_field(page, "0", "text", bare, MATERIALS)
     set_field(page, "0", "native", bare, MATERIALS)
-    (i,) = [i for i in said(page, MATERIALS) if "differs from a spelling" in i["issue"]]
+    (i,) = [i for i in said(page, MATERIALS) if CLOSE in i["issue"]]
     assert "{" + form["key"] + "}" in i["detail"]
 
 

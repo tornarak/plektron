@@ -16,6 +16,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parent.parent.parent
 GT_GUARD = REPO / ".claude/hooks/groundtruth-reader-guard.sh"
+BLIND_GUARD = REPO / ".claude/hooks/blind-reader-guard.sh"
 MOLL_GUARD = REPO / ".claude/hooks/moll-reader-guard.sh"
 #: The same script, told which reader it guards (the agent file passes its name).
 MAT_GUARD = (GT_GUARD, "materials-reader")
@@ -492,3 +493,57 @@ def test_a_lookup_that_names_no_page_is_refused():
     for guard in (GT_GUARD, MAT_GUARD):
         err = blocked(guard, "Bash", command="uv run harness reading lookup kulu")
         assert "--for" in err
+
+
+# --- blind-reader -----------------------------------------------------------
+
+ANSWER = ("uv run harness reading blind 1-031 12@40 --value 'west of Nuˊnlig̣ren; there' "
+          "--by model:opus-5-6 --root jesup/bogoras-chukchi")
+
+
+def test_the_blind_reader_answers_a_place_off_its_strips():
+    allowed(BLIND_GUARD, "Bash", command=ANSWER)
+    allowed(BLIND_GUARD, "Bash", command=ANSWER.replace("Nuˊnlig̣ren", "{?Zu'n~i_k}")
+            .replace("'west", '"west').replace("there'", 'there"'))
+    allowed(BLIND_GUARD, "Read",
+            file_path="/x/jesup/bogoras-chukchi/review/1-031/blind/strips-0a1b2c3d.png")
+
+
+@pytest.mark.parametrize("cmd", [
+    "uv run harness reading blind 1-031 --root jesup/bogoras-chukchi",  # the first reading
+    "uv run harness reading blind 1-031 12@40 --root jesup/bogoras-chukchi",
+    "uv run harness reading blind --all --root jesup/bogoras-chukchi",
+    "uv run harness reading lookup --for 1-031 kulu",
+    "uv run harness reading check 1-031",
+    "uv run harness reading zoom 1-031 12@40",
+    "uv run harness ocr lines 1-031",
+    "cat jesup/bogoras-chukchi/review/1-031/proposal.json",
+    ANSWER + "; cat jesup/bogoras-chukchi/review/1-031/proposal.json",
+    ANSWER + " && uv run harness reading blind 1-031",
+    ANSWER + "\nuv run harness reading blind 1-031 --root x",
+    ANSWER.replace("there'", "' --all --value '"),
+])
+def test_the_blind_reader_runs_nothing_else(cmd):
+    blocked(BLIND_GUARD, "Bash", command=cmd)
+
+
+@pytest.mark.parametrize("path", [
+    "/x/jesup/bogoras-chukchi/review/1-031/proposal.json",
+    "/x/jesup/bogoras-chukchi/review/1-031/blind/../proposal.json",
+    "/x/jesup/bogoras-chukchi/review/1-031/zoom/pairs-0a1b2c3d.png",
+    "/x/jesup/bogoras-chukchi/scans/chukchi-1-031.png",
+    "/x/jesup/bogoras-chukchi/gt/ocr/chukchi-1-031.xml",
+    "/x/keying_spec.md",
+])
+def test_the_blind_reader_opens_nothing_else(path):
+    blocked(BLIND_GUARD, "Read", file_path=path)
+
+
+def test_the_blind_reader_writes_no_file():
+    for tool in ("Write", "Edit"):
+        blocked(BLIND_GUARD, tool, file_path="/x/jesup/bogoras-chukchi/review/1-031/proposal.json")
+
+
+def test_a_page_reader_cannot_answer_for_the_blind_one():
+    blocked(GT_GUARD, "Bash", command=ANSWER)
+    blocked(MAT_GUARD, "Bash", command=ANSWER)

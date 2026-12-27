@@ -529,6 +529,17 @@ def register(cli):
     opt(p, "--spans", is_flag=True,
         help="without --witness, every difference singly, not grouped by kind")
 
+    p = add("blind", help="the words a reader says are meant as printed (`as_printed`), for "
+            "a second reader who is told nothing. Cuts each word nobody has read over out of "
+            "its line, prints where each stands and, on stderr, the prompt for one "
+            "blind-reader agent a page. With PLACE and --value, that agent's answer: kept "
+            "beside the line as `second`, and compared here with what the first wrote"
+            "\n\nPLACE: line@percent, as the prompt names it.")
+    refs_arg(p, all_="every page holding a proposal and no decision")
+    opt(p, "--value", default=None, help="what the picture shows at PLACE, the words either "
+        "side with it")
+    opt(p, "--by", default=None, metavar="model:NAME", help="who read it. Goes with --value")
+
     # Repairing lines
     add = adder("Repairing lines")
 
@@ -1549,6 +1560,7 @@ def run_check(a) -> int:
                                     lex_all)) for r in ptrack(refs, tick)]
     # Exit is the worst across refs: one dirty page fails the batch.
     out_per_ref(a, pairs)
+    _draw_pairs(a, refs, lex)
     # **Gated on defects, never on an advisory**, which is measurement (VERBS.md,
     # Conventions): a rare but correct form cannot be made common, so the gate would be
     # unsatisfiable. `--strict` is for a sweep that means to chase every prompt.
@@ -1570,6 +1582,48 @@ def run_check(a) -> int:
     else:
         means = "clean — no defects, no advisories"
     return verdict(a, 1 if gating else 0, means)
+
+
+def _draw_pairs(a, refs, lex) -> None:
+    """Each asked-about word over the one it is near, on one image a page."""
+    from ..line_order import gt_alto
+    from ..proposal_check import new_forms
+    from ..strips import write_pairs
+    for r in refs:
+        if gt_alto(r, a.root).exists():
+            continue
+        lines = json.loads(_path(a, r).read_text(encoding="utf-8")).get("lines", {})
+        if not (asked := new_forms(lines, a.root, lex)):
+            continue
+        sheets, drawn = write_pairs(r, a.root, asked)
+        log_call(r, "pairs", a.root, **drawn)
+        for sheet in sheets:
+            print(f"{r}: each word above over the one it is close to: {sheet}",
+                  file=sys.stderr)
+
+
+def run_blind(a) -> int:
+    from .. import strips
+    places = [t for t in a.ref if "@" in t]
+    a.ref = [t for t in a.ref if "@" not in t]
+    refs = _proposals(a)
+    if a.value is not None or places or a.by:
+        if len(refs) != 1 or len(places) != 1 or a.value is None or not a.by:
+            raise click.UsageError("an answer is one page, one PLACE, --value and --by")
+        strips.record(refs[0], a.root, places[0], a.value, a.by)
+        # Nothing of the first reading: this is the second reader's own screen.
+        out(a, [{"ref": refs[0], "place": places[0], "kept": a.value}], "answer")
+        return 0
+    with progress("reading the proposals") as tick:
+        words = [w for r in ptrack(refs, tick) for w in strips.kept(r, a.root)]
+    out(a, words, "words")
+    for r in refs:
+        if waiting := [w for w in words if w["ref"] == r and w["agrees"] is None]:
+            sheets, drawn = strips.write_blind(r, a.root, waiting)
+            log_call(r, "blind", a.root, **drawn)
+            click.echo(f"\nPROMPT for one blind-reader:\n"
+                       f"{strips.prompt(r, a.root, waiting, sheets)}", err=True)
+    return 0
 
 
 def _check_text(a) -> int:
