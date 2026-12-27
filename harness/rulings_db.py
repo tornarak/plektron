@@ -585,12 +585,13 @@ def set_round(root: Path, id_: str, by: str = "harness", commit: bool = True,
         row = {"id": id_, "what": "", "checked_by": "", "rows_read": None,
                "rows_changed": None, "faults": "", **{k: (None if v == "" and
                k.startswith("rows") else v) for k, v in (was or {}).items()}, **given}
-        done = commit and row != was
+        shown = {c: "" if row[c] is None else row[c] for c in _ROUND}
+        done = commit and shown != was
         if done:
             _sql(d, _commit([f"replace into `round` ({', '.join(_ROUND)}) values "
                              f"({', '.join(_q(row[c]) for c in _ROUND)});"],
                             f"{'check' if was else 'open'} round {id_}", by))
-    return {**{c: "" if row[c] is None else row[c] for c in _ROUND}, "committed": bool(done)}
+    return {**shown, "committed": bool(done)}
 
 
 def in_round(root: Path, table: str, id_: str) -> list[dict]:

@@ -286,7 +286,8 @@ def test_a_bad_row_in_a_file_is_not_loaded(book, capsys):
 
 def test_a_round_is_listed_until_it_is_checked(book, capsys):
     assert run(book, "add", batch(book, UWELEN), "--by", A, "--round", "r1", "--commit") == 2
-    assert run(book, "round", "r1", "--what", "forms of 1-021", "--commit") == 0
+    for _ in range(2):                                     # opened again, no news
+        assert run(book, "round", "r1", "--what", "forms of 1-021", "--commit") == 0
     assert run(book, "add", batch(book, UWELEN), "--by", A, "--round", "r1", "--commit") == 0
     assert add(book, SPIRITS) == 0
     capsys.readouterr()
