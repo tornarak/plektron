@@ -1,6 +1,9 @@
 # water:gizhiga-bay — Gizhiga Bay
 
 - status: ratified
+- image: file:edition/images/amnh-AN1374064.jpg
+- image-source: https://digitalcollections.amnh.org/asset-management/2URM1TL12P_K
+- image-caption: The coast of Gizhiga Bay. American Museum of Natural History Library, image AN1374064.
 - within: water:okhotsk-sea
 - geo: marine:gizhiga-bay
 - link: geonames:2125556
