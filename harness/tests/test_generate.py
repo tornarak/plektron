@@ -451,7 +451,7 @@ def test_a_discarded_stream_is_a_gap_and_the_prose_below_continues(tmp_path):
 def test_a_page_without_ground_truth_is_refused_with_the_verb_that_fixes_it(tmp_path):
     write_scan(tmp_path, "1-021")
     save_zones("1-021", [band("MainZone-P", 200, 300, 1)], tmp_path)
-    with pytest.raises(gen.Unready, match="rebuild-groundtruth"):
+    with pytest.raises(gen.Unready, match="reading accept"):
         gen.build("1-021", tmp_path)
 
 

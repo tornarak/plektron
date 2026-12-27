@@ -1,13 +1,12 @@
 """Naming a book form by its key (`harness/names.py`): what resolves, what is refused."""
 from __future__ import annotations
 
-import json
 import unicodedata
 from pathlib import Path
 
 import pytest
 
-from harness import layout, lookup, names, rulings
+from harness import lookup, names, rulings
 from harness.names import Unnamed, anywhere, expand, key_of, keyed, on_line, ordinary
 from harness.refs import ref_of_line
 from harness.tests.test_generate import lines_at, ruled, stores
@@ -102,12 +101,8 @@ def test_an_unreviewed_page_gives_keys_here_and_none_to_a_page_reader(tmp_path):
     (tmp_path / "llm").mkdir(exist_ok=True)
     (tmp_path / "gt" / "ocr").rename(tmp_path / "llm" / "ocr")
     (tmp_path / "gt" / "ocr").mkdir()
-    p = tmp_path / "project.json"
-    p.write_text(json.dumps({**json.loads(p.read_text()), "readings_publish": {
-        "ruling": "test", "sample": 0.5, "max_error": 0.01}}))
-    layout._project.cache_clear()            # one process reads a manifest once
     if not book(tmp_path).refs:
-        pytest.fail("the page is not published, so the test shows nothing")
+        pytest.fail("the page is not in the text, so the test shows nothing")
     assert on_line(tmp_path, REF, lid, "Uwe'len") == nfd("Uweˊlen")
     assert lookup.index(tmp_path)["by_key"] == {}
 

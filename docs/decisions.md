@@ -1903,6 +1903,14 @@ truth by each of them. The generator takes text and rank together
 validate` holds it to the store both ways. The Tier-1 firewall is unchanged: the glyphs
 are proposals, say so, and rise by `reading restore` alone.
 
+**Amended 2026-12-27: no switch and no stop, for text.** Every book's pages now go in when
+their reading is accepted (`reading accept`), and `readings_publish`, `reading publish`
+and `reading triage` are gone. The editor answers the questions brought to them and does
+not go through pages, so a rate that halted publishing would hold up work running
+alongside. What holds a page back is an open question of `reading check`'s: 99 commas on
+no scan had gone into finished pages past a check that asked and did not insist. Zones and
+figures keep their rulings, and the paragraph below is about those.
+
 **`undecided` is not `pass`.** Forty clean lines are consistent with a 9% error rate.
 Publishing goes on while the sample is undecided, because the pages say what they are.
 

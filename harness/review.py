@@ -507,8 +507,7 @@ def is_partial(ref: str, root: Path = Path(".")) -> bool:
     """Whether this page's `decision.json` holds only a doubt pass's lines.
 
     Written by `patch_decisions` when an issue list rules on a page that had no
-    decision yet, which only a `prose_stands` or `readings_publish` text allows, and
-    cleared by the page's own whole save. **Stored, not derived**: a page whose every
+    decision yet, and cleared by the page's own whole save. **Stored, not derived**: a page whose every
     queued line happened to be a doubt is still a page nobody has looked at whole.
     """
     p = decisions_path(ref, root)
@@ -648,15 +647,15 @@ def restore(ref: str, root: Path, store: str,
         (`detectors.MARK_LICENSE`, keying spec §2.6), which a human pass can miss:
         `1-073` prints the same ǰ three times and review corrected two.
 
-    **`reading` is `reading publish`: the same write without a human**, into `llm/ocr/`
-    (`readings`). The proposal supplies every line, what a human did rule is laid over
+    **`reading` is `reading accept`: the same write without a human**, into `llm/ocr/`
+    (`accept`). The proposal supplies every line, what a human did rule is laid over
     it, and `stood` names the rest. The mechanical refusals above still hold. It touches
     no review file and no `gt/lines/` fragment, and refuses a page `gt/ocr/` holds.
     """
     ref = norm_ref(ref)
     if reading and (root / "gt" / "ocr" / f"{stem_for(ref, root)}.xml").exists():
         raise ValueError(f"{ref}: gt/ocr/ holds this page, so it is built from "
-                         "ground truth and has no reading to publish")
+                         "checked text and has no reading to accept")
     if not reading and is_partial(ref, root):
         raise ValueError(
             f"{ref}: decision.json holds only the doubt pass's lines — the page "
@@ -824,7 +823,7 @@ def restore(ref: str, root: Path, store: str,
               "geometry_drift": drift, "text_mismatch": wrong,
               "edited_by_human": len(edits), "edits": edits,
               "noted": len(notes), "notes": notes, "stood": sorted(stood),
-              "rekeyed": 0, "commit": commit}
+              "rekeyed": 0, "commit": commit, "written": False}
     if not commit:
         tmp.unlink()
         return report
@@ -833,7 +832,13 @@ def restore(ref: str, root: Path, store: str,
         raise ValueError(f"{ref}: the written page does not read back as adjudicated "
                          f"(geometry or order at {drift[:6]}, text at {wrong[:6]}); "
                          "nothing was committed")
+    # An accepted page that already says this is left alone: a new date on it would mark
+    # the page built from it out of date.
+    if reading and target.exists() and target.read_bytes() == tmp.read_bytes():
+        tmp.unlink()
+        return report
     tmp.replace(target)
+    report["written"] = True
     if reading:
         return report
     # Ground truth supersedes the published reading, whose text the proposal keeps.
@@ -1377,9 +1382,9 @@ def patch_decisions(edits: list[dict], root: Path = Path("."),
     **complete** against the list the page was built from; the caller checks that,
     because only the caller knows what was listed. The rules here:
 
-    * a ref with no `decision.json` is refused, unless the text carries `prose_stands`
-      (see the section header) or `readings_publish`, whose unlisted lines publish as the
-      model's: there the listed lines alone become a `partial` decision;
+    * a ref with no `decision.json` becomes a `partial` one holding the listed lines
+      alone, the rest staying the model's; refused where `gt/ocr/` holds the page, whose
+      unlisted lines somebody checked, unless the text carries `prose_stands`;
     * a line whose `prior` no longer matches the store, or with no note, is refused;
     * the write goes through `save_decisions` with the decision's **whole** line set, or
       `restore` would refuse the page for its missing lines.
@@ -1390,20 +1395,19 @@ def patch_decisions(edits: list[dict], root: Path = Path("."),
     for e in edits:
         by_ref.setdefault(norm_ref(e["ref"]), []).append(e)
 
-    from .layout import prose_stands, readings_publish
-    first_pass_ok = bool(prose_stands(root) or readings_publish(root))
+    from .layout import prose_stands
+    from .line_order import gt_alto
+    stands_on = bool(prose_stands(root))
 
     planned = []
     for ref, group in by_ref.items():
         saved = load_decisions(ref, root)
         has_file = decisions_path(ref, root).exists()
-        if not has_file and not first_pass_ok:
+        if not has_file and gt_alto(ref, root).exists() and not stands_on:
             raise ValueError(
-                f"{ref} has no decision.json — an issue list patches an "
-                f"adjudicated page and cannot make one. Saving here would write "
-                f"the proposal's text for every line nobody listed, which reads "
-                f"downstream as a human having accepted them. Adjudicate the page "
-                f"first: `harness reading review {ref}`.")
+                f"{ref} is in gt/ocr/ and has no decision.json, so a save of the listed "
+                f"lines alone would leave a finished page half decided. Adjudicate the "
+                f"page first: `harness reading review {ref}`.")
         # A first pass, or a second doubt pass over one: the file holds only what
         # a doubt pass ruled, so a listed line it lacks is added, not refused.
         partial = not has_file or is_partial(ref, root)

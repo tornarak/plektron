@@ -702,9 +702,9 @@ def _require(ref: str, root: Path) -> None:
     ocr, zones = _inputs(ref, root)
     if not ocr.exists():
         raise Unready(
-            f"{ref}: no gt/ocr/ — generation reads adjudicated text only. "
-            f"Restore the page first (/rebuild-groundtruth), or `harness ocr "
-            f"publish` its reading where the text's `readings_publish` allows it")
+            f"{ref}: no gt/ocr/ and no llm/ocr/: the page has no text yet. Read it "
+            f"(`harness reading queue`) and accept the reading (`harness reading accept "
+            f"{ref}`)")
     if not zones.exists():
         raise Unready(
             f"{ref}: no gt/zones/ — the paragraph boundaries are the human zone "

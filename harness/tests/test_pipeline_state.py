@@ -246,13 +246,13 @@ def test_next_walks_a_text_a_human_checks(tmp_path):
     assert page_state("1-151", tmp_path)["skipped"] == ""     # nobody has reviewed it yet
     assert _walk(tmp_path, "review/1-151/zones.json", "gt/zones/chukchi-1-151.xml",
                  "review/1-151/proposal.json", "review/1-151/decision.json",
-                 "gt/ocr/chukchi-1-151.xml", "tei/chukchi-1-151.xml") == [
+                 "llm/ocr/chukchi-1-151.xml", "tei/chukchi-1-151.xml") == [
         "zones queue", "zones edit (editor)",
-        "reading queue", "reading review (editor)", "reading restore", "tei generate", ""]
+        "reading queue", "reading accept", "reading accept", "tei generate", ""]
 
 
 def test_next_walks_a_text_that_publishes_and_nothing_reads_as_skipped(tmp_path):
-    _rule(tmp_path, "figures_publish", "zones_publish", "readings_publish")
+    _rule(tmp_path, "figures_publish", "zones_publish")
     scanned(tmp_path)
     _leaf(tmp_path, pictures=[{"keep": "P1"}])
     assert _walk(tmp_path, "llm/fig/chukchi-1-151.xml", "mz/ocr/chukchi-1-151.xml",
@@ -260,7 +260,7 @@ def test_next_walks_a_text_that_publishes_and_nothing_reads_as_skipped(tmp_path)
                  "llm/zones/chukchi-1-151.xml", "review/1-151/proposal.json",
                  "llm/ocr/chukchi-1-151.xml", "tei/chukchi-1-151.xml") == [
         "leaf publish", "ocr predict", "zones predict", "zones queue", "zones publish",
-        "reading queue", "reading publish", "tei generate", ""]
+        "reading queue", "reading accept", "tei generate", ""]
     row = page_state("1-151", tmp_path)
     assert (row["fig"], row["zones"], row["ocr"]) == ("llm", "llm", "llm")
     assert (row["stage"], row["skipped"]) == ("generated", "")
@@ -278,7 +278,5 @@ def test_a_models_kind_waits_on_the_editor(tmp_path):
 def test_unreviewed_work_without_its_ruling_is_not_reported_as_standing(tmp_path):
     _rule(tmp_path)
     scanned(tmp_path)
-    touch(tmp_path, "llm/ocr/chukchi-1-151.xml")
     touch(tmp_path, "llm/zones/chukchi-1-151.xml")
-    row = page_state("1-151", tmp_path)
-    assert (row["zones"], row["ocr"]) == ("", "")
+    assert page_state("1-151", tmp_path)["zones"] == ""

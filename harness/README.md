@@ -26,7 +26,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `gt/zones/` | the **current** segmentation: the types the text's `config/zones.json` declares, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json` | `zones edit` |
 | `mz/zones/` | the machine's bands: configured-width ones, `dp_` ids off the segmenter or `rule_` off a text layer. Under `--decode raw`, kraken's own free polygons and ids. Derived, ignored | `zones predict`, `zones propose` |
 | `mz/fig/` | figure boxes as a model emitted them. Derived, ignored | `fig predict` |
-| `llm/ocr/` `llm/zones/` `llm/fig/` | published unreviewed, under the manifest's `*_publish` rulings only, and never ground truth (`readings.py`). Tracked | `reading publish`, `zones publish`, `leaf publish` |
+| `llm/ocr/` `llm/zones/` `llm/fig/` | unreviewed, and never ground truth (`readings.py`): text once its reading is accepted, zones and figures under the manifest's `*_publish` rulings. Tracked | `reading accept`, `zones publish`, `leaf publish` |
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `tei patch --commit` |
 | `rulings/` | the rulings database, the workspace's (`rulings_db.py`): the judgements `tei generate` joins, one table per kind, keyed by what each judges. No branch holds it: Dolt tracks it, in the git remote under a ref of its own (`ruling push`) | every `ruling` write, `ruling create --commit`, `ruling pull --commit`, `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit`, `translation note --commit` |
@@ -734,8 +734,10 @@ compared across that boundary would have been taken over different sets. Nothing
 in this module trains anything; `assemble` reports the invocations and runs none
 of them. The loop and its judgement are `.claude/skills/train-ocr/`.
 
-**`readings.py`** — text published unreviewed: which store a page is built from and at
-what rank, the lines a human still owes it, and the sampled error rate that stops it.
+**`accept.py`** — a page's reading put into the text at `#llm` (`reading accept`): refused
+while `reading check` has a question its reader has not answered.
+
+**`readings.py`** — which store a page is built from and at what rank.
 Every reader of a *page's* text goes through `text_source`; every *corpus* count names
 `gt/ocr/` and must go on doing so. `zone_source` is the same for the page's zones, and
 `fig_source` for its figures: `figures.page_zones`, `page_alto` and `page_refs` read

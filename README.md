@@ -76,7 +76,7 @@ either as metadata within a file, or implicitly by its containing directory.
 There are four provenance levels:
 
 - `#mz`: Produced mechanically by a "dumb" algorithm (regex, lookup table, OCR, CNN). Untracked. Regenerated *ad libitum*. Not expected to be stable; softly expected to be idempotent.
-- `#llm`: Produced by an LLM explicitly instructed by a human to furnish the relevant information. A text whose `project.json` carries a `readings_publish` ruling may publish whole pages at this level: read by a model, not checked by a person, and marked so on the page. `zones_publish` is the same ruling for how a page is divided into paragraphs, headings and notes.
+- `#llm`: Produced by an LLM explicitly instructed by a human to furnish the relevant information. A page read by a model and not checked by a person stands at this level whole, and is marked so on the page. A text's `zones_publish` ruling lets the same be true of how a page is divided into paragraphs, headings and notes.
 - `#gt`: Produced by a machine (a "dumb" `#mz` algorithm or heavily-restricted LLM subagent) as a reproduction of the "ground truth" of an artifact, such as the text, figures, or paragraph boundaries of a page. Reviewed and ratified by a human comparing it to the original through a CLI, coding agent, and/or `harness` [web interface](#web-interfaces). Tracked. All changes gated by explicit overwrite flags. Expected to be stable, and to converge on a "right answer" with successive review passes.
 - `#ed`: Produced (or individually promoted from `#llm`) by a human editor.
 

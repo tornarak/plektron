@@ -80,7 +80,7 @@ KNOWN_SUFFIXES = frozenset(
 
 # Named but absent on purpose, or not there yet; each entry says which.
 EXPECTED_ABSENT = {
-    # Unreviewed readings: empty until a text carries a `readings_publish` ruling.
+    # Unreviewed work: empty until a reading is accepted, or a text carries the ruling.
     "llm/ocr",
     "llm/zones",
     "llm/fig",

@@ -11,9 +11,9 @@
     ocr-gt     `restore` wrote the adjudicated text         — gt/ocr/
     generated  the rules built the page's TEI               — tei/
 
-A text under `readings_publish` may be generated from `llm/ocr/` with nobody having
+A page is generated from `llm/ocr/` once its reading is accepted, with nobody having
 decided it; such a page reads `ocr: llm`, and `zones` and `fig` say `llm` likewise under
-their own rulings. The human rungs that ruling stands in for are not skips.
+their own rulings. The human rungs an accepted reading stands in for are not skips.
 
 **`next` is the command the page waits on**, and `(editor)` after it where only a human's
 act moves the page. It is read off the files alone, so it names the step and never says
@@ -80,13 +80,13 @@ def english(ref: str, root: Path) -> tuple[str, int, int]:
 
 
 #: The steps that are the editor's, as `next` names them. No session takes one for them.
-EDITORS = {s: f"{s} (editor)" for s in ("leaf mark", "zones edit", "reading review")}
+EDITORS = {s: f"{s} (editor)" for s in ("leaf mark", "zones edit")}
 
 
 def _next(ref: str, root: Path, row: dict, has: dict) -> str:
     """The first step this page's files do not show done; `""` where it is finished."""
     from . import leaves
-    from .layout import figures_publish, readings_publish, zones_publish
+    from .layout import figures_publish, zones_publish
     if not row["scan"]:
         return "scans extract"
     if row["built"] == "current":
@@ -109,11 +109,7 @@ def _next(ref: str, root: Path, row: dict, has: dict) -> str:
         return "zones publish" if zones_publish(root) else EDITORS["zones edit"]
     if row["ocr"] in ("gt", "llm"):
         return "tei generate"
-    if row["decision"]:
-        return "reading restore"
-    if not row["proposal"]:
-        return "reading queue"
-    return "reading publish" if readings_publish(root) else EDITORS["reading review"]
+    return "reading accept" if row["proposal"] else "reading queue"
 
 
 def page_state(ref: str, root: Path = Path("."),
@@ -144,8 +140,8 @@ def page_state(ref: str, root: Path = Path("."),
         "scan": scan,
         "zones": zones,
         # The highest rank held; the ladder below keeps both, since a page can hold a
-        # prediction and a human file at once. `llm` is a page published unreviewed
-        # (`readings`), under the ruling.
+        # prediction and a human file at once. `llm` is a page whose reading was accepted
+        # (`accept`) and nobody has checked whole.
         "ocr": ("gt" if ocr_gt else "llm" if ocr_llm else
                 "mz" if ocr_mz else ""),
         # The rank of its figure boxes; `""` where no picture is recorded, which a
@@ -173,7 +169,7 @@ def page_state(ref: str, root: Path = Path("."),
     }
     top = max((i for i, s in enumerate(STAGES) if reached[s]), default=-1)
     row["stage"] = STAGES[top] if top >= 0 else "absent"
-    # Under a ruling the model's work stands where the human's rung would.
+    # The model's work stands where the human's rung would.
     waived = ({"zoned-gt"} if zones == "llm" else set()) | (
         {"decided", "ocr-gt"} if ocr_llm else set())
     if STAGES[top] == "ocr-mz" and zones == "mz":

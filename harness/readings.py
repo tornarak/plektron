@@ -1,28 +1,22 @@
-"""Unreviewed text: what a page publishes on a model's reading, and what a human sees.
+"""Unreviewed work: which store a page is built from, and what rank that gives it.
 
-Under a text's `readings_publish` ruling (`layout.readings_publish`) a page need not
-wait for a human. `reading publish` lays its proposal into **`llm/ocr/`**, a store of its
-own, and `tei generate` builds from there where `gt/ocr/` holds no page, at `#llm`.
+A page's text is `gt/ocr/`'s where a human has checked it and **`llm/ocr/`**'s, at `#llm`,
+where it stands on a model's reading (`accept`). Zones and figure boxes have the same pair
+of stores, under the text's `zones_publish` and `figures_publish`.
 
 **A store of its own, never a flag on `gt/ocr/`**: every frequency table, training split
 and attestation count names `gt/ocr/`, and would cite a reading in there as ground truth.
 
-**The human's share is `triage`**: every line the reader flagged, every line bearing
-Tier-1 notation, and a random sample of the rest. Over *The Chukchee*'s adjudicated lines
-(2026-12-26) the first two classes are 18% of lines and held 91% of the corrections. The
-sample is what the other 82% are judged by, and `estimate` is the stop: a text whose
-sample is worse than its ruling allows publishes nothing more.
+`draw` and `judge` are the random sample those two rulings are held to.
 """
 from __future__ import annotations
 
 import hashlib
 import math
-import unicodedata
 from pathlib import Path
 
-from . import keying
-from .layout import figures_publish, readings_publish, stem_for, zones_publish
-from .paths import all_refs, proposal_path
+from .layout import figures_publish, stem_for, zones_publish
+from .paths import all_refs
 from .refs import norm_ref
 
 GT_STORE = "gt/ocr"
@@ -41,22 +35,19 @@ def text_source(ref: str, root: Path = Path(".")) -> tuple[Path, str]:
     """`(path, rank)` of the text this page is built from.
 
     **The rank comes back with the path**, so no caller holds the text without what it is
-    worth. `gt/ocr/` wherever it holds the page; else `llm/ocr/`, under the ruling only.
+    worth. `gt/ocr/` wherever it holds the page; else `llm/ocr/`.
     With neither, the `gt/` path, which does not exist.
     """
     root, name = Path(root), f"{stem_for(norm_ref(ref), root)}.xml"
     gt, llm = root / GT_STORE / name, root / LLM_STORE / name
-    if not gt.exists() and readings_publish(root) and llm.exists():
+    if not gt.exists() and llm.exists():
         return llm, LLM_RANK
     return gt, GT_RANK
 
 
 def text_refs(root: Path = Path(".")) -> list[str]:
     """Every page `text_source` finds text for, whichever store holds it."""
-    refs = set(all_refs(root, GT_STORE))
-    if readings_publish(root):
-        refs |= set(all_refs(root, LLM_STORE))
-    return sorted(refs)
+    return sorted({*all_refs(root, GT_STORE), *all_refs(root, LLM_STORE)})
 
 
 def zone_source(ref: str, root: Path = Path(".")) -> tuple[str, str]:
@@ -120,45 +111,6 @@ def draw(ref: str, index: int | str, root: Path) -> float:
     return int.from_bytes(h[:8], "big") / 2**64
 
 
-def triage(ref: str, root: Path = Path(".")) -> dict[int, str]:
-    """`{index: class}` for every line the page's proposal keys.
-
-    `flagged` (the reader left a note, a class or a native form), `tier1` (bears
-    inventory notation), `sample` (drawn), `plain` (published unseen). The detector
-    behind `tier1` is a floor (`review.tier1_glyphs`); the sample catches its misses.
-    """
-    from .review import load_proposal, tier1_glyphs
-    ruling = readings_publish(root)
-    rate = ruling["sample"] if ruling else 0.0
-    rules = keying.rules(root)
-    out = {}
-    for i, v in load_proposal(norm_ref(ref), root).items():
-        text = v.get("text") or ""
-        if v.get("note") or v.get("class") or v.get("native"):
-            out[i] = "flagged"
-        elif tier1_glyphs(text, rules):
-            out[i] = "tier1"
-        elif text.strip():
-            out[i] = "sample" if draw(norm_ref(ref), i, root) < rate else "plain"
-    return out
-
-
-def queue(refs: list[str], root: Path = Path(".")) -> list[dict]:
-    """The lines still owed a human, in `review.parse_issues`' shape."""
-    from .review import load_decisions, load_proposal
-    items = []
-    for ref in map(norm_ref, refs):
-        done, prop = load_decisions(ref, root), load_proposal(ref, root)
-        for i, cls in sorted(triage(ref, root).items()):
-            if cls == "plain" or i in done:
-                continue
-            why = cls
-            if cls == "flagged" and prop[i].get("class"):
-                why += f" ({prop[i]['class']})"
-            items.append({"ref": ref, "index": i, "issue": why})
-    return items
-
-
 def _wilson(k: int, n: int) -> tuple[float, float]:
     """The 95% interval on a rate of `k` in `n`; all of [0, 1] for none."""
     if not n:
@@ -181,27 +133,3 @@ def judge(k: int, n: int, drawn: int, limit: float) -> dict:
     state = "stop" if lo > limit else "pass" if hi <= limit else "undecided"
     return {"state": state, "drawn": drawn, "ruled": n, "wrong": k,
             "low": round(lo, 4), "high": round(hi, 4), "max_error": limit}
-
-
-def estimate(root: Path = Path("."), refs: list[str] | None = None) -> dict:
-    """What the ruled-on sample says about the lines nobody reads (`judge`)."""
-    from .review import load_decisions, load_proposal
-    ruling = readings_publish(root)
-    if not ruling:
-        raise ValueError("this text carries no `readings_publish` ruling in "
-                         "project.json, so nothing of it publishes unreviewed")
-    if refs is None:
-        from .paths import page_refs_under
-        refs = [r for r in page_refs_under(root) if proposal_path(r, root).exists()]
-    n = k = drawn = 0
-    for ref in map(norm_ref, refs):
-        dec, prop = load_decisions(ref, root), load_proposal(ref, root)
-        for i, cls in triage(ref, root).items():
-            if cls != "sample":
-                continue
-            drawn += 1
-            if i in dec:
-                n += 1
-                k += (unicodedata.normalize("NFD", dec[i]["text"])
-                      != unicodedata.normalize("NFD", prop[i]["text"]))
-    return judge(k, n, drawn, ruling["max_error"])

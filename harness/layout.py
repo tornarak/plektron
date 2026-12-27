@@ -125,8 +125,7 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
         _refuse(p, "`prose_stands` is the editor's ruling that this text's prose may "
                    "stand on a model's reading, in words, or absent; got "
                    f"{stands!r}")
-    for field, unit in (("readings_publish", "plain lines"),
-                        ("zones_publish", "unquestioned pages"),
+    for field, unit in (("zones_publish", "unquestioned pages"),
                         ("figures_publish", "unquestioned leaves with a picture")):
         pub = rec.get(field)
         if pub is not None and not (
@@ -252,17 +251,10 @@ def prose_stands(root: Path) -> str | None:
     return project(root).get("prose_stands")
 
 
-def readings_publish(root: Path) -> dict | None:
-    """The editor's ruling that this text's pages may publish on a model's reading, at
-    `#llm` and never as ground truth: `{ruling, sample, max_error}`, or None. What it
-    licenses is in `readings`. **Not `prose_stands`**, which lets plain prose into
-    `gt/ocr/` itself."""
-    return project(root).get("readings_publish")
-
-
 def zones_publish(root: Path) -> dict | None:
-    """`readings_publish`' ruling for the page's zones: they may stand on a model's
-    review of the machine's bands, at `#llm`. See the module `zones_publish`."""
+    """The editor's ruling that this text's zones may stand on a model's review of the
+    machine's bands, at `#llm`: `{ruling, sample, max_error}`, or None. See the module
+    `zones_publish`."""
     return project(root).get("zones_publish")
 
 

@@ -114,8 +114,8 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             layers built from the tracked master. Derived; ignored. **No view over
             any pair**: every read names `gt/` or `mz/`, and the `ocr/` and
             `zones/` symlink views that once blended them are gone.
-    llm/{ocr,zones,fig}/  published unreviewed, under the manifest's `*_publish`
-            rulings only (`harness/readings.py`). Never ground truth. Tracked.
+    llm/{ocr,zones,fig}/  unreviewed: accepted readings, and zones and figures under
+            the manifest's `*_publish` rulings. Never ground truth. Tracked.
     tei/    the edition's pages: `tei generate`'s join of gt/ and every ruling
             store, rebuilt on every run. **Nobody edits one**; derived, ignored.
             Plus, tracked: corpus-header.xml, gated by `harness tei header`, and

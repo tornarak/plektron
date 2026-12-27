@@ -341,7 +341,7 @@ nothing — but it is where the edition is now read.
    unlabelled block; the zone a line sits in is `gt/zones/`'s to say and
    `page_lines`' to derive. There is no view over the pair: a reader handed one
    could not see the rank of what it held. `tei generate` reads `gt/ocr/`, or
-   `llm/ocr/` under the text's `readings_publish`, never `mz/ocr/`, and the structure patcher's guard hook refuses it the raw
+   `llm/ocr/` where the page stands on an accepted reading (`reading accept`), never `mz/ocr/`, and the structure patcher's guard hook refuses it the raw
    ALTO: the text a patch is checked against is the generator's.
 5. **TEI** - `tei/chukchi-PP-NNN.xml`. The edition's page: `tei generate`'s join of
    `gt/` and every ruling store, rebuilt on every run, derived and gitignored, and

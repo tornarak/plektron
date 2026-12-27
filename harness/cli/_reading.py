@@ -55,7 +55,6 @@ from ..marks import gt_conflicts
 from ..marks import marks as marks_report
 from ..parallel import ptrack
 from ..paths import (
-    all_refs,
     clean,
     decisions_path,
     html_path,
@@ -657,12 +656,9 @@ def register(cli):
                          "read from PATH or from stdin for `-`. Each field gets a "
                          "context line either side, and every one needs a ruling — "
                          "the reading is pre-filled and most will not need it "
-                         "changed. It **patches** adjudicated pages: a ref with no "
-                         "decision is refused, since the unlisted lines would be "
-                         "written as though somebody had read them — except under "
-                         "a text's `prose_stands`, where it writes a partial "
-                         "decision that the page review completes. Saves whole or "
-                         "not at all")
+                         "changed. It **patches** a decision: a page with none gets a "
+                         "partial one, holding the listed lines alone. Saves whole "
+                         "or not at all")
     opt(p, "--doubts", is_flag=True,
                     help="serve the --issues document built from the named pages' "
                          "`doubt` lines, one cross-page pass before the page-at-"
@@ -682,16 +678,6 @@ def register(cli):
         help=f"lines an entry box holds before it grows — a floor, not a cap "
              f"[{DEFAULT_BOX_LINES}]")
 
-    p = refs_arg(add("triage", help="the lines a human still owes a "
-                 "`readings_publish` text — flagged, Tier-1, and the random "
-                 "sample of the rest — as the list `reading review --issues` serves, "
-                 "and what the sample ruled on so far says about the lines nobody "
-                 "reads. Exits 1 on `stop`"),
-                 all_="every page holding a proposal and no gt/ocr/ page")
-    opt(p, "--issues", is_flag=True,
-        help="print the list alone, `PP-NNN:LINE why` a line, to pipe into "
-             "`reading review --issues -`")
-
     p = _store(refs_arg(add("restore", help="preview (default) or write adjudicated "
               "review decisions into gt/ocr/ as ground truth, keeping the source "
               "geometry — --commit required to write. Reports mode=restoration "
@@ -709,10 +695,11 @@ def register(cli):
                    help="actually write gt/ocr/ — bare form only previews the "
                         "report (edits, geometry_drift, text_mismatch)")
 
-    p = _store(refs_arg(add("publish", help="lay a page's reading into llm/ocr/ "
-              "unreviewed, for `tei generate` to build at #llm — only under the "
-              "text's `readings_publish` ruling, never into gt/ocr/, and never "
-              "once the checked sample says stop. Report by default"),
+    p = _store(refs_arg(add("accept", help="put a page's reading into the text, in "
+              "llm/ocr/, for `tei generate` to build at #llm. Nothing waits for a human, "
+              "and a page is refused while `reading check` has a question its reader has "
+              "not answered, or a printed line is missing. Never into gt/ocr/. Report by "
+              "default"),
               all_="every page holding a proposal and no gt/ocr/ page"))
     opt(p, "--commit", is_flag=True, help="write llm/ocr/; report otherwise")
 
@@ -1133,7 +1120,8 @@ def _review_html(ctx: dict) -> str:
 
 
 def run_review(a) -> int:
-    from ..layout import prose_stands, readings_publish
+    from ..layout import prose_stands
+    from ..line_order import gt_alto
     from ..web import Sessions
     from ..web import serve as web
 
@@ -1156,19 +1144,14 @@ def run_review(a) -> int:
             print(f"ERROR: {e}", file=sys.stderr)
             return 2
     if items:
-        # Every ref must already be adjudicated, checked here rather than at the save. Except
-        # under `prose_stands`, where the save is a partial decision
-        # (`review.is_partial`), and `readings_publish`, where the unlisted lines stay a
-        # model's.
-        bad = [] if prose_stands(a.root) or readings_publish(a.root) else [
+        # `patch_decisions`' refusal, made here rather than at the save.
+        bad = [] if prose_stands(a.root) else [
             r for r in dict.fromkeys(i["ref"] for i in items)
-            if not decisions_path(r, a.root).exists()]
+            if not decisions_path(r, a.root).exists() and gt_alto(r, a.root).exists()]
         if bad:
             print("ERROR: no decision.json for " + ", ".join(bad)
-                  + " — an issue list patches an adjudicated page and cannot make "
-                    "one. Saving would write the proposal's text for every line "
-                    "nobody listed, which reads downstream as a human having "
-                    "accepted them. Adjudicate first: "
+                  + ", in gt/ocr/ already — a save of the listed lines alone would "
+                    "leave a finished page half decided. Adjudicate first: "
                     f"`harness reading review {bad[0]}`.", file=sys.stderr)
             return 2
         refs = list(dict.fromkeys(i["ref"] for i in items))
@@ -1309,74 +1292,41 @@ def run_restore(a) -> int:
     return 0
 
 
-def _publishable(root: Path) -> list[str]:
-    """Pages with a reading and no ground truth: what `readings_publish` is about."""
-    from ..paths import page_refs_under, proposal_path
-    from ..readings import GT_STORE
-    held = set(all_refs(root, GT_STORE))
-    return [r for r in page_refs_under(root)
-            if r not in held and proposal_path(r, root).exists()]
+def run_accept(a) -> int:
+    from ..accept import accept, waiting
 
+    refs = page_refs(a) or waiting(a.root)
+    # `check`'s indexes, built once for the run. Two pages of one batch are one witness.
+    known = {"lex": lexicon_loader(a.root, frozenset(refs)),
+             "lex_all": lexicon_loader(a.root, ())}
+    if len(refs) > 1:
+        with progress("reading the corpus") as tick:
+            known["corpus"] = native_corpus(a.root, tick)
 
-def run_publish(a) -> int:
-    from ..readings import estimate
+    def lay(r: str, commit: bool) -> dict:
+        return accept(r, a.root, _store_dir(a), commit, frozenset(refs), **known)
 
-    # The estimate is over the whole text, whatever was named, because the stop is.
-    est = estimate(a.root)
-    refs = page_refs(a) or _publishable(a.root)
-    out(a, est, "sample")
-    if est["state"] == "stop":
-        return verdict(a, 1, "the checked sample is worse than `max_error` allows: "
-                             "nothing is published until the readings are better")
-    # Every page is checked before any is written. A sweep reports a page it cannot lay and
-    # goes on; exit 1 says there was one.
+    # Every page is checked before any is written. A sweep reports a page it cannot take
+    # and goes on; pages named together go in together or not at all.
     refused, ready = [], []
     with progress("checking") as tick:
         for r in ptrack(refs, tick):
             try:
-                rep = restore(r, a.root, _store_dir(a), reading=True)
-                bad = rep["geometry_drift"] or rep["text_mismatch"]
-                if bad:
-                    raise ValueError(f"{r}: does not read back as laid at {bad[:6]}")
-                ready.append((r, rep))
+                ready.append((r, lay(r, False)))
             except (ValueError, OSError) as e:
                 refused.append({"ref": r, "why": str(e)})
     if a.commit and (not refused or a.all):
-        with progress("publishing") as tick:
-            for r, _ in ptrack(ready, tick):
-                restore(r, a.root, _store_dir(a), commit=True, reading=True)
+        with progress("accepting") as tick:
+            ready = [(r, lay(r, True)) for r, _ in ptrack(ready, tick)]
     if ready:
-        out(a, [{"ref": r, "lines": rep["lines"], "unreviewed": len(rep["stood"]),
-                 "ruled": rep["lines"] - len(rep["stood"])} for r, rep in ready],
-            "pages")
+        out(a, [{"ref": r, "lines": rep["lines"], "read": len(rep["stood"]),
+                 "ruled": rep["lines"] - len(rep["stood"]), "written": rep["written"]}
+                for r, rep in ready], "pages")
     if refused:
         out(a, refused, "refused")
         return verdict(a, 1, f"{len(refused)} page(s) refused")
     return verdict(a, 0, f"{len(ready)} page(s) " +
-                   ("published" if a.commit else "ready; --commit writes them"))
-
-
-def run_triage(a) -> int:
-    from collections import Counter
-
-    from ..readings import estimate, queue, triage
-    est = estimate(a.root)
-    refs = page_refs(a) or _publishable(a.root)
-    with progress("reading the proposals") as tick:
-        items = [i for r in ptrack(refs, tick) for i in queue([r], a.root)]
-    if a.issues:
-        for i in items:
-            print(f"{i['ref']}:{i['index']}  {i['issue']}")
-        return 1 if est["state"] == "stop" else 0
-    classes = Counter(c for r in refs for c in triage(r, a.root).values())
-    out(a, {"pages": len(refs), "lines": sum(classes.values()),
-            **{c: classes[c] for c in ("flagged", "tier1", "sample", "plain")},
-            "waiting": len(items)})
-    out(a, est, "sample")
-    if est["state"] == "stop":
-        return verdict(a, 1, "the sample's error rate is over `max_error`")
-    return verdict(a, 0, "the sample is within `max_error`" if est["state"] == "pass"
-                   else "too few sampled lines are ruled on to say")
+                   ("accepted" if a.commit else "ready; --commit writes them"))
 
 
 def run_corrections(a) -> int:
