@@ -279,16 +279,35 @@ def _resolve_cased(key: str, root: Path, min_pages: int,
     return None, why
 
 
+def _stray_mark(form: str) -> str:
+    """The first mark of `form` with nothing to sit on, or `""`: a combining mark takes a
+    letter, the stress and the palatal dot a letter or each other. No form of either book
+    sets one otherwise (2026-12-26)."""
+    on = ""                                     # the kind of what stands before
+    for c in form:
+        kind = ("mark" if unicodedata.category(c)[0] == "M" else
+                "raised" if c in "\u02ca\u02d9" else "letter" if c.isalpha() else "")
+        if (kind == "mark" and on not in ("mark", "letter")) or (kind == "raised" and not on):
+            return c
+        on = kind
+    return ""
+
+
 def spell(text: str, root: Path = Path(".")) -> tuple[str, list[str]]:
     """Every `{?key}` in `text` made the form it spells, and why any could not be."""
     refusals: list[str] = []
 
     def sub(m: re.Match) -> str:
         try:
-            return form_from_key(m.group(1), handle_table(root))
+            form = form_from_key(m.group(1), handle_table(root))
         except ValueError as e:
             refusals.append(f"{m.group(0)} spells nothing: {e}")
             return m.group(0)
+        if mark := _stray_mark(form):
+            refusals.append(f"{m.group(0)} spells nothing: {unicodedata.name(mark)} has no "
+                            "letter under it, and a mark goes after its letter")
+            return m.group(0)
+        return form
     return SPELLED.sub(sub, text), refusals
 
 

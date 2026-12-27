@@ -716,6 +716,42 @@ def _parse_which(which: str, count: int) -> list[int]:
     return [int(which) - 1]
 
 
+def _typed_after(typed: str, text: str, spans: list[tuple[int, int]], put: str,
+                 root: Path | None) -> str | None:
+    """`as_typed` once each span of `text` has been replaced by `put`: `""` where no key is
+    left in it, `None` where it did not make `text` to begin with.
+
+    A keyed word an edit reaches into is no longer what its key says, so what is left of it
+    is written out; every other word keeps its key."""
+    from .lookup import HANDLE, SPELLED
+
+    pieces: list[tuple[str, str]] = []           # (as written, as it stands in the text)
+    at = 0
+    for m in sorted([*HANDLE.finditer(typed), *SPELLED.finditer(typed)],
+                    key=lambda m: m.start()):
+        pieces += [(c, c) for c in typed[at:m.start()]]
+        form, _ = _expanded(m.group(0), "text", root)
+        pieces.append((m.group(0), unicodedata.normalize("NFD", form)))
+        at = m.end()
+    pieces += [(c, c) for c in typed[at:]]
+    if "".join(p[1] for p in pieces) != text:
+        return None
+    out, at = [], 0
+    for wrote, stands in pieces:
+        end = at + len(stands)
+        if not any(a < end and at < b for a, b in spans):
+            out.append(wrote)
+        else:
+            for i, c in enumerate(stands, at):
+                if any(a == i for a, _ in spans):
+                    out.append(put)
+                if not any(a <= i < b for a, b in spans):
+                    out.append(c)
+        at = end
+    wrote = "".join(out)
+    return wrote if HANDLE.search(wrote) or SPELLED.search(wrote) else ""
+
+
 def replace_in_field(path: Path, line: str, field: str, old: str, new: str,
                      which: str = "all", root: Path | None = None) -> dict:
     """Replace occurrence(s) of `old` with `new` in one line's field.
@@ -729,7 +765,7 @@ def replace_in_field(path: Path, line: str, field: str, old: str, new: str,
     replaces fewer than asked.
 
     `new` may hold keys, as a value for `set_field` may, and a line's `as_typed` takes the
-    same edit where `old` stands in it at the same places.
+    same edit (`_typed_after`).
     """
     _src = path.read_text(encoding="utf-8")
     data = json.loads(_src)
@@ -757,17 +793,17 @@ def replace_in_field(path: Path, line: str, field: str, old: str, new: str,
         raise ValueError(f"{which!r} out of range: only {len(positions)} "
                          f"occurrence(s) of {old!r} found")
 
-    def edited(s: str, put: str) -> str:
-        parts = s.split(old_n)
-        return "".join(p + ((put if i in selected else old_n) if i < len(parts) - 1
-                            else "") for i, p in enumerate(parts))
     out, typed = _expanded(new_n, field, root)
+    spans = [(positions[i], positions[i] + len(old_n)) for i in selected]
+    if field == "text" and (typed or "as_typed" in rec):
+        wrote = _typed_after(rec.get("as_typed", text), text, spans, new_n, root)
+        if wrote is not None:
+            _set_as_typed(rec, field, wrote or None)
+    new_text = text
+    for a, b in sorted(spans, reverse=True):
+        new_text = new_text[:a] + out + new_text[b:]
     before = rec[field]
-    rec[field] = unicodedata.normalize("NFD", edited(text, unicodedata.normalize("NFD", out)))
-    wrote = rec.get("as_typed", text) if field == "text" else ""
-    if (typed or "as_typed" in rec) and wrote.count(old_n) == len(positions):
-        _, wrote = _expanded(edited(wrote, new_n), field, root)
-        _set_as_typed(rec, field, wrote)
+    rec[field] = unicodedata.normalize("NFD", new_text)
     _write_json(path, data, _src,
                 {"by": "proposal replace", "field": field, "which": which,
                  "edits": [{"line": line, "from": before, "to": rec[field]}]})

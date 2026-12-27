@@ -675,13 +675,15 @@ def _text_of(doc: dict) -> str:
         "NFD", "{" + ",\n ".join([*head, f'"units": [\n  {body}\n ]']) + "}\n")
 
 
-def put(root: Path, ref: str, commit: bool = False) -> dict:
+def put(root: Path, ref: str, commit: bool = False, before: dict[str, str] | None = None,
+        rev: str = "", marks_only: bool = False) -> dict:
     """Install the draft `review/PP-NNN/translation.json`, its forms named by key.
 
     Each unit's `en` and its note's `text` take `{key}` (`names.expand`); a form the stored
     unit of the same `src` already has may stand, so a correction can start from the stored
     English; but a draft is the whole page, and one that leaves out a stored unit the page
-    still has is refused. What comes out must pass `check`, or nothing is written. The draft goes once
+    still has is refused. `before`, `rev` and `marks_only` hold a pass that only
+    paragraphs or marks to that, as `check` does. What comes out must pass `check`, or nothing is written. The draft goes once
     it is installed."""
     from .atomic import write_atomic
     from .names import expand
@@ -704,10 +706,15 @@ def put(root: Path, ref: str, commit: bool = False) -> dict:
     row["units"] = len(doc["units"])
     for u in doc["units"]:
         was = stored.get(u.get("src")) or {}
-        allowed = "\n".join([was.get("en") or "", (was.get("note") or {}).get("text") or ""])
-        note = u.get("note")
-        holds = [(u, "en")] + ([(note, "text")] if isinstance(note, dict)
-                               and isinstance(note.get("text"), str) else [])
+        note, old = u.get("note"), was.get("note")
+        allowed = "\n".join([was.get("en") or "", (old.get("text") or "")
+                             if isinstance(old, dict) else ""])
+        holds = [(u, "en")]
+        if isinstance(note, dict) and isinstance(note.get("text"), str):
+            holds.append((note, "text"))
+        elif note is not None:
+            row["errors"].append(f"unit {u.get('src')}: a note is "
+                                 '{"class": "doubt", "text": "…"}')
         for where, k in holds:
             e = expand(where[k], root, allowed=allowed, markers=k == "en")
             row["errors"] += [f"unit {u.get('src')}: {why}" for why in e.refused]
@@ -721,7 +728,7 @@ def put(root: Path, ref: str, commit: bool = False) -> dict:
             "the draft leaves out units the stored file holds, and installing it would drop "
             f"their English: {', '.join(left)} — start from a copy of the stored file")
     if not row["errors"]:
-        row["errors"] = check(root, ref, data=doc)["errors"]
+        row["errors"] = check(root, ref, before, rev, marks_only, data=doc)["errors"]
     if commit and not row["errors"]:
         p = path_for(root, ref)
         p.parent.mkdir(parents=True, exist_ok=True)

@@ -165,3 +165,27 @@ def test_the_materials_contract_prints_its_own_table():
     want = {tok: ch for ch, tok in tokens.items()
             if not (ch.isascii() or ch.isupper())}
     assert {k: v.replace("\u25cc", "") for k, v in said_.items()} == want
+
+
+@pytest.mark.parametrize("key", ["~ake'let", "e'+wg.an", "'a", "ke-'let"])
+def test_a_mark_with_no_letter_under_it_spells_nothing(key):
+    out, why = L.expand("{?" + key + "}", CHUKCHEE)
+    assert why and "after its letter" in why[0]
+
+
+@pytest.mark.parametrize("wrote, old, new, typed, text", [
+    ("at {?Zu'n~i_k} by {Kulu'c^i}", "Zuˊñɪk", "{?Zo'n~i_k}",
+     "at {?Zo'n~i_k} by {Kulu'c^i}", "at Zoˊñɪk by Kuluˊči"),
+    ("at {?Zu'n~i_k} by {Kulu'c^i}", "uˊñ", "oˊñ",
+     "at Zoˊñɪk by {Kulu'c^i}", "at Zoˊñɪk by Kuluˊči"),
+    ("at {Kulu'c^i} by", "uˊči", "uˊčɪ", None, "at Kuluˊčɪ by"),
+    ("a {Kulu'c^i} a", "a", "o", "o {Kulu'c^i} o", "o Kuluˊči o"),
+])
+def test_an_edit_inside_a_keyed_word_reaches_the_record(page, wrote, old, new, typed, text):
+    """What is retyped is the reader's own; the words around it keep their keys."""
+    set_field(page, "0", "text", wrote, CHUKCHEE)
+    replace_in_field(page, "0", "text", old, new, root=CHUKCHEE)
+    r = rec(page)
+    assert r["text"] == nfd(text)
+    assert r.get("as_typed") == (nfd(typed) if typed else None)
+    assert not [i for i in said(page) if "as_typed" in i["issue"]]

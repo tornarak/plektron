@@ -232,10 +232,10 @@ the rule above.
   report, with the unit's `src`. The gate fails on any change but a break.
 - Gate each page with the commit your prompt names:
 
-      uv run harness translation put PP-NNN --commit --root jesup/bogoras-materials
-      uv run harness translation check PP-NNN --breaks-only <REV> --root jesup/bogoras-materials
+      uv run harness translation put PP-NNN --commit --breaks-only <REV> --root jesup/bogoras-materials
 
-  Exit 0 and `errors: 0` mean the page is done. Report one line per page: its
+  Exit 0 means the page is installed; on an error nothing is, and the draft is still
+  yours to mend. Report one line per page: its
   ref, how many units you broke and into how many paragraphs, and any mistake
   you saw.
 
@@ -254,10 +254,10 @@ by the rule above.
   report, with the unit's `src`.
 - Gate each page with the commit your prompt names:
 
-      uv run harness translation put PP-NNN --commit --root jesup/bogoras-materials
-      uv run harness translation check PP-NNN --marks-only <REV> --root jesup/bogoras-materials
+      uv run harness translation put PP-NNN --commit --marks-only <REV> --root jesup/bogoras-materials
 
-  Exit 0 and `errors: 0` mean the page is done. Report one line per page: its
+  Exit 0 means the page is installed; on an error nothing is, and the draft is still
+  yours to mend. Report one line per page: its
   ref, how many mentions you marked, and any whose English words you were
   unsure of.
 

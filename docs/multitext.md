@@ -147,7 +147,9 @@ a grave in the other), so neither can inherit from the other.
   Its marks are `'` acute, `.` grave, `:` diaeresis, `~` breve, `)` cedilla, `=` ogonek,
   `^` circumflex, `+` caron, `*` macron. Seven printed words have no key: `l’Académie`,
   `St.-Pétersbourg`, `энэӈ/аӈаӈ`, `э́тэl/а́таl`, `јӓӄа-(ј)ак`, `Ѡктября`, `м҃ц`; and three in
-  *The Chukchee*: `kin-ĭ-g’un`, `nulĭ-u’-yûk`, `□ña`.
+  *The Chukchee*: `kin-ĭ-g’un`, `nulĭ-u’-yûk`, `□ña`. A name stops at an
+  apostrophe or a slash, so most of these are written in parts, `□{n~a}`; the two in
+  plain Russian letters are typed.
 
   `marks.form_from_key` validates and never expands a reader's handle, which
   resolves only against ratified forms. A census over the *Materials*' 12,019

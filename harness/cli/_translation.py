@@ -60,6 +60,11 @@ def register(cli):
                "default")
     refs_arg(p)
     opt(p, "--commit", is_flag=True, help="write edition/translations/; report otherwise")
+    opt(p, "--breaks-only", "breaks_only", metavar="REV", default=None,
+        help="install only if every unit has the same words as at commit REV, "
+        "whitespace aside")
+    opt(p, "--marks-only", "marks_only", metavar="REV", default=None,
+        help="the same, with entity markers reduced to their English on both sides")
 
     p = action(g, "note", run_note,
                help="add an editor's note to one unit's English, inline after a "
@@ -170,9 +175,22 @@ def run_pending(a) -> int:
     return 0
 
 
+def _pass_rev(a) -> str | None:
+    """The commit a pass that only paragraphs or marks is held to, or None."""
+    import click
+    if a.breaks_only and a.marks_only:
+        raise click.UsageError("--breaks-only and --marks-only are two passes; name one")
+    return (_verified(a.root, a.breaks_only) if a.breaks_only else
+            _verified(a.root, a.marks_only, "--marks-only") if a.marks_only else None)
+
+
 def run_put(a) -> int:
+    rev = _pass_rev(a)
     with progress("installing") as tick:
-        rows = [translation.put(a.root, ref, a.commit) for ref in ptrack(page_refs(a), tick)]
+        rows = [translation.put(
+                    a.root, ref, a.commit, rev=rev or "", marks_only=bool(a.marks_only),
+                    before=translation.at_revision(a.root, ref, rev) if rev else None)
+                for ref in ptrack(page_refs(a), tick)]
     out(a, [{**r, "unprinted": len(r["unprinted"]), "errors": len(r["errors"])}
             for r in rows], name="pages")
     if said := [{"ref": r["ref"], "form": f} for r in rows for f in r["unprinted"]]:
@@ -197,11 +215,7 @@ def run_note(a) -> int:
 
 
 def run_check(a) -> int:
-    import click
-    if a.breaks_only and a.marks_only:
-        raise click.UsageError("--breaks-only and --marks-only are two passes; name one")
-    rev = (_verified(a.root, a.breaks_only) if a.breaks_only else
-           _verified(a.root, a.marks_only, "--marks-only") if a.marks_only else None)
+    rev = _pass_rev(a)
     rows = _checked(a, _pages(a), "checking", rev, marks_only=bool(a.marks_only))
     errors = [{"ref": r["ref"], "error": e} for r in rows for e in r["errors"]]
     out(a, {"pages": len(rows),

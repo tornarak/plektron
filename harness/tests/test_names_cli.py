@@ -183,3 +183,18 @@ def test_a_json_file_is_a_usage_error(root):
     p.write_text("{}")
     assert run(root, "text", "expand", str(p)) == 2
 
+
+
+def test_a_name_from_elsewhere_passes_again_before_any_commit(root):
+    """The file holds the name bare after the first run, and git does not know it yet."""
+    p = _article(root, "The {=Zoˊñɪk} people.\n")
+    subprocess.run(["git", "-C", str(root), "init", "-q"], check=True)
+    assert run(root, "text", "expand", str(p)) == 0           # a report leaves no record
+    q = _article(root, "The Zoˊñɪk people.\n")
+    assert run(root, "text", "expand", str(q)) == 1
+    p = _article(root, "The {=Zoˊñɪk} people.\n")
+    for _ in range(2):
+        assert run(root, "text", "expand", str(p), "--commit") == 0
+        assert p.read_text() == nfd("The Zoˊñɪk people.\n")
+    p.write_text(nfd("The Zoˊñɪk and Zaˊñɪk people.\n"))
+    assert run(root, "text", "expand", str(p)) == 1

@@ -46,7 +46,7 @@ A field that holds nothing but a form (`form`, `word`) takes the bare key, brace
 1. **A key left without braces in a note** (`the word Kulu'c^i`) would be shown to a reader as it stands. It is refused, naming the braces. (Task 4)
 2. **A reader copies a line of context holding forms into a quote.** The context is printed with keys in place, so the copied quote works. (Tasks 5, 6)
 3. **An English or Russian ending on a form**: `{Kere'tkun}’s`, `{Kuva'r}'s`, `{Ajn_1an.va't}’омъ`. All pass. (Task 4)
-4. **The few printed words no key can spell** (`□ña`, `l’Académie`). They may be typed, but only exactly as the book prints them. (Task 4)
+4. **The few printed words no key can spell** (`□ña`, `l’Académie`). They are written in parts, `□{n~a}`, or typed exactly as printed where no part has a key. (Task 4)
 5. **A page published unreviewed** gives keys to later steps and is never offered to a page reader as known. (Tasks 3, 9)
 
 ## Files

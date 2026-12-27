@@ -281,3 +281,17 @@ def test_modern_russian_yo_is_russian():
     assert ordinary(said, CHUKCHEE) and ordinary(said, MATERIALS)
     assert expand(said, MATERIALS).refused == []
     assert not ordinary(unicodedata.normalize("NFD", "ӓ"), MATERIALS)
+
+
+def test_a_key_marked_as_a_name_from_elsewhere_is_refused():
+    """Stored, a reader would be shown the key."""
+    (why,) = expand("so {=ke'let} says", CHUKCHEE).refused
+    assert "write {ke'let}" in why
+    assert expand("so {=O'Brien} says", CHUKCHEE).refused == []
+
+
+@pytest.mark.parametrize("typed, key", [("Keˊlet", "Ke'let"), ("keˊlet", "ke'let"),
+                                        ("Kélet", "Ke'let"), ("kélet", "ke'let")])
+def test_the_hint_names_the_word_in_the_case_it_was_written(typed, key):
+    (why,) = expand("{=" + typed + "}", CHUKCHEE).refused
+    assert "{" + key + "}" in why

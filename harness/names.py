@@ -362,8 +362,18 @@ def _near(word: str, root: Path, old: frozenset[str] = frozenset()) -> str:
     want = red(word)
     if len(want) < _NEAR_MIN:
         return ""
-    got = [n for n, f in kept["reduced"].get(want, {}).items() if f not in old]
-    return next((n for n in got if n[0].isupper() == word[0].isupper()), got[0] if got else "")
+
+    def letters(s: str) -> str:
+        return "".join(c for c in s if c.isascii() and c.isalpha())
+    as_written = letters(key_of(word, root) or word)
+
+    def far(hit: tuple[str, str]) -> tuple[bool, int]:
+        """The word itself first, then the nearest in its capitals."""
+        n, f = hit
+        return f != word, sum(a.isupper() != b.isupper()
+                              for a, b in zip(letters(n), as_written, strict=False))
+    got = [(n, f) for n, f in kept["reduced"].get(want, {}).items() if f not in old]
+    return min(got, key=far)[0] if got else ""
 
 
 def _printed(form: str, root: Path) -> bool:
@@ -433,6 +443,8 @@ def _resolve(name: str, root: Path, old: frozenset[str] = frozenset(),
         text = _nfd(name[1:].strip())
         if not text:
             raise Unnamed("{=}: nothing after the =")
+        if why := _bare_keys(text, root, ""):
+            raise Unnamed(f"{{{name}}}: " + "; ".join(why))
         for a, b in _segments(text, root):
             seg = text[a:b].strip("-!")
             if not ordinary(seg, root) and (near := _near(seg, root, old)):

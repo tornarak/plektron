@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import unicodedata
 from pathlib import Path
 
@@ -696,3 +697,36 @@ def test_a_draft_that_leaves_out_a_stored_unit_is_refused(workspace):
     assert not rep["committed"] and units[1]["src"] in " ".join(rep["errors"])
     assert translation.path_for(workspace, "1-061").read_text() == before
     assert translation.draft_path(workspace, "1-061").exists()
+
+
+def test_a_note_in_another_shape_is_refused(workspace):
+    """Read by nothing, and so checked by nothing."""
+    for note in ("see Zoˊñɪk", {"class": "doubt"}, ["x"]):
+        units = _keyed_units(workspace)
+        units[0]["note"] = note
+        _draft(workspace, units)
+        rep = translation.put(workspace, "1-061", commit=True)
+        assert not rep["committed"] and any("note" in e for e in rep["errors"])
+
+
+def test_a_pass_that_only_paragraphs_is_judged_before_it_is_installed(workspace, capsys):
+    from harness.cli import main
+    git = ["git", "-C", str(workspace), "-c", "user.name=t", "-c", "user.email=t@t"]
+    _draft(workspace, _keyed_units(workspace))
+    assert translation.put(workspace, "1-061", commit=True)["committed"]
+    p = translation.path_for(workspace, "1-061")
+    subprocess.run([*git, "init", "-q"], check=True)
+    subprocess.run([*git, "add", str(p)], check=True)
+    subprocess.run([*git, "commit", "-qm", "x"], check=True)
+    stored = p.read_text()
+    argv = ["translation", "put", "1-061", "--commit", "--root", str(workspace)]
+    for flag in ("--breaks-only", "--marks-only"):
+        doc = json.loads(stored)
+        doc["units"][1]["en"] += " More."
+        _draft(workspace, doc["units"])
+        assert main([*argv, flag, "HEAD"]) == 1
+        assert "more than whitespace" in capsys.readouterr().out
+        assert p.read_text() == stored and translation.draft_path(workspace, "1-061").exists()
+        _draft(workspace, json.loads(stored)["units"])
+        assert main([*argv, flag, "HEAD"]) == 0
+    assert main([*argv, "--breaks-only", "HEAD", "--marks-only", "HEAD"]) == 2

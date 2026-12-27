@@ -533,7 +533,7 @@ The one text of a book, built from its lines (`harness/text.py`; the design is
 ### text expand FILE [FILE ...]
 **Does** turns the names in a file edited by hand into the forms they name (Conventions), and lists each with its line: for an article, an annotation, a lexicon note, and the ruling tables no command writes (`occurrences.md`, `compounds.md`, `hyphens.md`, `notes.md`, `blocks.md`).
 **Reads** the files, their last commit, every text of the workspace. **Writes** the files, with `--commit`. **Exit** 0; 1 if anything is refused, and that file is not written; 2 on a `.json` file.
-**Note** **a typed form passes where a book prints exactly it**, or where the file's last commit holds it: the forms this wrote last time look the same as typed ones. So a garbled form is caught here and a correctly typed one is not.
+**Note** **a typed form passes where a book prints exactly it**, or where the file's last commit holds it, or where an earlier run wrote it from `{=…}` (kept in `.git/harness-expanded.json`, this checkout's alone): the forms this wrote last time look the same as typed ones. So a garbled form is caught here and a correctly typed one is not.
 ```
 --commit  write the files; report otherwise
 --root --json --toon --pager
@@ -1258,7 +1258,7 @@ The band is the **per-page** spread over ground-truth pages clearing `--min-type
 ```
 
 ### proposal replace REF LINE
-**Does** replaces occurrences of `--old` with `--new` in one line's field — the surgical alternative to `set`, which retypes the whole field. `--new` takes `{key}` and `{?key}` as `set` does, and the line's `as_typed` takes the same edit.
+**Does** replaces occurrences of `--old` with `--new` in one line's field — the surgical alternative to `set`, which retypes the whole field. `--new` takes `{key}` and `{?key}` as `set` does, and the line's `as_typed` takes the same edit; a keyed word it reaches into is written out there, being no longer what its key says.
 **Reads** the proposal, and `gt/ocr/` when `--new` carries a handle.
 **Writes** the proposal, in place — keeping one `.prev` and journalling both sides of every edit to `proposal.jsonl`.
 **Exit** always 0.
@@ -2314,7 +2314,9 @@ design is `docs/multitext.md`, "The English translation".
 **Reads** the draft, what `translation check` reads, every text of the workspace. **Writes** `edition/translations/`, with `--commit`. **Exit** 0; 1 on any error, and that page is not written; 2 where a page has no draft.
 **Note** a form the stored unit of the same `src` already holds may stand as typed, so a correction can start from a copy of the stored file. A draft is the whole page: one that leaves out a stored unit the page still has is an error.
 ```
---commit  write edition/translations/; report otherwise
+--commit           write edition/translations/; report otherwise
+--breaks-only REV  install only if every unit has the same words as at commit REV, whitespace aside [off]
+--marks-only REV   the same, with entity markers reduced to their English on both sides [off]
 --root --json --toon --pager
 ```
 
