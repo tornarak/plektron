@@ -286,6 +286,83 @@ def _new_form_issues(asked: list[dict], odd: Collection[str], severity: str) -> 
     return out
 
 
+#: A swap of letters made this often between the draft and one page is the draft's habit
+#: (it reads the *Materials*' final hard sign as a soft one 5 to 28 times a page).
+DRAFT_HABIT = 3
+
+
+def _letters(word: str) -> str:
+    """The word bare of marks, and of whatever stands at either end that is no letter."""
+    bare = "".join(c for c in unicodedata.normalize("NFD", word)
+                   if not unicodedata.combining(c))
+    at = [i for i, c in enumerate(bare) if c.isalpha()]
+    return bare[at[0]:at[-1] + 1] if at else ""
+
+
+def _swap(was: str, now: str) -> tuple[str, str] | None:
+    """The one or two letters in a row two words part at: `io`, `oi` for vioces, voices."""
+    a = 0
+    while a < min(len(was), len(now)) and was[a] == now[a]:
+        a += 1
+    b = 0
+    while b < min(len(was), len(now)) - a and was[-1 - b] == now[-1 - b]:
+        b += 1
+    x, y = was[a:len(was) - b], now[a:len(now) - b]
+    return (x, y) if (x or y) and max(len(x), len(y)) <= 2 else None
+
+
+def changed_words(lines: dict, ref: str, root: Path) -> list[dict]:
+    """The page's ordinary words that part from the draft's by a letter or two:
+    `{line, text, form, draft}`, each once.
+
+    A misprint put right in silence looks like this, and so does one invented; nothing
+    else shows either, both being good words. Asked of words of four letters or more, native
+    ones left out (`new_forms` asks about those), and of no swap the draft makes all over
+    the page. One kept with `as_printed` has been looked at.
+    """
+    from collections import Counter
+    from difflib import SequenceMatcher
+
+    from .detectors import TOKEN, bears_inventory, tier2
+    from .lines import alto_for_lines, page_lines
+    from .recognize import MZDIR
+    alto = alto_for_lines(ref, root, MZDIR)
+    if not alto.exists():
+        return []
+    rules, kept = keying.rules(root), _kept(lines)
+    draft = {str(r["index"]): r.get("text") or "" for r in page_lines(alto, root)}
+    seen: list[tuple[tuple[str, str], dict]] = []
+    for idx, rec in sorted(lines.items(), key=key_order):
+        text = unicodedata.normalize("NFD", rec.get("text") or "")
+        listed = {_letters(f) for f in (rec.get("native") or "").split()}
+        was = [w for m in TOKEN.finditer(draft.get(idx, "")) if (w := _letters(m.group()))]
+        now = [(w, m.group().strip(EDGE_PUNCT)) for m in TOKEN.finditer(text)
+               if (w := _letters(m.group()))]
+        for op, a, b, c, d in SequenceMatcher(None, was, [w for w, _ in now],
+                                              autojunk=False).get_opcodes():
+            if op != "replace" or b - a != d - c:
+                continue
+            for x, (y, form) in zip(was[a:b], now[c:d], strict=True):
+                if (len(y) < 4 or not y.isalpha() or y in listed or _bare(form) in kept
+                        or (bears_inventory(form, rules) and not tier2(form, rules))
+                        or not (swap := _swap(x.casefold(), y.casefold()))):
+                    continue
+                seen.append((swap, {"line": idx, "text": text, "form": form, "draft": x}))
+    often = Counter(swap for swap, _ in seen)
+    out: dict[str, dict] = {}
+    for swap, q in seen:
+        if often[swap] < DRAFT_HABIT:
+            out.setdefault(q["form"].casefold(), q)
+    return list(out.values())
+
+
+def _changed_word_issues(asked: list[dict]) -> list[dict]:
+    return [issue(q["line"], "an ordinary word the draft reads otherwise", token=q["form"],
+                  detail=f"the draft has {q['draft']}: read the word on the pairs image a "
+                         "letter at a time, and key what is printed, whichever it is",
+                  severity=ADVISORY) for q in asked]
+
+
 def _spelled_issues(idx: str, rec: dict, root: Path, lex) -> list[dict]:
     """A word spelled with `{?key}` that the book already has: `{key}` would say so."""
     from .lookup import SPELLED, _resolve_cased, spell
@@ -967,6 +1044,8 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
     reading = ref is not None and not captions and not gt_alto(ref, root).exists()
     out += _new_form_issues(new_forms(data.get("lines", {}), root, lex), odd,
                             DEFECT if reading else ADVISORY)
+    if reading:
+        out += _changed_word_issues(changed_words(data.get("lines", {}), ref, root))
     for idx, rec in sorted(data.get("lines", {}).items(), key=key_order):
         # A line with no `text` key is not a blank line, which is keyed `""`: some other
         # field was set on it and it was never keyed (a note on a line, `1-063` l12).

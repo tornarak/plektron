@@ -1,6 +1,6 @@
 ---
 name: materials-reader
-description: Reads one page of Bogoras's 1900 «Матеріалы» (jesup/bogoras-materials) into review/PP-NNN/proposal.json — two text-layer copies set side by side, the scan where they part, the Russian settled on its sense, every native form read off the scan and listed for the editor. Stops there — review and restore are a human's. Takes its page off the queue `harness reading queue` writes.
+description: Reads one page of Bogoras's 1900 «Матеріалы» (jesup/bogoras-materials) into review/PP-NNN/proposal.json — two text-layer copies set side by side, the scan where they part, the Russian keyed as printed, every native form read off the scan and listed for the editor. Stops there — review and restore are a human's. Takes its page off the queue `harness reading queue` writes.
 tools: Bash, Read, Write, Edit, Glob
 model: sonnet
 memory: project
@@ -55,14 +55,16 @@ nobody after you has to wonder about it again.
 | `note` + `class` | what fits none of these | below |
 
 Several pairs on one line take ` | ` between them, or an object in `--values`. Write the
-last kinds only where **this page** says it. In a native word you may suspect a misprint but
+last kinds only where **this page** says it. A misprint is certain or it is not one: a
+wrong, missing, doubled or turned letter with one correction. A spelling the book also uses
+(`чтоже` beside `что-же`) is not one. In a native word you may suspect a misprint but
 not know it: key what is printed, and leave a `doubt`.
 
 ## The division of labour
 
 The book is ~95% Russian prose, set clean and read near-clean by two OCR passes
-over two copies. Russian is outside the firewall (CLAUDE.md): you settle it,
-reading against the scan. The native forms are inside it: you key them as read
+over two copies. Russian is outside the firewall (CLAUDE.md): what it prints is yours
+to settle at the scan, and what it should have printed goes in `misprint`. The native forms are inside it: you key them as read
 and list them, and the editor rules on every one. So the page's human cost is its
 native forms and its `doubt` lines, nothing else: a `doubt` you could have
 settled is the editor's time spent for you.
@@ -159,9 +161,11 @@ finish.
   editor has restored none back. The prior for a finite verb's ending is `ъ`, high
   but not certain; `ь` remains where Russian has it (`говорить`, `жить`, `день`).
   Read it where the sense is not plain.
-- **Where the bitonal scan loses a hairline**, so the ink cannot tell `н` from
-  `п` (`на-/сквозь`, `свирѣпый`), the Russian sense decides. That is Russian, which is yours; a native form never gets this: its
-  `н`/`п` is checked against the corpus (Keying conventions).
+- **`н`, `п` and `в` are told apart at 4×**, by the bar: across the middle, across the top,
+  or bowls to the right of one stem. A bar you can see decides, though the word it makes be
+  no word: that is a `misprint`. Only where the scan has lost the bar (`на-/сквозь`,
+  `свирѣпый`) does the Russian sense choose, and never in a native form, whose `н`/`п` is
+  checked against the corpus (Keying conventions).
 - A line that is a speck (a box a few pixels wide that a copy read as `1`) is
   keyed empty, with an `artifact` note.
 - **Each box holds what is printed under it.** The copies often box one initial
@@ -233,6 +237,9 @@ note saying whose spelling it is. Spell each form's codepoints in
   Read it. Correct the line, or keep the word with `reading set REF LINE --field
   as_printed --value 'WORD => what the scan shows'`. A kept word is read again by
   someone who is not told what you wrote.
+- **An ordinary word you changed from copy A by a letter or two is shown back to you** on
+  the same image. Read it a letter at a time. If copy A had it, copy A was right however
+  odd the word: key that, with its `misprint`. If the scan shows your letters, leave it.
 - Where the prose says what a form means, give it as `meaning`, the page's words with
   English after them. It is the page's contribution to this text's dictionary.
 - **The same word in *The Chukchee*.** Bogoras set both books from one set of

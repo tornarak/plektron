@@ -130,12 +130,12 @@ def _sheet(cut: list, out_dir: Path, prefix: str, step: str, footer) -> list[Pat
 
 
 def write_pairs(ref: str, root: Path, asked: list[dict]) -> tuple[list[Path], dict]:
-    """The page's new words, each over the known ones it is close to: the sheets, and what
-    the image log keeps. A strip is labelled with this page's line, or the other's page."""
+    """The words `reading check` asks about, a new one over the known ones it is close to:
+    the sheets, and what the image log keeps. A strip is labelled with this page's line, or the other's page."""
     groups = []
     for q in asked:
         group = [(q["line"], ref, q["line"], q["text"], q["form"])]
-        near = {f["form"].casefold(): f for f in reversed(q["near"])}    # one a spelling
+        near = {f["form"].casefold(): f for f in reversed(q.get("near", []))}    # one a spelling
         for f in list(reversed(near.values()))[:2]:
             seen = [x for x in f["lines"] if not x["line"].startswith("fig:")]
             if seen:

@@ -9,7 +9,7 @@ from PIL import Image
 
 from harness.cli import main
 from harness.lookup import index, near_forms
-from harness.proposal_check import DEFECT, check
+from harness.proposal_check import ADVISORY, DEFECT, check
 from harness.tests.test_lookup import _store, nfd
 
 KNOWN, SLIP = nfd("Nuˊnlig̣ren"), nfd("Nuˊnlig̣ran")
@@ -112,6 +112,47 @@ def test_check_draws_both_words_on_one_sheet_and_logs_it(scanned, capsys):
            (scanned / "review/1-060/calls.jsonl").read_text().splitlines()]
     assert log[-1]["action"] == "pairs"
     assert {b[0] for b in log[-1]["boxes"]} == {"1-060", "1-051"}
+
+
+CHANGED = "an ordinary word the draft reads otherwise"
+
+
+def draft(root, *texts):
+    p = root / "mz/ocr/chukchi-1-060.xml"
+    s = p.read_text(encoding="utf-8")
+    for t in texts:
+        s = s.replace('CONTENT="x"', f'CONTENT="{t}"', 1)
+    p.write_text(s, encoding="utf-8")
+
+
+def changed(root):
+    return [(i["line"], i["token"], i["severity"]) for i in
+            check(root / "review/1-060/proposal.json", "1-060", root) if i["issue"] == CHANGED]
+
+
+def test_an_ordinary_word_changed_by_a_letter_is_shown_back(scanned, capsys):
+    """A misprint put right in silence, and one invented, both look like this."""
+    draft(scanned, "the vioces of men.3", "a word stands here")
+    read(scanned, {"0": {"text": "the voices of men"}, "1": {"text": "a ward stands here"}})
+    assert changed(scanned) == [("0", "voices", ADVISORY), ("1", "ward", ADVISORY)]
+    assert run(scanned, "check", "1-060") == 0
+    capsys.readouterr()
+    assert len(list((scanned / "review/1-060/zoom").glob("pairs-*.png"))) == 1
+    read(scanned, {"0": {"text": "the vioces of men", "misprint": {"vioces": "voices"}},
+                   "1": {"text": "a ward stands here", "as_printed": {"ward": "a clear a"}}})
+    assert not changed(scanned)
+
+
+def test_a_swap_the_draft_makes_all_over_the_page_is_its_habit(scanned):
+    draft(scanned, "tbat otber wbich", "tbere the vioces")
+    read(scanned, {"0": {"text": "that other which"}, "1": {"text": "there the voices"}})
+    assert changed(scanned) == [("1", "voices", ADVISORY)]
+
+
+def test_a_native_word_is_not_an_ordinary_one(scanned):
+    draft(scanned, "west of Nunligran", "a ramkin")
+    read(scanned, {"0": {"text": f"west of {SLIP}"}, "1": {"text": "a remkin", "native": "remkin"}})
+    assert not changed(scanned)
 
 
 def keep(root):

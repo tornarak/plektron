@@ -163,6 +163,9 @@ capital — never a second pass over every line with a mark on it.
   off its own page. Read that image and answer: correct the line, or, where the scan really
   shows your spelling, keep it with `as_printed` and say what you see. A kept word is read
   again by someone who is not told what you wrote.
+- **An ordinary word you changed from the draft by a letter or two is shown back to you** on
+  the same image. Read it a letter at a time. If the draft had it, the draft was right
+  however odd the word: key that, with its `misprint`. If the scan shows yours, leave it.
 
 ## Writing the file
 

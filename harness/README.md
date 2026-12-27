@@ -1098,7 +1098,8 @@ every case of its word").
 `as_printed`, `language` …): their spelling, and each held against the line.
 
 **`strips.py`** — one word cut out of its line. `write_pairs` sets a new word over the known
-one it is close to (`reading check`); `write_blind` and `record` are the second reading of a
+one it is close to, and shows back an ordinary word the reader changed from the draft
+(`reading check`); `write_blind` and `record` are the second reading of a
 word a reader kept (`reading blind`), which is kept at its place on the line, `second`, and
 goes stale when the line's text moves the word. Where a word stands is estimated from the
 text, so a strip is always wider than its word.

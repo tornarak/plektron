@@ -1585,20 +1585,22 @@ def run_check(a) -> int:
 
 
 def _draw_pairs(a, refs, lex) -> None:
-    """Each asked-about word over the one it is near, on one image a page."""
+    """Each new word over the one it is near, and each ordinary word the reader changed from
+    the draft, on one image a page."""
     from ..line_order import gt_alto
-    from ..proposal_check import new_forms
+    from ..proposal_check import changed_words, new_forms
     from ..strips import write_pairs
     for r in refs:
         if gt_alto(r, a.root).exists():
             continue
         lines = json.loads(_path(a, r).read_text(encoding="utf-8")).get("lines", {})
-        if not (asked := new_forms(lines, a.root, lex)):
+        if not (asked := new_forms(lines, a.root, lex)
+                + changed_words(lines, r, a.root)):
             continue
         sheets, drawn = write_pairs(r, a.root, asked)
         log_call(r, "pairs", a.root, **drawn)
         for sheet in sheets:
-            print(f"{r}: each word above over the one it is close to: {sheet}",
+            print(f"{r}: each word asked about above, off the scan: {sheet}",
                   file=sys.stderr)
 
 
