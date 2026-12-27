@@ -1857,6 +1857,114 @@ An exempt row is **kept and flagged** (`exempt: true`, carrying its `note`), nev
 
 ---
 
+## ruling
+
+The rulings database, one for the workspace, at `rulings/.dolt` (`harness/rulings_db.py`):
+`language`, `dictionary`, `language_here` and `compound`, the book in every key, and the
+rounds of agents. **Nothing reads it yet**: pages and the lexicon are still built from
+`rulings/languages/`.
+
+A row is `proposed`, or `ratified` by the editor, and `by` says who made it. A TABLE is one
+of those four. A ROW is a form's key, `ke'let`; in `language_here`, its line's id before it,
+`mz_1-147_l8/Toy`.
+
+**One caller at a time.** Every action queues on a lock, so any number of agents may write at
+once and each waits its turn. From a second checkout of the repository, all write to the
+first one's database.
+
+**A write stops where a file in git holds rows the database never wrote there**, a hand edit
+or another commit's file: exit 1, until `ruling files` has been told which side is right.
+
+### ruling create
+**Does** makes the database, or adds the tables it lacks. In a clone, `ruling files --load --commit` then fills it.
+**Reads** nothing. **Writes** `rulings/.dolt`, with `--commit`; not in git. **Exit** 0.
+```
+--commit  make it; report otherwise
+--root --json --toon --pager
+```
+
+### ruling add FILE...
+**Does** puts a batch in, whole or not at all, `proposed` unless `--by ed`. A FILE is markdown tables, each known by its header: `form | lang | note`; `form | word | gloss | description | note`; `line | form | lang | note`; `form | part | note`. A form is its key and prose takes `{key}` (Conventions). `lang` needs a note quoting the book in straight double quotes; `gloss` is the book's own words; a meaning needs its form's language ruled, here or in the batch, and a `word` that has a row and is no spelling itself.
+**Reads** the files, the book's text. **Writes** the database, with `--commit`: one commit under the maker's name. **Exit** 0; 1 where any row is refused, and then none is written.
+**Note** the same answer as a row already there is counted `same` and is no error. A different one is refused with the row that is there. `elsewhere` lists what another book rules for the same letters: to be looked at, never applied.
+```
+--by WHO    whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
+--round ID  the round this batch belongs to, which `ruling round` opened [none]
+--commit    write the rows; report otherwise
+--root --json --toon --pager
+```
+
+### ruling change FILE...
+**Does** replaces rows already there, from the same tables `ruling add` takes. A column the table leaves out stays as it is; a blank cell blanks it. The row's `by` becomes WHO. A ratified row changes only `--by ed`.
+**Reads** and **Writes** as `ruling add`. **Exit** 0; 1 where any row is refused or not there, and then none is written.
+```
+--by WHO    whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
+--round ID  the round this batch belongs to, which `ruling round` opened [none]
+--commit    write the rows; report otherwise
+--root --json --toon --pager
+```
+
+### ruling withdraw TABLE ROW...
+**Does** takes rows out, so that their questions are asked again; the log keeps them. A ratified row goes only `--by ed`, and a word only with the spellings that name it.
+**Reads** the database. **Writes** it, with `--commit`. **Exit** 0; 1 where any row is refused or not there, and then none is taken out.
+```
+TABLE  language, dictionary, language_here, compound
+--by WHO  whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
+--commit  take them out; report otherwise
+--root --json --toon --pager
+```
+
+### ruling ratify TABLE ROW...
+**Does** the editor's yes to rows as they stand; `by` goes on saying who proposed each. Run on the editor's word, never by a dispatched agent.
+**Reads** the database. **Writes** it, with `--commit`. **Exit** 0; 1 where a row is not there, and then none is ratified.
+```
+TABLE  language, dictionary, language_here, compound
+--commit  ratify them; report otherwise
+--root --json --toon --pager
+```
+
+### ruling list TABLE
+**Does** this book's rows of one table, each with its key.
+**Reads** the database. **Writes** nothing. **Exit** 0.
+```
+TABLE  language, dictionary, language_here, compound
+--status {proposed,ratified}  only the rows of this status [both]
+--round ID                    only the rows this round put in or changed [all]
+--root --json --toon --pager
+```
+
+### ruling log TABLE ROW
+**Does** everything one row has said, oldest first: when, what was done, the answer, who made it, and the commit's message.
+**Reads** the database's history, which is this machine's alone. **Writes** nothing. **Exit** 0; 2 where there is and was no such row.
+```
+TABLE  language, dictionary, language_here, compound
+--root --json --toon --pager
+```
+
+### ruling round [ID]
+**Does** lists the rounds, one a dispatch of agents, a blank `checked_by` being one nobody has read over; with an ID, opens it (`--what`) or records its check. A check raises no row's status.
+**Reads** the database. **Writes** it, with `--commit`. **Exit** 0.
+```
+--what TEXT       what the round was sent to do
+--checked-by WHO  who read it over
+--read N          how many rows they read
+--changed N       how many they changed or took out
+--faults TEXT     what kept going wrong
+--commit          write the round; report otherwise
+--root --json --toon --pager
+```
+
+### ruling files
+**Does** the files git holds, `rulings/TABLE.md` in each text and `rulings/round.md` in the workspace, against the database: `behind`, the database having gone on since, or `edited`, holding what it never wrote; and each row they part on. `--write` brings the files level, run when a round ends; `--load` the database, from the edited files alone. The prose above a table is the file's own, and is kept.
+**Reads** the files, the database. **Writes** the files (`--write`) or the database (`--load`), with `--commit`. **Exit** 0; 1 where any file is out of step, a file's row is refused, or `--write` meets an edited file.
+```
+--write   write out every file the database has gone on from
+--load    take the rows of every file that was edited
+--force   with --write, write over a file that was edited, losing the edit
+--commit  write that side; report otherwise
+--root --json --toon --pager
+```
+
 ## entity
 
 The encyclopedia: one markdown file per entity at `edition/entities/<class>/<slug>.md`,

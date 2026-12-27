@@ -66,57 +66,49 @@ book's `volume.md`. A stage whose assumption fails is changed, not worked around
 When this is agreed the table goes to the head of `docs/pipeline.md`. What that file says of
 each stage stays under it; what repeats the table goes. The skill keeps the judgement.
 
-## One record
+## The tables
 
-Every decision is one row in one table.
+*Revised 2026-12-26 with the editor: this section first put every ruling in one table of one
+shape. Each now has the columns its answer depends on, and the book is in every key.*
 
-| field | holds |
-|---|---|
-| `kind` | what sort of question, from the list below |
-| `book` | the book, or `*` for a decision that holds in all of them |
-| `page`, `line`, `to_line` | where; as much of it as the kind needs |
-| `form` | the word or form decided about, as the text has it |
-| `seen` | a fingerprint of the text that was judged |
-| `ruling` | the answer |
-| `by` | `ed`, or `model:NAME` |
-| `status` | `proposed` or `ratified` |
-| `note` | why |
+One database for all the books. Every row has its key, its answer, `by` (`ed`, or
+`model:NAME`), `status` (`proposed` or `ratified`) and `note`.
 
-Nothing but `seen` and `note` may be left out where the kind calls for it, and the database
-refuses the row. Two rows of one kind may not answer for the same spot. When a row was
-written, and what it said before, is the database's own history.
-
-| kind | where | the ruling |
+| table | key, after the book | the answer |
 |---|---|---|
-| `language` | a form in all books, or one form on one line | one or more language codes, `und`, `mul`, `none` |
-| `headword` | the same | the form it belongs under |
-| `gloss` | the same | the meaning the page prints |
-| `sense` | the same | what the form is, in a model's words |
-| `compound` | a form | the part that is not native, or `none` |
-| `entity` | a form on a line | an entity, or `none` |
-| `hyphen` | a word | `close`, `keep`, `join` |
-| `note` | a line | `continues` |
-| `block` | first and last line | what the band is |
-| `patch` | first and last line | the name of its structure file |
-| `seam` | a page | what the join before it is |
-| `erratum` | a word on a line | the word as corrected |
-| `transposition` | two lines | `swap` |
+| `language` | form | one or more language codes, `und`, `mul`, `none` |
+| `dictionary` | form | the word it is a spelling of; the gloss the page prints; a description in a model's words |
+| `language_here` | line, form | the language there |
+| `compound` | form | the part that is not native, or `none` |
+| `entity_link` | line, form | an entity, or `none` |
+| `misprint` | line, printed | the word as corrected |
+| `line_swap` | first line, second line | that they are swapped |
+| `band` | first line, last line | what the band is |
+| `hyphen` | word, capitals ignored | `close`, `keep`, `join` |
+| `page_join` | page | what the join before it is |
+| `note_runover` | line | that the last page's note goes on there |
 
-A new book may add a kind. It may not add a shape.
+- **Meaning is apart from language** because it depends on the form alone, where language
+  may depend on the place, and because a yes to the one is not a yes to the other. A spelling
+  that adds nothing to its word leaves the gloss blank.
+- **A ruling holds for its own book.** What another book rules for the same letters is shown
+  beside a new row and never applied: the next volumes may share a script.
+- **One meaning a form a book.** Two unrelated words spelled alike would need a sense number;
+  no form needs one yet.
+- A line's id holds its page, so the page is not stored beside it.
+- `round` holds no rulings: one row a dispatch of agents (below).
 
-**A structure file holds structure only.** Its status, maker, fingerprint and note move to
-its row, so its rank is in one place. An agent's draft still carries them; installing it
-takes them out.
+A structure file keeps its own status and stays a file.
 
 **Ratifying** is a command of its own, run when the editor says yes and never by a
 dispatched agent. It changes `status` and leaves `by` alone, which goes on saying who
 proposed the row. `by` is always given: no command assumes the editor. As now, it is the
 rule and not a lock that keeps a model from ratifying.
 
-**`seen`** covers the lines named; for a `seam`, the last line before the turn and the first
-after it. A decision on a word wherever it stands has none: the word is what was seen, and
-the row is listed if the word leaves the text. When the lines no longer match, the row
-**still applies and is listed** to be looked at, as block decisions do now.
+**`seen`**, a fingerprint of the text judged, is kept by `band`, `page_join`, `line_swap` and
+`note_runover`, for a page join the last line before the turn and the first after it. When the
+lines no longer match, the row **still applies and is listed** to be looked at, as band rulings
+do now. The other tables name a word, and are listed when it leaves the line or the text.
 
 **Left as they are:** entity articles, translations, editorial notes, structure files, the
 settings in `config/`, and the exemptions in `gt/` that quiet a check. The readings in
@@ -168,12 +160,13 @@ The scheme gains what is the book's; the rest stay unnameable and are listed.
 
 ## Where it lives
 
-    a command  ->  Dolt database  ->  export, one file a kind and book  ->  every reader
+    a command  ->  Dolt database  ->  export, one file a table and book  ->  every reader
                    (not in git)       (in git, one row a line)
 
-- **One database for the workspace**, `jesup/rulings/.dolt/`. One writer can open it in
-  place. While agents are out, a local server runs, on this machine only: without one, the
-  first to open the database shuts the rest out.
+- **One database for the workspace**, `jesup/rulings/.dolt/`. Dolt shuts out a second
+  process, so every command queues on a lock file, about a third of a second a batch. (A
+  local server was the first design; twelve writers lose nothing either way, and a lock is
+  nothing to start or forget.)
 - **One way in:** a harness command checks the rows, saves them and commits them to Dolt
   under who made them. Reports by default; `--commit` writes.
 - **Dispatched agents write for themselves**, through that command, wherever their checkout
@@ -185,10 +178,10 @@ The scheme gains what is the book's; the rest stay unnameable and are listed.
   Lists of what is still to do ask the database.
 - **Pages are built from the export**, so a fresh clone builds every page without Dolt, and
   going back to an older commit brings its decisions back with it.
-- **The two may not part.** Each export carries the database commit it came from. If they
-  differ when a round begins, or when a page is built, the command stops and says which way
-  to bring them level. An export can always be loaded back; that loses only the row history
-  before it.
+- **The two may not part.** The database remembers what it last wrote in each file. A file
+  holding anything else, after a hand edit or a switch of branch, stops every write until
+  someone says which side is right. Building a page reads the files alone and never stops
+  for this. A file can always be loaded back; that loses only the row history before it.
 - **Nothing is pushed** from Dolt. Git carries the export.
 
 **Checking a round.** A round is one dispatch of agents over a set of pages or forms.
@@ -209,23 +202,20 @@ rebuilding 717 pages, and prints 144 KB; from the index it is a lookup, with a s
 
 Dolt was tried on the 3,258 language rows: about 0.05 seconds a command, 540 KB on disk,
 and a status that is not one of the two words is refused. Then twelve writers at once, 60
-batches of 20 rows. With a local server all went in, in 1.2 seconds, each under its own
-maker. With no server, 5 of the 60 went in and the rest were refused.
+batches of 20 rows. With a local server all went in, in 1.2 seconds; queued on a lock, all
+went in, in 22 seconds; with neither, 5 of the 60 did and the rest were refused.
 
 ## Bringing the present books over
 
-| table | what is missing |
-|---|---|
-| hyphens | who and status: become `ratified`, `by` recorded as `unrecorded` |
-| notes | the same |
-| seams | status: `ratified`. `seen` |
-| languages | `by: llm` becomes `model:unrecorded`, `proposed`; `by: ed` becomes `ed`, `ratified` |
-| headwords, glosses, senses | split from the language rows. **All `proposed`, `model:unrecorded`**, whatever the language row says: `forms.md` rules that a yes to the language is not one to the meaning |
-| overrides | as the two rows above; the page's prefix becomes `book` |
-| compounds | as languages |
-| errata, transpositions, occurrences | `seen` |
-| blocks | nothing |
-| patches | nothing; moved out of the files |
+| old file | becomes | who and status |
+|---|---|---|
+| `forms.md` | `language`, `dictionary` | `llm` to `model:unrecorded`, `proposed`; `ed` to `ed`, `ratified`. **Every `dictionary` row `proposed`, `model:unrecorded`**: a yes to the language is not one to the meaning |
+| `overrides.md` | `language_here`, `dictionary` | the same |
+| `compounds.md` | `compound` | the same |
+| `occurrences.md` | `entity_link` | as they are |
+| `errata.md`, `transpositions.md`, `blocks.md` | `misprint`, `line_swap`, `band` | as they are |
+| `hyphens.md`, `notes.md` | `hyphen`, `note_runover` | `unrecorded`, `ratified` |
+| `seams.md` | `page_join` | `by` as it is, `ratified` |
 
 - `unrecorded` is for these rows alone. A new row must name its maker.
 - An old row's `seen` stays empty. Filling it from today's text would claim something nobody
@@ -239,9 +229,13 @@ maker. With no server, 5 of the 60 went in and the rest were refused.
 1. The process table into `docs/pipeline.md`, on the editor's yes. **Built.**
 2. Keys: the missing marks, printed beside forms, `{key}` accepted, typed notation refused.
    **Built.**
-3. The record and the database, with languages as the first kind over.
-4. The other kinds, a kind at a time, each old table and its reader deleted as it goes.
-5. The index, and `tei rulings` answered from it.
+3. The database and its commands, beside the old files, with the four language tables.
+   **Built.**
+4. A trial with a few agents on a copy, shown to the editor.
+5. Languages switched over at once: readers, writers and the agents' contracts, the old files
+   deleted.
+6. The other tables, one at a time, each switched the same way.
+7. The index, and `tei rulings` answered from it.
 
 Each step ends with the pages unchanged and can be stopped after.
 
@@ -251,9 +245,12 @@ Each step ends with the pages unchanged and can be stopped after.
   files, and nothing but our own code refuses a bad row.
 - **Tables in git, with SQLite built from them.** The same cheap questions and one tool
   fewer. No history by row.
+- **One table of one shape for every ruling.** The first version of this design. Its answer
+  column would hold a language code in one row and a corrected word in the next, so the
+  database could check neither, and a form's row would split in four.
 - **Dolt, with an export in git.** Chosen. Row history, rules the database
   enforces, many agents writing at once. It costs a second copy, which is why the two are
-  checked level, and a server while agents run.
+  checked level.
 
 ## For the builder to settle
 

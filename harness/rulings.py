@@ -955,6 +955,21 @@ def override_glosses(root: Path = Path(".")) -> dict[str, FormRow]:
 LANG_COMPOUNDS = "compounds.md"
 
 
+def native_part(form: str, other: str) -> str:
+    """What is left of a printed compound without its non-native part."""
+    if other == NOT_FOREIGN:
+        return form                        # read, and wholly native: `lɪˊê-ran`
+    if other and form.startswith(f"{other}-"):
+        native = form[len(other) + 1:]
+    elif other and form.endswith(f"-{other}"):
+        native = form[:-len(other) - 1]
+    else:
+        raise Malformed(f"{other!r} is not a hyphen-joined prefix or suffix of {form!r}")
+    if not native:
+        raise Malformed(f"nothing native would be left of {form!r}")
+    return native
+
+
 def compounds(root: Path = Path(".")) -> dict[str, str]:
     """`{printed compound: native form}` from `rulings/languages/compounds.md` —
     `| form | non-native | by | note |`, either `by`: the row moves no
@@ -965,17 +980,10 @@ def compounds(root: Path = Path(".")) -> dict[str, str]:
         where = f"{path.name}:{no}"
         if by not in LANG_BY:
             raise Malformed(f"{where}: by {by!r} — one of {', '.join(LANG_BY)}")
-        if other == NOT_FOREIGN:
-            native = form                  # read, and wholly native: `lɪˊê-ran`
-        elif form.startswith(f"{other}-"):
-            native = form[len(other) + 1:]
-        elif form.endswith(f"-{other}"):
-            native = form[:-len(other) - 1]
-        else:
-            raise Malformed(f"{where}: {other!r} is not a hyphen-joined prefix or "
-                            f"suffix of {form!r}")
-        if not native or not other:
-            raise Malformed(f"{where}: nothing native would be left of {form!r}")
+        try:
+            native = native_part(form, other)
+        except Malformed as e:
+            raise Malformed(f"{where}: {e}") from e
         if form in out:
             raise Malformed(f"{where}: {form!r} is ruled twice")
         out[form] = native

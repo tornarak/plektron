@@ -1,0 +1,347 @@
+"""The rulings database (`harness/rulings_db.py`): what goes in, what is refused, and that
+the files in git and the database hold the same rows."""
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from harness import rulings_db as db
+from harness.cli import main
+from harness.names import key_of
+from harness.tests.test_generate import lines_at, stores
+from harness.tests.test_lexicon_tokens import nfd
+
+pytestmark = pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+
+LINES = ["They came to Uweˊlen in the spring.",
+         "The keˊlet, or spirits, went there.",
+         "One Keˊlet, a spirit, stayed with a keˊlet-wife.",
+         "He called Toy to the dogs."]
+A = "model:a"
+
+
+@pytest.fixture
+def book(tmp_path: Path) -> Path:
+    """A workspace of one book, `chukchi`, with its database made."""
+    (tmp_path / "workspace.json").write_text("{}")
+    root = tmp_path / "one"
+    root.mkdir()
+    (root / "project.json").write_text('{"stem": "chukchi"}')
+    stores(root, "1-021", [("MainZone-P", lines_at([nfd(t) for t in LINES]))])
+    for p in (root / "gt" / "ocr").glob("*.xml"):
+        p.write_text(p.read_text().replace('ID="l', 'ID="mz_1-021_l'))
+    assert run(root, "create", "--commit") == 0
+    return root
+
+
+def run(root: Path, *argv: str) -> int:
+    return main(["ruling", *argv, "--root", str(root)])
+
+
+def batch(root: Path, *tables: str, name: str = "b.md") -> str:
+    """A batch file: each table a header and its rows, as an agent writes them."""
+    out = []
+    for t in tables:
+        head, *rows = t.strip().splitlines()
+        out.append("\n".join([head, "|" + "---|" * (head.count("|") - 1), *rows]))
+    p = root / name
+    p.write_text("\n\n".join(out) + "\n", encoding="utf-8")
+    return str(p)
+
+
+UWELEN = '''| form | lang | note |
+| Uwe'len | ckt | "They came to {Uwe'len}" |'''
+SPIRITS = '''| form | lang | note |
+| ke'let | ckt | "or spirits, went there" |
+| Ke'let | ckt | "a spirit, stayed with" |'''
+MEANS = '''| form | word | gloss | description | note |
+| ke'let | | spirits | the plural | |
+| Ke'let | ke'let | a spirit | | |'''
+
+
+def add(root: Path, *tables: str, by: str = A) -> int:
+    return run(root, "add", batch(root, *tables), "--by", by, "--commit")
+
+
+def rows(root: Path, table: str) -> dict:
+    return {r["form"]: r for r in db.read(root, table)}
+
+
+def test_a_batch_goes_in_proposed_with_its_forms_as_printed(book):
+    assert add(book, UWELEN) == 0
+    assert db.read(book, "language") == [
+        {"book": "chukchi", "form": nfd("Uweˊlen"), "lang": "ckt", "by": A,
+         "status": "proposed", "note": nfd('"They came to Uweˊlen"')}]
+
+
+def test_nothing_is_written_without_commit(book):
+    assert run(book, "add", batch(book, UWELEN), "--by", A) == 0
+    assert db.read(book, "language") == []
+
+
+@pytest.mark.parametrize("table, why", [
+    ('| form | lang | note |\n| Uweˊlen | ckt | "They came to" |', "typed"),
+    ('| form | lang | note |\n| Uwe\'len | chukchee | "They came to {Uwe\'len}" |', "langs.py"),
+    ('| form | lang | note |\n| Uwe\'len | ckt | it looks Chukchee |', "quotes nothing"),
+    ("| form | word | gloss | description | note |\n| Uwe'len | | | a village | |", "no language"),
+    ("| form | part | note |\n| ke'let-wife | husband | |", "hyphen-joined"),
+    ("| form | colour |\n| Uwe'len | red |", "no table"),
+])
+def test_a_bad_row_refuses_the_whole_batch(book, capsys, table, why):
+    assert add(book, SPIRITS, table) == 1
+    assert why in capsys.readouterr().out
+    assert db.read(book, "language") == []
+
+
+@pytest.mark.parametrize("row, why", [
+    ("| ke'let | | the dead | | |", "not the book's words"),
+    ("| ke'let | | | | |", "says nothing"),
+    ("| Ke'let | ke'let | spirits | | |", "adds nothing"),
+    ("| ke'let | Ke'let | | | |", "itself a spelling"),
+    ("| Ke'let | Uwe'len | | | |", "no row"),
+])
+def test_a_meaning_is_the_books_and_points_at_a_word(book, capsys, row, why):
+    assert add(book, SPIRITS, UWELEN) == 0
+    head = "| form | word | gloss | description | note |\n"
+    first = head + "| ke'let | | spirits | | |"
+    if row.startswith("| ke'let"):
+        first = head + "| Ke'let | ke'let | a spirit | | |"
+        # `Ke'let` can only be a spelling once its word has a row.
+        if "Ke'let |" in row:
+            assert add(book, MEANS) == 0
+            capsys.readouterr()
+            assert run(book, "change", batch(book, head + row), "--by", A, "--commit") == 1
+            assert why in capsys.readouterr().out
+            return
+        assert add(book, head + row) == 1
+    else:
+        assert add(book, first) == 0
+        capsys.readouterr()
+        assert add(book, head + row) == 1
+    assert why in capsys.readouterr().out
+
+
+def test_a_word_with_no_meaning_yet_may_stand_for_its_spellings(book, capsys):
+    head = "| form | word | gloss | description | note |\n"
+    assert add(book, SPIRITS, head + "| ke'let | | | | |\n| Ke'let | ke'let | | | |") == 0
+    assert run(book, "files", "--write", "--commit") == 0
+    p = book / "rulings" / "dictionary.md"
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        nfd("| keˊlet |  |"), nfd("| keˊlet | Keˊlet |")), encoding="utf-8")
+    assert run(book, "files", "--load", "--commit") == 1
+    assert "itself a spelling" in capsys.readouterr().out
+
+
+def test_the_same_answer_is_one_row_and_a_different_one_is_refused(book, capsys):
+    assert add(book, UWELEN) == 0
+    assert add(book, UWELEN, by="model:b") == 0
+    assert rows(book, "language")[nfd("Uweˊlen")]["by"] == A
+    capsys.readouterr()
+    assert add(book, UWELEN.replace("ckt", "ypk"), by="model:b") == 1
+    said = capsys.readouterr().out
+    assert "ckt" in said and A in said and "ruling change" in said
+    assert rows(book, "language")[nfd("Uweˊlen")]["lang"] == "ckt"
+
+
+def test_one_place_is_ruled_by_its_line(book):
+    here = ('| line | form | lang | note |\n'
+            '| mz_1-021_l1_4 | Toy | mul | "He called Toy to the dogs" |')
+    assert add(book, here) == 0
+    r, = db.read(book, "language_here")
+    assert (r["line"], r["form"], r["lang"]) == ("mz_1-021_l1_4", "Toy", "mul")
+    assert add(book, "| form | word | gloss | description | note |\n"
+                     "| Toy | | | a dog's name | |") == 0       # ruled there, so glossed
+    assert add(book, here.replace("l1_4", "l1_1")) == 1
+
+
+def test_a_compound_keeps_what_is_not_native(book):
+    assert add(book, "| form | part | note |\n| ke'let-wife | wife | wife is English |") == 0
+    assert db.read(book, "compound")[0]["part"] == "wife"
+
+
+def test_change_moves_a_proposed_row_and_the_first_answer_stays_in_the_log(book, capsys):
+    assert add(book, UWELEN) == 0
+    new = batch(book, UWELEN.replace("ckt", "ypk"))
+    assert run(book, "change", new, "--by", "model:b", "--commit") == 0
+    r = rows(book, "language")[nfd("Uweˊlen")]
+    assert (r["lang"], r["by"], r["status"]) == ("ypk", "model:b", "proposed")
+    capsys.readouterr()
+    assert main(["ruling", "log", "language", "Uwe'len", "--json", "--root", str(book)]) == 0
+    got = json.loads(capsys.readouterr().out)
+    assert [(h["lang"], h["by"]) for h in got] == [("ckt", A), ("ypk", "model:b")]
+
+
+def test_change_leaves_a_column_the_table_leaves_out(book):
+    assert add(book, SPIRITS, MEANS) == 0
+    t = batch(book, "| form | description |\n| ke'let | many spirits |")
+    assert run(book, "change", t, "--by", A, "--commit") == 0
+    r = rows(book, "dictionary")[nfd("keˊlet")]
+    assert (r["gloss"], r["description"]) == ("spirits", "many spirits")
+
+
+def test_change_of_a_row_not_there_is_refused(book, capsys):
+    assert run(book, "change", batch(book, UWELEN), "--by", A, "--commit") == 1
+    assert "no such row" in capsys.readouterr().out
+
+
+def test_ratifying_leaves_who_made_it_and_shuts_the_row_to_models(book, capsys):
+    assert add(book, UWELEN) == 0
+    assert run(book, "ratify", "language", "Uwe'len", "--commit") == 0
+    r = rows(book, "language")[nfd("Uweˊlen")]
+    assert (r["by"], r["status"]) == (A, "ratified")
+    new = batch(book, UWELEN.replace("ckt", "ypk"))
+    assert run(book, "change", new, "--by", A, "--commit") == 1
+    assert run(book, "withdraw", "language", "Uwe'len", "--by", A, "--commit") == 1
+    assert "ratified" in capsys.readouterr().out
+    assert run(book, "change", new, "--by", "ed", "--commit") == 0
+    r = rows(book, "language")[nfd("Uweˊlen")]
+    assert (r["lang"], r["by"], r["status"]) == ("ypk", "ed", "ratified")
+
+
+def test_withdrawing_a_word_its_spellings_name_is_refused(book, capsys):
+    assert add(book, SPIRITS, MEANS) == 0
+    assert run(book, "withdraw", "dictionary", "ke'let", "--by", A, "--commit") == 1
+    assert "Ke'let" in capsys.readouterr().out
+    assert run(book, "withdraw", "dictionary", "Ke'let", "ke'let", "--by", A, "--commit") == 0
+    assert db.read(book, "dictionary") == []
+
+
+def test_only_ed_or_a_named_model_may_be_the_maker(book):
+    assert run(book, "add", batch(book, UWELEN), "--by", "bob", "--commit") == 2
+    assert run(book, "add", batch(book, UWELEN), "--by", "unrecorded", "--commit") == 2
+    assert run(book, "add", batch(book, UWELEN), "--by", "model:", "--commit") == 2
+
+
+def test_the_files_hold_every_row_and_load_back(book, capsys):
+    assert add(book, SPIRITS, UWELEN, MEANS) == 0
+    assert run(book, "files") == 1                         # not written yet
+    assert run(book, "files", "--write", "--commit") == 0
+    assert run(book, "files") == 0
+    text = (book / "rulings" / "language.md").read_text(encoding="utf-8")
+    assert nfd("| Uweˊlen | ckt | model:a | proposed |") in text
+    before = {t: db.read(book, t) for t in db.TABLES}
+    shutil.rmtree(db.home(book) / ".dolt")                 # a clone: the files alone
+    assert run(book, "create", "--commit") == 0
+    assert run(book, "files", "--load", "--commit") == 0
+    assert {t: db.read(book, t) for t in db.TABLES} == before
+    assert run(book, "files") == 0
+
+
+def test_a_hand_edit_stops_every_write_until_someone_chooses(book, capsys):
+    assert add(book, UWELEN) == 0
+    assert run(book, "files", "--write", "--commit") == 0
+    p = book / "rulings" / "language.md"
+    p.write_text(p.read_text(encoding="utf-8").replace("ckt", "ypk"), encoding="utf-8")
+    capsys.readouterr()
+    assert add(book, SPIRITS) == 1
+    assert "language.md" in capsys.readouterr().out
+    assert run(book, "files", "--write", "--commit") == 1
+    assert run(book, "files") == 1
+    said = capsys.readouterr().out
+    assert "Uwe'len" in said and "ypk" in said and "ckt" in said
+    assert run(book, "files", "--load", "--commit") == 0
+    assert rows(book, "language")[nfd("Uweˊlen")]["lang"] == "ypk"
+    assert add(book, SPIRITS) == 0
+
+
+def test_prose_at_the_head_of_a_file_is_kept_and_is_no_edit(book):
+    assert add(book, UWELEN) == 0
+    assert run(book, "files", "--write", "--commit") == 0
+    p = book / "rulings" / "language.md"
+    p.write_text("# Mine\n\nA word.\n\n" + p.read_text(encoding="utf-8").split("\n\n", 2)[-1],
+                 encoding="utf-8")
+    assert add(book, SPIRITS) == 0
+    assert run(book, "files", "--write", "--commit") == 0
+    assert p.read_text(encoding="utf-8").startswith("# Mine\n\nA word.\n\n| form |")
+
+
+def test_a_bad_row_in_a_file_is_not_loaded(book, capsys):
+    assert add(book, UWELEN) == 0
+    assert run(book, "files", "--write", "--commit") == 0
+    p = book / "rulings" / "language.md"
+    p.write_text(p.read_text(encoding="utf-8").replace("proposed", "certain"),
+                 encoding="utf-8")
+    assert run(book, "files", "--load", "--commit") == 1
+    assert "certain" in capsys.readouterr().out
+    assert rows(book, "language")[nfd("Uweˊlen")]["status"] == "proposed"
+
+
+def test_a_round_is_listed_until_it_is_checked(book, capsys):
+    assert run(book, "add", batch(book, UWELEN), "--by", A, "--round", "r1", "--commit") == 2
+    assert run(book, "round", "r1", "--what", "forms of 1-021", "--commit") == 0
+    assert run(book, "add", batch(book, UWELEN), "--by", A, "--round", "r1", "--commit") == 0
+    assert add(book, SPIRITS) == 0
+    capsys.readouterr()
+    assert main(["ruling", "list", "language", "--round", "r1", "--json", "--root", str(book)]) == 0
+    assert [r["key"] for r in json.loads(capsys.readouterr().out)] == ["Uwe'len"]
+    assert main(["ruling", "round", "--json", "--root", str(book)]) == 0
+    r, = json.loads(capsys.readouterr().out)
+    assert (r["id"], r["checked_by"]) == ("r1", "")
+    assert run(book, "round", "r1", "--checked-by", "model:c", "--read", "1", "--changed", "0",
+               "--faults", "none", "--commit") == 0
+    r, = db.rounds(book)
+    assert (r["checked_by"], r["rows_read"], r["rows_changed"]) == ("model:c", 1, 0)
+
+
+def test_another_book_has_its_own_answer_and_is_shown_the_first(book, capsys):
+    two = book.parent / "two"
+    shutil.copytree(book, two)
+    (two / "project.json").write_text('{"stem": "koryak"}')
+    for p in (two / "gt").rglob("chukchi-*"):
+        p.rename(p.with_name(p.name.replace("chukchi", "koryak")))
+    assert add(book, UWELEN) == 0
+    capsys.readouterr()
+    assert add(two, UWELEN.replace("ckt", "kpy")) == 0
+    said = capsys.readouterr().out
+    assert "elsewhere" in said and "chukchi" in said and "ckt" in said
+    assert [r["lang"] for r in db.read(book, "language")] == ["ckt"]
+    assert [r["lang"] for r in db.read(two, "language")] == ["kpy"]
+
+
+def test_a_checkout_of_the_repository_writes_to_the_one_database(book, tmp_path_factory):
+    top = book.parent
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-C", str(top)]
+    (top / ".gitignore").write_text(".dolt/\n")
+    subprocess.run([*git, "init", "-q"], check=True)
+    subprocess.run([*git, "add", "."], check=True)
+    subprocess.run([*git, "commit", "-qm", "x"], check=True)
+    other = tmp_path_factory.mktemp("wt") / "w"
+    subprocess.run([*git, "worktree", "add", "-q", str(other)], check=True)
+    assert add(other / "one", UWELEN) == 0
+    assert len(db.read(book, "language")) == 1
+
+
+def test_twelve_writers_at_once_all_get_in(book):
+    """Each its own process, as agents are; half of them on the same spot."""
+    here = Path(__file__).resolve().parents[2]
+    code = ("import sys; from harness import rulings_db as db; from pathlib import Path;"
+            "n=sys.argv[2]; r=dict(form='f'+n if int(n)%2 else 'same', lang='ckt', note='');"
+            "rep=db.write(Path(sys.argv[1]), {'language':[r]}, 'model:'+n);"
+            "sys.exit(len(rep['errors']))")
+    ps = [subprocess.Popen([sys.executable, "-c", code, str(book), str(n)], cwd=here)
+          for n in range(12)]
+    assert [p.wait(60) for p in ps] == [0] * 12
+    assert len(db.read(book, "language")) == 7
+
+
+def test_a_quote_mark_and_a_backslash_go_in_as_they_are(book):
+    note = "it's \\ a 'test'; drop table language; -- “x”"
+    assert not db.write(book, {"language": [{"form": "x", "lang": "ckt", "note": note}]}, A)["errors"]
+    assert db.read(book, "language")[0]["note"] == note
+
+
+def test_no_database_is_said_plainly(tmp_path, capsys):
+    (tmp_path / "project.json").write_text('{"stem": "chukchi"}')
+    assert run(tmp_path, "list", "language") == 2
+    assert "ruling create" in capsys.readouterr().err
+
+
+def test_every_key_shown_can_be_typed_back(book):
+    assert add(book, UWELEN) == 0
+    form, = rows(book, "language")
+    assert key_of(form, book) == "Uwe'len"

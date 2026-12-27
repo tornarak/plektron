@@ -30,6 +30,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `tei patch --commit` |
 | `rulings/` | the judgements `tei generate` joins, one markdown table per kind, keyed by what each judges (`rulings.py`). Tracked; `languages/` is the workspace's | `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit`, and by hand |
+| `rulings/.dolt` | the rulings database, the workspace's, which will take the tables above over: languages, dictionary and compounds so far, and nothing reads it yet (`rulings_db.py`). Not in git; its files are | `ruling add --commit`, `ruling change --commit`, `ruling withdraw --commit`, `ruling ratify --commit`, `ruling files --load --commit` |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity ratify --commit`, `edition serve` |
 | `edition/lexicon/` `edition/annotations/` | the editor's note on a form (`lexicon.py`), and the editor's own voice (`annotations.py`) | `lexicon new --commit`, `annotation new --commit`, `edition serve` |
 | `edition/translations/` `edition/editorial/` | a non-English text's English at `#llm`, and the editor's notes in it | the translator agent, `translation note --commit` |
@@ -77,7 +78,7 @@ report is measurement and always exits 0, because nothing there is ratified.
 ## Modules
 
 **`cli/`** — the two-tier command tree, **click**, one module per group: `_tei _ocr
-_proposal _leaf _zones _fig _lexicon _entity _annotation _geo _edition _site _find _corpus
+_proposal _leaf _zones _fig _lexicon _ruling _entity _annotation _geo _edition _site _find _corpus
 _scans _text _views _train _agents _translation _verbs`, each exposing `register(cli)` and
 one `run_*` handler per action, which returns the exit code. `__init__.py` holds
 `main`, `build_parser` (separate so the surface test can walk the tree without

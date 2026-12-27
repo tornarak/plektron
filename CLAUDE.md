@@ -184,14 +184,14 @@ modules are open.
 directory: `--root`, else the one the cwd is in.
 
 **Two tiers: a group, then an action** — `tei`, `text`, `ocr`, `proposal`, `leaf`, `zones`, `fig`,
-`scans`, `views`, `train`, `lexicon`, `entity`, `annotation`, `geo`, `edition`,
+`scans`, `views`, `train`, `lexicon`, `ruling`, `entity`, `annotation`, `geo`, `edition`,
 `site`, `find`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
 action what it does.
 
 **`harness/VERBS.md` is the reference** — one entry per action: what it does,
 what it reads, what it writes, what its exit code means, and every flag with
 its default. Its Conventions section carries the rules that hold across every
-group. Neither is duplicated here, and the reference cannot go stale unnoticed:
+group. The reference cannot go stale unnoticed:
 `harness/tests/test_cli_surface.py` walks the click command tree and fails on any
 action or flag present in one and not the other, in both directions.
 
