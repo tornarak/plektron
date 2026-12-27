@@ -61,7 +61,7 @@ def test_an_advisory_alone_exits_zero_and_says_why(tmp_path, capsys):
     assert code == 0
     assert "no defects" in v["means"]
     # A measurement, not a fault: a rare but correct form cannot be made common.
-    assert "measurement" in v["means"] and "note" in v["means"]
+    assert "measurement" in v["means"] and "as_printed" in v["means"]
     assert "clean" not in v["means"]
 
 

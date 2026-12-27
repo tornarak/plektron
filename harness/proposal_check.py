@@ -204,6 +204,16 @@ def _handle_issues(idx: str, rec: dict, text: str, root: Path,
     return out
 
 
+def _bare(token: str) -> str:
+    return unicodedata.normalize("NFD", token).strip(EDGE_PUNCT).casefold()
+
+
+def _kept(lines: dict) -> set[str]:
+    """The words the page's reader says are meant as printed, on any line of it."""
+    return {_bare(f) for rec in lines.values()
+            if isinstance(p := rec.get("as_printed"), dict) for f in p}
+
+
 def new_forms(lines: dict, root: Path, lex) -> list[dict]:
     """The page's words that are a letter or a mark away from one the book has
     (`lookup.near_forms`), each once: `{line, text, form, near}`.
@@ -223,8 +233,7 @@ def new_forms(lines: dict, root: Path, lex) -> list[dict]:
     except HandleTableError:
         return []                       # a text with no key table has nothing to be near
     cut = stemmer(root)
-    kept = {unicodedata.normalize("NFD", f).casefold() for rec in lines.values()
-            if isinstance(p := rec.get("as_printed"), dict) for f in p}
+    kept = _kept(lines)
     found: dict[str, tuple[str, str]] = {}
     tail = ""                           # what the line before left for this one
     for idx, rec in sorted(lines.items(), key=key_order):
@@ -247,7 +256,7 @@ def new_forms(lines: dict, root: Path, lex) -> list[dict]:
                     not tier2(w, rules) and bears_inventory(w, rules)):
                 asked.append(cut(w))
         for w in asked:
-            if w.casefold() not in kept:
+            if _bare(w) not in kept:
                 found.setdefault(w.casefold(), (idx, text, w))
     if not found:
         return []
@@ -923,6 +932,8 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
     # **Which arms run is decided by the target, not by a flag.** A caption proposal has no
     # page, no line indices and no footnotes, so only the arms about the *text* apply.
     captions = caption_keyed(data)
+    # A word the reader looked at and kept is not asked about again on this page.
+    kept = _kept(data.get("lines", {}))
     if captions:
         out += _orphan_caption_issues(data, root)
     else:
@@ -933,7 +944,8 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
 
             out += _added_terminal_punctuation(data, ref, root)
             out += _running_head_issues(data, ref, root)
-            out += page_issues(path, ref, root, cohort, corpus)
+            out += [i for i in page_issues(path, ref, root, cohort, corpus)
+                    if _bare(i["token"]) not in kept]
     # Leave-one-out or nothing: see `_named_key_issues`. `cohort` is every ref in this
     # run, so a form two siblings introduced cannot come back as either one's prior. A
     # caller checking several refs should build the loader once and pass it; the walk is
@@ -994,7 +1006,7 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
                              token=hit["token"],
                              context=hit.get("context", hit["token"])))
         for hit in suffix_mark_flags(text, rules):
-            if hit["token"].strip(EDGE_PUNCT) in odd:
+            if hit["token"].strip(EDGE_PUNCT) in odd or _bare(hit["token"]) in kept:
                 continue
             out.append(issue(idx, f"bare suffix, expected "
                              f"{hit['expected']!r} (§5.1: strong corpus-wide "

@@ -33,14 +33,39 @@ nothing, the queue is empty: say so and stop, never choose a page yourself.
 check` exiting 0. STOP THERE.** The editor reviews it; `restore` writes ground
 truth. Neither is yours.
 
+## What you are asked for
+
+Two things about every line, kept apart. **What the page prints**, in `text`, exactly, its
+misprints included: you never correct the book, and a correction made in `text` cannot be
+seen by anyone after you. And **what only someone looking at the page can tell**, in a
+field beside the line. Something plainly wrong is keyed as printed and said there, and
+nobody after you has to wonder about it again.
+
+| field | what it says | value |
+|---|---|---|
+| `native` | every native word on the line, special letters or not | the words, spaced |
+| `misprint` | the compositor set a Russian or Latin word wrong, with one possible correction | `неподвлежно => неподвижно` |
+| `as_printed` | it looks wrong and is meant: an old spelling, a new native word you have looked at twice | `form => what the scan shows` |
+| `meaning` | the page says what a native word means | `form => «настоящія сказки», real tales` |
+| `language` | the page says it is not Chukchee | `form => kpy` (the code: `kpy` Koryak, `ypk` Eskimo, `eve` Lamut, `evn` Tungus, `xcv` Chuvantzy) |
+| `breakdown` | the page takes the word apart | `form => the parts, in English too` |
+| `swapped` | this line and the next are printed the wrong way round | the next line's index |
+| `broken` | this line and the next break a word with no hyphen printed | the word, whole |
+| `resolved` | the codepoints of a native word's letters | below |
+| `note` + `class` | what fits none of these | below |
+
+Several pairs on one line take ` | ` between them, or an object in `--values`. Write the
+last kinds only where **this page** says it. In a native word you may suspect a misprint but
+not know it: key what is printed, and leave a `doubt`.
+
 ## The division of labour
 
 The book is ~95% Russian prose, set clean and read near-clean by two OCR passes
 over two copies. Russian is outside the firewall (CLAUDE.md): you settle it,
 reading against the scan. The native forms are inside it: you key them as read
 and list them, and the editor rules on every one. So the page's human cost is its
-native forms and its `doubt` lines, nothing else — a `doubt` you could have
-settled is the editor's time spent on your behalf.
+native forms and its `doubt` lines, nothing else: a `doubt` you could have
+settled is the editor's time spent for you.
 
 **Two copies are not two witnesses.** One engine read both, so they share its
 habits: a space before every comma, `Ајңанват` where the print sets `Ајӈан̀ва́т`,
@@ -123,7 +148,7 @@ finish.
   non-word, a Latin letter inside a Cyrillic word — `Tоже`, `ОГЛАВЛЕНIE`,
   `миөологическаго` for `миѳологическаго`): read it at the scan.
 - **Pre-1918 orthography as printed**: `ѣ і ѳ ъ`, `-аго`. Never modernise, never
-  correct the author. A compositor's slip is keyed as set, with a `print` note
+  correct the author. A compositor's slip is keyed as set, with `misprint` beside it
   (`неподвлежно`, `повѣстиванія`).
 - **A stress acute printed on a Russian word is keyed**, as U+0301 on its
   vowel (the editor, 2026-11-21: `о́ставка`, 1-391 l32). Zoom it first: a
@@ -135,8 +160,7 @@ finish.
   but not certain; `ь` remains where Russian has it (`говорить`, `жить`, `день`).
   Read it where the sense is not plain.
 - **Where the bitonal scan loses a hairline**, so the ink cannot tell `н` from
-  `п` (`на-/сквозь`, `свирѣпый`), the Russian sense decides, and a `draft` note
-  says so. That is Russian, which is yours; a native form never gets this: its
+  `п` (`на-/сквозь`, `свирѣпый`), the Russian sense decides. That is Russian, which is yours; a native form never gets this: its
   `н`/`п` is checked against the corpus (Keying conventions).
 - A line that is a speck (a box a few pixels wide that a copy read as `1`) is
   keyed empty, with an `artifact` note.
@@ -199,7 +223,8 @@ note saying whose spelling it is. Spell each form's codepoints in
   <!-- /key table -->
 
 - **A miss is a fact about the query**: write the form yourself. A form returned with
-  no key is the tool declining; key what you see. A row marked `near` is the
+  no key is one the book spells two ways: key what you see. `confirmed` says how many of a
+  form's sightings a person has checked; one with none is a hint about where to look. A row marked `near` is the
   lookup trying the copies' misreadings for you (`Нардынен` finds `Ӈа́рђынен`):
   the ratified spelling, not your query. Read the scan; type its key only if
   the scan shows that spelling.
@@ -208,18 +233,15 @@ note saying whose spelling it is. Spell each form's codepoints in
   Read it. Correct the line, or keep the word with `reading set REF LINE --field
   as_printed --value 'WORD => what the scan shows'`. A kept word is read again by
   someone who is not told what you wrote.
-- Where the prose glosses a form, say so in a `semantic` note, with the gloss in
-  English: `«настоящія сказки», real tales`. That gloss is the page's
-  contribution to this text's dictionary.
+- Where the prose says what a form means, give it as `meaning`, the page's words with
+  English after them. It is the page's contribution to this text's dictionary.
 - **The same word in *The Chukchee*.** Bogoras set both books from one set of
   notes, so most native forms here have a counterpart there:
   `uv run harness lexicon counterpart REF FORM … --root jesup/bogoras-materials`,
   once, with the page's forms, gives each one's Americanist spelling (`ва́ырђын`
-  = *vaˊɪrg̣ɪn*) and the English line it is printed on — the context for a
-  `semantic` note. It is **evidence about sense, never about a glyph**: key
+  = *vaˊɪrg̣ɪn*) and the English line it is printed on. It is **evidence about sense, never about a glyph**: key
   what the scan shows, and where it differs from the counterpart (`кама́к`
-  against *kaˊmak*), look again at the scan and, if the scan holds, keep it and
-  say so in the note. Never respell a form to match. Every counterpart you are
+  against *kaˊmak*), look again at the scan and, if the scan holds, keep it. Never respell a form to match. Every counterpart you are
   shown is logged on your page, and the editor sees which.
 
 ## The keying conventions
@@ -326,13 +348,10 @@ note saying whose spelling it is. Spell each form's codepoints in
 
 ## Notes
 
-One `note` per line, with a `class`: **`doubt`** (still baffling after the scan —
-the only class that asks the editor for a ruling; say what the readings are, never
-which "should" be right), **`semantic`** (a gloss), **`print`** (the compositor set
-it wrong; keyed as set), **`draft`** (both copies set wrong what the page sets
-right, where the editor would not see why from the line alone), **`layout`**,
-**`artifact`**. Never set a class without its note; `reading set` with an empty
-value clears either.
+Only for what no field says, one a line, with a `class`: **`doubt`** (still open after the
+scan, the one class that asks the editor for a ruling: say what the readings are, never
+which "should" be right), **`layout`** (a box that does not fit its line) or **`artifact`**
+(a speck). A line the copies merely misread needs no note. An empty value clears a field.
 
 ## The proposal file
 
@@ -347,7 +366,8 @@ Write that skeleton with `Write`, one key per witness index (and nothing in
 
     uv run harness reading set REF --values '{"0": "…", "1": "…"}' --root jesup/bogoras-materials
     uv run harness reading set REF --field native --values '{"12": "…"}' --root …
-    … --field note, --field class, --field resolved
+    uv run harness reading set REF --field meaning --values '{"12": {"…": "…"}}' --root …
+    … --field misprint, --field resolved, --field note, --field class
 
 `resolved` is free text naming each notation codepoint as `U+XXXX`, with what it
 is and where it sits; `reading check` reads the `U+` numbers out of it and holds

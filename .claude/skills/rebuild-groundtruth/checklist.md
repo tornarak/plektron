@@ -47,27 +47,28 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
 - [ ] Every multisyllabic Tier-1 word carries exactly one stress mark, a hyphenated
       compound one per element; any that does not is flagged, not accepted — §5.5, R4
 - [ ] Lettered cross-references read as the series, not as the draft — R6
-- [ ] A form the book glosses as another language keyed without the priors and
-      noted — R8
+- [ ] A form the book gives to another language keyed without the priors, its
+      `language` given — R8
 
 ## Mechanical — run these, read the output
 
 - [ ] `reading set --fix PP-NNN`, then re-run: zero output
 - [ ] `reading check PP-NNN`: verdict row reads **exit 0** — a defect is yours to fix, never to explain
-- [ ] every `advisory` row read and answered in `note`
+- [ ] every `advisory` row looked at; a word that stands is kept with `as_printed`
+- [ ] every new word close to a known one looked at on the `pairs` image, and
+      corrected or kept
 - [ ] `resolved/text mismatch` repeating down the page treated as systematic — R4
 - [ ] `corpus normalize --commit review/PP-NNN/proposal.json`, then again without: verdict exit 0
 
 ## Before finalizing
 
-- [ ] Every `note` re-read against its own `text` — R7
-- [ ] Every `keying_spec.md` citation in a note quotes its sentence — R7
-- [ ] No note claims what another witness said unless it was consulted — R7
-- [ ] Notes written in codepoints, not glyphs — R7
-- [ ] No note asserts a linguistic fact the page does not print — R7
+- [ ] **Nothing on the page corrected in `text`**: every misprint keyed as printed, with
+      `misprint` beside it; a suspected one in a native word a `doubt`
+- [ ] What the page says of its native words in `language`, `meaning`, `breakdown`, and
+      nothing the page does not say
+- [ ] Every `note` re-read against its own `text`, in codepoints — R7
 - [ ] No line ends in punctuation the draft and the page lack — R9
-- [ ] Every `note` carries a `class`: doubt / semantic / print / draft / layout /
-      artifact — `print` is the compositor's error, `draft` the recognizer's
+- [ ] Every `note` carries a `class`: doubt / layout / artifact
 - [ ] Every `{key}` names a form you *read* and would have retyped — never one
       the raster left in doubt, which is a flag and not a lookup
 - [ ] …and the converse: no Tier-1 form retyped by hand that `reading lookup`

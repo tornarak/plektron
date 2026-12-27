@@ -153,3 +153,14 @@ def place_of(root, capsys):
 def test_a_place_nobody_asked_about_is_refused(scanned, capsys):
     keep(scanned)
     assert run(scanned, "blind", "1-060", "1@50", "--value", "hill", "--by", "model:b") != 0
+
+
+def test_a_kept_word_draws_no_advisory_about_its_spelling(root):
+    word = nfd("Nɪˊlgɪn")
+    read(root, {"0": {"text": f"the {word} came", "resolved": "U+02CA, U+026A"}})
+    path = root / "review/1-060/proposal.json"
+    said = [i for i in check(path, "1-060", root) if word in i["token"]]
+    assert any("suffix" in i["issue"] for i in said)
+    read(root, {"0": {"text": f"the {word} came", "resolved": "U+02CA, U+026A",
+                      "as_printed": {word: "no dot under the g"}}})
+    assert not [i for i in check(path, "1-060", root) if word in i["token"]]

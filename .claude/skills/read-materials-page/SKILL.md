@@ -110,8 +110,8 @@ sees only restored pages.
 The editor's queue on a page is its `doubt` lines and the forms in `native`,
 nothing else. Each native form is a model's reading until the editor ratifies it
 against the scan (`#llm` until then, whatever both copies say). What a page
-contributes to this text's own dictionary is its `native` list, with the gloss
-where the prose gives one, in a `semantic` note.
+contributes to this text's own dictionary is its `native` list, with the `meaning`
+where the prose gives one.
 
 `harness reading review` shows each line's `native` forms and confines the page's
 queue to those lines, the `doubt` lines and any line outside the prose alphabet;

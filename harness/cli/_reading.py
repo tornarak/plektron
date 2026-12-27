@@ -1577,7 +1577,7 @@ def run_check(a) -> int:
     elif advisories:
         means = (f"no defects; {advisories} "
                  f"advisor{'y' if advisories == 1 else 'ies'} above. An advisory "
-                 "is measurement, not a fault — answer it in the line's note and "
+                 "is measurement, not a fault — look, keep a word that stands with `as_printed`, and "
                  "go on")
     else:
         means = "clean — no defects, no advisories"
