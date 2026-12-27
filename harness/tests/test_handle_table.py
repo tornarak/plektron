@@ -50,7 +50,8 @@ def test_a_straight_apostrophe_in_a_chukchee_form_is_unkeyable():
 
 
 MATERIALS_FORMS = ["Ајӈан̀ва́т", "терк-арм", "Ӄаðе", "Кэlílђу", "500-ӈаӄ-тынӄоӄ",
-                   "-ора́wеðат", "Мцѐ-мцáнlыӈын", "ӄытó-kalélų"]
+                   "-ора́wеðат", "Мцѐ-мцáнlыӈын", "ӄытó-kalélų",
+                   "ја́нр̌а-ка́lат", "э́ј̌ӈы", "ӄа́јӯ", "Јӓӄа̄́к"]
 
 
 @pytest.mark.parametrize("form", MATERIALS_FORMS)
@@ -61,6 +62,15 @@ def test_a_materials_key_round_trips_both_ways(form):
     assert key.isascii()
     assert marks.form_from_key(key, t) == f
     assert marks.handle_key(marks.form_from_key(key, t), t) == key
+
+
+UNNAMEABLE = {"l’Académie", "St.-Pétersbourg", "энэӈ/аӈаӈ", "э́тэl/а́таl",
+              "јӓӄа-(ј)ак", "Ѡктября", "м҃ц"}
+
+
+def test_the_materials_forms_with_no_key_are_these_and_no_others():
+    from harness import lookup
+    assert set(lookup.index(MATERIALS)["unkeyable"]) == {nfd(f) for f in UNNAMEABLE}
 
 
 def test_a_latin_l_and_a_cyrillic_el_never_share_a_key():

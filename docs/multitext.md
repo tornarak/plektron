@@ -144,6 +144,10 @@ a grave in the other), so neither can inherit from the other.
 - **The *Materials*'**: the common Cyrillic letters take a bare letter, the rest
   `_1`–`_3`, the Latin letters `_0`, so the tall `l` (Latin) and `л` never share
   a key; the hyphen and the digits pass through.
+  Its marks are `'` acute, `.` grave, `:` diaeresis, `~` breve, `)` cedilla, `=` ogonek,
+  `^` circumflex, `+` caron, `*` macron. Seven printed words have no key: `l’Académie`,
+  `St.-Pétersbourg`, `энэӈ/аӈаӈ`, `э́тэl/а́таl`, `јӓӄа-(ј)ак`, `Ѡктября`, `м҃ц`; and three in
+  *The Chukchee*: `kin-ĭ-g’un`, `nulĭ-u’-yûk`, `□ña`.
 
   `marks.form_from_key` validates and never expands a reader's handle, which
   resolves only against ratified forms. A census over the *Materials*' 12,019

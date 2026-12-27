@@ -20,7 +20,7 @@
   "n": "n_0", "o": "o_0", "p": "p_0", "q": "q_0", "r": "r_0", "s": "s_0", "t": "t_0", "u": "u_0", "v": "v_0", "w": "w_0", "x": "x_0", "y": "y_0", "z": "z_0",
   "A": "A_0", "B": "B_0", "C": "C_0", "D": "D_0", "E": "E_0", "F": "F_0", "G": "G_0", "H": "H_0", "I": "I_0", "J": "J_0", "K": "K_0", "L": "L_0", "M": "M_0",
   "N": "N_0", "O": "O_0", "P": "P_0", "Q": "Q_0", "R": "R_0", "S": "S_0", "T": "T_0", "U": "U_0", "V": "V_0", "W": "W_0", "X": "X_0", "Y": "Y_0", "Z": "Z_0",
-  "\u0301": "'", "\u0300": ".", "\u0308": ":", "\u0306": "~", "\u0327": ")", "\u0328": "=", "\u0302": "^"
+  "\u0301": "'", "\u0300": ".", "\u0308": ":", "\u0306": "~", "\u0327": ")", "\u0328": "=", "\u0302": "^", "\u030c": "+", "\u0304": "*"
  },
  "reduce": {
   "_about": "The near-miss check (lookup.near): a form is compared casefolded, its combining marks dropped, and each letter mapped to its confusion class. The classes are what readers and the text layers have been seen to confuse, each with its attestation; they are closed transitively at load (ł joins the tall-l and barred-l classes).",
