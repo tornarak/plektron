@@ -27,6 +27,8 @@ from ..detectors import (
     suggest_native_forms,
 )
 from ..dispatch import sync_all
+from ..judgements import FIELDS as JUDGEMENTS
+from ..judgements import PAIRS
 from ..layout import repo_root, stem_for
 from ..lines import (
     LINE_SHEET_H,
@@ -111,12 +113,16 @@ FIELD_HELP = ("which field of the line to act on (default text). Applies to "
               "since an unknown class reads downstream as no class at all. "
               "`native` lists the line's native forms as read off the scan, space "
               "separated — every one, including those no glyph marks, since "
-              "those are the ones no rule can find")
+              "those are the ones no rule can find. The rest are judgements beside the "
+              "line (`harness/judgements.py`): `misprint` (`teh => the`), `as_printed` "
+              "(`form => how it is known`), `language`, `meaning` and `breakdown` "
+              "(`form => what the page says`), several pairs with ` | ` between; `swapped` "
+              "the next line's index; `broken` the whole word")
 
 #: A proposal line's fields. `native` is the reader's list of the line's native
 #: forms: a rule finds the ones that carry notation, and only a reader finds an
 #: unmarked one (`терк-арм`, 1-022), so the list is the reader's to write.
-FIELDS = ("text", "resolved", "note", "class", "native")
+FIELDS = ("text", "resolved", "note", "class", "native", *JUDGEMENTS)
 
 
 def _which(v: str) -> str:
@@ -1629,10 +1635,12 @@ def run_set(a) -> int:
         raise ValueError('stdin must be a non-empty {"line": "text"} object, not '
                          f"{type(values).__name__}")
     bad = sorted(k for k, v in values.items()
-                 if not str(k).isdigit() or not isinstance(v, str))
+                 if not str(k).isdigit()
+                 or not isinstance(v, (str, dict) if a.field in PAIRS else str))
     if bad:
         raise ValueError(f"{', '.join(bad[:5])}: every key is a line index and "
-                         "every value is the field's text")
+                         "every value is the field's text"
+                         + (", or its pairs as an object" if a.field in PAIRS else ""))
     out(a, set_proposal_fields(_path(a), values, a.field, a.root))
     return 0
 

@@ -1124,7 +1124,7 @@ def native_corpus_context(root: Path = Path("."),
     **A token is its stem** (`marks.stem`): where the text marks off a prose ending
     (the *Materials*' `Ајӈан̀ва́т’омъ`), the native form is what precedes it.
 
-    **Under `prose_stands`, a line's `native` list selects too** (`native_listed`): the
+    **A line's `native` list selects too** (`native_listed`): the
     1900 notation leaves many forms unmarked (`терк-арм` is all Russian letters). The
     glyphs are still a human's, since a line listing a native form never stands and
     reached `gt/ocr/` through a decision; that it is native is the reader's claim, which
@@ -1194,14 +1194,11 @@ def _is_listed(tok: str, word: dict, lists: dict, cut: Callable[[str], str]) -> 
 def native_listed(root: Path = Path("."),
                   cut: Callable[[str], str] | None = None) -> dict[str, dict[int, set]]:
     """`{ref: {line index: {stem, …}}}`: the forms each restored page's reading
-    listed in `native`, stemmed. Empty for a text without `prose_stands`.
+    listed in `native`, stemmed.
 
     A *selection* over ratified text, never a spelling: a listed form the restored line
     does not contain selects nothing, and `native_unmatched` says so.
     """
-    from .layout import prose_stands
-    if not prose_stands(root):
-        return {}
     from .marks import stemmer
     from .review import load_proposal, proposal_path
     cut = cut or stemmer(root)

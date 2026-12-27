@@ -441,6 +441,22 @@ def _named_key_issues(idx: str, rec: dict, text: str, root: Path,
     return out
 
 
+def _said(value, field: str, root: Path | None):
+    """What a judgement field stores for a value given on the command line: the pairs it
+    spells, a key in one written out; or the one line or word it names (`judgements`)."""
+    from . import judgements
+    if field in judgements.SINGLES:
+        return unicodedata.normalize("NFD", str(value))
+    pairs = value if isinstance(value, dict) else judgements.parse(value)
+    return {_form(k, root): _form(v, root) for k, v in pairs.items()}
+
+
+def _form(value: str, root: Path | None) -> str:
+    if not isinstance(value, str):
+        raise ValueError(f"{value!r} is not text")
+    return unicodedata.normalize("NFD", _expanded(value, "native", root)[0])
+
+
 def _expanded(value: str, field: str, root: Path | None) -> tuple[str, str | None]:
     """`(expanded, as typed)` for a reading holding `{key}` or `{?key}`, else
     `(value, None)`. Raises `ValueError` where one does not resolve.
@@ -490,9 +506,9 @@ def set_field(path: Path, line: str, field: str, value: str,
     _src = path.read_text(encoding="utf-8")
     data = json.loads(_src)
     rec = data.setdefault("lines", {}).setdefault(line, {})
-    text, typed = _expanded(_validated(field, value), field, root)
+    text, typed = _value(value, field, root)
     before = rec.get(field)
-    _put(rec, field, unicodedata.normalize("NFD", text))
+    _put(rec, field, text)
     _set_as_typed(rec, field, typed)
     _write_json(path, data, _src,
                 {"by": "reading set", "field": field,
@@ -501,7 +517,18 @@ def set_field(path: Path, line: str, field: str, value: str,
             "expanded": typed or ""}
 
 
-def _put(rec: dict, field: str, value: str) -> None:
+def _value(value, field: str, root: Path | None):
+    """`(what the field stores, as typed)` for a value given to `reading set`."""
+    from . import judgements
+    if field in judgements.FIELDS:
+        return _said(value, field, root), None
+    if not isinstance(value, str):
+        raise ValueError(f"{value!r}: `{field}` takes text")
+    text, typed = _expanded(_validated(field, value), field, root)
+    return unicodedata.normalize("NFD", text), typed
+
+
+def _put(rec: dict, field: str, value) -> None:
     """Write a line's field; **an empty value removes any field but `text`.**
 
     An empty `text` is a reading (the line is blank), so it is kept. An empty `class`,
@@ -545,14 +572,13 @@ def set_fields(path: Path, values: dict, field: str,
     resolved = {}
     for line, value in values.items():
         try:
-            resolved[str(line)] = _expanded(_validated(field, value), field, root)
+            resolved[str(line)] = _value(value, field, root)
         except ValueError as e:
             raise ValueError(f"line {line}: {e}") from e
     edits = []
     for line in sorted(values, key=lambda k: (len(k), k)):
         rec = lines.setdefault(str(line), {})
-        text, typed = resolved[str(line)]
-        new = unicodedata.normalize("NFD", text)
+        new, typed = resolved[str(line)]
         before = rec.get(field)
         after = new if new or field == "text" else None
         (same if before == after else changed).append(str(line))
@@ -772,6 +798,8 @@ def replace_in_field(path: Path, line: str, field: str, old: str, new: str,
     rec = data.get("lines", {}).get(line)
     if rec is None:
         raise KeyError(f"no line {line!r} in {path}")
+    if not isinstance(rec.get(field, ""), str):
+        raise ValueError(f"`{field}` holds pairs, not text: write it again with --value")
     text = unicodedata.normalize("NFD", rec.get(field, ""))
     old_n = unicodedata.normalize("NFD", old)
     new_n = unicodedata.normalize("NFD", new)
@@ -829,9 +857,14 @@ def line_codepoints(path: Path, line: str | None = None,
         rec = lines.get(line)
         if rec is None:
             raise KeyError(f"no line {line!r} in {path}")
-        return [{"line": line, **r} for r in spot_check(rec.get(field, ""))]
+        return [{"line": line, **r} for r in spot_check(_as_text(rec.get(field, "")))]
     return [{"line": k, **r} for k, rec in lines.items()
-            for r in spot_check(rec.get(field, ""))]
+            for r in spot_check(_as_text(rec.get(field, "")))]
+
+
+def _as_text(value) -> str:
+    """A field as one string: the pairs a judgement holds, in order."""
+    return " ".join(f"{k} {v}" for k, v in value.items()) if isinstance(value, dict) else value
 
 
 def check(path: Path, ref: str | None = None, root: Path = Path("."),
@@ -890,6 +923,8 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
     # a handle whose key comes from a sibling is legitimate.
     if lex_all is None:
         lex_all = _lexicon_loader(root, ())
+    from .judgements import issues as judgement_issues
+    out += judgement_issues(data.get("lines", {}), root)
     for idx, rec in sorted(data.get("lines", {}).items(), key=key_order):
         # A line with no `text` key is not a blank line, which is keyed `""`: some other
         # field was set on it and it was never keyed (a note on a line, `1-063` l12).
@@ -1191,6 +1226,7 @@ def fix(path: Path, root: Path | None = None) -> dict:
     replaced: whether 'A' was meant as ᴀ or is a genuine capital is a reading judgement,
     where ring below for dot below is a slip.
     """
+    from . import judgements
     _src = path.read_text(encoding="utf-8")
     data = json.loads(_src)
     changed, edits = [], []
@@ -1223,6 +1259,13 @@ def fix(path: Path, root: Path | None = None) -> dict:
             rec["native"] = unicodedata.normalize("NFD", native)
             edits.append({"line": idx, "from": typed, "to": rec["native"]})
             changed.append({"line": idx, "replaced": typed, "with": rec["native"]})
+        for f in judgements.PAIRS:
+            if not isinstance(pairs := rec.get(f), dict) or "{" not in "".join(
+                    f"{k}{v}" for k, v in pairs.items()):
+                continue
+            rec[f] = _said(pairs, f, root)
+            edits.append({"line": idx, "field": f, "from": pairs, "to": rec[f]})
+            changed.append({"line": idx, "replaced": " ".join(pairs), "with": " ".join(rec[f])})
 
     for idx, rec in data.get("lines", {}).items():
         text = rec.get("text", "")

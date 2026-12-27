@@ -29,7 +29,6 @@ from collections.abc import Callable, Collection
 from pathlib import Path
 
 from .detectors import native_corpus_context, native_unmatched
-from .layout import prose_stands
 from .marks import (
     fold,
     form_from_key,
@@ -723,14 +722,11 @@ def _result(queries: list[str], split: list[str], min_pages: int, idx: dict,
         "min_pages": min_pages,
         "forms_indexed": sum(len(b["forms"]) for b in idx["buckets"].values()),
         # **Stated on every run, because an empty result is not a corpus-wide negative**:
-        # the selection requires an inventory glyph. Under `prose_stands` the reading
-        # pass's `native` list selects too (`detectors.native_corpus_context`).
+        # the selection requires an inventory glyph, or the page's reader to have listed
+        # the form in `native` (`detectors.native_corpus_context`).
         "floor": ("forms carrying no inventory glyph are indexed only where a "
                   "restored page's reading listed them as native; an empty result "
-                  "is not evidence the corpus lacks the word"
-                  if prose_stands(root) else
-                  "forms carrying no inventory glyph are invisible to this index; "
-                  "an empty result is not evidence the corpus lacks the word"),
+                  "is not evidence the corpus lacks the word"),
         # Distinct forms, not occurrences.
         "unkeyable": len(idx["unkeyable"]),
         # Listed native forms no restored line spells: the editor corrected them,

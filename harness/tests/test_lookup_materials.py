@@ -358,3 +358,12 @@ def test_a_compound_whose_every_part_is_ratified_elsewhere_says_so(text):
     # The page that ratified both parts is not told it has seen them.
     own = _native_status(REF, {0: {"native": nfd("Ајӈан̀ва́т-арм")}}, text)
     assert own[0][0]["status"] == "new"
+
+
+def test_a_readers_list_counts_in_a_book_without_the_prose_ruling(text):
+    """*The Chukchee* carries no `prose_stands`; an unmarked word its reader listed is
+    native there too."""
+    pj = json.loads((text / "project.json").read_text(encoding="utf-8"))
+    del pj["prose_stands"]
+    (text / "project.json").write_text(json.dumps(pj))
+    assert nfd("терк-арм-ора́wеðат") in _forms(text)[0]
