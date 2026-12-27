@@ -19,7 +19,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-from . import addresses, entities, langs, pictures
+from . import addresses, entities, langs, names, pictures
 from .layout import native_langs, shared
 from .refs import norm_ref
 
@@ -216,12 +216,12 @@ def _link_rows(text: str, at: str = "") -> list[dict]:
     return rows
 
 
-def parse(text: str, where: str = "") -> dict:
+def parse(text: str, where: str = "", root: Path = Path(".")) -> dict:
     """One annotation file's text → its record. Raises `Malformed` on anything unclear.
 
     NFD on read, since the file is hand-maintained.
     """
-    text = unicodedata.normalize("NFD", text)
+    text = unicodedata.normalize("NFD", names.read(text, root, ANNDIR, where))
     at = f"{where}: " if where else ""
     m = _HDR.search(text)
     if not m:
@@ -382,6 +382,7 @@ def set_status(text: str, status: str, where: str = "") -> str:
     raise Malformed(f"{at}no `- status:` line to move")
 
 
+@names.one_look()
 def load(root: Path = Path(".")) -> dict[str, dict]:
     """Every annotation, keyed by identity. An absent store is `{}`, never an error."""
     out: dict[str, dict] = {}
@@ -389,7 +390,7 @@ def load(root: Path = Path(".")) -> dict[str, dict]:
     if not base.is_dir():
         return out
     for path in sorted(base.glob("*/*.md")):
-        rec = parse(path.read_text(encoding="utf-8"), str(path))
+        rec = parse(path.read_text(encoding="utf-8"), str(path), root)
         rec |= {"dir_class": path.parent.name, "stem": path.stem, "path": path}
         out[rec["id"]] = rec
     return out
@@ -460,6 +461,7 @@ def for_page(store: dict[str, dict], ref: str,
     return _placed(hits)
 
 
+@names.one_look()
 def check(root: Path = Path("."), tick=None) -> dict:
     """The store gate: every file parses, and every target it names resolves.
 
@@ -478,12 +480,16 @@ def check(root: Path = Path("."), tick=None) -> dict:
             f"its class's directory, {'/ or '.join(sorted(ANNOTATION_CLASSES))}/. "
             f"Nothing reads this file")
 
+    doubtful: list[dict] = []
     for path in sorted(base.glob("*/*.md")) if base.is_dir() else []:
         if tick:
             tick()
         try:
-            rec = parse(path.read_text(encoding="utf-8"), str(path))
-        except Malformed as exc:
+            text = path.read_text(encoding="utf-8")
+            rec = parse(text, str(path), root)
+            errors += names.loose(text, root, ANNDIR, str(path))
+            doubtful += names.doubtful(text, root, ANNDIR, str(path))
+        except (Malformed, names.Unnamed) as exc:
             errors.append(str(exc))
             continue
         if rec["class"] != path.parent.name:
@@ -576,6 +582,7 @@ def check(root: Path = Path("."), tick=None) -> dict:
         "links": sum(len(v["links"]) for v in store.values()),
         "proposed": proposed,
         "unused_links": sorted(unused),
+        "doubtful": doubtful,
         "errors": errors,
         "ok": not errors,
     }

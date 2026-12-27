@@ -1,4 +1,4 @@
-# place:yanrakenot — Yanřaˊkê-not
+# place:yanrakenot — {Yanr^a'ke+-not}
 
 - status: ratified
 - within: land:chukchi-peninsula
@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Yanřaˊkê-not | ckt | yes | |
+| {Yanr^a'ke+-not} | ckt | yes | |
 
 ## gloss
 

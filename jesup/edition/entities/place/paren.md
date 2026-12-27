@@ -18,7 +18,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Poiˊtɪn | ckt | yes | |
+| {Poi'ti_n} | ckt | yes | |
 | Парень | ru | yes | |
 | Paren | | yes | the romanized Russian name |
 

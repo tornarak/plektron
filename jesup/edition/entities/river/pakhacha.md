@@ -16,7 +16,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Pakhacha | | yes | |
-| Poqaˊč | ckt | yes | |
+| {Poqa'c^} | ckt | yes | |
 | Poqach | | yes | |
 | Похача | ru | yes | |
 

@@ -29,7 +29,7 @@
 |---|---|---|---|
 | мысъ Дежневъ | ru | yes | |
 | мысъ Вежневъ | ru | yes | |
-| Пэ́эк | ckt | yes | |
+| {chukchi-materials:Pe_1'e_1k} | ckt | yes | |
 
 ## gloss
 

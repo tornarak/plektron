@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Akaˊnên | ckt | yes | |
-| Akaˊnik | ypk | yes | |
+| {Aka'ne+n} | ckt | yes | |
+| {Aka'nik} | ypk | yes | |
 
 ## gloss
 

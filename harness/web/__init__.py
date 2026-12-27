@@ -147,6 +147,7 @@ def create_app(root: Path = Path("."), sessions: Sessions | None = None,
 
     _install_port_scope(app)
     _install_revalidate(app)
+    _install_one_look(app)
     errors.install(app, editor)
     return app
 
@@ -165,6 +166,19 @@ def _install_revalidate(app: FastAPI) -> None:
         resp = await call_next(request)
         resp.headers.setdefault("cache-control", "no-cache")
         return resp
+
+
+def _install_one_look(app: FastAPI) -> None:
+    """A request that only reads asks once whether a book's text has changed: a page asks
+    the stores for the encyclopedia dozens of times (`names.one_look`)."""
+    from ..names import one_look
+
+    @app.middleware("http")
+    async def _one_look(request, call_next):
+        if request.method not in ("GET", "HEAD"):
+            return await call_next(request)
+        with one_look():
+            return await call_next(request)
 
 
 def _install_port_scope(app: FastAPI) -> None:

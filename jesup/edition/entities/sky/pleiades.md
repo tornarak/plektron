@@ -14,7 +14,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Pleiades | en | yes | |
-| Ñaus˙qaǰoˊmkɪn | ckt | yes | |
+| {N~aus*qaj^o'mki_n} | ckt | yes | |
 
 ## gloss
 

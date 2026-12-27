@@ -12,9 +12,9 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Čaˊačên | ckt | yes | |
+| {C^a'ac^e+n} | ckt | yes | |
 | Chuvantzy | | once | the book's spelling |
-| Aˊtal-taˊn˙ñɪtan | ckt | yes | |
+| {A'tal-ta'n*n~i_tan} | ckt | yes | |
 
 ## aliases: chukchi-materials
 

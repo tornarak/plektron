@@ -17,9 +17,9 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Neˊs˙qᴀn | ckt | yes | |
-| Neˊᵋs˙qᴀn | ckt | yes | |
-| Naˊs˙kok | ypk | yes | |
+| {Ne's*qa_n} | ckt | yes | |
+| {Ne'e_1s*qa_n} | ckt | yes | |
+| {Na's*kok} | ypk | yes | |
 
 ## gloss
 

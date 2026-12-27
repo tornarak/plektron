@@ -12,18 +12,30 @@ exception is a single letter of the notation, named by itself.)
     {chukchi:key}        another book's, by its `stem`
     {=text}              these characters as they are: a name no book prints
 
+**A file edited by hand keeps the key**: a stored copy of the form could be
+garbled by whoever edits beside it, and would outlive a correction of the page. The store's
+parser reads it through `read`, its writers write through `stored`, and `loose` is its
+gate's. In such a file a name is taken word by word, and an unqualified one is a word of
+the store's own book (`layout.store_text`), whichever is being built.
+
 Reading a page is `harness/lookup.py`'s, and offers the ground truth alone; the words here
 are the text's, a page published unreviewed included.
 """
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
+from collections.abc import Callable, Iterable, Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
-from . import keying, layout
+from . import keying, layout, provenance
+from .atomic import write_atomic
 from .detectors import EDGE_PUNCT
 from .marks import MARK_TOKENS, form_from_key, handle_key, handle_table, reduction
 from .refs import norm_ref
@@ -36,6 +48,8 @@ _TWO_PART = frozenset(unicodedata.normalize("NFD", c) for c in "йЙёЁ")
 _PUNCT = "".join(c for c in EDGE_PUNCT if c not in "-!")
 _NAME = re.compile(r"\{([^{}|\n]*)\}")
 _MARKER = re.compile(r"\{\{[^{}|]+\|[^{}]+\}\}")
+#: The words of a book's text by name, kept because gathering them reads every page.
+WORDS = "mz/names.json"
 #: Under this many bare letters, two words alike but for marks are chance.
 _NEAR_MIN = 4
 
@@ -122,9 +136,13 @@ def _script_at(root: Path) -> _Script:
     return _Script(root)
 
 
-def _script(root: Path) -> _Script:
+def _whole(root: Path) -> Path:
     root = Path(root)
-    return _script_at(root if root.is_absolute() else root.resolve())
+    return root if root.is_absolute() else root.resolve()
+
+
+def _script(root: Path) -> _Script:
+    return _script_at(_whole(root))
 
 
 def ordinary(text: str, root: Path) -> bool:
@@ -150,20 +168,84 @@ def _pieces(word: str, root: Path) -> set[str]:
     return _script(root).pieces(word)
 
 
+_KEPT: dict[Path, tuple[str, dict[str, set[str]]]] = {}
+_LOOKED: ContextVar[dict[tuple, Any] | None] = ContextVar("_LOOKED", default=None)
+
+
+@contextmanager
+def one_look() -> Iterator[None]:
+    """Look once at whether a book's text has changed, until the block exits: a store holds
+    hundreds of keys. This thread's or request's alone, unlike `text.held`."""
+    if _LOOKED.get() is not None:
+        yield
+        return
+    token = _LOOKED.set({})
+    try:
+        yield
+    finally:
+        _LOOKED.reset(token)
+
+
+def glance(root: Path) -> str:
+    """`text.glance`, once within `one_look`."""
+    from . import text
+    return _once(text.glance, _whole(root))
+
+
+def _once(fn: Callable, *args: Any) -> Any:
+    looked = _LOOKED.get()
+    if looked is None:
+        return fn(*args)
+    if (at := (fn, *args)) not in looked:
+        looked[at] = fn(*args)
+    return looked[at]
+
+
 def _vocabulary(root: Path) -> dict[str, set[str]]:
-    """`{name: forms}` over every word of the book's text and captions. Kept on the
-    `Book`, so it goes when the text changes."""
+    """`{name: forms}` over every word of the book's text and captions, gathered again when
+    the text has changed, or the code that builds it. `text.glance` answers for most calls;
+    where it moves, `WORDS` still holds if what it was gathered from does."""
+    from .text import _stamp
+    root = _whole(root)
+    seen = glance(root)
+    if (had := _KEPT.get(root)) and had[0] == seen:
+        return had[1]
+    p = root / WORDS
+    try:
+        rec = json.loads(p.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        rec = {}
+    code = _code()
+    if (rec.get("glance"), rec.get("code")) != (seen, code):
+        if (now := _stamp(root), code) != (rec.get("text"), rec.get("code")):
+            rec = {"words": {n: sorted(f) for n, f in sorted(_gathered(root).items())}}
+        rec = {"by": provenance.encode(provenance.Producer(
+                   step="harness.names", label="the book's words by name", kind="rule",
+                   version=provenance.SCHEMA)),
+               "glance": seen, "text": now, "code": code, "words": rec["words"]}
+        write_atomic(p, json.dumps(rec, ensure_ascii=False) + "\n")
+    words = {n: set(f) for n, f in rec["words"].items()}
+    _KEPT[root] = seen, words
+    return words
+
+
+@lru_cache(maxsize=1)
+def _code() -> str:
+    """The modules a text may be built by, as they stand."""
+    from .text import _digest
+    return _digest(sorted((p.name, (st := p.stat()).st_size, st.st_mtime_ns)
+                          for p in Path(__file__).parent.glob("*.py")))
+
+
+def _gathered(root: Path) -> dict[str, set[str]]:
     from .text import book
-    b = book(root)
-    if "names" not in b.__dict__:
-        s = _script(root)
-        words = {t for _, ws in _runs(b) for t in ws}
-        out: dict[str, set[str]] = {}
-        for form in {f for w in words for f in s.pieces(w)}:
-            for n in s.names(form):
-                out.setdefault(n, set()).add(form)
-        b.__dict__["names"] = out
-    return b.__dict__["names"]
+    s = _script(root)
+    words = {t for _, ws in _runs(book(root)) for t in ws}
+    out: dict[str, set[str]] = {}
+    for form in {f for w in words for f in s.pieces(w)}:
+        for n in s.names(form):
+            out.setdefault(n, set()).add(form)
+    return out
 
 
 def _broken(root: Path) -> dict[str, str]:
@@ -343,25 +425,29 @@ class Expansion:
     refused: list[str] = field(default_factory=list)
 
 
+def _bared(form: str, root: Path) -> str:
+    from .lookup import bare
+    table = _script(root).table
+    return (reduction(form, table) if table.reduces else bare(key_of(form, root) or form)
+            ).casefold()
+
+
+@lru_cache(maxsize=4)
+def _reduced(root: Path, _seen: str) -> dict[str, dict[str, str]]:
+    """`{bare letters: {key: form}}` over the book's forms in the notation."""
+    out: dict[str, dict[str, str]] = {}
+    for n, forms in _vocabulary(root).items():
+        for f in forms:
+            if n.isascii() and not ordinary(f, root):
+                out.setdefault(_bared(f, root), {})[n] = f
+    return out
+
+
 def _near(word: str, root: Path, old: frozenset[str] = frozenset()) -> str:
     """The key of a book form that `word` differs from in its marks alone, or `""`; never
     of one in `old`, which `word` may be there to correct. Compared by key where the table
     has no confusion classes: a small cap is its letter there, and no ASCII in the form."""
-    from .lookup import bare
-    from .text import book
-    table = handle_table(root)
-
-    def red(s: str) -> str:
-        return (reduction(s, table) if table.reduces else bare(key_of(s, root) or s)
-                ).casefold()
-    kept = book(root).__dict__
-    if "reduced" not in kept:
-        kept["reduced"] = {}
-        for n, forms in _vocabulary(root).items():
-            for f in forms:
-                if n.isascii() and not ordinary(f, root):
-                    kept["reduced"].setdefault(red(f), {})[n] = f
-    want = red(word)
+    want = _bared(word, root)
     if len(want) < _NEAR_MIN:
         return ""
 
@@ -374,7 +460,8 @@ def _near(word: str, root: Path, old: frozenset[str] = frozenset()) -> str:
         n, f = hit
         return f != word, sum(a.isupper() != b.isupper()
                               for a, b in zip(letters(n), as_written, strict=False))
-    got = [(n, f) for n, f in kept["reduced"].get(want, {}).items() if f not in old]
+    got = [(n, f) for n, f in _reduced(_whole(root), glance(root)).get(want, {}).items()
+           if f not in old]
     return min(got, key=far)[0] if got else ""
 
 
@@ -382,12 +469,12 @@ def _printed(form: str, root: Path) -> bool:
     return any(form in _vocabulary(root).get(n, ()) for n in _names(form, root))
 
 
-def _typed(form: str, root: Path, printed_ok: bool) -> str:
+def _typed(form: str, root: Path) -> str:
     """Why a form typed outright is refused, or `""`."""
     for r in [root, *(r for r in _books(root).values() if layout.stem(r) != layout.stem(root))]:
         if _printed(form, r):
             k = key_of(form, r)
-            if printed_ok or not k:
+            if not k:
                 return ""
             book_ = "" if layout.stem(r) == layout.stem(root) else layout.stem(r) + ":"
             return f"{form} is typed: write {{{book_}{k}}}"
@@ -397,14 +484,13 @@ def _typed(form: str, root: Path, printed_ok: bool) -> str:
                f"; if it is a name from elsewhere write {{={form}}}"))
 
 
-def _typed_in(text: str, root: Path, printed_ok: bool = False,
-              old: frozenset[str] = frozenset()) -> list[str]:
+def _typed_in(text: str, root: Path, old: frozenset[str] = frozenset()) -> list[str]:
     """Why each form typed outright in `text` is refused, but for those in `old`."""
     out = []
     for a, b in _segments(text, root):
         form = text[a:b].strip("-!")
         if not ordinary(form, root) and form not in old and (
-                why := _typed(form, root, printed_ok)):
+                why := _typed(form, root)):
             out.append(why)
     return out
 
@@ -413,11 +499,12 @@ def _bare_keys(typed: str, root: Path, allowed: str) -> list[str]:
     """Each key standing in prose without its braces, whatever hangs on it: a possessive, a
     plural, a quote mark, a hyphen and an English word. Only a key some form of the book
     has, so English holding an apostrophe or a colon is not one."""
-    out, words = [], _vocabulary(root)
+    out, words = [], None
     for run in re.findall(r"[^\s\0{}|\[\]\"“”«»‘’`<>/…]+", typed):
         w = run.strip(EDGE_PUNCT)
         if not w.isascii() or w in allowed or not any(c in MARK_TOKENS + "_" for c in w):
             continue
+        words = _vocabulary(root) if words is None else words
         core = w.strip("_'")
         tries = [w, core, core.removesuffix("'s"), core.removesuffix("s"), *core.split("-")]
         if k := next((t for t in tries if any(c in MARK_TOKENS + "_" for c in t)
@@ -433,6 +520,14 @@ def form(root: Path, name: str) -> str:
     if name in _broken(root):
         return anywhere(root, name)         # refused there: no form of its own
     return _resolve(name, root)[0]
+
+
+def _qualified(name: str, root: Path) -> tuple[Path, str]:
+    """`chukchi:key` as that book and the key in it; any other name as this one's."""
+    for stem, r in sorted(_once(_books, root).items(), key=lambda kv: -len(kv[0])):
+        if name.startswith(stem + ":"):
+            return r, name[len(stem) + 1:]
+    return root, name
 
 
 def _resolve(name: str, root: Path, old: frozenset[str] = frozenset(),
@@ -452,9 +547,9 @@ def _resolve(name: str, root: Path, old: frozenset[str] = frozenset(),
             if not ordinary(seg, root) and (near := _near(seg, root, old)):
                 raise Unnamed(f"{{{name}}}: the book has {{{near}}}, the same letters")
         return text, True
-    for stem, r in sorted(_books(root).items(), key=lambda kv: -len(kv[0])):
-        if name.startswith(stem + ":"):
-            return anywhere(r, name[len(stem) + 1:]), False
+    book_, key = _qualified(name, root)
+    if key != name:
+        return anywhere(book_, key), False
     if line:
         return on_line(root, *line, name, printed=True), False
     if name not in _vocabulary(root) and (part := _broken(root).get(name)):
@@ -463,17 +558,15 @@ def _resolve(name: str, root: Path, old: frozenset[str] = frozenset(),
 
 
 def expand(text: str, root: Path, allowed: str = "", markers: bool = False,
-           in_place: bool = False, line: tuple[str, str] | None = None) -> Expansion:
+           line: tuple[str, str] | None = None) -> Expansion:
     """Prose with every name made its form, or why not.
 
     `allowed` is the text already stored where this goes: a form standing there may be kept
     as it is, and `{=…}` may correct one. `line` is a `(ref, line id)` the names are read
-    off, as the print has it. `markers` lets the English's `{{printed|English}}` stand. `in_place` is for a
-    file edited where it lives, in which a form this wrote last time cannot be told from a
-    typed one: a form some book prints exactly is let through."""
+    off, as the print has it. `markers` lets the English's `{{printed|English}}` stand."""
     from .text import held
     with held():
-        return _expand(text, root, allowed, markers, in_place, line)
+        return _expand(text, root, allowed, markers, line)
 
 
 @lru_cache(maxsize=64)
@@ -482,7 +575,7 @@ def _forms_in(text: str, root: Path) -> frozenset[str]:
     return frozenset(text[a:b].strip("-!") for a, b in _segments(text, root))
 
 
-def _expand(text: str, root: Path, allowed: str, markers: bool, in_place: bool,
+def _expand(text: str, root: Path, allowed: str, markers: bool,
             line: tuple[str, str] | None) -> Expansion:
     was = text
     text = _nfd(text)
@@ -508,7 +601,7 @@ def _expand(text: str, root: Path, allowed: str, markers: bool, in_place: bool,
     out.append(text[at:])
     rest.append(text[at:])
     typed = "".join(rest)
-    refused += _typed_in(typed, root, in_place, old)
+    refused += _typed_in(typed, root, old)
     refused += _bare_keys(typed, root, allowed)
     done = "".join(out)
     left = _MARKER.sub("", done) if markers else done
@@ -517,3 +610,121 @@ def _expand(text: str, root: Path, allowed: str, markers: bool, in_place: bool,
     if refused:
         return Expansion(was, refused=list(dict.fromkeys(refused)))
     return Expansion(done, named, unprinted)
+
+
+# ------------------------------------------------------------ files edited by hand
+
+def naming(paths: Iterable[Path], root: Path, store: str) -> str:
+    """What the names in a store's files stand for now: the part of a cache's key that the
+    files themselves are not."""
+    from .text import _digest
+    said = []
+    for p in paths:
+        text = p.read_text(encoding="utf-8")
+        if "{" in text:
+            try:
+                said.append(read(text, root, store, str(p)))
+            except Unnamed as e:
+                said.append(str(e))
+    return _digest(said)
+
+
+def plain(text: str) -> str:
+    """`text` with `{=…}` as what it holds, and every other name left out."""
+    return _NAME.sub(lambda m: _nfd(m[1][1:].strip()) if m[1].startswith("=") else "", text)
+
+
+def read(text: str, root: Path, store: str, where: str = "") -> str:
+    """A hand-edited file's text, each name in it made its form. `store` is the store's
+    path under its text. Raises `Unnamed` with the line of every name that reaches no one
+    word, and of a brace that holds none: a page shows neither."""
+    if "{" not in text and "}" not in text:
+        return text
+    home, out, bad = _once(layout.store_text, root, store), [], []
+
+    def form(m: re.Match) -> str:
+        name = " ".join(m[1].split())
+        if name.startswith("=") and name[1:].strip():
+            return name[1:].strip()
+        book_, key = _qualified(name, home)
+        try:
+            return " ".join([anywhere(book_, w) for w in key.split()] or [anywhere(book_, "")])
+        except Unnamed as e:
+            bad.append(f"{where}:{i}: {e}")
+            return m[0]
+    for i, line in enumerate(_nfd(text).split("\n"), 1):
+        n = len(bad)
+        out.append(_NAME.sub(form, line))
+        left = _MARKER.sub("", out[-1])
+        if len(bad) == n and ("{" in left or "}" in left):
+            bad.append(f"{where}:{i}: a brace that holds no name: a form is {{key}}")
+    if bad:
+        raise Unnamed("; ".join(bad))
+    return "\n".join(out)
+
+
+def loose(text: str, root: Path, store: str, where: str = "") -> list[str]:
+    """What a hand-edited file may not hold outside braces, by line: a rare form, and a key.
+    A word a book prints and no key spells (`séance`) stands as printed."""
+    home = _once(layout.store_text, root, store)
+    return [f"{where}:{i}: {why}"
+            for i, line in enumerate(_nfd(text).split("\n"), 1)
+            for typed in (_NAME.sub("\0", line),)
+            for why in (*(() if typed.isascii() else _typed_in(typed, home)),
+                        *_bare_keys(typed, home, ""))]
+
+
+def doubtful(text: str, root: Path, store: str, where: str = "") -> list[dict]:
+    """Each `{=…}` that differs from a book's word in its marks alone, and is no book's
+    word: a name from elsewhere, or a native word garbled."""
+    if "{=" not in text:
+        return []
+    home = _once(layout.store_text, root, store)
+    books = sorted(_books(home).items(), key=lambda kv: kv[1] != Path(home))
+    out = []
+    for i, line in enumerate(_nfd(text).split("\n"), 1):
+        for m in _NAME.finditer(line):
+            if not m[1].startswith("="):
+                continue
+            for a, b in _segments(m[1], home):
+                w = m[1][a:b].strip("-!")
+                if ordinary(w, home) or any(_printed(w, r) for _, r in books):
+                    continue
+                out += [{"at": f"{where}:{i}", "form": w, "like": f"{{{s}:{k}}}"}
+                        for s, r in books if (k := _near(w, r))][:1]
+    return out
+
+
+def stored(text: str, root: Path, store: str) -> str:
+    """`text` as a hand-edited file holds it: each rare form outside braces as the name
+    `read` takes back to it, and what is in braces already as it stands."""
+    home = _once(layout.store_text, root, store)
+    others = {s: r for s, r in _books(home).items() if s != layout.stem(home)}
+
+    def name(form: str) -> str:
+        printed = False
+        for pre, r in [("", home), *((s + ":", r) for s, r in others.items())]:
+            k = key_of(form, r)
+            if k and _vocabulary(r).get(k) == {form}:
+                return f"{{{pre}{k}}}"
+            printed = printed or _printed(form, r)
+        parts = [p if ordinary(p, home) else name(p)
+                 for p in (re.split("(-)", form) if "-" in form and not printed else ())]
+        if parts and not any(p.startswith("{=") for p in parts):
+            return "".join(parts)            # a compound of ours: `{ke'let}-folk`
+        return form if printed else f"{{={form}}}"
+
+    def keys(part: str) -> str:
+        out, at = [], 0
+        for a, b in _segments(part, home):
+            form = part[a:b].strip("-!")
+            if not ordinary(form, home):
+                i = a + part[a:b].index(form)
+                out += [part[at:i], name(form)]
+                at = i + len(form)
+        return "".join([*out, part[at:]])
+    parts, at = [], 0
+    for m in re.finditer(f"{_MARKER.pattern}|{_NAME.pattern}", text):
+        parts += [keys(text[at:m.start()]), m[0]]
+        at = m.end()
+    return "".join([*parts, keys(text[at:])])

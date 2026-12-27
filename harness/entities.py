@@ -32,11 +32,11 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from functools import lru_cache
 from pathlib import Path
 
-from . import langs, pictures, russian
+from . import langs, names, pictures, russian
 from .chapters import slugify
 from .geo import index as geo_index
 from .langs import ALIAS_LANGS, is_known
@@ -399,13 +399,32 @@ def ratify_text(text: str, root: Path) -> str:
     return text
 
 
-def parse(text: str, where: str = "") -> dict:
-    """One entity file's text → its record. Raises `Malformed` on anything unclear.
+def written(root: Path = Path(".")) -> Iterator[str]:
+    """Each heading's and each table's names as the files spell them, a name in braces
+    left out unless it is `{=…}`. **Reads no key**, since the book's text is built from
+    this and a key is read against that text."""
+    for p in sorted(ent_dir(root).glob("*/*.md")):
+        text = unicodedata.normalize("NFD", p.read_text(encoding="utf-8"))
+        if m := _HDR.search(text):
+            yield names.plain(m.group(3))
+        marks = list(_SECTION.finditer(text))
+        for m, nxt in zip(marks, [*marks[1:], None], strict=True):
+            if m.group(1).split(":")[0] not in (ALIASES, "forms"):
+                continue
+            for row in _ROW.finditer(text, m.end(), nxt.start() if nxt else len(text)):
+                form = _cells(row.group(1))[0]
+                if form.lower() != "form" and not set(form) <= set("-: "):
+                    yield names.plain(form)
+
+
+def parse(text: str, where: str = "", root: Path = Path(".")) -> dict:
+    """One entity file's text → its record. Raises `Malformed` on anything unclear, and
+    `names.Unnamed` on a key that names no one word.
 
     NFD on read: the file is hand-maintained, and a precomposed letter in an alias would
     silently miss the page's decomposed one.
     """
-    text = unicodedata.normalize("NFD", text)
+    text = unicodedata.normalize("NFD", names.read(text, root, ENTDIR, where))
     at = f"{where}: " if where else ""
     m = _HDR.search(text)
     if not m:
@@ -589,6 +608,7 @@ def parse(text: str, where: str = "") -> dict:
     }
 
 
+@names.one_look()
 def load(root: Path = Path(".")) -> dict[str, dict]:
     """The whole store, keyed by identity. Absence is `{}`, not an exception.
 
@@ -602,7 +622,7 @@ def load(root: Path = Path(".")) -> dict[str, dict]:
     for p in sorted(d.glob("*/*.md")):
         if p.parent.name == DISAMBIG:
             continue            # a card's authored account, not an entry (`cards`)
-        rec = for_text(parse(p.read_text(encoding="utf-8"), where=str(p)), root)
+        rec = for_text(parse(p.read_text(encoding="utf-8"), where=str(p), root=root), root)
         rec["dir_class"] = p.parent.name
         rec["stem"] = p.stem
         rec["path"] = str(p)
@@ -846,7 +866,7 @@ _CARD_FIELD = re.compile(r"^-\s+([a-z]+):\s*(.*?)\s*$", re.M)
 CARD_SECTIONS = ("forms", "gloss")
 
 
-def parse_card(text: str, where: str = "") -> dict:
+def parse_card(text: str, where: str = "", root: Path = Path(".")) -> dict:
     """A disambiguation card file → `{id, status, title, members, forms, gloss}`.
 
     **The card is the word, stated once.** It holds the word's spellings (`## forms`, a
@@ -855,7 +875,7 @@ def parse_card(text: str, where: str = "") -> dict:
     usual sense first), and `## gloss`, the account. Each member claims each form
     (`card_claims`), so an entry's own file never repeats them. A form only one entry
     ever names stays on that entry's alias table (`Lɪˊê-taˊn˙ñɪt` is the Koryak alone)."""
-    text = unicodedata.normalize("NFD", text)
+    text = unicodedata.normalize("NFD", names.read(text, root, ENTDIR, where))
     at = f"{where}: " if where else ""
     m = re.match(r"\s*#\s+(\S+)\s*$", text, re.M)
     if not m or not m.group(1).startswith(f"{DISAMBIG}:"):
@@ -953,12 +973,13 @@ def ratify_card_text(text: str) -> str:
     return text
 
 
+@names.one_look()
 def cards(root: Path = Path(".")) -> dict[str, dict]:
     """Every authored card, `{id: card}`, from `edition/entities/disambig/`."""
     d = ent_dir(root) / DISAMBIG
     out: dict[str, dict] = {}
     for p in sorted(d.glob("*.md")) if d.is_dir() else []:
-        card = parse_card(p.read_text(encoding="utf-8"), where=str(p))
+        card = parse_card(p.read_text(encoding="utf-8"), where=str(p), root=root)
         out[card["id"]] = {**card, "path": str(p), "stem": p.stem}
     return out
 
@@ -1476,22 +1497,26 @@ def occurrences(ids, refs, store: dict, root: Path = Path("."),
     return out
 
 
+@names.one_look()
 def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
     """The store gate. Errors are defects; rows are what a reader should see.
 
     It cannot check whether an entry is *true*: that is what `status` and a human are for.
     """
     errors: list[str] = []
+    doubtful: list[dict] = []
     store: dict[str, dict] = {}
     native = frozenset().union(*map(native_langs, workspace_texts(root)))
     d = ent_dir(root)
     if d.is_dir():
         for p in ptrack(sorted(d.glob("*/*.md")), tick):
+            text = p.read_text(encoding="utf-8")
+            errors += names.loose(text, root, ENTDIR, str(p))
+            doubtful += names.doubtful(text, root, ENTDIR, str(p))
             if p.parent.name == DISAMBIG:
                 continue        # checked below, against the cards the claims derive
             try:
-                rec = for_text(parse(p.read_text(encoding="utf-8"), where=str(p)),
-                               root)
+                rec = for_text(parse(text, where=str(p), root=root), root)
             except (Malformed, ValueError) as e:
                 errors.append(str(e))
                 continue
@@ -1628,7 +1653,7 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
     # out.
     try:
         authored = cards(root)
-    except Malformed as e:
+    except (Malformed, names.Unnamed) as e:
         errors.append(str(e))
         authored = {}
     own = {i: list(r["aliases"]) for i, r in store.items()}
@@ -1768,6 +1793,7 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
                         if pictures.resolve(r, ledger)),
         "collisions": collisions,
         "picture_rows": pic_rows,
+        "doubtful": doubtful,
         "errors": errors,
         "ok": not errors,
     }

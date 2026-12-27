@@ -1,4 +1,4 @@
-# place:chenlin — Čeˊnlin
+# place:chenlin — {C^e'nlin}
 
 - status: ratified
 - within: land:chukchi-peninsula
@@ -15,16 +15,16 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Čeˊnlin | ckt | yes | |
+| {C^e'nlin} | ckt | yes | |
 
 ## gloss
 
-A settlement that had already gone when Bogoras passed: "Between Aˊčon and
-Wuteˊen, in former times, there was a small settlement, Čeˊnlin, occupied by the
-Wuteˊelɪt and the Chukchee. The greater part of its inhabitants, however,
+A settlement that had already gone when Bogoras passed: "Between {A'c^on} and
+{Wute'en}, in former times, there was a small settlement, {C^e'nlin}, occupied by the
+{Wute'eli_t} and the Chukchee. The greater part of its inhabitants, however,
 perished in the famine of 1880. The remainder turned to reindeer-breeding or
-emigrated to Wuteˊen and to St. Lawrence Island" (chukchi-1-051). The Wuteˊelɪt are the
-people of Wuteˊen, which is [[place:sirenik]].
+emigrated to {Wute'en} and to St. Lawrence Island" (chukchi-1-051). The {Wute'eli_t} are the
+people of {Wute'en}, which is [[place:sirenik]].
 
 **The exact placement is uncertain.** The coordinate above is the editor's, set
 about halfway between [[place:achchen]] and [[place:sirenik]], which is the

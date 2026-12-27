@@ -5,7 +5,7 @@ import sys
 
 from ..parallel import ptrack
 from ..render import progress
-from ._common import action, arg, group, opt, out, page_refs, refs_arg
+from ._common import action, group, opt, out, page_refs, refs_arg
 
 
 def register(cli):
@@ -28,15 +28,6 @@ def register(cli):
                "with how the project's books print its two halves elsewhere: the "
                "evidence for a row in rulings/hyphen. Writes nothing")
     refs_arg(p, all_="every page with a text")
-    p = action(g, "expand", run_expand,
-               help="turn the names in a file edited by hand into the forms they name: "
-               "`{key}`, `{chukchi:key}`, `{=…}` (`harness/names.py`). For an article, an "
-               "annotation, a lexicon note and the ruling tables no command writes. "
-               "Lists each name with its line. Exit 1 if anything is refused, and that "
-               "file is not written. A typed form passes only where a book prints "
-               "exactly it, or the file's last commit has it. Report by default")
-    arg(p, "files", nargs=-1, required=True, metavar="FILE...")
-    opt(p, "--commit", is_flag=True, help="write the files; report otherwise")
 
 
 def _pages(a):
@@ -102,72 +93,3 @@ def run_hyphens(a) -> int:
     out(a, rows)
     print(f"{len(rows)} breaks unsettled", file=sys.stderr)
     return 0
-
-
-def _last_commit(path) -> str:
-    """The file as git last had it, `""` where git has none."""
-    import subprocess
-    got = subprocess.run(["git", "show", f"HEAD:./{path.name}"], cwd=path.parent,
-                         capture_output=True, text=True, encoding="utf-8", check=False)
-    return got.stdout if got.returncode == 0 else ""
-
-
-def _let_in(path, add: list[str] | None = None) -> str:
-    """The names from elsewhere this command has written in `path`: on the page they look
-    typed, and no commit may hold them yet. Kept inside `.git`, so never in a commit and
-    never the edition's. `add` puts more there."""
-    import json
-    import subprocess
-    from pathlib import Path
-
-    from ..atomic import write_atomic
-    got = subprocess.run(["git", "rev-parse", "--absolute-git-dir"], cwd=path.parent,
-                         capture_output=True, text=True, encoding="utf-8", check=False)
-    if got.returncode != 0:
-        return ""
-    store = Path(got.stdout.strip()) / "harness-expanded.json"
-    try:
-        kept = json.loads(store.read_text(encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError):
-        kept = {}
-    if add:
-        kept[str(path)] = sorted({*kept.get(str(path), []), *add})
-        write_atomic(store, json.dumps(kept, ensure_ascii=False, indent=1) + "\n")
-    return "\n".join(kept.get(str(path), []))
-
-
-def run_expand(a) -> int:
-    from pathlib import Path
-
-    from ..atomic import write_atomic
-    from ..names import expand
-    from ..text import held
-    paths = [Path(f).resolve() for f in a.files]
-    if bad := [p for p in paths if p.suffix == ".json"]:
-        raise ValueError(f"{bad[0]}: a JSON store has a command that writes it")
-    named, unprinted, refused = [], [], []
-    with held():
-        for p in paths:
-            text, wrong = p.read_text(encoding="utf-8"), False
-            was, foreign = _last_commit(p) + "\n" + _let_in(p), []
-            lines = text.split("\n")
-            for i, line in enumerate(lines):
-                e = expand(line, a.root, allowed=was, in_place=True)
-                at = {"file": p.name, "line": i + 1}
-                named += [{**at, "name": n, "form": f} for n, f in e.named]
-                unprinted += [{**at, "form": f} for f in e.unprinted]
-                foreign += e.unprinted
-                refused += [{**at, "why": w} for w in e.refused]
-                wrong = wrong or bool(e.refused)
-                if e.named or e.unprinted:
-                    lines[i] = e.text
-            if a.commit and not wrong and (new := "\n".join(lines)) != text:
-                write_atomic(p, new)
-                if foreign:
-                    _let_in(p, foreign)
-    out(a, named, name="named")
-    if unprinted:
-        out(a, unprinted, name="unprinted", heading=True)
-    if refused:
-        out(a, refused, name="refused", heading=True)
-    return 1 if refused else 0

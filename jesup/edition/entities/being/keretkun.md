@@ -1,4 +1,4 @@
-# being:keretkun — Kereˊtkun
+# being:keretkun — {Kere'tkun}
 
 - status: ratified
 
@@ -13,8 +13,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kereˊtkun | ckt | yes | |
-| Peruˊten | ckt | yes | his name as one clad in walrus-gut |
+| {Kere'tkun} | ckt | yes | |
+| {Peru'ten} | ckt | yes | his name as one clad in walrus-gut |
 
 ## gloss
 

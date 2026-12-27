@@ -17,7 +17,7 @@
 |---|---|---|---|
 | Chikayeva | | yes | |
 | Chikayevo | | yes | |
-| Chikaˊyeva | ckt | yes | the borrowed name given back in Bogoras's notation |
+| {Chika'yeva} | ckt | yes | the borrowed name given back in Bogoras's notation |
 
 ## gloss
 

@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Nuteˊ-pɪˊnmɪn | ckt | yes | |
+| {Nute'-pi_'nmi_n} | ckt | yes | |
 
 ## gloss
 

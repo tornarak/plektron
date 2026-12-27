@@ -1,4 +1,4 @@
-# place:misqan — Mɪˊs˙qᴀn
+# place:misqan — {Mi_'s*qa_n}
 
 - status: ratified
 - within: land:chukchi-peninsula
@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Mɪˊs˙qᴀn | ckt | yes | |
+| {Mi_'s*qa_n} | ckt | yes | |
 
 ## gloss
 

@@ -1,4 +1,4 @@
-# source:ratzel-1886 — Ratzel, Stäbchenpanzer
+# source:ratzel-1886 — Ratzel, {=Stäbchenpanzer}
 
 - status: ratified
 - authority: ratzel1886
@@ -15,8 +15,8 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Ratzel | | yes | |
-| Stäbchenpanzer | | no | |
-| Ratzel, Stäbchenpanzer | | yes | |
+| {=Stäbchenpanzer} | | no | |
+| Ratzel, {=Stäbchenpanzer} | | yes | |
 
 ## gloss
 

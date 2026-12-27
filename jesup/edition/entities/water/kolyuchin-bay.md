@@ -17,7 +17,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kuluˊči Bay | | yes | |
+| {Kulu'c^i} Bay | | yes | |
 
 ## gloss
 

@@ -56,7 +56,14 @@ line to be quoted from, the forms in it stand as `{key}`. Another book's is `{ch
 An argument that is a form takes the key, braces or none; one that is prose, a title or a
 note takes `{key}` in it, and `{=…}` for a name in such letters that no book prints, which
 is let through and listed. A form typed outright, a key that names nothing and a stray
-brace are refused, and the message says what to write. Reading a page is not under this
+brace are refused, and the message says what to write.
+**A file edited by hand holds the key itself**: an entity's, an annotation's, a lexicon
+note's. The commands that write one write keys, and loading it makes each the form. An
+unqualified key there is a word of the text that holds the file, or, in a store the texts
+share, of the one `workspace.json` names as `text`, whichever text is being built. A key
+that names no word, or several, stops the load, naming the file and line. The store's
+`check` also refuses a form typed outright; a word a book prints that has no key (`séance`)
+stands as it is, and a `{=…}` that differs from a book's word only in its marks is listed. Reading a page is not under this
 rule: a reader may type what it sees.
 
 **Report by default; `--commit` writes.** It is the only write-enable, and it
@@ -528,15 +535,6 @@ The one text of a book, built from its lines (`harness/text.py`; the design is
 **Note** reads the whole book even for one page: how the book spells a word elsewhere decides a line-end hyphen. Seconds, not milliseconds.
 ```
 --all  every page with a text
---root --json --toon --pager
-```
-
-### text expand FILE [FILE ...]
-**Does** turns the names in a file edited by hand into the forms they name (Conventions), and lists each with its line: for an article, an annotation, or a lexicon note. A ruling's file is never edited: `ruling add` takes names itself.
-**Reads** the files, their last commit, every text of the workspace. **Writes** the files, with `--commit`. **Exit** 0; 1 if anything is refused, and that file is not written; 2 on a `.json` file.
-**Note** **a typed form passes where a book prints exactly it**, or where the file's last commit holds it, or where an earlier run wrote it from `{=…}` (kept in `.git/harness-expanded.json`, this checkout's alone): the forms this wrote last time look the same as typed ones. So a garbled form is caught here and a correctly typed one is not.
-```
---commit  write the files; report otherwise
 --root --json --toon --pager
 ```
 
@@ -1676,8 +1674,8 @@ entry.
 ```
 
 ### lexicon check
-**Does** the store gate: every file parses, every identity is unique, every file is named by its heading's address, every `see:` resolves, and every `counterpart:` names a ratified form of the other text (`lexicon link`).
-**Reads** `edition/lexicon/`. **Writes** — **Exit** 1 on any defect.
+**Does** the store gate: every file parses, every native word is a key that names one word (Conventions), every identity is unique, every file is named by its heading's address, every `see:` resolves, and every `counterpart:` names a ratified form of the other text (`lexicon link`).
+**Reads** `edition/lexicon/` and the text of every book. **Writes** — **Exit** 1 on any defect.
 **Note** a form `handle_key` cannot spell is **reported, never fatal**. A few carry a character outside the inventory (`Kereˊt-kun’s`, `□ña`). The entry is fine and has its address; what it has not got is a typeable key, so `lexicon lookup` cannot reach it by one.
 ```
 --root --json --toon --pager
@@ -2025,8 +2023,8 @@ name is the shape that cost this project 18 pages.
 Human-authored and tracked, so `--commit` gates every action that writes.
 
 ### entity alias ID FORM
-**Does** add one alias row to an entry that exists. The form may be given as a **lexicon handle in braces** — `{Kulu'c^i}` — which is expanded to the ratified form the corpus prints; a literal form is normalized to NFD and otherwise trusted. Parses the file before writing, so a bad `--lang` or a duplicate form fails as a message.
-**Reads** `edition/entities/`, `tei/` when the new form is rule-linkable, and the lexicon index only when the form is braced. **Writes** the entry, and under `--commit` every page holding the form unlinked, regenerated. **Exit** 0, or 2 on a refusal.
+**Does** add one alias row to an entry that exists. The form is written into the file as its key. Parses the file before writing, so a bad `--lang` or a duplicate form fails as a message.
+**Reads** `edition/entities/`, `tei/` when the new form is rule-linkable, and the text of every book a key names. **Writes** the entry, and under `--commit` every page holding the form unlinked, regenerated. **Exit** 0, or 2 on a refusal.
 ```
 --lang CODE  the language the form is a name in, from `harness/langs.py`. Omitted means unstated, which most of the store says and which is a different claim from a wrong code
 --auto {yes,once,no}  how widely a rule may link the form: `yes` every occurrence, `once` the first on each page and the rest bare, `no` never and a reader is asked on every hit [no]. On a ratified entry `yes` and `once` license a link, so the corpus pass runs
@@ -2078,8 +2076,8 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 **Note** the worklist it answers is `geo verify`'s `unlocated`.
 
 ### entity check
-**Does** the store gate: every file parses, every class is known, every heading agrees with its directory and its filename, every `within:` resolves, is acyclic and has one of the four geographical classes at **both** ends, every `geo:` member resolves — as a shape in `edition/geo/` or as an entity — and no `geo:` chain cycles, no form is rule-linked (`auto: yes` or `auto: once`) for two entities at once, and every alias's `lang` is in the vocabulary, as is every lexicon link's (`[form](#lang-ckt)`, Tier-1 codes only — whether the form is attested is `annotation check`'s, this store being shared across texts). Also checks the picture ledger: an `image:` line only on a class `pictures.IMAGE_CLASSES` names, every P18 pointing at a file row, every file row complete and under a licence the card can attribute. Collisions that are not errors are reported anyway — an ambiguous form is the normal state, and the generator surfaces it as a question rather than resolving it — and so are pictures awaiting a fetch and ledger rows nothing reaches.
-**Reads** `edition/entities/`, its `disambig/` card files, `edition/geo/index.json`, `edition/entity-images.json`. **Writes** — **Exit** 0 clean, 1 on any defect.
+**Does** the store gate: every file parses, every native word is a key that names one word (Conventions), every class is known, every heading agrees with its directory and its filename, every `within:` resolves, is acyclic and has one of the four geographical classes at **both** ends, every `geo:` member resolves — as a shape in `edition/geo/` or as an entity — and no `geo:` chain cycles, no form is rule-linked (`auto: yes` or `auto: once`) for two entities at once, and every alias's `lang` is in the vocabulary, as is every lexicon link's (`[form](#lang-ckt)`, Tier-1 codes only — whether the form is attested is `annotation check`'s, this store being shared across texts). Also checks the picture ledger: an `image:` line only on a class `pictures.IMAGE_CLASSES` names, every P18 pointing at a file row, every file row complete and under a licence the card can attribute. Collisions that are not errors are reported anyway — an ambiguous form is the normal state, and the generator surfaces it as a question rather than resolving it — and so are pictures awaiting a fetch and ledger rows nothing reaches.
+**Reads** `edition/entities/`, its `disambig/` card files, `edition/geo/index.json`, `edition/entity-images.json`, and the text of every book. **Writes** — **Exit** 0 clean, 1 on any defect.
 **Note** **a card file is a word, stated once** (a file under `edition/entities/disambig/`, named by its slug): `- members:` the entries it can mean, the usual first; `## forms`, a `| form | lang |` table of its spellings; `## gloss`, the account. Each member claims each form at the card's status (`entities.card_claims`), and the card is `disambig:SLUG`. Refused: a card form on an entry's own alias table, a form on two cards, a casefold variant of a card's form on a non-member's table, a member the store does not hold, fewer than two members, no forms, a `title:` that is none of the forms, a section other than those two, a link that resolves to nothing. Two contested spellings sharing a card's address with different claimants are an error until one card file lists both (`docs/edition.md`, "A contested form links to its disambiguation").
 **Note** **the collision census climbs the case ladder**, because `match` does: `raven` and `Raven` on two entities meet at the `Raven` a sentence opens with, and a census keyed on the spellings an editor typed calls such a store coherent right up to the page it is not. Two `auto` claims meeting one rung up are the same error they are at a form. Reported **once, at the rung where the claimants first meet** — a variant that merely re-spells a collision the store already holds is not a second one, and `rows` names the spellings that met where the variant is not itself a row. Two rows of *one* entity meeting is one claimant and no collision.
 **Note** a `geo:` member **resolving** is gated here and everything *geometric* is `geo verify`'s. Resolution is a fact about names, like `within:`; whether a child's shape actually falls inside its parent's is a fact about two delineations, and a gate there would reject true rows on the strength of a coarseness the source declared in advance.
@@ -2275,8 +2273,8 @@ Human-authored and tracked, so `--commit` gates the three actions that write.
 **Note** singular ID and singular TARGET, because the call names one edit to one file — `proposal set`'s reason. Neither positional is a page ref, so the plural-ref rule does not reach them.
 
 ### annotation check
-**Does** the store gate: every file parses, every heading agrees with its directory and its filename, no two files claim one identity, no `.md` sits outside a class directory, every `attaches:` resolves — an id in `edition/toc.json` for `toc:`, an entry the entity store holds for `entity:` — every annotation attaches to at least one thing, every `## summary` is present and non-empty, every `image:` is a kept file with its source and caption, every `## links` row can render as a markdown link, and every `[[wikilink]]` resolves. A lexicon link, `[form](#lang-ckt)`, must name a Tier-1 code and a form `gt/ocr/` attests.
-**Reads** `edition/annotations/`, `edition/entities/`, `edition/toc.json`, and `gt/ocr/` when some prose links a form. **Writes** — **Exit** 0 clean, 1 on any defect.
+**Does** the store gate: every file parses, every native word is a key that names one word (Conventions), every heading agrees with its directory and its filename, no two files claim one identity, no `.md` sits outside a class directory, every `attaches:` resolves — an id in `edition/toc.json` for `toc:`, an entry the entity store holds for `entity:` — every annotation attaches to at least one thing, every `## summary` is present and non-empty, every `image:` is a kept file with its source and caption, every `## links` row can render as a markdown link, and every `[[wikilink]]` resolves. A lexicon link, `[form](#lang-ckt)`, must name a Tier-1 code and a form `gt/ocr/` attests.
+**Reads** `edition/annotations/`, `edition/entities/`, `edition/toc.json`, the text of every book, and `gt/ocr/` when some prose links a form. **Writes** — **Exit** 0 clean, 1 on any defect.
 ```
 --root --json --toon --pager
 ```

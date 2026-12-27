@@ -789,7 +789,7 @@ def run_fill(a) -> int:
             text = _set_field(p.read_text(encoding="utf-8"), "geo",
                               f"{lat:g} {lon:g}")
             from harness.entities import parse
-            parse(text, where=str(p))
+            parse(text, where=str(p), root=root)
             p.write_text(text, encoding="utf-8")
             wrote += 1
 

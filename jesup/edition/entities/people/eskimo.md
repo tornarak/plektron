@@ -22,7 +22,7 @@
 |---|---|---|---|
 | эскимосскій | ru | yes | |
 | айванъ | ru | no | |
-| А́јваłан | ckt | yes | |
+| {chukchi-materials:A'jval_1an} | ckt | yes | |
 
 ## gloss
 

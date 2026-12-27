@@ -1,4 +1,4 @@
-# being:iteyun — iteˊyun
+# being:iteyun — {ite'yun}
 
 - status: ratified
 ## aliases
@@ -12,16 +12,16 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| iteˊyun | ckt | yes | |
+| {ite'yun} | ckt | yes | |
 
 ## gloss
 
 “Of nervous diseases, which are also dreaded and considered ‘subject to
-shunning,’ I may make mention of iteˊyun, akin to epilepsy” (chukchi-1-064). Sometimes
+shunning,’ I may make mention of {ite'yun}, akin to epilepsy” (chukchi-1-064). Sometimes
 the usual fits; sometimes “convulsions or … contraction of the muscles,
 amounting almost to a temporary catalepsy”, lasting several hours with the
 patient unconscious throughout, passing off and returning within days in a more
-violent form. “Iteˊyun progresses rapidly, and invariably ends in the death of
+violent form. “{Ite'yun} progresses rapidly, and invariably ends in the death of
 the sufferer”, though it may take years. With [[being:iumetun]] it is attributed
 to special spirits whose names are not spoken, and a man taken ill with either
 while travelling can expect no house, no fire and no warm food.

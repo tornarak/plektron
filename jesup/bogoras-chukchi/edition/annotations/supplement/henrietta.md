@@ -1,4 +1,4 @@
-# supplement:henrietta — Kuvaˊr's schooner, from the other side's papers
+# supplement:henrietta — {Kuva'r}'s schooner, from the other side's papers
 
 - status: ratified
 - attaches: page:1-088
@@ -34,7 +34,7 @@ aboard condemned her under the order forbidding trade on the Russian Pacific
 coast without the governor-general's licence. Five of her crew reached Nagasaki
 from Vladivostok that October. On paper she belonged to James Sennett of San
 Francisco, with Benjamin Dexter as master ([[frus-dexter]]). Of these records,
-only Bogoras says what Kuvaˊr paid for her: two whales' baleen, walrus tusks,
+only Bogoras says what {Kuva'r} paid for her: two whales' baleen, walrus tusks,
 white-fox and polar-bear skins.
 
 ### The *Kreiserok*
@@ -48,7 +48,7 @@ steam-engine he gives her.
 
 ### The friend who withheld his opinion
 
-Bogoras was not only Kuvaˊr's chronicler. At Indian Point the two concluded a
+Bogoras was not only {Kuva'r}'s chronicler. At Indian Point the two concluded a
 bond of friendship, exchanging "a coil of thong with a bead fastened at one
 end" (2-073). So it was a sworn friend, and a former political exile, who was
 asked whether the Tsar's navy would take a second schooner, and who "withheld

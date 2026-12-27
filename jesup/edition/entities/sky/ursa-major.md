@@ -14,7 +14,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Ursa Major | en | yes | |
-| wɪyotkɪñaˊulɪt | ckt | yes | |
+| {wi_yotki_n~a'uli_t} | ckt | yes | |
 
 ## gloss
 

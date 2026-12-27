@@ -23,4 +23,4 @@
 ## gloss
 
 The Alaskan side of [[water:bering-strait]], "opposite East Cape" (chukchi-1-041). Its
-people call themselves Kiˊñugmut; the Chukchee name for them is Kīˊxmi.
+people call themselves {Ki'n~ugmut}; the Chukchee name for them is {Ki='xmi}.

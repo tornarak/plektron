@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Uwg̣aˊrg̣ɪn | ckt | yes | |
+| {Uwg.a'rg.i_n} | ckt | yes | |
 
 ## gloss
 

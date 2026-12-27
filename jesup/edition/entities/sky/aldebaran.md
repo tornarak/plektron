@@ -14,7 +14,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Альдебаран | ru | yes | |
-| че́lђө-ма́ӄом | ckt | yes | |
+| {chukchi-materials:c_1e'l_0g_1o_1-ma'k_1om} | ckt | yes | |
 
 ## aliases: chukchi
 
@@ -23,7 +23,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Aldebaran | en | yes | |
-| Čêˊʟo-maˊᵋqɪm | ckt | yes | |
+| {C^e+'l_o-ma'e_1qi_m} | ckt | yes | |
 
 ## gloss
 

@@ -27,6 +27,7 @@ from . import addresses, geo
 from .cli._entity import TEMPLATE
 from .entities import (
     DISAMBIG,
+    ENTDIR,
     GEO_CLASSES,
     WIKILINK,
     cards,
@@ -40,7 +41,8 @@ from .entities import (
     split_id,
     tree_parent,
 )
-from .layout import bare_own_citations, stem_for
+from .layout import bare_own_citations, stem, stem_for
+from .names import stored
 
 # `scan_for` is re-exported: this module's callers name it here.
 from .paths import scan_for  # noqa: F401
@@ -906,15 +908,17 @@ def _new(body: dict, root: Path) -> dict:
     p = path_for(ident, root)
     if p.exists():
         return {"error": f"{ident} already exists"}
-    rows = "\n".join(
-        f"| {t.strip()} | | no | |" for t in (body.get("aliases") or []) if t.strip()
+    rows = "".join(
+        f"\n| {t.strip()} | | no | |" for t in (body.get("aliases") or []) if t.strip()
     )
     text = TEMPLATE.format(
         ident=ident,
         canonical=body.get("canonical") or ident,
         extra="",
-        rows=rows or "| | | no | |",
+        rows=rows,
+        text=stem(root),
     )
+    text = stored(text, root, ENTDIR)
 
     def write():
         p.parent.mkdir(parents=True, exist_ok=True)

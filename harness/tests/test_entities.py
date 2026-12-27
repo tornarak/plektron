@@ -152,7 +152,7 @@ def test_apparatus_mentions_are_listed_and_an_open_item_is_not(tmp_path):
 def test_untagged_aliases_are_counted_and_never_gate(tmp_path):
     """A worklist: a gate on it would be answered by deleting the alias."""
     entry(tmp_path, "place:uelen",
-          aliases=[("Uelen", True), ("Uweˊlen", True, "ckt"), ("Uˊlak", True)])
+          aliases=[("Uelen", True), ("{=Uweˊlen}", True, "ckt"), ("{=Uˊlak}", True)])
     got = E.check(tmp_path)
     assert got["aliases_untagged"] == 2
     assert got["ok"]

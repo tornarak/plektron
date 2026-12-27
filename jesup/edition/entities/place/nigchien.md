@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Nɪg̣čɪˊen | ckt | yes | |
-| Nɪxcɪˊṛak | ypk | yes | |
+| {Ni_g.c^i_'en} | ckt | yes | |
+| {Ni_xci_'r.ak} | ypk | yes | |
 
 ## gloss
 

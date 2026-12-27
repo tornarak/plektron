@@ -24,7 +24,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-from . import addresses
+from . import addresses, names
 from .layout import shared
 from .marks import handle_key, handle_table
 
@@ -68,9 +68,9 @@ def path_for(form: str, root: Path = Path(".")) -> Path:
     return lex_dir(root) / f"{addresses.lexicon_name(norm_form(form))}.md"
 
 
-def parse(text: str, where: str = "") -> dict:
+def parse(text: str, where: str = "", root: Path = Path(".")) -> dict:
     """One lexicon file's text → its record. Raises `Malformed` on anything unclear."""
-    text = unicodedata.normalize("NFD", text)
+    text = unicodedata.normalize("NFD", names.read(text, root, LEXDIR, where))
     at = f"{where}: " if where else ""
     m = _HDR.search(text)
     if not m:
@@ -191,6 +191,7 @@ def set_status(text: str, status: str, where: str = "") -> str:
         f"`parse` reads it, so an entry without one does not load either")
 
 
+@names.one_look()
 def load(root: Path = Path(".")) -> dict:
     """The whole store, keyed by form. An absent store is `{}`, not an error."""
     d = lex_dir(root)
@@ -198,23 +199,28 @@ def load(root: Path = Path(".")) -> dict:
         return {}
     out = {}
     for p in sorted(d.glob("*.md")):
-        rec = parse(p.read_text(encoding="utf-8"), where=str(p))
+        rec = parse(p.read_text(encoding="utf-8"), where=str(p), root=root)
         out[rec["form"]] = {**rec, "slug": p.stem, "path": str(p)}
     return out
 
 
+@names.one_look()
 def check(root: Path = Path(".")) -> dict:
     """The store's gate. Reports; the caller decides what a non-empty list means."""
     d = lex_dir(root)
     errors: list[str] = []
     unkeyable: list[dict] = []
+    doubtful: list[dict] = []
     by_form: dict[str, str] = {}
     store: dict[str, dict] = {}
 
     for p in sorted(d.glob("*.md")) if d.is_dir() else []:
         try:
-            rec = parse(p.read_text(encoding="utf-8"), where=str(p))
-        except Malformed as e:
+            text = p.read_text(encoding="utf-8")
+            rec = parse(text, where=str(p), root=root)
+            errors += names.loose(text, root, LEXDIR, str(p))
+            doubtful += names.doubtful(text, root, LEXDIR, str(p))
+        except (Malformed, names.Unnamed) as e:
             errors.append(str(e))
             continue
         rec = {**rec, "slug": p.stem, "path": str(p)}
@@ -281,5 +287,6 @@ def check(root: Path = Path(".")) -> dict:
             "languages_proposed": sum(1 for v in langs.values() if v[1] == "proposed"),
             "languages_here": len(here),
             "unkeyable": unkeyable,
+            "doubtful": doubtful,
             "errors": errors,
             "ok": not errors}

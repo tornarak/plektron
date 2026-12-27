@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Yaˊnřa-ñai | ckt | yes | |
+| {Ya'nr^a-n~ai} | ckt | yes | |
 
 ## gloss
 

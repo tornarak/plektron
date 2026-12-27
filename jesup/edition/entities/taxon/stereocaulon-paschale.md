@@ -16,7 +16,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Stenocaulon paschale | la | yes | glossing Kaimaˊ-wattaˊp "bald moss" |
+| Stenocaulon paschale | la | yes | glossing {Kaima'-watta'p} "bald moss" |
 
 ## gloss
 

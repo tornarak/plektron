@@ -16,8 +16,8 @@
 The section Bogoras heads "Sexual Perversion and Transformed Shamans" describes
 people whom the spirits commanded to take up the dress, work, speech and
 marriages of the other sex. The Chukchee called a man so changed "soft man"
-([yɪrkaˊᵋ-laˊul](#lang-ckt)) or "similar to a woman" ([ñeˊučhičä](#lang-ckt)),
-and a woman so changed "similar to a man" ([qaˊčɪkɪčhêča](#lang-ckt)) (2-177). [[person:bogoras]]'s English for
+([{yi_rka'e_1-la'ul}](#lang-ckt)) or "similar to a woman" ([{n~e'uc^hic^a:}](#lang-ckt)),
+and a woman so changed "similar to a man" ([{qa'c^i_ki_c^he+c^a}](#lang-ckt)) (2-177). [[person:bogoras]]'s English for
 them is the vocabulary of the medicine of his day. "Perversion" and "vice" are
 the pair Krafft-Ebing used to divide a disease from a sin
 ([[krafft-ebing-1893]]), and Bogoras uses both. What he actually observed
@@ -59,7 +59,7 @@ English would otherwise have had to be plain.
 The observations do not fit the frame, and Bogoras records them anyway.
 
 - **The change is a call.** "Transformation takes place by the command of the
-  [keˊlet](#lang-ckt), usually at that critical age of early youth when shamanistic
+  [{ke'let}](#lang-ckt), usually at that critical age of early youth when shamanistic
   inspiration first manifests itself. It is, however, much dreaded by the
   youthful adepts" (2-178). Most of the young shamans he described earlier as
   preferring death to the spirits' call had been called to this.
@@ -69,18 +69,18 @@ The observations do not fit the frame, and Bogoras records them anyway.
   male to the female mode" (2-178, 2-179). Chukchee women spoke by "the rules of
   female pronunciation" (3-004), so the change was marked in the language
   itself.
-- **Dress and desire are separate.** Kɪˊmɪqäi wore woman's dress at a spirit's
+- **Dress and desire are separate.** {Ki_'mi_qa:i} wore woman's dress at a spirit's
   order and "had a wife and four children" (2-178). Some soft men "are said to
   have mistresses of their own in secret and to produce children by them"
-  (2-179). Keeˊᵋulin of Aˊčon had children by his wife and had lived more than
+  (2-179). {Kee'e_1ulin} of {A'c^on} had children by his wife and had lived more than
   twenty years with a male lover, "so he was doubly widowed" (2-184).
 - **The marriages are marriages.** "The marriage is performed with the usual
   rites, and I must say that it forms a quite solid union, which often lasts
   till the death of one of the parties" (2-179). The husband may take the
-  wife's name: Têluˊwg̣ê-Yaˊtirg̣ɪn, "Yaˊtirg̣ɪn, husband of Tiluˊwg̣i" (2-180).
+  wife's name: {Te+lu'wg.e+-Ya'tirg.i_n}, "{Ya'tirg.i_n}, husband of {Tilu'wg.i}" (2-180).
 - **The transformed are feared.** "The people are extremely afraid of the
   transformed, much more so than of ordinary shamans" (2-179). Each has a
-  spirit husband, the [keˊle-uwäˊᵋquč](#lang-ckt), who punishes any slight (2-180), and even
+  spirit husband, the [{ke'le-uwa:'e_1quc^}](#lang-ckt), who punishes any slight (2-180), and even
   shamans avoid contests with them (2-183). In a tale widely told, a soft man
   taunted over his "woman's breeches" destroys the Koryak who attack him and
   comes home with their herds (2-180).
@@ -100,22 +100,22 @@ district, [[person:gondatti]], had tried to "counteract" the transformed
 shamans' influence at Indian Point. Bogoras adds, drily, that this lay within
 his duties "(of course, from a Russian official point of view)" (2-187).
 
-### Tiluˊwg̣i
+### {Tilu'wg.i}
 
 The longest portrait is the one where the language is hardest to read now.
-Bogoras stayed two days in Tiluˊwg̣i's tent and calls them "the most
+Bogoras stayed two days in {Tilu'wg.i}'s tent and calls them "the most
 remarkable" of the transformed shamans he knew (2-183). Their photograph is
-Plate XXXIII, Fig. 1. Tiluˊwg̣i "refused obstinately, however, to permit himself
-to be fully inspected". Their husband, Yaˊtirg̣ɪn, "tempted by the offered
-price, tried to persuade him", until one scowling look from Tiluˊwg̣i silenced
+Plate XXXIII, Fig. 1. {Tilu'wg.i} "refused obstinately, however, to permit himself
+to be fully inspected". Their husband, {Ya'tirg.i_n}, "tempted by the offered
+price, tried to persuade him", until one scowling look from {Tilu'wg.i} silenced
 him. Bogoras records both the refusal and the money he offered to get past it.
 
-The description that follows calls Tiluˊwg̣i "this strange creature". Their
+The description that follows calls {Tilu'wg.i} "this strange creature". Their
 face was "something like a female tragic mask fitted to a body of a giantess of
 a race different from our own", and a blush showed "under the layer of its
-usual dirt" (2-183). Of a story that Tiluˊwg̣i once kicked their husband out of
+usual dirt" (2-183). Of a story that {Tilu'wg.i} once kicked their husband out of
 the sleeping-room, Bogoras concludes, "This proves that the femininity of
-Tiluˊwg̣i was more apparent than real" (2-184). The same pages record their
+{Tilu'wg.i} was more apparent than real" (2-184). The same pages record their
 séance, at which the spirit husband mended the drum and spoke to the audience
 in praise of the shaman (2-184).
 
@@ -123,7 +123,7 @@ Bogoras writes "he" of every soft man and "she" of the transformed woman,
 assigning each by the body. The people he describes marked the change in their
 speech. So did the old man of the Lower Kolyma whom the neighbours called Supan,
 who "in his conversation applied to himself the feminine gender" (2-185). This
-notice uses "they" for Tiluˊwg̣i, and leaves Bogoras's pronouns as he
+notice uses "they" for {Tilu'wg.i}, and leaves Bogoras's pronouns as he
 printed them inside quotation.
 
 ### Czaplicka's third class
@@ -157,9 +157,9 @@ for North American communities. Its coiners did not mean it to replace the
 names peoples have in their own languages, and it is not a Chukchee word.
 
 The Chukchee had their own, and Bogoras wrote them down:
-[yɪrkaˊᵋ-laˊul](#lang-ckt), "soft man"; [yɪrkaˊᵋ-laˊul-vaˊɪrg̣ɪn](#lang-ckt),
-"soft man being", for the transformation itself; [ñeˊučhičä](#lang-ckt),
-"similar to a woman"; and [qaˊčɪkɪčhêča](#lang-ckt), "similar to a man"
+[{yi_rka'e_1-la'ul}](#lang-ckt), "soft man"; [{yi_rka'e_1-la'ul-va'i_rg.i_n}](#lang-ckt),
+"soft man being", for the transformation itself; [{n~e'uc^hic^a:}](#lang-ckt),
+"similar to a woman"; and [{qa'c^i_ki_c^he+c^a}](#lang-ckt), "similar to a man"
 (2-177).
 This edition uses those words. Bogoras's own wording stays as he printed it,
 and this notice is what stands beside it.

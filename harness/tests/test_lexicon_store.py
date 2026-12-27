@@ -17,11 +17,11 @@ FORM = "Kuluˊči"
 def entry(root: Path, form: str, *, name: str = "", status: str = "proposed",
           see: str = "", note: str = "a note") -> Path:
     """One entry, at the name `lexicon new` gives it, or at a `name` the gate must
-    refuse."""
+    refuse. No book here prints a word, so each stands as `{=…}`."""
     p = lex.lex_dir(root) / f"{name}.md" if name else lex.path_for(form, root)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(f"# {form}\n\n- status: {status}\n"
-                 + (f"- see: {see}\n" if see else "")
+    p.write_text(f"# {{={form}}}\n\n- status: {status}\n"
+                 + (f"- see: {{={see}}}\n" if see else "")
                  + f"\n## editor's note\n\n{note}\n", encoding="utf-8")
     return p
 
@@ -138,7 +138,7 @@ def test_a_link_must_name_a_form_the_other_text_prints(tmp_path, monkeypatch):
     got = lex.check(tmp_path)
     assert any("no ratified form of the other text" in e for e in got["errors"])
     p.write_text(lex.set_field(p.read_text(encoding="utf-8"), "counterpart",
-                               "Taˊn˙ñɪt"), encoding="utf-8")
+                               "{=Taˊn˙ñɪt}"), encoding="utf-8")
     assert lex.check(tmp_path)["ok"]
 
 

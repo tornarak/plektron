@@ -26,7 +26,7 @@ have entries — [[taxon:ursus-arctos]] the bear of the forest border, which it
 calls *brown* on two pages and *black* on four, and [[taxon:ursus-maritimus]] the
 polar bear of the sea-ice. But much of the book says only *bear*: the bear of
 chukchi-1-350's tale who lets the fox heal his wounds with red-hot stones, the one the
-Kamchadal track in late spring (chukchi-1-150), the *reˊkkeñ* that appears bear-sized in
+Kamchadal track in late spring (chukchi-1-150), the *{re'kken~}* that appears bear-sized in
 the open (chukchi-2-023). Those mentions name no species and this entry does not give
 them one.
 

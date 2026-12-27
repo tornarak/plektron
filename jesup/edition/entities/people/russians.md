@@ -9,10 +9,10 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Russians | | yes | |
-| Mêˊlhɪ-taˊn˙ñɪtan | ckt | yes | |
-| Mêˊlhɪᵋ-t-taˊn˙ñɪtan | ckt | yes | |
-| Ruˊssilɪt | ckt | yes | |
-| Leˊlu-reˊmkɪn | ckt | yes | |
+| {Me+'lhi_-ta'n*n~i_tan} | ckt | yes | |
+| {Me+'lhi_e_1-t-ta'n*n~i_tan} | ckt | yes | |
+| {Ru'ssili_t} | ckt | yes | |
+| {Le'lu-re'mki_n} | ckt | yes | |
 
 ## aliases: chukchi-materials
 

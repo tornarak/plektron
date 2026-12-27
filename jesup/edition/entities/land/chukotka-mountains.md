@@ -18,20 +18,20 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Peˊkul-ñei | ckt | yes | |
-| Peˊqul-ñei | ckt | yes | |
+| {Pe'kul-n~ei} | ckt | yes | |
+| {Pe'qul-n~ei} | ckt | yes | |
 | Чукотское нагорье | ru | no | the range's modern name; not printed in the book |
-| Peˊqul-ñeiˊ | ckt | yes | |
+| {Pe'qul-n~ei'} | ckt | yes | |
 
 ## gloss
 
 **Bogoras's name for the whole interior upland, which is what the map says.**
-The book prints it twice and spells it twice — `Peˊqul-ñei` at chukchi-1-047, `Peˊkul-ñei`
+The book prints it twice and spells it twice — `{Pe'qul-n~ei}` at chukchi-1-047, `{Pe'kul-n~ei}`
 at chukchi-1-175 — and both times places it north of the [[river:anadyr]]: a
 reindeer-breeding group of about 25 camps, distinct from the one on the
 [[river:belaya]] (chukchi-1-047), and the country a large number of wild reindeer stay
 in after crossing the river (chukchi-1-175). Neither line fixes an extent. The map does:
-`PEQUL-ÑEI MOUNTAINS` is set across the middle of the peninsula, from the head
+`{=PEQUL-ÑEI} MOUNTAINS` is set across the middle of the peninsula, from the head
 of [[water:chaunskaya-bay]] eastward, which is the run modern geography calls
 the Chukotka Mountains — so the identification rests on book-internal evidence
 and not on the name.

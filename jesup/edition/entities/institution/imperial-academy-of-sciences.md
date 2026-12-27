@@ -22,7 +22,7 @@
 |---|---|---|---|
 | Академія Наукъ | ru | yes | |
 | Имп. Академіи Наукъ | ru | yes | |
-| Académie Impériale des Sciences | | yes | |
+| {=Académie} {=Impériale} des Sciences | | yes | |
 
 ## gloss
 

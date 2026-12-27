@@ -1984,8 +1984,19 @@ spells a new word, and a word close to a known one is reported. On 60 of *The Ch
 readings that report came up 7 times.
 
 **What still gets through.** A wrong word spelled perfectly: a key proves the word is in the
-book, never that it is the word on this line's scan. And in a file edited in place, a form
-typed outright that matches a printed one exactly, since the file already holds such forms.
+book, never that it is the word on this line's scan.
+
+**A file edited by hand keeps the key; what only a command writes holds the form** (the
+editor, 2026-12-27). An agent editing an entity, an annotation or a dictionary note could
+garble the rare letters round its edit, and a stored copy went stale when its page's
+reading was corrected. So those files hold `{key}` and `entities.load` and its like make
+it the form; the rulings database and `edition/translations/` hold forms. **A key that
+names no word stops the load**: a warning would leave a page showing braces or a wrong
+word. **An unqualified key in a store the texts share is *The Chukchee*'s**
+(`workspace.json`, `text`), whichever text is built, or one file would say two things.
+A key is read against the text, so the text's own word list takes only the names the store
+writes in plain letters: a keyed one is native, and no word list closes a native word's
+hyphen.
 
 **Tried on a small model** (Haiku, 20 of *The Chukchee*'s language rows, on a copy). Told to
 copy the keys, it typed all 20 forms anyway, and the first check refused 43 of its cells,

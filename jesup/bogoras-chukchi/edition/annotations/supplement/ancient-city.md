@@ -13,13 +13,13 @@
 | alias | url | title | note |
 |---|---|---|---|
 | small-1874 | https://archive.org/details/ancientcitystudy00fust | Fustel de Coulanges, *The Ancient City*, tr. Willard Small | Boston: Lee & Shepard, 1874; the translation quoted below |
-| fustel-1864 | https://fr.wikisource.org/wiki/La_Cit%C3%A9_antique | Fustel de Coulanges, *La Cité antique* | the French original, 1864 |
+| fustel-1864 | https://fr.wikisource.org/wiki/La_Cit%C3%A9_antique | Fustel de Coulanges, *La {=Cité} antique* | the French original, 1864 |
 
 ## summary
 
 The hearth, the marriage-rite and the cult of the dead that [[person:bogoras]]
 describes among the [[people:reindeer-chukchi]] follow, article by article, the
-argument of Fustel de Coulanges's *La Cité antique* ([[fustel-1864]];
+argument of Fustel de Coulanges's *La {=Cité} antique* ([[fustel-1864]];
 [[small-1874]]). Fustel's argument was that the family of early Greece and Rome
 was made by a religion of the hearth and the dead, and not by birth. Each
 family keeps a fire that may not mingle with another's. Kinship means a share
@@ -53,7 +53,7 @@ rot on the spot where it stands" (2-086).
 ### Kinship as one fire
 
 The people who share a fire are called "those having the same fire"
-([ᴇnnaˊn-yɪˊnlɪt](#lang-ckt)), and "this term is equivalent to another one which designates
+([{e_nna'n-yi_'nli_t}](#lang-ckt)), and "this term is equivalent to another one which designates
 kinship in the male line" (2-075). Fustel: "Two men could call themselves
 relatives when they had the same gods, the same sacred fire, and the same
 funeral repast" (Book II, ch. 5). Agnation, he goes on, "was nothing more than
@@ -86,7 +86,7 @@ with its belongings, the hearth with the fire-tools, and other sacred objects,
 are thus all regarded as a unit" (2-086). The family's reindeer brands "pass
 with the sacred fire-board from generation to generation" (2-076). The oldest
 board goes to the principal heir, "one with the principal fire-tool"
-([eˊun](#lang-ckt) [miˊlhɪlɪn](#lang-ckt)), together with the oldest brand and the house (2-077). Fustel
+([{e'un}](#lang-ckt) [{mi'lhi_li_n}](#lang-ckt)), together with the oldest brand and the house (2-077). Fustel
 quotes Cicero: "Religion prescribes that the property and the worship of a
 family shall be inseparable, and that the care of the sacrifices shall always
 devolve upon the one who receives the inheritance."
@@ -98,7 +98,7 @@ Athenian law). Bogoras's is a daughter made principal heir, whose husband
 
 ### The dead
 
-The dead man is the "principal inhabitant" ([eˊun-reˊmkɪn](#lang-ckt)), and "the place where
+The dead man is the "principal inhabitant" ([{e'un-re'mki_n}](#lang-ckt)), and "the place where
 his body lies is considered his permanent dwelling" (2-249). The heap of antlers
 left at the grave "is considered to represent the dwelling of the deceased; and
 the Chukchee say that, if it is not in good order, the dead one feels cold"
@@ -108,13 +108,13 @@ tales the "principal inhabitant" wards off attacks, and "presumably it is an
 ancestor or near relative of the campers, who helps his own people" (2-249).
 
 This is Fustel's first book almost whole: "man lived in the tomb", "on certain
-days of the year a meal was carried to every tomb", and the Platæans "pronounced
+days of the year a meal was carried to every tomb", and the {=Platæans} "pronounced
 a formula by which they called the dead to come and partake of this repast".
 "If a deceased person on being neglected became a malignant spirit, one who was
 honored became on the other hand a tutelary deity" (Book I, ch. 1–2).
 
 One detail goes further than Fustel could. Each family's place of sacrifice to
-the dead, in the cemetery, "is called 'hearth enclosure' ([pênuˊkwun](#lang-ckt))" (2-268).
+the dead, in the cemetery, "is called 'hearth enclosure' ([{pe+nu'kwun}](#lang-ckt))" (2-268).
 Fustel's central claim is that the hearth and the dead are one religion. For
 Rome he could only infer it, from a Greek place of sacrifice before the tomb,
 the Roman tomb's *culina*, and a note in Servius that the dead were once buried
@@ -172,7 +172,7 @@ He does not cite Fustel, and the silence is telling. In a note on 2-006 he takes
 up the theory that ancestor-worship is the source of religion, in Herbert
 Spencer's version. Fustel's book is that theory's best-known statement for the
 classical world. Elsewhere he readily compares the Chukchee with antiquity: the
-[keˊlet](#lang-ckt) with "nymphs, dryads, and other genii of the Greeks and Romans" (2-016),
+[{ke'let}](#lang-ckt) with "nymphs, dryads, and other genii of the Greeks and Romans" (2-016),
 the Furies (2-197), and the names compounded with "Dawn" and "Light" with "the
 ancient names of Aryan peoples" (2-245). His theoretical company is Tylor (2-003)
 and Spencer, and in Part III, Westermarck. The likeliest reading is that he did

@@ -395,6 +395,23 @@ def shared(root: Path, rel: str | Path) -> Path:
     return own if ws is None else ws / rel
 
 
+def store_text(root: Path, rel: str | Path) -> Path:
+    """The text whose words an unqualified key names in the store at `rel`, whichever
+    text is being built: the text that holds the store, else the one its workspace
+    declares (`"text": STEM` in `workspace.json`), else the workspace's only one."""
+    ws = workspace_root(root)
+    if ws is None or (Path(root) / rel).exists():
+        return Path(root)
+    given = json.loads((ws / WORKSPACE_JSON).read_text(encoding="utf-8")).get("text")
+    texts_ = workspace_texts(root)
+    found = [p for p in texts_ if given in (None, stem(p))]
+    if len(found) != 1:
+        raise ProjectError(f"{ws / WORKSPACE_JSON}: `text` names the text an unqualified key "
+                           f"in {rel}/ is a word of, one of {', '.join(map(stem, texts_))}; "
+                           f"got {given!r}")
+    return found[0]
+
+
 #: Deletes, in a text's layer, a key the workspace's layer holds. An object rather than
 #: `null` so it carries its reason: `{"_delete": "ө is a letter of this book's notation"}`.
 DELETE = "_delete"

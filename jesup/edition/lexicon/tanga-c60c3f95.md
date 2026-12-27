@@ -1,7 +1,7 @@
-# та́ньга
+# {chukchi-materials:ta'nq_1ga}
 
 - status: proposed
-- counterpart: Taˊn˙ñɪt
+- counterpart: {Ta'n*n~i_t}
 
 ## editor's note
 

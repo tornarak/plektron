@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Mäˊᵋmi | ckt | yes | |
+| {Ma:'e_1mi} | ckt | yes | |
 
 ## gloss
 

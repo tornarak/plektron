@@ -14,7 +14,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Кассіопея | ru | yes | |
-| ыlвэ́мкын | ckt | yes | |
+| {chukchi-materials:yl_0ve_1'mkyn} | ckt | yes | |
 
 ## aliases: chukchi
 

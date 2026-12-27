@@ -21,11 +21,11 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Mariinsky Post | | yes | |
-| Veᵋñ | ckt | yes | |
+| {Vee_1n~} | ckt | yes | |
 
 ## gloss
 
 The book's Mariinsky Post, the Russian station at the mouth of the
-[[river:anadyr]], founded beside the Chukchee village Veᵋñ. It later took the
+[[river:anadyr]], founded beside the Chukchee village {Vee_1n~}. It later took the
 river's name and is the present capital of [[land:chukotka]]. Not the old
 fortress of [[place:anadyrsk]] on the middle river.

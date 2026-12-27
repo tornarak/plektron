@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Nunäˊᵋmun | ckt | yes | |
-| Nunaˊmo | ypk | yes | |
+| {Nuna:'e_1mun} | ckt | yes | |
+| {Nuna'mo} | ypk | yes | |
 
 ## gloss
 

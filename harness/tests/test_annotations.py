@@ -333,7 +333,7 @@ def test_a_lexicon_link_needs_a_tier1_code_and_an_attested_form(tmp_path, monkey
 
 ## summary
 
-The [keˊlet](#lang-ckt), not [keˊlit](#lang-ckt), nor [Geist](#lang-de).
+The [{=keˊlet}](#lang-ckt), not [{=keˊlit}](#lang-ckt), nor [Geist](#lang-de).
 """))
     errs = ann.check(tmp_path)["errors"]
     assert len(errs) == 2, errs

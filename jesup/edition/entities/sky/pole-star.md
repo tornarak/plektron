@@ -14,7 +14,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Полярная Звѣзда | ru | yes | |
-| у́нп-э́ӈэр | ckt | yes | |
+| {chukchi-materials:u'np-e_1'n_1e_1r} | ckt | yes | |
 
 ## aliases: chukchi
 
@@ -23,10 +23,10 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Polar Star | en | yes | |
-| Iluˊkälin-eˊñer | ckt | yes | |
-| Iluˊk-eˊñer | ckt | yes | |
-| Äᵋlqeˊp-eˊñer | ckt | yes | |
-| Unp-eˊñer | ckt | yes | |
+| {Ilu'ka:lin-e'n~er} | ckt | yes | |
+| {Ilu'k-e'n~er} | ckt | yes | |
+| {A:e_1lqe'p-e'n~er} | ckt | yes | |
+| {Unp-e'n~er} | ckt | yes | |
 
 ## gloss
 

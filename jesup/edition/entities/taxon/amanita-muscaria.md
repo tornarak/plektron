@@ -17,7 +17,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Agaricus muscarius | la | yes | |
-| waˊpak | ckt | yes | |
+| {wa'pak} | ckt | yes | |
 | fly-agaric | en | yes | |
 | intoxicating mushroom | en | yes | |
 | intoxicating mushrooms | en | yes | |

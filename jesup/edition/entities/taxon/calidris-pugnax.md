@@ -16,7 +16,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Totanus pugnax | la | yes | the Chukchee mñê-g̣aˊʟᴇ "ceremonial bird" |
+| Totanus pugnax | la | yes | the Chukchee {mn~e+-g.a'l_e_} "ceremonial bird" |
 
 ## gloss
 

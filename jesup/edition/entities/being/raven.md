@@ -13,9 +13,9 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | the Raven | en | yes | |
-| Kuˊurkɪl | ckt | yes | the Chukchee name, on the Pacific side |
-| Kuˊrkɪl | ckt | yes | the Chukchee name, on the Kolyma |
-| Valvɪyaˊk | ckt | yes | “Raven’s-Beak”, the Creator's assistant, whom the Raven of the incantations is also supposed to be |
+| {Ku'urki_l} | ckt | yes | the Chukchee name, on the Pacific side |
+| {Ku'rki_l} | ckt | yes | the Chukchee name, on the Kolyma |
+| {Valvi_ya'k} | ckt | yes | “Raven’s-Beak”, the Creator's assistant, whom the Raven of the incantations is also supposed to be |
 
 ## aliases: chukchi-materials
 
@@ -25,8 +25,8 @@
 |---|---|---|---|
 | Воронъ | ru | no | |
 | Куркыль | ru | yes | |
-| Ку́ркыль | ru | yes | |
-| Ку́ркыl | ckt | yes | |
+| {chukchi-materials:Ku'rkylq_1} | ru | yes | |
+| {chukchi-materials:Ku'rkyl_0} | ckt | yes | |
 
 ## gloss
 
@@ -36,7 +36,7 @@ The Raven of the tales and the incantations.
 among the Koryak the Creator "is often identified with the Big-Raven ... who
 represents the chief Deity. In Chukchee tales, on the contrary, the Raven ...
 even in his name, plays a less important part, and is almost always
-distinguished from the Creator." Where he does loom larger — the Telqäˊp tundra
+distinguished from the Creator." Where he does loom larger — the {Telqa:'p} tundra
 and Big-River camps — Bogoras reads Koryak influence. Big-Raven is a separate
 figure under a separate name, and this entry is not about him.
 

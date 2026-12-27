@@ -19,5 +19,5 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Nɵˊɵkalɪt | ckt | yes | |
+| {No_'o_kali_t} | ckt | yes | |
 

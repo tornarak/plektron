@@ -16,7 +16,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| brown bear | en | yes | never "Brown Bear", which at chukchi-1-184 is the river Keiˊñu-weˊem |
+| brown bear | en | yes | never "Brown Bear", which at chukchi-1-184 is the river {Kei'n~u-we'em} |
 | brown bears | en | yes | |
 | black bear | en | yes | |
 | black bears | en | yes | |
@@ -31,7 +31,7 @@ them in a fauna list or a price list, and gives them one account between them.
 The clearest witness is the bear ceremonial: chukchi-2-051 has the Lamut and Yukaghir
 venerating the *black* bear, chukchi-2-136 has the Lamut boiling the head of the *brown*
 bear whole and eating it at one sitting, and these are the same custom among the
-same people. Chukchee draws no such line either — *Keiˊñin* is the word (chukchi-2-197,
+same people. Chukchee draws no such line either — *{Kei'n~in}* is the word (chukchi-2-197,
 chukchi-2-245), and it renders "Brown Bear River" at chukchi-1-184 and plain "Bear River" at
 chukchi-1-359.
 

@@ -17,8 +17,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Inčoˊwɪn | ckt | yes | |
-| Inčoˊṛvik | ypk | yes | |
+| {Inc^o'wi_n} | ckt | yes | |
+| {Inc^o'r.vik} | ypk | yes | |
 
 ## gloss
 

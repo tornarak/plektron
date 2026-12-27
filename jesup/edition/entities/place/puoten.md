@@ -1,4 +1,4 @@
-# place:puoten — Puoˊten
+# place:puoten — {Puo'ten}
 
 - status: ratified
 - within: land:chukchi-peninsula
@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Puoˊten | ckt | yes | |
-| Puwuˊxtak | ypk | yes | |
+| {Puo'ten} | ckt | yes | |
+| {Puwu'xtak} | ypk | yes | |
 
 ## gloss
 

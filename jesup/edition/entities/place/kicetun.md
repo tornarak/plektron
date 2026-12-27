@@ -1,4 +1,4 @@
-# place:kicetun — Kičeˊtun
+# place:kicetun — {Kic^e'tun}
 
 - status: proposed
 
@@ -13,7 +13,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kičeˊtun | ckt | yes | |
+| {Kic^e'tun} | ckt | yes | |
 
 ## aliases: chukchi-materials
 
@@ -21,7 +21,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Кичэ́тунъ | ru | yes | |
+| {chukchi-materials:Kic_1e_1'tunq} | ru | yes | |
 | Кичэтунъ | ru | yes | the same, set without the stress |
 
 ## gloss
@@ -31,4 +31,4 @@ three wives; the Materials' note sets it beside Enurmin as likewise a coastal
 Chukchee settlement. The book does not locate it.
 
 **Open:** whether this is [[place:cheitun]] of the village register (chukchi-1-052), "Eskimo,
-Čaˊxtuk", modern Chegitun. Nothing in either book says so.
+{C^a'xtuk}", modern Chegitun. Nothing in either book says so.

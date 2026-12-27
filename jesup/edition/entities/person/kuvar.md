@@ -1,9 +1,9 @@
-# person:kuvar — Kuvaˊr
+# person:kuvar — {Kuva'r}
 
 - status: ratified
 - image: file:edition/images/amnh-AN1126381.jpg
 - image-source: https://digitalcollections.amnh.org/asset-management/2URM1THQ9OB1
-- image-caption: Kuvaˊr. American Museum of Natural History Library, image AN1126381.
+- image-caption: {Kuva'r}. American Museum of Natural History Library, image AN1126381.
 
 ## aliases
 
@@ -16,7 +16,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kuvaˊr | ypk | yes | |
+| {Kuva'r} | ypk | yes | |
 
 ## gloss
 

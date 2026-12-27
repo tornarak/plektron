@@ -17,7 +17,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Rɪrkaiˊpɪyan | ckt | yes | |
+| {Ri_rkai'pi_yan} | ckt | yes | |
 
 ## gloss
 

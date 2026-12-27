@@ -16,7 +16,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Cetraria arctica | la | yes | glossing Kaˊkwêl-wattaˊp "ear-like moss" |
+| Cetraria arctica | la | yes | glossing {Ka'kwe+l-watta'p} "ear-like moss" |
 
 ## gloss
 

@@ -1,4 +1,4 @@
-# place:nunligren — Nuˊnlig̣ren
+# place:nunligren — {Nu'nlig.ren}
 
 - status: ratified
 - within: land:chukchi-peninsula
@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Nuˊnlig̣ren | ckt | yes | |
-| Tɪkɪˊvak | ypk | yes | |
+| {Nu'nlig.ren} | ckt | yes | |
+| {Ti_ki_'vak} | ypk | yes | |
 
 ## gloss
 

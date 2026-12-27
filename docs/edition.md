@@ -1028,7 +1028,7 @@ run-in depths in small caps and italics.
 | propose an entry | a model, or the coordinator | `entity new` — always `proposed` |
 | ratify one | a human | `entity ratify --commit`, or the browser |
 | amend an existing entry | a human | by hand, or the browser |
-| name a form in any of these | whoever writes | its key, `{key}`; after an edit by hand, `text expand FILE --commit` |
+| name a form in any of these | whoever writes | its key, `{key}`, which is what the file keeps; a page shows the form |
 | link a form by rule | `tei generate` | `resp="#mz"`, re-derived every run |
 | rule what one occurrence names | a model, or the editor | a row of `rulings/entity_link`: `#llm` while `proposed`, `#gt` once ratified |
 

@@ -1,4 +1,4 @@
-# place:valkalen — Valkaˊʟ̣ên
+# place:valkalen — {Valka'l_.e+n}
 
 - status: ratified
 - within: land:chukchi-peninsula
@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Valkaˊʟ̣ên | ckt | yes | |
+| {Valka'l_.e+n} | ckt | yes | |
 
 ## gloss
 

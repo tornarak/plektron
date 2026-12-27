@@ -24,7 +24,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | кэрэкъ | ru | yes | |
-| Кэ́рэк | ckt | yes | |
+| {chukchi-materials:Ke_1're_1k} | ckt | yes | |
 
 ## gloss
 

@@ -11,7 +11,7 @@
 | marett-1909 | https://archive.org/details/thresholdofrelig00mareuoft | R. R. Marett, *The Threshold of Religion* | London: Methuen, 1909; reprints "Pre-Animistic Religion", *Folk-Lore* 11 (1900), 162–182 |
 | darwin-1871 | https://archive.org/details/in.ernet.dli.2015.23341 | Charles Darwin, *The Descent of Man*, vol. I | London: Murray, 1871; the dog is in ch. III |
 | lang-1898 | https://archive.org/details/makingofreligion00lang_0 | Andrew Lang, *The Making of Religion* | London: Longmans, Green, 1898 |
-| schmidt-1910 | https://archive.org/details/loriginedelide00schmuoft | Guillaume (Wilhelm) Schmidt, *L'origine de l'idée de Dieu* | Paris: Picard, 1910; the French forerunner of *Der Ursprung der Gottesidee* (1912 onward) |
+| schmidt-1910 | https://archive.org/details/loriginedelide00schmuoft | Guillaume (Wilhelm) Schmidt, *L'origine de l'{=idée} de Dieu* | Paris: Picard, 1910; the French forerunner of *Der Ursprung der Gottesidee* (1912 onward) |
 | boas-1896 | https://archive.org/details/jstor-1623004 | Franz Boas, "The Limitations of the Comparative Method of Anthropology" | *Science* N.S. 4, no. 103 (18 December 1896), 901–908 |
 | guthrie-1993 | https://doi.org/10.1093/oso/9780195069013.001.0001 | Stewart Guthrie, *Faces in the Clouds: A New Theory of Religion* | Oxford University Press, 1993 |
 | barrett-2000 | https://doi.org/10.1016/S1364-6613%2899%2901419-9 | Justin L. Barrett, "Exploring the natural foundations of religion" | *Trends in Cognitive Sciences* 4, no. 1 (2000), 29–34 |
@@ -129,7 +129,7 @@ Both men had the datum. Only Lang made an argument of it.
 
 The same page shows the newest god joining the vaguest ones rather than
 replacing them: "With those who have been baptized, the Christian God, under
-the name of [Eˊñeñ](#lang-ckt), has taken a place side by side with these vague superior
+the name of [{E'n~en~}](#lang-ckt), has taken a place side by side with these vague superior
 beings" (2-040).
 
 ### A ladder that slips

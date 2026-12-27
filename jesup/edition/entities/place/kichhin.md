@@ -1,4 +1,4 @@
-# place:kichhin — Kiˊčhɪn
+# place:kichhin — {Ki'c^hi_n}
 
 - status: ratified
 - within: land:kamchatka
@@ -16,7 +16,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kiˊčhɪn | ckt | yes | |
+| {Ki'c^hi_n} | ckt | yes | |
 | Кичиги | ru | yes | |
 | Старая Кичига | ru | no | the site, now an urochishche; not printed in the book |
 

@@ -1,4 +1,4 @@
-# place:alut — Aˊlut
+# place:alut — {A'lut}
 
 - status: ratified
 - within: land:kamchatka
@@ -16,7 +16,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Aˊlut | ckt | yes | |
+| {A'lut} | ckt | yes | |
 | Олюторскъ | ru | yes | |
 | Олюторка | ru | no | the modern spelling; not printed in the book |
 

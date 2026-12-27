@@ -1,4 +1,4 @@
-# place:tilliran — Tɪˊḷḷɪran
+# place:tilliran — {Ti_'l.l.i_ran}
 
 - status: ratified
 - within: land:kamchatka
@@ -18,7 +18,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Tɪˊḷḷɪran | ckt | yes | |
+| {Ti_'l.l.i_ran} | ckt | yes | |
 | Тилечики | ru | yes | |
 | Тиличики | ru | no | the modern spelling; not printed in the book |
 
@@ -26,5 +26,5 @@
 
 Тиличики, in the Olyutorsky district, on Skrytaya harbour behind the spit that
 closes the northern end of Korfa Bay. chukchi-1-359 lists it in “Northern and Adjacent
-Pacific Shore” as `Tɪˊḷḷɪran` against `Тилечики` — the book’s Russian spelling,
+Pacific Shore” as `{Ti_'l.l.i_ran}` against `Тилечики` — the book’s Russian spelling,
 one letter from the modern one, and the pairing is what identifies the place.

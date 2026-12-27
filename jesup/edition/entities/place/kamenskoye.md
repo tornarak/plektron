@@ -19,7 +19,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Kamenskoye | | yes | |
-| Vaiˊkenan | ckt | yes | |
+| {Vai'kenan} | ckt | yes | |
 | Каменское | ru | yes | |
 
 ## gloss
@@ -27,4 +27,4 @@
 A Koryak village on the Penzhina above [[water:penzhina-bay]], at the head of
 the Sea of Okhotsk ([[water:okhotsk-sea]]); named with [[place:paren]] at
 chukchi-1-164 and on the bay at chukchi-2-047. Bogoras gives it under its Chukchee name
-Vaiˊkenan and under the Russian Каменское.
+{Vai'kenan} and under the Russian Каменское.

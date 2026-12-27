@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Inñeˊrñik | ypk | yes | |
-| Iñeˊᵋen | ckt | yes | |
+| {Inn~e'rn~ik} | ypk | yes | |
+| {In~e'e_1en} | ckt | yes | |
 
 ## gloss
 

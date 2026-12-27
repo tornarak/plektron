@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Tuˊñqen | ckt | yes | |
-| Toˊñqak | ypk | yes | |
+| {Tu'n~qen} | ckt | yes | |
+| {To'n~qak} | ypk | yes | |
 
 ## gloss
 

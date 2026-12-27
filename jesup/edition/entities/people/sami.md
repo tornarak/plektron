@@ -1,8 +1,8 @@
-# people:sami — Sámi
+# people:sami — {=Sámi}
 
 - status: ratified
 - link: wikidata:Q48199
-- link: wikipedia:Sámi_people
+- link: wikipedia:{=Sámi}_people
 
 ## aliases
 

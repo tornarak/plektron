@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Čiˊñin | ckt | yes | |
-| Siˊnik | ypk | yes | |
+| {C^i'n~in} | ckt | yes | |
+| {Si'nik} | ypk | yes | |
 
 ## gloss
 

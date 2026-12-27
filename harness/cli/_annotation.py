@@ -12,6 +12,7 @@ import re
 import click
 
 from .. import annotations as ann
+from ..names import stored
 from ._common import action, arg, group, opt, out, prose, verdict
 
 _SECTION = re.compile(r"^##\s+\S+\s*$", re.M)
@@ -161,12 +162,13 @@ def run_new(a) -> int:
         return 1
     targets = [ann.parse_attach(t, at=f"{ident}: ")["raw"] for t in a.attach]
     attaches = "".join(f"- attaches: {t}\n" for t in targets)
-    text = TEMPLATE.format(ident=ident, title=prose(a, a.title, "--title"), attaches=attaches)
+    text = TEMPLATE.format(ident=ident, attaches=attaches, title=stored(
+        prose(a, a.title, "--title"), a.root, ann.ANNDIR))
     if targets:
         # Parsed before it is written, so a bad `--attach` fails as a message. Skipped
         # where there are no targets: a scaffold may attach to nothing until one is
         # added, and `check` is where that is refused.
-        ann.parse(text, where=str(p))
+        ann.parse(text, where=str(p), root=a.root)
     if a.commit:
         p.parent.mkdir(parents=True, exist_ok=True)
         try:
@@ -208,7 +210,7 @@ def run_attach(a) -> int:
     path = rec["path"]
     text = path.read_text(encoding="utf-8")
     new = _set_attaches(text, now)
-    ann.parse(new, where=str(path))       # re-parsed before it is written
+    ann.parse(new, where=str(path), root=a.root)       # re-parsed before it is written
     if a.commit:
         path.write_text(new, encoding="utf-8")
     out(a, {"id": ident, "target": target, "was": was, "now": now,
@@ -225,12 +227,14 @@ def run_check(a) -> int:
         out(a, [{"error": str(e)}], "errors", heading=True)
         return verdict(a, 1, "the store does not parse")
     out(a, {k: v for k, v in r.items()
-            if k not in ("errors", "ok", "proposed", "unused_links")})
+            if k not in ("errors", "ok", "proposed", "unused_links", "doubtful")})
     if r["proposed"]:
         out(a, [{"id": i} for i in r["proposed"]], "proposed", heading=True)
     if r["unused_links"]:
         out(a, [{"link": u} for u in r["unused_links"]], "unused links",
             heading=True)
+    if r["doubtful"]:
+        out(a, r["doubtful"], "names like a book's word", heading=True)
     if r["errors"]:
         out(a, [{"error": e} for e in r["errors"]], "errors", heading=True)
     return verdict(a, 0 if r["ok"] else 1,

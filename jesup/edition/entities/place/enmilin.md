@@ -1,4 +1,4 @@
-# place:enmilin — ᴇˊnmɪlɪn
+# place:enmilin — {e_'nmi_li_n}
 
 - status: ratified
 - within: land:chukchi-peninsula
@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| ᴇˊnmɪlɪn | ckt | yes | |
+| {e_'nmi_li_n} | ckt | yes | |
 
 ## gloss
 

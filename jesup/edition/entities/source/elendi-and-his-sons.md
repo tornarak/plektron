@@ -16,7 +16,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Elendi and his Sons | | yes | |
-| Eleˊndi and His Sons | | yes | |
+| {Ele'ndi} and His Sons | | yes | |
 
 ## aliases: chukchi-materials
 
@@ -24,7 +24,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Эlэ́нді и его сыновьяхъ | ru | yes | |
+| {chukchi-materials:E_1l_0e_1'ndi_1} и его сыновьяхъ | ru | yes | |
 
 ## gloss
 

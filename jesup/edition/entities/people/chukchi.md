@@ -23,7 +23,7 @@
 | Tjutzchi | la | yes | |
 | Чукча | ru | yes | |
 | Чукотскій | ru | yes | |
-| lɪˊê-oraˊwêʟ̣at | ckt | yes | |
+| {li_'e+-ora'we+l_.at} | ckt | yes | |
 | Luoravetlan | | yes | |
 | Chukchee | | once | |
 

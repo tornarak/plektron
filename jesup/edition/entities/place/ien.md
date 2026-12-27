@@ -1,4 +1,4 @@
-# place:ien — Iˊᵋen
+# place:ien — {I'e_1en}
 
 - status: ratified
 - within: land:chukchi-peninsula
@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Iˊᵋen | ckt | yes | |
-| Ṛɪˊṛak | ypk | yes | |
+| {I'e_1en} | ckt | yes | |
+| {R.i_'r.ak} | ypk | yes | |
 
 ## gloss
 

@@ -22,9 +22,9 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Neˊten | ckt | yes | |
-| Naˊtak | ypk | yes | |
+| {Ne'ten} | ckt | yes | |
+| {Na'tak} | ypk | yes | |
 
 ## gloss
 
-**Not located.** Bogoras's register (chukchi-1-053) sets Neˊten on the Arctic coast after Enurmin, beside the hunting station Neˊte-keˊñičvun (“the curve of Neˊten”); chukchi-3-117 puts the land Neˊten near Cape Peˊek ([[place:east-cape]]).
+**Not located.** Bogoras's register (chukchi-1-053) sets {Ne'ten} on the Arctic coast after Enurmin, beside the hunting station {Ne'te-ke'n~ic^vun} (“the curve of {Ne'ten}”); chukchi-3-117 puts the land {Ne'ten} near Cape {Pe'ek} ([[place:east-cape]]).

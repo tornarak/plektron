@@ -1,4 +1,4 @@
-# place:qayilin — Qaˊyɪlɪn
+# place:qayilin — {Qa'yi_li_n}
 
 - status: ratified
 - within: land:kamchatka
@@ -16,7 +16,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Qaˊyɪlɪn | ckt | yes | |
+| {Qa'yi_li_n} | ckt | yes | |
 | Хаилино | ru | yes | |
 
 ## gloss

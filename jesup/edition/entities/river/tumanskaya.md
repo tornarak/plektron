@@ -16,7 +16,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Tumanskaya | | yes | |
-| Telqäˊp | ckt | yes | |
+| {Telqa:'p} | ckt | yes | |
 
 ## gloss
 

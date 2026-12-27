@@ -1,4 +1,4 @@
-# person:eiheli — Eiˊheli
+# person:eiheli — {Ei'heli}
 
 - status: ratified
 
@@ -13,10 +13,10 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Eiˊheli | ckt | yes | |
+| {Ei'heli} | ckt | yes | |
 
 ## gloss
 
-A Reindeer Chukchee herd-owner of the Omolon, son of Amraˊkwurg̣ɪn, and
+A Reindeer Chukchee herd-owner of the Omolon, son of {Amra'kwurg.i_n}, and
 after him the Russian administration’s “principal chief” of the Chukchee
 (chukchi-1-099). See [[person:maydell]].

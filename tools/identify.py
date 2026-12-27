@@ -44,7 +44,8 @@ def _title(url: str) -> str:
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from harness.entities import load, parse  # noqa: E402
+from harness.entities import ENTDIR, load, parse  # noqa: E402
+from harness.names import stored  # noqa: E402
 from tools.gazetteer import SESSION, SPARQL, entities  # noqa: E402
 from tools.gazetteer import search as gz_search  # noqa: E402
 
@@ -480,7 +481,8 @@ def run_set(a) -> int:
                 else Path(rec["path"])
             text = _set_lines(p.read_text(encoding="utf-8"), "link",
                               sorted(links))
-            parse(text, where=str(p))
+            text = stored(text, root, ENTDIR)
+            parse(text, where=str(p), root=root)
             p.write_text(text, encoding="utf-8")
             wrote += 1
 
@@ -557,7 +559,8 @@ def run_fill(a) -> int:
                 else Path(rec["path"])
             text = _set_lines(p.read_text(encoding="utf-8"), "link",
                               sorted(rec["links"] + [f"wikidata:{qid}"]))
-            parse(text, where=str(p))
+            text = stored(text, root, ENTDIR)
+            parse(text, where=str(p), root=root)
             p.write_text(text, encoding="utf-8")
             wrote += 1
     print(f"\n{wrote} written" if a.commit else "\nreport only; --commit writes")

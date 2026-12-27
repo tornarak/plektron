@@ -17,8 +17,8 @@
 |---|---|---|---|
 | Americans | | yes | the whalers and traders, opposed to the Russians |
 | American whalers | | yes | |
-| Leluˊᵋtvɪlɪt | ckt | yes | |
-| Pnauˊkulɪt | ckt | yes | |
+| {Lelu'e_1tvi_li_t} | ckt | yes | |
+| {Pnau'kuli_t} | ckt | yes | |
 
 ## aliases: chukchi-materials
 

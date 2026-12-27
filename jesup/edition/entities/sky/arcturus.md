@@ -15,7 +15,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Арктуръ | ru | yes | |
-| Ја́нөт-lа́ўт | ckt | yes | |
+| {chukchi-materials:Ja'no_1t-l_0a'u~t} | ckt | yes | |
 
 ## aliases: chukchi
 
@@ -24,7 +24,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Front Head | en | yes | |
-| Yanoʟaˊut | ckt | yes | |
+| {Yanol_a'ut} | ckt | yes | |
 
 ## gloss
 

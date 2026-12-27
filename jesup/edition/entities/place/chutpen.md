@@ -15,9 +15,9 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Čuˊlpen | ckt | yes | |
-| Čuˊlpak | ypk | yes | |
-| Čuˊtpen | ckt | yes | |
+| {C^u'lpen} | ckt | yes | |
+| {C^u'lpak} | ypk | yes | |
+| {C^u'tpen} | ckt | yes | |
 
 ## gloss
 

@@ -14,7 +14,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Leo | en | yes | |
-| Vêˊtča-ñeˊut | ckt | yes | |
+| {Ve+'tc^a-n~e'ut} | ckt | yes | |
 
 ## gloss
 

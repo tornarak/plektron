@@ -17,9 +17,9 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Luˊᵋren | ckt | yes | |
-| Luᵋˊren | ckt | yes | |
-| Nuˊkak | ypk | yes | |
+| {Lu'e_1ren} | ckt | yes | |
+| {Lue_1'ren} | ckt | yes | |
+| {Nu'kak} | ypk | yes | |
 
 ## aliases: chukchi-materials
 
@@ -27,7 +27,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Lу́рэн | ckt | yes | |
+| {chukchi-materials:L_0u're_1n} | ckt | yes | |
 
 ## gloss
 

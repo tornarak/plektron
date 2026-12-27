@@ -14,7 +14,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Вега | ru | yes | |
-| Ја́аl-lа́ўт | ckt | yes | |
+| {chukchi-materials:Ja'al_0-l_0a'u~t} | ckt | yes | |
 
 ## aliases: chukchi
 
@@ -24,7 +24,7 @@
 |---|---|---|---|
 | Vega | en | yes | |
 | Rear Head | en | yes | |
-| Yaaʟaˊut | ckt | yes | |
+| {Yaal_a'ut} | ckt | yes | |
 
 ## gloss
 

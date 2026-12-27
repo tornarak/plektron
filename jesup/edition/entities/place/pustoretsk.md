@@ -16,7 +16,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Ewleˊwun | ckt | yes | |
+| {Ewle'wun} | ckt | yes | |
 | Пусторѣцкъ | ru | yes | |
 
 ## gloss

@@ -57,7 +57,7 @@
 |---|---|---|---|
 | Maritime Chukchee | | once | |
 | Cape Chukchee | | yes | the Russians' name for them |
-| Kavralin | | yes | the Russians' name for them, from kavraˊlɪt |
+| Kavralin | | yes | the Russians' name for them, from {kavra'li_t} |
 
 ## aliases: chukchi-materials
 
@@ -84,9 +84,9 @@ the names**: several of the villages here carry Eskimo names in a stretch Bogora
 assigns to the Chukchee.
 
 **Two are named here and by a Yupik division both**, because Bogoras says so:
-[[place:tkachen]] is "Chukchee and Aiˊwan, half and half", and of
-[[place:uelen]] "half of the people are Chukchee, and half Nɵˊɵkalɪt Eskimo".
+[[place:tkachen]] is "Chukchee and {Ai'wan}, half and half", and of
+[[place:uelen]] "half of the people are Chukchee, and half {No_'o_kali_t} Eskimo".
 
-**Villages with no entry yet:** Alaˊyon, Ilhiˊnin, Čeˊwin, Iˊᵋčen, Čeiˊtun, Iqäˊlurun, Neˊte-keˊñičvun, Neˊten, Nat-ᴇnmɪtaˊhɪn, Imɪˊlᴇ, Mäˊᵋmi-piˊlhɪn, Teˊpqän, Paloˊnnan, Velkäˊl-tɪnuˊp, Neˊs˙qᴀqäi, Irg̣uᵋnnuˊp, Yɪˊnřɪlɪn, Piˊlhɪn, Notaˊ-tɪˊmlɪn, Reᵋn, Yaˊqan.
+**Villages with no entry yet:** {Ala'yon}, {Ilhi'nin}, {C^e'win}, {I'e_1c^en}, {C^ei'tun}, {Iqa:'lurun}, {Ne'te-ke'n~ic^vun}, {Ne'ten}, {Nat-e_nmi_ta'hi_n}, {Imi_'le_}, {Ma:'e_1mi-pi'lhi_n}, {Te'pqa:n}, {Palo'nnan}, {Velka:'l-ti_nu'p}, {Ne's*qa_qa:i}, {Irg.ue_1nnu'p}, {Yi_'nr^i_li_n}, {Pi'lhi_n}, {Nota'-ti_'mli_n}, {Ree_1n}, {Ya'qan}.
 
-**Two names are printed twice, once on each coast, and only one village of each pair has an entry.** Nuteˊ-pɪˊnmɪn has 2 houses in the Pacific list (chukchi-1-052) and 4 in the Arctic list (chukchi-1-053); both are linked to [[place:nutepelmen]], which is located on the Arctic coast, so the link on chukchi-1-052 goes to the wrong village. ᴇnmɪtaˊhɪn has 6 houses in the Pacific list, which is [[place:dezhnyovo]], and 3 in the Arctic list (chukchi-1-053), which is not.
+**Two names are printed twice, once on each coast, and only one village of each pair has an entry.** {Nute'-pi_'nmi_n} has 2 houses in the Pacific list (chukchi-1-052) and 4 in the Arctic list (chukchi-1-053); both are linked to [[place:nutepelmen]], which is located on the Arctic coast, so the link on chukchi-1-052 goes to the wrong village. {e_nmi_ta'hi_n} has 6 houses in the Pacific list, which is [[place:dezhnyovo]], and 3 in the Arctic list (chukchi-1-053), which is not.

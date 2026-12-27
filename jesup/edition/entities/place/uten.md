@@ -1,4 +1,4 @@
-# place:uten — Uˊten
+# place:uten — {U'ten}
 
 - status: ratified
 - within: land:chukchi-peninsula
@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Uˊten | ckt | yes | |
-| Uˊtak | ypk | yes | |
+| {U'ten} | ckt | yes | |
+| {U'tak} | ypk | yes | |
 
 ## gloss
 

@@ -21,7 +21,7 @@
 
 ## gloss
 
-Gabriel de Mortillet's *Le Préhistorique: antiquité de l'homme* (1883), "his
+Gabriel de Mortillet's *Le Préhistorique: {=antiquité} de l'homme* (1883), "his
 well-known work on prehistoric man in France" (chukchi-1-097), cited for its claim,
 on the authority of [[source:vogt]], that reindeer-breeding is impossible without
 the watch-dog. Not in Authorities Quoted.

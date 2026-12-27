@@ -23,6 +23,7 @@ with the line, so a builder that loses, doubles or moves a character fails there
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import unicodedata
@@ -31,6 +32,7 @@ from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from functools import cached_property, lru_cache
 from pathlib import Path
+from typing import Any
 
 from . import keying, rulings
 from .detectors import (
@@ -38,11 +40,12 @@ from .detectors import (
     _ENDS_LETTER,
     _LEADS_HYPHEN,
     EDGE_PUNCT,
+    _base_lexicon,
     _fold,
-    _lexicon,
     bears_inventory,
     resolve_break_hyphens,
     tier2,
+    written_names,
 )
 from .generate import (
     NOTE_MARKERS,
@@ -340,7 +343,10 @@ class Book:
 
     @cached_property
     def words(self) -> set[str]:
-        return _lexicon(self.root)
+        """The English a break may close on, with the names the entity store writes in plain
+        letters. **Not `_lexicon`'s**: that resolves the store's keys, which needs this
+        text. A keyed name is a native word, which no list here may close."""
+        return _base_lexicon(self.root) | written_names(self.root)
 
     def _decide(self, w: dict, ref: str) -> dict | None:
         """Settle the hyphens a line end or page turn put in the word: the verdict."""
@@ -580,19 +586,16 @@ class Book:
         return {n: r for r in self.refs if (n := self.next(r))}
 
 
-_BOOKS: dict[str, tuple[int, Book]] = {}
-#: What a book's text is built from, under its root and its workspace's.
+_BOOKS: dict[str, tuple[str, Book]] = {}
+#: What a book's text is built from, under its root and its workspace's, but for the
+#: rulings and the entity store's names.
 _SOURCES = ("project.json", "gt/ocr", "gt/zones", "gt/fig", "gt/lines", "llm/ocr",
-            "llm/zones", "llm/fig", "config",
-            "edition/entities", "edition/entities/*", "data", "tei/patches")
+            "llm/zones", "llm/fig", "config", "data", "tei/patches")
 
 
-def _stamp(root: Path) -> int:
-    """The state of all a text is built from: the files' names, sizes and times, and the
-    rulings."""
-    from . import rulings_db
+def _files(root: Path) -> str:
+    """The names, sizes and times of the files a text is built from."""
     from .layout import workspace_root
-    ruled = tuple(rulings_db.digest(root, t) for t in rulings_db.TABLES)
     seen = []
     for base in {root, workspace_root(root) or root}:
         for pattern in _SOURCES:
@@ -600,11 +603,48 @@ def _stamp(root: Path) -> int:
                 files = [at] if at.is_file() else os.scandir(at)
                 seen += [(str(f.name), st.st_size, st.st_mtime_ns, str(at))
                          for f in files if (st := f.stat())]
-    return hash((ruled, tuple(sorted(seen))))
+    return _digest(sorted(seen))
 
 
-#: The books `held()` vouches for while it is open, else None.
-_HELD: dict[str, Book] | None = None
+def _digest(of: object) -> str:
+    return hashlib.sha256(repr(of).encode()).hexdigest()
+
+
+def _stamp(root: Path) -> str:
+    """The state of all a text is built from: its files, the rulings, and the entity
+    store's plain names."""
+    from . import rulings_db
+    return _digest((_files(root), [rulings_db.digest(root, t) for t in rulings_db.TABLES],
+                    _names_digest(frozenset(written_names(root)))))
+
+
+@lru_cache(maxsize=4)
+def _names_digest(names: frozenset[str]) -> str:
+    return _digest(sorted(names))
+
+
+def glance(root: Path) -> str:
+    """What cannot stay the same when `_stamp` changes, and is had without reading the
+    rulings or an entry. It may change where `_stamp` does not."""
+    from . import rulings_db
+    from .detectors import _entities_stamp
+    root = Path(root).resolve()
+    return _once(("glance", root), lambda: _digest(
+        (_files(root), rulings_db.token(root), _entities_stamp(root))))
+
+
+#: What `held()` vouches for while it is open, else None.
+_HELD: dict[object, Any] | None = None
+
+
+def _once[T](key: object, compute: Callable[[], T]) -> T:
+    """What `compute` gives, asked for once while `held()` is open."""
+    kept = _HELD
+    if kept is None:
+        return compute()
+    if key not in kept:
+        kept[key] = compute()
+    return kept[key]
 
 
 @contextmanager
@@ -624,15 +664,14 @@ def held() -> Iterator[None]:
 def book(root: Path = Path(".")) -> Book:
     """The root's `Book`, built once and again when a file it reads has changed."""
     root = Path(root).resolve()
-    if _HELD is not None and str(root) in _HELD:
-        return _HELD[str(root)]
-    now = _stamp(root)
-    had = _BOOKS.get(str(root))
-    if had is None or had[0] != now:
-        had = _BOOKS[str(root)] = now, Book(root)
-    if _HELD is not None:
-        _HELD[str(root)] = had[1]
-    return had[1]
+
+    def built() -> Book:
+        now = _stamp(root)
+        had = _BOOKS.get(str(root))
+        if had is None or had[0] != now:
+            had = _BOOKS[str(root)] = now, Book(root)
+        return had[1]
+    return _once(root, built)
 
 
 def unaccounted(page: dict, lines: dict[str, str], later: dict[str, str] | None = None

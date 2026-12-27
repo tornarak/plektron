@@ -1,4 +1,4 @@
-# place:imtun — Iˊmtun
+# place:imtun — {I'mtun}
 
 - status: ratified
 - within: land:chukchi-peninsula
@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Iˊmtun | ckt | yes | |
-| Iˊmtuk | ypk | yes | |
+| {I'mtun} | ckt | yes | |
+| {I'mtuk} | ypk | yes | |
 
 ## gloss
 

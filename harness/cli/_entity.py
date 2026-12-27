@@ -13,9 +13,11 @@ from pathlib import Path
 import click
 
 from ..entities import (
+    _HDR,
     _SECTION,
     ALIASES,
     DISAMBIG,
+    ENTDIR,
     ENTITY_CLASSES,
     Malformed,
     cards,
@@ -253,6 +255,12 @@ def _store(a) -> dict:
     return load(a.root)
 
 
+def _keyed(a, text: str) -> str:
+    """What a command writes into an entry: a rare form by its key (`names.stored`)."""
+    from ..names import stored
+    return stored(text, a.root, ENTDIR)
+
+
 def _resolve(a, store: dict) -> list[str]:
     """The ids named on the command line, refused before any work if one is unknown."""
     if getattr(a, "all", False):
@@ -315,9 +323,10 @@ def run_new(a) -> int:
     # moving it to `## aliases` says it means the same in every other.
     text = TEMPLATE.format(ident=ident, canonical=prose(a, a.canonical, "--canonical"),
                            extra=extra, rows=rows, text=stem(a.root))
+    text = _keyed(a, text)
     # Parsed before it is written, so a bad option fails here and not at the next `check`.
     from ..entities import parse
-    parse(text, where=str(p))
+    parse(text, where=str(p), root=a.root)
     if a.commit:
         p.parent.mkdir(parents=True, exist_ok=True)
         try:
@@ -425,7 +434,7 @@ def run_locate(a) -> int:
 
     # Parsed before it is written, as in `run_new`.
     from ..entities import geo_refs, geo_shapes, parse
-    got = parse(text, where=str(p))
+    got = parse(text, where=str(p), root=a.root)
     unknown = [m for m in geo_shapes(got)
                if m not in geo_index(a.root)["shapes"]]
     if unknown:
@@ -452,11 +461,13 @@ def run_check(a) -> int:
         out(a, [{"error": str(e)}], "errors", heading=True)
         return verdict(a, 1, "the store does not parse")
     out(a, {k: v for k, v in r.items()
-            if k not in ("collisions", "picture_rows", "errors", "ok")})
+            if k not in ("collisions", "picture_rows", "doubtful", "errors", "ok")})
     if r["collisions"]:
         out(a, r["collisions"], "collisions", heading=True)
     if r["picture_rows"]:
         out(a, r["picture_rows"], "pictures", heading=True)
+    if r["doubtful"]:
+        out(a, r["doubtful"], "names like a book's word", heading=True)
     if r["errors"]:
         out(a, [{"error": e} for e in r["errors"]], "errors", heading=True)
     return verdict(a, 0 if r["ok"] else 1,
@@ -505,7 +516,8 @@ def run_alias(a) -> int:
 
     **The verb is here for the form's fidelity**: a native form typed by hand goes wrong in
     ways the file does not show (an `i` for `ɪ`, an apostrophe for `ˊ`). So a form in a
-    book's notation is named by its key, `{Kulu'c^i}`, and refused typed (`names`).
+    book's notation is named by its key, `{Kulu'c^i}`, refused typed (`names`), and
+    written as its key.
     """
     from ..langs import ALIAS_LANGS, is_known
 
@@ -531,7 +543,7 @@ def run_alias(a) -> int:
     from ..entities import parse
     # Against every table of the file, not the rows this text sees: a form in
     # another text's table is still a form the file lists.
-    if form in {t["form"] for t in parse(text, where=str(p))["aliases"]}:
+    if form in {t["form"] for t in parse(text, where=str(p), root=a.root)["aliases"]}:
         raise ValueError(f"{ident}: already lists {form!r}. `parse` refuses a "
                          f"form twice, so this would break the file it wrote")
 
@@ -541,12 +553,12 @@ def run_alias(a) -> int:
     # `| |` and never `|  |`, as in `run_new`, for every cell that may be empty.
     cells = " | ".join(str(v) for v in
                        (form, lang, a.auto, note))
-    row = f"| {cells} |".replace("|  |", "| |")
+    row = _keyed(a, f"| {cells} |".replace("|  |", "| |"))
     body = text[start:end].rstrip("\n")
     text = text[:start] + body + f"\n{row}\n\n" + text[end:]
 
     from ..entities import alias_index, auto_forms, for_text, parse
-    after_rec = for_text(parse(text, where=str(p)), a.root)
+    after_rec = for_text(parse(text, where=str(p), root=a.root), a.root)
     if a.commit:
         p.write_text(text, encoding="utf-8")
 
@@ -630,7 +642,9 @@ def run_rename(a) -> int:
     text = src.read_text(encoding="utf-8")
 
     canonical = prose(a, a.canonical, "--canonical") or rec["canonical"]
-    text = re.sub(r"^#\s+.*$", f"# {new} — {canonical}", text, count=1, flags=re.M)
+    head = _HDR.search(text)
+    title = _keyed(a, canonical) if a.canonical else head[3]
+    text = f"{text[:head.start()]}# {new} — {title}{text[head.end(3):]}"
 
     # The old name is filed as an alias: `detectors.entity_forms` reads canonicals into the
     # proper-noun dictionary, and without it every page printing the name would report a
@@ -641,7 +655,7 @@ def run_rename(a) -> int:
         if rec["canonical"] not in {t["form"] for t in rec["aliases"]}:
             start, end = _alias_rows(text)
             rows = text[start:end].rstrip("\n")
-            text = (text[:start] + rows + f"\n| {rec['canonical']} | | no | "
+            text = (text[:start] + rows + f"\n| {_keyed(a, rec['canonical'])} | | no | "
                     f"the book's spelling |\n\n" + text[end:])
             filed = rec["canonical"]
 
@@ -677,7 +691,7 @@ def run_rename(a) -> int:
             annotated.append((p, t1, arec["id"]))
 
     from ..entities import parse
-    parse(text, where=str(dst))
+    parse(text, where=str(dst), root=a.root)
 
     if a.commit:
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -782,7 +796,8 @@ def run_sigla(a) -> int:
         if rename:
             renamed.append({"id": ident, "was": rec["canonical"], "now": name,
                             "wrote": bool(a.commit)})
-            text = text.replace(f"— {rec['canonical']}\n", f"— {name}\n", 1)
+            s, e = _HDR.search(text).span(3)
+            text = text[:s] + _keyed(a, name) + text[e:]
         if want:
             start, end = _alias_rows(text)
             body = text[start:end].rstrip("\n")
@@ -794,19 +809,20 @@ def run_sigla(a) -> int:
                 auto = "no" if claimed else "yes"
                 note = "" if auto == "yes" else "also names another entry"
                 added.setdefault(f, ident)
-                new.append(f"| {f} | | {auto} | {note} |".replace("|  |", "| |"))
+                new.append(f"| {_keyed(a, f)} | | {auto} | {note} |".replace("|  |", "| |"))
                 rows.append({"id": ident, "form": f, "auto": auto == "yes",
                              "wrote": bool(a.commit)})
             text = text[:start] + body + "\n" + "\n".join(new) + "\n\n" + text[end:]
         for s in raise_:
             text, n = re.subn(
-                rf"^(\|\s*{re.escape(s)}\s*\|[^|\n]*\|\s*)no(\s*\|\s*\|)\s*$",
+                rf"^(\|\s*(?:{re.escape(s)}|{re.escape(_keyed(a, s))})\s*\|[^|\n]*\|\s*)"
+                r"no(\s*\|\s*\|)\s*$",
                 r"\1yes\2", text, count=1, flags=re.M)
             if n:
                 added.setdefault(s, ident)
                 rows.append({"id": ident, "form": s, "auto": True,
                              "wrote": bool(a.commit)})
-        parse(text, where=str(p))
+        parse(text, where=str(p), root=a.root)
         if a.commit:
             p.write_text(text, encoding="utf-8")
     out(a, rows, "aliases added")

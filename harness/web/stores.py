@@ -84,6 +84,31 @@ def _geo_files(root: Path) -> list[Path]:
 _watched = listing(chapters.watched)
 
 
+@lru_cache(maxsize=16)
+def _named(root: str, store: str, paths: tuple[Path, ...], _files: bytes, _texts: tuple
+           ) -> bytes:
+    from .. import names
+    return names.naming(paths, Path(root), store).encode()
+
+
+def _keyed(root: Path, store: str, paths: list[Path]) -> bytes:
+    """The key of a store edited by hand: its files, and what the keys in them name now,
+    which a correction to a book's page changes."""
+    from .. import names
+    from ..layout import workspace_texts
+    files = stamp(paths)
+    return files + _named(str(root), store, tuple(paths), files,
+                          tuple(map(names.glance, workspace_texts(root))))
+
+
+def _entity_key(root: Path) -> bytes:
+    return _keyed(root, entities.ENTDIR, _entity_files(root))
+
+
+def _lexicon_key(root: Path) -> bytes:
+    return _keyed(root, lexicon.LEXDIR, _lexicon_files(root))
+
+
 @lru_cache(maxsize=MAXSIZE)
 def _work(root: str, _key: bytes) -> dict:
     p = Path(root) / "tei" / "corpus-header.xml"
@@ -192,7 +217,7 @@ def _load(root: str, _key: bytes) -> dict:
 
 def load(root: Path) -> dict:
     """The encyclopedia."""
-    return _load(str(root), stamp(_entity_files(root)))
+    return _load(str(root), _entity_key(root))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -203,7 +228,8 @@ def _annotations(root: str, _key: bytes) -> dict:
 
 def annotations(root: Path) -> dict:
     """The editor's notices and supplements."""
-    return _annotations(str(root), stamp(_annotation_files(root)))
+    from ..annotations import ANNDIR
+    return _annotations(str(root), _keyed(root, ANNDIR, _annotation_files(root)))
 
 
 @listing
@@ -229,8 +255,8 @@ def _check(root: str, _key: bytes) -> dict:
 def check(root: Path) -> dict:
     """`entity check`'s report. Keyed on the picture ledger and the geo index too, since
     the check reads both."""
-    return _check(str(root), stamp(
-        _entity_files(root) + _ledger_files(root) + [_index_path(Path(root))]))
+    return _check(str(root), _entity_key(root) + stamp(
+        _ledger_files(root) + [_index_path(Path(root))]))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -559,7 +585,7 @@ def _lexicon(root: str, _key: bytes) -> dict:
 
 def lexicon_store(root: Path) -> dict:
     """The edition lexicon — the authored half, which is one field per form."""
-    return _lexicon(str(root), stamp(_lexicon_files(root)))
+    return _lexicon(str(root), _lexicon_key(root))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -629,7 +655,7 @@ def _dictionary_roots(root: Path) -> list[Path]:
 
 
 def _meanings_key(root: Path) -> bytes:
-    return stamp(_lexicon_files(root)) + b"".join(
+    return _lexicon_key(root) + b"".join(
         _ruled(r, "dictionary") for r in _dictionary_roots(root))
 
 
@@ -689,7 +715,7 @@ def lexicon_addresses(root: Path) -> dict[str, str]:
     forms share a hash: the route must never open one card for another's
     address."""
     return _lexicon_addresses(str(root), _native_key(root),
-                              stamp(_lexicon_files(root)), stamp(_tei_files(root)))
+                              _lexicon_key(root), stamp(_tei_files(root)))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -707,7 +733,7 @@ def occurrences(root: Path) -> dict:
     the alias table the sweep matches with.
     """
     return _occurrences(str(root), stamp(_readable_files(root)),
-                        stamp(_entity_files(root)))
+                        _entity_key(root))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -770,7 +796,7 @@ def _cards(root: str, _key: bytes) -> dict:
 def cards(root: Path) -> dict:
     """The disambiguation cards' authored accounts (`entities.cards`). Their files
     sit in the entity store's tree, so its key covers them."""
-    return _cards(str(root), stamp(_entity_files(root)))
+    return _cards(str(root), _entity_key(root))
 
 
 def _counterparts(root: Path):
@@ -781,7 +807,7 @@ def _counterparts(root: Path):
     if counterpart.table(root) is None or not (root / "edition" / "translations").is_dir():
         return None
     return _counterparts_once(str(root), counterpart.table(root).path.stat().st_mtime_ns,
-                              stamp(_lexicon_files(root)))
+                              _lexicon_key(root))
 
 
 
@@ -849,8 +875,8 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
 
     key = stamp([Path(root) / "edition" / "toc.json",
                  translation.path_for(Path(root), ref_in(Path(path).stem)),
-                 Path(root) / counterpart.CONFIG, *_entity_files(Path(root))]
-                ) + _meanings_key(Path(root)) + _ruled(root, "editorial_note")
+                 Path(root) / counterpart.CONFIG]
+                ) + _entity_key(Path(root)) + _meanings_key(Path(root)) + _ruled(root, "editorial_note")
     page = file_digest(Path(path))
     if page is None:
         # A missing file is never cached: the answer would outlive the build that makes
@@ -931,12 +957,11 @@ def atlas(root: Path) -> dict:
     file under `edition/geo/`, because an entity's extent is read off the
     bounds of whatever shapes it and its descendants name."""
     root = Path(root)
-    return _atlas(str(root), stamp(
-        _entity_files(root) + _geo_files(root)))
+    return _atlas(str(root), _entity_key(root) + stamp(_geo_files(root)))
 
 
 def _map_key(root: Path) -> bytes:
-    return stamp(_entity_files(root) + _geo_files(root) + list(_maps.CODE))
+    return _entity_key(root) + stamp(_geo_files(root) + list(_maps.CODE))
 
 
 @lru_cache(maxsize=MAXSIZE)

@@ -16,7 +16,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Qareˊñɪn | ckt | yes | |
+| {Qare'n~i_n} | ckt | yes | |
 | Карага | ru | yes | |
 
 ## gloss

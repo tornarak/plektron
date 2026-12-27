@@ -10,9 +10,10 @@ hit suppresses a later check, masks them.
 """
 from __future__ import annotations
 
+import os
 import re
 import unicodedata
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from functools import cache
 from pathlib import Path
 
@@ -438,17 +439,31 @@ def entity_forms(root: Path = Path("."), store: dict | None = None) -> set[str]:
     """
     from .entities import load
 
-    out: set[str] = set()
-    for rec in (store if store is not None else load(root)).values():
-        for form in [rec["canonical"], *(t["form"] for t in rec["aliases"])]:
-            for part in re.split(r"[\s\-'’]+", form):
-                if part:
-                    out.add(part.lower())
-    return out
+    return _components(
+        form for rec in (store if store is not None else load(root)).values()
+        for form in (rec["canonical"], *(t["form"] for t in rec["aliases"])))
+
+
+def _components(forms: Iterable[str]) -> set[str]:
+    return {part.lower() for form in forms
+            for part in re.split(r"[\s\-'’]+", form) if part}
+
+
+_WRITTEN: dict[tuple, set[str]] = {}
+
+
+def written_names(root: Path = Path(".")) -> set[str]:
+    """`entity_forms` over the store as it is written, its keys left unread: what the
+    book's text may be built with, since a key is read against that text."""
+    from .entities import written
+    key = (str(root.resolve()), _entities_stamp(root))
+    if key not in _WRITTEN:
+        _WRITTEN[key] = _components(written(root))
+    return _WRITTEN[key]
 
 
 def _entities_stamp(root: Path) -> tuple:
-    """Cheap identity for the entity store, for `_lexicon`'s cache key.
+    """Cheap identity for the entity store, for the cache keys of the word lists.
 
     `edition/entities/` changes inside a running process: `edition_ui._guarded` writes it
     on a browser click. Stat, not contents, because this runs once per page of a corpus
@@ -460,8 +475,9 @@ def _entities_stamp(root: Path) -> tuple:
     if not d.is_dir():
         return ()
     return tuple(sorted(
-        (str(p.relative_to(d)), st.st_mtime_ns, st.st_size)
-        for p in d.glob("*/*.md") if (st := p.stat())))
+        (c.name, f.name, st.st_mtime_ns, st.st_size)
+        for c in os.scandir(d) if c.is_dir()
+        for f in os.scandir(c) if f.name.endswith(".md") and (st := f.stat())))
 
 
 def _lexicon(root: Path = Path("."), store: dict | None = None) -> set[str]:

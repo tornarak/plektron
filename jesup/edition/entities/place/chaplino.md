@@ -19,8 +19,8 @@
 |---|---|---|---|
 | Chaplino | | yes | |
 | Indian Point | | yes | |
-| Uñiˊin | ckt | yes | |
-| Uñiˊsak | ypk | yes | |
+| {Un~i'in} | ckt | yes | |
+| {Un~i'sak} | ypk | yes | |
 | Мысъ Чаплинъ | ru | yes | |
 | Cape Chaplin | | yes | |
 

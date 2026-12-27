@@ -17,7 +17,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Tkachen Bay | | yes | |
-| Čeˊčin Bay | | yes | |
+| {C^e'c^in} Bay | | yes | |
 | Admiral Butakoff’s Bay | | yes | |
 | Marquis Bay | | yes | the American whalers' name |
 | Marcus Bay | | yes | Krause's misreading of Marquis, per the note at chukchi-1-051 |
@@ -26,6 +26,6 @@
 
 ## gloss
 
-The bay at [[place:tkachen]], which the book names five ways: "Čeˊčin Bay is
+The bay at [[place:tkachen]], which the book names five ways: "{C^e'c^in} Bay is
 called Tkachen Bay or Admiral Butakoff’s Bay. American whalers call it Marquis
 Bay, of which Krause made 'Marcus Bay'" (chukchi-1-051, note 3).

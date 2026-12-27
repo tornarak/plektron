@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Čeˊčin | ckt | yes | |
-| Teˊsik | ypk | yes | |
+| {C^e'c^in} | ckt | yes | |
+| {Te'sik} | ypk | yes | |
 
 ## gloss
 

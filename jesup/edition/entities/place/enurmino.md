@@ -17,7 +17,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Enuˊrmin | ckt | yes | |
+| {Enu'rmin} | ckt | yes | |
 
 ## aliases: chukchi-materials
 

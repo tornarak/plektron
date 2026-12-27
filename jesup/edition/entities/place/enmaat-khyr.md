@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| ᴇnmaaˊtir | ckt | yes | |
+| {e_nmaa'tir} | ckt | yes | |
 
 ## gloss
 

@@ -270,6 +270,7 @@ def _resolve_forms(a, store: dict) -> list[str]:
 
 def run_new(a) -> int:
     from ..names import form as named
+    from ..names import stored
     form = named(a.root, str(a.form))
     p = lex.path_for(form, a.root)
     if p.exists():
@@ -277,9 +278,9 @@ def run_new(a) -> int:
                 "means": "already exists"})
         return 1
     extra = f"- see: {named(a.root, a.see)}\n" if a.see else ""
-    text = LEX_TEMPLATE.format(form=form, extra=extra)
+    text = stored(LEX_TEMPLATE.format(form=form, extra=extra), a.root, lex.LEXDIR)
     # Parsed before it is written, so a bad `--see` fails as a message.
-    lex.parse(text, where=str(p))
+    lex.parse(text, where=str(p), root=a.root)
     if a.commit:
         p.parent.mkdir(parents=True, exist_ok=True)
         try:
@@ -302,9 +303,11 @@ def run_check(a) -> int:
         out(a, [{"error": str(e)}], "errors", heading=True)
         return verdict(a, 1, "the store does not parse")
     out(a, {k: v for k, v in r.items()
-            if k not in ("unkeyable", "errors", "ok")})
+            if k not in ("unkeyable", "doubtful", "errors", "ok")})
     if r["unkeyable"]:
         out(a, r["unkeyable"], "unkeyable", heading=True)
+    if r["doubtful"]:
+        out(a, r["doubtful"], "names like a book's word", heading=True)
     if r["errors"]:
         out(a, [{"error": e} for e in r["errors"]], "errors", heading=True)
     return verdict(a, 0 if r["ok"] else 1,
@@ -349,6 +352,7 @@ def run_ratify(a) -> int:
 
 def run_link(a) -> int:
     from ..names import form as named
+    from ..names import stored
     known = lex.attested_elsewhere(a.root)
     if known is None:
         raise ValueError("no text in this workspace declares a counterpart table "
@@ -364,10 +368,10 @@ def run_link(a) -> int:
     p = lex.path_for(form, a.root)
     existed = p.exists()
     text = (p.read_text(encoding="utf-8") if existed
-            else LEX_TEMPLATE.format(form=form, extra=""))
-    new = lex.set_field(text, "counterpart", other, where=str(p))
+            else stored(LEX_TEMPLATE.format(form=form, extra=""), a.root, lex.LEXDIR))
+    new = lex.set_field(text, "counterpart", stored(other, a.root, lex.LEXDIR), where=str(p))
     # Parsed before it is written: a link that would not load fails here.
-    if lex.parse(new, where=str(p))["counterpart"] != other:
+    if lex.parse(new, where=str(p), root=a.root)["counterpart"] != other:
         raise ValueError(f"{p}: the link did not read back as {other!r}")
     if a.commit and new != text:
         p.parent.mkdir(parents=True, exist_ok=True)

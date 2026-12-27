@@ -15,9 +15,9 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Wuteˊen | ckt | yes | |
-| Wuˊturen | ckt | yes | |
-| Čeṛiˊnak | ypk | yes | |
+| {Wute'en} | ckt | yes | |
+| {Wu'turen} | ckt | yes | |
+| {C^er.i'nak} | ypk | yes | |
 | Cape Ulakhpen | | yes | |
 | Улахпенъ | ru | yes | |
 
@@ -28,9 +28,9 @@ cross-referenced against Operational Navigation Charts and OpenStreetMap.
 Bogoras + ONC + OSM (latter two as "sirenik").
 
 **Cape Ulakhpen is the same place.** The cape lies northwest of [[water:penkigney-bay]] (chukchi-1-040); chukchi-1-034
-says the natives call it Wuteˊen, "the same name as the village close by"; and
-chukchi-1-051 gives that village as "Wuteˊen or Wuˊturen (Eskimo, Čeṛiˊnak), the first
-Eskimo village, which lies near Cape Ulakhpen" — Čeṛiˊnak being Sirenik. Its
+says the natives call it {Wute'en}, "the same name as the village close by"; and
+chukchi-1-051 gives that village as "{Wute'en} or {Wu'turen} (Eskimo, {C^er.i'nak}), the first
+Eskimo village, which lies near Cape Ulakhpen" — {C^er.i'nak} being Sirenik. Its
 people are named with those of [[place:chaplino]] and [[place:cape-chukotsky]]
 at chukchi-1-164.
 

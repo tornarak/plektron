@@ -120,7 +120,7 @@ def test_a_dangling_see_is_written_and_left_to_the_gate(tmp_path):
 def test_nothing_is_written_when_the_scaffold_would_not_parse(tmp_path, monkeypatch):
     """The parse comes before the write. No real `--see` can fail it (see
     `test_a_see_cannot_forge_a_second_field`), so the failure is injected."""
-    def refuse(text, where=""):
+    def refuse(text, where="", root=None):
         raise lex.Malformed(f"{where}: injected")
 
     monkeypatch.setattr(lex, "parse", refuse)

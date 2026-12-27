@@ -17,8 +17,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Nɵˊɵkan | ckt | yes | |
-| Nabuˊqak | ypk | yes | |
+| {No_'o_kan} | ckt | yes | |
+| {Nabu'qak} | ypk | yes | |
 
 ## aliases: chukchi-materials
 
@@ -28,7 +28,7 @@
 |---|---|---|---|
 | Нууканъ | ru | yes | |
 | Нууканскій | ru | yes | |
-| Ну́укан | ckt | yes | |
+| {chukchi-materials:Nu'ukan} | ckt | yes | |
 
 ## gloss
 

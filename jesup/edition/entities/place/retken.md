@@ -1,4 +1,4 @@
-# place:retken — Rêˊtkên
+# place:retken — {Re+'tke+n}
 
 - status: ratified
 - within: land:chukchi-peninsula
@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Rêˊtkên | ckt | yes | |
+| {Re+'tke+n} | ckt | yes | |
 
 ## gloss
 

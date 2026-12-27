@@ -1,4 +1,4 @@
-# person:ainanwat — Aiñanwaˊt
+# person:ainanwat — {Ain~anwa't}
 
 - status: ratified
 
@@ -13,7 +13,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Aiñanwaˊt | ckt | yes | |
+| {Ain~anwa't} | ckt | yes | |
 
 ## aliases: chukchi-materials
 
@@ -21,7 +21,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Ајӈа̀нва́т | ckt | yes | |
+| {chukchi-materials:Ajn_1an.va't} | ckt | yes | |
 
 ## gloss
 

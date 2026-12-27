@@ -14,8 +14,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Акона́јке | ckt | yes | |
-| Акона́йке | ckt | yes | |
+| {chukchi-materials:Akona'jke} | ckt | yes | |
+| {chukchi-materials:Akona'i~ke} | ckt | yes | |
 | Аконайке | | yes | |
 
 ## gloss

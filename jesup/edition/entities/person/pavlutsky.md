@@ -24,7 +24,7 @@
 | Павлуцкій | ru | yes | |
 | Якунинъ | ru | yes | |
 | Якуннинъ | ru | yes | |
-| Јӓку́ннін | ckt | yes | |
+| {chukchi-materials:Ja:ku'nni_1n} | ckt | yes | |
 
 ## gloss
 

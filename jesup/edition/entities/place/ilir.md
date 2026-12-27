@@ -1,4 +1,4 @@
-# place:ilir — Iˊlir
+# place:ilir — {I'lir}
 
 - status: proposed
 - within: land:kamchatka
@@ -14,7 +14,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Iˊlir | ckt | yes | |
+| {I'lir} | ckt | yes | |
 | Култусно | ru | yes | |
 
 ## gloss

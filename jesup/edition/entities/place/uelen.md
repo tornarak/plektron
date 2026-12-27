@@ -17,8 +17,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Uweˊlen | ckt | yes | |
-| Uˊlak | ypk | yes | |
+| {Uwe'len} | ckt | yes | |
+| {U'lak} | ypk | yes | |
 
 ## aliases: chukchi-materials
 
@@ -27,7 +27,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Уэленъ | ru | yes | |
-| Уэ́lэн | ckt | yes | |
+| {chukchi-materials:Ue_1'l_0e_1n} | ckt | yes | |
 
 ## gloss
 

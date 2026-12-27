@@ -18,9 +18,9 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Čibuˊkak | ypk | yes | |
+| {C^ibu'kak} | ypk | yes | |
 | Gambell | | yes | the modern name; Bogoras never uses it |
-| Čibukak | | yes | GeoNames 5862664 heads the village under this spelling |
+| {=Čibukak} | | yes | GeoNames 5862664 heads the village under this spelling |
 
 ## gloss
 

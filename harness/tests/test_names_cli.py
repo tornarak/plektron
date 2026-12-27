@@ -2,11 +2,10 @@
 from __future__ import annotations
 
 import shutil
-import subprocess
 
 import pytest
 
-from harness import editorial, entities, rulings
+from harness import annotations, editorial, entities, lexicon, rulings
 from harness.cli import main
 from harness.tests.test_entities import entry
 from harness.tests.test_names import MATERIALS, REF, nfd, small
@@ -50,7 +49,7 @@ def test_an_alias_takes_each_spelling_the_book_has(root, capsys):
         assert run(root, "entity", "alias", "being:kele", key, "--auto", "no",
                    "--note", "beside {Uwe'len}", "--shared", "--commit") == 0
     assert forms(root, "being:kele") == ["X", nfd("keˊlet"), nfd("keˊlɪt")]
-    assert nfd("beside Uweˊlen") in (root / "edition/entities/being/kele.md").read_text()
+    assert "beside {Uwe'len}" in (root / "edition/entities/being/kele.md").read_text()
     assert run(root, "entity", "alias", "being:kele", "keˊlet", "--auto", "no") == 2
 
 
@@ -141,71 +140,83 @@ def test_an_editors_note_takes_names_and_quotes_its_english(root, monkeypatch):
         editorial.add(root, REF, "u1", "", "not Uweˊlen", "ed")
 
 
-# ------------------------------------------------------------ text expand
+# ------------------------------------------------------------ files edited by hand
 
-def _article(root, text):
-    p = root / "note.md"
-    p.write_text(nfd(text), encoding="utf-8")
-    return p
-
-
-def test_a_file_edited_by_hand_has_its_names_expanded(root, capsys):
-    p = _article(root, "# Of {ke'let}\n\nBeside {Uwe'len}, [[place:x]].\n")
-    before = p.read_text()
-    assert run(root, "text", "expand", str(p)) == 0
-    assert p.read_text() == before
-    assert run(root, "text", "expand", str(p), "--commit") == 0
-    want = nfd("# Of keˊlet\n\nBeside Uweˊlen, [[place:x]].\n")
-    assert p.read_text() == want
-    assert run(root, "text", "expand", str(p), "--commit") == 0
-    assert p.read_text() == want
-
-
-def test_a_line_that_names_nothing_is_not_rewritten(root):
-    """Composed as its editor saved it, and not this command's to fold."""
-    p = root / "note.md"
-    p.write_text("na\u00efve\n{Uwe'len}\n", encoding="utf-8")
-    assert run(root, "text", "expand", str(p), "--commit") == 0
-    assert p.read_text() == "na\u00efve\n" + nfd("Uweˊlen") + "\n"
+def test_what_a_command_writes_is_the_key(root):
+    """And every key already there stays one, whoever rewrites the file."""
+    assert run(root, "entity", "new", "place:uelen", "--canonical", "{Uwe'len} village",
+               "--alias", "{Uwe'len}", "--alias", "{=Łódź}", "--commit") == 0
+    p = root / "edition/entities/place/uelen.md"
+    keys = "# place:uelen — {Uwe'len} village", "| {Uwe'len} | | no | |", nfd("| {=Łódź} |")
+    assert run(root, "entity", "ratify", "place:uelen", "--commit") == 0
+    assert run(root, "entity", "alias", "place:uelen", "{ke'let}", "--auto", "no",
+               "--note", "beside {Uwe'len}", "--commit") == 0
+    assert run(root, "entity", "locate", "place:uelen", "--geo", "66.1 -169.8", "--commit") == 0
+    text = p.read_text()
+    assert all(k in text for k in (*keys, "| {ke'let} | | no | beside {Uwe'len} |"))
+    assert run(root, "entity", "rename", "place:uelen", "place:uwelen", "--canonical",
+               "{ke'li_t}", "--commit") == 0
+    text = (p.parent / "uwelen.md").read_text()
+    assert "# place:uwelen — {ke'li_t}\n" in text and "| {Uwe'len} village | | no |" in text
+    assert "ˊ" not in text
 
 
-def test_a_garbled_form_is_refused_with_its_line_and_the_file_untouched(root, capsys):
-    p = _article(root, "Of {ke'let}\n\nand Uwéˊlen.\n")
-    before = p.read_text()
-    assert run(root, "text", "expand", str(p), "--commit", "--json") == 1
-    import json
-    row, = json.loads(capsys.readouterr().out)["refused"]
-    assert row["line"] == 3 and nfd("Uwéˊlen") in row["why"]
-    assert p.read_text() == before
+def test_a_rename_that_keeps_the_name_keeps_its_key(root):
+    entry(root, "place:uelen", canonical="{Uwe'len}")
+    assert run(root, "entity", "rename", "place:uelen", "place:uwelen", "--commit") == 0
+    assert "# place:uwelen — {Uwe'len}\n" in (
+        root / "edition/entities/place/uwelen.md").read_text()
 
 
-def test_what_the_last_commit_holds_is_left_alone(root):
-    p = _article(root, "The Zoˊñɪk people.\n")
-    assert run(root, "text", "expand", str(p)) == 1
-    git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t"]
-    subprocess.run([*git, "init", "-q"], check=True)
-    subprocess.run([*git, "add", "note.md"], check=True)
-    subprocess.run([*git, "commit", "-qm", "x"], check=True)
-    assert run(root, "text", "expand", str(p)) == 0
+def test_an_annotation_and_a_note_are_written_by_key(root):
+    entry(root, "being:kele", aliases=[("X", False)])
+    assert run(root, "annotation", "new", "notice:x", "--title", "Of {ke'let}", "--attach",
+               "entity:being:kele", "--commit") == 0
+    p = root / "edition/annotations/notice/x.md"
+    for args in (("attach", "notice:x", "page:1-048"), ("ratify", "notice:x")):
+        assert run(root, "annotation", *args, "--commit") == 0
+        assert "# notice:x — Of {ke'let}\n" in p.read_text()
+    assert annotations.load(root)["notice:x"]["title"] == nfd("Of keˊlet")
+
+    assert run(root, "lexicon", "new", "{ke'let}", "--see", "{Uwe'len}", "--commit") == 0
+    p = lexicon.path_for("keˊlet", root)
+    assert p.read_text().startswith("# {ke'let}\n") and "- see: {Uwe'len}\n" in p.read_text()
+    assert run(root, "lexicon", "ratify", "{ke'let}", "--commit") == 0
+    assert p.read_text().startswith("# {ke'let}\n")
+    assert lexicon.load(root)[nfd("keˊlet")]["see"] == nfd("Uweˊlen")
 
 
-def test_a_json_file_is_a_usage_error(root):
-    p = root / "x.json"
-    p.write_text("{}")
-    assert run(root, "text", "expand", str(p)) == 2
+def test_the_web_view_writes_keys(root):
+    from harness import edition_ui
+    assert edition_ui._new({"id": "place:uelen", "canonical": "Uweˊlen",
+                            "aliases": ["Uweˊlen"]}, root) == {"ok": True}
+    p = root / "edition/entities/place/uelen.md"
+    assert "— {Uwe'len}\n" in p.read_text() and "| {Uwe'len} | | no | |" in p.read_text()
+    assert edition_ui._ratify("place:uelen", root)["ok"]
+    assert "— {Uwe'len}\n" in p.read_text() and "proposed" not in p.read_text()
 
 
-
-def test_a_name_from_elsewhere_passes_again_before_any_commit(root):
-    """The file holds the name bare after the first run, and git does not know it yet."""
-    p = _article(root, "The {=Zoˊñɪk} people.\n")
-    subprocess.run(["git", "-C", str(root), "init", "-q"], check=True)
-    assert run(root, "text", "expand", str(p)) == 0           # a report leaves no record
-    q = _article(root, "The Zoˊñɪk people.\n")
-    assert run(root, "text", "expand", str(q)) == 1
-    p = _article(root, "The {=Zoˊñɪk} people.\n")
-    for _ in range(2):
-        assert run(root, "text", "expand", str(p), "--commit") == 0
-        assert p.read_text() == nfd("The Zoˊñɪk people.\n")
-    p.write_text(nfd("The Zoˊñɪk and Zaˊñɪk people.\n"))
-    assert run(root, "text", "expand", str(p)) == 1
+@pytest.mark.parametrize("group", ["entity", "annotation", "lexicon"])
+@pytest.mark.parametrize("said, why", [
+    ("{Uwe'lon}", "{Uwe'lon} names no word"),
+    ("Uweˊlen", "{Uwe'len}"),
+    ("Uwéˊlen", "Uwéˊlen is typed"),
+    ("Uwe'len", "without its braces")])
+def test_a_check_names_the_line_of_what_is_wrong(root, capsys, group, said, why):
+    entry(root, "being:kele", aliases=[("X", False)])
+    if group == "entity":
+        p = root / "edition/entities/being/kele.md"
+    elif group == "annotation":
+        p = root / "edition/annotations/notice/x.md"
+        p.parent.mkdir(parents=True)
+        p.write_text("# notice:x — T\n\n- status: proposed\n- attaches: page:1-048\n\n"
+                     "## summary\n\nA.\n")
+    else:
+        p = lexicon.path_for("keˊlet", root)
+        p.parent.mkdir(parents=True)
+        p.write_text("# {ke'let}\n\n- status: proposed\n\n## editor's note\n\nA.\n")
+    n = len(p.read_text().split("\n"))
+    p.write_text(p.read_text() + f"Of {nfd(said)}.\n", encoding="utf-8")
+    run(root, group, "check", "--json")
+    got = capsys.readouterr().out
+    assert f"{p}:{n}: " in got and nfd(why) in nfd(got.encode().decode())

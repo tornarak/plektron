@@ -14,7 +14,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Оріонъ | ru | yes | |
-| Руlтэ́ннін | ckt | yes | |
+| {chukchi-materials:Rul_0te_1'nni_1n} | ckt | yes | |
 
 ## aliases: chukchi
 
@@ -23,7 +23,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Orion | en | yes | |
-| Rulteˊnnin | ckt | yes | |
+| {Rulte'nnin} | ckt | yes | |
 
 ## gloss
 

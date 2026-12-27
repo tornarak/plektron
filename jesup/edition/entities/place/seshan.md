@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Čêčaˊñɪn | ckt | yes | |
+| {C^e+c^a'n~i_n} | ckt | yes | |
 
 ## gloss
 

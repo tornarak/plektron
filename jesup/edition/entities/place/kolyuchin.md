@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kuluˊči | ckt | yes | |
+| {Kulu'c^i} | ckt | yes | |
 | Колючинъ | ru | yes | |
 
 ## gloss

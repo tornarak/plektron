@@ -1,4 +1,4 @@
-# people:kavralit — Kavraˊlɪt
+# people:kavralit — {Kavra'li_t}
 
 - status: ratified
 - part-of: people:chukchi
@@ -14,12 +14,12 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kavraˊlɪt | ckt | yes | |
-| Kavraˊlɪn | ckt | yes | |
-| kavraˊlɪt | ckt | yes | |
-| kavraˊlɪn | ckt | yes | |
-| Aˊᵋttɪ-kavraˊlɪt | ckt | yes | the dog-driving kavralit |
-| Dog-kavraˊlɪt | | yes | the book's English for Aˊᵋttɪ-kavraˊlɪt |
+| {Kavra'li_t} | ckt | yes | |
+| {Kavra'li_n} | ckt | yes | |
+| {kavra'li_t} | ckt | yes | |
+| {=kavraˊlɪn} | ckt | yes | |
+| {A'e_1tti_-kavra'li_t} | ckt | yes | the dog-driving kavralit |
+| {Dog-kavra'li_t} | | yes | the book's English for {A'e_1tti_-kavra'li_t} |
 
 ## aliases: chukchi-materials
 
@@ -28,11 +28,11 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | кавралинъ | ru | yes | |
-| кавра́lыт | ckt | yes | |
+| {chukchi-materials:kavra'l_0yt} | ckt | yes | |
 
 ## gloss
 
 **Coextensive with [[people:chukchi]] for the atlas's purposes**, so the map is
 drawn at the parent's extent rather than at a boundary nobody has drawn: the
-kavraˊlɪt are the itinerant traders of the Chukchee range, not a population of
+{kavra'li_t} are the itinerant traders of the Chukchee range, not a population of
 one part of it.

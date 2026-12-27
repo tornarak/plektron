@@ -255,3 +255,6 @@
 # `/mz/tei/`'s reason exactly: a rule's output over a tracked store, rebuilt in one
 # command, and nobody's judgement. `tools/build_leaf_layers.py` writes them.
 /*/mz/page-img/
+# The words of each book by name (`harness/names.py`), kept because gathering them reads
+# every page: a rule's output over tracked stores, rebuilt when they change.
+/*/mz/names.json

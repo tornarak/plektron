@@ -12,7 +12,7 @@
 | Koryak | | once | |
 | Reindeer Koryak | | yes | |
 | Maritime Koryak | | yes | |
-| Lɪˊê-taˊn˙ñɪt | ckt | yes | |
+| {Li_'e+-ta'n*n~i_t} | ckt | yes | |
 
 ## aliases: chukchi-materials
 
@@ -28,5 +28,5 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Čauˊču | kpy | no | the Reindeer Koryak's name for themselves too |
+| {C^au'c^u} | kpy | no | the Reindeer Koryak's name for themselves too |
 

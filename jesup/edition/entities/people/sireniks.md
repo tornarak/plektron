@@ -18,5 +18,5 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Wuteˊelɪt | ckt | yes | |
+| {Wute'eli_t} | ckt | yes | |
 

@@ -14,8 +14,8 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Venus | en | yes | |
-| Hɪtoˊ-ʟap | ckt | yes | |
-| Kêrg̣-añaˊʟɪñɪn | ckt | yes | |
+| {Hi_to'-l_ap} | ckt | yes | |
+| {Ke+rg.-an~a'l_i_n~i_n} | ckt | yes | |
 
 ## gloss
 

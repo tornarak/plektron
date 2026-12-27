@@ -31,5 +31,5 @@ A lichen is a fungus in symbiosis with an alga, so the modern placement is under
 right, and calls these mosses.
 
 Note that only two of the seven have a Latin name at all. The other five —
-Qai-wattaˊpqai, Koihuˊ-wattaˊp, Mɪˊrg̣ɪčhɪn, Aioˊpɪču-wattaˊp, and the two
+{Qai-watta'pqai}, {Koihu'-watta'p}, {Mi_'rg.i_c^hi_n}, {Aio'pi_c^u-watta'p}, and the two
 colour varieties — are Chukchee folk taxa with no binomial in the print.

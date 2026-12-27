@@ -1,4 +1,4 @@
-# place:cheitun — Čeiˊtun
+# place:cheitun — {C^ei'tun}
 
 - status: proposed
 - within: land:chukchi-peninsula
@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Čeiˊtun | ckt | yes | |
-| Čaˊxtuk | ypk | yes | |
+| {C^ei'tun} | ckt | yes | |
+| {C^a'xtuk} | ypk | yes | |
 
 ## aliases: chukchi-materials
 
@@ -30,5 +30,5 @@
 
 Chegitun, one of the Chukotsky District's abolished villages: its people were
 moved to [[place:inchoun]], by 1957 at the earliest. The district's list gives its
-Yupik name as Sahtuq, Bogoras's Čaˊxtuk. Not located on the atlas: no source here
+Yupik name as Sahtuq, Bogoras's {C^a'xtuk}. Not located on the atlas: no source here
 gives its position.

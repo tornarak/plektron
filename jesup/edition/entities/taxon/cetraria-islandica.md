@@ -16,7 +16,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Cetraria Islandica | la | yes | glossing Lêˊê-wattaˊp "genuine moss" |
+| Cetraria Islandica | la | yes | glossing {Le+'e+-watta'p} "genuine moss" |
 
 ## gloss
 

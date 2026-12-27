@@ -14,7 +14,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Млечный путь | ru | yes | |
-| Чіђэ̀ј-вэ́эм | ckt | yes | |
+| {chukchi-materials:C_1i_1g_1e_1.j-ve_1'e_1m} | ckt | yes | |
 
 ## aliases: chukchi
 
@@ -24,7 +24,7 @@
 |---|---|---|---|
 | Milky Way | en | yes | |
 | Pebbly River | en | yes | |
-| Čig̣eiˊ-veˊem | ckt | yes | |
+| {C^ig.ei'-ve'em} | ckt | yes | |
 
 ## gloss
 

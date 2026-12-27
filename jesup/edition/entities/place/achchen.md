@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Aˊčon | ckt | yes | |
+| {A'c^on} | ckt | yes | |
 
 ## gloss
 

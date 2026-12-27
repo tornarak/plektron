@@ -22,7 +22,7 @@
 
 The Arctic-coast village where [[person:nordenskiold]]'s *Vega* wintered in
 1878–79, and the station whose temperature record Bogoras quotes at chukchi-1-045. The
-Chukchee form the book prints beside it is Piˊlhäqäi.
+Chukchee form the book prints beside it is {Pi'lha:qa:i}.
 
 **The point is the *Vega*'s, not the village's.** No gazetteer has Pitlekai — its
 people left it during that winter for the coast nearer Bering Strait — and

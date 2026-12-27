@@ -15,11 +15,11 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Ipeˊkut | ckt | yes | |
-| Ciˊṛluk | ypk | yes | |
+| {Ipe'kut} | ckt | yes | |
+| {Ci'r.luk} | ypk | yes | |
 
 ## gloss
 
-Named at chukchi-1-051, where [[place:nepekuten]] is put "on the island called Ipeˊkut in
-Chukchee (Eskimo, Ciˊṛluk)". No gazetteer in hand draws it, so the area on
+Named at chukchi-1-051, where [[place:nepekuten]] is put "on the island called {Ipe'kut} in
+Chukchee (Eskimo, {Ci'r.luk})". No gazetteer in hand draws it, so the area on
 the map is the editor's own tracing.

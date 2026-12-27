@@ -536,6 +536,11 @@ def _token(d: Path) -> bytes | None:
         return b"" if _there(d) else None
 
 
+def token(root: Path) -> bytes | None:
+    """What changes on every write to the database, had without a query."""
+    return _token(home(root))
+
+
 def _take(d: Path) -> Copy:
     """The whole database as it stands. The caller holds it (`_alone`)."""
     token = _token(d) or b""

@@ -15,8 +15,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Mečiˊwmɪn | ckt | yes | |
-| Meˊsik | ypk | yes | |
+| {Mec^i'wmi_n} | ckt | yes | |
+| {Me'sik} | ypk | yes | |
 
 ## gloss
 

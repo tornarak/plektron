@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Kɪnmaˊnka-uˊtir | ckt | yes | |
+| {Ki_nma'nka-u'tir} | ckt | yes | |
 
 ## gloss
 
