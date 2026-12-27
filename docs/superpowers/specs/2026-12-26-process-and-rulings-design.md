@@ -31,7 +31,8 @@ between stages is what stops an early mistake from setting hard.
 - After the ground truth, a model names a book form by its key and never types it. The
   ground truth sets which keys exist; where a book's text is published unreviewed, that
   text sets them too, and stays marked as unreviewed.
-- Reading a page is the one step that can meet a new word, so it is the one way in.
+- Reading a page is the one step that can meet a new word, so it is the one way in, and
+  keys are optional there.
 
 ## The process
 
@@ -150,10 +151,11 @@ editor, in the browser, types what they like.
 
 **Reading a page:** a known word is `{key}`, as now, and only a word from the ground truth
 is offered as known: a misreading published unreviewed must not be handed to the next
-reader as fact. A new one is spelled in the same ASCII
-inside a different marker, so that "the book already has this" and "this is what I see" are
-never confused. Code turns it into characters, and flags it when a known word is close. It
-becomes a key when its page enters the ground truth, or is published unreviewed.
+reader as fact. **Keys are optional here** (the editor, 2026-12-26): a reader may type the
+characters, or spell a new word in the same ASCII inside a different marker, which code turns
+into characters. The marker differs so that "the book already has this" and "this is what I
+see" are never confused. Typed or spelled, a new word is flagged when a known word is close.
+It becomes a key when its page enters the ground truth, or is published unreviewed.
 
 **This does not catch a wrong word spelled perfectly.** That is for the scan, a second
 reader or the editor.

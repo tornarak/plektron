@@ -45,15 +45,18 @@ instruction, and dear to fix on 700 pages.
 
 ## The order, and why
 
-| stage | how | why there |
-|---|---|---|
-| what each leaf is; pictures, captions | `/read-leaves` | OCR and zoning read a raster with the pictures painted out |
-| the painted raster | `views build w-figs-blotted` | everything after reads it |
-| lines and bands | `ocr predict`, `zones predict` | a zone reviewer works against both |
-| zones | `/review-zones` | zone labels are the page's paragraphs |
-| the text | `/rebuild-groundtruth`, or the text's own reader | a line's zone tells the reader what it is |
-| the page | `tei generate`, `tei validate` | by rule, from every store |
-| forms, entities, tables | the language pass, `/curate-entities`, `tei patch` | they judge what the text says |
+What each stage needs, makes and takes for granted is the table in `docs/pipeline.md`; the
+numbers are its.
+
+| | stage | how | why there |
+|---|---|---|---|
+| 2 | what each leaf is; pictures, captions | `/read-leaves` | OCR and zoning read a raster with the pictures painted out |
+| 2 | the painted raster | `views build w-figs-blotted` | everything after reads it |
+| 3, 4 | lines and bands | `ocr predict`, `zones predict` | a zone reviewer works against both |
+| 4 | zones | `/review-zones` | zone labels are the page's paragraphs |
+| 5 | the text | `/rebuild-groundtruth`, or the text's own reader | a line's zone tells the reader what it is |
+| 8 | the page | `tei generate`, `tei validate` | by rule, from every store |
+| 7 | forms, entities, tables | the language pass, `/curate-entities`, `tei patch` | they judge what the text says |
 
 **Line-end hyphens, once the text is keyed.** `text hyphens --all` lists the words no rule
 settled, each half looked up in every book. Propose a row for each: `close` where the books

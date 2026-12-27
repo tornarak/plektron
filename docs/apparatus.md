@@ -1,7 +1,7 @@
 # Apparatus stores: figures, List of Illustrations, Authorities, Informants
 
 Moved out of `CLAUDE.md` whole; headings kept verbatim so citations resolve.
-How the generator places a figure is `docs/pipeline.md`'s, stage 3; this file
+How the generator places a figure is `docs/pipeline.md`'s, stage 8; this file
 is the stores themselves and what building them settled.
 
 # Figure track

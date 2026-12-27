@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Put the process in one table at the head of `docs/pipeline.md`, and make every model name a book form by its ASCII key instead of typing its characters.
+**Goal:** Put the process in one table at the head of `docs/pipeline.md`, and make every model working after the ground truth name a book form by its ASCII key instead of typing its characters.
 
 **Architecture:** One new module, `harness/names.py`, turns a form into its key, a key into the form the book prints, and refuses typed notation. It works forwards only: it keys the words the text holds and compares, so nothing is ever decoded into a form the book lacks. The commands that list forms and the commands that take them call it. Reading a page keeps `harness/lookup.py`, which gains a second marker for a word the book has not shown yet.
 
@@ -32,8 +32,8 @@
 | `{Kulu'c^i}` | the word of this book with that key | everywhere |
 | `{key key}` | a run of words | after the ground truth |
 | `{chukchi:key}` | another book's word; the prefix is a `stem` from `project.json` | after the ground truth |
-| `{=Bergström}` | these characters as they are: a name the book never prints, or a slip no key can spell | everywhere |
-| `{?Kulu'c^i}` | this is what I see: a new word, spelled in the key alphabet | reading a page only |
+| `{=Bergström}` | these characters as they are: a name the book never prints | after the ground truth |
+| `{?Kulu'c^i}` | this is what I see: a new word, spelled in the key alphabet. Optional: a page reader may type the characters | reading a page only |
 
 A field that holds nothing but a form (`form`, `word`) takes the bare key, braces optional. A field of prose, and an entity's name or alias, needs the braces.
 
@@ -54,7 +54,7 @@ A field that holds nothing but a form (`form`, `word`) takes the bare key, brace
 | file | part |
 |---|---|
 | `harness/names.py` (new) | forms to keys, keys to forms, refusal of typed notation |
-| `harness/lookup.py` | reading a page: `{?…}` and `{=…}` beside `{key}` |
+| `harness/lookup.py` | reading a page: `{?…}` beside `{key}` |
 | `harness/rulings.py`, `harness/cli/_lexicon.py` | language and gloss batches |
 | `harness/cli/_text.py` | `text expand` |
 | `harness/translation.py`, `harness/cli/_translation.py` | `translation put` |
@@ -329,10 +329,8 @@ A translator writes a draft at `review/PP-NNN/translation.json`, in today's shap
 **Rules**
 - `{key}` is as now: ground truth only, may raise a capital, declines between two spellings.
 - `{?key}` is decoded with `marks.form_from_key`. It is how a new word is written, and either spelling of a word the book sets two ways.
-- `{=…}` holds characters as printed, for a slip no key can spell (`Kuvár`). Refused where a key could spell it.
-- `text` and `native` take all three. `as_typed` keeps the line as written. **Only `{key}` is a claim that the book supplied the form**, so only it is badged in the review page and counts in `_keyed_by_hand`; `{?…}` counts as the reader's own.
-- Notation typed outright in `text` or `native` is refused by `proposal set`, `proposal replace` and `proposal fix`. `fix` refuses a line with typed notation and no `as_typed`, except on a page that already has a `decision.json`: those were read before this rule. `check` says nothing about typed notation, so stored proposals are not re-judged.
-- `proposal replace` on a line with `as_typed` edits that and expands it again, so the record stays true.
+- **Keys are optional in a reading** (the editor, 2026-12-26): characters typed outright are taken as now, in `text`, `native` and captions. Nothing is refused for being typed, and a typed form is not turned into a `{key}`, which would claim the book supplied what the reader read.
+- `text` and `native` take both markers. `as_typed` keeps the line as written. **Only `{key}` is a claim that the book supplied the form**, so only it is badged in the review page and counts in `_keyed_by_hand`; `{?…}` counts as the reader's own.
 - `note` in a proposal is a reader's note to the editor about shapes on the page. It is left as it is.
 - A caption a leaf reader reports goes through the same expansion where `leaves` folds its lines.
 
@@ -347,9 +345,8 @@ def test_a_new_word_is_not_badged_as_the_books(page): ...
 def test_a_new_word_close_to_a_known_one_is_flagged(page): ...  # check: advisory, names the key
 def test_a_new_word_the_book_already_has_is_flagged(page): ...  # check: "write {Kulu'c^i}"
 def test_a_contested_word_can_be_spelled_either_way(page): ...  # {?C^e'wi_n}, no refusal
-def test_typed_notation_is_refused_and_nothing_is_written(page): ...    # set, replace, fix
-def test_a_slip_no_key_can_spell(page): ...                     # {=Kuvár} yes, {=Kuluˊči} no
-def test_replace_keeps_the_record_true(page): ...
+def test_typed_characters_are_taken_as_they_are(page): ...      # set, replace, fix
+def test_a_typed_word_close_to_a_known_one_is_flagged_too(page): ...
 def test_fix_twice_is_fix_once(page): ...
 def test_a_stored_proposal_with_typed_forms_still_checks(page): ...
 ```
@@ -358,10 +355,10 @@ def test_a_stored_proposal_with_typed_forms_still_checks(page): ...
 
 - [ ] **Step 2:** Run. Expected: FAIL.
 - [ ] **Step 3:** Write them.
-- [ ] **Step 4:** Update the contracts. In all three readers: a known word `{key}`, a new one `{?key}`, a slip `{=…}`, never the character. The mark table of §2.15 is what a reader spells from; add `{?…}` and `{=…}` there and copy it into `groundtruth-reader.md` (`test_transclusion.py`). `materials-reader.md` needs the *Materials*' own token table, which it does not have now: add it, with a test that it matches `config/handle.json`. Replace every worked example that types a form.
-- [ ] **Step 5:** Run the reader guards on a command with each marker (`test_reader_guards.py`): `{?` and `{=` must pass as `{` does now. If one refuses, change what the contract tells the reader to run, not the guard, and tell the editor.
+- [ ] **Step 4:** Update the contracts. In all three readers: a known word `{key}`; a new one typed, or `{?key}`, as the reader likes. The mark table of §2.15 is what a reader spells from; add `{?…}` there and copy it into `groundtruth-reader.md` (`test_transclusion.py`). `materials-reader.md` needs the *Materials*' own token table, which it does not have now: add it, with a test that it matches `config/handle.json`.
+- [ ] **Step 5:** Run the reader guards on a command with each marker (`test_reader_guards.py`): `{?` must pass as `{` does now. If one refuses, change what the contract tells the reader to run, not the guard, and tell the editor.
 - [ ] **Step 6:** Run the task's test files with `test_transclusion.py`, `test_reader_guards.py`, `test_cli_surface.py`. Expected: pass.
-- [ ] **Step 7:** Commit: `reading: a new word is spelled in keys, never typed`.
+- [ ] **Step 7:** Commit: `reading: a new word may be spelled in keys`.
 
 ### Task 10: Proof
 
@@ -369,7 +366,7 @@ def test_a_stored_proposal_with_typed_forms_still_checks(page): ...
 - [ ] **Step 2:** `git diff --stat c5994385 -- jesup/rulings jesup/edition 'jesup/*/rulings' 'jesup/*/edition' 'jesup/*/gt'`. Expected: empty.
 - [ ] **Step 3:** Run the full Python suite, split into parts at once, and the 21 browser tests, then `uv run ruff check harness tools`. Expected: all pass.
 - [ ] **Step 4: One small trial with a weaker model** (haiku): 20 language rows from one `lexicon pending` batch, copied to scratch, checked with `lexicon propose` and **never** `--commit`. Count refusals and what they were. A refusal the message did not let it mend is a fault in the message.
-- [ ] **Step 5:** `docs/decisions.md` gets one entry: why a model never types a form, what still gets through (a wrong word spelled perfectly; a correct form typed in a file edited in place), and the trial's count. Mark steps 1 and 2 built in the design. Commit: `docs: keys, and what they do not catch`.
+- [ ] **Step 5:** `docs/decisions.md` gets one entry: why a model past the ground truth never types a form, what still gets through (a wrong word spelled perfectly; a correct form typed in a file edited in place), and the trial's count. Mark steps 1 and 2 built in the design. Commit: `docs: keys, and what they do not catch`.
 
 ## Left to the later plans
 
