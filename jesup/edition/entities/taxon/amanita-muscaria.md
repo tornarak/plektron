@@ -1,9 +1,9 @@
-# taxon:agaricus-muscarius — Agaricus muscarius
+# taxon:amanita-muscaria — Amanita muscaria
 
 - status: ratified
 - part-of: taxon:fungi
+- link: wikidata:Q131227
 - link: wikipedia:Amanita_muscaria
-- link: wikidata:Q21870095
 
 ## aliases
 
@@ -24,4 +24,5 @@
 
 ## gloss
 
-(unwritten)
+The fly-agaric. The book's *Agaricus* is the old genus of nearly every gilled
+mushroom; this one has been *Amanita* since it was divided.

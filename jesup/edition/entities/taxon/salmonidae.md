@@ -34,7 +34,7 @@ taxonomy puts Coregonus inside Salmonidae as a subfamily, and reading it in here
 on that ground would be filing the book under a classification it does not use —
 its own name for the group is printed, once, and this entry follows the print.
 
-**[[taxon:thymallus-vulgaris]] hangs from [[taxon:pisces]] for a weaker version of the
+**[[taxon:thymallus]] hangs from [[taxon:pisces]] for a weaker version of the
 same reason.** chukchi-1-192 reads "for catching grayling, also various kinds of trout
 and other fresh-water species of Salmonidæ", where *other* may govern the trout
 alone or the grayling too. One ambiguous clause is not enough to place a genus.

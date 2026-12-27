@@ -2,6 +2,8 @@
 
 - status: ratified
 - part-of: taxon:diptera
+- link: wikidata:Q228241
+- link: wikipedia:Tabanidae
 
 ## aliases
 

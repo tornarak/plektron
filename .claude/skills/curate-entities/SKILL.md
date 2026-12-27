@@ -47,8 +47,8 @@ and lands at `status: proposed` like every other.
 - **Where the referent is undetermined the entry stops at the genus.** chukchi-1-252's "black
   bear" cannot be a black bear — none inhabits Chukotka — so the entry is `taxon:ursus`
   and the gloss says why, rather than asserting *U. arctos* on an inference about the
-  fauna. Same for *fox* and *sweet-brier*. `taxon:oedemagena-tarandi` is the model: it
-  refuses outright to reconcile the print against modern usage.
+  fauna. Same for *fox* and *sweet-brier*. `taxon:thymallus` is the model: the book's
+  binomial is a European species, the page does not say which Siberian one is meant.
 - **`animal:` is not the vernacular class.** Its name-type is `zoonym`, *an individual
   animal's name* — the reindeer a herder calls by name (chukchi-1-101). A common noun linked to
   it would emit `<name type="zoonym">` around a common noun, which `validate.py` forbids;

@@ -1,8 +1,9 @@
-# taxon:hedisarum-obscurum — Hedisarum obscurum
+# taxon:hedysarum-hedysaroides — Hedysarum hedysaroides
 
 - status: ratified
 - part-of: taxon:plantae
-- link: wikidata:Q87627400
+- link: wikidata:Q149869
+- link: wikipedia:Hedysarum_hedysaroides
 
 ## aliases
 
@@ -19,4 +20,4 @@
 
 ## gloss
 
-(unwritten)
+Alpine sweetvetch, a plant of the pea family.

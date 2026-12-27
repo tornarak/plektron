@@ -2,6 +2,8 @@
 
 - status: ratified
 - part-of: taxon:insecta
+- link: wikidata:Q83902
+- link: wikipedia:Caelifera
 
 ## aliases
 

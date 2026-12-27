@@ -1,7 +1,9 @@
-# taxon:phoca-ochotensis-macrodens — Phoca ochotensis macrodens
+# taxon:phoca-largha — Phoca largha
 
 - status: ratified
 - part-of: taxon:phoca
+- link: wikidata:Q494968
+- link: wikipedia:Spotted_seal
 
 ## aliases
 
@@ -19,4 +21,5 @@
 
 ## gloss
 
-(unwritten)
+The spotted or largha seal. The book prints the name J. A. Allen had just given
+it; the species had been described long before, and keeps the older name.

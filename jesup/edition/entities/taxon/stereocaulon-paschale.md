@@ -1,4 +1,4 @@
-# taxon:stenocaulon-paschale — Stenocaulon paschale
+# taxon:stereocaulon-paschale — Stereocaulon paschale
 
 - status: ratified
 - part-of: taxon:lichenes

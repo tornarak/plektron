@@ -2,6 +2,8 @@
 
 - status: ratified
 - part-of: taxon:aves
+- link: wikidata:Q1260205
+- link: wikipedia:Ancient_murrelet
 
 ## aliases
 

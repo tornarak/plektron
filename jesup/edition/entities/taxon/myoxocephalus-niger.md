@@ -1,8 +1,9 @@
-# taxon:cottus-niger — Cottus niger
+# taxon:myoxocephalus-niger — Myoxocephalus niger
 
 - status: ratified
 - part-of: taxon:cottus
-- link: wikidata:Q106429254
+- link: wikidata:Q2436050
+- link: wikipedia:Myoxocephalus_niger
 
 ## aliases
 
@@ -19,4 +20,4 @@
 
 ## gloss
 
-(unwritten)
+The warthead sculpin, a sea fish of the Bering Sea.

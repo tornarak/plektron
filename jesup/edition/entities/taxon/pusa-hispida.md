@@ -1,8 +1,9 @@
-# taxon:phoca-hispida — Phoca hispida
+# taxon:pusa-hispida — Pusa hispida
 
 - status: ratified
 - part-of: taxon:phoca
-- link: wikidata:Q23009697
+- link: wikidata:Q203208
+- link: wikipedia:Ringed_seal
 
 ## aliases
 
@@ -23,4 +24,4 @@
 
 ## gloss
 
-(unwritten)
+The ringed seal.

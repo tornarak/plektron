@@ -1,4 +1,4 @@
-# taxon:totanus-pugnax — Totanus pugnax
+# taxon:calidris-pugnax — Calidris pugnax
 
 - status: ratified
 - part-of: taxon:aves
@@ -21,5 +21,4 @@
 ## gloss
 
 The ruff, *Calidris pugnax*. The genus has moved twice since the book set it —
-*Totanus*, then *Philomachus*, now *Calidris* — and the link follows the bird
-rather than the printed combination.
+*Totanus*, then *Philomachus*, now *Calidris*.

@@ -1,8 +1,9 @@
-# taxon:coregonus-nasutus — Coregonus nasutus
+# taxon:oncorhynchus-gorbuscha — Oncorhynchus gorbuscha
 
 - status: ratified
-- part-of: taxon:coregonus
-- link: wikidata:Q106428244
+- part-of: taxon:oncorhynchus
+- link: wikidata:Q673380
+- link: wikipedia:Pink_salmon
 
 ## aliases
 
@@ -15,8 +16,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Coregonus nasutus | la | yes | |
-| C. nasutus | la | yes | |
+| Oncorhynchus horbusha | la | yes | |
 
 ## gloss
 

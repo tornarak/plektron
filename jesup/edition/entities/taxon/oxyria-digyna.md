@@ -1,4 +1,4 @@
-# taxon:oxyria-digina — Oxyria digina
+# taxon:oxyria-digyna — Oxyria digyna
 
 - status: ratified
 - part-of: taxon:plantae

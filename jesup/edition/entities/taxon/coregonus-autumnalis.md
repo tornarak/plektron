@@ -1,4 +1,4 @@
-# taxon:coregonus-omul — Coregonus omul
+# taxon:coregonus-autumnalis — Coregonus autumnalis
 
 - status: ratified
 - part-of: taxon:coregonus

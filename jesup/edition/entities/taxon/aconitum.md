@@ -1,4 +1,4 @@
-# taxon:aconita — Aconita
+# taxon:aconitum — Aconitum
 
 - status: ratified
 - part-of: taxon:plantae

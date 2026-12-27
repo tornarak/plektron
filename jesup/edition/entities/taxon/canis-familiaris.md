@@ -2,8 +2,8 @@
 
 - status: ratified
 - part-of: taxon:canis
-- link: wikidata:Q20717272
-- link: wikipedia:Canis_familiaris
+- link: wikidata:Q144
+- link: wikipedia:Dog
 
 ## aliases
 

@@ -1,9 +1,9 @@
-# taxon:oncorhynchus-horbusha — Oncorhynchus horbusha
+# taxon:coregonus-muksun — Coregonus muksun
 
 - status: ratified
-- part-of: taxon:oncorhynchus
-- link: wikidata:Q673380
-- link: wikipedia:Pink_salmon
+- part-of: taxon:coregonus
+- link: wikidata:Q197957
+- link: wikipedia:Muksun
 
 ## aliases
 
@@ -16,7 +16,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Oncorhynchus horbusha | la | yes | |
+| Coregonus maksun | la | yes | |
+| C. maksun | la | yes | |
 
 ## gloss
 

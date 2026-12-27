@@ -2,6 +2,8 @@
 
 - status: ratified
 - part-of: taxon:pseudo-taxa
+- link: wikidata:Q237169
+- link: wikipedia:Seaweed
 
 ## aliases
 

@@ -2,6 +2,8 @@
 
 - status: ratified
 - part-of: taxon:animalia
+- link: wikidata:Q152
+- link: wikipedia:Fish
 
 ## aliases
 

@@ -2,6 +2,8 @@
 
 - status: ratified
 - part-of: taxon:pseudo-taxa
+- link: wikidata:Q43142
+- link: wikipedia:Lichen
 
 ## aliases
 
@@ -22,7 +24,7 @@
 The reindeer-moss of chukchi-1-102, which is the single most important plant in the
 book — the whole winter fodder of the herds, and Bogoras lists seven Chukchee
 kinds of it with two Latin names attached ([[taxon:cetraria]],
-[[taxon:stenocaulon-paschale]]).
+[[taxon:stereocaulon-paschale]]).
 
 A lichen is a fungus in symbiosis with an alga, so the modern placement is under
 [[taxon:fungi]]; Bogoras's own century treated *Lichenes* as a group in its own

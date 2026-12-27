@@ -1,8 +1,9 @@
-# taxon:epilobium-angustifolium — Epilobium angustifolium
+# taxon:chamaenerion-angustifolium — Chamaenerion angustifolium
 
 - status: ratified
 - part-of: taxon:plantae
-- link: wikidata:Q12217056
+- link: wikidata:Q160104
+- link: wikipedia:Chamaenerion_angustifolium
 
 ## aliases
 
@@ -19,4 +20,4 @@
 
 ## gloss
 
-(unwritten)
+Fireweed, or rosebay willowherb.

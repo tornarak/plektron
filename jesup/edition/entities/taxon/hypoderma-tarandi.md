@@ -1,7 +1,9 @@
-# taxon:oestrus-tarandi — Œstrus tarandi
+# taxon:hypoderma-tarandi — Hypoderma tarandi
 
 - status: ratified
 - part-of: taxon:diptera
+- link: wikidata:Q11888717
+- link: wikipedia:Hypoderma_tarandi
 
 ## aliases
 
@@ -25,6 +27,6 @@ eggs on the hair, the maggot burrows into the epidermis and grows "to the size
 of a hazel-nut", and the herdsmen "very dexterously pick out these maggots …
 and eat them with great relish."
 
-The other fly, of the nostrils, is
-[[taxon:oedemagena-tarandi]] — see its gloss for why the pair must not be
-reconciled against modern usage.
+This is the reindeer warble fly, *Hypoderma tarandi*. The other fly, of the
+nostrils, is [[taxon:cephenemyia-trompe]], printed under a name that today
+belongs to this one.

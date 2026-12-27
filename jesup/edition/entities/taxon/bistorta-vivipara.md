@@ -1,8 +1,9 @@
-# taxon:polygonum-viviparum — Polygonum viviparum
+# taxon:bistorta-vivipara — Bistorta vivipara
 
 - status: ratified
 - part-of: taxon:polygonum
-- link: wikidata:Q21877025
+- link: wikidata:Q768222
+- link: wikipedia:Bistorta_vivipara
 
 ## aliases
 
@@ -19,4 +20,4 @@
 
 ## gloss
 
-(unwritten)
+Alpine bistort.

@@ -27,7 +27,7 @@ beneath it.
 
 **`birds of prey`** (chukchi-1-252, tabooed by the Reindeer Chukchee) is polyphyletic in
 the plainest way: hawks, eagles and falcons are not each other's closest
-relatives, and owls are further still — [[taxon:strix-nyctea]], the one raptor
+relatives, and owls are further still — [[taxon:bubo-scandiacus]], the one raptor
 the chapter names in Latin, is the snowy owl the same sentence says *is* eaten.
 The taboo and its exception therefore cannot both hang from one group.
 

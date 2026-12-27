@@ -1,7 +1,9 @@
-# taxon:cetraria-arctica — Cetraria arctica
+# taxon:bubo-scandiacus — Bubo scandiacus
 
 - status: ratified
-- part-of: taxon:cetraria
+- part-of: taxon:aves
+- link: wikidata:Q170177
+- link: wikipedia:Snowy_owl
 
 ## aliases
 
@@ -14,8 +16,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Cetraria arctica | la | yes | glossing Kaˊkwêl-wattaˊp "ear-like moss" |
+| Strix nyctea | la | yes | |
 
 ## gloss
 
-(unwritten)
+The snowy owl.

@@ -1,8 +1,9 @@
-# taxon:boreogadus-polaris — Boreogadus polaris
+# taxon:boreogadus-saida — Boreogadus saida
 
 - status: ratified
 - part-of: taxon:gadidae
-- link: wikidata:Q106390226
+- link: wikidata:Q829980
+- link: wikipedia:Boreogadus_saida
 
 ## aliases
 
@@ -19,4 +20,5 @@
 
 ## gloss
 
-(unwritten)
+The polar cod, the Arctic one of the three fishes the book calls *wachna*. The
+others are [[taxon:eleginus-gracilis]] and [[taxon:microgadus-proximus]].

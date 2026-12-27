@@ -2,6 +2,8 @@
 
 - status: ratified
 - part-of: taxon:mammalia
+- link: wikidata:Q22724
+- link: wikipedia:Ovis
 
 ## aliases
 

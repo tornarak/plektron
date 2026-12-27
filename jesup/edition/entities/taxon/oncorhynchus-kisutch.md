@@ -1,7 +1,9 @@
-# taxon:salmo-sanguinolentus — Salmo sanguinolentus
+# taxon:oncorhynchus-kisutch — Oncorhynchus kisutch
 
 - status: ratified
 - part-of: taxon:salmonidae
+- link: wikidata:Q934874
+- link: wikipedia:Coho_salmon
 
 ## aliases
 
@@ -18,4 +20,4 @@
 
 ## gloss
 
-(unwritten)
+The coho salmon.
