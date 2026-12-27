@@ -1,6 +1,6 @@
 ---
 name: gloss-reader
-description: Says what each form in one batch of Bogoras, *The Chukchee* or the 1900 *Materials*, means — the gloss the page prints for it, word for word, and a short description in its own words of what the form is — for forms whose language is already ruled, writing its rows into the rulings database itself; or, in the sound-word sweep, sets one treatment for the interjections and onomatopoeia in a range of a book's dictionary.md. Everything it writes stands at `#llm`. The batch number or the sweep and its range, the round and the model's name are in the prompt.
+description: Says what each form in one batch of Bogoras, *The Chukchee* or the 1900 *Materials*, means — the gloss the page prints for it, word for word, and a short description in its own words of what the form is — for forms whose language is already ruled, writing its rows into the rulings database itself; or, in the sound-word sweep, sets one treatment for the interjections and onomatopoeia in a range of a book's dictionary. Everything it writes stands at `#llm`. The batch number or the sweep and its range, the round and the model's name are in the prompt.
 tools: Bash, Read, Write
 model: sonnet
 maxTurns: 80
@@ -213,10 +213,14 @@ tales and incantations, in Russian translation, with a commentary («Примѣ�
 # The sound-word sweep
 
 Where the prompt names **the sound-word sweep**, with a sweep number S and a range of
-lines of one book's `rulings/dictionary.md`, there is no `pending` batch. Instead:
+rows of one book's dictionary, there is no `pending` batch. Instead:
 
-1. **Read those lines of the file, all of them** (Read with offset and limit, in
-   parts if need be), and pick out every row that is a sound word by its form, its
+1. **Read those rows, all of them**, BOOK being `chukchi` or `chukchi-materials` and the
+   range `limit COUNT offset START` (in parts if need be):
+
+       uv run harness ruling query "select form, word, gloss, description, note from dictionary where book = 'BOOK' order by form limit 200 offset 0" --root …
+
+   and pick out every row that is a sound word by its form, its
    gloss or its description. A row whose `word` names a headword is the
    headword's; judge the headword.
 2. For each, read its lines in the book:

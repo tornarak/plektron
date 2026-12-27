@@ -190,12 +190,14 @@ what differs is the evidence:
   `Nabuˊqak` `ypk` for Naukan, `eˊrmečɪn` `ckt`, "Tungus" as `people:evenki` and
   "Lamut" as `people:even`. Before reasoning a name or term out, look it up there:
   `uv run harness entity list` and the entity's file under `jesup/edition/entities/`,
-  and the rows in `jesup/bogoras-chukchi/rulings/language.md`. Where it answers, say so in
+  and its ruling, `uv run harness ruling query "select form, lang, note from language where
+  book = 'chukchi' and note like '%Tungus%'" --root jesup/bogoras-chukchi`, or `where form =
+  '{key}'` for one form. Where it answers, say so in
   the note, its word as `{chukchi:key}`.
 
 # What you never do
 
-- Give `--by ed`, the editor's mark; run `ruling change`, `withdraw`, `ratify`, `round` or
+- Give `--by ed`, the editor's mark; run `ruling change`, `withdraw`, `review`, `ratify`, `round` or
   `files`, or any verb with `--commit` but `ruling add`; or edit anything under
   `edition/`, `gt/`, `tei/`, `config/` or `rulings/`.
 - Judge from a form's spelling, or pick the plausible language where the book

@@ -152,8 +152,8 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             is the notation's tables: the workspace's, with a text's attested
             overrides laid over key by key (`docs/multitext.md`).
     rulings/ judgements about the book, keyed by what each judges, saying who
-            made it, joined into every page by `tei generate`. The workspace's
-            holds the database (`harness ruling`); never edit its files.
+            made it, joined into every page by `tei generate`. All are read from the
+            workspace's database (`harness ruling`); the files are git's copy: never edit one.
             Not gt/: a row may be a model's.
     data/   machine receipts: pdf_images.json _migrated.json.
     review/ one directory per page: proposal.json (a reading, not truth) and
