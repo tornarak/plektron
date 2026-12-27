@@ -16,6 +16,7 @@ from pathlib import Path
 
 from . import keying
 from .judgements import is_native, keeps_a_mark, whole_word
+from .paths import proposal_path
 from .proposal_check import _said, _value
 from .readings import text_source
 from .refs import norm_ref
@@ -40,6 +41,8 @@ def unread(ref: str, root: Path = Path(".")) -> list[dict]:
 def asked(ref: str, root: Path = Path(".")) -> list[dict]:
     """The page's open questions: `{ref, line, ask, form, second, other, why, text}`."""
     ref = norm_ref(ref)
+    if not proposal_path(ref, root).exists():
+        return []                       # read by hand: nobody else is asking
     done, lines = load_decisions(ref, root), load_proposal(ref, root)
     out = []
 
@@ -166,7 +169,7 @@ def answer(ref: str, line: int, root: Path = Path("."), text: str | None = None,
     else:
         tree = etree.parse(str(path))
         lay_text(tree, {rec["line_id"]: now})
-    held = {str(i): {"text": v["text"], "note": v.get("note", "")}
+    held = {str(i): {k: v.get(k, "") for k in ("text", "note", "misprint")}
             for i, v in load_decisions(ref, root).items()}
     held[str(line)] = {"text": now, "note": note}
     save_decisions(ref, held, root, stamp=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
@@ -203,10 +206,12 @@ def rule(ref: str, line: int, root: Path, said: str, meant: bool, note: str = ""
         old, new = ("misprint", "as_printed") if meant else ("as_printed", "misprint")
         col = {"misprint": "printed", "as_printed": "form"}[old]
         gone = [r for r in db.stored(root, old) if (r["line"], r[col]) == (line_id, left)]
-        for r in gone if commit else ():
-            db.withdraw_row(root, old, r, "ed")
         row = ({"line": line_id, "form": left, "note": note or right} if meant else
                {"line": line_id, "printed": left, "corrected": right, "note": note})
+        if not meant and (why := db.misplaced(root, new, row)):
+            raise ValueError(f"{ref} line {line}: {why}")
+        for r in gone if commit else ():
+            db.withdraw_row(root, old, r, "ed")
         done = db.rule(root, new, row, commit=commit)["committed"]
         out.append({"ref": ref, "line": line, "table": new, "printed": left, "said": right,
                     "withdrawn": len(gone), "written": bool(done)})

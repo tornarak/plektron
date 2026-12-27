@@ -159,7 +159,9 @@ they replaced had none and existed only to impose a reading order.
 5. `reading doubts` is what is left for the editor; `reading answer` records what they say, and
    that line alone becomes `#ed`.
 
-Nobody goes through a page. The reasoning is
+Nobody need go through a page. **By hand** the whole step is `reading edit`: the page beside
+its lines, from the recognizer's draft or from any later state of it; a page finished there is
+checked text, in `gt/ocr/`. The reasoning is
 `docs/superpowers/specs/2026-12-27-reading-and-rulings-design.md`.
 
 ### 6. The text

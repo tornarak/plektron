@@ -73,7 +73,7 @@ invocation — the pages in `tei/`, crops, sheets, zoom, blots, `mz/` prediction
 `review.html`, the assemble scratch — because there the write *is* the action and the
 same command rebuilds it. `proposal.json` is a working file of a live pass, kept with
 a `.prev` and a journal, and its editors write directly. The browser editors (`zones
-edit`, `reading doubts --browser`, `fig review`, `edition serve`) save without
+edit`, `reading edit`, `reading doubts --browser`, `fig review`, `edition serve`) save without
 `--commit` too: the save click is the human act the flag exists to demand, and a flag
 typed before the page was ever seen would attest nothing.
 
@@ -240,7 +240,7 @@ precedence standing in for rejection is what the one-tier CLI was retired for.
 A flag whose scope is narrower than its action says so in its entry here:
 `zones check --ink` is a sweep flag, `--lines` a single-page one.
 
-**The browser tools share one server.** `reading doubts --browser`, `zones edit` and
+**The browser tools share one server.** `reading doubts --browser`, `reading edit`, `zones edit` and
 `edition serve` are one process on three ports, 8731, 8732 and 8734, so `--port`
 names an editor's door onto it. A second invocation for the same text joins the
 running server, prints `(joined the running server)` and opens a tab; for another
@@ -1250,6 +1250,21 @@ LINE                             the line's index
 --store {gt,mz}       which store supplies the line geometry [mz]
 --by model:NAME       who read these pages; needed with --commit where rulings go in
 --commit              write llm/ocr/ and the rulings; report otherwise
+--root --json --toon --pager
+```
+
+### reading edit PP-NNN ...
+**Does** a page read by hand, whole (`harness/hand.py`): every line beside its cut of the scan, on 127.0.0.1, with a box for what it says, one for a misprint and one for a note. It opens on the page's text; else on a reading nobody has accepted; else on the recognizer's draft.
+**Reads** `gt/ocr/`, else `llm/ocr/`, else `review/PP-NNN/proposal.json` over `mz/ocr/`; `review/PP-NNN/decision.json`, `scans/`. **Writes** on save: for a page in the text, what `reading answer` writes; for one that is not, `decision.json` alone, until it is finished. **Finish page** writes `gt/ocr/` and takes the page out of `llm/ocr/`.
+**Exit** 2 for a page with no lines (`ocr predict` finds them).
+**Note** **a line saved is the editor's and no other line is**: one changed, or ticked as right. Finishing takes the rest as they stand, and the page is checked text, as a page a model read never is. It asks what `reading accept` asks of the scan and the notation, and none of what `reading check` asks a reader.
+**Note** a misprint is a ruling on a line of the text, so on a page not finished yet it waits with its line.
+**Note** a reader's own rulings on a page finished before `reading accept` took it are not brought in: accept it first to keep them.
+```
+--port N         this page's door onto the shared server [8731]
+--font NAME      font of the boxes, before the standing fallbacks [Brill]
+--font-size PX   size of their text [24]
+--box-lines N    lines a box holds before it grows [1]
 --root --json --toon --pager
 ```
 

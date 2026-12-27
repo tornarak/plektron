@@ -312,6 +312,7 @@ NO_ALL_OK = {
         "the same as crops — one composite per page, written by the pass reading "
         "that page. 832 of them is a gigabyte nobody asked for",
     ("reading", "zoom"): "magnifies selected lines *of* a page",
+    ("reading", "edit"): "one person reads a page at a time",
     ("zones", "bands"):
         "one page's rule file, numbered for the agent about to edit it; every "
         "band of the book at once is a table no reviewer reads, and `propose` "

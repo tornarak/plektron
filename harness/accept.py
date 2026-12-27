@@ -21,7 +21,7 @@ from lxml import etree
 
 from . import keying
 from .atomic import tmp_for
-from .line_order import lay_out
+from .line_order import lay_out, rekey
 from .lines import alto_for_lines, missing_print, page_lines
 from .paths import all_refs, page_refs_under, proposal_path, stem_for
 from .readings import GT_STORE, LLM_STORE
@@ -105,9 +105,13 @@ def land(refs: list[str], root: Path, by: str, store: str = "mz/ocr") -> dict:
     return {"landed": {t: len(rs) for t, rs in given.items()}, "left": left}
 
 
-def _lay(ref: str, root: Path, store: str, commit: bool) -> dict:
-    """Write the page's reading into `llm/ocr/`, keeping `store`'s geometry: every line has
-    exactly one `String`, so this sets `@CONTENT` and no box moves. The report is `{ref,
+def _lay(ref: str, root: Path, store: str, commit: bool, to: str = LLM_STORE,
+         texts: dict[int, str] | None = None) -> dict:
+    """Write the page's reading into `to`, keeping `store`'s geometry: every line has
+    exactly one `String`, so this sets `@CONTENT` and no box moves. `texts` is a page read
+    by hand (`hand.save`), which rests on no reading. Into `gt/ocr/`, the page takes the
+    place of the unchecked text and is stored as it is read, since a checked page's order is
+    its file's: `rekey` takes its answers along. The report is `{ref,
     lines, read, answered, written}`: `read` and `answered` name the lines that went in on
     the reader's word and on the editor's, and `written` is False where the page already said
     exactly this.
@@ -123,13 +127,16 @@ def _lay(ref: str, root: Path, store: str, commit: bool) -> dict:
     if (root / GT_STORE / stem).exists():
         raise ValueError(f"{ref}: gt/ocr/ holds this page, so it is built from "
                          "checked text and has no reading to accept")
-    if not proposal_path(ref, root).exists():
+    if texts is None and not proposal_path(ref, root).exists():
         raise ValueError(f"{ref}: no reading to accept: review/{ref}/proposal.json is "
                          "not there")
     answers = {i: v["text"] for i, v in load_decisions(ref, root).items()}
-    texts = {i: v["text"] for i, v in load_proposal(ref, root).items() if "text" in v}
-    read = sorted(set(texts) - set(answers))
-    texts |= answers
+    if texts is None:
+        texts = {i: v["text"] for i, v in load_proposal(ref, root).items() if "text" in v}
+        read = sorted(set(texts) - set(answers))
+        texts |= answers
+    else:
+        read = []
 
     src = alto_for_lines(ref, root, store)
     # A line boxed in `gt/lines/` is folded in after the ALTO's last index. `ref` is passed
@@ -179,10 +186,14 @@ def _lay(ref: str, root: Path, store: str, commit: bool) -> dict:
 
     # **The source's own line order**, so an index names one line in the reading, the
     # answer and the page alike.
+    filed = sorted(recs, key=lambda r: r["index"])
+    order = recs if to == GT_STORE else filed
+    keys = [[r["line_id"] for r in rows] for rows in (filed, order)]
+    rekey(ref, root, *keys)
     tree = etree.parse(str(src))
-    lay_out(tree, sorted(recs, key=lambda r: r["index"]),
+    lay_out(tree, order,
             {r["line_id"]: texts[r["index"]] for r in recs})
-    target = root / LLM_STORE / stem
+    target = root / to / stem
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = tmp_for(target)
     tree.write(str(tmp), xml_declaration=True, encoding="UTF-8", standalone=None)
@@ -200,6 +211,9 @@ def _lay(ref: str, root: Path, store: str, commit: bool) -> dict:
         write = commit and not (target.exists() and target.read_bytes() == tmp.read_bytes())
         if write:
             tmp.replace(target)
+            rekey(ref, root, *keys, commit=True)
+            if to == GT_STORE:
+                (root / LLM_STORE / stem).unlink(missing_ok=True)
     finally:
         tmp.unlink(missing_ok=True)
     return {"ref": ref, "lines": len(recs), "read": read,

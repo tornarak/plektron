@@ -1,8 +1,9 @@
-"""The page of single lines cut from the scan, each with a box to answer in: `harness reading
-doubts --browser` and the caption pass, `harness fig review`.
+"""Lines cut from the scan, each with a box to answer in: a list from many pages (`harness
+reading doubts --browser`), one page whole (`harness reading edit`), and the caption pass
+(`harness fig review`).
 
-What a line's answer does is `harness/doubts.py`'s, and a caption's `harness/captions.py`'s.
-The markup is `templates/review/issues.html`.
+What a line's answer does is `harness/doubts.py`'s, a whole page's `harness/hand.py`'s and a
+caption's `harness/captions.py`'s. The markup is `templates/review/`.
 """
 from __future__ import annotations
 
@@ -134,6 +135,66 @@ def issues_save(request: Request, body: PatchBody):
         print(f"{r['ref']} line {r['line']}: "
               + ("stands" if r["was"] == r["now"] else f"{r['was']!r} -> {r['now']!r}"))
     return {"saved": [{"ref": r, "changed": n} for r, n in by_ref.items()]}
+
+
+@router.get("/page/{ref}")
+def whole_page(request: Request, ref: str):
+    """One page read by hand: every line beside its cut of the scan (`hand.page`)."""
+    from .. import hand
+    r, root, s = _in_queue(request, ref), _root(request), _session(request)
+    try:
+        got = hand.page(r, root)
+    except ValueError as e:
+        raise HTTPException(404, str(e)) from None
+    ctx = rv.issues_context(
+        [{"ref": r, "index": x["index"], "issue": "", "store": got["store"],
+          "text": x["text"]} for x in got["lines"]], root, crop_base=f"{BASE}/crop",
+        font=s.get("font"), font_size=s.get("font_size"), box_lines=s.get("box_lines"))
+    mine = {x["index"]: x for x in got["lines"]}
+    for b in ctx["blocks"]:
+        b |= {k: mine[b["idx"]][k] for k in ("yours", "misprint")}
+    return templates.TemplateResponse(request, "review/page.html", {
+        **ctx, "base": BASE, "static": "/static", "ref": r, "page": got,
+        "queue": s.get("queue") or []})
+
+
+@router.get("/scan/{ref}")
+def scan(request: Request, ref: str):
+    from ..lines import raster_path
+    r = _in_queue(request, ref)
+    return send_file(request, raster_path(r, _root(request)), missing=f"no scan of {r}")
+
+
+class HandEdit(BaseModel):
+    index: int
+    text: str
+    prior: str = ""
+    note: str = ""
+    #: `printed => corrected`, or nothing.
+    misprint: str = ""
+
+
+class PageSave(BaseModel):
+    #: Named by the page, never "the current one": a stale tab would write its text into
+    #: another page.
+    ref: str
+    edits: list[HandEdit] = Field(default_factory=list)
+    finish: bool = False
+
+
+@router.post("/page/save")
+@fetched
+def page_save(request: Request, body: PageSave):
+    from .. import hand
+    ref = _in_queue(request, body.ref)
+    try:
+        rep = hand.save(ref, [e.model_dump() for e in body.edits], _root(request),
+                        finish=body.finish)
+    except ValueError as e:
+        raise HTTPException(409, str(e)) from None
+    print(f"{ref}: {rep['lines']} line(s) saved, {len(rep['changed'])} changed"
+          + (", finished: checked text" if rep["finished"] else ""))
+    return rep
 
 
 #: The caption pass rides `/issues`' template, script and save protocol: a caption's

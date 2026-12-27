@@ -1,0 +1,218 @@
+"""A page read by hand from nothing to finished (`harness.hand`, `reading edit`): what the
+editor saves is theirs and nothing else is, and a page they finish is checked text."""
+from __future__ import annotations
+
+import json
+import shutil
+
+import pytest
+
+from harness import hand
+from harness import rulings_db as db
+from harness.accept import accept
+from harness.doubts import answer
+from harness.readings import checked, text_source
+from harness.review import load_decisions
+from harness.tests.test_issue_page import HTTPError, Session
+from harness.tests.test_lookup import nfd
+from harness.tests.test_readings import REF, TEXT, _page
+
+DRAFTED = ["machine 0", "machine 1", "machine 2"]
+
+
+@pytest.fixture
+def root(tmp_path):
+    """A page the recognizer has drafted and nobody has read."""
+    _page(tmp_path)
+    (tmp_path / "review" / REF / "proposal.json").unlink()
+    return tmp_path
+
+
+def words(root) -> list[str]:
+    return [x["text"] for x in hand.page(REF, root)["lines"]]
+
+
+def edit(i: int, text: str, prior: str, **more) -> dict:
+    return {"index": i, "text": text, "prior": prior, **more}
+
+
+def test_a_page_nobody_read_opens_on_the_draft_and_nothing_on_it_is_anyones(root):
+    got = hand.page(REF, root)
+    assert (got["store"], got["checked"]) == ("mz/ocr", False)
+    assert words(root) == DRAFTED
+    assert not any(x["yours"] for x in got["lines"])
+
+
+def test_a_page_with_no_lines_says_how_to_get_them(tmp_path):
+    with pytest.raises(ValueError, match="ocr predict 1-061"):
+        hand.page("1-061", tmp_path)
+
+
+def test_a_saved_line_waits_on_its_page_and_no_text_is_written(root):
+    rep = hand.save(REF, [edit(1, "a line I read", "machine 1", note="faint")], root)
+    assert (rep["changed"], rep["finished"]) == ([1], False)
+    assert words(root) == ["machine 0", "a line I read", "machine 2"]
+    assert [x["yours"] for x in hand.page(REF, root)["lines"]] == [False, True, False]
+    assert load_decisions(REF, root)[1]["note"] == "faint"
+    assert not text_source(REF, root)[0].exists()
+
+
+def test_finishing_takes_the_rest_as_it_stands_and_makes_the_page_checked_text(root):
+    hand.save(REF, [edit(1, "a line I read", "machine 1")], root)
+    rep = hand.save(REF, [edit(0, "the first", "machine 0")], root, finish=True)
+    assert rep["finished"]
+    path, rank = text_source(REF, root)
+    assert path.parent == root / "gt/ocr" and rank == "#gt"
+    assert words(root) == ["the first", "a line I read", "machine 2"]
+    assert checked(REF, root) is None and hand.page(REF, root)["checked"]
+
+
+def test_a_page_an_agent_read_becomes_checked_text_only_when_finished(tmp_path):
+    _page(tmp_path, flag=None)
+    accept(REF, tmp_path, commit=True)
+    hand.save(REF, [edit(1, "mine", TEXT[1])], tmp_path)
+    assert text_source(REF, tmp_path)[0].parent == tmp_path / "llm/ocr"
+    assert checked(REF, tmp_path) == {1} and words(tmp_path)[1] == "mine"
+    hand.save(REF, [], tmp_path, finish=True)
+    assert text_source(REF, tmp_path)[0].parent == tmp_path / "gt/ocr"
+    assert words(tmp_path) == [nfd(TEXT[0]), "mine", TEXT[2]]
+    # One text a page: the unreviewed one is gone, not left behind the checked one.
+    assert not list((tmp_path / "llm/ocr").glob("*.xml"))
+
+
+def test_a_reading_nobody_accepted_is_what_the_page_opens_on(tmp_path):
+    _page(tmp_path)
+    assert words(tmp_path) == [nfd(t) for t in TEXT]
+
+
+def test_a_checked_page_is_corrected_a_line_at_a_time(root):
+    hand.save(REF, [], root, finish=True)
+    hand.save(REF, [edit(2, "put right", "machine 2")], root)
+    assert words(root) == ["machine 0", "machine 1", "put right"]
+
+
+@pytest.fixture
+def mixed(root):
+    """The recognizer found the page's second line first: its file order is not the order
+    it is read in, as where a folio stands left of a running head."""
+    from lxml import etree
+    path = root / "mz/ocr" / f"chukchi-{REF}.xml"
+    tree = etree.parse(str(path))
+    first = next(tree.iter("{*}TextLine"))
+    first.getnext().addnext(first)
+    tree.write(str(path), encoding="UTF-8", xml_declaration=True)
+    return root
+
+
+def test_a_finished_page_is_stored_as_it_is_read_and_its_answers_stay_on_their_lines(mixed):
+    before = hand.page(REF, mixed)["lines"]
+    assert [x["index"] for x in before] == [1, 0, 2]
+    hand.save(REF, [edit(1, "the first", "machine 0", note="a stain"),
+                    edit(0, "the second", "machine 1")], mixed)
+    rep = hand.save(REF, [], mixed, finish=True)
+    assert rep["moved"]
+    after = hand.page(REF, mixed)["lines"]
+    assert [(x["index"], x["text"], x["note"]) for x in after] == [
+        (0, "the first", "a stain"), (1, "the second", ""), (2, "machine 2", "")]
+    assert [x["line_id"] for x in after] == [x["line_id"] for x in before]
+    assert load_decisions(REF, mixed)[0]["text"] == "the first"
+
+
+@pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+def test_a_waiting_misprint_follows_its_line_when_finishing_moves_it(mixed):
+    db.create(mixed)
+    hand.save(REF, [edit(1, "teh first", "machine 0", misprint="teh => the")], mixed)
+    line_id = hand.page(REF, mixed)["lines"][0]["line_id"]
+    assert hand.save(REF, [], mixed, finish=True)["refused"] == []
+    assert [r["line"] for r in db.read(mixed, "misprint")] == [line_id]
+
+
+@pytest.mark.parametrize("bad,why", [
+    (edit(1, "x", "not what it says"), "changed under this page"),
+    (edit(1, "  ", "machine 1"), "is empty"),
+    (edit(9, "x", ""), "no line 9"),
+    (edit(1, "a pla\u0306in line", "machine 1"), "unlicensed mark"),
+    (edit(1, "x", "machine 1", misprint="no arrow"), "=>"),
+])
+def test_one_bad_line_and_nothing_is_written(root, bad, why):
+    with pytest.raises(ValueError, match=why):
+        hand.save(REF, [edit(0, "good", "machine 0"), bad], root)
+    assert not load_decisions(REF, root)
+
+
+def test_a_page_the_scan_shows_more_print_on_is_not_finished_and_loses_nothing(
+        root, monkeypatch):
+    monkeypatch.setattr("harness.accept.missing_print",
+                        lambda *a: [{"vpos": 900, "width": 300, "height": 40}])
+    with pytest.raises(ValueError, match="print no line holds"):
+        hand.save(REF, [edit(0, "the first", "machine 0")], root, finish=True)
+    assert not load_decisions(REF, root) and not (root / "gt/ocr").exists()
+
+
+def test_an_answer_to_one_line_keeps_the_misprint_waiting_on_another(root):
+    hand.save(REF, [edit(1, "teh line", "machine 1", misprint="teh => the")], root)
+    hand.save(REF, [edit(0, "the first", "machine 0")], root)
+    assert hand.page(REF, root)["lines"][1]["misprint"] == "teh => the"
+
+
+@pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+def test_a_misprint_waits_for_its_page_and_goes_in_as_the_editors(root):
+    db.create(root)
+    hand.save(REF, [edit(1, "teh line", "machine 1", misprint="teh => the")], root)
+    assert not db.read(root, "misprint")
+    rep = hand.save(REF, [], root, finish=True)
+    assert rep["refused"] == []
+    row, = db.read(root, "misprint")
+    assert (row["printed"], row["corrected"], row["by"], row["review"]) == (
+        "teh", "the", "ed", "ed")
+    # Said of a line that is in the text already, it goes in at once.
+    hand.save(REF, [edit(2, "adn so", "machine 2", misprint="adn => and")], root)
+    assert {r["printed"] for r in db.read(root, "misprint")} == {"teh", "adn"}
+    # One that names nothing on its line is reported, and the line is saved.
+    rep = hand.save(REF, [edit(0, "first", "machine 0", misprint="xyz => abc")], root)
+    assert [r["line"] for r in rep["refused"]] == [0] and words(root)[0] == "first"
+
+
+def session(root, *refs):
+    s = Session(refs or (REF,), root)
+    s.app.state.sessions.get("review")["by_hand"] = True
+    return s
+
+
+def test_the_page_shows_every_line_beside_its_cut_of_the_scan(root):
+    with session(root) as s:
+        html = s.get(f"/page/{REF}")
+        assert html.count("class=crop") == 3 and "machine 2" in html
+        assert "nobody has read" in html
+
+
+def test_the_page_saves_and_finishes(root):
+    with session(root) as s:
+        s.post("/page/save", {"ref": REF, "edits": [edit(0, "one", "machine 0")]})
+        assert words(root)[0] == "one"
+        assert s.post("/page/save", {"ref": REF, "edits": [], "finish": True})["finished"]
+        with pytest.raises(HTTPError) as e:
+            s.post("/page/save", {"ref": REF, "edits": [edit(0, "two", "machine 0")]})
+        assert e.value.code == 409
+
+
+def test_a_page_the_session_was_not_opened_on_is_not_written(root):
+    with session(root, "1-061") as s, pytest.raises(HTTPError) as e:
+        s.post("/page/save", {"ref": REF, "edits": [edit(0, "one", "machine 0")]})
+    assert e.value.code == 404
+
+
+def test_the_command_says_a_page_has_no_lines_before_it_serves(tmp_path, capsys, monkeypatch):
+    from harness.cli import main
+    (tmp_path / "project.json").write_text(json.dumps({"stem": "chukchi", "parts": [
+        {"n": 1, "pdf": "a"}]}), encoding="utf-8")
+    monkeypatch.setattr("harness.web.serve.serve", lambda *a, **k: pytest.fail("served"))
+    assert main(["reading", "edit", "1-061", "--root", str(tmp_path)]) == 2
+    assert "ocr predict" in capsys.readouterr().err
+
+
+def test_an_answered_line_is_still_the_editors_on_the_page_by_hand(tmp_path):
+    _page(tmp_path, flag=None)
+    accept(REF, tmp_path, commit=True)
+    answer(REF, 2, tmp_path, commit=True)
+    assert [x["yours"] for x in hand.page(REF, tmp_path)["lines"]] == [False, False, True]

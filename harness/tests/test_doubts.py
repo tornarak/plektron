@@ -242,3 +242,13 @@ def test_the_browser_page_refuses_a_line_that_is_not_there(root, tmp_path, capsy
     assert main(["reading", "doubts", "--browser", "--issues", str(todo),
                  "--root", str(root)]) == 2
     assert "no line 9" in capsys.readouterr().err
+
+
+@pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+def test_a_misprint_its_line_does_not_print_is_refused(root):
+    from harness.doubts import rule
+    db.create(root)
+    accept(REF, root, commit=True)
+    with pytest.raises(ValueError, match="0 times"):
+        rule(REF, 1, root, "xyz => abc", meant=False, commit=True)
+    assert not db.read(root, "misprint")

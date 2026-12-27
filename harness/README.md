@@ -740,6 +740,10 @@ reader judged beside the lines into the rulings, one batch for all the pages acc
 the editor's answer, kept on its line and written into the page (`reading answer`). A line
 answered on a page a model read is the editor's, and no other line of it is.
 
+**`hand.py`** — a page read by hand, whole (`reading edit`): what it opens on, the lines saved
+as the editor's, and the page finished into `gt/ocr/`, the one way a page gets there now.
+Finishing stores the lines in reading order, so an index may name another line after it.
+
 **`readings.py`** — which store a page is built from and at what rank, and which lines of a
 model's page the editor has answered for (`checked`).
 Every reader of a *page's* text goes through `text_source`; every *corpus* count names

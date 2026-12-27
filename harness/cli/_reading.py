@@ -690,6 +690,18 @@ def register(cli):
     opt(p, "--note", default="", help="kept with the answer")
     opt(p, "--commit", is_flag=True, help="write it; report otherwise")
 
+    p = refs_arg(add("edit", help="a page read by hand, whole: every line beside its cut of "
+                 "the scan, on 127.0.0.1. Opens on the page's text; else on a reading "
+                 "nobody accepted; else on the recognizer's draft. A line saved is the "
+                 "editor's and no other is; a page finished is checked text, in gt/ocr/"))
+    opt(p, "--port", type=int, default=8731, help="this page's door onto the shared server")
+    opt(p, "--font", default=None, metavar="NAME", help=f"font of the boxes, before the "
+        f"standing fallbacks [{DEFAULT_FONT}]")
+    opt(p, "--font-size", type=int, default=None, metavar="PX",
+        help=f"size of their text [{DEFAULT_FONT_SIZE}]")
+    opt(p, "--box-lines", type=int, default=None, metavar="N",
+        help=f"lines a box holds before it grows [{DEFAULT_BOX_LINES}]")
+
     p = add("corrections", help="what readers actually get wrong: the "
             "character-level proposal->decision corrections, aggregated across "
             "every answered line. The pass's own error profile. "
@@ -1184,30 +1196,42 @@ def run_doubts(a) -> int:
 
 def _look(a, items: list[dict]) -> int:
     """Serve the listed lines, each beside its cut of the scan (`web.review`)."""
-    import webbrowser
-
     from ..doubts import page_line
-    from ..web import Sessions
-    from ..web import serve as web
     if not items:
         return verdict(a, 0, "nothing to look at")
     for i in items:                     # a line that is not there is said before the socket
         page_line(i["ref"], i["index"], a.root)
     refs = list(dict.fromkeys(i["ref"] for i in items))
-    what = f"{len(items)} line(s) on {len(refs)} page(s)"
-    session = {"queue": refs, "issues": items, "font": a.font, "font_size": a.font_size,
-               "box_lines": a.box_lines}
+    return _serve(a, {"queue": refs, "issues": items}, "/issues",
+                  f"{len(items)} line(s) on {len(refs)} page(s)", "Save all, then ctrl-c",
+                  [f"  {i['ref']}:{i['index']}  {i['issue']}" for i in items])
+
+
+def _serve(a, session: dict, path: str, what: str, end: str, more: list[str]) -> int:
+    import webbrowser
+
+    from ..web import Sessions
+    from ..web import serve as web
+    session |= {"font": a.font, "font_size": a.font_size, "box_lines": a.box_lines}
     if joined := web.handoff("review", session, port=a.port, root=a.root):
-        url = f"{joined.rstrip('/')}/issues"
+        url = f"{joined.rstrip('/')}{path}"
         print(f"{what} -> {url}   (joined the running server)")
         webbrowser.open(url)
         return 0
     web.serve("review", a.root, Sessions(root=a.root, by_editor={"review": session}),
-              banner=[f"{what} -> {web.url_for('review', path='/issues', port=a.port)}   "
-                      "(Save all, then ctrl-c)",
-                      *(f"  {i['ref']}:{i['index']}  {i['issue']}" for i in items)],
-              open_at="/issues", ports={"review": a.port} if a.port else None)
+              banner=[f"{what} -> {web.url_for('review', path=path, port=a.port)}   ({end})",
+                      *more],
+              open_at=path, ports={"review": a.port} if a.port else None)
     return 0
+
+
+def run_edit(a) -> int:
+    from .. import hand
+    refs = page_refs(a)
+    for r in refs:                      # a page with no lines is said before the socket
+        hand.page(r, a.root)
+    return _serve(a, {"queue": refs}, f"/page/{refs[0]}", ", ".join(refs),
+                  "save as you go; ctrl-c when done", [])
 
 
 def run_answer(a) -> int:

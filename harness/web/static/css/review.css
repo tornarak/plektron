@@ -1,4 +1,4 @@
-/* The page of single lines, `reading doubts --browser` and `fig review`. `--f`, `--fs` and `--bl` are per-request, so they are
+/* Lines beside their cuts of the scan: `reading doubts --browser`, `reading edit` and `fig review`. `--f`, `--fs` and `--bl` are per-request, so they are
  * set inline in the template and moved by the in-page steppers.
  */
 body{font:15px var(--f);margin:0;padding:1.5rem;max-width:1100px}
@@ -51,6 +51,18 @@ button.tb{font:11px ui-monospace,monospace;border:1px solid #bbb;background:#fff
 .crop{border:1px solid #ddd;background-color:#fff;margin:.2rem auto;display:block;max-width:100%;height:auto}
 textarea{font:var(--fs)/1.45 var(--f);width:100%;border:1px solid #bbb;border-radius:4px;padding:.35rem .5rem;resize:vertical;overflow:hidden;min-height:calc(var(--bl) * 1.45em + .8rem);text-align:center}
 textarea:focus{outline:2px solid #47f;border-color:#47f}
+/* `reading edit`: one page, whole. The edge says whose a line is. */
+.ln{border-left:4px solid #bbb;padding:.2rem 0 .2rem .8rem;margin:0 0 1.6rem}
+.ln.yours{border-left-color:#0a6b2c}
+.whose{color:#0a6b2c}
+.acts{display:flex;gap:.6rem;align-items:center;font:13px ui-monospace,monospace;color:#222}
+.acts button{font:inherit;color:#222;background:#fff;border:1px solid #777;border-radius:3px;padding:.1rem .45rem;cursor:pointer}
+.more{display:flex;gap:.5rem;align-items:center;margin-top:.35rem;font:13px ui-monospace,monospace;color:#222}
+.more[hidden]{display:none}
+.more input{flex:1;font:16px var(--f);border:1px solid #777;border-radius:3px;padding:.2rem .4rem}
+.pages{font:13px ui-monospace,monospace;margin-bottom:.6rem}
+textarea.edited{border-color:#8a4b00;border-width:2px}
+#st.ok{color:#0a6b2c;border-color:#0a6b2c}
 #pal{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid #999;box-shadow:0 -2px 10px #0002;display:flex;flex-direction:column}
 #pgroups{display:flex;flex-wrap:wrap;gap:.35rem .9rem;padding:.5rem .8rem}
 .pgrp{display:flex;flex-direction:column;gap:.15rem}
@@ -77,4 +89,4 @@ body.palopen #pgroups{display:flex}
 #pgroups{max-height:45vh;overflow-y:auto}
 body{padding-bottom:var(--palh,2.6rem)}
 body.palopen{padding-bottom:var(--palh,16rem)}
-@media(prefers-color-scheme:dark){.cpx-exact{color:#8ec7ff;border-color:#8ec7ff}.cpx-near{background:#f0a050;color:#161616}.cpx-seen{color:#aaa;border-color:#777;background:none}.cpctx{color:#c8c8c8}.ns-seen{color:#4fd47a}.ns-near{background:#e04545;color:#161616}.ns-new{color:#bbb;border-color:#666}.ns-parts{color:#8ec7ff;border-color:#8ec7ff}body{background:#161616;color:#e6e6e6}.cp{color:#8ec7ff}.ref{color:#8f8f8f}.note{color:#d9b26a}button.tb{background:#1e1e1e;color:#ccc;border-color:#444}.badge{background:#d1a02a;color:#161616}button.hnb{color:#8a8a8a;border-color:#3d3d3d}button.hnb:hover{color:#e6e6e6;border-color:#7a7a7a}.qns button.hnb{border-color:#3d3d3d}textarea.hnt{background:#221e12;border-color:#5c4f22;color:#f0e6c8}textarea.hnt:focus{outline-color:#d1a02a;border-color:#d1a02a}.floor{color:#e88d8d}textarea{background:#111;color:#eee;border-color:#444}#st{color:#bbb;border-color:#444}#pal{background:#1b1b1b;border-color:#444}#pctl{border-color:#3a3a3a}#pctl button{border-color:#555;background:#242424;color:#eee}.pk{background:#242424;border-color:#484848;color:#eee}.pk.mk{background:#1b2436}#kb{color:#aaa;border-color:#555}body.kbdon textarea:focus{background:#0f1a12}.crop{filter:invert(1) hue-rotate(180deg)}}
+@media(prefers-color-scheme:dark){.ln{border-left-color:#666}.ln.yours{border-left-color:#4fd47a}.whose,#st.ok{color:#4fd47a}.acts,.more{color:#e6e6e6}.acts button,.more input{background:#111;color:#eee;border-color:#888}textarea.edited{border-color:#f0a050}.sum{color:#ccc}.cpx-exact{color:#8ec7ff;border-color:#8ec7ff}.cpx-near{background:#f0a050;color:#161616}.cpx-seen{color:#aaa;border-color:#777;background:none}.cpctx{color:#c8c8c8}.ns-seen{color:#4fd47a}.ns-near{background:#e04545;color:#161616}.ns-new{color:#bbb;border-color:#666}.ns-parts{color:#8ec7ff;border-color:#8ec7ff}body{background:#161616;color:#e6e6e6}.cp{color:#8ec7ff}.ref{color:#8f8f8f}.note{color:#d9b26a}button.tb{background:#1e1e1e;color:#ccc;border-color:#444}.badge{background:#d1a02a;color:#161616}button.hnb{color:#8a8a8a;border-color:#3d3d3d}button.hnb:hover{color:#e6e6e6;border-color:#7a7a7a}.qns button.hnb{border-color:#3d3d3d}textarea.hnt{background:#221e12;border-color:#5c4f22;color:#f0e6c8}textarea.hnt:focus{outline-color:#d1a02a;border-color:#d1a02a}.floor{color:#e88d8d}textarea{background:#111;color:#eee;border-color:#444}#st{color:#bbb;border-color:#444}#pal{background:#1b1b1b;border-color:#444}#pctl{border-color:#3a3a3a}#pctl button{border-color:#555;background:#242424;color:#eee}.pk{background:#242424;border-color:#484848;color:#eee}.pk.mk{background:#1b2436}#kb{color:#aaa;border-color:#555}body.kbdon textarea:focus{background:#0f1a12}.crop{filter:invert(1) hue-rotate(180deg)}}

@@ -294,7 +294,8 @@ def save_decisions(ref: str, lines: dict, root: Path = Path("."),
     into `1-073`'s); many changed lines after one keystroke is the only sign of it.
     """
     ref = norm_ref(ref)
-    prop = load_proposal(ref, root)
+    # A page read by hand has none (`hand.save`).
+    prop = load_proposal(ref, root) if proposal_path(ref, root).exists() else {}
     before = load_decisions(ref, root)
     if not lines and before and not withdraw:
         raise ValueError(
@@ -317,6 +318,9 @@ def save_decisions(ref: str, lines: dict, root: Path = Path("."),
         note = _nfd("" if isinstance(v, str) else (v.get("note") or "")).strip()
         if note:
             out[str(idx)]["note"] = note
+        # A misprint that waits for its page to be in the text (`hand.save`).
+        if not isinstance(v, str) and v.get("misprint"):
+            out[str(idx)]["misprint"] = _nfd(v["misprint"])
     changed = sorted(int(k) for k, v in out.items()
                      if int(k) in before and before[int(k)]["text"] != v["text"])
     doc = {"ref": ref,
@@ -746,6 +750,9 @@ def issues_context(items: list[dict], root: Path, crop_base: str = "crops",
 
     A listed line the page does not have is returned in `missing`, never rendered as an
     empty box; the CLI reports it before the socket is bound.
+
+    An item may name the `store` its line is cut from and the `text` its box holds, for a
+    page that is in no text yet (`hand.page`).
     """
     from PIL import Image
 
@@ -756,7 +763,7 @@ def issues_context(items: list[dict], root: Path, crop_base: str = "crops",
     for it in items:
         ref = it["ref"]
         if ref not in cache:
-            store = str(text_source(ref, root)[0].parent.relative_to(root))
+            store = it.get("store") or str(text_source(ref, root)[0].parent.relative_to(root))
             recs = {r["index"]: r for r in write_line_crops(
                 ref, crops_dir(ref, root), root, store)}
             prop = load_proposal(ref, root) if proposal_path(ref, root).exists() else {}
@@ -768,6 +775,7 @@ def issues_context(items: list[dict], root: Path, crop_base: str = "crops",
             missing.append(f"{ref}:{idx}")
             continue
         at, rec, mine = order.index(idx), recs[idx], prop.get(idx) or {}
+        text = it.get("text", rec["text"])
         path = Path(rec["crop"])
         w, ht = Image.open(path).size
         # Full column width (px), never upscaled past 1:1: a magnified bitonal crop
@@ -779,13 +787,13 @@ def issues_context(items: list[dict], root: Path, crop_base: str = "crops",
         typed, typed_html = as_typed_html(mine)
         blocks.append({
             "ref": ref, "idx": idx, "issue": it["issue"], "field": f"{ref}:{idx}", **near,
-            "text": rec["text"], "prior": rec["text"],
+            "text": text, "prior": text,
             "crop": f"{crop_base}/{ref}/{path.name}",
             "w": round(w * scale), "h": round(ht * scale),
             "note": mine.get("note", ""), "nclass": mine.get("class", ""),
             "hnote": (saved.get(idx) or {}).get("note", ""),
             "marks": codepoints("".join(
-                dict.fromkeys(notable(rec["text"], keying.rules(root))))),
+                dict.fromkeys(notable(text, keying.rules(root))))),
             "native_status": nstat.get(idx, []),
             "typed": typed, "typed_html": typed_html,
             "extra": [(k, mine[k]) for k in ("resolved", "corrected") if mine.get(k)],
