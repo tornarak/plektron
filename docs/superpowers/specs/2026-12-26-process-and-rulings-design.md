@@ -167,7 +167,7 @@ The scheme gains what is the book's; the rest stay unnameable and are listed.
 
 *Revised 2026-12-27: this section first had git carry an export, a file a table and book.*
 
-- **One database for the workspace**, `jesup/rulings/.dolt/`. Dolt shuts out a second
+- **One database for the workspace**, `jesup/rulings/`. Dolt shuts out a second
   process, so every command queues on a lock file, about a third of a second a batch. (A
   local server was the first design; twelve writers lose nothing either way, and a lock is
   nothing to start or forget.)

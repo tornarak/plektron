@@ -5,7 +5,7 @@ columns (`TABLES`), and each row also says who made it (`by`), who has read it o
 (`review`), and why (`note`). The design is
 `docs/superpowers/specs/2026-12-26-process-and-rulings-design.md`.
 
-    a batch of rows -> the database (`rulings/.dolt`) -> every reader
+    a batch of rows -> the database (`rulings/`) -> every reader
 
 **Everything goes through the `dolt` command, one caller at a time** (`_alone`): Dolt shuts
 out a second process, so callers queue on a lock file. A batch is one transaction and one
@@ -289,13 +289,13 @@ def _books(root: Path) -> dict[str, Path]:
 def _alone(root: Path) -> Iterator[Path]:
     """The database, with no other caller in it until this one is done."""
     d = home(root)
-    if not (d / ".dolt").is_dir():
+    if not _there(d):
         raise _none_at(d)
     with _MINE:                                 # this process's threads, then every other's
         if d in _HOLDING:                       # a write reads the text, which reads rulings
             yield d
             return
-        with open(d / ".dolt" / "harness.lock", "w") as f:
+        with open(d / "harness.lock", "w") as f:
             fcntl.flock(f, fcntl.LOCK_EX)
             _HOLDING.add(d)
             try:
@@ -317,8 +317,25 @@ _HOLDING: set[Path] = set()
 _ENV = {**os.environ, "DOLT_DISABLE_EVENT_FLUSH": "true"}
 
 
+def _there(d: Path) -> bool:
+    return (d / "noms").is_dir()
+
+
+def exists(root: Path) -> bool:
+    return _there(home(root))
+
+
 def _dolt(d: Path, *args: str, text: str | None = None) -> str:
-    """What one `dolt` command says."""
+    """What one `dolt` command says of the database `d`. Dolt will only have its files in a
+    `.dolt` where it is run, so it is run beside a link of that name."""
+    with tempfile.TemporaryDirectory() as tmp:
+        at = Path(tmp) / DIR                    # Dolt calls the database by its directory
+        at.mkdir()
+        (at / ".dolt").symlink_to(d.resolve())
+        return _run(at, *args, text=text)
+
+
+def _run(d: Path, *args: str, text: str | None = None) -> str:
     try:
         got = subprocess.run(["dolt", *args], cwd=d, input=text, text=True,
                              encoding="utf-8", capture_output=True, check=False, env=_ENV)
@@ -366,17 +383,18 @@ def create(root: Path, empty: bool = False) -> str:
 
     **A remote holding no rulings is refused, never taken for a book with none.**"""
     d = home(root)
-    if (d / ".dolt").is_dir():
+    if _there(d):
         how = "there"
     else:
         url = "" if empty else origin(root)
         how = "fetched" if url else "empty"
-        d.mkdir(parents=True, exist_ok=True)
-        if url:
-            _fetch(url, d)
-        else:
-            _dolt(d, "init", "-b", _BRANCH, "--name", "harness", "--email",
-                  "harness@example.invalid")
+        with tempfile.TemporaryDirectory(dir=d.parent, prefix=".rulings-") as tmp:
+            if url:
+                _fetch(url, Path(tmp))
+            else:
+                _run(Path(tmp), "init", "-b", _BRANCH, "--name", "harness", "--email",
+                     "harness@example.invalid")
+            (Path(tmp) / ".dolt").rename(d)     # whole or not at all
     with _alone(root):
         _bring_up(d)
         _sql(d, _schema())
@@ -405,16 +423,14 @@ def origin(root: Path) -> str:
 
 
 def _fetch(url: str, d: Path) -> None:
-    with tempfile.TemporaryDirectory(dir=d) as tmp:
-        try:
-            _dolt(Path(tmp), "clone", "-b", _BRANCH, url, "got")
-        except DbError as e:
-            if "contains no Dolt data" not in str(e):
-                raise
-            raise DbError(f"{url} holds no rulings: `harness ruling push --commit`, where "
-                          "they are, puts them there. For a workspace that has none yet, "
-                          "`harness ruling create --empty --commit`") from None
-        (Path(tmp) / "got" / ".dolt").rename(d / ".dolt")
+    try:
+        _run(d, "clone", "-b", _BRANCH, url, ".")
+    except DbError as e:
+        if "contains no Dolt data" not in str(e):
+            raise
+        raise DbError(f"{url} holds no rulings: `harness ruling push --commit`, where "
+                      "they are, puts them there. For a workspace that has none yet, "
+                      "`harness ruling create --empty --commit`") from None
 
 
 def _origin(root: Path) -> str:
@@ -505,9 +521,9 @@ _PINNED: set[Path] | None = None
 def _token(d: Path) -> bytes | None:
     """What Dolt changes on every write and on no read; None where there is no database."""
     try:
-        return (d / ".dolt" / "noms" / "manifest").read_bytes()
+        return (d / "noms" / "manifest").read_bytes()
     except FileNotFoundError:
-        return b"" if (d / ".dolt").is_dir() else None
+        return b"" if _there(d) else None
 
 
 def _take(d: Path) -> Copy:
@@ -644,7 +660,7 @@ def query(root: Path, sql: str) -> list[dict]:
     with tempfile.TemporaryDirectory() as tmp:
         to = Path(tmp) / DIR
         with _alone(root):
-            shutil.copytree(d / ".dolt", to / ".dolt")
+            shutil.copytree(d, to)
         before = _token(to)
         got = _sql(to, sql + ";")
         if _token(to) != before:

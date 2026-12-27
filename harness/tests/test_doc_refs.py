@@ -165,8 +165,8 @@ def named_paths(doc: str) -> set[str]:
 def _looks_like_a_path(tok: str) -> bool:
     """Drops the classes of token that have a slash and are not paths. A single token
     no class covers goes in `EXPECTED_ABSENT` instead."""
-    if tok in {f"rulings/{t}" for t in TABLES} | {"rulings/.dolt"}:
-        return False  # a table of the rulings database, and where it is
+    if tok in {f"rulings/{t}" for t in TABLES}:
+        return False  # a table of the rulings database
     if not any("a" <= c.lower() <= "z" for c in tok):
         return False  # an accession number, `70/7867`, or Cyrillic, `-аго/-яго`
     if "." in tok.split("/", 1)[0]:

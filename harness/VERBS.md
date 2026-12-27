@@ -1849,7 +1849,7 @@ A row ruled on every line it stands on is **kept and flagged** (`exempt: true`, 
 
 ## ruling
 
-The rulings database, one for the workspace, at `rulings/.dolt` (`harness/rulings_db.py`):
+The rulings database, one for the workspace, in its `rulings/` (`harness/rulings_db.py`):
 every judgement about a book that `tei generate` joins, the book in every key, and the
 rounds of agents. Its tables: `language`, `dictionary`, `language_here`, `compound`,
 `entity_link`, `misprint`, `line_swap`, `band`, `hyphen`, `page_join`, `note_runover`,
@@ -1877,7 +1877,7 @@ first one's database.
 
 ### ruling create
 **Does** fetches the database from the git remote `origin`: all a clone runs. Where the repository has no remote it makes one with no rows. One that is there is brought up to date: the tables it lacks, an older one's columns.
-**Reads** the git remote. **Writes** `rulings/.dolt`, with `--commit`; git ignores it. **Exit** 0; 2 where the remote holds no rulings, which is never taken for a book that has none.
+**Reads** the git remote. **Writes** `rulings/`, with `--commit`; git ignores it. **Exit** 0; 2 where the remote holds no rulings, which is never taken for a book that has none.
 ```
 --empty   make one with no rulings in it, for a new workspace whose remote has none
 --commit  fetch or make it; report otherwise

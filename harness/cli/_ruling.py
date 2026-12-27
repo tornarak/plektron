@@ -21,7 +21,7 @@ def register(cli):
                        "which a dispatched agent never gives")
 
     p = action(g, "create", run_create,
-               help="fetch the workspace's database into rulings/.dolt from the git remote "
+               help="fetch the workspace's database into rulings/ from the git remote "
                "`origin`, all a clone runs; make one where there is no remote; or bring one "
                "that is there up to date")
     opt(p, "--empty", is_flag=True,
@@ -128,7 +128,7 @@ def run_create(a) -> int:
     d = db.home(a.root)
     if a.commit:
         how = db.create(a.root, a.empty)
-    elif (d / ".dolt").is_dir():
+    elif db.exists(a.root):
         how = "there"
     else:
         how = "fetched" if not a.empty and db.origin(a.root) else "empty"

@@ -432,7 +432,7 @@ def shared(book: Path, tmp_path_factory) -> tuple[Path, Path]:
     """The book in a git repository with a remote, and a clone of it elsewhere."""
     top, at = book.parent, tmp_path_factory.mktemp("remote")
     git(at, "init", "-q", "--bare", "hub.git")
-    (top / ".gitignore").write_text(".dolt/\n")
+    (top / ".gitignore").write_text("rulings/\n")
     for argv in (["init", "-q"], ["add", "."], ["commit", "-qm", "x"],
                  ["remote", "add", "origin", str(at / "hub.git")],
                  ["push", "-q", "origin", "HEAD"]):
@@ -464,7 +464,7 @@ def test_a_clone_is_never_given_an_empty_database_for_a_missing_one(shared, caps
     assert main(["tei", "generate", "1-021", "--root", str(clone)]) != 0
     assert run(clone, "create", "--commit") == 2
     assert "holds no rulings" in capsys.readouterr().err
-    assert not (db.home(clone) / ".dolt").exists()
+    assert not db.home(clone).exists()
     assert run(clone, "create", "--empty", "--commit") == 0
     assert db.read(clone, "language") == []
 
@@ -543,7 +543,7 @@ def test_another_book_has_its_own_answer_and_is_shown_the_first(book, capsys):
 def test_a_checkout_of_the_repository_writes_to_the_one_database(book, tmp_path_factory):
     top = book.parent
     git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-C", str(top)]
-    (top / ".gitignore").write_text(".dolt/\n")
+    (top / ".gitignore").write_text("rulings/\n")
     subprocess.run([*git, "init", "-q"], check=True)
     subprocess.run([*git, "add", "."], check=True)
     subprocess.run([*git, "commit", "-qm", "x"], check=True)

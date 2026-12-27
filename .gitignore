@@ -51,8 +51,9 @@ train/
 # cf
 .cloudflare/
 
-# Dolt databases and beads' locks. `.beads/issues.jsonl` is the tracked copy.
-.dolt/
+# The rulings database, which `harness ruling push` keeps in the remote, and beads' locks.
+# `.beads/issues.jsonl` is the tracked copy.
+/jesup/rulings/
 *.gate.lock*
 
 # bv (beads viewer) local config and caches
