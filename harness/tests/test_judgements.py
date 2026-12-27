@@ -143,3 +143,23 @@ def test_a_key_written_in_a_pair_becomes_its_form(root):
     p = write(root, {1: {"language": {"{?Uwe'len}": "ckt"}}})
     fix(p, root)
     assert rec(root, 1)["language"] == {nfd("Uweˊlen"): "ckt"}
+
+
+def test_the_end_of_a_broken_word_is_the_line_befores(root):
+    """The text has it on the line that begins it, so a misprint quoting it finds no place."""
+    lines = ["he slept хо-", "рошо сго and сго went"]
+    doc = json.loads(write(root, {1: {"misprint": {"рошо сго": "рошо его"}}}, lines).read_text())
+    [i] = jd.issues(doc["lines"], root)
+    assert i["severity"] == DEFECT and "the end of a word" in i["issue"]
+    doc = json.loads(write(root, {1: {"misprint": {"сго and": "его and"}}}, lines).read_text())
+    assert jd.issues(doc["lines"], root) == []
+
+
+def test_the_next_line_is_the_one_read_next(root):
+    lines = ["the bear came nea-", "He slept.", "rer then."]
+    doc = json.loads(write(root, {1: {"swapped": "2"}}, lines).read_text())["lines"]
+    assert jd.issues(doc, root) == []
+    [i] = jd.issues(doc, root, [0, 2, 1])
+    assert "already has 2 before 1" in i["detail"]
+    doc = json.loads(write(root, {0: {"misprint": {"nearer": "never"}}}, lines).read_text())["lines"]
+    assert jd.issues(doc, root, [0, 2, 1]) == [] and jd.issues(doc, root)

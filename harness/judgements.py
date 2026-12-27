@@ -50,22 +50,28 @@ def parse(value: str) -> dict[str, str]:
     return out
 
 
-def _reads(lines: dict, idx: str) -> list[str]:
+def _reads(lines: dict, idx: str, after: dict[str, str]) -> list[str]:
     """The line's text as a word broken at its end may be read: as it stands, and whole on
     this line with its hyphen and without."""
     text = _nfd(lines[idx].get("text") or "")
-    after = _nfd((lines.get(_next(idx)) or {}).get("text") or "").split(maxsplit=1)
-    if not (text.endswith("-") and after):
+    tail = _nfd((lines.get(after.get(idx, "")) or {}).get("text") or "").split(maxsplit=1)
+    if not (text.endswith("-") and tail):
         return [text]
-    return [text, text[:-1] + after[0], text + after[0]]
+    return [text, text[:-1] + tail[0], text + tail[0]]
 
 
-def _next(idx: str) -> str:
-    return str(int(idx) + 1) if idx.isdigit() else ""
+def _following(lines: dict, order: list[int] | None) -> dict[str, str]:
+    """Each line's next. In `order`, the page's own, where a line cut into two boxes has the
+    right half numbered first; else by number."""
+    idxs = ([str(i) for i in order if str(i) in lines] if order else
+            sorted((i for i in lines if i.isdigit()), key=int))
+    return dict(zip(idxs, idxs[1:], strict=False))
 
 
-def _pairs(idx: str, rec: dict, field: str, reads: list[str], said: str) -> list[dict]:
-    """The pairs of one field against the line: `said` is what the right side is."""
+def _pairs(idx: str, rec: dict, field: str, reads: list[str], said: str,
+           half: str = "") -> list[dict]:
+    """The pairs of one field against the line: `said` is what the right side is, `half` the
+    end of a word that the line before begins, which is that line's in the text."""
     pairs, out = rec[field], []
     if not isinstance(pairs, dict) or not all(isinstance(v, str) for v in pairs.values()):
         return [issue(idx, f"{field} is not a set of pairs",
@@ -80,6 +86,10 @@ def _pairs(idx: str, rec: dict, field: str, reads: list[str], said: str) -> list
                 out.append(issue(idx, f"{field}: the line does not print this", token=left))
         elif right and _nfd(right) == form:
             out.append(issue(idx, "misprint: corrected to itself", token=left))
+        elif half and times == 1 and reads[0].startswith(form) and form.startswith(half):
+            out.append(issue(idx, f"misprint: {half!r} is the end of a word", token=left,
+                             detail="leave it out and quote what follows, or say it whole on "
+                                    "the line that begins it"))
         elif not times and right and any(_nfd(right) in r for r in reads):
             out.append(issue(idx, "misprint: the line already says the correction", token=left,
                              detail=f"key what the page prints; {right!r} stays here"))
@@ -89,21 +99,26 @@ def _pairs(idx: str, rec: dict, field: str, reads: list[str], said: str) -> list
     return out
 
 
-def issues(lines: dict, root: Path) -> list[dict]:
-    """Every judgement that does not fit the line it is beside."""
+def issues(lines: dict, root: Path, order: list[int] | None = None) -> list[dict]:
+    """Every judgement that does not fit the line it is beside. `order` is the page's lines
+    as they are read."""
     out, page = [], None
+    after = _following(lines, order)
+    before = {b: a for a, b in after.items()}
     for idx, rec in lines.items():
         held = [f for f in FIELDS if rec.get(f)]
         if not held:
             continue
-        reads = _reads(lines, idx)
+        reads = _reads(lines, idx, after)
+        broken = _nfd((lines.get(before.get(idx, "")) or {}).get("text") or "").endswith("-")
+        half = reads[0].split(maxsplit=1)[0] if broken and reads[0].strip() else ""
         said = {"misprint": "what it should be", "as_printed": "how it is known to be meant",
                 "doubt": "what else it may be",
                 "language": "the language's code", "meaning": "what the page says it means",
                 "breakdown": "what the page says its parts are"}
         good = []
         for f in (f for f in PAIRS if f in held):
-            got = _pairs(idx, rec, f, reads, said[f])
+            got = _pairs(idx, rec, f, reads, said[f], half)
             out += got
             if not got:
                 good.append(f)
@@ -119,38 +134,41 @@ def issues(lines: dict, root: Path) -> list[dict]:
             if f not in good:
                 continue
             if page is None:
-                page = _page_words(lines)
+                page = _page_words(lines, after)
             for form, words in rec[f].items():
                 if gone := [w for w in _WORD.findall(_nfd(words).lower()) if w not in page]:
                     out.append(issue(idx, f"{f}: the page does not print {gone[0]!r}",
                                      token=form, severity=ADVISORY,
                                      detail="give it in the page's own words"))
-        if "swapped" in held and str(rec["swapped"]) != _next(idx):
+        if "swapped" in held and str(rec["swapped"]) != after.get(idx):
             out.append(issue(idx, "swapped: name the next line, on the first of the two",
-                             token=str(rec["swapped"])))
+                             token=str(rec["swapped"]), detail=(
+                                 f"the text already has {rec['swapped']} before {idx}: nothing "
+                                 "to put right" if after.get(str(rec["swapped"])) == idx
+                                 else "")))
         if "broken" in held:
-            out += _broken(idx, rec, lines)
+            out += _broken(idx, rec, lines, after)
     return out
 
 
-def _broken(idx: str, rec: dict, lines: dict) -> list[dict]:
+def _broken(idx: str, rec: dict, lines: dict, after: dict[str, str]) -> list[dict]:
     """Do the end of this line and the head of the next spell the word?"""
     here = _nfd(rec.get("text") or "").split()
-    after = _nfd((lines.get(_next(idx)) or {}).get("text") or "").split()
+    tail = _nfd((lines.get(after.get(idx, "")) or {}).get("text") or "").split()
     whole = _nfd(str(rec["broken"])).lower().replace("-", "")
-    if here and after and whole:
-        halves = "".join(_WORD.findall((here[-1] + after[0]).lower()))
+    if here and tail and whole:
+        halves = "".join(_WORD.findall((here[-1] + tail[0]).lower()))
         if whole in halves or "".join(_WORD.findall(whole)) in halves:
             return []
     return [issue(idx, "broken: this line's end and the next line's head do not spell it",
                   token=str(rec["broken"]))]
 
 
-def _page_words(lines: dict) -> set[str]:
+def _page_words(lines: dict, after: dict[str, str]) -> set[str]:
     """Every word the page prints, those a line end breaks whole."""
     out: set[str] = set()
     for idx, rec in lines.items():
-        for text in (*_reads(lines, idx), _nfd(str(rec.get("broken") or ""))):
+        for text in (*_reads(lines, idx, after), _nfd(str(rec.get("broken") or ""))):
             out.update(_WORD.findall(text.lower()))
     return out
 

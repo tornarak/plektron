@@ -205,3 +205,74 @@ def test_a_kept_word_draws_no_advisory_about_its_spelling(root):
     read(root, {"0": {"text": f"the {word} came", "resolved": "U+02CA, U+026A",
                       "as_printed": {word: "no dot under the g"}}})
     assert not [i for i in check(path, "1-060", root) if word in i["token"]]
+
+
+def printed_line(words, width=2000, letter=20, between=6, gap=70):
+    """A line of print in bars, letterspaced: the image and where each word stands on it."""
+    img, x, at = Image.new("1", (width, 50), 1), 12, []
+    for w in words:
+        start = x
+        for _ in w:
+            img.paste(0, (x, 14, x + letter, 38))
+            x += letter + between
+        at.append((start, x - between))
+        x += gap - between
+    return img.crop((0, 0, x, 50)), at
+
+
+@pytest.mark.parametrize("form", ["ab", "target", "word"])
+def test_a_strip_holds_whole_words_and_the_one_asked_about(form):
+    from harness.strips import _middle, words_at
+    words = ["ab", "cd", "ef", "gh", "ij", "target", "kl", "a", "last", "word"]
+    text = " ".join(words)
+    img, at = printed_line(words)
+    assert words_at(img, text) == at
+    a, b = _middle(img, text, form, 335)
+    lo, hi = at[words.index(form)]
+    assert a <= lo and hi <= b and b - a <= 335 + 70
+    assert not [w for w in at if w[0] < a < w[1] or w[0] < b < w[1]], "no word is cut"
+
+
+def test_a_line_whose_gaps_are_not_its_words_gives_no_places():
+    from harness.strips import words_at
+    img, _ = printed_line(["ab", "a", "abcdefghijkl", "abc"])
+    assert words_at(img, "ab abcdefghijkl a abc") is None
+    assert words_at(img, "") is None
+
+
+def test_a_word_that_cannot_be_placed_is_shown_wide(scanned):
+    from harness.strips import _cut
+    [(_, img, box)] = _cut([[("0@50", "1-060", "0", f"west of {SLIP}, there", SLIP)]], scanned)
+    assert box[-1] == 2 and box[4] - box[2] > 600
+
+
+def test_a_speck_past_the_line_and_a_box_wider_than_it_move_no_word():
+    from harness.strips import _middle, words_at
+    words = ["ab", "cd", "target", "kl"]
+    img, at = printed_line(words)
+    wide = Image.new("1", (3000, 50), 1)
+    wide.paste(img, (900, 0))
+    wide.paste(0, (2900, 20, 2902, 23))
+    there = [(a + 900, b + 900) for a, b in at]
+    assert words_at(wide, "ab cd target kl") == there
+    a, b = _middle(wide, "ab cd targ et k l", "targ", 335)     # placed by the letters alone
+    assert a <= there[2][0] and there[2][1] - 60 <= b
+
+
+def test_a_letter_two_alphabets_share_is_one_reading(tmp_path):
+    from harness.strips import _same
+    root = _store(tmp_path, "1-051")
+    at = root / "config/keying.json"
+    at.write_text(json.dumps({**json.loads(at.read_text()), "script_folds": {
+        "Cyrl": {"pairs": {"o": "о"}, "keep": "L l"}}}))
+    assert _same("Lо́l", "Lól-", root)
+    assert not _same("Lо́l", "Lál-", root)
+
+
+def test_half_a_hyphened_word_is_compared_as_the_strip_shows_it(root):
+    from harness.strips import kept, place
+    text = "Weˊlen-kɪn. The"
+    for read_as, agrees in ((nfd("Weˊlen-kɪn. The"), True), (nfd("Weˊlin-kɪn."), False)):
+        read(root, {"0": {"text": nfd(text), "doubt": {nfd("kɪn"): "or a dot"}, "second": {
+            place("0", text, "kɪn").split("@")[1]: {"read": read_as, "by": "model:b"}}}})
+        assert [w["agrees"] for w in kept("1-060", root)] == [agrees]

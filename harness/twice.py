@@ -46,11 +46,13 @@ def second_path(ref: str, root: Path) -> Path:
 
 
 def copy_of(root: Path) -> Path:
-    """Where the second readers' copy of this book is laid out."""
-    ws = workspace_root(root)
-    top = (ws or Path(root)).resolve()
-    at = top.parent / "scratch" / "pages" / top.name
-    return at / Path(root).resolve().name if ws else at
+    """Where the second readers' copy of this book is laid out: one a book, so that the
+    books of a workspace are out at once."""
+    ws, book = workspace_root(root), Path(root).resolve()
+    if not ws:
+        return book.parent / "scratch" / "pages" / book.name
+    ws = ws.resolve()
+    return ws.parent / "scratch" / "pages" / book.name / ws.name / book.name
 
 
 def _top(copy: Path, root: Path) -> Path:

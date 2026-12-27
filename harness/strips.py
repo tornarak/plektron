@@ -4,8 +4,9 @@
 one scale. `write_blind` cuts the words a reader kept, for a second reader who is told
 nothing (`reading blind`). What that reader reads stays on the line (`second`, by place).
 
-**Where a word stands on its line is estimated from the text**, a letter's share of the
-line, since a box is a line's: the cut is as wide as the sheet, so the word is in it.
+A box is a line's, so **where a word stands on it is found by the gaps in the print**
+(`words_at`). A letter's share of the line is off by 40 to 110 px of a strip 335 wide, which
+is a letter or two of the word; it serves where the gaps do not tell, on a wider strip.
 """
 from __future__ import annotations
 
@@ -46,6 +47,15 @@ def printed(text: str, form: str) -> tuple[int, str]:
     return -1, form
 
 
+def _whole(text: str, form: str) -> str:
+    """The word standing there with whatever it is hyphened to, as the strip shows it."""
+    at, form = printed(text, form)
+    text = _nfd(text)
+    if at < 0 or " " in form or "-" not in (text[at - 1:at], text[at + len(form):][:1]):
+        return form
+    return next(w for w in re.finditer(r"\S+", text) if w.end() > at).group()
+
+
 def span(text: str, form: str) -> tuple[int, int]:
     """The share of the line, in percent, that the word takes up."""
     def width(s: str) -> int:
@@ -70,13 +80,73 @@ def _store(ref: str, root: Path) -> str:
     return str(p.parent.relative_to(root)) if p.exists() else "mz/ocr"
 
 
-def _middle(img, at: tuple[int, int], window: int) -> tuple[int, int]:
-    """The columns to show of a line: `window` round the word, edges drawn in to white so
-    that no letter is shown cut. A word wider than that is shown whole."""
+def _letters(s: str) -> int:
+    return sum(1 for c in _nfd(s) if not unicodedata.combining(c))
+
+
+def _inked(img):
+    """The columns with ink in the body of the line's letters: the lines above and below reach
+    into the box. A speck standing off either end is not the line's."""
+    import numpy as np
+    ink = np.asarray(img.convert("L")) < 128
+    xs = np.flatnonzero(ink[int(img.height * .25):int(img.height * .8)].any(axis=0))
+    runs = np.split(xs, np.flatnonzero(np.diff(xs) > 1) + 1)
+    while len(runs) > 1 and len(runs[0]) < 4:
+        runs.pop(0)
+    while len(runs) > 1 and len(runs[-1]) < 4:
+        runs.pop()
+    return np.concatenate(runs)
+
+
+def words_at(img, text: str) -> list[tuple[int, int]] | None:
+    """The columns each word of the line stands on: its widest gaps, one fewer than its words.
+    None where a word comes out too wide or too narrow for its letters, so the gaps are not
+    between words (19 lines in 20 pass, 2026-12)."""
+    import numpy as np
+    words = text.split()
+    xs = _inked(img)
+    if not words or len(xs) < len(words):
+        return None
+    gaps = np.diff(xs)
+    cuts = np.sort(np.argsort(-gaps, kind="stable")[:len(words) - 1])
+    if len(cuts) and gaps[cuts].min() < 3:
+        return None
+    at = [(int(a), int(b) + 1) for a, b in zip([xs[0], *xs[cuts + 1]], [*xs[cuts], xs[-1]],
+                                               strict=True)]
+    letter = sum(b - a for a, b in at) / sum(map(_letters, words))
+    if any(not .5 * letter <= (b - a) / _letters(w) <= 1.7 * letter
+           for (a, b), w in zip(at, words, strict=True) if _letters(w) > 1):
+        return None
+    return at
+
+
+def _word(img, text: str, form: str) -> tuple[int, int] | None:
+    """The columns the word itself stands on, or None where the gaps do not tell."""
+    at, form = printed(text, form)
+    places = words_at(img, _nfd(text)) if at >= 0 else None
+    if not places:
+        return None
+    first = len(_nfd(text)[:at + 1].split()) - 1
+    return places[first][0], places[first + len(form.split()) - 1][1]
+
+
+def _middle(img, text: str, form: str, window: int) -> tuple[int, int]:
+    """The columns to show of a line: `window` round the word, or the word whole where it is
+    wider, and no other word cut."""
     import numpy as np
     full = img.width
-    lo, hi = full * at[0] // 100, full * at[1] // 100
-    # A letter's share of the line is a guess: a fifth of a strip either side covers it.
+    word = _word(img, text, form)
+    if word:
+        lo, hi = word
+        a, b = min(lo, (lo + hi - window) // 2), max(hi, (lo + hi + window) // 2)
+        places = words_at(img, _nfd(text))
+        shown = [w for w in places if a <= w[0] and w[1] <= b]
+        before = max((w[1] for w in places if w[1] <= shown[0][0]), default=0)
+        after = min((w[0] for w in places if w[0] >= shown[-1][1]), default=full)
+        return (before + shown[0][0]) // 2, (shown[-1][1] + after + 1) // 2
+    xs = _inked(img)
+    start, end = (int(xs[0]), int(xs[-1])) if len(xs) else (0, full)
+    lo, hi = (start + (end - start) * x // 100 for x in span(text, form))
     window = min(full, max(window, hi - lo + window // 5))
     a = min(max(0, (lo + hi - window) // 2), full - window)
     b = a + window
@@ -91,7 +161,8 @@ def _middle(img, at: tuple[int, int], window: int) -> tuple[int, int]:
 
 def _cut(groups: list[list[tuple[str, str, str, str, str]]], root: Path) -> list[tuple]:
     """`(label, image, box)` for each `(label, ref, line, text, form)`. A group is looked at
-    together, so it is at one scale: the largest at which its longest word fits."""
+    together, so it is at one scale: the largest at which its longest word fits, and the
+    widest strip where one cannot be placed."""
     from PIL import Image
     pages: dict[str, dict[str, tuple]] = {}
     out = []
@@ -103,12 +174,13 @@ def _cut(groups: list[list[tuple[str, str, str, str, str]]], root: Path) -> list
                 pages[ref] = {str(rec["index"]): (img, boxes[-1]) for rec, img in
                               line_crops(ref, root, _store(ref, root), drawn=boxes)}
             if line in pages[ref]:
-                got.append((label, ref, *pages[ref][line], span(text, form)))
-        need = max((img.width * (hi - lo) / 100 for *_, img, _, (lo, hi) in got), default=0)
-        zoom = next((z for z in STEPS if need * 1.2 <= zoom_window(z, ZOOM_CLIENT_W)),
-                    STEPS[-1])
-        for label, ref, img, (n, x0, y0, _x1, y1), at in got:
-            a, b = _middle(img, at, zoom_window(zoom, ZOOM_CLIENT_W))
+                got.append((label, ref, *pages[ref][line], text, form))
+        words = [_word(img, text, form) for *_, img, _, text, form in got]
+        need = max((w[1] - w[0] for w in words if w), default=0)
+        zoom = next((z for z in STEPS if all(words) and
+                     need * 1.1 <= zoom_window(z, ZOOM_CLIENT_W)), STEPS[-1])
+        for label, ref, img, (n, x0, y0, _x1, y1), text, form in got:
+            a, b = _middle(img, text, form, zoom_window(zoom, ZOOM_CLIENT_W))
             crop = img.crop((a, 0, b, img.height))
             out.append((label, crop.resize((crop.width * zoom, crop.height * zoom),
                                            Image.Resampling.NEAREST),
@@ -165,11 +237,15 @@ def write_given(ref: str, root: Path, boxes: list, labels: list[str] | None, out
 
 
 def _same(form: str, read: str, root: Path) -> bool:
-    """Did the second reader read this word? Case aside, and a prose ending with it."""
+    """Did the second reader read this word? Case aside, a prose ending with it, and which
+    of two alphabets a letter they share was typed in, which no picture shows."""
     from .detectors import EDGE_PUNCT
+    from .keying import rules
     from .marks import stemmer
     from .proposal_check import TERMINAL_PUNCTUATION
-    form, read = _nfd(form).casefold(), _nfd(read).casefold()
+    shared = {ord(k): v for rule in rules(root).script_folds.values()
+              for k, v in rule["pairs"].items()}
+    form, read = (_nfd(x).translate(shared).casefold() for x in (form, read))
     if " " in form or form[-1:] in TERMINAL_PUNCTUATION:    # the mark is what was asked
         return form in read
     cut = stemmer(root)
@@ -192,7 +268,7 @@ def kept(ref: str, root: Path) -> list[dict]:
             second = (rec.get("second") or {}).get(at.split("@")[1])
             out.append({"ref": norm_ref(ref), "line": i, "place": at, "form": form, "why": why,
                         "second": second["read"] if second else "",
-                        "agrees": _same(printed(text, form)[1], second["read"], root)
+                        "agrees": _same(_whole(text, form), second["read"], root)
                         if second else None})
     return out
 

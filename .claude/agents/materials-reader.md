@@ -50,7 +50,7 @@ nobody after you has to wonder about it again.
 | `meaning` | the page says what a native word means | `form => «настоящія сказки», real tales` |
 | `language` | the page says it is not Chukchee | `form => kpy` (the code: `kpy` Koryak, `ypk` Eskimo, `eve` Lamut, `evn` Tungus, `xcv` Chuvantzy) |
 | `breakdown` | the page takes the word apart | `form => the parts, in English too` |
-| `swapped` | this line and the next are printed the wrong way round | the next line's index |
+| `swapped` | this line and the next are printed the wrong way round (not one line cut into two boxes) | the next line's index |
 | `broken` | this line and the next break a word with no hyphen printed | the word, whole |
 | `resolved` | the codepoints of a native word's letters | below |
 | `note` + `class` | what fits none of these | below |

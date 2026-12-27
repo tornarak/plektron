@@ -863,7 +863,8 @@ def misplaced(root: Path, table: str, r: dict) -> str:
                     if x["line"] == r["line"]), None)
         if (n := got["times"] if got else 0) != 1:
             return (f"{r['line']} prints {r['printed']!r} {n} times; a misprint names a "
-                    "string that stands once")
+                    "string that stands once, and the end of a word broken over a line or "
+                    "a page is on the line that begins it")
     if table == "line_swap":
         ids = [x.get("line_id") for x in _page(root, ref_of_line(r["first"]))]
         if r["second"] not in ids or ids.index(r["second"]) != ids.index(r["first"]) + 1:

@@ -52,7 +52,7 @@ Two things about every line, kept apart:
 | `language` | the page says what language a native word is in | `form => ypk` (the code: `ckt` Chukchee, `kpy` Koryak, `ypk` Eskimo, `itl` Kamchadal, `krk` Kerek, `eve` Lamut, `evn` Tungus, `xcv` Chuvantzy, `yux` Yukaghir) |
 | `meaning` | the page says what a native word means | `form => the page's words` |
 | `breakdown` | the page takes the word apart | `form => old iceberg` |
-| `swapped` | this line and the next are printed the wrong way round | the next line's index |
+| `swapped` | this line and the next are printed the wrong way round (not one line cut into two boxes) | the next line's index |
 | `broken` | this line and the next break a word with no hyphen printed | the word, whole |
 | `native` | the line's native words that carry no special letter, which no rule can find | the words, spaced |
 | `resolved` | the codepoints of the line's special letters | `Č = C+U+030C, ɪ = U+026A` |

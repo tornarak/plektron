@@ -1101,8 +1101,9 @@ are rulings (`rulings`).
 one it is close to, and shows back an ordinary word the reader changed from the draft
 and a line's end given a mark the draft lacks (`reading check`); `write_blind` and `record` are the second reading of a
 word a reader kept (`reading blind`), which is kept at its place on the line, `second`, and
-goes stale when the line's text moves the word. Where a word stands is estimated from the
-text, so a strip is always wider than its word.
+goes stale when the line's text moves the word. Where a word stands is found by the
+gaps in the print (`words_at`), and guessed from its share of the letters where they do not
+tell.
 
 **`lookup.py`** — a ratified native form found by a typeable key, and the handle a
 reader writes instead of retyping its glyphs. **Two strings, and conflating them is

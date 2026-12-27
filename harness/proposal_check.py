@@ -546,6 +546,20 @@ def _named_key_issues(idx: str, rec: dict, text: str, root: Path,
     return out
 
 
+def _read_order(ref: str | None, root: Path) -> list[int] | None:
+    """The page's lines as its boxes are read, which their numbers need not follow."""
+    from .lines import alto_for_lines, page_lines
+    from .readings import text_source
+    if ref is None:
+        return None
+    path = text_source(ref, root)[0]
+    try:
+        path = path if path.exists() else alto_for_lines(ref, root, "mz/ocr")
+    except FileNotFoundError:
+        return None
+    return [r["index"] for r in page_lines(path, root, ref=ref)] if path.exists() else None
+
+
 def _said(value, field: str, root: Path | None):
     """What a judgement field stores for a value given on the command line: the pairs it
     spells, a key in one written out; or the one line or word it names (`judgements`)."""
@@ -1033,7 +1047,7 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
     from .judgements import issues as judgement_issues
     from .rulings import meant
     odd = meant(root, ref or "")
-    out += judgement_issues(data.get("lines", {}), root)
+    out += judgement_issues(data.get("lines", {}), root, _read_order(ref, root))
     # A page being read has to answer; one already confirmed is only told.
     from .line_order import gt_alto
     reading = ref is not None and not captions and not gt_alto(ref, root).exists()

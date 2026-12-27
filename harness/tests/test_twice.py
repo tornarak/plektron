@@ -114,3 +114,12 @@ def test_the_verb_lays_the_copy_out_then_takes_it_in(root, capsys):
     assert "being read" in run() and "being read" in run("--commit")
     read_again(root)
     assert "read twice" in run("--commit") and not twice.copy_of(root).exists()
+
+
+def test_the_books_of_a_workspace_are_out_at_once(root):
+    other = root.parent / "other"
+    write_project(other)
+    copies = [twice.copy_of(r) for r in (root, other)]
+    assert copies[0].parent != copies[1].parent
+    twice.lay([REF], root)
+    assert (copies[0].parent / "other").exists() and not copies[1].exists()
