@@ -25,7 +25,9 @@ import fcntl
 import hashlib
 import json
 import re
+import shutil
 import subprocess
+import tempfile
 import threading
 import unicodedata
 from collections.abc import Iterator
@@ -491,6 +493,33 @@ def _made(root: Path) -> Copy:
     if (c := _copy(root)) is None:
         raise _none_at(home(root))
     return c
+
+
+#: The columns that hold a form, which a query answers with by its key.
+_FORMS = ("form", "word", "part", "printed")
+
+
+def query(root: Path, sql: str) -> list[dict]:
+    """The rows one `select` finds, over every book. **Asked of a copy**, so that nothing it
+    says can touch the rulings: a read-only session lets `drop database` through."""
+    from .names import key_of
+    sql = sql.strip().removesuffix(";")
+    if not re.match(r"(?i)(select|with)\b", sql) or ";" in sql:
+        raise DbError("a query only reads: one `select`")
+    d = home(root)
+    with tempfile.TemporaryDirectory() as tmp:
+        to = Path(tmp) / DIR
+        with _alone(root):
+            shutil.copytree(d / ".dolt", to / ".dolt")
+        before = _token(to)
+        got = _sql(to, sql + ";")
+        if _token(to) != before:
+            raise DbError("a query only reads: that one would have written, and nothing has "
+                          "been changed")
+    books = _books(root)
+    cols = list(dict.fromkeys(c for r in got for c in r))        # dolt leaves a null out
+    return [{c: (key_of(v, books.get(r.get("book", ""), root)) or v)
+             if (v := r.get(c, "")) and c in _FORMS else v for c in cols} for r in got]
 
 
 # --- a batch file, its forms named by key ---------------------------------------

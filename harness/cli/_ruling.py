@@ -62,6 +62,12 @@ def register(cli):
     opt(p, "--round", "round_", default="", metavar="ID",
         help="only the rows this round put in or changed [all]")
 
+    p = action(g, "query", run_query,
+               help="one SQL `select` over the rulings of every book: a table as in `ruling "
+               "list`, its columns those at the head of its file with `book` before them. A "
+               "form is named by its key, `'{ke'let}'`, and answered by it")
+    arg(p, "sql", metavar="SQL")
+
     p = action(g, "log", run_log, help="everything one row has said, oldest first")
     arg(p, "table", type=_TABLES)
     arg(p, "name", metavar="ROW")
@@ -157,6 +163,13 @@ def run_list(a) -> int:
     out(a, [{k: v for k, v in r.items() if k != "book"}
             for r in db.named(a.root, a.table, [r for r in rows
                                                 if a.status in (None, r["status"])])])
+    return 0
+
+
+def run_query(a) -> int:
+    # Only a form needs the book's words read, which takes seconds.
+    plain = a.sql.isascii() and "{" not in a.sql
+    out(a, db.query(a.root, a.sql if plain else prose(a, a.sql, "SQL")))
     return 0
 
 

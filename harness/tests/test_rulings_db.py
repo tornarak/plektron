@@ -719,3 +719,30 @@ def test_a_new_ruling_reaches_whatever_an_open_server_has_cached(book):
     assert add(book, UWELEN.replace("ckt", "none")) == 0
     assert web.not_native(book) == {form} == translation._not_native(book)
     assert text.book(book) is not was
+
+
+def test_a_query_takes_keys_and_answers_in_keys(book, capsys):
+    ask = lambda sql: main(["ruling", "query", sql, "--json", "--root", str(book)])
+    assert add(book, SPIRITS, MEANS, UWELEN) == 0
+    capsys.readouterr()
+    assert ask("select form, word from dictionary where word = '{ke'let}'") == 0
+    assert json.loads(capsys.readouterr().out) == [{"form": "Ke'let", "word": "ke'let"}]
+    assert ask("select l.book, l.form from language l left join dictionary d "
+               "using (book, form) where d.form is null;") == 0
+    assert json.loads(capsys.readouterr().out) == [{"book": "chukchi", "form": "Uwe'len"}]
+
+
+@pytest.mark.parametrize("sql", [
+    "update language set lang = 'ypk'", "drop database rulings", "call dolt_gc()",
+    "select 1; delete from language", "with x as (select 1) delete from language"])
+def test_a_query_never_writes(book, capsys, sql):
+    assert add(book, UWELEN) == 0
+    before = db._token(db.home(book))
+    assert run(book, "query", sql) == 2
+    assert "read" in capsys.readouterr().err
+    assert db._token(db.home(book)) == before and len(db.read(book, "language")) == 1
+
+
+def test_a_query_that_is_no_sql_says_what_is_wrong(book, capsys):
+    assert run(book, "query", "select colour from language") == 2
+    assert "colour" in capsys.readouterr().err
