@@ -25,10 +25,11 @@ from __future__ import annotations
 import json
 import os
 import re
+from collections.abc import Iterable
 from functools import cache
 from pathlib import Path
 
-from .langs import is_known, is_tier1
+from .langs import NOT_LANGUAGES, base, is_known
 from .refs import REF_RE, norm_ref, parse_ref
 
 #: The name of the manifest, and of what makes a directory a text's.
@@ -77,10 +78,22 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
     if not is_known(lang):
         _refuse(p, f"`lang` {lang!r} is not in langs.LANGS — add it there, with "
                    "the evidence, before a text may be written in it")
-    if is_tier1(lang):
-        _refuse(p, f"`lang` {lang!r} is Tier-1: the base language of a book's "
-                   "prose is never a transcribed language, and a Tier-1 base "
-                   "would exempt every unmarked span from the firewall")
+    prose = rec.get("prose_langs", [DEFAULT_LANG])
+    if not (isinstance(prose, list) and all(isinstance(c, str) for c in prose)):
+        _refuse(p, f"`prose_langs` is a list of language codes; got {prose!r}")
+    native = rec.get("native_langs", [])
+    if not (isinstance(native, list) and all(isinstance(c, str) for c in native)):
+        _refuse(p, f"`native_langs` is a list of language codes; got {native!r}")
+    for field, codes in (("prose_langs", prose), ("native_langs", native)):
+        for c in codes:
+            if not is_known(c) or c != base(c) or c in NOT_LANGUAGES:
+                _refuse(p, f"`{field}` holds {c!r}, which is no language in langs.LANGS")
+    if both := sorted(set(native) & {*prose, DEFAULT_LANG}):
+        _refuse(p, f"{both} in both `prose_langs` and `native_langs`: a book's language is "
+                   "its own prose or one it transcribes")
+    if lang != DEFAULT_LANG and lang not in prose:
+        _refuse(p, f"`lang` {lang!r} is not in `prose_langs`. A Tier-1 language is never "
+                   "a book's base: it would exempt every unmarked span from the firewall")
     if "notation" in rec:
         _refuse(p, "`notation` is retired: a text's keying rules are its "
                    "config/keying.json laid over its workspace's, and a name for "
@@ -201,6 +214,23 @@ def stem(root: Path) -> str:
 def lang(root: Path) -> str:
     """The language this text's prose is in, as `xml:lang` spells it."""
     return project(root).get("lang", DEFAULT_LANG)
+
+
+def prose_langs(root: Path) -> frozenset[str]:
+    """The languages this book is written and cited in. English always, being the
+    edition's own."""
+    return frozenset(project(root).get("prose_langs", ())) | {DEFAULT_LANG}
+
+
+def native_langs(root: Path) -> frozenset[str]:
+    """The languages this book transcribes: its Tier-1 (`langs.is_tier1`)."""
+    return frozenset(project(root).get("native_langs", ()))
+
+
+def unlisted_langs(codes: Iterable[str], root: Path) -> list[str]:
+    """Those of `codes` the book's manifest lists neither as native nor as its prose."""
+    listed = native_langs(root) | prose_langs(root) | NOT_LANGUAGES
+    return sorted({c for c in codes if base(c) not in listed})
 
 
 def hyphen_leads(root: Path) -> bool:
@@ -473,13 +503,18 @@ BARE_REF_RE = re.compile(r"(?<![\w/.:-])(\d+-\d{3})(?![\w-])")
 CITED_REF_RE = re.compile(r"(?<![\w/.:-])([a-z][a-z0-9]*(?:-[a-z][a-z0-9]*)*)-(\d+-\d{3})(?![\w-])")
 
 
-def workspace_stems(root: Path) -> list[str]:
-    """Every text's stem in this text's workspace, one entry per text, so a stem two
-    texts declare shows up twice. A text with no workspace has only its own."""
+def workspace_texts(root: Path) -> list[Path]:
+    """Every text of this text's workspace. A text with no workspace has only itself."""
     ws = workspace_root(root)
     if ws is None:
-        return [stem(root)]
-    return [stem(p.parent) for p in sorted(ws.glob(f"*/{PROJECT_JSON}"))]
+        return [Path(root)]
+    return [p.parent for p in sorted(ws.glob(f"*/{PROJECT_JSON}"))]
+
+
+def workspace_stems(root: Path) -> list[str]:
+    """Every text's stem in this text's workspace, one entry per text, so a stem two
+    texts declare shows up twice."""
+    return [stem(p) for p in workspace_texts(root)]
 
 
 def citation_errors(text: str, root: Path) -> list[str]:

@@ -241,12 +241,13 @@ def youtube_embed(url: str) -> str | None:
 
 def _lang_link(label: str, code: str, base: str = BASE) -> str:
     """`[form](#lang-ckt)` → the lexicon link `tei_html` writes for a Tier-1 span. Empty
-    for a code that is not Tier-1, which the lexicon does not hold; the caller then
-    prints the markdown as written, where it can be seen and fixed."""
+    for a code that names no language; the caller then prints the markdown as written,
+    where it can be seen and fixed. One that is not Tier-1 in the book is the two store
+    gates' to refuse, since this knows no book."""
     from html import unescape
 
     from . import langs
-    if not langs.is_tier1(code):
+    if not langs.is_known(code):
         return ""
     form = unicodedata.normalize("NFD", unescape(label))
     return (f'<a class="tier1 lex" lang="{escape(code)}" '

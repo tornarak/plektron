@@ -606,9 +606,11 @@ def not_native(root: Path) -> frozenset[str]:
 @lru_cache(maxsize=MAXSIZE)
 def _not_native(root: str, _key: bytes) -> frozenset[str]:
     from ..langs import is_tier1
+    from ..layout import native_langs
     from ..rulings import NOT_FOREIGN, languages
+    native = native_langs(Path(root))
     return frozenset(form for form, (lang, _s) in languages(Path(root)).items()
-                     if lang == NOT_FOREIGN or not any(is_tier1(c) for c in lang.split()))
+                     if lang == NOT_FOREIGN or not any(is_tier1(c, native) for c in lang.split()))
 
 
 def _ruled(root: Path, *tables: str) -> bytes:
@@ -715,7 +717,9 @@ def _attestations(root: str, _key: bytes) -> dict:
     from lxml import etree
 
     from ..langs import is_tier1
+    from ..layout import native_langs
     from ..validate import XML_LANG
+    native = native_langs(Path(root))
 
     out: dict[str, list[tuple[str, str]]] = {}
     for ref in tei_html.readable(Path(root)):
@@ -728,7 +732,7 @@ def _attestations(root: str, _key: bytes) -> dict:
             if not isinstance(el.tag, str):
                 continue
             lang = el.get(XML_LANG)
-            if not is_tier1(lang):
+            if not is_tier1(lang, native):
                 continue
             text = lexicon.norm_form("".join(el.itertext()))
             if (text, lang) in seen or not text:

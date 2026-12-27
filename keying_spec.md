@@ -20,9 +20,9 @@ ladder, the instruments, what a `note` may claim — is the reader's contract,
   ink, and where the ink will not answer the line is flagged, not filled. The p.
   10 key is evidence and binds.
 - **NFD, corpus-wide.** `harness corpus normalize` is the gate.
-- **ASCII policy, scoped to Tier-1.** Inside `ckt`/`kpy`/`ypk`/`xcv`/`eve`/`ipk`/
-  `itl`/`yux`/`krk`/`ale`/`evn`/`niv`/`sah`, and the two answers that are not languages — `und` (the book
-  does not settle it) and `mul` (several) — U+002D is the only hyphen and the §3
+- **ASCII policy, scoped to Tier-1.** Tier-1 is the languages the
+  book transcribes (its `project.json` lists them, `native_langs`) and the two answers that are not languages: `und` (the book does not settle it) and
+  `mul` (several). Inside it U+002D is the only hyphen and the §3
   lookalike greps run: the form is in the notation whatever its language. English
   prose reproduces the print, **curly quotes included** — the book sets them and
   a straight quote is never on the paper. `validate.FORBIDDEN_PROSE` and the

@@ -55,7 +55,8 @@ def text(tmp_path):
     (root / "config").mkdir(parents=True)
     pj = json.loads((MATERIALS / "project.json").read_text(encoding="utf-8"))
     (root / "project.json").write_text(json.dumps(
-        {k: pj[k] for k in ("stem", "lang", "prose_stands", "parts")}))
+        {k: pj[k] for k in ("stem", "lang", "prose_langs", "native_langs",
+                             "prose_stands", "parts")}))
     for name in ("keying.json", "handle.json", "marks.json"):
         shutil.copy(MATERIALS / "config" / name, root / "config" / name)
     gt = root / "gt" / "ocr"

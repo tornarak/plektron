@@ -40,7 +40,15 @@ from . import langs, pictures, russian
 from .chapters import slugify
 from .geo import index as geo_index
 from .langs import ALIAS_LANGS, is_known
-from .layout import STEM_RE, citation_errors, shared, stem, workspace_stems
+from .layout import (
+    STEM_RE,
+    citation_errors,
+    native_langs,
+    shared,
+    stem,
+    workspace_stems,
+    workspace_texts,
+)
 from .lookup import case_variants
 from .parallel import ptrack
 
@@ -1475,6 +1483,7 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
     """
     errors: list[str] = []
     store: dict[str, dict] = {}
+    native = frozenset().union(*map(native_langs, workspace_texts(root)))
     d = ent_dir(root)
     if d.is_dir():
         for p in ptrack(sorted(d.glob("*/*.md")), tick):
@@ -1571,10 +1580,11 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
         # `annotation check`'s to ask and not this gate's.
         for prose in (rec["gloss"], *(t["note"] for t in rec["aliases"])):
             for form, code in langs.LANG_LINK.findall(prose):
-                if not langs.is_tier1(code):
+                if not langs.is_tier1(code, native):
                     errors.append(
                         f"{rec['path']}: `[{form}](#lang-{code})` — `{code}` is "
-                        f"not a Tier-1 language, and the lexicon holds no other")
+                        f"not a Tier-1 language in any text here, and the lexicon "
+                        f"holds no other")
         # A bare ref means nothing once a workspace has two texts. Only a store the
         # workspace holds has that problem; a text's own may say what it likes.
         if ent_dir(root) != Path(root) / ENTDIR:

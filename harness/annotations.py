@@ -20,7 +20,7 @@ import unicodedata
 from pathlib import Path
 
 from . import addresses, entities, langs, pictures
-from .layout import shared
+from .layout import native_langs, shared
 from .refs import norm_ref
 
 ANNDIR = "edition/annotations"
@@ -547,7 +547,7 @@ def check(root: Path = Path("."), tick=None) -> dict:
         # Tier-1 languages and only what `gt/ocr/` attests. Unrefused, either failure
         # renders: as literal markdown, or as an empty card.
         for form, code in langs.LANG_LINK.findall(prose):
-            if not langs.is_tier1(code):
+            if not langs.is_tier1(code, native_langs(root)):
                 errors.append(
                     f"{where}: `[{form}](#lang-{code})` — `{code}` is not a "
                     f"Tier-1 language, and the lexicon holds no other")

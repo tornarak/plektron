@@ -782,10 +782,12 @@ def gloss_pending(root: Path, refs: list[str], tick=None,
     which `spelling` it is, so the word is glossed once. The word is listed even where
     only a spelling of it stands on these pages."""
     from .langs import is_tier1
+    from .layout import native_langs
+    native = native_langs(root)
     rows = {r["form"]: r for r in stored(root, "language")
-            if any(is_tier1(c) for c in r["lang"].split())}
+            if any(is_tier1(c, native) for c in r["lang"].split())}
     here = {(r["line"], r["form"]): r for r in stored(root, "language_here")
-            if any(is_tier1(c) for c in r["lang"].split())}
+            if any(is_tier1(c, native) for c in r["lang"].split())}
     said = {r["form"]: Meaning(r["form"], r["word"], r["gloss"], r["description"])
             for r in stored(root, "dictionary")}
 
@@ -1058,7 +1060,7 @@ def _peoples() -> re.Pattern:
     """Every people or language `langs.py` names but the Chukchee, as a pattern —
     the book's terms included, from the names' own parentheses."""
     words = set()
-    for code, (name, _t) in LANGS.items():
+    for code, name in LANGS.items():
         if code in ("ckt", "und", "mul"):
             continue
         words |= {w for w in re.findall(r"[A-Z][a-z]+", name)

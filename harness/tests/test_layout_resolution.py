@@ -16,6 +16,7 @@ from harness.layout import (
     citation_errors,
     dpi,
     lang,
+    native_langs,
     page_files,
     project,
     project_root,
@@ -25,6 +26,7 @@ from harness.layout import (
     repo_root,
     shared,
     site_base,
+    unlisted_langs,
     witness,
     witnesses,
     workspace_root,
@@ -197,7 +199,7 @@ def test_a_manifest_that_says_nothing_means_what_the_first_text_always_meant(tmp
 
 
 def test_a_manifest_declares_its_prose_language_from_the_table(tmp_path):
-    assert lang(_manifest(tmp_path / "ru", lang="ru")) == "ru"
+    assert lang(_manifest(tmp_path / "ru", lang="ru", prose_langs=["ru"])) == "ru"
     with pytest.raises(ProjectError, match="not in langs.LANGS"):
         lang(_manifest(tmp_path / "xx", lang="xx"))
 
@@ -206,6 +208,25 @@ def test_a_books_prose_is_never_in_a_tier1_language(tmp_path):
     """A Tier-1 base would make every unmarked span a native form."""
     with pytest.raises(ProjectError, match="Tier-1"):
         lang(_manifest(tmp_path, lang="ckt"))
+
+
+def test_which_languages_are_native_is_the_books_own_setting(tmp_path):
+    from harness.langs import is_tier1
+    a = _manifest(tmp_path / "a", prose_langs=["ru"], native_langs=["sah"])
+    b = _manifest(tmp_path / "b", prose_langs=["sah"], native_langs=["ckt"])
+    assert (is_tier1("sah", native_langs(a)), is_tier1("ru", native_langs(a))) == (True, False)
+    assert not is_tier1("sah", native_langs(b)) and is_tier1("ckt-Cyrl", native_langs(b))
+    assert is_tier1("und", native_langs(b)) and is_tier1("mul", native_langs(b))
+    assert unlisted_langs(["sah", "ru", "en", "mul", "ckt"], a) == ["ckt"]
+
+
+@pytest.mark.parametrize("fields", [
+    {"prose_langs": ["xx"]}, {"native_langs": ["und"]}, {"native_langs": ["ckt-Cyrl"]},
+    {"native_langs": "ckt"}, {"prose_langs": ["ru"], "native_langs": ["ru"]},
+    {"native_langs": ["en"]}])
+def test_a_language_list_that_says_nothing_sound_is_refused(tmp_path, fields):
+    with pytest.raises(ProjectError, match="_langs"):
+        project(_manifest(tmp_path, **fields))
 
 
 def test_a_manifest_naming_a_notation_is_refused_and_told_where_the_rules_are(tmp_path):

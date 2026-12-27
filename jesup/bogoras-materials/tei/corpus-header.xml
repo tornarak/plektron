@@ -185,6 +185,14 @@
       <language ident="ckt-Cyrl">Chukchi, in Bogoras's 1900 Cyrillic notation.
         Tier-1: keyed character by character, never normalized, always carrying a
         rank in @resp.</language>
+      <language ident="kpy">Koryak. Tier-1, as above.</language>
+      <language ident="ypk">Yupik ("Eskimo"). Tier-1, as above.</language>
+      <language ident="xcv">Chuvan. Tier-1, as above.</language>
+      <language ident="eve">Lamut (Even). Tier-1, as above.</language>
+      <language ident="evn">Evenki ("Tungus"). Tier-1, as above.</language>
+      <language ident="mul">Several languages: a form the book gives as a word of
+        each, or one used across the region. Tier-1, as above.</language>
+      <language ident="la">Latin, in binomials.</language>
       <language ident="en">English — the translation, authored by this
         edition.</language>
     </langUsage>

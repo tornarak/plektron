@@ -14,7 +14,9 @@ so the first text's manifest needed no edit. `layout._project` checks them all.
 
 | field | absent means | what it is |
 |---|---|---|
-| `lang` | `en` | the language of the book's prose. Never a Tier-1 code. |
+| `lang` | `en` | the language of the book's prose, one of `prose_langs` |
+| `prose_langs` | English alone | the languages the book is written and cited in, by code (`harness/langs.py`) |
+| `native_langs` | none | the languages the book transcribes: its Tier-1, ranked, held to the inventory, given lexicon cards. **A ruling in a language on neither list is refused**, and `validate` fails a page that holds one. `tei/corpus-header.xml` declares the same two sets (`test_tier1_scope.py`) (`docs/decisions.md`, "Which languages are native is each book's to say") |
 | `dpi` | 300 | the resolution the PDFs place their masters at |
 | `witnesses` | none | second copies, `{id, pdf, label}`, under `pdfs/witness/` |
 | `omit` | none | leaves the *digitizer* added, never cut |
@@ -180,8 +182,8 @@ a grave in the other), so neither can inherit from the other.
 
 A tag may carry a script subtag: the 1900 book prints Chukchi in Cyrillic, and
 `ckt-Cyrl` says so. Every membership test goes through `langs.is_tier1` and
-`langs.is_known`, which read the base, because `"ckt-Cyrl" in TIER1` is False
-and every gate on a Tier-1 span would fall silent on it with no error.
+`langs.is_known`, which read the base, because a bare
+test on `ckt-Cyrl` is False and every gate on a Tier-1 span would fall silent on it with no error.
 `test_tier1_scope.py` refuses a bare membership test anywhere outside
 `langs.py`.
 

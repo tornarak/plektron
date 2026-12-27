@@ -28,24 +28,19 @@ from lxml import etree
 
 from . import addresses, figrefs
 from .edition_ui import BASE
+from .langs import LANGS, is_tier1
 from .langs import base as langs_base
-from .langs import is_tier1
 from .langs import name as lang_name
-from .layout import page_files, ref_of, stem_for
+from .layout import DEFAULT_LANG, native_langs, page_files, ref_of, stem_for
 from .ns import TEI_NS, XML_ID, XML_LANG
 from .refs import norm_ref, ref_in
 from .seam import OPENS_MEANS, part_bearer
 from .state import NOTE_MARKERS
 from .tei_text import printed
-from .validate import TIER1
 
 #: A raised note marker → the note's number, for the English, whose markers are
 #: plain characters a translator copied rather than `<ref>`s a rule marked.
 NOTE_DIGITS = {m: str(i) for i, m in enumerate(NOTE_MARKERS)}
-
-#: The languages a lexicon key may name: `validate.TIER1` and nothing else. Asked of a
-#: tag through `langs.is_tier1`, so `ckt-Cyrl` is Chukchi here as everywhere.
-LEXICON_LANGS = TIER1
 
 _TAGS = re.compile(r"<[^>]+>")
 #: A block with no native form in it (`_native_forms`).
@@ -268,10 +263,10 @@ def _set_in_title_case(label) -> bool:
     return any(c.islower() for chunk in own(label) for c in chunk)
 
 
-def _is_tier1(el) -> bool:
+def _is_tier1(el, native: frozenset[str]) -> bool:
     """Does this span hold a form the lexicon keys?
 
-    A judged span says so: `xml:lang` in `TIER1`. An unjudged one is the generator's
+    A judged span says so by its `xml:lang` (`langs.is_tier1`). An unjudged one is the generator's
     handle, a lang-less element carrying `@index`, which `tier1_terms` put there off
     adjudicated ground truth. Its glyphs are as settled as a ruled span's, and the
     lexicon does not key on language.
@@ -281,7 +276,7 @@ def _is_tier1(el) -> bool:
     """
     lang = el.get(XML_LANG)
     if lang is not None:
-        return is_tier1(lang)
+        return is_tier1(lang, native)
     return el.get("index") is not None
 
 
@@ -550,6 +545,9 @@ class Renderer:
         #: `form -> counterpart.reading` (plus `href`), what the English sets beside
         #: a Chukchi form: its spelling in the other text, `#mz`. None shows none.
         self.counterparts = None
+        #: The book's native languages (`layout.native_langs`). With no book given, all
+        #: but English.
+        self.native = frozenset(LANGS) - {DEFAULT_LANG}
         #: Forms whose counterpart this page has set already: once a page.
         self.cp_shown: set[str] = set()
         #: The encyclopedia, for an inline note's `[[class:slug]]` links, set as an
@@ -782,7 +780,7 @@ class Renderer:
         `config/handle.json` spells it.
         """
         lang = el.get(XML_LANG) or ""
-        if not _is_tier1(el) or not body.strip():
+        if not _is_tier1(el, self.native) or not body.strip():
             return (
                 f'<span class="tier1{cls}"{_lang_attr(lang)} '
                 f'title="{escape(why)}"{extra}>{body}</span>'
@@ -857,7 +855,7 @@ class Renderer:
         cls, why = _rank_marks(el)
         body = self.inline(el)
         extra = f' id="{escape(ident)}"' if ident else ""
-        if _is_tier1(el):
+        if _is_tier1(el, self.native):
             return self._tier1(el, body, cls, why, extra)
         return f'<span class="term{cls}"{extra} title="{escape(why)}">{body}</span>'
 
@@ -871,7 +869,7 @@ class Renderer:
     def el_name(self, el) -> str:
         """A name: the entity it refers to, which is the more specific claim, or failing
         that its lexicon entry (`1-359` is a page of toponyms with no entity)."""
-        if el.get("ref") or not _is_tier1(el):
+        if el.get("ref") or not _is_tier1(el, self.native):
             return self._referring(el, "name", el.get("type") or "")
         cls, why = _rank_marks(el)
         typ = el.get("type") or ""
@@ -1250,7 +1248,7 @@ class Renderer:
         longest first. A nested note is a unit of its own and is left to it."""
         out: dict[str, str] = {}
         for f in el.iter(f"{{{TEI_NS}}}foreign"):
-            if not is_tier1(f.get(XML_LANG)):
+            if not is_tier1(f.get(XML_LANG), self.native):
                 continue
             a, nested = f.getparent(), False
             while a is not None and a is not el:
@@ -1742,6 +1740,7 @@ def caption(tei: str, ref: str, root: Path, base: str = BASE,
     r = Renderer(ref, base=base)
     r.known, r.glosses, r.in_figdesc = known, glosses or {}, True
     r.stem = lambda t: stem(t, root)
+    r.native = native_langs(root)
     return r.inline(etree.fromstring(f'<figDesc xmlns="{TEI_NS}">{tei}</figDesc>'))
 
 
@@ -1799,6 +1798,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     if text_root is not None:
         from .marks import stem
         r.stem = lambda t: stem(t, text_root)
+        r.native = native_langs(text_root)
     for tr in body.iter(f"{{{TEI_NS}}}transpose"):
         order = [(ptr.get("target") or "").lstrip("#")
                  for ptr in tr.iter(f"{{{TEI_NS}}}ptr")]

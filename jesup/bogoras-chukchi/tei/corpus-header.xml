@@ -534,9 +534,6 @@
         as above.</language>
       <language ident="krk">Kerek. Tier-1, as above.</language>
       <language ident="evn">Evenki (the book's "Tungus"). Tier-1, as above.</language>
-      <language ident="sah">Sakha (Yakut). Tier-1, as above.</language>
-      <language ident="ale">Aleut. Tier-1, as above.</language>
-      <language ident="niv">Nivkh (the book's "Gilyak"). Tier-1, as above.</language>
       <language ident="und">Undetermined: a form in the notation whose language the
         book does not settle. Tier-1, as above — the notation is the firewall's
         question, not the language.</language>
@@ -547,6 +544,7 @@
       <language ident="de">German, in quoted titles and citations.</language>
       <language ident="fr">French, in quoted titles and citations.</language>
       <language ident="sv">Swedish, in quoted titles and citations.</language>
+      <language ident="da">Danish, in a citation.</language>
     </langUsage>
   </profileDesc>
   <revisionDesc>

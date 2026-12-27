@@ -275,9 +275,9 @@ glyphs: `detectors` (which of the Jesup-only checks run), `tier2_scripts` and
 `rules_for` judges a workspace-shared file by the workspace's rules alone. `docs/multitext.md` has the composition.
 
 **`langs.py`** — the languages the edition can name, in one table: BCP-47 shortest
-codes, and `tier1`, the firewall's question (which languages the book renders in
-its Americanist notation). `validate.TIER1`, the reading view's names and the alias
-vocabulary all derive from it. A leaf, so `layout` can check a manifest's `lang`
+codes and their names. Which are native is each book's, by its manifest
+(`layout.native_langs`), so `is_tier1` takes that set. The reading view's names and the
+alias vocabulary derive from the table. A leaf, so `layout` can check a manifest's `lang`
 against it; `entity check` refuses an alias in a language it lacks.
 
 **`counterpart.py`** — a native form's counterpart in another text by the same
@@ -488,8 +488,8 @@ finished. `crop_style` places a raster box inside a clipping frame in percentage
 only, so a crop scales to whatever width the panel has.
 
 A Tier-1 span becomes a lexicon link **keyed by the bare form**, ruled or not: the
-handle is lang-less by design, and the lexicon does not key on language. `_is_tier1` is the discriminator — `xml:lang`
-in `TIER1`, *or* no language and an `@index`, which is the generator's handle. Not
+handle is lang-less by design, and the lexicon does not key on language. `_is_tier1` is the discriminator — a native
+`xml:lang`, *or* no language and an `@index`, which is the generator's handle. Not
 "no language" alone: the detector fires on a combining diaeresis, so that would
 link ordinary German.
 

@@ -18,6 +18,7 @@ from test_entities import entry
 
 from harness import addresses, edition_ui, entities, langs, speech, tei_html
 from harness.entities import DISAMBIG, ENTITY_CLASSES
+from harness.layout import native_langs
 from harness.tests.test_generate import ruled
 
 
@@ -415,7 +416,12 @@ def test_a_langless_span_without_a_handle_is_not_a_lexicon_link(tmp_path):
 
 
 def test_a_non_tier1_foreign_is_not_a_lexicon_link(tmp_path):
-    got = render(tmp_path, '<p><foreign xml:lang="de">Döring</foreign></p>')
+    from conftest import write_project
+    path = tmp_path / "chukchi-1-001.xml"
+    path.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>'
+                    '<p><foreign xml:lang="de">Döring</foreign></p></body></text></TEI>',
+                    encoding="utf-8")
+    got = tei_html.render(path, text_root=write_project(tmp_path))
     assert "lex" not in got["html"]
 
 
@@ -591,7 +597,7 @@ def test_a_native_form_is_a_link_that_names_its_language(tmp_path):
     # The key is NFD whatever arrived; the text is shown as written.
     assert f'data-key="{form}"' in got and ">lɪˊê-oraˊwêʟ̣at</a>" in got
     # The lexicon holds only the Tier-1 codes; another is printed as written.
-    assert edition_ui.gloss_html("[Müller](#lang-de)", {}) == "<p>[Müller](#lang-de)</p>"
+    assert edition_ui.gloss_html("[Müller](#lang-xx)", {}) == "<p>[Müller](#lang-xx)</p>"
     assert "lex" not in edition_ui.gloss_html("[x](#lang-zz)", {})
 
 
@@ -1813,8 +1819,9 @@ def test_the_index_lists_every_language_and_the_unjudged(server):
     _gt(root, "1-042", ["south of Kuluˊči Bay lies the"])
     got = get(base + "/lexicon")
     # The names carry apostrophes, and the page is autoescaped.
-    for name in langs.TIER1_NAMES.values():
-        assert escape(name) in got
+    for code, name in langs.LANGS.items():
+        if langs.is_tier1(code, native_langs(root)):
+            assert escape(name) in got
     assert "unassigned" in got.lower()
     assert unicodedata.normalize("NFD", "Kuluˊči") in got
 

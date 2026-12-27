@@ -2626,8 +2626,8 @@ of. It is an ordinary markdown link, so `_LINK` carries it and no new markup
 path exists.
 
 `langs.LANG_LINK` is the one pattern, read by the renderer and both gates. A code
-that is not Tier-1 is printed as written, since the lexicon holds nothing else,
-and both `entity check` and `annotation check` refuse it. `annotation check` also
+that names no language is printed as written; one that is not native is refused by both
+`entity check` (native in no text here) and `annotation check` (not in this one). `annotation check` also
 refuses a form `gt/ocr/` does not attest, whose card would be empty — which makes
 the link a witness to the copy: a form retyped from the page with one mark
 dropped fails here rather than reading correctly to everyone. The entity store
@@ -2900,7 +2900,7 @@ heading's address.
 
 ### The index is grouped by language, unruled forms included
 
-`/lexicon` is a tree over the Tier-1 codes (`langs.TIER1`) plus an **unassigned** branch,
+`/lexicon` is a tree over the book's native languages (`native_langs`) plus an **unassigned** branch,
 every code shown whether or not it holds anything — the class tree's reasoning,
 that a vocabulary listing only its populated half misrepresents its own size.
 *Unassigned* holds the forms no page sets with a language, which a tree over only

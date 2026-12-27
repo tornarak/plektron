@@ -82,7 +82,7 @@ def test_a_form_ruled_the_texts_own_language_is_translated_not_copied(tmp_path):
     word = nfd("ёкнуло")
     text(tmp_path, PAGE.replace(nfd("сердечную"),
                                 f'<foreign xml:lang="ru" resp="#llm">{word}</foreign>'))
-    (tmp_path / "project.json").write_text('{"stem": "chukchi", "lang": "ru"}',
+    (tmp_path / "project.json").write_text('{"stem": "chukchi", "lang": "ru", "prose_langs": ["ru", "la"], "native_langs": ["ckt", "kpy"]}',
                                            encoding="utf-8")
     units = translation.units(tmp_path, "1-061")
     assert word not in units[0]["native"]

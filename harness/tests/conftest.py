@@ -78,6 +78,9 @@ def write_project(root: Path, stem: str = "chukchi") -> Path:
     root.mkdir(parents=True, exist_ok=True)
     (root / "project.json").write_text(json.dumps({
         "stem": stem,
+        "prose_langs": ["en", "ru", "de", "sv", "fr", "da", "la"],
+        "native_langs": ["ckt", "kpy", "ypk", "ipk", "itl", "krk", "eve", "evn", "xcv",
+                         "yux", "sah"],
         "parts": [{"n": 1, "pdf": " Part I "}, {"n": 2, "pdf": " Part II "},
                   {"n": 3, "pdf": " Part III "}],
     }) + "\n", encoding="utf-8")

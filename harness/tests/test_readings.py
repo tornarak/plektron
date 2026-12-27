@@ -64,7 +64,7 @@ def test_a_published_page_is_llm_throughout_and_gt_ocr_never_sees_it(tmp_path):
 def test_a_ruled_form_on_an_unreviewed_page_has_llm_glyphs(tmp_path):
     from harness.generate import _tier1_spans
     by_line = {0: [{"text": "Uweˊlen", "index": 0, "line": 0}]}
-    tags = _tier1_spans([(0, TEXT[0])], by_line, [0],
+    tags = _tier1_spans([(0, TEXT[0])], by_line, [0], frozenset({"ckt"}),
                         lambda form, i: ("ckt", "#llm"), R.LLM_RANK)[0][2]
     assert '<seg resp="#llm">' in tags
 

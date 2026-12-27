@@ -67,7 +67,7 @@ TABLES = {
 # Languages: one ruling per form
 
 Which language each native form is in, wherever this book prints it. `lang` is a code from
-`harness/langs.py`; several, space-separated, for a word of each (the page says `mul`);
+`harness/langs.py` that the book's `project.json` lists; several, space-separated, for a word of each (the page says `mul`);
 `und` where the book names no language for it; `mul` for a word used across the region's
 languages and owned by none; `none` for a form that is not foreign at all. `note` quotes
 what decided it."""),
@@ -965,7 +965,7 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                     new |= {c: was[c] for c in TABLES[t].key}
                 if t in FINGERPRINTED:
                     new["seen"] = seen_now(root, t, new)
-                if why := _bad_row(t, new):
+                if why := _bad_row(t, new) or _unlisted(t, new, root):
                     errors.append(f"{what}: {why}")
                     continue
                 # Two agents never describe a word alike: that is no disagreement.
@@ -1025,6 +1025,17 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
             _reread(d)
             rep["committed"] = True
     return rep
+
+
+def _unlisted(table: str, row: dict, root: Path) -> str:
+    """What is wrong with a language ruling in a language the book's manifest does not
+    list, or blank."""
+    if table not in ("language", "language_here") or row["lang"] == "none":
+        return ""
+    if not (odd := layout.unlisted_langs(row["lang"].split(), root)):
+        return ""
+    return (f"{' '.join(odd)} is in neither `native_langs` nor `prose_langs` of the book's "
+            "project.json, and adding one there is the editor's")
 
 
 def rule(root: Path, table: str, row: dict, by: str = "ed", commit: bool = True,

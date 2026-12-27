@@ -247,10 +247,10 @@ def _figures_with_geometry(ref: str, root: Path,
             for f in figure_boxes(ref, root, all_readings)]
 
 
-def _caption(f: dict, by_line: dict, lang_of) -> str:
+def _caption(f: dict, by_line: dict, native: frozenset[str], lang_of) -> str:
     """One caption's text with its native forms marked, as the prose marks them."""
     return _emit(f["caption"], _tier1_spans([(f["zone"], f["caption"])], by_line, [0],
-                                            lang_of, f["resp"]), "")
+                                            native, lang_of, f["resp"]), "")
 
 
 def captions_marked(ref: str, root: Path = Path("."),
@@ -265,7 +265,7 @@ def captions_marked(ref: str, root: Path = Path("."),
     lang_of = _lang_resolver(
         ref, root, [], alias_index(load(root) if store is None else store), consulted)
     return {z: _caption({"zone": f"fig:{z}", "caption": c["text"], "resp": c["rank"]},
-                        by_line, lang_of)
+                        by_line, layout.native_langs(root), lang_of)
             for z, c in book(root).captions(ref).items()}
 
 
@@ -750,7 +750,7 @@ def _assign(recs: list[dict], bands: list[dict]) -> list[list[dict]]:
 
 
 def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
-                 offsets: list[int], lang_of=None,
+                 offsets: list[int], native: frozenset[str], lang_of=None,
                  rank: str = GT_RANK) -> list[tuple[int, int, str, str]]:
     """Ratified Tier-1 tokens, as spans over the block's joined text.
 
@@ -771,6 +771,9 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
     outer `@resp` is the language's rank, the inner the glyphs'. A form ruled `none` gets
     no wrap at all.
 
+    `native` is the book's native languages (`layout.native_langs`): a form ruled any other
+    holds no Tier-1 glyphs.
+
     `rank` is the glyphs', from the store the page's text came out of
     (`readings.text_source`): `#llm` on a page nobody has reviewed.
     """
@@ -789,7 +792,7 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
                 tags = (f'<foreign index="{t["index"]}">', "</foreign>")
             elif ruled[0] == rulings.NOT_FOREIGN:
                 continue
-            elif not is_tier1(ruled[0]):
+            elif not is_tier1(ruled[0], native):
                 # German, Russian, Latin: no Tier-1 glyphs to stamp, so no inner
                 # element and no handle — an `@index` left behind is not TEI.
                 tags = (f'<foreign xml:lang="{ruled[0]}" resp="{ruled[1]}">',
@@ -1351,6 +1354,7 @@ def build(ref: str, root: Path = Path("."),
     ref = norm_ref(ref)
     _require(ref, root)
     ocr, text_rank = text_source(ref, root)
+    native = layout.native_langs(root)
 
     sh = shared if shared is not None else stores(root)
 
@@ -1403,7 +1407,7 @@ def build(ref: str, root: Path = Path("."),
             offsets.append(at)
             at += len(t) + 1                  # +1 for the joining newline
         full = "\n".join(texts)
-        spans = _tier1_spans(rows, by_line, offsets, lang_of, text_rank)
+        spans = _tier1_spans(rows, by_line, offsets, native, lang_of, text_rank)
 
         def ruled(h: dict):
             # A row is keyed by the alias's own extent (`core`), not by the names a
@@ -1668,7 +1672,7 @@ def build(ref: str, root: Path = Path("."),
                 attr += f' resp="{f["resp"]}"'
             if f["caption"]:
                 out.append(f'      <figure{attr}>\n'
-                           f'        <figDesc>{_caption(f, by_line, lang_of)}</figDesc>\n'
+                           f'        <figDesc>{_caption(f, by_line, native, lang_of)}</figDesc>\n'
                            f'      </figure>')
             else:
                 # Artwork the book captions nowhere (`3-006`). An empty <figDesc> would

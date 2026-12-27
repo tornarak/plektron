@@ -38,8 +38,8 @@ from .entities import (
     split_id,
 )
 from .generate import NOTE_MARKERS
-from .langs import TIER1 as TIER1  # re-exported: see the comment below
-from .langs import base, is_tier1
+from .langs import LANGS, base, is_tier1
+from .layout import DEFAULT_LANG, native_langs, unlisted_langs
 from .ns import TEI_NS, XML_ID, XML_LANG
 from .readings import GT_RANK, text_source, zone_source
 from .reference_patterns import Patterns
@@ -48,9 +48,6 @@ from .state import load_toc, toc_starts
 from .tei_text import printed as _printed
 
 XML_ID_ATTR = "{http://www.w3.org/XML/1998/namespace}id"
-# TIER1, the closed set the firewall covers, is `langs.TIER1`, re-exported here for its
-# callers. `.claude/agents/lang-reader.md` says when each code is written.
-#
 # Provenance ranks, declared as respStmt/@xml:id once in the corpus teiHeader and never in
 # a page file. `check_corpus_header` holds this dict and that file together. Rank answers
 # *who read this*, not whether the image decided it, which is <unclear>: a confident
@@ -485,6 +482,14 @@ def _lang_of(el, default="en") -> str:
     return default
 
 
+def _native(ctx) -> frozenset[str]:
+    """The native languages of the page's book (`layout.native_langs`). With no book given,
+    all but English."""
+    if not (ctx and ctx.get("root")):
+        return frozenset(LANGS) - {DEFAULT_LANG}
+    return native_langs(Path(ctx["root"]))
+
+
 def _opening_witness(body, q, r) -> None:
     """The `opens:` comment: present, leading, and one of the three.
 
@@ -782,7 +787,7 @@ def _rule_unexpanded_handle(root, q, ctx, r: Report) -> None:
     """
     for el in root.iter():
         if (isinstance(el.tag, str) and el.get("index") is not None
-                and is_tier1(_lang_of(el, ""))):
+                and is_tier1(_lang_of(el, ""), _native(ctx))):
             r.errors.append(
                 f"<{etree.QName(el).localname} index='{el.get('index')}'> was "
                 "never expanded — the generator writes the form into every "
@@ -798,6 +803,11 @@ def _rule_foreign_lang(root, q, ctx, r: Report) -> None:
     detector fires on inventory marks and cannot tell a Chukchee form from a German
     surname (`Döring` on `1-022`).
     """
+    if ctx and ctx.get("root"):
+        said = {v for el in root.iter() if isinstance(el.tag, str) and (v := el.get(XML_LANG))}
+        r.errors += [f"xml:lang='{v}' is in neither `native_langs` nor `prose_langs` of the "
+                     "book's project.json: a wrong ruling, or a language to add there"
+                     for v in unlisted_langs(said, Path(ctx["root"]))]
     for el in root.iter(q("foreign")):
         if el.get(XML_LANG):
             continue
@@ -1206,7 +1216,7 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
         adopted = {t["text"] for t in tier1_terms(ctx["page_ref"],
                                                   Path(ctx["root"]), keys=False)}
     for el in root.iter():
-        if not isinstance(el.tag, str) or not is_tier1(el.get(XML_LANG)):
+        if not isinstance(el.tag, str) or not is_tier1(el.get(XML_LANG), _native(ctx)):
             continue
         name = etree.QName(el).localname
         span = " ".join("".join(el.itertext()).split())[:40]
@@ -1296,8 +1306,8 @@ def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
         lang = _lang_of(el)
         own_text = (el.text or "") + "".join(ch.tail or "" for ch in el)
         own_text = unicodedata.normalize("NFD", own_text)
-        if is_tier1(lang):
-            if is_tier1(el.get(XML_LANG)):
+        if is_tier1(lang, _native(ctx)):
+            if is_tier1(el.get(XML_LANG), _native(ctx)):
                 tier1_spans += 1
                 # The glyphs' rank: the inner `<seg>`'s on a nested span, where
                 # the outer `@resp` is the language's.
@@ -1321,7 +1331,7 @@ def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
             r.errors.append(
                 f"MARK LICENCE: {h['mark']} on {h['base']} — licensed only on "
                 f"{h['licensed_on']} (keying spec 2.6) in {h['context']!r}")
-        if not is_tier1(lang):
+        if not is_tier1(lang, _native(ctx)):
             bad = sorted({c for c in own_text if c in FORBIDDEN_PROSE})
             if bad:
                 r.errors.append(
@@ -1329,7 +1339,7 @@ def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
                     f"in {lang!r} prose: {own_text.strip()[:60]!r}")
         v = el.get(XML_LANG)
         # Measured without a script subtag (`ckt-Cyrl`).
-        if v and not is_tier1(v) and len(base(v)) not in (2, 3):
+        if v and not is_tier1(v, _native(ctx)) and len(base(v)) not in (2, 3):
             r.warnings.append(f"suspicious xml:lang '{v}'")
     return tier1_spans, tier1_adopted
 
@@ -1366,7 +1376,7 @@ def _rule_tier1_unglossed(root, q, ctx, r: Report) -> int:
     glossed_text = {_span(by_id[i]) for i in glossed if i in by_id}
     tier1_unglossed = 0
     for el in root.iter():
-        if not isinstance(el.tag, str) or not is_tier1(el.get(XML_LANG)):
+        if not isinstance(el.tag, str) or not is_tier1(el.get(XML_LANG), _native(ctx)):
             continue
         parent = el.getparent()
         if (el.get(XML_ID_ATTR) in glossed
@@ -1975,7 +1985,7 @@ def _rule_tier1_facs(root, q, ctx, r: Report) -> None:
         return
     line_ids = {str(ln["index"]) for ln in ctx.get("ocr_lines", [])}
     for el in root.iter():
-        if not isinstance(el.tag, str) or not is_tier1(el.get(XML_LANG)):
+        if not isinstance(el.tag, str) or not is_tier1(el.get(XML_LANG), _native(ctx)):
             continue
         facs = el.get("facs")
         if facs is None:

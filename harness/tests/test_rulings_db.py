@@ -33,7 +33,7 @@ def book(tmp_path: Path) -> Path:
     (tmp_path / "workspace.json").write_text("{}")
     root = tmp_path / "one"
     root.mkdir()
-    (root / "project.json").write_text('{"stem": "chukchi"}')
+    (root / "project.json").write_text('{"stem": "chukchi", "native_langs": ["ckt", "kpy", "ypk"]}')
     stores(root, "1-021", [("MainZone-P", lines_at([nfd(t) for t in LINES]))])
     assert run(root, "create", "--commit") == 0
     return root
@@ -87,6 +87,7 @@ def test_nothing_is_written_without_commit(book):
 @pytest.mark.parametrize("table, why", [
     ('| form | lang | note |\n| Uweˊlen | ckt | "They came to" |', "typed"),
     ('| form | lang | note |\n| Uwe\'len | chukchee | "They came to {Uwe\'len}" |', "langs.py"),
+    ('| form | lang | note |\n| Uwe\'len | niv | "They came to {Uwe\'len}" |', "native_langs"),
     ('| form | lang | note |\n| Uwe\'len | ckt | it looks Chukchee |', "quotes nothing"),
     ("| form | word | gloss | description | note |\n| Uwe'len | | | a village | |", "no language"),
     ("| form | part | note |\n| ke'let-wife | husband | |", "hyphen-joined"),
@@ -528,7 +529,7 @@ def test_a_round_is_listed_until_it_is_checked(book, capsys):
 def test_another_book_has_its_own_answer_and_is_shown_the_first(book, capsys):
     two = book.parent / "two"
     shutil.copytree(book, two)
-    (two / "project.json").write_text('{"stem": "koryak"}')
+    (two / "project.json").write_text('{"stem": "koryak", "native_langs": ["ckt", "kpy"]}')
     for p in (two / "gt").rglob("chukchi-*"):
         p.rename(p.with_name(p.name.replace("chukchi", "koryak")))
     assert add(book, UWELEN) == 0
@@ -574,7 +575,7 @@ def test_a_quote_mark_and_a_backslash_go_in_as_they_are(book):
 
 @pytest.mark.no_rulings_stand_in
 def test_no_database_is_said_plainly(tmp_path, capsys):
-    (tmp_path / "project.json").write_text('{"stem": "chukchi"}')
+    (tmp_path / "project.json").write_text('{"stem": "chukchi", "native_langs": ["ckt", "kpy", "ypk"]}')
     assert run(tmp_path, "list", "language") == 2
     assert "ruling create" in capsys.readouterr().err
 

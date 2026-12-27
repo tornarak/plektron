@@ -30,7 +30,7 @@ from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 
-from .langs import is_tier1
+from .langs import is_known
 
 CONFIG = "config/counterpart.json"
 #: More spellings than this from one form means the table is too loose to say
@@ -90,7 +90,7 @@ def _load(path: str, _mtime: int) -> Table:
         raise CounterpartError(f"{p}: `text` is the other text's directory name, "
                                f"beside this one; got {text!r}")
     lang = d.get("lang")
-    if not is_tier1(lang):
+    if not is_known(lang):
         raise CounterpartError(f"{p}: `lang` is the native language the pairs respell, "
                                f"a harness/langs.py code; got {lang!r}")
     if not isinstance(pairs, dict) or not pairs:

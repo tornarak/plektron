@@ -158,12 +158,6 @@ def test_untagged_aliases_are_counted_and_never_gate(tmp_path):
     assert got["ok"]
 
 
-def test_the_tier1_codes_are_the_language_tables_own(tmp_path):
-    from harness import langs, validate
-    assert validate.TIER1 is langs.TIER1
-    assert set(langs.TIER1_NAMES) == set(langs.TIER1) <= langs.ALIAS_LANGS
-
-
 # ----------------------------------------------------------------- the gate
 
 def test_a_clean_store_checks_out(tmp_path):

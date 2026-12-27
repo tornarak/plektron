@@ -99,7 +99,7 @@ A Russian word in Latin letters is `ru`, a binomial `la`. Codes (`harness/langs.
 | `ipk` | Inupiat (American "Eskimo") | | `sah` | Sakha (Yakut) |
 | `xcv` | Chuvan | | `ru` | Russian |
 | `eve` | Lamut (Even) | | `la` | Latin |
-| `itl` | Itelmen ("Kamchadal") | | `de` `sv` `en` | German, Swedish, English |
+| `itl` | Itelmen ("Kamchadal") | | `de` `sv` `en` `fr` `da` | German, Swedish, English, French, Danish |
 | `yux` | Southern Yukaghir | | `und` | undetermined |
 | `krk` | Kerek | | `none` | not a foreign form |
 
@@ -109,7 +109,8 @@ began.
 
 Never write `mul`; several codes say it, and the page writes `mul` for them.
 
-**A language the table lacks is never its nearest neighbour.** Where the book
+**A language the table lacks, or the book's `project.json` lists in neither
+`native_langs` nor `prose_langs`, is never its nearest neighbour.** Writing one is refused. Where the book
 names one — "Its … name is" — write `und`, name the language in the note, and
 list it in your report. Adding a code is the editor's act, made with the book's
 evidence in view; a neighbour's code is a confident wrong answer.

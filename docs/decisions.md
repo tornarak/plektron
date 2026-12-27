@@ -2048,3 +2048,19 @@ having been the editor's.
 languages of 58 agreed. The faults were a spelling not tied to its word, which is why
 `lexicon pending` now shows the words spelt like each form, and a list of Koryak star names
 read as Chukchee because the sentence did not say whose they were.
+
+## Which languages are native is each book's to say (2026-12-27)
+
+**A book's manifest lists its native languages, `native_langs`, beside those it is written
+and cited in, `prose_langs`** (the editor, 2026-12-27). It had been one flag a language in
+`harness/langs.py`, for every book at once, set from what *The Chukchee* needed: a book on
+the Sakha would have wanted a code change, and `Uˊnkuul`, a man's name in Bogoras's
+notation, skipped every check because the book calls him a Tungus. One list for all books
+is no better, since one book's prose is another's transcribed speech.
+
+**Both lists are written out, and a language on neither is refused.** Were everything
+outside `prose_langs` native, a word wrongly ruled Aleut in a book with no Aleut in it
+would pass.
+
+The table of codes stays shared: a code means one language everywhere. The entity store is
+shared too, so its check takes a language native in any text of the workspace.

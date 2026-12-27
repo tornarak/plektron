@@ -2042,10 +2042,10 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
     # so this row is where the form's own entry is reachable. **Only where the lexicon
     # holds the form**: an alias the corpus never attests (`Vanker`; `kavraˊlɪn` where
     # the page sets `Kavraˊlɪn`) has no card.
-    held = stores.lexicon_addresses(root)
+    held, native = stores.lexicon_addresses(root), layout.native_langs(root)
 
     def lex(t: dict) -> str:
-        if not langs.is_tier1(t["lang"]):
+        if not langs.is_tier1(t["lang"], native):
             return ""
         form = lexicon.norm_form(t["form"])
         return form if held.get(addresses.form_hash(form)) == form else ""
@@ -2429,11 +2429,12 @@ def lexicon_index(request: Request):
     worklist. Every Tier-1 code appears whether or not it holds anything.
     """
     root = _root(request)
+    native = layout.native_langs(root)
     forms = _forms(root)
     groups = [{"lang": lang,
-               "name": langs.TIER1_NAMES.get(lang) or "unassigned",
+               "name": langs.LANGS.get(lang) or "unassigned",
                "rows": [r for r in forms if r["lang"] == lang]}
-              for lang in [*langs.TIER1_NAMES, ""]]
+              for lang in [*(c for c in langs.LANGS if langs.is_tier1(c, native)), ""]]
     written = sum(1 for r in forms if r["note"])
     return templates.TemplateResponse(
         request,
