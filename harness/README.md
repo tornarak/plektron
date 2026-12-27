@@ -29,8 +29,8 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `llm/ocr/` `llm/zones/` `llm/fig/` | published unreviewed, under the manifest's `*_publish` rulings only, and never ground truth (`readings.py`). Tracked | `ocr publish`, `zones publish`, `leaf publish` |
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `tei patch --commit` |
-| `rulings/` | the judgements `tei generate` joins, one markdown table per kind, keyed by what each judges (`rulings.py`). Tracked; `languages/` is the workspace's | `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit`, and by hand |
-| `rulings/.dolt` | the rulings database, the workspace's, which holds the languages, dictionary and compounds and will take the tables above over (`rulings_db.py`). Not in git; its files, a text's `rulings/{language,dictionary,language_here,compound}.md`, are, and pages are built from those | `ruling add --commit`, `ruling change --commit`, `ruling withdraw --commit`, `ruling ratify --commit`, `ruling files --load --commit` |
+| `rulings/` | the judgements `tei generate` joins, one markdown table per kind, keyed by what each judges (`rulings.py`). Tracked, written out of the database and never edited; the workspace's holds `round.md` | `ruling files --write --commit`, `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit` |
+| `rulings/.dolt` | the rulings database, the workspace's (`rulings_db.py`). Not in git; the files above are, and pages are built from those | `ruling add --commit`, `ruling change --commit`, `ruling withdraw --commit`, `ruling ratify --commit`, `ruling files --load --commit` |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity ratify --commit`, `edition serve` |
 | `edition/lexicon/` `edition/annotations/` | the editor's note on a form (`lexicon.py`), and the editor's own voice (`annotations.py`) | `lexicon new --commit`, `annotation new --commit`, `edition serve` |
 | `edition/translations/` `edition/editorial/` | a non-English text's English at `#llm`, and the editor's notes in it | the translator agent, `translation note --commit` |
@@ -587,7 +587,7 @@ creates: it is not the printed item number, since `1-100`'s item 4 holds two ter
 across it — and that fact lands on two elements, one per page, as `@part`: two
 independent bits (begins-before, runs-past) spelled as nothing/`I`/`M`/`F`. The
 generator writes it (`generate.seam_verdict`, `_mark_seams`) where the measured
-indent and the zone label agree, and from `rulings/seams.md` where they do not.
+indent and the zone label agree, and from `rulings/page_join.md` where they do not.
 What stays here is the flow elements a seam marks, the neighbouring refs, and
 `tail()`, which `context` surfaces as `prev_tail` — the previous page's last element
 as *markup*, since a flattened excerpt loses the `@n` and `xml:lang` that are the
@@ -1203,29 +1203,23 @@ transcripts (`agents usage`). The diagnostic is the **opening** total: siblings
 sent identical prompts must open at the same number, so a disagreement says some
 byte ahead of the shared block varied. Measurement; never gates.
 
-**`rulings.py`** — the editor's rulings over the generator, one markdown table per
-kind in a text's `rulings/`: `hyphens.md` (a line-end hyphen the corpus cannot
-decide, ruled by word, and `join`, a word broken with no hyphen printed), `notes.md` (foot-text running over from the previous
-page, by its first line's `@ID`) and `blocks.md` (what a `MainZone-Other` band
-is, by its first and last line `@ID`, at a rank, with who proposed it and a
-`seen` hash of what it was ruled on) and `seams.md` (whether a paragraph runs
-across the gap before a page, where the measured indent and the zone label do
-not settle it). It reads four more that the rulings database writes (`rulings_db.py`):
-`language.md` (a form's language wherever it stands), `language_here.md` (on one line),
-`dictionary.md` (what a form means) and `compound.md`. A model's row enters at `proposed` and renders `#llm`; a human
-ratifies by changing the word. Each is answered once and read on every run, so
-regeneration carries it. A ruling whose
+**`rulings.py`** — reading the rulings: one function a table over a text's
+`rulings/<table>.md`, the files the database writes (`rulings_db.py`, whose `TABLES` has
+each one's columns and what it says). A row is checked by itself (`check_row`) and beside
+the others (`clash`), by the same two whether it is read or written. A model's row enters at
+`proposed` and renders `#llm`; the editor's yes is `ruling ratify`. Each is answered once
+and read on every run, so regeneration carries it. A ruling whose
 anchor no longer resolves applies to nothing and the question returns; a malformed
 table raises rather than drop a row. `dead` (`tei rulings`) lists those rows, by
 building every page with a `Consulted` collector, so the generator itself says
 which rulings it reached. A dead override is an error, because it does not ask
-again: it falls through to the form table's answer. `errata.md` corrects the
-source's own misprints, keyed by page, line `@ID` and printed string: the page
+again: it falls through to the form table's answer. `misprint.md` corrects the
+source's own misprints, keyed by line `@ID` and printed string: the page
 keeps the print in `<sic>` beside the `<corr>` (`generate._errata_spans`), and a
-dead row is an error for the override's reason. `transpositions.md` says two consecutive lines are printed the wrong way round: the page keeps the print's order, each line in a `<seg>`, with a `<listTranspose>` giving the reading order (`generate._transpose_spans`), and the reading view sets them so (`tei_html.el_seg`). `occurrences.md` says what one
+dead row is an error for the override's reason. `line_swap.md` says two consecutive lines are printed the wrong way round: the page keeps the print's order, each line in a `<seg>`, with a `<listTranspose>` giving the reading order (`generate._transpose_spans`), and the reading view sets them so (`tei_html.el_seg`). `entity_link.md` says what one
 occurrence of an entity's form means where no rule may (an `auto: no` alias,
 several claimants, a form inside a longer native name): an entry, linked at the
-row's rank, or `none`, left bare. Keyed as an override is, by page, line `@ID`
+row's rank, or `none`, left bare. Keyed as an override is, by line `@ID`
 and form; `validate` re-derives a link at `#llm` or `#gt` from its row.
 
 **`patch.py`** — structure patches (`tei/patches/`, loaded by `rulings.patches`):

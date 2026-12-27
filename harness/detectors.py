@@ -352,7 +352,7 @@ def resolve_break_hyphens(text: str, cuts: list[int], ref: str, idx: dict,
 
     In order (reasons in `docs/decisions.md`, "The hyphen the corpus could account for"):
 
-    - **`ruled`, the editor's answer** (`rulings.hyphens`, `rulings/hyphens.md`):
+    - **`ruled`, the editor's answer** (`rulings.hyphens`, `rulings/hyphen.md`):
       `{folded token: close?}`, giving `ruled-closed` or `ruled-kept`. It reaches a
       Tier-1 token, since the next step refuses a rule's say, not a human's. Every caller
       must pass it, so one word is decided one way wherever it breaks.

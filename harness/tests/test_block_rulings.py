@@ -1,4 +1,4 @@
-"""Block rulings: what a `MainZone-Other` band is, answered in `rulings/blocks.md`.
+"""Block rulings: what a `MainZone-Other` band is, answered in `rulings/band.md`.
 
 A ruling is keyed by the band's first and last line `@ID`, carries the `seen`
 hash of what it was ruled on, and names who proposed it. The generator writes
@@ -14,12 +14,11 @@ import pytest
 
 from harness import generate as gen
 from harness import rulings
-from harness.tests.test_generate import LINE_H, lines_at, stores
+from harness.tests.test_generate import LINE_H, lines_at, ruled, stores
 
 QUOTE = "“There lived a man with two wives.”"
 BLOCKS = [("MainZone-P", lines_at(["The tale runs thus."])),
           ("MainZone-Other", lines_at([QUOTE, "So it was told."], 200 + LINE_H))]
-HEADER = "| ref | first | last | kind | status | by | seen | note |"
 
 
 def _asked(tmp_path: Path) -> dict:
@@ -28,17 +27,10 @@ def _asked(tmp_path: Path) -> dict:
     return got
 
 
-def _rule(tmp_path: Path, *rows: str) -> None:
-    d = tmp_path / rulings.DIR
-    d.mkdir(parents=True, exist_ok=True)
-    (d / rulings.BLOCKS).write_text(HEADER + "\n|---|---|---|---|---|---|---|---|\n"
-                                    + "\n".join(rows) + "\n", encoding="utf-8")
-
-
-def _row(a: dict, kind: str = "quote", status: str = "proposed",
-         by: str = "model:block-reader", seen: str | None = None) -> str:
-    return (f"| {a['ref']} | {a['first']} | {a['last']} | {kind} | {status} | {by} "
-            f"| {seen or a['seen']} | |")
+def _rule(tmp_path: Path, a: dict, kind: str = "quote", status: str = "",
+          by: str = "model:block-reader", seen: str | None = None) -> None:
+    ruled(tmp_path, "band", f"{a['first']} | {a['last']} | {kind} | "
+          f"{a['seen'] if seen is None else seen}", by=by, status=status)
 
 
 def test_an_unruled_band_is_on_the_worklist_with_its_anchor(tmp_path):
@@ -58,7 +50,7 @@ def test_an_unruled_band_is_on_the_worklist_with_its_anchor(tmp_path):
 ])
 def test_a_ruled_band_takes_its_shape_at_its_rank(tmp_path, kind, status, shape):
     a = _asked(tmp_path)
-    _rule(tmp_path, _row(a, kind, status))
+    _rule(tmp_path, a, kind, status)
     doc, rep = gen.build("1-021", tmp_path)
     assert shape in doc and "unresolved zone" not in doc
     assert rep["blocks_ruled"] == 1 and rep["unresolved"] == 0
@@ -67,18 +59,18 @@ def test_a_ruled_band_takes_its_shape_at_its_rank(tmp_path, kind, status, shape)
 
 def test_a_recut_band_finds_no_ruling_and_asks_again(tmp_path):
     a = _asked(tmp_path)
-    _rule(tmp_path, _row(a | {"last": a["first"]}))
+    _rule(tmp_path, a | {"last": a["first"]})
     doc, _ = gen.build("1-021", tmp_path)
     assert "unresolved zone" in doc
     r = rulings.dead(tmp_path, ["1-021"])
-    assert [(d["kind"], d["cost"]) for d in r["dead"]] == [("block", "report")]
+    assert [(d["kind"], d["cost"]) for d in r["dead"]] == [("band", "report")]
     assert r["ok"]
 
 
 def test_a_band_whose_text_moved_still_applies_and_is_listed(tmp_path):
     """A typo fixed inside a quotation leaves it a quotation."""
     a = _asked(tmp_path)
-    _rule(tmp_path, _row(a, seen="0000000000"))
+    _rule(tmp_path, a, seen="0000000000")
     doc, _ = gen.build("1-021", tmp_path)
     assert '<quote resp="#llm">' in doc
     r = rulings.dead(tmp_path, ["1-021"])
@@ -86,23 +78,26 @@ def test_a_band_whose_text_moved_still_applies_and_is_listed(tmp_path):
     assert [m["seen"] for m in r["moved"]] == [f"0000000000 -> {a['seen']}"]
 
 
-@pytest.mark.parametrize("row,why", [
-    ("| 1-021 | a | b | verse | proposed | model:x | 0123456789 | |", "kind"),
-    ("| 1-021 | a | b | quote | maybe | model:x | 0123456789 | |", "status"),
-    ("| 1-021 | a | b | quote | proposed | claude | 0123456789 | |", "by"),
-    ("| 1-021 | a | b | quote | proposed | ed | 0123456789 | |", "human's act"),
-    ("| 21 | a | b | quote | proposed | model:x | 0123456789 | |", "not a page ref"),
-    ("| 1-021 | a | b | quote | proposed | model:x | | |", "required"),
+BAND = {"first": "mz_1-021_l1", "last": "mz_1-021_l2", "seen": "0123456789"}
+
+
+@pytest.mark.parametrize("cells,why", [
+    ({"kind": "verse"}, "kind"),
+    ({"status": "maybe"}, "status"),
+    ({"by": "claude"}, "by"),
+    ({"by": "ed", "status": "proposed"}, "human's act"),
+    ({"a": BAND | {"first": "l1"}}, "its page"),
+    ({"seen": ""}, "required"),
 ])
-def test_a_malformed_block_row_raises(tmp_path, row, why):
-    _rule(tmp_path, row)
+def test_a_malformed_band_row_raises(tmp_path, cells, why):
+    _rule(tmp_path, **{"a": BAND, **cells})
     with pytest.raises(rulings.Malformed, match=why):
         rulings.blocks(tmp_path)
 
 
 def test_a_band_ruled_twice_raises(tmp_path):
-    row = "| 1-021 | a | b | quote | proposed | model:x | 0123456789 | |"
-    _rule(tmp_path, row, row.replace("quote", "p"))
+    row = "mz_1-021_l1 | mz_1-021_l2 | quote | 0123456789"
+    ruled(tmp_path, "band", row, row.replace("quote", "p"))
     with pytest.raises(rulings.Malformed, match="twice"):
         rulings.blocks(tmp_path)
 
@@ -170,16 +165,16 @@ def _block_errors(tmp_path: Path, doc: str) -> list[str]:
 
 def test_a_gt_block_the_store_ratifies_passes_and_fails_once_withdrawn(tmp_path):
     a = _asked(tmp_path)
-    _rule(tmp_path, _row(a, status="ratified"))
+    _rule(tmp_path, a, status="ratified")
     doc, _ = gen.build("1-021", tmp_path)
     assert not _block_errors(tmp_path, doc)
-    _rule(tmp_path, _row(a, status="proposed"))
+    _rule(tmp_path, a, status="proposed")
     assert _block_errors(tmp_path, doc)
 
 
 def test_a_ratified_quote_does_not_back_an_adopted_paraphrase(tmp_path):
     a = _asked(tmp_path)
-    _rule(tmp_path, _row(a, "quote", "ratified"))
+    _rule(tmp_path, a, "quote", "ratified")
     doc, _ = gen.build("1-021", tmp_path)
     assert not _block_errors(tmp_path, doc)
     forged = doc.replace('<quote resp="#gt">', '<quote type="indirect" resp="#gt">')
@@ -188,7 +183,7 @@ def test_a_ratified_quote_does_not_back_an_adopted_paraphrase(tmp_path):
 
 def test_a_proposed_block_needs_no_store_and_a_rule_rank_is_refused(tmp_path):
     a = _asked(tmp_path)
-    _rule(tmp_path, _row(a))
+    _rule(tmp_path, a)
     doc, _ = gen.build("1-021", tmp_path)
     assert not _block_errors(tmp_path, doc)
     assert _block_errors(tmp_path, doc.replace('resp="#llm">', 'resp="#mz">'))
@@ -210,15 +205,15 @@ def _opening(tmp_path: Path) -> dict:
 @pytest.mark.parametrize("kind", ["quote", "paraphrase", "p", "attribution"])
 def test_a_page_opening_on_a_ruled_flow_band_has_no_label_witness(tmp_path, kind):
     """The label of the paragraph below the band says nothing about the gap. Ruled as
-    flow, the band may be a continuation, so the gap waits for `rulings/seams.md`.
+    flow, the band may be a continuation, so the gap waits for `rulings/page_join.md`.
     `3-055` is such a page."""
     a = _opening(tmp_path)
     assert gen.seam_verdict("1-021", tmp_path) == ("fresh", "label")
-    _rule(tmp_path, _row(a, kind))
+    _rule(tmp_path, a, kind)
     assert gen.seam_verdict("1-021", tmp_path) == ("", "unsettled")
 
 
 def test_a_page_opening_on_a_heading_still_opens_fresh(tmp_path):
     a = _opening(tmp_path)
-    _rule(tmp_path, _row(a, "heading"))
+    _rule(tmp_path, a, "heading")
     assert gen.seam_verdict("1-021", tmp_path) == ("fresh", "label")

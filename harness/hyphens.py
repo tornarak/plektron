@@ -1,7 +1,7 @@
 """What the project's books print of the parts of a word broken at a line end.
 
 `text.Book` leaves a word `open` where neither the book nor a dictionary settles its
-hyphen, and the editor rules it (`rulings/hyphens.md`). The evidence is how the books print
+hyphen, and the editor rules it (`rulings/hyphen.md`). The evidence is how the books print
 its two halves elsewhere: `жено-` is always joined on (`женоподобный`), so `жено-отнятый`
 closes; `Аре-` always takes a hyphen, so `Аре-нуквать` keeps it. This gathers that and
 decides nothing.

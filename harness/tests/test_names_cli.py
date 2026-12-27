@@ -1,6 +1,7 @@
 """Every command that takes a form or prose takes the form by its key."""
 from __future__ import annotations
 
+import shutil
 import subprocess
 
 import pytest
@@ -24,6 +25,9 @@ def run(root, *argv) -> int:
         return main([*argv, "--root", str(root)]) or 0
     except SystemExit as e:
         return e.code or 0
+
+
+needs_dolt = pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
 
 
 def forms(root, ident):
@@ -84,9 +88,11 @@ def test_a_lexicon_link_names_the_other_books_form_by_its_key(capsys):
     assert run(MATERIALS, *argv, nfd("Taˊn˙ñɪn")) == 2
 
 
+@needs_dolt
 def test_an_erratum_is_named_by_key(root, capsys):
     from harness.text import book
     a, b = [r["line_id"] for r in book(root).lines(REF)]
+    assert run(root, "ruling", "create", "--commit") == 0
     assert run(root, "tei", "erratum", REF, "--printed", "reinder", "--line", b,
                "--corrected", "reindeer", "--note", "as {Uwe'len} has", "--commit") == 0
     assert run(root, "tei", "erratum", REF, "--printed", "{ke'let}", "--line", a,
@@ -102,12 +108,14 @@ def test_an_erratum_is_named_by_key(root, capsys):
     assert "{ke'li_t}" in capsys.readouterr().err
 
 
+@needs_dolt
 def test_a_seams_and_a_transpositions_note_take_names(root):
     from harness.text import book
     a, b = [r["line_id"] for r in book(root).lines(REF)]
+    assert run(root, "ruling", "create", "--commit") == 0
     assert run(root, "tei", "transpose", REF, "--first", a, "--second", b,
                "--note", "of {Uwe'len}", "--commit") == 0
-    assert nfd("of Uweˊlen") in (root / "rulings/transpositions.md").read_text()
+    assert nfd("of Uweˊlen") in (root / "rulings/line_swap.md").read_text()
     assert run(root, "tei", "transpose", REF, "--first", a, "--second", b,
                "--note", "of Uweˊlen") == 2
     assert run(root, "tei", "seam", REF, "--fresh", "--note", "Uweˊlen") == 2

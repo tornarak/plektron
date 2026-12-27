@@ -1997,10 +1997,10 @@ against it was listed without its key.
 *2026-12-26. The commands are `harness/VERBS.md`, `ruling`; the design is
 `docs/superpowers/specs/2026-12-26-process-and-rulings-design.md`.*
 
-A form's language, its meaning, the places it is set otherwise and the half-English
-compounds were three markdown files for both books, a gloss column in two of them, and each
-batch of readers was merged by hand. They are now four tables of one Dolt database, keyed by
-the book and what the row judges. **What two facts depend on decides whether they are one
+Every judgement about a book stood in some markdown file, ten kinds in nine shapes, some
+with a rank and some without, a gloss column in two of them; most were edited by hand, and
+each batch of readers was merged by hand. They are now eleven tables of one Dolt database,
+keyed by the book and what the row judges. **What two facts depend on decides whether they are one
 table**: a meaning is the form's, so it has one row a form and is not repeated beside every
 place the form is ruled.
 
@@ -2012,9 +2012,15 @@ overwritten: the second reader is shown it.
 switched under the database stops the next write rather than undoing rows. The database's
 history is this machine's alone; the files hold every ruling that stands.
 
-**The conversion was proved row by row**: 3,374 old rows were made again out of the new ones
-and compared, and both books' pages were built from each. They differ in eighteen rulings of
-the editor's that had stood as a model's.
+**The page is not stored beside a line**, whose id says it (every line of both books was
+checked), and a page join, a swapped pair and a note running over now keep a fingerprint of
+the lines they were ruled on, as a band did. The rows from before have none.
+
+**The conversion was proved row by row**: all 4,238 old rows were made again out of the new
+ones and compared, and both books' pages were built from each. They differ in eighteen
+rulings of the editor's that had stood as a model's. Hyphens and runovers had never said who
+ruled them: they are `unrecorded`, and ratified, their files
+having been the editor's.
 
 **Tried first on 59 forms**, two models, four readers at once, blind to the old answers: 53
 languages of 58 agreed. The faults were a spelling not tied to its word, which is why

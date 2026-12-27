@@ -408,7 +408,7 @@ class TestBlockKinds:
         r = Report()
         _rule_block_kinds(page(f"<pb n='1'/><quote resp='{ADOPTED}'><p>Q.</p></quote>"),
                           q, None, r, False)
-        assert "rulings/blocks.md" in only(r)
+        assert "rulings/band.md" in only(r)
 
 
 class TestErrata:

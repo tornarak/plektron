@@ -10,7 +10,7 @@ import pytest
 from harness import layout, lookup, names, rulings
 from harness.names import Unnamed, anywhere, expand, key_of, keyed, on_line, ordinary
 from harness.refs import ref_of_line
-from harness.tests.test_generate import lines_at, stores
+from harness.tests.test_generate import lines_at, ruled, stores
 from harness.text import book
 
 REPO = Path(__file__).resolve().parents[2]
@@ -77,11 +77,7 @@ def test_a_word_the_book_spells_two_ways_has_a_key_for_each():
 
 def test_a_word_is_named_as_corrected_and_a_misprint_as_printed(tmp_path):
     lid, = small(tmp_path, "the reinder ran home")
-    d = tmp_path / "rulings"
-    d.mkdir(exist_ok=True)
-    (d / "errata.md").write_text(
-        "| ref | line | printed | corrected | status | by | note |\n|---|---|---|---|---|---|---|\n"
-        f"| {REF} | {lid} | reinder | reindeer | ratified | ed | |\n")
+    ruled(tmp_path, "misprint", f"{lid} | reinder | reindeer", by="ed")
     assert on_line(tmp_path, REF, lid, "reindeer") == "reindeer"
     with pytest.raises(Unnamed):
         on_line(tmp_path, REF, lid, "reinder")

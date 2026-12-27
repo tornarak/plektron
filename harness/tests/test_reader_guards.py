@@ -426,7 +426,7 @@ def test_the_patcher_writes_drafts_and_never_the_store():
                   file_path="jesup/bogoras-chukchi/tei/patches/mz_1-100_l33.xml")
     assert "--commit" in err
     for p in ("jesup/bogoras-chukchi/tei/chukchi-1-100.xml",
-              "jesup/bogoras-chukchi/rulings/blocks.md",
+              "jesup/bogoras-chukchi/rulings/band.md",
               "jesup/bogoras-chukchi/review/1-100/../../tei/patches/x.xml"):
         blocked(SP_GUARD, "Write", file_path=p)
 

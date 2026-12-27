@@ -563,7 +563,7 @@ are mechanical:
 Everything failing the second or third is still surfaced — as an `<!-- entity
 candidate -->` comment in the generated page and a row in `tei context` — and the
 comment names what answers it: `entity ratify` for an unaudited entry, else a row
-of `rulings/occurrences.md` against its line, naming the entry or `none`, which
+of `rulings/entity_link.md` against its line, naming the entry or `none`, which
 links at the row's rank. What is refused is the *silent* link. **Failing the
 first is not a question any more: it is a link to the form's disambiguation**,
 below.
@@ -1030,7 +1030,7 @@ run-in depths in small caps and italics.
 | amend an existing entry | a human | by hand, or the browser |
 | name a form in any of these | whoever writes | its key, `{key}`; after an edit by hand, `text expand FILE --commit` |
 | link a form by rule | `tei generate` | `resp="#mz"`, re-derived every run |
-| rule what one occurrence names | a model, or the editor | a row of `rulings/occurrences.md`: `#llm` while `proposed`, `#gt` once ratified |
+| rule what one occurrence names | a model, or the editor | a row of `rulings/entity_link.md`: `#llm` while `proposed`, `#gt` once ratified |
 
 **An entity is ratified once; its aliases per text.** Whether `river:kolyma` is the Kolyma is one fact, whichever book is open, so `- status:` is the workspace's. What a form means is a fact about a book, so a card holds `## aliases`, which every text reads, and one `## aliases: STEM` per text, ratified for that text by its own `- status:` line. `entities.for_text` hands each text the shared rows and its own, its own at the table's status and never above the entity's; another text's table is not there at all. So a new text starts with only the shared forms licensed, and `entity ratify` run from it ratifies the entity and that text's table in one act. A form stands in one table of a card: a form two texts share is one row, in `## aliases`. This replaced a status line naming its texts (`ratified chukchi`), which made the *identity* per text and so ratified every row of a card at once: from the *Materials*, licensing «Колыма» [the Kolyma] would have licensed `place:paren`'s «Парень» [lad] with it. On 2026-12-24 every card's rows went to `## aliases: chukchi` en bloc, the store being *The Chukchee*'s; the four cards ratified for both texts kept theirs in `## aliases`.
 
@@ -1166,7 +1166,7 @@ inside a page is marked span by span, on its `@resp`.
 dashed underline. `#llm` gets a dashed frame and a fill, because a reader who
 cannot tell the two apart will trust a model's guess as much as a checked list.
 A band a model set is framed whole and badged *proposed*: a structure patch's
-elements share one frame by their `@source`, and a `rulings/blocks.md` block has
+elements share one frame by their `@source`, and a `rulings/band.md` block has
 a frame of its own. Ratifying the patch or the row removes the frame. **A
 language span is the exception**. It is titled with its language ("Chukchi-language
 text") and unframed at any rank, because no row-by-row review of the language
@@ -2179,7 +2179,7 @@ shape `entities.match` is held to for the same reason.
 `1-033` sets `(Lhê-qoˊya-` at the end of one line and `yo-yêˊᵋḷhɪn).` at the
 start of the next. The page and the lexicon both take their words from the one text
 (`docs/text.md`), so the form is one handle on the line it starts on, and no half of
-it is offered anywhere. **Its hyphen is `rulings/hyphens.md`'s to settle**: closed
+it is offered anywhere. **Its hyphen is `rulings/hyphen.md`'s to settle**: closed
 under `close`, whole under `keep`, and as printed where nobody has ruled. Marking the
 word native says nothing about the hyphen, which stays recorded as unsettled (the
 word's `join` is `tier1`). Until 2026-12-26 an unruled break got no handle at all, and

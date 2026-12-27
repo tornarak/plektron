@@ -35,13 +35,17 @@ from typing import NamedTuple
 from . import layout
 from .atomic import write_atomic
 from .refs import ref_of_line
-from .rulings import DIR, Malformed, _lang_row, native_part
+from .rulings import DIR, Malformed, check_row, clash, seen_now
 
 STATUSES = ("proposed", "ratified")
-#: Who may make a row. `unrecorded` is for rows older than this table, and only a file
-#: load may carry it.
+#: Who may make a row; only a file's may be older (`rulings.MADE_BY`).
 MAKER = re.compile(r"ed|model:[^\s:|]+")
-_OLD_MAKER = re.compile(r"ed|(?:model:)?unrecorded|model:[^\s:|]+")
+#: The tables that keep a fingerprint of the text judged, taken when a row is written, so
+#: that `tei rulings` lists one whose text has changed since. A `band` keeps its own, which
+#: whoever ruled it was shown (`tei blocks`).
+FINGERPRINTED = ("page_join", "line_swap", "note_runover")
+#: The key columns that say where a row stands, not what.
+_PLACES = ("line", "first", "second", "last", "page")
 
 
 class DbError(ValueError):
@@ -81,6 +85,84 @@ entity alias's language."""),
 `part` is the piece of a printed compound that is not native, a hyphen-joined prefix or
 suffix; the page, the language rulings and the lexicon see the rest. `none` records a
 compound read as wholly native, so it is not asked about again. Moves no rank."""),
+    "entity_link": Table(("line", "form"), ("entity",), """\
+# What one occurrence of an entity's form means
+
+Where no rule may say: the alias is `auto: no`, several entries claim it, or the form stands
+inside a longer native name. `form` is as the page sets it, on the line it starts on.
+`entity` is the entry the occurrence names, or `none`. An entry links at the row's rank
+(`#llm` proposed, `#gt` ratified); `none` leaves the word bare. A form inside a longer
+native name takes `none` only."""),
+    "misprint": Table(("line", "printed"), ("corrected",), """\
+# The source's own errors, corrected
+
+`printed` must stand once on its line. The page keeps the print in `<sic>` and sets the
+correction beside it in `<corr>` at the row's rank; the reading view shows the correction
+with a lettered note giving the printed reading. A recognizer's misread is not a misprint:
+it is a `gt/ocr/` correction."""),
+    "line_swap": Table(("first", "second"), ("seen",), """\
+# Lines the print sets the wrong way round
+
+`first` is the line the print sets above, `second` the one below it, and the text reads
+`second` then `first`. They must be consecutive lines of one block. `gt/ocr/` keeps the
+print's order; the page keeps it too, each line in a `<seg>`, with a `<listTranspose>`
+giving the reading order, and the reading view sets the lines in that order with a lettered
+note giving the print's. `seen` is a fingerprint of the two lines as ruled."""),
+    "band": Table(("first", "last"), ("kind", "seen"), """\
+# What a MainZone-Other band is
+
+The zone store's catch-all holds headings, tables, verse and quotations alike and declines
+to tell them apart. A row here tells one band apart, by the `@ID` of its first and last
+line: re-cut the band in `zones edit` and the row applies to nothing, and `harness tei
+blocks` lists the band again.
+
+- **kind**: `quote` (`<quote>`), `paraphrase` (`<quote type="indirect">`, another author's
+  matter in Bogoras's words, cited by a note), `p`, `title` (`<label type="title">`, the
+  work's own title where its text begins), `heading` (`<label type="heading">`, outside the
+  ToC), `attribution` (`<p rend="attribution">`, the line a text was told by). A table, a
+  gloss list and verse have no kind: each is a structure patch (`tei patch`).
+- **seen**: the band's lines as ruled (`tei blocks` prints it). Where the band has moved
+  since, the row still applies and `tei rulings` lists it under `moved`.
+- **note**: what the ruling rests on — `scan:` where the page image was read, `text:` where
+  the ground truth's words alone decided it.
+
+**An element across a page is the same kind on both pages, and the turn ruled `continues`**
+(the editor, 2026-12-24). Each page states its own half: the continuation's band is
+`MainZone-Other` with its own row here (or its own patch), never `MainZone-Continued`, and
+`page_join.md` says they are one element. Nothing infers a kind from the neighbouring page.
+A page opening on a band ruled here as anything but `heading` or `title` has no label
+witness for its turn, so `harness tei gaps` lists it until the turn is ruled."""),
+    "hyphen": Table(("word",), ("ruling",), """\
+# Words a line end breaks
+
+A word the print breaks at a line end that the corpus cannot account for: it sets neither
+spelling away from a line end, or both. `close` and `keep` rule a hyphen standing at the
+line end, which the scan cannot decide either; `join` rules a word broken with **no hyphen
+printed at all**, which nothing on the line can tell from two words, and spells it whole,
+its own hyphen included. The ruling is about the word, matched without regard to case, and
+holds wherever it breaks: on a page, in a caption, at a page turn, and with an ending the
+print attached (`Kereˊt-kun` for `Kereˊt-kun’s`). It is read before the corpus counts, and
+before the refusal of any word in the native notation: that keeps a count from deciding a
+hyphen inside a native form, and a row here is not a count."""),
+    "page_join": Table(("page",), ("ruling", "seen"), """\
+# What runs across a page turn
+
+`page` is the one *after* the turn. `continues`: an element runs across it, and so does its
+unit — mid-sentence, mid-entry; `resumes`: the element runs across and the page opens a new
+unit of it — a list at its next item, a table at its next row, a quotation at a new
+paragraph; `fresh`: nothing runs across. The generator writes `@part` on a paragraph and
+links a quotation, list or table by `@next`. A turn the measured first-line indent
+(`data/opens.json`) and the zone label agree on needs no row, and neither does one the label
+alone calls `fresh`; `harness tei gaps` lists the rest. A `MainZone-Other` element runs
+across a turn only by this table: the same kind on both pages (`band.md`) and the turn ruled
+`continues` here. `note` says what the page shows, since a ruling overrides the witnesses;
+`seen` is a fingerprint of the line either side of the turn as ruled."""),
+    "note_runover": Table(("line",), ("seen",), """\
+# Notes running over from the page before
+
+Foot-text with no marker at its head, ruled to be a note running over from the previous page
+and not one whose marker the recognizer dropped. `line` is the note's first; `seen` is a
+fingerprint of it as ruled."""),
 }
 _SHARED = ("by", "status", "note")
 _ROUND = ("id", "what", "checked_by", "rows_read", "rows_changed", "faults")
@@ -216,7 +298,7 @@ def _read(d: Path, table: str, book: str) -> list[dict]:
 
 def _order(table: str, r: dict) -> tuple:
     return tuple([int(n) if n.isdigit() else n for n in re.split(r"(\d+)", r[c])]
-                 if c == "line" else r[c] for c in TABLES[table].key)
+                 if c in _PLACES else r[c] for c in TABLES[table].key)
 
 
 def read(root: Path, table: str) -> list[dict]:
@@ -248,12 +330,19 @@ def _rounds(d: Path) -> list[dict]:
 
 # --- a batch file, its forms named by key ---------------------------------------
 
+def _asked(table: str) -> tuple[str, ...]:
+    """The answer columns whoever rules fills in; the rest the harness does."""
+    return tuple(c for c in TABLES[table].answer
+                 if c != "seen" or table not in FINGERPRINTED)
+
+
 def _which(cols: tuple[str, ...]) -> str:
     for name, t in TABLES.items():
-        rest = [c for c in cols[len(t.key):] if c != "note"]
-        if cols[:len(t.key)] == t.key and rest and rest == [c for c in t.answer if c in rest]:
+        rest, asked = [c for c in cols[len(t.key):] if c != "note"], _asked(name)
+        if cols[:len(t.key)] == t.key and (rest or not asked) and (
+                rest == [c for c in asked if c in rest]):
             return name
-    shapes = "; ".join(" | ".join((*t.key, *t.answer, "note")) for t in TABLES.values())
+    shapes = "; ".join(" | ".join((*t.key, *_asked(n), "note")) for n, t in TABLES.items())
     raise Malformed(f"header {' | '.join(cols)!r} is no table this takes: {shapes}")
 
 
@@ -283,7 +372,7 @@ def parse(root: Path, paths: list[Path]) -> tuple[dict[str, list[dict]], list[st
 
 
 def _parse(root: Path, paths: list[Path]) -> tuple[dict[str, list[dict]], list[str]]:
-    from .names import expand, form, on_line
+    from .names import expand
     from .rulings import _book_text, unprinted, unquoted
     book = _book_text(root)
     rows: dict[str, list[dict]] = {}
@@ -301,17 +390,11 @@ def _parse(root: Path, paths: list[Path]) -> tuple[dict[str, list[dict]], list[s
                                   f"{len(cols)}")
                     continue
                 r = dict(zip(cols, cells, strict=True))
-                named, bad = r["form"], []
+                named, bad = "/".join(key(table, r)), []
                 try:
-                    if "line" in r:
-                        page = ref_of_line(r["line"])
-                        if not page:
-                            raise ValueError(f"line {r['line']!r} does not say its page")
-                        r["form"] = on_line(root, page, r["line"], named)
-                    else:
-                        r["form"] = form(root, named)
-                    if r.get("word"):
-                        r["word"] = form(root, r["word"])
+                    _name_forms(root, table, r)
+                    if why := misplaced(root, table, r):
+                        bad.append(why)
                 except ValueError as e:
                     bad.append(str(e))
                 for c in ("gloss", "description", "note"):
@@ -331,15 +414,80 @@ def _parse(root: Path, paths: list[Path]) -> tuple[dict[str, list[dict]], list[s
     return rows, errors
 
 
+def _name_forms(root: Path, table: str, r: dict) -> None:
+    """Make each form a batch's row names by key the form it names."""
+    from .names import expand, form, on_line
+
+    def text(name: str, line=None, allowed: str = "") -> str:
+        e = expand(name, root, line=line, allowed=allowed)
+        if e.refused:
+            raise ValueError("; ".join(e.refused))
+        return e.text
+    page = ref_of_line(r["line"]) if "line" in r else ""
+    if "line" in r and not page:
+        raise ValueError(f"line {r['line']!r} does not say its page")
+    if "form" in r:
+        r["form"] = (on_line(root, page, r["line"], r["form"]) if page
+                     else form(root, r["form"]))
+    if table == "dictionary" and r.get("word"):
+        r["word"] = form(root, r["word"])
+    elif table == "hyphen":
+        r["word"] = text(r["word"])
+    elif table == "misprint":
+        r["printed"] = text(r["printed"], (page, r["line"]))
+        r["corrected"] = text(r["corrected"], allowed=r["printed"])
+
+
+def misprint_lines(root: Path, ref: str, printed: str) -> list[dict]:
+    """The page's lines that print a string, each with how often. **Read as the edition
+    sets them** (`generate.page_blocks`), which is what a misprint is matched against: a
+    word broken across a line end is whole on the line it starts on, and the line after no
+    longer holds its second half («спу-» / «скающемся», 1-031)."""
+    from .generate import page_blocks
+    ids = {r["index"]: r.get("line_id") or "" for r in _page(root, ref)}
+    recs = [{"line": ids.get(i, ""), "index": i, "text": unicodedata.normalize("NFD", t)}
+            for _, rows in page_blocks(ref, root)[0] for i, t in rows]
+    return [r | {"times": r["text"].count(printed)} for r in recs if printed in r["text"]]
+
+
+def _page(root: Path, ref: str) -> list[dict]:
+    from .lines import page_lines
+    from .readings import text_source
+    path = text_source(ref, root)[0]
+    return page_lines(path, root, ref=ref) if path.exists() else []
+
+
+def misplaced(root: Path, table: str, r: dict) -> str:
+    """Why a row's place is not one it could apply to, or `""`: refused here, where it is
+    written, and not found dead later."""
+    at = [r[c] for c in ("line", "first", "second", "last") if c in r]
+    for line in at:
+        ref = ref_of_line(line)
+        if not ref:
+            return f"line {line!r} does not say its page"
+        if not line.startswith("fig:") and line not in {
+                x.get("line_id") for x in _page(root, ref)}:
+            return f"{ref} has no line {line}"
+    if table == "misprint":
+        got = next((x for x in misprint_lines(root, ref_of_line(r["line"]), r["printed"])
+                    if x["line"] == r["line"]), None)
+        if (n := got["times"] if got else 0) != 1:
+            return (f"{r['line']} prints {r['printed']!r} {n} times; a misprint names a "
+                    "string that stands once")
+    if table == "line_swap":
+        ids = [x.get("line_id") for x in _page(root, ref_of_line(r["first"]))]
+        if r["second"] not in ids or ids.index(r["second"]) != ids.index(r["first"]) + 1:
+            return (f"{r['second']} is not the line after {r['first']}: a transposition "
+                    "swaps two consecutive lines")
+    return ""
+
+
 # --- what a row must be, whoever writes it ---------------------------------------
 
 def _bad_row(table: str, r: dict) -> str:
     """Why a full row cannot stand by itself, or `""`."""
     try:
-        if "lang" in r:
-            r["lang"] = _lang_row(table, r["form"], r["lang"])
-        if table == "compound":
-            native_part(r["form"], r["part"])
+        check_row(table, table, r)
     except Malformed as e:
         return str(e).removeprefix(f"{table}: ")
     if bad := next((c for c in columns(table) if "|" in r[c] or "\n" in r[c]), ""):
@@ -386,12 +534,13 @@ def _unrepeated(given: list[dict], stored: dict[tuple, dict]) -> list[dict]:
 
 
 def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
-          change: bool = False, commit: bool = True) -> dict:
+          change: bool = False, commit: bool = True, put: bool = False) -> dict:
     """Put a batch in, whole or not at all.
 
     A row for a spot nobody has ruled goes in. The same answer again is no news. A
     different one is refused, unless this is a `change`, which must find a row there and
-    may touch a ratified one only as `ed`. What `ed` writes is ratified."""
+    may touch a ratified one only as `ed`. `put` is either, as the row is there or not.
+    What `ed` writes is ratified."""
     if not MAKER.fullmatch(by):
         raise DbError(f"--by {by!r}: `ed`, or `model:NAME`")
     book, status = layout.stem(root), "ratified" if by == "ed" else "proposed"
@@ -407,42 +556,48 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
         asked = [t for t in TABLES if t in rows]
         reads = {*asked, *(("language", "language_here") if "dictionary" in rows else ())}
         for t in reads:
-            after[t] = {_key(t, r): r for r in _read(d, t, book)}
+            after[t] = {key(t, r): r for r in _read(d, t, book)}
         if "dictionary" in rows:
             rows = {**rows, "dictionary": _unrepeated(rows["dictionary"], after["dictionary"])}
         touched: dict[str, dict[tuple, bool]] = {t: {} for t in asked}   # key: was it there
         for t in asked:
             for given in rows[t]:
-                k = _key(t, given)
-                was, what = after[t].get(k), f"{t} {_name(root, given)}"
-                answer = [c for c in TABLES[t].answer if c in given]
+                k = key(t, given)
+                was, what = after[t].get(k), f"{t} {_name(root, t, given)}"
+                answer = [c for c in _asked(t) if c in given]
+                replaces = change or (put and was is not None)
                 if change and was is None:
                     errors.append(f"{what}: no such row to change")
                     continue
-                if change and was["status"] == "ratified" and by != "ed":
+                if replaces and was["status"] == "ratified" and by != "ed":
                     errors.append(f"{what}: ratified, so only the editor changes it")
                     continue
                 new = {**(was or dict.fromkeys(columns(t), "")), "book": book, **given,
                        "by": by, "status": status}
+                if was:                              # a hyphen's word in other capitals
+                    new |= {c: was[c] for c in TABLES[t].key}
+                if t in FINGERPRINTED:
+                    new["seen"] = seen_now(root, t, new)
                 if why := _bad_row(t, new):
                     errors.append(f"{what}: {why}")
                     continue
                 # Two agents never describe a word alike: that is no disagreement.
-                judged = [c for c in TABLES[t].answer
-                          if change or c != "description" or not was or not was[c]]
+                # Nor is a ruling another one for its text having moved since.
+                judged = [c for c in TABLES[t].answer if replaces or c != "seen" and (
+                    c != "description" or not was or not was[c])]
                 if was and all(new[c] == was[c] for c in judged) and (
-                        not change or (new["note"], by == "ed")
+                        not replaces or (new["note"], by == "ed")
                         == (was["note"], was["status"] == "ratified")):
                     rep["same"] += 1
                     continue
                 empty = t == "dictionary" and was and was["status"] == "proposed" and not any(
                     was[c] for c in TABLES[t].answer)      # there for its spellings' sake
-                if was and not change and not empty:
+                if was and not replaces and not empty:
                     said = "; ".join(f"{c} {was[c]!r}" for c in answer)
                     errors.append(f"{what}: already ruled {said} by {was['by']}, "
                                   f"{was['status']}. `ruling change` replaces a proposed row")
                     continue
-                if change and touched[t].get(k):
+                if replaces and touched[t].get(k):
                     errors.append(f"{what}: changed twice in this batch")
                     continue
                 touched[t][k] = was is not None
@@ -456,7 +611,15 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                 ruled |= set(alias_langs(alias_index(load(root))))
             for k, why in sorted(_bad_words(after["dictionary"], set(touched["dictionary"]),
                                             ruled).items()):
-                errors.append(f"dictionary {_name(root, after['dictionary'][k])}: {why}")
+                r = after["dictionary"][k]
+                errors.append(f"dictionary {_name(root, 'dictionary', r)}: {why}")
+        if any(r["entity"] != "none" for r in rows.get("entity_link", ())):
+            from .entities import load
+            known = load(root)
+            errors += [f"entity_link {_name(root, 'entity_link', r)}: no entry {r['entity']}"
+                       for r in rows["entity_link"] if r["entity"] not in ("none", *known)]
+        errors += [f"{t}: {why}" for t in asked
+                   if touched[t] and (why := clash(t, list(after[t].values())))]
         for t in asked:
             new = [after[t][k] for k, there in touched[t].items() if not there]
             old = [after[t][k] for k, there in touched[t].items() if there]
@@ -475,15 +638,50 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
     return rep
 
 
-def _key(table: str, r: dict) -> tuple[str, ...]:
-    return tuple(r[c] for c in TABLES[table].key)
+def rule(root: Path, table: str, row: dict, by: str = "ed", commit: bool = True) -> dict:
+    """One ruling made or replaced, and its file written: what the commands that rule a
+    single thing do. The row as it now stands, with the one it replaced as `was`."""
+    k = key(table, row)
+    was = next((r for r in read(root, table) if key(table, r) == k), None)
+    row = {c: " ".join(unicodedata.normalize("NFD", v).split()).replace("|", "/")
+           if c == "note" else unicodedata.normalize("NFD", v) for c, v in row.items()}
+    rep = write(root, {table: [row]}, by, commit=commit, put=True)
+    if rep["errors"]:
+        raise Malformed("; ".join(rep["errors"]))
+    if commit:
+        write_files(root, only=_books(root)[layout.stem(root)] / DIR / f"{table}.md")
+    return {**row, "by": by, "status": "ratified" if by == "ed" else "proposed",
+            "was": was, "committed": commit}
 
 
-def _name(root: Path, r: dict) -> str:
-    """How a row is named on the command line: its form's key, after its line's id."""
-    from .names import key_of
-    form = key_of(r["form"], root) or r["form"]
-    return f"{r['line']}/{form}" if "line" in r else form
+def key(table: str, r: dict) -> tuple[str, ...]:
+    """What a row judges. A word a line end breaks is one word in any capitals."""
+    k = tuple(r[c] for c in TABLES[table].key)
+    return tuple(c.lower() for c in k) if table == "hyphen" else k
+
+
+def _name(root: Path, table: str, r: dict) -> str:
+    """How a row is named on the command line: its key's cells with `/` between, a form or
+    a word by its key."""
+    from .names import key_of, keyed
+    out = []
+    for c in TABLES[table].key:
+        v = r[c]
+        if c == "form":
+            v = key_of(v, root) or v
+        elif c not in _PLACES:
+            v = _unbraced(keyed(v, root))
+        out.append(v)
+    return "/".join(out)
+
+
+def _unbraced(s: str) -> str:
+    return s.replace("{", "").replace("}", "")
+
+
+def named(root: Path, table: str, rows: list[dict]) -> list[dict]:
+    """Rows with the name each is asked for by, first."""
+    return [{"row": _name(root, table, r), **r} for r in rows]
 
 
 def _insert(table: str, rows: list[dict]) -> list[str]:
@@ -517,10 +715,10 @@ def _update(table: str, r: dict) -> str:
 def _named(d: Path, root: Path, table: str, names: list[str]) -> tuple[list[dict], list[str]]:
     """The rows `names` name, and why each of the rest names none. Read off the table, not
     the book: a ruling on a word the text no longer has must still be reachable."""
-    by_name = {_name(root, r): r for r in _read(d, table, layout.stem(root))}
+    by_name = {_name(root, table, r): r for r in _read(d, table, layout.stem(root))}
     rows, errors = [], []
     for n in names:
-        n = n.strip().replace("{", "").replace("}", "")
+        n = _unbraced(n.strip())
         if n in by_name:
             rows.append(by_name[n])
         else:
@@ -548,12 +746,13 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
     with _alone(root) as d:
         _level(d, root)
         rows, errors = _named(d, root, table, names)
-        errors += [f"{table} {_name(root, r)}: ratified, so only the editor withdraws it"
+        errors += [f"{table} {_name(root, table, r)}: ratified, so only the editor "
+                   "withdraws it"
                    for r in rows if r["status"] == "ratified" and by != "ed"]
         if table == "dictionary":
             gone = {r["form"] for r in rows}
-            errors += [f"dictionary {_name(root, r)} is a spelling of {r['word']}: withdraw it "
-                       "too, or change its word"
+            errors += [f"dictionary {_name(root, table, r)} is a spelling of {r['word']}: "
+                       "withdraw it too, or change its word"
                        for r in _read(d, table, layout.stem(root))
                        if r["word"] in gone and r["form"] not in gone]
         rows.sort(key=lambda r: not r.get("word"))              # spellings before their word
@@ -567,20 +766,20 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
 def log(root: Path, table: str, name: str) -> list[dict]:
     """What one row has said, oldest first, one entry a change."""
     t = TABLES[table]
-    line, _, key = name.rpartition("/")
+    name, at = _unbraced(name), t.key[0]
     with _alone(root) as d:
         sel = ", ".join(f"d.`{side}_{c}`" for side in ("to", "from")
                         for c in (*t.key, *t.answer, *_SHARED))
         got = _sql(d, f"select d.diff_type, l.date, l.message, {sel} from `dolt_diff_{table}` d "
                       "join dolt_log l on l.commit_hash = d.to_commit where "
                       f"coalesce(d.to_book, d.from_book) = {_q(layout.stem(root))} "
-                      + (f"and coalesce(d.to_line, d.from_line) = {_q(line)} "
-                         if "line" in t.key else "") + "order by l.commit_order, l.date;")
+                      + (f"and coalesce(d.to_{at}, d.from_{at}) = {_q(name.split('/')[0])} "
+                         if at in _PLACES else "") + "order by l.commit_order, l.date;")
     out = []
     for r in got:
         side = "from" if r["diff_type"] == "removed" else "to"
         row = {c: r.get(f"{side}_{c}") or "" for c in (*t.key, *t.answer, *_SHARED)}
-        if _name(root, row).rpartition("/")[2] == key.strip("{}"):
+        if _name(root, table, row) == name:
             out.append({"date": r["date"][:19], "did": r["diff_type"],
                         **{c: row[c] for c in (*t.answer, *_SHARED)}, "in": r["message"]})
     return out
@@ -623,8 +822,8 @@ def in_round(root: Path, table: str, id_: str) -> list[dict]:
                       f"`dolt_diff_{table}` d join dolt_log l on l.commit_hash = d.to_commit "
                       f"where d.to_book = {_q(layout.stem(root))} and "
                       f"left(l.message, {len(id_) + 7}) = {_q(f'round {id_}:')};")
-        keys = {tuple(r[f"to_{c}"] for c in t.key) for r in got}
-        return [r for r in _read(d, table, layout.stem(root)) if _key(table, r) in keys]
+        keys = {key(table, {c: r[f"to_{c}"] for c in t.key}) for r in got}
+        return [r for r in _read(d, table, layout.stem(root)) if key(table, r) in keys]
 
 
 # --- the files in git -------------------------------------------------------------------
@@ -705,19 +904,16 @@ def _file_rows(path: Path, table: str, book: str) -> tuple[list[dict], list[str]
             r = dict(zip(cols, cells, strict=True))
             if table != "round":
                 r["book"] = book
-                why = _bad_row(table, r)
-                if r["status"] not in STATUSES:
-                    why = f"status {r['status']!r}, not one of {', '.join(STATUSES)}"
-                elif not _OLD_MAKER.fullmatch(r["by"]):
-                    why = f"by {r['by']!r}: `ed`, or `model:NAME`"
-                if why:
-                    errors.append(f"{path.name}: {r['form']}: {why}")
+                if why := _bad_row(table, r):
+                    errors.append(f"{path.name}: {'/'.join(key(table, r))}: {why}")
             rows.append(r)
-    keys = [r["id"] if table == "round" else _key(table, r) for r in rows]
+    keys = [r["id"] if table == "round" else key(table, r) for r in rows]
     errors += [f"{path.name}: {k} is there twice" for k in sorted({k for k in keys
                                                                 if keys.count(k) > 1})]
+    if table != "round" and (why := clash(table, rows)):
+        errors.append(f"{path.name}: {why}")
     if table == "dictionary" and not errors:
-        by_key = {_key(table, r): r for r in rows}
+        by_key = {key(table, r): r for r in rows}
         errors += [f"{path.name}: {k[0]}: {why}"
                    for k, why in sorted(_bad_words(by_key, set(by_key)).items())]
     return rows, errors
@@ -731,8 +927,8 @@ def differences(root: Path) -> tuple[list[dict], list[dict]]:
             table, book = _files(root)[path]
             files.append({"file": _rel(root, path), "state": state})
             at = _books(root).get(book, root)
-            there = {_label(at, r): r for r in _file_rows(path, table, book)[0]}
-            here = {_label(at, r): r for r in (_rounds(d) if table == "round"
+            there = {_label(at, table, r): r for r in _file_rows(path, table, book)[0]}
+            here = {_label(at, table, r): r for r in (_rounds(d) if table == "round"
                                                else _read(d, table, book))}
             cols = _ROUND if table == "round" else columns(table)
             for n in sorted(there.keys() | here.keys()):
@@ -744,21 +940,25 @@ def differences(root: Path) -> tuple[list[dict], list[dict]]:
     return files, rows
 
 
-def _label(root: Path, r: dict) -> str:
-    return r["id"] if "id" in r else _name(root, r)
+def _label(root: Path, table: str, r: dict) -> str:
+    return r["id"] if table == "round" else _name(root, table, r)
 
 
 def _said(r: dict | None, cols: list[str]) -> str:
     return "no row" if r is None else "; ".join(f"{c} {r[c]}" for c in cols if r[c] != "")
 
 
-def write_files(root: Path, force: bool = False, commit: bool = True) -> list[str]:
-    """Write out every file the database has gone on from; the paths written."""
+def write_files(root: Path, force: bool = False, commit: bool = True,
+                only: Path | None = None) -> list[str]:
+    """Write out every file the database has gone on from, or that one; the paths
+    written."""
     with _alone(root) as d:
         if not force:
             _level(d, root)
         done, sql = [], []
         for path, _ in list(_states(d, root)):
+            if only is not None and path != only:
+                continue
             table, book = _files(root)[path]
             grid = _rendered(d, table, book)
             prose = _split(path)[0] or (_ROUND_HEAD if table == "round"

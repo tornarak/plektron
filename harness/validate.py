@@ -925,13 +925,13 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
             r.errors.append(f"<{local} ref={ref!r}> carries resp={resp!r}, which "
                             f"is not a declared rank")
         elif resp in (PROPOSED, ADOPTED) and occurrence_rows is not None:
-            # **A link at a ruling's rank asserts `rulings/occurrences.md`** and is
+            # **A link at a ruling's rank asserts `rulings/entity_link.md`** and is
             # re-derived from it: some row on this page must rule this form to this entry
             # at this rank.
             if (occurrence_form(span), ref, resp) not in occurrence_rows:
                 r.errors.append(
                     f"<{local} ref={ref!r} resp=\"{resp}\"> {span!r} does not "
-                    f"re-derive: no row of rulings/occurrences.md for this page "
+                    f"re-derive: no row of rulings/entity_link.md for this page "
                     f"rules this form to this entry at this rank. Re-run `harness "
                     f"tei generate`")
         elif resp == RULED:
@@ -1474,7 +1474,7 @@ def _rule_bibl_extent(root, q, ctx, r: Report) -> int:
 
 
 def _block_claims(root, q) -> list[tuple[str, str, object]]:
-    """`(kind, resp, element)` for every block a `rulings/blocks.md` ruling could
+    """`(kind, resp, element)` for every block a `rulings/band.md` ruling could
     have written: `<p @resp>` (an attribution by its `@rend`), `<quote @resp>`
     (a paraphrase by `type="indirect"`), `<label type="heading">` or
     `type="title"`. A `<p>` inside a ruled quote is the quote's, and carries no
@@ -1499,7 +1499,7 @@ def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
     """A ruled block's rank, which names the ruling that wrote it.
 
     `#llm` is a model's proposal and `#ed` a human's act, as anywhere. **`#gt`
-    asserts `rulings/blocks.md` and is re-derived from it**: the page must hold no
+    asserts `rulings/band.md` and is re-derived from it**: the page must hold no
     more `#gt` blocks of a kind than the store has ratified rulings of that kind
     for this page. A page carries no line ids, so the ruling's band cannot be
     checked from here and the page is — the same scope `_lang_claim_rank` checks
@@ -1523,7 +1523,7 @@ def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
         elif resp == RULED:
             r.errors.append(f"PROVENANCE: ruled {kind} {span!r} claims {RULED}, and no "
                             "rule decides what a MainZone-Other band is — a ruling "
-                            f"in rulings/blocks.md is {PROPOSED} or {ADOPTED}")
+                            f"in rulings/band.md is {PROPOSED} or {ADOPTED}")
         elif resp == ADOPTED:
             gt[kind] = gt.get(kind, 0) + 1
         elif ratified and resp == PROPOSED:
@@ -1532,7 +1532,7 @@ def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
         return
     if ctx is None or not ctx.get("root"):
         r.errors.append(f"PROVENANCE: {sum(gt.values())} block(s) claim {ADOPTED}, "
-                        "which only rulings/blocks.md can back, and this run has no "
+                        "which only rulings/band.md can back, and this run has no "
                         "root to read it from")
         return
     from .refs import norm_ref
@@ -1545,7 +1545,7 @@ def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
     for kind, n in sorted(gt.items()):
         if n > backed.get(kind, 0):
             r.errors.append(f"PROVENANCE: {n} {kind} block(s) claim {ADOPTED}, and "
-                            f"rulings/blocks.md ratifies {backed.get(kind, 0)} for "
+                            f"rulings/band.md ratifies {backed.get(kind, 0)} for "
                             f"{page} — a {ADOPTED} block does not re-derive")
 
 
@@ -1665,7 +1665,7 @@ def _rule_phrases(root, q, ctx, r: Report, ratified: bool) -> None:
 def _rule_errata(root, q, ctx, r: Report, ratified: bool) -> None:
     """A correction of the source, and the row that makes it.
 
-    **Only `rulings/errata.md` corrects the print**, and it never deletes it: a
+    **Only `rulings/misprint.md` corrects the print**, and it never deletes it: a
     `<choice>` holds the printed `<sic>` and the `<corr>`, whose rank re-derives
     from the row — `#llm` proposed, `#gt` ratified, counted per corrected text
     for this page. A `<corr>` with no row, or alone, is a correction nobody can
@@ -1700,14 +1700,14 @@ def _rule_errata(root, q, ctx, r: Report, ratified: bool) -> None:
         if resp not in (PROPOSED, ADOPTED):
             r.errors.append(f"PROVENANCE: <corr> {text!r}: resp={resp!r} — a "
                             f"correction is {PROPOSED} or {ADOPTED}, from its row's "
-                            "status in rulings/errata.md")
+                            "status in rulings/misprint.md")
             continue
         if ratified and resp == PROPOSED:
             r.worklist.append(f"unratified erratum: {text!r} still at {PROPOSED}")
         if not known:
             if resp == ADOPTED:
                 r.errors.append(f"PROVENANCE: <corr> {text!r} claims {ADOPTED}, which "
-                                "only rulings/errata.md can back, and this run has "
+                                "only rulings/misprint.md can back, and this run has "
                                 "no root to read it from")
             continue
         k = (resp, text)
@@ -1715,14 +1715,14 @@ def _rule_errata(root, q, ctx, r: Report, ratified: bool) -> None:
     for (resp, text), n in sorted(seen.items()):
         if n > rows.get((resp, text), 0):
             r.errors.append(f"PROVENANCE: {n} <corr> {text!r} at {resp}, and "
-                            f"rulings/errata.md has {rows.get((resp, text), 0)} such "
+                            f"rulings/misprint.md has {rows.get((resp, text), 0)} such "
                             "row(s) for this page — a correction does not re-derive")
 
 
 def _rule_transpositions(root, q, ctx, r: Report, ratified: bool) -> None:
     """Two lines the print sets the wrong way round, and the row that says so.
 
-    **Only `rulings/transpositions.md` reorders the print**, and it never moves
+    **Only `rulings/line_swap.md` reorders the print**, and it never moves
     it: the lines stay where the page sets them, each in a `<seg
     type="transposed">`, and a `<transpose>` names the two in reading order. Its
     `<listTranspose>`'s rank re-derives from the row, counted per page. A
@@ -1738,7 +1738,7 @@ def _rule_transpositions(root, q, ctx, r: Report, ratified: bool) -> None:
         if not ranked:
             r.errors.append(f"PROVENANCE: <listTranspose> resp={resp!r} — a reading "
                             f"order is {PROPOSED} or {ADOPTED}, from its row's status "
-                            "in rulings/transpositions.md")
+                            "in rulings/line_swap.md")
         for tr in lt.iter(q("transpose")):
             targets = [(ptr.get("target") or "").lstrip("#") for ptr in tr.iter(q("ptr"))]
             if len(targets) != 2 or not all(t in segs for t in targets):
@@ -1763,7 +1763,7 @@ def _rule_transpositions(root, q, ctx, r: Report, ratified: bool) -> None:
     if not known:
         if ADOPTED in seen:
             r.errors.append(f"PROVENANCE: a <listTranspose> claims {ADOPTED}, which "
-                            "only rulings/transpositions.md can back, and this run "
+                            "only rulings/line_swap.md can back, and this run "
                             "has no root to read it from")
         return
     from .refs import norm_ref
@@ -1776,7 +1776,7 @@ def _rule_transpositions(root, q, ctx, r: Report, ratified: bool) -> None:
     for resp, n in sorted(seen.items()):
         if n > rows.get(resp, 0):
             r.errors.append(f"PROVENANCE: {n} transposition(s) at {resp}, and "
-                            f"rulings/transpositions.md has {rows.get(resp, 0)} such "
+                            f"rulings/line_swap.md has {rows.get(resp, 0)} such "
                             "row(s) for this page — a reading order does not re-derive")
 
 
@@ -1995,7 +1995,7 @@ def validate(tei_path: Path, ctx: dict | None = None,
         seam-shape          @part/@prev/@next legal and only at the edges
         line-and-division   no bare <lb>, no <div>: ALTO holds lines, pages are div-less
         milestones          heading ids exist in the ToC; #mz ones re-derived
-        block-kinds         a ruled block's rank; #gt re-derived from rulings/blocks.md
+        block-kinds         a ruled block's rank; #gt re-derived from rulings/band.md
         patches             structure only where a patch set it; its rank re-derived
         errata              a <choice> is sic and corr; corr's rank re-derived
         phrases             a <phr> is a phrase row; its rank re-derived

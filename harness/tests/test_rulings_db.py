@@ -10,9 +10,11 @@ from pathlib import Path
 
 import pytest
 
+from harness import rulings
 from harness import rulings_db as db
 from harness.cli import main
 from harness.names import key_of
+from harness.tests.test_entities import entry
 from harness.tests.test_generate import lines_at, stores
 from harness.tests.test_lexicon_tokens import nfd
 
@@ -33,8 +35,6 @@ def book(tmp_path: Path) -> Path:
     root.mkdir()
     (root / "project.json").write_text('{"stem": "chukchi"}')
     stores(root, "1-021", [("MainZone-P", lines_at([nfd(t) for t in LINES]))])
-    for p in (root / "gt" / "ocr").glob("*.xml"):
-        p.write_text(p.read_text().replace('ID="l', 'ID="mz_1-021_l'))
     assert run(root, "create", "--commit") == 0
     return root
 
@@ -226,6 +226,142 @@ def test_a_compound_keeps_what_is_not_native(book):
     assert db.read(book, "compound")[0]["part"] == "wife"
 
 
+# --- the tables about a place, a word or a page turn -----------------------------------
+
+@pytest.fixture
+def two(book: Path) -> Path:
+    """The same book with a page before its own, and a misprint on it."""
+    stores(book, "1-020", [("MainZone-P", lines_at(["They drove teh herd to-",
+                                                    "day, and came home."]))])
+    return book
+
+
+def one(root: Path, table: str) -> dict:
+    (r,) = db.read(root, table)
+    return r
+
+
+def test_each_of_the_other_tables_takes_a_batch(two):
+    """One file, a table of each kind, every key as an agent writes it."""
+    (two / "edition/entities/people").mkdir(parents=True)
+    entry(two, "people:spirits", aliases=[("X", False)])
+    assert add(two,
+               "| line | form | entity | note |\n"
+               "| mz_1-021_l1_2 | ke'let | people:spirits | of {Uwe'len} |",
+               "| line | printed | corrected | note |\n| mz_1-020_l1_1 | teh | the | |",
+               "| first | second | note |\n| mz_1-021_l1_1 | mz_1-021_l1_2 | |",
+               "| first | last | kind | seen | note |\n"
+               "| mz_1-021_l1_1 | mz_1-021_l1_4 | quote | 0123456789 | |",
+               "| word | ruling | note |\n| to-day | keep | |",
+               "| page | ruling | note |\n| 1-021 | fresh | a new sentence |",
+               "| line | note |\n| mz_1-021_l1_4 | runs on |") == 0
+    got = one(two, "entity_link")
+    assert (got["form"], got["entity"], got["note"], got["status"]) == (
+        nfd("keˊlet"), "people:spirits", nfd("of Uweˊlen"), "proposed")
+    assert one(two, "misprint")["corrected"] == "the"
+    assert one(two, "band")["seen"] == "0123456789"
+    assert one(two, "hyphen")["ruling"] == "keep"
+    for table in db.FINGERPRINTED:
+        assert len(one(two, table)["seen"]) == 10, table
+    assert run(two, "files", "--write", "--commit") == 0
+    assert rulings.errata(two) and rulings.transpositions(two) and rulings.blocks(two)
+    assert rulings.hyphens(two) == {"to-day": False} and rulings.seams(two)["1-021"]
+    assert rulings.note_runovers(two) and rulings.occurrences(two)
+
+
+@pytest.mark.parametrize("table, why", [
+    ("| line | form | entity | note |\n| mz_1-021_l1_2 | ke'let | people:gone | |",
+     "no entry people:gone"),
+    ("| line | printed | corrected | note |\n| mz_1-020_l1_2 | teh | the | |", "0 times"),
+    ("| first | second | note |\n| mz_1-021_l1_1 | mz_1-021_l1_3 | |", "not the line after"),
+    ("| first | second | note |\n| mz_1-021_l1_1 | mz_1-021_l1_2 | |\n"
+     "| mz_1-021_l1_2 | mz_1-021_l1_3 | |", "transposed twice"),
+    ("| first | last | kind | seen | note |\n"
+     "| mz_1-021_l1_1 | mz_1-021_l1_4 | verse | 0123456789 | |", "kind"),
+    ("| first | last | kind | note |\n| mz_1-021_l1_1 | mz_1-021_l1_4 | quote | |", "seen"),
+    ("| word | ruling | note |\n| today | keep | |", "a hyphenated word"),
+    ("| page | ruling | note |\n| 1-021 | fresh | |", "says why"),
+    ("| line | note |\n| mz_1-021_l1_9 | |", "no line"),
+])
+def test_a_row_that_could_not_apply_is_refused(two, capsys, table, why):
+    assert add(two, table) == 1
+    assert why in capsys.readouterr().out
+
+
+def test_a_words_capitals_are_no_second_word(two):
+    head = "| word | ruling | note |\n"
+    assert add(two, head + "| To-day | keep | |") == 0
+    assert add(two, head + "| to-day | keep | |") == 0          # the same answer
+    assert add(two, head + "| to-day | close | |") == 1
+    assert run(two, "change", batch(two, head + "| to-day | close | |"), "--by", "ed",
+               "--commit") == 0
+    r = one(two, "hyphen")
+    assert (r["word"], r["ruling"], r["status"]) == ("To-day", "close", "ratified")
+
+
+def test_a_ruling_whose_text_has_moved_is_listed_until_it_is_made_again(two):
+    from harness.text import book
+    row = "| first | second | note |\n| mz_1-021_l1_1 | mz_1-021_l1_2 | |"
+    moved = lambda: [m["kind"] for m in rulings.dead(two, ["1-020", "1-021"])["moved"]]
+    assert add(two, row) == 0 and run(two, "files", "--write", "--commit") == 0
+    assert moved() == []
+    alto = next((two / "gt" / "ocr").glob("*1-021.xml"))
+    alto.write_text(alto.read_text().replace("in the spring", "in the autumn"))
+    book.cache_clear() if hasattr(book, "cache_clear") else None
+    assert moved() == ["line_swap"]
+    assert add(two, row, by="model:b") == 0 and moved() == ["line_swap"]   # no new answer
+    assert run(two, "change", batch(two, row), "--by", "model:b", "--commit") == 0
+    assert run(two, "files", "--write", "--commit") == 0 and moved() == []
+
+
+def test_the_editors_single_rulings_write_their_file_and_no_other(two):
+    """`tei erratum`, `transpose` and `seam`: the row, ratified, and its file at once. A
+    round still going on in another table stays out of git."""
+    tei = lambda *argv: main(["tei", *argv, "--root", str(two)])
+    assert add(two, UWELEN) == 0
+    say = ["erratum", "1-020", "--printed", "teh", "--line", "mz_1-020_l1_1", "--corrected"]
+    assert tei(*say, "the") == 0
+    assert not (two / "rulings" / "misprint.md").exists()              # only shown
+    assert tei(*say, "the", "--commit") == 0
+    assert tei(*say, "ten", "--commit") == 0                           # ruled again
+    (e,) = rulings.errata(two).values()
+    assert (e.corrected, e.rank, e.by) == ("ten", "#gt", "ed")
+    assert not (two / "rulings" / "language.md").exists()
+    assert tei("seam", "1-021", "--fresh", "--note", "a new sentence", "--commit") == 0
+    assert rulings.seams(two) == {"1-021": ("fresh", "ed", "a new sentence")}
+    pair = ["--first", "mz_1-021_l1_1", "--second", "mz_1-021_l1_2"]
+    assert tei("transpose", "1-021", *pair, "--commit") == 0
+    assert list(rulings.transpositions(two)) == [("1-021", *pair[1::2])]
+
+
+def test_a_single_ruling_stops_at_a_file_edited_by_hand(two, capsys):
+    seam = ["tei", "seam", "1-021", "--fresh", "--note", "x", "--commit", "--root", str(two)]
+    assert main(seam) == 0
+    p = two / "rulings" / "page_join.md"
+    p.write_text(p.read_text().replace("| fresh |", "| continues |"))
+    assert main(seam) == 1
+    assert "not as the database last wrote it" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("table, batch_, name", [
+    ("misprint", "| line | printed | corrected | note |\n| mz_1-020_l1_1 | teh | the | |",
+     "mz_1-020_l1_1/teh"),
+    ("line_swap", "| first | second | note |\n| mz_1-021_l1_1 | mz_1-021_l1_2 | |",
+     "mz_1-021_l1_1/mz_1-021_l1_2"),
+    ("hyphen", "| word | ruling | note |\n| to-day | keep | |", "to-day"),
+    ("page_join", "| page | ruling | note |\n| 1-021 | fresh | new |", "1-021"),
+])
+def test_a_row_of_any_table_is_named_as_it_is_listed(two, capsys, table, batch_, name):
+    assert add(two, batch_) == 0
+    capsys.readouterr()
+    assert run(two, "list", table) == 0 and name in capsys.readouterr().out
+    assert run(two, "ratify", table, name, "--commit") == 0
+    assert run(two, "log", table, name) == 0
+    assert "ratified" in capsys.readouterr().out
+    assert run(two, "withdraw", table, name, "--by", "ed", "--commit") == 0
+    assert db.read(two, table) == []
+
+
 def test_change_moves_a_proposed_row_and_the_first_answer_stays_in_the_log(book, capsys):
     assert add(book, UWELEN) == 0
     new = batch(book, UWELEN.replace("ckt", "ypk"))
@@ -341,7 +477,7 @@ def test_a_round_is_listed_until_it_is_checked(book, capsys):
     assert add(book, SPIRITS) == 0
     capsys.readouterr()
     assert main(["ruling", "list", "language", "--round", "r1", "--json", "--root", str(book)]) == 0
-    assert [r["key"] for r in json.loads(capsys.readouterr().out)] == ["Uwe'len"]
+    assert [r["row"] for r in json.loads(capsys.readouterr().out)] == ["Uwe'len"]
     assert main(["ruling", "round", "--json", "--root", str(book)]) == 0
     r, = json.loads(capsys.readouterr().out)
     assert (r["id"], r["checked_by"]) == ("r1", "")

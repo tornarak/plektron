@@ -1,7 +1,7 @@
 """Seams by rule: the generator writes `@part`, from witnesses or a ruling.
 
 A gap's verdict is the two witnesses' where they agree (the first line's measured
-indent and the zone label) and `rulings/seams.md`'s where they do not. Both sides are
+indent and the zone label) and `rulings/page_join.md`'s where they do not. Both sides are
 marked, stepping over a footnote or figure at the foot and a plate between the pages.
 """
 from __future__ import annotations
@@ -12,18 +12,14 @@ import pytest
 
 from harness import generate as gen
 from harness import rulings
-from harness.tests.test_generate import lines_at, stores
+from harness.tests.test_generate import lines_at, ruled, stores
 
 PROSE = [("MainZone-P", lines_at(["The herd went on"]))]
 RUNS_IN = [("MainZone-Continued", lines_at(["over the tundra."]))]
 
 
-def _rule(tmp_path: Path, *rows: str) -> None:
-    d = tmp_path / rulings.DIR
-    d.mkdir(parents=True, exist_ok=True)
-    (d / rulings.SEAMS).write_text(
-        "| ref | ruling | by | note |\n|---|---|---|---|\n" + "\n".join(rows) + "\n",
-        encoding="utf-8")
+def _rule(tmp_path: Path, page: str, ruling: str) -> None:
+    ruled(tmp_path, "page_join", f"{page} | {ruling} | ", by="ed", note="the page shows it")
 
 
 def _two(tmp_path: Path) -> None:
@@ -56,7 +52,7 @@ def test_two_witnesses_that_agree_settle_it(tmp_path, monkeypatch):
 
 def test_a_ruling_settles_what_the_witnesses_do_not(tmp_path):
     _two(tmp_path)
-    _rule(tmp_path, "| 1-022 | continues | ed | the sentence runs on |")
+    _rule(tmp_path, "1-022", "continues")
     assert gen.seam_verdict("1-022", tmp_path) == ("continued", "ruled")
 
 
@@ -64,7 +60,7 @@ def test_a_ruling_settles_what_the_witnesses_do_not(tmp_path):
 
 def test_a_ruled_gap_marks_both_sides(tmp_path):
     _two(tmp_path)
-    _rule(tmp_path, "| 1-022 | continues | ed | the sentence runs on |")
+    _rule(tmp_path, "1-022", "continues")
     before, rep_a = gen.build("1-021", tmp_path)
     after, rep_b = gen.build("1-022", tmp_path)
     assert '<p part="I">The herd went on' in before
@@ -106,7 +102,7 @@ QUOTE = '      <quote resp="#llm">\n        <p>“a</p>\n        <p>b</p>\n     
 
 def test_a_ruled_resume_is_its_own_verdict(tmp_path):
     _two(tmp_path)
-    _rule(tmp_path, "| 1-022 | resumes | ed | the list goes on at item 15 |")
+    _rule(tmp_path, "1-022", "resumes")
     assert gen.seam_verdict("1-022", tmp_path) == ("resumed", "ruled")
 
 
@@ -178,22 +174,14 @@ def test_a_text_page_nobody_has_read_stops_the_join(tmp_path):
 
 # --- the store -------------------------------------------------------------------
 
-def test_tei_seam_writes_a_ruling_and_refuses_one_without_a_reason(tmp_path):
-    rep = rulings.set_seam(tmp_path, "1-022", "continues", "runs on", commit=True)
-    assert rep["committed"] and rulings.seams(tmp_path)["1-022"][0] == "continues"
-    rulings.set_seam(tmp_path, "1-022", "fresh", "a new paragraph", commit=True)
-    assert rulings.seams(tmp_path) == {"1-022": ("fresh", "ed", "a new paragraph")}
+def test_a_ruling_without_a_reason_raises(tmp_path):
+    ruled(tmp_path, "page_join", "1-022 | continues | ", by="ed")
     with pytest.raises(rulings.Malformed, match="says why"):
-        rulings.set_seam(tmp_path, "1-023", "fresh", "  ")
-
-
-def test_a_report_only_ruling_writes_nothing(tmp_path):
-    rulings.set_seam(tmp_path, "1-022", "continues", "runs on")
-    assert not (tmp_path / rulings.DIR / rulings.SEAMS).exists()
+        rulings.seams(tmp_path)
 
 
 def test_a_ruling_with_no_page_to_join_is_dead(tmp_path):
     stores(tmp_path, "1-021", PROSE)
-    _rule(tmp_path, "| 1-021 | continues | ed | nothing before it |")
+    _rule(tmp_path, "1-021", "continues")
     r = rulings.dead(tmp_path, ["1-021"])
-    assert [(d["kind"], d["key"]) for d in r["dead"]] == [("seam", "1-021")]
+    assert [(d["kind"], d["key"]) for d in r["dead"]] == [("page_join", "1-021")]

@@ -67,7 +67,7 @@ def register(cli):
 
     p = action(g, "blocks", run_blocks, section="The edition",
                help="the MainZone-Other bands no ruling answers — each with the "
-               "first and last line @ID and the `seen` hash a rulings/blocks.md row "
+               "first and last line @ID and the `seen` hash a rulings/band.md row "
                "is written against, and its text. The generator's own list: a band "
                "the ToC or a ruling resolved is not on it. Writes nothing")
     refs_arg(p, all_="every page holding both gt/ocr/ and gt/zones/")
@@ -98,7 +98,7 @@ def register(cli):
 
     p = action(g, "erratum", run_erratum, section="The edition",
                help="correct the source's own misprint, as the editor, in "
-               "rulings/errata.md: the page keeps the print in <sic> and sets the "
+               "rulings/misprint.md: the page keeps the print in <sic> and sets the "
                "correction in <corr>, and the reading view gives the print in a "
                "lettered note. Without --line, lists the page's lines that print "
                "the string, with their @ID. Preview unless --commit")
@@ -113,11 +113,11 @@ def register(cli):
     opt(p, "--note", type=str, default="", metavar="TEXT",
         help="why, for the editor; the reader sees the print, not this [none]")
     opt(p, "--commit", is_flag=True,
-        help="write rulings/errata.md; without it, report what would change")
+        help="write rulings/misprint.md; without it, report what would change")
 
     p = action(g, "transpose", run_transpose, section="The edition",
                help="rule that the print sets two consecutive lines the wrong way "
-               "round, as the editor, in rulings/transpositions.md: the page keeps "
+               "round, as the editor, in rulings/line_swap.md: the page keeps "
                "the print's order, each line in a <seg>, with a <listTranspose> "
                "giving the reading order, and the reading view sets the lines in "
                "that order with a lettered note giving the print's. Preview unless "
@@ -131,16 +131,16 @@ def register(cli):
     opt(p, "--note", type=str, default="", metavar="TEXT",
         help="why, for the editor [none]")
     opt(p, "--commit", is_flag=True,
-        help="write rulings/transpositions.md; without it, report what would change")
+        help="write rulings/line_swap.md; without it, report what would change")
 
     action(g, "rulings", run_rulings, section="The edition",
            help="every ruling `tei generate` joins whose anchor no longer "
            "resolves — a hyphen no line-end break reaches, a note line that heads "
            "no markerless note, a form no handle is, a ruling on a place whose line no "
-           "longer carries its form, a block, seam, patch, erratum, transposition "
-           "or occurrence ruling whose anchor is gone. Builds every generatable "
+           "longer carries its form, a band, page join, patch, misprint, line swap "
+           "or entity link whose anchor is gone. Builds every generatable "
            "page in memory and asks the generator which rulings it consulted; "
-           "writes nothing. Exit 1 on a dead ruling on a place, erratum or transposition, "
+           "writes nothing. Exit 1 on a dead ruling on a place, misprint or line swap, "
            "which answer differently rather than ask again")
 
     p = action(g, "validate", run_validate, section="The edition",
@@ -192,7 +192,7 @@ def register(cli):
     p = action(g, "seam", run_seam, section="Seam state",
                constraints=(require_exactly_one("continues", "resumes", "fresh"),),
                help="rule whether an element runs across the gap BEFORE this page, "
-               "in rulings/seams.md — for a gap `tei gaps` lists. The generator "
+               "in rulings/page_join.md — for a gap `tei gaps` lists. The generator "
                "writes @part on a paragraph and @next on a quotation, list or table "
                "from the ruling. Preview unless --commit")
     # No `--all`: `--continues`/`--fresh` is an assertion about *this* seam.
@@ -212,7 +212,7 @@ def register(cli):
         help="why — a ruling overrides the witnesses, so it says what the page "
              "shows; required")
     opt(p, "--commit", is_flag=True,
-        help="write rulings/seams.md; without it, report what would change")
+        help="write rulings/page_join.md; without it, report what would change")
 
     p = action(g, "ledger", run_ledger, section="Seam state",
                help="the seam table across every scan — folio, heading "
@@ -353,50 +353,46 @@ def run_patch(a) -> int:
                    f"{len(bad)} draft(s) refused" if bad else "every draft passes")
 
 
+def _ruled(a, table: str, rows: list[dict]) -> list[dict] | None:
+    """The editor's rows put in the rulings database, their file with them. `None` where a
+    file is out of step with it, which is said and is exit 1; any other refusal is a usage
+    error."""
+    from .. import rulings_db as db
+    from ..rulings import Malformed
+    try:
+        return [db.rule(a.root, table, r, commit=a.commit) for r in rows]
+    except db.Unlevel as e:
+        out(a, [{"error": str(e)}], "errors", heading=True)
+        return None
+    except Malformed as e:
+        raise click.UsageError(str(e)) from None
+
+
 def run_erratum(a) -> int:
     """A usage error where the row could not apply: a line that does not print
-    the string once is refused here rather than written and reported dead.
-
-    **The line is read as the edition sets it** (`generate.page_blocks`), which is
-    the text the generator matches the row against: a word broken across a line
-    end is whole on the line it starts on, and the line after no longer holds its
-    second half («спу-» / «скающемся», 1-031)."""
-    import unicodedata
-
-    from ..generate import page_blocks
-    from ..lines import page_lines
+    the string once is refused here rather than written and reported dead."""
     from ..refs import norm_ref
-    from ..rulings import Malformed, set_erratum
+    from ..rulings_db import misplaced, misprint_lines
 
     ref = norm_ref(a.ref)
-    alto = a.root / "gt" / "ocr" / f"{stem_for(ref, a.root)}.xml"
-    if not alto.exists():
+    if not (a.root / "gt" / "ocr" / f"{stem_for(ref, a.root)}.xml").exists():
         raise click.UsageError(f"{ref} has no gt/ocr/ page")
     # What is ruled on an earlier row is still named as the print has it.
     printed = prose(a, a.printed.strip(), "--printed",
                     line=(ref, a.line) if a.line else None)
-    ids = {r["index"]: r.get("line_id") or "" for r in page_lines(alto, a.root, ref=ref)}
-    blocks, _ = page_blocks(ref, a.root)
-    recs = [{"line": ids.get(i, ""), "index": i, "text": unicodedata.normalize("NFD", t)}
-            for _, rows in blocks for i, t in rows]
-    recs = [r for r in recs if printed in r["text"]]
     if a.line is None:
-        out(a, [r | {"times": r["text"].count(printed)} for r in recs])
+        out(a, misprint_lines(a.root, ref, printed))
         return 0
     if a.corrected is None:
         raise click.UsageError("--line needs --corrected")
-    rec = next((r for r in recs if r["line"] == a.line), None)
-    times = rec["text"].count(printed) if rec else 0
-    if times != 1:
-        raise click.UsageError(f"{a.line} prints {a.printed!r} {times} times; "
-                               "an erratum names a string that stands once")
-    try:
-        row = set_erratum(a.root, ref, a.line, printed,
-                          prose(a, a.corrected, "--corrected", allowed=printed),
-                          prose(a, a.note, "--note", allowed=printed), commit=a.commit)
-    except Malformed as e:
-        raise click.UsageError(str(e)) from None
-    out(a, [row])
+    row = {"line": a.line, "printed": printed,
+           "corrected": prose(a, a.corrected.strip(), "--corrected", allowed=printed),
+           "note": prose(a, a.note, "--note", allowed=printed)}
+    if why := misplaced(a.root, "misprint", row):
+        raise click.UsageError(why)
+    if (got := _ruled(a, "misprint", [row])) is None:
+        return 1
+    out(a, [{"ref": ref, **r, "was": r["was"]["corrected"] if r["was"] else ""} for r in got])
     return 0
 
 
@@ -404,27 +400,20 @@ def run_transpose(a) -> int:
     """A usage error where the row could not apply: two lines that are not the
     page's, or not consecutive in its reading order, are refused here rather
     than written and reported dead."""
-    from ..lines import page_lines
-    from ..refs import norm_ref
-    from ..rulings import Malformed, set_transposition
+    from ..refs import norm_ref, ref_of_line
+    from ..rulings_db import misplaced
 
     ref = norm_ref(a.ref)
-    alto = a.root / "gt" / "ocr" / f"{stem_for(ref, a.root)}.xml"
-    if not alto.exists():
+    if not (a.root / "gt" / "ocr" / f"{stem_for(ref, a.root)}.xml").exists():
         raise click.UsageError(f"{ref} has no gt/ocr/ page")
-    ids = [r.get("line_id") for r in page_lines(alto, a.root, ref=ref)]
-    for line in (a.first, a.second):
-        if line not in ids:
-            raise click.UsageError(f"{ref} has no line {line}")
-    if ids.index(a.second) != ids.index(a.first) + 1:
-        raise click.UsageError(f"{a.second} is not the line after {a.first}: a "
-                               "transposition swaps two consecutive lines")
-    try:
-        row = set_transposition(a.root, ref, a.first, a.second, prose(a, a.note, "--note"),
-                                commit=a.commit)
-    except Malformed as e:
-        raise click.UsageError(str(e)) from None
-    out(a, [row])
+    row = {"first": a.first, "second": a.second, "note": prose(a, a.note, "--note")}
+    if other := next((n for n in (a.first, a.second) if ref_of_line(n) not in ("", ref)), ""):
+        raise click.UsageError(f"{ref} has no line {other}")
+    if why := misplaced(a.root, "line_swap", row):
+        raise click.UsageError(why)
+    if (got := _ruled(a, "line_swap", [row])) is None:
+        return 1
+    out(a, [{"ref": ref, **r, "was": bool(r["was"])} for r in got])
     return 0
 
 
@@ -445,7 +434,7 @@ def run_rulings(a) -> int:
     if r["dead"]:
         # A row names its anchor in `key`; the form in it, where it has one, comes last.
         from ..names import key_of
-        forms = {"language": 1, "language_here": 2, "occurrence": 3}
+        forms = {"language": 1, "language_here": 2, "entity_link": 3}
         out(a, [{**d, "names": key_of(d["key"].split(" ", forms[d["kind"]] - 1)[-1], a.root)
                  if d["kind"] in forms else ""} for d in r["dead"]], "dead", heading=True)
     if r["moved"]:
@@ -501,16 +490,13 @@ def run_ids(a) -> int:
 
 def run_seam(a) -> int:
     # The parser has made sure exactly one of the three is set.
-    from ..rulings import Malformed, set_seam
-
     ruling = "continues" if a.continues else "resumes" if a.resumes else "fresh"
-    try:
-        note = prose(a, a.note, "--note")
-        rows = [(r, set_seam(a.root, r, ruling, note, commit=a.commit))
-                for r in page_refs(a)]
-    except Malformed as e:
-        raise click.UsageError(str(e)) from None
-    out_per_ref(a, rows)
+    refs, note = page_refs(a), prose(a, a.note, "--note")
+    got = _ruled(a, "page_join", [{"page": r, "ruling": ruling, "note": note} for r in refs])
+    if got is None:
+        return 1
+    out_per_ref(a, [(r, {"ref": r, **row, "was": row["was"]["ruling"] if row["was"] else ""})
+                    for r, row in zip(refs, got, strict=True)])
     return 0
 
 
