@@ -12,7 +12,8 @@ was seen, and no later pass opens the scan again to find out:
 - `language`, `meaning`, `breakdown`  `{form: …}`: what this page says of a native word —
   the language's code, the meaning in the page's own words, the literal breakdown.
 
-`issues` holds each against the line; `reading check` prints what it finds.
+`issues` holds each against the line; `reading check` prints what it finds. `rulings` gives
+those that become rulings once the page is accepted.
 """
 from __future__ import annotations
 
@@ -152,3 +153,69 @@ def _page_words(lines: dict) -> set[str]:
         for text in (*_reads(lines, idx), _nfd(str(rec.get("broken") or ""))):
             out.update(_WORD.findall(text.lower()))
     return out
+
+
+def is_native(printed: str, rec: dict, root: Path) -> bool:
+    """Is it a native word: one that bears the notation, or that the reader lists?"""
+    from . import keying
+    from .detectors import EDGE_PUNCT, bears_inventory
+    words = {w.strip(EDGE_PUNCT) for w in _nfd(printed).split()}
+    return (bears_inventory(_nfd(printed), keying.rules(root))
+            or bool(words & set(_nfd(rec.get("native") or "").split())))
+
+
+def keeps_a_mark(form: str, text: str) -> bool:
+    """Is it kept only for the mark that ends its line (`were,`)? That answers
+    `reading check`, and is no odd spelling."""
+    from .proposal_check import TERMINAL_PUNCTUATION
+    form = _nfd(form).rstrip()
+    return form[-1:] in TERMINAL_PUNCTUATION and _nfd(text).rstrip().endswith(form)
+
+
+def rulings(ref: str, root: Path, ids: dict[int, str]) -> tuple[dict[str, list[dict]], set]:
+    """The page's judgements that are rulings, as rows for the database, and the
+    `as_printed` ones a second reader told nothing read the same. `ids` are the page's
+    lines. **Three wait**: a misprint in a native word and a word two readers read
+    differently, for the editor (`doubts.asked`); and what the page says of a word, for
+    whoever rules the word everywhere, except where it names another language than the word
+    is ruled to be: that is so on this line."""
+    from .review import load_proposal
+    from .strips import kept
+    seen = {(int(w["line"]), _nfd(w["form"])): w["agrees"] for w in kept(ref, root)}
+    out: dict[str, list[dict]] = {}
+    agreed = set()
+
+    def row(table: str, **cells: str) -> None:
+        out.setdefault(table, []).append(cells)
+    for i, rec in load_proposal(ref, root).items():
+        if i not in ids:
+            continue
+        at = ids[i]
+        for printed, corrected in (rec.get("misprint") or {}).items():
+            if not is_native(printed, rec, root):
+                row("misprint", line=at, printed=_nfd(printed), corrected=_nfd(corrected))
+        for form, why in (rec.get("as_printed") or {}).items():
+            f = _nfd(form)
+            if keeps_a_mark(f, rec.get("text") or "") or seen.get((i, f)) is False:
+                continue
+            row("as_printed", line=at, form=f, note=why)
+            if seen.get((i, f)):
+                agreed.add((at, f))
+        if rec.get("swapped") and (after := ids.get(int(rec["swapped"]))):
+            row("line_swap", first=at, second=after)
+        if rec.get("broken"):
+            row("hyphen", word=_nfd(str(rec["broken"])), ruling="join",
+                note=f"broken after {at} with no hyphen printed")
+        for form, code in (rec.get("language") or {}).items():
+            if _another(root, _nfd(form), code):
+                row("language_here", line=at, form=_nfd(form), lang=code,
+                    note="the page names this language for it here")
+    return out, agreed
+
+
+def _another(root: Path, form: str, code: str) -> bool:
+    """Is the word ruled to be of some other language than this?"""
+    from .entities import alias_index, alias_langs, load
+    from .rulings import UNDETERMINED, languages
+    lang = languages(root).get(form, ("",))[0] or alias_langs(alias_index(load(root))).get(form)
+    return bool(lang) and lang != UNDETERMINED and not set(code.split()) & set(lang.split())

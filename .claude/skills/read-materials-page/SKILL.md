@@ -80,8 +80,9 @@ the last look a Russian line gets. Per page:
   only *half* a line high (`1-387`'s footnotes) has every box on its own line,
   needs no shift, and its bands are ruled covered by the box beside them.
 
-Then `reading accept REF … --commit`: the pages go into the text at `#llm`, and nothing
-waits for a human. **Accept a batch before dispatching the next**: the next lookup sees
+Then `reading accept REF … --by model:NAME --commit`, NAME being the readers' model: the
+pages go into the text at `#llm`, their misprints and kept spellings into the rulings, and
+nothing waits for a human. **Accept a batch before dispatching the next**: the next lookup sees
 its words, as unconfirmed ones.
 
 ## What the editor is brought

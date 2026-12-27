@@ -21,7 +21,7 @@ back to `--root .` (1-058–062).
    identical; stagger the first by about ten seconds so it writes the cache the
    rest read.
 3. `uv run harness reading reconcile 1-026 …` says which came back.
-4. Check what came back, then `reading accept … --commit` it and bring the editor what
+4. Check what came back, then `reading accept … --by model:NAME --commit` it and bring the editor what
    is left (SKILL.md). **Accept a batch before dispatching the next**: its words are what
    the next batch's lookup sees.
 

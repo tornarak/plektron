@@ -56,8 +56,9 @@ context.
 2. **`harness reading blind PP-NNN ...`**, and send each page's prompt to one
    `blind-reader`, unedited: it reads the words the page's reader kept (`as_printed`) or
    doubts (`doubt`), told nothing. Run it again when they return.
-3. **`harness reading accept PP-NNN ... --commit`**: the pages go into the text at `#llm`,
-   and nothing waits for a human. It refuses a page with a question of `check`'s still open
+3. **`harness reading accept PP-NNN ... --by model:NAME --commit`**, NAME being the readers'
+   model: the pages go into the text at `#llm`, what the readers judged beside the lines into
+   the rulings, and nothing waits for a human. It refuses a page with a question of `check`'s still open
    or print no line holds; send that page back to a reader rather than answering for it.
    **Accept a batch before dispatching the next**: the next lookup sees its words.
 4. **`harness reading doubts --all`** is what is left for the editor. Bring it to them in

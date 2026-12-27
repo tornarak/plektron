@@ -7,6 +7,9 @@ attestation names `gt/ocr/`, and would cite a model's reading in there as checke
 asks a reader about a comma the draft lacks, a new word near a known one, a word changed
 from the draft; a page whose reader has not answered is refused, by line. A line the editor
 has answered for (`doubts.answer`) is laid over the reading.
+
+What the reader judged beside the lines becomes rulings with it (`land`), under the
+reader's name: no later pass opens the scan again to find it out.
 """
 from __future__ import annotations
 
@@ -54,6 +57,52 @@ def accept(ref: str, root: Path = Path("."), store: str = "mz/ocr", commit: bool
         raise ValueError(f"{ref}: {len(asked)} question(s) `harness reading check {ref}` "
                          f"asks are not answered: {said}{'; …' if len(asked) > 4 else ''}")
     return _lay(ref, root, store, commit=True) if commit else rep
+
+
+def to_land(ref: str, root: Path = Path("."), store: str = "mz/ocr"
+            ) -> tuple[dict[str, list[dict]], set]:
+    """The rulings this page's reader made that are not in the database, and the
+    `as_printed` ones among all of theirs that a second reader agrees with. A place already
+    ruled on keeps its ruling, whatever this reader says."""
+    from . import rulings_db as db
+    from .judgements import rulings
+    ref = norm_ref(ref)
+    ids = {r["index"]: r["line_id"]
+           for r in page_lines(alto_for_lines(ref, root, store), root, ref=ref)}
+    rows, agreed = rulings(ref, root, ids)
+    new = {}
+    for table, said in rows.items():
+        there = {db.key(table, r) for r in db.stored(root, table)}
+        if fresh := {db.key(table, r): r for r in said if db.key(table, r) not in there}:
+            new[table] = list(fresh.values())
+    return new, agreed
+
+
+def land(refs: list[str], root: Path, by: str, store: str = "mz/ocr") -> dict:
+    """Put what the readers of these accepted pages judged into the rulings, under `by`:
+    `{landed, left}`, the rows by table and why each of the rest could not go in. An
+    `as_printed` a second reader agreed with is marked read over, `by` with `/blind` after
+    it: another agent, told nothing, though it may be the same model."""
+    from . import rulings_db as db
+    rows: dict[str, dict] = {}
+    left, agreed = [], set()
+    for ref in refs:
+        new, same = to_land(ref, root, store)
+        agreed |= same
+        for table, some in new.items():
+            for r in some:
+                if why := db.misplaced(root, table, r):
+                    left.append({"ref": ref, "table": table, "why": why})
+                else:
+                    rows.setdefault(table, {})[db.key(table, r)] = r
+    given = {t: list(rs.values()) for t, rs in rows.items()}
+    if given and (bad := db.write(root, given, by)["errors"]):
+        raise ValueError("no ruling went in: " + "; ".join(bad))
+    names = [db.row_name(root, "as_printed", r) for r in db.stored(root, "as_printed")
+             if (r["line"], r["form"]) in agreed and r["by"] == by and r["review"] == "mz"]
+    if names:
+        db.review(root, f"{by}/blind", "as_printed", names)
+    return {"landed": {t: len(rs) for t, rs in given.items()}, "left": left}
 
 
 def _lay(ref: str, root: Path, store: str, commit: bool) -> dict:

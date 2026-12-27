@@ -14,6 +14,7 @@ import unicodedata
 from pathlib import Path
 
 from . import keying
+from .judgements import is_native, keeps_a_mark
 from .proposal_check import _said, _value
 from .readings import text_source
 from .refs import norm_ref
@@ -51,17 +52,9 @@ def asked(ref: str, root: Path = Path(".")) -> list[dict]:
     for i, rec in lines.items():
         for printed, corrected in (rec.get("misprint") or {}).items():
             if (i, _nfd(printed)) not in ruled:
-                native = _native(printed, rec, root)
+                native = is_native(printed, rec, root)
                 ask("native misprint" if native else "misprint", i, printed, other=corrected)
     return sorted(out, key=lambda q: (ASKS.index(q["ask"]), int(q["line"])))
-
-
-def _native(printed: str, rec: dict, root: Path) -> bool:
-    """Is it a native word: one that bears the notation, or that the reader lists?"""
-    from .detectors import EDGE_PUNCT, bears_inventory
-    words = {w.strip(EDGE_PUNCT) for w in _nfd(printed).split()}
-    return (bears_inventory(_nfd(printed), keying.rules(root))
-            or bool(words & set(_nfd(rec.get("native") or "").split())))
 
 
 def _ruled(ref: str, root: Path) -> set[tuple[int, str]]:
@@ -173,7 +166,20 @@ def answer(ref: str, line: int, root: Path = Path("."), text: str | None = None,
     # Written even where the text stands: the page built from it now says whose it is.
     if not boxed:
         write_tree(tree, path)
+    _keep_as_printed(ref, line, rec["line_id"], now, root)
     return rep | {"line": line, "written": True}
+
+
+def _keep_as_printed(ref: str, line: int, line_id: str, now: str, root: Path) -> None:
+    """A word the reader said is printed so, a second read otherwise, and the editor's
+    answer leaves standing: it is as printed on their word, and no check asks again."""
+    from . import rulings_db as db
+    said = load_proposal(ref, root).get(line, {})
+    split = {_nfd(w["form"]) for w in kept(ref, root)
+             if int(w["line"]) == line and w["agrees"] is False}
+    for form, why in (said.get("as_printed") or {}).items():
+        if (f := _nfd(form)) in split and f in now and not keeps_a_mark(f, now):
+            db.rule(root, "as_printed", {"line": line_id, "form": f, "note": why})
 
 
 def rule(ref: str, line: int, root: Path, said: str, meant: bool, note: str = "",

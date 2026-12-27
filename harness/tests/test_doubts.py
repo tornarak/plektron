@@ -78,6 +78,17 @@ def test_an_answer_is_kept_on_its_line_and_goes_into_the_text(root):
     assert text(root)[2] == "a settled line"
 
 
+@pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+def test_a_kept_word_the_editor_lets_stand_is_as_printed_on_their_word(root):
+    _line_text(root, 2, "a doubtfui line", as_printed={"doubtfui": "an i, seen at 2x"})
+    db.create(root)
+    accept(REF, root, commit=True)
+    second(root, 2, "doubtfui", "a doubtful line")
+    answer(REF, 2, root, commit=True)
+    got, = db.read(root, "as_printed")
+    assert (got["form"], got["by"], got["review"]) == ("doubtfui", "ed", "ed")
+
+
 def test_a_line_can_be_answered_as_it_stands(root):
     accept(REF, root, commit=True)
     answer(REF, 2, root, commit=True)

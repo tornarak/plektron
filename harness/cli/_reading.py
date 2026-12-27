@@ -632,10 +632,13 @@ def register(cli):
     p = _store(refs_arg(add("accept", help="put a page's reading into the text, in "
               "llm/ocr/, for `tei generate` to build at #llm. Nothing waits for a human, "
               "and a page is refused while `reading check` has a question its reader has "
-              "not answered, or a printed line is missing. Never into gt/ocr/. Report by "
+              "not answered, or a printed line is missing. Never into gt/ocr/. What the "
+              "reader judged beside the lines goes into the rulings with it. Report by "
               "default"),
               all_="every page holding a proposal and no gt/ocr/ page"))
-    opt(p, "--commit", is_flag=True, help="write llm/ocr/; report otherwise")
+    opt(p, "--by", default=None, metavar="model:NAME", help="who read these pages: the "
+        "maker of the rulings that go in. Needed with --commit where there are any")
+    opt(p, "--commit", is_flag=True, help="write llm/ocr/ and the rulings; report otherwise")
 
     p = refs_arg(add("doubts", help="what is still asked of the editor: `letters`, where a "
                 "second reader told nothing read a word otherwise; `native misprint`, whose "
@@ -1062,7 +1065,8 @@ def run_key(a) -> int:
 
 
 def run_accept(a) -> int:
-    from ..accept import accept, waiting
+    from ..accept import accept, land, to_land, waiting
+    from ..rulings_db import MAKER
 
     refs = page_refs(a) or waiting(a.root)
     # `check`'s indexes, built once for the run. Two pages of one batch are one witness.
@@ -1084,12 +1088,23 @@ def run_accept(a) -> int:
                 ready.append((r, lay(r, False)))
             except (ValueError, OSError) as e:
                 refused.append({"ref": r, "why": str(e)})
-    if a.commit and (not refused or a.all):
+    said = {r: sum(map(len, to_land(r, a.root, _store_dir(a))[0].values()))
+            for r, _ in ready}
+    write = a.commit and (not refused or a.all)
+    if write and any(said.values()) and not (a.by and a.by != "ed" and MAKER.fullmatch(a.by)):
+        raise click.UsageError(f"{sum(said.values())} ruling(s) go in with these pages: "
+                               "say who read them, --by model:NAME")
+    left = []
+    if write:
         with progress("accepting") as tick:
             ready = [(r, lay(r, True)) for r, _ in ptrack(ready, tick)]
+        if a.by:
+            left = land([r for r, _ in ready], a.root, a.by, _store_dir(a))["left"]
     if ready:
-        out(a, [rep | {"read": len(rep["read"]), "answered": len(rep["answered"])}
-                for _, rep in ready], "pages")
+        out(a, [rep | {"read": len(rep["read"]), "answered": len(rep["answered"]),
+                       "rulings": said[r]} for r, rep in ready], "pages")
+    if left:
+        out(a, left, "rulings that could not go in")
     if refused:
         out(a, refused, "refused")
         return verdict(a, 1, f"{len(refused)} page(s) refused")

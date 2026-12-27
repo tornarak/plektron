@@ -733,7 +733,8 @@ in this module trains anything; `assemble` reports the invocations and runs none
 of them. The loop and its judgement are `.claude/skills/train-ocr/`.
 
 **`accept.py`** — a page's reading put into the text at `#llm` (`reading accept`): refused
-while `reading check` has a question its reader has not answered.
+while `reading check` has a question its reader has not answered. `land` puts what the
+reader judged beside the lines into the rulings, one batch for all the pages accepted.
 
 **`doubts.py`** — what is still asked of the editor about a reading (`reading doubts`) and
 the editor's answer, kept on its line and written into the page (`reading answer`). A line
@@ -1085,7 +1086,8 @@ reads through `entities.form_variants` (`docs/edition.md`, "A Russian row reache
 every case of its word").
 
 **`judgements.py`** — what a reader judges about a line, as fields beside it (`misprint`,
-`as_printed`, `language` …): their spelling, and each held against the line.
+`as_printed`, `language` …): their spelling, each held against the line, and which of them
+are rulings (`rulings`).
 
 **`strips.py`** — one word cut out of its line. `write_pairs` sets a new word over the known
 one it is close to, and shows back an ordinary word the reader changed from the draft

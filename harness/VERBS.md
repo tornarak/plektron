@@ -1210,6 +1210,7 @@ Exit 1 if any ref's source resolves to the ground truth that proposal produced â
 **Exit** 0; 2 for a page in no text yet, a line it does not have, a mark the notation does not allow, or a misprint that does not stand once on its line.
 **Note** **the editor's alone**: no reader may run it. A session runs it with what the editor said.
 **Note** the English of a *Materials* paragraph is filed under its Russian, so a corrected line leaves that paragraph's English to be filed again (`translation pending`).
+**Note** a word the reader kept, which a second reader read otherwise and the answer leaves standing, becomes an `as_printed` row of the editor's, so no check asks about it again.
 ```
 LINE                             the line's index
 --text TEXT                      what the line reads, a rare letter by its {key}
@@ -1221,16 +1222,19 @@ LINE                             the line's index
 ```
 
 ### reading accept [REF ...]
-**Does** puts a page's reading into the text, in `llm/ocr/`, for `tei generate` to build at `#llm` (`harness/accept.py`). The proposal supplies every line, and a line the editor has answered for is laid over it. The table counts both: `read` lines and `answered` ones.
-**Reads** `review/PP-NNN/proposal.json`, `review/PP-NNN/decision.json`, the `--store` store, `gt/lines/`, `scans/`, both `_ink_exempt.json` layers, and what `reading check` reads. **Writes** `llm/ocr/` under `--commit`; `written` is false where the page already said exactly this, and the file is left alone. Never `gt/ocr/`, and no review file.
+**Does** puts a page's reading into the text, in `llm/ocr/`, for `tei generate` to build at `#llm` (`harness/accept.py`). The proposal supplies every line, and a line the editor has answered for is laid over it. The table counts both: `read` lines and `answered` ones, and the `rulings` that go in with the page.
+**Reads** `review/PP-NNN/proposal.json`, `review/PP-NNN/decision.json`, the `--store` store, `gt/lines/`, `scans/`, both `_ink_exempt.json` layers, and what `reading check` reads. **Writes** `llm/ocr/` and the rulings database under `--commit`; `written` is false where the page already said exactly this, and the file is left alone. Never `gt/ocr/`, and no review file.
 **Exit** 1 when any page is refused; 0 otherwise. Under `--all` a refused page is listed and the rest are written; with refs named, one refusal writes nothing.
 **Note** **nobody's leave is needed, and no question may be open.** A page is refused, by line, while `reading check` has a defect its reader has not answered. The advisories hold nothing.
+**Note** **what the reader judged beside the lines becomes rulings** (`judgements.rulings`), by `--by`: a `misprint`, an `as_printed`, `swapped` lines, a word `broken` with no hyphen, and a `language` other than the one the word is ruled to be, which holds on that line alone. An `as_printed` a second reader agreed with is marked read over, so it counts; the name is `--by`'s with `/blind` after it. A place already ruled keeps its ruling. One the text no longer fits is listed, and the rest go in.
+**Note** **four things wait instead**: a misprint in a native word and a word two readers read differently, for the editor (`reading doubts`); an `as_printed` that only keeps the mark a line ends on, which answers the check and is no odd spelling; and what the page says of a word (`language`, `meaning`, `breakdown`), for whoever rules the word.
 **Note** **a page whose scan shows print no line holds is refused** (`lines.missing_print`), and so is one with no scan. A line missing from the machine's text is missing from the reading made of it, so nothing that compares the two can tell. The refusal gives each band's place; in `reading add` the line gets its box, or `reading omit` says what the mark is. With every sixth line of the checked pages left out, it saw 99.6% of them on *The Chukchee* and 98.9% on the *Materials*. On the machine's own lines it holds 22 of 717 pages, 20 of them truly short of print, and 21 of 451, most for text whose box sits off its line (2026-12-26).
 **Note** a page `gt/ocr/` holds is refused: it is built from checked text.
 ```
 --all                 every page holding a proposal and no gt/ocr/ page
 --store {gt,mz}       which store supplies the line geometry [mz]
---commit              write llm/ocr/; report otherwise
+--by model:NAME       who read these pages; needed with --commit where rulings go in
+--commit              write llm/ocr/ and the rulings; report otherwise
 --root --json --toon --pager
 ```
 

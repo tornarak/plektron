@@ -957,7 +957,7 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
         for t in asked:
             for given in rows[t]:
                 k = key(t, given)
-                was, what = after[t].get(k), f"{t} {_name(root, t, given)}"
+                was, what = after[t].get(k), f"{t} {row_name(root, t, given)}"
                 answer = [c for c in _asked(t) if c in given]
                 replaces = change or (put and was is not None)
                 if change and was is None:
@@ -1007,11 +1007,11 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
             for k, why in sorted(_bad_words(after["dictionary"], set(touched["dictionary"]),
                                             ruled).items()):
                 r = after["dictionary"][k]
-                errors.append(f"dictionary {_name(root, 'dictionary', r)}: {why}")
+                errors.append(f"dictionary {row_name(root, 'dictionary', r)}: {why}")
         if any(r["entity"] != "none" for r in rows.get("entity_link", ())):
             from .entities import load
             known = load(root)
-            errors += [f"entity_link {_name(root, 'entity_link', r)}: no entry {r['entity']}"
+            errors += [f"entity_link {row_name(root, 'entity_link', r)}: no entry {r['entity']}"
                        for r in rows["entity_link"] if r["entity"] not in ("none", *known)]
         errors += [f"{t}: {why}" for t in asked
                    if touched[t] and (why := clash(t, list(after[t].values())))]
@@ -1066,7 +1066,7 @@ def key(table: str, r: dict) -> tuple[str, ...]:
     return tuple(c.lower() for c in k) if table == "hyphen" else k
 
 
-def _name(root: Path, table: str, r: dict) -> str:
+def row_name(root: Path, table: str, r: dict) -> str:
     """How a row is named on the command line: its key's cells with `/` between, a form or
     a word by its key."""
     from .names import key_of, keyed
@@ -1083,7 +1083,7 @@ def _name(root: Path, table: str, r: dict) -> str:
 
 def withdraw_row(root: Path, table: str, r: dict, by: str) -> None:
     """Take out the one row in hand (`withdraw`), or say why it stays."""
-    if errors := withdraw(root, table, [_name(root, table, r)], by)["errors"]:
+    if errors := withdraw(root, table, [row_name(root, table, r)], by)["errors"]:
         raise DbError("; ".join(errors))
 
 
@@ -1093,7 +1093,7 @@ def _unbraced(s: str) -> str:
 
 def named(root: Path, table: str, rows: list[dict]) -> list[dict]:
     """Rows with the name each is asked for by, first."""
-    return [{"row": _name(root, table, r), **r} for r in rows]
+    return [{"row": row_name(root, table, r), **r} for r in rows]
 
 
 def _insert(table: str, rows: list[dict]) -> list[str]:
@@ -1127,7 +1127,7 @@ def _update(table: str, r: dict) -> str:
 def _named(c: Copy, root: Path, table: str, names: list[str]) -> tuple[list[dict], list[str]]:
     """The rows `names` name, and why each of the rest names none. Read off the table, not
     the book: a ruling on a word the text no longer has must still be reachable."""
-    by_name = {_name(root, table, r): r for r in c.of(table, layout.stem(root))}
+    by_name = {row_name(root, table, r): r for r in c.of(table, layout.stem(root))}
     rows, errors = [], []
     for n in names:
         n = _unbraced(n.strip())
@@ -1191,12 +1191,12 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
     with _alone(root) as d:
         c = _fresh(d)
         rows, errors = _named(c, root, table, names)
-        errors += [f"{table} {_name(root, table, r)}: ratified, so only the editor "
+        errors += [f"{table} {row_name(root, table, r)}: ratified, so only the editor "
                    "withdraws it"
                    for r in rows if r["review"] == "ed" and by != "ed"]
         if table == "dictionary":
             gone = {r["form"] for r in rows}
-            errors += [f"dictionary {_name(root, table, r)} is a spelling of {r['word']}: "
+            errors += [f"dictionary {row_name(root, table, r)} is a spelling of {r['word']}: "
                        "withdraw it too, or change its word"
                        for r in c.of(table, layout.stem(root))
                        if r["word"] in gone and r["form"] not in gone]
@@ -1229,7 +1229,7 @@ def log(root: Path, table: str, name: str) -> list[dict]:
     for r in got:
         side = "from" if r["diff_type"] == "removed" else "to"
         row = {c: r.get(f"{side}_{c}") or "" for c in (*t.key, *t.answer, *_SHARED)}
-        if _name(root, table, row) == name:
+        if row_name(root, table, row) == name:
             out.append({"date": r["date"][:19], "did": r["diff_type"],
                         **{c: row[c] for c in (*t.answer, *_SHARED)}, "in": r["message"]})
     return out
