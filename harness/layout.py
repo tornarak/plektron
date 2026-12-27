@@ -40,9 +40,9 @@ STEM_RE = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z][a-z0-9]*)*$")
 #: What a manifest may say about going public: `edition` publishes the text's
 #: `tei/`, and absent keeps it off the site.
 PUBLISH = frozenset({"edition", None})
-#: The agents a text's reading pass may dispatch, by their file under `.claude/agents/`.
-#: Closed, because `dispatch` holds one track for each.
-READERS = frozenset({"groundtruth-reader", "materials-reader"})
+#: An agent's name, its file under `.claude/agents/`. Whether a pass dispatches it is
+#: `dispatch.reading_tracks`' question.
+READER_RE = re.compile(r"^[a-z][a-z0-9-]*$")
 DEFAULT_READER = "groundtruth-reader"
 #: A figure by its leaf and the zone's suffix, as `/fig/{ref}/{key}.png` names one.
 FIG_RE = re.compile(r"^\d+-\d+/\w+$")
@@ -127,9 +127,9 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
                        f"\"sample\": the share of {unit} a human checks, "
                        "\"max_error\": the error rate that stops it}, both between "
                        f"0 and 1, or absent; got {pub!r}")
-    if rec.get("reader", DEFAULT_READER) not in READERS:
+    if not READER_RE.match(str(rec.get("reader", DEFAULT_READER))):
         _refuse(p, f"`reader` names the agent this text's reading pass dispatches, "
-                   f"one of {sorted(READERS)}, or absent for {DEFAULT_READER}; "
+                   f"by its file's name, or absent for {DEFAULT_READER}; "
                    f"got {rec['reader']!r}")
     for field_ in ("masterless", "omit"):
         for ref in rec.get(field_, ()):
@@ -211,7 +211,7 @@ def hyphen_leads(root: Path) -> bool:
 
 
 def reader(root: Path) -> str:
-    """The agent this text's reading pass dispatches (`READERS`)."""
+    """The agent this text's reading pass dispatches (`dispatch.reading_tracks`)."""
     return project(root).get("reader", DEFAULT_READER)
 
 

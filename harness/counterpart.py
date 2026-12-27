@@ -30,6 +30,8 @@ from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 
+from .langs import is_tier1
+
 CONFIG = "config/counterpart.json"
 #: More spellings than this from one form means the table is too loose to say
 #: anything; the form is matched on the near test alone.
@@ -48,6 +50,7 @@ class CounterpartError(ValueError):
 @dataclass(frozen=True)
 class Table:
     text: str                       # the other text's directory, beside this one
+    lang: str                       # the language whose spelling the pairs respell
     pairs: dict[str, tuple[str, ...]]   # Materials sequence -> its spellings there
     obscure: frozenset[str]         # the other notation's obscure vowels
     vowels: frozenset[str]          # this side's vowels, once reduced
@@ -86,6 +89,10 @@ def _load(path: str, _mtime: int) -> Table:
     if not (isinstance(text, str) and text and "/" not in text):
         raise CounterpartError(f"{p}: `text` is the other text's directory name, "
                                f"beside this one; got {text!r}")
+    lang = d.get("lang")
+    if not is_tier1(lang):
+        raise CounterpartError(f"{p}: `lang` is the native language the pairs respell, "
+                               f"a harness/langs.py code; got {lang!r}")
     if not isinstance(pairs, dict) or not pairs:
         raise CounterpartError(f"{p}: `pairs` maps a sequence to its spellings")
     why = d.get("_why", {})
@@ -103,7 +110,7 @@ def _load(path: str, _mtime: int) -> Table:
         out[src] = tuple("" if s == "∅" else _nfd(s) for s in dst.split()) or ("",)
     obscure = frozenset(d.get("obscure", ""))
     vowels = frozenset(d.get("vowels", "aeiouɪɵᴇᴀ"))
-    t = Table(text, out, obscure, vowels, p)
+    t = Table(text, lang, out, obscure, vowels, p)
     elements = _elements(d.get("elements", {}), p)
     short = frozenset(reduce(s) for e in elements.values()
                       for s in spellings(e["form"], t))

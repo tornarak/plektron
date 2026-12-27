@@ -1,5 +1,7 @@
 # Dispatching the *Materials* reading to subagents
 
+<!-- reader: materials-reader -->
+
 The text's manifest names its reader (`project.json` `"reader":
 "materials-reader"`), so `ocr queue`, `ocr claim` and `ocr reconcile` run this
 track, not *The Chukchee*'s. The queue, the claims and the shared prompt are the

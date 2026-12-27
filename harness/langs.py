@@ -8,8 +8,10 @@ nothing from this package** and is a declared leaf (`test_leaf_modules`): `valid
 for Chukchi. `tei generate` writes this string into `xml:lang`, and
 `edition/authorities.json` carries it in its `lang` field.
 
-**`tier1` is the firewall's question, not a linguistic one**: the languages the book
-renders in its own ambiguous notation, so that the inventory and the ASCII policy hold.
+**`tier1` is the firewall's question, not a linguistic one**: the languages a book renders
+in its own ambiguous notation, so that the inventory and the ASCII policy hold. That is
+every language but those the books are written and cited in, which are set in their own
+spelling. So the flag is one for every text, and a volume on another people changes nothing.
 Where the source does not distinguish members of a family, neither does this: `ypk` is a
 family's code and `ipk` a macrolanguage's on purpose.
 
@@ -42,11 +44,12 @@ LANGS: dict[str, tuple[str, bool]] = {
     # Named by the book as a language of its own ("Its Kerek name is"). Not `kpy`.
     "krk": ("Kerek", True),
     # The neighbouring languages the book names peoples by.
-    "ale": ("Aleut", False),
-    "evn": ("Evenki (the book's “Tungus”)", False),
-    "niv": ("Nivkh (the book's “Gilyak”)", False),
-    "sah": ("Sakha (Yakut)", False),
-    # The languages the book itself is written and cited in.
+    "ale": ("Aleut", True),
+    "evn": ("Evenki (the book's “Tungus”)", True),
+    "niv": ("Nivkh (the book's “Gilyak”)", True),
+    "sah": ("Sakha (Yakut)", True),
+    # The languages of print: what the books are written and cited in. The only ones not
+    # Tier-1.
     # `edition/authorities.json` attests ru, en, de and sv; `la` is the binomials.
     "de": ("German", False),
     "en": ("English", False),

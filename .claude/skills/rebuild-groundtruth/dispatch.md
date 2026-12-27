@@ -1,5 +1,7 @@
 # Dispatching the pass to subagents
 
+<!-- reader: groundtruth-reader -->
+
 The reading half of this pass parallelises cleanly and the adjudication half does
 not. One agent per page, each stopping at a normalized `proposal.json`; the human
 then reviews the pages one at a time. `2-045`/`2-046`/`2-047` were run this way,
@@ -612,9 +614,9 @@ was restating the ref four times over to say things derivable from it.
     second: one reader, one page.
 
     What the survey found:
-      - `mz/ocr/chukchi-{ref}.xml` exists — {lines} lines over {zones} zones.
+      - `mz/ocr/{stem}.xml` exists — {lines} lines over {zones} zones.
         `harness ocr predict` has been run for you, in the parent.
-      - `gt/ocr/chukchi-{ref}.xml` does not exist.{note}
+      - `gt/ocr/{stem}.xml` does not exist.{note}
       - So this is a **restoration**, and every ALTO verb you run carries
         `--store mz`.
       - {figures}

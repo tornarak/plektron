@@ -13,6 +13,7 @@ from __future__ import annotations
 import click
 
 from ..dispatch import sync_all
+from ..layout import repo_root
 from ..usage import (
     PLANS,
     batch,
@@ -125,7 +126,7 @@ def run_sync(a) -> int:
              "stale": "ABSENT" if not r["exists"] else len(r["updated"]),
              "sources": ", ".join(r["updated"]) or "—",
              "commit": bool(a.commit)}
-            for r in sync_all(a.root, commit=a.commit)], name="transclusions")
+            for r in sync_all(repo_root(), commit=a.commit)], name="transclusions")
     return 0
 
 

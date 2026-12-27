@@ -18,9 +18,11 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections.abc import Mapping
 from html import escape
 from html import unescape as html_unescape
 from pathlib import Path
+from types import MappingProxyType
 
 from lxml import etree
 
@@ -46,6 +48,8 @@ NOTE_DIGITS = {m: str(i) for i, m in enumerate(NOTE_MARKERS)}
 LEXICON_LANGS = TIER1
 
 _TAGS = re.compile(r"<[^>]+>")
+#: A block with no native form in it (`_native_forms`).
+_NO_FORMS: Mapping[str, str] = MappingProxyType({})
 
 
 def _lang_attr(lang: str) -> str:
@@ -1174,7 +1178,7 @@ class Renderer:
             return (f'<span class="untranslated"{_lang_attr(_text_lang(el))}>{html}</span>'
                     if src and _prose_outside_foreign(el) else html)
         self.translated_n += 1
-        forms = self._chukchi_forms(el)
+        forms = self._native_forms(el)
         self._take_mentions(el)
         english, html = _visible_backrefs(self._english_noted(en, forms), html)
         errata, html = _errata_beside(html)
@@ -1227,7 +1231,7 @@ class Renderer:
             # space. Verse keeps them, and so does a footnote, where Bogoras prints a
             # document line for line (1-048).
             paras = [re.sub(r"[ \t]*\n[ \t]*", " ", p) for p in paras]
-        forms = self._chukchi_forms(el)
+        forms = self._native_forms(el)
         self._take_mentions(el)
         errata, html = _errata_beside(html)
         last = len(paras) - 1
@@ -1240,13 +1244,13 @@ class Renderer:
         return (f'<{outer} class="tr">' + english
                 + wrap(tag, "src", lang, html) + f"</{outer}>")
 
-    def _chukchi_forms(self, el) -> list[str]:
-        """The Chukchi forms of block `el` as its English carries them (the stem
-        before `’`, which the translation gate holds the English to), longest
-        first. A nested note is a unit of its own and is left to it."""
-        out = []
+    def _native_forms(self, el) -> dict[str, str]:
+        """`form -> language tag`, the native forms of block `el` as its English carries
+        them (the stem before `’`, which the translation gate holds the English to),
+        longest first. A nested note is a unit of its own and is left to it."""
+        out: dict[str, str] = {}
         for f in el.iter(f"{{{TEI_NS}}}foreign"):
-            if f.get(XML_LANG) != "ckt":
+            if not is_tier1(f.get(XML_LANG)):
                 continue
             a, nested = f.getparent(), False
             while a is not None and a is not el:
@@ -1256,16 +1260,16 @@ class Renderer:
                 continue
             s = self.stem(unicodedata.normalize("NFD", "".join(f.itertext())).strip())
             if s:
-                out.append(s)
-        return sorted(dict.fromkeys(out), key=len, reverse=True)
+                out.setdefault(s, f.get(XML_LANG))
+        return dict(sorted(out.items(), key=lambda x: -len(x[0])))
 
-    def _counterpart(self, form: str) -> str:
+    def _counterpart(self, form: str, lang: str) -> str:
         """What is set after `form`'s first occurrence on the page: its spelling in
         the other text, marked by what it is. Empty where there is none to show."""
         if form in self.cp_shown:
             return ""
         self.cp_shown.add(form)
-        r = self.counterparts(form)
+        r = self.counterparts(form, lang)
         if not r:
             return ""
         sp, n = escape(r["spelling"]), r.get("pages", 0)
@@ -1292,7 +1296,7 @@ class Renderer:
         return (f' <span class="cp cp-{r["status"]}" lang="ckt-Latn" '
                 f'title="{escape(title)}">⟨{inner}⟩</span>')
 
-    def _english_noted(self, en: str, forms: list[str] = ()) -> str:
+    def _english_noted(self, en: str, forms: Mapping[str, str] = _NO_FORMS) -> str:
         """The English without its notes, which are held for the end of the
         paragraph (`_notes_after`): a translator's `⟦Tr. …⟧`, the editor's
         `⟦Ed. …⟧`, and a model's draft of one, `⟦Ed? …⟧` (`translation.INLINE_NOTE`).
@@ -1345,8 +1349,8 @@ class Renderer:
         self.refs += WIKILINK.findall(words)
         return inline_html(words, self.entity_store or {}, self.base)
 
-    def _english_plain(self, seg: str, forms: list[str]) -> str:
-        """A stretch of English with no entity link in it, escaped, each Chukchi
+    def _english_plain(self, seg: str, forms: Mapping[str, str]) -> str:
+        """A stretch of English with no entity link in it, escaped, each native
         form followed by its counterpart (`_counterpart`) where the page sets one."""
         text = escape(seg)
         if forms:
@@ -1354,24 +1358,27 @@ class Renderer:
             # possessive after it stays on it ("Ку́ркыl’s ⟨Kuˊrkɪl⟩").
             alt = "|".join(re.escape(escape(f)) for f in forms)
             pat = re.compile(rf"(?<![\w\u0300-\u036f])({alt})(?![\w\u0300-\u036f])((?:’|')s\b)?")
-            text = pat.sub(lambda m: self._english_form(html_unescape(m.group(1)))
-                           + (m.group(2) or "")
-                           + (self._counterpart(html_unescape(m.group(1)))
-                              if self.counterparts else ""), text)
+
+            def native(m: re.Match) -> str:
+                form = html_unescape(m.group(1))
+                lang = forms[form]
+                return (self._english_form(form, lang) + (m.group(2) or "")
+                        + (self._counterpart(form, lang) if self.counterparts else ""))
+            text = pat.sub(native, text)
         return text
 
-    def _english_form(self, form: str) -> str:
-        """A Chukchi form the English keeps verbatim, set as the source sets it:
+    def _english_form(self, form: str, lang: str) -> str:
+        """A native form the English keeps verbatim, set as the source sets it:
         a link to its lexicon card where it has one (`_tier1`'s `a.lex`), else the
         form's span. Not counted in `self.forms`: the source's occurrence is the one the
         lexicon counts."""
-        title = escape(_lang_title("ckt"))
+        title, tag = escape(_lang_title(lang)), escape(lang)
         key = self.stem(unicodedata.normalize("NFD", form))
         if self.known is not None and key in self.known and not self.in_head:
-            return (f'<a class="tier1 lex" lang="ckt" '
+            return (f'<a class="tier1 lex" lang="{tag}" '
                     f'href="{self.base}/{addresses.lexicon(key)}" '
                     f'data-key="{escape(key)}" title="{title}">{escape(form)}</a>')
-        return f'<span class="tier1" lang="ckt" title="{title}">{escape(form)}</span>'
+        return f'<span class="tier1" lang="{tag}" title="{title}">{escape(form)}</span>'
 
     def _english_links(self, en: str) -> tuple[str, list[tuple[int, int, dict]]]:
         """The English with its entity markers reduced to their words, and
@@ -1399,11 +1406,11 @@ class Renderer:
         out.append(en[pos:])
         return "".join(out), spans
 
-    def _english(self, en: str, forms: list[str] = ()) -> str:
+    def _english(self, en: str, forms: Mapping[str, str] = _NO_FORMS) -> str:
         """The English, escaped, with each raised note marker linked to its note,
         as the source's own markers are (`el_ref`), each entity link the source
         carries set over the words its marker wraps (`_english_links`), and each
-        Chukchi form followed by its counterpart."""
+        native form followed by its counterpart."""
         en, links = self._english_links(unicodedata.normalize("NFD", en))
         parts, pos = [], 0
         for start, end, mention in links:
@@ -1417,10 +1424,10 @@ class Renderer:
                 f'href="{escape(f"{self.base}/{addresses.entity(ref)}")}" '
                 f'data-ref="{escape(ref)}" data-type="" '
                 f'title="{escape(why)}">{escape(seg)}</a>')
-            # A Chukchi form that is also a name keeps its counterpart, set
+            # A native form that is also a name keeps its counterpart, set
             # after the link rather than inside it: no anchor inside an anchor.
             if seg in forms and self.counterparts:
-                parts.append(self._counterpart(seg))
+                parts.append(self._counterpart(seg, forms[seg]))
             pos = end
         parts.append(self._english_plain(en[pos:], forms))
         text = "".join(parts)

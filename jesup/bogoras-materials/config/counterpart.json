@@ -1,6 +1,7 @@
 {
  "_about": "How the 1900 Materials' native forms are spelled in The Chukchee's notation, for matching a form against that text's ratified index (harness/counterpart.py; docs/multitext.md, \"Counterparts in The Chukchee\"). One author made both books from one set of notes, so the correspondence is expected to be regular. A spelling list is space separated; \u2205 is a letter the other notation omits. A counterpart is a witness against a misreading, never a source.",
  "text": "bogoras-chukchi",
+ "lang": "ckt",
  "obscure": "\u1d00\u1d07\u026a",
  "_obscure": "The key's obscure vowels (keying_spec \u00a72): matched against any vowel, as a near miss only.",
  "vowels": "aeiou\u0275\u00e4\u026a\u1d07\u1d00",

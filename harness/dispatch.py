@@ -34,6 +34,8 @@ from .marks import HandleTableError, MarksConfigError
 from .refs import norm_ref
 
 DOC = Path(".claude/skills/rebuild-groundtruth/dispatch.md")
+# A reading pass's `dispatch.md` names its agent on a line of its own.
+READER = re.compile(r"^<!-- reader: (\S+) -->$", re.MULTILINE)
 # The page block, rendered by `claim` — everything true of one page in particular.
 BEGIN, END = "<!-- prompt:begin -->", "<!-- prompt:end -->"
 # The prompt itself, printed by `queue` and sent to every reader unedited.
@@ -185,12 +187,9 @@ def _nearby_lines(r: str, root: Path) -> str:
     return near
 
 
-def _refuse_unreadable(s: dict, r: str, root: Path,
-                       remedy: str | None = None) -> None:
-    """`Unready` for a page no reader can be sent at, naming the remedy:
-    shared by both reading tracks, since a reading needs the same stores
-    whichever pass makes it. `remedy` replaces the no-`mz/ocr/` advice for a
-    text whose `mz/ocr/` is not a prediction."""
+def _refuse_unreadable(s: dict, r: str, root: Path) -> None:
+    """`Unready` for a page no reader can be sent at, naming the remedy. The same for
+    every reading pass, since a reading needs the same stores whoever makes it."""
     if not s["zones"]:
         raise Unready(
             f"{r}: no gt/zones/{stem_for(r, root)}.xml — not a keyed text page, so a "
@@ -212,9 +211,9 @@ def _refuse_unreadable(s: dict, r: str, root: Path,
         raise Unready(
             f"{r}: nothing in mz/ocr/ — an agent sent at it has no line indices to "
             f"key against and will stall or invent a numbering. "
-            + (remedy or f"Run `uv run harness ocr predict {r}` first, in the "
-               "parent: it wants the GPU, and several agents racing for it is "
-               "slower than one loop."))
+            f"Run `uv run harness ocr predict {r}` first, in the parent: it wants the "
+            "GPU, and several agents racing for it is slower than one loop. A text read "
+            f"off its PDF's own text layer wants `ocr import {r}` instead.")
     # **A file is not a prediction.** `ocr predict` writes the ALTO whether or not the
     # segmenter found a baseline (`2-100`). Counted through `page_lines`, so lines a human
     # adopted in `gt/lines/` count.
@@ -227,7 +226,10 @@ def _refuse_unreadable(s: dict, r: str, root: Path,
 
 
 def build(ref: str, root: Path = Path("."), note: str | None = None) -> dict:
-    """The page block for one page, or `Unready` naming the command that fixes it."""
+    """The page block for one page, or `Unready` naming the command that fixes it.
+
+    The block is the template of the text's own pass, which takes from what is known here
+    the fields it names."""
     s = survey(ref, root)
     r = s["ref"]
     _refuse_unreadable(s, r, root)
@@ -238,35 +240,12 @@ def build(ref: str, root: Path = Path("."), note: str | None = None) -> dict:
         stem=stem_for(r, root), figs=fig_source(r, root)[0])
     zoom = _zoom_lines(s)
     near = _nearby_lines(r, root)
-    text = template(repo_root()).format(
-        ref=r, lines=s["lines"], zones=s["blocks"], zoom=zoom, nearby=near,
+    body = template(repo_root(), doc_path=reading_track(root).doc)
+    text = body.format(
+        ref=r, stem=stem_for(r, root), lines=s["lines"], zones=s["blocks"], zoom=zoom, nearby=near,
         figures=figs, note=f" {note.strip()}" if note else "")
-    left = sorted(set(re.findall(r"\{(\w+)\}", template(repo_root()))))
+    left = sorted(set(re.findall(r"\{(\w+)\}", body)))
     return {**s, "page_block": text, "placeholders": " ".join(left)}
-
-
-# ---------------------------------------------------------------------------
-# The 1900 *Materials*' reading track: the same queue and claim, the same
-# refusals, a different contract. Its `mz/ocr/` is the master copy's text layer
-# (`ocr import`), not a prediction, and its reader sets that copy beside a second
-# one (`ocr witness`), so the page block says what both copies hold and not what
-# a segmenter found.
-
-MATERIALS_DOC = Path(".claude/skills/read-materials-page/dispatch.md")
-MATERIALS_AGENT = Path(".claude/agents/materials-reader.md")
-
-
-def materials_build(ref: str, root: Path = Path("."), note: str | None = None) -> dict:
-    """The page block for a *Materials* reader, or `Unready` naming the remedy."""
-    s = survey(ref, root)
-    r = s["ref"]
-    _refuse_unreadable(s, r, root, remedy=(
-        f"Run `uv run harness ocr import {r}` first: the master copy's text layer "
-        "is this text's `mz/ocr/`."))
-    text = template(repo_root(), doc_path=MATERIALS_DOC).format(
-        ref=r, stem=stem_for(r, root), lines=s["lines"], zoom=_zoom_lines(s),
-        nearby=_nearby_lines(r, root), note=f" {note.strip()}" if note else "")
-    return {**s, "page_block": text}
 
 
 # ---------------------------------------------------------------------------
@@ -395,7 +374,8 @@ def sync_all(root: Path = Path("."), commit: bool = True) -> list[dict]:
     across parallel agents; a skill is read once, by a model that can open
     `keying_spec.md` itself.
     """
-    return [sync_transcludes(root, t.agent, commit) for t in TRACKS.values()]
+    return [sync_transcludes(root, t.agent, commit)
+            for t in (*reading_tracks().values(), ZONING, LEAVES)]
 
 
 @dataclass(frozen=True)
@@ -461,22 +441,34 @@ def _leaf(ref: str, root: Path) -> Path:
     return leaf_path(ref, root)
 
 
-READING = Track("reading", DOC, AGENT, QUEUE, CLAIMS, build, _proposal,
-                done="keyed", missing="CLAIMED, no proposal")
+def _reading(doc: Path, agent: Path) -> Track:
+    return Track("reading", doc, agent, QUEUE, CLAIMS, build, _proposal,
+                 done="keyed", missing="CLAIMED, no proposal")
+
+
+READING = _reading(DOC, AGENT)
 # `claim` writes nothing, so the verdict's presence means the agent came back.
 # Whether what it came back with is sound is `zones verdict`'s question.
 ZONING = Track("zoning", ZONE_DOC, ZONE_AGENT, ZONE_QUEUE, ZONE_CLAIMS,
                zoning_build, _verdict, done="reviewed", missing="CLAIMED, no verdict",
                prompt=zoning_prompt)
-MATERIALS_READING = Track("materials-reading", MATERIALS_DOC, MATERIALS_AGENT, QUEUE,
-                          CLAIMS, materials_build, _proposal,
-                          done="keyed", missing="CLAIMED, no proposal")
 LEAVES = Track("leaves", LEAF_DOC, LEAF_AGENT, Path("review/_leaf_queue.txt"),
                Path("review/_leaf_claims"), leaf_build, _leaf, done="read",
                missing="CLAIMED, no verdict", prompt=leaf_prompt)
-TRACKS = {t.name: t for t in (READING, ZONING, MATERIALS_READING, LEAVES)}
-#: The reading track for each reader a text may name (`layout.READERS`).
-READING_TRACKS = {"groundtruth-reader": READING, "materials-reader": MATERIALS_READING}
+
+
+def reading_tracks(base: Path | None = None) -> dict[str, Track]:
+    """`{reader: its track}`, off the `<!-- reader: NAME -->` line of each pass's own
+    `dispatch.md`, so a new book's reader is an agent and a skill and no code."""
+    base = base or repo_root()
+    out: dict[str, Track] = {}
+    for p in sorted((base / ".claude/skills").glob("*/dispatch.md")):
+        for name in READER.findall(p.read_text(encoding="utf-8")):
+            if name in out:
+                raise Unready(f"two passes name the reader {name}: {out[name].doc} and "
+                              f"{p.relative_to(base)}")
+            out[name] = _reading(p.relative_to(base), Path(f".claude/agents/{name}.md"))
+    return out
 
 
 def reading_track(root: Path = Path(".")) -> Track:
@@ -485,7 +477,12 @@ def reading_track(root: Path = Path(".")) -> Track:
     One queue path serves both, because a queue lives under its text's own
     `review/`; what the text decides is the contract and the page block."""
     from .layout import reader
-    return READING_TRACKS[reader(root)]
+    name, tracks = reader(root), reading_tracks()
+    if name not in tracks:
+        raise Unready(f"the manifest's `reader` is {name}, and no pass names it: a "
+                      f"`<!-- reader: {name} -->` line in its skill's dispatch.md does. "
+                      f"Named so far: {', '.join(tracks)}")
+    return tracks[name]
 
 
 def queue_path(root: Path = Path("."), track: Track = READING) -> Path:

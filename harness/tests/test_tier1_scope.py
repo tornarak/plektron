@@ -79,6 +79,13 @@ def test_a_script_subtag_keeps_the_base_in_tier1():
     assert script("ipk-x-cited") is None
 
 
+def test_only_the_languages_of_print_are_not_native():
+    """A people's language is native in whichever book writes it down, so a volume on
+    another people needs no change here."""
+    from harness.langs import LANGS
+    assert set(LANGS) - TIER1 == {"de", "en", "la", "ru", "sv"}
+
+
 def test_a_subtagged_name_reads_as_its_language_and_script():
     assert name("ckt-Cyrl") == "Chukchi (Cyrillic)"
     assert name("zz-Cyrl") == "zz-Cyrl"

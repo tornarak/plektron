@@ -1173,9 +1173,9 @@ writes its queue file, `claim` takes the next ref off it with `O_CREAT|O_EXCL`,
 `reconcile` says what came back. Two templates, both living in a track's
 `dispatch.md` rather than here, and the module only substitutes and refuses.
 
-**Four tracks, one `Track` value** (`dispatch.TRACKS`). `READING` deals pages to
-`groundtruth-reader` and `MATERIALS_READING` to `materials-reader`, each out of its
-own text's `review/` (`reading_track` follows the manifest's `reader`); `LEAVES`
+**One `Track` value for every pass.** A reading track deals pages to one reader out of
+its own text's `review/`: `reading_tracks` finds each by the `<!-- reader: NAME -->` line
+of its `dispatch.md`, and `reading_track` follows the manifest's `reader`. `LEAVES`
 deals leaves to `leaf-reader` and `ZONING` pages to `zones-reviewer`, each off its own
 queue, whatever the text: the conventions
 that differ come in the prompt (`zoning_conventions`). What varies is the paths, the

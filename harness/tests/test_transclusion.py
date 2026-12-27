@@ -102,3 +102,12 @@ def test_an_agent_file_with_no_markers_is_a_no_op(tmp_path):
     a.write_text("nothing to do here\n", encoding="utf-8")
     assert sync_transcludes(tmp_path, Path("agent.md"))["updated"] == []
     assert a.read_text(encoding="utf-8") == "nothing to do here\n"
+
+
+def test_the_sync_verb_finds_every_agent_whichever_text_it_is_run_for(capsys):
+    """The agents are the repo's, not the text's."""
+    from harness.cli import main
+    root = Path(__file__).resolve().parents[2] / "jesup/bogoras-materials"
+    assert main(["agents", "sync", "--root", str(root)]) == 0
+    got = capsys.readouterr().out
+    assert "materials-reader" in got and "ABSENT" not in got

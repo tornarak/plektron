@@ -414,7 +414,8 @@ def test_the_english_sets_a_chukchi_forms_counterpart_once_a_page(tmp_path):
     for status, label in (("exact", "tetkeˊyuñ"), ("near", "cf. tetkeˊyuñ"),
                           ("imputed", "*tetkeˊyuñ")):
         doc = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"),
-                              counterparts=lambda f, s=status: readings[s] if f == FORM else None)
+                              counterparts=lambda f, lang, s=status:
+                              readings[s] if (f, lang) == (FORM, "ckt") else None)
         en = doc["html"].split('lang="en">', 1)[1].split("</p>", 1)[0]
         assert en.count('class="cp ') == 1, status          # the first occurrence only
         assert f"{FORM}</span>’s <span class=\"cp cp-{status}\"" in en  # after the possessive
@@ -435,6 +436,19 @@ def test_a_native_form_in_the_english_is_set_as_the_source_sets_it(tmp_path):
     en = tei_html.render(page, translations=lookup,
                          known=frozenset({FORM}))["html"].split('lang="en">', 1)[1]
     assert re.search(rf'<a class="tier1 lex" lang="ckt" href="[^"]*" data-key="{FORM}"', en)
+
+
+@pytest.mark.parametrize("lang", ["kpy", "sah", "mul"])
+def test_a_native_form_of_any_language_is_set_in_the_english(tmp_path, lang):
+    page = text(tmp_path, PAGE.replace(
+        nfd("Что за диво"), nfd(f'<foreign xml:lang="{lang}">{FORM}</foreign> диво')))
+    units = english(translation.units(tmp_path, "1-061"))
+    units[0]["en"] = f"{FORM}’s wonder!"
+    store(tmp_path, units)
+    en = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"),
+                         known=frozenset({FORM}))["html"]
+    en = en.split('lang="en">', 1)[1].split("</p>", 1)[0]
+    assert re.search(rf'<a class="tier1 lex" lang="{lang}" href="[^"]*" data-key="{FORM}"', en)
 
 
 #: A block whose source carries two entity links, the second a native form.
@@ -483,7 +497,7 @@ def test_the_english_carries_the_sources_links_and_finds_none_of_its_own(tmp_pat
                          f"{{{{{FORM}|{FORM}}}}} wept.")
     store(tmp_path, units)
     doc = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"),
-                          counterparts=lambda f: ({"status": "exact", "spelling": "tet",
+                          counterparts=lambda f, _lang: ({"status": "exact", "spelling": "tet",
                                                    "pages": 1} if f == FORM else None))
     en = doc["html"].split('lang="en">', 1)[1].split("</p>", 1)[0]
     assert re.search(r'class="rs ent rank unsettled"[^>]*data-ref="disambig:tannit"[^>]*>'

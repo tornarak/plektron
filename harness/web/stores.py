@@ -770,8 +770,9 @@ def cards(root: Path) -> dict:
 
 
 def _counterparts(root: Path):
-    """`form -> reading` for a text whose English sets each Chukchi form's
-    counterpart (`counterpart.reading`), or None for one that has no table."""
+    """`(form, lang) -> reading` for a text whose English sets a native form's
+    counterpart (`counterpart.reading`), or None for one that has no table. A form in
+    another language than the table's has none."""
     from .. import counterpart
     if counterpart.table(root) is None or not (root / "edition" / "translations").is_dir():
         return None
@@ -786,7 +787,7 @@ def _counterparts_once(root: str, _table: int, _links: bytes):
     keying every render on *The Chukchee*'s `gt/ocr/` cost 0.06 s a page. So a running
     server sets a counterpart from that text as it stood at start; a site build is a fresh
     process and exact. The table itself is in the page's key."""
-    from .. import addresses, counterpart, layout
+    from .. import addresses, counterpart, langs, layout
     from .. import lexicon as lex
     r = Path(root)
     t = counterpart.table(r)
@@ -797,7 +798,9 @@ def _counterparts_once(root: str, _table: int, _links: bytes):
     base = layout.site_base(other)
 
     @cache
-    def reading(form: str) -> dict | None:
+    def reading(form: str, lang: str) -> dict | None:
+        if langs.base(lang) != t.lang:
+            return None
         out = counterpart.reading(form, r, t, oidx, links)
         if out and out["status"] != "imputed" and out["spelling"] in cards:
             out = {**out, "href": f"{base}/{addresses.lexicon(out['spelling'])}"}

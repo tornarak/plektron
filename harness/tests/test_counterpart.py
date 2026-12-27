@@ -67,7 +67,7 @@ def test_the_obscure_vowel_is_never_exact(t, oidx):
 def test_every_pair_carries_its_attestation(tmp_path):
     (tmp_path / "config").mkdir(exist_ok=True)
     (tmp_path / "config/counterpart.json").write_text(
-        '{"text": "x", "pairs": {"а": "a"}, "_why": {}}', encoding="utf-8")
+        '{"text": "x", "lang": "ckt", "pairs": {"а": "a"}, "_why": {}}', encoding="utf-8")
     with pytest.raises(cp.CounterpartError, match="_why"):
         cp.table(tmp_path)
 
@@ -104,7 +104,7 @@ def test_an_editors_short_element_is_matched_and_glossed(t):
 def test_an_element_carries_its_gloss_and_why(tmp_path):
     (tmp_path / "config").mkdir(exist_ok=True)
     (tmp_path / "config/counterpart.json").write_text(
-        '{"text": "x", "pairs": {"а": "a"}, "_why": {"а": "w"},'
+        '{"text": "x", "lang": "ckt", "pairs": {"а": "a"}, "_why": {"а": "w"},'
         ' "elements": {"ӄор": {"gloss": "reindeer"}}}', encoding="utf-8")
     with pytest.raises(cp.CounterpartError, match="carries a `gloss` and a `why`"):
         cp.table(tmp_path)
