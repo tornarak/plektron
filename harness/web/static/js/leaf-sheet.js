@@ -106,7 +106,8 @@ function send(refs, kind) {
 }
 async function post(refs, kind, sure) {
   const r = await fetch(B + '/kind', {method: 'POST',
-    headers: {'Content-Type': 'application/json'}, body: JSON.stringify({refs, kind, sure: !!sure})});
+    headers: {'Content-Type': 'application/json',
+      'X-Book': document.documentElement.dataset.book || ''}, body: JSON.stringify({refs, kind, sure: !!sure})});
   const got = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(got.error || got.detail || r.statusText);
   if (got.ask) {

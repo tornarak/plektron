@@ -270,3 +270,29 @@ def test_a_file_being_written_is_not_one_the_text_is_built_from(tmp_path, monkey
         *scan(at), *([SimpleNamespace(name="_plate.lst.7.tmp", stat=gone)]
                      if Path(at) == store else [])])
     assert text._files(tmp_path) == before
+
+
+def test_a_text_is_built_from_no_ruling_that_does_not_mark_it_changed(tmp_path, monkeypatch):
+    """A book is kept until `_stamps` moves, which looks at these tables and no others: one
+    more read for a word would leave the old word standing."""
+    from harness import rulings, rulings_db, text
+
+    asked, real = set(), rulings_db.stored
+    for m in (rulings_db, rulings):
+        monkeypatch.setattr(m, "stored",
+                            lambda root, table: (asked.add(table), real(root, table))[1])
+    b = _page(tmp_path, [nfd("They came to Uweˊlen, where keˊlat stood."), "They ran."])
+    assert b.page(REF) and list(b.streams())
+    assert asked <= {*text.CUT_BY, "misprint", "language"}
+
+
+def test_a_ruling_on_a_language_leaves_the_text_and_is_read_at_once(tmp_path):
+    from harness import rulings, text
+
+    _page(tmp_path, [nfd("They came to Uweˊlen, where keˊlat stood.")])
+    b, before = text.book(tmp_path), text._stamp(tmp_path)
+    ruled(tmp_path, "language", nfd("keˊlat | ckt"))
+    assert text._stamp(tmp_path) == before and text.book(tmp_path) is b
+    assert b.languages[nfd("keˊlat")][0] == "ckt"
+    ruled(tmp_path, "language", nfd(f"Uweˊlen | {rulings.NOT_FOREIGN}"))
+    assert text._stamp(tmp_path) != before

@@ -511,7 +511,7 @@ def form(root: Path, name: str) -> str:
     """The form a field holds the name of: this book's, or `chukchi:key`, braces or none."""
     if not (name := _unbraced(name)):
         raise Unnamed("the form is empty")
-    if name in _broken(root):
+    if name not in _vocabulary(root) and name in _broken(root):
         return anywhere(root, name)         # refused there: no form of its own
     return _resolve(name, root)[0]
 

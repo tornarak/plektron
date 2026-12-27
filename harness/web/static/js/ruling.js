@@ -72,8 +72,9 @@ function send(c, body) {
   waiting++; c.classList.add('done'); trouble(c, ''); draw();
   queue = queue.then(async () => {
     const r = await fetch(B + '/save', {method: 'POST',
-      headers: {'Content-Type': 'application/json', 'X-Requested-With': 'fetch'},
-      body: JSON.stringify({kind: c.dataset.kind, n: +c.dataset.n, answers: [], dismiss: [], ...body})});
+      headers: {'Content-Type': 'application/json', 'X-Requested-With': 'fetch',
+        'X-Book': document.documentElement.dataset.book || ''},
+      body: JSON.stringify({kind: c.dataset.kind, table: c.dataset.table, row: c.dataset.row, answers: [], dismiss: [], ...body})});
     const j = await r.json().catch(() => ({}));
     if ('open' in j) left[c.dataset.kind] = j.open;
     if (!r.ok) throw new Error(j.detail || j.error || `save refused (${r.status})`);

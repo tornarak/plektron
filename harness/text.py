@@ -35,7 +35,7 @@ from functools import cached_property, lru_cache
 from pathlib import Path
 from typing import Any
 
-from . import keying, rulings
+from . import keying, rulings, rulings_db
 from .detectors import (
     _BREAK_HYPHEN,
     _ENDS_LETTER,
@@ -88,8 +88,6 @@ class Book:
         self.ruled = rulings.hyphens(self.root)
         self.seams = rulings.seams(self.root)
         self.attribution = generate_rules(self.root)["attribution"]
-        self.languages = rulings.languages(self.root)
-        self.languages_here = rulings.languages_here(self.root)
         self.runovers = rulings.note_runovers(self.root)
         self.rules = keying.rules(self.root)
         self.errata = self._errata()
@@ -102,6 +100,16 @@ class Book:
         self.bands = lru_cache(maxsize=None)(lambda ref: _bands(ref, self.root))
         self.gap = lru_cache(maxsize=None)(
             lambda ref: seam_verdict(ref, self.root, self)[0])
+
+    @property
+    def languages(self) -> dict[str, tuple[str, str]]:
+        """`rulings.languages` as it stands now: a book outlives a ruling on a language,
+        which cuts no word."""
+        return _languages(self.root, rulings_db.digest(self.root, "language"))
+
+    @property
+    def languages_here(self) -> dict[tuple[str, str], tuple[str, str]]:
+        return _languages_here(self.root, rulings_db.digest(self.root, "language_here"))
 
     def _errata(self) -> dict[str, list]:
         out: dict[str, list] = {}
@@ -661,18 +669,31 @@ def _digest(of: object) -> str:
     return hashlib.sha256(repr(of).encode()).hexdigest()
 
 
-#: The rulings that change no word's cutting: made on the words, or never read for a text.
-_LATE = ("misprint", "as_printed")
+#: The rulings a text is cut into words by. Beside them it reads the misprints, made on the
+#: words, and which forms are ruled to be of no foreign language (`Book._native`); no other
+#: ruling changes a word of it.
+CUT_BY = ("band", "compound", "hyphen", "line_swap", "note_runover", "page_join",
+          "reference_pattern")
+
+
+@lru_cache(maxsize=4)
+def _languages(root: Path, _seen: bytes) -> dict[str, tuple[str, str]]:
+    return rulings.languages(root)
+
+
+@lru_cache(maxsize=4)
+def _languages_here(root: Path, _seen: bytes) -> dict[tuple[str, str], tuple[str, str]]:
+    return rulings.languages_here(root)
 
 
 def _stamps(root: Path) -> tuple[str, str]:
-    """The state of all a text is built from: its files, the rulings and the entity store's
-    plain names; and apart from them the rulings in `_LATE`."""
-    from . import rulings_db
-    of = {t: rulings_db.digest(root, t) for t in rulings_db.TABLES if t != rulings_db.DOUBT}
-    late = [of.pop(t) for t in _LATE]
-    return (_digest((_files(root), list(of.values()),
-                     _names_digest(frozenset(written_names(root))))), _digest(late))
+    """The state of all a text is built from: its files, the rulings it is cut by and the
+    entity store's plain names; and apart from them what its corrections are made by."""
+    plain = sorted(f for f, (lang, _) in _languages(
+        root, rulings_db.digest(root, "language")).items() if lang == rulings.NOT_FOREIGN)
+    return (_digest((_files(root), [rulings_db.digest(root, t) for t in CUT_BY],
+                     _names_digest(frozenset(written_names(root))))),
+            _digest((rulings_db.digest(root, "misprint"), plain)))
 
 
 def _stamp(root: Path) -> str:
@@ -688,7 +709,6 @@ def _names_digest(names: frozenset[str]) -> str:
 def glance(root: Path) -> str:
     """What cannot stay the same when `_stamp` changes, and is had without reading the
     rulings or an entry. It may change where `_stamp` does not."""
-    from . import rulings_db
     from .detectors import _entities_stamp
     root = Path(root).resolve()
     return _once(("glance", root), lambda: _digest(

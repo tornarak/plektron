@@ -85,7 +85,8 @@ class Sitting:
             self._said.wait_for(lambda: self.failed or mark() != known
                                 or len(self.whole) == len(self.kinds), wait)
             return {"counts": {k: len(v) for k, v in self.lists.items()},
-                    "open": {k: self.open(k) for k in self.lists}, "whole": sorted(self.whole), "mark": mark(), "failed": self.failed,
+                    "open": {k: self.open(k) for k in self.lists},
+                    "whole": sorted(self.whole), "mark": mark(), "failed": self.failed,
                     "done": bool(self.failed) or len(self.whole) == len(self.kinds)}
 
     def cards(self, kind: str, start: int, most: int) -> list[dict]:
@@ -100,11 +101,15 @@ class Sitting:
                     out.append({"n": n, "kind": kind, **card(self._book, kind, q)})
         return out
 
-    def answered(self, kind: str, n: int) -> None:
-        self.lists[kind][n]["done"] = True
+    def answered(self, kind: str, table: str, row: str) -> None:
+        """Take a question off its list: by what it is about, since the page may be of an
+        earlier run, whose lists were in another order or are not asked again yet."""
+        for q in self.lists.get(kind, ()):
+            if (q["table"], q["row"]) == (table, row):
+                q["done"] = True
 
     def open(self, kind: str) -> int:
-        return sum(not q.get("done") for q in self.lists[kind])
+        return sum(not q.get("done") for q in self.lists.get(kind, ()))
 
 
 def _page_of(q: dict) -> str:
@@ -208,8 +213,10 @@ def _word(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> N
             ref = ref_of_line(o["line"])
             at = next((r["index"] for r in book.lines(ref) if r.get("line_id") == o["line"]),
                       "") if not o["line"].startswith("fig:") else ""
-            out["places"].append(_place(ref, o["text"], o["spelling"], at,
-                                        "" if o["spelling"] == form else o["spelling"]))
+            here = _place(ref, o["text"], o["spelling"], at,
+                          "" if o["spelling"] == form else o["spelling"])
+            if here not in out["places"]:            # twice on one line
+                out["places"].append(here)
             said |= dict.fromkeys(o["said"].items(), ref)
         out["facts"] += [f"{ref}, its reader: {f} {v}" for (f, v), ref in said.items()]
         out["ref"], out["line"] = ref_of_line(asked["occurrences"][0]["line"]), \
@@ -218,7 +225,8 @@ def _word(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> N
         out["places"] = _standing(book, form)
         out["ref"] = out["places"][0]["ref"] if out["places"] else ""
         out["at"] = out["places"][0]["line"] if out["places"] else ""
-    out["forms"] = [form] if not asked and len(out["places"]) == MOST else []
+    # Asked on some pages, its places are those pages' alone.
+    out["forms"] = [form] if asked or len(out["places"]) == MOST else []
     # Pressed, a language goes in its box: the meaning is still to be said.
     out["fills"] = [{"col": "lang", "value": c, "label": _called("lang", c)}
                     for c in (*sorted(native_langs(root)), "none", "und")]

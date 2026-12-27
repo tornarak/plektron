@@ -412,7 +412,8 @@ function esc(s) {
 // ---- server
 async function post(path, body) {
   const r = await fetch(path, {method: 'POST',
-    headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    headers: {'Content-Type': 'application/json',
+      'X-Book': document.documentElement.dataset.book || ''}, body: JSON.stringify(body)});
   // Parsed defensively: a failure carries JSON only from an endpoint marked `@fetched`,
   // and anything else answers in HTML, whose parse error would hide the real one.
   if (!r.ok) {

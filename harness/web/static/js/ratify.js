@@ -10,7 +10,8 @@ document.addEventListener('click', async ev => {
   if (!b) return;
   ev.preventDefault();
   const r = await fetch(B + '/ratify', {method: 'POST',
-    headers: {'Content-Type': 'application/json'},
+    headers: {'Content-Type': 'application/json',
+      'X-Book': document.documentElement.dataset.book || ''},
     body: JSON.stringify({id: b.dataset.id})});
   // Status before parsing, as every save here does: a refusal is JSON
   // (`{"error": …}`), but anything that raises on the server may answer with a page.

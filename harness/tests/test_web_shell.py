@@ -317,6 +317,22 @@ def test_a_session_for_another_root_is_refused(tmp_path, monkeypatch):
     assert app.state.sessions.get("beta") == {"q": 2}
 
 
+def test_a_page_of_another_book_saves_nothing(tmp_path, editor):
+    """A tab outlives its server, and the next one on its port may be another book's, with
+    the same page numbers."""
+    @editor.router.post("/save")
+    @errors.fetched
+    def save():
+        return {"saved": True}
+
+    app = create_app(tmp_path / "a", editor="probe")
+    other = create_app(tmp_path / "b", editor="probe")
+    c = TestClient(app)
+    assert c.post("/probe/save", headers={"X-Book": app.state.book}).json() == {"saved": True}
+    got = c.post("/probe/save", headers={"X-Book": other.state.book})
+    assert got.status_code == 409 and "another book" in got.json()["error"]
+
+
 def test_an_app_that_can_name_no_editor_lets_everything_through(tmp_path,
                                                                 monkeypatch):
     """With no port and no editor there is no real socket to isolate, only a test's app."""

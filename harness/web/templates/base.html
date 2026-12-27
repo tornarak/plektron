@@ -1,5 +1,5 @@
 {# The one page skeleton, for the edition and the editors. #}<!doctype html>
-<html lang="{{ lang | default('en') }}"{% block html_attrs %}{% endblock %}>
+<html lang="{{ lang | default('en') }}"{% if request and request.app.state.book is defined %} data-book="{{ request.app.state.book }}"{% endif %}{% block html_attrs %}{% endblock %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

@@ -964,7 +964,23 @@ def _book_text(root: Path) -> tuple[str, str, str]:
     space; with a line-end hyphen closed; and with it kept and the space dropped
     (`entrance-` / `room`) — so a quote is found whichever way the reader rejoined a
     broken word. A page with misprints stands twice, as printed and as corrected. Normalized by `_norm`, casefolding included: a quote begun
-    mid-sentence with its first word's case changed is not a misquotation."""
+    mid-sentence with its first word's case changed is not a misquotation.
+
+    Kept while the pages and the misprints stand: a sitting saves one meaning after another."""
+    from . import rulings_db
+    from .text import _files
+    root = Path(root).resolve()
+    seen = _files(root), rulings_db.digest(root, "misprint")
+    if (had := _BOOK_TEXT.get(root)) is None or had[0] != seen:
+        had = _BOOK_TEXT[root] = seen, _gather_text(root)
+    return had[1]
+
+
+#: What `_book_text` gave last for a book, and what it was gathered from.
+_BOOK_TEXT: dict[Path, tuple[tuple[str, str], tuple[str, str, str]]] = {}
+
+
+def _gather_text(root: Path) -> tuple[str, str, str]:
     from .lines import page_lines
     from .readings import text_refs, text_source
     spaced, closed, kept = [], [], []

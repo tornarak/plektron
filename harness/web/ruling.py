@@ -115,7 +115,9 @@ class Answer(BaseModel):
 
 class Save(BaseModel):
     kind: str
-    n: int
+    #: What the question is about, by which it leaves its list.
+    table: str
+    row: str
     answers: list[Answer] = Field(default_factory=list)
     #: Take away what is doubted of these, and rule nothing.
     dismiss: list[Answer] = Field(default_factory=list)
@@ -142,7 +144,7 @@ def save(request: Request, body: Save):
         refused += dismiss(root, a.table, [a.row], commit=True)["errors"]
     s = _sitting(request)
     if not refused:
-        s.answered(body.kind, body.n)
+        s.answered(body.kind, body.table, body.row)
         for a in body.answers:
             print(f"{a.table} {a.row}: " + (", ".join(f"{k} {v}" for k, v in a.set.items())
                                             or "right"))

@@ -19,6 +19,7 @@ answer on every port.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from hashlib import blake2b
 from pathlib import Path
 from typing import Any
 
@@ -128,6 +129,7 @@ def create_app(root: Path = Path("."), sessions: Sessions | None = None,
         docs_url=None, redoc_url=None, openapi_url=None,
     )
     app.state.root = Path(root)
+    app.state.book = book_id(root)  # what a page's saves say they are of
     app.state.sessions = sessions or Sessions(root=Path(root))
     app.state.server = None  # set by serve(), read by POST /stop
     # Which editor this process was started for, and which ports it actually
@@ -146,10 +148,33 @@ def create_app(root: Path = Path("."), sessions: Sessions | None = None,
             app.include_router(ed.router, prefix=f"/{ed.name}")
 
     _install_port_scope(app)
+    _install_same_book(app)
     _install_revalidate(app)
     _install_one_look(app)
     errors.install(app, editor)
     return app
+
+
+def book_id(root: Path) -> str:
+    return blake2b(str(Path(root).resolve()).encode(), digest_size=6).hexdigest()
+
+
+def _install_same_book(app: FastAPI) -> None:
+    """Refuse a save from a page of another book.
+
+    A tab outlives its server, and two books run on one port one after the other have pages
+    of the same number. A page carries its book on `<html>` and its saves send it as
+    `X-Book`; a request with none is no page's.
+    """
+    @app.middleware("http")
+    async def _same_book(request, call_next):
+        said = request.headers.get("x-book")
+        if said and said != app.state.book:
+            return JSONResponse(
+                {"error": f"this page is of another book than the one served here now "
+                          f"({app.state.root}); nothing was saved. Close it"},
+                status_code=409)
+        return await call_next(request)
 
 
 def _install_revalidate(app: FastAPI) -> None:

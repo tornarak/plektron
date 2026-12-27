@@ -124,7 +124,8 @@ function send(l, edit, undo) {
 }
 async function ask(body) {
   const r = await fetch(B + '/save', {method: 'POST',
-    headers: {'Content-Type': 'application/json', 'X-Requested-With': 'fetch'},
+    headers: {'Content-Type': 'application/json', 'X-Requested-With': 'fetch',
+      'X-Book': document.documentElement.dataset.book || ''},
     body: JSON.stringify(body)});
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.detail || j.error || `save refused (${r.status})`);

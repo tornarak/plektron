@@ -80,7 +80,8 @@ if (segrun) segrun.addEventListener('click', async () => {
   for (const box of todo) {
     try {
       const r = await (await fetch(B+'/predict', {
-        method: 'POST', headers: {'Content-Type': 'application/json'},
+        method: 'POST', headers: {'Content-Type': 'application/json',
+          'X-Book': document.documentElement.dataset.book || ''},
         body: JSON.stringify({ref: box.dataset.ref, force})})).json();
       if (r.error) throw new Error(r.error);
       const row = box.closest('tr');

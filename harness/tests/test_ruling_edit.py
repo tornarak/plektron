@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import html
 import json
-import re
 import shutil
 
 import pytest
@@ -18,6 +17,7 @@ from harness.tests.test_rulings_db import UWELEN, A, batch, made, rows, run
 from harness.web import Sessions, create_app, load_editors
 
 pytestmark = pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+ASKED = {"table": "language", "row": "Uwe'len"}
 AT = f"http://127.0.0.1:{load_editors()['ruling'].port}"
 
 
@@ -35,11 +35,14 @@ def sitting(root, *kinds: str) -> C.Sitting:
     return s
 
 
-def screen(root):
-    c = TestClient(create_app(root, Sessions(root=root, by_editor={"ruling": {
+def client(root) -> TestClient:
+    return TestClient(create_app(root, Sessions(root=root, by_editor={"ruling": {
         "refs": ["1-021"]}}), editor="ruling"), base_url=AT,
         headers={"X-Requested-With": "fetch"})
-    known = ""
+
+
+def screen(root):
+    c, known = client(root), ""
     while not (got := c.get("/ruling/counts", params={"known": known}).json())["done"]:
         known = got["mark"]
     return c, got["counts"]
@@ -70,9 +73,7 @@ def test_a_doubt_about_what_the_text_has_lost_says_so(book):
 
 def test_an_answer_is_the_editors_row_and_leaves_the_list(book):
     c, had = screen(book)
-    page = html.unescape(c.get("/ruling/cards/word").text)
-    n = int(re.search(r'data-n="(\d+)"[^>]*data-row="Uwe\'len"', page)[1])
-    got = c.post("/ruling/save", content=json.dumps({"kind": "word", "n": n, "answers": [
+    got = c.post("/ruling/save", content=json.dumps({"kind": "word", **ASKED, "answers": [
         {"table": "language", "row": "Uwe'len", "set": {"lang": "ckt"}},
         {"table": "dictionary", "row": "Uwe'len", "set": {"description": "a village"}}]}),
         headers={"Content-Type": "application/json"}).json()
@@ -82,9 +83,16 @@ def test_an_answer_is_the_editors_row_and_leaves_the_list(book):
     assert "Uwe'len" not in html.unescape(c.get("/ruling/cards/word").text)
 
 
+def test_a_page_left_open_saves_into_a_server_that_has_not_asked_yet(book, monkeypatch):
+    monkeypatch.setattr(C.Q, "arriving", lambda *a: iter(()))
+    got = client(book).post("/ruling/save", json={"kind": "word", **ASKED, "answers": [
+        {**ASKED, "set": {"lang": "ckt"}}]}).json()
+    assert got == {"took": [0], "refused": [], "open": 0}
+
+
 def test_a_refused_meaning_keeps_its_question_and_the_language_given_with_it(book):
     c, had = screen(book)
-    got = c.post("/ruling/save", json={"kind": "word", "n": 0, "answers": [
+    got = c.post("/ruling/save", json={"kind": "word", **ASKED, "answers": [
         {"table": "language", "row": "Uwe'len", "set": {"lang": "ckt"}},
         {"table": "dictionary", "row": "Uwe'len", "set": {"gloss": "not in the book"}}]}).json()
     assert got["took"] == [0] and got["open"] == had["word"]
@@ -96,7 +104,7 @@ def test_a_dismissed_doubt_leaves_the_row_and_whose_it_is(book):
     assert run(book, "add", batch(book, UWELEN), "--by", A, "--commit") == 0
     assert run(book, "add", batch(book, DOUBT), "--by", "model:b", "--commit") == 0
     c, _ = screen(book)
-    got = c.post("/ruling/save", json={"kind": "doubt", "n": 0, "dismiss": [
+    got = c.post("/ruling/save", json={"kind": "doubt", **ASKED, "dismiss": [
         {"table": "language", "row": "Uwe'len"}]}).json()
     assert (got["refused"], got["open"]) == ([], 0)
     assert db.read(book, "doubt") == []

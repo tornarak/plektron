@@ -10,6 +10,8 @@ store, and somebody may have the page open while the suite runs.
 """
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from harness.web import edition as E
@@ -64,10 +66,10 @@ CASES = [
      ("index", "text", "prior", "note", "misprint", "meant")),
     # static/js/ruling.js `send()`.
     ("ruling /save", RL.Save,
-     {"kind": "word", "n": 3, "answers": [
+     {"kind": "word", "table": "language", "row": "ke'let", "answers": [
          {"table": "language", "row": "ke'let", "set": {"lang": "ckt", "note": "x"}}],
       "dismiss": [{"table": "language", "row": "ke'let"}]},
-     ("kind", "n", "answers", "dismiss")),
+     ("kind", "table", "row", "answers", "dismiss")),
     # static/js/ratify.js.
     ("edition /ratify", E.Ratify, {"id": "place:markova"}, ("id",)),
     # No JS posts this one today; the fields are `edition_ui._new`'s.
@@ -160,6 +162,17 @@ def test_a_zone_save_leaves_the_figure_store_alone(tmp_path):
     assert r.status_code == 200, r.text
     assert not (tmp_path / "gt" / "fig").exists()
     assert "figs_saved" not in r.json()
+
+
+def test_every_save_says_which_book_its_page_is_of():
+    """`_install_same_book` refuses a save from another book's page by its `X-Book`, and can
+    refuse nothing that does not say."""
+    from harness.web import STATIC, TEMPLATES
+    silent = [f"{p.name}: {post[:60]}"
+              for p in [*STATIC.glob("js/*.js"), *TEMPLATES.rglob("*.html")]
+              for post in re.findall(r"fetch\(.*?method: 'POST'.*?\);", p.read_text(), re.S)
+              if "'/stop'" not in post and "'X-Book': " not in post]
+    assert silent == []
 
 
 def test_the_write_endpoints_can_answer_in_json():
