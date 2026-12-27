@@ -10,10 +10,13 @@ import re
 import unicodedata
 from pathlib import Path
 
-from harness import tei_html, translation
+import pytest
+
+from harness import layout, tei_html, translation
 from harness.tests.test_lexicon_tokens import nfd
 
 FORM = nfd("тэткэ́јуӈ")
+REPO = Path(__file__).resolve().parents[2]
 
 PAGE = nfd(f"""<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/>
   <text xml:lang="ru"><body>
@@ -561,3 +564,122 @@ def test_a_form_ruled_not_native_need_not_reach_the_english(tmp_path):
         "| form | lang | by | word | gloss | gloss-note | note |\n|---|---|---|---|---|---|---|\n"
         f"| {FORM} | none | ed |  |  |  | Russian |\n", encoding="utf-8")
     assert translation.units(tmp_path, "1-061")[1]["native"] == []
+
+
+# ------------------------------------------------------------ a draft, in keys
+
+def _draft(tmp_path, units: list[dict], **over) -> Path:
+    doc = {"ref": "1-061", "resp": "#llm",
+           "producer": {"agent": "translator", "model": "m", "date": "2026-12-26"},
+           "units": units} | over
+    p = tmp_path / "review" / "1-061" / "translation.json"
+    p.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    return p
+
+
+@pytest.fixture
+def workspace(tmp_path):
+    """A page of the *Materials*' notation, beside a book printing `Taˊn˙ñɪn`."""
+    from harness.tests.test_names import small
+    root, other = tmp_path / "jesup" / "one", tmp_path / "jesup" / "two"
+    for r in (root, other):
+        r.mkdir(parents=True)
+        (r / "config").mkdir()
+        conf = "bogoras-materials" if r == root else "bogoras-chukchi"
+        for name in ("handle.json", "keying.json", "marks.json"):
+            if (src := REPO / "jesup" / conf / "config" / name).exists():
+                (r / "config" / name).write_text(src.read_text())
+        rec = json.loads((REPO / "jesup" / conf / "project.json").read_text())
+        (r / "project.json").write_text(json.dumps(rec | {"stem": "chukchi"}))
+    (tmp_path / "jesup" / "config").mkdir()
+    (tmp_path / "jesup" / "workspace.json").write_text(
+        (REPO / "jesup" / "workspace.json").read_text())
+    for p in (REPO / "jesup" / "config").glob("*.json"):
+        (tmp_path / "jesup" / "config" / p.name).write_text(p.read_text())
+    small(root, f"Слово {FORM} и Таньги.")
+    small(other, "Taˊn˙ñɪn came.")
+    for p in list(other.rglob("chukchi-*")):
+        p.rename(p.with_name(p.name.replace("chukchi-", "chukchee-")))
+    manifest = other / "project.json"
+    manifest.write_text(manifest.read_text().replace('"stem": "chukchi"',
+                                                     '"stem": "chukchee"'))
+    layout._project.cache_clear()            # one process reads a manifest once
+    text(root)
+    return root
+
+
+def _keyed_units(root) -> list[dict]:
+    from harness.names import key_of
+    k = "{" + key_of(FORM, root) + "}"
+    units = [{"src": u["src"], "kind": u["kind"], "en": "English."}
+             for u in translation.units(root, "1-061")]
+    units[1]["en"] = f"{k} — of the {{chukchee:Ta'n*n~i_n}} lad."
+    return units
+
+
+def test_a_draft_in_keys_is_installed_as_the_forms(workspace):
+    draft = _draft(workspace, _keyed_units(workspace))
+    rep = translation.put(workspace, "1-061")
+    assert rep["errors"] == [] and not rep["committed"]
+    assert draft.exists() and not translation.path_for(workspace, "1-061").exists()
+    rep = translation.put(workspace, "1-061", commit=True)
+    assert rep["committed"] and rep["units"] == 3 and rep["named"] == 2
+    assert not draft.exists()
+    assert translation.load(workspace, "1-061")["units"][1]["en"] == nfd(
+        f"{FORM} — of the Taˊn˙ñɪn lad.")
+    assert translation.check(workspace, "1-061")["errors"] == []
+
+
+def test_a_draft_that_types_a_form_is_refused_with_its_key(workspace):
+    units = _keyed_units(workspace)
+    units[1]["en"] = f"{FORM} — vital force."
+    draft = _draft(workspace, units)
+    rep = translation.put(workspace, "1-061", commit=True)
+    assert "write {" in rep["errors"][0] and units[1]["src"] in rep["errors"][0]
+    assert not rep["committed"] and draft.exists()
+    assert not translation.path_for(workspace, "1-061").exists()
+
+
+def test_a_correction_may_start_from_the_stored_english(workspace):
+    _draft(workspace, _keyed_units(workspace))
+    assert translation.put(workspace, "1-061", commit=True)["committed"]
+    doc = translation.load(workspace, "1-061")
+    doc["units"][1]["en"] += " More."
+    _draft(workspace, doc["units"])
+    assert translation.put(workspace, "1-061", commit=True)["errors"] == []
+
+
+def test_a_draft_the_gate_refuses_is_not_installed(workspace):
+    units = _keyed_units(workspace)
+    units[1]["en"] = "Vital force."
+    _draft(workspace, units)
+    rep = translation.put(workspace, "1-061", commit=True)
+    assert any("verbatim" in e for e in rep["errors"]) and not rep["committed"]
+    assert not translation.path_for(workspace, "1-061").exists()
+
+
+def test_a_marker_takes_the_printed_words_by_key(workspace):
+    from harness.names import key_of
+    page = workspace / "tei" / "chukchi-1-061.xml"
+    page.write_text(page.read_text().replace(
+        f'<foreign index="1">{FORM}</foreign>',
+        f'<rs ref="place:x" resp="#mz"><foreign index="1">{FORM}</foreign></rs>'))
+    k = "{" + key_of(FORM, workspace) + "}"
+    units = _keyed_units(workspace)
+    units[1]["en"] = f"{{{{{k}|{k}}}}} — force."
+    _draft(workspace, units)
+    assert translation.put(workspace, "1-061", commit=True)["errors"] == []
+    assert translation.load(workspace, "1-061")["units"][1]["en"] == nfd(
+        f"{{{{{FORM}|{FORM}}}}} — force.")
+
+
+def test_put_from_the_command_line(workspace, capsys):
+    from harness.cli import main
+    argv = ["translation", "put", "1-061", "--root", str(workspace)]
+    assert main(argv) == 2                       # no draft
+    _draft(workspace, _keyed_units(workspace))
+    assert main(argv) == 0
+    p = workspace / "review" / "1-061" / "translation.json"
+    p.write_text(p.read_text()[:50])
+    assert main([*argv, "--commit"]) == 1
+    assert "not JSON" in capsys.readouterr().out

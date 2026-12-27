@@ -299,6 +299,9 @@ SINGLE_REF_OK = {
 
 # Plural actions with no corpus form, and why. Every other plural one carries `--all`.
 NO_ALL_OK = {
+    ("translation", "put"):
+        "installs the drafts of the pages a translator was given; a draft lives only "
+        "until then, so there is no corpus of them",
     ("leaf", "reconcile"):
         "reports on the refs of one batch, as `zones reconcile` does",
     ("ocr", "crops"):

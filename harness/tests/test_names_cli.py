@@ -150,6 +150,14 @@ def test_a_file_edited_by_hand_has_its_names_expanded(root, capsys):
     assert p.read_text() == want
 
 
+def test_a_line_that_names_nothing_is_not_rewritten(root):
+    """Composed as its editor saved it, and not this command's to fold."""
+    p = root / "note.md"
+    p.write_text("na\u00efve\n{Uwe'len}\n", encoding="utf-8")
+    assert run(root, "text", "expand", str(p), "--commit") == 0
+    assert p.read_text() == "na\u00efve\n" + nfd("Uweˊlen") + "\n"
+
+
 def test_a_garbled_form_is_refused_with_its_line_and_the_file_untouched(root, capsys):
     p = _article(root, "Of {ke'let}\n\nand Uwéˊlen.\n")
     before = p.read_text()

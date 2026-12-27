@@ -75,6 +75,8 @@
 /*/review/*/*.prev
 /*/review/*/*.tmp
 /*/review/*/*.jsonl
+# A translator's draft, until `translation put` installs it in edition/translations/.
+/*/review/*/translation.json
 # `page.png` is a symlink to the page's raster, put there so opening a page's own
 # directory shows the page. Same disposition as the three above — ignored, and NOT
 # in `DERIVED`, so `harness clean` leaves it once the images are gone. It cannot be

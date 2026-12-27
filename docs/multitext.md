@@ -600,7 +600,8 @@ the paragraph (the editor, 2026-12-26).
 **Native forms are the one thing the gate reads in the English.** Every form in
 a unit's source (an inventory glyph as notation, or the page reader's `native`
 list) must stand in its English verbatim, a form with a Russian ending after `’`
-by its stem. Respelling one would carry a model's spelling of a Tier-1 form into
+by its stem. A translator writes none: `units` gives each form as `{key}`, the draft
+keeps it so, and `translation put` sets the form. Respelling one would carry a model's spelling of a Tier-1 form into
 the served edition. A gloss the Russian does not give is the contract's to
 forbid, since no rule can see one.
 
@@ -644,7 +645,7 @@ the reader view). A block with no English is never hidden.
 
 The contract is `.claude/agents/translator.md`, dispatch is
 `.claude/skills/translate-materials/`, and the verbs are `translation units`,
-`pending` and `check`.
+`pending`, `put` and `check`.
 
 ## Waits on the editor
 

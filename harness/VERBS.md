@@ -2308,6 +2308,15 @@ design is `docs/multitext.md`, "The English translation".
 ```
 **Note** **inline notes** (the editor, 2026-12-23: locality over the foot). A translator's note is `⟦Tr. …⟧` inside a unit's `en`, after what it is about, and the gate holds it: one line, no stray `⟦ ⟧`, a Cyrillic word only as this page prints it, and a form in the notation only as this page or *The Chukchee* prints it (that book's ratified forms), so a note cites a form and never writes one. The native-form and Cyrillic checks read the English without its notes. **A note's links are explicit**, an entity description's markup and code (`[[class:slug]]`, `*em*`, `edition_ui.inline_html`): the alias rule does not run inside a note, and a `[[…]]` the entity store does not hold is an error, in a translator's note and an editor's alike. An editor's note is never in this file: `translation note` writes it to `edition/editorial/`, and this lists one whose phrase the English has lost (`unplaced`) or whose unit is gone (`orphaned`) — reported, since the note still shows, at the unit's end.
 
+### translation put PP-NNN [PP-NNN ...]
+**Does** installs a page's draft, `review/PP-NNN/translation.json`, in `edition/translations/`. Each unit's `en` and `note.text` names a form by its key (Conventions), which is made the form; the result is then held to what `translation check` checks. The draft is removed once installed.
+**Reads** the draft, what `translation check` reads, every text of the workspace. **Writes** `edition/translations/`, with `--commit`. **Exit** 0; 1 on any error, and that page is not written; 2 where a page has no draft.
+**Note** a form the stored unit of the same `src` already holds may stand as typed, so a correction can start from a copy of the stored file.
+```
+--commit  write edition/translations/; report otherwise
+--root --json --toon --pager
+```
+
 ### translation note PP-NNN
 **Does** adds an editor's note to one unit's English, inline after a phrase of it: a row of `edition/editorial/<stem>-PP-NNN.md` (`| src | after | status | by | note |`). The view sets it below the paragraph its phrase is in, quoting the phrase, as **Ed.**, or, a model's draft, marked as awaiting the editor; the translation file is never touched, so no revision of the English drops it. A translator's note is set below its paragraph the same way (the editor, 2026-12-24: inline was too distracting).
 **Reads** `edition/translations/`, `edition/editorial/`. **Writes** `edition/editorial/`, with `--commit`. **Exit** 0; 2 where the unit has no English, the phrase is not in it, or `--by` is neither `ed` nor `model:NAME`.

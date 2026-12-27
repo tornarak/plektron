@@ -2,7 +2,7 @@
 is not English: the translator's input, the work still to do, and the gate.
 
 The group's domain is `edition/translations/` (`harness/translation.py`). Nothing
-here writes it: a translator agent does, and `check` is the gate on what it wrote.
+but `put` writes it, from a translator's draft, and `check` is the gate.
 """
 from __future__ import annotations
 
@@ -50,6 +50,16 @@ def register(cli):
         help="the gate on a pass that only places entity markers: every unit's "
         "English must have the same words as at commit REV with its markers "
         "reduced to their English, and no unit may be added or dropped")
+
+    p = action(g, "put", run_put,
+               help="install a page's draft, review/PP-NNN/translation.json, in "
+               "edition/translations/: each `{key}` in it made the form it names, then "
+               "the gate `translation check` runs. Exit 1, and nothing written for that "
+               "page, on a form typed outright, a name that reaches nothing or any "
+               "error of the gate. The draft is removed once installed. Report by "
+               "default")
+    refs_arg(p)
+    opt(p, "--commit", is_flag=True, help="write edition/translations/; report otherwise")
 
     p = action(g, "note", run_note,
                help="add an editor's note to one unit's English, inline after a "
@@ -158,6 +168,18 @@ def run_pending(a) -> int:
              "stale": sum(r["stale"] for r in run),
              "refs": " ".join(r["ref"] for r in run)} for run in runs])
     return 0
+
+
+def run_put(a) -> int:
+    with progress("installing") as tick:
+        rows = [translation.put(a.root, ref, a.commit) for ref in ptrack(page_refs(a), tick)]
+    out(a, [{**r, "unprinted": len(r["unprinted"]), "errors": len(r["errors"])}
+            for r in rows], name="pages")
+    if said := [{"ref": r["ref"], "form": f} for r in rows for f in r["unprinted"]]:
+        out(a, said, name="unprinted", heading=True)
+    if bad := [{"ref": r["ref"], "error": e} for r in rows for e in r["errors"]]:
+        out(a, bad, name="errors", heading=True)
+    return 1 if bad else 0
 
 
 def run_note(a) -> int:

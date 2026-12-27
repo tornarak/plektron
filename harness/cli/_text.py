@@ -133,7 +133,8 @@ def run_expand(a) -> int:
                 unprinted += [{**at, "form": f} for f in e.unprinted]
                 refused += [{**at, "why": w} for w in e.refused]
                 wrong = wrong or bool(e.refused)
-                lines[i] = e.text
+                if e.named or e.unprinted:
+                    lines[i] = e.text
             if a.commit and not wrong and (new := "\n".join(lines)) != text:
                 write_atomic(p, new)
     out(a, named, name="named")

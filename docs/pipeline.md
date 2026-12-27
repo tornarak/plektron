@@ -314,8 +314,8 @@ with the page, and the set of those comments is stage 7's worklist.
 
 **Translation** — the 1900 *Materials* only, Russian into English.
 `translation units` cuts a page's TEI into blocks keyed by digest, the
-`translator` agent writes `edition/translations/` at `#llm`, `translation
-check` gates it, and `translation pending` is the worklist (`/translate-materials`).
+`translator` agent drafts each page with its native forms named by key,
+`translation put` gates the draft and installs it in `edition/translations/` at `#llm`, and `translation pending` is the worklist (`/translate-materials`).
 `docs/multitext.md`, "The English translation", owns it.
 
 ### Beside the stages

@@ -35,8 +35,14 @@ def gitignored_review_names():
     return out
 
 
+#: Ignored and not derived: a translator's draft, which `translation put` installs and
+#: removes, and which `harness clean` must never delete unfinished.
+DRAFTS = {"translation.json"}
+
+
 def test_derived_matches_gitignore():
-    assert set(DERIVED) == gitignored_review_names()
+    assert set(DERIVED) == gitignored_review_names() - DRAFTS
+    assert not DRAFTS & set(DERIVED)
 
 
 def test_every_derived_dir_is_gitignored():

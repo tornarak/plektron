@@ -1,6 +1,6 @@
 ---
 name: translate-materials
-description: Translate pages of Bogoras's 1900 «Матеріалы» (jesup/bogoras-materials) into English — dispatch a batch of translator agents over the pages `translation pending` lists, gate what comes back with `translation check`, and hand it to the editor. Use when translating the 1900 Materials, filling in its English, or on /translate-materials. The contract lives in the translator agent, not here.
+description: Translate pages of Bogoras's 1900 «Матеріалы» (jesup/bogoras-materials) into English — dispatch a batch of translator agents over the pages `translation pending` lists, which gate and install their own drafts, check the batch with `translation check`, and hand it to the editor. Use when translating the 1900 Materials, filling in its English, or on /translate-materials. The contract lives in the translator agent, not here.
 ---
 
 # Translate pages of the 1900 *Materials*
@@ -67,6 +67,9 @@ commit's id, batched as above. `translation check --all --marks-only <REV>` at
 exit 0 is the gate.
 
 ## After a batch
+
+A translator installs each page itself (`translation put --commit`); a
+`review/PP-NNN/translation.json` still standing is a page it did not finish.
 
     uv run harness translation check --all --root jesup/bogoras-materials
 
