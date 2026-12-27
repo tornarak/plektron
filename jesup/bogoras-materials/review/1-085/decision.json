@@ -1,7 +1,7 @@
 {
  "ref": "1-085",
  "proposal": "review/1-085/proposal.json",
- "saved_at": "2026-11-16T21:11:49-0500",
+ "saved_at": "2026-12-27T14:37:14-0500",
  "lines": {
   "1": {
    "text": "21 (стр. 70). ӈыркэ́ўркын «отправляться изъ страны оленныхъ чукочъ въ",
@@ -37,8 +37,9 @@
    "note": "The letter after о̂́ is н with a splotch of ink on its upper left, not я; я appears in no native form (the editor, 2026-11-16). The shape fits Moll & Inenlikej 1957: йъо- «настигать» (to overtake), with past-tense transitive на-…-нат («они их оставили», they left them; grammar tables, folio 179), so на-јо-нат, «[it] overtook them», after эlэ́тӓ (summer, l12). Evidence only, not a source."
   },
   "20": {
-   "text": "25 (стр. 77). ро́чэ̀нкъ wу̀ті̀н-Экуlѵмэ́к «за рѣкой по эту сторону Ко-",
-   "edited": false
+   "text": "25 (стр. 77). ро́чэн̀къ wуті̀н-Экуlѵмэ́к «за рѣкой по эту сторону Ко-",
+   "edited": true,
+   "note": "the 2026-12-27 rereading against the scan; the editor, 2026-12-27"
   },
   "22": {
    "text": "щенномъ въ сторону восточныхъ чукочъ ро́чһы-ра́мкын (въ буквальномъ переводѣ",

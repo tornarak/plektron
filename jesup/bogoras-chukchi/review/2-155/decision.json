@@ -1,7 +1,7 @@
 {
  "ref": "2-155",
  "proposal": "review/2-155/proposal.json",
- "saved_at": "2026-08-18T17:08:29-0400",
+ "saved_at": "2026-12-27T14:37:14-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -168,8 +168,9 @@
    "edited": false
   },
   "41": {
-   "text": "¹ The passion of this man for strong liquor was something extraordinary, even among the Chukchee.",
-   "edited": false
+   "text": "¹ The passion of this man for strong liquor was something extraordinary, even among thǝ Chukchee.",
+   "edited": true,
+   "note": "the 2026-12-27 rereading against the scan; the editor, 2026-12-27"
   },
   "42": {
    "text": "He even attempted to steal our bottles in which mice and small birds were preserved, though I made him be-",
