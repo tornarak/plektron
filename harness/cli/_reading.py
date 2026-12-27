@@ -1213,11 +1213,11 @@ def run_edit(a) -> int:
         page_line(i["ref"], i["index"], a.root)
     if len(refs) == 1:
         return _serve(a, {"queue": [], "issues": []}, f"/page/{refs[0]}", refs[0],
-                      "saved as you go; ctrl-c when done", [])
+                      "saved as you go; Done when finished", [])
     what = (f"{len(issues)} line(s) to look at" if issues else
             f"the questions on {', '.join(refs)}" if refs else "the open questions")
     return _serve(a, {"queue": refs, "issues": issues}, "/questions", what,
-                  "saved as you go; ctrl-c when done",
+                  "saved as you go; Done when finished",
                   [f"  {i['ref']}:{i['index']}  {i['issue']}" for i in issues])
 
 

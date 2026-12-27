@@ -22,7 +22,8 @@
 {%- if q.why %}: {{ q.why }}{% endif %}</span>
 <button type=button data-say=first>first reader: <b>{{ q.form }}</b> <kbd>alt-j</kbd></button>
 <button type=button data-say=second>second reader: <b>{{ q.second }}</b> <kbd>alt-k</kbd></button>
-{%- endif %}</div>
+{%- endif %}
+{% if q.ask != 'to look at' %}<div class=where data-other="{{ q.second }}"></div>{% endif %}</div>
 {%- endmacro %}
 
 {% macro line(b, base, alone=False) -%}

@@ -1,0 +1,18 @@
+{#- Where the two spellings a question is between stand elsewhere in the book. -#}
+{% macro hit(h) -%}
+<li><a href="{{ base }}/page/{{ h.page }}{% if h.line is number %}#l-{{ h.page }}-{{ h.line }}{% endif %}" target=_blank>{{ h.page }}</a>
+<span>{% for t in h.parts %}{% if loop.index0 % 2 %}<b>{{ t }}</b>{% else %}{{ t }}{% endif %}{% endfor %}
+{%- if h.printed %} <i>printed {{ h.printed }}</i>{% endif %}
+{%- if h.meant %} <i>printed so, and corrected to {{ h.meant }}</i>{% endif %}
+{%- if h.rank != 'gt' %} <i>not checked</i>{% endif %}</span></li>
+{%- endmacro %}
+{% for f in forms if f.form %}
+{% if f.hits %}<details{{ ' open' if show }}><summary><b>{{ f.form }}</b> elsewhere in the book:
+{{ f.hits | length }} time{{ 's' if f.hits | length > 1 }}, on {{ f.pages }} page{{ 's' if f.pages > 1 }}</summary>
+<ul>{% for h in f.hits[:first] %}{{ hit(h) }}{% endfor %}</ul>
+{% if f.hits | length > first %}<details><summary>{{ f.hits[first:most] | length }} more
+{%- if f.hits | length > most %}, of {{ f.hits | length - first }}{% endif %}</summary>
+<ul>{% for h in f.hits[first:most] %}{{ hit(h) }}{% endfor %}</ul></details>{% endif %}
+</details>
+{% else %}<div class=none><b>{{ f.form }}</b> stands nowhere else in the book</div>{% endif %}
+{% endfor %}

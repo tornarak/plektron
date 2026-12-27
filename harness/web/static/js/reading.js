@@ -145,8 +145,8 @@ async function post(l, edit) {
 }
 
 const pair = a => {
-  const form = a.querySelector('.form');
-  return [form ? form.value.trim() : a.dataset.form, a.querySelector('.fix').value.trim()];
+  const form = a.querySelector('.form'), fix = a.querySelector('.fix');
+  return [form ? form.value.trim() : a.dataset.form, fix ? fix.value.trim() : ''];
 };
 // The answers about misprints that go with a save. A page not in the text yet keeps them with
 // the line, all of them each time; on any other they are rulings, made one at a time.
@@ -245,6 +245,22 @@ async function finish() {
   finally { fin.disabled = false; }
 }
 
+// Everything typed is saved, or it does not stop.
+async function done() {
+  const b = document.getElementById('done');
+  b.disabled = true;
+  try {
+    saveAll(); await queue;
+    const left = all('.ln').filter(unsaved);
+    if (left.length) { goto(left[0], 'center'); say(`not stopped: ${name(left[0])} is not saved`, 'bad'); b.disabled = false; return; }
+    await fetch('/stop', {method: 'POST'});
+    if (fin) fin.disabled = true;
+    say('saved and stopped: you can close this tab', 'ok');
+    return;
+  } catch (e) { say(e.message, 'bad'); }
+  b.disabled = false;
+}
+
 // --- drawing the lines in
 
 const sections = all('.pg');
@@ -255,6 +271,29 @@ function init(root) {
     t.value = t.dataset.text;
     if (t.tagName === 'TEXTAREA') grow(t);
   }
+  for (const a of all('.ask', root)) if (!a.dataset.said) where(a);
+}
+// How the rest of the book spells the two forms a question is between, under it. One at a
+// time: the first waits for the whole text to be gathered.
+let looking = Promise.resolve();
+function where(a) {
+  const w = a.querySelector('.where'), l = a.closest('.ln'), fix = a.querySelector('.fix');
+  if (!w) return;
+  const form = pair(a)[0], other = fix ? fix.value.trim() : w.dataset.other;
+  const q = new URLSearchParams({form, other, show: /native|letters/.test(a.dataset.ask)});
+  if (!form || w.dataset.for === `${q}`) return;
+  w.dataset.for = `${q}`;
+  if (!w.children.length) w.textContent = 'looking through the book…';
+  looking = looking.then(async () => {
+    if (w.dataset.for !== `${q}`) return;
+    const r = await fetch(`${B}/forms/${l.dataset.ref}/${l.dataset.line}?${q}`);
+    const said = r.ok ? await r.text() : '', was = at && at.getBoundingClientRect();
+    w.innerHTML = said;
+    // What comes in above the line the editor is on does not move it, and what comes in on
+    // it does not push its box out of sight.
+    if (at && at !== l) scrollBy(0, at.getBoundingClientRect().top - was.top);
+    else if (at && was.top >= 0 && was.top < innerHeight) at.scrollIntoView({block: 'nearest'});
+  }).catch(() => { w.textContent = ''; });
 }
 const coming = new Map();
 function load(s) {
@@ -280,6 +319,9 @@ document.addEventListener('input', e => {
   if (e.target.tagName === 'TEXTAREA') grow(e.target);
   if (e.target.closest('.ln')) draw();
 });
+document.addEventListener('change', e => {
+  if (e.target.matches('.fix, .form')) where(e.target.closest('.ask'));
+});
 document.addEventListener('click', e => {
   const b = e.target.closest('button'), l = e.target.closest('.ln');
   if (!b || !l) return;
@@ -289,7 +331,7 @@ document.addEventListener('click', e => {
     const t = box(l), said = t.value.slice(t.selectionStart, t.selectionEnd).trim();
     l.querySelector('.asks').append(document.getElementById('found').content.cloneNode(true));
     const a = asksOf(l).pop(), form = a.querySelector('.form');
-    form.value = said; a.querySelector(said ? '.fix' : '.form').focus();
+    form.value = said; where(a); a.querySelector(said ? '.fix' : '.form').focus();
   }
 });
 for (const b of all('#show button')) b.addEventListener('click', () => {
@@ -302,6 +344,7 @@ document.getElementById('go').addEventListener('submit', e => {
   if (r) location.href = `${B}/page/${r}`;
 });
 if (fin) fin.addEventListener('click', finish);
+document.getElementById('done').addEventListener('click', done);
 addEventListener('keydown', e => {
   if (e.isComposing) return;
   const stop = () => e.preventDefault(), el = e.target.closest ? e.target : document.body;
@@ -324,7 +367,7 @@ addEventListener('keydown', e => {
     return;
   }
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { stop(); move(e.key === 'ArrowDown' ? 1 : -1); return; }
-  if (e.key !== 'Enter' || el.closest('button, a')) return;
+  if (e.key !== 'Enter' || el.closest('button, a, summary')) return;
   stop();
   // In a correction's own box Enter gives that answer: the editor has gone there to type it.
   const a = el.closest('.ask');

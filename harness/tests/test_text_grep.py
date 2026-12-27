@@ -54,6 +54,37 @@ def test_a_phrase_is_found_across_a_page_turn_and_stands_where_it_starts(tmp_pat
     assert where(find(tmp_path, "old reindeer|away", refs=[REF])) == [(REF, 0)]
 
 
+def stands(root, *forms, but=("", -1)):
+    return [[(h["page"], h["line"], h["parts"][1]) for h in f["hits"]]
+            for f in search.standing(search.passages(root), list(forms), but)]
+
+
+def test_two_spellings_are_shown_where_each_stands_off_the_line_in_question(tmp_path):
+    page(tmp_path, "The Raven Kuˊrkɪl spoke.", "Kuˊrkɪl, the", "Kuˊurkɪl-people and Kuˊrkɪlɪn.")
+    a, b = stands(tmp_path, "Kuˊrkɪl", "Kuˊurkɪl", but=(REF, 0))
+    assert a == [(REF, 1, nfd("Kuˊrkɪl"))], "not its own line, and not a longer word"
+    assert b == [(REF, 2, nfd("Kuˊurkɪl"))]
+    # A mark is part of its letter, and a form's own punctuation is not part of the word.
+    assert stands(tmp_path, "Kuˊrkɪl,", "Kuˊrk")[1] == []
+    assert len(stands(tmp_path, "Kuˊrkɪl,")[0]) == 2
+
+
+def test_case_counts_only_where_it_is_the_question(tmp_path):
+    page(tmp_path, "Eˊñeñ is", "an eˊñeñ of", "The camp")
+    assert [len(x) for x in stands(tmp_path, "Eˊñeñ", "eˊñeñ")] == [1, 1]
+    assert [len(x) for x in stands(tmp_path, "the", "teh")] == [1, 0]
+
+
+def test_a_place_already_ruled_a_misprint_is_evidence_for_both(tmp_path):
+    page(tmp_path, "He saw teh old man.")
+    line = book(tmp_path).lines(REF)[0]["line_id"]
+    ruled(tmp_path, "misprint", f"{line} | teh | the", by="ed")
+    a, b = search.standing(search.passages(tmp_path), ["teh", "the"], ("", -1))
+    assert [(h["meant"], h["parts"]) for h in a["hits"]] == [
+        ("the", ["He saw ", "the", " old man."])]
+    assert [h["printed"] for h in b["hits"]] == ["teh"]
+
+
 def test_a_misprint_is_found_as_corrected_and_the_print_is_said(tmp_path):
     page(tmp_path, "He saw teh old man.")
     line = book(tmp_path).lines(REF)[0]["line_id"]

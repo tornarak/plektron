@@ -202,6 +202,44 @@ def _hits(p: dict, rx: re.Pattern, stem: str) -> Iterator[dict]:
                                    if str(k) in p["sic"])}
 
 
+def standing(ps: list[dict], forms: list[str], but: tuple[str, int]) -> list[dict]:
+    """Where each of these spellings stands as a whole word in the passages, off the line
+    `but`: `{form, hits, pages}` each, the checked pages first. A hit is `{page, line, rank,
+    parts, printed, meant}`: `parts` alternates what stands round the word with the word;
+    `printed` is what the print has where it was corrected to this, and `meant` what this
+    was corrected to where it was the misprint. Case counts where it is all they differ by.
+    """
+    from .detectors import EDGE_PUNCT
+    said = [_nfd(f).strip().strip(EDGE_PUNCT) for f in forms]
+    cased = len({f.casefold() for f in said}) < len(set(said))
+    out = []
+    for f in said:
+        rx = re.compile(rf"(?<![\w{_MARKS}])({re.escape(f)})(?![\w{_MARKS}])" if f else r"(?!)",
+                        0 if cased else re.IGNORECASE)
+        hits = []
+        for p in ps:
+            for h in _hits(p, rx, ""):
+                hits.append({**h, "parts": rx.split(h["text"]), "meant": ""})
+            for k, sic in p["sic"].items() if f else ():
+                if rx.fullmatch(sic.strip(EDGE_PUNCT)):
+                    hits.append(_corrected(p, int(k)))
+        hits = sorted((h for h in hits if (h["page"], h["line"]) != but),
+                      key=lambda h: h["rank"] != "gt")
+        out.append({"form": f, "hits": hits, "pages": len({h["page"] for h in hits})})
+    return out
+
+
+def _corrected(p: dict, k: int) -> dict:
+    """The word at `k`, which an erratum corrected, as a hit for what the print has."""
+    a = sum(len(w) + 1 for w in p["words"][:k])
+    word = p["words"][k]
+    text = _shown(" ".join(p["words"]), a, a + len(word))
+    ref, line, rank, _ = p["at"][bisect_right(list(accumulate(n for *_, n in p["at"])), k)]
+    before, _, after = text.partition(word)
+    return {"page": ref, "line": line, "rank": rank, "text": text, "printed": "",
+            "parts": [before, word, after], "meant": word}
+
+
 def grep(roots: list[Path], pattern: str, refs: list[str] | None = None,
          exact: bool = False, printed: bool = False) -> dict[str, list[dict]]:
     """`{scope, spelled, matches}` over the books, or the named pages of those that have

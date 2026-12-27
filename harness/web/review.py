@@ -8,6 +8,7 @@ What a save does is `harness/hand.py`'s. The markup is `templates/review/`, the 
 from __future__ import annotations
 
 from pathlib import Path
+from threading import Lock
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
@@ -24,6 +25,7 @@ BASE = "/review"
 #: like the agents' own.
 LOOK = "to look at"
 router = APIRouter()
+_GATHERING = Lock()
 
 
 def _session(request: Request) -> dict:
@@ -101,6 +103,22 @@ def page_questions(request: Request, ref: str):
                                    if any(not q["said"] for q in x["asks"])}
     return templates.TemplateResponse(request, "review/lines.html", {
         "blocks": _drawn(got, root, only), "base": BASE})
+
+
+@router.get("/forms/{ref}/{line}")
+def forms(request: Request, ref: str, line: int, form: str = "", other: str = "",
+          show: bool = False):
+    """Where the two spellings a question is between stand in the rest of the book. The book
+    is gathered once for as long as the screen is open: every line saved changes its text,
+    and what is asked here is how all its other lines spell a word."""
+    from .. import search
+    r, root, s = _ref(ref), _root(request), _session(request)
+    with _GATHERING:
+        if "passages" not in s:
+            s["passages"] = search.passages(root)
+    return templates.TemplateResponse(request, "review/forms.html", {
+        "forms": search.standing(s["passages"], [form, other], (r, line)), "base": BASE,
+        "show": show, "first": 5, "most": 30})
 
 
 @router.get("/page/{ref}")

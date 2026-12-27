@@ -324,6 +324,17 @@ def test_lines_listed_for_the_editor_show_on_checked_text_until_answered(root):
         assert 'data-said="own"' in s.get(f"/questions/{REF}")
 
 
+def test_a_question_shows_how_the_rest_of_the_book_spells_its_forms(asking):
+    accept(REF, asking, commit=True)
+    s = Session([], asking)
+    said = s.get(f"/forms/{REF}/2?form=adn&other=plain")
+    assert "adn</b> stands nowhere else" in said
+    assert "plain</b> elsewhere in the book:\n1 time, on 1 page" in said
+    assert f"/review/page/{REF}#l-{REF}-1" in said and "teh <b>plain</b> line" in said
+    assert "<details>" in said and "<details open>" in s.get(
+        f"/forms/{REF}/2?form=adn&other=plain&show=true")
+
+
 def test_a_waiting_line_takes_no_answer_about_a_misprint_before_its_letters(asking):
     """What waits is kept with the line's reading, so the reading would be settled unasked."""
     text = "a (doubtful) line, adn more"
