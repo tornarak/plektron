@@ -272,7 +272,8 @@ LEX_TEMPLATE = """# {form}
 
 def _resolve_forms(a, store: dict) -> list[str]:
     """The forms named on the command line, refused up front if any is unknown."""
-    forms = [lex.norm_form(str(f)) for f in a.forms]
+    from ..names import form
+    forms = [form(a.root, str(f)) for f in a.forms]
     missing = [f for f in forms if f not in store]
     if missing:
         raise ValueError(f"no such lexicon entry: {', '.join(missing)}")
@@ -280,15 +281,14 @@ def _resolve_forms(a, store: dict) -> list[str]:
 
 
 def run_new(a) -> int:
-    form = lex.norm_form(str(a.form))
-    if not form:
-        raise ValueError("the form is empty")
+    from ..names import form as named
+    form = named(a.root, str(a.form))
     p = lex.path_for(form, a.root)
     if p.exists():
         out(a, {"form": form, "path": str(p), "wrote": False,
                 "means": "already exists"})
         return 1
-    extra = f"- see: {lex.norm_form(a.see)}\n" if a.see else ""
+    extra = f"- see: {named(a.root, a.see)}\n" if a.see else ""
     text = LEX_TEMPLATE.format(form=form, extra=extra)
     # Parsed before it is written, so a bad `--see` fails as a message.
     lex.parse(text, where=str(p))
@@ -360,14 +360,13 @@ def run_ratify(a) -> int:
 
 
 def run_link(a) -> int:
-    form, other = lex.norm_form(str(a.form)), lex.norm_form(str(a.other))
-    if not form or not other:
-        raise ValueError("FORM and OTHER are both needed")
+    from ..names import form as named
     known = lex.attested_elsewhere(a.root)
     if known is None:
         raise ValueError("no text in this workspace declares a counterpart table "
                          "(`config/counterpart.json`), so there is no other text "
                          "to link into")
+    form, other = named(a.root, str(a.form)), named(lex.linked_text(a.root), str(a.other))
     if other not in known:
         near = sorted(k for k in known if k.casefold() == other.casefold())
         out(a, {"form": form, "other": other, "wrote": False,

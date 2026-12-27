@@ -12,7 +12,7 @@ import re
 import click
 
 from .. import annotations as ann
-from ._common import action, arg, group, opt, out, verdict
+from ._common import action, arg, group, opt, out, prose, verdict
 
 _SECTION = re.compile(r"^##\s+\S+\s*$", re.M)
 
@@ -161,7 +161,7 @@ def run_new(a) -> int:
         return 1
     targets = [ann.parse_attach(t, at=f"{ident}: ")["raw"] for t in a.attach]
     attaches = "".join(f"- attaches: {t}\n" for t in targets)
-    text = TEMPLATE.format(ident=ident, title=a.title, attaches=attaches)
+    text = TEMPLATE.format(ident=ident, title=prose(a, a.title, "--title"), attaches=attaches)
     if targets:
         # Parsed before it is written, so a bad `--attach` fails as a message. Skipped
         # where there are no targets: a scaffold may attach to nothing until one is

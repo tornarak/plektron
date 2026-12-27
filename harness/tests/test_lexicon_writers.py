@@ -9,7 +9,15 @@ import pytest
 
 from harness import lexicon as lex
 from harness.cli import _lexicon as L
+from harness.names import keyed
 from harness.tests.test_lexicon_store import FORM, entry
+from harness.tests.test_names import small
+
+
+@pytest.fixture(autouse=True)
+def _book(tmp_path):
+    """The page every form below is named off."""
+    small(tmp_path, "The Kuluˊči said Aiˊwan and aiˊwan;", "Nordenskiöld: Nobody.")
 
 
 class _NewArgs:
@@ -30,11 +38,14 @@ class _RatifyArgs:
 
 
 def _new(tmp_path: Path, form: str, **kw) -> int:
-    return L.run_new(_NewArgs(tmp_path, form, **kw))
+    """`form` and `see` as printed, passed by their keys."""
+    if kw.get("see"):
+        kw["see"] = keyed(kw["see"], tmp_path)
+    return L.run_new(_NewArgs(tmp_path, keyed(form, tmp_path), **kw))
 
 
 def _ratify(tmp_path: Path, forms, **kw) -> int:
-    return L.run_ratify(_RatifyArgs(tmp_path, forms, **kw))
+    return L.run_ratify(_RatifyArgs(tmp_path, [keyed(f, tmp_path) for f in forms], **kw))
 
 
 # --- report by default --------------------------------------------------------
@@ -90,15 +101,10 @@ def test_an_empty_form_is_refused(tmp_path):
 # --- `--see`, and what the pre-flight parse can and cannot catch --------------
 
 def test_a_see_cannot_forge_a_second_field(tmp_path):
-    """`--see` is interpolated into the template; `norm_form` collapses the newline, so a
-    smuggled field stays on the `see:` line."""
-    _new(tmp_path, FORM, see="Aiˊwan\n- status: ratified")
-    text = lex.path_for(FORM, tmp_path).read_text(encoding="utf-8")
-    assert [ln for ln in text.splitlines() if ln.startswith("- status:")] \
-        == ["- status: proposed"], "the injection is not on a line of its own"
-    rec = lex.parse(text)
-    assert rec["status"] == "proposed"
-    assert "\n" not in rec["see"]
+    """`--see` is interpolated into the template, and only a form the book prints is."""
+    with pytest.raises(ValueError, match="no word"):
+        _new(tmp_path, FORM, see="Aiˊwan\n- status: ratified")
+    assert not lex.path_for(FORM, tmp_path).exists()
 
 
 def test_a_dangling_see_is_written_and_left_to_the_gate(tmp_path):

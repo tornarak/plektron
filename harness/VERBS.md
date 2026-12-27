@@ -52,6 +52,13 @@ policy there waits on the dependency graph, which is a sprint of its own.
 the ASCII spelling of `config/handle.json`, `""` where a form has none. Where a listing shows a
 line to be quoted from, the forms in it stand as `{key}`. Another book's is `{chukchi:key}`.
 
+**What is written after the ground truth names a form by that key** (`harness/names.py`).
+An argument that is a form takes the key, braces or none; one that is prose, a title or a
+note takes `{key}` in it, and `{=…}` for a name in such letters that no book prints, which
+is let through and listed. A form typed outright, a key that names nothing and a stray
+brace are refused, and the message says what to write. Reading a page is not under this
+rule: a reader may type what it sees.
+
 **Report by default; `--commit` writes.** It is the only write-enable, and it
 gates every tracked store: `gt/` with its split and exemption sidecars, `llm/`,
 `edition/`, `rulings/`, `tei/patches/`, `data/`, `models/`, the readers' transcluded
@@ -520,6 +527,15 @@ The one text of a book, built from its lines (`harness/text.py`; the design is
 **Note** reads the whole book even for one page: how the book spells a word elsewhere decides a line-end hyphen. Seconds, not milliseconds.
 ```
 --all  every page with a text
+--root --json --toon --pager
+```
+
+### text expand FILE [FILE ...]
+**Does** turns the names in a file edited by hand into the forms they name (Conventions), and lists each with its line: for an article, an annotation, a lexicon note, and the ruling tables no command writes (`occurrences.md`, `compounds.md`, `hyphens.md`, `notes.md`, `blocks.md`).
+**Reads** the files, their last commit, every text of the workspace. **Writes** the files, with `--commit`. **Exit** 0; 1 if anything is refused, and that file is not written; 2 on a `.json` file.
+**Note** **a typed form passes where a book prints exactly it**, or where the file's last commit holds it: the forms this wrote last time look the same as typed ones. So a garbled form is caught here and a correctly typed one is not.
+```
+--commit  write the files; report otherwise
 --root --json --toon --pager
 ```
 
@@ -1879,8 +1895,8 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 --commit  write it; without this the row is reported and not added
 --root --json --toon --pager
 ```
-**Note** **this verb exists for the form's fidelity and for nothing else.** A `link:` or a `within:` is a line of ASCII that a text editor sets as well as a flag would, and wrapping those would add a surface without removing a way to be wrong. An alias is a *native form*, and typing one by hand is where this store gets hurt: a precomposed `й` against an NFD store matches nothing, an `i` for an `ɪ` is the corpus's largest correction family, an apostrophe for `ˊ` is one keystroke. None of the three is visible in the file afterwards.
-**Note** the braced form inherits `lookup expand`'s rules whole: a key the book spells two ways resolves to nothing, and **nothing half-expands** — a row with one bad handle is not written rather than written wrong. `tei context`'s `tier1_terms` furnishes the key for every Tier-1 form on a page, which is where the handle comes from. Expanded at `min_pages=1`, matching that column.
+**Note** **this verb exists for the form's fidelity and for nothing else.** A `link:` or a `within:` is a line of ASCII that a text editor sets as well as a flag would. An alias is a *native form*, and typing one is where this store gets hurt: an `i` for an `ɪ` is the corpus's largest correction family, an apostrophe for `ˊ` is one keystroke, and neither is visible in the file afterwards.
+**Note** FORM and `--note` are prose under the rule for names (Conventions): `{Kulu'c^i}` for a form in a book's notation, a plain word as itself. A word the book spells two ways is two keys, so each can be an alias.
 **Note** a duplicate form is refused with a message rather than left to `parse`, which refuses a form listed twice and would otherwise break the file this had just written.
 **Note** **`entity new` writes no placeholder row**: with no `--alias` the table is header-only, and the first alias lands directly under it. A row with no form is refused by `parse`, note or not — `entity new` used to write `| | | no | |` so the table had a body, `parse` skipped it as too short to be a row, and 36 stood in the store claiming nothing.
 **Note** **an auto form on a ratified entry runs `entity ratify`'s page pass**, for the same reason and by the same code: the rule links what the store held when the generator ran, and a licence added afterwards would otherwise link the form on no page until something unrelated regenerated it — silently, `tei validate` having nothing to say about a link a page *lacks*. The pages are regenerated (`relink.refresh_pages`).
@@ -1895,7 +1911,7 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 **Note** **there is no `--since`.** Both stores carried one — the page whose reading prompted the entry — required on the argument that an apparatus store which cannot be traced back to a page is unauditable. That argument was right and its answer got better: the card derives *every* page the entry is attested on, from the corpus, on every load. **A `since:` is satisfied by typing a plausible ref and a derived attestation list is not**, so the field was the weaker witness while keeping out entries the book plainly contains whose attesting page is not transcribed yet. `entity occurrences --all` is where an unwitnessed entry shows now, as a row reading 0 and 0.
 ```
 --canonical NAME  the display name, written into the heading. Not an alias unless you also pass it as one. Required
---alias FORM  a form that means this entity, added at `auto: no`. Repeatable. Raising one to `auto: once` or `auto: yes` is a separate act, in the file or the browser, because it licenses a link nobody will be asked about. A native form is the NFD surface spelling, never a lexicon handle key — the key is an address, not a spelling
+--alias FORM  a form that means this entity, added at `auto: no`. Repeatable. Raising one to `auto: once` or `auto: yes` is a separate act, in the file or the browser, because it licenses a link nobody will be asked about. A form in a book's notation is `{key}`; one no book prints, `{=…}`
 --lang CODE  the language every `--alias` on this run is a name in. Left off, they are filed with the language unstated
 --within ID  the entity that contains this one, `class:slug`. The atlas's whole structure, and the only thing that puts a location somewhere rather than merely on a map
 --part-of ID  what this entity *belongs to*, where `--within` says where it *is*. A subgroup of a people, a work inside a larger work. Nothing drawing a map reads it; a `people:` with no geography of its own falls back along it for a bound, which is the one place the two meet

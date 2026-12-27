@@ -160,6 +160,14 @@ def attested_elsewhere(root: Path) -> set[str] | None:
     return out
 
 
+def linked_text(root: Path) -> Path:
+    """The text whose forms a `counterpart:` names: the one the workspace's first
+    counterpart table matches against."""
+    from . import counterpart, intertext
+    return next(tab.other_root(t) for t in intertext.texts(root).values()
+                if (tab := counterpart.table(t)) is not None)
+
+
 def set_status(text: str, status: str, where: str = "") -> str:
     """Move an entry's `status`, keyed off the line the parser actually reads.
 

@@ -28,10 +28,10 @@ from .detectors import EDGE_PUNCT
 from .marks import MARK_TOKENS, form_from_key, handle_key, handle_table, reduction
 from .refs import norm_ref
 
-#: Russian prose, the letters dropped in 1918 included. `й` is `и` and a breve, which
-#: `orthographic_bases` allows.
+#: Russian prose, the letters dropped in 1918 included.
 _RU = "абвгдежзиклмнопрстуфхцчшщъыьэюяіѣѳѵ"
 RUSSIAN = frozenset(_RU + _RU.upper())
+_SHORT_I = frozenset(unicodedata.normalize("NFD", c) for c in "йЙ")
 _PUNCT = "".join(c for c in EDGE_PUNCT if c not in "-!")
 _NAME = re.compile(r"\{([^{}|\n]*)\}")
 _MARKER = re.compile(r"\{\{[^{}|]+\|[^{}]+\}\}")
@@ -75,7 +75,8 @@ class _Script:
         if text.isascii():
             return True
         for i, c in enumerate(text):
-            if c.isascii() or c in RUSSIAN or (i and text[i - 1] in self.bases.get(c, "")):
+            if c.isascii() or c in RUSSIAN or (i and (
+                    text[i - 1] in self.bases.get(c, "") or text[i - 1:i + 1] in _SHORT_I)):
                 continue
             if c in self.tokens or unicodedata.category(c)[0] in "LM":
                 return False
@@ -224,7 +225,8 @@ def _unbraced(name: str) -> str:
 
 def _bare(name: str, root: Path) -> str:
     """The name in a field, which may not be a form typed outright."""
-    name = _unbraced(name)
+    if not (name := _unbraced(name)):
+        raise Unnamed("the form is empty")
     if why := _typed_in(name, root):
         raise Unnamed("; ".join(why))
     return name
@@ -317,8 +319,9 @@ class Expansion:
     refused: list[str] = field(default_factory=list)
 
 
-def _near(word: str, root: Path) -> str:
-    """The key of a book form that `word` differs from in its marks alone, or `""`."""
+def _near(word: str, root: Path, old: frozenset[str] = frozenset()) -> str:
+    """The key of a book form that `word` differs from in its marks alone, or `""`; never
+    of one in `old`, which `word` may be there to correct."""
     from .lookup import bare
     from .text import book
     table = handle_table(root)
@@ -331,9 +334,11 @@ def _near(word: str, root: Path) -> str:
         for n, forms in _vocabulary(root).items():
             for f in forms:
                 if n.isascii() and not ordinary(f, root):
-                    kept["reduced"].setdefault(red(f), n)
+                    kept["reduced"].setdefault(red(f), {})[n] = f
     want = red(word)
-    return kept["reduced"].get(want, "") if len(want) >= _NEAR_MIN else ""
+    if len(want) < _NEAR_MIN:
+        return ""
+    return next((n for n, f in kept["reduced"].get(want, {}).items() if f not in old), "")
 
 
 def _printed(form: str, root: Path) -> bool:
@@ -369,11 +374,13 @@ def _typed_in(text: str, root: Path, printed_ok: bool = False,
 
 def form(root: Path, name: str) -> str:
     """The form a field holds the name of: this book's, or `chukchi:key`, braces or none."""
-    name = _unbraced(name)
+    if not (name := _unbraced(name)):
+        raise Unnamed("the form is empty")
     return _resolve(name, root)[0]
 
 
-def _resolve(name: str, root: Path) -> tuple[str, bool]:
+def _resolve(name: str, root: Path, old: frozenset[str] = frozenset(),
+             line: tuple[str, str] | None = None) -> tuple[str, bool]:
     """`(form, is it unprinted)` for what stands between two braces."""
     if name.startswith("?"):
         raise Unnamed(f"{{{name}}}: a new word is spelled only when reading a page; here a "
@@ -384,32 +391,42 @@ def _resolve(name: str, root: Path) -> tuple[str, bool]:
             raise Unnamed("{=}: nothing after the =")
         for a, b in _segments(text, root):
             seg = text[a:b].strip("-!")
-            if not ordinary(seg, root) and (near := _near(seg, root)):
+            if not ordinary(seg, root) and (near := _near(seg, root, old)):
                 raise Unnamed(f"{{{name}}}: the book has {{{near}}}, the same letters")
         return text, True
     for stem, r in sorted(_books(root).items(), key=lambda kv: -len(kv[0])):
         if name.startswith(stem + ":"):
             return anywhere(r, name[len(stem) + 1:]), False
+    if line:
+        return on_line(root, *line, name, printed=True), False
     return anywhere(root, name), False
 
 
 def expand(text: str, root: Path, allowed: str = "", markers: bool = False,
-           in_place: bool = False) -> Expansion:
+           in_place: bool = False, line: tuple[str, str] | None = None) -> Expansion:
     """Prose with every name made its form, or why not.
 
     `allowed` is the text already stored where this goes: a form standing there may be kept
-    as it is. `markers` lets the English's `{{printed|English}}` stand. `in_place` is for a
+    as it is, and `{=…}` may correct one. `line` is a `(ref, line id)` the names are read
+    off, as the print has it. `markers` lets the English's `{{printed|English}}` stand. `in_place` is for a
     file edited where it lives, in which a form this wrote last time cannot be told from a
     typed one: a form some book prints exactly is let through."""
     from .text import held
     with held():
-        return _expand(text, root, allowed, markers, in_place)
+        return _expand(text, root, allowed, markers, in_place, line)
 
 
-def _expand(text: str, root: Path, allowed: str, markers: bool,
-            in_place: bool) -> Expansion:
+@lru_cache(maxsize=64)
+def _forms_in(text: str, root: Path) -> frozenset[str]:
+    text = _nfd(text)
+    return frozenset(text[a:b].strip("-!") for a, b in _segments(text, root))
+
+
+def _expand(text: str, root: Path, allowed: str, markers: bool, in_place: bool,
+            line: tuple[str, str] | None) -> Expansion:
     was = text
     text = _nfd(text)
+    old = _forms_in(allowed, root)
     refused: list[str] = []
     named: list[tuple[str, str]] = []
     unprinted: list[str] = []
@@ -422,7 +439,7 @@ def _expand(text: str, root: Path, allowed: str, markers: bool,
         at = m.end()
         name = " ".join(m.group(1).split())
         try:
-            form, foreign = _resolve(name, root)
+            form, foreign = _resolve(name, root, old, line)
         except Unnamed as e:
             refused.append(str(e))
             continue
@@ -431,8 +448,6 @@ def _expand(text: str, root: Path, allowed: str, markers: bool,
     out.append(text[at:])
     rest.append(text[at:])
     typed = "".join(rest)
-    stands = _nfd(allowed)
-    old = frozenset(stands[a:b].strip("-!") for a, b in _segments(stands, root))
     refused += _typed_in(typed, root, in_place, old)
     for w in re.findall(r"[^\s\0{}|\[\]\"“”«»]+", typed):
         w = w.strip(EDGE_PUNCT)

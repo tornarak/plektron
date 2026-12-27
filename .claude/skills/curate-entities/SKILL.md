@@ -110,9 +110,13 @@ name added to `members:`; a new spelling, one row under `## forms`; never an ali
 on a member, which `entity check` refuses. A spelling only one entry names stays that
 entry's alias (`Lɪˊê-taˊn˙ñɪt` is the Koryak's).
 
-**The form is what the page sets**, NFD, never a lexicon handle key; `lang` is the
-shortest BCP-47 code or blank for unstated, and a guess is worse than a blank
-(`docs/edition.md` §"An alias says what language it is a name in").
+**A form in a book's notation is written as its key, `{key}`**, never typed: the key
+stands beside the form in every listing, another book's is `{chukchi:key}`, and a name in
+such letters that no book prints is `{=…}`. The commands turn it into the form. In a file
+you edit, write the same, in the gloss and notes too, then
+`uv run harness text expand FILE --commit`. `lang` is the shortest BCP-47 code or blank
+for unstated, and a guess is worse than a blank (`docs/edition.md` §"An alias says what
+language it is a name in").
 
 # 3. The gloss
 
@@ -171,4 +175,5 @@ Every sentence is either the mentions block or the project's diary. What survive
 2. Choose the class by §1, the mode of every alias by §2.
 3. Write the gloss, then reread it against §3: strike every sentence the card will say
    better, and every sentence about the project rather than the thing.
-4. `uv run harness entity check` exits 0.
+4. `uv run harness text expand FILE --commit` on each file you edited, exit 0.
+5. `uv run harness entity check` exits 0.

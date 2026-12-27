@@ -111,26 +111,29 @@ def add(root: Path, ref: str, src: str, after: str, text: str, by: str,
         commit: bool = False) -> dict:
     """Append one note to the page's file, `ratified` for `ed` and `proposed` for
     a model. The phrase must be in the unit's English now."""
-    import unicodedata
-
     from .atomic import write_atomic
+    from .names import Unnamed, expand
     from .translation import end_of, lookup
     ref = norm_ref(ref)
-    text, after = (unicodedata.normalize("NFD", " ".join(s.split()))
-                   for s in (text, after))
-    if "|" in text or "|" in after:
+    if "|" in text + after:
         raise ValueError("a note's words and its phrase may not hold `|`")
     if not _BY.fullmatch(by):
         raise ValueError(f"by {by!r} — `ed`, or `model:NAME`")
     english = lookup(root, ref) or {}
     if src not in english:
         raise ValueError(f"{ref}: no English filed under {src}")
+    # Either may quote the English it stands in; any other form is `{key}`.
+    said = [expand(" ".join(s.split()), root, allowed=english[src]) for s in (text, after)]
+    if refused := [r for e in said for r in e.refused]:
+        raise Unnamed("; ".join(refused))
+    text, after = (e.text for e in said)
     if after and end_of(english[src], after) < 0:
         raise ValueError(f"{ref}: {after!r} is not in that unit's English")
     status = "ratified" if by == "ed" else "proposed"
     row = f"| {src} | {after} | {status} | {by} | {text} |\n"
     p = path_for(root, ref)
-    rep = {"ref": ref, "src": src, "after": after, "status": status, "commit": commit}
+    rep = {"ref": ref, "src": src, "after": after, "status": status, "commit": commit,
+           "unprinted": " ".join(u for e in said for u in e.unprinted)}
     if commit:
         p.parent.mkdir(parents=True, exist_ok=True)
         old = p.read_text(encoding="utf-8") if p.exists() else HEADER

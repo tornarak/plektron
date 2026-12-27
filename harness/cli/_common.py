@@ -304,6 +304,20 @@ def with_key(rows: list[dict], root: Path, form: str = "form",
     return out_
 
 
+def prose(a, text: str, what: str = "", allowed: str = "",
+          line: tuple[str, str] | None = None) -> str:
+    """An option's words with each `{key}` made its form (`names.expand`). A refusal is a
+    usage error that says what to write, and a name no book prints is let through and said
+    on stderr."""
+    from ..names import Unnamed, expand
+    e = expand(text or "", a.root, allowed=allowed, line=line)
+    if e.refused:
+        raise Unnamed(f"{what}: " * bool(what) + "; ".join(e.refused))
+    for form in e.unprinted:
+        print(f"no book prints {form}", file=sys.stderr)
+    return e.text
+
+
 def verdict(a, code: int, means: str) -> int:
     """Emit a gating action's exit code as a row, and return it.
 

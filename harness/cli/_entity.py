@@ -8,7 +8,6 @@ and never gates.
 from __future__ import annotations
 
 import re
-import unicodedata
 from pathlib import Path
 
 import click
@@ -40,6 +39,7 @@ from ._common import (
     group,
     opt,
     out,
+    prose,
     require_any,
     verdict,
     with_key,
@@ -68,9 +68,8 @@ def register(cli):
         help="a form that means this entity, added at `auto: no`. Raising one "
              "to `auto: once` or `auto: yes` is a separate act, done in the "
              "file or the browser, "
-             "because it licenses a link nobody will be asked about. A native "
-             "form is the NFD surface spelling, never a lexicon handle key — "
-             "the key is an address, not a spelling")
+             "because it licenses a link nobody will be asked about. A form "
+             "in a book's notation is `{key}`; one no book prints, `{=…}`")
     opt(p, "--lang", metavar="CODE",
         help="the language every `--alias` on this run is a name in, e.g. `ckt` "
              "or `ru`. Shortest BCP-47, the same string a page writes in "
@@ -110,16 +109,12 @@ def register(cli):
                "form's fidelity, and for nothing else** — a `link:` or a "
                "`within:` is a line of ASCII a text editor sets as well as a "
                "flag would, but an alias is a native form, and typing one by "
-               "hand is where this store gets hurt: a precomposed `й` against "
-               "an NFD store, an `i` for an `ɪ`, an apostrophe for `ˊ`. None of "
-               "them shows in the file afterwards. So the form may be a "
-               "**lexicon handle in braces** — `{Kulu'c^i}` — which `lookup "
-               "expand` replaces with the form the corpus prints; a key the "
-               "book spells two ways resolves to nothing, and nothing "
-               "half-expands. A literal form is normalized to NFD and "
-               "otherwise trusted, since Cyrillic and English aliases have no "
-               "handle to resolve"
-               "\n\nID: `class:slug`   FORM: a form, or `{key}` to expand")
+               "hand is where this store gets hurt: an `i` for an `ɪ`, an "
+               "apostrophe for `ˊ`, and neither shows in the file afterwards. "
+               "So a form in a book's notation is named by its **key in "
+               "braces**, `{Kulu'c^i}`, and refused typed; English and plain "
+               "Russian are typed as they are"
+               "\n\nID: `class:slug`   FORM: `{key}`, or a plain word")
     arg(p, "ident", metavar="ID")
     arg(p, "form", metavar="FORM")
     opt(p, "--lang", metavar="CODE",
@@ -309,7 +304,7 @@ def run_new(a) -> int:
     # `corpus normalize`, which then fails the file.
     cell = f" {(a.lang or '').strip()} ".replace("  ", " ")
     # No `--alias`, no row: `parse` refuses a row with no form.
-    rows = "".join(f"\n| {unicodedata.normalize('NFD', t)} |{cell}| no | |"
+    rows = "".join(f"\n| {prose(a, t, '--alias')} |{cell}| no | |"
                    for t in a.aliases)
     # In `FIELD_ORDER`; `geo` takes one line per member.
     extra = "".join(f"- {k}: {v}\n" for k, v in
@@ -318,7 +313,7 @@ def run_new(a) -> int:
                     + [("authority", a.authority)] if v)
     # The rows go in this text's table: a form is proposed for the book it was met in, and
     # moving it to `## aliases` says it means the same in every other.
-    text = TEMPLATE.format(ident=ident, canonical=a.canonical,
+    text = TEMPLATE.format(ident=ident, canonical=prose(a, a.canonical, "--canonical"),
                            extra=extra, rows=rows, text=stem(a.root))
     # Parsed before it is written, so a bad option fails here and not at the next `check`.
     from ..entities import parse
@@ -509,16 +504,10 @@ def run_alias(a) -> int:
     """Add one alias row to an entry that exists.
 
     **The verb is here for the form's fidelity**: a native form typed by hand goes wrong in
-    ways the file does not show (a precomposed `й`, an `i` for `ɪ`, an apostrophe for `ˊ`).
-    So the form may be a **lexicon handle in braces**, `{Kulu'c^i}`, which `lookup.expand`
-    replaces with the ratified form the corpus prints. A key the book spells more than one
-    way resolves to nothing, and nothing half-expands.
-
-    A literal form is normalized to NFD and otherwise trusted: Cyrillic and English aliases
-    have no handle.
+    ways the file does not show (an `i` for `ɪ`, an apostrophe for `ˊ`). So a form in a
+    book's notation is named by its key, `{Kulu'c^i}`, and refused typed (`names`).
     """
     from ..langs import ALIAS_LANGS, is_known
-    from ..lookup import expand
 
     store = _store(a)
     ident = str(a.ident)
@@ -526,14 +515,8 @@ def run_alias(a) -> int:
     if rec is None:
         raise ValueError(f"no such entity: {ident}")
 
-    # Only a braced form goes near the lexicon: `expand` needs the corpus and the marks
-    # config, and a tree may have neither.
-    form = str(a.form)
-    if "{" in form or "}" in form:
-        form, refusals = expand(form, a.root, min_pages=1)
-        if refusals:
-            raise ValueError(f"{ident}: {refusals[0]}")
-    form = unicodedata.normalize("NFD", form).strip()
+    form = prose(a, str(a.form), f"{ident}: the form").strip()
+    note = prose(a, a.note, f"{ident}: --note")
     if not form:
         raise ValueError(f"{ident}: the form is empty")
 
@@ -557,7 +540,7 @@ def run_alias(a) -> int:
     start, end = _alias_rows(text, table)
     # `| |` and never `|  |`, as in `run_new`, for every cell that may be empty.
     cells = " | ".join(str(v) for v in
-                       (form, lang, a.auto, a.note or ""))
+                       (form, lang, a.auto, note))
     row = f"| {cells} |".replace("|  |", "| |")
     body = text[start:end].rstrip("\n")
     text = text[:start] + body + f"\n{row}\n\n" + text[end:]
@@ -646,7 +629,7 @@ def run_rename(a) -> int:
     dst = path_for(new, a.root)
     text = src.read_text(encoding="utf-8")
 
-    canonical = a.canonical or rec["canonical"]
+    canonical = prose(a, a.canonical, "--canonical") or rec["canonical"]
     text = re.sub(r"^#\s+.*$", f"# {new} — {canonical}", text, count=1, flags=re.M)
 
     # The old name is filed as an alias: `detectors.entity_forms` reads canonicals into the
@@ -654,7 +637,7 @@ def run_rename(a) -> int:
     # transcription candidate. Skipped where the entry already lists it, since `parse`
     # refuses a form listed twice.
     filed = ""
-    if a.canonical and a.canonical != rec["canonical"]:
+    if canonical != rec["canonical"]:
         if rec["canonical"] not in {t["form"] for t in rec["aliases"]}:
             start, end = _alias_rows(text)
             rows = text[start:end].rstrip("\n")

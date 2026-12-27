@@ -33,6 +33,7 @@ from ._common import (
     out,
     out_per_ref,
     page_refs,
+    prose,
     refs_arg,
     require_exactly_one,
     with_key,
@@ -371,7 +372,9 @@ def run_erratum(a) -> int:
     alto = a.root / "gt" / "ocr" / f"{stem_for(ref, a.root)}.xml"
     if not alto.exists():
         raise click.UsageError(f"{ref} has no gt/ocr/ page")
-    printed = unicodedata.normalize("NFD", a.printed.strip())
+    # What is ruled on an earlier row is still named as the print has it.
+    printed = prose(a, a.printed.strip(), "--printed",
+                    line=(ref, a.line) if a.line else None)
     ids = {r["index"]: r.get("line_id") or "" for r in page_lines(alto, a.root, ref=ref)}
     blocks, _ = page_blocks(ref, a.root)
     recs = [{"line": ids.get(i, ""), "index": i, "text": unicodedata.normalize("NFD", t)}
@@ -388,8 +391,9 @@ def run_erratum(a) -> int:
         raise click.UsageError(f"{a.line} prints {a.printed!r} {times} times; "
                                "an erratum names a string that stands once")
     try:
-        row = set_erratum(a.root, ref, a.line, a.printed, a.corrected, a.note,
-                          commit=a.commit)
+        row = set_erratum(a.root, ref, a.line, printed,
+                          prose(a, a.corrected, "--corrected", allowed=printed),
+                          prose(a, a.note, "--note", allowed=printed), commit=a.commit)
     except Malformed as e:
         raise click.UsageError(str(e)) from None
     out(a, [row])
@@ -416,7 +420,7 @@ def run_transpose(a) -> int:
         raise click.UsageError(f"{a.second} is not the line after {a.first}: a "
                                "transposition swaps two consecutive lines")
     try:
-        row = set_transposition(a.root, ref, a.first, a.second, a.note,
+        row = set_transposition(a.root, ref, a.first, a.second, prose(a, a.note, "--note"),
                                 commit=a.commit)
     except Malformed as e:
         raise click.UsageError(str(e)) from None
@@ -501,7 +505,8 @@ def run_seam(a) -> int:
 
     ruling = "continues" if a.continues else "resumes" if a.resumes else "fresh"
     try:
-        rows = [(r, set_seam(a.root, r, ruling, a.note, commit=a.commit))
+        note = prose(a, a.note, "--note")
+        rows = [(r, set_seam(a.root, r, ruling, note, commit=a.commit))
                 for r in page_refs(a)]
     except Malformed as e:
         raise click.UsageError(str(e)) from None

@@ -679,7 +679,7 @@ def test_an_alias_is_normalized_to_nfd_on_the_way_in(tmp_path):
 def test_an_unresolvable_handle_refuses_and_writes_nothing(tmp_path):
     p = entry(tmp_path, "place:x", aliases=[("X", False)])
     before = p.read_text(encoding="utf-8")
-    with pytest.raises(ValueError, match="brace|handle"):
+    with pytest.raises(ValueError, match="names no word"):
         _alias(tmp_path, "place:x", "{no-such-key}")
     assert p.read_text(encoding="utf-8") == before
 
