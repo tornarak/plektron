@@ -1415,7 +1415,7 @@ What is on each leaf, before anything is read: its kind, its pictures and its ca
 ```
 
 ### leaf edit [REF ...]
-**Does** every leaf by hand, in the browser, with no agent needed before it. The book opens as a contact sheet: pick leaves (click, shift-click for a run) and one key says what they are. A leaf opens on its reader's boxes and captions, or on the pictures its PDF sets where nobody has read it; draw and move boxes, turn a picture, type what a caption says, a printed line to a line.
+**Does** every leaf by hand, in the browser, with no agent needed before it. The book opens as a contact sheet: the arrows move from leaf to leaf, a letter chooses a type, and Enter marks the leaf as that type and moves to the next. With shift the arrows pick a run, space picks one leaf, and Enter on a picked leaf marks all of them; by mouse, click leaves (shift-click for a run) and then the type. `o`, or a double click, opens a leaf. It opens on its reader's boxes and captions, or on the pictures its PDF sets where nobody has read it; draw and move boxes, turn a picture, type what a caption says, a printed line to a line.
 **Reads** `scans/`, `gt/fig/`, `llm/fig/`, `review/PP-NNN/`, `data/pdf_images.json`, `config/zones.json`.
 **Writes** on save, with no `--commit`: a kind as `leaf answer --kind` does; a changed box or caption as `leaf answer --item` does, the rest of the leaf staying the reader's. **This leaf is done** makes the whole leaf the editor's: `gt/fig/`, or `gt/fig/_none.lst` where it has no picture, and its kind. A reason typed at a finding goes to `gt/fig/_rule_exempt.json`.
 **Exit** 1 when the book has no scans; otherwise 0, on ctrl-c.

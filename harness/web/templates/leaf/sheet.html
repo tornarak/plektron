@@ -10,14 +10,16 @@
 <span id='show'>{% for f, name in [('all', 'all'), ('open', 'not done'), ('out', 'not text'),
   ('agents', "out on agents' word"), ('asked', 'with questions')] %}
 <button data-show='{{ f }}'>{{ name }} <span class='n'></span></button>{% endfor %}</span>
-<span id='picked'>click a leaf, then say what it is</span>
+<span id='picked'></span>
 {% for k in kinds %}<button class='kind' data-kind='{{ k.kind }}'>{{ k.kind }}<kbd>{{ k.key }}</kbd></button>{% endfor %}
+<span id='keys'>{% for k, does in [('← ↑ ↓ →', 'move'), ('shift', 'pick a run'), ('space', 'pick'),
+  ('Enter', 'mark, next'), ('o', 'open')] %}<kbd>{{ k }}</kbd> {{ does }} {% endfor %}</span>
 <button id='btndone'>Close</button>
 </div>
 <div id='msg'></div>
 <div id='leaves'>
 {% for r in rows %}
-<figure class='leaf' id='{{ r.ref }}' tabindex='0' data-ref='{{ r.ref }}'>
+<figure class='leaf' id='{{ r.ref }}' data-ref='{{ r.ref }}'>
 <img loading='lazy' src='{{ base }}/thumb/{{ r.ref }}.png' alt='leaf {{ r.ref }}'>
 <figcaption><a href='{{ base }}/page/{{ r.ref }}'>{{ r.ref }}</a> <span class='what'></span></figcaption>
 </figure>

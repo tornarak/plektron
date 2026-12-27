@@ -3,6 +3,9 @@ leaf marked done is theirs whole, down to having no picture."""
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -167,3 +170,19 @@ def test_a_caption_deleted_from_a_finished_leaf_is_gone(root):
     body["figs"] = [b for b in body["figs"] if b["label"] == F.GRAPHIC]
     ui.save(body, root)
     assert [b["label"] for b in ui.state(REF, root)["figs"]] == [F.GRAPHIC]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="no node to run the page's own code")
+def test_the_arrows_walk_the_contact_sheet():
+    """Eight leaves, three to a row: 0-2, 3-5, 6-7."""
+    src = (Path(ui.__file__).parent / "web/static/js/leaf-sheet.js").read_text(encoding="utf-8")
+    fn = src[src.index("function step("):]
+    fn = fn[:fn.index("\n}\n") + 3]
+    goes = {(0, "ArrowRight"): 1, (2, "ArrowRight"): 3, (7, "ArrowRight"): 7, (0, "ArrowLeft"): 0,
+            (4, "ArrowUp"): 1, (1, "ArrowUp"): 1, (1, "ArrowDown"): 4, (5, "ArrowDown"): 7,
+            (6, "ArrowDown"): 6, (4, "Home"): 0, (4, "End"): 7}
+    calls = ",".join(f"step({i},'{k}',8,3)" for i, k in goes)
+    r = subprocess.run(["node", "-e", f"{fn}\nconsole.log(JSON.stringify([{calls}]))"],
+                       capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0, r.stderr
+    assert json.loads(r.stdout) == list(goes.values())
