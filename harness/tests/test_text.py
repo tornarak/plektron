@@ -183,3 +183,24 @@ def test_a_word_list_reads_whole_corrected_words_captions_in_and_running_heads_o
     whole, = book.passages(REF)          # closed or not is the dictionaries' to say
     assert whole in ("the Chuk-chee people", "the Chukchee people")
     assert book.passages("1-049") == ["A Gondatti sled."]
+
+
+@pytest.mark.parametrize("sweep", ["language_pending", "compound_candidates", "dead",
+                                   "generate"])
+def test_a_sweep_looks_for_a_change_once_and_not_once_a_page(tmp_path, monkeypatch, sweep):
+    """Looking takes longer than reading the page: it was half of `lexicon pending --all`."""
+    from harness import rulings, text
+    from harness.cli import main
+    refs = [f"1-02{n}" for n in range(1, 6)]
+    for ref in refs:
+        stores(tmp_path, ref, [("MainZone-P", lines_at([nfd("They came to Uweˊlen.")]))])
+        _fig_alto(tmp_path, ref, [("g", "GraphicZone", 100, 100, 900, 900),
+                                  ("002", "GraphicZone-FigDesc", 100, 1050, 900, 1100)])
+        write_captions(tmp_path, {f"{ref}|002": f"Fig. {ref[-1]}. A sled."})
+    looks, real = [], text._stamp
+    monkeypatch.setattr(text, "_stamp", lambda root: looks.append(root) or real(root))
+    if sweep == "generate":
+        assert main(["tei", "generate", "--all", "--root", str(tmp_path)]) == 0
+    else:
+        getattr(rulings, sweep)(tmp_path, refs)
+    assert len(looks) <= 3, len(looks)

@@ -290,8 +290,8 @@ def run_generate(a) -> int:
     a row, with the rest still built, and exit 1.
 
     A full build also lists the rulings no page reached (`tei rulings`, which gates)."""
-    from ..rulings_db import pinned
-    with pinned():
+    from ..text import held
+    with held():
         code = _generate(a)
     say_unread(a.root)
     return code

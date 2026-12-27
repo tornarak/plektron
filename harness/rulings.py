@@ -36,6 +36,7 @@ import re
 import unicodedata
 from bisect import bisect_right
 from dataclasses import dataclass, field
+from functools import wraps
 from pathlib import Path
 from typing import NamedTuple
 
@@ -677,6 +678,18 @@ def compounds(root: Path = Path(".")) -> dict[str, str]:
             for r in stored(root, "compound")}
 
 
+def _sweep(fn):
+    """`fn` goes over many pages and writes no store: it looks once for a change in what
+    the text is built from, not once a page (`text.held`)."""
+    @wraps(fn)
+    def held_still(*args, **kwargs):
+        from .text import held
+        with held():
+            return fn(*args, **kwargs)
+    return held_still
+
+
+@_sweep
 def compound_candidates(root: Path, refs: list[str], tick=None) -> list[dict]:
     """The first pass over the half-English compounds: every hyphenated Tier-1
     form, not yet ruled, with a part the English lexicon holds. **A flag, not
@@ -813,6 +826,7 @@ def alike(root: Path, forms: list[str]) -> dict[str, list[dict]]:
     return out
 
 
+@_sweep
 def _occurrences(root: Path, refs: list[str], wanted, near: int,
                  tick=None, phrases=None) -> list[dict]:
     """`{form, count, occurrences}` for every Tier-1 form on `refs` that
@@ -1133,6 +1147,7 @@ DEAD_COSTS = {"hyphen": "report", "note_runover": "report", "language": "report"
               "as_printed": "report", "figure_number": "error"}
 
 
+@_sweep
 def _consult(root: Path, refs: list[str], tick=None) -> tuple[Consulted, list[dict]]:
     """Build each page in memory with a collector: what the rules reached, and the
     pages they could not build. Writes nothing."""
