@@ -176,11 +176,29 @@ note saying whose spelling it is. Spell each form's codepoints in
   `proposal set` substitutes the ratified glyphs and records `as_typed`. A key
   names a stem, so an inflected form is the key, then `’` and the printed ending,
   by hand: `{Ajn_1an.va't}’а`. A sentence capital is the key with its first
-  letter raised: `{Ta'n.n_1en}` gives `Та́н̀ӈен`. `native` takes glyphs, never a
-  key. Never type a key for a form the scan leaves in doubt, never read a key back
+  letter raised: `{Ta'n.n_1en}` gives `Та́н̀ӈен`. `native` takes the key too.
+  Never type a key for a form the scan leaves in doubt, never read a key back
   into a form, and **never add a mark to a key's expansion**: a key is the
   ratified spelling or it is not your reading, and then you key by hand.
-- **A miss is a fact about the query**: key the form by hand. A form returned with
+- **A form the corpus does not have is yours to write as you like**: its characters, or
+  spelled in the key alphabet with a question mark, `{?va'yrg_1yn}` for `ва́ырђын`, which
+  cannot let a Latin letter into a Cyrillic word. `text` and `native` take both. A mark
+  goes after its letter; a capital raises the letter (`N_1` is Ӈ); a Latin letter is
+  itself and `_0` (`l_0` is the tall l); the hyphen and the digits stand for themselves:
+
+  <!-- key table -->
+  `a` = а · `b` = б · `v` = в · `g` = г · `d` = д · `e` = е · `z_1` = ж · `z` = з ·
+  `i` = и · `k` = к · `l` = л · `m` = м · `n` = н · `o` = о · `p` = п · `r` = р ·
+  `s` = с · `t` = т · `u` = у · `f` = ф · `x` = х · `c` = ц · `c_1` = ч · `s_1` = ш ·
+  `s_2` = щ · `q` = ъ · `y` = ы · `q_1` = ь · `e_1` = э · `u_1` = ю · `a_1` = я ·
+  `i_1` = і · `e_3` = ѣ · `f_1` = ѳ · `v_1` = ѵ · `e_2` = є · `j` = ј · `o_1` = ө ·
+  `k_1` = ӄ · `n_1` = ӈ · `g_1` = ђ · `h` = һ · `d_1` = ð · `l_1` = ł
+
+  `'` = ◌́ · `.` = ◌̀ · `:` = ◌̈ · `~` = ◌̆ · `)` = ◌̧ · `=` = ◌̨ · `^` = ◌̂ ·
+  `+` = ◌̌ · `*` = ◌̄
+  <!-- /key table -->
+
+- **A miss is a fact about the query**: write the form yourself. A form returned with
   no key is the tool declining; key what you see. A row marked `near` is the
   lookup trying the copies' misreadings for you (`Нардынен` finds `Ӈа́рђынен`):
   the ratified spelling, not your query. Read the scan; type its key only if

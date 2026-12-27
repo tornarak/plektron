@@ -150,16 +150,16 @@ def _stated_but_absent(stated: set[int], text: str) -> set[int]:
     return stated - {ord(ch) for ch in unicodedata.normalize("NFD", text)}
 
 
-def _keyed_by_hand(rec: dict, text: str) -> str:
+def _keyed_by_hand(rec: dict, text: str, root: Path) -> str:
     """The part of a reading the reader's own eyes produced.
 
     A line with no `as_typed` is all its own; otherwise it is `as_typed` with the
-    handles cut out.
+    handles cut out. A `{?key}` is the reader's own word, spelled another way.
     """
-    from .lookup import HANDLE
+    from .lookup import HANDLE, spell
 
     typed = rec.get("as_typed", "")
-    return HANDLE.sub("", typed) if typed else text
+    return spell(HANDLE.sub("", typed), root)[0] if typed else text
 
 
 def _handle_issues(idx: str, rec: dict, text: str, root: Path,
@@ -174,17 +174,18 @@ def _handle_issues(idx: str, rec: dict, text: str, root: Path,
     stop looking at the raster. `_named_key_issues` is the narrow arm: it fires only where
     the proposal named the key itself.
     """
-    from .lookup import HANDLE, expand
+    from .lookup import HANDLE, SPELLED, expand
 
     out = []
     typed = rec.get("as_typed", "")
-    if typed and not HANDLE.search(typed):
+    if typed and not (HANDLE.search(typed) or SPELLED.search(typed)):
         out.append(issue(idx, "as_typed carries no handle",
-                         detail="the field records that the corpus supplied part "
-                                "of this line; with no handle in it, it records "
-                                "nothing and badges the line for no reason"))
+                         detail="the field keeps the keys a line was written "
+                                "with; with none in it, it records nothing"))
     elif typed:
-        want, refusals = expand(typed, root, idx=lex() if callable(lex) else lex)
+        corpus = lex() if callable(lex) and HANDLE.search(typed) else lex
+        want, refusals = expand(typed, root,
+                                idx=None if callable(corpus) else corpus)
         if refusals:
             out.append(issue(idx, "as_typed no longer resolves",
                              detail="; ".join(refusals)))
@@ -199,6 +200,53 @@ def _handle_issues(idx: str, rec: dict, text: str, root: Path,
                          detail="no page keys a brace; this is a handle that was "
                                 "never expanded, or a character belonging in a "
                                 "note rather than in the text"))
+    return out
+
+
+def _new_word_issues(idx: str, rec: dict, text: str, root: Path, lex) -> list[dict]:
+    """Two advisories about a word the corpus did not supply, `{?key}` or typed.
+
+    **Spelled, and the corpus has it**: `{key}` would say so. **Close to a form the corpus
+    has** (`lookup.close_to`): the same letters under other marks, which a dropped or
+    guessed mark leaves. Neither decides: a page may well print the word its own way.
+
+    A text whose key table declares confusion classes has its typed words checked through
+    its `native` list (`_native_issues`); only what `{?key}` spells is asked here.
+    """
+    from .detectors import EDGE_PUNCT, TOKEN, bears_inventory, tier2
+    from .lookup import SPELLED, _resolve_cased, close_to, spell
+    from .marks import HandleTableError, MarksConfigError, handle_table
+    if lex is None:
+        return []
+    spelled = {spell(m.group(0), root)[0]: m.group(1)
+               for m in SPELLED.finditer(rec.get("as_typed") or "")}
+    try:
+        rules, reduces = keying.rules(root), handle_table(root).reduces
+    except HandleTableError:
+        return []                       # a text with no key table has nothing to be near
+    tokens = [] if reduces else [
+        t for m in TOKEN.finditer(unicodedata.normalize("NFD", text))
+        if (t := m.group().strip(EDGE_PUNCT)) and not tier2(t, rules)
+        and bears_inventory(t, rules)]
+    words = dict.fromkeys([*spelled, *tokens])
+    if not words:
+        return []
+    try:
+        corpus = lex() if callable(lex) else lex
+    except MarksConfigError:
+        return []
+    out = []
+    for w in words:
+        if near := close_to(w, root, corpus):
+            seen = "; ".join(f"{{{n['key']}}} {n['form']} ({len(n['refs'])} p.)"
+                             for n in near[:4])
+            out.append(issue(idx, "close to a word the book has", token=w,
+                             detail=f"{seen} — look at the marks on the scan",
+                             severity=ADVISORY))
+        elif w in spelled and _resolve_cased(spelled[w], root, 1, corpus)[0] == w:
+            out.append(issue(idx, "spelled as new, and the book already has it",
+                             token=w, detail=f"write {{{spelled[w]}}}",
+                             severity=ADVISORY))
     return out
 
 
@@ -270,7 +318,8 @@ def _native_issues(idx, rec: dict, text: str, root: Path, lex) -> list[dict]:
         return out
     for f, s in found:
         if s["status"] == "near":
-            seen = "; ".join(f"{n['form']} ({n['pages']} p.)" for n in s["near"])
+            seen = "; ".join(f"{{{n['key']}}} {n['form']} ({n['pages']} p.)"
+                             for n in s["near"])
             out.append(issue(idx, "native form differs from a ratified spelling",
                              token=f, detail=f"ratified: {seen} — look at the scan",
                              severity=ADVISORY))
@@ -393,8 +442,8 @@ def _named_key_issues(idx: str, rec: dict, text: str, root: Path,
 
 
 def _expanded(value: str, field: str, root: Path | None) -> tuple[str, str | None]:
-    """`(expanded, as typed)` for a reading holding `{key}` handles, else `(value, None)`.
-    Raises `ValueError` where a handle does not resolve.
+    """`(expanded, as typed)` for a reading holding `{key}` or `{?key}`, else
+    `(value, None)`. Raises `ValueError` where one does not resolve.
 
     **Expand on write, never when the review server serves the line**: expanded at serve
     time, every handled line would differ from its proposal and count as a human edit in
@@ -402,11 +451,11 @@ def _expanded(value: str, field: str, root: Path | None) -> tuple[str, str | Non
 
     `as_typed` is the provenance record. A reader copying a corpus spelling has collapsed
     two witnesses into one, and this field says so; the review UI's badge is **derived from
-    it, never asserted** by the reader.
+    its `{key}`s, never asserted** by the reader.
 
-    Only `text` is expanded. A note may mention a handle without meaning it.
+    `text` and `native` are expanded. A note may mention a handle without meaning it.
     """
-    if field != "text" or "{" not in value:
+    if field not in ("text", "native") or "{" not in value:
         return value, None
     from .lookup import expand
 
@@ -668,7 +717,7 @@ def _parse_which(which: str, count: int) -> list[int]:
 
 
 def replace_in_field(path: Path, line: str, field: str, old: str, new: str,
-                     which: str = "all") -> dict:
+                     which: str = "all", root: Path | None = None) -> dict:
     """Replace occurrence(s) of `old` with `new` in one line's field.
 
     For one wrong character in an otherwise correct line, where retyping the whole field
@@ -678,6 +727,9 @@ def replace_in_field(path: Path, line: str, field: str, old: str, new: str,
     the write-back both happen in NFD, as in `set_field`. Raises ValueError if `old`
     doesn't occur, or `which` names an occurrence that doesn't exist: it never silently
     replaces fewer than asked.
+
+    `new` may hold keys, as a value for `set_field` may, and a line's `as_typed` takes the
+    same edit where `old` stands in it at the same places.
     """
     _src = path.read_text(encoding="utf-8")
     data = json.loads(_src)
@@ -704,12 +756,18 @@ def replace_in_field(path: Path, line: str, field: str, old: str, new: str,
     if bad:
         raise ValueError(f"{which!r} out of range: only {len(positions)} "
                          f"occurrence(s) of {old!r} found")
-    new_text = text
-    for idx in sorted(selected, reverse=True):
-        p = positions[idx]
-        new_text = new_text[:p] + new_n + new_text[p + len(old_n):]
+
+    def edited(s: str, put: str) -> str:
+        parts = s.split(old_n)
+        return "".join(p + ((put if i in selected else old_n) if i < len(parts) - 1
+                            else "") for i, p in enumerate(parts))
+    out, typed = _expanded(new_n, field, root)
     before = rec[field]
-    rec[field] = unicodedata.normalize("NFD", new_text)
+    rec[field] = unicodedata.normalize("NFD", edited(text, unicodedata.normalize("NFD", out)))
+    wrote = rec.get("as_typed", text) if field == "text" else ""
+    if (typed or "as_typed" in rec) and wrote.count(old_n) == len(positions):
+        _, wrote = _expanded(edited(wrote, new_n), field, root)
+        _set_as_typed(rec, field, wrote)
     _write_json(path, data, _src,
                 {"by": "proposal replace", "field": field, "which": which,
                  "edits": [{"line": line, "from": before, "to": rec[field]}]})
@@ -769,7 +827,7 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
                  "mistyped stress)",
     }
     data = json.loads(path.read_text(encoding="utf-8"))
-    out = []
+    out, close = [], set()
     # **Which arms run is decided by the target, not by a flag.** A caption proposal has no
     # page, no line indices and no footnotes, so only the arms about the *text* apply.
     captions = caption_keyed(data)
@@ -827,6 +885,10 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
         out += _handle_issues(idx, rec, text, root, lex_all)
         out += _named_key_issues(idx, rec, text, root, lex)
         out += _native_issues(idx, rec, text, root, lex or lex_all)
+        for hit in _new_word_issues(idx, rec, text, root, lex):
+            if hit["token"] not in close:       # once a page, not once a line
+                close.add(hit["token"])
+                out.append(hit)
         for hit in apostrophe_flags(text, rules):
             out.append(issue(idx, apostrophe_issues[hit["kind"]],
                              token=hit["token"],
@@ -840,7 +902,7 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
         # **Scoped to what the reader keyed.** `resolved` documents marks settled at the
         # raster; a handle's glyphs came whole from the corpus, and demanding an account
         # of them would get an invented one.
-        present = set(_notation_codepoints(_keyed_by_hand(rec, text), rules))
+        present = set(_notation_codepoints(_keyed_by_hand(rec, text, root), rules))
         if not present:
             continue
         stated = _stated_codepoints(resolved)
@@ -1120,6 +1182,11 @@ def fix(path: Path, root: Path | None = None) -> dict:
             _set_as_typed(rec, "text", typed)
             edits.append({"line": idx, "from": before, "to": rec["text"]})
             changed.append({"line": idx, "replaced": typed, "with": rec["text"]})
+        native, typed = _expanded(rec.get("native") or "", "native", root)
+        if typed is not None:
+            rec["native"] = unicodedata.normalize("NFD", native)
+            edits.append({"line": idx, "from": typed, "to": rec["native"]})
+            changed.append({"line": idx, "replaced": typed, "with": rec["native"]})
 
     for idx, rec in data.get("lines", {}).items():
         text = rec.get("text", "")

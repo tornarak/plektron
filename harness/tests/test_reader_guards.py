@@ -151,6 +151,10 @@ def test_gt_the_bare_form_list_is_refused_in_favour_of_the_lookup(cmd):
     "uv run harness proposal set 1-031 12 --field text --value "
     "\"Ai'wan and Ke'rek, both marked\"",
     "uv run harness proposal replace 1-031 12 --old 'a>b' --new 'a<b'",
+    "uv run harness proposal set 1-031 12 --field text --value "
+    "\"at {?Zu'n~i_k} by {Kulu'c^i}\"",
+    "uv run harness proposal set 1-031 --field text --values "
+    "\"{\\\"12\\\": \\\"at {?Zu'n~i_k}\\\"}\"",
 ])
 def test_gt_punctuation_inside_a_quoted_argument_is_not_chaining(cmd):
     """A `;` in a `--value` is page text, not an operator. Refused, a reader rewrites

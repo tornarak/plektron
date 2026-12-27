@@ -353,8 +353,13 @@ telling where; `--out` is for a one-off outside the pass, and is not yours.
     where raising would change a glyph.
   - **A form returned with no key is the tool declining** — attested below the
     two-page floor, or spelled two ways by the book, in which case nothing may
-    pick a side and neither may you. Key what you see, by hand, and say in `note`
-    what the corpus holds.
+    pick a side and neither may you. Key what you see and say in `note` what the
+    corpus holds.
+  - **A form the corpus does not have is yours to write as you like**: its characters,
+    or spelled in the key alphabet (§2.15) with a question mark, `{?Zu'n~i_k}` for
+    `Zuˊñɪk`, which cannot slip into a lookalike. `text` and `native` take both. A
+    mark you doubt is a `doubt` either way. `proposal check` says when a new word is
+    close to one the book has: look at its marks again, and keep it if the scan has it.
   - **A handle is a claim that the corpus supplied these characters** — recorded
     in `as_typed`, shown to the adjudicator beside what it resolved to — and so it
     is never how a doubt is settled: use one for a form you have read and would
@@ -776,7 +781,7 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
 - [ ] No line ends in punctuation the draft and the page lack — R9
 - [ ] Every `note` carries a `class`: doubt / semantic / print / draft / layout /
       artifact — `print` is the compositor's error, `draft` the recognizer's
-- [ ] Every `{handle}` names a form you *read* and would have retyped — never one
+- [ ] Every `{key}` names a form you *read* and would have retyped — never one
       the raster left in doubt, which is a flag and not a lookup
 - [ ] …and the converse: no Tier-1 form retyped by hand that `lexicon lookup`
       offered a key for
@@ -1132,6 +1137,12 @@ spells the form back exactly, which the table's loader proves on every read. It
 is still not a spelling — a key names a form, never a reading, which is why
 §2.6's licences and not the key decide what a mark may sit on. U+0027 is no part
 of it: `'` is the stress marker, and a form carrying the trap (§3) is unkeyable.
+
+**A word the corpus does not have may be spelled in the same alphabet, with a
+question mark: `{?Zu'n~i_k}` is `Zuˊñɪk`.** The table decodes it; the corpus is not
+asked, so it claims nothing but that you read those characters, and it is how either
+setting of a word the book prints two ways is written. In a reading both are a
+convenience: the characters typed outright are taken just the same.
 
 **Query the key, the printed form or plain ASCII**: `Ta'n*n~i_n`, `Taˊn˙ñɪn` and
 `Tannin` reach the same forms. **A miss is a fact about the query, never about the

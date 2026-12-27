@@ -854,6 +854,15 @@ def _esc(s: str) -> str:
              .replace('"', "&quot;"))
 
 
+def as_typed_html(rec: dict) -> tuple[str, str]:
+    """A line as its reader wrote it, and that with each `{key}` marked; two empty strings
+    where the corpus supplied nothing. A `{?key}` is the reader's own word."""
+    typed = rec.get("as_typed") or ""
+    if not HANDLE.search(typed):
+        return "", ""
+    return typed, HANDLE.sub(lambda m: f"<b>{_esc(m.group(0))}</b>", _esc(typed))
+
+
 def _edit_jump_inner(idxs: list[int]) -> str:
     """The 'Edited lines' jump-list body, for the initial server render. `save()`'s
     JS (`review.js`'s `rebuildEditJump`) writes the same markup after each save; the two
@@ -1151,7 +1160,7 @@ def page_context(ref: str, root: Path,
             nclass = "note" if nclass else ""
         # A line whose glyphs came out of ratified ground truth rather than off this
         # raster always shows it: that is not left to the reader.
-        typed = mine.get("as_typed", "")
+        typed, typed_html = as_typed_html(mine)
         path = Path(rec["crop"])
         w, ht = Image.open(path).size
         # Full column width (px), never upscaled past 1:1: a magnified bitonal crop
@@ -1165,8 +1174,7 @@ def page_context(ref: str, root: Path,
             "stands": stood, "native": mine.get("native", ""),
             "native_status": native_status.get(idx, []),
             "line_id": rec["line_id"], "glyphs": glyphs, "typed": typed,
-            "typed_html": HANDLE.sub(lambda m: f"<b>{_esc(m.group(0))}</b>",
-                                     _esc(typed)) if typed else "",
+            "typed_html": typed_html,
             "has_proposal": idx in prop,
             # A line the merge added from `gt/lines/`.
             "recovered": rec.get("src") == "corr",
@@ -1320,7 +1328,7 @@ def issues_context(items: list[dict], root: Path,
         scale = min(1.0, 1040 / w)
         text = _text_now(idx, prop, saved)
         mine = prop.get(idx) or {}
-        typed = mine.get("as_typed", "")
+        typed, typed_html = as_typed_html(mine)
         blocks.append({
             "ref": ref, "idx": idx, "issue": it["issue"],
             "field": f"{ref}:{idx}",
@@ -1347,8 +1355,7 @@ def issues_context(items: list[dict], root: Path,
             "glyphs": (mine.get("native")
                        or ("doubt" if mine.get("class") == "doubt" else "")),
             "typed": typed,
-            "typed_html": HANDLE.sub(lambda m: f"<b>{_esc(m.group(0))}</b>",
-                                     _esc(typed)) if typed else "",
+            "typed_html": typed_html,
             "extra": [(k, mine[k]) for k in ("resolved", "corrected")
                       if mine.get(k)],
             "catmus": rec["text"], "source": source,

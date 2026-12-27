@@ -30,13 +30,24 @@ from pathlib import Path
 
 from .detectors import native_corpus_context, native_unmatched
 from .layout import prose_stands
-from .marks import fold, handle_key, handle_table, load_config
+from .marks import (
+    fold,
+    form_from_key,
+    handle_key,
+    handle_table,
+    load_config,
+    reduction,
+)
 
 # A handle is a key in braces. The character class is the union of every key
 # table's output alphabet — ASCII alphanumerics, what the tables pass through
 # (U+002D, and The Chukchee's U+0021), `_`, and `marks.MARK_TOKENS` — so a brace
 # holding anything else was never a handle and is reported as the stray brace it is.
 HANDLE = re.compile(r"\{([A-Za-z0-9!\-_'.:~)=^*+]+)\}")
+
+# `{?key}`: a word the reader spells itself, in the same alphabet. The table decodes it and
+# the corpus is not asked, so it is never a claim that the corpus supplied the form.
+SPELLED = re.compile(r"\{\?([A-Za-z0-9!\-_'.:~)=^*+]+)\}")
 
 
 def index(root: Path = Path("."),
@@ -268,17 +279,31 @@ def _resolve_cased(key: str, root: Path, min_pages: int,
     return None, why
 
 
+def spell(text: str, root: Path = Path(".")) -> tuple[str, list[str]]:
+    """Every `{?key}` in `text` made the form it spells, and why any could not be."""
+    refusals: list[str] = []
+
+    def sub(m: re.Match) -> str:
+        try:
+            return form_from_key(m.group(1), handle_table(root))
+        except ValueError as e:
+            refusals.append(f"{m.group(0)} spells nothing: {e}")
+            return m.group(0)
+    return SPELLED.sub(sub, text), refusals
+
+
 def expand(text: str, root: Path = Path("."), min_pages: int = 1,
            idx: dict | None = None) -> tuple[str, list[str]]:
-    """Substitute every handle in a line, or refuse the whole line.
+    """Substitute every handle in a line, `{key}` and `{?key}`, or refuse the whole line.
 
     Returns `(expanded, refusals)`. **Where `refusals` is non-empty the caller must not
     write the line**: a partly expanded one records neither what was read nor what was
     meant. A stray `{` that is not a handle is its own refusal, since the corpus keys no
     brace: the one 1-359 prints is recorded in a note.
     """
-    idx = idx if idx is not None else index(root)
-    refusals: list[str] = []
+    if idx is None and HANDLE.search(text):         # a walk of the whole corpus
+        idx = index(root)
+    text, refusals = spell(text, root)
 
     def sub(m: re.Match) -> str:
         form, why = _resolve_cased(m.group(1), root, min_pages, idx)
@@ -327,7 +352,7 @@ def standing_of(form: str, root: Path = Path("."), idx: dict | None = None) -> d
     `Ајӈан̀ва́т`. It answers about the corpus and decides nothing: a near miss is a
     place to look on the scan, and the reading may be right where the corpus is.
     """
-    from .marks import reduction, stem
+    from .marks import stem
     idx = idx if idx is not None else index(root)
     form = stem(unicodedata.normalize("NFD", form), root)
     forms = _ratified_forms(idx)
@@ -350,6 +375,34 @@ def standing_of(form: str, root: Path = Path("."), idx: dict | None = None) -> d
             "pages": 0, "refs": [], "near": near}
 
 
+def close_to(form: str, root: Path, idx: dict) -> list[dict]:
+    """The ratified forms a new `form` is nearly: the same letters under other marks, or,
+    where the key table declares confusion classes, the same reduction.
+
+    Empty for a form the corpus holds, in any case: a word the book sets two ways is in it
+    twice. The letters are the *key's*, where a small cap is its letter; in the form
+    itself `ɪ` is no ASCII and would drop out."""
+    table = handle_table(root)
+
+    def letters(f: str, key: str | None) -> str:
+        return reduction(f, table) if table.reduces else bare(key or f)
+    if "_letters" not in idx:
+        kept: dict[str, list[dict]] = {}
+        for f in _ratified_forms(idx).values():
+            kept.setdefault(letters(f["form"], f["key"]), []).append(f)
+        idx["_letters"] = kept
+    form = unicodedata.normalize("NFD", form)
+    try:
+        key = handle_key(form, table)
+    except ValueError:
+        key = None
+    want = letters(form, key)
+    got = idx["_letters"].get(want, []) if len(want) >= 4 else []
+    if any(f["form"].casefold() == form.casefold() for f in got):
+        return []
+    return sorted(got, key=lambda f: (-len(f["refs"]), f["form"]))
+
+
 def compound_parts(form: str) -> list[str]:
     """A hyphened form's elements, as the compositor hyphened it: the pieces of
     two letters or more. Bogoras's hyphen marks a compound whose parts are
@@ -368,7 +421,7 @@ def parts_standing(form: str, root: Path, idx: dict, exclude: str = "") -> list[
     to look on the scan, as `near` is for a whole form. `exclude` drops one page's
     attestation (the page under review). It answers about the corpus and decides
     nothing: two ratified parts do not ratify their compound."""
-    from .marks import reduction, stem
+    from .marks import stem
     table = handle_table(root)
     form = stem(unicodedata.normalize("NFD", form), root)
     parts = compound_parts(form)

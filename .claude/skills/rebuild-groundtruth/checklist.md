@@ -68,7 +68,7 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
 - [ ] No line ends in punctuation the draft and the page lack — R9
 - [ ] Every `note` carries a `class`: doubt / semantic / print / draft / layout /
       artifact — `print` is the compositor's error, `draft` the recognizer's
-- [ ] Every `{handle}` names a form you *read* and would have retyped — never one
+- [ ] Every `{key}` names a form you *read* and would have retyped — never one
       the raster left in doubt, which is a flag and not a lookup
 - [ ] …and the converse: no Tier-1 form retyped by hand that `lexicon lookup`
       offered a key for

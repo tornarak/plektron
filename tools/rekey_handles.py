@@ -21,6 +21,9 @@ form is settled by which of them the line's `text` holds; a handle that matches
 none, or still more than one, is reported and left as it was. `text` is never
 touched.
 
+A `{?key}` was never matched to a form: it is decoded by the old table and spelled by
+the new.
+
 Also reports the forms the old table could key and the new one cannot, which is
 what narrowing the passthrough costs.
 
@@ -41,7 +44,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from harness import marks  # noqa: E402
 from harness.detectors import native_corpus_context  # noqa: E402
 from harness.layout import shared  # noqa: E402
-from harness.lookup import HANDLE  # noqa: E402
+from harness.lookup import HANDLE, SPELLED  # noqa: E402
 from harness.proposal_check import _write_json  # noqa: E402
 
 
@@ -49,8 +52,11 @@ def _old_table(table_path: Path, rev: str) -> marks.HandleTable:
     rel = table_path.resolve().relative_to(Path.cwd().resolve())
     doc = json.loads(subprocess.run(["git", "show", f"{rev}:{rel}"], check=True,
                                     capture_output=True, text=True).stdout)
-    return marks.HandleTable(tokens=doc["tokens"], passthrough=doc["passthrough"],
-                             injective=False, path=f"{rev}:{rel}")
+    tokens = doc["tokens"]
+    return marks.HandleTable(tokens=tokens, passthrough=doc["passthrough"],
+                             injective=len(set(tokens.values())) == len(tokens),
+                             inverse={t: c for c, t in tokens.items()},
+                             path=f"{rev}:{rel}")
 
 
 def _key(form: str, table: marks.HandleTable) -> str | None:
@@ -125,9 +131,19 @@ def main() -> int:
                     rewrites += 1
                 return "{" + k + "}"
 
+            def respell(m, idx=idx, path=path):
+                nonlocal rewrites
+                try:
+                    k = marks.handle_key(marks.form_from_key(m.group(1), old), new)
+                except ValueError:
+                    refused.append((path.parent.name, idx, "?" + m.group(1), []))
+                    return m.group(0)
+                rewrites += k != m.group(1)
+                return "{?" + k + "}"
+
             for field in ("as_typed", "note"):
                 if isinstance(rec.get(field), str):
-                    v = HANDLE.sub(sub, rec[field])
+                    v = SPELLED.sub(respell, HANDLE.sub(sub, rec[field]))
                     if v != rec[field]:
                         edits.append({"line": idx, "field": field,
                                       "from": rec[field], "to": v})

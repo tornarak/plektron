@@ -66,7 +66,8 @@ scaled down, so **take every coordinate from the ruler**, never from the image a
    - **`lines` is what it says, one string for each printed line**, exactly as printed:
      spelling, punctuation, a hyphen at a line's end. A scale is one character, `⅙ nat.
      size`. Read a native word mark by mark off a crop, and copy only marks you can see; its
-     stress mark is `ˊ` (U+02CA). A word you cannot read with confidence is a note.
+     stress mark is `ˊ` (U+02CA). If your prompt gives you the book's key alphabet you may
+     spell the word in it instead, `{?Un~i'sak}` for `Uñiˊsak`. A word you cannot read with confidence is a note.
    - **A digit you cannot see is `?`, never a likely one.** The stacked catalogue number in
      brackets is too small for most scans: write `(??/????)`, with any letter after it, and
      no note. It is expected.

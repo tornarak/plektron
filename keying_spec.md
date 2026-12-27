@@ -332,6 +332,12 @@ is still not a spelling — a key names a form, never a reading, which is why
 §2.6's licences and not the key decide what a mark may sit on. U+0027 is no part
 of it: `'` is the stress marker, and a form carrying the trap (§3) is unkeyable.
 
+**A word the corpus does not have may be spelled in the same alphabet, with a
+question mark: `{?Zu'n~i_k}` is `Zuˊñɪk`.** The table decodes it; the corpus is not
+asked, so it claims nothing but that you read those characters, and it is how either
+setting of a word the book prints two ways is written. In a reading both are a
+convenience: the characters typed outright are taken just the same.
+
 **Query the key, the printed form or plain ASCII**: `Ta'n*n~i_n`, `Taˊn˙ñɪn` and
 `Tannin` reach the same forms. **A miss is a fact about the query, never about the
 corpus**, and an empty result reads exactly like a word the corpus lacks. A

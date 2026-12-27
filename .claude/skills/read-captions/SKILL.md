@@ -96,7 +96,9 @@ produces a table that looks exactly like a clean one.
      codepoints you meant. A combining mark that fails to render looks identical
      to its absence, and hand-typing one is easy to fumble into a lookalike; the
      field catches your own typing, because it and the characters can disagree.
-     Only ~34 captions need it, and they are the ones worth the care.
+     Only ~34 captions need it, and they are the ones worth the care. A form may be
+     named by its key, `{key}`, or spelled in the key alphabet (keying_spec §2.15),
+     `{?Un~i'sak}` for `Uñiˊsak`; `proposal fix` makes both the form.
    - `note` is free text; `class` is one of `doubt`, `semantic`, `print`,
      `draft`, `layout`, `artifact`.
    - **Write it indented — one field per physical line** (`json.dumps(…,

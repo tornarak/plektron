@@ -349,7 +349,8 @@ def run_shift(a) -> int:
 
 
 def run_replace(a) -> int:
-    out(a, replace_in_field(_path(a), a.line, a.field, a.old, a.new, a.which))
+    out(a, replace_in_field(_path(a), a.line, a.field, a.old, a.new, a.which,
+                            a.root))
     return 0
 
 

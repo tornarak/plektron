@@ -141,6 +141,16 @@ def as_keyed(line: str) -> str:
     return re.sub("(?<=[^\\W\\d_])([\u0300-\u036f]*)[\u2032\u00b4]", "\\1\u02ca", line)
 
 
+def caption_line(line: str, root: Path) -> tuple[str, list[str]]:
+    """`as_keyed`, any `{key}` or `{?key}` in the line made the form it names first; and
+    why one could not be."""
+    refused: list[str] = []
+    if "{" in line or "}" in line:
+        from .lookup import expand
+        line, refused = expand(line, root)
+    return as_keyed(line), refused
+
+
 def _box(v, size: tuple[int, int]) -> list[int] | None:
     if not (isinstance(v, list) and len(v) == 4
             and all(isinstance(n, (int, float)) and not isinstance(n, bool) for n in v)):
@@ -217,8 +227,11 @@ def issues(ref: str, root: Path = Path(".")) -> dict:
             err(f"caption {i}: `lines` is its text, one string a printed line")
             lines = []
         if got:
+            read = [caption_line(s, root) for s in lines]
+            for why in (w for _, refused in read for w in refused):
+                err(f"caption {i}: {why}")
             caps.append(got)
-            named.append((set(of), [as_keyed(s) for s in lines]))
+            named.append((set(of), [s for s, _ in read]))
     if v.get("kind") in ("blank", "cover") and (pics or caps):
         err(f"a {v['kind']} holds no picture")
     if out["errors"]:

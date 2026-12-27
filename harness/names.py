@@ -321,13 +321,15 @@ class Expansion:
 
 def _near(word: str, root: Path, old: frozenset[str] = frozenset()) -> str:
     """The key of a book form that `word` differs from in its marks alone, or `""`; never
-    of one in `old`, which `word` may be there to correct."""
+    of one in `old`, which `word` may be there to correct. Compared by key where the table
+    has no confusion classes: a small cap is its letter there, and no ASCII in the form."""
     from .lookup import bare
     from .text import book
     table = handle_table(root)
 
     def red(s: str) -> str:
-        return (reduction(s, table) if table.reduces else bare(s)).casefold()
+        return (reduction(s, table) if table.reduces else bare(key_of(s, root) or s)
+                ).casefold()
     kept = book(root).__dict__
     if "reduced" not in kept:
         kept["reduced"] = {}
@@ -338,7 +340,8 @@ def _near(word: str, root: Path, old: frozenset[str] = frozenset()) -> str:
     want = red(word)
     if len(want) < _NEAR_MIN:
         return ""
-    return next((n for n, f in kept["reduced"].get(want, {}).items() if f not in old), "")
+    got = [n for n, f in kept["reduced"].get(want, {}).items() if f not in old]
+    return next((n for n in got if n[0].isupper() == word[0].isupper()), got[0] if got else "")
 
 
 def _printed(form: str, root: Path) -> bool:

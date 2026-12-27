@@ -218,3 +218,10 @@ def test_keyed_prose_comes_back_the_same(root):
            if expand(keyed(t, root), root).text != t]
     assert len(bad) <= len(lines) // 20, bad[:5]
     # What fails is a raw line's: a word the line end cut, which the text has whole.
+
+
+def test_a_small_cap_typed_as_its_letter_is_told_the_books_word():
+    """The likeliest slip of all, and `ɪ` is no ASCII: compared as printed, the two
+    spellings share no reduction."""
+    from harness.names import _near
+    assert _near(unicodedata.normalize("NFD", "Kavraˊlit"), CHUKCHEE) == "Kavra'li_t"
