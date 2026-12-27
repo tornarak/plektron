@@ -2,7 +2,8 @@
 
 A reader's `doubt` and `as_printed` go to a second reader first, who is told nothing
 (`reading blind`): where the two agree there is nothing to ask. The editor gets what is
-left, and every `misprint`, since only they approve one.
+left, every line of a page read twice that was read two ways (`twice`), and every
+`misprint`, since only they approve one.
 
 **An answer is kept on its line** (`review/PP-NNN/decision.json`) and written into the
 page's text, whichever store holds it; the line is then the editor's, and no other line of
@@ -20,9 +21,10 @@ from .readings import text_source
 from .refs import norm_ref
 from .review import load_decisions, load_proposal, save_decisions
 from .strips import kept
+from .twice import differ
 
 #: What is asked, most pressing first. `native misprint` holds the print until answered.
-ASKS = ("letters", "native misprint", "misprint")
+ASKS = ("letters", "read twice", "native misprint", "misprint")
 
 
 def _nfd(s: str) -> str:
@@ -48,6 +50,9 @@ def asked(ref: str, root: Path = Path(".")) -> list[dict]:
         i = int(w["line"])
         if w["agrees"] is False and i not in done:
             ask("letters", i, w["form"], second=w["second"], why=w["why"])
+    for d in differ(ref, root):
+        if d["line"] not in done and d["line"] in lines:
+            ask("read twice", d["line"], d["first"], second=d["second"])
     ruled = _ruled(ref, root)
     for i, rec in lines.items():
         for printed, corrected in (rec.get("misprint") or {}).items():
@@ -82,11 +87,12 @@ def page_line(ref: str, line: int, root: Path) -> dict:
 
 
 def to_look_at(refs: list[str], root: Path = Path(".")) -> list[dict]:
-    """The `letters` questions of these pages as the browser page takes them
-    (`review.issues_context`): each is settled by looking at the line."""
+    """The `letters` and `read twice` questions of these pages as the browser page takes
+    them (`review.issues_context`): each is settled by looking at the line."""
     return [{"ref": q["ref"], "index": int(q["line"]),
-             "issue": f"{q['form']} — {q['why']}. A second reader saw: {q['second']}"}
-            for r in refs for q in asked(r, root) if q["ask"] == "letters"]
+             "issue": f"{q['form']}{q['why'] and ' — ' + q['why']}. "
+                      f"A second reader saw: {q['second']}"}
+            for r in refs for q in asked(r, root) if q["ask"] in ("letters", "read twice")]
 
 
 def answer_all(edits: list[dict], root: Path = Path(".")) -> list[dict]:

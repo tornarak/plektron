@@ -11,6 +11,8 @@ from PIL import Image
 
 from harness.calls import read_calls
 from harness.cli import main
+from harness.paths import clean
+from harness.redraw import redraw
 from harness.tests.test_line_repairs import ALTO_NS
 
 
@@ -89,3 +91,36 @@ def test_the_series_a_person_reads_leaves_the_boxes_out(root, capsys):
     out = capsys.readouterr().out
     assert "the mark" in out and "boxes" not in out
     json.loads(out[:out.index("\n]") + 2] if out.startswith("[") else out[:out.index("\n}") + 2])
+
+
+@pytest.mark.parametrize("argv", [
+    ("numbered", "1-048"), ("sheets", "1-048", "1"),
+    ("zoom", "1-048", "0", "1@50", "1@5", "--reason", "r", "--key", ""),
+    ("zoom", "1-048", "1@50", "--zoom", "4", "--smooth", "--reason", "r")])
+def test_an_image_comes_back_the_same_after_the_lines_have_moved(root, capsys, argv):
+    call(root, "zoom", "1-048", "0", "--reason", "another call")
+    call(root, *argv)
+    page = root / "review/1-048"
+    where = {"numbered": page / "numbered.png"}.get(argv[0])
+    was = [where] if where else sorted((page / argv[0]).glob("*.png"), key=lambda p: p.stat(
+        ).st_mtime_ns)[-1:]
+    want = np.asarray(Image.open(was[0]).convert("L"))
+    clean("1-048", root)
+    assert not (page / argv[0]).exists() and (page / "calls.jsonl").exists()
+    alto = root / "mz/ocr/chukchi-1-048.xml"
+    alto.write_text(alto.read_text().replace('VPOS="900"', 'VPOS="700"'))
+
+    assert main(["reading", "calls", "1-048", "--redraw", "2", "--root", str(root)]) == 0
+    got, = (page / "redrawn").glob("002-*/*.png")
+    assert np.array_equal(np.asarray(Image.open(got).convert("L")), want)
+
+
+def test_a_call_from_before_the_boxes_is_drawn_off_todays_lines(root, capsys):
+    call(root, "zoom", "1-048", "1", "--reason", "r", "--key", "")
+    log = root / "review/1-048/calls.jsonl"
+    rec = json.loads(log.read_text())
+    log.write_text(json.dumps({k: rec[k] for k in ("action", "zoom", "only")}) + "\n")
+    got, = redraw("1-048", root)
+    assert got["exact"] is False and Path(got["images"]).exists()
+    with pytest.raises(ValueError, match="no call 2"):
+        redraw("1-048", root, {2})

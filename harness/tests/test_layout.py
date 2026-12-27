@@ -99,7 +99,7 @@ def test_builders_reject_a_bare_integer():
 
 
 def test_page_link_is_not_derived():
-    """`page.png` is ignored but must survive `reading clean`, which deletes DERIVED."""
+    """`page.png` is ignored but must survive `paths.clean`, which deletes DERIVED."""
     assert "page.png" not in DERIVED
 
 

@@ -120,7 +120,7 @@ def draw(ref: str, index: int | str, root: Path) -> float:
     return int.from_bytes(h[:8], "big") / 2**64
 
 
-def _wilson(k: int, n: int) -> tuple[float, float]:
+def wilson(k: int, n: int) -> tuple[float, float]:
     """The 95% interval on a rate of `k` in `n`; all of [0, 1] for none."""
     if not n:
         return 0.0, 1.0
@@ -138,7 +138,7 @@ def judge(k: int, n: int, drawn: int, limit: float) -> dict:
     `stop` where even the interval's low end is over it, `pass` where its high end is
     within it, and `undecided` between: 40 clean lines are consistent with a 9% error
     rate, so a clean sample is not by itself a `pass`."""
-    lo, hi = _wilson(k, n)
+    lo, hi = wilson(k, n)
     state = "stop" if lo > limit else "pass" if hi <= limit else "undecided"
     return {"state": state, "drawn": drawn, "ruled": n, "wrong": k,
             "low": round(lo, 4), "high": round(hi, 4), "max_error": limit}

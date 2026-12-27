@@ -321,7 +321,7 @@ MZ_STORES = (("mz/zones", "mz/zones/*.xml"), ("mz/ocr", "mz/ocr/*.xml"),
              ("scans/w-blotted", "scans/w-blotted/*.png"),
              ("scans/w-figs-blotted", "scans/w-figs-blotted/*.png"),
              ("scans/fig-crops", "scans/fig-crops/*.png"),
-             # The review images are swept by `reading clean`, so these rows often read 0.
+             # The review images are swept by `reading accept`, so these rows often read 0.
              # Counted anyway: they are full exactly when a human is ratifying off them.
              ("review/*/crops", "review/*/crops/*.png"),
              ("review/*/sheets", "review/*/sheets/*.png"),

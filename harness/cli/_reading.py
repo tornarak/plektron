@@ -48,6 +48,7 @@ from ..lines import (
     write_line_sheets,
     write_line_zoom,
     write_numbered_page,
+    zone_brackets,
     zoom_window,
 )
 from ..lookup import index, search
@@ -359,7 +360,7 @@ def register(cli):
                    help="output file (default review/_key/key{zoom}.png, or "
                         "review/_key/ruler-REF-lN.png)")
 
-    refs_arg(add("calls", help="every image this page's reading has opened, in "
+    p = refs_arg(add("calls", help="every image this page's reading has opened, in "
              "order, with each zoom's stated reason — written by the tools, not "
              "recalled at the end. Paste it into your report rather than "
              "summarizing it: a tally reconstructed once the answer is known "
@@ -368,6 +369,10 @@ def register(cli):
              all_="every page that has a ledger — what the pass has spent, "
                   "page by page, which is the only view that shows one reader "
                   "as an outlier rather than as a number")
+    opt(p, "--redraw", default=None, metavar="N[,N…]|all", help="draw these calls' images "
+        "again, by their number in the log, each into review/PP-NNN/redrawn/. The log keeps "
+        "each crop's place on the scan, so the picture is the one the reader saw; a call "
+        "from before it did is drawn off today's lines, `exact` false")
 
     # Looking up
     add = adder("Looking up")
@@ -633,19 +638,31 @@ def register(cli):
               "llm/ocr/, for `tei generate` to build at #llm. Nothing waits for a human, "
               "and a page is refused while `reading check` has a question its reader has "
               "not answered, or a printed line is missing. Never into gt/ocr/. What the "
-              "reader judged beside the lines goes into the rulings with it. Report by "
+              "reader judged beside the lines goes into the rulings with it, and the page's "
+              "working images go: `reading calls --redraw` brings one back. Report by "
               "default"),
               all_="every page holding a proposal and no gt/ocr/ page"))
     opt(p, "--by", default=None, metavar="model:NAME", help="who read these pages: the "
         "maker of the rulings that go in. Needed with --commit where there are any")
     opt(p, "--commit", is_flag=True, help="write llm/ocr/ and the rulings; report otherwise")
 
+    p = _store(add("twice", help="the pages drawn to be read twice, by a second reader told "
+        "nothing of the first: `read_twice` in project.json is their share of the pages a "
+        "model read. How far each has got, the lines its two readings differ on, and what "
+        "the editor's answers to those say of the book's error rate. Holds nothing up; "
+        "always exits 0"))
+    opt(p, "--commit", is_flag=True, help="bring in the second readings that are done; once "
+        "none is outstanding, lay out a copy of the book for the pages still to be read, "
+        "with nothing of their first reading in it, and print the prompt to send. Report "
+        "otherwise")
+
     p = refs_arg(add("doubts", help="what is still asked of the editor: `letters`, where a "
-                "second reader told nothing read a word otherwise; `native misprint`, whose "
+                "second reader told nothing read a word otherwise; `read twice`, a line "
+                "the two readers of a page read two ways; `native misprint`, whose "
                 "print stands until answered; `misprint`, which already shows, marked as a "
                 "model's. And the words waiting for that second reader. Always exits 0"),
                 all_="every page whose text is a model's")
-    opt(p, "--browser", is_flag=True, help="show the `letters` lines, each cut from the scan "
+    opt(p, "--browser", is_flag=True, help="show the `letters` and `read twice` lines, each cut from the scan "
         "with a box to answer in, on 127.0.0.1. Saves as `reading answer` does, all or none")
     opt(p, "--issues", default=None, metavar="PATH", help="with --browser, these lines "
         "instead, of any page: `PP-NNN:LINE what to look at` a line, `-` for stdin")
@@ -687,12 +704,6 @@ def register(cli):
                         "and named in skipped_unstamped rather than dropped")
     opt(p, "--min", type=int, default=1, metavar="N",
                    help="drop changes seen fewer than N times [1]")
-
-    # No `--commit`: it removes only derived, regenerable output.
-    p = refs_arg(add("clean", help="remove a page's derived working files (crops, "
-             "sheets, zoom, review.html) — leaving proposal.json and "
-             "decision.json in place; run once a page is restored"),
-             all_="every review/ page")
 
 
 def run_gaps(a) -> int:
@@ -813,16 +824,6 @@ def run_reconcile(a) -> int:
     return 1
 
 
-def _zone_brackets(ref: str, root: Path, store: str) -> list[dict]:
-    """The store's zones numbered as `zones bands` numbers them, each with its key."""
-    from ..zones import MZDIR, ZONEDIR, read_zones
-    from ..zones_config import load_config, types_by_label
-    keys = {k: t.get("key", "?") for k, t in types_by_label(load_config(root)).items()}
-    zs = read_zones(ref, root, store=MZDIR if store == "mz" else ZONEDIR)
-    return [{"band": i, "key": keys.get(z["label"], "?"), "y0": z["y0"], "y1": z["y1"]}
-            for i, z in enumerate(zs, 1)]
-
-
 def run_numbered(a) -> int:
     refs = page_refs(a)
     one_page_only(a, {"out": "--out"}, refs)
@@ -834,7 +835,7 @@ def run_numbered(a) -> int:
             rows.append(write_numbered_page(
                 r, a.out or numbered_path(r, a.root), a.root, _store_dir(a),
                 gutter=a.gutter, font_size=a.font_size,
-                zones=_zone_brackets(r, a.root, a.zones) if a.zones else None,
+                zones=zone_brackets(r, a.root, a.zones) if a.zones else None,
                 zone_store=a.zones or "", drawn=drawn))
             log_call(r, "numbered", a.root, images=1, store=_store_dir(a),
                      zones=a.zones, gutter=a.gutter, font_size=a.font_size, boxes=drawn)
@@ -1066,6 +1067,7 @@ def run_key(a) -> int:
 
 def run_accept(a) -> int:
     from ..accept import accept, land, to_land, waiting
+    from ..doubts import unread
     from ..rulings_db import MAKER
 
     refs = page_refs(a) or waiting(a.root)
@@ -1098,6 +1100,8 @@ def run_accept(a) -> int:
     if write:
         with progress("accepting") as tick:
             ready = [(r, lay(r, True)) for r, _ in ptrack(ready, tick)]
+        for r, _ in ready:
+            clean(r, a.root, keep=("blind",) if unread(r, a.root) else ())
         if a.by:
             left = land([r for r, _ in ready], a.root, a.by, _store_dir(a))["left"]
     if ready:
@@ -1110,6 +1114,46 @@ def run_accept(a) -> int:
         return verdict(a, 1, f"{len(refused)} page(s) refused")
     return verdict(a, 0, f"{len(ready)} page(s) " +
                    ("accepted" if a.commit else "ready; --commit writes them"))
+
+
+def run_twice(a) -> int:
+    from ..dispatch import Unready, queue_refs, reading_track
+    from ..readings import wilson
+    from ..twice import drawn, laid, lay, measure, second_path, take
+    if a.commit:
+        with progress("bringing the second readings in"):
+            held = {r["ref"]: r for r in take(a.root, _store_dir(a))}
+    else:
+        held = {r: {"state": "being read", "why": ""} for r in laid(a.root)}
+    pages, rows = drawn(a.root), []
+    done = [r for r in pages if second_path(r, a.root).exists()]
+    got = {r: measure(r, a.root) for r in done}
+    for r in pages:
+        state = "read twice" if r in got else held.get(r, {}).get("state", "to be read")
+        m = got.get(r, {})
+        rows.append({"ref": r, "state": state, "lines": m.get("lines", ""),
+                     "differ": m.get("differ", ""), "open": m.get("open", ""),
+                     "why": held.get(r, {}).get("why", "")})
+    n = {k: sum(m[k] for m in got.values())
+         for k in ("lines", "letters", "differ", "open", "lines_wrong", "letters_wrong")}
+    lo, hi = wilson(n["lines_wrong"], n["lines"])
+    out(a, {"drawn": len(pages), "read_twice": len(done), **n,
+            "lines_wrong_per_1000": round(1000 * n["lines_wrong"] / n["lines"], 1)
+            if done else "", "between": f"{1000 * lo:.1f} and {1000 * hi:.1f}" if done else ""})
+    out(a, rows, "pages", heading=True)
+    todo = [r["ref"] for r in rows if r["state"] == "to be read"]
+    if not a.commit or not todo or any(r["state"] == "being read" for r in rows):
+        return 0
+    copy = lay(todo, a.root)
+    try:
+        prompt = queue_refs(todo, copy, track=reading_track(copy))["prompt"]
+    except Unready as e:
+        raise click.ClickException(str(e)) from None
+    click.echo(f"{prompt}\n\nThe book is at {copy}. Give every command `--root {copy}`, "
+               "wherever your instructions name another root.")
+    click.echo(f"\n{len(todo)} page(s) laid out: {', '.join(todo)}. Send the text above to as "
+               "many readers, unedited, and run this again when they are done.", err=True)
+    return 0
 
 
 def run_doubts(a) -> int:
@@ -1185,17 +1229,6 @@ def run_corrections(a) -> int:
     if a.min > 1:
         rep["changes"] = [c for c in rep["changes"] if c["count"] >= a.min]
     out(a, rep)
-    return 0
-
-
-def run_clean(a) -> int:
-    refs = page_refs(a)
-    if not refs:
-        from ..paths import page_refs_under
-        refs = page_refs_under(a.root)
-    with progress("cleaning") as tick:
-        rows = [(r, clean(r, a.root)) for r in ptrack(refs, tick)]
-    out_per_ref(a, rows)
     return 0
 
 
@@ -1614,9 +1647,17 @@ def run_calls(a) -> int:
     # The series only under named refs: over the corpus it would bury the per-page counts.
     if not page_refs(a):
         return 0
+    if a.redraw:
+        from ..redraw import redraw
+        wanted = None if a.redraw == "all" else parse_selection(a.redraw)
+        with progress("drawing") as tick:
+            out(a, [d for r in ptrack(refs, tick) for d in redraw(r, a.root, wanted)],
+                "redrawn")
+        return 0
     # Without the boxes, which are for drawing the image again and not for reading.
-    rows = [{"ref": norm_ref(r), **{k: v for k, v in c.items() if k != "boxes"}}
-            for r in refs for c in read_calls(r, a.root)]
+    rows = [{"ref": norm_ref(r), "n": n, **{k: v for k, v in c.items()
+                                             if k not in ("boxes", "labels")}}
+            for r in refs for n, c in enumerate(read_calls(r, a.root), start=1)]
     if rows:
         out(a, {"log": rows}, "log")
     return 0

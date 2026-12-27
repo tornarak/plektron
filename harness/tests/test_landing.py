@@ -148,3 +148,17 @@ def test_the_command_asks_who_read_the_pages(root, capsys):
         assert not list(root.glob("llm/ocr/*.xml"))
     assert main([*argv, "--by", M, "--commit"]) == 0
     assert db.read(root, "misprint")[0]["by"] == M
+
+
+def test_the_pages_images_go_with_it_and_the_strips_somebody_is_still_to_read_stay(root):
+    say(root, 1, doubt={"plian": "smudged"})
+    page = root / "review" / REF
+    for name in ("zoom", "blind"):
+        (page / name).mkdir()
+    (page / "calls.jsonl").write_text("{}\n")
+    argv = ["reading", "accept", REF, "--root", str(root), "--by", M]
+    assert main(argv) == 0
+    assert (page / "zoom").exists()
+    assert main([*argv, "--commit"]) == 0
+    assert not (page / "zoom").exists() and (page / "blind").exists()
+    assert (page / "calls.jsonl").exists() and (page / "proposal.json").exists()

@@ -318,8 +318,7 @@ NO_ALL_OK = {
         "already reports the corpus",
     ("zones", "delete"):
         "un-keying the whole ground-truth store must not be one flag away from a "
-        "command someone types. `reading clean` has --all because it deletes only "
-        "derived output; this deletes authored work",
+        "command someone types: it deletes authored work",
     ("zones", "mark"):
         "one kind for the whole book is not a ruling anyone means, and a leaf "
         "kind clears every keyed page it names — `zones delete`'s reason",

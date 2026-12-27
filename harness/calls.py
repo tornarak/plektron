@@ -11,8 +11,9 @@ holds what drawing that image again takes: the store the lines came from, `boxes
 `[index, x0, y0, x1, y1]` on the raster per crop, as the lines stood at the call), the
 layout, and the ids of the glyph-key sets under it (`key`).
 
-Gitignored (`review/*/*.jsonl`) and outside `paths.DERIVED`, so it is neither committed
-nor swept by `reading clean`. Append-only: nothing here may rewrite a line.
+**Tracked**, alone of the `review/*/*.jsonl`: the images go once a page is accepted
+(`paths.clean`), and `redraw` makes them again from this. Append-only: nothing here may
+rewrite a line.
 """
 from __future__ import annotations
 

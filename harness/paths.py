@@ -18,7 +18,7 @@ was generated:
     review/1-074/blind/            the words a second reader looks at. Derived.
 
 Three dispositions: **tracked** (the authored files), **derived** (`DERIVED` below:
-ignored, and removed by `clean`), and **ignored but kept** — `*.prev`/`*.tmp`/`*.jsonl`,
+ignored, and removed by `clean`), and **ignored but kept** — `*.prev`/`*.tmp`/`*.jsonl` but `calls.jsonl`,
 recovery data for before a commit exists, and `page.png`. `.gitignore` spells the third
 group with `review/*/*`-shaped patterns, which keeps it out of
 `harness/tests/test_layout.py`'s `DERIVED == gitignored` check.
@@ -28,6 +28,7 @@ is not ground truth. Nothing here writes into `gt/`; `reading answer` does, a li
 """
 
 import bisect
+from collections.abc import Collection
 from pathlib import Path
 
 from . import farms
@@ -111,7 +112,7 @@ def scan_for(ref: str, root: Path = Path(".")) -> Path:
 # Everything under `review/<ref>/` that any verb may recreate from the ALTO and the
 # rasters, files and directories both. `.gitignore` must mirror it;
 # `harness/tests/test_layout.py` holds the two to each other.
-DERIVED = ("crops", "sheets", "zoom", "blind", "review.html", "numbered.png")
+DERIVED = ("crops", "sheets", "zoom", "blind", "redrawn", "review.html", "numbered.png")
 
 
 #: The one *working* directory under `review/` that is not a page (`LEAVES`, below,
@@ -203,6 +204,11 @@ def blind_dir(ref: str, root: Path = Path(".")) -> Path:
     return review_dir(ref, root) / "blind"
 
 
+def redrawn_dir(ref: str, root: Path = Path(".")) -> Path:
+    """Images drawn again from the log (`redraw`), a directory a call."""
+    return review_dir(ref, root) / "redrawn"
+
+
 def numbered_path(ref: str, root: Path = Path(".")) -> Path:
     return review_dir(ref, root) / "numbered.png"
 
@@ -218,7 +224,7 @@ def page_link(ref: str, root: Path = Path(".")) -> Path:
 def ensure_page_link(ref: str, root: Path = Path(".")) -> Path | None:
     """Symlink the page's raster into its own review directory, for a human.
 
-    **Ignored but not in `DERIVED`**, so `harness reading clean` leaves it. Never tracked:
+    **Ignored but not in `DERIVED`**, so `clean` leaves it. Never tracked:
     `scans/` is gitignored, so a committed link would dangle in every clone.
 
     The link is relative, so it survives the repo being moved. Returns the link path, or
@@ -238,14 +244,15 @@ def ensure_page_link(ref: str, root: Path = Path(".")) -> Path | None:
     return link
 
 
-def clean(ref: str, root: Path = Path(".")) -> dict:
-    """Remove a page's derived working images (`DERIVED`), never an authored file."""
+def clean(ref: str, root: Path = Path("."), keep: Collection[str] = ()) -> dict:
+    """Remove a page's derived working images (`DERIVED`, but for `keep`), never an authored
+    file. `redraw` brings one back."""
     import shutil
     d = review_dir(ref, root)
     removed = []
     for name in DERIVED:
         p = d / name
-        if not p.exists():
+        if name in keep or not p.exists():
             continue
         if p.is_dir():
             shutil.rmtree(p)

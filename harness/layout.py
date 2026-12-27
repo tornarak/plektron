@@ -13,6 +13,8 @@ What else a manifest may declare, each with a default that fits *The Chukchee*:
 - `lang`: the language the book's prose is in, which nothing on a page states.
 - `dpi`: the resolution the source PDFs place their masters at, which `scans` refuses a
   page against and every raster-pixel threshold is scaled by.
+- `read_twice`: the share of the pages a model reads that a second one reads too, told
+  nothing of the first, which is what the book's error rate is measured on.
 - `witnesses`: second copies of the book, never cut into `scans/`, read only as a second
   reading.
 - `omit`: leaves the *digitizer* added (a QR code, a usage notice), never cut. A library's
@@ -59,6 +61,9 @@ IMAGE_SOURCES = {
 #: What a manifest that says nothing about these means.
 DEFAULT_LANG = "en"
 DEFAULT_DPI = 300
+
+#: The share of a model-read book's pages that are read twice (`twice`).
+DEFAULT_READ_TWICE = 0.05
 
 #: A witness's id: one lowercase letter, as `--witness b` spells it.
 WITNESS_ID_RE = re.compile(r"^[a-z]$")
@@ -134,6 +139,10 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
                        f"\"sample\": the share of {unit} a human checks, "
                        "\"max_error\": the error rate that stops it}, both between "
                        f"0 and 1, or absent; got {pub!r}")
+    again = rec.get("read_twice", DEFAULT_READ_TWICE)
+    if isinstance(again, bool) or not isinstance(again, (int, float)) or not 0 <= again <= 1:
+        _refuse(p, "`read_twice` is the share of the pages a model reads that a second reader "
+                   f"reads too, from 0 to 1, or absent for {DEFAULT_READ_TWICE}; got {again!r}")
     if not READER_RE.match(str(rec.get("reader", DEFAULT_READER))):
         _refuse(p, f"`reader` names the agent this text's reading pass dispatches, "
                    f"by its file's name, or absent for {DEFAULT_READER}; "
@@ -237,6 +246,11 @@ def hyphen_leads(root: Path) -> bool:
 def reader(root: Path) -> str:
     """The agent this text's reading pass dispatches (`dispatch.reading_tracks`)."""
     return project(root).get("reader", DEFAULT_READER)
+
+
+def read_twice(root: Path) -> float:
+    """The share of this text's model-read pages that a second reader reads too."""
+    return project(root).get("read_twice", DEFAULT_READ_TWICE)
 
 
 def zones_publish(root: Path) -> dict | None:

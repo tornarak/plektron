@@ -61,11 +61,17 @@ context.
    the rulings, and nothing waits for a human. It refuses a page with a question of `check`'s still open
    or print no line holds; send that page back to a reader rather than answering for it.
    **Accept a batch before dispatching the next**: the next lookup sees its words.
-4. **`harness reading doubts --all`** is what is left for the editor. Bring it to them in
-   plain words, with what each reader saw: words two readers read differently, and
+   The images go with the page; `reading calls REF --redraw N` draws one again.
+4. **`harness reading twice --commit`**: a share of the pages, drawn by their names, is read
+   again by a reader told nothing of the first. It prints the text to send, whose root is a
+   copy of the book with the first readings left out. Send those readers with the next batch
+   and run it again after. Nothing waits for them; the lines the two readers read two ways
+   join the editor's list, and their answers are the book's error rate.
+5. **`harness reading doubts --all`** is what is left for the editor. Bring it to them in
+   plain words, with what each reader saw: words and lines two readers read differently, and
    misprints in native words, first. `--browser` puts the lines on a page beside the scan;
    it blocks, so run it in the background, and hand over the URL.
-5. **`harness reading answer PP-NNN LINE …`** records what they said, one line at a time.
+6. **`harness reading answer PP-NNN LINE …`** records what they said, one line at a time.
    Never answer for them, and never on what a reader says.
 
 **Do not rewrite an accepted proposal's `text` fields.** `reading corrections` measures the

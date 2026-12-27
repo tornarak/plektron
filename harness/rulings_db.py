@@ -1213,6 +1213,19 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
     return {"withdrawn": len(rows), "errors": errors, "committed": done}
 
 
+def copy_without(root: Path, other: Path, refs: set[str]) -> None:
+    """Copy the database to where the text at `other`, a copy of this one, looks for its
+    own, without any row about a place on these pages."""
+    book = layout.stem(root)
+    with _alone(root) as d:
+        c = _fresh(d)
+        gone = [f"delete from `{t}` where {_where(t, r)};" for t in TABLES for r in c.of(t, book)
+                if any(ref_of_line(r[k]) in refs for k in TABLES[t].key)]
+        shutil.copytree(d, home(other), ignore=shutil.ignore_patterns("harness.lock"))
+    if gone:
+        _sql(home(other), _commit(gone, "leave out the pages to be read again", "harness"))
+
+
 def log(root: Path, table: str, name: str) -> list[dict]:
     """What one row has said, oldest first, one entry a change."""
     t = TABLES[table]

@@ -707,6 +707,27 @@ def line_crops(ref: str, root: Path, store: str,
         yield rec, img.crop(box)
 
 
+def given_crops(ref: str, root: Path, scans: str, boxes: list, drawn: list | None = None):
+    """`line_crops` off rectangles in hand, `[index, x0, y0, x1, y1]`, whatever lines the
+    page has now."""
+    from PIL import Image
+    img = Image.open(raster_path(norm_ref(ref), root, scans))
+    for n, *box in boxes:
+        if drawn is not None:
+            drawn.append([n, *box])
+        yield {"index": n}, img.crop(tuple(box))
+
+
+def zone_brackets(ref: str, root: Path, store: str) -> list[dict]:
+    """The store's zones numbered as `zones bands` numbers them, each with its key."""
+    from .zones import MZDIR, ZONEDIR, read_zones
+    from .zones_config import load_config, types_by_label
+    keys = {k: t.get("key", "?") for k, t in types_by_label(load_config(root)).items()}
+    zs = read_zones(ref, root, store=MZDIR if store == "mz" else ZONEDIR)
+    return [{"band": i, "key": keys.get(z["label"], "?"), "y0": z["y0"], "y1": z["y1"]}
+            for i, z in enumerate(zs, 1)]
+
+
 def _annexed_box(box: tuple, rulings: list[dict], page, sx: float, sy: float,
                  size: tuple[int, int]) -> tuple:
     """A line's crop widened to hold the ink a human ruled it covers.
@@ -1303,7 +1324,7 @@ def write_numbered_page(ref: str, out_path: Path, root: Path,
                         font_size: int = NUMBER_FONT,
                         zones: list[dict] | None = None,
                         zone_store: str = "",
-                        drawn: list | None = None) -> dict:
+                        drawn: list | None = None, given: list | None = None) -> dict:
     """The page raster with every line's ALTO `index` drawn in a left gutter.
 
     The label is the `page_lines` **index**, which `reading sheets`, `reading zoom --only`,
@@ -1315,6 +1336,8 @@ def write_numbered_page(ref: str, out_path: Path, root: Path,
 
     Where two lines share a band (a two-column setting: `1-101`, `3-005`) each gets its
     own label, and a divider goes **where the columns part on the paper**.
+
+    `given` is an earlier call's `drawn`, numbered in place of the lines the page has now.
     """
     from PIL import Image, ImageDraw, ImageFont
     ref = norm_ref(ref)
@@ -1386,7 +1409,11 @@ def write_numbered_page(ref: str, out_path: Path, root: Path,
                   label, fill=0, font=f)
 
     rows, dropped = [], 0
-    for rec in page_lines(alto, root):
+    if given is not None:
+        sx = sy = 1.0
+    for rec in page_lines(alto, root) if given is None else (
+            {"index": n, "hpos": x0, "vpos": y0, "width": x1 - x0, "height": y1 - y0}
+            for n, x0, y0, x1, y1 in given):
         if rec.get("vpos") is None or rec.get("height") is None:
             continue
         top, h = rec["vpos"] * sy, rec["height"] * sy
@@ -1496,7 +1523,7 @@ def write_line_sheets(ref: str, out_dir: Path, root: Path,
                       per_sheet: int = 8,
                       sheet_h: int | None = LINE_SHEET_H,
                       only: set[int] | None = None,
-                      drawn: list | None = None) -> list[dict]:
+                      drawn: list | None = None, given: list | None = None) -> list[dict]:
     """Compose the page's line crops into labelled contact sheets, in `out_dir` itself.
 
     `out_dir` is the destination itself (`paths.sheets_dir(ref)`), as in `write_line_zoom`
@@ -1510,11 +1537,14 @@ def write_line_sheets(ref: str, out_dir: Path, root: Path,
 
     `only` restricts the sheets to named line indices. One that is not on the page raises,
     as in `write_line_zoom`: a dropped selection is a line reported as looked at that was
-    never rendered.
+    never rendered. `given` is an earlier call's `drawn`, shown in place of `only`.
     """
     from .figures import LABEL_W, _sheet_producer, compose_sheets
     items, seen, boxes = [], [], []
-    for rec, crop in line_crops(ref, root, store, scans, boxes):
+    if given is not None:
+        only = None
+    for rec, crop in (line_crops(ref, root, store, scans, boxes) if given is None else
+                      given_crops(ref, root, scans, given, boxes)):
         if only is not None and rec["index"] not in only:
             continue
         if drawn is not None:
@@ -1715,12 +1745,13 @@ def write_line_zoom(ref: str, out_dir: Path,
                     root: Path, store: str,
                     scans: str = "scans",
                     smooth: bool = False, footer=None,
-                    drawn: list | None = None) -> list[dict]:
+                    drawn: list | None = None, given: list | None = None) -> list[dict]:
     """Magnified lines, sliced into overlapping strips and packed into few sheets.
 
     `footer` is hung under every sheet within `sheet_h` — the glyph key, which
     the caller renders at this `zoom` (`glyph_key.footer`). `drawn` takes one
-    `[index, x0, y0, x1, y1]` per place, its rectangle on the raster.
+    `[index, x0, y0, x1, y1]` per place, its rectangle on the raster; `given` is such a list
+    from an earlier call, shown in place of `only`.
 
     Strips from every selected line share the sheets, packed to `sheet_h`: a reader pays
     per image, so select every line in **one** call.
@@ -1739,9 +1770,12 @@ def write_line_zoom(ref: str, out_dir: Path,
     step = max(1, window - overlap)
     resample = (Image.Resampling.LANCZOS if smooth
                 else Image.Resampling.NEAREST)
+    if given is not None:
+        only = None
     spans = only if isinstance(only, dict) else None
     strips, seen, boxes = [], [], []
-    for rec, line_img in line_crops(ref, root, store, scans, boxes):
+    for rec, line_img in (line_crops(ref, root, store, scans, boxes) if given is None else
+                          given_crops(ref, root, scans, given, boxes)):
         if only is not None and rec["index"] not in only:
             continue
         seen.append(rec["index"])

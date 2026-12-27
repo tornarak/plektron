@@ -85,9 +85,13 @@ pages go into the text at `#llm`, their misprints and kept spellings into the ru
 nothing waits for a human. **Accept a batch before dispatching the next**: the next lookup sees
 its words, as unconfirmed ones.
 
+Then `reading twice --commit`: a share of the pages goes to a second reader told nothing of
+the first. It prints the text to send, whose root is a copy of the book without the first
+readings; run it again when they return. Nothing waits for them.
+
 ## What the editor is brought
 
-`reading doubts --all`: a word two readers read differently, and a misprint in a native
+`reading doubts --all`: a word or a line two readers read differently, and a misprint in a native
 word, first; misprints in the Russian after them, which already show. The editor reads no
 Russian, so say in English what each word means and what each reader saw. `--browser` puts
 the lines on a page beside the scan, each native word with its standing against the forms

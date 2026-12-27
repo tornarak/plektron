@@ -522,7 +522,7 @@ RENAMED_VERBS = {
     "zoom": "reading zoom REF",
     "review": "reading doubts REF",
     "restore": "reading accept REF",
-    "clean": "reading clean REF",
+    "clean": "reading accept REF",
     "proposal-check": "reading check REF  (--set/--fix/--replace are now `reading set`, "
                       "--codepoints `reading codepoints`)",
     "toc-search": "find toc QUERY",
@@ -611,7 +611,9 @@ RENAMED_ACTIONS = {
     ("reading", "review"): "reading doubts",
     ("reading", "restore"): "reading accept  (a line of a finished page: `reading answer`)",
     ("ocr", "corrections"): "reading corrections",
-    ("ocr", "clean"): "reading clean",
+    ("ocr", "clean"): "reading accept",
+    ("reading", "clean"): "reading accept  (the images go with the page; `reading calls "
+                          "REF --redraw N` brings one back)",
     ("ocr", "witness"): "reading witness",
     ("ocr", "order"): "reading queue --order",
     ("ocr", "drift"): "reading check --text",

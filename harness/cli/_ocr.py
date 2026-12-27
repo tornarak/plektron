@@ -413,7 +413,7 @@ def run_grep(a) -> int:
 
 def _page_link(a, ref: str | None = None) -> None:
     """Link the page's own raster into its working directory. A convenience, which
-    `reading clean` leaves; nothing is linked under `--out`.
+    `paths.clean` leaves; nothing is linked under `--out`.
 
     Pass `ref` wherever `a.ref` is a list."""
     if not getattr(a, "out", None):

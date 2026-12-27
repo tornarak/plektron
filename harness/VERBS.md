@@ -872,15 +872,16 @@ Each sheet is named for the lines it holds and the settings that drew them — `
 
 ### reading calls REF [REF ...]
 **Does** every image the page's reading has opened, in order, each zoom with its stated reason — plus the counts that make a raw total mean something.
-**Reads** `review/PP-NNN/calls.jsonl`, appended by `numbered`, `sheets`, `crops` and `zoom` as they run.
-**Writes** nothing.
+**Reads** `review/PP-NNN/calls.jsonl`, appended by `numbered`, `sheets`, `crops`, `zoom`, `check` and `blind` as they run.
+**Writes** nothing; under `--redraw`, `review/PP-NNN/redrawn/` (derived).
 **Exit** always 0. Reports; never gates.
 **Note** **the tally cannot come from the reader, which is the whole reason this exists.** Every report in the batch that prompted it understated its own image ladder by two to five times, and none of them was lying: a report is written once the answer is known, and by then the search that produced it no longer feels like a search. `1-039`'s said the folio needed "no zoom beyond confirming the digit shapes" over a directory holding five crops of it, four margin-widened, two at 4×; `1-043`'s said "roughly 14 targeted zoom calls" over 32. A reason typed at the moment of the call survives that — a count recalled at the end does not.
 **Note** `repeats` is the figure to read first, because a crop total alone is not interpretable: seven crops over seven lines is a careful page, seven over two is a reader that could not frame what it wanted. It counts calls naming a line an earlier call already named — the re-aim signature. `no_reason` should be 0, since `--reason` is required; a non-zero one means the ledger predates the flag.
-**Note** the ledger is outside `paths.DERIVED`, so `reading clean` takes the images and leaves the record of having opened them. Gitignored under `review/*/*.jsonl`. Append-only: a ledger the measured party can edit is not a ledger.
+**Note** **the log is tracked and the images are not.** They go once the page is accepted, and `--redraw` makes one again: the log keeps each crop's rectangle on the raster, the scale and the glyph key, so the picture is the one the reader was shown, whatever the line boxes have done since. A call from before the rectangles were kept (2026-12) is drawn off today's lines and says `exact` false. Append-only: a ledger the measured party can edit is not a ledger.
 **Note** `--all` emits the per-page counts and **not** the series, which is the view that shows one reader as an outlier rather than as a number; pooling every call of every page into one table buries that in a few thousand rows. Name a ref to get its series.
 ```
 --all         every page that has a ledger, counts only [omit: the refs named]
+--redraw N[,N…]|all  draw these calls again, by their `n` in the log [none]
 --root --json --toon --pager
 ```
 
@@ -1185,15 +1186,28 @@ Exit 1 if any ref's source resolves to the ground truth that proposal produced �
 --root --json --toon --pager
 ```
 
+### reading twice
+**Does** the pages drawn to be read twice, by a second reader told nothing of the first (`harness/twice.py`): how far each has got, the lines its two readings differ on and how many of those are `open`, and over them all what the editor's answers found wrong in the first readings, `lines_wrong_per_1000` with its 95% interval (`between`).
+**Reads** `read_twice` in `project.json` (the share of the pages a model read, 0.05 unless the book says otherwise), `llm/ocr/`, `review/PP-NNN/`. **Writes** under `--commit`, `review/PP-NNN/second.json` and the second readers' copy of the book, `scratch/pages/`.
+**Exit** always 0, or 1 where a page cannot be queued. It holds nothing up: the first reading is the page's, accepted already.
+**Note** **`--commit` does what is next.** It brings home each second reading that `accept` would take; when none is outstanding it removes the copy, lays out another for the pages still to be read, queues them, and prints the text to send, which names the copy as the root. Run it before a batch of readers and again after.
+**Note** **the copy holds nothing of the first reading**: links to everything the book has, but for the drawn pages' proposals, their text in `llm/ocr/`, and every ruling about a place on them. A page whose first reading changed while the copy was out is refused, since the two may be one reader's.
+**Note** **which pages is not anyone's to choose**: a hash of the page's name, the same on every run. The lines two readers read two ways go to the editor (`reading doubts`, `read twice`), and a mistake both made is not seen, so the rate is a floor.
+```
+--store {gt,mz}  which store supplies the line geometry [mz]
+--commit         bring in what is done, then lay out what is left; report otherwise
+--root --json --toon --pager
+```
+
 ### reading doubts [REF ...]
-**Does** lists what is still asked of the editor (`harness/doubts.py`), most pressing first. `letters`: a word the reader gave a `doubt` or kept with `as_printed`, which a second reader told nothing read otherwise (`second`); `why` is what the first said of it. `native misprint`: a native word the reader takes for a misprint, whose print stands until answered. `misprint`: one in ordinary prose, which already shows, marked as a model's; `other` is the correction. A second table counts the words still waiting for a second reader. `--browser` shows the `letters` lines instead, each cut from the scan with the lines either side, the reader's note and the standing of its native words, and a box to answer in; `--issues` shows lines of your choosing, on any page.
+**Does** lists what is still asked of the editor (`harness/doubts.py`), most pressing first. `letters`: a word the reader gave a `doubt` or kept with `as_printed`, which a second reader told nothing read otherwise (`second`); `why` is what the first said of it. `read twice`: a line of a page read twice (`reading twice`) that its two readers read two ways, `form` the first's words and `second` the other's. `native misprint`: a native word the reader takes for a misprint, whose print stands until answered. `misprint`: one in ordinary prose, which already shows, marked as a model's; `other` is the correction. A second table counts the words still waiting for a second reader. `--browser` shows the `letters` and `read twice` lines instead, each cut from the scan with the lines either side, the reader's note and the standing of its native words, and a box to answer in; `--issues` shows lines of your choosing, on any page.
 **Reads** `review/PP-NNN/proposal.json`, `review/PP-NNN/decision.json`, `rulings/misprint`, `rulings/as_printed`. **Writes** — ; under `--browser`, on save, what `reading answer` writes.
 **Exit** 0; 2 for a listed line that is not there.
 **Note** **a question is closed by its answer and by nothing else**: a line by a decision on it, a misprint by a row of the editor's in either table. Nothing is stored as open.
 **Note** **the browser page holds fields of many pages**, so it saves whole or not at all, wants a word on every line ("fine" is one), and refuses a line whose text has changed since the page was made: a browser that refills its boxes by position after a crash puts one page's text in another's.
 ```
 --all            every page whose text is a model's
---browser        show the `letters` lines on 127.0.0.1, to answer there
+--browser        show the `letters` and `read twice` lines on 127.0.0.1, to answer there
 --issues PATH    with --browser, these lines instead: `PP-NNN:LINE what to look at`
                  a line, `-` for stdin
 --port N         this page's door onto the shared server [8731]
@@ -1229,6 +1243,7 @@ LINE                             the line's index
 **Note** **what the reader judged beside the lines becomes rulings** (`judgements.rulings`), by `--by`: a `misprint`, an `as_printed`, `swapped` lines, a word `broken` with no hyphen, and a `language` other than the one the word is ruled to be, which holds on that line alone. An `as_printed` a second reader agreed with is marked read over, so it counts; the name is `--by`'s with `/blind` after it. A place already ruled keeps its ruling. One the text no longer fits is listed, and the rest go in.
 **Note** **four things wait instead**: a misprint in a native word and a word two readers read differently, for the editor (`reading doubts`); an `as_printed` that only keeps the mark a line ends on, which answers the check and is no odd spelling; and what the page says of a word (`language`, `meaning`, `breakdown`), for whoever rules the word.
 **Note** **a page whose scan shows print no line holds is refused** (`lines.missing_print`), and so is one with no scan. A line missing from the machine's text is missing from the reading made of it, so nothing that compares the two can tell. The refusal gives each band's place; in `reading add` the line gets its box, or `reading omit` says what the mark is. With every sixth line of the checked pages left out, it saw 99.6% of them on *The Chukchee* and 98.9% on the *Materials*. On the machine's own lines it holds 22 of 717 pages, 20 of them truly short of print, and 21 of 451, most for text whose box sits off its line (2026-12-26).
+**Note** **the page's working images go with it** (`paths.DERIVED`), but for the strips of a word still waiting for a second reader. `reading calls --redraw` brings one back.
 **Note** a page `gt/ocr/` holds is refused: it is built from checked text.
 ```
 --all                 every page holding a proposal and no gt/ocr/ page
@@ -1257,17 +1272,6 @@ Opcodes come from difflib over **NFD** text, so a dropped combining mark ranks a
               `saved_at`) or an ISO date. Unparseable is exit 2, never an empty
               report
 --min N       drop changes seen fewer than N times [1]
---root --json --toon --pager
-```
-
-### reading clean [REF ...]
-**Does** removes a page's derived working files, leaving `proposal.json` and `decision.json` and the `page.png` link.
-**Reads** `review/PP-NNN/`.
-**Writes** deletes `crops/`, `sheets/`, `zoom/`, `numbered.png`, `review.html`.
-**Exit** always 0.
-**Note** no `--commit`, `--all` included: it removes only derived, regenerable output, which is the same reason `crops` writes without one. The verb that deletes an *authored* file is `zones delete`, and that one has no `--all` at all.
-```
---all       every review/ page
 --root --json --toon --pager
 ```
 
@@ -1548,7 +1552,7 @@ opinion of which pages are held out.
 **Reads** `gt/zones/` and its sidecars.
 **Writes** `gt/zones/` under `--commit`, keeping `.prev` and journalling the act.
 **Exit** always 0.
-**Note** **no `--all`, and here the absence is a safety property rather than a cost.** "Un-key the whole ground-truth store" must not be one flag away from a command someone types. `reading clean` has `--all` precisely because it deletes only derived output; this deletes authored work.
+**Note** **no `--all`, and here the absence is a safety property rather than a cost.** "Un-key the whole ground-truth store" must not be one flag away from a command someone types. It deletes authored work.
 ```
 --commit  actually remove [off — previews]
 --root --json --toon --pager

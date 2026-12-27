@@ -144,7 +144,24 @@ def write_pairs(ref: str, root: Path, asked: list[dict]) -> tuple[list[Path], di
         groups.append(group)
     cut = _cut(groups, root)
     sheets = _sheet(cut, zoom_dir(ref, root), "pairs", "harness reading check", None)
-    return sheets, {"images": len(sheets), "boxes": [box for *_, box in cut]}
+    return sheets, {"images": len(sheets), "boxes": [box for *_, box in cut],
+                    "labels": [label for label, *_ in cut]}
+
+
+def write_given(ref: str, root: Path, boxes: list, labels: list[str] | None, out_dir: Path,
+                footer) -> list[Path]:
+    """The strips of an earlier call, off the `boxes` and `labels` its log kept; with no
+    labels kept, each has its line, or the other page it is from."""
+    from PIL import Image
+
+    from .lines import given_crops
+    labels, cut = labels or [str(b[1]) if b[0] == ref else b[0] for b in boxes], []
+    for label, (page, n, x0, y0, x1, y1, zoom) in zip(labels, boxes, strict=True):
+        (_, crop), = given_crops(page, root, "scans", [[n, x0, y0, x1, y1]])
+        cut.append((label, crop.resize(
+            (crop.width * zoom, crop.height * zoom), Image.Resampling.NEAREST),
+            [page, n, x0, y0, x1, y1, zoom]))
+    return _sheet(cut, out_dir, "words", "harness reading calls", footer)
 
 
 def _same(form: str, read: str, root: Path) -> bool:
@@ -222,4 +239,5 @@ def write_blind(ref: str, root: Path, words: list[dict]) -> tuple[list[Path], di
                 for w in words], root)
     sheets = _sheet(cut, blind_dir(ref, root), "strips", "harness reading blind",
                     glyph_key.footer(root, 2, ZOOM_CLIENT_W, None))
-    return sheets, {"images": len(sheets), "boxes": [box for *_, box in cut]}
+    return sheets, {"images": len(sheets), "boxes": [box for *_, box in cut],
+                    "labels": [label for label, *_ in cut]}

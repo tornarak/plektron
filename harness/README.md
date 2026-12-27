@@ -178,7 +178,7 @@ This splitting used to be a second function, and `out_per_ref` *raised* on a lis
 field to make the caller choose. That was the wrong trade — the split is exactly
 what the thinking caller writes, so refusing bought nothing and left every plural
 verb whose payload happened to carry a list broken until somebody ran it with two
-refs. `reading clean` was found that way, in use, with its tests green.
+refs.
 
 **The field set is decided over every payload, never `pairs[0]`** — a field absent
 from page one and a list on page five reached `_pool` unsplit and tripped its guard
@@ -765,8 +765,16 @@ rather than in `proposal_check` because it reads *both* `proposal.json` and
 **`calls.py`** — what a page's reading cost, written by the tool rather than
 recalled: one line per image-producing call, appended to
 `review/<ref>/calls.jsonl`, which `reading calls` hands the adjudicator. A reader's own
-tally comes out flattering, so the count is never the reader's. Append-only,
-gitignored, and outside `paths.DERIVED`, so `reading clean` leaves it.
+tally comes out flattering, so the count is never the reader's. Append-only
+and tracked. The images themselves go once the page is accepted (`paths.clean`).
+
+**`redraw.py`** — an image a reader was shown, made again from that log (`reading calls
+--redraw`): each crop's rectangle on the raster is in it, so nothing that moved since
+changes the picture.
+
+**`twice.py`** — the pages read twice (`reading twice`): which they are, the copy of the
+book the second reader works in, the lines the two readings differ on, and the error rate
+the editor's answers show. The second reading is `review/<ref>/second.json`, tracked.
 
 **`intertext.py`** — links from one text of the workspace into another. An entity
 card's `link: text:NAME` says which sibling text is a source's edition (and
