@@ -1239,7 +1239,7 @@ def write_fig_blot(ref: str, out_dir: Path, root: Path = Path("."),
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{stem_for(ref, root)}.png"
     img.save(path, pnginfo=provenance.png_meta(_raster_producer(
-        "harness zones blot", "figure boxes and photograph rects painted white",
+        "harness views build w-figs-blotted", "figure boxes and photograph rects painted white",
         src, {"ref": ref, "boxes": len(zs), "rects": len(rects),
               "manifest": "data/pdf_images.json"})))
     img.close()

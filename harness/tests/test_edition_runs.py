@@ -520,7 +520,7 @@ def test_an_editors_leaf_is_served_only_for_an_exempt_page(tmp_path: Path):
 
 
 def test_the_editors_leaf_never_reaches_the_pipeline(tmp_path: Path):
-    """`zones.scan_for` is what the segmenters, the ink checks and `fig crops` go
+    """`zones.scan_for` is what the segmenters, the ink checks and `views build fig-crops` go
     through, and a sharpened leaf is manufactured evidence."""
     from harness import edition_ui as ui
     from harness import zones

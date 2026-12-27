@@ -165,7 +165,7 @@ SCOPE_GLOBS = ("gt/ocr/*.xml", "llm/ocr/*.xml", "gt/fig/*.xml", "tei/*.xml",
                # normalizes on write, so this is a regression check.
                "review/*/decision.json",
                # The caption pass's pair (`captions.py`). **The proposal too, unlike a
-               # line proposal**: `fig witness` compares it byte for byte with the caption
+               # line proposal**: `fig review` compares it byte for byte with the caption
                # in `gt/fig/`, and nothing else folds it (`reading set --fix` only swaps one
                # mark against `resolved`).
                "review/captions/proposal.json",

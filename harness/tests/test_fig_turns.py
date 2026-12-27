@@ -54,7 +54,7 @@ def test_nobody_having_ruled_and_ruled_upright_are_different(root):
 
 
 def test_a_geometry_save_carries_the_turn_it_does_not_mention(root):
-    """`extend_to_rects` and every other geometry-only caller sends no `turn` key."""
+    """A geometry-only caller sends no `turn` key."""
     F.save_figs("1-227", [PIC | {"turn": 90}, CAP], root)
     F.save_figs("1-227", [PIC | {"x1": 1240}, CAP], root)
     assert F.turns("1-227", root) == {PIC["id"]: 90}

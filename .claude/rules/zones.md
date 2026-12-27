@@ -72,7 +72,7 @@ on. `--jobs 1` builds no pool at all and is the control arm: every one of these 
 diffed both ways and is byte-identical, `_ink_cache.json` included.
 
     zones check --all --ink   103.0 s -> 11.2 s     4 cores: 15.9 s
-    zones blot --all          114.4 s ->  6.2 s
+    views build w-figs-blotted          114.4 s ->  6.2 s
     zones paragraphs --all     87.9 s -> 10.9 s
     reading gaps --all              4.2 s ->  0.7 s
 

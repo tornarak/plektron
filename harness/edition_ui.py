@@ -78,7 +78,7 @@ def leaf_source(ref: str, root: Path) -> tuple[Path | None, str]:
     """An editor's version of this leaf, or nothing: `(path, rank)`. The rank travels
     with the path, as in `figures.crop_source`.
 
-    **Reading view only.** The segmenters, the ink checks and `fig crops` resolve through
+    **Reading view only.** The segmenters, the ink checks and `views build fig-crops` resolve through
     `scan_for`, which never consults this: a retouched leaf is manufactured evidence and
     must not reach anything that measures ink.
 

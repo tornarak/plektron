@@ -80,7 +80,7 @@ FARMS = (
          "harness views build w-ocr", "membership"),
     # `gt/fig/` is a read too, unlike the blot's: it says which pages have crops to cut.
     Farm("fig-crops", FIG_CROPS, "raster", (SCANS, "gt/fig"),
-         "harness fig crops --all", "membership"),
+         "harness views build fig-crops", "membership"),
     # Reported, never built here. `scans/` is cut from `pdfs/`, whose entries are
     # symlinks out of the repo, so a clone cannot regenerate it. `train/` is scratch that
     # `train assemble zones` clobbers by design.

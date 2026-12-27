@@ -92,7 +92,7 @@ caption off such a crop, never off the whole leaf.
 A note is a string: a doubt you could not settle by looking. A leaf with one goes to a
 human, so write none to describe what you did. Then run
 
-    uv run harness leaf verdict PP-NNN --root ROOT
+    uv run harness leaf check PP-NNN --root ROOT
 
 and fix what it reports. It may also list something `open`: a second witness disagrees with
 you. Look again; if you were right, leave it.

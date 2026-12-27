@@ -899,7 +899,7 @@ ov.addEventListener('mousedown', e => {
 window.addEventListener('mouseup', () => {
   edgeStop();
   if (S.figResize || S.figMove) {
-    // A resize below `min_size_px` is not refused, unlike a fresh box; `fig check`'s
+    // A resize below `min_size_px` is not refused, unlike a fresh box; `leaf check`'s
     // `tiny-picture` warns of it.
     const i = (S.figResize || S.figMove).i;
     const f = S.figs[i];
@@ -1035,7 +1035,7 @@ async function save() {
     zones: S.zones.map(z => ({label: z.label, y0: z.y0, y1: z.y1,
                               column: z.column, x0: z.x0, x1: z.x1})),
   };
-  // **The `figs` key goes only when the figure track was touched**: `zones blot` keys the
+  // **The `figs` key goes only when the figure track was touched**: `views build w-figs-blotted` keys the
   // segmenter's training rasters off `gt/fig/`'s mtimes, so rewriting an unchanged figure
   // list would stale them.
   if (S.figsDirty) {

@@ -105,7 +105,7 @@ def test_a_non_exempt_page_is_refused_layers_and_master_alike(tmp_path):
 
 
 def test_the_pipeline_resolver_never_sees_an_editors_leaf(tmp_path):
-    """`zones.scan_for` is what the segmenters, the ink checks and `fig crops` resolve
+    """`zones.scan_for` is what the segmenters, the ink checks and `views build fig-crops` resolve
     through. An upscaled leaf is manufactured evidence."""
     from harness import zones
 

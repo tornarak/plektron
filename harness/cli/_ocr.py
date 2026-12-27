@@ -152,7 +152,7 @@ def register(cli):
               "line box and figure zone painted out, so whatever remains is "
               "uncovered by construction. The visual counterpart to `gaps`, and "
               "a check on it: nothing is thresholded here, only covered. Not to "
-              "be confused with `zones blot`, which paints figures white for the "
+              "be confused with `views build w-figs-blotted`, which paints figures white for the "
               "segmenter to train on"),
               all_="every page the store read holds"))
     opt(p, "--force", is_flag=True,
@@ -442,7 +442,7 @@ def run_blot(a) -> int:
     dest = a.out or (a.root / "scans" / "w-blotted")
 
     # **Named pages are always repainted; only a sweep skips**, where the blot is newer than
-    # the ALTO whose boxes it paints. `zones blot` skips nothing: see `zones.blot_all` for
+    # the ALTO whose boxes it paints. `views build w-figs-blotted` skips nothing: see `zones.blot_all` for
     # what an mtime test there can and cannot see.
     def _stale(r: str) -> bool:
         if not (getattr(a, "all", False) and not a.force):

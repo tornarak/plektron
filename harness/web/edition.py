@@ -505,7 +505,7 @@ def _cover(root: Path, width: int, toc_id: str = "") -> Response:
         data = ui.leaf_thumb(cover_source(root, toc_id), width, declared.get("turn", 0))
     except OSError:
         raise HTTPException(404, f"no crop for {declared.get('fig') or declared.get('leaf') or declared.get('file')} — "
-                                 "`harness fig crops --all` builds them") from None
+                                 "`harness views build fig-crops` builds them") from None
     return Response(data, media_type="image/jpeg")
 
 
@@ -632,7 +632,7 @@ def figure_crop(request: Request, ref: str, key: str):
     return send_file(
         request, path,
         missing=f"no crop for {ref}|{key} — scans/fig-crops/ is derived; "
-                "build it with `harness fig crops --all`",
+                "build it with `harness views build fig-crops`",
     )
 
 
@@ -715,7 +715,7 @@ def _figref_census(root, refs: list[str], tick) -> dict:
                               "this book prints no") else
                           "a store declined"),
                 # The handle, not a URL: it is what `openFigure` is given and what
-                # `fig crops` writes, so a row can be chased into either store.
+                # `views build fig-crops` writes, so a row can be chased into either store.
                 "points_at": " ".join(r["pairs"]),
                 "why": r["why"],
             })

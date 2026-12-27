@@ -464,7 +464,7 @@ def test_a_figure_is_bounded_to_the_page(tmp_path):
 
 
 def test_no_figs_key_leaves_the_figure_store_untouched(tmp_path):
-    """`zones blot` keys the training rasters off `gt/fig/`'s mtimes, so a zone save
+    """`views build w-figs-blotted` keys the training rasters off `gt/fig/`'s mtimes, so a zone save
     that rewrote a figure file would stale its raster."""
     scans(tmp_path, "1-048")
     fg.save_figs("1-048", [_fig(G, 400, 900, 2200, 2500)], tmp_path)
@@ -514,7 +514,7 @@ def test_emptying_the_layer_is_refused_and_routes_to_fig_delete(tmp_path):
 
 
 def test_an_mz_proposal_shows_only_where_gt_is_absent(tmp_path):
-    """A machine box adopted unread would be painted white by `zones blot` into the
+    """A machine box adopted unread would be painted white by `views build w-figs-blotted` into the
     rasters the zone segmenter trains on."""
     scans(tmp_path, "1-048")
     (tmp_path / "mz/fig").mkdir(parents=True)

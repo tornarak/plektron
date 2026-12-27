@@ -53,8 +53,8 @@ FIGDESC = "GraphicZone-FigDesc"
 # The human's store: every box and caption in it was corrected or read by hand.
 FIGDIR = "gt/fig"
 
-# What the segmenter or `fig propose` emitted, raw: derived, ignored, and never a
-# substitute for the human file. Never read the pair as one: `zones blot` would paint
+# What the segmenter or `leaf queue` emitted, raw: derived, ignored, and never a
+# substitute for the human file. Never read the pair as one: `views build w-figs-blotted` would paint
 # `scans/w-figs-blotted/` from machine claims and the zone segmenter would train on them.
 # A proposal reaches a human through the editor or not at all.
 MZFIGDIR = "mz/fig"
@@ -64,12 +64,12 @@ MZFIGDIR = "mz/fig"
 #: Bump it when what any of them draws changes, so that older files are detectable.
 RASTER_VERSION = 1
 
-#: The version `fig propose` stamps into an `mz/fig/` page's provenance. Bump it when the
+#: The version `leaf queue` stamps into an `mz/fig/` page's provenance. Bump it when the
 #: rule that turns a manifest entry into a block changes.
 PROPOSE_VERSION = 1
 
 
-#: The rule id `fig check` reports an unaccounted photograph under, and the key a
+#: The rule id `leaf check` reports an unaccounted photograph under, and the key a
 #: page excuses it by in `gt/fig/_rule_exempt.json`. Declared in
 #: `config/zones.json` under `figures.rules` so that `unknown-exemption`
 #: catches a typo in the excuse rather than letting it read as a judgement.
@@ -460,7 +460,7 @@ RULE_EXEMPT_ABOUT = (
     "An exempted rule STILL REPORTS, flagged and carrying its note — a warning "
     "that vanished when excused would leave no way to notice the excuse had "
     "outlived the page it was written for. An entry with an empty note is an "
-    "exemption nobody wrote a reason for, and `fig check` says so."
+    "exemption nobody wrote a reason for, and `leaf check` says so."
 )
 
 
@@ -749,7 +749,7 @@ def _predict_one(ref, root, net, dev, model_path, sha, dest) -> dict:
     # `kind="model"` is what tells this page from `propose_from_pdf`'s `rule`.
     desc = tree.getroot().find("{*}Description")
     desc.append(provenance.alto_processing(provenance.Producer(
-        step="harness fig predict", label="figure segmentation",
+        step="harness leaf predict", label="figure segmentation",
         kind="model", version=provenance.kraken_version(),
         model=str(model_path), sha256=sha, device=dev,
         # The raw scan; the zone segmenter's input is the blot.
@@ -808,7 +808,7 @@ def propose_from_pdf(refs: list[str], root: Path = Path("."),
         desc = tree.getroot().find("{*}Description")
         # A rule over the manifest, not a model's guess.
         desc.append(provenance.alto_processing(provenance.Producer(
-            step="harness fig propose", label="embedded-image placement",
+            step="harness leaf queue", label="embedded-image placement",
             kind="rule", version=f"harness {PROPOSE_VERSION}",
             inputs={"manifest": PDF_IMAGES})))
         tmp = tmp_for(dest)
@@ -817,130 +817,6 @@ def propose_from_pdf(refs: list[str], root: Path = Path("."),
         tmp.replace(dest)
         out.append({"ref": ref, "wrote": True, "figures": len(blocks),
                     "note": ""})
-    return out
-
-
-def _assignment(ref: str, root: Path) -> tuple:
-    """Which caption belongs to which picture, and nothing else about the page.
-
-    Not `paired`'s `index`, a top-to-bottom ordinal that rightly moves when a box grows
-    upward past its neighbour (`1-167`) and says nothing about whose caption is whose.
-    """
-    p = paired(ref, root)
-    return (tuple(sorted((f["zone_id"], f["caption_zone"]) for f in p["figures"])),
-            tuple(sorted(p["unpaired_captions"])))
-
-
-def extend_to_rects(ref: str, root: Path = Path("."),
-                    max_growth: float | None = None,
-                    commit: bool = False) -> dict:
-    """Grow keyed pictures to cover the photograph the source separated out.
-
-    **Union only, never intersection.** A box that stops inside the photograph leaves an
-    antialiased rim the blot then paints around. A box *larger* than its rect is left as
-    it is: rules, lettering or a plate border may lie outside the photograph, and
-    contracting would uncover them.
-
-    **Only a clean 1:1 pair is ever touched.** One photograph can span several keyed
-    boxes, a figure the book letters *a, b, c* under one caption; unioning each part with
-    the whole rect would make them duplicates, and dividing the rect would invent
-    boundaries. Those are reported as out of scope, for a human with the editor.
-
-    **`max_growth` is required to write, and is the caller's number**: the largest area
-    increase, as a fraction, this run may apply to any one box. A box that would grow
-    more is refused and counted; `growth` reports what each would gain. `None` means
-    report only. (On Bogoras: p50 +0.59 %, p90 +1.74 %, max +9.81 %.)
-
-    **The caption assignment must not move** (`_assignment`): `_gap` pairs by distance,
-    so growing a picture moves it toward a caption. A page where it does is put back.
-    """
-    ref = norm_ref(ref)
-    rep: dict = {"ref": ref, "grew": 0, "unchanged": 0, "out_of_scope": 0,
-                 "over": 0, "growth": [], "wrote": False, "note": ""}
-    entry = pdf_images_for(ref, root)
-    if not (entry.get("images") or []):
-        return rep
-    path = alto_for(ref, root)
-    if not path.exists():
-        rep["note"] = "no figure ALTO"
-        return rep
-    pw, ph = _page_box(path)
-    rects, space = _rects_in(entry, pw, ph)
-    if not space:
-        rep["note"] = f"page box {pw}x{ph} is in neither known space"
-        return rep
-
-    blocks = read_blocks(path)
-    pics = [b for b in blocks if b["label"] == GRAPHIC]
-    boxes = {b["id"]: [b["hpos"], b["vpos"], b["hpos"] + b["width"],
-                       b["vpos"] + b["height"]] for b in pics}
-
-    def area(b) -> int:
-        return max(1, (b[2] - b[0]) * (b[3] - b[1]))
-
-    grown: dict[str, list[int]] = {}
-    for r in rects:
-        hit = [i for i, box in boxes.items() if _overlaps(r, tuple(box))]
-        if len(hit) != 1:
-            rep["out_of_scope"] += 1
-            continue
-        bid = hit[0]
-        if sum(1 for r2 in rects if _overlaps(r2, tuple(boxes[bid]))) != 1:
-            rep["out_of_scope"] += 1
-            continue
-        box = boxes[bid]
-        union = [min(box[0], r[0]), min(box[1], r[1]),
-                 max(box[2], r[2]), max(box[3], r[3])]
-        if union == box:
-            rep["unchanged"] += 1
-            continue
-        growth = area(union) / area(box) - 1.0
-        rep["growth"].append({"id": bid, "pct": round(growth * 100, 2),
-                              "from": list(box), "to": union})
-        if max_growth is not None and growth > max_growth:
-            rep["over"] += 1
-            continue
-        grown[bid] = union
-
-    rep["grew"] = len(grown)
-    if not grown or not commit or max_growth is None:
-        return rep
-
-    before = _assignment(ref, root)
-    out_blocks = []
-    for b in blocks:
-        x0, y0, x1, y1 = (grown[b["id"]] if b["id"] in grown else
-                          [b["hpos"], b["vpos"], b["hpos"] + b["width"],
-                           b["vpos"] + b["height"]])
-        out_blocks.append({"id": b["id"], "label": b["label"],
-                           "x0": x0, "y0": y0, "x1": x1, "y1": y1})
-    save_figs(ref, out_blocks, root)
-    after = _assignment(ref, root)
-    if after != before:
-        # Put it back: whose caption is whose is a claim about the book.
-        save_figs(ref, [{"id": b["id"], "label": b["label"], "x0": b["hpos"],
-                         "y0": b["vpos"], "x1": b["hpos"] + b["width"],
-                         "y1": b["vpos"] + b["height"]} for b in blocks], root)
-        rep["grew"] = 0
-        rep["note"] = "refused: this would change which caption goes with which "\
-                      "picture"
-        return rep
-    rep["wrote"] = True
-    return rep
-
-
-def extend_all(refs: list[str] | None = None, root: Path = Path("."),
-               max_growth: float | None = None, commit: bool = False,
-               tick: Callable | None = None) -> list[dict]:
-    """`extend_to_rects` over a set of pages, reporting only what it touched."""
-    from .parallel import ptrack
-
-    refs = refs if refs is not None else sorted(pdf_images(root))
-    out = []
-    for ref in ptrack(refs, tick):
-        rec = extend_to_rects(ref, root, max_growth=max_growth, commit=commit)
-        if rec["grew"] or rec["out_of_scope"] or rec["over"] or rec["note"]:
-            out.append(rec)
     return out
 
 
@@ -1293,7 +1169,7 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
     **An id that arrives is kept, never re-minted by position** as the zone store does. A
     block id's last field is the key its caption text is filed under, so re-minting would
     silently hand every caption below an inserted figure to the wrong picture, and
-    `harness corpus figures`, which compares *sets* of suffixes, would come back clean.
+    `harness leaf check --all`, which compares *sets* of suffixes, would come back clean.
 
     **An empty page is refused**: the store says "no figures here" by having no file, and
     every reader takes an empty ALTO as the opposite. Withdrawal is `delete_figs`, which
@@ -2115,7 +1991,7 @@ def resolve_figures(handles: list[dict], figs: list[dict]) -> list[dict]:
     **Anything unresolved shows as a marked gap, never "the next unused crop"**: a wrong
     picture under a right caption is invisible.
 
-    The reading view and `corpus figures`' gate must both use this one function.
+    The reading view and `leaf check --all`' gate must both use this one function.
     """
     by_n: dict[str, list[dict]] = {}
     for f in figs:
@@ -2265,7 +2141,7 @@ CROPDIR = "scans/fig-crops"
 
 #: Where a human's version of a picture goes. A *separate, tracked* directory: a
 #: touched-up figure left in `scans/fig-crops/`, which is derived and ignored, would be
-#: destroyed by the next `fig crops --force`.
+#: destroyed when the crops are next cut.
 #:
 #: Under `edition/`, not `gt/`: `gt/` is the artifact reproduced, and an enhanced figure
 #: is an improvement on what the page shows.
@@ -2369,18 +2245,18 @@ def write_crops(ref: str, out_dir: Path, root: Path = Path("."),
         box = (max(0, round(x0 * sx)), max(0, round(y0 * sy)),
                min(img.size[0], round(x1 * sx)), min(img.size[1], round(y1 * sy)))
         if box[2] <= box[0] or box[3] <= box[1]:
-            # A box entirely off the raster, which `fig check` errors on: a row here, so
+            # A box entirely off the raster, which `leaf check` errors on: a row here, so
             # one bad page cannot stop a corpus sweep.
             recs.append(rec | {"written": False, "why": "off-raster"})
             continue
         if sha is None:
             sha = provenance.digest(raster)
         cut = img.crop(box)
-        # A turn `fig check` errors on is cut as it sits.
+        # A turn `leaf check` errors on is cut as it sits.
         if turn in upright:
             cut = cut.transpose(upright[turn])
         cut.save(path, pnginfo=provenance.png_meta(provenance.Producer(
-            step="harness fig crops", label="one figure's box cut from the page",
+            step="harness views build fig-crops", label="one figure's box cut from the page",
             kind="rule", version=str(RASTER_VERSION),
             inputs={"source": raster.name, "source_sha256": sha, "ref": ref,
                     "store": store, "key": key, "group": f["key"],
@@ -2517,98 +2393,6 @@ def caption_strips(ref: str, root: Path = Path("."), scans: str = "scans",
                            "pad": grow, "box": [x0, y0, x1, y1]}
 
 
-def write_caption_sheets(out_dir: Path, root: Path = Path("."),
-                         refs: list[str] | None = None, scans: str = "scans",
-                         per_sheet: int = 12, pad: float = CAP_PAD,
-                         tick: Callable | None = None) -> dict:
-    """Tile every caption in the corpus onto contact sheets. Returns the manifest.
-
-    The sheet is the unit of work for this pass, not the page: most captioned pages hold
-    one caption of a line or two.
-
-    The manifest is what the reader and the review page both read back: key to sheet,
-    orientation, and the pad each strip carries.
-    """
-    from .parallel import ptrack
-
-    refs = [norm_ref(r) for r in (refs or fig_refs(root))]
-    items, recs = [], {}
-    for ref in ptrack(refs, tick):
-        for key, strip, rec in caption_strips(ref, root, scans, pad):
-            items.append((key, strip))
-            recs[key] = rec
-    if not items:
-        return {"sheets": [], "captions": 0, "blocks": {}}
-
-    sheets, index = compose_sheets(items, out_dir, per_sheet=per_sheet,
-                                   prefix="captions",
-                                   producer=_sheet_producer(
-                                       "harness fig sheets",
-                                       "caption strips tiled for reading",
-                                       {"store": "gt/fig", "scans": scans,
-                                        "pad": pad, "captions": len(recs),
-                                        "refs": len(refs)}))
-    for entry in index:
-        for i, key in enumerate(entry["items"]):
-            recs[key]["sheet"] = entry["sheet"]
-            recs[key]["strip"] = i
-    man = {"sheets": [p.name for p in sheets], "captions": len(recs),
-           "per_sheet": per_sheet, "pad": pad, "blocks": recs}
-    write_atomic(out_dir / "manifest.json",
-                 json.dumps(man, ensure_ascii=False, indent=1))
-    return man
-
-
-def write_caption_zoom(key: str, out_dir: Path, root: Path = Path("."),
-                       zoom: int = 2, scans: str = "scans",
-                       overlap: int = 60, sheet_h: int = 1600,
-                       client_w: int = 1450) -> list[dict]:
-    """One caption block, magnified and sliced into strips that fill the client.
-
-    The region is `caption_strips`' own, never hand-typed pixel bounds, and has pad 0: a
-    zoom answers a question about a glyph inside the box.
-
-    2x by default and `lines.ZOOM_MAX` the ceiling; past it magnification adds no
-    evidence. Raises `ValueError` beyond that, or on a key that names no block.
-    """
-    from PIL import Image
-
-    from .lines import ZOOM_MAX, sheet_namer, zoom_window
-
-    if not 1 <= zoom <= ZOOM_MAX:
-        raise ValueError(f"zoom is 1..{ZOOM_MAX}; {zoom} is past the ceiling, and "
-                         "past it magnification stops adding evidence")
-    ref, _, suffix = key.partition("|")
-    if not suffix:
-        raise ValueError(f"{key!r} is not a caption key — they are "
-                         "`PP-NNN|<zone-suffix>`, as `harness fig sheets` labels "
-                         "every strip and as the manifest lists them")
-    strip = next((s for k, s, _ in caption_strips(ref, root, scans, pad=0.0)
-                  if k == key), None)
-    if strip is None:
-        raise ValueError(f"{key} names no caption block on {ref}")
-
-    window = zoom_window(zoom, client_w)
-    step = max(1, window - overlap)
-    resample = Image.Resampling.NEAREST
-    strips = []
-    for i, x in enumerate(range(0, max(1, strip.width - overlap), step)):
-        s = strip.crop((x, 0, min(strip.width, x + window), strip.height))
-        strips.append((f"{suffix}.{i}",
-                       s.resize((s.width * zoom, s.height * zoom), resample)))
-
-    sheets, index = compose_sheets(strips, out_dir, per_sheet=len(strips),
-                                   sheet_w=client_w, max_h=sheet_h,
-                                   name_for=sheet_namer(f"{ref}-zoom{zoom}"),
-                                   producer=_sheet_producer(
-                                       "harness fig zoom",
-                                       "one caption block magnified in strips",
-                                       {"store": "gt/fig", "scans": scans,
-                                        "ref": ref, "key": key, "zoom": zoom}))
-    return [{"sheet": str(out_dir / e["sheet"]), "key": key, "zoom": zoom,
-             "strips": " ".join(e["items"])} for e in index]
-
-
 def _add_text_line(blk, lines: list[str]):
     """One `TextLine` on a FigDesc block, carrying the block's own bbox verbatim.
 
@@ -2712,15 +2496,6 @@ def save_caption_text(ref: str, root: Path = Path("."), texts: dict | None = Non
                              "untouched": skipped}, ensure_ascii=False) + "\n")
     return {"ref": ref, "written": len(wrote), "untouched": len(skipped),
             "blocks": wrote}
-
-
-def caption_manifest(root: Path = Path(".")) -> dict:
-    """The sheet manifest, or `{}` before `harness fig sheets` has run."""
-    from .paths import caption_sheets_dir
-    p = caption_sheets_dir(root) / "manifest.json"
-    if not p.exists():
-        return {}
-    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def _chunk_sheets(items, per_sheet: int, max_h: int | None):

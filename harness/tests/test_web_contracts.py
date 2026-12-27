@@ -80,7 +80,7 @@ def test_the_model_carries_what_the_server_reads(name, model, body, reads):
 def test_an_untouched_figure_track_sends_no_figs_key():
     """`zones_ui.save_payload` asks `"figs" not in payload` to decide whether to touch
     the figure store, so a default must not put the key in the dump. The store refuses
-    an empty figure file, and `zones blot` keys its rasters off `gt/fig/`'s mtimes."""
+    an empty figure file, and `views build w-figs-blotted` keys its rasters off `gt/fig/`'s mtimes."""
     body = {"ref": "1-097", "split": "train", "exempt": [], "nudge": 0,
             "ink_exempt": [], "zones": [ZONE]}
     assert "figs" not in Z.Save(**body).model_dump(exclude_unset=True)

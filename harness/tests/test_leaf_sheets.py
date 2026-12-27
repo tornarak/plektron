@@ -1,4 +1,4 @@
-"""`harness scans sheet`: whole leaves on a contact sheet, labelled with their ruling."""
+"""`harness leaf sheet`: whole leaves on a contact sheet, labelled with their ruling."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -27,7 +27,7 @@ def test_a_sheet_counts_its_rulings_and_says_what_made_it(tmp_path):
     assert Path(row["sheet"]).name == "leaves-1-001_1-003.png"
     assert (row["leaves"], row["ruled"]) == (3, 1)
     (p,) = provenance.read_producers(row["sheet"])
-    assert p.step == "harness scans sheet"
+    assert p.step == "harness leaf sheet"
     assert (p.inputs["first"], p.inputs["last"], p.inputs["n"]) == ("1-001", "1-003", "3")
 
 

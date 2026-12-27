@@ -170,7 +170,7 @@ def test_membership_matches_what_the_writer_writes(tmp_path):
 
 
 def test_a_box_off_the_raster_is_a_row_not_a_crash(tmp_path):
-    """One bad page must not stop a corpus sweep; `fig check` is where this gates."""
+    """One bad page must not stop a corpus sweep; `leaf check` is where this gates."""
     from harness.figures import write_crops
     _fig_alto(tmp_path, "1-998", [
         ("fig_1-998_001", "GraphicZone", 9000, 9000, 600, 400)])

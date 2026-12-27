@@ -58,7 +58,7 @@ are the layer's points less the master's placement origin, times `dpi / 72`.
 **`kind: model`, and the PDF is the model.** The glyphs were inferred from a
 raster by the digitizer's OCR, and the importer only carries them; `kind` names
 the witness to the content, so it is a model's, with the PDF as its checkpoint by
-path and digest. `fig propose` is a rule because an image placement is a fact of
+path and digest. `leaf queue` is a rule because an image placement is a fact of
 the PDF; a glyph in its text layer is a guess.
 
 **The boxes are font metrics, not ink.** Checked on printed p. 144 (`1-200`)

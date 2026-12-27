@@ -395,8 +395,8 @@ def page_refs(a) -> list[str]:
     **Every ref is parsed before the caller does any work**: a typo in the fifth must not
     leave four pages written.
 
-    Refs, `--all`, `--itinerary` and `--issues` each name a work-list and at most one may
-    be used; an action that has `--all` and was given none of them is a usage error. So
+    Refs, `--all`, `--itinerary`, `--issues` and `--unanswered` each name a work-list and
+    at most one may be used; an action that has `--all` and was given none of them is a usage error. So
     for such an action `[]` never means that nothing was named.
     """
     from ..refs import norm_ref
@@ -406,12 +406,12 @@ def page_refs(a) -> list[str]:
     given = [name for name, v in (("refs", refs),
                                   ("--all", getattr(a, "all", False)),
                                   ("--itinerary", getattr(a, "itinerary", None)),
-                                  ("--issues", getattr(a, "issues", None)))
+                                  ("--issues", getattr(a, "issues", None)),
+                                  ("--unanswered", getattr(a, "unanswered", False)))
              if v]
     if len(given) > 1:
         raise ValueError(
-            f"{' and '.join(given)}: refs, --all, --itinerary and --issues are "
-            "four ways of naming a work-list, and exactly one may be used")
+            f"{' and '.join(given)}: each names a work-list, and exactly one may be used")
     if not given and hasattr(a, "all"):
         raise ValueError("nothing named: give one or more PP-NNN refs, or --all "
                          "for the whole corpus")
@@ -528,7 +528,7 @@ RENAMED_VERBS = {
     "toc-search": "find toc QUERY",
     "toc-near": "find folio N",
     "authority": "find authority QUERY",
-    "figures": "corpus figures",
+    "figures": "leaf check --all",
     "normalize": "corpus normalize  (--convert is now --commit)",
 }
 
@@ -545,7 +545,7 @@ RENAMED_FLAGS = {
     ("zones", "--delete"): "zones delete REF",
     ("zones", "--diff"): "zones diff [REF]",
     ("zones", "--paragraphs"): "zones paragraphs [REF]",
-    ("zones", "--blot"): "zones blot [REF]",
+    ("zones", "--blot"): "views build w-figs-blotted",
     ("zones", "--ink"): "zones check --ink",
     ("zones", "--lines"): "zones check --lines",
     ("zones", "--from"): "zones check --store gt|mz",
@@ -577,6 +577,15 @@ RENAMED_VALUES = {
 # (`ocr link`, `zones link`) is not listed: click's "No such command" is the whole truth.
 RENAMED_ACTIONS = {
     ("fig", "mets"): "corpus mets gt/fig",
+    # The first step's commands, one group since 2026-12-27.
+    ("fig", "check"): "leaf check",
+    ("fig", "propose"): "leaf queue  (it gives each leaf its PDF's pictures itself)",
+    ("fig", "predict"): "leaf predict",
+    ("fig", "crops"): "views build fig-crops",
+    ("leaf", "verdict"): "leaf check",
+    ("corpus", "figures"): "leaf check --all",
+    ("scans", "sheet"): "leaf sheet",
+    ("zones", "blot"): "views build w-figs-blotted",
     ("scans", "audit"): "scans check",
     ("scans", "space"): "scans check",
     ("zones", "remark-eval"): "train remark-eval zones",

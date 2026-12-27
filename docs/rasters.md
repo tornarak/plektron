@@ -149,7 +149,7 @@ the same way a per-page normalize names its page rather than sweeping the corpus
       …                          that kind, derived from LEAF_KINDS
     scans/fig-crops/             the figures themselves, cut out: one PNG per
                                  GraphicZone in gt/fig/, for the edition and
-                                 whatever builds an epub. `harness fig crops`
+                                 whatever builds an epub. `harness views build fig-crops`
     scans/                       reported, never built here: harness scans extract
                                  over pdfs/ (symlinks outside the repo), then swap
     train/zones-seg/data/      reported, never built here: assemble's scratch —
@@ -203,7 +203,7 @@ be blind, the scan never changing; that is an argument for naming the right inpu
 What no mtime test can see is a **deleted** figure ALTO — a page whose zones were
 withdrawn should go back to being a link, and the stale painted PNG is still newer
 than the scan, absence having no timestamp. That is a membership question, not a
-content one. So `zones blot` repaints unconditionally **because skip policy here is
+content one. So `views build w-figs-blotted` repaints unconditionally **because skip policy here is
 undecided** — it belongs with the dependency graph, which is a sprint of its own and
 has not run — and not because freshness is unknowable. `membership` remains the
 honest word for what `views check` actually did.

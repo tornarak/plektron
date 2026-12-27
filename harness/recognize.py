@@ -276,7 +276,7 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
     blot = Z.blot_dir(root) / f"{stem_for(ref, root)}.png"
     if not blot.exists():
         raise FileNotFoundError(
-            f"no blotted raster for {ref} at {blot} — run `harness zones blot` "
+            f"no blotted raster for {ref} at {blot} — run `harness views build w-figs-blotted` "
             "first. Falling back to `scans/` would put a page in the store whose "
             "lines were found under different conditions from every other one, "
             "with nothing in the file saying so.")
@@ -368,7 +368,7 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
 
 
 #: The one refusal of `predict_skip` that is a page not done, so the command fails on it.
-NO_BLOT = "no blot (run `harness zones blot`)"
+NO_BLOT = "no blot (run `harness views build w-figs-blotted`)"
 
 
 def predict_skip(ref: str, root: Path = Path("."), force: bool = False,

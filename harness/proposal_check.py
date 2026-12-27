@@ -1287,7 +1287,7 @@ def _orphan_caption_issues(data: dict, root: Path) -> list[dict]:
             k, "names no GraphicZone-FigDesc in gt/fig/ — a caption is keyed by "
                "its block's id suffix and `fig restore` joins on it, so this text "
                "has no block to land in. Either the key is mistyped or the box "
-               "was withdrawn; check `harness fig check` for the page, and do not "
+               "was withdrawn; check `harness leaf check` for the page, and do not "
                "invent a block for it.",
             context=(lines[k] or {}).get("text", "")[:60],
             detail=f"{ref} holds {len(have[ref])} caption block(s)"))

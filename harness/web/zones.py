@@ -91,7 +91,7 @@ class Save(BaseModel):
 
     **`figs` must default to `None`.** `save_payload` takes the *presence* of the key to
     mean the figure track was touched. Without it the figure store is not rewritten, whose
-    mtimes `zones blot` keys its rasters off; and on a page with no figure the store
+    mtimes `views build w-figs-blotted` keys its rasters off; and on a page with no figure the store
     refuses an empty list, which would block the save. `exclude_unset=True` at the call
     site is the other half.
     """

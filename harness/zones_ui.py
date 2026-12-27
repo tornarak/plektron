@@ -155,7 +155,7 @@ def _fig_state(ref: str, root: Path, cfg: dict) -> dict:
 
     `gt/fig/` wins wherever it exists; `llm/fig/`, then `mz/fig/`, shows only where it
     does not, and as a **proposal**. A machine box must never reach `gt/fig/` unexamined:
-    `zones blot` would paint it white into the rasters the *zone* segmenter trains on.
+    `views build w-figs-blotted` would paint it white into the rasters the *zone* segmenter trains on.
 
     Rectangles pass through untouched in both directions. No snap, no column.
 
@@ -421,7 +421,7 @@ def _save_figs(payload: dict, ref: str, root: Path, cfg: dict) -> dict:
     """The figure half of a save, and it is **opt-in by the payload's shape**.
 
     No `figs` key means the figure store is not touched, not even to rewrite the same
-    file: `zones blot` paints the rasters the zone segmenter trains on from `gt/fig/`, and
+    file: `views build w-figs-blotted` paints the rasters the zone segmenter trains on from `gt/fig/`, and
     a new mtime there would make its blot look stale.
 
     **The client's rectangles are taken as given**, bounded to the page and otherwise
@@ -473,7 +473,7 @@ def _save_figs(payload: dict, ref: str, root: Path, cfg: dict) -> dict:
             if b["label"] == fg.FIGDESC
             and fg.zone_suffix(b["id"]) not in {
                 r["zone_suffix"] for r in fg.readings_for(ref, root).values()}],
-        # `zones blot` paints this page's raster from these boxes, so the zone
+        # `views build w-figs-blotted` paints this page's raster from these boxes, so the zone
         # segmenter's input is stale. Nothing else will say so.
         "blot_stale": True,
     }

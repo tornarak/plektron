@@ -16,13 +16,13 @@ for it.
 
 With `--root <text>` on each:
 
-    uv run harness fig propose --all            the PDF's own photographs, where it has them
-    uv run harness leaf queue --all             writes the queue, prints THE prompt
+    uv run harness leaf queue --all             gives each leaf the pictures its PDF places,
+                                                writes the queue, prints THE prompt
     …spawn ceil(n/8) leaf-reader agents with that prompt, unedited and identical,
       staggering the first launch about ten seconds…
     uv run harness leaf reconcile PP-NNN ...    what came back
-    uv run harness leaf verdict --all           the gate
-    uv run harness leaf sheet --all             the leaves called something but text
+    uv run harness leaf check --all            the gate
+    uv run harness leaf sheet --unanswered      the leaves called something but text
 
 **Stop here and give the editor the sheets.** They say which leaves on them are text after
 all; the rest are what they were called. Only their answer removes a leaf from the text, so

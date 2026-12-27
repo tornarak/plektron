@@ -56,6 +56,12 @@ def machine_boxes(ref: str, root: Path = Path(".")) -> list[dict]:
             if b["label"] == F.GRAPHIC]
 
 
+def propose(refs: list[str], root: Path = Path(".")) -> None:
+    """Give each leaf nobody has read the boxes its PDF places. Not one that is read: a
+    verdict's `P1` is one of the boxes it was read against."""
+    F.propose_from_pdf([r for r in refs if not leaf_path(r, root).exists()], root)
+
+
 def boxes_sha(ref: str, root: Path = Path(".")) -> str:
     """What a verdict's `P1` meant: the digest of the boxes the grid numbered."""
     got = [[round(b[k]) for k in ("x0", "y0", "x1", "y1")]

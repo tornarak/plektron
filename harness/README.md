@@ -25,7 +25,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `gt/fig/` | figure ALTOs: boxes for pictures and captions, each caption block holding its adjudicated text | `zones edit`'s figure track (`zones_ui._save_figs` → `figures.save_figs`) for the boxes, `fig restore --commit` for the text |
 | `gt/zones/` | the **current** segmentation: the types the text's `config/zones.json` declares, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json` | `zones edit` |
 | `mz/zones/` | the machine's bands: configured-width ones, `dp_` ids off the segmenter or `rule_` off a text layer. Under `--decode raw`, kraken's own free polygons and ids. Derived, ignored | `zones predict`, `zones propose` |
-| `mz/fig/` | figure boxes as a model emitted them. Derived, ignored | `fig predict` |
+| `mz/fig/` | figure boxes as a model emitted them. Derived, ignored | `leaf predict` |
 | `llm/ocr/` `llm/zones/` `llm/fig/` | unreviewed, and never ground truth (`readings.py`): text once its reading is accepted, zones and figures under the manifest's `*_publish` rulings. Tracked | `reading accept`, `zones publish`, `leaf publish` |
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `tei patch --commit` |
@@ -42,7 +42,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `edition/geo/` | the compiled shape store the atlas draws: watersheds, language areas, coastline, `+ index.json SOURCES.md`. **Derived but tracked** — its sources are outside the repository, so a clone cannot rebuild it | `tools/build_geo.py --commit` |
 | `data/pdf_images.json` | the source PDFs' own embedded-image geometry: each page's master, the photographs on it, the shift from the legacy render space, and `_sources`, which digests the PDFs themselves. **Derived but tracked**, `edition/geo/`'s split and for its reason. The one witness to a figure's place that no person and no model produced | `scans extract --all --commit` |
 | `review/<ref>/` | `proposal.json` + `decision.json` authored; crops/sheets/zoom/html derived | `reading set`, `reading answer`, `ocr crops`, `reading zoom` |
-| `scans/w-figs-blotted/` | training rasters: figures painted **white**. Derived, ignored; the 580 figure-less pages are symlinks | `zones blot`, `views build w-figs-blotted` |
+| `scans/w-figs-blotted/` | training rasters: figures painted **white**. Derived, ignored; the 580 figure-less pages are symlinks | `views build w-figs-blotted` |
 | `scans/w-figs/` | the raster of every page carrying a `gt/fig/` ALTO — a selection, not a view. Derived, ignored | `views build w-figs` |
 | `scans/w-ocr/` | raster beside ALTO for every page a human has been through. Membership is `gt/ocr/`, and so is the ALTO the link names. Derived, ignored | `views build w-ocr` |
 | `train/zones-seg/` | training scratch, in two halves: `data/` is the symlink farm and its two `.lst` files, `model/` each run's checkpoints. Nothing sits in the base. Derived, ignored, **read by nothing once training ends** | `train assemble zones`, `ketos segtrain` |
@@ -829,7 +829,7 @@ either lookup is not exactly one answer, the citation stays unlinked and the
 generator's question stands.
 
 **`figures.py`** — the figure track whole: `gt/fig/` geometry *and* caption text,
-checked by `reconcile()` (`corpus figures`); the
+checked by `reconcile()` (`leaf check --all`); the
 store's writes (`save_figs`, `delete_figs`, its own split lists and
 `_rule_exempt.json` under `gt/fig/`, never shared with `gt/zones/`); the checks
 (`validate_fig_page`); and the segmenter quartet (`remark_eval`, `assemble`,
@@ -845,7 +845,7 @@ Two caller invariants are this module's alone, and both are silent when broken:
   would drop a block still holding ratified text. The mint
   floor is the union of the incoming ids and the ids on disk — the batch alone
   cannot see an ordinal a reading still names. Re-minting produces a well-formed
-  file with the same counts and the same *set* of suffixes, so `corpus figures`
+  file with the same counts and the same *set* of suffixes, so `leaf check --all`
   still reconciles; only the pairing moves.
 - **An empty figure ALTO is never written.** Absence of the file is how this store
   records "no figures on this page", and `zones.blot_one`, `lines.line_gaps` and
@@ -853,14 +853,11 @@ Two caller invariants are this module's alone, and both are silent when broken:
   and names `fig delete`; the empty region sets a segmenter needs are synthesized
   in `assemble` and land only in `train/`.
 
-**`captions.py`** — the caption re-read: one flat proposal and one flat
+**`captions.py`** — the editor's captions: one flat reading and one flat
 adjudication for the whole corpus under `review/captions/`, keyed
-`<ref>|<zone-suffix>` as `gt/fig/` files its blocks. The unit is the contact
-sheet, not the page — captions are short and mostly English. It keeps
+`<ref>|<zone-suffix>` as `gt/fig/` files its blocks. It keeps
 `review.save_decisions`' guarantees whole: every key's full text stored, `edited`
-computed rather than trusted, NFD on the way in, an empty save refused. `fig
-witness`, `fig review` and `fig restore` drive it; `.claude/skills/read-captions/`
-owns the pass.
+computed rather than trusted, NFD on the way in, an empty save refused. `fig review` and `fig restore` drive it.
 
 **`zones_config.py`** — loads and checks `config/zones.json`: the zone types
 with their keys and colours, the per-part text measure and anchor calibration, the

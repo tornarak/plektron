@@ -2,7 +2,7 @@
 # PreToolUse guard for the leaf-reader subagent: the standing rules made mechanical.
 # Frontmatter hook, so nothing here constrains any other session.
 #
-#   1. THE BASH SURFACE IS AN ALLOWLIST: leaf claim, look, verdict. No --all.
+#   1. THE BASH SURFACE IS AN ALLOWLIST: leaf claim, look, check. No --all.
 #   2. ONE WRITE TARGET: review/PP-NNN/leaf.json.
 #   3. IT READS ITS OWN PICTURES OF THE LEAF AND NOTHING ELSE. A human's boxes in gt/fig/
 #      would make its verdict a copy, and the pass's measured rate is a blind one.
@@ -68,7 +68,7 @@ if [ -n "$BAD" ]; then
   exit 2
 fi
 
-if printf '%s' "$COMMAND" | grep -qE '^uv run harness leaf (claim|look|verdict)( |$)'; then
+if printf '%s' "$COMMAND" | grep -qE '^uv run harness leaf (claim|look|check)( |$)'; then
   case "$COMMAND" in
     *--all*)
       echo "Blocked: no --all; you read the leaves 'leaf claim' gives you, one at a time." >&2
@@ -77,5 +77,5 @@ if printf '%s' "$COMMAND" | grep -qE '^uv run harness leaf (claim|look|verdict)(
   allow "leaf reader running a verb from its closed surface"
 fi
 
-echo "Blocked: your Bash surface is exactly: uv run harness leaf {claim|look|verdict}, one plain command, no --all. If a tool you need is missing, say so in your report." >&2
+echo "Blocked: your Bash surface is exactly: uv run harness leaf {claim|look|check}, one plain command, no --all. If a tool you need is missing, say so in your report." >&2
 exit 2

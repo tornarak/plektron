@@ -1674,7 +1674,7 @@ because `1-361`, part 1's foldout map, is the leaf this exists for and may becom
 one; a resolver that assumed a raster would need rewriting the day it did.
 
 Two boundaries, and both are the point. It is **reading view only**:
-`zones.scan_for` is what the segmenters, the ink checks and `fig crops` resolve
+`zones.scan_for` is what the segmenters, the ink checks and `views build fig-crops` resolve
 through, and it never consults this, because a sharpened or upscaled leaf is
 manufactured evidence and must not reach anything that measures ink. And it is
 **ruled-leaf only** — a file for a page the pipeline still owns is ignored and

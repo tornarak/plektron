@@ -255,3 +255,53 @@ def test_the_grid_and_a_look_at_it(root):
     ("124 cm.; 1903", "124 cm.; 1903"), ("(??/????)", "(??/????)")])
 def test_a_models_catalogue_digits_never_publish(said, keyed):
     assert L.as_keyed(said) == keyed
+
+
+def _cli(root, capsys, *argv):
+    from harness.cli import main
+    code = main(["leaf", *argv, "--root", str(root), "--json"])
+    return code, capsys.readouterr().out
+
+
+def test_check_holds_the_editors_boxes_else_the_readers_verdict(root, capsys):
+    write_zone_config(root)
+    assert _cli(root, capsys, "check", REF)[0] == 1          # neither
+    _verdict(root)
+    code, said = _cli(root, capsys, "check", REF)
+    assert code == 0 and '"reader"' in said
+    _verdict(root, kind="nonsense")
+    assert _cli(root, capsys, "check", REF)[0] == 1
+    _human(root, (F.GRAPHIC, PIC))
+    code, said = _cli(root, capsys, "check", REF)
+    assert code == 0 and '"editor"' in said
+
+
+def test_check_all_fails_on_a_caption_with_no_text(root, capsys):
+    write_zone_config(root)
+    _human(root, (F.GRAPHIC, PIC), (F.FIGDESC, CAP))
+    assert _cli(root, capsys, "check", REF)[0] == 0
+    code, said = _cli(root, capsys, "check", "--all")
+    assert code == 1 and "has no text" in said
+
+
+def test_the_queue_gives_an_unread_leaf_its_pdfs_pictures_and_a_read_one_nothing(root):
+    _photos(root, PIC)
+    L.propose([REF], root)
+    assert len(F.read_blocks(F.alto_for(REF, root, F.MZFIGDIR))) == 1
+    F.alto_for(REF, root, F.MZFIGDIR).unlink()
+    _verdict(root)
+    L.propose([REF], root)
+    assert not F.alto_for(REF, root, F.MZFIGDIR).exists()
+
+
+def test_the_sheet_marks_a_models_kind_with_a_question(root, capsys, monkeypatch):
+    from harness import scans
+    seen = []
+    monkeypatch.setattr(scans, "leaf_sheets",
+                        lambda refs, *a, kinds: seen.append((refs, kinds)) or [])
+    _verdict(root, kind="plate", pictures=[], captions=[])
+    _cli(root, capsys, "sheet", "--unanswered")
+    zones.set_splits({REF: "cover"}, root)
+    _cli(root, capsys, "sheet", REF)
+    assert seen == [([REF], {REF: "plate?"}), ([REF], {REF: "cover"})]
+    assert _cli(root, capsys, "sheet", REF, "--unanswered")[0] == 2

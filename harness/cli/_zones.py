@@ -252,15 +252,12 @@ def register(cli):
     opt(p, "--commit", is_flag=True,
                    help="actually remove; preview otherwise")
 
-    p = action(g, "mark", run_mark, section="The store", help="say what each named leaf is — "
-            "a text page's split (train, eval) or a leaf kind (plate, blank, "
-            "cover, map, apparatus) — the editor's ruling for many leaves at "
-            "once, as off a `scans sheet` contact sheet. A leaf kind drops the "
-            "page's zone files in both stores, with `.prev` and the journal, "
-            "as the editor does")
-    from ..zones import SPLITS
-    arg(p, "split", type=click.Choice(SPLITS), metavar="SPLIT")
-    # No `--all`, for `delete`'s reason: it would clear every keyed page in the store.
+    p = action(g, "mark", run_mark, section="The store", help="put each named page in the "
+            "segmenter's `train` or `eval` list. What a leaf is, plate or blank or text, "
+            "is `leaf mark`'s to say")
+    from ..zones import TEXT_SPLITS
+    arg(p, "split", type=click.Choice(TEXT_SPLITS), metavar="SPLIT")
+    # No `--all`: it would put every page in one list.
     refs_arg(p)
     opt(p, "--commit", is_flag=True,
                    help="actually write the marks; preview otherwise")
@@ -294,16 +291,6 @@ def register(cli):
     opt(p, "--commit", is_flag=True,
         help="write the measurements to data/opens.json; report otherwise")
 
-    p = action(g, "blot", run_blot, section="The store", help="write the figure-blotted raster the segmenter trains "
-            "on — gt/fig/ zones painted **white**, so paragraph wrap around an "
-            "illustration cannot shape what the model learns about zone geometry. "
-            "Distinct from `ocr blot`, which paints lines and figures in "
-            "conspicuous colours for a human to read; this one has to look like "
-            "blank paper. The declared box is painted and not a pixel more")
-    # **No mtime skip under `--all`**: skip policy waits on the dependency graph. What an
-    # mtime test can and cannot see is in `zones.blot_all`.
-    refs_arg(p, all_="all 832 scans")
-    add_jobs(p)
 
 
 def _mod():
@@ -843,16 +830,3 @@ def run_opens(a) -> int:
     return 0
 
 
-def run_blot(a) -> int:
-    zmod, _ = _mod()
-    refs = page_refs(a)
-    if refs:
-        from ..parallel import pmap
-        with progress("blotting") as tick:
-            done = pmap(lambda r: zmod.blot_one(r, a.root), refs, a.jobs, tick)
-        out_per_ref(a, list(zip(refs, done, strict=True)))
-    else:
-        with progress("blotting") as tick:
-            rep = zmod.blot_all(a.root, jobs=a.jobs, tick=tick)
-        out(a, rep)
-    return 0

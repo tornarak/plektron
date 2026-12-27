@@ -18,7 +18,7 @@ Not a work queue, a scheduler or a progress bar, and not to be grown into one. `
 **A page has to be doing something that *releases* the GIL before a thread pool can
 help.** Benched, serial against pooled:
 
-  zones blot --all         114.4s -> 15.2s   PNG decode + paint + encode
+  views build w-figs-blotted         114.4s -> 15.2s   PNG decode + paint + encode
   zones check --all --ink  100.5s -> 25.7s   PNG decode, then measuring
   zones paragraphs --all    87.9s -> 21.8s   PNG decode, then measuring
   corpus normalize          0.30s -> 0.31s   **slower**: pure-Python scanning

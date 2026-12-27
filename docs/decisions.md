@@ -592,7 +592,7 @@ complete.
 
 **A default is not always harmless, and `figs` is the case.** `save_payload` asks
 `"figs" not in payload` to decide whether the figure store is touched at all,
-because `zones blot` keys the segmenter's training rasters off `gt/fig/`'s mtimes
+because `views build w-figs-blotted` keys the segmenter's training rasters off `gt/fig/`'s mtimes
 and rewriting 252 identical files during ordinary zone keying would stale every one
 of them. A `list[dict] = []` default puts the key in *every* dump, which on a
 figure-less page trips the store's deliberate refusal to write an empty figure file
@@ -878,8 +878,8 @@ description from a sixth; `mz/tei/` wrote an XML comment, which no XPath reaches
 no schema constrains and `tei validate` could not see.
 
 **The cost was not the duplication.** It was that `mz/fig/` held two kinds of
-claim — a segmenter's guess from `fig predict`, and the scanner's own MRC
-segmentation from `fig propose` — as two free-text strings no reader could tell
+claim — a segmenter's guess from `leaf predict`, and the scanner's own MRC
+segmentation from `leaf queue` — as two free-text strings no reader could tell
 apart without matching prose. `figures.score` took a `model_path`, used it only in
 the returned dict and always compared `mz/fig/` against `gt/fig/`. So
 `train score fig --model M` named a checkpoint it never opened, over a store that might
@@ -1960,7 +1960,7 @@ page is missing. The editor looks over those leaves on one contact sheet, 115 of
 Chukchee*'s 832, and `leaf mark` records the answer.
 
 **A reader and not the figure segmenter.** The PDF states most photographs' places
-(`fig propose`: 357 of 414 pictures, 357 of its 371 boxes right), so a model is wanted for
+(`leaf queue`: 357 of 414 pictures, 357 of its 371 boxes right), so a model is wanted for
 the rest: line drawings, captions, and a leaf the scanner stored as one image. The
 segmenter is kept for a book of flat scans (`.claude/skills/train-figures/SKILL.md`).
 
@@ -1978,7 +1978,7 @@ for the `?`; on eight more leaves the reader gave no such digit, and 15 of 15 ca
 read as the editor keyed them.
 
 **A photograph's place in the PDF is not always a picture's.** Eight text leaves are one
-embedded image, type and all, and `zones blot` painted that image out: every raster the
+embedded image, type and all, and `views build w-figs-blotted` painted that image out: every raster the
 segmenter trained on and the recognizer read was blank there, found only because a reader
 rejected the box. A rect the figure boxes do not account for is now left standing
 (`lines.WHOLE_LEAF_SHARE`).

@@ -172,13 +172,7 @@ def leaf_path(ref: str, root: Path = Path(".")) -> Path:
     return review_dir(ref, root) / "leaf.json"
 
 
-# The caption sheets. Derived, and covered by `.gitignore`'s `review/*/sheets/`.
-# `harness fig sheets` rebuilds them.
-def caption_sheets_dir(root: Path = Path(".")) -> Path:
-    return review_dir(CAPTIONS, root) / "sheets"
-
-
-#: Whole-leaf contact sheets, `harness scans sheet`: each spans many pages. Only images
+#: Whole-leaf contact sheets, `harness leaf sheet`: each spans many pages. Only images
 #: live here, under `sheets/`, which the same ignore rule covers.
 LEAVES = "leaves"
 

@@ -332,7 +332,7 @@ def build_site(repo: Path, out: Path, force: bool = False, jobs: int | None = No
     for root in published:
         if (declared := layout.image(root)) and not cover_source(root).is_file():
             raise ValueError(f"{root}: `image` names {declared.get('fig') or declared.get('leaf') or declared.get('file')}, which has no crop: "
-                             "`harness fig crops --all` builds them")
+                             "`harness views build fig-crops` builds them")
 
     out.mkdir(parents=True, exist_ok=True)
     (out / SITE_MARK).write_text("written by `harness site build`\n", encoding="utf-8")

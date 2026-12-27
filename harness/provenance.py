@@ -6,8 +6,8 @@ at module scope (`refs.py`'s docstring; checked by `test_leaf_modules.py`).
 The one writer and the one reader of this record. Every store carries the same fields, so
 that `census` can count them.
 
-**`kind` is the load-bearing field.** A `mz/fig/` page from `fig propose` is a *rule*'s
-output, derived from the scanner's own MRC segmentation; one from `fig predict` is a
+**`kind` is the load-bearing field.** A `mz/fig/` page from `leaf queue` is a *rule*'s
+output, derived from the scanner's own MRC segmentation; one from `leaf predict` is a
 *model*'s guess. Both are proposals and neither outranks a human, but they are different
 kinds of witness, and a report on a model must not be answered from a rule's files.
 

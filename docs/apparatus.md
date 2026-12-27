@@ -9,7 +9,7 @@ is the stores themselves and what building them settled.
 The 252 pages with figures have been segmented to isolate `GraphicZone`s and
 `GraphicZone-FigDesc`s — **414 zones and 395 captions** in `gt/fig/`, each
 caption carried as text on its own FigDesc block and checked by `harness
-corpus figures`. The images are cut by `harness fig crops` into `scans/fig-crops/`,
+leaf check --all`. The images are cut by `harness views build fig-crops` into `scans/fig-crops/`,
 a derived tree — see "Cutting the pictures out" below.
 
 ## The store is boxes, and it says so
@@ -30,10 +30,10 @@ the caption text has since moved onto the block it keys, and the file is gone �
 save_figs` preserves ids where `zones.save_zones` re-mints them by position:
 inserting a picture above an existing one would otherwise renumber every block
 below it and re-point every caption on the page at the wrong picture — silently,
-since the file stays well-formed and `corpus figures` compares *sets* of suffixes,
+since the file stays well-formed and `leaf check --all` compares *sets* of suffixes,
 which are unchanged. Only the pairing moves, and the pairing is what a caption is.
 
-The reduction was verified behaviour-neutral three ways: `corpus figures`
+The reduction was verified behaviour-neutral three ways: `leaf check --all`
 identical either side, `corpus normalize` clean, and `zones check --all --ink`
 over 832 pages **byte-identical** to its pre-migration capture — the figure boxes
 feed that check's masks, so identical output over the whole corpus is the change
@@ -79,7 +79,7 @@ next click, and the corner wins — it is mid-gesture and the handle is not; wit
 that, a caption whose opposite corner fell near an existing box would silently
 refuse to finish. And a resize is *not* held to `min_size_px` the way a fresh box
 is: the box already exists and was already accepted, so refusing to shrink it
-would leave the hand stuck. `fig check` reports it as `tiny-picture` instead.
+would leave the hand stuck. `leaf check` reports it as `tiny-picture` instead.
 
 **Two tracks on one page had to stop competing.** A keyed page carries eight or
 ten body zones against two or three figure boxes, so at equal strength the figure
@@ -113,7 +113,7 @@ so both captions still key to `003` and `004`.
 
 ## What the checks say, and what they refuse to
 
-`harness fig check` splits **three mechanical errors** — a label the store does
+`harness leaf check` splits **three mechanical errors** — a label the store does
 not declare, a polygon that is not the rectangle its own bbox claims, a box off
 the raster — from configured, exemptable warnings.
 
@@ -173,7 +173,7 @@ they carry nothing the captions do not, and are in neither store.
 
 `figures.by_number` applies the table after the fold, and a patch **replaces** its
 number's derived entries rather than joining them; otherwise correcting 240 would
-have made 239 ambiguous by leaving the swallowed picture on it. `fig check` gates
+have made 239 ambiguous by leaving the swallowed picture on it. `leaf check` gates
 the table against `gt/fig/` on every run, for the reason `#gt` and `#mz` are
 re-derived: the patch's whole licence is that a human looked at that leaf, so it
 must fail rather than go stale when the leaf is re-boxed.
@@ -219,40 +219,9 @@ prints *with* the finding rather than in a file you would have to go and open. A
 legacy noteless entry still loads and still excuses — the human did rule — but
 reports `unruled-exemption` so the gap is visible rather than inherited.
 
-### `fig extend`: growing a box onto its photograph
-
-Where a box stops inside its photograph, the blot used to paint around an
-antialiased rim of halftone. `harness fig extend` closes that by growing the box to
-the union with the rect — **union only, never intersection**, because some figures
-carry line work *outside* the JPEG (rules, lettering, a plate border, all living in
-the master) and contracting would uncover them. 85 of the 371 boxes were already
-larger than their photograph, which is that rule earning itself 85 times.
-
-**1:1 correspondences only, and that is the verb's scope rather than a stage of
-it.** For the 14 lettered figures there is no correct mechanical answer — unioning
-each part with the spanning rect makes them duplicates and destroys the grouping
-`figure_boxes` folds on, while apportioning it invents boundaries the source does
-not draw. They report `out_of_scope` and stay there.
-
-**`--max-growth` has no default and `--commit` without it is a usage error.** The
-ceiling is a judgement about how far a mechanical rule may move a rectangle a person
-drew; a default would make that judgement silently and then let it read as the
-operator's. A report run prints what every box would gain and the distribution it
-falls in — p50 +0.59 %, p90 +1.74 %, max +9.81 % over the 272 that moved.
-
-The guard is a **caption-assignment diff**, and the shape of it is the lesson.
-`_gap` pairs a picture to a caption by *direction* first — a landscape caption must
-sit below its picture, a rotated one to its right — and distance second, so a
-caption between two plates can only ever be claimed by the one before it. That is
-what makes growth safe. But the first version compared whole `paired` rows, which
-carry a top-to-bottom `index`, and refused `1-167`, `1-227` and `1-325`: three
-plates where every picture kept its own caption and two boats merely swapped
-ordinals after a 12 px growth. **Compare the assignment, not the ordering** — a box
-that now starts higher genuinely does start higher.
-
 ## The segmenter, and why its negatives had to be witnessed
 
-The figure track has the zone track's loop — `fig predict`, and `harness train
+The figure track has the zone track's loop — `leaf predict`, and `harness train
 remark-eval`, `assemble`, `score` and `install` on *fig* — so a future book can be annotated by hand for a
 while and finished by a model. It is a **second model rather than four classes on
 `zones-seg`** because the two read different rasters: zones-seg trains on
@@ -302,7 +271,7 @@ printed figures against three segments, two sharing a caption on each).
 
 ## Cutting the pictures out
 
-`harness fig crops` writes one PNG per `GraphicZone` into `scans/fig-crops/`,
+`harness views build fig-crops` writes one PNG per `GraphicZone` into `scans/fig-crops/`,
 named `chukchi-PP-NNN-KKK.png` after the zone's own id suffix. 414 files, a
 registered farm (`views check fig-crops`), derived and gitignored.
 
@@ -414,7 +383,7 @@ thing from a mechanical derivative and gets a different kind of home.
 
 That home is **`edition/fig-img/chukchi-PP-NNN-KKK.png`, tracked**, and
 `figures.crop_source` resolves it ahead of the machine crop for every consumer.
-The split is the whole safety property: `harness fig crops` rewrites everything
+The split is the whole safety property: `harness views build fig-crops` rewrites everything
 in `scans/fig-crops/` and nothing in `edition/fig-img/`, and it reports a `human`
 count so a rebuild can never quietly shadow the work.
 
@@ -584,7 +553,7 @@ the discriminator is `width >= height` rather than a prior classification of the
 page. Geometry alone leaves **one caption unpaired** over the whole store, and it
 is a real ambiguity, which the patch table settles: `2-068` stacks figs. 239 and 240 below two side-by-side pictures, both
 spanning the full measure, so only caption reading order could decide and that is
-an inference. `harness corpus figures` reports any caption the table does not settle.
+an inference. `harness leaf check --all` reports any caption the table does not settle.
 
 Two earlier shapes failed the same way and both are worth remembering. Raw zone
 ids in the payload made the model do the pairing, and `1-151`'s TEI shows the

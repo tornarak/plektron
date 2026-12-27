@@ -44,7 +44,7 @@ corpus-wide form, the flag says so and its help names *what it enumerates* —
 one may be used. Some plural actions deliberately have no `--all`;
 `test_cli_surface.py`'s `NO_ALL_OK` lists them, each with why. **`--all` does not clobber prior work without `--force`** — `ocr
 predict` and `zones predict` skip what a store already holds, `ocr blot` a page
-whose blot is newer than its ALTO. `zones blot` repaints unconditionally: skip
+whose blot is newer than its ALTO. `views build w-figs-blotted` repaints unconditionally: skip
 policy there waits on the dependency graph, which is a sprint of its own.
 
 **A listed form has its key beside it.** The listings a ruling is written from print `key`,
@@ -114,8 +114,7 @@ view, gt-where-present-else-mz — and it is gone with the view: a blend of rank
 was the default in front of the one layer whose subject is rank. `--force`
 overwrites existing output. `--out` redirects a
 write. `--commit` writes. An action name reused across groups means the same
-kind of act: `ocr blot` and `zones blot` both paint a page's raster, and the
-group carries which recipe.
+kind of act.
 
 **Three output modes, and the default is whether stdout is a terminal.** Down a
 pipe it is **TOON** — the compact tabular encoding, and what every example in
@@ -164,8 +163,8 @@ whose appearance depends on when the machine last cleared its temp directory is
 not a property of the verb.
 
 **Where `--jobs` appears the sweep is pooled, and it means two different things.**
-Threads on the raster sweeps — `zones check`, `zones paragraphs`, `zones opens`, `zones blot`,
-`reading gaps`, `ocr blot`, `fig crops`, `views build`, `scans info`, `scans census`,
+Threads on the raster sweeps — `zones check`, `zones paragraphs`, `zones opens`,
+`reading gaps`, `ocr blot`, `views build`, `scans info`, `scans census`,
 `scans check` — where the per-page cost is a PNG decode and the
 inflate releases the GIL. **Processes** on the model sweeps — `ocr predict`,
 `train score`, `train install` — and on `scans extract`, `edition build` and
@@ -617,11 +616,11 @@ PATTERN          a Python regular expression, normalized to NFD before it compil
 ```
 
 ### ocr blot [REF ...]
-**Does** the page with every line box and figure zone painted out, so what remains is uncovered by construction. The visual counterpart to `gaps`. See `zones blot` for the other recipe.
+**Does** the page with every line box and figure zone painted out, so what remains is uncovered by construction. The visual counterpart to `gaps`. `scans/w-figs-blotted/` is the other recipe: pictures alone, painted white, for the segmenter.
 **Reads** the `--store` store, `scans/`, `gt/fig/`; both `_ink_exempt.json` layers under `--exemptions`.
 **Writes** `scans/w-blotted/` (derived), or `--out`.
 **Exit** always 0; exit 2 for `--out` with more than one ref.
-**Note** `--all` skips a page whose blot is already newer than its ALTO, and `--force` repaints it; naming a page always repaints it, since naming it is the request. **The mtime test is honest here in a way `zones blot`'s could not be**: this paints boxes read out of the ALTO, so an ALTO newer than the blot is exactly the change that matters — where a figure ALTO corrected after a `zones blot` leaves a raster whose staleness nothing can see, which is why that verb has no such test at all.
+**Note** `--all` skips a page whose blot is already newer than its ALTO, and `--force` repaints it; naming a page always repaints it, since naming it is the request. **The mtime test is honest here in a way `views build w-figs-blotted`'s could not be**: this paints boxes read out of the ALTO, so an ALTO newer than the blot is exactly the change that matters — where a figure ALTO corrected after a `views build w-figs-blotted` leaves a raster whose staleness nothing can see, which is why that verb has no such test at all.
 **Note** **`--exemptions` is on by default, because the standard this measures against is a blank leaf.** Accounting for the page's ink is what the recognition stage is *for* — zoning is the first pass at it, this is the last — so a finished page has nothing left that is not a line, a figure or a ruling, and all three are painted. It was off for most of this verb's life on the argument that a bare page answers independently of anybody's judgement, which is true and is why `--no-exemptions` remains; but it argued for the wrong default, since a view whose success condition is "blank except for some things" cannot be read at a glance, and reading it at a glance was the whole point of a picture over a threshold. **Near-blank, not blank**: scanner speckle and the odd printed rule survive, the eye discounts both and a threshold cannot, which is why nothing here scores the leftovers. Ruled bands paint **full width**, which is exactly the reach a ruling has in the check this illustrates — it is a `y` band with no `x` extent, matched on the band's midpoint alone.
 ```
 --store {gt,mz}  which store to read [mz]
@@ -1295,9 +1294,9 @@ Opcodes come from difflib over **NFD** text, so a dropped combining mark ranks a
 What is on each leaf, before anything is read: its kind, its pictures and its captions, off the scan by `leaf-reader` agents (`harness/leaves.py`). It runs **first**, since `ocr predict` and `zones predict` read a raster with these boxes painted out. Dispatch is `.claude/skills/read-leaves/`.
 
 ### leaf queue [REF ...]
-**Does** validates a batch of leaves, writes it to `review/_leaf_queue.txt`, and prints **the one prompt every reader of the batch gets**, the `claim:begin`/`claim:end` block of `.claude/skills/read-leaves/dispatch.md`.
+**Does** validates a batch of leaves, gives each that nobody has read the picture boxes its PDF places (`mz/fig/`, a rule's; a leaf that has a file there keeps it), writes the batch to `review/_leaf_queue.txt`, and prints **the one prompt every reader of the batch gets**, the `claim:begin`/`claim:end` block of `.claude/skills/read-leaves/dispatch.md`.
 **Reads** `dispatch.md`, `.claude/agents/leaf-reader.md`, `scans/`, `mz/fig/`, `gt/fig/`, `review/`, the split marks.
-**Writes** `review/_leaf_queue.txt`, and clears `review/_leaf_claims/`. Prompt to stdout, everything operational to stderr.
+**Writes** `mz/fig/`, `review/_leaf_queue.txt`, and clears `review/_leaf_claims/`. Prompt to stdout, everything operational to stderr.
 **Exit** 0 with a prompt; 1 when a named leaf is refused, or `--all` leaves nothing.
 **Note** refuses a leaf boxed in `gt/fig/`, one with no raster, and one already holding a verdict against the boxes `mz/fig/` holds now. Under `--all` a refused leaf is left out and listed.
 ```
@@ -1322,13 +1321,18 @@ What is on each leaf, before anything is read: its kind, its pictures and its ca
 --root --json --toon --pager
 ```
 
-### leaf verdict [REF ...]
-**Does** the gate on `review/PP-NNN/leaf.json`: it must quote the digest of the boxes `mz/fig/` holds now, name a declared kind, and give every picture as a machine box or a box on the page, and every caption its box, its pictures and its printed lines, a `{key}` or `{?key}` in one naming a form that resolves.
-**Reads** `review/PP-NNN/leaf.json`, `mz/fig/`, `scans/`, `data/pdf_images.json`. **Writes** —
-**Exit** 1 when any named verdict fails or is missing; 0 otherwise.
+### leaf check [REF ...]
+**Does** the gate on what is said of a leaf. Where the editor has boxed it, `gt/fig/`'s boxes against the rules in `config/zones.json`. Else a reader's `review/PP-NNN/leaf.json`: it must quote the digest of the boxes `mz/fig/` holds now, name a declared kind, and give every picture as a machine box or a box on the page, and every caption its box, its pictures and its printed lines, a `{key}` or `{?key}` in one naming a form that resolves. `--all` also holds `gt/fig/` to itself (a caption box with no text) and to the PDF's own photographs, in both directions.
+**Reads** `review/PP-NNN/leaf.json`, `gt/fig/` and its `_rule_exempt.json`, `mz/fig/`, `scans/`, `data/pdf_images.json`, `config/zones.json`, `rulings/figure_number`. **Writes** —
+**Exit** 1 when any leaf has an error, or a named one has neither boxes nor a verdict; 0 otherwise.
 **Note** **`open`** is where a second witness disagrees with a sound verdict: the PDF sets a photograph no picture touches, or `figures.paired` hangs a caption on another picture than the reader named. It fails nothing here and holds the leaf from `leaf publish`.
+**Note** **four errors, and the list is short on purpose.** A label the store does not declare; a `Shape/Polygon` that is not the rectangle its own bbox claims; a box off the raster; a `ROTATION` that is not a quarter turn or sits on a caption (`bad-turn`). Each is unarguable — nothing could read the first, nothing does read the second, the third describes part of a page that does not exist, and the fourth is a turn the crop cannot draw.
+**Note** everything else is a **warning**: configured in `config/zones.json`, exemptable per page, never gating. `captions-lte-figures` is a fact about *this book* (414 pictures to 395 captions, and every caption-heavy page this store ever held turned out to be a segmentation fault). `picture-overlap` and `tiny-picture` were briefly written as errors, on the zone track's model, and that was importing a rule from a geometry regime that does not apply: zones partition the page and form a chain, so an overlap there is unrepresentable and can be refused, while figures are freely placed — an inset sits inside the frame it insets, two pictures on a plate may abut, and a 14×38 px box is suspicious rather than impossible. Over the migrated store the two produce exactly three findings (`1-189`, `1-334`, `2-085`), every one a real thing to look at and not one a thing the store must refuse to hold.
+**Note** `--all` also checks `rulings/figure_number`, the hand-keyed table for the figures whose number no rule can derive, and for the ones the book numbers nowhere (`docs/apparatus.md`). Each entry names picture zones on a leaf, so it is a claim about *this* store and is verified against it rather than trusted — re-box that leaf and the patch must fail, not go stale.
+**Note** an exempted rule **still reports**, flagged, the way the zone track's do — a warning that vanished when excused would leave no way to notice the excuse had outlived its page. An exemption naming a rule the config does not declare is an *error*, since a typo would otherwise excuse nothing while reading as a considered judgement.
+**Note** **the PDF section is a third store, and the only one no person and no model wrote.** `unaccounted` names a photograph the scanner separated out that no keyed picture overlaps; `unkeyed_photo_pages` is the same fault one level up, a page carrying photographs with no figure ALTO at all. Both are 0 today over 371 photographs, which is the completeness of the figure keying stated against evidence rather than against a count. `line_art_pictures` is the reverse direction — 21 keyed pictures the PDF never separated out, because the scanner left them in the bitonal master — and **never gates**: line work in the type layer is ordinary. `loose_boxes` reports rects lying well outside their boxes and never gates either; see `picture-outside-boxes`.
 ```
---all  every leaf holding a verdict and no human's boxes
+--all  every leaf holding boxes or a verdict, and the store as a whole
 --root --json --toon --pager
 ```
 
@@ -1341,16 +1345,20 @@ What is on each leaf, before anything is read: its kind, its pictures and its ca
 ```
 
 ### leaf sheet [REF ...]
-**Does** tiles every leaf a model called something other than text, and no human has answered, onto contact sheets, grouped by the kind proposed and labelled with it (`plate?`).
-**Reads** `review/PP-NNN/leaf.json`, the split marks, `config/leaf_text.txt`, `scans/`. **Writes** `review/leaves/sheets/proposed-*.png`.
+**Does** whole leaves, downscaled and tiled 6×4 onto contact sheets, each labelled with its ref and its kind: `plate` where the editor ruled it, `plate?` where a model called it so and nobody has answered.
+**Reads** `scans/`, `gt/zones/`'s leaf lists, `review/PP-NNN/leaf.json`, `config/leaf_text.txt`. **Writes** `review/leaves/sheets/` (derived), or `--out`.
 **Exit** always 0.
+**Note** **for what a leaf is, never for what it says.** Blank, cover, title, contents and prose are told apart at a glance; nothing on a sheet is legible at type size, and `reading sheets`/`reading zoom` are the rungs for type.
+**Note** **6×4 at 300×430** comes to ~1870×1890 px, inside the size `reading sheets` measured as the largest image delivered unresampled. A sheet is named for its first and last ref. A raster missing from `scans/` is a tile saying so, never a gap, which would shift every later leaf one tile along.
 ```
---all  every such leaf
+--all         every leaf of the book
+--unanswered  only the leaves waiting on the editor, grouped by what they were called
+--out DIR     write elsewhere [review/leaves/sheets]
 --root --json --toon --pager
 ```
 
 ### leaf mark [REF ...]
-**Does** records the human's answer to the sheet: each leaf becomes the kind it was called, through `zones mark`, and each under `--text` is ruled a text page after all.
+**Does** records the human's answer to the sheet: each leaf becomes the kind it was called, and each under `--text` is ruled a text page after all.
 **Reads** `review/PP-NNN/leaf.json`, the split marks. **Writes** the leaf-kind lists in `gt/zones/` and `config/leaf_text.txt`, under `--commit`.
 **Exit** 1 when a named leaf has no kind waiting; 0 otherwise.
 **Note** **a human's act and nobody else's.** A leaf that is not text leaves the edition whole and nothing downstream can say so, which is why no ruling lets a model's kind stand.
@@ -1382,6 +1390,24 @@ What is on each leaf, before anything is read: its kind, its pictures and its ca
 --refs  the waiting refs alone, one a line, for `zones edit`; those waiting on a kind are left out
 --root --json --toon --pager
 ```
+
+### leaf predict [PP-NNN ...]
+**Does** runs the figure segmenter and writes raw ALTO into `mz/fig/`.
+**Reads** `scans/`, the model.
+**Writes** `mz/fig/chukchi-PP-NNN.xml`, atomically, each carrying a processing step naming the model path, its sha256 and the device.
+**Exit** always 0; a page with no raster is a row saying so.
+```
+PP-NNN...     which pages; several may be given
+--all         every page with a raster
+--force       overwrite an existing mz/fig/ page
+--model M     model path [the installed one]
+--device D    torch device [auto]
+--root --json --toon --pager
+```
+**Note** for a book of flat scans; where the PDF places its own pictures, `leaf queue` takes them from it.
+**Note** **`--all` is a corpus-wide inference sweep over 832 pages, and it draws a bar.** **Unmeasured**: `models/fig-seg/` does not exist yet, so this verb has never run and no honest per-page figure can be given. The zone segmenter, which is the same shape of model on the same rasters, runs ~1 s a page — so expect minutes rather than hours, and put the real number here once it has run. Contrast `train score fig` and `train install fig`, which are seconds: they read `mz/fig/` rather than segmenting, so the figure track predicts to a store first and scores the store afterwards. The zone track scores in memory instead, so that a checkpoint can be measured without touching a store — which is the whole reason `train install zones` is expensive and `train install fig` is not.
+**Note** **no exempt skip.** Plates are exempt in the zone track and are exactly where figures live.
+**Note** `--force` is required to overwrite, because that file's processing step is the store's only witness to which model wrote it.
 
 ## zones
 
@@ -1574,15 +1600,13 @@ opinion of which pages are held out.
 ```
 
 ### zones mark SPLIT REF [REF ...]
-**Does** puts each named page in `SPLIT`: a text page's split (`train`, `eval`) or a leaf kind (`plate`, `blank`, `cover`, `map`, `apparatus`). The editor's ruling for many leaves at once, as off a `scans sheet` contact sheet.
-**Reads** `gt/zones/` split lists, and the zone files of a page being ruled a leaf kind.
-**Writes** `gt/zones/` under `--commit`. A leaf kind goes through `clear_leaf`, the editor's own act: both stores' zone files dropped with `.prev`, the journal written. A text split rewrites each list once.
+**Does** puts each named page in the segmenter's `train` or `eval` list. What a leaf *is* — text, a plate, blank — is `leaf mark`'s.
+**Reads** `gt/zones/` split lists. **Writes** them under `--commit`.
 **Exit** always 0.
-**Emits** `marks` — `ref`, `was` (the mark it held, or empty), `now`, `dropped` (gt zones a leaf ruling removes).
-**Note** **no `--all`**, for `zones delete`'s reason: one kind for the whole book is not a ruling anyone means, and it would clear every keyed page.
-**Note** a text split may name a page nobody has keyed yet. Saving the page later keeps the mark it holds, so a held-out set drawn before keying stays held out.
+**Emits** `marks` — `ref`, `was` (the mark it held, or empty), `now`, `dropped` (always 0 here).
+**Note** a split may name a page nobody has keyed yet. Saving the page later keeps the mark it holds, so a held-out set drawn before keying stays held out.
 ```
-SPLIT     what the leaf is. One of: train, eval, plate, blank, cover, map, apparatus
+SPLIT     one of: train, eval
 --commit  actually write the marks [off — previews]
 --root --json --toon --pager
 ```
@@ -1625,18 +1649,6 @@ SPLIT     what the leaf is. One of: train, eval, plate, blank, cover, map, appar
 --all     every keyed page
 --jobs N  worker threads; 1 runs serially and builds no pool [cores, capped]
 --commit  write the measurements to data/opens.json; report otherwise
---root --json --toon --pager
-```
-
-### zones blot [REF ...]
-**Does** the figure-blotted training raster — the page's figure boxes (`gt/fig/`, or `llm/fig/` under `figures_publish`) painted **white**, the declared box and not a pixel more, and the PDF's own photographs with them. An embedded image the boxes do not account for is the leaf itself, type and all: it is left standing and cut to two values (`lines.WHOLE_LEAF_SHARE`). Distinct from `ocr blot`, which paints in conspicuous colours for a human; this one has to look like blank paper.
-**Reads** `scans/`, `gt/fig/`.
-**Writes** `scans/w-figs-blotted/` (derived).
-**Exit** always 0.
-**Note** **`--all` carries no mtime skip, because skip policy here is undecided** — it belongs with the dependency graph, a sprint of its own that has not run. Not because a stale blot is undetectable: a corrected figure ALTO is *newer* than the blot, so a test against both inputs would catch it. What no mtime test can see is a **deleted** figure ALTO, absence having no timestamp; that is a membership question, and it is why `views check` verifies this farm by membership and its `state: ok` may not be read as "up to date". `ocr blot` does carry a skip, its inputs being an ALTO it compares against directly.
-```
---all     all 832 scans
---jobs N  worker threads for the pages that paint; 1 runs serially and builds no pool [cores, capped]
 --root --json --toon --pager
 ```
 
@@ -2271,7 +2283,7 @@ place.
 
 ### edition build OUT
 **Does** write the reading view to `OUT` as a static site: every page a reader can reach from the index, the `/partial/` fragments the stack and the previews fetch, the scans, crops and speech those load, and for every redirect a stub that forwards with its fragment. Rendered through the routes `edition serve` mounts, so the site is the served output and not a second rendering of it. Search and the ratify button are left out — a host serves files.
-**Reads** what `edition serve` reads, `scans/fig-crops/` and `mz/page-img/` for the pictures, and `espeak-ng` on the host for the speech. **Writes** `OUT`, cleared first (derived: no `--commit`, `fig crops`'s precedent), and refuses before deleting anything if `OUT` holds the text, or is not empty and carries no `.edition-build`, the mark a build leaves. **Exit** 0 clean / 1 on any refused row.
+**Reads** what `edition serve` reads, `scans/fig-crops/` and `mz/page-img/` for the pictures, and `espeak-ng` on the host for the speech. **Writes** `OUT`, cleared first (derived: no `--commit`, `views build fig-crops`'s precedent), and refuses before deleting anything if `OUT` holds the text, or is not empty and carries no `.edition-build`, the mark a build leaves. **Exit** 0 clean / 1 on any refused row.
 **Note** **it crawls from the index; the stores do not seed it.** What a page links to, and what its scripts build out of `data-` attributes (`build._derived` states each rule), is what gets written. The stores are read afterwards, to name what exists and was **not** reached: an entity, annotation, run or lexicon form nothing links to is an orphan row, which a site seeded from the stores would publish and so hide. Nothing is written for an old address: there are no in-links to forward.
 **Note** the refused rows: **a file name outside lowercase `[a-z0-9._/-]`** (`addresses.SAFE`), page or static file alike; a link that answers with no page (a locator's refusal *is* a page, and is written as one); a query string a host ignores; a binary at an address with no extension; and two addresses landing on one file. Every address is written by `harness/addresses.py`, so one outside the alphabet is a writer that went around it. Lowercase means no two names fold together on any disk, and nothing needs encoding, so a link has one spelling: a build lands on any filesystem, a Windows checkout or an epub container unchanged.
 **Note** two builds of one tree are byte-identical, at any `--jobs` — the crawl is breadth-first over sorted links, a pooled one takes its workers' answers back in the order it handed them out, and nothing written carries a time — which is what lets a refactor be checked by rebuilding and diffing.
@@ -2496,16 +2508,6 @@ reason the gates do: no single store can answer them.
 ```
 **Note** **`--all` is ~8 s over ~2000 files and draws two bars, one per pass.** Two rather than one for the same reason there are two tables: a single bar spanning both would present two witnesses as one. It takes no `--jobs` — the sweep was benched twice, before and after a 2.2× optimization of `unlicensed_marks`, and is GIL-bound both times (`parallel.py`).
 
-### corpus figures
-**Does** checks `gt/fig/` against itself — a FigDesc block carrying no caption text is `missing` — and against the source PDFs' own photograph placements in both directions.
-**Reads** `gt/fig/`, `data/pdf_images.json`. **Not `edition/loi.json`**, which this line claimed for as long as the entry existed: `figures.reconcile` has never opened it, and the per-entry List of Illustrations check `docs/apparatus.md` describes is a hand check living in no code. Building it waits on chapter assembly — an LoI entry places a figure by *folio*, which is a question about the assembled book — and `bd show plektron-wbo` carries the reasoning and the measured state.
-**Writes** —
-**Exit** 1 if `missing` is non-empty. The counts alone never decide it: 250 pages was once the expected total *and* wrong in two compensating directions at once.
-**Note** **the PDF section is a third store, and the only one no person and no model wrote.** `unaccounted` names a photograph the scanner separated out that no keyed picture overlaps; `unkeyed_photo_pages` is the same fault one level up, a page carrying photographs with no figure ALTO at all. Both are 0 today over 371 photographs, which is the completeness of the figure keying stated against evidence rather than against a count. `line_art_pictures` is the reverse direction — 21 keyed pictures the PDF never separated out, because the scanner left them in the bitonal master — and **never gates**: line work in the type layer is ordinary. `loose_boxes` reports rects lying well outside their boxes and never gates either; see `fig check`'s `picture-outside-boxes`.
-```
---root --json --toon --pager
-```
-
 ### corpus provenance
 **Does** counts, per machine-written store, how many files record what produced them and which producers are present.
 **Reads** `mz/zones/`, `mz/ocr/`, `mz/fig/`, `tei/`, and `scans/`. **Writes** —
@@ -2549,7 +2551,7 @@ The figure and caption track in `gt/fig/`: one `GraphicZone` per picture and one
 `GraphicZone-FigDesc` per caption, **freely-placed rectangles** rather than the
 zone track's fixed-width bands of the measured column. The caption *text* is not
 here — it is adjudicated onto its own FigDesc block, keyed by the last field of a
-block id, and `harness corpus figures` is what reconciles the two stores.
+block id, and `harness leaf check --all` is what reconciles the store.
 
 Its own group rather than actions under `zones`, because the geometry regime
 differs: a zone's x comes from the page's column and a hand-drawn width would be
@@ -2560,26 +2562,10 @@ no geometry, no split lists and no exemption files.
 **There is no view over `gt/fig/` and `mz/fig/`**, deliberately. A consumer of
 figure geometry reads `gt/fig/`, or `llm/fig/` where the text publishes it
 unreviewed, and never `mz/fig/`; the one thing a view would buy is the one thing
-that must not happen: `zones blot`
+that must not happen: `views build`
 painting `scans/w-figs-blotted/` from *machine* figure claims, and the zone
 segmenter then training on them. A proposal reaches a human through the editor,
 which asks, or not at all.
-
-### fig check [PP-NNN ...]
-**Does** the gate. Named pages give their errors, warnings and exemptions in full; `--all` sweeps the store and lists only the pages with something to say.
-**Reads** `gt/fig/` or `mz/fig/` per `--store`, `gt/fig/_rule_exempt.json`, the split lists, `config/zones.json`, `rulings/figure_number`, and each page's raster for its dimensions.
-**Writes** —
-**Exit** 1 if any page in `gt/` has an **error**, or if the figure-number patch table names a zone the store does not hold; 0 otherwise. Always 0 for `--store mz`, which is measurement.
-```
-PP-NNN...     which pages; several may be given
---all         every page the store holds
---store {gt,mz} which store to read [gt]
---root --json --toon --pager
-```
-**Note** **four errors, and the list is short on purpose.** A label the store does not declare; a `Shape/Polygon` that is not the rectangle its own bbox claims; a box off the raster; a `ROTATION` that is not a quarter turn or sits on a caption (`bad-turn`). Each is unarguable — nothing could read the first, nothing does read the second, the third describes part of a page that does not exist, and the fourth is a turn the crop cannot draw.
-**Note** everything else is a **warning**: configured in `config/zones.json`, exemptable per page, never gating. `captions-lte-figures` is a fact about *this book* (414 pictures to 395 captions, and every caption-heavy page this store ever held turned out to be a segmentation fault). `picture-overlap` and `tiny-picture` were briefly written as errors, on the zone track's model, and that was importing a rule from a geometry regime that does not apply: zones partition the page and form a chain, so an overlap there is unrepresentable and can be refused, while figures are freely placed — an inset sits inside the frame it insets, two pictures on a plate may abut, and a 14×38 px box is suspicious rather than impossible. Over the migrated store the two produce exactly three findings (`1-189`, `1-334`, `2-085`), every one a real thing to look at and not one a thing the store must refuse to hold.
-**Note** a corpus sweep of `gt/` also checks `rulings/figure_number`, the hand-keyed table for the figures whose number no rule can derive, and for the ones the book numbers nowhere (`docs/apparatus.md`). Each entry names picture zones on a leaf, so it is a claim about *this* store and is verified against it rather than trusted — re-box that leaf and the patch must fail, not go stale.
-**Note** an exempted rule **still reports**, flagged, the way the zone track's do — a warning that vanished when excused would leave no way to notice the excuse had outlived its page. An exemption naming a rule the config does not declare is an *error*, since a typo would otherwise excuse nothing while reading as a considered judgement.
 
 ### fig delete PP-NNN ...
 **Does** withdraws pages from the figure store: the ALTO, the split mark, the rule exemptions.
@@ -2591,63 +2577,9 @@ PP-NNN...     which pages; several may be given
 --commit      actually delete; without it the row is a preview
 --root --json --toon --pager
 ```
-**Note** **the counterpart to the store's refusal of an empty page.** Absence of a file is how this store records "no figures here" — read that way by `zones blot`, `reading gaps` and the reader dispatch alike — so an empty ALTO would assert the opposite of what it means, and a page whose last box was deleted has no other way to say so.
+**Note** **the counterpart to the store's refusal of an empty page.** Absence of a file is how this store records "no figures here" — read that way by `views build w-figs-blotted`, `reading gaps` and the reader dispatch alike — so an empty ALTO would assert the opposite of what it means, and a page whose last box was deleted has no other way to say so.
 **Note** **withdrawing a block withdraws the caption on it**, the two being one file now. That is why `save_figs` refuses a geometry save that would drop a block holding ratified text unless the caller says it means to: the quietest destructive path in this store is a well-formed save that deletes every caption and breaks no check.
 **Note** no `--all`, for `zones delete`'s reason and one more: a corpus form would strand all 395 hand-read captions in one keystroke.
-
-### fig extend [PP-NNN ...]
-**Does** grows keyed pictures to cover the photograph the source PDF separated out, so nothing is left of a photo outside the box that describes it.
-**Reads** `gt/fig/`, `data/pdf_images.json`.
-**Writes** with `--commit` **and** `--max-growth`: `gt/fig/chukchi-PP-NNN.xml` through `save_figs`, keeping the `.xml.prev` and appending to `gt/fig/_journal.jsonl`. Without both, nothing.
-**Exit** always 0, except 2 when `--commit` is given with no `--max-growth`.
-**Note** **union only, never intersection.** A box that stops inside its photograph leaves an antialiased rim the blot then paints around; a box *larger* than its photograph is left exactly as it is, because some figures carry line work outside the JPEG — rules, lettering, a plate border, all living in the bitonal master — and contracting onto the rect would uncover them. 85 of this corpus's 371 photographs sit inside a box already, which is that rule earning itself 85 times.
-**Note** **1:1 correspondences only, and that is the scope of the verb rather than a stage of it.** The photograph must overlap exactly one picture and that picture be overlapped by exactly one photograph. 14 figures here are one photograph spanning several keyed boxes — a figure the book letters *a, b, c* under one caption — and there is no correct mechanical answer for them: unioning each part with the whole rect makes them duplicates and destroys the grouping `figure_boxes` folds on, while apportioning the rect between parts invents boundaries the source does not draw. They report as `out_of_scope` and stay there; the editor is the remedy.
-**Note** **`--max-growth` has no default, and `--commit` without it is a usage error.** The ceiling is a judgement about how far a mechanical rule may move a rectangle a person drew, and a default would make that judgement silently and then let it read as the operator's. A report run prints what every box would gain and the p50/p90/max of the distribution, so the number is chosen from the evidence. Measured over the 272 that move: p50 +0.59 %, p90 +1.74 %, max +9.81 %.
-**Note** **refuses any page whose growth would change which caption goes with which picture.** `_gap` pairs a picture to a caption by distance, so growing a picture downward moves it toward one; the growth is far below any plausible gap, but that is a prediction and the diff is a fact. `figures.paired` is recomputed and the page is restored if it moved.
-```
-PP-NNN...        which pages; several may be given
---all            every page with a photograph in the manifest
---max-growth PCT largest area increase allowed on any one picture; required to commit
---commit         write gt/fig/; without it, report what would grow and by how much
---root --json --toon --pager
-```
-
-### fig propose [PP-NNN ...]
-**Does** writes `mz/fig/` proposals from the source PDF's own embedded-image placements.
-**Reads** `data/pdf_images.json`.
-**Writes** `mz/fig/chukchi-PP-NNN.xml` (derived, ignored). Never `gt/fig/`.
-**Exit** always 0.
-**Note** **`GraphicZone` only.** The PDF layer says where a *picture* is and says nothing whatever about captions, so minting a `GraphicZone-FigDesc` here would author a claim the source does not make — the one thing a proposal must not do, since what reaches `gt/fig/` is painted into the rasters the zone segmenter trains on.
-**Note** **not the segmenter, and not a better one.** `fig predict` writes this store from a model; this writes it from the scanner's own MRC segmentation, the decision taken when the book was digitised about which pixels were photograph and which were type. A different kind of witness, and its processing step names `data/pdf_images.json` rather than a model so the two are never confused.
-**Note** **on this book it is correctly invisible.** All 371 photographs sit on pages `gt/fig/` already covers, and the editor shows `mz/fig/` only where `gt/fig/` is absent, so nothing here surfaces. It is the first pass on a book nobody has keyed, and here it is the input to `fig extend`.
-**Note** **writes master-space coordinates** — the manifest's space and the one the rasters are moving to. Until `scans/` is rebuilt that is not the space `gt/fig/` is in, so run this after the rebuild, not before.
-```
-PP-NNN...     which pages; several may be given
---all         every page with a photograph in the manifest
---force       overwrite an existing mz/fig/ page
---root --json --toon --pager
-```
-
-### fig crops [PP-NNN ...]
-**Does** cuts every declared picture out of its raster — one PNG per `GraphicZone`, named `chukchi-PP-NNN-KKK.png` after the zone's own id suffix.
-**Reads** `gt/fig/`, `scans/`, and `edition/fig-img/` to report which pictures a human has already replaced.
-**Writes** `scans/fig-crops/` (derived). **Never `edition/fig-img/`.**
-**Exit** always 0. A page whose box falls off the raster is a row saying so, not a crash — `fig check` is where that gates.
-**Note** **no `--commit`, because the tree is derived** — `--commit` gates the authored stores, and `zones blot` is the precedent for a raster tree that writes on invocation. Named pages get their per-page rows; `--all` reports totals only, since 252 rows of mostly zeroes bury the one number that answers "did the sweep run".
-**Note** **pad 0 — the declared box and not a pixel more.** The blot's rule and for its reason, which `docs/pipeline.md` records: the pad was "rejected precisely because body text sits hard against an inset figure on `1-283`". The opposite choice from `lines.line_box`, which pads `PAD_X = 56` on purpose, a line crop being for a human to read *in context*.
-**Note** **one crop per box, not one per printed figure.** A union was tried first — the book calls `1-276`'s fig. 140 one figure and letters its parts inside a single caption, and the worst union measured only 1.75× the area of its parts. The output refuted it: fig. 140's two boxes are stacked at different widths, so their bounding rectangle spans the text column beside the upper one and the crop came out carrying six lines of body prose. **1.75× of area was 1.75× of page, and the page there is text.** A bounding box over boxes a human drew separately is a region no human drew. Holding a figure's parts together is the reader's job, and `figures.figure_boxes` is what groups them; every crop carries its `group` so nothing has to re-derive that.
-**Note** **a crop newer than both its inputs is left alone**, `lines.write_line_crops`' rule verbatim: served as files, an unconditional re-save gives every crop a new mtime and a new `ETag` on every build, so nothing ever caches. `--force` overrides it. There is no mtime *skip* beyond that, for `zones blot`'s reason — skip policy belongs with the dependency graph, which is a sprint of its own.
-**Note** **enhancement is manual, and `edition/fig-img/` is where a manual one lives.** Nothing here sharpens, denoises or upscales: a crop is the raster's own pixels inside a box a human drew, asserted by a test against a gradient. A picture somebody touches up is a new artefact they vouch for, so it goes in a **tracked** store that this verb never writes to and `figures.crop_source` resolves *first*. Editing a file in `scans/fig-crops/` instead would lose it to the next `--force` with no copy anywhere, in a tree git does not carry — this repository's one catastrophic failure, re-enacted. The `human` count is reported on every run so a rebuild can never quietly shadow the work.
-```
-PP-NNN...     which pages; several may be given
---all         every page the figure store holds
---force       re-cut crops that are newer than both their inputs
---out DIR     where to write them [scans/fig-crops/]
---jobs N      worker threads for the per-page raster work; 1 runs serially and
-              builds no pool [cores, capped]
---root --json --toon --pager
-```
-**Note** **a picture that records a turn is cut, then stood upright** (`fig turns`). The crop is the picture, and a reader on a screen cannot turn the volume. A turn of 0 draws what the crop always drew, so `RASTER_VERSION` holds and the crop's provenance records `turn` instead. The page raster is never turned.
 
 ### fig turns [PP-NNN ...]
 **Does** every picture that records a turn, or whose caption suggests one, and how the two stand: `open` (suggested, nobody has ruled), `ruled` (no suggestion), `agrees`, `differs`.
@@ -2663,38 +2595,6 @@ PP-NNN...     which pages; several may be given
 --root --json --toon --pager
 ```
 
-### fig sheets [PP-NNN ...]
-**Does** tiles every `GraphicZone-FigDesc` on the named pages onto contact sheets for reading — ~12 padded, upright strips apiece, each labelled with its `<ref>|<zone-suffix>` key — plus a `manifest.json` mapping every key to its sheet, strip index, orientation and pad.
-**Reads** `gt/fig/` and `scans/`.
-**Writes** `review/captions/sheets/` (derived).
-**Exit** always 0. A page with no caption block contributes nothing rather than erroring; `fig check` is where geometry gates.
-**Note** **the sheet is the unit of work, and the census is the argument.** 151 of the 250 captioned pages hold exactly one caption, 68 hold two; the median caption is 66 characters over one or two printed lines, and 34 of the 395 carry a Tier-1 glyph at all. The whole store is ~26 KB of mostly plain English. Dealing that out a page at a time — a directory, a queue entry and an agent apiece, as the line pass does — would be scaffolding standing in for a store; twelve strips to a sheet puts the corpus in **33 images**. The line pass is heavy because a page there is forty lines of dense phonetic type, which is a fact about that pass and not about this one.
-**Note** **padded vertically, which is the opposite of `fig crops` and for the opposite reason.** A picture crop wants the picture, so a pad there pulls body prose in. A caption strip exists for somebody to *read the type*, and the commonest defect in this store is a box drawn round the wrong number of printed lines — the very failure that stripped the `TextLine`s from `gt/fig/` in the first place. A strip cut at the declared edge cannot show a line the box excluded, so the reader would reproduce the segmentation's mistake with no way to see it. The declared edge is **ruled on the strip** instead: between the rules is what the store claims, outside is context. `--pad 0` restores the old blindness and is offered only so the choice is visible.
-**Note** **rotated plate captions are turned upright, by `paired`'s own discriminator.** A plate sets its caption rotated beside the picture, reading bottom-to-top — `1-049`'s three are 86×457, 92×506, 82×636 against a text figure's 610×96 — so `width >= height` decides it, exactly as `_gap` uses it to choose whether to look below a picture or beside it. Measured over the store, **64 blocks are portrait and the narrowest is 4.3× taller than wide**: there is no borderline case, so the test is unambiguous rather than a threshold anyone has to calibrate. The pad follows the reading axis, so a rotated caption is padded on x. **Rotation is presentation and reaches no store** — the manifest records `orientation` so a reading keys back, and `gt/fig/` keeps saying what it said.
-**Note** **not the `scans/fig-crops/` farm, deliberately.** That farm's membership is computed by `crops_wanted`, which enumerates `GraphicZone` only, and it and `write_crops` must enumerate the same set or `views check fig-crops` reports drift against itself forever. Caption strips are review ephemera and live with the pass that reads them, so the farm is untouched and no membership question arises.
-**Note** no `--commit`: the tree is derived, `fig crops`' rule.
-```
-PP-NNN...     which pages; several may be given
---all         every page the figure store holds
---out DIR     where to write them [review/captions/sheets/]
---per-sheet N strips per sheet [12]
---pad F       vertical pad as a multiple of the block's own height [0.6]. 0 cuts at the declared edge and hides exactly the defect the pad is for
---root --json --toon --pager
-```
-
-### fig witness
-**Does** compares the fresh caption reading against the caption already in `gt/fig/`, block for block on the `<ref>|<zone-suffix>` key, and classifies every one: `agree` (NFD-identical), `lines_differ` (same words, different printed-line division), `differ` (a character differs), and orphans either way.
-**Reads** `review/captions/` — the adjudication where there is one, `review/captions/proposal.json` otherwise — plus `gt/fig/`.
-**Writes** nothing.
-**Exit** always 0. **Measurement never gates**, and here there is also nothing a caller could fix to make it pass: a disagreement is answered by a human ruling in `fig review`, never by editing either store toward the other — a store edited toward the thing being compared to it stops being a witness.
-**Note** **`blind` is the report's load-bearing field and prints first.** "A comparison whose witnesses may be one witness must say so" (CLAUDE.md), and `docs/decisions.md` records the instance: `gt/ocr/` and the caption text corroborated three commas the machine had invented, because both descended from the same recognizer pass, and only a fresh raster read separated them. That is the hazard this verb now runs *closer* to, the caption having moved into the store it is compared against — so a run whose reader had the store open prints exactly this table and means nothing, so whether the reading declared itself blind travels with the numbers. Three-valued — true, false, and *unstated*, which is not the same claim as false.
-**Note** **two ratified readings disagreeing is a finding, not an error.** The caption in the store is a human reading and so is the fresh one; which is right is settled against the scan, one caption at a time.
-**Note** `lines_differ` is separated from `differ` because it is not a disagreement about the book: a caption's box decides where it wraps, so a moved line division is a fact about the segmentation.
-```
---verdict {differ,lines_differ,all}  which rows to list [differ]
---root --json --toon --pager
-```
-
 ### fig restore [PP-NNN ...]
 **Does** writes the adjudicated caption text into `gt/fig/` — one `<String>` per printed line, inside one `<TextLine>` carrying the FigDesc block's own bbox. **This is the migration.**
 **Reads** `review/captions/` (the ruling where there is one, the reading otherwise) and `gt/fig/`.
@@ -2704,7 +2604,7 @@ PP-NNN...     which pages; several may be given
 **Note** **the geometry is parsed and edited, never rebuilt.** `save_figs` goes through `zones.build_alto`, which mints a whole file from `{label, box, id}` — right for boxes and fatal here, since a rebuild is how the ids this text is keyed by would move. Every coordinate in the file afterwards is the one that was already there.
 **Note** **one `String` per printed line, and the break is load-bearing.** 31 of the 196 multi-line captions carry a hyphen at the break and they are not the same hyphen: `Leaf-Tobacco`, `Netting-Shuttles`, `Ice-Scoop` are compounds a join must keep tight, while `Walrus-Hunt-ing` and `attach-ing` are wrap artifacts whose hyphen a join must drop. Nothing mechanical separates them, so the division is the evidence that the question exists. A line's own *indentation* is not: that is the compositor's, and `save_decisions` folds it away.
 **Note** **geometry-less `String` is this corpus's universal practice** — 27,595 of 27,595 in `gt/ocr/` carry no `HPOS`. Several under one `TextLine` is the new part, and it is new because a caption's printed lines are a property of its one box: the segmenter that would have given each its own baseline is the one that dropped whole lines, which is why they were stripped in the first place.
-**Note** **four refusals.** A block with neither a ruling nor a reading stops the page — a partial restore leaves holes `fig check` cannot see, since it can find an absent block but never an absent caption nobody expected. A target already holding text needs `--force`. An unlicensed mark (the text's `mark_license`, §2.6) refuses, catching what a human pass can miss rather than what it never saw. And `--commit` gates the write.
+**Note** **four refusals.** A block with neither a ruling nor a reading stops the page — a partial restore leaves holes `leaf check` cannot see, since it can find an absent block but never an absent caption nobody expected. A target already holding text needs `--force`. An unlicensed mark (the text's `mark_license`, §2.6) refuses, catching what a human pass can miss rather than what it never saw. And `--commit` gates the write.
 ```
 PP-NNN...     which pages; several may be given
 --all         every page the figure store holds
@@ -2726,42 +2626,6 @@ PP-NNN...     which pages; several may be given
 --port N      serve on this port instead of the editor's registered one
 --root
 ```
-
-### fig zoom KEY
-**Does** magnifies one caption block and slices it into overlapping strips sized so `zoom`× fills the client exactly, packed onto as few sheets as fit.
-**Reads** `gt/fig/` and `scans/`.
-**Writes** `review/captions/zoom/` (derived).
-**Exit** always 0; a key naming no caption block is a usage error.
-**Note** **for a Tier-1 glyph the contact sheet could not settle, and for nothing else.** 34 of the 395 captions carry a Tier-1 glyph at all — the store is ~26 KB of mostly plain English at a 66-character median — so the other 361 are settled at 1× and magnifying one spends images re-reading what has already been read. The stipulation is stated rather than enforced: a mechanical gate was built first and measurement killed it. `detect_all` flags every *correctly transcribed* Tier-1 form (`Uñiˊsak`, `Nuˊnlig̣ren`, `Valkaˊʟᴇn` all return `inventory_glyph`) and flags **nothing** on the partial reading a reader can actually type before they can read it — `Ka'ka`, `Kere?tkun`, `gin` and `qaa` all detect clean. A gate on that would refuse precisely the calls the verb exists to serve, which is the shape of gate this project has already rejected once: one the actor it gates cannot satisfy.
-**Note** **`--reason` is required**, `reading zoom`'s rule and for its reason: a zoom nobody has to justify is one nobody counts, and the reading pages that failed there did so at 59 and 81 crops apiece, each individually plausible. Naming the question before the call is also what separates re-aiming a miss from asking the same thing louder.
-**Note** **pad 0, unlike `fig sheets`.** The contact sheet pads to show a printed line the box may have missed; a zoom answers a question about a glyph *inside* the box, so padding would spend magnification on the neighbours.
-**Note** 2× default and **4× the ceiling**, the project's rule: at 300 dpi a character is ~30 px and every ink pixel is already a 4×4 block, so past it a magnifier returns the resampler rather than the page. Nothing is sharpened, denoised or upscaled beyond the integral resize — filtering manufactures evidence rather than revealing it, and isolation is the whole benefit.
-**Note** the region is `caption_strips`' own, so a zoom is the *same* block enlarged rather than a second guess at where it is. That is the point of the verb existing: the alternative readers reach for is `convert` with hand-typed pixel bounds, which no later reader can check and which names the wrong region the moment a coordinate is fat-fingered.
-```
-KEY           the caption's PP-NNN|<zone-suffix>, as `fig sheets` labels every strip
---reason TEXT which glyph, and what you are trying to settle (required)
---zoom N      magnification, 1..4 [2]
---out DIR     where to write them [review/captions/zoom/]
---root --json --toon --pager
-```
-
-### fig predict [PP-NNN ...]
-**Does** runs the figure segmenter and writes raw ALTO into `mz/fig/`.
-**Reads** `scans/`, the model.
-**Writes** `mz/fig/chukchi-PP-NNN.xml`, atomically, each carrying a processing step naming the model path, its sha256 and the device.
-**Exit** always 0; a page with no raster is a row saying so.
-```
-PP-NNN...     which pages; several may be given
---all         every page with a raster
---force       overwrite an existing mz/fig/ page
---model M     model path [the installed one]
---device D    torch device [auto]
---root --json --toon --pager
-```
-**Note** **`--all` is a corpus-wide inference sweep over 832 pages, and it draws a bar.** **Unmeasured**: `models/fig-seg/` does not exist yet, so this verb has never run and no honest per-page figure can be given. The zone segmenter, which is the same shape of model on the same rasters, runs ~1 s a page — so expect minutes rather than hours, and put the real number here once it has run. Contrast `train score fig` and `train install fig`, which are seconds: they read `mz/fig/` rather than segmenting, so the figure track predicts to a store first and scores the store afterwards. The zone track scores in memory instead, so that a checkpoint can be measured without touching a store — which is the whole reason `train install zones` is expensive and `train install fig` is not.
-**Note** **no exempt skip.** Plates are exempt in the zone track and are exactly where figures live.
-**Note** `--force` is required to overwrite, because that file's processing step is the store's only witness to which model wrote it.
-**Note** there is **no `fig/` view** over `gt/fig/` and `mz/fig/`. A prediction reaches a human through the editor, which shows it as a proposal and asks, or not at all — see the group note above.
 
 ---
 
@@ -2795,7 +2659,7 @@ FARM...       which trees, space-separated: w-figs-blotted, w-figs, w-ocr,
 ```
 **Note** the selector is a **positional, not `--only`**, because `--only` already means "line indices" throughout `ocr` and the harness holds to one meaning per flag name. "Everything" must be *said* rather than implied, for symmetry with `build`, where the cost is real — a selector meaning "everything" on one action and needing to be spelled on the other is a difference the caller has to carry between two commands usually typed in sequence. It used to be spelled `all`, a *value* of the positional, which made this the one place in the CLI where everything was not `--all`; the old form is caught by the rename trap.
 **Note** four states, and the fourth is the point. `absent` is the directory not existing; `stale` is membership disagreeing with the criterion, or a link pointing nowhere; `ok` is neither; **`?` is no verdict available** — `scans/` and `train/zones-seg/data/` have no criterion the harness can compute, and reporting `ok` there would be a clean bill of health nobody issued. `?` does not gate: it describes the check's reach, not the tree.
-**Note** `verified` says how deep the comparison went, and `membership` is not a hedge — but it is a statement about *this verb*, not about what is knowable. Nothing here opens pixel data or the timestamps behind it, so `state: ok` must not be read as "up to date". This entry used to justify the column by calling the blot tree's freshness *uncheckable*, which was false: see `zones blot`. What genuinely escapes any timestamp is a **deleted** figure ALTO, and that is a membership question anyway.
+**Note** `verified` says how deep the comparison went, and `membership` is not a hedge — but it is a statement about *this verb*, not about what is knowable. Nothing here opens pixel data or the timestamps behind it, so `state: ok` must not be read as "up to date". What escapes any timestamp is a **deleted** figure ALTO, and that is a membership question anyway.
 **Note** `dangling` counts links whose target has gone. On a machine without `scans/` the two selection farms report their whole membership as dangling, which is correct and deliberate — see `views build`.
 
 ### views build [FARM ...]
@@ -2825,9 +2689,9 @@ The three models this project trains, one **track** each: the zone segmenter
 acts apiece — mint the held-out split, lay out the training set, install a
 checkpoint, score one — which is what makes this a group rather than three.
 
-Everything about the *stores* stays behind: `zones predict`, `fig predict` and
-`ocr predict` write `mz/` and are inference; `fig propose` is a rule; `zones
-blot` paints rasters; `check`/`edit`/`delete` are each store's own.
+Everything about the *stores* stays behind: `zones predict`, `leaf predict` and
+`ocr predict` write `mz/` and are inference; `leaf queue` places a PDF's pictures by rule; `views
+build` paints rasters; `check`/`edit`/`delete` are each store's own.
 
 **TRACK is a positional with a per-action pool**, `views build FARM`'s shape and
 for its reason — a selector spelled as a flag is what that group already decided
@@ -2843,9 +2707,7 @@ most expensive verbs in the harness would be a trap.
 
 **A flag that does not apply to the named track exits 2 rather than doing
 nothing** — `--batch` is ocr's, `--min-iou` is fig's, `--model`/`--decode`/
-`--jobs` are zones'. This is the capability objection that kept `zones blot` and
-`fig crops` out of the `views` fold, and the refusal is what answers it: nothing
-became inexpressible, and asking for it where it means nothing is an error.
+`--jobs` are zones'.
 
 **`--model` means one thing here, and Phase 1 of the fold is why it could.**
 `train score zones --model` loads a checkpoint and segments in memory. `train score fig
@@ -2896,7 +2758,7 @@ TRACK         which model. One of: zones, fig, ocr
 **Exit** *fig* — always 0.
 **Exit** *ocr* — 0 clean, 1 if any page's blot is missing.
 **Note** *fig* — **the raster is the raw `scans/` page, never the blot.** `train assemble zones` links `scans/w-figs-blotted/` so the zone segmenter cannot learn figure-shaped body zones; here the blot paints this model's *target* white, so training on it would ask the model to find something that has been erased. It is also why these are two models rather than one with four classes: they read different rasters.
-**Note** *fig* — **a negative page's ALTO is synthesized here and stored nowhere.** `gt/fig/` never holds an empty file — absence is how it records "no figures", and `zones blot`, `reading gaps` and the reader dispatch all read an existing file as "this page has figures". Verified against kraken 7.0.3 rather than assumed: an empty-region ALTO parses to a `baselines` container with no regions and `BaselineSet.add` accepts it as a page with none, which is what teaches the model that most pages are empty.
+**Note** *fig* — **a negative page's ALTO is synthesized here and stored nowhere.** `gt/fig/` never holds an empty file — absence is how it records "no figures", and `views build w-figs-blotted`, `reading gaps` and the reader dispatch all read an existing file as "this page has figures". Verified against kraken 7.0.3 rather than assumed: an empty-region ALTO parses to a `baselines` container with no regions and `BaselineSet.add` accepts it as a page with none, which is what teaches the model that most pages are empty.
 **Note** *fig* — the list entries are **relative and unresolved**. Resolving follows the symlink back to `gt/fig/` and silently trains on the store instead of the work dir — `train assemble zones` records that lesson and it applies verbatim.
 **Note** *fig* — the command is **reported, not run**. Training holds the GPU for hours and belongs in your own terminal.
 **Note** *ocr* — **the raster is the blot, the exact mirror of `train assemble fig`.** That track links the raw `scans/` because the blot paints *its* target white; this one links `scans/w-figs-blotted/` because that is what `ocr predict` reads. One rule, opposite conclusions: a model is trained on the raster it will be asked to read. A line polygon abutting an inset figure — `1-283` is the standing case — is dewarped with that figure's ink in it on the raw page and with white in it on the blot. A page with no blot is refused rather than substituted.
@@ -3085,19 +2947,6 @@ against itself. `audit` re-reads the PDFs and makes a fuss if one changed.
 **Note** `unwitnessed` is **one row with a count**, not one per page. A tree cut before the chunk existed is entirely unwitnessed, and 832 identical rows would bury every finding that is about a page — but the count is stated, because a silence there would read as "every raster is witnessed".
 **Note** `swap` runs the first half of this over the tree it is about to install, against the manifest that tree carries. One check, two callers: a finding that read differently depending on who asked would be two checks.
 **Note** **a page box is in the master's space, the legacy render's, or neither**, by its size against the manifest, and all but the first gate: such a page silently misplaces every coordinate on it. It walks `migrate.STORES`, the six real stores.
-
-### scans sheet [PP-NNN...]
-**Does** whole leaves, downscaled and tiled 6×4 onto contact sheets, each tile labelled with its ref and the leaf kind `gt/zones/` rules it, if any.
-**Reads** `scans/`, `gt/zones/`'s split lists. **Writes** `review/leaves/sheets/` (derived), or `--out`. **Exit** 0.
-```
---all       every page the manifest holds
---out PATH  write elsewhere [review/leaves/sheets]
---root --json --toon --pager
-```
-**Emits** `sheets` (`sheet`, `first`, `last`, `leaves`, `ruled`).
-**Note** **for what a leaf is, never for what it says.** Blank, cover, title, contents and prose differ in shape and are told apart at a glance; nothing on a sheet is legible at type size, and `reading sheets`/`reading zoom` are the rungs for type. Sorting a new text's front matter cost one image per leaf before this; twenty-four leaves are one image now.
-**Note** **the label is the ruling, so one sheet does two jobs**: sorting leaves nobody has ruled, and auditing ones somebody has. A tile is what a reader reports against, and its label says what the store already claims.
-**Note** **6×4 at 300×430** comes to ~1870×1890 px, inside the size `reading sheets` measured as the largest image delivered unresampled. A sheet is named for its first and last ref, so two selections cannot overwrite each other. A raster missing from `scans/` is a tile saying so, never a gap, which would shift every later leaf one tile along.
 
 ---
 

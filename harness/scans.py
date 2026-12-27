@@ -1123,8 +1123,8 @@ def leaf_sheets(refs: list[str], root: Path = Path("."), out_dir: Path | None = 
     For sorting leaves by what they are (blank, cover, title, prose), never for reading:
     nothing here is legible at type size.
 
-    Each tile is labelled with its ref and the kind `gt/zones/`'s split lists rule it,
-    or the proposed one in `kinds`, with a `?`. A sheet is named for its first and last
+    Each tile is labelled with its ref and what `kinds` calls it, or without one with the
+    kind `gt/zones/`'s lists rule it. A sheet is named for its first and last
     ref. A raster missing from `scans/` is a tile saying so, since a gap would move
     every later leaf one tile along.
     """
@@ -1138,8 +1138,7 @@ def leaf_sheets(refs: list[str], root: Path = Path("."), out_dir: Path | None = 
         font = ImageFont.truetype(FONT_PATH, 20)
     except OSError:
         font = ImageFont.load_default()
-    proposed = kinds is not None
-    kinds = ({r: f"{k}?" for r, k in kinds.items()} if proposed else _leaf_kinds(root))
+    kinds = _leaf_kinds(root) if kinds is None else kinds
     per = SHEET_COLS * SHEET_ROWS
     cell_w, cell_h = TILE_W + TILE_GAP, TILE_H + TILE_LABEL_H + TILE_GAP
     rows = []
@@ -1167,12 +1166,11 @@ def leaf_sheets(refs: list[str], root: Path = Path("."), out_dir: Path | None = 
                       fill=(0, 0, 0), font=font)
             if tick:
                 tick()
-        name = f"{'proposed' if proposed else 'leaves'}-{chunk[0]}_{chunk[-1]}.png"
+        name = f"leaves-{chunk[0]}_{chunk[-1]}.png"
         path = out_dir / name
         sheet.save(path, pnginfo=provenance.png_meta(_sheet_producer(
-            "harness scans sheet", "whole leaves tiled for sorting",
-            {"scans": str(farms.SCANS), "kinds": "proposed" if proposed else "gt/zones split lists",
-             "n": len(chunk), "first": chunk[0], "last": chunk[-1]})))
+            "harness leaf sheet", "whole leaves tiled for sorting",
+            {"scans": str(farms.SCANS), "n": len(chunk), "first": chunk[0], "last": chunk[-1]})))
         rows.append({"sheet": str(path), "first": chunk[0], "last": chunk[-1],
                      "leaves": len(chunk),
                      "ruled": sum(1 for r in chunk if r in kinds)})

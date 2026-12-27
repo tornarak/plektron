@@ -73,10 +73,8 @@ def load_proposal(root: Path = Path(".")) -> dict[str, dict]:
     p = proposal_path(CAPTIONS, root)
     if not p.exists():
         raise ValueError(
-            f"no caption proposal at {p}. It is a reading of the contact sheets "
-            f"`harness fig sheets` writes, authored in one pass by the "
-            f"read-captions skill — never seeded from the store it is compared against, which "
-            f"is the witness it exists to be compared against.")
+            f"no caption proposal at {p}: a second reading of the captions, never seeded "
+            f"from gt/fig/, which it is compared against.")
     doc = json.loads(p.read_text(encoding="utf-8"))
     return dict(doc.get("lines", {}))
 
@@ -238,7 +236,7 @@ def restore(root: Path = Path("."), refs: list[str] | None = None,
 
     Refused for the whole run:
 
-      * a caption with **no decision and no reading**: `fig check` can see an absent
+      * a caption with **no decision and no reading**: `leaf check` can see an absent
         block, but not an absent caption nobody expected.
       * an **unlicensed mark** on any caption (`detectors.MARK_LICENSE`, keying spec
         §2.6), which a human pass can miss.
@@ -289,7 +287,7 @@ def restore(root: Path = Path("."), refs: list[str] | None = None,
             f"{len(holes)} caption block(s) have neither a ruling nor a reading — "
             f"{', '.join(holes[:6])}{'…' if len(holes) > 6 else ''}. A partial "
             f"restore leaves the store with holes nothing can see; read them "
-            f"first with the read-captions skill.")
+            f"first.")
     if marks:
         raise ValueError(
             f"unlicensed mark(s) on {len(marks)} caption(s): "

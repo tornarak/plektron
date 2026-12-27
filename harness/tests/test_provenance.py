@@ -23,7 +23,7 @@ def test_a_model_producer_must_name_its_model_and_hash():
 
 def test_a_rule_producer_must_not_carry_a_checkpoint():
     with pytest.raises(ValueError, match="no model and no sha256"):
-        P.Producer(step="harness fig propose", label="embedded-image placement",
+        P.Producer(step="harness leaf queue", label="embedded-image placement",
                    kind="rule", version="harness 1", model="something.safetensors")
 
 

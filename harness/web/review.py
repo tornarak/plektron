@@ -210,8 +210,7 @@ def captions_page(request: Request):
                            font=s.get("font"), font_size=s.get("font_size"),
                            box_lines=s.get("box_lines"))
     if not ctx["blocks"]:
-        raise HTTPException(404, "nothing to adjudicate — `harness fig witness` "
-                                 "reports no caption the two readings disagree on")
+        raise HTTPException(404, "nothing to adjudicate: the two readings of the captions agree")
     return templates.TemplateResponse(request, "review/issues.html",
                                       {**ctx, "base": BASE, "static": "/static"})
 

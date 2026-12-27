@@ -52,7 +52,7 @@ def test_page_dirs_does_not_read_it_as_a_page(tmp_path):
 def test_absent_proposal_says_who_writes_it(tmp_path):
     """It raises, where a page's returns `{}`: there is only one of these, so its
     absence means the pass has not run."""
-    with pytest.raises(ValueError, match="read-captions"):
+    with pytest.raises(ValueError, match="no caption proposal"):
         C.load_proposal(tmp_path)
 
 
@@ -125,7 +125,7 @@ def test_a_keyword_outside_the_closed_set_is_refused(tmp_path):
 def test_blindness_is_three_valued_because_unstated_is_not_false(
         tmp_path, declared, expected):
     """The proposal declares whether its reader saw the old captions; nothing enforces
-    it. `fig witness` reports which."""
+    it."""
     _propose(tmp_path, {KEY: "x"}, blind=declared)
     assert C.proposal_is_blind(tmp_path) is expected
 
@@ -235,7 +235,7 @@ def test_pad_zero_cuts_at_the_declared_edge(tmp_path):
 
 
 def test_only_figdesc_blocks_become_strips(tmp_path):
-    """A `GraphicZone` is a picture; `fig crops` cuts those."""
+    """A `GraphicZone` is a picture; `views build fig-crops` cuts those."""
     from harness.figures import caption_strips
 
     _fig_alto(tmp_path, "1-151", [
@@ -243,83 +243,6 @@ def test_only_figdesc_blocks_become_strips(tmp_path):
         ("fig_1-151_002", "GraphicZone-FigDesc", 400, 1000, 600, 100)])
     _raster(tmp_path, "1-151")
     assert [k for k, _, _ in caption_strips("1-151", tmp_path)] == ["1-151|002"]
-
-
-def test_the_manifest_keys_every_strip_back_to_its_sheet(tmp_path):
-    """In reading order: ref, then position down the page."""
-    from harness.figures import write_caption_sheets
-
-    _fig_alto(tmp_path, "1-151", [
-        ("fig_1-151_003", "GraphicZone-FigDesc", 400, 2000, 600, 100),
-        ("fig_1-151_002", "GraphicZone-FigDesc", 400, 1000, 600, 100)])
-    _raster(tmp_path, "1-151")
-    man = write_caption_sheets(tmp_path / "out", tmp_path)
-
-    assert man["captions"] == 2
-    assert list(man["blocks"]) == ["1-151|002", "1-151|003"]
-    for rec in man["blocks"].values():
-        assert (tmp_path / "out" / rec["sheet"]).exists()
-    assert json.loads((tmp_path / "out" / "manifest.json").read_text())["captions"] == 2
-
-
-def test_a_page_with_no_caption_block_contributes_nothing(tmp_path):
-    """`3-006` and `3-007` have a picture the book captions nowhere."""
-    from harness.figures import write_caption_sheets
-
-    _fig_alto(tmp_path, "3-006", [("fig_3-006_001", "GraphicZone",
-                                   400, 100, 600, 800)])
-    _raster(tmp_path, "3-006")
-    assert write_caption_sheets(tmp_path / "out", tmp_path)["captions"] == 0
-
-
-def test_zoom_magnifies_the_same_block_the_sheet_showed(tmp_path):
-    from harness.figures import write_caption_zoom
-
-    _fig_alto(tmp_path, "1-049", [("fig_1-049_006", "GraphicZone-FigDesc",
-                                   400, 1000, 600, 100)])
-    _raster(tmp_path, "1-049")
-    rows = write_caption_zoom("1-049|006", tmp_path / "z", tmp_path, zoom=2)
-    assert rows and rows[0]["zoom"] == 2
-    assert rows[0]["key"] == "1-049|006"
-    assert (tmp_path / "z").exists()
-
-
-def test_zoom_refuses_past_the_ceiling(tmp_path):
-    """Above 4x a magnifier shows the resampler, not the page."""
-    from harness.figures import write_caption_zoom
-
-    _fig_alto(tmp_path, "1-049", [("fig_1-049_006", "GraphicZone-FigDesc",
-                                   400, 1000, 600, 100)])
-    _raster(tmp_path, "1-049")
-    with pytest.raises(ValueError, match="past the ceiling"):
-        write_caption_zoom("1-049|006", tmp_path / "z", tmp_path, zoom=8)
-
-
-def test_zoom_needs_a_caption_key_not_a_ref(tmp_path):
-    from harness.figures import write_caption_zoom
-
-    _fig_alto(tmp_path, "1-049", [("fig_1-049_006", "GraphicZone-FigDesc",
-                                   400, 1000, 600, 100)])
-    _raster(tmp_path, "1-049")
-    with pytest.raises(ValueError, match="not a caption key"):
-        write_caption_zoom("1-049", tmp_path / "z", tmp_path)
-    with pytest.raises(ValueError, match="names no caption block"):
-        write_caption_zoom("1-049|404", tmp_path / "z", tmp_path)
-
-
-def test_zoom_takes_no_pad_where_the_sheet_takes_one(tmp_path):
-    """A zoom asks about a glyph inside the box."""
-    from PIL import Image
-
-    from harness.figures import caption_strips, write_caption_zoom
-
-    _fig_alto(tmp_path, "1-049", [("fig_1-049_006", "GraphicZone-FigDesc",
-                                   400, 1000, 600, 100)])
-    _raster(tmp_path, "1-049")
-    (_, padded, _), = caption_strips("1-049", tmp_path)
-    row, = write_caption_zoom("1-049|006", tmp_path / "z", tmp_path, zoom=1)
-    # The block is 100 px high; the zoom sheet adds a label, and no more.
-    assert 100 <= Image.open(row["sheet"]).height < padded.height
 
 
 # --------------------------------------------------------- the fold, and restore
@@ -364,7 +287,7 @@ def test_restore_writes_one_string_per_printed_line(tmp_path):
 
 
 def test_restore_refuses_a_block_with_neither_ruling_nor_reading(tmp_path):
-    """`fig check` finds an absent block, never an absent caption."""
+    """`leaf check` finds an absent block, never an absent caption."""
     _fig_alto(tmp_path, "1-086", [
         ("fig_1-086_002", "GraphicZone-FigDesc", 845, 2660, 580, 90),
         ("fig_1-086_004", "GraphicZone-FigDesc", 845, 2800, 580, 90)])

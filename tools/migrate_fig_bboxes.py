@@ -27,7 +27,7 @@ readings file still on the old ones reconciled to nothing. **That file has since
 been retired** — the ratified caption now lives on the FigDesc block it keys — so
 this script cannot be re-run even in principle, on top of the reasons above.
 
-Gate it on both sides with `uv run harness corpus figures` — 252 / 414 / 395 / 395 /
+Gate it on both sides with `uv run harness leaf check --all` — 252 / 414 / 395 / 395 /
 250 with one known unpaired caption (`2-068`, figs. 239 and 240 stacked under two
 side-by-side pictures, a real ambiguity) before and after.
 """

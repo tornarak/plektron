@@ -55,7 +55,6 @@ DOCS = [
     ".claude/agents/zones-reviewer.md",
     ".claude/skills/curate-entities/SKILL.md",
     ".claude/skills/read-b1937-page/SKILL.md",
-    ".claude/skills/read-captions/SKILL.md",
     ".claude/skills/read-leaves/SKILL.md",
     ".claude/skills/read-materials-page/SKILL.md",
     ".claude/skills/review-zones/SKILL.md",
@@ -129,10 +128,6 @@ EXPECTED_ABSENT = {
     # Written by `leaf mark --text`, once an editor overrules a model's kind.
     "config/leaf_text.txt",
     "review/_zones_claims",
-    # The caption pass's derived images (`fig sheets`, `fig zoom`), absent between
-    # passes.
-    "review/captions/sheets",
-    "review/captions/zoom",
     # Removed on purpose: a committed METS manifest is a second copy of its store's
     # shape, and goes stale. `corpus mets STORE --out DIR` builds one on demand.
     "gt/fig/METS.xml",

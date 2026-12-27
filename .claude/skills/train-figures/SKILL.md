@@ -13,7 +13,7 @@ what follows is only what differs, and the differences are not cosmetic.
     <the reported ketos invocation>                 the only slow step; runs in the user's terminal
     uv run harness train install fig CKPT           preview: scores it, refuses a swapped map
     uv run harness train install fig CKPT --commit
-    uv run harness fig predict --all                then `train score fig`
+    uv run harness leaf predict --all                then `train score fig`
 
 **Never launch the training yourself.** `assemble` reports a complete, runnable
 command with this machine's device and worker count already in it; hand it over
@@ -27,17 +27,17 @@ per-run directory load-bearing rather than tidy.
 ## Where things stand
 
 **Dormant on purpose** (the editor, 2026-12-26). Where a PDF embeds its photographs as
-images of their own, `fig propose` reads their boxes out of the file and no model is
+images of their own, `leaf queue` reads their boxes out of the file and no model is
 wanted: on *The Chukchee* it matches 357 of 414 keyed pictures, 357 of its 371 boxes
 right (some keyed boxes may have begun as proposals, so read that as an upper bound).
 This track is kept for **a book that comes as undifferentiated scans**, one flat image a
 page, where the pictures have to be found before the rest can be made bitonal, and so
 before `zones predict` or `ocr predict` has the raster it was trained on. Do not delete
-it as unused, and do not train it for a book `fig propose` can serve.
+it as unused, and do not train it for a book `leaf queue` can serve.
 
 **Not trained.** The store is complete and the training set is laid out — that is
 the whole of the state. `remark-eval` has marked 606 train / 152 eval over 758
-pages, of which 252 are positives and 506 are witnessed negatives. `fig check --all`
+pages, of which 252 are positives and 506 are witnessed negatives. `leaf check --all`
 counts the pictures and captions and reports no error.
 
 When the first run happens, record its numbers in `docs/apparatus.md` — that file
@@ -105,7 +105,7 @@ then `remark-eval` again. Today it is 3.
   installed it emits a from-scratch command, and says so — fine-tuning and random
   init are different experiments, and the one that arrives by a missing file is
   the one nobody chose.
-- **`fig predict` will not overwrite without `--force`**: an `mz/fig/` file's
+- **`leaf predict` will not overwrite without `--force`**: an `mz/fig/` file's
   processing step is the store's only witness to which model wrote it.
 
 ## Reading `train score fig`
@@ -136,11 +136,11 @@ was built, so the loop below has not been run in anger.
    positives to train on, spread across the book rather than taken from the front.
 2. `zones check --all --ink` first, so the negatives are real (see above).
 3. `remark-eval --commit`, `assemble`, train, `install --commit`.
-4. `fig predict --all`, then **open the pages in the editor**, where an `mz/fig/`
+4. `leaf predict --all`, then **open the pages in the editor**, where an `mz/fig/`
    page shows as a dashed proposal and promoting it is an explicit save.
 
 **A prediction must not reach `gt/fig/` unread**, and the reason is sharper here
-than on the zone track: `zones blot` paints `gt/fig/` boxes white into the rasters
+than on the zone track: `views build w-figs-blotted` paints `gt/fig/` boxes white into the rasters
 the *zone* segmenter trains on. A wrong figure box does not merely sit there being
 wrong — it teaches. That is also why there was never a read view over `gt/fig/`
 and `mz/fig/`, even while the zone and OCR pairs had one.

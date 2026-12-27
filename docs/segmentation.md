@@ -49,7 +49,7 @@ The second attempt narrows the claim until it is checkable. Three things change:
   `min_run_share` of the measure. Calibrated against **both** witnesses — 7 px
   worst-case over the 20 line-precise `gt/ocr` pages, 11 px over the 45 keyed by
   hand — because either alone would have missed one of the two failures.
-- **Training runs on figure-blotted rasters** (`harness zones blot`,
+- **Training runs on figure-blotted rasters** (`harness views build w-figs-blotted`,
   `scans/w-figs-blotted/`, painted **white** — `ocr blot`'s conspicuous pink and
   blue are for a human and would be a feature the model could key on). Whether a
   paragraph wraps around an illustration is a fact about the ink and not about the

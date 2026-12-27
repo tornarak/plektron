@@ -84,13 +84,6 @@ def register(cli):
              "not the silent kind. Refused with --tally, where a truncated "
              "census would be a false one")
 
-    action(g, "figures", run_figures,
-           help="reconcile the figure track — gt/fig/ against itself and "
-           "against the source PDF's own photographs. `missing` (a FigDesc "
-           "block carrying no caption text) must be empty; a total that merely "
-           "matches is not coverage, which is how two absent pages once went "
-           "unnoticed by cancelling against two zone-only ones")
-
     action(g, "provenance", run_provenance, pageable=False,
            help="what made each mz/ file, per store — files, how many record "
            "their producer, and which producers are present. Measurement: this "
@@ -263,16 +256,6 @@ def run_normalize(a) -> int:
     else:
         means = "clean — nothing to fix, nothing to write"
     return verdict(a, 1 if blocking else 0, means)
-
-
-def run_figures(a) -> int:
-    from ..figures import reconcile
-    with progress("reconciling") as tick:
-        rep = reconcile(a.root, tick=tick)
-    out(a, rep)
-    # Gates on `missing`, never on the counts: a total can match while wrong in two
-    # compensating directions.
-    return 1 if rep["missing"] else 0
 
 
 def run_provenance(a) -> int:

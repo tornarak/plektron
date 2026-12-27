@@ -220,7 +220,6 @@ every byte of this file on every page.
 | `.claude/agents/structure-patcher.md` | a band's table, list, verse or dialogue as a patch in `tei/patches/`: the contract, whole |
 | `.claude/agents/groundtruth-reader.md` | the raster→ALTO reading contract, whole — a reader's system prompt, spec transcluded |
 | `.claude/skills/rebuild-groundtruth/` | dispatching a batch of readers and accepting what they read |
-| `.claude/skills/read-captions/` | the figure-caption re-read, whole — contact sheets, and the blindness the comparison needs |
 | `.claude/skills/train-zones/` | the zone segmenter's train→score→install loop and its measured state |
 | `.claude/skills/train-figures/` | the same for the figure segmenter, dormant — trains on raw scans; its negatives |
 | `.claude/skills/train-ocr/` | the recognizer fine-tune off `gt/ocr/` — why the split unit is the page, and what the stock model is narrowly bad at |

@@ -2,7 +2,7 @@
 
 A figure block's id keys the caption on it, so `save_figs` preserves ids where
 `save_zones` re-mints them by position. Nothing downstream would catch a re-mint:
-`harness corpus figures` compares sets of id suffixes, and only the pairing would move.
+`harness leaf check --all` compares sets of id suffixes, and only the pairing would move.
 
 The geometry is `1-191`'s, where a photograph sorts above every block already there.
 """

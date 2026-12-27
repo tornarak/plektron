@@ -1915,7 +1915,7 @@ def predict_dp(ref: str, root: Path = Path("."), net=None, sha: str = "",
     blot = blot_dir(root) / f"{stem_for(ref, root)}.png"
     if not blot.exists():
         raise FileNotFoundError(
-            f"no blotted raster for {ref} at {blot} — run `harness zones blot` "
+            f"no blotted raster for {ref} at {blot} — run `harness views build w-figs-blotted` "
             "first. Predicting off the plain scan would ask the model a different "
             "question than the one it was trained on.")
     if net is None:
@@ -1983,7 +1983,7 @@ def predict(ref: str, root: Path = Path("."), net=None, sha: str = "",
     blot = blot_dir(root) / f"{stem_for(ref, root)}.png"
     if not blot.exists():
         raise FileNotFoundError(
-            f"no blotted raster for {ref} at {blot} — run `harness zones blot` "
+            f"no blotted raster for {ref} at {blot} — run `harness views build w-figs-blotted` "
             "first. Predicting off the plain scan would ask the model a different "
             "question than the one it was trained on.")
 

@@ -1,4 +1,4 @@
-"""What `fig predict` passes to `zones.load_segmenter` and to `_predict_one`.
+"""What `leaf predict` passes to `zones.load_segmenter` and to `_predict_one`.
 
 `load_segmenter` takes `(model_path, root)` and returns `(net, sha256)`; a device or a
 sha in the wrong slot raises nowhere near the mistake. There is no output to assert on,

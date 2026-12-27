@@ -421,7 +421,7 @@ def test_a_cover_comes_down_with_its_declaration(repo, tmp_path):
 
 def test_a_declared_image_with_no_crop_refuses_before_anything_builds(repo, tmp_path):
     _declare_image(repo / ONE, "one", crop=False)
-    with pytest.raises(ValueError, match="fig crops"):
+    with pytest.raises(ValueError, match="views build fig-crops"):
         build_site(repo, tmp_path / "out", jobs=1)
     assert not (tmp_path / "out" / ONE).exists()
 
