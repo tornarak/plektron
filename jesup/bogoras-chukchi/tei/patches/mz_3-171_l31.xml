@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-171" first="mz_3-171_l31" last="mz_3-171_l68" seen="481f72e0a2" status="proposed" by="model:claude-opus-5-5" note="Barter table set against dot leaders: commodity against Chukchee equivalent, the column heading a label row. The three braced alternatives are one three-line cell against 10 red foxes; the keyed leader dots stay with the commodity cell they follow.">
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-171" first="mz_3-171_l31" last="mz_3-171_l68" seen="e5714cd6b5" status="proposed" by="model:claude-opus-5-5" note="Barter table set against dot leaders: commodity against Chukchee equivalent, the column heading a label row. The three braced alternatives are one three-line cell against 10 red foxes.">
   <table>
     <row role="label"><cell/><cell>Chukchee Equivalent.</cell></row>
     <row><cell>1 pud (36 lbs. Avoirdupois) tobacco, or

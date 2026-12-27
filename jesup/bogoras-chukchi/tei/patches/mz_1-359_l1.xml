@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-359" first="mz_1-359_l1" last="mz_1-359_l71" seen="0fd8f55461" status="proposed" by="model:claude-opus-5-5" note="map's explanatory note: title and intro as paragraphs, then one two-column table (name, Russian equivalent) per italic regional heading, left page-column read down before the right; Cape Alutorsky line spans both columns; the braced Čečin Bay row holds both Russian names in one cell">
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-359" first="mz_1-359_l1" last="mz_1-359_l71" seen="6d89dc582f" status="proposed" by="model:claude-opus-5-5" note="map's explanatory note: title and intro as paragraphs, then one two-column table (name, Russian equivalent) per italic regional heading, left page-column read down before the right; Cape Alutorsky line spans both columns; the braced Čečin Bay row holds both Russian names in one cell">
   <p>EXPLANATORY NOTE.</p>
   <p>Names of native villages and other localities are given in aboriginal form with phonetic
 spelling. Names of Russian and Russianized villages are printed in the English transcription of the

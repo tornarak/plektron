@@ -33,7 +33,7 @@ witness for its turn, so `harness tei gaps` lists it until the turn is ruled.
 | mz_2-021_l23 | mz_2-021_l30 | quote | f05516bd29 | model:claude-opus-5-5 | proposed | text: a quotation opening “, keyed apart from the body |
 | mz_2-022_l3 | mz_2-022_l7 | quote | cff1b8839f | model:claude-opus-5-5 | proposed | text: a quotation opening “, keyed apart from the body |
 | mz_2-054_l14 | mz_2-054_l18 | paraphrase | c97059b9f0 | model:claude-opus-5-5 | proposed | scan: small type, no quotation marks; its note ¹ cites Jochelson, The Koryak, p. 26 |
-| mz_2-056_l28 | mz_2-056_l31 | paraphrase | 2fb54f6d06 | model:claude-opus-5-5 | proposed | scan: small type, no quotation marks; its notes cite Jochelson, The Koryak, p. 27 (²) and Schrenck (³) |
+| mz_2-056_l28 | mz_2-056_l31 | paraphrase | 5cbe67dc15 | model:claude-opus-5-6 | proposed | scan: small type, no quotation marks; its notes cite Jochelson, The Koryak, p. 27 (²) and Schrenck (³) |
 | mz_2-145_l39 | mz_2-145_l43 | quote | 68dc6e6766 | model:claude-opus-5-5 | proposed | text: a quotation opening “, keyed apart from the body |
 | mz_2-146_l3 | mz_2-146_l9 | quote | 53486723d6 | model:claude-opus-5-5 | proposed | scan: small type at the head of the page, the extract 2-145 closes on running on mid-sentence |
 | mz_2-146_l11 | mz_2-146_l14 | quote | 22a7090ce4 | model:claude-opus-5-5 | proposed | text: a quotation opening “, keyed apart from the body |
@@ -95,7 +95,7 @@ witness for its turn, so `harness tei gaps` lists it until the turn is ruled.
 | mz_3-033_l3 | mz_3-033_l24 | quote | 255588f70d | model:claude-opus-5-5 | proposed | scan: small type at the head of the page, the story 3-032 sets whole running on mid-sentence |
 | mz_3-036_l25 | mz_3-036_l30 | quote | 4eb48ad902 | model:claude-opus-5-5 | proposed | text: a quotation opening “, keyed apart from the body |
 | mz_3-040_l3 | mz_3-040_l11 | quote | 21687bc296 | model:claude-opus-5-5 | proposed | text: a quotation opening “, keyed apart from the body |
-| mz_3-054_l20 | mz_3-054_l49 | quote | eb5139db0d | model:claude-opus-5-5 | proposed | text: a quotation opening “, keyed apart from the body |
+| mz_3-054_l20 | mz_3-054_l49 | quote | e5cdd47761 | model:claude-opus-5-6 | proposed | text: a quotation opening “, keyed apart from the body |
 | mz_3-055_l3 | mz_3-055_l44 | quote | a8ecde8f66 | model:claude-opus-5-5 | proposed | scan: small type at the head of the page, the tale 3-054 closes on running on mid-sentence |
 | mz_3-067_l31 | mz_3-067_l39 | quote | cd075ed722 | model:claude-opus-5-5 | proposed | text: a quotation opening “, keyed apart from the body |
 | mz_3-069_l43 | mz_3-069_l44 | quote | 1b0d26682e | model:claude-opus-5-5 | proposed | text: a quotation opening “, keyed apart from the body |
