@@ -356,9 +356,20 @@ def _bad_words(rows: dict[tuple, dict], touched: set[tuple],
             out[k] = f"its word {r['word']} is itself a spelling of {head['word']}: name that"
         elif r["word"] and r["form"] in named:
             out[k] = "other forms name it as their word, so it cannot be a spelling"
-        elif head and r["gloss"] and r["gloss"] == head["gloss"] and (
-                r["description"] in ("", head["description"])):
-            out[k] = f"the gloss adds nothing to its word {r['word']}'s: leave it blank"
+    return out
+
+
+def _unrepeated(given: list[dict], stored: dict[tuple, dict]) -> list[dict]:
+    """Dictionary rows, a spelling's meaning blank where it is only its word's again."""
+    heads = {**{k[0]: r for k, r in stored.items()},
+             **{r["form"]: {**stored.get((r["form"],), {}), **r} for r in given}}
+    out = []
+    for r in given:
+        head = heads.get(heads[r["form"]].get("word"))
+        if head and r.get("gloss") and r["gloss"] == head.get("gloss") and (
+                r.get("description", "") in ("", head.get("description", ""))):
+            r = {**r, "gloss": "", "description": ""}
+        out.append(r)
     return out
 
 
@@ -385,6 +396,8 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
         reads = {*asked, *(("language", "language_here") if "dictionary" in rows else ())}
         for t in reads:
             after[t] = {_key(t, r): r for r in _read(d, t, book)}
+        if "dictionary" in rows:
+            rows = {**rows, "dictionary": _unrepeated(rows["dictionary"], after["dictionary"])}
         touched: dict[str, dict[tuple, bool]] = {t: {} for t in asked}   # key: was it there
         for t in asked:
             for given in rows[t]:

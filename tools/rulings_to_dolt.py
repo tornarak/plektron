@@ -23,6 +23,16 @@ from harness import rulings_db as db
 MODEL = "model:unrecorded"
 MAKER = {"llm": MODEL, "ed": "ed"}
 RANK = {"llm": "proposed", "ed": "ratified"}
+#: A model's row whose note cites this is the editor's own (the editor, 2026-12-26).
+EDITORS = "editor's ruling"
+#: Meanings put right on the way, agreed with the editor the same day: form, then the cells.
+MEANS = {
+    "qlaˊul": {"gloss": "“man” … “twenty”",
+               "description": "a man; also twenty, the count of a man's fingers and toes"},
+    "Qlaˊul": {"description": "a man's name: the word for “man”"},
+    "keiˊñɪn": {"description": "a dog's name: the word for “bear”"},
+    "Мэwэ́тчы": {"description": "the name of a bear in a tale"},
+}
 
 
 def reach(root: Path) -> tuple[set[str], set[str]]:
@@ -74,6 +84,9 @@ def main(ws: Path, commit: bool) -> int:
 
     new: dict[tuple[str, str], list[dict]] = {}
     blanked, moved = [], []
+    means_now = {unicodedata.normalize("NFD", f): {c: unicodedata.normalize("NFD", v)
+                                                   for c, v in m.items()}
+                 for f, m in MEANS.items()}
     where = {r.form: books(r.form) for r in forms}
     row = {r.form: r for r in forms}
     # A spelling needs its word in its own book.
@@ -86,7 +99,7 @@ def main(ws: Path, commit: bool) -> int:
             {"book": book, **dict.fromkeys(db.columns(table), ""), **cells})
 
     for r in forms:
-        by = old.BY_OF[r.status]
+        by = "ed" if EDITORS in r.note else old.BY_OF[r.status]
         note, remark = r.note, ""
         if m := re.search(r"; gloss: (.+)$", note):
             note, remark = note[:m.start()], m.group(1)
@@ -96,6 +109,8 @@ def main(ws: Path, commit: bool) -> int:
                 "", row[r.word].gloss_note):
             blanked.append((r.form, gloss, description))
             gloss = description = ""
+        if fix := means_now.get(r.form):
+            gloss, description = fix.get("gloss", gloss), fix["description"]
         for b in where[r.form]:
             put("language", b, form=r.form, lang=r.lang, by=MAKER[by], status=RANK[by], note=note)
             if r.word or gloss or description or r.form in needed:
@@ -104,8 +119,9 @@ def main(ws: Path, commit: bool) -> int:
     glossed: set[tuple[str, str]] = set()
     for o in overs:
         b = o["page"].rsplit("-", 2)[0]
+        who = "ed" if EDITORS in o["note"] else o["by"]
         put("language_here", b, line=o["line"], form=o["form"], lang=o["lang"],
-            by=MAKER[o["by"]], status=RANK[o["by"]], note=o["note"])
+            by=MAKER[who], status=RANK[who], note=o["note"])
         if (o["gloss"] or o["gloss-note"]) and (b, o["form"]) not in glossed:
             glossed.add((b, o["form"]))
             put("dictionary", b, form=o["form"], gloss=o["gloss"],
@@ -118,14 +134,15 @@ def main(ws: Path, commit: bool) -> int:
           f"{sum(len(v) > 1 for v in where.values())}")
     print(f"placed by script alone ({len(by_script)}): {', '.join(sorted(by_script))}")
     print(f"spellings whose word is not in their book: {lent}")
-    print(f"glosses blanked, their word's again ({len(blanked)}):")
-    for b in blanked:
-        print("  ", " | ".join(b), "| word", row[b[0]].word)
     print(f"gloss remarks moved: {moved}")
     said = [r.form for r in forms if old.BY_OF[r.status] == "llm" and "editor's ruling" in r.note]
     said += [f"{o['line']} {o['form']}" for o in overs
              if o["by"] == "llm" and "editor's ruling" in o["note"]]
-    print(f"a model's rows that cite the editor's ruling ({len(said)}): {', '.join(said)}")
+    print(f"made the editor's, their notes citing the ruling ({len(said)}): {', '.join(said)}")
+    if lost := sorted(set(means_now) - set(row)):
+        bad_means = f"no row to put right: {lost}"
+        print("STOPPED,", bad_means)
+        return 1
     print({f"{b} {t}": len(v) for (t, b), v in sorted(new.items())})
     bad = [(t, b, r["form"], why) for (t, b), v in new.items() for r in v
            if (why := db._bad_row(t, r))]
@@ -144,10 +161,10 @@ def main(ws: Path, commit: bool) -> int:
         sql = [s for t in db.TABLES for (u, _b), v in sorted(new.items()) if u == t
                for s in db._insert(t, v)]
         db._sql(at, db._commit(sql, "the old language files", "harness"))
-    return proof(roots, forms, overs, comps, {b[0] for b in blanked}, dict(moved))
+    return proof(roots, forms, overs, comps, {b[0] for b in blanked}, means_now)
 
 
-def proof(roots, forms, overs, comps, blanked, moved) -> int:
+def proof(roots, forms, overs, comps, blanked, fixed) -> int:
     """Each old row out of the database's, field by field."""
     got = {t: [r for root in roots.values() for r in db.read(root, t)] for t in db.TABLES}
     lang, dic, comp = ({(r["book"], r["form"]): r for r in got[t]}
@@ -174,8 +191,12 @@ def proof(roots, forms, overs, comps, blanked, moved) -> int:
             used["language"].add((b, r.form))
             word, gloss, description, remark = means(b, r.form)
             note = n["note"] + (f"; gloss: {remark}" if remark else "")
-            want = (r.lang, old.BY_OF[r.status], r.word, r.gloss,
-                    "" if r.form in blanked else r.gloss_note, r.note)
+            fix = fixed.get(r.form, {})
+            want = (r.lang, "ed" if EDITORS in r.note else old.BY_OF[r.status], r.word,
+                    fix.get("gloss", r.gloss), fix.get("description") or (
+                        "" if r.form in blanked else r.gloss_note), r.note)
+            if fix and r.form in blanked:
+                gloss, description = r.gloss, dic[b, r.form]["description"]
             have = (n["lang"], by_of[n["by"]], word, gloss, description, note)
             if want != have or (n["status"] == "ratified") != (n["by"] == "ed"):
                 off.append((b, want, have))
@@ -186,7 +207,7 @@ def proof(roots, forms, overs, comps, blanked, moved) -> int:
         used["language_here"].add(k)
         _w, gloss, description, _r = means(b, o["form"])
         # A form ruled everywhere too has its meaning from its own row.
-        want = (o["lang"], o["by"], o["note"]) + (
+        want = (o["lang"], "ed" if EDITORS in o["note"] else o["by"], o["note"]) + (
             (o["gloss"], o["gloss-note"]) if (b, o["form"]) not in lang else ())
         have = n and (n["lang"], by_of[n["by"]], n["note"]) + (
             (gloss, description) if (b, o["form"]) not in lang else ())

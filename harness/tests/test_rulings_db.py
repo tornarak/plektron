@@ -101,7 +101,6 @@ def test_a_bad_row_refuses_the_whole_batch(book, capsys, table, why):
 @pytest.mark.parametrize("row, why", [
     ("| ke'let | | the dead | | |", "not the book's words"),
     ("| ke'let | | | | |", "says nothing"),
-    ("| Ke'let | ke'let | spirits | | |", "adds nothing"),
     ("| ke'let | Ke'let | | | |", "itself a spelling"),
     ("| Ke'let | Uwe'len | | | |", "no row"),
 ])
@@ -124,6 +123,20 @@ def test_a_meaning_is_the_books_and_points_at_a_word(book, capsys, row, why):
         capsys.readouterr()
         assert add(book, head + row) == 1
     assert why in capsys.readouterr().out
+
+
+def test_a_spelling_that_repeats_its_words_gloss_is_blanked_without_a_word(book, capsys):
+    head = "| form | word | gloss | description | note |\n"
+    both = head + "| Ke'let | ke'let | spirits | | |\n| ke'let | | spirits | | |"
+    assert add(book, SPIRITS, both) == 0
+    assert "spirits" not in capsys.readouterr().out
+    got = rows(book, "dictionary")
+    assert (got[nfd("Keˊlet")]["gloss"], got[nfd("keˊlet")]["gloss"]) == ("", "spirits")
+    assert add(book, both) == 0                            # the same answer, given again
+    own = head + "| Ke'let | ke'let | spirits | a name | |"
+    assert run(book, "change", batch(book, own), "--by", A, "--commit") == 0
+    r = rows(book, "dictionary")[nfd("Keˊlet")]
+    assert (r["gloss"], r["description"]) == ("spirits", "a name")
 
 
 def test_a_word_with_no_meaning_yet_may_stand_for_its_spellings(book, capsys):
