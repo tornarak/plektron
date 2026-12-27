@@ -343,3 +343,36 @@ The [keˊlet](#lang-ckt), not [keˊlit](#lang-ckt), nor [Geist](#lang-de).
 
 def test_the_committed_store_checks_out():
     assert ann.check(Path("."))["ok"]
+
+
+PICTURE = """- image: file:edition/images/p.jpg
+- image-source: https://example.org/r
+- image-caption: P. A library, image 1.
+"""
+
+
+def _pictured(lines: str) -> str:
+    return GOOD.replace("\n## links", f"{lines}\n## links", 1)
+
+
+def test_a_picture_is_a_kept_file_with_its_source_and_credit():
+    rec = ann.parse(_pictured(PICTURE), "t.md")
+    assert (rec["image"], rec["image_source"], rec["image_caption"]) == (
+        "file:edition/images/p.jpg", "https://example.org/r", "P. A library, image 1.")
+
+
+@pytest.mark.parametrize("old,new,why", [
+    ("- image-caption: P. A library, image 1.\n", "", "together"),
+    ("- image: file:edition/images/p.jpg\n", "", "together"),
+    ("file:edition/images/p.jpg", "commons:P.jpg", "one the repository keeps"),
+    ("file:edition/images/p.jpg", "file:../p.jpg", "never above it"),
+    ("https://example.org/r", "javascript:x", "not an http"),
+], ids=["uncredited", "no-file", "commons", "outside", "scheme"])
+def test_a_picture_the_block_cannot_attribute_is_refused(old, new, why):
+    with pytest.raises(ann.Malformed, match=why):
+        ann.parse(_pictured(PICTURE.replace(old, new)), "t.md")
+
+
+def test_check_reports_a_picture_that_is_not_there(tmp_path):
+    _write(tmp_path, "notice", "physical-anthropology", _pictured(PICTURE))
+    assert any("p.jpg` — no such file" in e for e in ann.check(tmp_path)["errors"])

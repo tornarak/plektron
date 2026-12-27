@@ -384,3 +384,25 @@ def test_the_tellers_page_is_the_ledgers_and_only_where_a_ledger_is(client):
     assert "<h2 id='aivan'>Айванъ</h2>" in html and "Chukchee" in html
     assert "the tract" in html and "1896" in html
     assert "/edition/informants" in make().get("/edition/").text
+
+
+def test_a_picture_stands_above_the_summary_and_is_served(client):
+    from PIL import Image
+
+    root, make = client
+    p = annotation(root, "supplement", "s", summary="The prose.", links="")
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        "\n## summary", "- image: file:edition/images/p.jpg\n"
+        "- image-source: https://example.org/r\n"
+        "- image-caption: A credit.\n\n## summary"), encoding="utf-8")
+    (root / "edition" / "images").mkdir()
+    Image.new("L", (60, 40), 128).save(root / "edition" / "images" / "p.jpg")
+    c = make()
+    src = "/edition/annotation/supplement/s/image-800.jpg"
+    for url in ("/edition/page/1-021", "/edition/annotation/supplement/s"):
+        html = c.get(url).text
+        assert -1 < html.find(src) < html.find("A credit.") < html.rfind("The prose."), url
+        assert "https://example.org/r" in html
+    got = c.get(src)
+    assert got.status_code == 200 and got.headers["content-type"] == "image/jpeg"
+    assert c.get(src.replace("800", "801")).status_code == 404

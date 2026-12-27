@@ -2215,6 +2215,10 @@ requires one, so `[[people:mongoloids]]` is an entity and `[[melodiya-1974]]` is
 a link, decidable by shape and never by guess. The table is the record and the
 prose refers to it, which is the entity store's own arrangement applied to URLs.
 
+**An annotation may carry one picture**, a file the repository keeps, above its
+summary: `- image: file:edition/images/<file>`, `- image-source:` (the record's URL)
+and `- image-caption:` (the credit), all three or none.
+
 Human-authored and tracked, so `--commit` gates the three actions that write.
 
 ### annotation new ID
@@ -2240,7 +2244,7 @@ Human-authored and tracked, so `--commit` gates the three actions that write.
 **Note** singular ID and singular TARGET, because the call names one edit to one file — `proposal set`'s reason. Neither positional is a page ref, so the plural-ref rule does not reach them.
 
 ### annotation check
-**Does** the store gate: every file parses, every heading agrees with its directory and its filename, no two files claim one identity, no `.md` sits outside a class directory, every `attaches:` resolves — an id in `edition/toc.json` for `toc:`, an entry the entity store holds for `entity:` — every annotation attaches to at least one thing, every `## summary` is present and non-empty, every `## links` row can render as a markdown link, and every `[[wikilink]]` resolves. A lexicon link, `[form](#lang-ckt)`, must name a Tier-1 code and a form `gt/ocr/` attests.
+**Does** the store gate: every file parses, every heading agrees with its directory and its filename, no two files claim one identity, no `.md` sits outside a class directory, every `attaches:` resolves — an id in `edition/toc.json` for `toc:`, an entry the entity store holds for `entity:` — every annotation attaches to at least one thing, every `## summary` is present and non-empty, every `image:` is a kept file with its source and caption, every `## links` row can render as a markdown link, and every `[[wikilink]]` resolves. A lexicon link, `[form](#lang-ckt)`, must name a Tier-1 code and a form `gt/ocr/` attests.
 **Reads** `edition/annotations/`, `edition/entities/`, `edition/toc.json`, and `gt/ocr/` when some prose links a form. **Writes** — **Exit** 0 clean, 1 on any defect.
 ```
 --root --json --toon --pager

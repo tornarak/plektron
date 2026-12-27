@@ -1,6 +1,9 @@
 # person:jochelson — Waldemar Ilyich Jochelson
 
 - status: ratified
+- image: file:edition/images/amnh-AN1173079.jpg
+- image-source: https://digitalcollections.amnh.org/asset-management/2URM1T11RWDK
+- image-caption: Dina Jochelson-Brodsky and Waldemar Jochelson in their Siberian clothes, about 1900. American Museum of Natural History Library, image AN1173079.
 - link: wikidata:Q724258
 - link: wikipedia:Waldemar_Jochelson
 

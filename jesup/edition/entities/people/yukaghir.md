@@ -1,6 +1,9 @@
 # people:yukaghir — Yukaghir
 
 - status: ratified
+- image: file:edition/images/amnh-AN1117115.jpg
+- image-source: https://digitalcollections.amnh.org/asset-management/2URM1TH4MJKQ
+- image-caption: Yukaghir men, women and children, 1897–1902. American Museum of Natural History Library, image AN1117115.
 - geo: langarea:sout2750
 - link: wikipedia:Yukaghir_people
 - link: wikidata:Q720386

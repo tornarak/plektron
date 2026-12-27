@@ -1,6 +1,9 @@
 # land:st-lawrence-island — St. Lawrence Island
 
 - status: ratified
+- image: file:edition/images/amnh-AN1128569.jpg
+- image-source: https://digitalcollections.amnh.org/asset-management/2URM1TH0TRQS
+- image-caption: The end of the mountain, St. Lawrence Island, 1901. American Museum of Natural History Library, image AN1128569.
 - within: water:bering-strait
 - geo: region:st-lawrence-island
 - link: wikipedia:St._Lawrence_Island

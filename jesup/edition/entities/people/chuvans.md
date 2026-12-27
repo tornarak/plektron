@@ -1,6 +1,9 @@
 # people:chuvans — Chuvans
 
 - status: ratified
+- image: file:edition/images/amnh-AN1126798.jpg
+- image-source: https://digitalcollections.amnh.org/asset-management/2URM1THQOBR1
+- image-caption: A Chuvantzy camp. American Museum of Natural History Library, image AN1126798.
 - part-of: people:yukaghir
 - link: wikidata:Q1945649
 - link: wikipedia:Chuvans

@@ -923,6 +923,20 @@ def _new(body: dict, root: Path) -> dict:
     return _guarded(root, write)
 
 
+#: The widths an annotation's picture is served at: the block's, and the lightbox's.
+ANNOTATION_IMAGE_WIDTHS = (800, 1920)
+
+
+def annotation_picture(rec: dict, base: str = BASE) -> dict | None:
+    """What `_annotations.html`'s `picture` macro prints, or None."""
+    if not rec.get("image"):
+        return None
+    at = f"{base}/{addresses.annotation(rec['id'])}/image"
+    return {"thumb": f"{at}-{ANNOTATION_IMAGE_WIDTHS[0]}.jpg",
+            "full": f"{at}-{ANNOTATION_IMAGE_WIDTHS[-1]}.jpg",
+            "page": rec["image_source"], "caption": rec["image_caption"]}
+
+
 def annotation_blocks(recs: list[dict], store: dict,
                       base: str = BASE) -> list[dict]:
     """Annotation records → what a template prints.
@@ -943,6 +957,7 @@ def annotation_blocks(recs: list[dict], store: dict,
             "title": rec["title"],
             "status": rec["status"],
             "url": f"{base}/{addresses.annotation(rec['id'])}",
+            "image": annotation_picture(rec, base),
             "summary_html": gloss_html(
                 ann.expand_links(rec["summary"], rows), store, base),
             # `embed` is None unless the row's URL is a YouTube one.
