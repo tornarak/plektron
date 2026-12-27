@@ -75,7 +75,7 @@ def register(cli):
     p = action(g, "compounds", run_compounds, section="The edition",
                help="the first pass over compounds the print sets half in English "
                "(keˊlᴇ-husband): every hyphenated Tier-1 form with a part the "
-               "English lexicon holds, that rulings/languages/compounds.md does not "
+               "English lexicon holds, that rulings/compound.md does not "
                "rule yet. A flag, not a verdict — Chukchi has `ran` and `Ot` too. "
                "Writes nothing")
     refs_arg(p, all_="every generated page")
@@ -136,11 +136,11 @@ def register(cli):
     action(g, "rulings", run_rulings, section="The edition",
            help="every ruling `tei generate` joins whose anchor no longer "
            "resolves — a hyphen no line-end break reaches, a note line that heads "
-           "no markerless note, a form no handle is, an override whose line no "
+           "no markerless note, a form no handle is, a ruling on a place whose line no "
            "longer carries its form, a block, seam, patch, erratum, transposition "
            "or occurrence ruling whose anchor is gone. Builds every generatable "
            "page in memory and asks the generator which rulings it consulted; "
-           "writes nothing. Exit 1 on a dead override, erratum or transposition, "
+           "writes nothing. Exit 1 on a dead ruling on a place, erratum or transposition, "
            "which answer differently rather than ask again")
 
     p = action(g, "validate", run_validate, section="The edition",
@@ -445,7 +445,7 @@ def run_rulings(a) -> int:
     if r["dead"]:
         # A row names its anchor in `key`; the form in it, where it has one, comes last.
         from ..names import key_of
-        forms = {"form": 1, "override": 3, "occurrence": 3}
+        forms = {"language": 1, "language_here": 2, "occurrence": 3}
         out(a, [{**d, "names": key_of(d["key"].split(" ", forms[d["kind"]] - 1)[-1], a.root)
                  if d["kind"] in forms else ""} for d in r["dead"]], "dead", heading=True)
     if r["moved"]:

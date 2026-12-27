@@ -16,7 +16,8 @@ Dolt commit under its maker's name, in whole or not at all.
 (`written`). A file holding anything else was edited, or belongs to another git commit, and
 every write stops until someone says which side is right (`differences`, `load`).
 
-Nothing reads these tables yet: `harness/rulings.py` still reads the old ones.
+A page is built from the files alone, so a clone needs no Dolt (`harness/rulings.py` reads
+them); only a list of what is still to rule asks the database first (`standing`).
 """
 from __future__ import annotations
 
@@ -33,6 +34,7 @@ from typing import NamedTuple
 
 from . import layout
 from .atomic import write_atomic
+from .refs import ref_of_line
 from .rulings import DIR, Malformed, _lang_row, native_part
 
 STATUSES = ("proposed", "ratified")
@@ -40,7 +42,6 @@ STATUSES = ("proposed", "ratified")
 #: load may carry it.
 MAKER = re.compile(r"ed|model:[^\s:|]+")
 _OLD_MAKER = re.compile(r"ed|(?:model:)?unrecorded|model:[^\s:|]+")
-_PAGE = re.compile(r"(?<!\d)\d-\d{3}(?!\d)")
 
 
 class DbError(ValueError):
@@ -224,6 +225,17 @@ def read(root: Path, table: str) -> list[dict]:
         return _read(d, table, layout.stem(root))
 
 
+def standing(root: Path, table: str) -> list[dict]:
+    """This book's rows as they stand this minute: the database's where it is made, since a
+    round's rows reach the files only at its end, else the file's."""
+    if (home(root) / ".dolt").is_dir():
+        with _alone(root) as d:
+            _level(d, root)
+            return _read(d, table, layout.stem(root))
+    from .rulings import _stored
+    return [r for _, r in _stored(root, table)]
+
+
 def rounds(root: Path) -> list[dict]:
     with _alone(root) as d:
         return _rounds(d)
@@ -292,10 +304,10 @@ def _parse(root: Path, paths: list[Path]) -> tuple[dict[str, list[dict]], list[s
                 named, bad = r["form"], []
                 try:
                     if "line" in r:
-                        page = _PAGE.search(r["line"])
+                        page = ref_of_line(r["line"])
                         if not page:
                             raise ValueError(f"line {r['line']!r} does not say its page")
-                        r["form"] = on_line(root, page.group(), r["line"], named)
+                        r["form"] = on_line(root, page, r["line"], named)
                     else:
                         r["form"] = form(root, named)
                     if r.get("word"):
@@ -325,11 +337,11 @@ def _bad_row(table: str, r: dict) -> str:
     """Why a full row cannot stand by itself, or `""`."""
     try:
         if "lang" in r:
-            r["lang"] = _lang_row(Path(table), 0, r["form"], r["lang"], "proposed")
+            r["lang"] = _lang_row(table, r["form"], r["lang"])
         if table == "compound":
             native_part(r["form"], r["part"])
     except Malformed as e:
-        return str(e).removeprefix(f"{table}:0: ")
+        return str(e).removeprefix(f"{table}: ")
     if bad := next((c for c in columns(table) if "|" in r[c] or "\n" in r[c]), ""):
         return f"{bad} holds a | or a line break, which the file cannot"
     return ""
@@ -423,7 +435,9 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                         == (was["note"], was["status"] == "ratified")):
                     rep["same"] += 1
                     continue
-                if was and not change:
+                empty = t == "dictionary" and was and was["status"] == "proposed" and not any(
+                    was[c] for c in TABLES[t].answer)      # there for its spellings' sake
+                if was and not change and not empty:
                     said = "; ".join(f"{c} {was[c]!r}" for c in answer)
                     errors.append(f"{what}: already ruled {said} by {was['by']}, "
                                   f"{was['status']}. `ruling change` replaces a proposed row")
@@ -436,6 +450,10 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
         if touched.get("dictionary"):
             ruled = {r["form"] for t in ("language", "language_here")
                      for r in after[t].values()}
+            if {k[0] for k in touched["dictionary"]} - ruled:
+                # An entity's ratified names have its language, and no row here.
+                from .entities import alias_index, alias_langs, load
+                ruled |= set(alias_langs(alias_index(load(root))))
             for k, why in sorted(_bad_words(after["dictionary"], set(touched["dictionary"]),
                                             ruled).items()):
                 errors.append(f"dictionary {_name(root, after['dictionary'][k])}: {why}")

@@ -85,7 +85,7 @@ class Book:
         self.seams = rulings.seams(self.root)
         self.attribution = generate_rules(self.root)["attribution"]
         self.languages = rulings.languages(self.root)
-        self.overrides = rulings.language_overrides(self.root)
+        self.languages_here = rulings.languages_here(self.root)
         self.runovers = rulings.note_runovers(self.root)
         self.rules = keying.rules(self.root)
         self.errata: dict[str, list] = {}
@@ -370,7 +370,7 @@ class Book:
 
     def _native(self, token: str) -> bool:
         """Does the notation's own glyph test take this word for a native form, with no
-        ruling in `forms.md` that it is not one?"""
+        ruling in `language.md` that it is not one?"""
         form = token.strip(EDGE_PUNCT)
         ruled = self.languages.get(form)
         return (not tier2(form, self.rules) and bears_inventory(form, self.rules)
@@ -579,7 +579,7 @@ class Book:
 _BOOKS: dict[str, tuple[int, Book]] = {}
 #: What a book's text is built from, under its root and its workspace's.
 _SOURCES = ("project.json", "gt/ocr", "gt/zones", "gt/fig", "gt/lines", "llm/ocr",
-            "llm/zones", "llm/fig", "rulings", "rulings/languages", "config",
+            "llm/zones", "llm/fig", "rulings/*.md", "config",
             "edition/entities", "edition/entities/*", "data", "tei/patches")
 
 

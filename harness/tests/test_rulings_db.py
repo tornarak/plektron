@@ -169,6 +169,47 @@ def test_the_same_meaning_described_in_other_words_is_the_same_answer(book, caps
     assert "already ruled" in capsys.readouterr().out
 
 
+def test_what_is_still_to_rule_is_asked_of_the_database(book):
+    """An agent's rows count at once, though the files wait for the round to end."""
+    from harness.rulings import gloss_pending, language_pending
+    asked = lambda f: [r["form"] for r in f(book, ["1-021"])]
+    assert nfd("Uweˊlen") in asked(language_pending)
+    assert add(book, UWELEN) == 0
+    assert not (book / "rulings" / "language.md").exists()
+    assert nfd("Uweˊlen") not in asked(language_pending)
+    assert asked(gloss_pending) == [nfd("Uweˊlen")]
+
+
+def test_a_word_the_encyclopedia_gives_a_language_may_be_given_a_meaning(book, capsys):
+    from harness.tests.test_entities import entry
+    means = "| form | word | gloss | description | note |\n| Uwe'len | | | a village | |"
+    assert add(book, means) == 1
+    assert "no language" in capsys.readouterr().out
+    entry(book, "place:uelen", aliases=[("Uweˊlen", "yes", "ckt")])
+    assert add(book, means) == 0
+    assert rows(book, "dictionary")[nfd("Uweˊlen")]["description"] == "a village"
+
+
+def test_a_rounds_nets_are_cast_over_its_own_rows(book, capsys):
+    (book / "edition").mkdir(exist_ok=True)
+    assert run(book, "round", "r1", "--what", "a trial", "--commit") == 0
+    assert run(book, "add", batch(book, UWELEN), "--by", A, "--round", "r1", "--commit") == 0
+    capsys.readouterr()
+    assert run(book, "round", "r1", "--audit") == 0
+    out = capsys.readouterr().out
+    assert "rare_sorts" in out and "shared_quotes" in out
+
+
+def test_a_row_that_says_nothing_yet_is_filled_not_disputed(book):
+    """A word has a row as soon as a spelling points at it, its meaning still to come."""
+    head = "| form | word | gloss | description | note |\n"
+    assert add(book, SPIRITS, head + "| ke'let | | | | |\n| Ke'let | ke'let | | | |") == 0
+    assert add(book, head + "| ke'let | | spirits | | |", by="model:b") == 0
+    got = rows(book, "dictionary")[nfd("keˊlet")]
+    assert (got["gloss"], got["by"]) == ("spirits", "model:b")
+    assert add(book, head + "| ke'let | | a spirit | | |") == 1
+
+
 def test_one_place_is_ruled_by_its_line(book):
     here = ('| line | form | lang | note |\n'
             '| mz_1-021_l1_4 | Toy | mul | "He called Toy to the dogs" |')

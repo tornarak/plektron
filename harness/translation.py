@@ -310,10 +310,9 @@ def _has_prose(text: str, native: list[str]) -> bool:
 
 
 def _not_native(root: Path) -> frozenset[str]:
-    """The forms `rulings/languages/forms.md` rules `none`: not native, whatever their
+    """The forms `rulings/language.md` rules `none`: not native, whatever their
     glyphs (`бо̀льшимъ`, an accent on a Russian word)."""
-    from .rulings import LANG_FORMS, lang_dir
-    path = lang_dir(root) / LANG_FORMS
+    path = Path(root) / "rulings" / "language.md"
     st = path.stat() if path.exists() else None
     return _ruled_none(Path(root).resolve(), st and (st.st_mtime_ns, st.st_size))
 

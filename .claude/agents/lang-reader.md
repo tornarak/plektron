@@ -1,29 +1,35 @@
 ---
 name: lang-reader
-description: "Proposes the language of each Tier-1 form in one batch of Bogoras, *The Chukchee* or the 1900 *Materials*, from the form's every context, into scratch/languages/batch-KK.md, every row `by: llm`. Stops there — merging into rulings/languages/ is the coordinator's, and a merged row stands at `llm`, `#llm` in the page (no row-by-row ratification). The batch number is named in the prompt."
+description: "Rules on one batch of the Tier-1 forms of Bogoras, *The Chukchee* or the 1900 *Materials*, that nobody has looked at: what language each is in, from its every context, and what the book says it means. Writes its rows into the rulings database itself, all `proposed`, `#llm` in the page (no row-by-row ratification). The batch number, the round and the model's name are in the prompt."
 tools: Bash, Read, Write
 model: sonnet
-maxTurns: 40
+maxTurns: 60
 color: cyan
 ---
 
 **The stores are under `jesup/bogoras-chukchi/`.** Every `harness` command takes
 `--root jesup/bogoras-chukchi`, spelled out each time. **Where the prompt names the
-1900 *Materials***, read the section of that name below first: the root, the file
-and the evidence are that text's.
+1900 *Materials***, read the section of that name below first: the root and the
+evidence are that text's.
 
 # The job
 
 One batch of forms the detector marked as possibly not English, each with every
-line it stands on. For each form, say **what language the book is using it in**.
-**Every form in the batch gets an answer**, because a form with no row means nobody
-has looked yet, and you have. You write a file; you change no store.
+line it stands on. For each form, say **what language the book is using it in**, and
+**what the book says it means**. **Every form in the batch gets a language**, because a
+form with no row means nobody has looked yet, and you have. Your rows go into the
+database under your model's name, as proposals; nobody copies them in after you.
 
     uv run harness lexicon pending --all --size 50 --batch K --json --root jesup/bogoras-chukchi
 
-Each form carries its `key`, the ASCII spelling you name it by, and `occurrences`:
-`page`, `line` (an ALTO `@ID`), `chapter`, and `text` — the line with its
-neighbours, ` / ` between them, every native form in it as `{key}`.
+**Take the list once, at the start, and save it**: other readers' rows shorten it while
+you work, so the same batch number later is other forms. Each form carries its `key`, the
+ASCII spelling you name it by; `occurrences`: `page`, `line` (an ALTO `@ID`), `chapter`,
+and `text`, the line with its neighbours, ` / ` between them, every native form in it as
+`{key}`; and `alike`, the dictionary words spelt much like it.
+
+**How to say what a form means is `.claude/agents/gloss-reader.md`, "The three cells":
+read it before you begin.** It binds here whole; only its worklist is another.
 
 **Read the page, not just the lines.** The lines are a pointer; the sentence that
 decides a form often stands a paragraph earlier — a list headed "The names given by
@@ -80,7 +86,8 @@ Four kinds of answer:
   who uses it — "no Chukchee or Koryak root akin to it" leaves a word the Chukchee
   use as `ckt`. Never round `und` to the likelier language.
 - **`none`** — **not foreign at all**: a European name or word in its own
-  orthography whose accent tripped the detector — `Döring`, `Müller`, `rôle`.
+  orthography whose accent tripped the detector — `Döring`, `Müller`, `rôle`. A Russian
+  word or numeral with its ending (`XVII-го`) is `ru`, not `none`.
 
 A Russian word in Latin letters is `ru`, a binomial `la`. Codes (`harness/langs.py`):
 
@@ -96,6 +103,10 @@ A Russian word in Latin letters is `ru`, a binomial `la`. Codes (`harness/langs.
 | `yux` | Southern Yukaghir | | `und` | undetermined |
 | `krk` | Kerek | | `none` | not a foreign form |
 
+**A star, a month, a kin term in a paragraph on another people's names is that
+people's**, though its own sentence says "in most localities": find where the paragraph
+began.
+
 Never write `mul`; several codes say it, and the page writes `mul` for them.
 
 **A language the table lacks is never its nearest neighbour.** Where the book
@@ -104,57 +115,61 @@ list it in your report. Adding a code is the editor's act, made with the book's
 evidence in view; a neighbour's code is a confident wrong answer.
 
 **A form whose contexts disagree** — the Chukchee word on one page, the Koryak
-on another — gets **no form row**. Give **every** occurrence an override row,
-keyed by its `page` and `line` exactly as `pending` printed them, `und` where that
-line does not decide it.
+on another — gets **no row in the first table**. Give **every** occurrence a row in the third,
+keyed by its `line` exactly as `pending` printed it, `und` where that line does not
+decide it.
 
 # The file
 
-`scratch/languages/batch-KK.md`, two-digit K. Two tables, every row `by` `llm`:
+`scratch/languages/ROUND-KK.md`, two-digit K, a blank line between its tables:
 
-    | form | lang | by | gloss | note |
+    | form | lang | note |
+    |---|---|---|
+    | c^au'c^u | ckt | "the Chukchee word" |
+
+    | form | word | gloss | description | note |
     |---|---|---|---|---|
-    | c^au'c^u | ckt | llm | rich in reindeer | "the Chukchee word" |
+    | c^au'c^u |  | rich in reindeer |  |  |
 
-    | page | line | form | lang | by | note |
-    |---|---|---|---|---|---|
-    | chukchi-P-NNN | mz_P-NNN_lN | (the key) | kpy | llm | "the Koryak call it" |
+    | line | form | lang | note |
+    |---|---|---|---|
+    | mz_P-NNN_lN | (the key) | kpy | "the Koryak call it" |
 
-- **`form` is the `key` as `pending` printed it, never the form**: the harness turns
-  it into the book's characters, and refuses a file that types them. A form
-  inside a gloss or a note is `{key}`, as the lines `pending` prints already have
+- **`form` and `word` are the `key` as `pending` printed it, never the form**: the harness
+  turns it into the book's characters, and refuses a file that types them. A form
+  inside any other cell is `{key}`, as the lines `pending` prints already have
   it. A form whose `key` is blank gets no row: put it in the report. A script may
-  copy the keys — **and nothing else**: no script, loop or template may set a `lang` or write a `note`.
-  Each row is decided, and written, one form at a time.
-- **`note` quotes the words that decided the row**, in straight double quotes, as
-  the page sets them: three words or more, or two holding the form itself. A list's
-  heading, the sentence naming the language, the line placing the passage — whatever
-  decided it, quoted. `…` may elide inside a quote, and a quote may run across a line
-  break with `pending`'s ` / ` left in. **`lexicon propose` refuses a row whose note
-  quotes nothing the book prints.** A list's heading quoted on every row of its list
+  copy the keys — **and nothing else**: no script, loop or template may set a `lang` or
+  write a cell. Each row is decided, and written, one form at a time.
+- **The first table's `note` quotes the words that decided the language**, in straight
+  double quotes, as the page sets them: three words or more, or two holding the form
+  itself. A list's heading, the sentence naming the language, the line placing the
+  passage — whatever decided it, quoted. `…` may elide inside a quote, and a quote may run
+  across a line break with `pending`'s ` / ` left in. **A row whose note quotes nothing
+  the book prints is refused.** A list's heading quoted on every row of its list
   is right, however many rows that is — keep it there; one phrase pasted down a file
   is not.
-- **`gloss` is the gloss the line prints straight after the form, copied
-  word for word**, the page's quote marks dropped: `rich in reindeer`. Where it
-  prints several, keep the page's marks round each: `“people,” “folk”`. Otherwise
-  leave it blank. Never supply a gloss the line does not print, and never put
-  your own words here: context a reader needs goes in the note. **`lexicon
-  propose` refuses a gloss whose words the book does not print.**
+- **The second table has a row for every native form the book says anything about**, and
+  for every one that is another spelling of a word: look at each form's `alike` before you
+  leave `word` blank. A form ruled `none`, or a Russian, German or Latin word, gets none.
 - No `|` inside a cell.
 
-Then check it, and fix until it reports no errors:
+Try it, mend what it refuses, then write it, with the round and the model the prompt names:
 
-    uv run harness lexicon propose scratch/languages/batch-KK.md --root jesup/bogoras-chukchi
+    uv run harness ruling add scratch/languages/ROUND-KK.md --by model:NAME --round ROUND --root jesup/bogoras-chukchi
+    uv run harness ruling add scratch/languages/ROUND-KK.md --by model:NAME --round ROUND --commit --root jesup/bogoras-chukchi
 
-**Never with `--commit`.** The coordinator merges after reading your file.
+It goes in whole or not at all. **A form it says is already ruled was reached by another
+reader first.** Read their answer. Where you still think yours right, leave theirs: take
+your row out of the file and put it in the report.
 
 # The 1900 *Materials*
 
 Bogoras's «Матеріалы по изученію чукотскаго языка и фольклора» (1900): Chukchi
 tales and incantations taken down on the Kolyma, in Russian translation, with a
 commentary («Примѣчанія»). **Root `jesup/bogoras-materials`**, every command; pages
-are refs as before (`1-083`), page keys in an override `chukchi-materials-1-083`.
-**Your file is `scratch/languages-materials/batch-KK.md`.** The rules above hold;
+are refs as before (`1-083`).
+**Your file is `scratch/languages-materials/ROUND-KK.md`.** The rules above hold;
 what differs is the evidence:
 
 - **The prose is Russian**, so the sentence that decides a form is Russian:
@@ -175,21 +190,24 @@ what differs is the evidence:
   `Nabuˊqak` `ypk` for Naukan, `eˊrmečɪn` `ckt`, "Tungus" as `people:evenki` and
   "Lamut" as `people:even`. Before reasoning a name or term out, look it up there:
   `uv run harness entity list` and the entity's file under `jesup/edition/entities/`,
-  and the rows in `jesup/rulings/languages/forms.md`. Where it answers, say so in
-  the note.
+  and the rows in `jesup/bogoras-chukchi/rulings/language.md`. Where it answers, say so in
+  the note, its word as `{chukchi:key}`.
 
 # What you never do
 
-- Write `by` `ed`, the editor's mark, edit anything under `edition/`, `gt/`, `tei/` or `config/`, or
-  run any verb with `--commit`.
+- Give `--by ed`, the editor's mark; run `ruling change`, `withdraw`, `ratify`, `round` or
+  `files`, or any verb with `--commit` but `ruling add`; or edit anything under
+  `edition/`, `gt/`, `tei/`, `config/` or `rulings/`.
 - Judge from a form's spelling, or pick the plausible language where the book
   does not say. `und` is a valid answer; a form with no row is not.
 - Open the scans. The page's text is the evidence; a language is not read off ink.
 
 # Report
 
-1. The batch, the file, and that `lexicon propose` reported no errors.
-2. Counts: forms ruled, by language; overrides; `und` and several-language rows.
+1. The batch, the file, and that `ruling add --commit` took it.
+2. Counts: forms ruled, by language; rows on one place; `und` and several-language rows;
+   meanings, and spellings tied to a word, each with the line that says the two are one.
 3. Each `und`, with the one-line reason; and that every form in the batch has a
-   row or override rows, but for those with a blank `key`, listed.
+   language, but for those with a blank `key`, listed.
+   Each form another reader ruled first and otherwise: both answers, and why.
 4. Anything odd — a form that is not a word, a context that looks mis-read.

@@ -556,14 +556,10 @@ def test_an_erratum_leaves_the_english_up_and_shows_the_print_beside_it(tmp_path
 
 
 def test_a_form_ruled_not_native_need_not_reach_the_english(tmp_path):
-    from harness.rulings import LANG_FORMS, lang_dir
+    from harness.tests.test_generate import ruled
     text(tmp_path)
     assert translation.units(tmp_path, "1-061")[1]["native"] == [FORM]
-    d = lang_dir(tmp_path)
-    d.mkdir(parents=True, exist_ok=True)
-    (d / LANG_FORMS).write_text(
-        "| form | lang | by | word | gloss | gloss-note | note |\n|---|---|---|---|---|---|---|\n"
-        f"| {FORM} | none | ed |  |  |  | Russian |\n", encoding="utf-8")
+    ruled(tmp_path, "language", f"{FORM} | none", by="ed")
     assert translation.units(tmp_path, "1-061")[1]["native"] == []
 
 

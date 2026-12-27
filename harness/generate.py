@@ -759,7 +759,7 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
     infer one from a word's shape. `tier1_terms` is a floor over inventory marks and
     catches a German surname with a diaeresis (`Döring`, `1-022`) as it does a Chukchee
     form. The gate refuses a lang-less `<foreign>`, so each is a question a row in
-    `rulings/languages/` answers: a language, or `none`.
+    `rulings/language.md` answers: a language, or `none`.
 
     `@index` is the form's `tier1_terms` row, and marks the question open to the reading
     view and `validate`. Tokens are located on the line `tier1_terms` names and then
@@ -822,7 +822,7 @@ def phrase_matcher(phrases: dict[str, tuple[str, str]]) -> re.Pattern | None:
 def _phrase_spans(full: str, matcher: re.Pattern | None,
                   phrases: dict[str, tuple[str, str]], seen: set[str] | None = None
                   ) -> list[tuple[int, int, str, str]]:
-    """A `forms.md` phrase row, wherever the block prints its words in order:
+    """A `language.md` phrase row, wherever the block prints its words in order:
     `<phr resp>` round them, the words' own `<foreign>` spans nested inside. **No
     `xml:lang`**: the phrase claims only that the words are one unit, at its row's rank.
     `seen` collects the rows that matched."""
@@ -876,28 +876,27 @@ def _ruled_block(ruled: rulings.BlockRuling, inner: str) -> str:
 def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict,
                    consulted: rulings.Consulted | None = None,
                    text: Book | None = None):
-    """`(form, line index) → (lang, rank) | None`: override, then the language
+    """`(form, line index) → (lang, rank) | None`: the ruling here, then the form's own
     table, then an entity alias's language (`#mz`), else unjudged.
 
-    An override is keyed by the line's ALTO `@ID`, which `gt/ocr/` never
+    A ruling on one place is keyed by the line's ALTO `@ID`, which `gt/ocr/` never
     renumbers, so it outlives every edit but one to the line it judged.
     """
     from .entities import alias_langs
-    page = stem_for(ref, root)
     line_id = {r["index"]: r.get("line_id") for r in recs}
     from .text import book
     text = text or book(root)
-    over, forms = text.overrides, text.languages
+    here, forms = text.languages_here, text.languages
     aliases = alias_langs(ents)
 
     def lang_of(form: str, index: int) -> tuple[str, str] | None:
         form = unicodedata.normalize("NFD", form)
         # A caption is its own line id (`fig:` and its zone).
-        key = (page, index if isinstance(index, str) else line_id.get(index), form)
-        hit = over.get(key) or forms.get(form)
+        key = (index if isinstance(index, str) else line_id.get(index), form)
+        hit = here.get(key) or forms.get(form)
         if consulted is not None:
-            if key in over:
-                consulted.overrides.add(key)
+            if key in here:
+                consulted.here.add(key)
             if form in forms:
                 consulted.forms.add(form)
         if hit is not None:

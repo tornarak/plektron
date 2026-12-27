@@ -161,10 +161,10 @@ store keyed by what it judges and joined by `tei generate` on every run
 Nobody edits a page. An edit to a generated page would go stale at the next
 upstream change; a ruling keyed by what it judges outlives regeneration by
 construction. The judgements and their keys (formats in `harness/rulings.py`):
-- a form's language: the form, in the workspace's `rulings/languages/forms.md`,
-  with `overrides.md` for one occurrence set otherwise and `compounds.md` for a
-  compound half in English (`tei compounds`); `lexicon pending` lists the forms
-  no row answers;
+- a form's language: the form, `rulings/language.md`, with `language_here.md` for
+  one line that sets it otherwise and `compound.md` for a compound half in English
+  (`tei compounds`); `lexicon pending` lists the forms no row answers. These and
+  `dictionary.md` are the rulings database's files (`harness ruling`), never edited;
 - a line-end hyphen the corpus cannot decide, or a break with no hyphen
   printed: the word, `rulings/hyphens.md`;
 - foot-text with no marker: its first line's `@ID`, `rulings/notes.md`;
@@ -198,7 +198,7 @@ moved since.
 **Rank is the row's.** A model's row enters at `proposed`, names its producer
 in `by`, and renders `#llm`; a human ratifies by changing the word, and the
 page renders `#gt`, which `tei validate` re-derives from the store. The
-language rows are the `lang-reader` agent's, merged by `lexicon propose`, and
+language rows are the `lang-reader` agent's, which writes them with `ruling add`, and
 stand at `#llm` with no row-by-row review (`docs/decisions.md`, "A model's
 language ruling stands").
 
@@ -237,8 +237,8 @@ failure mode — a careless alias propagates just as widely, which is what
 `auto: no` and `licensed: false` are for, and why a proposal is inert until a
 human ratifies it.
 
-**A form's gloss** is a column of its row in `rulings/languages/forms.md`,
-the `gloss-reader` agent's at `#llm`, merged by `lexicon propose`.
+**What a form means** is its row in `rulings/dictionary.md`, at `#llm`: the
+`lang-reader` agent's with its language, or the `gloss-reader`'s after it.
 `edition/lexicon/` holds the forms an editor has noted.
 
 What is not built is the **published indices** — the toponym gazetteer, the

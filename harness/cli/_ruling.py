@@ -77,6 +77,10 @@ def register(cli):
     opt(p, "--changed", "rows_changed", type=click.IntRange(min=0), default=None, metavar="N",
         help="how many they changed or took out")
     opt(p, "--faults", default=None, metavar="TEXT", help="what kept going wrong")
+    opt(p, "--audit", is_flag=True,
+        help="the coordinator's nets over the languages the round put in: a `ckt` ruling on "
+        "a form holding a sort rare among forms ruled Chukchee, a `ckt` ruling beside another "
+        "people's name, and every quote more than three rows share. Questions, not verdicts")
     commit(p, "write the round")
 
     p = action(g, "files", run_files,
@@ -166,6 +170,13 @@ def run_round(a) -> int:
             raise click.UsageError("name the round")
         out(a, db.rounds(a.root))
         return 0
+    if a.audit:
+        from ..rulings import audit
+        # Measurement for the coordinator; it never changes the exit code.
+        for name, rows in audit(a.root, db.in_round(a.root, "language", a.id)).items():
+            out(a, with_key(rows, a.root), name, heading=True)
+        if all(v is None for v in cells.values()):
+            return 0
     if all(v is None for v in cells.values()):
         raise click.UsageError("--what opens a round, --checked-by records its check")
     for c in ("what", "faults"):

@@ -22,6 +22,9 @@ REF_RE = re.compile(r"^(\d+)-(\d+)$")
 #: The ref a page file's own name ends in, whatever text it belongs to.
 FILE_REF_RE = re.compile(r"(?:^|-)(\d+-\d+)$")
 
+#: The ref inside a line's `@ID` (`mz_1-048_l12`).
+LINE_REF_RE = re.compile(r"(?<!\d)\d-\d{3}(?!\d)")
+
 # **Where a folio may be printed, in the order it is looked for**, most trusted first:
 #
 #   RunningTitleZone  the ordinary page: the folio bare beside the head.
@@ -59,6 +62,12 @@ def parse_ref(ref: str) -> tuple[int, int]:
             "within that part), e.g. '1-048'. Bare page numbers are not page "
             "identifiers: the printed folio is not derivable from the scan index.")
     return int(m.group(1)), int(m.group(2))
+
+
+def ref_of_line(line: str) -> str:
+    """The page a line's `@ID` says it is on, or `""`."""
+    m = LINE_REF_RE.search(line)
+    return m.group() if m else ""
 
 
 def norm_ref(ref: str) -> str:

@@ -9,6 +9,7 @@ import pytest
 
 from harness import layout, lookup, names, rulings
 from harness.names import Unnamed, anywhere, expand, key_of, keyed, on_line, ordinary
+from harness.refs import ref_of_line
 from harness.tests.test_generate import lines_at, stores
 from harness.text import book
 
@@ -121,12 +122,9 @@ def test_no_two_words_of_a_book_share_a_name(root):
 
 
 @pytest.mark.parametrize("root", [CHUKCHEE, MATERIALS], ids=lambda r: r.name)
-def test_every_override_and_occurrence_row_can_be_named_on_its_line(root):
-    own = layout.stem(root)
+def test_every_ruling_on_a_place_can_be_named_on_its_line(root):
     rows = list(rulings.occurrences(root))
-    rows += [(p.removeprefix(own + "-"), ln, f)
-             for p, ln, f in rulings.language_overrides(root)
-             if p.rsplit("-", 2)[0] == own]
+    rows += [(ref_of_line(ln), ln, f) for ln, f in rulings.languages_here(root)]
     assert len(rows) > 20
     bad = []
     for ref, line, form in rows:

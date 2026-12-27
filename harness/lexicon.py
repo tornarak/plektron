@@ -2,7 +2,7 @@
 
 **A file holds only what nothing can derive**: an editor's note, and an editor's links to
 other forms. The pronunciation (`ipa.impute`), the attestations (`lookup.index`), the
-language (`rulings/languages/`) and the book's own gloss (`ids.glossary`) are derived on
+language (`rulings/language.md`) and the book's own gloss (`ids.glossary`) are derived on
 every load and must never be copied in, where they would go stale unseen. **A form with
 no file is not missing**: nobody has written about it, and its card renders in full from
 the derived half.
@@ -11,7 +11,7 @@ the derived half.
 one word two ways (`Čeˊwɪn` on 1-042, `Čeˊwin` on 1-052, ruled a real ambiguity in
 `config/marks_exempt.json`); these are two entries, and `see:` may point one at the other
 without asserting they are one word. A language in the id would leave every form
-`rulings/languages/` has not ruled unaddressable.
+`rulings/language.md` has not ruled unaddressable.
 
 **A file is named by its form's address** (`addresses.lexicon_name`), the `<stem>-<hash8>`
 its card is served at, and `check` refuses any other name. Not by its typeable key: keys
@@ -261,23 +261,25 @@ def check(root: Path = Path(".")) -> dict:
                     "ratified form of the other text. Link the form exactly as "
                     "it is printed there")
 
-    # `rulings/languages/` gives the cards their languages, so a malformed table is this
+    # `rulings/` gives the cards their languages, so a malformed table is this
     # gate's error too.
     from . import rulings
     langs: dict = {}
-    over: dict = {}
+    here: dict = {}
     try:
         langs = rulings.languages(root)
-        over = rulings.language_overrides(root)
+        rulings.dictionary(root)
+        rulings.compounds(root)
+        here = rulings.languages_here(root)
     except rulings.Malformed as e:
-        errors.append(f"{rulings.LANG_DIR}/{e}")
+        errors.append(f"{rulings.DIR}/{e}")
 
     return {"entries": len(store),
             "proposed": sum(1 for r in store.values()
                             if r["status"] == "proposed"),
             "languages": len(langs),
             "languages_proposed": sum(1 for v in langs.values() if v[1] == "proposed"),
-            "language_overrides": len(over),
+            "languages_here": len(here),
             "unkeyable": unkeyable,
             "errors": errors,
             "ok": not errors}

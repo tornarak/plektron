@@ -551,7 +551,7 @@ class Renderer:
         #: The encyclopedia, for an inline note's `[[class:slug]]` links, set as an
         #: entry's description sets them (`edition_ui.inline_html`). None: unlinked.
         self.entity_store = None
-        #: `{form: one line}` out of `forms.md` (`rulings.gloss_line`), shown on
+        #: `{form: one line}` out of `dictionary.md` (`rulings.gloss_line`), shown on
         #: a form's or a phrase's hover. The caller's cache names the table.
         self.glosses: dict[str, str] = {}
         #: Notes `_english_noted` took out of the paragraph it is setting, for

@@ -38,8 +38,8 @@ def test_the_scan_actually_reached_the_corpus(report):
         "edition/entities/ is out of scope — the store where the last drift appeared"
     assert any(s.startswith("gt/ocr/") for s in scoped), \
         "gt/ocr/ is out of scope — the store the NFD rule is chiefly about"
-    assert "../rulings/languages/forms.md" in scoped and "rulings/hyphens.md" in scoped, \
-        "the ruling stores are out of scope — forms.md held four precomposed rows " \
+    assert "rulings/language.md" in scoped and "rulings/hyphens.md" in scoped, \
+        "the ruling stores are out of scope — the language table held four precomposed rows " \
         "while this sweep reported clean"
 
 

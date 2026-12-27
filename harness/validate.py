@@ -791,7 +791,7 @@ def _rule_foreign_lang(root, q, ctx, r: Report) -> None:
     """A `<foreign>` with no `@xml:lang` is an unruled form, and an error.
 
     `harness tei generate` writes one per unruled `tier1_terms` hit precisely so
-    `rulings/languages/` has to answer each: a language, and the generator sets the form's
+    `rulings/language.md` has to answer each: a language, and the generator sets the form's
     glyphs at `#gt`; or `none`, and it unwraps. `none` is a real answer, because the
     detector fires on inventory marks and cannot tell a Chukchee form from a German
     surname (`Döring` on `1-022`).
@@ -803,7 +803,7 @@ def _rule_foreign_lang(root, q, ctx, r: Report) -> None:
         held = f"index={el.get('index')!r}" if el.get("index") else repr(span)
         r.errors.append(
             f"<foreign {held}> carries no xml:lang — language unjudged. Rule one in "
-            "`rulings/languages/`, or `none`: an inventory mark is not by itself "
+            "`rulings/language.md`, or `none`: an inventory mark is not by itself "
             "a foreign form, and a name in an ordinary European orthography is "
             "not one at all")
 
@@ -1101,8 +1101,8 @@ def _lang_claim_rank(el, name, span, resp, ctx, r: Report, ratified: bool) -> No
     in the entity store is ratified and names this language
     (`entities.alias_langs`); `#gt`, that the language table rules it so,
     ratified — for this form, or for this form on this page
-    (`rulings.languages`, `rulings.language_overrides`). An override's line is
-    not checkable from the page, which carries no line ids, so the page is.
+    (`rulings.languages`, `rulings.languages_here`). The line of a ruling on one place
+    is not checkable from the page, which carries no line ids, so the page is.
     """
     lang = el.get(XML_LANG)
     if resp is None:
@@ -1125,7 +1125,7 @@ def _lang_claim_rank(el, name, span, resp, ctx, r: Report, ratified: bool) -> No
         return
     from . import rulings
     from .entities import alias_langs
-    from .layout import stem_for
+    from .refs import ref_of_line
     root_p = Path(ctx["root"])
     form = unicodedata.normalize("NFD", "".join(el.itertext())).strip()
     if resp == RULED:
@@ -1135,19 +1135,18 @@ def _lang_claim_rank(el, name, span, resp, ctx, r: Report, ratified: bool) -> No
                 "language a rule took from the entity store, but no ratified alias "
                 "set gives this form that language alone. Regenerate the page")
         return
-    page = stem_for(ctx["page_ref"], root_p)
 
     def says(v) -> bool:
         # A ruling of several codes is `mul` on the page (`rulings.tei_lang`).
         return v is not None and v[1] == "ratified" and rulings.tei_lang(v[0]) == lang
 
     backed = says(rulings.languages(root_p).get(form)) or any(
-        k[0] == page and k[2] == form and says(v)
-        for k, v in rulings.language_overrides(root_p).items())
+        f == form and ref_of_line(line) == ctx["page_ref"] and says(v)
+        for (line, f), v in rulings.languages_here(root_p).items())
     if not backed:
         r.errors.append(
             f"PROVENANCE: <{name} xml:lang='{lang}'> {span!r} claims {resp!r} for its "
-            "language, but rulings/languages/ holds no ratified ruling of "
+            "language, but rulings/language.md and language_here.md hold no ratified ruling of "
             "this form in this language. Regenerate the page")
 
 
@@ -1631,7 +1630,7 @@ def _rule_patches(root, q, ctx, r: Report, ratified: bool) -> None:
 
 
 def _rule_phrases(root, q, ctx, r: Report, ratified: bool) -> None:
-    """A `<phr>` is a phrase row of `forms.md`, and its rank re-derives from the
+    """A `<phr>` is a phrase row of `language.md`, and its rank re-derives from the
     row: `#llm` proposed, `#gt` ratified. The text is the row's form, the page's
     line breaks inside it folded to the row's single spaces."""
     rows = None
@@ -1647,7 +1646,7 @@ def _rule_phrases(root, q, ctx, r: Report, ratified: bool) -> None:
         if resp not in (PROPOSED, ADOPTED):
             r.errors.append(f"PROVENANCE: <phr> {text!r}: resp={resp!r} — a phrase is "
                             f"{PROPOSED} or {ADOPTED}, from its row's status in "
-                            "rulings/languages/forms.md")
+                            "rulings/language.md")
             continue
         if ratified and resp == PROPOSED:
             r.worklist.append(f"unratified phrase: {text!r} still at {PROPOSED}")
@@ -1655,11 +1654,11 @@ def _rule_phrases(root, q, ctx, r: Report, ratified: bool) -> None:
             continue
         if rows is None:
             r.errors.append(f"PROVENANCE: <phr> {text!r} claims {ADOPTED}, which only "
-                            "rulings/languages/forms.md can back, and this run has no "
+                            "rulings/language.md can back, and this run has no "
                             "root to read it from")
         elif (rows.get(text) or ("", ""))[1] != "ratified":
             r.errors.append(f"PROVENANCE: <phr> {text!r} claims {ADOPTED}, but "
-                            "forms.md holds no ratified phrase of these words. "
+                            "language.md holds no ratified phrase of these words. "
                             "Regenerate the page")
 
 
