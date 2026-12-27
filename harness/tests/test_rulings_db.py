@@ -170,12 +170,11 @@ def test_the_same_meaning_described_in_other_words_is_the_same_answer(book, caps
 
 
 def test_what_is_still_to_rule_is_asked_of_the_database(book):
-    """An agent's rows count at once, though the files wait for the round to end."""
+    """An agent's rows count at once."""
     from harness.rulings import gloss_pending, language_pending
     asked = lambda f: [r["form"] for r in f(book, ["1-021"])]
     assert nfd("Uweˊlen") in asked(language_pending)
     assert add(book, UWELEN) == 0
-    assert not (book / "rulings" / "language.md").exists()
     assert nfd("Uweˊlen") not in asked(language_pending)
     assert asked(gloss_pending) == [nfd("Uweˊlen")]
 
@@ -314,11 +313,9 @@ def test_a_ruling_whose_text_has_moved_is_listed_until_it_is_made_again(two):
     assert run(two, "files", "--write", "--commit") == 0 and moved() == []
 
 
-def test_the_editors_single_rulings_write_their_file_and_no_other(two):
-    """`tei erratum`, `transpose` and `seam`: the row, ratified, and its file at once. A
-    round still going on in another table stays out of git."""
+def test_the_editors_single_rulings_write_their_file(two):
+    """`tei erratum`, `transpose` and `seam`: the row, ratified, and its file at once."""
     tei = lambda *argv: main(["tei", *argv, "--root", str(two)])
-    assert add(two, UWELEN) == 0
     say = ["erratum", "1-020", "--printed", "teh", "--line", "mz_1-020_l1_1", "--corrected"]
     assert tei(*say, "the") == 0
     assert not (two / "rulings" / "misprint.md").exists()              # only shown
@@ -326,7 +323,6 @@ def test_the_editors_single_rulings_write_their_file_and_no_other(two):
     assert tei(*say, "ten", "--commit") == 0                           # ruled again
     (e,) = rulings.errata(two).values()
     assert (e.corrected, e.rank, e.by) == ("ten", "#gt", "ed")
-    assert not (two / "rulings" / "language.md").exists()
     assert tei("seam", "1-021", "--fresh", "--note", "a new sentence", "--commit") == 0
     assert rulings.seams(two) == {"1-021": ("fresh", "ed", "a new sentence")}
     pair = ["--first", "mz_1-021_l1_1", "--second", "mz_1-021_l1_2"]
@@ -417,17 +413,73 @@ def test_only_ed_or_a_named_model_may_be_the_maker(book):
 
 def test_the_files_hold_every_row_and_load_back(book, capsys):
     assert add(book, SPIRITS, UWELEN, MEANS) == 0
-    assert run(book, "files") == 1                         # not written yet
-    assert run(book, "files", "--write", "--commit") == 0
-    assert run(book, "files") == 0
+    assert run(book, "files") == 0                         # each write writes its files
     text = (book / "rulings" / "language.md").read_text(encoding="utf-8")
     assert nfd("| Uweˊlen | ckt | model:a | proposed |") in text
     before = {t: db.read(book, t) for t in db.TABLES}
     shutil.rmtree(db.home(book) / ".dolt")                 # a clone: the files alone
-    assert run(book, "create", "--commit") == 0
-    assert run(book, "files", "--load", "--commit") == 0
+    assert run(book, "create", "--commit") == 0            # filled as it is made
     assert {t: db.read(book, t) for t in db.TABLES} == before
     assert run(book, "files") == 0
+
+
+def test_every_write_brings_its_own_files_level(book):
+    level = lambda: run(book, "files") == 0
+    text = lambda t: (book / "rulings" / f"{t}.md").read_text(encoding="utf-8")
+    assert run(book, "round", "r1", "--what", "a trial", "--commit") == 0 and level()
+    assert "| r1 | a trial |" in (db.home(book) / "round.md").read_text(encoding="utf-8")
+    assert add(book, SPIRITS, UWELEN, MEANS) == 0 and level()
+    assert "| spirits |" in text("dictionary")
+    assert run(book, "change", batch(book, UWELEN.replace("ckt", "ypk")), "--by", A,
+               "--commit") == 0 and level()
+    assert nfd("| Uweˊlen | ypk |") in text("language")
+    assert run(book, "ratify", "language", "Uwe'len", "--commit") == 0 and level()
+    assert "| ed" not in text("language") and "| ratified |" in text("language")
+    assert run(book, "withdraw", "dictionary", "Ke'let", "ke'let", "--by", A,
+               "--commit") == 0 and level()
+    assert "| form |" not in text("dictionary")            # its last rows are gone
+
+
+def test_nothing_is_put_in_a_file_without_commit_or_by_a_refused_batch(book):
+    assert run(book, "add", batch(book, UWELEN), "--by", A) == 0
+    assert add(book, SPIRITS, UWELEN.replace("ckt", "chukchee")) == 1
+    assert not (book / "rulings" / "language.md").exists()
+
+
+def test_a_write_cut_off_before_its_file_is_made_good_by_the_next(book, monkeypatch):
+    """The database first, then the file: so a file is behind, never taken for an edit."""
+    def cut(*_a, **_k):
+        raise OSError("killed")
+    with monkeypatch.context() as m:
+        m.setattr(db, "write_atomic", cut)
+        with pytest.raises(OSError):
+            db.write(book, {"language": [{"form": "x", "lang": "ckt", "note": ""}]}, A)
+    assert [f["state"] for f in db.differences(book)[0]] == ["behind"]
+    assert add(book, UWELEN) == 0
+    assert run(book, "files") == 0
+
+
+def test_making_the_tables_a_database_lacks_loads_their_files_and_no_edit(book):
+    assert add(book, UWELEN, SPIRITS, MEANS) == 0
+    with db._alone(book) as d:
+        db._sql(d, "drop table dictionary; delete from `written` where file like "
+                   "'%dictionary.md'; call dolt_commit('-Am', 'an older database');")
+    p = book / "rulings" / "language.md"
+    p.write_text(p.read_text(encoding="utf-8").replace("ckt", "ypk"), encoding="utf-8")
+    assert run(book, "create", "--commit") == 0
+    assert len(db.read(book, "dictionary")) == 2
+    assert {r["lang"] for r in db.read(book, "language")} == {"ckt"}
+
+
+def test_a_database_that_cannot_be_filled_says_so(book, capsys):
+    assert add(book, UWELEN) == 0
+    p = book / "rulings" / "language.md"
+    p.write_text(p.read_text(encoding="utf-8").replace("proposed", "certain"),
+                 encoding="utf-8")
+    shutil.rmtree(db.home(book) / ".dolt")
+    capsys.readouterr()
+    assert run(book, "create", "--commit") == 1
+    assert "certain" in capsys.readouterr().out
 
 
 def test_a_hand_edit_stops_every_write_until_someone_chooses(book, capsys):

@@ -261,7 +261,7 @@ def _alone(root: Path) -> Iterator[Path]:
     d = home(root)
     if not (d / ".dolt").is_dir():
         raise DbError(f"no rulings database at {d}: `harness ruling create --commit` makes "
-                      "it, and `harness ruling files --load --commit` fills it from the files")
+                      "it and fills it from the files")
     with open(d / ".dolt" / "harness.lock", "w") as f:
         fcntl.flock(f, fcntl.LOCK_EX)
         yield d
@@ -683,14 +683,14 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
             what = ", ".join(f"{t} {len(touched[t])}" for t in asked if touched[t])
             _sql(d, _commit(sql, f"{f'round {round_}: ' if round_ else ''}"
                                  f"{'change ' if change else ''}{book} {what}", by))
+            _put_out(d, root, book, [t for t in asked if touched[t]])
             rep["committed"] = True
     return rep
 
 
 def rule(root: Path, table: str, row: dict, by: str = "ed", commit: bool = True,
          put: bool = True) -> dict:
-    """One ruling made or replaced, and its file written: what the commands that rule a
-    single thing do. The row as it now stands, with the one it replaced as `was`. Without
+    """One ruling made or replaced: what the commands that rule a single thing do. The row as it now stands, with the one it replaced as `was`. Without
     `put` a row already there is refused, not replaced."""
     k = key(table, row)
     was = next((r for r in read(root, table) if key(table, r) == k), None)
@@ -699,8 +699,6 @@ def rule(root: Path, table: str, row: dict, by: str = "ed", commit: bool = True,
     rep = write(root, {table: [row]}, by, commit=commit, put=put)
     if rep["errors"]:
         raise Malformed("; ".join(rep["errors"]))
-    if commit:
-        write_files(root, only=_books(root)[layout.stem(root)] / DIR / f"{table}.md")
     return {**row, "by": by, "status": "ratified" if by == "ed" else "proposed",
             "was": was, "committed": commit}
 
@@ -787,6 +785,7 @@ def ratify(root: Path, table: str, names: list[str], commit: bool = True) -> dic
         if done:
             _sql(d, _commit([_update(table, r) for r in rows],
                             f"ratify {layout.stem(root)} {table} {len(rows)}", "ed"))
+            _put_out(d, root, layout.stem(root), [table])
     return {"ratified": len(rows), "errors": errors, "committed": done}
 
 
@@ -811,6 +810,7 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
         if done:
             _sql(d, _commit([f"delete from `{table}` where {_where(table, r)};" for r in rows],
                             f"withdraw {layout.stem(root)} {table} {len(rows)}", by))
+            _put_out(d, root, layout.stem(root), [table])
     return {"withdrawn": len(rows), "errors": errors, "committed": done}
 
 
@@ -862,6 +862,7 @@ def set_round(root: Path, id_: str, by: str = "harness", commit: bool = True,
             _sql(d, _commit([f"replace into `round` ({', '.join(_ROUND)}) values "
                              f"({', '.join(_q(row[c]) for c in _ROUND)});"],
                             f"{'check' if was else 'open'} round {id_}", by))
+            _put_out(d, root, "", ["round"])
     return {**shown, "committed": bool(done)}
 
 
@@ -999,43 +1000,54 @@ def _said(r: dict | None, cols: list[str]) -> str:
     return "no row" if r is None else "; ".join(f"{c} {r[c]}" for c in cols if r[c] != "")
 
 
-def write_files(root: Path, force: bool = False, commit: bool = True,
-                only: Path | None = None) -> list[str]:
-    """Write out every file the database has gone on from, or that one; the paths
-    written."""
+def _put_out(d: Path, root: Path, book: str, tables: list[str]) -> None:
+    """Write out the files a write has just made old. After its commit, never before: cut
+    off here, a file is behind, and is brought level by the next write of its table."""
+    at = {tb: path for path, tb in _files(root).items()}
+    _put(d, root, [at[t, book] for t in tables])
+
+
+def _put(d: Path, root: Path, paths: list[Path]) -> None:
+    sql = []
+    for path in paths:
+        table, book = _files(root)[path]
+        grid = _rendered(d, table, book)
+        prose = _split(path)[0] or (_ROUND_HEAD if table == "round" else TABLES[table].head)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_atomic(path, f"{prose}\n\n{grid}".rstrip("\n") + "\n")
+        sql.append(_wrote(root, path, grid))
+    if sql:
+        _sql(d, _commit(sql, "files written", "harness"))
+
+
+def write_files(root: Path, force: bool = False, commit: bool = True) -> list[str]:
+    """Write out every file that is not as the database has it; the paths written. A
+    repair: each write puts out its own files (`_put_out`)."""
     with _alone(root) as d:
         if not force:
             _level(d, root)
-        done, sql = [], []
-        for path, _ in list(_states(d, root)):
-            if only is not None and path != only:
-                continue
-            table, book = _files(root)[path]
-            grid = _rendered(d, table, book)
-            prose = _split(path)[0] or (_ROUND_HEAD if table == "round"
-                                        else TABLES[table].head)
-            if commit:
-                path.parent.mkdir(parents=True, exist_ok=True)
-                write_atomic(path, f"{prose}\n\n{grid}".rstrip("\n") + "\n")
-            sql.append(_wrote(root, path, grid))
-            done.append(_rel(root, path))
-        if commit and sql:
-            _sql(d, _commit(sql, "files written", "harness"))
-    return done
+        paths = [p for p, _ in _states(d, root)]
+        if commit:
+            _put(d, root, paths)
+    return [_rel(root, p) for p in paths]
 
 
 def _wrote(root: Path, path: Path, grid: str) -> str:
     return f"replace into `written` values ({_q(_rel(root, path))}, {_q(_sha(grid))});"
 
 
-def load(root: Path, commit: bool = True) -> tuple[list[str], list[str]]:
+def load(root: Path, commit: bool = True, new: bool = False) -> tuple[list[str], list[str]]:
     """Make the database say what the files that were edited say: `(files, errors)`. A file
-    the database has only gone on from is left alone, so nothing newer is undone."""
+    the database has only gone on from is left alone, so nothing newer is undone. `new` takes
+    only the files the database has never seen, which is what filling it is."""
     errors: list[str] = []
     sql: list[str] = []
     done = []
     with _alone(root) as d:
+        seen = {r["file"] for r in _sql(d, "select file from `written`;")} if new else set()
         for path, _ in _states(d, root, only_moved=True):
+            if _rel(root, path) in seen:
+                continue
             table, book = _files(root)[path]
             rows, bad = _file_rows(path, table, book)
             errors += bad

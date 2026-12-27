@@ -23,8 +23,8 @@ def register(cli):
 
     p = action(g, "create", run_create,
                help="make the workspace's database at rulings/.dolt, or add the tables it "
-               "lacks. A clone runs this and then `ruling files --load`")
-    commit(p, "make it")
+               "lacks, and fill it from the files in git it has never seen. All a clone runs")
+    commit(p, "make and fill it")
 
     for name, fn, what in (
             ("add", run_add, "put a batch of new rows in, whole or not at all. The same answer "
@@ -85,8 +85,8 @@ def register(cli):
 
     p = action(g, "files", run_files,
                help="the files git holds, against the database: which are behind it and which "
-               "were edited, row by row. `--write` brings the files level, `--load` the "
-               "database")
+               "were edited, row by row. Every write puts its own files out, so this is for "
+               "repairs: `--write` brings the files level, `--load` the database")
     opt(p, "--write", is_flag=True, help="write out every file the database has gone on from")
     opt(p, "--load", is_flag=True, help="take the rows of every file that was edited")
     opt(p, "--force", is_flag=True,
@@ -116,10 +116,15 @@ def _unlevel(a, fn) -> int:
 def run_create(a) -> int:
     d = db.home(a.root)
     there = (d / ".dolt").is_dir()
+    done, errors = [], []
     if a.commit:
         db.create(a.root)
-    out(a, {"database": str(d), "was_there": there, "committed": a.commit})
-    return 0
+        done, errors = db.load(a.root, new=True)
+    out(a, {"database": str(d), "was_there": there, "files_loaded": 0 if errors else len(done),
+            "committed": a.commit})
+    if errors:
+        out(a, [{"error": e} for e in errors], "errors", heading=True)
+    return 1 if errors else 0
 
 
 def _batch(a, change: bool) -> int:

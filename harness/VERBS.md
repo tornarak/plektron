@@ -1854,8 +1854,7 @@ every judgement about a book that `tei generate` joins, the book in every key, a
 rounds of agents. Its tables: `language`, `dictionary`, `language_here`, `compound`,
 `entity_link`, `misprint`, `line_swap`, `band`, `hyphen`, `page_join`, `note_runover`,
 `as_printed`, `figure_number`, `editorial_note`; what each says is at the head of its file. **Pages and the lexicon are built from its files in
-git**, a text's `rulings/<table>.md`, which `ruling files --write` brings level at a round's
-end, and `tei seam`, `tei erratum`, `tei transpose` and `translation note` at once for the one they write; only
+git**, a text's `rulings/<table>.md`, which every write puts out as it is made; only
 `lexicon pending` and a round's `--audit` ask the database.
 
 A row is `proposed`, or `ratified` by the editor, and `by` says who made it. A TABLE is one
@@ -1870,10 +1869,10 @@ first one's database.
 or another commit's file: exit 1, until `ruling files` has been told which side is right.
 
 ### ruling create
-**Does** makes the database, or adds the tables it lacks. In a clone, `ruling files --load --commit` then fills it.
-**Reads** nothing. **Writes** `rulings/.dolt`, with `--commit`; not in git. **Exit** 0.
+**Does** makes the database, or adds the tables it lacks, and fills it from the files in git it has never seen: all a clone runs. A file it has written before is left alone, edited or not (`ruling files --load`).
+**Reads** the files. **Writes** `rulings/.dolt`, with `--commit`; not in git. **Exit** 0; 1 where a file's row is refused, and then nothing is loaded.
 ```
---commit  make it; report otherwise
+--commit  make and fill it; report otherwise
 --root --json --toon --pager
 ```
 
@@ -1951,7 +1950,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 ```
 
 ### ruling files
-**Does** the files git holds, `rulings/<table>.md` in each text and `rulings/round.md` in the workspace, against the database: `behind`, the database having gone on since, or `edited`, holding what it never wrote; and each row they part on. `--write` brings the files level, run when a round ends; `--load` the database, from the edited files alone. The prose above a table is the file's own, and is kept.
+**Does** the files git holds, `rulings/<table>.md` in each text and `rulings/round.md` in the workspace, against the database: `behind`, the database having gone on since, or `edited`, holding what it never wrote; and each row they part on. Every write puts its own files out, so this is for repairs: `--write` brings the files level; `--load` the database, from the edited files alone. The prose above a table is the file's own, and is kept.
 **Reads** the files, the database. **Writes** the files (`--write`) or the database (`--load`), with `--commit`. **Exit** 0; 1 where any file is out of step, a file's row is refused, or `--write` meets an edited file.
 ```
 --write   write out every file the database has gone on from

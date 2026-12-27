@@ -2842,8 +2842,7 @@ over from glyphs. A form the reader cannot decide stays unjudged.
 sends every reader at once, each with its batch number, the round and the model it is, and
 when they are done reads their rows (`ruling list --round ID`) beside `ruling round ID
 --audit`, puts right what is wrong with `ruling change`, records the check (`--checked-by`,
-how many rows were read and changed, what kept going wrong), and writes the files out
-(`ruling files --write --commit`). A check raises no row's status. A round to try the
+how many rows were read and changed, what kept going wrong). A check raises no row's status. A round to try the
 readers out runs on a clone, which has a database of its own.
 
 ### The address, and why it is not the key
