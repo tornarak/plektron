@@ -11,7 +11,6 @@ whichever store answers for the page.
 """
 from __future__ import annotations
 
-import re
 import sys
 from pathlib import Path
 
@@ -36,7 +35,6 @@ from ..render import progress
 from ._common import (
     action,
     add_jobs,
-    arg,
     group,
     one_page_only,
     opt,
@@ -104,35 +102,6 @@ def register(cli):
 
     # **The pattern must be declared before the refs**: `ref` is variadic, and click hands
     # a variadic everything it can reach.
-    p = add("grep", help="lines matching a regular expression, across whichever "
-            "pages are named — the corpus text search `ocr lines --all | rg` was "
-            "standing in for. The pattern is normalized to NFD before it "
-            "compiles, so a composed character pasted from anywhere matches the "
-            "decomposed text the store holds. **`grep` over the store's files "
-            "is not this and will lie to you**: ALTO holds one word per "
-            "`<String CONTENT=…>`, so a form the page prints sits in the file "
-            "as several attributes with markup between them, and a literal "
-            "search for it returns a clean zero that reads as *the corpus does "
-            "not print this*. This assembles the line before matching")
-    arg(p, "pattern", metavar="PATTERN")
-    _store(refs_arg(p, all_="every page the store read holds"))
-    opt(p, "-s", "--case-sensitive", is_flag=True,
-        help="match case exactly. Folding is the default: a search is for "
-             "whether the corpus prints a thing at all, and a form sought at "
-             "the head of a sentence, in a heading, or mid-line differs by "
-             "case alone. Reach for this where the case itself is the question")
-    opt(p, "--context", type=int, default=0, metavar="N",
-        help="lines of surrounding text per hit, on `reading lookup --context`'s "
-             "reasoning — a form alone is a string, a form in its line is a "
-             "sense. Context rows carry hit=false [0]")
-
-
-
-
-
-
-
-
     # **No `--all` on the image writers, deliberately**: crops and sheets are expensive, and
     # a reading pass wants them for the page it is on. `--out` is why they need
     # `one_page_only`: a second ref would overwrite the first page's files.
@@ -367,47 +336,6 @@ def run_text(a) -> int:
         if len(pages) > 1:
             print(f"# {r}")
         print(emit_lines(lines))
-    return 0
-
-
-def run_grep(a) -> int:
-    import unicodedata
-
-    # NFD, as the store is: a composed `č` would match nothing and report a clean negative.
-    # Never NFKC, which destroys two inventory glyphs (CLAUDE.md, "Encoding").
-    pattern = unicodedata.normalize("NFD", a.pattern)
-    try:
-        rx = re.compile(pattern, 0 if a.case_sensitive else re.IGNORECASE)
-    except re.error as e:
-        raise ValueError(f"{a.pattern!r}: not a regular expression — {e}") from None
-    if a.context < 0:
-        raise ValueError("--context: a count of lines, so not negative")
-
-    refs = _store_refs(a)
-    rows: dict[tuple[str, int], dict] = {}
-    hits = read = 0
-    with progress("searching") as tick:
-        for r in ptrack(refs, tick):
-            recs = _keyed_lines(a, r)
-            read += len(recs)
-            for i, rec in enumerate(recs):
-                if not rx.search(rec["text"]):
-                    continue
-                hits += 1
-                lo = max(0, i - a.context)
-                for j in range(lo, min(len(recs), i + a.context + 1)):
-                    # One row per line where context windows overlap, and a line that is
-                    # both a hit and another hit's context stays a hit.
-                    key = (r, int(recs[j]["index"]))
-                    if j == i or key not in rows:
-                        rows[key] = {"ref": r, "index": recs[j]["index"],
-                                     "zone": recs[j]["zone"], "hit": j == i,
-                                     "text": recs[j]["text"]}
-    # **The scope row prints on every run, empty result or not**: only `pages`/`store` tell
-    # "the corpus does not say this" from "the pages searched do not".
-    out(a, [{"pattern": a.pattern, "store": _store_dir(a), "pages": len(refs),
-             "lines": read, "hits": hits}], name="scope", heading=True)
-    out(a, list(rows.values()), name="matches", heading=True)
     return 0
 
 

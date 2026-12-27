@@ -39,6 +39,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `edition/page-img/` | an editor's own version of a whole leaf, `edition/fig-img/`'s doctrine one level up. Resolved by `edition_ui.leaf_source`, **reading view only and ruled leaves only** (any `LEAF_KINDS` member, not `map` alone). **Derived but tracked**, `edition/geo/`'s split: `1-361`'s master is ChaiNNer work no script here rebuilds | by hand |
 | `mz/page-img/` | what a leaf is *delivered* as — an anti-aliased linework PNG over a colour JPEG at a third scale, Mixed Raster Content. Derived and gitignored, `tei/`'s pages' disposition; `edition_ui.leaf_layers` returns both or neither | `tools/build_leaf_layers.py` |
 | `mz/names.json` | the words of the book's text by key, so that loading a file that names one need not read every page (`names.py`). Derived, ignored | whatever reads a key first |
+| `mz/text.json` | the book's text by passage, so that a search need not build it (`search.py`). Derived, ignored | `text grep` |
 | `edition/geo/` | the compiled shape store the atlas draws: watersheds, language areas, coastline, `+ index.json SOURCES.md`. **Derived but tracked** — its sources are outside the repository, so a clone cannot rebuild it | `tools/build_geo.py --commit` |
 | `data/pdf_images.json` | the source PDFs' own embedded-image geometry: each page's master, the photographs on it, the shift from the legacy render space, and `_sources`, which digests the PDFs themselves. **Derived but tracked**, `edition/geo/`'s split and for its reason. The one witness to a figure's place that no person and no model produced | `scans extract --all --commit` |
 | `review/<ref>/` | `proposal.json` + `decision.json` authored; crops/sheets/zoom/html derived | `reading set`, `reading answer`, `ocr crops`, `reading zoom` |
@@ -623,6 +624,11 @@ report-only, because it is a human ruling.
 **`text.py`** — the one text of a book, built from the lines: `Book(root).page(ref)`,
 and `unaccounted`, the check that puts it back together. The page is built from it;
 `docs/text.md` says what still joins for itself.
+
+**`search.py`** — the search over that text, and over the lines as printed (`text grep`).
+
+**`kept.py`** — what is gathered from the whole of a text (`mz/names.json`,
+`mz/text.json`), kept on disk until the text or the code changes.
 
 **`hyphens.py`** — the evidence for a line-end hyphen nobody has ruled: how the
 workspace's books print the word's two halves elsewhere (`text hyphens`).

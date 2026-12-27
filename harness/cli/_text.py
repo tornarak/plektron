@@ -5,7 +5,7 @@ import sys
 
 from ..parallel import ptrack
 from ..render import progress
-from ._common import action, group, opt, out, page_refs, refs_arg
+from ._common import action, arg, group, opt, out, page_refs, refs_arg
 
 
 def register(cli):
@@ -18,6 +18,21 @@ def register(cli):
     opt(p, "--words", is_flag=True,
         help="one row per word instead: what it reads, where it is printed, the "
         "join's verdict, and the print where an erratum corrected it")
+    p = action(g, "grep", run_grep, anywhere=True,
+               help="find a regular expression in the finished text of every book: words "
+               "a line end broke are whole, misprints corrected, notes and captions in. A "
+               "paragraph is one string, so a phrase is found across a line or a page and "
+               "^ is a paragraph's start. A native form may be given by its key, as "
+               "{ke'let}. --root keeps to one book, refs to those pages. Writes nothing "
+               "that is tracked")
+    arg(p, "pattern", metavar="PATTERN")
+    refs_arg(p, extra="; none is every page")
+    p.params[-1].required = False
+    opt(p, "-s", "--case-sensitive", is_flag=True,
+        help="match case exactly; a search ignores it otherwise")
+    opt(p, "--print", "printed", is_flag=True,
+        help="search the lines as they stand on the page instead, each by itself, "
+        "misprints and running heads included")
     p = action(g, "check", run_check,
                help="the gate: puts each page's words back and compares them with "
                "its lines. Exit 1 on a character unaccounted for or a correction "
@@ -66,6 +81,20 @@ def run_show(a) -> int:
                       "join": w.get("join", ""), "printed": w.get("sic", "")}
                      for w in b["words"]]
     out(a, rows)
+    return 0
+
+
+def run_grep(a) -> int:
+    from ..layout import repo_root, texts
+    from ..search import grep
+    roots = [a.root] if a.root else texts(repo_root())
+    got = grep(roots, a.pattern, page_refs(a), a.case_sensitive, a.printed)
+    # The scope whatever was found: only it tells "the book does not say this" from "the
+    # pages searched do not".
+    out(a, got["scope"], "scope", heading=True)
+    if got["spelled"]:
+        out(a, got["spelled"], "spelled", heading=True)
+    out(a, got["matches"], "matches", heading=True)
     return 0
 
 

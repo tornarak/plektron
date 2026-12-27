@@ -99,7 +99,7 @@ says it worse. **Where there is no common parent, two claims are the right shape
 `person:maydell` and `source:maydell-1893`, `being:raven` and `taxon:corvus-corax` — and the
 mode on each row then matters less than that every sense is minted: the card lists
 exactly the entries claiming the form, so **a sense with no entry is a sense the card
-leaves out**. Read the form's concordance (`harness ocr grep`), not its alias note, to
+leaves out**. Read the form's concordance (`harness text grep`), not its alias note, to
 find them all. A citation still resolves a surname to the work (`docs/edition.md`
 §"The siglum is a name").
 

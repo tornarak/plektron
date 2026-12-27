@@ -140,11 +140,12 @@ GLOBAL_NAMES = ("root", "json", "toon", "pager")
 REPO_GROUPS = frozenset({"agents", "site", "verbs"})
 
 
-def _namespace(ctx, group_name: str, action_name: str, kw: dict):
+def _namespace(ctx, group_name: str, action_name: str, kw: dict, anywhere: bool = False):
     """The parsed arguments as one object, the shape every `run_*` already reads.
 
     Parameter names are click's own, `all` and `json` included. A usage error where no
-    text's stores can be resolved, except for `REPO_GROUPS`.
+    text's stores can be resolved, except for `REPO_GROUPS`, and for an action declared
+    `anywhere`, whose `root` is None unless `--root` named one.
     """
     a = SimpleNamespace(group=group_name, action=action_name,
                         **{k: v for k, v in kw.items() if k not in GLOBAL_NAMES})
@@ -161,6 +162,8 @@ def _namespace(ctx, group_name: str, action_name: str, kw: dict):
     a.json, a.toon, a.pager = bool(a.json), bool(a.toon), bool(a.pager)
     if group_name in REPO_GROUPS:
         a.root = Path(a.root) if a.root else repo_root()
+        return a
+    if anywhere and not a.root:
         return a
     try:
         a.root = project_root(Path(a.root) if a.root else None)
@@ -186,19 +189,20 @@ def group(cli: cloup.Group, name: str, help: str,
 
 
 def action(grp: cloup.Group, name: str, func, *, help: str, pageable: bool = True,
-           section: str | None = None,
+           section: str | None = None, anywhere: bool = False,
            constraints: tuple[BoundConstraintSpec, ...] = ()) -> cloup.Command:
     """Declare one action: its name, its handler, its help, and the four globals.
 
     Returns the `cloup.Command`, for a caller to hang parameters on with `arg`/`opt`.
 
     `pageable=False` is for actions that print a URL and then block on a server: they
-    refuse `--pager`, which would hide the URL. Every action gets the `--json`/`--toon`
+    refuse `--pager`, which would hide the URL. `anywhere` is for one that works on every
+    text unless `--root` names one. Every action gets the `--json`/`--toon`
     exclusivity without asking.
     """
     @click.pass_context
     def callback(ctx, **kw):
-        a = _namespace(ctx, grp.name, name, kw)
+        a = _namespace(ctx, grp.name, name, kw, anywhere)
         a._pageable = pageable
         # The mode is resolved before the pager can replace `sys.stdout`
         # (`render.mode`), and the flush runs whatever the exit code is, since a failed
@@ -609,6 +613,8 @@ RENAMED_ACTIONS = {
     ("ocr", "remark-eval"): "train remark-eval ocr",
     ("ocr", "assemble"): "train assemble ocr",
     # The page-reading commands, one group since 2026-12-27.
+    ("ocr", "grep"): "text grep PATTERN  (every book, every page; the lines as printed: "
+                     "--print)",
     ("ocr", "gaps"): "reading gaps",
     ("ocr", "split"): "reading split",
     ("ocr", "move"): "reading move",

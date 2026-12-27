@@ -564,7 +564,7 @@ def check(root: Path = Path("."), tick=None) -> dict:
                 errors.append(
                     f"{where}: `[{form}](#lang-{code})` — no such form in "
                     f"gt/ocr/, so its lexicon card would be empty. Copy the form "
-                    f"from the page (`ocr grep`), mark for mark")
+                    f"from the page (`text grep`), mark for mark")
 
         # A shelf may hold more than the summary discusses, so this is a row in
         # the report and never a gate.

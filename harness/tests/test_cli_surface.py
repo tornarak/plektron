@@ -323,6 +323,7 @@ NO_ALL_OK = {
         "one kind for the whole book is not a ruling anyone means, and a leaf "
         "kind clears every keyed page it names — `zones delete`'s reason",
     ("leaf", "answer"): "the editor's word on leaves they have looked at",
+    ("text", "grep"): "with no refs it searches every page: see STAR_WITHOUT_ALL_OK",
     ("tei", "state"):
         "`tei ledger` IS the corpus form, and a second spelling of one report is "
         "how two answers to one question start to drift",
@@ -377,6 +378,7 @@ def test_a_plural_action_has_a_corpus_form_unless_declared_otherwise(parser_surf
 # Actions whose empty invocation is a cheap default and not a sweep of the corpus.
 STAR_WITHOUT_ALL_OK = {
     ("verbs", "show"): "lists the action names; touches no store",
+    ("text", "grep"): "a search of everything is what it is for, and reads one kept file",
     ("reading", "queue"): "refused without --order, whose no refs is every unread page",
     ("ruling", "review"): "refused: it takes named rows or a --round",
     ("find", "authority"): "lists edition/authorities.json; walks no store",

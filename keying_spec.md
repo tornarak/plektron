@@ -406,7 +406,7 @@ says only what the count says.
    it. In every other position the dot is a large majority and not a constant:
    a bare `g` there is a reading to make, never a default. `detectors.SUFFIX_MARK_DROPS`
    flags a bare token ending `-gɪ`/`-gɪn`/`-gɪt` in `reading check`, report-only.
-   Recompute: `harness ocr grep 'g̣ɪ[nt]' --all --store gt` against `'gɪ[nt]'`
+   Recompute: `harness text grep --print 'g̣ɪ[nt]' --root jesup/bogoras-chukchi` against `'gɪ[nt]'`
    (under NFD the second matches only the undotted form); `harness reading counts marks`
    for the overall share. *Attested:* `3-006` L19 `yaraˊ-tɵˊmg̣ɪt`.
 2. **`ɪ` over `i`.** Tier-1 `ɪ` outnumbers plain `i`, and `-ɪn`/`-ɪt` are the

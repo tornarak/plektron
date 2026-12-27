@@ -588,6 +588,28 @@ class Book:
                    if b["kind"] != "caption" and b["words"]]
         return out + [c["text"] for c in self.captions(ref).values() if c["rank"] == "#gt"]
 
+    def streams(self) -> list[list[tuple[str, str, dict]]]:
+        """The book's blocks but its captions, each with its page and that page's rank, and
+        those the text reads on through at a page turn in one list."""
+        out: list[list[tuple[str, str, dict]]] = []
+        going: dict[tuple[str, str], list] = {}       # what runs on, by kind and next page
+        for ref in self.refs:
+            page, nxt = self.page(ref), self.next(ref)
+            flow = self._flow(page["blocks"])
+            for b in page["blocks"]:
+                if b["kind"] == "caption" or not b["words"]:
+                    continue
+                kind = "note" if b["kind"] == "note" else "flow"
+                opens = b.get("continues") if kind == "note" else flow and b is flow[0]
+                run = going.pop((kind, ref), None) if opens else None
+                if run is None:
+                    run = []
+                    out.append(run)
+                run.append((ref, page["rank"], b))
+                if b["runs_on"] and nxt:
+                    going[kind, nxt] = run
+        return out
+
     def body(self, ref: str) -> list[tuple[int, str]]:
         """`rows` without the running heads, folios and quire marks: `(line index,
         text)`, as printed, in the lines' order."""

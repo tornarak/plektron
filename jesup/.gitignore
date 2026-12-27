@@ -263,3 +263,4 @@
 # The words of each book by name (`harness/names.py`), kept because gathering them reads
 # every page: a rule's output over tracked stores, rebuilt when they change.
 /*/mz/names.json
+/*/mz/text.json

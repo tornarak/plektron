@@ -23,7 +23,6 @@ are the text's, a page published unreviewed included.
 """
 from __future__ import annotations
 
-import json
 import re
 import unicodedata
 from collections.abc import Callable, Iterable, Iterator
@@ -34,9 +33,9 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from . import keying, layout, provenance
-from .atomic import write_atomic
+from . import keying, layout
 from .detectors import EDGE_PUNCT
+from .kept import gathered
 from .marks import MARK_TOKENS, form_from_key, handle_key, handle_table, reduction
 from .refs import norm_ref
 
@@ -205,36 +204,15 @@ def _vocabulary(root: Path) -> dict[str, set[str]]:
     """`{name: forms}` over every word of the book's text and captions, gathered again when
     the text has changed, or the code that builds it. `text.glance` answers for most calls;
     where it moves, `WORDS` still holds if what it was gathered from does."""
-    from .text import _stamp
     root = _whole(root)
     seen = glance(root)
     if (had := _KEPT.get(root)) and had[0] == seen:
         return had[1]
-    p = root / WORDS
-    try:
-        rec = json.loads(p.read_text(encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError):
-        rec = {}
-    code = _code()
-    if (rec.get("glance"), rec.get("code")) != (seen, code):
-        if (now := _stamp(root), code) != (rec.get("text"), rec.get("code")):
-            rec = {"words": {n: sorted(f) for n, f in sorted(_gathered(root).items())}}
-        rec = {"by": provenance.encode(provenance.Producer(
-                   step="harness.names", label="the book's words by name", kind="rule",
-                   version=provenance.SCHEMA)),
-               "glance": seen, "text": now, "code": code, "words": rec["words"]}
-        write_atomic(p, json.dumps(rec, ensure_ascii=False) + "\n")
-    words = {n: set(f) for n, f in rec["words"].items()}
+    of = gathered(root, WORDS, seen, "harness.names", "the book's words by name",
+                  lambda: {n: sorted(f) for n, f in sorted(_gathered(root).items())})
+    words = {n: set(f) for n, f in of.items()}
     _KEPT[root] = seen, words
     return words
-
-
-@lru_cache(maxsize=1)
-def _code() -> str:
-    """The modules a text may be built by, as they stand."""
-    from .text import _digest
-    return _digest(sorted((p.name, (st := p.stat()).st_size, st.st_mtime_ns)
-                          for p in Path(__file__).parent.glob("*.py")))
 
 
 def _gathered(root: Path) -> dict[str, set[str]]:
@@ -376,14 +354,11 @@ def on_line(root: Path, ref: str, line: str, name: str, printed: bool = False) -
 
 def anywhere(root: Path, name: str) -> str:
     """The form `name` names in the book, wherever it stands."""
-    from .text import book
     name = _bare(name, root)
-    parts = name.split(" ")
     where = layout.stem(root)
-    if len(parts) > 1:
-        return _one(name, {f for ws, i in _openings(book(root)).get(parts[0], ())
-                           for f in _match(ws, i, parts, root)}, where)
-    forms = _vocabulary(root).get(name, set())
+    forms = _fits(root, name)
+    if " " in name:
+        return _one(name, forms, where)
     if not forms and name.isascii() and name:
         try:
             form = form_from_key(name, handle_table(root))
@@ -396,6 +371,25 @@ def anywhere(root: Path, name: str) -> str:
         raise Unnamed(f"{{{name}}} is part of a word broken at the end of a line: name the "
                       "whole word")
     return _one(name, forms, where)
+
+
+def _fits(root: Path, name: str) -> set[str]:
+    """Every form of the book the name fits, a word or a run of them."""
+    from .text import book
+    first, *more = parts = name.split(" ")
+    if not more:
+        return _vocabulary(root).get(name, set())
+    return {f for ws, i in _openings(book(root)).get(first, ())
+            for f in _match(ws, i, parts, root)}
+
+
+def every(root: Path, name: str) -> set[str]:
+    """The forms a search for `name` means: all it fits, in this book or the one it says.
+    None where the book has no such word."""
+    name = _unbraced(name)
+    if name.startswith("="):
+        return {name[1:].strip()} - {""}
+    return _fits(*_qualified(name, root)) if name else set()
 
 
 def keyed(text: str, root: Path) -> str:

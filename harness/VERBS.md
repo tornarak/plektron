@@ -496,7 +496,7 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 ## text
 
 The one text of a book, built from its lines (`harness/text.py`; the design is
-`docs/text.md`). Nothing here writes. `tei generate` builds the pages from it.
+`docs/text.md`). Nothing here writes a tracked file. `tei generate` builds the pages from it.
 
 ### text show PP-NNN [PP-NNN ...]
 **Does** the page's text as built: one row per block with `kind`, `runs_on` (it goes on in the next page's) and `text`, words joined and corrections applied.
@@ -505,6 +505,21 @@ The one text of a book, built from its lines (`harness/text.py`; the design is
 ```
 --words   one row per word instead: what it reads, where it is printed, the join's verdict, and the print where an erratum corrected it
 --all     every page with a text
+--root --json --toon --pager
+```
+
+### text grep PATTERN [PP-NNN ...]
+**Does** finds a regular expression in the finished text of every book: words a line end broke are whole, misprints corrected, notes and captions in. One row per hit: `book`, `page`, `line`, `rank`, the hit in its `text`, and `printed`, the print where an erratum corrected a word of it.
+**Reads** what `text check` reads, for every book, or the one `--root` names; it runs from anywhere in the repo. Refs keep it to those pages. **Writes** `mz/text.json`, the text kept so that a second search need not build it (derived; gathered again when the text or the code changes). **Exit** 0, a search that found nothing included / 2 on a pattern that is no regular expression, a key no book has, or a page with no text.
+**Note** **a paragraph is one string**, whole across line ends and page turns, so a phrase is found wherever the lines cut it. `^` and `$` are a paragraph's ends, and `.*` runs to the end of one. A hit stands on the line its first word starts on; a caption's line is its zone, `fig:002`.
+**Note** a native form may be given by its key, as `{ke'let}`, `{chukchi:key}` for another book's, or typed as printed; `{2,4}` is still a count. Pattern and text are both NFD, and in `[…]` a letter with its mark counts as one.
+**Note** **`scope` prints whatever was found.** `pages` were searched; `machine_read` of them nobody has read, their hits at rank `mz`; `not_text` are leaves ruled out of the text and not searched; `no_such_word` is a key the book has no word for. Running heads and folios are not in the text: `--print` has them.
+**Note** plain letters that find nothing are answered with `spelled`: the marked words that have the same letters, by key (`kelet` finds `{ke'let}`).
+**Note** not `reading lookup`, which says which checked spelling a reader means. The English of the *Materials* is not searched. `grep` over the XML is not this: a form can stand there in pieces, and is then not found.
+```
+PATTERN                a Python regular expression
+--case-sensitive, -s   match case exactly [off: case is ignored]
+--print                search the lines as they stand on the page, each by itself, misprints and running heads included
 --root --json --toon --pager
 ```
 
@@ -581,27 +596,6 @@ proposal compared with the text made from it.
 --all       every page the store read holds
 --root --json --toon --pager
 ```
-
-### ocr grep PATTERN [REF ...]
-**Does** lines matching a regular expression, across whichever pages are named — the corpus text search. Measurement; never gates.
-**Reads** the `--store` store, `gt/lines/_ink_exempt.json`.
-**Writes** —
-**Exit** always 0, a search that found nothing included. Nothing here is a gate, and an absent form is not a defect.
-**Note** **the pattern is normalized to NFD before it compiles.** The store is NFD corpus-wide and a pattern typed or pasted anywhere else may not be: a composed `č` would match nothing and report a clean corpus-wide negative, which is the worst answer this verb could give. Never NFKC — it destroys two inventory glyphs.
-**Note** **the `scope` row prints on every run, empty result or not.** A search that found nothing has two readings — the corpus does not say this, or the pages searched do not hold it — and only `store` and `pages` separate them. An unkeyed page is not searched and cannot be, so `--store gt --all` is a search of the pages a human has been through and **not of the book**; the default, `mz`, is a search of what the recognizer read, at that reading's rank. The row names the store directory, never a bare rank.
-**Note** **case is folded by default**, and `-s` stops it. What this verb is asked is whether the corpus prints a thing at all, and the same form differs by case alone between the head of a sentence, a heading and mid-line — so a case-sensitive default answered a narrower question than the one being put and did it silently, which for a search is the same defect as a false negative. Case is significant where it is *the question*, and that is what the flag is for.
-**Note** `--context N` adds the surrounding lines, carrying `hit: false`, on `reading lookup --context`'s reasoning — `Kuluˊči` alone is a string, "around Kuluˊči Bay" is a place. Rows are keyed by `(ref, index)`, so two hits whose windows overlap yield one row each rather than one per window, and a line that is both a hit and another hit's context stays a hit.
-**Note** **`grep` over `gt/ocr/*.xml` is not this, and it answers a clean false negative.** ALTO holds one word per `<String CONTENT=…>`, so a form the page prints is in the file as several attributes with markup between them and a literal search for it matches nothing — not an error, not an empty store, a *zero*, which reads as "the corpus does not print this". Four forms were ruled unattested that way and all four are in the gazetteer. This verb assembles the line before matching, which is the whole reason it exists; the same holds for `mz/ocr/`, and for the same reason `find`'s searches go through a verb rather than through a path.
-**Note** **`reading lookup` is the other search and is not this one.** That one is over *ratified native forms*, reached by a typeable ASCII key and folded across the axes this pass gets wrong; this one is over raw line text, reaches English prose, and knows nothing about spelling variants — a word the book sets two ways answers here twice and there not at all.
-```
-PATTERN          a Python regular expression, normalized to NFD before it compiles
---store {gt,mz}  which store to read [mz]
---all            every page the store read holds
---case-sensitive, -s  match case exactly [off — case is folded by default]
---context N      lines of surrounding text per hit [0]
---root --json --toon --pager
-```
-**Emits** `scope` (`pattern`, `store`, `pages`, `lines`, `hits`) and `matches` (`ref`, `index`, `zone`, `hit`, `text`).
 
 ### ocr crops REF [REF ...]
 **Does** one PNG per line.
@@ -1216,13 +1210,13 @@ Exit 1 if any ref's source resolves to the ground truth that proposal produced �
 **Exit** 0; 2 for a page in no text yet, a line it does not have, a mark the notation does not allow, a misprint that does not stand once on its line, or none there to dismiss.
 **Note** **the editor's alone**: no reader may run it. A session runs it with what the editor said.
 **Note** the English of a *Materials* paragraph is filed under its Russian, so a corrected line leaves that paragraph's English to be filed again (`translation pending`).
---dismiss PRINTED                take the misprint away; nothing is ruled of the word
 **Note** a word the reader kept, which a second reader read otherwise and the answer leaves standing, becomes an `as_printed` row of the editor's, so no check asks about it again.
 ```
 LINE                             the line's index
 --text TEXT                      what the line reads, a rare letter by its {key}
 --misprint 'PRINTED => CORRECTED'  yes, a misprint, and what it should be
 --meant 'FORM => WHY'            no, it is meant as printed
+--dismiss PRINTED                take the misprint away; nothing is ruled of the word
 --note TEXT                      kept with the answer
 --commit                         write it; report otherwise
 --root --json --toon --pager
