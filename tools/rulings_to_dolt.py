@@ -25,6 +25,8 @@ MAKER = {"llm": MODEL, "ed": "ed"}
 RANK = {"llm": "proposed", "ed": "ratified"}
 #: A model's row whose note cites this is the editor's own (the editor, 2026-12-26).
 EDITORS = "editor's ruling"
+#: Two languages the editor settled after the trial (2026-12-26): one changed, one kept.
+RULED = {"kayuˊr": "ru", "Čawčuwaˊt": "ckt ypk"}
 #: Meanings put right on the way, agreed with the editor the same day: form, then the cells.
 MEANS = {
     "qlaˊul": {"gloss": "“man” … “twenty”",
@@ -33,6 +35,13 @@ MEANS = {
     "keiˊñɪn": {"description": "a dog's name: the word for “bear”"},
     "Мэwэ́тчы": {"description": "the name of a bear in a tale"},
 }
+
+
+def settled(r) -> tuple[str, str]:
+    """A form row's language, and whose it is."""
+    if lang := {unicodedata.normalize("NFD", f): v for f, v in RULED.items()}.get(r.form):
+        return lang, "ed"
+    return r.lang, "ed" if EDITORS in r.note else old.BY_OF[r.status]
 
 
 def reach(root: Path) -> tuple[set[str], set[str]]:
@@ -99,7 +108,7 @@ def main(ws: Path, commit: bool) -> int:
             {"book": book, **dict.fromkeys(db.columns(table), ""), **cells})
 
     for r in forms:
-        by = "ed" if EDITORS in r.note else old.BY_OF[r.status]
+        lang, by = settled(r)
         note, remark = r.note, ""
         if m := re.search(r"; gloss: (.+)$", note):
             note, remark = note[:m.start()], m.group(1)
@@ -112,7 +121,7 @@ def main(ws: Path, commit: bool) -> int:
         if fix := means_now.get(r.form):
             gloss, description = fix.get("gloss", gloss), fix["description"]
         for b in where[r.form]:
-            put("language", b, form=r.form, lang=r.lang, by=MAKER[by], status=RANK[by], note=note)
+            put("language", b, form=r.form, lang=lang, by=MAKER[by], status=RANK[by], note=note)
             if r.word or gloss or description or r.form in needed:
                 put("dictionary", b, form=r.form, word=r.word, gloss=gloss,
                     description=description, by=MODEL, status="proposed", note=remark)
@@ -192,7 +201,7 @@ def proof(roots, forms, overs, comps, blanked, fixed) -> int:
             word, gloss, description, remark = means(b, r.form)
             note = n["note"] + (f"; gloss: {remark}" if remark else "")
             fix = fixed.get(r.form, {})
-            want = (r.lang, "ed" if EDITORS in r.note else old.BY_OF[r.status], r.word,
+            want = (*settled(r), r.word,
                     fix.get("gloss", r.gloss), fix.get("description") or (
                         "" if r.form in blanked else r.gloss_note), r.note)
             if fix and r.form in blanked:
