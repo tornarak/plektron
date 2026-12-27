@@ -1303,7 +1303,7 @@ window.addEventListener('keydown', async e => {
     case 'anchor_right': S.nudge += 4; S.dirty = true; S.issues = []; break;
     case 'anchor_reset': S.nudge = 0; S.dirty = true; S.issues = []; break;
     case 'cycle_column':
-      S.col = (S.col + 1) % windows(S.side).length; break;
+      S.col = (S.col + 1) % windows().length; break;
     case 'toggle_split': {
       // train <-> eval; the leaf kinds have their own key. From a kind this lands on
       // `train`, which is the only way to say that the leaf is prose after all.
@@ -1436,7 +1436,7 @@ async function done() {
 }
 
 img.addEventListener('load', centreColumn);
-document.querySelectorAll('.tk').forEach(el =>
+document.querySelectorAll('.tk[data-track="zone"]').forEach(el =>
   el.addEventListener('click', () => { S.cur = el.dataset.label; render(); }));
 document.getElementById('btnsave').addEventListener('click',
   () => save().catch(err => say(err.message, 'bad')));

@@ -120,3 +120,10 @@ def test_small_capitals_stay_off_what_can_hold_the_books_text():
     assert "draft-tag" in capped          # the search below is looking in the right place
     for holder in (".location", "#panel-contents", ".card", ".hits", ".tier1", ".lex"):
         assert holder not in capped
+
+
+def test_no_stylesheet_comment_ends_early():
+    """A stray `*/` turns the prose after it into a selector and swallows the next rule."""
+    for p in sorted((WEB / "static" / "css").glob("*.css")):
+        bare = re.sub(r"/\*.*?\*/", "", p.read_text("utf-8"), flags=re.S)
+        assert "*/" not in bare and "/*" not in bare, p.name

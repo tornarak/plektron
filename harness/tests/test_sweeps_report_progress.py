@@ -530,3 +530,13 @@ def test_views_build_hands_jobs_and_tick_to_the_raster_builders(tmp_path,
     tick = Recorder()
     farms.build("w-figs-blotted", tmp_path, 3, tick)
     assert seen["jobs"] == 3 and seen["tick"] is tick
+
+
+def test_the_dp_decoder_runs_on_the_device_asked_for(tmp_path, monkeypatch, fake_segmenter):
+    _one_blotted_page(tmp_path)
+    seen = []
+    monkeypatch.setattr(zn, "_dp_zones",
+                        lambda ref, root, cfg, net, page, device="cuda:0": seen.append(device) or [])
+    zn.predicted_zones(["1-021"], tmp_path, CFG, model_path="m.safetensors",
+                       device="cpu", decode="dp")
+    assert seen == ["cpu"]

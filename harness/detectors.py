@@ -334,7 +334,7 @@ def _closes_a_russian_word(flat: str, rel: list[int]) -> bool:
     compound's**, whatever the dictionary says: pymorphy3 knows «восточносибирский», and
     «Восточно-Сибирскимъ» (1-021) is two names.
     """
-    from .russian import is_prose, lemma
+    from .russian import is_prose
     parts = [p.strip(EDGE_PUNCT) for p in _closed_parts(flat, rel)]
     return bool(parts) and all(is_prose(p) and p[1:] == p[1:].lower() and lemma(p)[1]
                                for p in parts)

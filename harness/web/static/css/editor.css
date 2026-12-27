@@ -29,7 +29,7 @@ body{margin:0;background:var(--bg);color:var(--fg);
 #target{color:var(--dim);font-size:12px}
 #target.sel{color:var(--fg);font-weight:600}
 /* The message bar, at the foot and not in `#bar`, which is `white-space:nowrap` and would
-   clip a sentence. Not there when there is nothing to say; dismissed by a click. */
+   clip a sentence. Not there when there is nothing to say; dismissed by a click.
    `:empty` matches only an element with **no child nodes at all**, whitespace
    included, so the tag is written closed-up in both templates — `<div id=msg>`
    with nothing between it and `</div>`. It is populated only by `say()`, which

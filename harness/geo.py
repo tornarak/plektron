@@ -38,10 +38,6 @@ GEODIR = "edition/geo"
 #: fallback for a store without the field.
 LON_BASE = 60.0
 
-#: How far outside its own shape a `geo:` point may sit, in degrees: a river's point is
-#: its mouth, which is *on* the watershed boundary. Nothing reads this.
-POINT_SLACK = 0.05
-
 
 #: Joins the shape ids of a union into one key (`composite_claims`).
 AREA_SEP = ","

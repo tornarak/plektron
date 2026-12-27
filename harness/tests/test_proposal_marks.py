@@ -592,3 +592,15 @@ def test_proposal_marks_never_consults_the_exemptions(tmp_path):
     rows = marks(["1-001"], tmp_path)["conflict"]
     assert rows, "reported regardless of any ruling"
     assert all("exempt" not in r for r in rows), "and not even marked"
+
+
+def test_a_page_check_refuses_a_broken_config_and_not_an_absent_one(tmp_path):
+    """A broken one skipped would read as a page with no such marks."""
+    from harness.marks import page_issues
+    p = tmp_path / "proposal.json"
+    p.write_text(json.dumps({"lines": {"0": {"text": "x"}}}), encoding="utf-8")
+    assert page_issues(p, "1-001", tmp_path, corpus=[]) == []
+    _config(tmp_path)
+    (tmp_path / "config" / "marks.json").write_text("{broken", encoding="utf-8")
+    with pytest.raises(MarksConfigError):
+        page_issues(p, "1-001", tmp_path, corpus=[])

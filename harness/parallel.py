@@ -219,8 +219,6 @@ def gpu_workers(jobs: int | None, n_items: int) -> int:
     behind one another on the card. A `jobs` a human typed wins outright, including one
     that will not fit.
     """
-    import os
-
     if jobs is not None:
         if jobs < 1:
             raise ValueError(f"--jobs must be at least 1, got {jobs}")
@@ -247,7 +245,6 @@ def capture_stderr(log_dir) -> None:
 
     Nothing is silenced: `worker_output` reports what the files hold.
     """
-    import os
     fd = os.open(Path(log_dir) / f"worker-{os.getpid()}.log",
                  os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
     os.dup2(fd, 2)

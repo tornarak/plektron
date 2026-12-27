@@ -43,7 +43,6 @@ def page_state(ref: str, root: Path, store: str) -> dict:
     lines, corrected = [], []
     if alto.exists():
         # Raster space, so every layer on the page shares one coordinate system.
-        page = None
         from lxml import etree
         page = etree.parse(str(alto)).find(".//{*}Page")
         aw = float(page.get("WIDTH") or w) if page is not None else w
@@ -137,6 +136,11 @@ def save_payload(payload: dict, root: Path, store: str) -> dict:
             f"zone in `harness zones edit {ref}` first, or rule the band not type "
             "if it is not printing.")
 
+    # Both files are checked before either is written: `clean_regions` refuses a ruling
+    # with no reason, and `load_ink_exempt` a store it cannot read.
+    if "ink_exempt" in payload:
+        corr.clean_regions(ref, payload["ink_exempt"] or [])
+        corr.load_ink_exempt(root)
     res = corr.save_lines(ref, boxes, root,
                           withdraw=bool(payload.get("withdraw")))
     # **`in`, never `.get(...) or []`**: a client that did not mention `ink_exempt` has not

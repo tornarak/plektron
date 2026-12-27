@@ -403,7 +403,7 @@ SHOWN_ELSEWHERE = {
 
 
 #: The fields `property_rows` renders.
-PROPERTY_FIELDS = ("within", "part_of", "area", "geo", "frame", "authority")
+PROPERTY_FIELDS = ("within", "part_of", "geo", "frame", "authority")
 
 
 def property_rows(rec: dict, store: dict, root: Path) -> list[dict]:

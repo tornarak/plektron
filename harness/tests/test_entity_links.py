@@ -276,7 +276,7 @@ def test_no_tier1_span_may_claim_the_rule_applied_rank(tmp_path, ratified):
     rep = validate(p, ctx={"root": str(tmp_path), "page_ref": "1-021",
                            "expected_folio": None, "folio_basis": ""},
                    ratified=ratified)
-    assert any("confined to @ref" in e for e in rep.errors)
+    assert any("No rule may originate" in e for e in rep.errors)
 
 
 # ---------------------------------------- the compositor's hyphen and the word's

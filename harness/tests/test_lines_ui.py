@@ -305,3 +305,11 @@ def test_an_explicit_empty_ink_exempt_still_clears(root):
     _save(root, [IN_ZONE], ink=[{"y0": 700, "y1": 740, "note": "printed rule"}])
     _save_bare(root, {"lines": [IN_ZONE], "ink_exempt": []})
     assert not corr.load_ink_exempt(root).get("1-048")
+
+
+def test_a_refused_ruling_leaves_the_corrections_unwritten(root):
+    """One save writes two files, and a ruling with no reason is refused."""
+    _zones(root)
+    with pytest.raises(ValueError):
+        _save(root, [IN_ZONE], ink=[{"y0": 700, "y1": 740, "note": ""}])
+    assert corr.load_lines("1-048", root) == []

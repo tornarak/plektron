@@ -172,10 +172,6 @@ def zoom_capacity(widths: list[int], heights: list[int] | None = None,
     return out
 
 
-LINE_KEYS = ("index", "line_id", "block_id", "text",
-             "hpos", "vpos", "width", "height", "baseline", "points")
-
-
 # No reader in this module has a default store, and none may gain one: it would hand a
 # caller a rank it did not ask for. The CLI supplies `mz/ocr`, where the reading pass
 # works; readers of the loop's output name `gt/ocr`.

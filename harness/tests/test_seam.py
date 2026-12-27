@@ -304,3 +304,10 @@ def test_the_witness_sits_after_pb_and_not_before_it(tmp_path):
     assert not [e for e in rep.errors if "first element" in e], (
         "pb really is the first *element* here; that check is not the one that bites")
     assert any("no <!-- opens:" in e for e in rep.errors)
+
+
+@pytest.mark.parametrize("last", ["<figure/>", "<gap/>"])
+def test_the_tail_is_the_prose_above_a_picture_that_ends_the_page(tmp_path, last):
+    """`1-187`. The seam falls on the last flow element, as `generate._mark_seams` has it."""
+    page(tmp_path, "1-010", f'<pb n="1"/><p>the prose runs on</p>{last}')
+    assert seam.tail("1-011", tmp_path)["element"] == "p"

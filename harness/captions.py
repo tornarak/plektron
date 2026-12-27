@@ -32,9 +32,9 @@ from .parallel import ptrack
 from .paths import CAPTIONS, decisions_path, proposal_path
 from .refs import norm_ref
 
-#: Adjudication keywords a decision may carry. `TERMINAL_KEYWORDS` close the question
+#: Adjudication keywords a decision may carry. `VERBATIM` and `MISPRINT` close the question
 #: (the page was re-examined); the rest mark work outstanding. Longest first, so a prefix
-#: match cannot shadow a longer one. `figures.NOTE_KEYWORDS` is a separate copy.
+#: match cannot shadow a longer one.
 NOTE_KEYWORDS = (
     "CONFLICT WITH THE LIST OF ILLUSTRATIONS",
     "KEYING REQUIRED",
@@ -43,7 +43,6 @@ NOTE_KEYWORDS = (
     "VERBATIM",
     "MISPRINT",
 )
-TERMINAL_KEYWORDS = ("VERBATIM", "MISPRINT")
 
 
 def _nfd(s: str) -> str:

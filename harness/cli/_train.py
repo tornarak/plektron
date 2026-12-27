@@ -84,7 +84,7 @@ def register(cli):
     opt(p, "--model", default=None,
         help=f"zones only: {MODEL_HELP}. Given, the checkpoint is segmented in "
              "memory rather than read out of mz/zones/. Refused for fig, whose "
-             "score always reads the store — see the group help")
+             "score always reads mz/fig/")
     opt(p, "--decode", type=click.Choice(("raw", "dp")), default=None,
         help=f"zones only: {DECODE_HELP}")
     opt(p, "--device", default="auto", help=DEVICE_HELP)

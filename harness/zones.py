@@ -1,4 +1,4 @@
-"""`gt/zones/`: the seven-type page segmentation, its store and its checks.
+"""`gt/zones/`: the page segmentation, its store and its checks.
 
 A zone here is a **fixed-width band of the text column**: two clicks give its top and
 bottom, and its left and right edges come from `config/zones.json` and the page's
@@ -1427,7 +1427,7 @@ def validate_page(ref: str, root: Path = Path("."), cfg: dict | None = None,
             "keyed with no zones and marked a text page — indistinguishable from a "
             "page nobody has reached, while counting as done. Say what the leaf is "
             f"({', '.join(LEAF_KINDS)}) if it is not a text page; key it if it is; "
-            "or delete it (`--delete --commit`) if it does not belong in the store."
+            "or delete it (`harness zones delete REF --commit`) if it does not belong in the store."
             # That remedy is the human store's. In a machine store it is a finding about
             # the model.
             if store == ZONEDIR else
@@ -2946,7 +2946,7 @@ def _segment_page(blot: Path, net, device: str, decode: str, ref: str,
     with Image.open(blot) as s:
         page = s.convert("RGB")
     if decode == "dp":
-        return _dp_zones(ref, root, cfg, net, page)
+        return _dp_zones(ref, root, cfg, net, page, device)
     seg = blla.segment(page, model=net, device=device)
     return [
         {"label": label,
@@ -3185,10 +3185,8 @@ def score(root: Path = Path("."), cfg: dict | None = None,
     preds = predicted_zones(both, root, cfg, model_path, decode, device, tick,
                             stats=pred_stats, jobs=jobs)
 
-    buckets = {"trained-on": [], "eval": [], "unseen": []}
     confusion: dict[tuple[str, str], int] = {}
     for ref in both:
-        bucket = {"train": "trained-on", "eval": "eval"}.get(frozen.get(ref), "unseen")
         truth = read_zones(ref, root, store=ZONEDIR)
         pred = preds[ref]
         for t in truth:
@@ -3199,14 +3197,13 @@ def score(root: Path = Path("."), cfg: dict | None = None,
                     best, best_ov = p, ov
             got = best["label"] if best is not None else ""
             confusion[(t["label"], got)] = confusion.get((t["label"], got), 0) + 1
-            buckets[bucket].append(t["label"] == got)
 
     # Two rows per split: what the model emitted, and what survives the store's own minimum
     # height. The filtered figure alone would flatter the model; the raw one alone would
     # describe output nobody is shown.
     min_h = int(cfg["min_zone_h_px"])
     rows = []
-    for k in buckets:
+    for k in ("trained-on", "eval", "unseen"):
         refs_k = [r for r in both
                   if {"train": "trained-on", "eval": "eval"}.get(
                       frozen.get(r), "unseen") == k]
@@ -3373,8 +3370,8 @@ def install_model(checkpoint: str | Path, root: Path = Path("."),
             "refusing to install: the class map is permuted — a 1-1 relabelling "
             f"derived on the training pages predicts {perm['holds_out']}% of "
             "held-out zones, which means the geometry was learned and the names on "
-            "the output channels are wrong. Run `--remap-model --commit` against "
-            "this checkpoint first. See the train-zones skill, 'Diagnosing a "
+            "the output channels are wrong. Run `harness train remap CHECKPOINT "
+            "--commit` first. See the train-zones skill, 'Diagnosing a "
             "permuted class map'.")
 
     dest_dir = shared(root, MODELDIR)
@@ -3393,7 +3390,7 @@ def install_model(checkpoint: str | Path, root: Path = Path("."),
         raise FileNotFoundError(
             f"no {', '.join(missing)}.lst in {DATADIR} — the split this checkpoint "
             "trained on has to be copied beside it, or nothing can tell later which "
-            "pages it saw. Run `--assemble` before training, and install before "
+            "pages it saw. Run `harness train assemble zones` before training, and install before "
             "assembling again.")
 
     man = {
@@ -3708,7 +3705,7 @@ def _base_and_resize(root: Path, classes: list[str]) -> tuple[str, str, str]:
         return (DEFAULT_MODEL, "new",
                 "the installed model's classes differ ("
                 + ", ".join(sorted(have ^ set(classes)))
-                + ") so the output layer is refitted — run `--score` afterwards, "
+                + ") so the output layer is refitted — run `harness train score zones` afterwards, "
                   "since renumbering can permute the class map")
     return ("models/blla.mlmodel", "new",
             "no installed model yet; blla is the stock layout net and its single "

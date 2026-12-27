@@ -137,7 +137,7 @@ def main(argv: list[str]) -> int:
     root = Path.cwd()
     src, out = root / SRC, root / OUT
     if not src.is_dir():
-        print(f"no {SRC}/ under {root} — run from the repo root", file=sys.stderr)
+        print(f"no {SRC}/ under {root} — run from the text's directory", file=sys.stderr)
         return 2
 
     masters = sorted(p for p in src.glob("chukchi-*.png"))

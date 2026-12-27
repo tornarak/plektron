@@ -583,7 +583,7 @@ def collection(rec) -> dict:
     across the file.
     """
     props = {k: v for k, v in rec.items()
-             if not k.startswith("_") and k not in ("_shape", "_lines")}
+             if not k.startswith("_")}
     feats = [{"type": "Feature", "properties": {"layer": rec["kind"]},
               "geometry": round_geo(mapping(rec["_shape"]))}]
     for geom, sorder in rec["_lines"]:
@@ -650,6 +650,9 @@ def take_from_land(shapes, raw_land, notes) -> None:
     `raw_land` is `read_base`'s *unsimplified* land, reduced here at the gazetteer's own
     tolerance. A table entry that replaces nothing is a note.
     """
+    if raw_land is None:
+        notes.append("no land layer: LAND_INSTEAD replaced nothing")
+        return
     for ident, (w, s, e, n) in LAND_INSTEAD.items():
         rec = shapes.get(ident)
         if rec is None:

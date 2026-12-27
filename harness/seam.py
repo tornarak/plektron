@@ -173,9 +173,8 @@ def tail(ref: str, root: Path = Path(".")) -> dict | None:
     els = body_elements(etree.parse(str(path)).getroot())
     if not els:
         return None
-    # **The last element of the running prose, not the last element**: a body-level
-    # `<note>` is a footnote the generator could not anchor, left at the foot.
-    prose = [e for e in els if etree.QName(e).localname != "note"]
+    # **The last element of the running prose, not the last element** (`flow_elements`).
+    prose = [e for e in els if etree.QName(e).localname not in NOT_FLOW]
     el = (prose or els)[-1]
     stripped = _running_text(el).rstrip("”’\")] ")
     xml, elided = _fragment(el)

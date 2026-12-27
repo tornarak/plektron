@@ -154,6 +154,29 @@ def test_a_turn_change_recuts_the_crop(root):
     assert F.write_crops("1-227", out, root)[0]["written"]
 
 
+def test_a_models_picture_is_turned_and_its_crop_names_the_models_store(tmp_path):
+    """Under `figures_publish`: `leaves.publish` writes the turn into `llm/fig/`."""
+    import json
+
+    from harness import provenance
+    from harness.layout import _project
+    from harness.readings import LLM_FIGS
+    write_scan(tmp_path, "1-227", size=(2781, 3866))
+    F.save_figs("1-227", [PIC | {"turn": 90}, CAP], tmp_path)
+    model = F.alto_for("1-227", tmp_path, LLM_FIGS)
+    model.parent.mkdir(parents=True)
+    F.alto_for("1-227", tmp_path).rename(model)
+    p = tmp_path / "project.json"
+    p.write_text(json.dumps(json.loads(p.read_text("utf-8")) | {
+        "figures_publish": {"ruling": "x", "sample": 0.1, "max_error": 0.1}}),
+        encoding="utf-8")
+    _project.cache_clear()
+    rec = F.write_crops("1-227", tmp_path / "out", tmp_path)[0]
+    assert rec["turn"] == 90
+    made = provenance.read_producer(tmp_path / "out" / rec["name"])
+    assert made is not None and made.inputs["store"] == LLM_FIGS
+
+
 # --- the reading view's width ------------------------------------------------------
 
 def test_a_turned_picture_is_as_wide_as_its_box_is_tall(tmp_path):

@@ -1457,20 +1457,6 @@ def delete_figs(ref: str, root: Path = Path("."), commit: bool = False,
     return out
 
 
-# Adjudication keywords that may open a reading's `@note`. `TERMINAL_KEYWORDS` close the
-# question; the rest mark work outstanding. Longest first, so that a prefix match cannot
-# shadow a longer keyword.
-NOTE_KEYWORDS = (
-    "CONFLICT WITH THE LIST OF ILLUSTRATIONS",
-    "KEYING REQUIRED",
-    "ZONE TOO SMALL",
-    "ZONE MISPLACED",
-    "VERBATIM",
-    "MISPRINT",
-)
-TERMINAL_KEYWORDS = ("VERBATIM", "MISPRINT")
-
-
 def _page_readings(ref: str, root: Path) -> dict[str, dict]:
     """One page's captions, off the file `readings.fig_source` names. `{}` for a page with
     none. A model's carry `resp`.
@@ -1916,8 +1902,9 @@ def layout(ref: str, root: Path = Path(".")) -> dict:
 
     cx0, cx1 = zs[0]["x0"], zs[0]["x1"]
     measure = max(1, cx1 - cx0)
+    from .readings import fig_source
     boxes = {b["id"]: b for b in page_zones(ref, root)}
-    turned = turns(ref, root)
+    turned = turns(ref, root, fig_source(ref, root)[0])
 
     def place(x0: int, x1: int) -> dict:
         """One rectangle's share of the measure."""
@@ -2359,12 +2346,13 @@ def write_crops(ref: str, out_dir: Path, root: Path = Path("."),
     **A crop newer than both its inputs is left alone** unless `force`: a re-save gives it
     a new mtime and `ETag`, and nothing served would ever cache.
 
-    **A picture a human recorded a turn for is cut, then stood upright** (`turns`), and
+    **A picture whose box records a turn is cut, then stood upright** (`turns`), and
     the turn is recorded in the crop's own inputs. The page raster is never turned.
     """
     from PIL import Image
 
     from .lines import raster_path
+    from .readings import fig_source
     # PIL's names run anticlockwise and a turn runs clockwise, so a quarter turn
     # clockwise is ROTATE_270. `transpose`, not `rotate`: exact, and lossless.
     upright = {90: Image.Transpose.ROTATE_270, 180: Image.Transpose.ROTATE_180,
@@ -2380,7 +2368,8 @@ def write_crops(ref: str, out_dir: Path, root: Path = Path("."),
     src = max((p.stat().st_mtime for p in (alto, raster) if p.exists()), default=0.0)
 
     boxes = {b["id"]: b for b in page_zones(ref, root)}
-    turned = turns(ref, root)
+    store = fig_source(ref, root)[0]
+    turned = turns(ref, root, store)
     parts = [(f, boxes[z]) for f in figs for z in f["zone_ids"] if z in boxes]
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -2423,7 +2412,7 @@ def write_crops(ref: str, out_dir: Path, root: Path = Path("."),
             step="harness fig crops", label="one figure's box cut from the page",
             kind="rule", version=str(RASTER_VERSION),
             inputs={"source": raster.name, "source_sha256": sha, "ref": ref,
-                    "store": "gt/fig", "key": key, "group": f["key"],
+                    "store": store, "key": key, "group": f["key"],
                     "n": f["n"], "turn": turn})))
         recs.append(rec | {"written": True, "why": ""})
     return recs

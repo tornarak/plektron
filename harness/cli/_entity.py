@@ -201,8 +201,8 @@ def register(cli):
            "the generator surfaces it as a question")
 
     action(g, "list", run_list,
-           help="every entry: id, status, canonical name, alias count, and "
-           "the page that prompted it. Proposed entries first — they are the "
+           help="every entry: id, status, canonical name and alias count. "
+           "Proposed entries first — they are the "
            "audit queue")
 
     p = action(g, "show", run_show,
@@ -657,7 +657,7 @@ def run_rename(a) -> int:
         if rec["canonical"] not in {t["form"] for t in rec["aliases"]}:
             start, end = _alias_rows(text)
             rows = text[start:end].rstrip("\n")
-            text = (text[:start] + rows + f"\n| {rec['canonical']} |  | no | "
+            text = (text[:start] + rows + f"\n| {rec['canonical']} | | no | "
                     f"the book's spelling |\n\n" + text[end:])
             filed = rec["canonical"]
 

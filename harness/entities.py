@@ -35,7 +35,6 @@ import unicodedata
 from collections.abc import Callable
 from functools import lru_cache
 from pathlib import Path
-from typing import TypedDict
 
 from . import langs, pictures, russian
 from .chapters import slugify
@@ -202,43 +201,6 @@ ENTITY_FIELDS = PARSE_FIELDS + LOAD_FIELDS
 #: `status` is that card's, which such a claim stands at; `""` on the entry's own
 #: rows, which stand at the entry's.
 ALIAS_FIELDS = ("form", "lang", "auto", "scope", "note", "word", "status", "text")
-
-
-class AliasRow(TypedDict):
-    """One row of the alias table. `lang: ""` means unstated, as it is for most of the
-    book's own English."""
-    form: str
-    lang: str
-    auto: bool
-    scope: str
-    note: str
-    word: str
-    status: str
-
-
-class ParsedEntity(TypedDict):
-    """One entity file's own content, as `parse` returns it.
-
-    `geo`, `links` and `aliases` are lists, so a record is **not** TOON-flat, and `entity
-    show` renders it as a document rather than a row.
-    """
-    id: str
-    class_: str          # spelled `class` in the record; see ENTITY_FIELDS
-    slug: str
-    canonical: str
-    status: str
-    ratified: tuple[str, ...]
-    within: str
-    part_of: str
-    geo: list
-    frame: tuple | None
-    links: list
-    authority: str
-    image: str           # "", "none", "commons:<file key>" or "file:<path>"
-    image_source: str    # a `file:` picture's origin, its record's URL
-    image_caption: str   # and its credit, as the card prints it
-    aliases: list[AliasRow]
-    gloss: str
 
 #: How one entry names another, in a gloss or an alias note. Brackets rather
 #: than a bare `class:slug`, so a reference is distinguishable from prose that

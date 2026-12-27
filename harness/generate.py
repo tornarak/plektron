@@ -2058,9 +2058,8 @@ def build(ref: str, root: Path = Path("."),
     rep["seam_before"], rep["seam_after"] = before, after
     # Counted off the emitted markup, which a tally kept alongside can disagree with.
     doc_body = "\n".join(body)
-    # An unruled form's handle is on the `<foreign>` itself. A ruled form has
-    # none (`_tier1_spans`), so the `<seg index=` term counts nothing.
-    rep["handles"] = doc_body.count("<foreign index=") + doc_body.count("<seg index=")
+    # An unruled form's handle is on the `<foreign>` itself; a ruled form has none.
+    rep["handles"] = doc_body.count("<foreign index=")
     rep["langs_ruled"] = doc_body.count("<foreign xml:lang=")
     rep["links"] = doc_body.count('<rs ref=')
     rep["figrefs"] = doc_body.count("<ref type=")

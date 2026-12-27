@@ -12,11 +12,12 @@ function apply() {
     const hit = !on.size || [...on].some(k =>
       k.startsWith('state:') ? tr.dataset.state === k.slice(6) :
       k.startsWith('ink:') ? tr.dataset.ink === k.slice(4) : labels.has(k));
-    tr.style.display = hit ? '' : 'none';
+    tr.hidden = !hit;
     if (hit) shown++;
   }
   document.getElementById('shown').textContent =
     on.size ? ` · showing ${shown} of ${rows.length}` : '';
+  countPicked();
 }
 for (const c of chips) {
   const key = c.dataset.state ? 'state:' + c.dataset.state
@@ -30,8 +31,8 @@ for (const c of chips) {
 // ---- selection, and the segmenter over it
 //
 // Shift-click extends from `anchor`, the last box touched; shift without one behaves as a
-// plain click. `boxes` skips rows with the `hidden` attribute, which `apply` does not set:
-// a row the filter took off the screen still counts, in a range and in `pickall`.
+// plain click. `boxes` skips a row the filter hides: what is off the screen is neither
+// ticked nor segmented, and keeps its tick for when it comes back.
 const boxes = () => [...document.querySelectorAll("tbody tr:not([hidden]) td.pick input")];
 let anchor = null;
 document.querySelector('tbody').addEventListener('click', e => {

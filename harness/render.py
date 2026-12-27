@@ -464,6 +464,4 @@ def rule(name: str) -> str:
 
 
 def _term_width() -> int:
-    import shutil
-
     return shutil.get_terminal_size(fallback=(80, 24)).columns

@@ -45,8 +45,8 @@ INK_EXEMPT_JSON = "_ink_exempt.json"
 CORR_ID_PREFIX = "corr_"
 
 LINE_EXEMPT_ABOUT = (
-    "Bands of ink **inside a zone** that a human has ruled are not a dropped "
-    "line. Three dispositions: without `covered_by` the ruling says the ink is not "
+    "Bands of ink that a human has ruled are not a dropped line, in a zone or "
+    "beside one. Three dispositions: without `covered_by` the ruling says the ink is not "
     "type — a printed rule, a footnote separator, a smudge the zoning covers. "
     "With `covered_by: N` it says the ink IS type and IS keyed, in line N, whose "
     "box strangled it; a clipped folio is the standing case. With `untranscribed` "
@@ -55,8 +55,7 @@ LINE_EXEMPT_ABOUT = (
     "reason it was ruled so, and each is scoped to its own band: exempting a "
     "whole page would hide the next dropped line on it. A matched band still "
     "reports, flagged `exempted` and carrying its note. This is the *line* "
-    "layer; ink outside every zone is the zoning's question and lives in "
-    "gt/zones/_ink_exempt.json. Keyed PP-NNN.")
+    "layer; a ruling made during zoning lives in gt/zones/_ink_exempt.json. Keyed PP-NNN.")
 
 
 def lines_dir(root: Path = Path(".")) -> Path:

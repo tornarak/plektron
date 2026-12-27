@@ -54,7 +54,6 @@ DROP_FILES = ("gt/zones/_ink_cache.json",)
 
 RECEIPT = "_migrated.json"
 
-X_POS, Y_POS = ("HPOS",), ("VPOS",)
 EXTENTS = ("WIDTH", "HEIGHT")
 
 

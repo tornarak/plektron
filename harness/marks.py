@@ -743,10 +743,9 @@ def _axis_counts(tokens, contrast, rules: Rules) -> tuple[int, int]:
 
 
 #: Emitted in every report. Its counts are written by hand: re-measure when they drift.
-PRIOR_NOTE = ("gt/ocr/ minus the refs under test — 476 pages, median 3 Tier-1 "
-              "types. The earliest pages were selected for density and the "
-              "densest are still in it (range 1 to 56), so it leans dense at the "
-              "top; it is no longer a prior about dense pages only")
+PRIOR_NOTE = ("gt/ocr/ minus the refs under test . The earliest pages "
+              "were selected for density and are still in it, so it leans dense "
+              "at the top")
 
 
 def _conflicts(batch: dict, prior: dict, contrasts: list[dict]) -> list[dict]:
@@ -1048,8 +1047,8 @@ def page_issues(path: Path, ref: str, root: Path = Path("."),
     Never `ratio`: one page is a poor sample, and that arm cannot decide.
 
     One issue per form: `line` is the first line it appears on and the detail names the
-    rest. Empty when the config is absent or malformed, so `proposal check` still runs
-    the checks that do not need it.
+    rest. Empty when the config is absent, so `proposal check` still runs the checks that
+    do not need it; a malformed one raises, or it would read as a clean page.
 
     **`cohort` is the leave-one-out set, and must be the whole batch**: after `restore`
     every sibling is in `gt/ocr/`, so a form two readers of one pass introduced
@@ -1058,10 +1057,9 @@ def page_issues(path: Path, ref: str, root: Path = Path("."),
 
     `corpus` lets a caller walk `gt/ocr/` once for a whole run.
     """
-    try:
-        cfg = load_config(root)
-    except MarksConfigError:
+    if not config_path(root).exists():
         return []
+    cfg = load_config(root)
     ref = norm_ref(ref)
     rules = keying.rules(root)
     batch = {ref: page_tokens(path, rules)}

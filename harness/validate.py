@@ -1232,8 +1232,8 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
             r.errors.append(
                 f"PROVENANCE: <{name}> {span!r} claims resp={RULED!r}, which says "
                 f"a rule applied it. No rule may originate a Tier-1 reading — "
-                f"{RULED} is confined to @ref on an entity reference, and never "
-                f"carries a glyph")
+                f"{RULED} goes on a link, a milestone or a language, and never on "
+                f"a glyph")
         elif resp == ADOPTED:
             # Checked, not accepted (`ADOPTED`).
             text = unicodedata.normalize("NFD", "".join(el.itertext())).strip()
