@@ -1056,6 +1056,10 @@ def check(path: Path, ref: str | None = None, root: Path = Path("."),
         if nclass and nclass not in NOTE_CLASSES:
             out.append(issue(idx, f"unknown note class {nclass!r}",
                              detail="one of " + ", ".join(NOTE_CLASSES)))
+        if reading and nclass == "doubt":
+            out.append(issue(idx, "a doubt names no word", token=note[:40],
+                             detail="`reading set --field doubt 'the word => what else it may "
+                                    "be'`, so that a second reader can be shown it"))
         if nclass and not note:
             out.append(issue(idx, "note class with no note",
                              detail=f"class {nclass!r} asserts nothing"))

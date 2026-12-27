@@ -6,6 +6,7 @@ was seen, and no later pass opens the scan again to find out:
 
 - `misprint`   `{printed: corrected}`: the print is wrong, and what it should be;
 - `as_printed` `{form: how known}`: it looks wrong and is meant;
+- `doubt`      `{form: what else it may be}`: the scan was looked at and did not settle it;
 - `swapped`    the next line's index, on the first of two lines printed the wrong way round;
 - `broken`     a word this line and the next break with no hyphen printed, spelled whole;
 - `language`, `meaning`, `breakdown`  `{form: …}`: what this page says of a native word —
@@ -22,7 +23,7 @@ from pathlib import Path
 from .proposal_check import ADVISORY, issue
 
 #: The fields that hold `{what the line prints: what is said of it}`.
-PAIRS = ("misprint", "as_printed", "language", "meaning", "breakdown")
+PAIRS = ("misprint", "as_printed", "doubt", "language", "meaning", "breakdown")
 #: Those that are about a native word.
 OF_A_WORD = ("language", "meaning", "breakdown")
 #: Those that name another line, or a word two lines share.
@@ -96,6 +97,7 @@ def issues(lines: dict, root: Path) -> list[dict]:
             continue
         reads = _reads(lines, idx)
         said = {"misprint": "what it should be", "as_printed": "how it is known to be meant",
+                "doubt": "what else it may be",
                 "language": "the language's code", "meaning": "what the page says it means",
                 "breakdown": "what the page says its parts are"}
         good = []

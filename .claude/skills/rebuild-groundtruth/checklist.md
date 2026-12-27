@@ -68,7 +68,7 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
       nothing the page does not say
 - [ ] Every `note` re-read against its own `text`, in codepoints — R7
 - [ ] No line ends in punctuation the draft and the page lack — R9
-- [ ] Every `note` carries a `class`: doubt / layout / artifact
+- [ ] Every `doubt` names its word; every `note` carries a `class`: layout / artifact
 - [ ] Every `{key}` names a form you *read* and would have retyped — never one
       the raster left in doubt, which is a flag and not a lookup
 - [ ] …and the converse: no Tier-1 form retyped by hand that `reading lookup`

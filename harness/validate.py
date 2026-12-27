@@ -41,7 +41,7 @@ from .generate import NOTE_MARKERS
 from .langs import LANGS, base, is_tier1
 from .layout import DEFAULT_LANG, native_langs, unlisted_langs
 from .ns import TEI_NS, XML_ID, XML_LANG
-from .readings import GT_RANK, text_source, zone_source
+from .readings import GT_RANK, checked, text_source, zone_source
 from .reference_patterns import Patterns
 from .rulings import reference_patterns
 from .state import load_toc, toc_starts
@@ -745,11 +745,22 @@ def _rule_line_and_division(root, q, ctx, r: Report) -> None:
     `docs/edition.md` carries the reasoning."""
     # `<lb n>` is not a line record but the print's own apparatus: the 1900 *Materials*
     # numbers its texts' lines in the margin (`generate.margin_numbers`).
+    # `<lb resp>` says whose the text is from there on: a line the editor has answered for
+    # on a page nobody has checked whole (`generate._line_marks`).
     for lb in root.iter(q("lb")):
-        if not (lb.get("n") or "").isdigit():
+        n = lb.get("n")
+        if not (n.isdigit() if n is not None else lb.get("resp")):
             r.errors.append("<lb/> present — ALTO holds the line record; only the "
-                            "margin's printed line number, <lb n>, belongs here")
+                            "margin's printed line number, <lb n>, or a line the editor "
+                            "answered for, <lb resp>, belongs here")
             break
+    marked = [lb for lb in root.iter(q("lb")) if lb.get("resp") == RATIFIED]
+    if ctx is not None and marked:
+        mine = checked(ctx["page_ref"], Path(ctx["root"])) or ()
+        if len(marked) > len(mine):
+            r.errors.append(f"PROVENANCE: {len(marked)} line(s) say resp="
+                            f"{RATIFIED!r}, and the editor has answered for {len(mine)} "
+                            "line(s) of this page. Regenerate the page")
     if root.find(f".//{q('div')}") is not None:
         r.errors.append("<div> present — page files are div-less")
 
@@ -1209,12 +1220,15 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
             r.errors.append(
                 f"PROVENANCE: the page's figures say {said}, and their boxes and "
                 f"captions stand at {want}. Regenerate the page")
-    if ctx is not None and rank == GT_RANK:
+    mine = checked(ctx["page_ref"], Path(ctx["root"])) if ctx is not None else None
+    if ctx is not None and (rank == GT_RANK or mine):
         from .context import tier1_terms
         # `keys=False`: only `text` is read, and the `key` column costs a walk of every
         # keyed page.
+        # On a page nobody has checked whole, only the lines the editor answered for.
         adopted = {t["text"] for t in tier1_terms(ctx["page_ref"],
-                                                  Path(ctx["root"]), keys=False)}
+                                                  Path(ctx["root"]), keys=False)
+                   if mine is None or t["line"] in mine}
     for el in root.iter():
         if not isinstance(el.tag, str) or not is_tier1(el.get(XML_LANG), _native(ctx)):
             continue

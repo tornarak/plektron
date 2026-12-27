@@ -1081,6 +1081,12 @@ def _name(root: Path, table: str, r: dict) -> str:
     return "/".join(out)
 
 
+def withdraw_row(root: Path, table: str, r: dict, by: str) -> None:
+    """Take out the one row in hand (`withdraw`), or say why it stays."""
+    if errors := withdraw(root, table, [_name(root, table, r)], by)["errors"]:
+        raise DbError("; ".join(errors))
+
+
 def _unbraced(s: str) -> str:
     return s.replace("{", "").replace("}", "")
 

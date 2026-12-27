@@ -1,0 +1,143 @@
+"""What is still asked of the editor about a reading, and the editor's answer.
+
+A reader's `doubt` and `as_printed` go to a second reader first, who is told nothing
+(`reading blind`): where the two agree there is nothing to ask. The editor gets what is
+left, and every `misprint`, since only they approve one.
+
+**An answer is kept on its line** (`review/PP-NNN/decision.json`) and written into the
+page's text, whichever store holds it; the line is then the editor's, and no other line of
+the page is (`readings.checked`). It is also how a line of a finished page is corrected.
+"""
+from __future__ import annotations
+
+import unicodedata
+from pathlib import Path
+
+from . import keying
+from .proposal_check import _said, _value
+from .readings import text_source
+from .refs import norm_ref
+from .review import load_decisions, load_proposal, save_decisions
+from .strips import kept
+
+#: What is asked, most pressing first. `native misprint` holds the print until answered.
+ASKS = ("letters", "native misprint", "misprint")
+
+
+def _nfd(s: str) -> str:
+    return unicodedata.normalize("NFD", s)
+
+
+def unread(ref: str, root: Path = Path(".")) -> list[dict]:
+    """The words of the page a second reader has not looked at (`strips.kept`)."""
+    done = {str(i) for i in load_decisions(ref, root)}
+    return [w for w in kept(ref, root) if w["agrees"] is None and w["line"] not in done]
+
+
+def asked(ref: str, root: Path = Path(".")) -> list[dict]:
+    """The page's open questions: `{ref, line, ask, form, second, other, why, text}`."""
+    ref = norm_ref(ref)
+    done, lines = load_decisions(ref, root), load_proposal(ref, root)
+    out = []
+
+    def ask(kind: str, line: int, form: str, **more) -> None:
+        out.append({"ref": ref, "line": str(line), "ask": kind, "form": form, "second": "",
+                    "other": "", "why": "", "text": lines[line].get("text", ""), **more})
+    for w in kept(ref, root):
+        i = int(w["line"])
+        if w["agrees"] is False and i not in done:
+            ask("letters", i, w["form"], second=w["second"], why=w["why"])
+    ruled = _ruled(ref, root)
+    for i, rec in lines.items():
+        for printed, corrected in (rec.get("misprint") or {}).items():
+            if (i, _nfd(printed)) not in ruled:
+                native = _native(printed, rec, root)
+                ask("native misprint" if native else "misprint", i, printed, other=corrected)
+    return sorted(out, key=lambda q: (ASKS.index(q["ask"]), int(q["line"])))
+
+
+def _native(printed: str, rec: dict, root: Path) -> bool:
+    """Is it a native word: one that bears the notation, or that the reader lists?"""
+    from .detectors import EDGE_PUNCT, bears_inventory
+    words = {w.strip(EDGE_PUNCT) for w in _nfd(printed).split()}
+    return (bears_inventory(_nfd(printed), keying.rules(root))
+            or bool(words & set(_nfd(rec.get("native") or "").split())))
+
+
+def _ruled(ref: str, root: Path) -> set[tuple[int, str]]:
+    """The strings of the page the editor has ruled on: a misprint, or meant so."""
+    from .rulings_db import stored
+    ids = {r["line_id"]: i for i, r in _lines(ref, root).items()}
+    return {(ids[r["line"]], r[c]) for t, c in (("misprint", "printed"), ("as_printed", "form"))
+            for r in stored(root, t) if r["review"] == "ed" and r["line"] in ids}
+
+
+def _lines(ref: str, root: Path) -> dict[int, dict]:
+    from .lines import page_lines
+    path = text_source(ref, root)[0]
+    return {r["index"]: r for r in page_lines(path, root, ref=ref)} if path.exists() else {}
+
+
+def _line(ref: str, line: int, root: Path) -> dict:
+    have = _lines(ref, root)
+    if not have:
+        raise ValueError(f"{ref}: the page is in no text yet: `harness reading accept {ref}` "
+                         "first")
+    if line not in have:
+        raise ValueError(f"{ref} has no line {line}: it holds {min(have)}–{max(have)}")
+    return have[line]
+
+
+def answer(ref: str, line: int, root: Path = Path("."), text: str | None = None,
+           note: str = "", commit: bool = False) -> dict:
+    """The editor's reading of one line, `text` or the line as it stands: into the page's
+    text and onto the line. A `{key}` is written out."""
+    import time
+
+    from lxml import etree
+
+    from .detectors import unlicensed_marks
+    from .line_order import lay_text, write_tree
+    ref = norm_ref(ref)
+    rec, path = _line(ref, line, root), text_source(ref, root)[0]
+    was = rec["text"]
+    now = was if text is None else _nfd(_value(text, "text", root)[0])
+    if bad := unlicensed_marks(now, keying.rules(root)):
+        raise ValueError(f"{ref} line {line}: unlicensed mark: " + "; ".join(
+            f"{h['mark']} on {h['base']} in {h['context']!r}" for h in bad))
+    rep = {"ref": ref, "line": line, "was": was, "now": now,
+           "store": str(path.parent.relative_to(root)), "written": False}
+    if not commit:
+        return rep
+    tree = etree.parse(str(path))
+    lay_text(tree, {rec["line_id"]: now})
+    held = {str(i): {"text": v["text"], "note": v.get("note", "")}
+            for i, v in load_decisions(ref, root).items()}
+    held[str(line)] = {"text": now, "note": note}
+    save_decisions(ref, held, root, stamp=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
+    # Written even where the text stands: the page built from it now says whose it is.
+    write_tree(tree, path)
+    return rep | {"written": True}
+
+
+def rule(ref: str, line: int, root: Path, said: str, meant: bool, note: str = "",
+         commit: bool = False) -> list[dict]:
+    """The editor's yes or no to a misprint: `printed => corrected` makes the `misprint` row
+    theirs; `form => why`, with `meant`, an `as_printed` one, and takes a misprint row back."""
+    from . import rulings_db as db
+    ref = norm_ref(ref)
+    line_id = _line(ref, line, root)["line_id"]
+    out = []
+    for left, right in _said(said, "as_printed" if meant else "misprint", root).items():
+        old, new = ("misprint", "as_printed") if meant else ("as_printed", "misprint")
+        col = {"misprint": "printed", "as_printed": "form"}[old]
+        gone = [r for r in db.stored(root, old) if (r["line"], r[col]) == (line_id, left)]
+        for r in gone if commit else ():
+            db.withdraw_row(root, old, r, "ed")
+        row = ({"line": line_id, "form": left, "note": note or right} if meant else
+               {"line": line_id, "printed": left, "corrected": right, "note": note})
+        done = db.rule(root, new, row, commit=commit)["committed"]
+        out.append({"ref": ref, "line": line, "table": new, "printed": left, "said": right,
+                    "withdrawn": len(gone), "written": bool(done)})
+    return out
+

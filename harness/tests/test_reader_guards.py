@@ -89,6 +89,9 @@ def test_gt_the_whole_loop_runs_unprompted(cmd):
     "uv run harness ocr dispatch 1-031",          # retired, and stays refused
     "uv run harness reading clean 1-031",             # destroys the record of the pass
     "uv run harness reading review 1-031",            # a human's tool
+    "uv run harness reading answer 1-031 4 --commit",  # the editor's word
+    "uv run harness reading accept 1-031 --commit",   # not over its own reading
+    "uv run harness reading doubts 1-031",            # says where a second reader differed
     # Sets the machine text beside the reader's proposal, and a reader may not treat
     # the machine text as a witness.
     "uv run harness reading witness 1-031 --store mz",

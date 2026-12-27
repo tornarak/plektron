@@ -39,7 +39,7 @@
 {% else %}
 {% if doc.unreviewed or doc.unreviewed_zones or doc.unreviewed_figures %}<p class='draft-note'><span class='draft-tag'>unreviewed</span>
 {% if not doc.unreviewed and not doc.unreviewed_zones %}The pictures on this page were found, and their captions read, by a model and have not been checked by a person.
-{% elif not doc.unreviewed_zones %}This page was read by a model and has not been checked by a person.
+{% elif not doc.unreviewed_zones %}This page was read by a model and has not been checked by a person{% if doc.checked_lines %}, but for {{ doc.checked_lines }} line{{ "" if doc.checked_lines == 1 else "s" }} of it{% endif %}.
 {% elif not doc.unreviewed %}This page's paragraphs and headings were set by a model and have not been checked by a person.
 {% else %}This page was read and laid out by a model and has not been checked by a person.
 {% endif %}<a href='#' data-scan='{{ ref }}'>Compare the scan</a>.</p>{% endif %}

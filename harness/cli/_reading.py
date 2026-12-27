@@ -703,6 +703,28 @@ def register(cli):
               all_="every page holding a proposal and no gt/ocr/ page"))
     opt(p, "--commit", is_flag=True, help="write llm/ocr/; report otherwise")
 
+    p = refs_arg(add("doubts", help="what is still asked of the editor: `letters`, where a "
+                "second reader told nothing read a word otherwise; `native misprint`, whose "
+                "print stands until answered; `misprint`, which already shows, marked as a "
+                "model's. And the words waiting for that second reader. Always exits 0"),
+                all_="every page whose text is a model's")
+
+    p = add("answer", constraints=(exclusive("text", "misprint", "meant"),), help="the editor's answer about one line. Bare, the line is right as it "
+            "stands; --text gives what it should read. The line is then the editor's, on the "
+            "page and in the confirmed counts, and no other line is. Also how a line of a "
+            "finished page is corrected. With --misprint or --meant, the answer is to a "
+            "misprint instead, and goes to the rulings. Report by default"
+            "\n\nLINE: the line's index.")
+    arg(p, "ref", metavar="PP-NNN")
+    arg(p, "line", metavar="LINE", type=int)
+    opt(p, "--text", default=None, help="what the line reads, a rare letter by its {key}")
+    opt(p, "--misprint", default=None, metavar="'PRINTED => CORRECTED'",
+        help="yes, it is a misprint, and what it should be")
+    opt(p, "--meant", default=None, metavar="'FORM => WHY'",
+        help="no, it is meant as printed. Takes a reader's misprint back")
+    opt(p, "--note", default="", help="kept with the answer")
+    opt(p, "--commit", is_flag=True, help="write it; report otherwise")
+
     p = add("corrections", help="what readers actually get wrong: the "
             "character-level proposal->decision corrections, aggregated across "
             "every adjudicated page. The pass's own error profile, which nothing "
@@ -1327,6 +1349,34 @@ def run_accept(a) -> int:
         return verdict(a, 1, f"{len(refused)} page(s) refused")
     return verdict(a, 0, f"{len(ready)} page(s) " +
                    ("accepted" if a.commit else "ready; --commit writes them"))
+
+
+def run_doubts(a) -> int:
+    from ..doubts import asked, unread
+    from ..readings import GT_RANK, text_refs, text_source
+    refs = page_refs(a) or [r for r in text_refs(a.root)
+                            if text_source(r, a.root)[1] != GT_RANK]
+    with progress("reading the proposals") as tick:
+        rows, second = [], []
+        for r in ptrack(refs, tick):
+            rows += asked(r, a.root)
+            if n := len(unread(r, a.root)):
+                second.append({"ref": r, "words": n})
+    out(a, rows, "asked", heading=True)
+    if second:
+        out(a, second, "waiting for a second reader (reading blind)", heading=True)
+    return 0
+
+
+def run_answer(a) -> int:
+    from ..doubts import answer, rule
+    ref = norm_ref(a.ref)
+    if a.misprint or a.meant:
+        out(a, rule(ref, a.line, a.root, a.misprint or a.meant, bool(a.meant), a.note,
+                    a.commit), "answer")
+    else:
+        out(a, [answer(ref, a.line, a.root, a.text, a.note, a.commit)], "answer")
+    return 0
 
 
 def run_corrections(a) -> int:

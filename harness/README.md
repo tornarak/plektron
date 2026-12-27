@@ -737,7 +737,12 @@ of them. The loop and its judgement are `.claude/skills/train-ocr/`.
 **`accept.py`** — a page's reading put into the text at `#llm` (`reading accept`): refused
 while `reading check` has a question its reader has not answered.
 
-**`readings.py`** — which store a page is built from and at what rank.
+**`doubts.py`** — what is still asked of the editor about a reading (`reading doubts`) and
+the editor's answer, kept on its line and written into the page (`reading answer`). A line
+answered on a page a model read is the editor's, and no other line of it is.
+
+**`readings.py`** — which store a page is built from and at what rank, and which lines of a
+model's page the editor has answered for (`checked`).
 Every reader of a *page's* text goes through `text_source`; every *corpus* count names
 `gt/ocr/` and must go on doing so. `zone_source` is the same for the page's zones, and
 `fig_source` for its figures: `figures.page_zones`, `page_alto` and `page_refs` read

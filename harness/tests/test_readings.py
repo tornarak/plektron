@@ -33,7 +33,7 @@ def _page(root: Path, ref: str = REF, texts=TEXT, flag: int | None = 2) -> None:
     lines = {str(i): {"text": t, **({"resolved": "Uweˊlen: U+02CA"} if "ˊ" in t else {})}
              for i, t in enumerate(texts)}
     if flag is not None:
-        lines[str(flag)] |= {"note": "smudged", "class": "doubt"}
+        lines[str(flag)] |= {"doubt": {texts[flag].split()[-1]: "smudged"}}
     p = root / "review" / ref / "proposal.json"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps({"ref": ref, "lines": lines}), encoding="utf-8")

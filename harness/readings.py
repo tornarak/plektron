@@ -45,6 +45,15 @@ def text_source(ref: str, root: Path = Path(".")) -> tuple[Path, str]:
     return gt, GT_RANK
 
 
+def checked(ref: str, root: Path = Path(".")) -> frozenset[int] | None:
+    """The lines of the page's text the editor answers for: None for all of them, where
+    `gt/ocr/` holds the page; else those ruled on one at a time (`reading answer`)."""
+    if text_source(ref, root)[1] == GT_RANK:
+        return None
+    from .review import load_decisions
+    return frozenset(load_decisions(norm_ref(ref), root))
+
+
 def text_refs(root: Path = Path(".")) -> list[str]:
     """Every page `text_source` finds text for, whichever store holds it."""
     return sorted({*all_refs(root, GT_STORE), *all_refs(root, LLM_STORE)})

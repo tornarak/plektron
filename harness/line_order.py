@@ -85,13 +85,26 @@ def lay_out(tree, recs: list[dict], texts: dict[str, str] | None = None) -> list
         if tl is None:
             tl = new_line(block, r, texts.get(r["line_id"], r.get("text", "")))
         elif r["line_id"] in texts:
-            s = tl.findall("{*}String")
-            if len(s) != 1:
-                raise ValueError(f"{r['line_id']} has {len(s)} String elements, "
-                                 "expected exactly 1")
-            s[0].set("CONTENT", texts[r["line_id"]])
+            _set_text(tl, texts[r["line_id"]])
         block.append(tl)
     return [r["line_id"] for r in recs]
+
+
+def _set_text(tl, text: str) -> None:
+    s = tl.findall("{*}String")
+    if len(s) != 1:
+        raise ValueError(f"{tl.get('ID')} has {len(s)} String elements, expected exactly 1")
+    s[0].set("CONTENT", text)
+
+
+def lay_text(tree, texts: dict[str, str]) -> None:
+    """Set the text of the lines named by `@ID`, in place, and move nothing."""
+    by_id = {tl.get("ID"): tl for tl in tree.iter("{*}TextLine")}
+    if gone := [i for i in texts if i not in by_id]:
+        raise ValueError(f"line {gone[0]} is not in the file: it is still a box in "
+                         "gt/lines/")
+    for i, text in texts.items():
+        _set_text(by_id[i], text)
 
 
 def write_tree(tree, path: Path) -> None:

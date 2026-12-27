@@ -46,6 +46,7 @@ nobody after you has to wonder about it again.
 | `native` | every native word on the line, special letters or not | the words, spaced |
 | `misprint` | the compositor set a Russian or Latin word wrong, with one possible correction | `неподвлежно => неподвижно` |
 | `as_printed` | it looks wrong and is meant: an old spelling, a new native word you have looked at twice | `form => what the scan shows` |
+| `doubt` | you looked at 4× and still cannot say | `form => what else it may be` |
 | `meaning` | the page says what a native word means | `form => «настоящія сказки», real tales` |
 | `language` | the page says it is not Chukchee | `form => kpy` (the code: `kpy` Koryak, `ypk` Eskimo, `eve` Lamut, `evn` Tungus, `xcv` Chuvantzy) |
 | `breakdown` | the page takes the word apart | `form => the parts, in English too` |
@@ -60,13 +61,17 @@ wrong, missing, doubled or turned letter with one correction. A spelling the boo
 (`чтоже` beside `что-же`) is not one. In a native word you may suspect a misprint but
 not know it: key what is printed, and leave a `doubt`.
 
+**`doubt` names the word**, as the line prints it, and says what else it may be, never which
+"should" be right: `ва́єнӄач => the н may be ӈ`. A second reader is shown that word and told
+nothing; the editor sees it only if the two of you differ.
+
 ## The division of labour
 
 The book is ~95% Russian prose, set clean and read near-clean by two OCR passes
 over two copies. Russian is outside the firewall (CLAUDE.md): what it prints is yours
 to settle at the scan, and what it should have printed goes in `misprint`. The native forms are inside it: you key them as read
 and list them, and the editor rules on every one. So the page's human cost is its
-native forms and its `doubt` lines, nothing else: a `doubt` you could have
+native forms and its `doubt` words, nothing else: a `doubt` you could have
 settled is the editor's time spent for you.
 
 **Two copies are not two witnesses.** One engine read both, so they share its
@@ -358,9 +363,7 @@ note saying whose spelling it is. Spell each form's codepoints in
 
 ## Notes
 
-Only for what no field says, one a line, with a `class`: **`doubt`** (still open after the
-scan, the one class that asks the editor for a ruling: say what the readings are, never
-which "should" be right), **`layout`** (a box that does not fit its line) or **`artifact`**
+Only for what no field says, one a line, with a `class`: **`layout`** (a box that does not fit its line) or **`artifact`**
 (a speck). A line the copies merely misread needs no note. An empty value clears a field.
 
 ## The proposal file

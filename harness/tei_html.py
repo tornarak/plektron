@@ -1829,6 +1829,8 @@ def render(path: Path, titles: dict[str, dict] | None = None,
         "translated": r.translated_n,
         # The page's text is a model's reading nobody has reviewed (`readings`).
         "unreviewed": body.get("resp") == "#llm",
+        # But for the lines the editor has answered for (`generate._line_marks`).
+        "checked_lines": sum(lb.get("resp") == "#ed" for lb in body.iter("{*}lb")),
         # Its layout is: a model set what is a paragraph, a heading, a note.
         "unreviewed_zones": body.getparent().get("resp") == "#llm",
         # A picture's place or its caption is.

@@ -1,0 +1,179 @@
+"""What is still asked of the editor about a reading, and what an answer does: it is kept on
+its line, that line alone becomes theirs, and the rest of the page stays the model's."""
+from __future__ import annotations
+
+import json
+import shutil
+
+import pytest
+from lxml import etree
+
+from harness import rulings_db as db
+from harness.accept import accept
+from harness.cli import main
+from harness.detectors import native_corpus_context, unconfirmed_context
+from harness.doubts import answer, asked, unread
+from harness.generate import build
+from harness.lines import page_lines
+from harness.readings import checked, text_source
+from harness.review import load_decisions
+from harness.tei_html import render
+from harness.tests.test_lookup import nfd
+from harness.tests.test_readings import REF, TEXT, _line_text, _page
+from harness.validate import Report, _rule_line_and_division, _rule_provenance
+
+M = "model:a"
+
+
+def second(root, i, form, read):
+    """The blind reader's answer for the one word asked about on a line."""
+    from harness import strips
+    at = next(w["place"] for w in strips.kept(REF, root) if w["line"] == str(i)
+              and w["form"] == nfd(form))
+    strips.record(REF, root, at, read, M)
+
+
+def text(root) -> dict[int, str]:
+    return {r["index"]: r["text"] for r in
+            page_lines(text_source(REF, root)[0], root, ref=REF)}
+
+
+@pytest.fixture
+def root(tmp_path):
+    """Three lines read by a model: a native word, plain prose, and a doubt."""
+    _page(tmp_path, flag=None)
+    _line_text(tmp_path, 2, "a doubtful line", doubt={"doubtful": "or doubtfui"})
+    return tmp_path
+
+
+def test_a_doubt_goes_to_the_second_reader_and_to_the_editor_only_where_they_differ(root):
+    assert asked(REF, root) == [] and [w["form"] for w in unread(REF, root)] == ["doubtful"]
+    second(root, 2, "doubtful", "a doubtful line")
+    assert asked(REF, root) == [] and unread(REF, root) == []
+    second(root, 2, "doubtful", "a doubtfui line")
+    row, = asked(REF, root)
+    assert (row["line"], row["ask"], row["form"], row["second"], row["why"]) == (
+        "2", "letters", "doubtful", "a doubtfui line", "or doubtfui")
+
+
+def test_a_doubt_that_names_no_word_is_refused_on_a_page_being_read(root):
+    from harness.accept import questions
+    _line_text(root, 1, TEXT[1], note="smudged", **{"class": "doubt"})
+    assert [q["issue"] for q in questions(REF, root)] == ["a doubt names no word"]
+
+
+def test_an_answer_is_kept_on_its_line_and_goes_into_the_text(root):
+    accept(REF, root, commit=True)
+    second(root, 2, "doubtful", "a doubtfui line")
+    dry = answer(REF, 2, root, text="a settled line")
+    assert dry["was"] == "a doubtful line" and not dry["written"]
+    assert text(root)[2] == "a doubtful line" and not load_decisions(REF, root)
+    answer(REF, 2, root, text="a settled line", note="seen", commit=True)
+    assert text(root) == {0: nfd(TEXT[0]), 1: TEXT[1], 2: "a settled line"}
+    assert load_decisions(REF, root) == {
+        2: {"text": "a settled line", "edited": True, "note": "seen"}}
+    assert asked(REF, root) == []
+    # A page accepted again keeps what was answered on it.
+    accept(REF, root, commit=True)
+    assert text(root)[2] == "a settled line"
+
+
+def test_a_line_can_be_answered_as_it_stands(root):
+    accept(REF, root, commit=True)
+    answer(REF, 2, root, commit=True)
+    assert load_decisions(REF, root)[2] == {"text": "a doubtful line", "edited": False}
+
+
+def test_an_answer_the_notation_does_not_allow_is_refused(root):
+    accept(REF, root, commit=True)
+    with pytest.raises(ValueError, match="unlicensed"):
+        answer(REF, 1, root, text="a pla\u0306in line", commit=True)
+    with pytest.raises(ValueError, match="no line 9"):
+        answer(REF, 9, root)
+
+
+def test_only_the_answered_line_is_the_editors(root):
+    """On the page, in the validator, and in the confirmed counts."""
+    accept(REF, root, commit=True)
+    assert checked(REF, root) == frozenset()
+    assert not native_corpus_context(root)
+    assert [r["token"] for r in unconfirmed_context(root, batch=True)] == [nfd("Uweˊlen")]
+    answer(REF, 0, root, commit=True)
+    assert checked(REF, root) == {0}
+    assert [r["token"] for r in native_corpus_context(root)] == [nfd("Uweˊlen")]
+    assert not unconfirmed_context(root, batch=True)
+
+    tei, _ = build(REF, root)
+    assert '<body resp="#llm">' in tei
+    (root / "tei").mkdir(exist_ok=True)
+    (root / "tei/chukchi-1-060.xml").write_text(tei, encoding="utf-8")
+    doc = render(root / "tei/chukchi-1-060.xml", text_root=root)
+    assert (doc["unreviewed"], doc["checked_lines"]) == (True, 1)
+    before, _, after = tei.partition('<lb resp="#ed"/>')
+    mine, _, rest = after.partition('<lb resp="#llm"/>')
+    assert "Uwe" in mine and TEXT[1] not in mine and TEXT[1] in rest
+    r = Report()
+    tree, ctx = etree.fromstring(tei.encode()), {"page_ref": REF, "root": str(root)}
+    q = lambda n: f"{{http://www.tei-c.org/ns/1.0}}{n}"            # noqa: E731
+    _rule_provenance(tree, q, ctx, r)
+    _rule_line_and_division(tree, q, ctx, r)
+    assert not [e for e in r.errors if "language" not in e and "lang" not in e]
+
+
+def test_a_page_may_not_claim_a_line_nobody_answered(root):
+    accept(REF, root, commit=True)
+    answer(REF, 0, root, commit=True)
+    tei, _ = build(REF, root)
+    (root / "review" / REF / "decision.json").unlink()
+    r = Report()
+    q = lambda n: f"{{http://www.tei-c.org/ns/1.0}}{n}"            # noqa: E731
+    _rule_line_and_division(etree.fromstring(tei.encode()), q,
+                            {"page_ref": REF, "root": str(root)}, r)
+    assert any("answered" in e for e in r.errors)
+
+
+def test_a_line_of_a_finished_page_is_corrected_in_both_its_files(root):
+    accept(REF, root, commit=True)
+    (root / "gt/ocr").mkdir(parents=True, exist_ok=True)
+    (root / "llm/ocr/chukchi-1-060.xml").rename(root / "gt/ocr/chukchi-1-060.xml")
+    assert checked(REF, root) is None
+    rep = answer(REF, 1, root, text="a corrected line", commit=True)
+    assert rep["was"] == TEXT[1] and text(root)[1] == "a corrected line"
+    assert load_decisions(REF, root)[1]["text"] == "a corrected line"
+    assert main(["reading", "check", "--text", REF, "--root", str(root)]) in (0, 2)
+
+
+@pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+def test_a_misprint_is_the_editors_to_approve_or_turn_down(root, capsys):
+    _line_text(root, 1, "a plian line of prose", misprint={"plian": "plain"})
+    accept(REF, root, commit=True)
+    db.create(root)
+    row, = asked(REF, root)
+    assert (row["ask"], row["form"], row["other"]) == ("misprint", "plian", "plain")
+    argv = ["reading", "answer", REF, "1", "--root", str(root)]
+    assert main([*argv, "--misprint", "plian => plain", "--commit"]) == 0
+    got, = db.read(root, "misprint")
+    assert (got["printed"], got["corrected"], got["by"], got["review"]) == (
+        "plian", "plain", "ed", "ed")
+    assert asked(REF, root) == [] and not load_decisions(REF, root)
+    # Turned down after all: the row goes, and the word stands as meant.
+    assert main([*argv, "--meant", "plian => his spelling", "--commit"]) == 0
+    assert db.read(root, "misprint") == [] and asked(REF, root) == []
+    got, = db.read(root, "as_printed")
+    assert (got["form"], got["note"], got["review"]) == ("plian", "his spelling", "ed")
+
+
+def test_a_misprint_in_a_native_word_is_asked_about_first_and_by_its_name(root):
+    _line_text(root, 0, nfd("the camp of Uweˊlnn was"), resolved="U+02CA",
+               misprint={nfd("Uweˊlnn"): nfd("Uweˊlen")})
+    _line_text(root, 1, "a plian line of prose", misprint={"plian": "plain"})
+    accept(REF, root, commit=True)
+    assert [q["ask"] for q in asked(REF, root)] == ["native misprint", "misprint"]
+
+
+def test_the_list_is_over_pages_nobody_has_checked_whole(root, capsys):
+    accept(REF, root, commit=True)
+    second(root, 2, "doubtful", "a doubtfui line")
+    assert main(["reading", "doubts", "--all", "--json", "--root", str(root)]) == 0
+    doc = json.loads(capsys.readouterr().out)
+    assert "doubtfui" in json.dumps(doc, ensure_ascii=False)

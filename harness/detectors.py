@@ -1106,7 +1106,8 @@ def native_corpus_lines(root: Path = Path("."), tick: Callable | None = None
 
 def native_corpus_context(root: Path = Path("."),
                           tick: Callable | None = None) -> list[dict]:
-    """Every native token in ground truth, **with the line it was printed on**.
+    """Every native token a human answers for, **with the line it was printed on**: a page
+    of `gt/ocr/`, or one answered line of a page a model read (`readings.checked`).
 
     Read off the book's one text (`text.Book`): a form broken across a line or a page is
     whole, and cites the line it starts on.
@@ -1125,6 +1126,7 @@ def native_corpus_context(root: Path = Path("."),
     """
     from .marks import stemmer
     from .paths import all_refs
+    from .readings import LLM_STORE, checked
     from .text import book
 
     out = []
@@ -1142,7 +1144,9 @@ def native_corpus_context(root: Path = Path("."),
 
     # The one walk every native-corpus function shares: each forwards its `tick` here.
     restored = set(_restored_refs(root))
-    for ref in ptrack(sorted(restored | set(all_refs(root, "gt/fig"))), tick):
+    answered = {r: got for r in all_refs(root, LLM_STORE)
+                if r not in restored and (got := checked(r, root))}
+    for ref in ptrack(sorted({*restored, *answered, *all_refs(root, "gt/fig")}), tick):
         # Captions count like any line, plates' included.
         for zone, cap in text.captions(ref).items():
             if cap["rank"] != "#gt":
@@ -1152,13 +1156,15 @@ def native_corpus_context(root: Path = Path("."),
                 if marked:
                     out.append({"ref": ref, "line": f"fig:{zone}",
                                 "token": tok, "text": cap["text"]})
-        if ref not in restored:
+        if ref not in restored and ref not in answered:
             continue
         there = text.next(ref)
         lists = {None: _listed_by_id(text, ref, listed)}
         if there:
             lists[there] = _listed_by_id(text, there, listed)
         for index, words in text.by_line(ref):
+            if ref in answered and index not in answered[ref]:
+                continue
             line = " ".join(w["text"] for w in words)
             for w in words:
                 tok, may, marked = judged(w["text"].strip(EDGE_PUNCT))
@@ -1171,7 +1177,8 @@ def native_corpus_context(root: Path = Path("."),
 
 def unconfirmed_context(root: Path = Path("."), batch: bool = False) -> list[dict]:
     """`native_corpus_context`'s rows for every page read and not confirmed: the page's
-    unconfirmed text where it has one, else its reading as it stands in `review/`.
+    unconfirmed text where it has one, else its reading as it stands in `review/`. A line the
+    editor has answered for is confirmed, and left to the other.
 
     **Never a page of the batch being read** (`dispatch.QUEUE`) unless `batch`: two readers
     of one pass who make up the same word are no witness to each other. In a reading, a word
@@ -1179,6 +1186,7 @@ def unconfirmed_context(root: Path = Path("."), batch: bool = False) -> list[dic
     from .dispatch import batch_refs
     from .marks import stemmer
     from .paths import page_refs_under
+    from .readings import checked
     from .review import load_proposal, proposal_path
     from .text import book
     rules, cut, text = keying.rules(root), stemmer(root), book(root)
@@ -1189,7 +1197,9 @@ def unconfirmed_context(root: Path = Path("."), batch: bool = False) -> list[dic
         listed = {i: {cut(unicodedata.normalize("NFD", f).strip(EDGE_PUNCT))
                       for f in (v.get("native") or "").split()} for i, v in read.items()}
         if ref in text.refs:
-            lines = [(i, [w["text"] for w in ws]) for i, ws in text.by_line(ref)]
+            done = checked(ref, root) or ()
+            lines = [(i, [w["text"] for w in ws]) for i, ws in text.by_line(ref)
+                     if i not in done]
         else:
             lines, broken = [], False
             for i, v in sorted(read.items()):

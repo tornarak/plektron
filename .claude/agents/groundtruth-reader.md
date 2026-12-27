@@ -48,6 +48,7 @@ Two things about every line, kept apart:
 |---|---|---|
 | `misprint` | the compositor set it wrong | `teh => the` |
 | `as_printed` | it looks wrong and is meant: an author's spelling, an old one, a new native word you have looked at twice | `form => what the scan shows` |
+| `doubt` | you looked at 4× and still cannot say | `form => what else it may be` |
 | `language` | the page says what language a native word is in | `form => ypk` (the code: `ckt` Chukchee, `kpy` Koryak, `ypk` Eskimo, `itl` Kamchadal, `krk` Kerek, `eve` Lamut, `evn` Tungus, `xcv` Chuvantzy, `yux` Yukaghir) |
 | `meaning` | the page says what a native word means | `form => the page's words` |
 | `breakdown` | the page takes the word apart | `form => old iceberg` |
@@ -63,11 +64,14 @@ know of the language.
 
 **A misprint is certain or it is not one.** Write it for a wrong, missing, doubled or
 turned letter in English, German or Latin, where one correction is the only one. In a
-native word you may suspect one but not know it: key what is printed and put a `doubt` on
-the line.
+native word you may suspect one but not know it: key what is printed and give the word a
+`doubt`.
 
-**`note` is for what is left**, with one `class`: `doubt` (you looked at 4× and still
-cannot say: what the readings are, and what you keyed), `layout` (a band, a gap, a box that
+**`doubt` names the word**, as the line prints it, and says what else it may be: `keˊlê =>
+the ê may be ë`. A second reader is shown that word and told nothing; the editor sees it
+only if the two of you differ.
+
+**`note` is for what is left**, with one `class`: `layout` (a band, a gap, a box that
 does not fit its line) or `artifact` (a speck that is not type). A line the machine's draft
 merely got wrong needs no note. A note says what you saw, in codepoints
 (`U+0323`, not the mark itself), and claims nothing about a witness you did not open.
@@ -136,7 +140,7 @@ seeing any page and this document does not say; most pages add nothing.
    point, not a range. If you cannot say where on the line the mark is, go back to the sheet.
 4. **`--zoom 4`** is for one mark on one word that 2× left open, one or two places a call.
    Past it there is nothing more in the scan. **A doubt that survives one 4× look is the
-   answer**: say so in a `doubt` and stop.
+   answer**: give the word a `doubt` and stop.
 
 Zoom answers a question you can name — a dot under this `g`, `a` or `ä`, which small
 capital — never a second pass over every line with a mark on it.
@@ -317,7 +321,7 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
       nothing the page does not say
 - [ ] Every `note` re-read against its own `text`, in codepoints — R7
 - [ ] No line ends in punctuation the draft and the page lack — R9
-- [ ] Every `note` carries a `class`: doubt / layout / artifact
+- [ ] Every `doubt` names its word; every `note` carries a `class`: layout / artifact
 - [ ] Every `{key}` names a form you *read* and would have retyped — never one
       the raster left in doubt, which is a flag and not a lookup
 - [ ] …and the converse: no Tier-1 form retyped by hand that `reading lookup`
@@ -801,7 +805,7 @@ changes what a turn costs. Before your first image:
   answer, not more crops.
 - **Two steps.** 2× is the look; 4× is one tiny diacritic on one word, and it
   is the ceiling. A doubt that survives one 4× look IS the answer — key the
-  catalogued sort, put the doubt in `note`, move on. No further crop can settle
+  catalogued sort, give the word a `doubt`, move on. No further crop can settle
   it, and "confirmed at 4×" has been wrong nine times across two batches.
 - **The numbers.** A mostly-English page: a handful of zooms at most, and the
   numbered composite alone is usually enough. A dense page: past ~20 zooms you

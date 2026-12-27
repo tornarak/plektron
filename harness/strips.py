@@ -161,18 +161,19 @@ def _same(form: str, read: str, root: Path) -> bool:
 
 
 def kept(ref: str, root: Path) -> list[dict]:
-    """Every word the page's reader says is meant as printed (`as_printed`), where it stands,
-    and what a second reader made of it: `agrees` is None until one has looked."""
+    """Every word the page's reader is not sure of (`doubt`) or says is meant as printed
+    (`as_printed`), with what they said of it as `why`, where it stands, and what a second
+    reader made of it: `agrees` is None until one has looked."""
     if not proposal_path(ref, root).exists():
         return []
     out = []
     for i, rec in sorted(json.loads(proposal_path(ref, root).read_text(
             encoding="utf-8")).get("lines", {}).items(), key=key_order):
         text = rec.get("text") or ""
-        for form in rec.get("as_printed") or {}:
+        for form, why in {**(rec.get("as_printed") or {}), **(rec.get("doubt") or {})}.items():
             at = place(i, text, form)
             second = (rec.get("second") or {}).get(at.split("@")[1])
-            out.append({"ref": norm_ref(ref), "line": i, "place": at, "form": form,
+            out.append({"ref": norm_ref(ref), "line": i, "place": at, "form": form, "why": why,
                         "second": second["read"] if second else "",
                         "agrees": _same(printed(text, form)[1], second["read"], root)
                         if second else None})

@@ -933,7 +933,7 @@ KINDS...     which counts, several being several tables: native, marks, suffixes
 **Note** **`--values` exists beside stdin because the reader cannot reach stdin.** Its guard refuses any unquoted operator, so `<` and `|` are both unavailable inside a reading pass. Same pairing as `--value` and stdin on the singular form, at a different scale.
 **Note** **an empty value removes the field, for every field but `text`.** An empty `text` is a blank line, which is a reading; an empty `class`, `note`, `native` or `resolved` asserts nothing. `""` was written as is before, and for `class` refused as outside the vocabulary, so a class could not be withdrawn and a note moved to another line left its class behind.
 ```
---field {text,resolved,note,class,native,misprint,as_printed,language,meaning,breakdown,swapped,broken}  which field [text]. `native` the line's native forms, space separated; `class` takes the
+--field {text,resolved,note,class,native,misprint,as_printed,doubt,language,meaning,breakdown,swapped,broken}  which field [text]. `native` the line's native forms, space separated; `class` takes the
                               closed note vocabulary — doubt, semantic, print,
                               draft, layout, artifact — and a value outside it
                               is exit 2 at the write
@@ -947,7 +947,7 @@ KINDS...     which counts, several being several tables: native, marks, suffixes
 --root --json --toon --pager
 ```
 **Note** **`--old`/`--new` change one place** and leave the rest of the field alone: retyping a whole line to mend one character risks a second slip. `--new` takes `{key}` and `{?key}` as `--value` does, and the line's `as_typed` takes the same edit; a keyed word it reaches into is written out there, being no longer what its key says.
-**Note** **a judgement is a field beside the line and never a change to it** (`harness/judgements.py`). `misprint` is `printed => corrected`; `as_printed` is `form => how it is known to be meant`; `language`, `meaning` and `breakdown` are `form => what this page says of the word`: its code, its meaning in the page's words, its parts. Several pairs stand with ` | ` between, or as an object in `--values`. `swapped` is the next line's index, on the first of two lines printed the wrong way round; `broken` is a word this line and the next break with no hyphen printed, spelled whole. `reading check` holds each against the line.
+**Note** **a judgement is a field beside the line and never a change to it** (`harness/judgements.py`). `misprint` is `printed => corrected`; `as_printed` is `form => how it is known to be meant`; `doubt` is `form => what else it may be`, for a word the scan does not settle; `language`, `meaning` and `breakdown` are `form => what this page says of the word`: its code, its meaning in the page's words, its parts. Several pairs stand with ` | ` between, or as an object in `--values`. `swapped` is the next line's index, on the first of two lines printed the wrong way round; `broken` is a word this line and the next break with no hyphen printed, spelled whole. `reading check` holds each against the line.
 **`--fix`** goes over the whole proposal: it expands every `{key}` and `{?key}` in a `text`, `native` or judgement field, then swaps a single mark `resolved` names and `text` lacks for the single mark `text` has that `resolved` lacks. Exit 0; a handle that does not resolve is an error and writes nothing.
 **Note** **the expansion is here because this is the path a reader takes.** It lived only in `reading set` for as long as the handle existed, and over one measured day of 63 readers it fired zero times — they author `proposal.json` with `Write` (63 whole-file writes against 16 `reading set` calls, all of those later edits), so a handle typed per the contract would have reached the store as a literal brace. Four readers looked a form up, were handed its key, and retyped the glyphs by hand — the act the handle replaces, and the one that produced three `ᴇ` U+1D07 → `ᴀ` U+1D00 slips on a single name across three pages that day. `fix` runs on every page and already writes, so this costs no new step.
 **Note** expansion runs **before** the mark swap: the swap reconciles `text` against `resolved`, and a line still holding a brace would be reconciling a handle against a codepoint list.
@@ -978,7 +978,7 @@ KINDS...     which counts, several being several tables: native, marks, suffixes
 **Note** **`LINE` is a trailing bare number, and the plural refs stay.** This was a `--line` flag on the argument that a variadic positional cannot tell an index from another ref — which is not true here: a ref is `PP-NNN`, a bare number is refused as one corpus-wide with its own message, and the two token shapes are therefore disjoint. The flag cost more than it bought, because `set` and `replace` take their `LINE` positionally and a reader reaches for all three in the same breath; one of them did, guessed the positional, and lost two turns to a usage error. Omitting `LINE` names every line, which is the more useful default besides — asking what a proposal actually contains rather than confirming one line at a time.
 ```
 --all        every review/ page with a proposal
---field {text,resolved,note,class,native,misprint,as_printed,language,meaning,breakdown,swapped,broken}  which field [text]. `native` the line's native forms, space separated; `class` takes the
+--field {text,resolved,note,class,native,misprint,as_printed,doubt,language,meaning,breakdown,swapped,broken}  which field [text]. `native` the line's native forms, space separated; `class` takes the
                               closed note vocabulary — doubt, semantic, print,
                               draft, layout, artifact — and a value outside it
                               is exit 2 at the write
@@ -1066,11 +1066,11 @@ A row ruled on every line it stands on, or for the whole book, is **kept and fla
 **`reading check --pool` consults none of this, deliberately.** A conflict in a proposal is a *reader's* disagreement, and `proposal.json` is a record of what someone wrote — never rewritten after adjudication, because `edited` is computed against it. There is nothing there to silence: the conflict is the measurement. Only a conflict in ground truth is a claim about the corpus, and only that can be ruled on.
 
 ### reading blind [REF ...] [PLACE]
-**Does** has a second reader look at the words the first says are meant as printed (`as_printed`), told nothing. Without PLACE it lists every such word with its place (`line@percent`), what the second reader read and whether the two agree; cuts those nobody has read over out of their lines, onto `blind/strips-*.png` with the book's glyph key; and prints on stderr, for each page, the prompt for one `blind-reader` agent. With PLACE, `--value` and `--by` it keeps that agent's answer beside the line, as `second`.
+**Does** has a second reader look at the words the first says are meant as printed (`as_printed`) or is not sure of (`doubt`), told nothing. Without PLACE it lists every such word with its place (`line@percent`), what the second reader read and whether the two agree; cuts those nobody has read over out of their lines, onto `blind/strips-*.png` with the book's glyph key; and prints on stderr, for each page, the prompt for one `blind-reader` agent. With PLACE, `--value` and `--by` it keeps that agent's answer beside the line, as `second`.
 **Reads** `review/PP-NNN/proposal.json`, the page's line boxes and raster, `config/handle.json`, the glyph key.
 **Writes** `review/PP-NNN/blind/`, `calls.jsonl`; with `--value`, `proposal.json`, which keeps one `.prev`.
 **Exit** 0; 2 for a place no word is waiting at, or an answer using `{key}`, which is a word the book has and so a hint.
-**Note** **the line is never changed here.** Agreement is the second reading an `as_printed` row needs; two agents of one model can share a blind spot, so the word stays `#llm`. Where they differ the editor settles it.
+**Note** **the line is never changed here.** Agreement is the second reading an `as_printed` row needs; two agents of one model can share a blind spot, so the word stays `#llm`. Where they differ `reading doubts` brings it to the editor.
 **Note** the words are compared case aside, and a word the line breaks off by the part that stands on it.
 ```
 --all             every page holding a proposal and no decision
@@ -1253,6 +1253,33 @@ Two tables describe what the human did, and they are separate because a note is 
 --force     overwrite a target that already holds text; every page does, so a revision needs it [off].
             Under --all it carries the same intent one step further: ignore the mtime skip too
 --commit    actually write gt/ocr/ [off — previews the report]
+--root --json --toon --pager
+```
+
+### reading doubts [REF ...]
+**Does** lists what is still asked of the editor (`harness/doubts.py`), most pressing first. `letters`: a word the reader gave a `doubt` or kept with `as_printed`, which a second reader told nothing read otherwise (`second`); `why` is what the first said of it. `native misprint`: a native word the reader takes for a misprint, whose print stands until answered. `misprint`: one in ordinary prose, which already shows, marked as a model's; `other` is the correction. A second table counts the words still waiting for a second reader.
+**Reads** `review/PP-NNN/proposal.json`, `review/PP-NNN/decision.json`, `rulings/misprint`, `rulings/as_printed`. **Writes** —
+**Exit** 0.
+**Note** **a question is closed by its answer and by nothing else**: a line by a decision on it, a misprint by a row of the editor's in either table. Nothing is stored as open.
+```
+--all   every page whose text is a model's
+--root --json --toon --pager
+```
+
+### reading answer PP-NNN LINE
+**Does** records the editor's answer about one line. Bare, the line is right as it stands; `--text` gives what it reads. The answer is kept on its line and written into the page's text, and that line alone is then the editor's: `#ed` on the page (`<lb resp>`), its native words `#gt` and counted as confirmed. It is also how a line of a finished page is corrected. `--misprint` and `--meant` answer a misprint instead, in the rulings.
+**Reads** `gt/ocr/` or `llm/ocr/`, whichever holds the page; `config/handle.json`, `config/keying.json`.
+**Writes** under `--commit`: that page file and `review/PP-NNN/decision.json`, which keeps one `.prev`; or a row of `rulings/misprint` or `rulings/as_printed`, by `ed`, taking back the row that says the opposite.
+**Exit** 0; 2 for a page in no text yet, a line it does not have, a mark the notation does not allow, or a misprint that does not stand once on its line.
+**Note** **the editor's alone**: no reader may run it. A session runs it with what the editor said.
+**Note** the English of a *Materials* paragraph is filed under its Russian, so a corrected line leaves that paragraph's English to be filed again (`translation pending`).
+```
+LINE                             the line's index
+--text TEXT                      what the line reads, a rare letter by its {key}
+--misprint 'PRINTED => CORRECTED'  yes, a misprint, and what it should be
+--meant 'FORM => WHY'            no, it is meant as printed
+--note TEXT                      kept with the answer
+--commit                         write it; report otherwise
 --root --json --toon --pager
 ```
 

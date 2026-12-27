@@ -262,6 +262,8 @@ SINGLE_REF_OK = {
     ("lexicon", "counterpart"):
         "the ref says whose record the counterparts shown are appended to, and "
         "a reader holds one page; the forms after it are the plural",
+    ("reading", "answer"):
+        "LINE names one line of one page, and the answer is about that line",
     ("reading", "context"):
         "the payload is one page's collation prompt, built to hand to one model "
         "for one page; a merged stream is not consumable by what it exists for",

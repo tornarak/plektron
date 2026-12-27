@@ -56,7 +56,7 @@ from .layout import stem_for
 from .lines import page_lines
 from .ns import TEI_NS, XML_ID
 from .patch import Refused, splice
-from .readings import GT_RANK, built, text_source, zone_source
+from .readings import GT_RANK, built, checked, text_source, zone_source
 from .reference_patterns import Patterns
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
 from .seam import PART_OF_BITS
@@ -751,7 +751,8 @@ def _assign(recs: list[dict], bands: list[dict]) -> list[list[dict]]:
 
 def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
                  offsets: list[int], native: frozenset[str], lang_of=None,
-                 rank: str = GT_RANK) -> list[tuple[int, int, str, str]]:
+                 rank: str = GT_RANK,
+                 checked: frozenset[int] = frozenset()) -> list[tuple[int, int, str, str]]:
     """Ratified Tier-1 tokens, as spans over the block's joined text.
 
     An unruled form is `<foreign index="N">Uweˊlen</foreign>`: the ratified text in
@@ -775,7 +776,8 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
     holds no Tier-1 glyphs.
 
     `rank` is the glyphs', from the store the page's text came out of
-    (`readings.text_source`): `#llm` on a page nobody has reviewed.
+    (`readings.text_source`): `#llm` on a page nobody has reviewed, but for the lines in
+    `checked`, which the editor has answered for.
     """
     spans = []
     for (index, text), base in zip(rows, offsets, strict=True):
@@ -801,7 +803,8 @@ def _tier1_spans(rows: list[tuple[int, str]], by_line: dict[int, list[dict]],
                 # `validate` re-derives the glyphs' claim from their store on every run.
                 # Its `ADOPTED` is not imported here: that module imports this one.
                 tags = (f'<foreign xml:lang="{ruled[0]}" resp="{ruled[1]}">'
-                        f'<seg resp="{rank}">', "</seg></foreign>")
+                        f'<seg resp="{GT_RANK if index in checked else rank}">',
+                        "</seg></foreign>")
             spans.append((base + i, base + i + len(t["text"]), *tags))
     return spans
 
@@ -1109,6 +1112,25 @@ def _emit(full: str, spans: list, indent: str) -> str:
     return render(ordered, 0, len(full))
 
 
+def _line_marks(lines: list[int], offsets: list[int], margins: dict, checked: frozenset[int],
+                rank: str) -> list[tuple[int, int, str]]:
+    """The `<lb/>` at the head of a line: with `@n`, the number the margin prints there;
+    with `@resp`, whose the text is from here on. A page nobody has checked is the model's
+    on its `<body>`, so each line the editor has answered for is marked `#ed`, and the next
+    that is not, as the page's again. **A point, not a wrapper**: a link or a phrase may
+    run over the end of the line."""
+    out, now = [], rank
+    for ln, at in zip(lines, offsets, strict=True):
+        mine = ln in checked
+        whose = "#ed" if mine else rank
+        n = f' n="{margins[ln][0]}"' if ln in margins else ""
+        resp = f' resp="{whose}"' if mine or whose != now else ""
+        now = whose
+        if n or resp:
+            out.append((at, at, f"<lb{n}{resp}/>"))
+    return out
+
+
 def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                   by_index: dict[int, dict], page_errata: dict, others: list,
                   lang_of) -> tuple[list, set, dict]:
@@ -1356,6 +1378,7 @@ def build(ref: str, root: Path = Path("."),
     ocr, text_rank = text_source(ref, root)
     native = layout.native_langs(root)
 
+    mine = checked(ref, root) or frozenset()
     sh = shared if shared is not None else stores(root)
 
     recs = page_lines(ocr, root, ref=ref)
@@ -1407,7 +1430,8 @@ def build(ref: str, root: Path = Path("."),
             offsets.append(at)
             at += len(t) + 1                  # +1 for the joining newline
         full = "\n".join(texts)
-        spans = _tier1_spans(rows, by_line, offsets, native, lang_of, text_rank)
+        spans = _tier1_spans(rows, by_line, offsets, native, lang_of, text_rank,
+                             mine)
 
         def ruled(h: dict):
             # A row is keyed by the alias's own extent (`core`), not by the names a
@@ -1432,8 +1456,7 @@ def build(ref: str, root: Path = Path("."),
                 {k: v for k, v in verdicts.items() if v is not None})
         pending.extend(cands)
         # The margin's line number, at the head of the line it numbers.
-        lbs = [(at, at, f'<lb n="{margins[ln][0]}"/>')
-               for (ln, _), at in zip(rows, offsets, strict=True) if ln in margins]
+        lbs = _line_marks([ln for ln, _ in rows], offsets, margins, mine, text_rank)
         # After the links: a phrase partly overlapping a link yields to it,
         # and one holding a link or a word holds it inside (`_emit`).
         phr = _phrase_spans(full, phrases_at, phrase_rows,
