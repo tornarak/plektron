@@ -6,12 +6,21 @@ The phrases are ones the corpus sets.
 
 from __future__ import annotations
 
+from conftest import patterns_of
+
 from harness import figrefs
+
+#: The books' own patterns, off the live rulings.
+CHUKCHEE, MATERIALS = patterns_of("bogoras-chukchi"), patterns_of("bogoras-materials")
+
+
+def foreign(before: str, names: set[str]) -> str:
+    return figrefs.foreign_citation(before, names, CHUKCHEE)
 
 
 def _printed(text: str) -> list[str]:
     """Each reference as `kind:plate:number`."""
-    return [f"{s['kind']}:{s['plate']}:{s['number']}" for s in figrefs.scan(text)]
+    return [f"{s['kind']}:{s['plate']}:{s['number']}" for s in figrefs.scan(text, CHUKCHEE)]
 
 
 # --- scan: what the page prints ----------------------------------------------
@@ -115,7 +124,7 @@ def test_a_page_number_after_a_figure_is_not_a_figure():
 
 def test_the_numeral_alone_is_the_span():
     """Without the `Fig.`, so a run of three numerals can be three links."""
-    s = figrefs.scan("see Fig. 87 there")[0]
+    s = figrefs.scan("see Fig. 87 there", CHUKCHEE)[0]
     assert "see Fig. 87 there"[s["start"]:s["end"]] == "87"
 
 
@@ -131,38 +140,38 @@ NAMES = {"Sauer", "Nelson", "Hough", "Lamp", "Boas"}
 def test_another_author_s_plate_is_refused():
     """This book has a Plate XIV and so does Sauer. Only the name in front tells them
     apart, and `Authorities Quoted` holds the names."""
-    assert figrefs.foreign_citation("Compare Sauer, ", NAMES) == "Sauer"
+    assert foreign("Compare Sauer, ", NAMES) == "Sauer"
 
 
 def test_a_short_title_between_the_name_and_the_plate():
     """The store holds `Lamp`, a short title, as a citation name too, so either answer
     is right in the first case."""
-    assert figrefs.foreign_citation("W. Hough, in Lamp (", NAMES) in NAMES
-    assert figrefs.foreign_citation("Hough, Armor, ", NAMES) == "Hough"
+    assert foreign("W. Hough, in Lamp (", NAMES) in NAMES
+    assert foreign("Hough, Armor, ", NAMES) == "Hough"
 
 
 def test_a_possessive_is_the_word_that_says_whose_figure_it_is():
     """`1-358` sets `with Kroeber’s Fig. 52, a, a dog` twice."""
-    assert figrefs.foreign_citation("with Kroeber’s ", NAMES | {"Kroeber"}) \
+    assert foreign("with Kroeber’s ", NAMES | {"Kroeber"}) \
         == "Kroeber"
-    assert figrefs.foreign_citation("with Nelson's ", NAMES) == "Nelson"
+    assert foreign("with Nelson's ", NAMES) == "Nelson"
 
 
 def test_ibid_is_somebody_else_s_book():
     """This book cites itself with `See p.`, never `Ibid.` (`1-277`), so the word stands
     where a name would and takes the same furniture, a page locator included (`2-069`)."""
-    assert figrefs.foreign_citation("² Ibid., ", NAMES) == "Ibid."
-    assert figrefs.foreign_citation("² Ibid., p. 325, ", NAMES) == "Ibid."
-    assert figrefs.foreign_citation("³ Ibid., Plate XLV, ", NAMES) == "Ibid."
-    assert figrefs.foreign_citation("Ibid, ", NAMES) == "Ibid."
+    assert foreign("² Ibid., ", NAMES) == "Ibid."
+    assert foreign("² Ibid., p. 325, ", NAMES) == "Ibid."
+    assert foreign("³ Ibid., Plate XLV, ", NAMES) == "Ibid."
+    assert foreign("Ibid, ", NAMES) == "Ibid."
 
 
 def test_a_run_s_later_members_are_the_same_author_s():
     """The guard is asked once per numeral, here at the `4` of 1-285's note and the `29`
     of 1-195's. The references in between do not end the citation."""
-    assert figrefs.foreign_citation(
+    assert foreign(
         "⁴ Ibid., Plate XLVIII, Figs. 3, ", NAMES) == "Ibid."
-    assert figrefs.foreign_citation(
+    assert foreign(
         "¹ Murdoch, Eskimo Bows, Plate X, Fig. 27; Plate XI, Figs. 28, ",
         NAMES | {"Murdoch"}) == "Murdoch"
 
@@ -171,25 +180,25 @@ def test_the_five_furniture_shapes_that_leaked():
     """Another author's number, each off the page that sets it (`docs/decisions.md`)."""
     N = NAMES | {"Nelson", "Schrenck", "Teit", "Hough", "Lamp"}
     # A run past its second member (1-145).
-    assert figrefs.foreign_citation(
+    assert foreign(
         "Schrenck, II, Plate XXXVI, Figs. 3, 4, ", N) == "Schrenck"
-    assert figrefs.foreign_citation(
+    assert foreign(
         "See Nelson, Plate LXXXVI, Figs. 5, 6, 20, ", N) == "Nelson"
     # A bare numeral takes the locants a numbered one does (1-226).
-    assert figrefs.foreign_citation("Compare Nelson, Fig. 22, 1, ", N) == "Nelson"
+    assert foreign("Compare Nelson, Fig. 22, 1, ", N) == "Nelson"
     # `and` joining a run, and `also` continuing it past a semicolon (1-259).
-    assert figrefs.foreign_citation(
+    assert foreign(
         "Nelson, Plates LXXXVIII and ", N) == "Nelson"
-    assert figrefs.foreign_citation(
+    assert foreign(
         "Nelson, Plates LXXXVIII and LXXXIX; also Fig. ", N) == "Nelson"
     # The semicolon between two citations of one work (1-278).
-    assert figrefs.foreign_citation(
+    assert foreign(
         "Compare Teit, Fig. 127, p. 185; and Fig. ", N) == "Teit"
     # An arabic plate number, which this book never uses for its own (1-241).
-    assert figrefs.foreign_citation(
+    assert foreign(
         "Compare the illustration in Hough, Lamp, Plate 15, Fig. ", N) == "Hough"
     # The dash of a numeral range, the guard being asked at the 164 (2-071).
-    assert figrefs.foreign_citation(
+    assert foreign(
         "Compare Nelson, p. 448, Figs. 162-", N) == "Nelson"
 
 
@@ -197,25 +206,25 @@ def test_a_footnote_marker_after_a_name_ends_the_citation():
     """`illustrated by Nelson.\u00b9 Fig. 22` (1-143) is Bogoras's own figure. The
     superscript is not a decimal digit, so no numeral branch steps over it."""
     N = NAMES | {"Nelson"}
-    assert figrefs.foreign_citation(
+    assert foreign(
         "which is illustrated by Nelson.\u00b9 Fig. ", N) == ""
-    assert figrefs.foreign_citation(
+    assert foreign(
         "as described by Nelson,\u00b9 except that the ribs are set closer (Fig. ",
         N) == ""
 
 
 def test_a_sentence_ends_the_citation():
-    assert figrefs.foreign_citation(
+    assert foreign(
         "as Nelson found. The winter house is drawn in ", NAMES) == ""
 
 
 def test_this_book_s_own_reference_is_untouched():
-    assert figrefs.foreign_citation("The lamp is shown in ", NAMES) == ""
+    assert foreign("The lamp is shown in ", NAMES) == ""
 
 
 def test_no_authorities_means_no_suppression():
     """The guard fails towards linking this book's own pictures, the common case."""
-    assert figrefs.foreign_citation("Sauer, ", set()) == ""
+    assert foreign("Sauer, ", set()) == ""
 
 
 def test_authority_names_takes_both_fields():
@@ -368,7 +377,7 @@ def test_a_comma_opens_the_clause_as_a_stop_does():
     assert _printed("Concerning the contradictory ideas of the Chukchee, "
                     "compare also p. 336.") == ["page::336"]
     assert _printed("by biting them in the ear, cf. p. 84.") == ["page::84"]
-    assert not [x for x in figrefs.scan("Compare Nelson, Plate LXX, Fig. 12, p. 184.")
+    assert not [x for x in figrefs.scan("Compare Nelson, Plate LXX, Fig. 12, p. 184.", CHUKCHEE)
                 if x["kind"] == "page"], (
         "a name between the cue and the locator is still a citation")
 
@@ -394,7 +403,7 @@ def test_a_page_locator_closing_a_citation_is_not_scanned():
               "Boas, Baffin-Land Eskimo, Fig. 44, a, c-e, p. 34.",
               "Middendorff, IV, Part 2, p. 1105.",
               "W. H. Hooper, Ten Months among the Tents of the Tuski, p. 100."):
-        assert not [x for x in figrefs.scan(s) if x["kind"] == "page"], s
+        assert not [x for x in figrefs.scan(s, CHUKCHEE) if x["kind"] == "page"], s
 
 
 def test_a_cue_the_locator_does_not_immediately_follow_is_not_one():
@@ -438,7 +447,7 @@ def test_a_chapter_reference_tolerates_the_stop_the_page_sets():
 def test_another_author_s_chapter_is_scanned_and_the_guard_declines_it():
     """`scan` says what the page prints; `foreign_citation` says whose it is."""
     assert _printed("Compare Bogdanovitch, Chapter V.") == ["chapter::V"]
-    assert figrefs.foreign_citation("Compare Bogdanovitch, ", {"Bogdanovitch"})
+    assert foreign("Compare Bogdanovitch, ", {"Bogdanovitch"})
 
 
 def test_a_chapter_named_by_its_title_is_not_matched():
@@ -511,7 +520,7 @@ def test_knowing_nothing_is_not_an_answer():
 
 def test_the_two_witnesses_are_independent():
     """No name precedes Boas's Fig. 525, so only the range guard answers."""
-    assert figrefs.foreign_citation("compare Fig. 199, a, with Fig. ",
+    assert foreign("compare Fig. 199, a, with Fig. ",
                                     NAMES | {"Boas"}) == ""
     assert figrefs.outside_the_book(_span("figure", "525"), PLATES, FIGURES)
 
@@ -521,42 +530,40 @@ def test_the_citation_s_head_is_the_name_returned():
     qualifies twice. The answer is hover text on the page and must not depend on the
     order of a set."""
     N = {"Hough", "Lamp"}
-    assert figrefs.foreign_citation(
+    assert foreign(
         "Compare the illustration in Hough, Lamp, Plate 15, Fig. ", N) == "Hough"
-    assert figrefs.foreign_citation(
+    assert foreign(
         "Compare the illustration in Hough, Lamp, Plate 15, Fig. ",
         {"Lamp", "Hough"}) == "Hough"
     # The short title alone still answers where the name is not printed.
-    assert figrefs.foreign_citation("Compare Lamp, Plate 15, Fig. ", N) == "Lamp"
+    assert foreign("Compare Lamp, Plate 15, Fig. ", N) == "Lamp"
 
 
 def test_furniture_fails_in_time_proportionate_to_its_length():
     """Two readings per numeral would make the pattern backtrack exponentially, and it is
     asked per name per numeral on a page render."""
-    import re
     import time
 
     for text in ("Figs. " + "123, " * 11 + "whereas ", "Abc " * 24 + "whereas ",
                  "Fig. 3 p. 5 " * 11 + "whereas "):
         began = time.perf_counter()
-        assert re.fullmatch(figrefs._FURNITURE, text) is None
+        assert CHUKCHEE.at("cited", "furniture").fullmatch(text) is None
         assert time.perf_counter() - began < 0.5, text
 
 
 def test_a_locant_stepping_aside_loses_no_citation():
-    import re
-
     for text in ("Fig. 22, l. c., ", "Fig. 3 p. 185, ", "Plate 15, Fig. 3 a, b, ",
                  "Plates I and II, ", "Plate 3a, ", "Fig. 3 p. Sauer, ", "pp. 12 a, ",
                  "p. 53a, "):
-        assert re.fullmatch(figrefs._FURNITURE, text), text
+        assert CHUKCHEE.at("cited", "furniture").fullmatch(text), text
 
 
 # --- the 1900 Materials' numbered texts and their notes -----------------------
 
 def _texts(text: str) -> list[str]:
     """Each `№` reference as `kind:text:number`."""
-    return [f"{s['kind']}:{s.get('text', '')}:{s['number']}" for s in figrefs.scan(text)]
+    return [f"{s['kind']}:{s.get('text', '')}:{s['number']}" 
+            for s in figrefs.scan(text, MATERIALS)]
 
 
 def test_a_run_of_texts_is_one_link_a_numeral():

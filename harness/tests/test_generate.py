@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 import pytest
-from conftest import write_scan, write_zone_config
+from conftest import patterns_of, write_scan, write_zone_config
 
 from harness import generate as gen
 from harness.detectors import joined_words
@@ -1059,16 +1059,17 @@ def test_a_broken_word_still_joins_inside_one_zone():
 
 
 def test_a_figure_locant_is_not_a_footnote_marker():
-    """`1-285` prints `(Fig. 155, d², e¹)`. A locant is whatever `figrefs.LOCANTS`
-    consumes after a figure reference, so every member of the list is one and not
+    """`1-285` prints `(Fig. 155, d², e¹)`. A locant is whatever `figrefs.locant_run`
+    takes after a figure reference, so every member of the list is one and not
     only the last; a superscript outside the run is a marker (`keying_spec.md`
     §2.10)."""
     ref = '<ref type="figure" n="155" resp="#mz">155</ref>'
     body = [f'      <p>They are long, thin tubes¹ (Fig. {ref}, d², '
             f'e¹), inside of which the needles sit; figured by Nelson.²</p>']
-    assert gen._marker_sites(body, "¹") == [(0, body[0].index("¹") + 1)], \
+    pats = patterns_of("bogoras-chukchi")
+    assert gen._marker_sites(body, "¹", pats) == [(0, body[0].index("¹") + 1)], \
         "tubes¹ is the only ¹ that is not a locant"
-    assert len(gen._marker_sites(body, "²")) == 1, \
+    assert len(gen._marker_sites(body, "²", pats)) == 1, \
         "d² is a locant however the run is punctuated; Nelson.² is the marker"
 
 
@@ -1076,7 +1077,8 @@ def test_a_locant_run_is_bounded_by_the_reference_that_produced_it():
     """In `Fig. 53, a, a narwhal` the run stops before `narwhal`, which fails the
     `\\b`."""
     ref = '<ref type="figure" n="53" resp="#mz">53</ref>'
-    spans = gen._locant_spans(f'(Fig. {ref}, a, a narwhal) and a note¹')
+    spans = gen._locant_spans(f'(Fig. {ref}, a, a narwhal) and a note¹',
+                              patterns_of("bogoras-chukchi"))
     assert len(spans) == 1
     a, b = spans[0]
     assert f'(Fig. {ref}, a, a narwhal) and a note¹'[a:b] == ", a, a"

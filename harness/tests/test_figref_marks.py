@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from conftest import prints_like
+
 from harness import figrefs, tei_html
 from harness.validate import validate
 
@@ -238,6 +240,7 @@ def test_a_note_without_its_text_does_not_read():
 
 
 def test_a_note_scoped_to_the_wrong_text_fails(tmp_path):
+    prints_like(tmp_path, "bogoras-materials")
     bad = errors(tmp_path, '<p>См. № <ref type="text" n="4" resp="#mz">4</ref>, '
                            'прим. <ref type="commentary" n="12" cRef="№ 5" '
                            'resp="#mz">12</ref>.</p>')

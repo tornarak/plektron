@@ -41,6 +41,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from .langs import LANGS
+from .reference_patterns import Patterns, compiled, incomplete, why_not
 from .refs import norm_ref, ref_of_line
 
 #: The workspace's directory the database is in.
@@ -94,6 +95,15 @@ def note_runovers(root: Path = Path(".")) -> set[tuple[str, str]]:
     """`{(ref, line @ID)}` for every note ruled foot-text running over from the
     previous page, by its first line, from `rulings/note_runover`."""
     return {(ref_of_line(r["line"]), r["line"]) for r in stored(root, "note_runover")}
+
+
+def reference_patterns(root: Path = Path(".")) -> Patterns:
+    """How this book prints a reference, from `rulings/reference_pattern`. Whoever made a row,
+    what it finds is a rule's and carries `#mz`."""
+    rows = stored(root, "reference_pattern")
+    if why := incomplete((r["kind"], r["name"]) for r in rows):
+        raise Malformed(f"reference_pattern: {why}")
+    return compiled(tuple((r["kind"], r["name"], r["pattern"]) for r in rows))
 
 
 #: `continues`: an element and its unit run across; `resumes`: the element runs
@@ -491,6 +501,9 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
             raise no("the form is required")
         if r["entity"] != "none" and not _ENTITY_ID.fullmatch(r["entity"]):
             raise no(f"entity {r['entity']!r} — an entry, `class:slug`, or `none`")
+    elif table == "reference_pattern":
+        if why := why_not(r["kind"], r["name"], r["pattern"]):
+            raise no(why)
     elif table == "misprint":
         if not (r["printed"] and r["corrected"]):
             raise no("printed and corrected are required")
@@ -551,6 +564,8 @@ def clash(table: str, rows: list[dict]) -> str:
             pages.setdefault(r["number"], set()).add(r["page"])
         if n := next((n for n, on in pages.items() if n != "none" and len(on) > 1), ""):
             return f"figure {n} is on {' and '.join(sorted(pages[n]))}"
+    if table == "reference_pattern":
+        return incomplete((r["kind"], r["name"]) for r in rows)
     return ""
 
 

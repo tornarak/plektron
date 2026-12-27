@@ -54,6 +54,7 @@ from ..entities import (
     split_id,
 )
 from ..refs import parse_ref
+from ..rulings import reference_patterns
 from ..state import MILESTONE_UNITS, load_toc, toc_containing
 from . import Editor, mapshots, register, stores, templates
 from . import meta as M
@@ -746,7 +747,7 @@ def figref_rows(doc: dict, root, base: str = ui.BASE) -> list[dict]:
     handles = doc.get("figrefs") or []
     if not handles:
         return []
-    names = stores.authority_names(root)
+    names, pats = stores.authority_names(root), reference_patterns(root)
     loi = stores.loi_run(root)
     by_plate = stores.by_plate(root, loi)
     by_number = stores.by_number(root)
@@ -764,7 +765,7 @@ def figref_rows(doc: dict, root, base: str = ui.BASE) -> list[dict]:
         label = (f"Plate {h['number']}" if h["kind"] == "plate" else
                  f"Plate {h['plate']}, Fig. {h['number']}" if h["plate"] else
                  f"Fig. {h['number']}")
-        who = figrefs.foreign_citation(h.get("before") or "", names)
+        who = figrefs.foreign_citation(h.get("before") or "", names, pats)
         if who:
             # `Ibid.` stands where a name would and cannot take a possessive.
             what = "plate" if h["kind"] == "plate" else "figure"

@@ -203,7 +203,7 @@ this check does not have.
 picking out one labelled detail. Key it as printed. On a keyed line the
 exclusion is a **lone letter** carrying the superscript with a close-paren
 following (`detectors.FIGURE_LOCANT`); in the TEI it is whatever
-`figrefs.LOCANTS` consumes after a marked figure reference, so a comma list is
+`figrefs.locant_run` takes after a marked figure reference, so a comma list is
 no harder than a single letter.
 
 **Spacing**: a body reference sets **tight** against what precedes it (`mouth.¹`,

@@ -798,7 +798,7 @@ no-script one.
 Sauer's plates in the same words as his own, and `Sauer, Plate XIV` collides with
 this book's Plate XIV outright. `foreign_citation` reads the prose in front of
 the numeral and refuses where an authority's name governs it, stepping over
-`_FURNITURE` to reach the name; the names come from `Authorities Quoted`, so
+the book's `furniture` pattern to reach the name; the names come from `Authorities Quoted`, so
 telling them apart is a lookup in a store a human keyed. `outside_the_book` asks
 a question with no judgement in it — does the book print a picture of that number
 at all — off the printed List of Illustrations, which carries plates I–XXXV and
@@ -810,6 +810,10 @@ before a reference is treated as this book's. `docs/decisions.md` has what the
 sweep that found the second one turned up, and `edition figrefs` is that sweep as
 a verb — the census, through the join the view serves rather than a second
 reading of the same stores.
+
+**`reference_patterns.py`** — what `figrefs` and `citations` match by: the rows of
+`rulings/reference_pattern`, compiled (`rulings.reference_patterns(root)`), and `NAMES`, the
+rows each kind must have. Neither module holds a pattern of any book's.
 
 **`citations.py`** — which work a printed citation names, for the one case no
 alias reaches: a bare surname the man and the book share (`Wrangell, p. 338` is

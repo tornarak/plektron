@@ -1326,7 +1326,7 @@ corpus-wide census is 20.
 and Sauer by plate number in the same words he uses for his own, and `Sauer,
 Plate XIV` collides with this book's Plate XIV outright. It reads the prose in
 front of a numeral and refuses the link where an authority's name governs it,
-stepping over `_FURNITURE` — citation punctuation, a short title, a page
+stepping over the `furniture` pattern — citation punctuation, a short title, a page
 locator — on the way back to the name.
 
 It was found leaking after the reading view started serving figure references as
@@ -1359,7 +1359,7 @@ A working link, a caption that reads plausibly under it, and no error signal:
 the exact failure the guard was written to prevent, surviving inside it. Five
 shapes of furniture it had never been taught — a run past its second member, the
 words `and` and `also`, the semicolon, an arabic plate number, and the dash of a
-numeral range — are each recorded against the page that leaked, in `_FURNITURE`.
+numeral range — are each recorded against the page that leaked, in the `furniture` pattern.
 
 **Widening furniture can only ever withdraw a link.** Furniture is what the
 guard steps over on its way to a name, so admitting more of it makes the guard

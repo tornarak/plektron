@@ -8,7 +8,11 @@ behind `find authority`, not this rule.
 """
 from __future__ import annotations
 
+from conftest import patterns_of
+
 from harness import citations
+
+CHUKCHEE = patterns_of("bogoras-chukchi")
 
 #: A name with one work, one whose works are told apart by volume, and two by short title.
 ROWS = [
@@ -26,7 +30,7 @@ ROWS = [
 
 
 def cited(after: str, name: str = "Nelson") -> str:
-    return citations.cited(name, after, ROWS)
+    return citations.cited(name, after, ROWS, CHUKCHEE)
 
 
 # ------------------------------------------------------- the locator is the fact
@@ -95,7 +99,7 @@ def test_op_cit_is_citation_furniture():
 
 
 def test_a_name_the_table_does_not_hold_resolves_to_nothing():
-    assert citations.cited("Kroeber", ", p. 12.", ROWS) == ""
+    assert citations.cited("Kroeber", ", p. 12.", ROWS, CHUKCHEE) == ""
 
 
 # ------------------------------------------------------- the second lookup

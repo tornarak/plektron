@@ -189,6 +189,15 @@ Set inline in a translation, where each applies: `src` is the unit's digest
 `says` is the note. The editor's own shows as `Ed.`, a model's as `Ed?` until ratified. If a
 revision of the English loses the phrase the note goes to the unit's end, and `translation
 check` lists it."""),
+    "reference_pattern": Table(("kind", "name"), ("pattern",), """\
+# How the book prints a reference
+
+To its own figures, plates, chapters, pages and texts, and to other people's works. `kind` is
+what is referred to and `name` what the pattern finds of it; `harness/reference_patterns.py`
+lists them (`NAMES`). `pattern` is a regular expression, matched as Python's `re` does. A kind
+has all its rows or none, so a new kind goes in as one batch. In a batch's table a `|` inside
+a pattern is written `\\|`. After a change, `tei generate --all` puts it on the pages. What a
+pattern finds is marked `#mz`, whoever made the row."""),
 }
 _SHARED = ("by", "review", "note")
 _ROUND = ("id", "what", "faults")
@@ -691,8 +700,10 @@ def _which(cols: tuple[str, ...]) -> str:
 
 
 def _cells(line: str) -> list[str]:
+    """A row's cells. A `|` inside one is written `\\|`."""
     line = line.strip().removeprefix("|").removesuffix("|")
-    return [unicodedata.normalize("NFD", c.strip()) for c in line.split("|")]
+    return [unicodedata.normalize("NFD", c.strip().replace("\\|", "|"))
+            for c in re.split(r"(?<!\\)\|", line)]
 
 
 def _tables(text: str) -> Iterator[tuple[tuple[str, ...], list[list[str]]]]:
@@ -861,7 +872,8 @@ def _bad_row(table: str, r: dict) -> str:
         check_row(table, table, r)
     except Malformed as e:
         return str(e).removeprefix(f"{table}: ")
-    if bad := next((c for c in columns(table) if "|" in r[c] or "\n" in r[c]), ""):
+    if bad := next((c for c in columns(table)
+                    if "\n" in r[c] or ("|" in r[c] and c != "pattern")), ""):
         return f"{bad} holds a | or a line break, which a batch cannot"
     return ""
 
@@ -1163,6 +1175,10 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
                        "withdraw it too, or change its word"
                        for r in c.of(table, layout.stem(root))
                        if r["word"] in gone and r["form"] not in gone]
+        gone = {key(table, r) for r in rows}
+        if rows and (why := clash(table, [r for r in c.of(table, layout.stem(root))
+                                          if key(table, r) not in gone])):
+            errors.append(f"{table}: {why}")
         rows.sort(key=lambda r: not r.get("word"))              # spellings before their word
         done = bool(commit and rows and not errors)
         if done:

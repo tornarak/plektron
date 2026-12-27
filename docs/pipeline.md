@@ -179,7 +179,9 @@ construction. The judgements and their keys (formats in `harness/rulings.py`):
 - a misprint, and two lines set the wrong way round: `rulings/misprint` and
   `rulings/line_swap` (`tei erratum`, `tei transpose`), the editor's;
 - a figure its caption does not number: its box, `rulings/figure_number`;
-- a spelling that looks like a slip and is not: line and form, `rulings/as_printed`.
+- a spelling that looks like a slip and is not: line and form, `rulings/as_printed`;
+- how the book prints a reference to itself or to another's work: the kind and which part
+  of it, `rulings/reference_pattern`, a regular expression a row.
 
 **Keyed by line, never by zone.** A line's ALTO `@ID` is minted at
 segmentation and no act renumbers or deletes one — an unwanted line is kept

@@ -157,14 +157,42 @@ def _memoised_corpus_index():
 RULED: dict = {}
 
 
+def patterns_of(book: str):
+    """How one of the real books prints a reference, off the live rulings."""
+    from harness.rulings import reference_patterns
+    return reference_patterns(WORKSPACE / book)
+
+
+def prints_like(root: Path, book: str) -> None:
+    """Have the fixture text at `root` print its references as one of the real books does."""
+    from harness import rulings_db
+    from harness.layout import stem
+    d, table = rulings_db.home(root), "reference_pattern"
+    was = RULED.get(d)
+    RULED[d] = rulings_db.Copy(b"", {**(was.rows if was else {}), (table, stem(root)):
+                                     rulings_db.stored(WORKSPACE / book, table)}, [])
+
+
+def _fixture_rulings(d: Path):
+    """What `RULED` holds for the text whose database would be at `d`, and *The Chukchee*'s
+    way of printing a reference unless the test gave another: the fixtures' words are its."""
+    from harness import rulings_db
+    from harness.layout import PROJECT_JSON, stem
+    got = RULED.get(d) or rulings_db.Copy(b"", {}, [])
+    if not (d.parent / PROJECT_JSON).is_file():
+        return got
+    at = ("reference_pattern", stem(d.parent))
+    return rulings_db.Copy(b"", {at: rulings_db.stored(PROJECT, at[0]), **got.rows},
+                           got.rounds)
+
+
 @pytest.fixture(autouse=True)
 def _rulings_without_a_database(request, monkeypatch):
-    """A fixture text with no database has the rulings its test gave it, or none; outside
-    the tests a text with no database is refused. `no_rulings_stand_in` leaves that so."""
+    """A fixture text with no database has the rulings its test gave it (`_fixture_rulings`);
+    outside the tests a text with no database is refused. `no_rulings_stand_in` leaves that so."""
     if "no_rulings_stand_in" not in request.keywords:
         from harness import rulings_db
-        monkeypatch.setattr(rulings_db, "_absent",
-                            lambda d: RULED.get(d) or rulings_db.Copy(b"", {}, []))
+        monkeypatch.setattr(rulings_db, "_absent", _fixture_rulings)
     yield
     RULED.clear()
 

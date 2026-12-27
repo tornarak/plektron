@@ -42,6 +42,8 @@ from .langs import TIER1 as TIER1  # re-exported: see the comment below
 from .langs import base, is_tier1
 from .ns import TEI_NS, XML_ID, XML_LANG
 from .readings import GT_RANK, text_source, zone_source
+from .reference_patterns import Patterns
+from .rulings import reference_patterns
 from .state import load_toc, toc_starts
 from .tei_text import printed as _printed
 
@@ -581,7 +583,7 @@ def _text_after(el, limit: int = 80) -> str:
 
 
 def _cites(el, form: str, ref: str, sigla: list[dict], store: dict,
-           idx: dict) -> bool:
+           idx: dict, pats: Patterns) -> bool:
     """Does the page cite this name here, as the work this link names?
 
     All three must agree: the entity store claims the form for this entry, `Authorities
@@ -590,7 +592,7 @@ def _cites(el, form: str, ref: str, sigla: list[dict], store: dict,
     """
     if not any(c["id"] == ref for c in idx.get(form, [])):
         return False
-    key = citations.cited(form, _text_after(el), sigla)
+    key = citations.cited(form, _text_after(el), sigla, pats)
     return bool(key) and citations.work_of(key, store) == ref
 
 
@@ -611,8 +613,9 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
     Returns `(marked, unmarked)`. **A printed reference with no mark is a worklist line and
     not an error**: the page is out of date with the rule, not wrong.
     """
-    cited = apparatus.authority_names(
-        Path(ctx["root"]) if ctx and ctx.get("root") else Path("."))
+    text_root = Path(ctx["root"]) if ctx and ctx.get("root") else Path(".")
+    cited = apparatus.authority_names(text_root)
+    pats = reference_patterns(text_root)
     marked = unmarked = 0
     # **The elements, never their `id()`s.** An lxml element is a proxy made on demand: once
     # freed, its address may be reused, so an id set would pass or fail on heap state.
@@ -625,17 +628,15 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
             continue
         flat, marks = _figref_flat(block)
         seen.update(el for _, _, el in marks)
-        want = {(s["start"], s["end"]): s for s in figrefs.scan(flat)
-                if not figrefs.foreign_citation(flat[:s["start"]], cited)}
+        printed_here = figrefs.scan(flat, pats)
+        want = {(s["start"], s["end"]): s for s in printed_here
+                if not figrefs.foreign_citation(flat[:s["start"]], cited, pats)}
         # **A footnote reference is re-derived here too, by its own rule**: it is a `#mz`
         # `<ref>`, but no cross-reference, so `figrefs.unmark` refuses it. The mark must
         # wrap exactly the marker `@n` names (`keying_spec.md` §2.10), and must not fall
         # inside a figure's locant run, computed as the generator computes it.
-        locants = []
-        for sp in figrefs.scan(flat):
-            tail = figrefs.LOCANTS.match(flat, sp["end"])
-            if tail is not None and tail.end() > sp["end"]:
-                locants.append((sp["end"], tail.end()))
+        locants = [at for s in printed_here if s["kind"] == "figure"
+                   and (at := figrefs.locant_run(flat, s["end"], pats))]
         for start, end, el in marks:
             if el.get("type") == "note":
                 n, span = el.get("n"), "".join(el.itertext())
@@ -826,8 +827,8 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
     dis = disambiguations(idx)
     # The printed resolution table, for the names the alias table cannot resolve
     # alone: `Nelson` is a man and a book, and a locator after it says which.
-    sigla = apparatus.sigla(
-        Path(ctx["root"]) if ctx and ctx.get("root") else Path("."))
+    text_root = Path(ctx["root"]) if ctx and ctx.get("root") else Path(".")
+    sigla, pats = apparatus.sigla(text_root), reference_patterns(text_root)
     names = untyped = refs = ruled = 0
     # This page's occurrence rulings, as `(form, entry, rank)`: what a link the
     # generator wrote at `#llm` or `#gt` re-derives from. None where the caller
@@ -955,7 +956,7 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
                     owner = None
                 else:
                     spent[form] = owner
-            if owner is None and _cites(el, form, ref, sigla, store, idx):
+            if owner is None and _cites(el, form, ref, sigla, store, idx, pats):
                 # The printed citation form is the other way a rule may resolve a name,
                 # and is re-derived just the same.
                 owner = ref

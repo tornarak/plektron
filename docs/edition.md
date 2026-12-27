@@ -780,7 +780,7 @@ so the requirement costs nothing today and keeps the licence narrow.
 
 What separates a citation from a sentence is what may stand in the gap: citation
 punctuation, a possessive (`Boas’s Central Eskimo, p. 569`), `op. cit.`, and the
-volume or short title the store itself records. **Not a full stop** — that is the
+volume or short title the store itself records; the pattern is the book's `cited` rows. **Not a full stop** — that is the
 whole of `Nelson. Fig. 22` — and not a lower-case word, which is what refuses
 `Boas and Kroeber; for instance, compare Fig. 199`.
 
@@ -2282,6 +2282,12 @@ rather than through `gt/fig/`. Four kinds of `<ref>` and one scan; the page is
 the one not found on the same terms as the other three, and the section below is
 about why.
 
+**How a book prints a reference is that book's rulings, not code**: `rulings/reference_pattern`
+holds a regular expression a row, for what opens a reference, what joins a run, what rules
+one out, and how another author's work is cited, each with its reason in `note`. `figrefs` and
+`citations` run them, and a new book brings its own (`harness/reference_patterns.py` lists the
+rows a kind needs). A changed row reaches the pages with `tei generate --all`.
+
 ### The mark is in the page, because a link nobody reviews is not an assertion
 
 **`tei generate` writes the reference into the TEI**, as
@@ -2504,7 +2510,7 @@ no note of that number the link still lands on the text: two are Section II
 retellings whose notes are footnotes, with no anchor of their own in a run
 (№ 49, № 82), and two cite a note the text does not have (`№ 5, прим. 26` on
 1-100, `№ 16, прим. 2` on 1-421). The `стр.` that often follows is not
-linked, for `figrefs._COMMENTARY`'s reason.
+linked, for the reason the `commentary` row gives (`ruling list reference_pattern`).
 
 **A chapter named by its title is deliberately not matched.** `See chapter on
 shamanism.` would resolve — `Shamanism` is a level-1 title and nothing else — but

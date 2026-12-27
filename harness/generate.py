@@ -57,6 +57,7 @@ from .lines import page_lines
 from .ns import TEI_NS, XML_ID
 from .patch import Refused, splice
 from .readings import GT_RANK, built, text_source, zone_source
+from .reference_patterns import Patterns
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
 from .seam import PART_OF_BITS
 from .state import (
@@ -104,6 +105,8 @@ class Stores:
     cited: frozenset[str]
     #: `apparatus.sigla` — the printed (name, volume, short title) table.
     sigla: list[dict]
+    #: `rulings.reference_patterns`: how the book prints a reference.
+    references: Patterns
     #: `figures.readings` — every ratified caption, keyed `<ref>|<zone-suffix>`.
     readings: dict
     #: `text.book` — the book's one text, which every page's words come from. A
@@ -134,7 +137,8 @@ def stores(root: Path = Path(".")) -> Stores:
     phrases = {f: v for f, v in text.languages.items() if rulings.is_phrase(f)}
     return Stores(store=store, ents=ents, autos=auto_forms(ents),
                   cited=apparatus.authority_names(root),
-                  sigla=apparatus.sigla(root), readings=readings(root),
+                  sigla=apparatus.sigla(root),
+                  references=rulings.reference_patterns(root), readings=readings(root),
                   text=text, splits=load_splits(root),
                   phrases=phrases, phrases_at=phrase_matcher(phrases),
                   blocks=rulings.blocks(root), patches=rulings.patches(root),
@@ -266,7 +270,7 @@ def captions_marked(ref: str, root: Path = Path("."),
 
 
 def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
-                paren: bool = False
+                pats: Patterns, paren: bool = False
                 ) -> tuple[int, int, list[tuple[str, str, int | None]]]:
     """Mark each printed footnote marker in the prose, and render the notes.
 
@@ -304,7 +308,7 @@ def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
             continue
         n = NOTE_N[marker]
         notes.append((n, text, head))
-        sites = _marker_sites(body, marker)
+        sites = _marker_sites(body, marker, pats)
         if sites:
             marked += 1
             refs += len(sites)
@@ -323,7 +327,7 @@ def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
     return marked, refs, notes
 
 
-def _marker_sites(body: list[str], marker: str) -> list[tuple[int, int]]:
+def _marker_sites(body: list[str], marker: str, pats: Patterns) -> list[tuple[int, int]]:
     """Where this marker occurs in the prose already emitted: `(block, offset)`,
     the offset being just past the character.
 
@@ -336,7 +340,7 @@ def _marker_sites(body: list[str], marker: str) -> list[tuple[int, int]]:
         head = block.lstrip()
         if head.startswith("<!--") or head.startswith("<figure"):
             continue
-        skip = _locant_spans(block)
+        skip = _locant_spans(block, pats)
         at = block.find(marker)
         while at != -1:
             if not any(a <= at < b for a, b in skip):
@@ -350,20 +354,16 @@ def _marker_sites(body: list[str], marker: str) -> list[tuple[int, int]]:
 _FIG_REF = re.compile(r'<ref type="figure"[^>]*>\d+</ref>')
 
 
-def _locant_spans(block: str) -> list[tuple[int, int]]:
+def _locant_spans(block: str, pats: Patterns) -> list[tuple[int, int]]:
     """Where this block's figure **sub-part locants** sit: `(start, end)` pairs.
 
     **A raised numeral after a figure number is not a footnote marker**: `1-285` prints
-    `(Fig. 155, d², e¹)`. The run is whatever `figrefs.LOCANTS` consumes after a figure
+    `(Fig. 155, d², e¹)`. The run is whatever the book's `locants` row consumes after a figure
     reference, not §2.10's textual bound (a close-paren follows), which holds for `e¹`
     there and not for `d²`.
     """
-    spans = []
-    for m in _FIG_REF.finditer(block):
-        tail = figrefs.LOCANTS.match(block, m.end())
-        if tail is not None and tail.end() > m.end():
-            spans.append((m.end(), tail.end()))
-    return spans
+    return [at for m in _FIG_REF.finditer(block)
+            if (at := figrefs.locant_run(block, m.end(), pats))]
 
 
 def gen_path(ref: str, root: Path = Path(".")) -> Path:
@@ -907,7 +907,8 @@ def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict,
     return lang_of
 
 
-def _cited_owner(h: dict, full: str, sigla: list[dict], store: dict) -> str | None:
+def _cited_owner(h: dict, full: str, sigla: list[dict], store: dict,
+                 pats: Patterns) -> str | None:
     """The work an ambiguous name means where the page *cites* it, or None.
 
     `Wrangell` is claimed by `person:wrangell` and `source:wrangell-1840`, and the name
@@ -917,7 +918,7 @@ def _cited_owner(h: dict, full: str, sigla: list[dict], store: dict) -> str | No
     entity that already claims this form, and two human-keyed tables must agree, the
     printed sigla and the `authority:` on the entry.
     """
-    key = citations.cited(h["form"], full[h["end"]:h["end"] + 80], sigla)
+    key = citations.cited(h["form"], full[h["end"]:h["end"] + 80], sigla, pats)
     if not key:
         return None
     work = citations.work_of(key, store)
@@ -925,7 +926,7 @@ def _cited_owner(h: dict, full: str, sigla: list[dict], store: dict) -> str | No
 
 
 def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
-                  sigla: list[dict], store: dict, once: set[str],
+                  sigla: list[dict], store: dict, pats: Patterns, once: set[str],
                   ruled=None, verdicts: dict | None = None
                   ) -> tuple[list[tuple], list[tuple], list[dict]]:
     """Trigger hits over the block: the ones a rule may link, and the ones it may not.
@@ -979,7 +980,7 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     cited = {}
     for h in hits:
         if len(h["ids"]) > 1 and not h["hyphenated"]:
-            work = _cited_owner(h, full, sigla, store)
+            work = _cited_owner(h, full, sigla, store, pats)
             if work:
                 cited[(h["start"], h["end"])] = work
     allowed = {(h["start"], h["end"]) for h in rule_links(
@@ -992,7 +993,7 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
                 and (h["start"], h["end"]) not in allowed):
             continue
         if owner is None and not h["hyphenated"]:
-            owner = _cited_owner(h, full, sigla, store)
+            owner = _cited_owner(h, full, sigla, store, pats)
         resp, rule = "#mz", None
         if owner is None and ruled is not None and (rule := ruled(h)) is not None:
             key, o = rule
@@ -1044,7 +1045,7 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     return tier1, links, candidates
 
 
-def _figref_spans(full: str, names: set[str]) -> list[tuple]:
+def _figref_spans(full: str, names: set[str], pats: Patterns) -> list[tuple]:
     """The block's cross-references, marked where a rule may mark them.
 
     Stamped `#mz`; `validate` re-derives every one from the page's own text.
@@ -1055,8 +1056,8 @@ def _figref_spans(full: str, names: set[str]) -> list[tuple]:
     reference.
     """
     out = []
-    for span in figrefs.scan(full):
-        if figrefs.foreign_citation(full[:span["start"]], names):
+    for span in figrefs.scan(full, pats):
+        if figrefs.foreign_citation(full[:span["start"]], names, pats):
             continue
         out.append((span["start"], span["end"],
                     f'<ref{figrefs.mark(span)} resp="#mz">', "</ref>"))
@@ -1357,7 +1358,7 @@ def build(ref: str, root: Path = Path("."),
         by_line.setdefault(t["line"], []).append(t)
 
     store, ents, autos = sh.store, sh.ents, sh.autos
-    cited, sigla = sh.cited, sh.sigla
+    cited, sigla, pats = sh.cited, sh.sigla, sh.references
     lang_of = _lang_resolver(ref, root, recs, ents, consulted, sh.text)
     phrase_rows, phrases_at = sh.phrases, sh.phrases_at
     by_index = {r["index"]: r for r in recs}
@@ -1406,7 +1407,7 @@ def build(ref: str, root: Path = Path("."),
 
         verdicts: dict = {}
         spans, links, cands = _entity_spans(full, spans, ents, autos,
-                                            sigla, store, once, ruled, verdicts)
+                                            sigla, store, pats, once, ruled, verdicts)
         for c in cands:
             i = bisect.bisect_right(offsets, c["start"]) - 1
             c["line"] = by_index[rows[i][0]].get("line_id") or f"#{rows[i][0]}"
@@ -1423,7 +1424,7 @@ def build(ref: str, root: Path = Path("."),
         # and one holding a link or a word holds it inside (`_emit`).
         phr = _phrase_spans(full, phrases_at, phrase_rows,
                             consulted.forms if consulted is not None else None)
-        rest = (heads or []) + spans + links + phr + _figref_spans(full, cited)
+        rest = (heads or []) + spans + links + phr + _figref_spans(full, cited, pats)
         # First in the list, so a correction over exactly a link contains it (`_emit`
         # keeps list order among spans of one extent).
         fixes, done, refused = _errata_spans(rows, offsets, by_index,
@@ -2000,7 +2001,7 @@ def build(ref: str, root: Path = Path("."),
     if notes:
         # The zone is one band for the whole page; `_mark_notes` splits it.
         marked, refs, made = _mark_notes(
-            body, notes, rendered,
+            body, notes, rendered, pats,
             paren=keying.rules(root).on("footnote_paren_opener"))
         rep["notes"] = len(made)
         rep["notes_anchored"] = marked

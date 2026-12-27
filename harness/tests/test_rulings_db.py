@@ -772,3 +772,66 @@ def test_an_older_database_is_brought_up_to_date_with_its_history(book, capsys):
     assert len(db.log(book, "language", "old")) == 2
 
 
+
+
+TEXTS = r'''| kind | name | pattern | note |
+| text | opens | \bNos?\.\s*(?=\d) | |
+| text | number | (\d+) | |
+| text | joins | \s*(?:,\|and)\s* | either |
+| text | issue | \bvol\.\s*\d+,\s*\Z | |
+| text | heading | \bNotes to\s*\Z | |
+| text | alone | (?:\A\|\n)(Nos?\.)\n | |'''
+
+
+def test_a_pattern_goes_in_and_comes_out_as_written(book):
+    """A `|` is written `\\|` in a batch, and is the pattern's own in the database."""
+    assert add(book, TEXTS) == 0
+    got = {r["name"]: r["pattern"] for r in db.read(book, "reference_pattern")}
+    assert got["joins"] == r"\s*(?:,|and)\s*"
+    assert got["alone"] == r"(?:\A|\n)(Nos?\.)\n"
+
+
+def test_another_books_references_need_only_its_rows(book):
+    """A made-up book, whose words no code knows."""
+    from harness.figrefs import scan
+    assert add(book, TEXTS) == 0
+    pats = rulings.reference_patterns(book)
+    assert [s["number"] for s in scan("see Nos. 3, 4 and 12; vol. 2, No. 7. Notes to No. 9, "
+                                      "Fig. 8", pats)] == ["3", "4", "12"]
+
+
+def test_a_live_pattern_survives_a_batch_file(book):
+    """Every row of both books, through a file and the database and back."""
+    from conftest import WORKSPACE
+    for name in ("bogoras-chukchi", "bogoras-materials"):
+        live = db.read(WORKSPACE / name, "reference_pattern")
+        assert live
+        assert add(book, "\n".join(["| kind | name | pattern | note |", *(
+            f"| {r['kind']} | {r['name']} | {r['pattern'].replace('|', chr(92) + '|')} | |"
+            for r in live)])) == 0
+        got = {(r["kind"], r["name"]): r["pattern"] for r in db.read(book, "reference_pattern")}
+        assert all(got[r["kind"], r["name"]] == r["pattern"] for r in live)
+
+
+@pytest.mark.parametrize("was, now, why", [
+    ("| text | issue |", "| text | isue |", "text has no 'isue'"),
+    ("| text | issue |", "| texts | issue |", "kind 'texts'"),
+    (r"(\d+)", r"(\d+", "unterminated"),
+    (r"(\d+)", r"\d+", "captures 0 group(s)"),
+    (r"| text | number | (\d+) | |" + "\n", "", "text has no number"),
+])
+def test_a_pattern_that_would_lose_references_is_refused(book, capsys, was, now, why):
+    assert was in TEXTS
+    assert add(book, TEXTS.replace(was, now)) == 1
+    assert why in capsys.readouterr().out
+    assert not db.read(book, "reference_pattern")
+
+
+def test_one_row_of_a_kind_is_not_taken_out_alone(book, capsys):
+    """The rest would find less, and `tei validate` would agree."""
+    assert add(book, TEXTS) == 0
+    assert run(book, "withdraw", "reference_pattern", "text/joins", "--by", A, "--commit") == 1
+    assert "text has no joins" in capsys.readouterr().out
+    names = [f"text/{r['name']}" for r in db.read(book, "reference_pattern")]
+    assert run(book, "withdraw", "reference_pattern", *names, "--by", A, "--commit") == 0
+    assert "text" not in rulings.reference_patterns(book)

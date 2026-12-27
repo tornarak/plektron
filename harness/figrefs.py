@@ -1,6 +1,7 @@
 """The book's cross-references to itself — figure, plate, chapter, page and text.
 
-`scan` reads a string and reports what the *page* prints; `resolve` takes those spans
+`scan` reads a string and reports what the *page* prints, by the book's own patterns
+(`rulings/reference_pattern`, `reference_patterns.py`); `resolve` takes those spans
 plus the figure stores and says where each one points.
 
 **The scan is written into the page; the resolution never is.** `tei generate` marks
@@ -17,123 +18,31 @@ it does not come back with exactly one answer the reference stays plain text.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 
 from .figures import zone_suffix
+from .reference_patterns import Patterns
 from .refs import figure_number
 
-#: A printed figure reference: `Fig. 87`, `Figs. 214, 215, 216`, `Figs. 2-4`.
-#: Only the head is matched here: **each numeral of the run is its own link**.
-_FIG_HEAD = re.compile(r"\bFigs?\.\s*(?=\d)")
-
-#: A printed plate reference: `Plate XIV`, `Plates XVII and XVIII`, `Plate V.`.
-_PLATE_HEAD = re.compile(r"\bPlates?\.?\s+(?=[IVXLC])")
-
-#: A chapter reference: `See Chapter XII.`, `discussed at length, in Chapter XIII.`
-#: Scanned permissively, like a plate: `foreign_citation` catches `Compare Bogdanovitch,
-#: Chapter V.` by the name in front. `2-004` prints the stop in `Compare Chapter. XIII.`
-#:
-#: Never match a chapter named by its title: `See chapter on charms.` would have to choose
-#: among six ToC entries.
-_CHAP_HEAD = re.compile(r"\bChapters?\.?\s+(?=[IVXLC])")
-
-#: A page reference to **this book**: `See p. 15.`, `Compare pp. 33, 161.`,
-#: `(cf. p. 30)`, `. Compare also p. 312, Footnote 4.`
-#:
-#: **The cue is part of the pattern, never dropped for a permissive scan.** Only about a
-#: quarter of the page locators printed point at this book; the rest close a citation
-#: (`Nelson, Fig. 93, p. 271`, `Ibid., p. 115`), and `p. 24` looks the same whoever's it
-#: is, so `foreign_citation` judges fewer than half rightly and the rest would link into
-#: the wrong book.
-#:
-#: So the reference must open its own clause and reach the number with nothing between: a
-#: cue verb, optionally `also`, then the locator. A bare `(p. 77)` stays out (`1-066`, of
-#: Maydell's book). Some of this book's own are refused too (`See Fig. 110, p. 190`),
-#: which is the safe direction: a wrong mark opens a real leaf and reads correctly.
-_PAGE_HEAD = re.compile(
-    r"(?:^|[.;:—,]|\()\s*[¹²³⁴⁵⁶⁷⁸⁹]?\s*"
-    r"(?:[Ss]ee|[Cc]ompare|[Cc]f\.)\s+(?:also\s+)?"
-    r"pp?\.\s*(?=\d)")
-
-#: One numeral in a run, and the sub-letter that may follow it. **The sub-letter
-#: is consumed and never linked**: `Fig. 190, a` (or `a¹`) names a part of one picture,
-#: and the store keys pictures. Several may follow one numeral: `Figs. 188, a, i; 190, b`
-#: (1-334).
-#:
-#: `LOCANTS` is exported for the note-anchoring pass in `generate.py`: a raised numeral in
-#: this tail is never a footnote marker (`d²` in `(Fig. 155, d², e¹)`), and
-#: `keying_spec.md` §2.10's textual rule catches only the last locant of a run.
-_LOCANTS = r"(?:\s*,?\s*[a-z][¹²³⁴⁵⁶⁷⁸⁹0-9]?\b)*"
-LOCANTS = re.compile(_LOCANTS)
-_NUM = re.compile(r"(\d+)" + _LOCANTS)
-_ROMAN = re.compile(r"([IVXLC]+)\b")
-
-#: What may stand between two members of one run. A `,` that is followed by
-#: anything but another member ends it, which is what keeps `Fig. 74, k, p. 156`
-#: from reading `156` as a third figure.
-_SEP = re.compile(r"\s*(?:,|and|&|[-–—])\s*")
-
-#: The same between two numerals of one **figure** run, plus the semicolon:
-#: `(Figs. 44, a¹; 46, a¹; 46, b)` (1-171). **Never for romans**: `Plate II; I have seen`
-#: would read a second plate out of a pronoun.
-_FIG_SEP = re.compile(r"\s*(?:[,;]|and|&|[-–—])\s*")
-
-#: What may stand between a plate and a figure number that belongs to it.
-#: **Punctuation only.** `Plate XXVII, Fig. 3` and `Plates V (Fig. 1` are one
-#: reference; the `;` of `Plate XXIII, Fig. 2; also Fig. 177` makes it two. Figure
-#: numbering restarts at 1 on every plate, so a wrong scope is a different picture.
-_ATTACHED = re.compile(r"^[\s,(]*$")
-
-#: A plate run that continues past its figure: `Plates XXIII, Fig. 1; XXIV,
-#: Fig. 2` (1-301). **It needs the `, Fig.` after the roman**, which a pronoun cannot
-#: have (`Plate II; I have seen`). The figure run is skipped here and read by the figure
-#: loop.
-_PLATE_CONT = re.compile(r",\s*Figs?\.[^;)]*;\s*(?=[IVXLC]+\b\s*,\s*Figs?\.)")
+#: How far back a text's sign looks for what says it is no reference (`issue`, `heading`).
+_BEFORE = 24
 
 
-#: One page in a locator's run. No locants — a folio has no sub-parts — and no
-#: roman, this index being the arabic folio `apparatus.folio_index` is keyed by.
-_FOLIO = re.compile(r"(\d+)")
-
-#: A numbered text of the book: `№ 134`, `№53`, `№№ 2, 3, 11, 13, 18—20`. The
-#: 1900 *Materials* cites its own texts this way, with no cue needed. The numbers run
-#: 1–168 across its three Sections with none repeated (`edition/toc.json`), so the numeral
-#: alone names one text; one the ToC does not hold refuses at serve time.
-#: *The Chukchee* prints no `№`.
-_TEXT_HEAD = re.compile(r"№№?\s*(?=\d)")
-
-#: Between two members of one text run. `и` is the *and* of `№№ 134 и 135`.
-_TEXT_SEP = re.compile(r"\s*(?:,|\bи\b|[-–—])\s*")
-
-#: **A journal's issue is not a text**: `Извѣстія …, т. X, № 3` (1-024) is
-#: volume X, number 3, and `Mémoires … Tome III, №10` (1-211) is Radloff's. The
-#: volume in front of the sign is what says so, in either language.
-_ISSUE = re.compile(r"(?:\bт\.|\bтомъ|\bвып\.|\bвыпускъ|\bTome|\bBd\.|\bVol\.)"
-                    r"\s*[IVXLC\d]+\s*,?\s*\Z")
-
-#: A text's number. **Three digits at most**: the book's texts stop at 168, and
-#: `№8712` on 1-049 is the number of a transcribed document.
-_TEXT_NUM = re.compile(r"(\d{1,3})(?!\d)")
-
-#: **Nor is the commentary's own heading**, `Примѣчанія къ № 1.`: it names the
-#: text the notes under it belong to, which is the run it stands in.
-_NOTES_HEAD = re.compile(r"Примѣчані[яе]\s+къ\s*\Z")
-
-#: **Nor is a sign with its line to itself**: `№` / `37` beside the certificate on
-#: 1-048 is that document's own number, set sideways in the margin. A citation
-#: stands in a sentence, so words share its line.
-_ALONE = re.compile(r"(?:\A|\n)[^\S\n]*№№?[^\S\n]*\n")
-
-#: A commentary note of one text: `№ 4, прим. 12`, `№ 1 прим. 23`. **Only after a run of
-#: one**: every text numbers its notes from 1, so the text scopes it. A note the text
-#: does not hold still links to the text. The `стр.` that may follow a text is never
-#: marked: it is a *line* of the text in Section I (`№ 9, стр. 12`) and a folio in
-#: Sections II–III (`№ 134, стр. 342`), and nothing in the string says which.
-_COMMENTARY = re.compile(r",?\s*прим\.\s*(\d+)")
+def _run(text: str, pos: int, kind: str, pats: Patterns) -> Iterator[re.Match]:
+    """The numbers of one run, from where its `opens` ended."""
+    number = pats.figure_number if kind == "figure" else pats.at(kind, "number")
+    joins, continues = pats.at(kind, "joins"), pats.at(kind, "continues")
+    while (n := number.match(text, pos)) is not None:
+        yield n
+        # The continuation first: `joins` takes the comma of `, Fig.` and ends the run.
+        s = continues.match(text, n.end()) if continues else None
+        if s is None and (s := joins.match(text, n.end())) is None:
+            return
+        pos = s.end()
 
 
-def scan(text: str) -> list[dict]:
-    """Every reference one string prints, in order.
+def scan(text: str, pats: Patterns) -> list[dict]:
+    """Every reference one string prints, in order, by the book's own patterns.
 
     Returns `{start, end, kind, number, plate}` per **linkable numeral**: `kind` is one
     of `KINDS`, `number` is what the page prints, and `plate` is the roman of the plate a
@@ -141,86 +50,60 @@ def scan(text: str) -> list[dict]:
     text it is scoped to. `start`/`end` bound the numeral alone, never the `Fig.` or the
     `See p.` before it.
 
-    A page reference must prove itself here (`_PAGE_HEAD`). The others are scanned
-    permissively, for `foreign_citation` to disqualify by the name in front.
+    A page reference must prove itself here (its `opens` holds the cue). The others are
+    scanned permissively, for `foreign_citation` to disqualify by the name in front.
     """
     out: list[dict] = []
-    plates: list[tuple[int, int, str]] = []  # (start, end, roman)
 
-    for m in _PLATE_HEAD.finditer(text):
-        pos = m.end()
-        while (r := _ROMAN.match(text, pos)) is not None:
-            out.append({"start": r.start(1), "end": r.end(1), "kind": "plate",
-                        "number": r.group(1), "plate": ""})
-            plates.append((r.start(1), r.end(1), r.group(1)))
-            pos = r.end()
-            # The continuation first: `_SEP` takes the comma of `, Fig.` and ends the run.
-            if (s := _PLATE_CONT.match(text, pos)) is None \
-                    and (s := _SEP.match(text, pos)) is None:
-                break
-            pos = s.end()
+    def add(m: re.Match, kind: str, plate: str = "", **more) -> None:
+        out.append({"start": m.start(1), "end": m.end(1), "kind": kind,
+                    "number": m.group(1), "plate": plate, **more})
 
-    for m in _FIG_HEAD.finditer(text):
-        # The plate this run hangs off, if any: the last one to end before the
-        # run begins, with nothing but punctuation between.
-        scope = ""
-        for _, p_end, roman in reversed(plates):
-            if p_end > m.start():
-                continue
-            if _ATTACHED.match(text[p_end:m.start()]):
-                scope = roman
-            break
-        pos = m.end()
-        while (n := _NUM.match(text, pos)) is not None:
-            out.append({"start": n.start(1), "end": n.end(1), "kind": "figure",
-                        "number": n.group(1), "plate": scope})
-            pos = n.end()
-            if (s := _FIG_SEP.match(text, pos)) is None:
-                break
-            pos = s.end()
-
-    for m in _CHAP_HEAD.finditer(text):
-        pos = m.end()
-        while (r := _ROMAN.match(text, pos)) is not None:
-            out.append({"start": r.start(1), "end": r.end(1), "kind": "chapter",
-                        "number": r.group(1), "plate": ""})
-            pos = r.end()
-            if (s := _SEP.match(text, pos)) is None:
-                break
-            pos = s.end()
-
-    for m in _PAGE_HEAD.finditer(text):
-        pos = m.end()
-        while (n := _FOLIO.match(text, pos)) is not None:
-            out.append({"start": n.start(1), "end": n.end(1), "kind": "page",
-                        "number": n.group(1), "plate": ""})
-            pos = n.end()
-            # `_SEP`, not `_FIG_SEP`: a semicolon does not continue a page run.
-            if (s := _SEP.match(text, pos)) is None:
-                break
-            pos = s.end()
-
-    alone = {text.index("№", m.start()) for m in _ALONE.finditer(text)}
-    for m in _TEXT_HEAD.finditer(text):
-        if m.start() in alone \
-                or _ISSUE.search(text, max(0, m.start() - 24), m.start()) \
-                or _NOTES_HEAD.search(text, max(0, m.start() - 24), m.start()):
+    plates: list[re.Match] = []
+    for kind in ("plate", "figure", "chapter", "page"):
+        if kind not in pats:
             continue
-        pos, run = m.end(), []
-        while (n := _TEXT_NUM.match(text, pos)) is not None:
-            out.append({"start": n.start(1), "end": n.end(1), "kind": "text",
-                        "number": n.group(1), "plate": ""})
-            run.append(n)
-            pos = n.end()
-            if (s := _TEXT_SEP.match(text, pos)) is None:
-                break
-            pos = s.end()
-        if len(run) == 1 and (c := _COMMENTARY.match(text, run[0].end())):
-            out.append({"start": c.start(1), "end": c.end(1), "kind": "commentary",
-                        "number": c.group(1), "plate": "", "text": run[0].group(1)})
+        for m in pats.at(kind, "opens").finditer(text):
+            # The plate a figure run hangs off, if any: the last one to end before the run
+            # begins, with nothing but what may attach them between.
+            scope = ""
+            if kind == "figure":
+                before = next((p for p in reversed(plates) if p.end(1) <= m.start()), None)
+                if before is not None and pats.at("figure", "attached").fullmatch(
+                        text, before.end(1), m.start()):
+                    scope = before.group(1)
+            for n in _run(text, m.end(), kind, pats):
+                add(n, kind, scope)
+                if kind == "plate":
+                    plates.append(n)
+
+    if "text" in pats:
+        alone = {m.start(1) for m in pats.at("text", "alone").finditer(text)}
+        for m in pats.at("text", "opens").finditer(text):
+            if m.start() in alone or any(
+                    pats.at("text", name).search(text, max(0, m.start() - _BEFORE), m.start())
+                    for name in ("issue", "heading")):
+                continue
+            run = list(_run(text, m.end(), "text", pats))
+            for n in run:
+                add(n, "text")
+            # **Only after a run of one**: every text numbers its notes from 1, so the text
+            # scopes it.
+            if len(run) == 1 and "commentary" in pats and (
+                    c := pats.at("commentary", "opens").match(text, run[0].end())):
+                add(c, "commentary", text=run[0].group(1))
 
     out.sort(key=lambda s: s["start"])
     return out
+
+
+def locant_run(text: str, end: int, pats: Patterns) -> tuple[int, int] | None:
+    """Where the sub-letters after a figure number ending at `end` stand, or None. A raised
+    numeral in them is never a footnote's marker (`d²` in `(Fig. 155, d², e¹)`), and
+    `keying_spec.md` §2.10's textual rule catches only the last locant of a run."""
+    locants = pats.at("figure", "locants")
+    tail = locants.match(text, end) if locants else None
+    return (end, tail.end()) if tail is not None and tail.end() > end else None
 
 
 #: The plate a scoped figure number hangs off, as the mark spells it. Matched strictly: a
@@ -321,7 +204,7 @@ def outside_the_book(span: dict, plates: set[str], figures: set[str]) -> str:
         f"this book prints no Fig. {n}"
 
 
-def foreign_citation(before: str, names: set[str]) -> str:
+def foreign_citation(before: str, names: set[str], pats: Patterns) -> str:
     """The authority whose plate this is, if the reference is not to this book.
 
     `Sauer, Plate XIV, p. 321` is Sauer's plate, and this book has a Plate XIV too: only
@@ -329,69 +212,32 @@ def foreign_citation(before: str, names: set[str]) -> str:
 
     `before` is the whole plain text already rendered in this block, so an authority in
     its own element (`<bibl>Sauer</bibl>, Plate XIV`) is seen. Between the name and the
-    reference only citation furniture may stand (`_FURNITURE`), so in `Nordenskiöld
+    reference only citation furniture may stand (the `furniture` row), so in `Nordenskiöld
     wintered here. Fig. 88 shows the ship` the figure is this book's.
 
     Returns the name, shown to a reader, or `""`. A refused reference prints plain, which
     is the safe direction.
     """
-    if not names:
+    if not names or "cited" not in pats:
         return ""
     tail = before[-160:]
     # In this book `Ibid.` is never this book: `Ibid., Fig. 33, p. 117` (1-277) is
     # Nelson's.
-    if _IBID.search(tail):
+    if pats.ibid.search(tail):
         return "Ibid."
     # **The leftmost qualifying name**, which opens the citation: in `Hough, Lamp, Plate
     # 15, Fig. 3` (1-241) the short title `Lamp` qualifies too. Taking the first the set
     # yields would depend on the hash seed.
+    furniture = pats.at("cited", "furniture")
     best: tuple[int, int, str] | None = None
     for name in names:
         for m in re.finditer(rf"(?:^|[^\w]){re.escape(name)}\b", tail):
-            rest = tail[m.end():]
-            # `Kroeber’s Fig. 52` (1-358).
-            if rest[:2] in ("’s", "'s"):
-                rest = rest[2:]
-            if re.fullmatch(_FURNITURE, rest):
+            if furniture.fullmatch(tail, m.end()):
                 # Ties go to the longer name (`Nelson, Eskimo` over `Nelson`).
                 here = (m.start(), -len(name), name)
                 if best is None or here < best:
                     best = here
     return best[2] if best else ""
-
-
-#: `_FURNITURE`, below: what may stand between a citing name and the reference it governs.
-#: Citation punctuation, `in`, `and`, `also`, `op. cit.`, a capitalized short title, an
-#: opening bracket and a page locator (`Ibid., p. 325, Fig. 115`, 2-069).
-#:
-#: **A reference already governed is furniture for the next one**, since the guard is asked
-#: once per numeral: `Schrenck, II, Plate XXXVI, Figs. 3, 4, 5` (1-145), `Murdoch, Eskimo
-#: Bows, Plate X, Fig. 27; Plate XI, Figs. 28, 29` (1-195), an arabic plate in `Hough,
-#: Lamp, Plate 15, Fig. 3` (1-241), the range in `Nelson, p. 448, Figs. 162-164` (2-071).
-#:
-#: **Widening this can only turn a link into plain text**, so growing it on evidence is
-#: safe. What must still end a citation: any other lower-case word, and a footnote marker
-#: after the name (`illustrated by Nelson.¹ Fig. 22`, 1-143, is Bogoras's own figure).
-
-#: What may close one piece of furniture and open the next.
-_GAP = r"[\s,;.\-–—]*"
-
-#: `_LOCANTS`, less the one reading `p. 5` and `l. c.` already have below.
-_FURNITURE_LOCANTS = r"(?:\s*,?\s*(?!p\.\s*\d|l\.\s*c\.)[a-z][¹²³⁴⁵⁶⁷⁸⁹0-9]?\b)*"
-
-#: **Each piece must read one way**: a second reading per numeral doubles the work per
-#: numeral when the match fails (12 numerals took 32 s). So a digit run and a capitalised
-#: word are possessive, a locant steps aside for `p. 5` and `l. c.`, and `Figs. 3` and
-#: `Plate XIV` have no branch of their own: a capitalised word and then a numeral.
-_FURNITURE = (
-    _GAP + r"(?:(?:in|and|also|op\.\s*cit\.|l\.\s*c\.|pp?\.\s*\d++" + _FURNITURE_LOCANTS + r")"
-    + _GAP +
-    r"|\d++" + _FURNITURE_LOCANTS + _GAP +
-    r"|[A-Z][\w’']*+" + _GAP + r"|[(\[])*")
-
-#: `Ibid.` at the head of what precedes a reference, with only furniture
-#: between. `Ibid` and `Ibid.` both, since `2-004` prints it without the stop.
-_IBID = re.compile(r"(?:^|[^\w])Ibid\.?" + _FURNITURE + r"\Z")
 
 
 def resolve(span: dict, by_number: dict, by_plate: dict,
