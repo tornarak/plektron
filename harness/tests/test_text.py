@@ -233,6 +233,24 @@ def test_a_corrected_misprint_is_the_books_words_too(tmp_path):
     assert unprinted("village on Cape Bezhnev", book)
 
 
+def test_a_misprint_answered_does_not_cut_the_book_into_words_again(tmp_path, monkeypatch):
+    """Answered one after another on the screen, each would wait for the whole book."""
+    from harness import text
+    line = _page(tmp_path, ["teh first of many"]).lines(REF)[0]["line_id"]
+    ruled(tmp_path, "misprint", f"{line} | many | mane", by="ed")
+    assert _words(text.book(tmp_path).page(REF)) == ["teh", "first", "of", "mane"]
+    cut, whole = [], Book._cut
+    monkeypatch.setattr(Book, "_cut", lambda self, ref: cut.append(ref) or whole(self, ref))
+    for given in ("the", "thee"):
+        ruled(tmp_path, "misprint", f"{line} | teh | {given}", by="ed")
+        assert _words(text.book(tmp_path).page(REF))[0] == given
+    assert cut == []
+    # Any other ruling may change where a word ends.
+    ruled(tmp_path, "hyphen", "zorb-quax | keep", by="ed")
+    text.book(tmp_path).page(REF)
+    assert cut == [REF]
+
+
 def test_a_file_being_written_is_not_one_the_text_is_built_from(tmp_path, monkeypatch):
     """`write_atomic` stages through a `.tmp`, which another thread may rename between the
     listing of the store and the look at the file."""

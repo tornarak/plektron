@@ -30,6 +30,7 @@ import unicodedata
 from collections import Counter
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
+from copy import copy
 from functools import cached_property, lru_cache
 from pathlib import Path
 from typing import Any
@@ -91,9 +92,7 @@ class Book:
         self.languages_here = rulings.languages_here(self.root)
         self.runovers = rulings.note_runovers(self.root)
         self.rules = keying.rules(self.root)
-        self.errata: dict[str, list] = {}
-        for key, e in rulings.errata(self.root).items():
-            self.errata.setdefault(key[0], []).append((key, e))
+        self.errata = self._errata()
         self.swaps: dict[str, list] = {}
         for key, t in rulings.transpositions(self.root).items():
             self.swaps.setdefault(key[0], []).append((key, t))
@@ -103,6 +102,19 @@ class Book:
         self.bands = lru_cache(maxsize=None)(lambda ref: _bands(ref, self.root))
         self.gap = lru_cache(maxsize=None)(
             lambda ref: seam_verdict(ref, self.root, self)[0])
+
+    def _errata(self) -> dict[str, list]:
+        out: dict[str, list] = {}
+        for key, e in rulings.errata(self.root).items():
+            out.setdefault(key[0], []).append((key, e))
+        return out
+
+    def recorrected(self) -> Book:
+        """The same book under the misprints as they are now ruled: what was cut into words
+        stays cut, since a correction is made on the words (`_correct`)."""
+        new = copy(self)
+        new.errata = new._errata()
+        return new
 
     @cached_property
     def opens(self) -> dict[str, dict]:
@@ -602,7 +614,7 @@ class Book:
         return {n: r for r in self.refs if (n := self.next(r))}
 
 
-_BOOKS: dict[str, tuple[str, Book]] = {}
+_BOOKS: dict[str, tuple[tuple[str, str], Book]] = {}
 #: What a book's text is built from, under its root and its workspace's, but for the
 #: rulings and the entity store's names.
 _SOURCES = ("project.json", "gt/ocr", "gt/zones", "gt/fig", "gt/lines", "llm/ocr",
@@ -627,12 +639,23 @@ def _digest(of: object) -> str:
     return hashlib.sha256(repr(of).encode()).hexdigest()
 
 
-def _stamp(root: Path) -> str:
-    """The state of all a text is built from: its files, the rulings, and the entity
-    store's plain names."""
+#: The rulings that change no word's cutting: made on the words, or never read for a text.
+_LATE = ("misprint", "as_printed")
+
+
+def _stamps(root: Path) -> tuple[str, str]:
+    """The state of all a text is built from: its files, the rulings and the entity store's
+    plain names; and apart from them the rulings in `_LATE`."""
     from . import rulings_db
-    return _digest((_files(root), [rulings_db.digest(root, t) for t in rulings_db.TABLES],
-                    _names_digest(frozenset(written_names(root)))))
+    of = {t: rulings_db.digest(root, t) for t in rulings_db.TABLES}
+    late = [of.pop(t) for t in _LATE]
+    return (_digest((_files(root), list(of.values()),
+                     _names_digest(frozenset(written_names(root))))), _digest(late))
+
+
+def _stamp(root: Path) -> str:
+    """`_stamps` as one."""
+    return _digest(_stamps(root))
 
 
 @lru_cache(maxsize=4)
@@ -679,14 +702,16 @@ def held() -> Iterator[None]:
 
 
 def book(root: Path = Path(".")) -> Book:
-    """The root's `Book`, built once and again when a file it reads has changed."""
+    """The root's `Book`, built once and again when what it reads has changed: all of it, or
+    its corrections alone where nothing else has."""
     root = Path(root).resolve()
 
     def built() -> Book:
-        now = _stamp(root)
+        now = _stamps(root)
         had = _BOOKS.get(str(root))
         if had is None or had[0] != now:
-            had = _BOOKS[str(root)] = now, Book(root)
+            had = _BOOKS[str(root)] = now, (
+                had[1].recorrected() if had and had[0][0] == now[0] else Book(root))
         return had[1]
     return _once(root, built)
 

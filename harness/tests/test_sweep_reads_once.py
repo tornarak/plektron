@@ -159,8 +159,8 @@ def test_a_held_book_is_checked_once(tmp_path, monkeypatch):
 
     write_stores(tmp_path, REFS[0], [("MainZone-P", lines_at(["They went home."]))])
     n: Counter = Counter()
-    real = text._stamp
-    monkeypatch.setattr(text, "_stamp", lambda root: (n.update(["stamp"]), real(root))[1])
+    real = text._stamps
+    monkeypatch.setattr(text, "_stamps", lambda root: (n.update(["stamp"]), real(root))[1])
     with text.held():
         first = text.book(tmp_path)
         assert text.book(tmp_path) is first and n["stamp"] == 1
@@ -173,8 +173,8 @@ def test_the_reading_views_snapshot_holds_the_book_too(tmp_path, monkeypatch):
     from harness.web.cache import frozen
 
     n: Counter = Counter()
-    real = text._stamp
-    monkeypatch.setattr(text, "_stamp", lambda root: (n.update(["stamp"]), real(root))[1])
+    real = text._stamps
+    monkeypatch.setattr(text, "_stamps", lambda root: (n.update(["stamp"]), real(root))[1])
     with frozen():
         text.book(tmp_path)
         text.book(tmp_path)
