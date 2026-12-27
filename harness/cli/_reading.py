@@ -1185,7 +1185,7 @@ def run_doubts(a) -> int:
     with progress("reading the proposals") as tick:
         rows, second = [], []
         for r in ptrack(refs, tick):
-            rows += asked(r, a.root)
+            rows += [{k: v for k, v in q.items() if k != "to"} for q in asked(r, a.root)]
             if n := len(unread(r, a.root)):
                 second.append({"ref": r, "words": n})
     out(a, rows, "asked", heading=True)

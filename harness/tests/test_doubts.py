@@ -56,6 +56,24 @@ def test_a_doubt_goes_to_the_second_reader_and_to_the_editor_only_where_they_dif
         "2", "letters", "doubtful", "a doubtfui line", "or doubtfui")
 
 
+@pytest.mark.parametrize("line,form,read,want", [
+    ("the (doubtful) line", "doubtful", "doubtfui", "the (doubtfui) line"),
+    # The strip showed the whole word, so the whole word is what was read.
+    ("a half-doubtful line", "doubtful", "half-doubtfui", "a half-doubtfui line"),
+    # More was read than asked about, and what was read places itself.
+    ("a doubtful line, and more", "doubtful", "a doubtfui line", "a doubtfui line, and more"),
+    ("one two three", "two three", "tvvo three", "one tvvo three"),
+    # A mark was what was asked about.
+    ("he went, home", "went,", "went.", "he went. home"),
+    # Nothing to set in, or nowhere to set it: the line as it is.
+    ("a doubtful line", "absent", "x", "a doubtful line"),
+    ("a doubtful line", "doubtful", "", "a doubtful line"),
+])
+def test_a_second_reading_is_set_into_the_line_and_touches_nothing_else(line, form, read, want):
+    from harness.doubts import as_second
+    assert as_second(line, form, read) == want
+
+
 def test_a_doubt_that_names_no_word_is_refused_on_a_page_being_read(root):
     from harness.accept import questions
     _line_text(root, 1, TEXT[1], note="smudged", **{"class": "doubt"})

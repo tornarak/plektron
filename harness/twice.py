@@ -137,8 +137,8 @@ def take(root: Path, store: str = "mz/ocr") -> list[dict]:
 
 
 def differ(ref: str, root: Path) -> list[dict]:
-    """The lines two readers read differently: `{line, first, second}`, the words that
-    differ. Nothing for a page read once."""
+    """The lines two readers read differently: `{line, first, second, to}`, the words that
+    differ and the second's whole line. Nothing for a page read once."""
     if not second_path(ref, root).exists():
         return []
     a, b = _texts(proposal_path(ref, root)), _texts(second_path(ref, root))
@@ -151,7 +151,7 @@ def differ(ref: str, root: Path) -> list[dict]:
         if runs:
             first, second = (" … ".join(" ".join(r[n]) or "(nothing)" for r in runs)
                              for n in (0, 1))
-            out.append({"line": i, "first": first, "second": second})
+            out.append({"line": i, "first": first, "second": second, "to": b.get(i, "")})
     return out
 
 

@@ -93,8 +93,8 @@ def test_a_line_read_two_ways_is_the_editors_and_gives_the_error_rate(root):
     read_again(root, _2="set above its fellow", _3="and a ward br")
     twice.take(root)
     assert twice.differ(REF, root) == [
-        {"line": 2, "first": "follow", "second": "fellow"},
-        {"line": 3, "first": "word", "second": "ward"}]
+        {"line": 2, "first": "follow", "second": "fellow", "to": "set above its fellow"},
+        {"line": 3, "first": "word", "second": "ward", "to": "and a ward br"}]
     assert [(q["line"], q["form"], q["second"]) for q in asked(REF, root)
             if q["ask"] == "read twice"] == [("2", "follow", "fellow"), ("3", "word", "ward")]
     answer(REF, 2, root, "set above its fellow", commit=True)

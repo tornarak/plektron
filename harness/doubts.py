@@ -11,7 +11,9 @@ the page is (`readings.checked`). It is also how a line of a finished page is co
 """
 from __future__ import annotations
 
+import re
 import unicodedata
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from . import keying
@@ -39,7 +41,8 @@ def unread(ref: str, root: Path = Path(".")) -> list[dict]:
 
 
 def asked(ref: str, root: Path = Path(".")) -> list[dict]:
-    """The page's open questions: `{ref, line, ask, form, second, other, why, text}`."""
+    """The page's open questions: `{ref, line, ask, form, second, other, why, text}`, and
+    `to`, the whole line as the second reader has it."""
     ref = norm_ref(ref)
     if not proposal_path(ref, root).exists():
         return []                       # read by hand: nobody else is asking
@@ -48,14 +51,15 @@ def asked(ref: str, root: Path = Path(".")) -> list[dict]:
 
     def ask(kind: str, line: int, form: str, **more) -> None:
         out.append({"ref": ref, "line": str(line), "ask": kind, "form": form, "second": "",
-                    "other": "", "why": "", "text": lines[line].get("text", ""), **more})
+                    "other": "", "why": "", "to": "", "text": lines[line].get("text", ""), **more})
     for w in kept(ref, root):
         i = int(w["line"])
         if w["agrees"] is False and i not in done:
-            ask("letters", i, w["form"], second=w["second"], why=w["why"])
+            ask("letters", i, w["form"], second=w["second"], why=w["why"],
+                to=as_second(lines[i].get("text", ""), w["form"], w["second"]))
     for d in differ(ref, root):
         if d["line"] not in done and d["line"] in lines:
-            ask("read twice", d["line"], d["first"], second=d["second"])
+            ask("read twice", d["line"], d["first"], second=d["second"], to=d["to"])
     ruled = _ruled(ref, root)
     for i, rec in lines.items():
         for said in (rec.get("misprint") or {}).items():
@@ -64,6 +68,35 @@ def asked(ref: str, root: Path = Path(".")) -> list[dict]:
                 native = is_native(printed, rec, root)
                 ask("native misprint" if native else "misprint", i, printed, other=corrected)
     return sorted(out, key=lambda q: (ASKS.index(q["ask"]), int(q["line"])))
+
+
+def as_second(text: str, form: str, read: str) -> str:
+    """The line with what a second reader read in place of the words the first was unsure of.
+    The marks round a word stay as they are, unless it is a mark that was asked about."""
+    from .detectors import EDGE_PUNCT
+    from .strips import printed
+    text, read = _nfd(text), _nfd(read).split()
+    words = list(re.finditer(r"\S+", text))
+    at, form = printed(text, form)
+    if at < 0 or not read or len(read) > len(words):
+        return text
+    first = next(n for n, w in enumerate(words) if w.end() > at)
+    last = next(n for n, w in enumerate(words) if w.end() >= at + len(form))
+
+    def like(n: int) -> float:
+        return SequenceMatcher(None, " ".join(w.group() for w in words[n:n + len(read)]),
+                               " ".join(read), autojunk=False).ratio()
+    # Every run of as many words as were read that takes in, or lies in, those asked about.
+    starts = range(max(0, min(first, last + 1 - len(read))),
+                   min(len(words) - len(read), max(first, last + 1 - len(read))) + 1)
+    n = max(starts, key=like)
+    out, marks = text, form[-1:] in EDGE_PUNCT
+    for w, said in reversed(list(zip(words[n:n + len(read)], read, strict=True))):
+        old, core = w.group(), said.strip(EDGE_PUNCT)
+        if not marks and core and (stem := old.strip(EDGE_PUNCT)):
+            said = old.replace(stem, core, 1)
+        out = out[:w.start()] + said + out[w.end():]
+    return out
 
 
 def _ruled(ref: str, root: Path) -> set[tuple[int, str]]:
@@ -169,7 +202,7 @@ def answer(ref: str, line: int, root: Path = Path("."), text: str | None = None,
     else:
         tree = etree.parse(str(path))
         lay_text(tree, {rec["line_id"]: now})
-    held = {str(i): {k: v.get(k, "") for k in ("text", "note", "misprint")}
+    held = {str(i): {k: v.get(k, "") for k in ("text", "note", "misprint", "meant")}
             for i, v in load_decisions(ref, root).items()}
     held[str(line)] = {"text": now, "note": note}
     save_decisions(ref, held, root, stamp=time.strftime("%Y-%m-%dT%H:%M:%S%z"))

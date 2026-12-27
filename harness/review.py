@@ -318,9 +318,10 @@ def save_decisions(ref: str, lines: dict, root: Path = Path("."),
         note = _nfd("" if isinstance(v, str) else (v.get("note") or "")).strip()
         if note:
             out[str(idx)]["note"] = note
-        # A misprint that waits for its page to be in the text (`hand.save`).
-        if not isinstance(v, str) and v.get("misprint"):
-            out[str(idx)]["misprint"] = _nfd(v["misprint"])
+        # An answer to a misprint, waiting for its page to be in the text (`hand.save`).
+        for k in () if isinstance(v, str) else ("misprint", "meant"):
+            if v.get(k):
+                out[str(idx)][k] = _nfd(v[k])
     changed = sorted(int(k) for k, v in out.items()
                      if int(k) in before and before[int(k)]["text"] != v["text"])
     doc = {"ref": ref,

@@ -1,34 +1,40 @@
-"""A page read by hand, whole: `harness reading edit`, with no agent before it or after.
+"""What `harness reading edit` shows and saves: a page whole, with whatever is still asked
+about its lines (`doubts.asked`), read by an agent or by nobody.
 
 It opens on what is known of the page: its text; else a reading nobody has accepted; else
-the recognizer's draft. A line saved is the editor's and no other line is, as with
-`doubts.answer`. A page **finished** is the editor's whole and goes into `gt/ocr/`, checked
-text, where a model's reading never goes.
+the recognizer's draft. A line whose reading is saved is the editor's and no other line is,
+as with `doubts.answer`; an answer about a misprint is a ruling, and leaves its line whose it
+was. A page **finished** is the editor's whole and goes into `gt/ocr/`, checked text, where a
+model's reading never goes.
 
-On a page that is in no text yet, what is saved waits in `review/PP-NNN/decision.json`, a
-misprint too, since a ruling names a line of the text.
+On a page that is in no text yet, what is saved waits in `review/PP-NNN/decision.json`, the
+answers about misprints too, since a ruling names a line of the text.
 """
 from __future__ import annotations
 
 import time
 from pathlib import Path
 
-from . import keying
+from . import judgements, keying
 from .accept import _lay
-from .doubts import _nfd, answer, rule
+from .doubts import _nfd, answer, asked, rule
 from .proposal_check import _said
 from .readings import GT_RANK, GT_STORE, text_source
 from .refs import DISCARD_ZONES, norm_ref
 from .review import load_decisions, load_proposal, save_decisions
 
 DRAFT = "mz/ocr"
+#: Yes and no to a misprint, each `printed => …` as `doubts.rule` takes it.
+RULED = ("misprint", "meant")
+MISPRINTS = ("native misprint", "misprint")
 
 
 def page(ref: str, root: Path = Path(".")) -> dict:
     """`{ref, store, read, checked, lines}`: where the page's words come from, whether they
     are a reading nobody has accepted, whether they are checked text, and every line that is
-    transcribed, down the page. A line that `waits` is
-    in no text until the page is finished; `misprint` is one waiting with it."""
+    transcribed, down the page. A line that `waits` is in no text until the page is
+    finished; `misprint` and `meant` are the answers waiting with it. `asks` is what is open
+    on it, each with what has been `said`; checked text asks nothing."""
     from .lines import alto_for_lines, page_lines
     from .paths import proposal_path
     ref, root = norm_ref(ref), Path(root)
@@ -40,6 +46,9 @@ def page(ref: str, root: Path = Path(".")) -> dict:
         raise ValueError(f"{ref} has no lines to read yet: `harness ocr predict {ref}` "
                          "finds them")
     said, out = load_decisions(ref, root), []
+    asks: dict[int, list[dict]] = {}
+    for q in () if final else asked(ref, root):
+        asks.setdefault(int(q["line"]), []).append(q)
     read = {} if there or not proposal_path(ref, root).exists() else load_proposal(ref, root)
     for r in sorted(page_lines(alto, root, ref=ref), key=lambda r: r["y_rank"]):
         if r["zone"] in DISCARD_ZONES:
@@ -50,23 +59,49 @@ def page(ref: str, root: Path = Path(".")) -> dict:
         text = (mine or read.get(i) or r).get("text", r["text"]) if waits else r["text"]
         out.append({"index": i, "line_id": r["line_id"], "text": _nfd(text), "waits": waits,
                     "yours": final or bool(mine), "note": mine.get("note", ""),
-                    "misprint": mine.get("misprint", "") if waits else ""})
+                    **(held := {k: mine.get(k, "") if waits else "" for k in RULED}),
+                    "asks": [q | {"said": next((k for k in RULED if q["ask"] in MISPRINTS
+                                                and q["form"] in judgements.parse(held[k])), "")}
+                             for q in asks.get(i, [])]})
     return {"ref": ref, "store": str(path.parent.relative_to(root)) if there else DRAFT,
             "read": bool(read), "checked": final, "lines": out}
 
 
+def unchecked(root: Path = Path(".")) -> list[str]:
+    """Every page of the text that is not checked text yet and has lines to read."""
+    from .paths import all_refs
+    from .readings import text_refs
+    from .zones import LEAF_KINDS, load_splits
+    kinds, done = load_splits(root), set(all_refs(root, GT_STORE))
+    return sorted(r for r in {*text_refs(root), *all_refs(root, DRAFT)}
+                  if r not in done and kinds.get(r) not in LEAF_KINDS)
+
+
+def after(ref: str, queue: list[str], root: Path = Path(".")) -> str:
+    """The page to go to from a finished one: the next not yet checked, of `queue` or of the
+    book, and round to its start; or `""`."""
+    left = [r for r in unchecked(root) if r != ref and (not queue or r in queue)]
+    return next((r for r in left if r > ref), left[0] if left else "")
+
+
 def _read(ref: str, edits: list[dict], lines: dict[int, dict], root: Path) -> dict[int, str]:
-    """What the edits say each line reads. Raises on the first that may not be written."""
+    """What the edits say each line reads, for those that say. Raises on the first that may
+    not be written."""
     from .detectors import unlicensed_marks
     rules, out = keying.rules(root), {}
     for e in edits:
-        i, text = int(e["index"]), _nfd(e["text"])
+        i, given = int(e["index"]), e.get("text")
         if i not in lines:
             raise ValueError(f"{ref} has no line {i}. Nothing was written")
         if lines[i]["text"] != _nfd(e.get("prior", "")):
             raise ValueError(f"{ref}:{i} changed under this page since it was opened: it now "
                              f"says {lines[i]['text']!r}. Nothing was written: reload, and "
                              "do this line again")
+        for k in RULED:
+            _said(e.get(k) or "", "as_printed" if k == "meant" else k, root)
+        if given is None and not e.get("note") and not lines[i]["waits"]:
+            continue
+        text = lines[i]["text"] if given is None else _nfd(given)
         if not text.strip():
             raise ValueError(f"{ref}:{i} is empty. Nothing was written. A mark that is not "
                              f"print is ruled out with `harness reading omit {ref}`")
@@ -74,24 +109,23 @@ def _read(ref: str, edits: list[dict], lines: dict[int, dict], root: Path) -> di
             raise ValueError(f"{ref}:{i}: unlicensed mark: " + "; ".join(
                 f"{h['mark']} on {h['base']} in {h['context']!r}" for h in bad)
                 + ". Nothing was written")
-        if e.get("misprint"):
-            _said(e["misprint"], "misprint", root)
         out[i] = text
     return out
 
 
 def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = False) -> dict:
-    """Take the lines the editor answers for, `{index, text, prior, note, misprint}` each,
-    all or none. With `finish`, every other line is taken as it stands and the page becomes
+    """Take what the editor says of these lines, `{index, prior, text, note, misprint, meant}`
+    each, all or none. One with no `text` says nothing of how its line reads. With `finish`, every other line is taken as it stands and the page becomes
     checked text.
 
-    `{ref, lines, changed, finished, refused, moved}`: `refused` names each misprint that
+    `{ref, lines, changed, finished, refused, moved}`: `refused` names each answer about a misprint that
     could not go in, whose line is saved all the same; `moved` says a line has a new index,
     so a page opened before this names the wrong ones."""
     was = page(ref, root)
     ref, root, lines = was["ref"], Path(root), {x["index"]: x for x in was["lines"]}
     texts = _read(ref, edits, lines, root)
-    said = {int(e["index"]): {k: (e.get(k) or "").strip() for k in ("note", "misprint")}
+    # Not stripped: `form => ` is one meant as printed for no reason given.
+    said = {int(e["index"]): {k: e.get(k) or "" for k in ("note", *RULED)}
             for e in edits}
     finish = finish and not was["checked"]
     held = {i: dict(v) for i, v in load_decisions(ref, root).items()}
@@ -105,7 +139,7 @@ def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = Fal
     waiting = {i for i in texts_in if finish or lines[i]["waits"]}
     for i in waiting:
         held[i] = {"text": texts_in[i],
-                   **(said.get(i) or {k: lines[i][k] for k in ("note", "misprint")})}
+                   **(said.get(i) or {k: lines[i][k] for k in ("note", *RULED)})}
     if waiting:
         save_decisions(ref, held, root, stamp=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
     for i in sorted(set(texts_in) - waiting):
@@ -116,11 +150,14 @@ def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = Fal
     now = {i: at[x["line_id"]] for i, x in lines.items()}
     refused = []
     for i, x in sorted((held if finish else said).items()):
-        if x.get("misprint") and (finish or i not in waiting):
-            try:
-                rule(ref, now[i], root, x["misprint"], meant=False, commit=True)
-            except ValueError as e:
-                refused.append({"line": now[i], "misprint": x["misprint"], "why": str(e)})
+        for k in RULED if finish or i not in waiting else ():
+            for printed, given in judgements.parse(x.get(k) or "").items():
+                # `as_printed` wants to know how: where nothing was typed, they looked.
+                pair = f"{printed} => {given or 'the editor, at the scan'}"
+                try:
+                    rule(ref, now[i], root, pair, meant=k == "meant", commit=True)
+                except ValueError as e:
+                    refused.append({"line": now[i], "said": pair, "why": str(e)})
     return {"ref": ref, "lines": len(texts_in), "finished": finish, "refused": refused,
             "moved": any(i != n for i, n in now.items()),
             "changed": sorted(i for i in texts if texts[i] != lines[i]["text"])}

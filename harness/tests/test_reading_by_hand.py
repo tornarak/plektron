@@ -15,7 +15,8 @@ from harness.readings import checked, text_source
 from harness.review import load_decisions
 from harness.tests.test_issue_page import HTTPError, Session
 from harness.tests.test_lookup import nfd
-from harness.tests.test_readings import REF, TEXT, _page
+from harness.tests.test_readings import REF, TEXT, _line_text, _page
+from harness.twice import SECOND
 
 DRAFTED = ["machine 0", "machine 1", "machine 2"]
 
@@ -171,6 +172,78 @@ def test_a_misprint_waits_for_its_page_and_goes_in_as_the_editors(root):
     # One that names nothing on its line is reported, and the line is saved.
     rep = hand.save(REF, [edit(0, "first", "machine 0", misprint="xyz => abc")], root)
     assert [r["line"] for r in rep["refused"]] == [0] and words(root)[0] == "first"
+
+
+@pytest.fixture
+def asking(tmp_path):
+    """An agent's page with a question of each kind: letters and a misprint on line 2."""
+    from harness.tests.test_doubts import second
+    _page(tmp_path, flag=None)
+    _line_text(tmp_path, 1, "teh plain line")
+    _line_text(tmp_path, 2, "a (doubtful) line, adn more", doubt={"doubtful": "or doubtfui"},
+               misprint={"adn": "and"})
+    second(tmp_path, 2, "doubtful", "doubtfui")
+    twice = tmp_path / "review" / REF / SECOND
+    said = json.loads((tmp_path / "review" / REF / "proposal.json").read_text())
+    said["lines"]["1"] = {"text": "the plain line"}
+    twice.write_text(json.dumps(said), encoding="utf-8")
+    return tmp_path
+
+
+def asks(root) -> dict[int, list[tuple]]:
+    return {x["index"]: [(q["ask"], q["form"], q["said"]) for q in x["asks"]]
+            for x in hand.page(REF, root)["lines"] if x["asks"]}
+
+
+def test_a_page_carries_its_questions_on_their_lines(asking):
+    accept(REF, asking, commit=True)
+    lines = {x["index"]: x for x in hand.page(REF, asking)["lines"]}
+    assert asks(asking) == {1: [("read twice", "teh", "")],
+                            2: [("letters", "doubtful", ""), ("misprint", "adn", "")]}
+    # The second reading set in the line, whose own punctuation nobody questioned.
+    assert lines[2]["asks"][0]["to"] == "a (doubtfui) line, adn more"
+    assert lines[1]["asks"][0]["to"] == "the plain line"
+    hand.save(REF, [], asking, finish=True)
+    assert asks(asking) == {}, "checked text asks nothing"
+
+
+@pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+def test_a_misprint_answered_is_a_ruling_and_its_line_is_not_the_editors(asking):
+    db.create(asking)
+    accept(REF, asking, commit=True)
+    text = "a (doubtful) line, adn more"
+    hand.save(REF, [edit(2, None, text, misprint="adn => and")], asking)
+    assert asks(asking)[2] == [("letters", "doubtful", "")]
+    assert checked(REF, asking) == frozenset() and not load_decisions(REF, asking)
+    # The other answer takes the first one back.
+    hand.save(REF, [edit(2, None, text, meant="adn => ")], asking)
+    assert not db.read(asking, "misprint")
+    assert [(r["form"], r["by"], r["note"]) for r in db.read(asking, "as_printed")] == [
+        ("adn", "ed", "the editor, at the scan")]
+
+
+@pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+def test_meant_as_printed_waits_for_its_page_like_a_misprint(asking):
+    db.create(asking)
+    text = "a (doubtful) line, adn more"
+    hand.save(REF, [edit(2, None, text, meant="adn => ")], asking)
+    assert asks(asking)[2] == [("misprint", "adn", "meant")]
+    hand.save(REF, [edit(0, "one", nfd(TEXT[0]))], asking)
+    assert asks(asking)[2] == [("misprint", "adn", "meant")], "an answer elsewhere keeps it"
+    assert not db.read(asking, "as_printed")
+    assert hand.save(REF, [], asking, finish=True)["refused"] == []
+    assert [r["form"] for r in db.read(asking, "as_printed")] == ["adn"]
+
+
+def test_the_pages_still_to_read_leave_out_the_checked_and_what_is_not_text(tmp_path):
+    for r in ("1-060", "1-061", "1-062", "1-063"):
+        _page(tmp_path, r, flag=None)
+    hand.save("1-061", [], tmp_path, finish=True)
+    (tmp_path / "gt/zones/_plate.lst").write_text("chukchi-1-062.xml\n", encoding="utf-8")
+    assert hand.unchecked(tmp_path) == ["1-060", "1-063"]
+    assert hand.after("1-060", [], tmp_path) == "1-063"
+    assert hand.after("1-063", [], tmp_path) == "1-060"
+    assert hand.after("1-060", ["1-060", "1-061"], tmp_path) == ""
 
 
 def session(root, *refs):
