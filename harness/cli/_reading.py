@@ -1213,10 +1213,9 @@ def _serve(a, session: dict, path: str, what: str, end: str, more: list[str]) ->
     from ..web import Sessions
     from ..web import serve as web
     session |= {"font": a.font, "font_size": a.font_size, "box_lines": a.box_lines}
-    if joined := web.handoff("review", session, port=a.port, root=a.root):
-        url = f"{joined.rstrip('/')}{path}"
-        print(f"{what} -> {url}   (joined the running server)")
-        webbrowser.open(url)
+    if joined := web.handoff("review", session, open_at=path, port=a.port, root=a.root):
+        print(f"{what} -> {joined}   (joined the running server)")
+        webbrowser.open(joined)
         return 0
     web.serve("review", a.root, Sessions(root=a.root, by_editor={"review": session}),
               banner=[f"{what} -> {web.url_for('review', path=path, port=a.port)}   ({end})",
