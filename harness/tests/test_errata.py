@@ -135,8 +135,50 @@ def test_the_reader_sees_the_correction_and_a_lettered_note(tmp_path):
     assert note["n"] == "a" and 'Printed: <span class="sic">teh lamp</span>' in note["html"]
 
 
+def test_the_editor_may_correct_a_native_word_whole(tmp_path):
+    """`Пэрру́нэр` for `Пэрру́пэр`, the compositor's `н` for `п` (*Materials*, 1-273). The
+    print stays with its own marking, and the correction is a native word too, with no claim
+    that the page's glyphs back it."""
+    from harness.text import Book
+    ids = _page(tmp_path, [("MainZone-P", lines_at(["the bird Perruˊner is", "a Perruˊper."]))])
+    _rule(tmp_path, ids[0], printed="Perruˊner", corrected="Perruˊper", by="ed")
+    ruled(tmp_path, "language", "Perruˊper | ckt", "Perruˊner | ckt")
+    doc, rep = gen.build("1-021", tmp_path)
+    assert ('<choice><sic><foreign xml:lang="ckt" resp="#llm"><seg resp="#gt">Perruˊner</seg>'
+            '</foreign></sic><corr resp="#gt"><foreign xml:lang="ckt" resp="#llm">Perruˊper'
+            '</foreign></corr></choice>') in doc
+    assert rep["errata"] == 1
+    words = [w["text"] for _, ws in Book(tmp_path).by_line("1-021") for w in ws]
+    assert words == ["the", "bird", "Perruˊper", "is", "a", "Perruˊper."]
+    assert not [d for d in rulings.dead(tmp_path, ["1-021"])["dead"] if d["kind"] == "misprint"]
+    page = tmp_path / "tei" / "chukchi-1-021.xml"
+    page.parent.mkdir(exist_ok=True)
+    page.write_text(doc, encoding="utf-8")
+    from harness.validate import validate
+    ctx = {"page_ref": "1-021", "root": str(tmp_path)}
+    assert not [e for e in validate(page, ctx).errors
+                if "ERRATA" in e or "PROVENANCE" in e or "Perru" in e]
+    page.write_text(doc.replace('<corr resp="#gt">', '<corr resp="#llm">'), encoding="utf-8")
+    assert any("only the editor may" in e for e in validate(page, ctx).errors)
+
+
+@pytest.mark.parametrize("by, printed, corrected", [
+    ("model:x", "Uweˊlen", "Uweˊlin"),              # a model's, at whatever rank
+    ("ed", "Uweˊlen is", "Uweˊlin is"),             # a word and what stands beside it
+    ("ed", "weˊlen", "weˊlin"),                     # a piece of one
+    ("ed", "Uweˊlen", "Uwe len"),                   # one word made two
+])
+def test_any_other_erratum_on_a_native_word_is_refused(tmp_path, by, printed, corrected):
+    ids = _page(tmp_path, [("MainZone-P", lines_at(["the word Uweˊlen is old."]))])
+    _rule(tmp_path, ids[0], printed=printed, corrected=corrected, by=by)
+    doc, rep = gen.build("1-021", tmp_path)
+    assert "<choice>" not in doc and rep["errata"] == 0
+    from harness.text import Book
+    assert len(Book(tmp_path).page("1-021")["refused"]) == 1
+
+
 def test_an_erratum_touching_a_tier1_form_is_refused(tmp_path):
-    """The corpus header: a Tier-1 form is never corrected, normalized or emended."""
+    """A model's row, over a native word and the English beside it."""
     ids = _page(tmp_path, [("MainZone-P", lines_at(["the word Uweˊlen is old."]))])
     _rule(tmp_path, ids[0], printed="Uweˊlen is", corrected="Uweˊlin is")
     doc, rep = gen.build("1-021", tmp_path)
@@ -144,7 +186,7 @@ def test_an_erratum_touching_a_tier1_form_is_refused(tmp_path):
     assert "<choice>" not in doc and rep["errata"] == 0
     (d,) = rulings.dead(tmp_path, ["1-021"])["dead"]
     assert (d["kind"], d["cost"]) == ("misprint", "error")
-    assert "never emended" in d["why"]
+    assert "only the editor may correct" in d["why"]
 
 
 def test_a_word_broken_across_a_line_is_ruled_on_the_line_it_starts_on(tmp_path):

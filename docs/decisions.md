@@ -1747,8 +1747,11 @@ model's word must be ratified row by row, and patches stay checkable. The page
 keeps the print in `<sic>`, which keeps every span the rule set there. A row
 touching a Tier-1 form is refused (the editor's ruling, 2026-12-23): such a form
 is keyed mark by mark and never emended, so a correction beside it would be a
-glyph identity the print does not carry. The refusal reaches only the forms
-the detector finds, the floor's limit. A patch is written against the print,
+glyph identity the print does not carry. **Narrowed 2026-12-27**: the editor may
+correct a native word, whole, where the book shows its own slip. *Materials*
+1-273 prints `Пэрру́нэр` where the same page, 1-275 and *The Chukchee* have the
+bird as `Пэрру́пэр`. A model's row on a native word is still refused. The refusal
+reaches only the forms the detector finds, the floor's limit. A patch is written against the print,
 so the two compose.
 
 **Two lines printed the wrong way round are ruled, not re-keyed** (2026-12-25).

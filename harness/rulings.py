@@ -137,6 +137,14 @@ class Erratum:
         return LANG_RANK[self.status]
 
 
+def corrects_native(e: Erratum, printed: str, native: str) -> bool:
+    """May this erratum correct the native word `native`? Only the editor's own, one whole
+    word for one whole word (the editor, 2026-12-27): a model's correction would put
+    letters in the edition that nobody has read off a page."""
+    return (e.status == "ratified" and printed == native
+            and len(e.corrected.split()) == 1)
+
+
 def errata(root: Path = Path(".")) -> dict[tuple[str, str, str], Erratum]:
     """`{(ref, line @ID, printed): Erratum}` from `rulings/misprint`.
 

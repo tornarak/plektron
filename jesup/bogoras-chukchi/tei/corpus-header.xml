@@ -456,13 +456,14 @@
           is corrected against the scan in the ground truth, which keeps what the
           page prints. The source's own errors are kept as printed, in sic; where
           the editor corrects one, the correction stands beside it in corr, at its
-          rank, from rulings/errata.md, and the reading view gives the printed
+          rank, from rulings/misprint, and the reading view gives the printed
           reading in a lettered note. A word broken at a line end is joined where
           the book sets it whole elsewhere, or as rulings/hyphens.md rules it.
           Pre-1918 Russian orthography is not a misspelling and is not
           touched.</p>
-        <p>Forms in Chukchi, Koryak and Yupik are <emph>never</emph> corrected,
-          normalized or emended. They are keyed character by character from the
+        <p>Forms in Chukchi, Koryak and Yupik are <emph>never</emph> normalized, and
+          corrected only by the editor, a whole word at a time, where the book itself
+          shows the printer's slip; the print stands beside it in sic. They are keyed character by character from the
           page, every mark read and accounted for; where the letterform does not
           decide, <gi>unclear</gi> says so. Hyphens are load-bearing in Americanist
           notation and are not joined.</p>

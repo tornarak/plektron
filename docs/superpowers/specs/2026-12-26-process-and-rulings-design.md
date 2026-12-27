@@ -130,7 +130,7 @@ a key back into its form exactly.
   English words (`bear`). A word in ordinary letters is its own key, and must be on the line
   all the same.
 - A misprint is named as printed. Any other decision names the word as corrected. The
-  correction itself is ordinary text: native forms are not corrected by erratum
+  correction itself is ordinary text, unless the editor corrects a native word
   (`docs/text.md`).
 - In a note, a gloss or a translation it writes `{key}`; for another book's form,
   `{chukchi:key}`. What is stored and shown is the form.

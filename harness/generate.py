@@ -1107,15 +1107,19 @@ def _emit(full: str, spans: list, indent: str) -> str:
 
 
 def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
-                  by_index: dict[int, dict], page_errata: dict, others: list
-                  ) -> tuple[list, set, dict]:
+                  by_index: dict[int, dict], page_errata: dict, others: list,
+                  lang_of) -> tuple[list, set, dict]:
     """The `<choice>` each `rulings/misprint` row sets over its printed string:
     `(spans, applied keys, {key: why refused})`.
 
     **The print stays, in `<sic>`, and keeps every span the rule set inside it.** The
     correction is the row's, at its rank. Refused where the string touches a Tier-1
-    form, which is never emended; where it does not stand exactly once on its line; or
-    where a span the rule set crosses its edge, since `_emit` would silently drop one."""
+    form, unless the editor corrects that one word whole (`rulings.corrects_native`); where
+    it does not stand exactly once on its line; or where a span the rule set crosses its
+    edge, since `_emit` would silently drop one.
+
+    A corrected native word is marked with its language and no `<seg>`: that is the claim
+    that `gt/ocr/` holds these glyphs, and it holds the print's."""
     spans, applied, refused = [], set(), {}
     for (idx, text), at in zip(rows, offsets, strict=True):
         line = by_index[idx].get("line_id")
@@ -1129,15 +1133,14 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                 continue
             s = at + text.index(printed)
             end = s + len(printed)
-            # A Tier-1 form is never emended (the corpus header): a correction would be a
-            # glyph identity the print does not carry. Any touch refuses the row.
             tier1 = [o for o in others if o[0] < end and o[1] > s
                      and o[2].startswith("<foreign")]
-            if tier1:
+            if tier1 and not (len(tier1) == 1 and tier1[0][:2] == (s, end)
+                              and rulings.corrects_native(e, printed, printed)):
                 refused[key] = (f"{printed!r} touches the Tier-1 form "
                                 f"{text[max(0, tier1[0][0] - at):tier1[0][1] - at]!r}"
-                                ", which "
-                                "is never emended")
+                                ", which only the editor may correct, one whole "
+                                "word for another")
                 continue
             cross = [o for o in others if o[0] < end and o[1] > s and o[0] != o[1]
                      and not (s <= o[0] and o[1] <= end)
@@ -1148,9 +1151,16 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                                 "the rule set")
                 continue
             applied.add(key)
+            corr = escape(e.corrected)
+            if tier1:
+                lang = lang_of(e.corrected, idx)
+                if lang is None:
+                    # An unruled word, asked about as any other is (`_tier1_spans`).
+                    corr = f"<foreign>{corr}</foreign>"
+                elif lang[0] != rulings.NOT_FOREIGN:
+                    corr = f'<foreign xml:lang="{lang[0]}" resp="{lang[1]}">{corr}</foreign>'
             spans.append((s, end, "<choice><sic>",
-                          f'</sic><corr resp="{e.rank}">{escape(e.corrected)}'
-                          f"</corr></choice>"))
+                          f'</sic><corr resp="{e.rank}">{corr}</corr></choice>'))
     return spans, applied, refused
 
 def _transpose_spans(ref: str, rows: list[tuple[int, str]], offsets: list[int],
@@ -1428,7 +1438,7 @@ def build(ref: str, root: Path = Path("."),
         # First in the list, so a correction over exactly a link contains it (`_emit`
         # keeps list order among spans of one extent).
         fixes, done, refused = _errata_spans(rows, offsets, by_index,
-                                             page_errata, rest)
+                                             page_errata, rest, lang_of)
         rep["errata"] += len(done)
         if consulted is not None:
             consulted.errata |= done

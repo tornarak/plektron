@@ -378,7 +378,8 @@ class Book:
 
     def _correct(self, ref: str, blocks: list[dict]) -> dict[tuple, str]:
         """The page's errata, on the words they correct; `{row's key: why not}`. The
-        print goes to `sic`. A native form is never emended."""
+        print goes to `sic`. A native word is the editor's alone to correct, whole
+        (`rulings.corrects_native`)."""
         refused = {}
         for key, e in self.errata.get(ref, ()):
             _, line, printed = key
@@ -399,8 +400,11 @@ class Book:
                 continue
             b, text, spans, at = hits[0]
             over = [(s, t, w) for s, t, w in spans if s < at + len(printed) and t > at]
-            if any(self._native(w["text"]) for _, _, w in over):
-                refused[key] = f"{printed!r} touches a native form, which is never emended"
+            if any(self._native(w["text"]) for _, _, w in over) and not (
+                    len(over) == 1 and rulings.corrects_native(
+                        e, printed, self.stem(over[0][2]["text"].strip(EDGE_PUNCT)))):
+                refused[key] = (f"{printed!r} touches a native form, which only the editor "
+                                "may correct, one whole word for another")
                 continue
             lo, hi = over[0][0], over[-1][1]
             new = (text[lo:at] + e.corrected + text[at + len(printed):hi]).split()

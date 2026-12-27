@@ -1211,6 +1211,14 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
         name = etree.QName(el).localname
         span = " ".join("".join(el.itertext()).split())[:40]
         resp = el.get("resp")
+        if (corr := el.getparent()) is not None and corr.tag == f"{{{TEI_NS}}}corr" and resp:
+            # A corrected native word: only its language is claimed here. Its letters are
+            # the erratum's, which `_rule_errata` re-derives, and only the editor's.
+            _lang_claim_rank(el, name, span, resp, ctx, r, ratified)
+            if corr.get("resp") != ADOPTED:
+                r.errors.append(f"PROVENANCE: <corr> {span!r} corrects a native word at "
+                                f"{corr.get('resp')!r}; only the editor may")
+            continue
         if (glyphs := _glyph_child(el)) is not None:
             # The nested shape: the language and its rank here, the glyphs and
             # theirs on the inner `<seg>`. Each is checked as what it claims.

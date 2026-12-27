@@ -69,10 +69,10 @@ def test_the_text_reads_the_correction_and_keeps_the_print(
     assert unaccounted(page, raw_lines(REF, tmp_path)) == []
 
 
-def test_a_native_form_is_never_emended(tmp_path):
+def test_a_model_never_corrects_a_native_form(tmp_path):
     book = _page(tmp_path, ["saw qeˊlᴇ there."])
     line = book.lines(REF)[0]["line_id"]
-    ruled(tmp_path, "misprint", f"{line} | qeˊlᴇ | qeˊle", by="ed")
+    ruled(tmp_path, "misprint", f"{line} | qeˊlᴇ | qeˊle", by="model:x")
     page = Book(tmp_path).page(REF)
     assert "qeˊlᴇ" in _words(page) and len(page["refused"]) == 1
 
