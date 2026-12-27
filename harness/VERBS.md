@@ -281,6 +281,7 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 **Writes** `tei/chukchi-PP-NNN.xml` — derived, gitignored — wherever the page built differs from the file on disk; `written: false, why: unchanged` where it does not.
 **Exit** 1 when any page could not be built, reported `written: false` with the verb that fixes it, the rest still built; 0 otherwise. `--all` is every page with text, so one whose zones are missing is refused by name; zones with no text yet are not asked for.
 **Note** **a full build ends with the rulings it never reached**, under `dead` and `moved` as `tei rulings` lists them: every page was just built, so it adds about a second. They leave the exit code alone, which is the build's; `tei rulings` is the gate. Not listed for named pages, nor where a page could not be built, since what only that page reaches would read as dead.
+**Note** **any build ends with the rulings files that differ from the database**, `edited` or `behind`: the page was built from the database, so what such a file says is not on it (`ruling files`).
 **Note** **no `--commit`.** The conventions reserve it for the authored stores, and this writes a derived one: same inputs, same bytes. Nothing guards a page against regeneration, since nothing in it is anybody's work but the stores'.
 **Note** **a sweep reads the stores that are the same on every page once, not once a page.** `generate.Stores` carries them, and `build` constructs its own only when given none, so a single-page call is unchanged. Read per page, `entities.load` alone was 68% of a full sweep. `tei validate` does the same for `lookup.index` and the entity store: the loop hoisting its own invariant, never a cache.
 **Note** **it authors nothing the stores already hold, and guesses nothing they do not.** Every judgement it cannot make leaves a comment naming itself — `unresolved zone (MainZone-Other)` for the catch-all that holds headings, tables, verse and captions alike; a note whose marker reads nowhere in the prose or reads in two places. A comment is answered by a row in the store that judges it, never by editing the page.
@@ -1853,9 +1854,11 @@ The rulings database, one for the workspace, at `rulings/.dolt` (`harness/ruling
 every judgement about a book that `tei generate` joins, the book in every key, and the
 rounds of agents. Its tables: `language`, `dictionary`, `language_here`, `compound`,
 `entity_link`, `misprint`, `line_swap`, `band`, `hyphen`, `page_join`, `note_runover`,
-`as_printed`, `figure_number`, `editorial_note`; what each says is at the head of its file. **Pages and the lexicon are built from its files in
-git**, a text's `rulings/<table>.md`, which every write puts out as it is made; only
-`lexicon pending` and a round's `--audit` ask the database.
+`as_printed`, `figure_number`, `editorial_note`; what each says is at the head of its file. **Everything reads the database**, in one query a
+run: a build keeps the rulings it started with, whoever writes meanwhile. A text's
+`rulings/<table>.md` is git's copy, which every write puts out as it is made, and it is read
+only where there is no database, as in a clone without Dolt. This reference names a table by
+that file.
 
 A row is `proposed`, or `ratified` by the editor, and `by` says who made it. A TABLE is one
 of those named above. A ROW is what it judges, `/` between the parts, a form by its key:

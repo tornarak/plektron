@@ -2003,8 +2003,8 @@ def unnumbered(root: Path = Path(".")) -> list[dict]:
 
 
 def _numbered(root: Path) -> list[dict]:
-    from .rulings import _stored
-    return [r for _, r in _stored(root, "figure_number")]
+    from .rulings import stored
+    return stored(root, "figure_number")
 
 
 def check_number_patches(root: Path = Path(".")) -> list[dict]:

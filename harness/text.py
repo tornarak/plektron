@@ -579,21 +579,25 @@ class Book:
 _BOOKS: dict[str, tuple[int, Book]] = {}
 #: What a book's text is built from, under its root and its workspace's.
 _SOURCES = ("project.json", "gt/ocr", "gt/zones", "gt/fig", "gt/lines", "llm/ocr",
-            "llm/zones", "llm/fig", "rulings/*.md", "config",
+            "llm/zones", "llm/fig", "config",
             "edition/entities", "edition/entities/*", "data", "tei/patches")
 
 
 def _stamp(root: Path) -> int:
-    """The state of every file a text is built from: names, sizes and times."""
+    """The state of all a text is built from: the files' names, sizes and times, and the
+    rulings, of the database or of the files where there is none."""
+    from . import rulings_db
     from .layout import workspace_root
+    ruled = tuple(rulings_db.digest(root, t) for t in rulings_db.TABLES)
+    sources = _SOURCES if ruled[0] else (*_SOURCES, "rulings/*.md")
     seen = []
     for base in {root, workspace_root(root) or root}:
-        for pattern in _SOURCES:
+        for pattern in sources:
             for at in base.glob(pattern):
                 files = [at] if at.is_file() else os.scandir(at)
                 seen += [(str(f.name), st.st_size, st.st_mtime_ns, str(at))
                          for f in files if (st := f.stat())]
-    return hash(tuple(sorted(seen)))
+    return hash((ruled, tuple(sorted(seen))))
 
 
 #: The books `held()` vouches for while it is open, else None.
@@ -604,10 +608,12 @@ _HELD: dict[str, Book] | None = None
 def held() -> Iterator[None]:
     """Nothing `book` reads will change until the block exits: a sweep that writes no
     store, which then looks for a change once a book and not once a page."""
+    from .rulings_db import pinned
     global _HELD
     before, _HELD = _HELD, {} if _HELD is None else _HELD
     try:
-        yield
+        with pinned():
+            yield
     finally:
         _HELD = before
 

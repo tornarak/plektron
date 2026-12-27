@@ -2014,9 +2014,13 @@ place the form is ruled.
 columns, and no batch waits on a coordinator to copy it. An answer already there is never
 overwritten: the second reader is shown it.
 
-**Pages read the files, never the database**, so a clone builds without Dolt, and a branch
-switched under the database stops the next write rather than undoing rows. The database's
-history is this machine's alone; the files hold every ruling that stands.
+**Everything reads the database; the files are git's copy.** For a day it was the other way
+about, pages built from the files so that a clone needed no Dolt. The editor asked what a
+database is for that nothing queries. Reading all of it takes 0.15 seconds, once a run, and a
+clone with no database still reads the files. The price: going back to an older commit does
+not bring its rulings back until its files are loaded, and a file edited by hand is not read,
+only named. The database's history is this machine's alone; the files hold every ruling that
+stands.
 
 **The page is not stored beside a line**, whose id says it (every line of both books was
 checked), and a page join, a swapped pair and a note running over now keep a fingerprint of

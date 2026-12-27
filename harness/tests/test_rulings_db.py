@@ -634,3 +634,88 @@ def test_an_editors_note_goes_in_with_a_batch(book, monkeypatch):
     assert add(book, head.format("went")) == 0
     assert one(book, "editorial_note")["says"] == nfd("of Uweˊlen")
     assert add(book, head.format("went").replace("of {", "in {")) == 1      # one is there
+
+
+# --- everything reads the database --------------------------------------------------------
+
+def tamper(root: Path, table: str, a: str, b: str) -> None:
+    p = root / "rulings" / f"{table}.md"
+    p.write_text(p.read_text(encoding="utf-8").replace(a, b), encoding="utf-8")
+
+
+def elsewhere(root: Path, form: str) -> None:
+    """A row put in by another process, as an agent's is."""
+    code = ("import sys; from harness import rulings_db as db; from pathlib import Path;"
+            "db.write(Path(sys.argv[1]), {'language': [dict(form=sys.argv[2], lang='ckt',"
+            " note='')]}, 'model:b')")
+    subprocess.run([sys.executable, "-c", code, str(root), form], check=True,
+                   cwd=Path(__file__).resolve().parents[2])
+
+
+def test_a_ruling_is_read_from_the_database_and_never_from_a_file_edited_since(book, capsys):
+    assert add(book, UWELEN) == 0
+    tamper(book, "language", "ckt", "ypk")
+    assert rulings.languages(book) == {nfd("Uweˊlen"): ("ckt", "proposed")}
+    capsys.readouterr()
+    assert main(["tei", "generate", "1-021", "--root", str(book)]) == 0
+    said = capsys.readouterr().out
+    assert "language.md" in said and "edited" in said
+    assert 'xml:lang="ckt"' in (book / "tei" / "chukchi-1-021.xml").read_text(encoding="utf-8")
+
+
+def test_a_run_keeps_the_rulings_it_started_with_but_sees_its_own(book):
+    assert add(book, UWELEN) == 0
+    n = lambda: len(rulings.languages(book))
+    with db.pinned():
+        assert n() == 1
+        elsewhere(book, "x")
+        assert n() == 1
+        assert not db.write(book, {"language": [{"form": "y", "lang": "ckt", "note": ""}]},
+                            A)["errors"]
+        assert n() == 3
+    elsewhere(book, "z")
+    assert n() == 4
+
+
+def test_a_reader_inside_a_write_does_not_wait_for_itself(book):
+    assert add(book, UWELEN) == 0
+    with db._alone(book):
+        assert len(rulings.languages(book)) == 1
+
+
+def test_a_worker_takes_over_the_copy_it_is_given(book):
+    assert add(book, UWELEN) == 0
+    given = db.copies(book)
+    elsewhere(book, "x")
+    with db.pinned():
+        db.adopt(given)
+        assert len(rulings.languages(book)) == 1
+    assert len(rulings.languages(book)) == 2
+
+
+def test_a_database_short_of_a_table_or_of_a_file_says_what_to_run(book):
+    assert add(book, UWELEN) == 0
+    shutil.copy(book / "rulings" / "language.md", book / "rulings" / "hyphen.md")
+    with pytest.raises(db.DbError, match="hyphen.md.*ruling create"):
+        rulings.languages(book)
+    (book / "rulings" / "hyphen.md").unlink()
+    assert rulings.languages(book)
+    with db._alone(book) as d:
+        db._sql(d, "drop table hyphen;")
+    with pytest.raises(db.DbError, match="ruling create"):
+        rulings.languages(book)
+
+
+def test_a_new_ruling_reaches_whatever_an_open_server_has_cached(book):
+    from harness import text, translation
+    from harness.web import stores as web
+    form = nfd("Uweˊlen")
+    assert add(book, SPIRITS) == 0
+    assert (web.dictionary(book), web.not_native(book)) == ({}, frozenset())
+    was, key = text.book(book), web._native_key(book)
+    assert add(book, MEANS) == 0
+    assert web.dictionary(book)[nfd("keˊlet")].gloss == "spirits"
+    assert web._native_key(book) == key                    # it reads no meaning
+    assert add(book, UWELEN.replace("ckt", "none")) == 0
+    assert web.not_native(book) == {form} == translation._not_native(book)
+    assert text.book(book) is not was

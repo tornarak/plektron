@@ -288,7 +288,17 @@ def run_generate(a) -> int:
     """Report per ref. A page it cannot build is `Unready` with the verb that fixes it:
     a row, with the rest still built, and exit 1.
 
-    A full build also lists the rulings no page reached (`tei rulings`, which gates)."""
+    A full build also lists the rulings no page reached (`tei rulings`, which gates). Any
+    build names the rulings files that differ from the database, which is what it read."""
+    from ..rulings_db import out_of_step, pinned
+    with pinned():
+        code = _generate(a)
+    if files := out_of_step(a.root):
+        out(a, files, "rulings files not as the database has them", heading=True)
+    return code
+
+
+def _generate(a) -> int:
     from ..generate import stores
     from ..readings import text_refs
     from ..rulings import Consulted, unreached

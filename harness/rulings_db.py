@@ -5,8 +5,8 @@ columns (`TABLES`), and each row also says who made it (`by`), whether the edito
 yes (`status`), and why (`note`). The design is
 `docs/superpowers/specs/2026-12-26-process-and-rulings-design.md`.
 
-    a batch of rows -> the database (`rulings/.dolt`, not in git)
-                    -> one markdown file a table and book, in git -> every reader
+    a batch of rows -> the database (`rulings/.dolt`, not in git) -> every reader
+                    -> one markdown file a table and book, git's copy
 
 **Everything goes through the `dolt` command, one caller at a time** (`_alone`): Dolt shuts
 out a second process, so callers queue on a lock file. A batch is one transaction and one
@@ -16,8 +16,8 @@ Dolt commit under its maker's name, in whole or not at all.
 (`written`). A file holding anything else was edited, or belongs to another git commit, and
 every write stops until someone says which side is right (`differences`, `load`).
 
-A page is built from the files alone, so a clone needs no Dolt (`harness/rulings.py` reads
-them); only a list of what is still to rule asks the database first (`standing`).
+**Every reader reads the database** (`stored`), in one query a run (`_copy`): the pages, the
+word lists, the reading view. A clone without one reads the files (`rulings.stored`).
 """
 from __future__ import annotations
 
@@ -26,9 +26,12 @@ import hashlib
 import json
 import re
 import subprocess
+import threading
 import unicodedata
 from collections.abc import Iterator
 from contextlib import contextmanager
+from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import NamedTuple
 
@@ -227,10 +230,10 @@ def _schema() -> str:
 
 # --- where it is, and asking it ------------------------------------------------
 
-def _top(root: Path) -> Path:
+@lru_cache(maxsize=64)
+def _top_of(top: Path) -> Path:
     """The workspace, or the text where it is in none; from a second checkout of the
     repository, the first one's, so that every agent writes to the one database."""
-    top = (layout.workspace_root(root) or Path(root)).resolve()
     got = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--show-toplevel",
                           "--git-common-dir"], cwd=top, capture_output=True, text=True,
                          check=False)
@@ -240,6 +243,10 @@ def _top(root: Path) -> Path:
         if common.name == ".git" and main.is_dir():
             return main
     return top
+
+
+def _top(root: Path) -> Path:
+    return _top_of((layout.workspace_root(root) or Path(root)).resolve())
 
 
 def home(root: Path) -> Path:
@@ -260,22 +267,46 @@ def _alone(root: Path) -> Iterator[Path]:
     """The database, with no other caller in it until this one is done."""
     d = home(root)
     if not (d / ".dolt").is_dir():
-        raise DbError(f"no rulings database at {d}: `harness ruling create --commit` makes "
-                      "it and fills it from the files")
-    with open(d / ".dolt" / "harness.lock", "w") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        yield d
+        raise _none_at(d)
+    with _MINE:                                 # this process's threads, then every other's
+        if d in _HOLDING:                       # a write reads the text, which reads rulings
+            yield d
+            return
+        with open(d / ".dolt" / "harness.lock", "w") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            _HOLDING.add(d)
+            try:
+                yield d
+            finally:
+                _HOLDING.discard(d)
 
 
-def _sql(d: Path, text: str) -> list[dict]:
-    """The rows of the last statement of `text`. One that fails leaves nothing written."""
-    got = subprocess.run(["dolt", "sql", "-r", "json"], cwd=d, input=text, text=True,
-                         encoding="utf-8", capture_output=True, check=False)
+def _none_at(d: Path) -> DbError:
+    return DbError(f"no rulings database at {d}: `harness ruling create --commit` makes it "
+                   "and fills it from the files")
+
+
+_MINE = threading.RLock()
+_HOLDING: set[Path] = set()
+
+
+def _answers(d: Path, text: str) -> list[list[dict]]:
+    """The rows of each statement of `text`. One that fails leaves nothing written."""
+    try:
+        got = subprocess.run(["dolt", "sql", "-r", "json"], cwd=d, input=text, text=True,
+                             encoding="utf-8", capture_output=True, check=False)
+    except FileNotFoundError:
+        raise DbError(f"the rulings are in a Dolt database, {d}, and `dolt` is not "
+                      "installed") from None
     if got.returncode != 0:
         why = (got.stderr.strip() or got.stdout.strip()).splitlines()
         raise DbError(why[-1] if why else "dolt failed and said nothing")
-    docs = [ln for ln in got.stdout.splitlines() if ln.strip()]
-    return json.loads(docs[-1]).get("rows", []) if docs else []
+    return [json.loads(ln).get("rows", []) for ln in got.stdout.splitlines() if ln.strip()]
+
+
+def _sql(d: Path, text: str) -> list[dict]:
+    """The rows of the last statement of `text`."""
+    return (_answers(d, text) or [[]])[-1]
 
 
 def _q(v: object) -> str:
@@ -310,44 +341,156 @@ def create(root: Path) -> bool:
     return new
 
 
-def _read(d: Path, table: str, book: str) -> list[dict]:
-    cols = ("book", *columns(table))
-    got = _sql(d, f"select {', '.join(f'`{c}`' for c in cols)} from `{table}` "
-                  f"where book = {_q(book)};")
-    rows = [{c: r.get(c) or "" for c in cols} for r in got]
-    return sorted(rows, key=lambda r: _order(table, r))
-
-
 def _order(table: str, r: dict) -> tuple:
     return tuple([int(n) if n.isdigit() else n for n in re.split(r"(\d+)", r[c])]
                  if c in _PLACES else r[c] for c in TABLES[table].key)
 
 
+# --- the copy a run reads ----------------------------------------------------------------
+
+@dataclass
+class Copy:
+    """Every row of the database, taken in one query, and what each file last held."""
+    token: bytes
+    rows: dict[tuple[str, str], list[dict]]              # by table and book, in file order
+    rounds: list[dict]
+    written: dict[str, str]
+    seen_whole: set[str] = field(default_factory=set)    # the books `_never_read` has passed
+    digests: dict[tuple[str, str], bytes] = field(default_factory=dict)
+
+    def of(self, table: str, book: str) -> list[dict]:
+        return self.rows.get((table, book), [])
+
+
+_COPIES: dict[Path, Copy] = {}
+#: The databases whose copy stays as it is until `pinned` exits, else None.
+_PINNED: set[Path] | None = None
+
+
+def _token(d: Path) -> bytes | None:
+    """What Dolt changes on every write and on no read; None where there is no database."""
+    try:
+        return (d / ".dolt" / "noms" / "manifest").read_bytes()
+    except FileNotFoundError:
+        return b"" if (d / ".dolt").is_dir() else None
+
+
+def _take(d: Path) -> Copy:
+    """The whole database as it stands. The caller holds it (`_alone`)."""
+    token = _token(d) or b""
+    asked = [f"select {', '.join(f'`{c}`' for c in ('book', *columns(t)))} from `{t}`;"
+             for t in TABLES]
+    try:
+        got = _answers(d, "\n".join([*asked, "select * from `round` order by id;",
+                                     "select * from `written`;"]))
+    except DbError as e:
+        raise DbError(f"{e}: `harness ruling create --commit` adds any table the database "
+                      "lacks") from None
+    rows: dict[tuple[str, str], list[dict]] = {}
+    for table, part in zip(TABLES, got, strict=False):
+        cols = ("book", *columns(table))
+        for r in part:
+            rows.setdefault((table, r["book"]), []).append({c: r.get(c) or "" for c in cols})
+    for (table, _), part in rows.items():
+        part.sort(key=lambda r, t=table: _order(t, r))
+    return Copy(token, rows, [{c: r.get(c, "") for c in _ROUND} for r in got[-2]],
+                {r["file"]: r["sha"] for r in got[-1]})
+
+
+def _fresh(d: Path) -> Copy:
+    """The database as it stands, whatever is pinned: what a write works from, holding it."""
+    c = _COPIES.get(d)
+    if c is None or c.token != _token(d):
+        c = _take(d)
+        if _PINNED is None or d not in _PINNED:
+            _COPIES[d] = c
+    return c
+
+
+def _copy(root: Path) -> Copy | None:
+    """The run's copy, taken again when the database has changed; None where there is no
+    database. Inside `pinned` it changes only by this process's own writes."""
+    d = home(root)
+    if _PINNED is not None and d in _PINNED:
+        return _COPIES[d]
+    if (token := _token(d)) is None:
+        return None
+    if (c := _COPIES.get(d)) is None or c.token != token:
+        with _alone(root):
+            c = _fresh(d)
+    if _PINNED is not None:
+        _PINNED.add(d)
+    return c
+
+
+@contextmanager
+def pinned() -> Iterator[None]:
+    """One run, one set of rulings: agents write while a book is built. Re-entrant."""
+    global _PINNED
+    before, _PINNED = _PINNED, set() if _PINNED is None else _PINNED
+    try:
+        yield
+    finally:
+        _PINNED = before
+
+
+def copies(root: Path) -> dict[Path, Copy]:
+    """The run's copy, to hand to a worker process (`adopt`)."""
+    return {home(root): c} if (c := _copy(root)) else {}
+
+
+def adopt(given: dict[Path, Copy]) -> None:
+    """Read from the copies another process took, for as long as this one is `pinned`."""
+    _COPIES.update(given)
+    if _PINNED is not None:
+        _PINNED.update(given)
+
+
+def _never_read(c: Copy, root: Path) -> None:
+    """Refuse a book with a file of rows the database never read or wrote: a table or a book
+    newer than it, which would else read as no rulings at all."""
+    book = layout.stem(root)
+    if book in c.seen_whole:
+        return
+    for path, (_, b) in _files(root).items():
+        if b == book and _rel(root, path) not in c.written and _split(path)[1]:
+            raise DbError(f"{_rel(root, path)}: the rulings database has never read it. "
+                          "`harness ruling create --commit` does")
+    c.seen_whole.add(book)
+
+
+def stored(root: Path, table: str) -> list[dict] | None:
+    """This book's rows of one table, for every reader; None where there is no database, and
+    the file is read instead (`rulings.stored`)."""
+    if (c := _copy(root)) is None:
+        return None
+    _never_read(c, root)
+    return c.of(table, layout.stem(root))
+
+
+def digest(root: Path, table: str) -> bytes | None:
+    """What a cache of anything read from `table` is keyed on; None with no database."""
+    if (rows := stored(root, table)) is None:
+        return None
+    known, at = _COPIES[home(root)].digests, (table, layout.stem(root))
+    if at not in known:
+        known[at] = hashlib.sha256(repr([tuple(r.values()) for r in rows]).encode()).digest()
+    return known[at]
+
+
 def read(root: Path, table: str) -> list[dict]:
     """This book's rows of one table, in the order its file holds them."""
-    with _alone(root) as d:
-        return _read(d, table, layout.stem(root))
-
-
-def standing(root: Path, table: str) -> list[dict]:
-    """This book's rows as they stand this minute: the database's where it is made, since a
-    round's rows reach the files only at its end, else the file's."""
-    if (home(root) / ".dolt").is_dir():
-        with _alone(root) as d:
-            _level(d, root)
-            return _read(d, table, layout.stem(root))
-    from .rulings import _stored
-    return [r for _, r in _stored(root, table)]
+    return [dict(r) for r in _made(root).of(table, layout.stem(root))]
 
 
 def rounds(root: Path) -> list[dict]:
-    with _alone(root) as d:
-        return _rounds(d)
+    return _made(root).rounds
 
 
-def _rounds(d: Path) -> list[dict]:
-    return [{c: r.get(c, "") for c in _ROUND}
-            for r in _sql(d, "select * from `round` order by id;")]
+def _made(root: Path) -> Copy:
+    if (c := _copy(root)) is None:
+        raise _none_at(home(root))
+    return c
 
 
 # --- a batch file, its forms named by key ---------------------------------------
@@ -597,15 +740,16 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                  "committed": False}
     errors, sql = rep["errors"], []
     with _alone(root) as d:
-        _level(d, root)
-        if round_ and round_ not in {r["id"] for r in _rounds(d)}:
+        c = _fresh(d)
+        _level(c, root)
+        if round_ and round_ not in {r["id"] for r in c.rounds}:
             raise DbError(f"no round {round_!r}: `harness ruling round {round_} --what …` "
                           "opens it")
         after: dict[str, dict[tuple, dict]] = {}
         asked = [t for t in TABLES if t in rows]
         reads = {*asked, *(("language", "language_here") if "dictionary" in rows else ())}
         for t in reads:
-            after[t] = {key(t, r): r for r in _read(d, t, book)}
+            after[t] = {key(t, r): r for r in c.of(t, book)}
         if "dictionary" in rows:
             rows = {**rows, "dictionary": _unrepeated(rows["dictionary"], after["dictionary"])}
         touched: dict[str, dict[tuple, bool]] = {t: {} for t in asked}   # key: was it there
@@ -761,10 +905,10 @@ def _update(table: str, r: dict) -> str:
 
 # --- rows named one by one ---------------------------------------------------------
 
-def _named(d: Path, root: Path, table: str, names: list[str]) -> tuple[list[dict], list[str]]:
+def _named(c: Copy, root: Path, table: str, names: list[str]) -> tuple[list[dict], list[str]]:
     """The rows `names` name, and why each of the rest names none. Read off the table, not
     the book: a ruling on a word the text no longer has must still be reachable."""
-    by_name = {_name(root, table, r): r for r in _read(d, table, layout.stem(root))}
+    by_name = {_name(root, table, r): r for r in c.of(table, layout.stem(root))}
     rows, errors = [], []
     for n in names:
         n = _unbraced(n.strip())
@@ -778,8 +922,9 @@ def _named(d: Path, root: Path, table: str, names: list[str]) -> tuple[list[dict
 def ratify(root: Path, table: str, names: list[str], commit: bool = True) -> dict:
     """The editor's yes to rows as they stand; who proposed each stays."""
     with _alone(root) as d:
-        _level(d, root)
-        rows, errors = _named(d, root, table, names)
+        c = _fresh(d)
+        _level(c, root)
+        rows, errors = _named(c, root, table, names)
         rows = [{**r, "status": "ratified"} for r in rows if r["status"] != "ratified"]
         done = bool(commit and rows and not errors)
         if done:
@@ -794,8 +939,9 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
     if not MAKER.fullmatch(by):
         raise DbError(f"--by {by!r}: `ed`, or `model:NAME`")
     with _alone(root) as d:
-        _level(d, root)
-        rows, errors = _named(d, root, table, names)
+        c = _fresh(d)
+        _level(c, root)
+        rows, errors = _named(c, root, table, names)
         errors += [f"{table} {_name(root, table, r)}: ratified, so only the editor "
                    "withdraws it"
                    for r in rows if r["status"] == "ratified" and by != "ed"]
@@ -803,7 +949,7 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
             gone = {r["form"] for r in rows}
             errors += [f"dictionary {_name(root, table, r)} is a spelling of {r['word']}: "
                        "withdraw it too, or change its word"
-                       for r in _read(d, table, layout.stem(root))
+                       for r in c.of(table, layout.stem(root))
                        if r["word"] in gone and r["form"] not in gone]
         rows.sort(key=lambda r: not r.get("word"))              # spellings before their word
         done = bool(commit and rows and not errors)
@@ -849,8 +995,9 @@ def set_round(root: Path, id_: str, by: str = "harness", commit: bool = True,
     if "checked_by" in given and not MAKER.fullmatch(given["checked_by"]):
         raise DbError(f"--checked-by {given['checked_by']!r}: `ed`, or `model:NAME`")
     with _alone(root) as d:
-        _level(d, root)
-        was = next((r for r in _rounds(d) if r["id"] == id_), None)
+        c = _fresh(d)
+        _level(c, root)
+        was = next((r for r in c.rounds if r["id"] == id_), None)
         if was is None and not given.get("what"):
             raise DbError(f"no round {id_!r}: --what says what it is and opens it")
         row = {"id": id_, "what": "", "checked_by": "", "rows_read": None,
@@ -875,7 +1022,7 @@ def in_round(root: Path, table: str, id_: str) -> list[dict]:
                       f"where d.to_book = {_q(layout.stem(root))} and "
                       f"left(l.message, {len(id_) + 7}) = {_q(f'round {id_}:')};")
         keys = {key(table, {c: r[f"to_{c}"] for c in t.key}) for r in got}
-        return [r for r in _read(d, table, layout.stem(root)) if key(table, r) in keys]
+        return [r for r in _fresh(d).of(table, layout.stem(root)) if key(table, r) in keys]
 
 
 # --- the files in git -------------------------------------------------------------------
@@ -891,12 +1038,12 @@ def _grid(cols: tuple[str, ...], rows: list[dict]) -> str:
                       *("| " + " | ".join(str(r[c]) for c in cols) + " |" for r in rows)])
 
 
-def _rendered(d: Path, table: str, book: str) -> str:
+def _rendered(c: Copy, table: str, book: str) -> str:
     """The table as its file holds it, or `""` where the book has no row of it."""
     if table == "round":
-        cols, rows = _ROUND, _rounds(d)
+        cols, rows = _ROUND, c.rounds
     else:
-        cols, rows = columns(table), _read(d, table, book)
+        cols, rows = columns(table), c.of(table, book)
     return _grid(cols, rows) if rows else ""
 
 
@@ -912,16 +1059,15 @@ def _sha(grid: str) -> str:
     return hashlib.sha256(grid.encode()).hexdigest()
 
 
-def _states(d: Path, root: Path, only_moved: bool = False) -> Iterator[tuple[Path, str]]:
+def _states(c: Copy, root: Path, only_moved: bool = False) -> Iterator[tuple[Path, str]]:
     """Each file that does not hold what the database does: `behind`, the database having
     gone on since it was written, or `edited`, holding what was never written."""
-    wrote = {r["file"]: r["sha"] for r in _sql(d, "select * from `written`;")}
     for path, (table, book) in _files(root).items():
         grid = _split(path)[1]
-        as_written = _sha(grid) == wrote.get(_rel(root, path), _sha(""))
+        as_written = _sha(grid) == c.written.get(_rel(root, path), _sha(""))
         if as_written and only_moved:
             continue
-        if grid != _rendered(d, table, book):
+        if grid != _rendered(c, table, book):
             yield path, "behind" if as_written else "edited"
 
 
@@ -929,9 +1075,9 @@ def _rel(root: Path, path: Path) -> str:
     return path.relative_to(_top(root)).as_posix()
 
 
-def _level(d: Path, root: Path) -> None:
+def _level(c: Copy, root: Path) -> None:
     """Refuse to write while a file holds rows the database never wrote there."""
-    if bad := [_rel(root, p) for p, _ in _states(d, root, only_moved=True)]:
+    if bad := [_rel(root, p) for p, _ in _states(c, root, only_moved=True)]:
         raise Unlevel(f"{', '.join(bad)}: not as the database last wrote it. `harness ruling "
                       "files` shows the rows; `--load` takes the file's, `--write --force` the "
                       "database's")
@@ -975,21 +1121,32 @@ def differences(root: Path) -> tuple[list[dict], list[dict]]:
     """The files out of step with the database, and the rows they part on."""
     files, rows = [], []
     with _alone(root) as d:
-        for path, state in _states(d, root):
+        c = _fresh(d)
+        for path, state in _states(c, root):
             table, book = _files(root)[path]
             files.append({"file": _rel(root, path), "state": state})
             at = _books(root).get(book, root)
             there = {_label(at, table, r): r for r in _file_rows(path, table, book)[0]}
-            here = {_label(at, table, r): r for r in (_rounds(d) if table == "round"
-                                               else _read(d, table, book))}
+            here = {_label(at, table, r): r for r in (c.rounds if table == "round"
+                                               else c.of(table, book))}
             cols = _ROUND if table == "round" else columns(table)
             for n in sorted(there.keys() | here.keys()):
                 f, b = there.get(n), here.get(n)
-                parts = [c for c in cols if f is None or b is None or str(f[c]) != str(b[c])]
+                parts = [x for x in cols if f is None or b is None or str(f[x]) != str(b[x])]
                 if parts:
                     rows.append({"file": _rel(root, path), "row": n,
                                  "in_file": _said(f, parts), "in_database": _said(b, parts)})
     return files, rows
+
+
+def out_of_step(root: Path) -> list[dict]:
+    """This book's files that do not hold what the database does, for a build to name: it
+    reads the database. `[]` where there is none, and the files are what is read."""
+    if _token(home(root)) is None:
+        return []
+    with _alone(root) as d:
+        return [{"file": _rel(root, p), "state": state} for p, state in
+                _states(_fresh(d), root) if _files(root)[p][1] == layout.stem(root)]
 
 
 def _label(root: Path, table: str, r: dict) -> str:
@@ -1008,25 +1165,29 @@ def _put_out(d: Path, root: Path, book: str, tables: list[str]) -> None:
 
 
 def _put(d: Path, root: Path, paths: list[Path]) -> None:
-    sql = []
+    c, sql = _take(d), []
     for path in paths:
         table, book = _files(root)[path]
-        grid = _rendered(d, table, book)
+        grid = _rendered(c, table, book)
         prose = _split(path)[0] or (_ROUND_HEAD if table == "round" else TABLES[table].head)
         path.parent.mkdir(parents=True, exist_ok=True)
         write_atomic(path, f"{prose}\n\n{grid}".rstrip("\n") + "\n")
         sql.append(_wrote(root, path, grid))
+        c.written[_rel(root, path)] = _sha(grid)
     if sql:
         _sql(d, _commit(sql, "files written", "harness"))
+    c.token, c.digests = _token(d) or b"", {}
+    _COPIES[d] = c                              # a run sees its own writes, pinned or not
 
 
 def write_files(root: Path, force: bool = False, commit: bool = True) -> list[str]:
     """Write out every file that is not as the database has it; the paths written. A
     repair: each write puts out its own files (`_put_out`)."""
     with _alone(root) as d:
+        c = _fresh(d)
         if not force:
-            _level(d, root)
-        paths = [p for p, _ in _states(d, root)]
+            _level(c, root)
+        paths = [p for p, _ in _states(c, root)]
         if commit:
             _put(d, root, paths)
     return [_rel(root, p) for p in paths]
@@ -1044,9 +1205,9 @@ def load(root: Path, commit: bool = True, new: bool = False) -> tuple[list[str],
     sql: list[str] = []
     done = []
     with _alone(root) as d:
-        seen = {r["file"] for r in _sql(d, "select file from `written`;")} if new else set()
-        for path, _ in _states(d, root, only_moved=True):
-            if _rel(root, path) in seen:
+        c = _fresh(d)
+        for path, _ in _states(c, root, only_moved=True):
+            if new and _rel(root, path) in c.written:
                 continue
             table, book = _files(root)[path]
             rows, bad = _file_rows(path, table, book)

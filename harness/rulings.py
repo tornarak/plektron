@@ -6,9 +6,8 @@ judgement about the book, at the rank of whoever made it, and may be a model's. 
 generator reads every one on each run, so a regenerated page carries it
 (`docs/decisions.md`, "The TEI is a join, and collation is not a pass").
 
-Each kind is one markdown table, `rulings/<table>.md`, **the rulings database's copy**:
-`harness/rulings_db.py` writes it and nothing else does, and its `TABLES` has each one's
-columns. What each judges is said over its reader below.
+Each kind is one table of the rulings database (`harness/rulings_db.py`), whose `TABLES`
+has its columns, and which keeps a markdown copy for git, `rulings/<table>.md`. What each judges is said over its reader below.
 
 **An anchor that does not resolve applies to nothing**, and the question it answered
 comes back on the page (`DEAD_COSTS` has the exceptions).
@@ -80,7 +79,7 @@ def _table_rows(text: str, name: str, width: int) -> list[tuple[int, list[str]]]
 
 def _hyphen_table(root: Path) -> dict[str, str]:
     return {r["word"].lower(): r["ruling"]           # as `detectors._fold` keys it
-            for _, r in _stored(root, "hyphen")}
+            for r in stored(root, "hyphen")}
 
 
 def hyphens(root: Path = Path(".")) -> dict[str, bool]:
@@ -100,7 +99,7 @@ def hyphen_joins(root: Path = Path(".")) -> frozenset[str]:
 def note_runovers(root: Path = Path(".")) -> set[tuple[str, str]]:
     """`{(ref, line @ID)}` for every note ruled foot-text running over from the
     previous page, by its first line, from `rulings/note_runover.md`."""
-    return {(ref_of_line(r["line"]), r["line"]) for _, r in _stored(root, "note_runover")}
+    return {(ref_of_line(r["line"]), r["line"]) for r in stored(root, "note_runover")}
 
 
 #: `continues`: an element and its unit run across; `resumes`: the element runs
@@ -114,7 +113,7 @@ def seams(root: Path = Path(".")) -> dict[str, tuple[str, str, str]]:
     the gap. A ruling settles a gap the two witnesses do not — the measured indent
     (`data/opens.json`) and the zone label — and so must say why (`note`)."""
     return {r["page"]: (r["ruling"], r["by"], r["note"])
-            for _, r in _stored(root, "page_join")}
+            for r in stored(root, "page_join")}
 
 
 #: The source's own errors, corrected. **Not a misread**, which is a `gt/ocr/`
@@ -143,7 +142,7 @@ def errata(root: Path = Path(".")) -> dict[tuple[str, str, str], Erratum]:
     twice, and the row could mean either."""
     return {(ref_of_line(r["line"]), r["line"], r["printed"]):
             Erratum(r["corrected"], r["status"], r["by"], r["note"])
-            for _, r in _stored(root, "misprint")}
+            for r in stored(root, "misprint")}
 
 
 #: Two printed lines the compositor set the wrong way round. **Not a misread**:
@@ -172,7 +171,7 @@ def transpositions(root: Path = Path(".")) -> dict[tuple[str, str, str], Transpo
     so."""
     return {(ref_of_line(r["first"]), r["first"], r["second"]):
             Transposition(r["status"], r["by"], r["note"])
-            for _, r in _stored(root, "line_swap")}
+            for r in stored(root, "line_swap")}
 
 
 #: **What one occurrence of an entity's form means**, where no rule may say: the
@@ -207,7 +206,7 @@ def occurrences(root: Path = Path(".")) -> dict[tuple[str, str, str], Occurrence
     starts on one line and runs onto the next is keyed by the line it starts on."""
     return {(ref_of_line(r["line"]), r["line"], occurrence_form(r["form"])):
             Occurrence(r["entity"], r["status"], r["by"], r["note"])
-            for _, r in _stored(root, "entity_link")}
+            for r in stored(root, "entity_link")}
 
 
 #: What a `MainZone-Other` band may be ruled: the shapes a rule can write without
@@ -258,7 +257,7 @@ def blocks(root: Path = Path(".")) -> dict[tuple[str, str, str], BlockRuling]:
     re-minted on every save and is no anchor."""
     return {(ref_of_line(r["first"]), r["first"], r["last"]):
             BlockRuling(r["kind"], r["status"], r["by"], r["seen"])
-            for _, r in _stored(root, "band")}
+            for r in stored(root, "band")}
 
 
 def seen_now(root: Path, table: str, row: dict) -> str:
@@ -285,7 +284,7 @@ def seen_now(root: Path, table: str, row: dict) -> str:
 
 def as_printed(root: Path = Path(".")) -> dict[tuple[str, str], str]:
     """`{(line @ID, form): note}`: spellings ruled to be what the book prints there."""
-    return {(r["line"], r["form"]): r["note"] for _, r in _stored(root, "as_printed")}
+    return {(r["line"], r["form"]): r["note"] for r in stored(root, "as_printed")}
 
 
 def stands(root: Path, line: str, form: str) -> bool:
@@ -463,8 +462,15 @@ def _check_pointers(els, where: str) -> None:
                         "points at it")
 
 
-def _stored(root: Path, table: str) -> list[tuple[str, dict[str, str]]]:
-    """One of the database's files as `(where, row)`, each row a dict by column."""
+def stored(root: Path, table: str) -> list[dict[str, str]]:
+    """This book's rows of one table: the database's, or its file's where there is none."""
+    from . import rulings_db
+    rows = rulings_db.stored(root, table)
+    return _filed(root, table) if rows is None else rows
+
+
+def _filed(root: Path, table: str) -> list[dict[str, str]]:
+    """The rows of one of the files in git."""
     from .rulings_db import columns, key
     path, cols = Path(root) / DIR / f"{table}.md", columns(table)
     if not path.exists():
@@ -480,8 +486,8 @@ def _stored(root: Path, table: str) -> list[tuple[str, dict[str, str]]]:
         if (k := key(table, row)) in seen:
             raise Malformed(f"{where}: {' '.join(k)!r} is ruled twice")
         seen.add(k)
-        out.append((where, row))
-    if why := clash(table, [r for _, r in out]):
+        out.append(row)
+    if why := clash(table, out):
         raise Malformed(f"{path.name}: {why}")
     return out
 
@@ -618,7 +624,7 @@ class Meaning(NamedTuple):
 def dictionary(root: Path = Path(".")) -> dict[str, Meaning]:
     """`{form: Meaning}` from `dictionary.md`."""
     return {r["form"]: Meaning(r["form"], r["word"], r["gloss"], r["description"])
-            for _, r in _stored(root, "dictionary")}
+            for r in stored(root, "dictionary")}
 
 
 def headword(rows: dict[str, Meaning], form: str) -> str:
@@ -649,14 +655,14 @@ def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
 
     The form is the lexicon's identity — the exact surface form, NFD, case kept —
     so `Keˊlet` and `keˊlet` are two rulings, as they are two cards."""
-    return {r["form"]: (r["lang"], r["status"]) for _, r in _stored(root, "language")}
+    return {r["form"]: (r["lang"], r["status"]) for r in stored(root, "language")}
 
 
 def languages_here(root: Path = Path(".")) -> dict[tuple[str, str], tuple[str, str]]:
     """`{(line @ID, form): (lang, status)}` from `language_here.md`: a form ruled on one
     line apart from its own row. An `@ID` says its page and is the book's only one."""
     return {(r["line"], r["form"]): (r["lang"], r["status"])
-            for _, r in _stored(root, "language_here")}
+            for r in stored(root, "language_here")}
 
 
 def is_phrase(form: str) -> bool:
@@ -699,7 +705,7 @@ def compounds(root: Path = Path(".")) -> dict[str, str]:
     """`{printed compound: native form}` from `compound.md`, at either status: the row
     moves no rank, only where the handle ends."""
     return {r["form"]: native_part(r["form"], r["part"])
-            for _, r in _stored(root, "compound")}
+            for r in stored(root, "compound")}
 
 
 def compound_candidates(root: Path, refs: list[str], tick=None) -> list[dict]:
@@ -740,14 +746,12 @@ def language_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
     By form, so the reader sees every context at once, which is also how a form set in
     two languages shows itself. `text` is the line with its neighbours; `line` is the
     ALTO `@ID` a `language_here` row is keyed by. A form ruled, ruled at that place, or
-    given a single language by its ratified aliases is not pending. **Asked of the
-    database** (`rulings_db.standing`): the files wait for the round to end.
+    given a single language by its ratified aliases is not pending.
     """
     from .entities import alias_index, alias_langs, load
-    from .rulings_db import standing
 
-    forms = {r["form"] for r in standing(root, "language")}
-    here = {(r["line"], r["form"]) for r in standing(root, "language_here")}
+    forms = {r["form"] for r in stored(root, "language")}
+    here = {(r["line"], r["form"]) for r in stored(root, "language_here")}
     aliases = alias_langs(alias_index(load(root)))
     return _occurrences(
         root, refs, lambda form, _page, lid: not (
@@ -769,13 +773,12 @@ def gloss_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
     which `spelling` it is, so the word is glossed once. The word is listed even where
     only a spelling of it stands on these pages."""
     from .langs import is_tier1
-    from .rulings_db import standing
-    rows = {r["form"]: r for r in standing(root, "language")
+    rows = {r["form"]: r for r in stored(root, "language")
             if any(is_tier1(c) for c in r["lang"].split())}
-    here = {(r["line"], r["form"]): r for r in standing(root, "language_here")
+    here = {(r["line"], r["form"]): r for r in stored(root, "language_here")
             if any(is_tier1(c) for c in r["lang"].split())}
     said = {r["form"]: Meaning(r["form"], r["word"], r["gloss"], r["description"])
-            for r in standing(root, "dictionary")}
+            for r in stored(root, "dictionary")}
 
     def wanted(form, _p, lid):
         return (form in rows or (lid, form) in here) and meaning(said, form) is None
@@ -809,9 +812,8 @@ def alike(root: Path, forms: list[str]) -> dict[str, list[dict]]:
     from difflib import SequenceMatcher
 
     from .marks import handle_table, reduction
-    from .rulings_db import standing
     table = handle_table(root)
-    said = {r["form"]: r for r in standing(root, "dictionary")}
+    said = {r["form"]: r for r in stored(root, "dictionary")}
     known = [(reduction(f, table), f) for f in said if not is_phrase(f)]
     out: dict[str, list[dict]] = {}
     for form in forms:
@@ -1066,10 +1068,9 @@ def audit(root: Path, rows: list[dict]) -> dict:
     - `shared_quotes` — a quote more than three rows carry.
     """
     from .paths import all_refs
-    from .rulings_db import standing
     sorts, peoples = key_sorts(root), _peoples()
     ruled: dict[str, set[str]] = {}
-    for r in [*standing(root, "language"), *standing(root, "language_here")]:
+    for r in [*stored(root, "language"), *stored(root, "language_here")]:
         ruled.setdefault(r["form"], set()).update(r["lang"].split())
     census = sort_census(ruled, sorts)
     ckt = {r["form"] for r in rows if "ckt" in r["lang"].split()}
@@ -1332,7 +1333,7 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
              for b in check_number_patches(root)]
     from .rulings_db import FINGERPRINTED, key
     for table in FINGERPRINTED:
-        for _, r in _stored(root, table):
+        for r in stored(root, table):
             now = seen_now(root, table, r) if r["seen"] else ""
             if now and now != r["seen"]:
                 moved.append({"kind": table, "key": " ".join(key(table, r)),
@@ -1345,7 +1346,7 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
               "patch": len(ruled_patches), "misprint": len(ruled_errata),
               "entity_link": len(ruled_occurrences),
               "line_swap": len(ruled_transpositions), "as_printed": len(odd),
-              "figure_number": len(_stored(root, "figure_number"))}
+              "figure_number": len(stored(root, "figure_number"))}
     summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
                for k, n in counts.items()}
     return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,

@@ -160,8 +160,8 @@ The scheme gains what is the book's; the rest stay unnameable and are listed.
 
 ## Where it lives
 
-    a command  ->  Dolt database  ->  export, one file a table and book  ->  every reader
-                   (not in git)       (in git, one row a line)
+    a command  ->  Dolt database  ->  every reader
+                   (not in git)   ->  export, one file a table and book (in git, a row a line)
 
 - **One database for the workspace**, `jesup/rulings/.dolt/`. Dolt shuts out a second
   process, so every command queues on a lock file, about a third of a second a batch. (A
@@ -174,14 +174,14 @@ The scheme gains what is the book's; the rest stay unnameable and are listed.
 - **Two agents on one spot:** the same answer twice is one row. A different answer is
   refused, and the command shows the row that is there, so a disagreement is seen and
   never overwritten.
-- **The export is written when a round of agents is done**, by the session that sent them.
-  Lists of what is still to do ask the database.
-- **Pages are built from the export**, so a fresh clone builds every page without Dolt, and
-  going back to an older commit brings its decisions back with it.
+- **The export is written with every change**, by the command that makes it.
+- **Everything reads the database**, in one query a run; a build keeps the decisions it
+  started with. A fresh clone without Dolt reads the export instead. Going back to an older
+  commit does not bring its decisions back until its export is loaded.
 - **The two may not part.** The database remembers what it last wrote in each file. A file
   holding anything else, after a hand edit or a switch of branch, stops every write until
-  someone says which side is right. Building a page reads the files alone and never stops
-  for this. A file can always be loaded back; that loses only the row history before it.
+  someone says which side is right. Building a page reads the database, names such a file
+  and does not stop. A file can always be loaded back; that loses only the row history before it.
 - **Nothing is pushed** from Dolt. Git carries the export.
 
 **Checking a round.** A round is one dispatch of agents over a set of pages or forms.

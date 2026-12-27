@@ -46,7 +46,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from lxml import html as LH
 
-from .. import addresses, apparatus, parallel
+from .. import addresses, apparatus, parallel, rulings_db
 from ..annotations import ANNOTATION_CLASSES
 from ..entities import ENTITY_CLASSES
 from . import STATIC, cache, stores
@@ -355,12 +355,13 @@ def _warm(root: Path) -> None:
 
 
 def _worker_init(root: str, base: str, home: str | None,
-                 log_dir: str) -> None:
+                 log_dir: str, rulings: dict) -> None:
     global _WORKER
     parallel.capture_stderr(log_dir)
     # Joins the snapshot a fork inherited; starts one in a `forkserver` worker.
     snapshot = cache.frozen()
     snapshot.__enter__()
+    rulings_db.adopt(rulings)          # every worker, the rulings the build started with
     _WORKER = (TestClient(site_app(Path(root), base, home)), base, snapshot)
 
 
@@ -377,7 +378,8 @@ def _pooled(root: Path, base: str, home: str | None, n: int, site: Site,
     log_dir = tempfile.mkdtemp(prefix="edition-build-")
     with ProcessPoolExecutor(n, mp_context=multiprocessing.get_context(method),
                              initializer=_worker_init,
-                             initargs=(str(root), base, home, log_dir)) as pool:
+                             initargs=(str(root), base, home, log_dir,
+                                       rulings_db.copies(Path(root)))) as pool:
         def fetch(urls: list[str]):
             # Chunks several times the worker count, so a slow page does not
             # own a level's tail; `buffersize` bounds the bodies held unread.

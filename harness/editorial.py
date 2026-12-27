@@ -35,16 +35,12 @@ class Note:
         return f"⟦{'Ed.' if self.status == 'ratified' else 'Ed?'} {self.text}⟧"
 
 
-def path_for(root: Path) -> Path:
-    return Path(root) / "rulings" / "editorial_note.md"
-
-
 def load(root: Path, ref: str) -> list[Note]:
-    """One page's editor's notes, in file order. `[]` where there are none."""
-    from .rulings import _stored
+    """One page's editor's notes, in the order the table holds them. `[]` where there are none."""
+    from .rulings import stored
     ref = norm_ref(ref)
     return [Note(r["src"], r["after"], r["status"], r["by"], r["says"])
-            for _, r in _stored(root, "editorial_note") if r["page"] == ref]
+            for r in stored(root, "editorial_note") if r["page"] == ref]
 
 
 def lay(en: str, notes: list[Note]) -> str:

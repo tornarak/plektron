@@ -2735,8 +2735,8 @@ it by construction (`docs/decisions.md`, "The TEI is a join, and collation is no
 a pass"). Asked per page it was 2,997 questions on 492 pages (2026-12-17), most
 of them forms set once.
 
-**The rulings are the book's**, in its `rulings/`, four files the rulings database
-writes (`harness ruling`) and nobody edits: `language.md` rules a form wherever the book
+**The rulings are the book's**, four tables of the rulings database (`harness ruling`),
+each with a copy in the book's `rulings/` that nobody edits: `language.md` rules a form wherever the book
 prints it, and `language_here.md` on one line, keyed by the line's ALTO `@ID`, for a form
 the book sets in two languages or one only its places can be ruled for. `by` says who
 made the row, `ed` or `model:NAME`; `status`, whether the editor has said yes. `lang` is a

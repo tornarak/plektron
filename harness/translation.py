@@ -312,13 +312,16 @@ def _has_prose(text: str, native: list[str]) -> bool:
 def _not_native(root: Path) -> frozenset[str]:
     """The forms `rulings/language.md` rules `none`: not native, whatever their
     glyphs (`бо̀льшимъ`, an accent on a Russian word)."""
-    path = Path(root) / "rulings" / "language.md"
-    st = path.stat() if path.exists() else None
-    return _ruled_none(Path(root).resolve(), st and (st.st_mtime_ns, st.st_size))
+    from .rulings_db import digest
+    if (key := digest(root, "language")) is None:
+        path = Path(root) / "rulings" / "language.md"
+        st = path.stat() if path.exists() else None
+        key = st and (st.st_mtime_ns, st.st_size)
+    return _ruled_none(Path(root).resolve(), key)
 
 
 @lru_cache(maxsize=8)
-def _ruled_none(root: Path, _stamp) -> frozenset[str]:
+def _ruled_none(root: Path, _key) -> frozenset[str]:
     from .rulings import NOT_FOREIGN, languages
     return frozenset(f for f, (lang, _) in languages(root).items() if lang == NOT_FOREIGN)
 

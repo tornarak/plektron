@@ -433,8 +433,7 @@ def _by_number(root: str, _key: bytes) -> dict:
 def by_number(root: Path) -> dict:
     """Printed figure number -> the zones carrying it. The List of Illustrations
     links through this."""
-    return _by_number(str(root), stamp(
-        [*_fig_files(root), _ruling(Path(root), "figure_number")]))
+    return _by_number(str(root), stamp(_fig_files(root)) + _ruled(root, "figure_number"))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -446,8 +445,8 @@ def figure_boxes(ref: str, root: Path) -> tuple:
     """One leaf's figures, with the numbers their captions print. Keyed on that
     leaf's own `gt/fig/` file, so a re-boxed plate moves only its own pages."""
     return _figure_boxes(str(root), ref, stamp(
-        [*(figures.alto_for(ref, Path(root), s) for s in ("gt/fig", "llm/fig")),
-         _ruling(Path(root), "figure_number")]))
+        [figures.alto_for(ref, Path(root), s) for s in ("gt/fig", "llm/fig")])
+        + _ruled(root, "figure_number"))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -470,8 +469,8 @@ def captions_on(ref: str, root: Path) -> tuple:
     picture; a reference wants the caption that prints its number whether or not
     the pairing kept it. Keyed on the same file, for the same reason."""
     return _captions_on(str(root), ref, stamp(
-        [*(figures.alto_for(ref, Path(root), s) for s in ("gt/fig", "llm/fig")),
-         _ruling(Path(root), "figure_number")]))
+        [figures.alto_for(ref, Path(root), s) for s in ("gt/fig", "llm/fig")])
+        + _ruled(root, "figure_number"))
 
 
 def loi_run(root: Path) -> dict:
@@ -588,11 +587,11 @@ def native(root: Path) -> dict:
 def _native_key(root: Path) -> bytes:
     """`gt/ocr/`, and every file that decides what a token's form is or whether
     it is native at all: the marks config, the key table, and the two language
-    tables (`marks.prose_cut` reads compound.md, `not_native` language.md)."""
+    tables (`marks.prose_cut` reads `compound`, `not_native` `language`)."""
     from ..layout import shared
     from ..marks import CONFIG, HANDLE
-    return stamp(_gt_ocr_files(root) + [Path(root) / CONFIG, shared(Path(root), HANDLE),
-                                        _ruling(root, "compound"), _ruling(root, "language")])
+    return stamp(_gt_ocr_files(root) + [Path(root) / CONFIG, shared(Path(root), HANDLE)]
+                 ) + _ruled(root, "compound", "language")
 
 
 def not_native(root: Path) -> frozenset[str]:
@@ -612,30 +611,38 @@ def _not_native(root: str, _key: bytes) -> frozenset[str]:
                      if lang == NOT_FOREIGN or not any(is_tier1(c) for c in lang.split()))
 
 
-def _ruling(root: Path, table: str) -> Path:
-    return Path(root) / "rulings" / f"{table}.md"
+def _ruled(root: Path, *tables: str) -> bytes:
+    """The part of a key that says what this book's rulings of `tables` are now."""
+    from .. import rulings_db
+    return b"".join(rulings_db.digest(Path(root), t)
+                    or stamp([Path(root) / "rulings" / f"{t}.md"]) for t in tables)
 
 
-def _dictionary_files(root: Path) -> list[Path]:
-    """This book's dictionary, then those of the workspace's other books."""
+def _dictionary_roots(root: Path) -> list[Path]:
+    """The books a meaning is looked for in: this one, then the workspace's others."""
     from ..layout import PROJECT_JSON, workspace_root
     ws = workspace_root(root)
     others = sorted(p.parent for p in ws.glob(f"*/{PROJECT_JSON}")
                     if p.parent.resolve() != Path(root).resolve()) if ws else []
-    return [_ruling(r, "dictionary") for r in (Path(root), *others)]
+    return [Path(root), *others]
+
+
+def _meanings_key(root: Path) -> bytes:
+    return stamp(_lexicon_files(root)) + b"".join(
+        _ruled(r, "dictionary") for r in _dictionary_roots(root))
 
 
 def dictionary(root: Path) -> dict:
     """What each form means (`rulings.dictionary`). **A form the note store holds and this
     book has no row for is read out of the book that has one**: the notes are the
     workspace's, so such a form has a card here though only the other book prints it."""
-    return _dictionary(str(root), stamp(_dictionary_files(root) + _lexicon_files(root)))
+    return _dictionary(str(root), _meanings_key(root))
 
 
 @lru_cache(maxsize=MAXSIZE)
 def _dictionary(root: str, _key: bytes) -> dict:
     from ..rulings import dictionary as read
-    own, *others = (read(p.parent.parent) for p in _dictionary_files(Path(root)))
+    own, *others = (read(r) for r in _dictionary_roots(Path(root)))
     noted = lexicon.load(Path(root))
     for rows in others:
         own.update({f: rows[f] for f in noted if f in rows and f not in own})
@@ -646,7 +653,7 @@ def glosses(root: Path) -> dict[str, str]:
     """`{form: one line}` for every form the dictionary says anything of, a spelling with
     no cells of its own by its word's (`rulings.meaning`): what a page's link shows on
     hover."""
-    return _glosses(str(root), stamp(_dictionary_files(root) + _lexicon_files(root)))
+    return _glosses(str(root), _meanings_key(root))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -831,14 +838,13 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
 
     **Never the figure geometry**, which the route joins (see `_render`).
     """
-    from .. import counterpart, editorial, translation
+    from .. import counterpart, translation
     from ..refs import ref_in
 
     key = stamp([Path(root) / "edition" / "toc.json",
                  translation.path_for(Path(root), ref_in(Path(path).stem)),
-                 editorial.path_for(Path(root)),
-                 Path(root) / counterpart.CONFIG, *_lexicon_files(Path(root)),
-                 *_entity_files(Path(root)), *_dictionary_files(Path(root))])
+                 Path(root) / counterpart.CONFIG, *_entity_files(Path(root))]
+                ) + _meanings_key(Path(root)) + _ruled(root, "editorial_note")
     page = file_digest(Path(path))
     if page is None:
         # A missing file is never cached: the answer would outlive the build that makes

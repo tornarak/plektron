@@ -30,7 +30,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `tei patch --commit` |
 | `rulings/` | the judgements `tei generate` joins, one markdown table per kind, keyed by what each judges (`rulings.py`). Tracked, written out of the database and never edited; the workspace's holds `round.md` | every `ruling` write, `ruling files --write --commit`, `tei seam --commit`, `tei erratum --commit`, `tei transpose --commit`, `translation note --commit` |
-| `rulings/.dolt` | the rulings database, the workspace's (`rulings_db.py`). Not in git; the files above are, and pages are built from those | `ruling add --commit`, `ruling change --commit`, `ruling withdraw --commit`, `ruling ratify --commit`, `ruling create --commit`, `ruling files --load --commit` |
+| `rulings/.dolt` | the rulings database, the workspace's (`rulings_db.py`). Not in git; the files above are its copy there. Every reader reads this, and those only where it is missing | `ruling add --commit`, `ruling change --commit`, `ruling withdraw --commit`, `ruling ratify --commit`, `ruling create --commit`, `ruling files --load --commit` |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity ratify --commit`, `edition serve` |
 | `edition/lexicon/` `edition/annotations/` | the editor's note on a form (`lexicon.py`), and the editor's own voice (`annotations.py`) | `lexicon new --commit`, `annotation new --commit`, `edition serve` |
 | `edition/translations/` | a non-English text's English at `#llm` | the translator agent |
@@ -1203,9 +1203,11 @@ transcripts (`agents usage`). The diagnostic is the **opening** total: siblings
 sent identical prompts must open at the same number, so a disagreement says some
 byte ahead of the shared block varied. Measurement; never gates.
 
-**`rulings.py`** — reading the rulings: one function a table over a text's
-`rulings/<table>.md`, the files the database writes (`rulings_db.py`, whose `TABLES` has
-each one's columns and what it says). A row is checked by itself (`check_row`) and beside
+**`rulings.py`** — reading the rulings: one function a table over `stored`, which reads
+the database (`rulings_db.py`, whose `TABLES` has each one's columns and what it says) or,
+where there is none, a text's `rulings/<table>.md`. The whole database is one query and is
+kept until it changes, so ask as often as you like; inside `rulings_db.pinned` it is kept
+regardless. Key a cache of anything derived from a table on `rulings_db.digest`. A row is checked by itself (`check_row`) and beside
 the others (`clash`), by the same two whether it is read or written. A model's row enters at
 `proposed` and renders `#llm`; the editor's yes is `ruling ratify`. Each is answered once
 and read on every run, so regeneration carries it. A ruling whose
