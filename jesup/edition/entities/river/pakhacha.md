@@ -1,6 +1,7 @@
 # river:pakhacha — Pakhacha
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:kamchatka
 - geo: watershed:pakhacha-or-poqach
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

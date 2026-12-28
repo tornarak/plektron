@@ -5,7 +5,7 @@ cards. Clicking an entity link or the scan button pushes a card; a pinned card s
 above the rest. The map pane holds a *selection*: clicking a place adds it.
 
 **It writes to `edition/entities/`, and the click is the human act**, the same one as
-`harness entity ratify --commit`. Every write runs `entity check` on the result and is
+`harness entity approve --commit`. Every write runs `entity check` on the result and is
 undone if the store would not check out.
 
 The routes and page markup are `harness/web/edition.py` and the templates beside it.
@@ -30,14 +30,14 @@ from .entities import (
     ENTDIR,
     GEO_CLASSES,
     WIKILINK,
+    approve_text,
+    approved,
     cards,
     check,
     kin_children,
     kin_parent,
     load,
     path_for,
-    ratify_card_text,
-    ratify_text,
     split_id,
     tree_parent,
 )
@@ -391,8 +391,9 @@ SHOWN_ELSEWHERE = {
     "class",
     "slug",  # the identity, in the heading and the code
     "canonical",
-    "status",
-    "alias_texts",  # read into the alias rows by `for_text`, for the text being served
+    "by",
+    "review",
+    "texts",  # which books have a table of spellings here, for `check`
     "links",
     "image",  # the figure under the heading, `_entity.html`
     "image_source",  # a kept file's anchor and "source" link, under it
@@ -729,14 +730,14 @@ def kin_tree(ident: str, store: dict) -> list[dict]:
         return descendants[i]
 
     def rank(i: str) -> tuple:
-        # Proposed first, as everywhere in the encyclopedia: it is what wants reading.
+        # Unapproved first, as everywhere in the encyclopedia: it is what wants reading.
         rec = store[i]
-        return (rec["status"] != "proposed", rec["canonical"], i)
+        return (approved(rec), rec["canonical"], i)
 
     def node(i: str, selected: bool, children: list[dict]) -> dict:
         rec = store[i]
         return {"id": i, "canonical": rec["canonical"], "cls": rec["class"],
-                "status": rec["status"], "selected": selected,
+                "approved": approved(rec), "selected": selected,
                 "below": below(i, frozenset()), "children": children,
                 "folded": [], "summary": ""}
 
@@ -843,58 +844,36 @@ def _guarded(root: Path, write, report=None) -> dict:
     return {"ok": True, **(report() if report else {})}
 
 
-def _ratify_card(ident: str, root: Path) -> dict:
-    """A card's account, `proposed` → `ratified`. An account links nothing, so `pages` is
+def _ratify(ident: str, root: Path) -> dict:
+    """An entry, or a card's account, approved. An account links nothing, so `pages` is
     empty and `said` tells the button so."""
-    card = cards(root).get(ident)
-    if card is None:
-        return {"error": f"{ident} has no account written, so nothing to ratify"}
-    p = Path(card["path"])
+    try:
+        split_id(ident)
+    except ValueError as e:
+        return {"error": str(e)}
+    is_card = ident.startswith(f"{DISAMBIG}:")
+    if is_card and ident not in cards(root):
+        return {"error": f"{ident} has no account written, so nothing to approve"}
+    p = path_for(ident, root)
+    if not p.exists():
+        return {"error": f"no entry at {p}"}
     before = p.read_text(encoding="utf-8")
-    after = ratify_card_text(before)
+    after = approve_text(before, root)
     if after == before:
-        return {"error": "not a proposed account"}
+        return {"error": f"{ident} is approved already"}
 
     def write():
         p.write_text(after, encoding="utf-8")
         return lambda: p.write_text(before, encoding="utf-8")
 
-    return _guarded(root, write,
-                    report=lambda: {"pages": [], "said": "account ratified"})
-
-
-def _ratify(ent_id: str, root: Path) -> dict:
-    if ent_id.startswith(f"{DISAMBIG}:"):
-        return _ratify_card(ent_id, root)
-    try:
-        split_id(ent_id)
-    except ValueError as e:
-        return {"error": str(e)}
-    p = path_for(ent_id, root)
-    if not p.exists():
-        return {"error": f"no entry at {p}"}
-    before = p.read_text(encoding="utf-8")
-    after = ratify_text(before, root)
-    if after == before:
-        return {"error": "not a proposed entry"}
-
-    def write():
-        p.write_text(
-            after,
-            encoding="utf-8",
-        )
-
-        def back():
-            p.write_text(before, encoding="utf-8")
-
-        return back
-
     def report() -> dict:
-        # The same second half as `harness entity ratify`, so both leave the corpus in one
+        # The same second half as `harness entity approve`, so both leave the corpus in one
         # state. It runs after the gate: a store that fails touches no page.
         from .refresh import refresh_pages
 
-        return {"pages": refresh_pages(root, load(root), [ent_id])}
+        if is_card:
+            return {"pages": [], "said": "account approved"}
+        return {"pages": refresh_pages(root, load(root), [ident])}
 
     return _guarded(root, write, report=report)
 
@@ -917,6 +896,8 @@ def _new(body: dict, root: Path) -> dict:
         extra="",
         rows=rows,
         text=stem(root),
+        by="ed",
+        review="ed",
     )
     text = stored(text, root, ENTDIR)
 

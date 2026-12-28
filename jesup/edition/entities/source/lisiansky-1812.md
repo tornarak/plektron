@@ -1,6 +1,7 @@
 # source:lisiansky-1812 — Lisiansky, Voyage around the World
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: lisiansky1812
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

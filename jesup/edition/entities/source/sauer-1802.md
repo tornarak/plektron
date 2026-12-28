@@ -1,6 +1,7 @@
 # source:sauer-1802 — Sauer 1802
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: sauer1802
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

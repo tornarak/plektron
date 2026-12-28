@@ -1,6 +1,7 @@
 # source:senate-archive — Archive of the Senate
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: senatearchive
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

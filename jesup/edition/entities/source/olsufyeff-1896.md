@@ -1,6 +1,7 @@
 # source:olsufyeff-1896 — Olsufyeff 1896
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: olsufyeff1896
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

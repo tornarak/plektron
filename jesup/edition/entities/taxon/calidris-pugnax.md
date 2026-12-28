@@ -1,6 +1,7 @@
 # taxon:calidris-pugnax — Calidris pugnax
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:aves
 - link: wikidata:Q28122714
 - link: wikipedia:Ruff_(bird)
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # people:cossacks — Cossacks
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q47805
 - link: wikipedia:Cossacks
 
@@ -11,16 +12,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Cossacks | | yes | |
 | Cossack | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

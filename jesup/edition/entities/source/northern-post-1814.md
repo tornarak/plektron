@@ -1,6 +1,7 @@
 # source:northern-post-1814 — Northern Post
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: northernpost1814
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

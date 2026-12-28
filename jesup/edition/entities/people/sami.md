@@ -1,6 +1,7 @@
 # people:sami — {=Sámi}
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q48199
 - link: wikipedia:{=Sámi}_people
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

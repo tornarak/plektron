@@ -1,6 +1,7 @@
 # being:measles — Measles
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q79793
 - link: wikipedia:Measles
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

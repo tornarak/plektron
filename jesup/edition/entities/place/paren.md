@@ -1,6 +1,7 @@
 # place:paren — Paren
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:kamchatka
 - geo: 62.4173 163.092
 - link: geonames:2122227
@@ -13,8 +14,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # source:muller-1750 — Müller 1750
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: muller1750
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

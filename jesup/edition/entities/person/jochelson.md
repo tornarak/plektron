@@ -1,6 +1,7 @@
 # person:jochelson — Waldemar Ilyich Jochelson
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - image: file:edition/images/amnh-AN1173079.jpg
 - image-source: https://digitalcollections.amnh.org/asset-management/2URM1T11RWDK
 - image-caption: Dina Jochelson-Brodsky and Waldemar Jochelson in their Siberian clothes, about 1900. American Museum of Natural History Library, image AN1173079.
@@ -14,8 +15,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Jochelson | | no | also his books — see [[source:jochelson-yukaghir]] |
@@ -23,8 +22,6 @@
 | Mr. Jochelson | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

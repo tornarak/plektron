@@ -280,7 +280,7 @@ def test_a_bad_publish_value_is_refused(repo):
 def test_every_store_a_build_reads_is_upstream(repo, tmp_path, monkeypatch):
     """A store outside `upstream` would be a false skip and pass every other test here."""
     root = (repo / "ws" / "text-one").resolve()
-    entry(root, "place:markova", status="proposed", aliases=[("Markova", True)])
+    entry(root, "place:markova", review="mz", aliases=[("Markova", True)])
     seen: set[Path] = set()
     real = cache.file_digest
 

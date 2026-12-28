@@ -659,7 +659,7 @@ _CLIENT = None
 def server(tmp_path):
     """The app over a `TestClient`; what concerns a socket is `test_web_shell.py`'s."""
     global _CLIENT
-    entry(tmp_path, "place:markova", status="proposed",
+    entry(tmp_path, "place:markova", review="mz",
           aliases=[("Markova", True)])
     page(tmp_path, "1-021", '<pb n="1"/><p>At '
          '<rs ref="place:markova" resp="#mz">Markova</rs>.</p>')
@@ -1095,7 +1095,7 @@ def test_an_entity_with_no_map_still_has_a_sidebar(server):
     """It still has the contents, which say where in the book it is mentioned."""
     base, root = server
     _toc(root)
-    entry(root, "person:bogoras", status="proposed")
+    entry(root, "person:bogoras", review="mz")
     body = get(base + "/entity/person/bogoras")
     assert "id='secondary'" in body and "id='panel-contents'" in body
     assert "<div id='map-pane' hidden" in body
@@ -1107,7 +1107,7 @@ def test_a_reference_view_carries_the_sidebar_fixed_open(server, path):
     away."""
     base, root = server
     _toc(root)
-    entry(root, "person:bogoras", status="proposed")
+    entry(root, "person:bogoras", review="mz")
     body = get(base + path)
     assert "<aside id='secondary' data-fixed>" in body
     assert "id='stack'" in body and "id='map-pane'" in body
@@ -1122,7 +1122,7 @@ def test_a_card_fragment_is_its_own_path(server, kind):
     with the page itself."""
     base, root = server
     _toc(root)
-    entry(root, "person:bogoras", status="proposed")
+    entry(root, "person:bogoras", review="mz")
     path = "/entity/person/bogoras" if kind == "entity" else attest(root, "Uweˊlen")
     page = get(base + path)
     assert "<html" in page.lower()
@@ -1304,7 +1304,7 @@ def _taxa(root: Path) -> dict:
           extra="- part-of: taxon:animalia\n")
     entry(root, "taxon:oncorhynchus", canonical="Oncorhynchus",
           extra="- part-of: taxon:salmonidae\n")
-    entry(root, "taxon:thymallus", canonical="Thymallus", status="proposed",
+    entry(root, "taxon:thymallus", canonical="Thymallus", review="mz",
           extra="- part-of: taxon:salmonidae\n")
     for sp in ("keta", "nerka"):
         entry(root, f"taxon:oncorhynchus-{sp}", canonical=f"O. {sp}",
@@ -1464,7 +1464,7 @@ def test_the_encyclopedia_is_a_tree_over_the_whole_class_vocabulary(server):
 def test_the_encyclopedia_puts_proposed_entries_first(server):
     """Within a class."""
     base, root = server
-    entry(root, "place:anadyrsk", status="ratified", aliases=[("Anadyrsk", True)])
+    entry(root, "place:anadyrsk", review="ed", aliases=[("Anadyrsk", True)])
     body = get(base + "/entities")
     assert body.index("place:markova") < body.index("place:anadyrsk")
     assert "awaiting review" in body
@@ -1504,7 +1504,7 @@ def test_ratifying_writes_the_store(server):
     # Every page printing the entry's forms is rebuilt. This one has no text to rebuild
     # it from, so it is named and the ratifying stands.
     assert got["ok"] and got["pages"] == ["1-021"]
-    assert "- status: ratified" in (
+    assert "- review: ed" in (
         root / "edition" / "entities" / "place" / "markova.md").read_text(encoding="utf-8")
 
 
@@ -1513,7 +1513,7 @@ def test_a_write_that_would_break_the_store_is_rolled_back(server):
     entry(root, "water:markova", aliases=[("Markova", True)])
     got = post(base + "/ratify", {"id": "place:markova"})
     assert "refused" in got.get("error", "")
-    assert "- status: proposed" in (
+    assert "- review: mz" in (
         root / "edition" / "entities" / "place" / "markova.md").read_text(encoding="utf-8")
 
 
@@ -1537,7 +1537,7 @@ def test_every_field_in_a_record_reaches_the_card(tmp_path):
     text.write_text(
         # `parse` refuses `geo:` beside `area:`, but the record dict carries every key
         # whether or not the file sets it.
-        "# place:x — X\n\n- status: proposed\n- since: 1-021\n"
+        "# place:x — X\n\n- by: ed\n- review: mz\n- since: 1-021\n"
         "- within: place:y\n- area: watershed:anadyr\n"
         "- frame: 160.0 60.0 170.0 70.0\n"
         "- authority: k\n- link: wikidata:Q1\n\n## aliases\n\n"
@@ -1589,7 +1589,7 @@ def test_the_printed_block_is_on_the_card_and_the_siglum_with_it():
 def test_the_properties_block_shows_the_geography(tmp_path):
     entry(tmp_path, "place:y", aliases=[("Y", False)])
     p = tmp_path / "edition" / "entities" / "place" / "x.md"
-    p.write_text("# place:x — X\n\n- status: ratified\n- since: 1-021\n"
+    p.write_text("# place:x — X\n\n- by: ed\n- review: ed\n- since: 1-021\n"
                  "- within: place:y\n- geo: 66.0 170.0\n\n## aliases\n\n"
                  "| form | lang | auto | note |\n|---|---|---|---|\n\n## gloss\n\nx\n",
                  encoding="utf-8")
@@ -1611,7 +1611,7 @@ def test_a_geo_member_reads_both_ways(tmp_path):
     entry(tmp_path, "place:z", aliases=[("Z", False)])
     p = tmp_path / "edition" / "entities" / "people" / "x.md"
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text("# people:x — X\n\n- status: ratified\n- since: 1-021\n"
+    p.write_text("# people:x — X\n\n- by: ed\n- review: ed\n- since: 1-021\n"
                  "- geo: place:y\n- geo: place:z\n\n## aliases\n\n"
                  "| form | lang | auto | note |\n|---|---|---|---|\n\n## gloss\n\nx\n",
                  encoding="utf-8")
@@ -1671,7 +1671,7 @@ def test_the_atlas_travels_as_facts_the_store_already_answers(server):
     base, root = server
     entry(root, "place:parent", aliases=[("P", False)])
     p = root / "edition" / "entities" / "place" / "kid.md"
-    p.write_text("# place:kid — Kid\n\n- status: ratified\n- since: 1-021\n"
+    p.write_text("# place:kid — Kid\n\n- by: ed\n- review: ed\n- since: 1-021\n"
                  "- within: place:parent\n- geo: 66.0 170.0\n\n## aliases\n\n"
                  "| form | lang | auto | note |\n|---|---|---|---|\n\n## gloss\n\nx\n",
                  encoding="utf-8")
@@ -1941,7 +1941,7 @@ def test_a_card_sets_the_editors_account_and_the_senses_in_its_order(tmp_path):
         entry(tmp_path, f"people:{slug}", canonical=name, gloss=f"The {name}.")
     card = tmp_path / "edition" / "entities" / "disambig" / "tannit.md"
     card.parent.mkdir(parents=True)
-    card.write_text("# disambig:tannit\n\n- status: proposed\n- title: Tannit\n"
+    card.write_text("# disambig:tannit\n\n- by: ed\n- review: mz\n- title: Tannit\n"
                     "- members: people:koryak people:russians people:americans\n\n"
                     "## forms\n\n| form | lang |\n|---|---|\n| Tannit | ckt |\n\n"
                     "## gloss\n\nFirst the [[people:koryak]], then others.\n",
@@ -1964,12 +1964,12 @@ def test_a_card_sets_the_editors_account_and_the_senses_in_its_order(tmp_path):
     assert "the word's card" in own
     assert "button class='ratify' data-id='disambig:tannit'" in bare
     r = c.post("/edition/ratify", json={"id": "disambig:tannit"}).json()
-    assert r == {"ok": True, "pages": [], "said": "account ratified"}
-    assert "- status: ratified\n" in card.read_text(encoding="utf-8")
+    assert r == {"ok": True, "pages": [], "said": "account approved"}
+    assert "- by: ed\n- review: ed\n" in card.read_text(encoding="utf-8")
     bare = c.get("/edition/partial/entity/disambig/tannit").text
     assert "class='ratify'" not in bare and "pill proposed" not in bare
     # Twice is refused, and so is a card with no account written.
-    assert "not a proposed account" in c.post(
+    assert "is approved already" in c.post(
         "/edition/ratify", json={"id": "disambig:tannit"}).json()["error"]
     assert "no account written" in c.post(
         "/edition/ratify", json={"id": "disambig:other"}).json()["error"]

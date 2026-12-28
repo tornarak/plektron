@@ -1,6 +1,7 @@
 # taxon:lichenes — Lichenes
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:pseudo-taxa
 - link: wikidata:Q43142
 - link: wikipedia:Lichen
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

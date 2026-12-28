@@ -1,6 +1,7 @@
 # source:hough-1898 — Hough, Lamp
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: hough1898
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # source:manykin-1883 — Manykin-Nevstruyev 1883
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: manykin1883
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

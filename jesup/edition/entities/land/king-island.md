@@ -1,6 +1,7 @@
 # land:king-island — King Island
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:alaska
 - geo: 64.9667 -168.083
 - link: wikipedia:King_Island_(Alaska)
@@ -13,8 +14,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

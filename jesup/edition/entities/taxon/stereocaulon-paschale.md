@@ -1,6 +1,7 @@
 # taxon:stereocaulon-paschale — Stereocaulon paschale
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:lichenes
 - link: wikidata:Q10647928
 - link: wikipedia:Stereocaulon_paschale
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # taxon:chamaenerion-angustifolium — Chamaenerion angustifolium
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:plantae
 - link: wikidata:Q160104
 - link: wikipedia:Chamaenerion_angustifolium
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

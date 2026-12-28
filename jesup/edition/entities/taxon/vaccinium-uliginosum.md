@@ -1,6 +1,7 @@
 # taxon:vaccinium-uliginosum — Vaccinium uliginosum
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:plantae
 - link: wikidata:Q146967
 - link: wikipedia:Vaccinium_uliginosum
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

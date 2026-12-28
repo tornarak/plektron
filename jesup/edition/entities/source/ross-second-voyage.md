@@ -1,6 +1,7 @@
 # source:ross-second-voyage — Ross, Second Voyage
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q139977433
 - link: url:https://archive.org/details/narrativeofsecon00ross_2
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

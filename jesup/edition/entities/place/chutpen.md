@@ -1,6 +1,7 @@
 # place:chutpen — Chutpen
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukchi-peninsula
 - geo: 66.5218 -170.9582
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

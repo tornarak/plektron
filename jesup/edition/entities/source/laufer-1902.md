@@ -1,6 +1,7 @@
 # source:laufer-1902 — Laufer 1902
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: laufer1902
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

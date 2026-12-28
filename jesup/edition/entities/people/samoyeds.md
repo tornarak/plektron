@@ -1,6 +1,7 @@
 # people:samoyeds — Samoyeds
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q941253
 - link: wikipedia:Samoyedic_peoples
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

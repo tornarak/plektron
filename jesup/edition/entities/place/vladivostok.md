@@ -1,6 +1,7 @@
 # place:vladivostok — Vladivostok
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:russian-far-east
 - geo: 43.115 131.885
 - link: wikipedia:Vladivostok
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

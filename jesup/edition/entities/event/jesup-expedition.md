@@ -1,6 +1,7 @@
 # event:jesup-expedition — Jesup North Pacific Expedition
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q1688349
 - link: wikipedia:Jesup_North_Pacific_Expedition
 
@@ -11,8 +12,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Jesup North Pacific Expedition | | yes | |
@@ -20,8 +19,6 @@
 | Jesup | | no | also Morris K. Jesup the man, whom it is named after |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

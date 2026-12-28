@@ -1,6 +1,7 @@
 # source:stein-1881 — Stein 1881
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: stein1881
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

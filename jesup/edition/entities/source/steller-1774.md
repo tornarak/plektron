@@ -1,6 +1,7 @@
 # source:steller-1774 — Steller 1774
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: steller1774
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

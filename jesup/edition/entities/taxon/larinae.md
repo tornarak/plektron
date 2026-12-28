@@ -1,6 +1,7 @@
 # taxon:larinae — Larinae
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:aves
 - link: wikidata:Q2699803
 - link: wikipedia:Gull
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

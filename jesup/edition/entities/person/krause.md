@@ -1,6 +1,7 @@
 # person:krause — Aurel Krause
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q105262
 - link: wikipedia:Aurel_Krause
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

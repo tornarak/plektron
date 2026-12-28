@@ -1,6 +1,7 @@
 # river:indigirka — Indigirka
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:northeast-siberia
 - geo: watershed:indigirka
 
@@ -11,16 +12,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Indighirka | | yes | |
 | Indighirka River | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

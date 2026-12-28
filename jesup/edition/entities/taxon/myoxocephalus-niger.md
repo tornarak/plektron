@@ -1,6 +1,7 @@
 # taxon:myoxocephalus-niger — Myoxocephalus niger
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:cottus
 - link: wikidata:Q2436050
 - link: wikipedia:Myoxocephalus_niger
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

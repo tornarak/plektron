@@ -1,6 +1,7 @@
 # source:ratzel-1886 — Ratzel, {=Stäbchenpanzer}
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: ratzel1886
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -35,8 +35,8 @@ def worklist(root: Path, body: str) -> list[str]:
                             "expected_folio": None, "folio_basis": ""}).worklist
 
 
-def seeded(root: Path, *, status="ratified", auto=True, form="Markova"):
-    entry(root, "place:markova", status=status, aliases=[(form, auto)])
+def seeded(root: Path, *, review="ed", auto=True, form="Markova"):
+    entry(root, "place:markova", review=review, aliases=[(form, auto)])
 
 
 # ------------------------------------------------------- referential integrity
@@ -90,7 +90,7 @@ def test_a_ruled_name_is_admitted_at_a_geographic_class(tmp_path):
 def test_a_ruled_name_is_refused_outside_the_geographic_classes(tmp_path):
     """`<name>` asserts a proper noun; outside geography an alias can be a common
     noun, and a rule may write only `<rs>`."""
-    entry(tmp_path, "people:chukchi", status="ratified",
+    entry(tmp_path, "people:chukchi", review="ed",
           aliases=[("Reindeer people", True)])
     assert any("not a geographic class" in e for e in
                gate(tmp_path, body='<p><name type="ethnonym" '
@@ -101,7 +101,7 @@ def test_a_ruled_name_is_refused_outside_the_geographic_classes(tmp_path):
 def test_a_human_may_still_mark_a_name_outside_geography(tmp_path):
     """The refusal is about the rank, not the tag. An `#llm` link re-derives from
     `rulings/entity_link`, so the reading is a row there."""
-    entry(tmp_path, "people:chukchi", status="ratified",
+    entry(tmp_path, "people:chukchi", review="ed",
           aliases=[("Reindeer people", True)])
     ruled(tmp_path, "entity_link", "mz_1-021_l1 | Reindeer people | people:chukchi")
     assert not gate(tmp_path, body='<p><name type="ethnonym" '
@@ -117,9 +117,9 @@ def test_a_ruled_name_re_derives_like_any_other_ruled_link(tmp_path):
                                    "</name></p>"))
 
 
-def test_a_link_to_a_proposed_entry_is_a_worklist_line_not_an_error(tmp_path):
-    seeded(tmp_path, status="proposed")
-    assert any("proposed entry" in w for w in
+def test_a_link_to_an_unapproved_entry_is_a_worklist_line_not_an_error(tmp_path):
+    seeded(tmp_path, review="mz")
+    assert any("not approved" in w for w in
                worklist(tmp_path, '<p><rs ref="place:markova" '
                                   'resp="#llm">Markova</rs></p>'))
 
@@ -143,9 +143,9 @@ def test_a_ruled_link_fails_when_the_alias_is_removed(tmp_path):
                                    'resp="#mz">Markova</rs></p>'))
 
 
-def test_a_ruled_link_fails_when_the_entry_is_no_longer_ratified(tmp_path):
-    seeded(tmp_path, status="proposed")
-    assert any("may only apply a ratified entry" in e for e in
+def test_a_ruled_link_fails_when_the_entry_is_no_longer_approved(tmp_path):
+    seeded(tmp_path, review="mz")
+    assert any("is not approved, and a rule" in e for e in
                gate(tmp_path, body='<p><rs ref="place:markova" '
                                    'resp="#mz">Markova</rs></p>'))
 
@@ -161,9 +161,9 @@ def test_a_ruled_link_fails_when_the_form_becomes_ambiguous(tmp_path):
 
 # ------------------------------------------------------------ disambiguation
 
-def _two_markovas(root: Path, status: str = "ratified") -> None:
+def _two_markovas(root: Path, review: str = "ed") -> None:
     seeded(root)
-    entry(root, "water:markova", status=status, aliases=[("Markova", False)])
+    entry(root, "water:markova", review=review, aliases=[("Markova", False)])
 
 
 def test_a_ruled_disambiguation_the_store_supports_passes(tmp_path):
@@ -181,26 +181,26 @@ def test_a_disambiguation_resolves_to_nothing_once_the_collision_is_gone(
                                    'resp="#mz">Markova</rs></p>'))
 
 
-def test_a_ruled_disambiguation_needs_every_claimant_ratified(tmp_path):
-    _two_markovas(tmp_path, status="proposed")
+def test_a_ruled_disambiguation_needs_every_claimant_approved(tmp_path):
+    _two_markovas(tmp_path, review="mz")
     assert any("not every claimant" in e for e in
                gate(tmp_path, body='<p><rs ref="disambig:markova" '
                                    'resp="#mz">Markova</rs></p>'))
 
 
-def test_a_word_card_link_rests_on_the_card_status(tmp_path):
+def test_a_word_card_link_rests_on_the_cards_approval(tmp_path):
     """An unratified member does not withhold the link to a card file; an unratified
     card does."""
     from test_entities import _word
 
     entry(tmp_path, "place:markova")
-    entry(tmp_path, "river:markovka", status="proposed")
+    entry(tmp_path, "river:markovka", review="mz")
     _word(tmp_path, "markova", "place:markova river:markovka",
           [("Markova", ""), ("Markovka", "")])
     body = '<p><rs ref="disambig:markova" resp="#mz">Markovka</rs></p>'
     assert not gate(tmp_path, body=body)
     _word(tmp_path, "markova", "place:markova river:markovka",
-          [("Markova", ""), ("Markovka", "")], status="proposed")
+          [("Markova", ""), ("Markovka", "")], review="mz")
     assert any("not every claimant of 'Markovka'" in e for e in
                gate(tmp_path, body=body))
 

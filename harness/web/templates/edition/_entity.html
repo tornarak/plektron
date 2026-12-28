@@ -10,7 +10,7 @@
 {% if card_h == 'h1' %}{{ crumbs.trails(trails) }}{% endif %}
 {# `card_h` is `card.html`'s: `h1` on a page of its own, `h4` in the stack. #}
 {% set h = card_h | default('h4') %}
-<{{ h }}>{{ rec.canonical }}{% if rec.status != 'ratified' %}<span class='pill {{ rec.status }}'>{{ rec.status }}</span>{% endif %}</{{ h }}>
+<{{ h }}>{{ rec.canonical }}{% if rec.review != 'ed' %}<span class='pill proposed'>proposed</span>{% endif %}</{{ h }}>
 {% if located or not static %}
 <div class='meta'>{% if not static %}<code>{{ ident }}</code>{% endif %}
   {%- if located %}{% if not static %} · {% endif %}<a class='mapref' data-ref='{{ ident }}'
@@ -110,7 +110,7 @@
 <p class='meta' title='on none of the {{ mentions.swept }} page(s) available'>not mentioned</p>
 {% endif %}
 {{ ann.blocks(supplements) }}
-{% if rec.status != 'ratified' and not static %}
+{% if rec.review != 'ed' and not static %}
 <div class='ratify-row'><button class='ratify' data-id='{{ ident }}'
 title='a rule may then link its forms'>ratify</button></div>
 {% endif %}

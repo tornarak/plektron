@@ -1607,12 +1607,9 @@ def build(ref: str, root: Path = Path("."),
             elif len(h["ids"]) > 1:
                 say = (f'ambiguous — {escape(" or ".join(h["ids"]))}, and only '
                        f'this sentence says which. {_occurrence(h.get("line", ""))}')
-            elif h["auto"] and h["status"] != "ratified":
-                # Withheld for the entry's status and not for `auto: no`, which would
-                # send the reader to a field that is already right.
-                say = (f'{escape(h["ids"][0])}, whose entry is still '
-                       f'`{escape(h["status"])}` — a rule may not link an '
-                       f'unaudited entry. `harness entity ratify '
+            elif h["auto"] and not h["approved"]:
+                say = (f'{escape(h["ids"][0])}, which the editor has not approved '
+                       f'for this spelling. `harness entity approve '
                        f'{escape(h["ids"][0])}` links it here and everywhere '
                        f'else')
             else:

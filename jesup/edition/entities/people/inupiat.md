@@ -1,6 +1,7 @@
 # people:inupiat — {=Iñupiat}
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - geo: langarea:nort2943
 - geo: langarea:nort2945
 - geo: land:alaska
@@ -14,8 +15,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

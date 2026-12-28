@@ -1,6 +1,7 @@
 # taxon:coregonidae — Coregonidæ
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:pisces
 - link: wikidata:Q782971
 - link: wikipedia:Freshwater_whitefish
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

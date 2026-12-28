@@ -13,7 +13,7 @@ REPO = Path(__file__).resolve().parent.parent.parent
 PROJECT = REPO / "jesup" / "bogoras-chukchi"
 
 
-def entry(root: Path, ident: str, *, status: str = "ratified",
+def entry(root: Path, ident: str, *, review: str = "ed",
           aliases=(), canonical: str = "",
           extra: str = "", gloss: str = "a gloss") -> Path:
     """One store file. An alias is `(form, auto)` or `(form, auto, lang)`; `auto` is a
@@ -26,7 +26,7 @@ def entry(root: Path, ident: str, *, status: str = "ratified",
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(
         f"# {ident} — {canonical or slug.title()}\n\n"
-        f"- status: {status}\n{extra}"
+        f"- by: unrecorded\n- review: {review}\n{extra}"
         f"\n## aliases\n\n| form | lang | auto | note |\n|---|---|---|---|\n"
         f"{rows}\n\n## gloss\n\n{gloss}\n", encoding="utf-8")
     return p
@@ -62,10 +62,10 @@ def test_every_class_maps_to_a_name_type_or_to_nothing():
 def test_a_record_parses(tmp_path):
     entry(tmp_path, "place:markova", aliases=[("Markova", True)])
     rec = E.load(tmp_path)["place:markova"]
-    assert rec["class"] == "place" and rec["status"] == "ratified"
+    assert (rec["class"], rec["by"], rec["review"]) == ("place", "unrecorded", "ed")
     assert rec["aliases"] == [
         {"form": "Markova", "lang": "", "auto": True, "scope": "all", "word": "",
-         "note": "", "status": "", "text": ""}]
+         "note": "", "by": "unrecorded", "review": "ed", "text": ""}]
 
 
 def test_the_file_is_read_as_nfd(tmp_path):
@@ -88,7 +88,7 @@ def test_there_is_no_since_field(tmp_path):
     inert."""
     p = entry(tmp_path, "place:markova")
     p.write_text(p.read_text(encoding="utf-8").replace(
-        "- status: ratified\n", "- status: ratified\n- since: 1-021\n"),
+        "- by: ed\n- review: ed\n", "- by: ed\n- review: ed\n- since: 1-021\n"),
         encoding="utf-8")
     assert "since" not in E.load(tmp_path)["place:markova"]
 
@@ -251,28 +251,95 @@ def test_a_collision_counts_the_row_that_links_by_rule(tmp_path):
     assert hit["auto"] == 2 and not rep["ok"]
 
 
-def test_ratifying_reads_the_head_and_leaves_the_gloss_alone(tmp_path):
+def test_approving_reads_the_head_and_leaves_the_gloss_alone(tmp_path):
     root = write_project(tmp_path / "repo")
-    text = ("# place:markova — Markova\n\n- status:proposed\n\n## aliases\n\n"
-            "## gloss\n\n- status: proposed\nis how a draft says it.\n")
-    assert E.ratify_text(text, root) == text.replace(
-        "- status:proposed\n", "- status: ratified\n", 1)
+    text = ("# place:markova — Markova\n\n- by: ed\n- review:mz\n\n## aliases\n\n"
+            "## gloss\n\n- by: ed\n- review: mz\nis how a draft says it.\n")
+    assert E.approve_text(text, root) == text.replace(
+        "- by: ed\n- review:mz\n", "- by: ed\n- review: ed\n", 1)
 
 
-def test_a_cards_account_is_ratified_once_and_by_its_head(tmp_path):
+TWO_TEXTS = """# river:kolyma — Kolyma
+
+- by: model:a
+- review: mz
+
+## aliases
+
+| form | lang | auto | note |
+|---|---|---|---|
+
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Kolyma | | yes | | | |
+| Kalyma | | no | | ed | ed |
+
+## aliases: other-book
+
+| form | lang | auto | note |
+|---|---|---|---|
+| Колыма | ru | yes | |
+
+## gloss
+
+(unwritten)
+"""
+
+
+def test_a_spelling_stands_at_its_entrys_marks_unless_it_has_its_own(tmp_path):
+    rows = {t["form"]: (t["by"], t["review"]) for t in E.parse(TWO_TEXTS)["aliases"]}
+    assert rows == {"Kolyma": ("model:a", "mz"), "Kalyma": ("ed", "ed"),
+                    "Колыма": ("model:a", "mz")}
+
+
+def test_a_spelling_is_approved_only_where_its_entry_is():
+    idx = E.alias_index({"river:kolyma": E.parse(TWO_TEXTS)})
+    assert not idx["Kalyma"][0]["approved"]
+    idx = E.alias_index({"river:kolyma": E.parse(TWO_TEXTS.replace(
+        "- review: mz", "- review: ed", 1).replace("| ed | ed |", "| model:a | mz |"))})
+    assert idx["Kolyma"][0]["approved"] and not idx["Kalyma"][0]["approved"]
+
+
+def test_approving_from_one_book_leaves_anothers_spellings_as_they_stood(tmp_path):
+    root = write_project(tmp_path / "repo")
+    rec = E.parse(E.approve_text(TWO_TEXTS, root))
+    assert (rec["by"], rec["review"]) == ("model:a", "ed")
+    assert {t["form"]: (t["by"], t["review"]) for t in rec["aliases"]} == {
+        "Kolyma": ("model:a", "ed"), "Kalyma": ("ed", "ed"), "Колыма": ("model:a", "mz")}
+
+
+@pytest.mark.parametrize("head, says", [
+    ("- by: Bob\n- review: ed", "who wrote it"), ("- by: ed\n- review: ratified", "who has read"),
+    ("- review: ed", "who wrote it"), ("- status: ratified", "unknown field")])
+def test_who_wrote_and_who_read_are_said_in_the_rulings_words(head, says):
+    with pytest.raises(E.Malformed, match=says):
+        E.parse(TWO_TEXTS.replace("- by: model:a\n- review: mz", head))
+
+
+def test_a_models_spelling_on_an_approved_entry_says_so_and_links_nothing(tmp_path):
+    p = entry(tmp_path, "place:markova", aliases=[("Markova", True)])
+    _alias(tmp_path, "place:markova", "Markovo", auto="yes", by="model:a")
+    assert "| Markovo | | yes | | model:a | mz |" in p.read_text(encoding="utf-8")
+    assert E.auto_forms(E.alias_index(E.load(tmp_path))) == {"Markova": "place:markova"}
+    assert E.approve_text(p.read_text(encoding="utf-8"), tmp_path).count("| model:a | ed |") == 1
+
+
+def test_a_cards_account_is_approved_once_and_by_its_head(tmp_path):
     """A line of the account that reads like the field is left alone, and the CLI
     refuses a card with no account before writing anything."""
     from types import SimpleNamespace
 
-    from harness.cli._entity import run_ratify
+    from harness.cli._entity import run_approve
 
-    text = ("# disambig:twin\n\n- status: proposed\n"
+    text = ("# disambig:twin\n\n- by: ed\n- review: mz\n"
             "- members: person:twin-a person:twin-b\n\n"
             "## forms\n\n| form | lang |\n|---|---|\n| Twin | |\n\n## gloss\n\n"
-            "- status: proposed\nis how a draft says it.\n")
-    assert E.ratify_card_text(text) == text.replace(
-        "- status: proposed\n", "- status: ratified\n", 1)
-    assert E.ratify_card_text(E.ratify_card_text(text)) == E.ratify_card_text(text)
+            "- by: ed\n- review: mz\nis how a draft says it.\n")
+    assert E.approve_text(text, tmp_path) == text.replace(
+        "- by: ed\n- review: mz\n", "- by: ed\n- review: ed\n", 1)
+    assert E.approve_text(E.approve_text(text, tmp_path), tmp_path) == E.approve_text(text, tmp_path)
     entry(tmp_path, "person:twin-a")
     entry(tmp_path, "person:twin-b")
     card = tmp_path / "edition" / "entities" / "disambig" / "twin.md"
@@ -280,14 +347,14 @@ def test_a_cards_account_is_ratified_once_and_by_its_head(tmp_path):
     card.write_text(text, encoding="utf-8")
     a = SimpleNamespace(root=tmp_path, commit=False, json=False, toon=False,
                         pager=False, idents=["disambig:twin"])
-    assert run_ratify(a) == 0 and card.read_text(encoding="utf-8") == text
+    assert run_approve(a) == 0 and card.read_text(encoding="utf-8") == text
     with pytest.raises(ValueError, match="no account written"):
-        run_ratify(SimpleNamespace(**{**vars(a), "commit": True,
+        run_approve(SimpleNamespace(**{**vars(a), "commit": True,
                                       "idents": ["disambig:twin", "disambig:x"]}))
     assert card.read_text(encoding="utf-8") == text
-    run_ratify(SimpleNamespace(**{**vars(a), "commit": True,
+    run_approve(SimpleNamespace(**{**vars(a), "commit": True,
                                   "idents": ["disambig:twin"]}))
-    assert E.cards(tmp_path)["disambig:twin"]["status"] == "ratified"
+    assert E.cards(tmp_path)["disambig:twin"]["review"] == "ed"
 
 
 def test_a_collision_is_reported_once_and_not_at_every_rung(tmp_path):
@@ -308,24 +375,24 @@ def test_an_entity_is_not_in_collision_with_itself_across_the_ladder(tmp_path):
 # -------------------------------------------------------------- the matcher
 
 def idx(*specs):
-    """An alias index by hand. A claim is `(id, auto, status)`, `auto` a bool or the
+    """An alias index by hand. A claim is `(id, auto, approved)`, `auto` a bool or the
     alias column's own `once`/`yes`/`no`."""
     def claim(i, a, s):
         scope = a if isinstance(a, str) else ("all" if a else "")
         scope = {"yes": "all", "once": "first", "no": ""}.get(scope, scope)
-        return {"id": i, "auto": bool(scope), "scope": scope, "status": s}
+        return {"id": i, "auto": bool(scope), "scope": scope, "approved": s}
     return {form: [claim(*c) for c in claims] for form, claims in specs}
 
 
 def test_an_alias_matches_whole_words_only():
-    i = idx(("Ana", [("place:ana", True, "ratified")]))
+    i = idx(("Ana", [("place:ana", True, True)]))
     assert E.match("Anadyr basin", i) == []
     assert [h["form"] for h in E.match("the Ana river", i)] == ["Ana"]
 
 
 def test_a_combining_mark_is_a_word_character_here():
     """To Python's `\\w` it is not, so a plain boundary would match `Do` in `Döring`."""
-    i = idx(("Do", [("person:do", True, "ratified")]))
+    i = idx(("Do", [("person:do", True, True)]))
     assert E.match("a D" + unicodedata.normalize("NFD", "ö") + "ring b", i) == []
     assert len(E.match("a Do b", i)) == 1
 
@@ -333,7 +400,7 @@ def test_a_combining_mark_is_a_word_character_here():
 def test_a_footnote_marker_does_not_swallow_the_name_in_front_of_it():
     """`Ciˊṛluk⁶` on 1-051. Python's `\\w` matches a superscript digit; here it is
     always a footnote marker (`keying_spec.md` §2.10)."""
-    i = idx(("Nelson", [("person:nelson", True, "ratified")]))
+    i = idx(("Nelson", [("person:nelson", True, True)]))
     for marker in "¹²³⁴⁵⁶⁷⁸⁹⁰":
         got = E.match(f"as Nelson{marker} reports", i)
         assert [h["form"] for h in got] == ["Nelson"], marker
@@ -344,8 +411,8 @@ def test_a_footnote_marker_does_not_swallow_the_name_in_front_of_it():
 
 
 def test_the_longest_form_wins():
-    i = idx(("Chukchee", [("people:chukchee", False, "ratified")]),
-            ("Chukchee Peninsula", [("place:cp", True, "ratified")]))
+    i = idx(("Chukchee", [("people:chukchee", False, True)]),
+            ("Chukchee Peninsula", [("place:cp", True, True)]))
     assert [h["form"] for h in E.match("on the Chukchee Peninsula", i)] \
         == ["Chukchee Peninsula"]
 
@@ -353,14 +420,14 @@ def test_the_longest_form_wins():
 def test_a_form_broken_across_a_printed_line_still_matches():
     """As on 1-021; a generated page keeps the printed breaks."""
     i = idx(("Jesup North Pacific Expedition",
-             [("event:jesup", True, "ratified")]))
+             [("event:jesup", True, True)]))
     hits = E.match("part of the Jesup North\nPacific Expedition. The", i)
     assert [h["form"] for h in hits] == ["Jesup North Pacific Expedition"]
     assert "\n" in hits[0]["text"]
 
 
 def test_matching_is_case_sensitive():
-    i = idx(("Boas", [("person:boas", True, "ratified")]))
+    i = idx(("Boas", [("person:boas", True, True)]))
     assert E.match("the boas constrictor", i) == []
 
 
@@ -368,24 +435,24 @@ def test_matching_is_case_sensitive():
 
 def test_a_form_two_entities_claim_is_never_auto_linked():
     """Whatever either file says: the rule reads the whole store, not the entry."""
-    i = idx(("Eskimo", [("people:eskimo", True, "ratified"),
-                        ("people:yupik", True, "ratified")]))
+    i = idx(("Eskimo", [("people:eskimo", True, True),
+                        ("people:yupik", True, True)]))
     assert E.auto_forms(i) == {}
 
 
 def test_a_suggest_only_form_is_never_auto_linked():
-    i = idx(("Jesup", [("event:jesup", False, "ratified")]))
+    i = idx(("Jesup", [("event:jesup", False, True)]))
     assert E.auto_forms(i) == {}
 
 
 def test_a_proposed_entity_is_never_auto_linked():
     """Models may propose entries because a proposal is inert until ratified."""
-    i = idx(("Markova", [("place:markova", True, "proposed")]))
+    i = idx(("Markova", [("place:markova", True, False)]))
     assert E.auto_forms(i) == {}
 
 
 def test_the_three_conditions_together_are_what_licenses_a_link():
-    i = idx(("Markova", [("place:markova", True, "ratified")]))
+    i = idx(("Markova", [("place:markova", True, True)]))
     assert E.auto_forms(i) == {"Markova": "place:markova"}
 
 
@@ -401,7 +468,7 @@ def test_once_parses_as_a_licence_with_a_narrower_scope(tmp_path):
 
 def test_once_licenses_a_link_exactly_as_yes_does():
     """How many of a page's occurrences take the link is `rule_links`' business."""
-    i = idx(("Chukchee", [("people:chukchi", "once", "ratified")]))
+    i = idx(("Chukchee", [("people:chukchi", "once", True)]))
     assert E.auto_forms(i) == {"Chukchee": "people:chukchi"}
 
 
@@ -423,7 +490,7 @@ def test_once_collides_with_a_second_claim_exactly_as_yes_does(tmp_path):
 
 
 def test_rule_links_reduces_a_once_form_to_the_pages_first_occurrence():
-    i = idx(("Chukchee", [("people:chukchi", "once", "ratified")]))
+    i = idx(("Chukchee", [("people:chukchi", "once", True)]))
     autos = E.auto_forms(i)
     hits = E.match("The Chukchee say. A Chukchee man. The Chukchee again.", i)
     assert len(hits) == 3
@@ -434,8 +501,8 @@ def test_rule_links_reduces_a_once_form_to_the_pages_first_occurrence():
 def test_once_is_spent_per_form_and_not_per_entity():
     """`once` belongs to an alias row. 1-031 gives the people's names in five languages,
     and each takes its link."""
-    i = idx(("Chukchee", [("people:chukchi", "once", "ratified")]),
-            ("Chukchee tribe", [("people:chukchi", "once", "ratified")]))
+    i = idx(("Chukchee", [("people:chukchi", "once", True)]),
+            ("Chukchee tribe", [("people:chukchi", "once", True)]))
     autos, seen = E.auto_forms(i), set()
     kept = E.rule_links(E.match("The Chukchee tribe, and a Chukchee man.", i),
                         autos, seen)
@@ -443,14 +510,14 @@ def test_once_is_spent_per_form_and_not_per_entity():
 
 
 def test_rule_links_passes_a_yes_form_through_whole():
-    i = idx(("Chukchee", [("people:chukchi", True, "ratified")]))
+    i = idx(("Chukchee", [("people:chukchi", True, True)]))
     hits = E.match("The Chukchee say. A Chukchee man.", i)
     assert len(E.rule_links(hits, E.auto_forms(i))) == 2
 
 
 def test_the_once_count_is_the_callers_and_spans_the_whole_page():
     """`generate` marks up one block at a time, so the caller holds the set."""
-    i = idx(("Chukchee", [("people:chukchi", "once", "ratified")]))
+    i = idx(("Chukchee", [("people:chukchi", "once", True)]))
     autos, seen = E.auto_forms(i), set()
     first = E.rule_links(E.match("The Chukchee say.", i), autos, seen)
     second = E.rule_links(E.match("The Chukchee again.", i), autos, seen)
@@ -462,7 +529,7 @@ def test_the_once_count_is_the_callers_and_spans_the_whole_page():
 def test_a_field_that_exists_is_replaced_where_it_stands():
     from harness.cli._entity import _set_field
 
-    text = ("# place:x — X\n\n- status: ratified\n"
+    text = ("# place:x — X\n\n- by: ed\n- review: ed\n"
             "- within: place:y\n- geo: 1.0 2.0\n- link: wikidata:Q1\n\n"
             "## gloss\n\nx\n")
     got = _set_field(text, "geo", "3.0 4.0")
@@ -473,12 +540,12 @@ def test_a_field_that_exists_is_replaced_where_it_stands():
 def test_a_field_that_is_missing_is_inserted_where_the_scaffold_puts_it():
     from harness.cli._entity import FIELD_ORDER, _set_field
 
-    text = ("# place:x — X\n\n- status: ratified\n"
+    text = ("# place:x — X\n\n- by: ed\n- review: ed\n"
             "- link: wikidata:Q1\n\n## gloss\n\nx\n")
     got = _set_field(text, "geo", "watershed:anadyr")
     fields = [line[2:].split(":")[0] for line in got.splitlines()
               if line.startswith("- ")]
-    assert fields == ["status", "geo", "link"]
+    assert fields == ["by", "review", "geo", "link"]
     assert fields == sorted(fields, key=FIELD_ORDER.index)
 
 
@@ -486,7 +553,7 @@ def test_a_field_is_never_written_into_the_gloss():
     """`- foo: bar` below a `##` is prose."""
     from harness.cli._entity import _set_field
 
-    text = ("# place:x — X\n\n- status: ratified\n- since: 1-021\n\n"
+    text = ("# place:x — X\n\n- by: ed\n- review: ed\n- since: 1-021\n\n"
             "## gloss\n\n- authority: this is prose\n")
     got = _set_field(text, "authority", "k")
     head, _, gloss = got.partition("## gloss")
@@ -650,8 +717,8 @@ def test_the_committed_store_checks_out():
 
 class _AliasArgs:
     def __init__(self, root, ident, form, lang="", auto="no", note="",
-                 commit=True, shared=True):
-        self.root, self.ident, self.form = root, ident, form
+                 commit=True, shared=True, by="ed"):
+        self.root, self.ident, self.form, self.by = root, ident, form, by
         self.lang, self.auto, self.note, self.commit = lang, auto, note, commit
         self.shared = shared
         self.json = self.toon = self.pager = False
@@ -719,7 +786,7 @@ class _NewArgs:
         self.aliases, self.lang = (), ""
         self.within = self.part_of = self.authority = ""
         self.geos = ()
-        self.commit = True
+        self.commit, self.by = True, "ed"
         self.json = self.toon = self.pager = False
 
 
@@ -877,7 +944,7 @@ def test_a_reported_run_writes_nothing(tmp_path):
 
 
 def _claims(*ids, word=""):
-    return [{"id": i, "status": "ratified", "word": word} for i in ids]
+    return [{"id": i, "approved": True, "word": word} for i in ids]
 
 
 def test_two_spellings_on_one_address_clash_until_declared_one_word():
@@ -913,11 +980,11 @@ def _card(root: Path, slug: str, text: str) -> Path:
     return p
 
 
-def _word(root: Path, slug: str, members: str, forms, *, status="ratified",
+def _word(root: Path, slug: str, members: str, forms, *, review="ed",
           title: str = "", gloss: str = "x") -> Path:
     """A card file: its members, its `(form, lang)` rows, its account."""
     rows = "".join(f"| {f} | {lang} |\n" for f, lang in forms)
-    return _card(root, slug, f"# disambig:{slug}\n\n- status: {status}\n"
+    return _card(root, slug, f"# disambig:{slug}\n\n- by: unrecorded\n- review: {review}\n"
                  f"{f'- title: {title}' + chr(10) if title else ''}"
                  f"- members: {members}\n\n## forms\n\n| form | lang |\n"
                  f"|---|---|\n{rows}\n## gloss\n\n{gloss}\n")
@@ -937,23 +1004,23 @@ def test_a_card_lends_its_forms_to_each_of_its_members(tmp_path):
     idx = E.alias_index(store)
     assert sorted(c["id"] for c in idx["таньги"]) == ["people:chuvans", "people:koryak"]
     (card,) = E.disambiguations(idx).values()
-    assert card["id"] == "disambig:tannit" and card["ratified"]
+    assert card["id"] == "disambig:tannit" and card["approved"]
     assert E.card_members(E.cards(tmp_path)["disambig:tannit"], card["ids"]) == [
         "people:koryak", "people:chuvans"]
     assert not E.check(tmp_path)["errors"]
 
 
-def test_a_card_claim_stands_at_the_card_status(tmp_path):
-    """Whatever its members' own statuses: the member list is what the editor read."""
+def test_a_card_claim_stands_at_the_cards_approval(tmp_path):
+    """Whatever its members' own: the member list is what the editor read."""
     entry(tmp_path, "people:koryak")
-    entry(tmp_path, "people:americans", status="proposed")
+    entry(tmp_path, "people:americans", review="mz")
     _word(tmp_path, "tannit", "people:koryak people:americans", [("Tannit", "ckt")])
     idx = E.alias_index(E.load(tmp_path))
-    assert {c["status"] for c in idx["Tannit"]} == {"ratified"}
+    assert {c["approved"] for c in idx["Tannit"]} == {True}
     _word(tmp_path, "tannit", "people:koryak people:americans", [("Tannit", "ckt")],
-          status="proposed")
+          review="mz")
     idx = E.alias_index(E.load(tmp_path))
-    assert {c["status"] for c in idx["Tannit"]} == {"proposed"}
+    assert {c["approved"] for c in idx["Tannit"]} == {False}
 
 
 def test_a_card_form_is_written_once(tmp_path):
@@ -980,15 +1047,15 @@ def test_a_card_file_is_held_to_its_own_shape(tmp_path):
                for e in errors), errors
     assert any("[[people:nobody]] resolves to nothing" in e for e in errors)
     for text, said in [
-        ("- status: proposed\n- members: people:koryak\n\n## forms\n\n"
+        ("- by: ed\n- review: mz\n- members: people:koryak\n\n## forms\n\n"
          "| form | lang |\n|---|---|\n| Tannit | |\n", "names 1 entry"),
-        ("- status: proposed\n- members: people:a people:b\n\n## gloss\n\nx\n",
+        ("- by: ed\n- review: mz\n- members: people:a people:b\n\n## gloss\n\nx\n",
          "lists none"),
-        ("- status: proposed\n- title: Tang\n- members: people:a people:b\n\n"
+        ("- by: ed\n- review: mz\n- title: Tang\n- members: people:a people:b\n\n"
          "## forms\n\n| form | lang |\n|---|---|\n| Tannit | |\n", "none of the card's"),
-        ("- status: proposed\n- members: people:a people:b\n\n## aliases\n\nx\n",
+        ("- by: ed\n- review: mz\n- members: people:a people:b\n\n## aliases\n\nx\n",
          "a card's sections are"),
-        ("- status: proposed\n- members: people:a people:b\n\n## forms\n\n"
+        ("- by: ed\n- review: mz\n- members: people:a people:b\n\n## forms\n\n"
          "| form | lang |\n|---|---|\n| Tannit | rus |\n", "unknown language"),
     ]:
         with pytest.raises(E.Malformed, match=said):

@@ -1,6 +1,7 @@
 # water:mayors-lake — Mayor’s Lake
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:anadyr
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

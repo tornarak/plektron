@@ -1,6 +1,7 @@
 # taxon:myoxocephalus-quadricornis — Myoxocephalus quadricornis
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:cottus
 - link: wikidata:Q402751
 - link: wikipedia:Fourhorn_sculpin
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # land:alaska — Alaska
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikipedia:Alaska
 - link: wikidata:Q797
 - link: geonames:5879092
@@ -12,16 +13,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Alaska | en | yes | |
 | {Ki_'i_mi_n} | ckt | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

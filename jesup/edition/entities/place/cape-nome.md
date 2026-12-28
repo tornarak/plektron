@@ -1,6 +1,7 @@
 # place:cape-nome — Cape Nome
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:alaska
 - geo: 64.4349 -165.01
 - link: geonames:5870141
@@ -13,8 +14,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

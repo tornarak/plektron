@@ -1,6 +1,7 @@
 # place:lorino — Lorino
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukchi-peninsula
 - geo: 65.5036 -171.7014
 - link: wikidata:Q1010651
@@ -13,8 +14,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | {Lu'e_1ren} | ckt | yes | |
@@ -22,8 +21,6 @@
 | {Nu'kak} | ypk | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

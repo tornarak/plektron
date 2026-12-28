@@ -1,6 +1,7 @@
 # land:karaginsky-island — Karaginsky Island
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: water:karaginsky-gulf
 - geo: region:karagha-island
 - link: wikidata:Q1146381
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

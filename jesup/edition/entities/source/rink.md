@@ -1,6 +1,7 @@
 # source:rink — Rink
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: rink
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

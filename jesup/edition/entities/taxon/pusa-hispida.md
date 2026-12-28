@@ -1,6 +1,7 @@
 # taxon:pusa-hispida — Pusa hispida
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:phoca
 - link: wikidata:Q203208
 - link: wikipedia:Ringed_seal
@@ -12,8 +13,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Phoca hispida | | yes | |
@@ -23,8 +22,6 @@
 | акипка | ru | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

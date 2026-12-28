@@ -1,6 +1,7 @@
 # river:mayn — Mayn
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:anadyr
 - geo: watershed:main
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

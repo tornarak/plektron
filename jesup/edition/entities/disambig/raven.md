@@ -1,6 +1,7 @@
 # disambig:raven
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - title: Raven
 - members: being:raven taxon:corvus-corax
 

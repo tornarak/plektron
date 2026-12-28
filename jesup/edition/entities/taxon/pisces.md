@@ -1,6 +1,7 @@
 # taxon:pisces — Pisces
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:animalia
 - link: wikidata:Q152
 - link: wikipedia:Fish
@@ -12,15 +13,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | fish | en | once | the English word names no clade |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

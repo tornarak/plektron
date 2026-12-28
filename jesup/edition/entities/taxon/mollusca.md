@@ -1,6 +1,7 @@
 # taxon:mollusca — Mollusca
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:animalia
 - link: wikidata:Q25326
 - link: wikipedia:Mollusca
@@ -12,8 +13,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | oysters | en | once | |
@@ -21,8 +20,6 @@
 | shells | en | once | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

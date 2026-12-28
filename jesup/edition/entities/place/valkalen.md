@@ -1,6 +1,7 @@
 # place:valkalen — {Valka'l_.e+n}
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukchi-peninsula
 - geo: 65.0517 -175.7774
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

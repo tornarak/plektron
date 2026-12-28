@@ -10,7 +10,7 @@ def nfd(s: str) -> str:
 
 
 def claim(ident: str, lang: str) -> dict:
-    return {"id": ident, "lang": lang, "auto": True, "scope": "", "status": "ratified",
+    return {"id": ident, "lang": lang, "auto": True, "scope": "", "approved": True,
             "word": ""}
 
 

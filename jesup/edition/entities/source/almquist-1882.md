@@ -1,6 +1,7 @@
 # source:almquist-1882 — Almquist 1882
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: almquist1882
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

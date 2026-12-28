@@ -1,6 +1,7 @@
 # taxon:betula — Betula
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:plantae
 - link: wikidata:Q25243
 - link: wikipedia:Birch
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # taxon:delphinapterus-leucas — Delphinapterus leucas
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:cetacea
 - link: wikidata:Q132072
 - link: wikipedia:Beluga_whale
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

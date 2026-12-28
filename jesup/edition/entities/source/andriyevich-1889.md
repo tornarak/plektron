@@ -1,6 +1,7 @@
 # source:andriyevich-1889 — Andriyevich, I, II
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: andriyevich1889
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

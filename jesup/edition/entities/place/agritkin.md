@@ -1,6 +1,7 @@
 # place:agritkin — {A'g.ri_tki_n}
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukchi-peninsula
 - geo: 65.4648 -172.1089
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

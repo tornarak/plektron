@@ -1,6 +1,7 @@
 # place:kolyuchin — Kolyuchin
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukchi-peninsula
 - geo: 67.4633 -174.6155
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

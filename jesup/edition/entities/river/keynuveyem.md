@@ -1,6 +1,7 @@
 # river:keynuveyem — Keynuveyem
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:kolyma
 - geo: watershed:keynuveyem-or-bear
 - link: geonames:2124828
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

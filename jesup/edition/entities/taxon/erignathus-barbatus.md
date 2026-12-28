@@ -1,6 +1,7 @@
 # taxon:erignathus-barbatus — Erignathus barbatus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:phocidae
 - link: wikidata:Q149405
 - link: wikipedia:Bearded_seal
@@ -13,8 +14,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Erignathus barbatus | | yes | |
@@ -22,8 +21,6 @@
 | ground-seal | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

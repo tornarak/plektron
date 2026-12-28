@@ -1,6 +1,7 @@
 # place:mount-obrom — Mount Obrom
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:maliy-anyuy
 - geo: 68.0576 164.399
 - link: geonames:2122666
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

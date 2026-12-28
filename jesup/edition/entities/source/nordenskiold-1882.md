@@ -1,6 +1,7 @@
 # source:nordenskiold-1882 — Nordenskiöld, I, II
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: nordenskiold1882
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

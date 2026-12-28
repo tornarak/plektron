@@ -1,6 +1,7 @@
 # place:pokhotsk — Pokhotsk
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:kolyma
 - geo: 69.0842 160.972
 - link: wikidata:Q2238874
@@ -13,15 +14,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Pokhotsk | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

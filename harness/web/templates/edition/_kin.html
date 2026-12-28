@@ -8,7 +8,7 @@
      href='{{ base }}/{{ addr.entity(n.id) }}'>{{ n.canonical }}</a>
   <span class='pill cls' data-ref='{{ n.id }}'>{{ n.cls }}</span>
   {#- An unaudited entry must say so here, or a proposal reads as a settled parent. -#}
-  {% if n.status == 'proposed' %}<span class='pill proposed'>proposed</span>{% endif %}
+  {% if not n.approved %}<span class='pill proposed'>proposed</span>{% endif %}
   {#- What hangs below the child, as a number; a leaf gets nothing and not "0". -#}
   {% if n.below and not n.selected %}<span class='dim'>{{ n.below }} below</span>{% endif %}
   {%- if n.children or n.folded %}<ul>

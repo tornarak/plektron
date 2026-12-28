@@ -1,6 +1,7 @@
 # source:kotzebue-1821 — Kotzebue 1821
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: kotzebue1821
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

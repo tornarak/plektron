@@ -1,6 +1,7 @@
 # river:kichiga — Kichiga
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:kamchatka
 - geo: watershed:kichiga-or-kichin
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

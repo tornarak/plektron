@@ -1,6 +1,7 @@
 # river:keperveyem — Keperveyem
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:maliy-anyuy
 - geo: watershed:keperveyem-or-wolverine
 
@@ -11,8 +12,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Wolverine River | | yes | |
@@ -20,8 +19,6 @@
 | Россомашья рѣка | ru | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -521,7 +521,7 @@ def _entity(root: Path, ident: str, title: str, alias: str = "") -> None:
     row = f"| {alias} | | yes | |\n" if alias else ""
     p = root / "edition" / "entities" / cls / f"{slug}.md"
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(_nfd(f"# {ident} — {title}\n\n- status: ratified\n\n## aliases\n\n"
+    p.write_text(_nfd(f"# {ident} — {title}\n\n- by: ed\n- review: ed\n\n## aliases\n\n"
                       f"| form | lang | auto | note |\n|---|---|---|---|\n{row}\n"
                       "## gloss\n\n(unwritten)\n"), encoding="utf-8")
 
@@ -648,7 +648,7 @@ def _fields(root: Path, ident: str, fields: str) -> None:
     cls, slug = ident.split(":")
     p = root / "edition" / "entities" / cls / f"{slug}.md"
     p.write_text(p.read_text(encoding="utf-8").replace(
-        "- status: ratified\n", f"- status: ratified\n{fields}", 1), encoding="utf-8")
+        "- by: ed\n- review: ed\n", f"- by: ed\n- review: ed\n{fields}", 1), encoding="utf-8")
 
 
 def test_an_entry_shows_the_picture_its_card_does_at_its_rank_with_its_credit(annotated):
@@ -770,8 +770,8 @@ def listed(annotated: Path) -> Path:
         split.write_text((split.read_text() if split.exists() else "") + f"{ref}\n")
     _entity(annotated, "source:early-1802", "Sarytcheff")
     p = ed / "entities" / "source" / "early-1802.md"
-    p.write_text(p.read_text().replace("- status: ratified\n",
-                                       "- status: ratified\n- authority: early1802\n"))
+    p.write_text(p.read_text().replace("- by: ed\n- review: ed\n",
+                                       "- by: ed\n- review: ed\n- authority: early1802\n"))
     return annotated
 
 

@@ -1,6 +1,7 @@
 # taxon:cetraria — Cetraria
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:lichenes
 - link: wikidata:Q134917
 - link: wikipedia:Cetraria
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

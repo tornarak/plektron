@@ -1,6 +1,7 @@
 # being:influenza — Influenza
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q2840
 - link: wikipedia:Influenza
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

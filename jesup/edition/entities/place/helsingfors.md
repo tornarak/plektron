@@ -1,6 +1,7 @@
 # place:helsingfors — Helsingfors
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q1757
 - link: wikipedia:Helsinki
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

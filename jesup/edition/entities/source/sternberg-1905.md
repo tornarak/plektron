@@ -1,6 +1,7 @@
 # source:sternberg-1905 — Sternberg, The Giliak
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: sternberg1905
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

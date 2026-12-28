@@ -1,6 +1,7 @@
 # taxon:vulpes-lagopus — Vulpes lagopus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:vulpes
 - link: wikidata:Q82738
 - link: wikipedia:Arctic_fox
@@ -12,8 +13,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | white fox | en | once | |
@@ -23,8 +22,6 @@
 | blue foxes | en | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -29,6 +29,7 @@ from .entities import (
     ENTITY_CLASSES,
     GEO_CLASSES,
     alias_index,
+    approved,
     auto_forms,
     disambig_id,
     disambiguations,
@@ -977,11 +978,10 @@ def _rule_entities(root, q, ctx, r: Report, store: dict, idx: dict):
                 f"<rs type={kind!r} ref={ref!r}> — an rs carries no @type here. "
                 f"The class is the ref's prefix, so a second copy of it can only "
                 f"disagree with the first")
-        if rec["status"] != "ratified":
+        if not approved(rec):
             r.worklist.append(
-                f"<{local} ref={ref!r}> points at a proposed entry — resolvable, "
-                f"but nobody has audited it. `harness entity ratify {ref}` after "
-                f"reading it against the pages it claims")
+                f"<{local} ref={ref!r}> points at an entry the editor has not approved: "
+                f"`harness entity approve {ref}`, once it is read against its pages")
         resp = el.get("resp")
         if resp is not None and resp not in RESP_RANKS:
             r.errors.append(f"<{local} ref={ref!r}> carries resp={resp!r}, which "
@@ -1039,8 +1039,8 @@ def _rule_entities(root, q, ctx, r: Report, store: dict, idx: dict):
                            f"link per page, on the first occurrence; the rest "
                            f"stay bare")
                 else:
-                    why = (f"{claims[0]['id']} is {store[claims[0]['id']]['status']}"
-                           f", and a rule may only apply a ratified entry")
+                    why = (f"{form!r} for {claims[0]['id']} is not approved, and a rule "
+                           f"may only apply what is")
                 r.errors.append(
                     f"<{local} ref={ref!r} resp=\"{RULED}\"> no longer derives: {why}. "
                     f"Re-run `harness tei generate` for this page, or judge the "
@@ -1086,10 +1086,10 @@ def _disambig_ref(el, local: str, ref: str, span: str, dis: dict, idx: dict,
     hit = _matched_disambig(span, idx) if held is None or " ".join(span.split()).casefold() \
         not in {f.casefold() for f in held["forms"]} else None
     if hit is not None and hit["disambig"] == ref:
-        # `match` sets `disambig` only where every claim is ratified, so the
-        # hit is its own witness of the claimants' status.
+        # `match` sets `disambig` only where every claim is approved, so the hit is its
+        # own witness of that.
         held = {"ids": hit["ids"], "forms": [" ".join(span.split())]}
-        idx = {**idx, held["forms"][0]: [{"id": i, "status": "ratified"}
+        idx = {**idx, held["forms"][0]: [{"id": i, "approved": True}
                                          for i in hit["ids"]]}
     if held is None:
         r.errors.append(
@@ -1116,18 +1116,17 @@ def _disambig_ref(el, local: str, ref: str, span: str, dis: dict, idx: dict,
         why = (f"{form!r} is not one of the contested spellings "
                f"({', '.join(held['forms'])}) — the text was edited after the "
                f"link was made")
-    elif not all(c["status"] == "ratified" for f in held["forms"]
+    elif not all(c["approved"] for f in held["forms"]
                  if f.casefold() == form.casefold() for c in idx.get(f, [])):
         # **The claims of the spelling the page prints**, as the generator reads
         # them (`entities.match`), not every claimant the card lists: a card
         # can join spellings whose claims differ, as a card file's form does a
         # member's own alias in another case (`Raven`, `raven`). A card file's
-        # claims stand at the card's status (`entities.card_claims`).
+        # claims stand at the card's approval (`entities.card_claims`).
         claimants = sorted({c["id"] for f in held["forms"]
                             if f.casefold() == form.casefold() for c in idx.get(f, [])})
-        why = (f"not every claimant of {form!r} is ratified "
-               f"({', '.join(claimants)}), and a rule may only apply audited "
-               f"entries")
+        why = (f"not every claimant of {form!r} is approved "
+               f"({', '.join(claimants)}), and a rule may only apply what is")
     elif f"{ref}\t{form.casefold()}" in spent:
         # Once a page **per spelling** (`entities.rule_links`): the plural
         # beside its singular takes a link of its own.

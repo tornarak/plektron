@@ -1,6 +1,7 @@
 # river:okhota — Okhota
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:northeast-siberia
 - geo: watershed:okhota
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

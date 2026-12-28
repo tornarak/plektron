@@ -1,6 +1,7 @@
 # people:ainu — Ainu
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q101828
 - link: wikipedia:Ainu_people
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

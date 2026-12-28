@@ -1,6 +1,7 @@
 # source:nansen-eskimo-life — Nansen, Eskimo Life
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: nansen
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

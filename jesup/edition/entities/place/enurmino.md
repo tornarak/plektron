@@ -1,6 +1,7 @@
 # place:enurmino — Enurmino
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukchi-peninsula
 - geo: 66.9537 -171.8627
 - link: wikidata:Q1938137
@@ -13,15 +14,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | {Enu'rmin} | ckt | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -30,8 +30,8 @@ document.addEventListener('click', async ev => {
   b.disabled = true;
   // A card's account links nothing, so the server says what it did instead.
   b.textContent = j.said ? `${j.said}` : pages.length
-    ? `ratified — ${pages.length} page(s) regenerated: ${pages.join(', ')}`
-    : 'ratified — no page prints its forms unlinked';
+    ? `approved — ${pages.length} page(s) regenerated: ${pages.join(', ')}`
+    : 'approved — no page prints its forms unlinked';
   setTimeout(() => location.reload(), pages.length ? 2600 : 1600);
 });
 

@@ -1,14 +1,13 @@
 # being:tairgin — {ta'i_rg.i_n}
 
-- status: ratified
+- by: unrecorded
+- review: ed
 ## aliases
 
 | form | lang | auto | note |
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

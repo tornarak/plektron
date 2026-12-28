@@ -1,6 +1,7 @@
 # people:maritime-chukchi — Maritime Chukchi
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: people:chukchi
 - geo: place:anadyr
 - geo: place:misqan
@@ -51,8 +52,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Maritime Chukchee | | once | |
@@ -60,8 +59,6 @@
 | Kavralin | | yes | the Russians' name for them, from {kavra'li_t} |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

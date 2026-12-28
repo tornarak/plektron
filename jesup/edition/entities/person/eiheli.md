@@ -1,6 +1,7 @@
 # person:eiheli — {Ei'heli}
 
-- status: ratified
+- by: unrecorded
+- review: ed
 
 ## aliases
 
@@ -8,8 +9,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

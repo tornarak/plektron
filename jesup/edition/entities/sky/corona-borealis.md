@@ -1,6 +1,7 @@
 # sky:corona-borealis — Corona Borealis
 
-- status: ratified
+- by: unrecorded
+- review: ed
 
 ## aliases
 
@@ -8,8 +9,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

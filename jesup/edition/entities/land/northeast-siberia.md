@@ -1,6 +1,7 @@
 # land:northeast-siberia — Northeast Siberia
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:russian-far-east
 - frame: 128.0 50.9 192.0 71.7
 
@@ -11,8 +12,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | northeastern Siberia | | yes | |
@@ -20,8 +19,6 @@
 | northeastern Asia | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

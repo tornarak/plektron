@@ -1,6 +1,7 @@
 # person:yermak — Yermak Timofeyevich
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q297047
 - link: wikipedia:Yermak_Timofeyevich
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

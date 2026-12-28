@@ -1,6 +1,7 @@
 # taxon:sciurus — Sciurus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:rodentia
 - link: wikidata:Q281124
 - link: wikipedia:Sciurus
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

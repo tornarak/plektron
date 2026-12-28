@@ -285,14 +285,14 @@ entry).
 
 **By hand** `entity new`, then the gloss in any editor, `entity alias` and `entity locate`;
 `annotation new` for a note over a passage. **With agents**
-`/curate-entities`, the same commands. Either way an entry is `proposed` until the editor
-ratifies it (`entity ratify`, or its card in the reading view). `entity check`
+`/curate-entities`, the same commands. Either way a model's entry links nothing until the editor
+approves it (`entity approve`, or its card in the reading view). `entity check`
 and `annotation check` are the gates; `geo verify` reports a shape that does
 not fit its entry.
 
 **Annotation** — a store the generator consults, not a pass over finished
 TEI. `edition/entities/` holds one markdown record per entity; `tei generate`
-links the unambiguous forms by rule at `#mz`, a form several ratified entries
+links the unambiguous forms by rule at `#mz`, a form several approved entries
 claim links to its disambiguation card, and a hit no alias may license stays a
 candidate comment until a `rulings/entity_link` row answers it — an entry,
 linked at the row's rank, or `none`.

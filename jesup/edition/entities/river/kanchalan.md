@@ -1,6 +1,7 @@
 # river:kanchalan — Kanchalan
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukotka
 - geo: watershed:kanchalan
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

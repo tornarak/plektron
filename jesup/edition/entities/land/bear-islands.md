@@ -1,6 +1,7 @@
 # land:bear-islands — Bear Islands
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:northeast-siberia
 - geo: region:bear-islands
 - link: wikidata:Q1325658
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

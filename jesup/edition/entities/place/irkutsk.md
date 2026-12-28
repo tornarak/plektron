@@ -1,6 +1,7 @@
 # place:irkutsk — Irkutsk
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:yenisei
 - geo: 52.2892 104.28
 - link: wikipedia:Irkutsk
@@ -13,15 +14,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Irkutsk | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # disambig:big-river
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - title: Big River
 - members: river:mayn river:rauchua
 

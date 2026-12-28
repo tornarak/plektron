@@ -1,6 +1,7 @@
 # source:bogdanovitch-1901 — Bogdanovitch 1901
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: bogdanovitch1901
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

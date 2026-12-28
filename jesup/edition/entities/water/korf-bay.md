@@ -1,6 +1,7 @@
 # water:korf-bay — Korf Bay
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:kamchatka
 - geo: 60.0333 165.733
 - link: wikidata:Q1108019
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

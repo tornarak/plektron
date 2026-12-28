@@ -1,6 +1,7 @@
 # taxon:fungi — Fungi
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q764
 - link: wikipedia:Fungus
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

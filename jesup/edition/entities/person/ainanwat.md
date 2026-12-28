@@ -1,6 +1,7 @@
 # person:ainanwat — {Ain~anwa't}
 
-- status: ratified
+- by: unrecorded
+- review: ed
 
 ## aliases
 
@@ -9,15 +10,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | {Ain~anwa't} | ckt | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

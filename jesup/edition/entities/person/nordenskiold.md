@@ -1,6 +1,7 @@
 # person:nordenskiold — Adolf Erik Nordenskiöld
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q156749
 - link: wikipedia:Adolf_Erik_Nordenskiöld
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

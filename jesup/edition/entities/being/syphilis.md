@@ -1,6 +1,7 @@
 # being:syphilis — Syphilis
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q41083
 - link: wikipedia:Syphilis
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

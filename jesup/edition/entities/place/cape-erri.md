@@ -1,6 +1,7 @@
 # place:cape-erri — Cape Erri
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukotka
 - geo: 70.1069 170.4873
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

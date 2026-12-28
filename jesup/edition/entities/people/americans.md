@@ -1,6 +1,7 @@
 # people:americans — Americans
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q846570
 - link: wikipedia:Americans
 
@@ -11,8 +12,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Americans | | yes | the whalers and traders, opposed to the Russians |
@@ -21,8 +20,6 @@
 | {Pnau'kuli_t} | ckt | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

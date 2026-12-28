@@ -1,6 +1,7 @@
 # river:krasnaya — Krasnaya
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:anadyr
 - geo: watershed:krasnaya-or-red-river
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

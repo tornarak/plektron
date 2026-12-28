@@ -1,6 +1,7 @@
 # place:anadyr — Anadyr (town)
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - image: file:edition/images/amnh-AN1124152.jpg
 - image-source: https://digitalcollections.amnh.org/asset-management/2URM1THXVJ45
 - image-caption: Camp at Mariinsky Post. American Museum of Natural History Library, image AN1124152.
@@ -15,8 +16,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # taxon:coregonus-autumnalis — Coregonus autumnalis
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:coregonus
 - link: wikidata:Q6714971
 - link: wikipedia:Arctic_cisco
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

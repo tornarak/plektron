@@ -1,6 +1,7 @@
 # taxon:oncorhynchus-nerka — Oncorhynchus nerka
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:oncorhynchus
 - link: wikidata:Q44064
 - link: wikipedia:Sockeye_salmon
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

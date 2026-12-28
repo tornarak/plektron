@@ -1,6 +1,7 @@
 # river:lena — Lena
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:russian-far-east
 - geo: watershed:lena
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

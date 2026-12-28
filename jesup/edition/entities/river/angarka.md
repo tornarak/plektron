@@ -1,6 +1,7 @@
 # river:angarka — Angarka
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:bolshoy-anyuy
 - geo: watershed:angarka
 - link: geonames:2127158
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

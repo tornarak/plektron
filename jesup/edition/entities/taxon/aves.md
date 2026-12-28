@@ -1,6 +1,7 @@
 # taxon:aves — Aves
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:animalia
 - link: wikidata:Q5113
 - link: wikipedia:Bird
@@ -12,8 +13,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | birds of prey | en | yes | polyphyletic |
@@ -21,8 +20,6 @@
 | eagles | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

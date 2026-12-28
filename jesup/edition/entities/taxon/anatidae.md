@@ -1,6 +1,7 @@
 # taxon:anatidae — Anatidae
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:aves
 - link: wikidata:Q7556
 - link: wikipedia:Anatidae
@@ -12,14 +13,10 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

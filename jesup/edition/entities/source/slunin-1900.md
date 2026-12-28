@@ -1,6 +1,7 @@
 # source:slunin-1900 — Slunin, I, II
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: slunin1900
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

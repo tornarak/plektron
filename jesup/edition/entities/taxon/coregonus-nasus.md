@@ -1,6 +1,7 @@
 # taxon:coregonus-nasus — Coregonus nasus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:coregonus
 - link: wikidata:Q510354
 - link: wikipedia:Broad_whitefish
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # people:eskimo — Eskimo
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q131242
 - link: wikipedia:Eskimo
 
@@ -15,8 +16,6 @@
 | Aivany | | yes | the English's romanization of the Materials' «айваны» |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

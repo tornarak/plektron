@@ -1,14 +1,13 @@
 # person:pavlutsky — Pavlutsky
 
-- status: ratified
+- by: unrecorded
+- review: ed
 ## aliases
 
 | form | lang | auto | note |
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|
@@ -17,8 +16,6 @@
 | {Ya:ku'nnin} | ckt | no | the Chukchee tales' name for him; with “Young”, his adopted son's |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

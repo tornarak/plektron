@@ -1,6 +1,7 @@
 # taxon:phoca — Phoca
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:phocidae
 - link: wikidata:Q878742
 - link: wikipedia:Phoca
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

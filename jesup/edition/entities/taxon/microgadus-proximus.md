@@ -1,6 +1,7 @@
 # taxon:microgadus-proximus — Microgadus proximus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:gadidae
 - link: wikidata:Q369995
 - link: wikipedia:Microgadus_proximus
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # taxon:culicidae — Culicidae
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:insecta
 - link: wikidata:Q7367
 - link: wikipedia:Mosquito
@@ -12,16 +13,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | mosquito | | once | |
 | mosquitoes | | once | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

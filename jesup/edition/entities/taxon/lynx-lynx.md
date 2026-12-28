@@ -1,6 +1,7 @@
 # taxon:lynx-lynx — Lynx lynx
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:carnivora
 - link: wikidata:Q43375
 - link: wikipedia:Eurasian_lynx
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

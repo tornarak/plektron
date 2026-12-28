@@ -1,6 +1,7 @@
 # source:mason-1902 — Mason, Traps
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: mason1902
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

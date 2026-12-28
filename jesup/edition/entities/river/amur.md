@@ -1,6 +1,7 @@
 # river:amur — Amur
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:russian-far-east
 - geo: watershed:amur
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

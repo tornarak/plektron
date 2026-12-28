@@ -1,6 +1,7 @@
 # people:evenki — Evenki
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - geo: langarea:even1259
 - link: wikidata:Q191730
 - link: wikipedia:Evenki_people
@@ -12,15 +13,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Tungus | | once | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

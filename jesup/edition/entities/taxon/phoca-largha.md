@@ -1,6 +1,7 @@
 # taxon:phoca-largha — Phoca largha
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:phoca
 - link: wikidata:Q494968
 - link: wikipedia:Spotted_seal
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

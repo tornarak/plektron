@@ -1,6 +1,7 @@
 # people:chuvans — Chuvans
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - image: file:edition/images/amnh-AN1126798.jpg
 - image-source: https://digitalcollections.amnh.org/asset-management/2URM1THQOBR1
 - image-caption: A Chuvantzy camp. American Museum of Natural History Library, image AN1126798.
@@ -17,8 +18,6 @@
 | {A'tal-ta'n*n~i_tan} | ckt | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

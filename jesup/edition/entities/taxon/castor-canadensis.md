@@ -1,6 +1,7 @@
 # taxon:castor-canadensis — Castor canadensis
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:rodentia
 - link: wikidata:Q81056
 - link: wikipedia:North_American_beaver
@@ -12,16 +13,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | beaver | | yes | |
 | beavers | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

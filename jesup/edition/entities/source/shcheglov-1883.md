@@ -1,6 +1,7 @@
 # source:shcheglov-1883 — Shcheglov 1883
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: shcheglov1883
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

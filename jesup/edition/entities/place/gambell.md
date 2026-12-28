@@ -1,6 +1,7 @@
 # place:gambell — Gambell
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:st-lawrence-island
 - geo: 63.7792 -171.7346
 - link: geonames:5862664
@@ -13,8 +14,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # source:climate-1896 — The Climate of the Province of Yakutsk
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: climate1896
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

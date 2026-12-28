@@ -1,6 +1,7 @@
 # water:gizhiga-bay — Gizhiga Bay
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - image: file:edition/images/amnh-AN1374064.jpg
 - image-source: https://digitalcollections.amnh.org/asset-management/2URM1TL12P_K
 - image-caption: The coast of Gizhiga Bay. American Museum of Natural History Library, image AN1374064.
@@ -14,8 +15,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

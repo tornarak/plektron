@@ -1,6 +1,7 @@
 # taxon:clangula-hyemalis — Clangula hyemalis
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:anatidae
 - link: wikidata:Q26597
 - link: wikipedia:Long-tailed_duck
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

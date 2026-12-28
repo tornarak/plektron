@@ -1,6 +1,7 @@
 # source:melikoff-1896 — Melikoff 1896
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: melikoff1896
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

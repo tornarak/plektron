@@ -1,6 +1,7 @@
 # river:sugoy — Sugoy
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:kolyma
 - geo: watershed:sugoy-or-shoudon
 - link: wikipedia:Sugoy
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

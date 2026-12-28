@@ -1,6 +1,7 @@
 # taxon:ursus-arctos — Ursus arctos
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:ursus
 - link: wikidata:Q36341
 - link: wikipedia:Brown_bear
@@ -12,8 +13,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | brown bear | en | yes | never "Brown Bear", which at chukchi-1-184 is the river {Kei'n~u-we'em} |
@@ -22,8 +21,6 @@
 | black bears | en | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

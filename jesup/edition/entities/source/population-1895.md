@@ -1,6 +1,7 @@
 # source:population-1895 — Notes on the Population of the Yakutsk Province
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: population1895
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

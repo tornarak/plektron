@@ -1,6 +1,7 @@
 # source:hall-esquimaux — Hall, Life with the Esquimaux
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: hall
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

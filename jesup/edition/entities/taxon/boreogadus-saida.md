@@ -1,6 +1,7 @@
 # taxon:boreogadus-saida — Boreogadus saida
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:gadidae
 - link: wikidata:Q829980
 - link: wikipedia:Boreogadus_saida
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

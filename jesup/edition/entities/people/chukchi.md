@@ -1,6 +1,7 @@
 # people:chukchi — Chukchi
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - geo: base:chukotka-east-of-meridian
 - geo: langarea:chuk1273
 - link: wikidata:Q106991
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|
@@ -28,8 +27,6 @@
 | Chukchee | | once | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

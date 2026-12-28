@@ -1,6 +1,7 @@
 # people:mongols — Mongols
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q41975
 - link: wikipedia:Mongols
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

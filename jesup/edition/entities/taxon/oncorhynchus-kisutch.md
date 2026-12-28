@@ -1,6 +1,7 @@
 # taxon:oncorhynchus-kisutch — Oncorhynchus kisutch
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:salmonidae
 - link: wikidata:Q934874
 - link: wikipedia:Coho_salmon
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

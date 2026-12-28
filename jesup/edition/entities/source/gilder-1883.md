@@ -1,6 +1,7 @@
 # source:gilder-1883 — Gilder 1883
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: gilder1883
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

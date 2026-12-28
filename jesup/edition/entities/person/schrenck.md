@@ -1,6 +1,7 @@
 # person:schrenck — Leopold von Schrenck
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q55072449
 - link: wikipedia:Leopold_von_Schrenck
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

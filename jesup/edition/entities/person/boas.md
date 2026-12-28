@@ -1,6 +1,7 @@
 # person:boas — Franz Boas
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q76857
 - link: wikipedia:Franz_Boas
 
@@ -11,14 +12,10 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

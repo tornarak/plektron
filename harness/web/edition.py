@@ -2130,7 +2130,7 @@ def _disambig_card(request: Request, ident: str, root: Path):
                       ui.gloss_html(first, store, base, layout.stem(root)))})
     title = (card and card["title"]) or (held["forms"][0] if held else ident)
     ctx = {"held": held, "ident": ident, "title": title, "members": members,
-           "lore": lore, "lore_status": card["status"] if card else "",
+           "lore": lore, "drafted": bool(card) and not entities.approved(card),
            "ranked": bool(card),
            "base": base, "static": _static(request)}
     if _partial(request):
@@ -2719,7 +2719,7 @@ def _encyclopedia(request: Request, only: str | None = None):
     kids = entities.kin_children(store)
 
     def rank(ident: str) -> tuple:
-        return (store[ident]["status"] != "proposed", ident)
+        return (entities.approved(store[ident]), ident)
 
     def node(ident: str, cls: str) -> dict:
         return {"rec": store[ident],
@@ -2747,12 +2747,12 @@ def _encyclopedia(request: Request, only: str | None = None):
                 "forms": d["forms"],
                 "members": [{"id": i, "canonical": store[i]["canonical"]}
                             for i in card_members(card, d["ids"]) if i in store],
-                "account": card["status"] if card and card["gloss"] != UNWRITTEN
-                           else ""})
+                "account": "" if not card or card["gloss"] == UNWRITTEN else
+                           "approved" if entities.approved(card) else "proposed"})
         disambigs.sort(key=lambda r: r["title"].casefold())
     title = stores.work(root)["title"]
     if only is None:
-        here = f"{rep['entities']} entries · {rep['proposed']} awaiting review"
+        here = f"{rep['entities']} entries · {rep['unapproved']} awaiting review"
         meta = {"title": f"Encyclopedia — {title}",
                 "description": f"The people, places, beings and things named in "
                                f"{title}: {rep['entities']} entries."}

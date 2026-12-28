@@ -1,6 +1,7 @@
 # disambig:kihi
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - title: {Ki'hi}
 - members: place:cape-prince-of-wales place:kihini
 

@@ -1,6 +1,7 @@
 # source:gondatti-1898 — Gondatti 1898
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: gondatti1898
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

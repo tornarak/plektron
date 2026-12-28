@@ -1,6 +1,7 @@
 # source:titov-1890 — Titov 1890
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: titov1890
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

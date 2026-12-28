@@ -184,7 +184,8 @@ def _of_other_books(root: Path) -> dict[str, list[dict]]:
             if t["text"] not in ("", own):
                 idx.setdefault(t["form"], []).append(
                     {"id": rec["id"], "lang": t["lang"], "auto": t["auto"],
-                     "scope": t["scope"], "status": rec["status"], "word": "", "lead": ""})
+                     "scope": t["scope"], "approved": entities.approved(rec), "word": "",
+                     "lead": ""})
     return idx
 
 

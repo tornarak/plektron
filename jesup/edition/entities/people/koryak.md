@@ -1,6 +1,7 @@
 # people:koryak — Koryak
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - geo: langarea:kory1246
 - link: wikipedia:Koryaks
 - link: wikidata:Q281117
@@ -16,15 +17,11 @@
 
 ## aliases: chukchi-materials
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | корякъ | ru | yes | |
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

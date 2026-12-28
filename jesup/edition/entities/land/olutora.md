@@ -1,6 +1,7 @@
 # land:olutora — Olutora
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:kamchatka
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

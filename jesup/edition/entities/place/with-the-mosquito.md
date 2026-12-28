@@ -1,6 +1,7 @@
 # place:with-the-mosquito — With the Mosquito
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:kolyma
 - geo: 68.751808 161.330452
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

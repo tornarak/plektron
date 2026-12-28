@@ -1,6 +1,7 @@
 # source:radloff-1861 — Radloff, Ueber die Sprache der Tschuktschen
 
-- status: ratified
+- by: unrecorded
+- review: ed
 
 ## aliases
 
@@ -8,8 +9,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

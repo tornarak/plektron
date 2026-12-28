@@ -1,6 +1,7 @@
 # taxon:odobenus-rosmarus — Odobenus rosmarus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:pinnipedia
 - link: wikidata:Q40994
 - link: wikipedia:Walrus
@@ -12,16 +13,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | walrus | en | once | |
 | walruses | en | once | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

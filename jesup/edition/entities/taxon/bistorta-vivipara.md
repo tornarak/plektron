@@ -1,6 +1,7 @@
 # taxon:bistorta-vivipara — Bistorta vivipara
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:polygonum
 - link: wikidata:Q768222
 - link: wikipedia:Bistorta_vivipara
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

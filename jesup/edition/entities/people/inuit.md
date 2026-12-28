@@ -1,6 +1,7 @@
 # people:inuit — Inuit
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikipedia:Inuit
 - link: wikidata:Q189975
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

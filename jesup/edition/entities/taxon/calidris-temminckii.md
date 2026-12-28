@@ -1,6 +1,7 @@
 # taxon:calidris-temminckii — Calidris temminckii
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:aves
 - link: wikidata:Q58921
 - link: wikipedia:Temminck's_stint
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

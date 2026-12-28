@@ -1911,8 +1911,9 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 **Does** add one alias row to an entry that exists. The form is written into the file as its key. Parses the file before writing, so a bad `--lang` or a duplicate form fails as a message.
 **Reads** `edition/entities/`, `tei/` when the new form is rule-linkable, and the text of every book a key names. **Writes** the entry, and under `--commit` every page holding the form unlinked, regenerated. **Exit** 0, or 2 on a refusal.
 ```
+--by WHO  who writes it: `ed` for the editor, or `model:NAME`. Required
 --lang CODE  the language the form is a name in, from `harness/langs.py`. Omitted means unstated, which most of the store says and which is a different claim from a wrong code
---auto {yes,once,no}  how widely a rule may link the form: `yes` every occurrence, `once` the first on each page and the rest bare, `no` never and a reader is asked on every hit [no]. On a ratified entry `yes` and `once` license a link, so the corpus pass runs
+--auto {yes,once,no}  how widely a rule may link the form: `yes` every occurrence, `once` the first on each page and the rest bare, `no` never and a reader is asked on every hit [no]. `yes` and `once` license a link once the row is approved, so the corpus pass runs
 --note TEXT  the note cell, shown to a reader — what else the form means, or what kind of spelling it is. Attestation is the card's
 --shared  put the row in `## aliases`, which every text reads, rather than this text's `## aliases: STEM` [off]
 --commit  write it; without this the row is reported and not added
@@ -1922,17 +1923,18 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 **Note** FORM and `--note` are prose under the rule for names (Conventions): `{Kulu'c^i}` for a form in a book's notation, a plain word as itself. A word the book spells two ways is two keys, so each can be an alias.
 **Note** a duplicate form is refused with a message rather than left to `parse`, which refuses a form listed twice and would otherwise break the file this had just written.
 **Note** **`entity new` writes no placeholder row**: with no `--alias` the table is header-only, and the first alias lands directly under it. A row with no form is refused by `parse`, note or not — `entity new` used to write `| | | no | |` so the table had a body, `parse` skipped it as too short to be a row, and 36 stood in the store claiming nothing.
-**Note** **a form on a ratified entry runs `entity ratify`'s page pass**: every page whose text has the form is built again and those that changed are listed. A form no rule may link can still change one, a second claimant turning a name's link into the card that lists both.
+**Note** **an approved form runs `entity approve`'s page pass**: every page whose text has the form is built again and those that changed are listed. A form no rule may link can still change one, a second claimant turning a name's link into the card that lists both. A model's spelling is unapproved, so it changes no page.
 **Note** **a row is reached by every case above its own and by none below**, so the case to key is the *lowest* the book sets — `sables` reaches the `Sables` that opens a sentence and the `SABLES` of a run-in heading, and a second row for either is not a second form but the compositor's line break entering the store. A row keyed capitalized claims only the capitalized page, which is what a proper name wants. `lookup.case_variants` holds the ladder, shared with the lexicon handles; a shape it cannot rank (`Brown Bear`) is reached only as itself. Where the exact spelling is another entity's row, the two **collide** rather than one winning — sentence-initial case is the compositor's and settles nothing, so the hit goes to a reader as a candidate and `entity check` reports the pair.
-**Note** **the trigger is `auto_forms`' own answer** and not its three conditions restated. A form is rule-linkable when exactly one entity claims it, that claim is not `auto: no`, and the entity is ratified; asking whether the form came out of `auto_forms` tests all three at once and cannot drift from them. `once` licenses exactly as `yes` does — the two differ in how many of a page's occurrences take the link, which is `entities.rule_links`' business, not this one's. `licensed: false` — a collision, or an entry still proposed — means no page can change and the pass does not run. A form claimed twice is `entity check`'s to gate, and it does.
+**Note** `licensed` says whether a rule may now link the form: exactly one entity claims it, the claim is not `auto: no`, and both the spelling and its entry are approved (`entities.auto_forms`).
 
-**Note** **a row goes in this text's table unless `--shared` says otherwise.** An entity is ratified once, for the workspace; what a form means is a fact about a book, so a card holds `## aliases`, which every text reads, and one `## aliases: STEM` per text, ratified by its own `- status:` line. A text's table this verb opens starts at `proposed`, whatever the entity's status: ratifying it is that text's act (`entity ratify`, run from it). A form stands in one table of a card, so a form two texts share is one row, in `## aliases` (`docs/edition.md`, "An entity is ratified once; its aliases per text").
+**Note** **a row goes in this text's table unless `--shared` says otherwise**, since what a form means is a fact about a book. A form two texts share is one row, in `## aliases` (`docs/edition.md`, "An entry says who wrote it and who has read it").
 
 ### entity new ID
-**Does** scaffold an entry at `status: proposed`. Nothing mints one ratified — a form a rule may link has to have been read by a human first, and `entity ratify` is that act. Parses the result before writing, so a bad `--within` fails as a message rather than as a file.
+**Does** scaffold an entry, its `by` whoever writes it: the editor's own is approved, a model's is read by nobody yet. Parses the result before writing, so a bad `--within` fails as a message rather than as a file.
 **Reads** — **Writes** `edition/entities/<class>/<slug>.md` under `--commit`. **Exit** 0, or 1 if the entry already exists.
 **Note** **there is no `--since`.** Both stores carried one — the page whose reading prompted the entry — required on the argument that an apparatus store which cannot be traced back to a page is unauditable. That argument was right and its answer got better: the card derives *every* page the entry is attested on, from the corpus, on every load. **A `since:` is satisfied by typing a plausible ref and a derived attestation list is not**, so the field was the weaker witness while keeping out entries the book plainly contains whose attesting page is not transcribed yet. `entity occurrences --all` is where an unwitnessed entry shows now, as a row reading 0 and 0.
 ```
+--by WHO  who writes it: `ed` for the editor, or `model:NAME`. Required
 --canonical NAME  the display name, written into the heading. Not an alias unless you also pass it as one. Required
 --alias FORM  a form that means this entity, added at `auto: no`. Repeatable. Raising one to `auto: once` or `auto: yes` is a separate act, in the file or the browser, because it licenses a link nobody will be asked about. A form in a book's notation is `{key}`; one no book prints, `{=…}`
 --lang CODE  the language every `--alias` on this run is a name in. Left off, they are filed with the language unstated
@@ -1973,7 +1975,7 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 ```
 
 ### entity list
-**Does** every entry — id, status, canonical name, alias and auto-alias counts. Proposed first: the list is read as a worklist more often than as a census.
+**Does** every entry — id, who wrote it and who has read it, canonical name, alias and auto-alias counts. Unapproved first: the list is read as a worklist more often than as a census.
 **Reads** `edition/entities/`. **Writes** — **Exit** 0.
 ```
 --root --json --toon --pager
@@ -2001,7 +2003,7 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 
 ### entity sigla
 **Does** carries `Authorities Quoted`'s printed sigla onto the `source:` entries — as the entry's name, and as alias rows. **The siglum is how the book names a work**: a footnote sets `Maydell, I`, and the entry was called `Maydell 1893`, a string printed nowhere in the volume. Adds and renames; never removes a row a human wrote.
-**Reads** `edition/authorities.json`, `edition/entities/`. **Writes** the `source:` entries under `--commit`, plus every page an added `auto` form links, exactly as `entity ratify` does. **Exit** 0.
+**Reads** `edition/authorities.json`, `edition/entities/`. **Writes** the `source:` entries under `--commit`, plus every page an added `auto` form links, exactly as `entity approve` does. **Exit** 0.
 ```
 --commit  write them; without this every change is reported and none made
 --root --json --toon --pager
@@ -2010,20 +2012,20 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 **Note** **a bare surname is raised to `auto: yes` where no other entry claims it, and never renames.** Where a `person:` claims it too (`person:wrangell`), the alias table cannot decide — an alias is a context-free string match — so the row stays `no` and `citations.py` links `Wrangell, p. 338` on the locator. Where the book only ever quotes the man there is no person entry (`docs/edition.md`), the surname is the work's alone, and an existing row at `no` with an empty note is raised; a row carrying a note is a ruling and stands. The rename follows from what a siglum is worth as a heading rather than from ambiguity: `Maydell, I` says which work, `Steller` does not, so a surname never renames. `Boas, Central Eskimo` is claimed by one entry, so it links whole by the ordinary alias rule with no citation evidence needed.
 **Note** `auto` is `yes` only where nothing else in the store already claims the form — `entity check`'s own rule, applied before the row is written rather than left for it to catch afterwards.
 
-### entity ratify ID...
-**Does** `proposed` → `ratified` for the entry and for this text's alias table (`## aliases: STEM`), whichever was still proposed, **and regenerates every page that ratification licenses a link on**. The entry's status is the workspace's; the table's is this text's, so ratifying from one book licenses no other book's rows. **The human act**, and the only thing that lets a rule link the entry's forms without asking — so it means the entry has been read against the pages it claims, not that it looks plausible.
+### entity approve ID...
+**Does** the editor's yes: `review: ed` on the entry and on every spelling this text sees, **and every page that licenses a link on is built again**. Another text's spellings keep the marks they had. **The human act**, and the only thing that lets a rule link the entry's forms without asking.
 **Reads** `edition/entities/`, `tei/`. **Writes** the named files and every page that gained a link, under `--commit`. **Exit** 0.
 ```
 --commit
 --root --json --toon --pager
 ```
-**Note** the page pass is why this is one act and not two. `tei generate` links every auto form the store held *when it ran*, so an entry ratified afterwards would leave plain text on every page built before, invisibly, because `tei validate` re-derives the links a page *has*. Both directions are checked: validate reports the gap as a worklist line, and this closes it.
-**Note** **every page whose text has a name of the entry is built again, linked there or not**, and those that changed are listed under `pages this changes`; without `--commit` they are built in memory and compared. A link another entry held becomes a card listing both, so looking for unlinked names alone would leave it. A page that cannot be rebuilt (no `gt/ocr/`) is listed and fails nothing: ratifying an entry is not the act that should fail because a derived file will not build.
-**Note** without `--commit` the page rows are a preview of what ratifying would apply, computed against the store as it would be.
-**Note** **a card's id ratifies its account** (`disambig:tannit`): the card file's `- status:` goes `proposed` → `ratified`, one status for the card and not one per text, since an account licenses no rule. No page follows, and a card with no file is refused before anything is written. The card's button in the browser is the same act.
+**Note** the page pass is why this is one act and not two. `tei generate` links every auto form the store held *when it ran*, so an entry approved afterwards would leave plain text on every page built before, invisibly, because `tei validate` re-derives the links a page *has*. Both directions are checked: validate reports the gap as a worklist line, and this closes it.
+**Note** **every page whose text has a name of the entry is built again, linked there or not**, and those that changed are listed under `pages this changes`; without `--commit` they are built in memory and compared. A link another entry held becomes a card listing both, so looking for unlinked names alone would leave it. A page that cannot be rebuilt (no `gt/ocr/`) is listed and fails nothing: approving an entry is not the act that should fail because a derived file will not build.
+**Note** without `--commit` the page rows are a preview of what approving would apply, computed against the store as it would be.
+**Note** **a card's id approves its account** (`disambig:tannit`). An account licenses no rule, so no page follows, and a card with no file is refused before anything is written. The card's button in the browser is the same act.
 
 ### entity occurrences [ID...]
-**Does** where an entity appears, by two routes: the `@ref` links already in `tei/`, and the alias hits nobody has linked. The second is the interesting half — a large unlinked count on a ratified entity means pages generated before the entry was ratified, and `tei generate` will link them on the next run. Measurement; never gates.
+**Does** where an entity appears, by two routes: the `@ref` links already in `tei/`, and the alias hits nobody has linked. The second is the interesting half — a large unlinked count on an approved entity means pages generated before the entry was approved, and `tei generate` will link them on the next run. Measurement; never gates.
 **Reads** `edition/entities/`, `tei/`. **Writes** — **Exit** 0.
 **Note** **`tei/`, every page.** `entities.occurrences` takes its page list from its caller; this action and the reading view pass the same one.
 ```

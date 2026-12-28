@@ -1,6 +1,7 @@
 # place:ryrkaypiy — Ryrkaypiy
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukotka
 - geo: 68.9177 -179.4841
 - link: wikidata:Q1849898
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

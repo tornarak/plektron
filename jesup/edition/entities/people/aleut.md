@@ -1,6 +1,7 @@
 # people:aleut — Aleut
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - geo: langarea:aleu1260
 - link: wikidata:Q191710
 - link: wikipedia:Aleuts
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

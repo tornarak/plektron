@@ -6,7 +6,8 @@ from harness.cli import main
 CARD = """\
 # place:markovo — Markovo
 
-- status: proposed
+- by: ed
+- review: mz
 
 A village.
 

@@ -1,6 +1,7 @@
 # source:spencer-sociology — Spencer, Principles of Sociology
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: spencer
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

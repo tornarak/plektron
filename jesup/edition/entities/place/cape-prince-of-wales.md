@@ -1,6 +1,7 @@
 # place:cape-prince-of-wales — Cape Prince of Wales
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:alaska
 - geo: 65.5948 -168.092
 - link: geonames:5872091
@@ -13,8 +14,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

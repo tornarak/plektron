@@ -1,6 +1,7 @@
 # being:small-pox — Small-pox
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q12214
 - link: wikipedia:Smallpox
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

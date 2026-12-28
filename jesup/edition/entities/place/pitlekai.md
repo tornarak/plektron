@@ -1,6 +1,7 @@
 # place:pitlekai — Pitlekai
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukotka
 - geo: 67.08 -173.38
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # river:chaun — Chaun
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukotka
 - geo: watershed:chaun
 - link: wikipedia:Chaun
@@ -13,8 +14,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Chaun | | once | |
@@ -23,8 +22,6 @@
 | Chaun tundra | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

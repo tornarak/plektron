@@ -1,6 +1,7 @@
 # taxon:sterna-hirundo — Sterna hirundo
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:aves
 - link: wikidata:Q18875
 - link: wikipedia:Common_tern
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

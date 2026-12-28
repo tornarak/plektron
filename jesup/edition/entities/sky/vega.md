@@ -1,6 +1,7 @@
 # sky:vega — Vega
 
-- status: ratified
+- by: unrecorded
+- review: ed
 
 ## aliases
 
@@ -9,16 +10,12 @@
 
 ## aliases: chukchi-materials
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Вега | ru | yes | |
 | {chukchi-materials:Ja'al_0-l_0a'u~t} | ckt | yes | |
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

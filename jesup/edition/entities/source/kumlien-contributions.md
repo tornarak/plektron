@@ -1,6 +1,7 @@
 # source:kumlien-contributions — Kumlien, Contributions
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: kumlien
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

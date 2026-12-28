@@ -9,7 +9,7 @@ import pytest
 from conftest import write_project
 
 from harness import cli
-from harness.entities import alias_index, auto_forms, load, ratify_text
+from harness.entities import alias_index, approve_text, auto_forms, load
 from harness.layout import (
     ProjectError,
     bare_own_citations,
@@ -145,33 +145,27 @@ def test_two_texts_sharing_a_stem_are_found(tmp_path):
 
 
 def test_an_alias_table_licenses_the_rule_on_its_own_text_only(tmp_path):
-    """The identity is ratified once, for the workspace; what a form means is a fact about
-    a book. Ratifying from a book ratifies its own table."""
+    """What a form means is a fact about a book, and approving from a book approves its own
+    table."""
     chukchi, koryak = _workspace_with(tmp_path, "chukchi", "koryak")
     f = tmp_path / "ws" / "edition" / "entities" / "place" / "markova.md"
     f.parent.mkdir(parents=True)
     head = "| form | lang | auto | note |\n|---|---|---|---|\n"
-    f.write_text("# place:markova — Markova\n\n- status: ratified\n\n## aliases\n\n"
-                 f"{head}| Markovo | | yes | |\n\n## aliases: chukchi\n\n- status: ratified\n\n"
-                 f"{head}| Markova | | yes | |\n\n## aliases: koryak\n\n- status: proposed\n\n"
-                 f"{head}| Маркова | ru | yes | |\n", encoding="utf-8")
+    f.write_text("# place:markova — Markova\n\n- by: ed\n- review: ed\n\n## aliases\n\n"
+                 f"{head}| Markovo | | yes | |\n\n## aliases: chukchi\n\n"
+                 f"{head}| Markova | | yes | |\n\n## aliases: koryak\n\n"
+                 "| form | lang | auto | note | by | review |\n|---|---|---|---|---|---|\n"
+                 "| Маркова | ru | yes | | model:a | mz |\n", encoding="utf-8")
     assert auto_forms(alias_index(load(chukchi))) == {
         "Markova": "place:markova", "Markovo": "place:markova"}
-    assert load(koryak)["place:markova"]["status"] == "ratified"
+    assert load(koryak)["place:markova"]["review"] == "ed"
     assert auto_forms(alias_index(load(koryak))) == {"Markovo": "place:markova"}
 
-    f.write_text(ratify_text(f.read_text(encoding="utf-8"), koryak), encoding="utf-8")
-    assert f.read_text(encoding="utf-8").count("- status: ratified\n") == 3
+    f.write_text(approve_text(f.read_text(encoding="utf-8"), koryak), encoding="utf-8")
+    assert f.read_text(encoding="utf-8").count("| model:a | ed |") == 1
     assert auto_forms(alias_index(load(koryak))) == {
         "Markovo": "place:markova", "Маркова": "place:markova"}
-    assert ratify_text(f.read_text(encoding="utf-8"), koryak) == f.read_text(encoding="utf-8")
-
-
-def test_a_ratification_that_names_a_text_is_refused_with_the_new_shape(tmp_path):
-    from harness.entities import Malformed, parse
-    with pytest.raises(Malformed, match="aliases: chukchi"):
-        parse("# place:x — X\n\n- status: ratified chukchi\n\n## aliases\n\n"
-              "| form | lang | auto | note |\n|---|---|---|---|\n")
+    assert approve_text(f.read_text(encoding="utf-8"), koryak) == f.read_text(encoding="utf-8")
 
 
 def test_a_sites_prefix_comes_from_its_folders(tmp_path):
@@ -291,8 +285,8 @@ def test_a_stem_that_prefixes_another_is_not_that_other(tmp_path):
 
     f = tmp_path / "ws" / "edition" / "entities" / "place" / "markova.md"
     f.parent.mkdir(parents=True)
-    f.write_text("# place:markova — Markova\n\n- status: ratified\n\n"
-                 "## aliases: chukchi-materials\n\n- status: ratified\n\n"
+    f.write_text("# place:markova — Markova\n\n- by: ed\n- review: ed\n\n"
+                 "## aliases: chukchi-materials\n\n"
                  "| form | lang | auto | note |\n|---|---|---|---|\n| Маркова | ru | yes | |\n",
                  encoding="utf-8")
     assert load(chukchi)["place:markova"]["aliases"] == []

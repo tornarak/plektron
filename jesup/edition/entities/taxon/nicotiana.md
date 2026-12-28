@@ -1,6 +1,7 @@
 # taxon:nicotiana — Nicotiana
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:plantae
 - link: wikidata:Q851829
 - link: wikipedia:Nicotiana
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

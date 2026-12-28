@@ -1,6 +1,7 @@
 # taxon:lepus — Lepus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:mammalia
 - link: wikidata:Q46076
 - link: wikipedia:Hare
@@ -12,8 +13,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | hare | en | once | |
@@ -21,8 +20,6 @@
 | polar hare | en | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

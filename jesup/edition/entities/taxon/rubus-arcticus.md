@@ -1,6 +1,7 @@
 # taxon:rubus-arcticus — Rubus arcticus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:rubus
 - link: wikidata:Q210330
 - link: wikipedia:Rubus_arcticus
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

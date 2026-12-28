@@ -759,7 +759,7 @@ def _record(rec: dict, store: dict, held: set[str], own: str, works: dict[str, d
     says of it, where it is, what it belongs to, who else describes it, and what its card
     shows."""
     _, tag, naming = _RECORDS.get(rec["class"], _PLAIN)
-    rank = "#ed" if rec["status"] == "ratified" else "#llm"
+    rank = "#ed" if rec["review"] == "ed" else "#llm"
     el = _make(tag, id=targets.entity_id(rec["id"]), resp=rank)
     if tag in ("org", "place"):
         el.set("type", rec["class"])

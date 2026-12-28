@@ -1,6 +1,7 @@
 # source:pilgrim-1887 — Russian Pilgrim 1887
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: pilgrim1887
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

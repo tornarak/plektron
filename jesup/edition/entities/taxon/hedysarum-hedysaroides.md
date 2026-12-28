@@ -1,6 +1,7 @@
 # taxon:hedysarum-hedysaroides — Hedysarum hedysaroides
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:plantae
 - link: wikidata:Q149869
 - link: wikipedia:Hedysarum_hedysaroides
@@ -12,15 +13,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Hedisarum obscurum | la | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

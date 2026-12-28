@@ -1,6 +1,7 @@
 # source:bogoras-1902 — Bogoras, Anthropologist
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: bogoras1902
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

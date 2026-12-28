@@ -1,6 +1,7 @@
 # river:yeropol — Yeropol
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:anadyr
 - geo: watershed:yeropol
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # place:ostrovnoye — Ostrovnoye
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:maliy-anyuy
 - geo: 68.1104 164.175
 - link: geonames:2122356
@@ -12,8 +13,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Ostrovnoye | | yes | |
@@ -22,8 +21,6 @@
 | Anui fair | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # place:cape-chukotsky — Cape Chukotsky
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukchi-peninsula
 - geo: 64.2667 -173.067
 - link: wikipedia:Cape_Chukotsky
@@ -13,15 +14,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Cape Chukotsky | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

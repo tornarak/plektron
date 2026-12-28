@@ -1,6 +1,7 @@
 # taxon:histriophoca-fasciata — Histriophoca fasciata
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:phocidae
 - link: wikidata:Q754895
 - link: wikipedia:Ribbon_seal
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

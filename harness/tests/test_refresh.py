@@ -27,7 +27,7 @@ def book(tmp_path):
     """One page that can be built, naming Markova twice, the second time over a line end."""
     write_stores(tmp_path, REF, [("MainZone-P", lines_at(
         ["He left Markova in June, and came to Mar-", "kova again with a raven."]))])
-    entry(tmp_path, "place:markovo", canonical="Markovo", status="ratified",
+    entry(tmp_path, "place:markovo", canonical="Markovo", review="ed",
           aliases=[("Markova", True)])
     gen.generate(REF, tmp_path)
     return tmp_path
@@ -55,7 +55,7 @@ def test_a_link_taken_out_is_the_link_named(book):
 
 
 def test_an_entry_ratified_since_is_named(book):
-    entry(book, "taxon:corvus-corax", canonical="Raven", status="ratified",
+    entry(book, "taxon:corvus-corax", canonical="Raven", review="ed",
           aliases=[("raven", True)])
     said, = behind(book)
     assert "raven → taxon:corvus-corax" in said and "Markova" not in said
@@ -71,7 +71,7 @@ def test_a_page_the_stores_build_differently_says_so_where_no_link_is_missing(bo
 def test_a_name_already_linked_is_rebuilt_when_a_second_entry_claims_it(book):
     """The link becomes the card listing both. Looking only for names with no link would
     leave the page naming one of the two."""
-    entry(book, "river:markova", canonical="Markova", status="ratified",
+    entry(book, "river:markova", canonical="Markova", review="ed",
           aliases=[("Markova", True)])
     assert refresh_pages(book, entities.load(book), ["river:markova"]) == [REF]
     page = gen.gen_path(REF, book).read_text("utf-8")
@@ -83,7 +83,7 @@ def test_a_page_that_names_the_entry_and_does_not_change_is_not_listed(book):
 
 
 def test_a_name_is_found_in_a_correction_and_beside_one(tmp_path):
-    entry(tmp_path, "water:kuluchi", canonical="Kuluchi", status="ratified",
+    entry(tmp_path, "water:kuluchi", canonical="Kuluchi", review="ed",
           aliases=[("Kuluchi Bay", True)])
     store = entities.load(tmp_path)
     for body in ("<choice><sic>Kulucin</sic><corr>Kuluchi</corr></choice> Bay",
@@ -100,8 +100,8 @@ def _page(root, ref, body):
     return p
 
 
-def test_both_ways_of_ratifying_regenerate_the_same_pages(tmp_path, monkeypatch):
-    """`harness entity ratify` and the click in the reading view. Neither edits a page
+def test_both_ways_of_approving_regenerate_the_same_pages(tmp_path, monkeypatch):
+    """`harness entity approve` and the click in the reading view. Neither edits a page
     in place."""
     from types import SimpleNamespace
 
@@ -114,14 +114,14 @@ def test_both_ways_of_ratifying_regenerate_the_same_pages(tmp_path, monkeypatch)
                         called.append((root.name, ref)) or WROTE)
 
     def fresh(root):
-        entry(root, "place:markovo", status="proposed", canonical="Markovo",
+        entry(root, "place:markovo", review="mz", canonical="Markovo",
               aliases=[("Markova", True)])
         return _page(root, "1-021", "<p>He left Markova in June.</p>")
 
     cli_root = write_project(tmp_path / "cli")
     page = fresh(cli_root)
     before = page.read_text(encoding="utf-8")
-    _entity.run_ratify(SimpleNamespace(
+    _entity.run_approve(SimpleNamespace(
         root=cli_root, idents=["place:markovo"], all=False, commit=True,
         json=False, toon=False, pager=False))
     assert page.read_text(encoding="utf-8") == before        # not edited
@@ -133,16 +133,16 @@ def test_both_ways_of_ratifying_regenerate_the_same_pages(tmp_path, monkeypatch)
     assert called == [("cli", "1-021"), ("web", "1-021")]
 
 
-def test_a_report_only_ratify_writes_nothing(tmp_path):
+def test_a_report_only_approve_writes_nothing(tmp_path):
     from types import SimpleNamespace
 
     from harness.cli import _entity
 
-    entry(tmp_path, "place:markovo", status="proposed", canonical="Markovo",
+    entry(tmp_path, "place:markovo", review="mz", canonical="Markovo",
           aliases=[("Markova", True)])
     page = _page(tmp_path, "1-021", "<p>He left Markova in June.</p>")
     before = page.read_text(encoding="utf-8")
-    _entity.run_ratify(SimpleNamespace(
+    _entity.run_approve(SimpleNamespace(
         root=tmp_path, idents=["place:markovo"], all=False, commit=False,
         json=False, toon=False, pager=False))
     assert page.read_text(encoding="utf-8") == before
@@ -152,7 +152,7 @@ def test_the_endpoint_names_the_pages_it_regenerated(tmp_path):
     """So that "it linked nothing" does not look like "it did not run"."""
     from harness import edition_ui
 
-    entry(tmp_path, "place:markovo", status="proposed", canonical="Markovo",
+    entry(tmp_path, "place:markovo", review="mz", canonical="Markovo",
           aliases=[("Markova", True)])
     _page(tmp_path, "1-021", "<p>nothing about it here.</p>")
     p = _page(tmp_path, "1-035", "<p>He left Markova in June.</p>")
@@ -166,7 +166,7 @@ def test_the_endpoint_names_the_pages_it_regenerated(tmp_path):
 def test_a_page_is_rebuilt_and_never_edited(tmp_path, monkeypatch):
     """A link added in place would stand beside the generator's comment that the entry
     is still `proposed`; `tei generate` rebuilds both."""
-    entry(tmp_path, "place:markovo", status="ratified", canonical="Markovo",
+    entry(tmp_path, "place:markovo", review="ed", canonical="Markovo",
           aliases=[("Markova", True)])
     d = tmp_path / "tei"
     d.mkdir(parents=True)
@@ -187,7 +187,7 @@ def test_a_page_is_rebuilt_and_never_edited(tmp_path, monkeypatch):
 
 
 def test_refresh_pages_writes_nothing_when_asked_not_to(tmp_path, monkeypatch):
-    entry(tmp_path, "place:markovo", status="ratified", canonical="Markovo",
+    entry(tmp_path, "place:markovo", review="ed", canonical="Markovo",
           aliases=[("Markova", True)])
     d = tmp_path / "tei"
     d.mkdir(parents=True)
@@ -207,7 +207,7 @@ def test_refresh_pages_writes_nothing_when_asked_not_to(tmp_path, monkeypatch):
 def _args(root, **kw):
     from types import SimpleNamespace
 
-    return SimpleNamespace(root=root, json=False, toon=False, pager=False,
+    return SimpleNamespace(root=root, by="ed", json=False, toon=False, pager=False,
                            **{"commit": False, "shared": True, **kw})
 
 
@@ -230,7 +230,7 @@ def test_an_auto_alias_on_a_ratified_entry_regenerates_the_pages_it_licenses(
         tmp_path, monkeypatch):
     """An `auto: yes` form added to a ratified entry widens what a rule may link, as
     ratifying does."""
-    entry(tmp_path, "place:markovo", status="ratified", canonical="Markovo",
+    entry(tmp_path, "place:markovo", review="ed", canonical="Markovo",
           aliases=[("Markova", True)])
     _page(tmp_path, "1-021", "<p>He left Markovo in June.</p>")
     called = []
@@ -241,7 +241,7 @@ def test_an_auto_alias_on_a_ratified_entry_regenerates_the_pages_it_licenses(
 
 
 def test_a_report_only_alias_writes_neither_the_entry_nor_a_page(tmp_path):
-    p = entry(tmp_path, "place:markovo", status="ratified",
+    p = entry(tmp_path, "place:markovo", review="ed",
               canonical="Markovo", aliases=[("Markova", True)])
     page = _page(tmp_path, "1-021", "<p>He left Markovo in June.</p>")
     before = (p.read_text(encoding="utf-8"), page.read_text(encoding="utf-8"))
@@ -252,7 +252,7 @@ def test_a_report_only_alias_writes_neither_the_entry_nor_a_page(tmp_path):
 
 def test_an_alias_that_licenses_nothing_runs_no_pass(tmp_path, monkeypatch):
     """The trigger is `auto_forms`' answer, and this entry is only proposed."""
-    entry(tmp_path, "place:markovo", status="proposed", canonical="Markovo",
+    entry(tmp_path, "place:markovo", review="mz", canonical="Markovo",
           aliases=[("Markova", True)])
     _page(tmp_path, "1-021", "<p>He left Markovo in June.</p>")
     called = []
@@ -264,7 +264,7 @@ def test_an_alias_that_licenses_nothing_runs_no_pass(tmp_path, monkeypatch):
 
 def test_an_auto_alias_regenerates_the_drafts_that_print_it(tmp_path,
                                                             monkeypatch):
-    entry(tmp_path, "place:markovo", status="ratified", canonical="Markovo",
+    entry(tmp_path, "place:markovo", review="ed", canonical="Markovo",
           aliases=[("Markova", True)])
     _draft(tmp_path, "1-035", "<p>He left Markovo in June.</p>")
     called = []
@@ -278,7 +278,7 @@ def test_a_rename_rebuilds_the_drafts_holding_the_old_ref(tmp_path,
                                                           monkeypatch):
     from harness.cli import _entity
 
-    entry(tmp_path, "place:markovo", status="ratified", canonical="Markovo")
+    entry(tmp_path, "place:markovo", review="ed", canonical="Markovo")
     _draft(tmp_path, "1-035",
            '<p><rs ref="place:markovo" resp="#mz">Markova</rs></p>')
     called = []
@@ -295,7 +295,7 @@ def test_a_rename_rebuilds_the_drafts_holding_the_old_ref(tmp_path,
 def test_a_report_only_rename_rebuilds_nothing(tmp_path, monkeypatch):
     from harness.cli import _entity
 
-    entry(tmp_path, "place:markovo", status="ratified", canonical="Markovo")
+    entry(tmp_path, "place:markovo", review="ed", canonical="Markovo")
     _draft(tmp_path, "1-035",
            '<p><rs ref="place:markovo" resp="#mz">Markova</rs></p>')
     called = []
@@ -311,7 +311,7 @@ def test_a_draft_the_generator_will_not_build_does_not_fail_the_rename(
     from harness.cli import _entity
     from harness.generate import Unready
 
-    entry(tmp_path, "place:markovo", status="ratified", canonical="Markovo")
+    entry(tmp_path, "place:markovo", review="ed", canonical="Markovo")
     _draft(tmp_path, "1-035",
            '<p><rs ref="place:markovo" resp="#mz">Markova</rs></p>')
 
@@ -327,7 +327,7 @@ def test_a_draft_the_generator_will_not_build_does_not_fail_the_rename(
 def test_an_alias_row_has_no_double_space_in_any_cell(tmp_path):
     """`corpus normalize` reads two spaces as sentence spacing (`keying_spec.md` §2.9),
     so an empty cell is `| |`."""
-    p = entry(tmp_path, "place:markovo", status="ratified", canonical="Markovo")
+    p = entry(tmp_path, "place:markovo", review="ed", canonical="Markovo")
     for form, kw in (("Markova", {"lang": "ckt", "auto": "yes", "note": ""}),
                      ("Markovskoye", {"lang": "", "auto": "no", "note": ""}),
                      ("Markovo", {"lang": "ru", "auto": "no", "note": "1-021"})):
@@ -339,7 +339,7 @@ def test_an_alias_row_has_no_double_space_in_any_cell(tmp_path):
     assert "| Markovo | ru | no | 1-021 |" in text
 
 
-def test_a_report_only_ratify_lists_the_pages_a_text_tables_forms_reach(tmp_path, capsys):
+def test_a_report_only_approve_lists_the_pages_a_text_tables_forms_reach(tmp_path, capsys):
     """The table is still `proposed` when the preview runs; pages are found by every
     alias form, licensed or not."""
     from types import SimpleNamespace
@@ -348,13 +348,13 @@ def test_a_report_only_ratify_lists_the_pages_a_text_tables_forms_reach(tmp_path
     from harness.layout import stem
 
     root = write_project(tmp_path)
-    p = entry(root, "place:markovo", status="proposed", canonical="Markovo")
+    p = entry(root, "place:markovo", review="mz", canonical="Markovo")
     p.write_text(p.read_text(encoding="utf-8").replace(
-        "\n## gloss", f"\n## aliases: {stem(root)}\n\n- status: proposed\n\n"
+        "\n## gloss", f"\n## aliases: {stem(root)}\n\n"
                       "| form | lang | auto | note |\n|---|---|---|---|\n"
                       "| Markova | | yes | |\n\n## gloss"), encoding="utf-8")
     _page(root, "1-021", "<p>He left Markova in June.</p>")
-    _entity.run_ratify(SimpleNamespace(
+    _entity.run_approve(SimpleNamespace(
         root=root, idents=["place:markovo"], all=False, commit=False,
         json=False, toon=False, pager=False))
     shown = capsys.readouterr().out

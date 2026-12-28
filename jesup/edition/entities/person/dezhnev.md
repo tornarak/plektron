@@ -1,6 +1,7 @@
 # person:dezhnev — Semyon Dezhnev
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q333210
 - link: wikipedia:Semyon_Dezhnev
 
@@ -11,8 +12,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Deshneff | | yes | Part I's spelling |
@@ -20,8 +19,6 @@
 | Deshnev | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

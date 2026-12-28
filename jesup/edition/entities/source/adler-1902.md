@@ -1,6 +1,7 @@
 # source:adler-1902 — Adler, II
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: adler1902
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # river:small-chukchee-river — Small Chukchee River
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:northeast-siberia
 - geo: watershed:protoka-chukochya-or-small-chukchee
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

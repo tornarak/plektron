@@ -37,7 +37,7 @@ def client(tmp_path):
 
     from harness.web import Sessions, create_app
 
-    entry(tmp_path, "place:markova", status="ratified",
+    entry(tmp_path, "place:markova", review="ed",
           aliases=[("Markova", True)])
     page(tmp_path, "1-021", '<pb n="1"/><p>At Markova.</p>')
     (tmp_path / "edition").mkdir(exist_ok=True)

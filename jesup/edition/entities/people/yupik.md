@@ -1,6 +1,7 @@
 # people:yupik — Yupik
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - geo: langarea:cent2127
 - geo: langarea:paci1278
 - link: wikipedia:Yupik_peoples
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

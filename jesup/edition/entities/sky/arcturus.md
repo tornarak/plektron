@@ -1,6 +1,7 @@
 # sky:arcturus — Arcturus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 
 ## aliases
 
@@ -10,16 +11,12 @@
 
 ## aliases: chukchi-materials
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Арктуръ | ru | yes | |
 | {chukchi-materials:Ja'no_1t-l_0a'u~t} | ckt | yes | |
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

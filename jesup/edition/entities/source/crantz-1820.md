@@ -1,6 +1,7 @@
 # source:crantz-1820 — Crantz, History of Greenland
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: crantz1820
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # people:naukans — Naukans
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: people:siberian-yupik
 - geo: place:naukan
 - geo: place:dezhnyovo
@@ -14,8 +15,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # taxon:ovis — Ovis
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:mammalia
 - link: wikidata:Q22724
 - link: wikipedia:Ovis
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

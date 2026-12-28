@@ -104,12 +104,12 @@ def test_a_name_the_table_does_not_hold_resolves_to_nothing():
 
 # ------------------------------------------------------- the second lookup
 
-def test_the_work_must_be_one_ratified_entry():
+def test_the_work_must_be_one_entry():
     store = {
-        "source:nelson-1899": {"authority": "nelson1899", "status": "ratified"},
-        "source:draft": {"authority": "dall1870", "status": "proposed"},
-        "source:one": {"authority": "boas1888", "status": "ratified"},
-        "source:two": {"authority": "boas1888", "status": "ratified"},
+        "source:nelson-1899": {"authority": "nelson1899", "review": "ed"},
+        "source:draft": {"authority": "dall1870", "review": "mz"},
+        "source:one": {"authority": "boas1888", "review": "ed"},
+        "source:two": {"authority": "boas1888", "review": "ed"},
     }
     assert citations.work_of("nelson1899", store) == "source:nelson-1899"
     assert citations.work_of("dall1870", store) == ""

@@ -1,6 +1,7 @@
 # river:oloi — Oloi
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:kolyma
 - geo: watershed:oloi
 
@@ -11,15 +12,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Oloi | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

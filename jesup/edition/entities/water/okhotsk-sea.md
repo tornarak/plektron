@@ -1,6 +1,7 @@
 # water:okhotsk-sea — Sea of Okhotsk
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:russian-far-east
 - geo: marine:okhotsk-sea
 - geo: marine:shelikhov-gulf
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

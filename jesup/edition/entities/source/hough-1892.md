@@ -1,6 +1,7 @@
 # source:hough-1892 — Hough, Fire-Making
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: hough1892
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # disambig:eskimo
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - title: Eskimo
 - members: people:yupik people:inupiat people:eskimo
 

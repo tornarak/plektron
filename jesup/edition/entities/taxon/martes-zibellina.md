@@ -1,6 +1,7 @@
 # taxon:martes-zibellina — Martes zibellina
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:mustelidae
 - link: wikidata:Q26423
 - link: wikipedia:Sable
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

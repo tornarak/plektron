@@ -1,6 +1,7 @@
 # source:mortillet-prehistorique — Mortillet, Le Préhistorique
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q51376445
 - link: url:https://archive.org/details/leprehistoriquea00mort
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

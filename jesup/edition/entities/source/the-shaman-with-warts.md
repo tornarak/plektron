@@ -1,6 +1,7 @@
 # source:the-shaman-with-warts — The Shaman with Warts
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: source:bogoras-1900
 - link: text:bogoras-materials/n82
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

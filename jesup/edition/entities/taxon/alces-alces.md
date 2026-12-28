@@ -1,6 +1,7 @@
 # taxon:alces-alces — Alces alces
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:mammalia
 - link: wikidata:Q35517
 - link: wikipedia:Moose
@@ -12,8 +13,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | elk | en | yes | the moose, which chukchi-2-017 prints |
@@ -21,8 +20,6 @@
 | moose | en | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

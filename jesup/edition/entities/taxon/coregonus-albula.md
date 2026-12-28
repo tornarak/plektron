@@ -1,6 +1,7 @@
 # taxon:coregonus-albula — Coregonus albula
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:coregonus
 - link: wikidata:Q754061
 - link: wikipedia:Coregonus_albula
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

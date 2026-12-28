@@ -1,6 +1,7 @@
 # sky:aldebaran — Aldebaran
 
-- status: ratified
+- by: unrecorded
+- review: ed
 
 ## aliases
 
@@ -9,16 +10,12 @@
 
 ## aliases: chukchi-materials
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Альдебаран | ru | yes | |
 | {chukchi-materials:c_1e'l_0g_1o_1-ma'k_1om} | ckt | yes | |
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # source:hough-1895 — Hough, Armour
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: hough1895
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

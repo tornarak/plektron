@@ -1,6 +1,7 @@
 # place:zashiversk — Zashiversk
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:indigirka
 - geo: 67.45 142.617
 - link: geonames:2119377
@@ -14,15 +15,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Sashiversk | | yes | the book's spelling |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

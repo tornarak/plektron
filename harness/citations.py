@@ -54,11 +54,11 @@ def cited(name: str, after: str, rows: Iterable[dict], pats: Patterns) -> str:
 
 
 def work_of(key: str, store: dict) -> str:
-    """The single ratified `source:` entry that *is* that work, or `""`.
+    """The single approved `source:` entry that *is* that work, or `""`.
 
     Two entries claiming one authority resolve to nothing, rather than to whichever came
     first. `entity new --authority` writes the field.
     """
     hits = [eid for eid, rec in store.items()
-            if rec.get("authority") == key and rec.get("status") == "ratified"]
+            if rec.get("authority") == key and rec.get("review") == "ed"]
     return hits[0] if len(hits) == 1 else ""

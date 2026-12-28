@@ -1,6 +1,7 @@
 # river:shchuchya — Shchuchya
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:anadyr
 - geo: watershed:shchuchya-or-pike
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

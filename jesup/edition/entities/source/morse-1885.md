@@ -1,6 +1,7 @@
 # source:morse-1885 — Morse 1885
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: morse1885
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

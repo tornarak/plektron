@@ -1,6 +1,7 @@
 # place:podkagernoye — Podkagernoye
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:kamchatka
 - geo: 60.2833 161.967
 - link: geonames:2121996
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

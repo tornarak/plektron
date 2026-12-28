@@ -1,6 +1,7 @@
 # taxon:balaena-mysticetus — Balaena mysticetus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:cetacea
 - link: wikidata:Q174652
 - link: wikipedia:Bowhead_whale
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # source:neimann-1871 — Neimann 1871
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: neimann1871
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -31,7 +31,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `ruling patch --commit` |
 | `rulings/` | the rulings database, the workspace's (`rulings_db.py`): the judgements `tei generate` joins, one table per kind, keyed by what each judges. No branch holds it: Dolt tracks it, in the git remote under a ref of its own (`ruling push`) | every `ruling` write, `ruling create --commit`, `ruling pull --commit`, `translation note --commit` |
-| `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity ratify --commit`, `edition serve` |
+| `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity approve --commit`, `edition serve` |
 | `edition/annotations/` | the editor's own voice (`annotations.py`) | `annotation new --commit`, `edition serve` |
 | `edition/translations/` | a non-English text's English at `#llm` | the translator agent |
 | `edition/` | the book's apparatus, amended and so no part of `gt/`: `edition/toc.json` `edition/loi.json` `edition/authorities.json` `edition/alphabet.json` `edition/runs.json` `edition/chapter_images.json`, and for a text of recorded folklore `edition/informants.json` | by hand |
@@ -394,7 +394,7 @@ comment so that XPath, the schema and `tei validate` can see it.
 read, absence is `{}`); an identity is `class:slug` and lives twice, as the
 directory and in the heading, so `check` can compare them — a file's role must not
 live only in its directory name. `auto_forms` is the whole bar for a machine link
-to an entry: one claimant, not `auto: no`, ratified; a form two or more ratified
+to an entry: one claimant, not `auto: no`, approved; a form two or more approved
 entries claim links instead to its derived `disambig:` card (`disambiguations`,
 `link_owner`). **`match` is called by three modules** —
 `generate` links with it, `context` reports with it, `validate` re-derives `#mz`
@@ -439,7 +439,7 @@ regenerates every page that names the old one.
 validate`'s `out-of-date` rule, which says how old a page is and never whether it is right,
 the two being one builder's work. `refresh_pages` rebuilds every page whose text has a name
 of the entities given (`entities.naming`) and returns those that changed: `entity alias`,
-`entity sigla`, `entity ratify` and a ratify in the reading view all go through it.
+`entity sigla`, `entity approve` and an approval in the reading view all go through it.
 
 **`pictures.py`** — an entity's picture: Wikidata's P18 through the entry's own
 `link: wikidata:` (`#mz`), or an editor's `image:` line, which overrides it.

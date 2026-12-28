@@ -1,6 +1,7 @@
 # disambig:boas
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - title: Boas
 - members: person:boas source:boas-1888 source:boas-1901 source:boas-sagen source:boas-1898
 

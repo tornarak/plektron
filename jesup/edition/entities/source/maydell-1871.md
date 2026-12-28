@@ -1,6 +1,7 @@
 # source:maydell-1871 — Maydell 1871
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: maydell1871
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

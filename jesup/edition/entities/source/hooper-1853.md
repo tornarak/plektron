@@ -1,6 +1,7 @@
 # source:hooper-1853 — Hooper 1853
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: hooper1853
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

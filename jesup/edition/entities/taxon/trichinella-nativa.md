@@ -1,6 +1,7 @@
 # taxon:trichinella-nativa — Trichinella nativa
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:animalia
 - link: wikidata:Q3538968
 - link: wikipedia:Trichinella_nativa
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

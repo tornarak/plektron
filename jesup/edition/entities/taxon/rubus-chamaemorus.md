@@ -1,6 +1,7 @@
 # taxon:rubus-chamaemorus — Rubus chamæmorus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:rubus
 - link: wikidata:Q160092
 - link: wikipedia:Rubus_chamaemorus
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

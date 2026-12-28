@@ -1,6 +1,7 @@
 # source:fischer-1768 — Fischer, I, II
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: fischer1768
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

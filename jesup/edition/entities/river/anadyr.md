@@ -1,6 +1,7 @@
 # river:anadyr — Anadyr
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukotka
 - geo: watershed:anadyr
 - link: wikidata:Q26390
@@ -13,8 +14,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Anadyr River | | yes | |
@@ -23,8 +22,6 @@
 | Anadyr country | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

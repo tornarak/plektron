@@ -1,6 +1,7 @@
 # taxon:plantae — Plantae
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q756
 - link: wikipedia:Plant
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

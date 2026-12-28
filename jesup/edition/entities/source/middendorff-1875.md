@@ -1,6 +1,7 @@
 # source:middendorff-1875 — Middendorff 1875
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: middendorff1875
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

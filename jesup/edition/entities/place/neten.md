@@ -1,6 +1,7 @@
 # place:neten — Neten
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukchi-peninsula
 
 ## aliases
@@ -10,15 +11,11 @@
 
 ## aliases: chukchi-materials
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Нэтэнъ | ru | yes | |
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

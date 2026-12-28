@@ -1,6 +1,7 @@
 # source:brinton-religions — Brinton, Religions of Primitive Peoples
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: brinton
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

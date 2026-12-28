@@ -1,6 +1,7 @@
 # taxon:oncorhynchus-gorbuscha — Oncorhynchus gorbuscha
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:oncorhynchus
 - link: wikidata:Q673380
 - link: wikipedia:Pink_salmon
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

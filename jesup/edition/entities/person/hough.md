@@ -1,6 +1,7 @@
 # person:hough — Walter Hough
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q7965168
 - link: wikipedia:Walter_Hough
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

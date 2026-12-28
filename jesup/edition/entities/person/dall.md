@@ -1,6 +1,7 @@
 # person:dall — William Healey Dall
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q777148
 - link: wikipedia:William_Healey_Dall
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

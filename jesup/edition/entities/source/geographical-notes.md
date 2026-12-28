@@ -1,6 +1,7 @@
 # source:geographical-notes — Geographical Notes
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: geographicalnotes
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

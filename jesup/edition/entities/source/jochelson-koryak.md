@@ -1,6 +1,7 @@
 # source:jochelson-koryak — Jochelson, The Koryak
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: jochelson1905
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

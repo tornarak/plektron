@@ -1,6 +1,7 @@
 # river:opuka — Opuka
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukotka
 - geo: watershed:opuka
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

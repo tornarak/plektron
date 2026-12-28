@@ -1,6 +1,7 @@
 # place:neshkan — Neshkan
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukchi-peninsula
 - geo: 67.0375 -172.9632
 - link: wikidata:Q2310683
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # place:kichhin — {Ki'c^hi_n}
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:kamchatka
 - geo: 59.7653 163.336
 - link: geonames:2116590
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

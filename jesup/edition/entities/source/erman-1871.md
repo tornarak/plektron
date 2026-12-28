@@ -1,6 +1,7 @@
 # source:erman-1871 — Erman, Ethnographische Wahrnehmungen
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: erman1871
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

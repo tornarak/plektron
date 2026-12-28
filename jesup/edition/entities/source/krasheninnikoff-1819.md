@@ -1,6 +1,7 @@
 # source:krasheninnikoff-1819 — Krasheninnikoff, I, II
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: krasheninnikoff1819
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

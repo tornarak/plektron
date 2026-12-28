@@ -1,6 +1,7 @@
 # river:kamennaya — Kamennaya
 
-- status: ratified
+- by: unrecorded
+- review: ed
 
 ## aliases
 
@@ -8,8 +9,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

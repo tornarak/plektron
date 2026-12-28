@@ -34,7 +34,7 @@ def test_a_name_marked_as_meaning_other_things_is_asked_about_on_its_line(tmp_pa
 
 
 def test_a_name_only_waiting_for_its_entry_to_be_approved_is_not_asked(tmp_path):
-    entry(tmp_path, "place:markova", status="proposed", canonical="Markova",
+    entry(tmp_path, "place:markova", review="mz", canonical="Markova",
           aliases=[("Markova", True)])
     told(tmp_path, "the fair at Markova is large")
     assert Q.ask(tmp_path, [REF], ("which_entry",)) == {"which_entry": []}
@@ -158,8 +158,6 @@ def test_a_spelling_an_entry_has_for_another_book_only_is_asked_with_it(tmp_path
     entry(tmp_path, "river:kolyma", aliases=[])
     p = tmp_path / "edition/entities/river/kolyma.md"
     p.write_text(p.read_text().replace("## gloss", """## aliases: other-book
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

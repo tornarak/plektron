@@ -1,6 +1,7 @@
 # taxon:coregonus-muksun — Coregonus muksun
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:coregonus
 - link: wikidata:Q197957
 - link: wikipedia:Muksun
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

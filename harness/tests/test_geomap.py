@@ -58,7 +58,7 @@ def test_longitudes_are_continuous_across_the_antimeridian():
 
 def _entity_text(*members: str) -> str:
     lines = "".join(f"- geo: {m}\n" for m in members)
-    return ("# place:x — X\n\n- status: proposed\n- since: 1-021\n"
+    return ("# place:x — X\n\n- by: ed\n- review: mz\n- since: 1-021\n"
             f"{lines}\n## aliases\n\n| form | lang | auto | note |\n"
             "|---|---|---|---|\n\n## gloss\n\nx\n")
 
@@ -265,7 +265,7 @@ def _store(tmp_path, *recs):
         cls, slug = ident.split(":")
         p = tmp_path / "edition" / "entities" / cls / f"{slug}.md"
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(f"# {ident} — {slug}\n\n- status: ratified\n- since: 1-021\n"
+        p.write_text(f"# {ident} — {slug}\n\n- by: ed\n- review: ed\n- since: 1-021\n"
                      f"{extra}\n## aliases\n\n| form | lang | auto | note |\n|---|---|---|---|\n"
                      f"\n## gloss\n\nx\n", encoding="utf-8")
     return entities.load(tmp_path)

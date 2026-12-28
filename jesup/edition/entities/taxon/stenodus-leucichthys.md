@@ -1,6 +1,7 @@
 # taxon:stenodus-leucichthys — Stenodus leucichthys
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:coregonus
 - link: wikidata:Q855485
 - link: wikipedia:Stenodus_leucichthys
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

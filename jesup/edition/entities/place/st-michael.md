@@ -1,6 +1,7 @@
 # place:st-michael — St. Michael
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:alaska
 - geo: 63.4781 -162.039
 - link: geonames:5873200
@@ -13,8 +14,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

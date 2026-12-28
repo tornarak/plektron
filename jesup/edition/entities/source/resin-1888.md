@@ -1,6 +1,7 @@
 # source:resin-1888 — Resin 1888
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: resin1888
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

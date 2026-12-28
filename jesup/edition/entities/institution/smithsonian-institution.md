@@ -1,6 +1,7 @@
 # institution:smithsonian-institution — Smithsonian Institution
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q131626
 - link: wikipedia:Smithsonian_Institution
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

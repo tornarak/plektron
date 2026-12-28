@@ -1,6 +1,7 @@
 # place:verkhoyansk — Verkhoyansk
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:yana
 - geo: 67.5539 133.3898
 - link: geonames:2013465
@@ -13,15 +14,11 @@
 
 ## aliases: chukchi-materials
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Верхоянскъ | ru | yes | |
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

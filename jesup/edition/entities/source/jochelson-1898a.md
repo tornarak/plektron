@@ -1,6 +1,7 @@
 # source:jochelson-1898a — Jochelson 1898a
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: jochelson1898a
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

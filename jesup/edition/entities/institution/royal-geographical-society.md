@@ -1,6 +1,7 @@
 # institution:royal-geographical-society — Royal Geographical Society
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q691152
 - link: wikipedia:Royal_Geographical_Society
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

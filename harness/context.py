@@ -336,7 +336,7 @@ def entity_hits(ref: str, root: Path = Path("."),
                         # The generator's own bar: a hyphenated spelling is never
                         # linked by rule, so it must not show as linked here.
                         "linked": link_owner(h, autos) is not None,
-                        "status": h["status"] or "(several claim it)"})
+                        "approved": h["approved"] if len(h["ids"]) == 1 else "(several claim it)"})
     out.sort(key=lambda r: (r["line"], r["form"]))
     return out
 

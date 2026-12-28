@@ -1,6 +1,7 @@
 # place:cheitun — {C^ei'tun}
 
-- status: proposed
+- by: unrecorded
+- review: mz
 - within: land:chukchi-peninsula
 - link: wikipedia:Chukotsky_District#Historical_sites_in_Chukotsky_District
 
@@ -11,16 +12,12 @@
 
 ## aliases: chukchi
 
-- status: proposed
-
 | form | lang | auto | note |
 |---|---|---|---|
 | {C^ei'tun} | ckt | yes | |
 | {C^a'xtuk} | ypk | yes | |
 
 ## aliases: chukchi-materials
-
-- status: proposed
 
 | form | lang | auto | note |
 |---|---|---|---|

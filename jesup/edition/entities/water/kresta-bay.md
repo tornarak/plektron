@@ -1,6 +1,7 @@
 # water:kresta-bay — Kresta Bay
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukchi-peninsula
 - geo: 66 -179.25
 - link: wikipedia:Kresta_Bay
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

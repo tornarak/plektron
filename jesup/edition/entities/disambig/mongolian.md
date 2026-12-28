@@ -1,6 +1,7 @@
 # disambig:mongolian
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - title: Mongolian
 - members: people:mongoloids people:mongols
 

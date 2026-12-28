@@ -1,6 +1,7 @@
 # people:yakut — Yakut
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - geo: langarea:yaku1245
 - link: wikidata:Q486316
 - link: wikipedia:Yakuts
@@ -12,15 +13,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Yakut | | once | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

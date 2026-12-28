@@ -1,6 +1,7 @@
 # river:belaya — Belaya
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:anadyr
 - geo: watershed:belaya-or-white
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

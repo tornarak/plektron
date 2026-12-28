@@ -1,6 +1,7 @@
 # taxon:pinnipedia — Pinnipedia
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:carnivora
 - link: wikidata:Q30263
 - link: wikipedia:Pinniped
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

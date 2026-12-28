@@ -1,6 +1,7 @@
 # people:reindeer-chukchi — Reindeer Chukchi
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: people:chukchi
 
 ## aliases
@@ -10,8 +11,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Reindeer Chukchee | | once | |
@@ -19,8 +18,6 @@
 | {C^au'c^u} | ckt | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

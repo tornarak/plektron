@@ -1,6 +1,7 @@
 # source:hooper-1881 — Hooper 1881
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: hooper1881
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

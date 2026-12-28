@@ -1,6 +1,7 @@
 # place:yakutsk — Yakutsk
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:lena
 - geo: 62.0272 129.732
 - link: wikipedia:Yakutsk
@@ -13,15 +14,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Yakutsk | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

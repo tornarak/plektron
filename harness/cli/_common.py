@@ -610,6 +610,7 @@ RENAMED_VALUES = {
 # Retired *actions* under a group that survived. An action retired with no successor
 # (`ocr link`, `zones link`) is not listed: click's "No such command" is the whole truth.
 RENAMED_ACTIONS = {
+    ("entity", "ratify"): "entity approve",
     ("fig", "mets"): "corpus mets gt/fig",
     # The first step's commands, one group since 2026-12-27.
     ("fig", "check"): "leaf check",

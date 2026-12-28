@@ -1,6 +1,7 @@
 # land:kamchatka — Kamchatka
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:northeast-siberia
 - geo: region:kamchatka
 - link: wikidata:Q993
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # source:jochelson-yukaghir — Jochelson, Yukaghir Materials
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: jochelson1900
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

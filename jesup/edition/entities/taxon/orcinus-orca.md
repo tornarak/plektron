@@ -1,6 +1,7 @@
 # taxon:orcinus-orca — Orcinus orca
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:cetacea
 - link: wikidata:Q26843
 - link: wikipedia:Orca
@@ -12,8 +13,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | killer-whale | en | once | |
@@ -22,8 +21,6 @@
 | sea-werwolves | en | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

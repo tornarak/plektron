@@ -1,6 +1,7 @@
 # water:smith-sound — Smith Sound
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - geo: 78.417 -74.0
 - link: wikipedia:Smith_Sound
 - link: wikidata:Q1164842
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

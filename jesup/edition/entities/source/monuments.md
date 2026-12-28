@@ -1,6 +1,7 @@
 # source:monuments — Monuments, I, II
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: monuments
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

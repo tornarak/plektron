@@ -1,6 +1,7 @@
 # source:sarytcheff-1802 — Sarytcheff 1802
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: sarytcheff1802
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # river:poplar-river — Poplar River
 
-- status: proposed
+- by: unrecorded
+- review: mz
 - within: river:maliy-anyuy
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: proposed
 
 | form | lang | auto | note |
 |---|---|---|---|

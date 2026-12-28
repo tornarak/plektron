@@ -1,6 +1,7 @@
 # taxon:monodon-monoceros — Monodon monoceros
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:cetacea
 - link: wikidata:Q159426
 - link: wikipedia:Narwhal
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

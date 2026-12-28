@@ -1,6 +1,7 @@
 # taxon:gadus — Gadus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:gadidae
 - link: wikidata:Q248924
 - link: wikipedia:Gadus
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

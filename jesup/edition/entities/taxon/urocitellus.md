@@ -1,6 +1,7 @@
 # taxon:urocitellus — Urocitellus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:rodentia
 - link: wikidata:Q3766334
 - link: wikipedia:Urocitellus
@@ -13,8 +14,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Spermophilus | la | yes | |
@@ -22,8 +21,6 @@
 | ground-squirrels | en | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

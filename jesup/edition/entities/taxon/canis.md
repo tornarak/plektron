@@ -1,6 +1,7 @@
 # taxon:canis — Canis
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:carnivora
 - link: wikidata:Q149892
 - link: wikipedia:Canis
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

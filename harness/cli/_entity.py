@@ -20,15 +20,17 @@ from ..entities import (
     ENTDIR,
     ENTITY_CLASSES,
     Malformed,
+    add_row,
+    approve_text,
+    approved,
     cards,
     check,
     load,
     occurrences,
     path_for,
-    ratify_card_text,
-    ratify_text,
     spell_geo,
     split_id,
+    written_by,
 )
 from ..geo import index as geo_index
 from ..layout import page_files, ref_of, stem
@@ -49,6 +51,8 @@ from ._common import (
 
 
 def register(cli):
+    by = lambda p: opt(p, "--by", required=True, metavar="WHO",
+                       help="who writes it: `ed` for the editor, or `model:NAME`")
     g = group(cli, "entity",
               "the encyclopedia: one markdown file per entity, keyed "
               "`class:slug`. The referent of every @ref in the corpus and the "
@@ -56,11 +60,11 @@ def register(cli):
               "rule")
 
     p = action(g, "new", run_new,
-               help="scaffold an entry at `status: proposed`. Nothing mints an "
-               "entry ratified: an entity a rule may link has to have been "
-               "looked at by a human, and `entity ratify` is that act"
+               help="scaffold an entry. What the editor writes is approved; a "
+               "model's waits for `entity approve`"
                "\n\nID: `class:slug`, e.g. `person:bogoras`")
     arg(p, "ident", metavar="ID")
+    by(p)
     opt(p, "--canonical", required=True, metavar="NAME",
         help="the display name, written into the heading. Not an alias unless "
              "you also pass it as one — how a thing is titled and how the book "
@@ -118,6 +122,7 @@ def register(cli):
                "\n\nID: `class:slug`   FORM: `{key}`, or a plain word")
     arg(p, "ident", metavar="ID")
     arg(p, "form", metavar="FORM")
+    by(p)
     opt(p, "--lang", metavar="CODE",
         help="the language the form is a name in, from `harness/langs.py`. "
              "Omitted means *unstated*, which most of the store says and which "
@@ -129,9 +134,8 @@ def register(cli):
              "name the book sets thousands of times wants; `no` never, and a "
              "reader is asked on every hit. **`auto` is the author's "
              "declaration**, so the default is the one that claims least. "
-             "Where the entry is already ratified `yes` and `once` license a "
-             "link, so the pages they license it over are regenerated, exactly "
-             "as `entity ratify` does")
+             "`yes` and `once` license a link once the editor has approved the "
+             "row, and the pages it is on are then built again")
     opt(p, "--note", metavar="TEXT",
         help="the note cell, shown to a reader — what else the form means, or what "
              "kind of spelling it is. Attestation is the card's")
@@ -198,9 +202,8 @@ def register(cli):
            "the generator surfaces it as a question")
 
     action(g, "list", run_list,
-           help="every entry: id, status, canonical name and alias count. "
-           "Proposed entries first — they are the "
-           "audit queue")
+           help="every entry: id, who wrote it and who has read it, canonical name "
+           "and alias count. Unapproved entries first")
 
     p = action(g, "show", run_show,
                help="whole records, aliases and gloss included"
@@ -229,11 +232,10 @@ def register(cli):
     opt(p, "--commit", is_flag=True,
         help="write it. Without this every edit is reported and none is made")
 
-    p = action(g, "ratify", run_ratify,
-               help="proposed -> ratified. **The human act**, and the only thing "
-               "that lets a rule link the entry's forms without asking — so it "
-               "means the entry has been read against the pages it claims, not "
-               "that it looks plausible"
+    p = action(g, "approve", run_approve,
+               help="the editor's yes to an entry and to every spelling this text "
+               "sees, or to a card's account. **The human act**, and the only thing "
+               "that lets a rule link the entry's forms without asking"
                "\n\nID: `class:slug`; several are allowed")
     arg(p, "idents", nargs=-1, required=True, metavar="ID")
     opt(p, "--commit", is_flag=True, help="write the change")
@@ -242,8 +244,8 @@ def register(cli):
                help="where an entity appears, by two routes: the @ref links "
                "already written into tei/, and the alias hits nobody "
                "has linked. The second is the interesting one — a large unlinked "
-               "count on a ratified entity means pages generated before the entry "
-               "was ratified, and `tei generate` will link them on the next run. "
+               "count on an approved entity means pages generated before the entry "
+               "was approved, and `tei generate` will link them on the next run. "
                "Measurement; never gates"
                "\n\nID: `class:slug`; several are allowed")
     arg(p, "idents", nargs=-1, metavar="ID")
@@ -279,7 +281,8 @@ def _resolve(a, store: dict) -> list[str]:
 
 TEMPLATE = """# {ident} — {canonical}
 
-- status: proposed
+- by: {by}
+- review: {review}
 {extra}
 ## aliases
 
@@ -287,8 +290,6 @@ TEMPLATE = """# {ident} — {canonical}
 |---|---|---|---|
 
 ## aliases: {text}
-
-- status: proposed
 
 | form | lang | auto | note |
 |---|---|---|---|{rows}
@@ -320,8 +321,9 @@ def run_new(a) -> int:
                     + [("authority", a.authority)] if v)
     # The rows go in this text's table: a form is proposed for the book it was met in, and
     # moving it to `## aliases` says it means the same in every other.
+    made, read = written_by(a.by)
     text = TEMPLATE.format(ident=ident, canonical=prose(a, a.canonical, "--canonical"),
-                           extra=extra, rows=rows, text=stem(a.root))
+                           by=made, review=read, extra=extra, rows=rows, text=stem(a.root))
     text = _keyed(a, text)
     # Parsed before it is written, so a bad option fails here and not at the next `check`.
     from ..entities import parse
@@ -338,13 +340,13 @@ def run_new(a) -> int:
                     "means": "already exists — written while this ran"})
             return 1
     out(a, {"id": ident, "path": str(p), "wrote": bool(a.commit),
-            "means": "written, status proposed" if a.commit
+            "means": "written" if a.commit
                      else "would write — pass --commit"})
     return 0
 
 
 #: The order an entry's fields are written in, by `entity new` and by a later insertion.
-FIELD_ORDER = ("status", "within", "part-of", "geo", "area", "frame", "link",
+FIELD_ORDER = ("by", "review", "within", "part-of", "geo", "area", "frame", "link",
                "authority")
 
 
@@ -477,12 +479,13 @@ def run_check(a) -> int:
 def run_list(a) -> int:
     store = _store(a)
     with progress("listing") as tick:
-        rows = [{"id": r["id"], "status": r["status"], "canonical": r["canonical"],
+        rows = [{"id": r["id"], "by": r["by"], "review": r["review"],
+                 "canonical": r["canonical"],
                  "aliases": len(r["aliases"]),
                  "auto": sum(1 for t in r["aliases"] if t["auto"])}
                 for r in ptrack(store.values(), tick)]
-    # Proposed first: the list is read as a worklist.
-    rows.sort(key=lambda r: (r["status"] != "proposed", r["id"]))
+    # Unapproved first: the list is read as a worklist.
+    rows.sort(key=lambda r: (approved(r), r["id"]))
     out(a, rows)
     return 0
 
@@ -549,27 +552,25 @@ def run_alias(a) -> int:
     table = ALIASES if a.shared else f"{ALIASES}: {stem(a.root)}"
     text = _with_table(text, table)
     start, end = _alias_rows(text, table)
-    # `| |` and never `|  |`, as in `run_new`, for every cell that may be empty.
-    cells = " | ".join(str(v) for v in
-                       (form, lang, a.auto, note))
-    row = _keyed(a, f"| {cells} |".replace("|  |", "| |"))
-    body = text[start:end].rstrip("\n")
-    text = text[:start] + body + f"\n{row}\n\n" + text[end:]
+    marks = written_by(a.by)
+    cells = [_keyed(a, form), lang, a.auto, _keyed(a, note),
+             *(("", "") if marks == (rec["by"], rec["review"]) else marks)]
+    text = text[:start] + add_row(text[start:end], cells) + text[end:]
 
     from ..entities import alias_index, auto_forms, for_text, parse
     after_rec = for_text(parse(text, where=str(p), root=a.root), a.root)
     if a.commit:
         p.write_text(text, encoding="utf-8")
 
-    # **A form on a ratified entry changes the pages that print it**, licensed or not: a
-    # second claimant turns a name's link into the card listing both. A proposed entry's
-    # links nothing.
+    # **An approved form changes the pages that print it**, licensed or not: a second
+    # claimant turns a name's link into the card listing both. An unapproved one links
+    # nothing.
     after = {**store, ident: {**rec, **after_rec}}
     licensed = auto_forms(alias_index(after)).get(form) == ident
     out(a, {"id": ident, "form": form, "lang": lang or "—",
             "auto": a.auto, "expanded": form != str(a.form),
             "licensed": licensed, "wrote": bool(a.commit)})
-    if after_rec["status"] == "ratified":
+    if approved(after_rec) and marks[1] == "ed":
         from ..refresh import refresh_pages
 
         # Re-read after a write, so what is applied is what the file says.
@@ -593,9 +594,8 @@ def _alias_rows(text: str, table: str = ALIASES) -> tuple[int, int]:
 
 
 def _with_table(text: str, table: str) -> str:
-    """`text` holding `## {table}`: a text's table is opened, at `proposed`, after
-    the last alias table, where the file had none for that text. Its ratification
-    is the text's own act, so a table this verb opens never starts ratified."""
+    """`text` holding `## {table}`: a text's table is opened after the last alias table,
+    where the file had none for that text."""
     marks = list(_SECTION.finditer(text))
     if any(m.group(1) == table for m in marks):
         return text
@@ -604,7 +604,7 @@ def _with_table(text: str, table: str) -> str:
     tables = [i for i, m in enumerate(marks) if m.group(1).split(":")[0] == ALIASES]
     at = (marks[tables[-1] + 1].start() if tables and tables[-1] + 1 < len(marks)
           else len(text))
-    block = (f"## {table}\n\n- status: proposed\n\n"
+    block = (f"## {table}\n\n"
              "| form | lang | auto | note |\n|---|---|---|---|\n\n")
     return text[:at] + block + text[at:]
 
@@ -838,64 +838,36 @@ def run_sigla(a) -> int:
     return 0
 
 
-def _ratify_cards(a, idents: list[str]) -> list[dict]:
-    """The cards among the ids: each account `proposed` → `ratified`, every one
-    refused up front if it has no account written. An account links nothing, so
-    no page follows."""
-    authored = cards(a.root)
-    missing = [i for i in idents if i not in authored]
-    if missing:
-        raise ValueError(f"no account written for {', '.join(missing)}: a card "
-                         "file is what holds one (`edition/entities/disambig/`)")
-    rows = []
-    for i in idents:
-        p = Path(authored[i]["path"])
-        text = p.read_text(encoding="utf-8")
-        new = ratify_card_text(text)
-        if a.commit and new != text:
-            p.write_text(new, encoding="utf-8")
-        rows.append({"id": i, "was": authored[i]["status"], "now": "ratified",
-                     "wrote": bool(a.commit) and new != text})
-    return rows
-
-
-def run_ratify(a) -> int:
-    store = _store(a)
+def run_approve(a) -> int:
+    store, authored = _store(a), cards(a.root)
     named = [str(i) for i in a.idents]
     held = [i for i in named if i.startswith(f"{DISAMBIG}:")]
+    if missing := [i for i in held if i not in authored]:
+        raise ValueError(f"no account written for {', '.join(missing)}: a card "
+                         "file is what holds one (`edition/entities/disambig/`)")
     a.idents = [i for i in named if i not in held]
     ids = _resolve(a, store) if a.idents or not held else []
-    rows = _ratify_cards(a, held)
-    for i in ids:
-        r = store[i]
-        # What this text sees: the identity, and this text's alias table. Either
-        # may be the one still proposed, and `ratify_text` changes whichever is.
-        own = r["alias_texts"].get(stem(a.root))
-        was = ("ratified" if r["status"] == "ratified" and own in (None, "ratified")
-               else "proposed")
+    rows = []
+    for i in [*held, *ids]:
+        r = authored[i] if i in held else store[i]
         p = Path(r["path"])
         text = p.read_text(encoding="utf-8")
-        new = ratify_text(text, a.root)
-        if new == text:
-            if was == "ratified":
-                rows.append({"id": i, "was": was, "now": was, "wrote": False})
-                continue
-            raise ValueError(f"{p}: no `- status:` line to change")
-        if a.commit:
+        new = approve_text(text, a.root)
+        if a.commit and new != text:
             p.write_text(new, encoding="utf-8")
-        rows.append({"id": i, "was": was, "now": "ratified",
-                     "wrote": bool(a.commit)})
+        rows.append({"id": i, "by": r["by"], "was": r["review"], "now": "ed",
+                     "wrote": bool(a.commit) and new != text})
     out(a, rows)
     if not ids:
         return 0
 
-    # **Ratifying licenses the rule, so the pages it licenses are brought up to date here**:
-    # a page built before the ratification holds plain text where a link belongs. They are
-    # rebuilt from the store re-read.
+    # **Approving licenses the rule, so the pages it licenses are brought up to date here**,
+    # from the store re-read. An account links nothing, so no page follows one.
     from ..refresh import refresh_pages
 
     after = _store(a) if a.commit else {
-        **store, **{i: {**store[i], "status": "ratified"} for i in ids}}
+        **store, **{i: {**store[i], "review": "ed", "aliases": [
+            {**t, "review": "ed"} for t in store[i]["aliases"]]} for i in ids}}
     stale = refresh_pages(a.root, after, ids, write=bool(a.commit))
     if stale:
         # Named without a verb, so the heading reads true in both modes.
@@ -913,7 +885,7 @@ def run_occurrences(a) -> int:
 
     out(a, [{"id": i, "linked": len(got[i]["linked"]),
              "unlinked": len(got[i]["unlinked"]),
-             "status": store[i]["status"]} for i in ids])
+             "review": store[i]["review"]} for i in ids])
     for kind in ("linked", "unlinked"):
         rows = [r for i in ids for r in got[i][kind]]
         if rows:

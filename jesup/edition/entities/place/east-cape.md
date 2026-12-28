@@ -1,6 +1,7 @@
 # place:east-cape — East Cape
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukchi-peninsula
 - geo: 66.0809 -169.652
 - link: geonames:4031747
@@ -14,16 +15,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | East Cape | | yes | |
 | Мысъ Дежневъ | ru | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

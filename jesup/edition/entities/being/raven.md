@@ -1,14 +1,13 @@
 # being:raven — Raven
 
-- status: ratified
+- by: unrecorded
+- review: ed
 ## aliases
 
 | form | lang | auto | note |
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|
@@ -18,8 +17,6 @@
 | {Valvi_ya'k} | ckt | yes | “Raven’s-Beak”, the Creator's assistant, whom the Raven of the incantations is also supposed to be |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

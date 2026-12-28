@@ -1,6 +1,7 @@
 # place:markovo — Markovo
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - image: file:edition/images/amnh-AN1380178.jpg
 - image-source: https://digitalcollections.amnh.org/asset-management/2URM1TLMXPFS
 - image-caption: A general view of Markovo. American Museum of Natural History Library, image AN1380178.
@@ -16,15 +17,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Markova | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

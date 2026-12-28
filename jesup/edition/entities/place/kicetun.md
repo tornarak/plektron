@@ -1,6 +1,7 @@
 # place:kicetun — {Kic^e'tun}
 
-- status: proposed
+- by: unrecorded
+- review: mz
 
 ## aliases
 
@@ -9,15 +10,11 @@
 
 ## aliases: chukchi
 
-- status: proposed
-
 | form | lang | auto | note |
 |---|---|---|---|
 | {Kic^e'tun} | ckt | yes | |
 
 ## aliases: chukchi-materials
-
-- status: proposed
 
 | form | lang | auto | note |
 |---|---|---|---|

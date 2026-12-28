@@ -1,6 +1,7 @@
 # being:kaleli-tairgin — {Kale+'li_-ta'i_rg.i_n}
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: being:tairgin
 - link: wikidata:Q180152
 - link: wikipedia:Vitiligo
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

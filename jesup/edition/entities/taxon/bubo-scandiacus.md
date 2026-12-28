@@ -1,6 +1,7 @@
 # taxon:bubo-scandiacus — Bubo scandiacus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:aves
 - link: wikidata:Q170177
 - link: wikipedia:Snowy_owl
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

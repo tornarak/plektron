@@ -1,6 +1,7 @@
 # place:st-petersburg — St. Petersburg
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - geo: 59.95 30.3167
 - link: wikipedia:Saint_Petersburg
 - link: wikidata:Q656
@@ -12,15 +13,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | St. Petersburg | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # people:nivkh — Nivkh
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q60046
 - link: wikipedia:Nivkh_people
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

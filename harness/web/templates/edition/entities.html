@@ -15,7 +15,7 @@
 {% macro node(n) %}
 <li><a class='ent' data-ref='{{ n.rec.id }}'
        href='{{ base }}/{{ addr.entity(n.rec.id) }}'>{{ n.rec.canonical }}</a>
-    {% if n.rec.status != 'ratified' %}<span class='pill {{ n.rec.status }}'>{{ n.rec.status }}</span>{% endif %}
+    {% if n.rec.review != 'ed' %}<span class='pill proposed'>proposed</span>{% endif %}
     {% if not static %}<span class='dim'>{{ n.rec.aliases | length }} alias(es)</span>{% endif %}
 {%- if n.kids %}
 <ul>{% for k in n.kids %}{{ node(k) }}{% endfor %}</ul>

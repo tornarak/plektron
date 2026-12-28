@@ -1,6 +1,7 @@
 # taxon:populus-tremula — Populus tremula
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:populus
 - link: wikidata:Q146110
 - link: wikipedia:Populus_tremula
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

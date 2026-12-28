@@ -1,6 +1,7 @@
 # taxon:rodentia — Rodentia
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:mammalia
 - link: wikidata:Q10850
 - link: wikipedia:Rodent
@@ -12,15 +13,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | mice | en | once | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

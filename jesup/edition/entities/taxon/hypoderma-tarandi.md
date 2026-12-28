@@ -1,6 +1,7 @@
 # taxon:hypoderma-tarandi — Hypoderma tarandi
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:diptera
 - link: wikidata:Q11888717
 - link: wikipedia:Hypoderma_tarandi
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

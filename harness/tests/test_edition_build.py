@@ -28,7 +28,7 @@ READER_FORBIDDEN = re.compile(
 @pytest.fixture
 def tree(tmp_path: Path) -> Path:
     root = write_project(tmp_path / "repo")
-    entry(root, "place:markova", status="proposed", aliases=[("Markova", True)])
+    entry(root, "place:markova", review="mz", aliases=[("Markova", True)])
     page(root, "1-021", '<pb n="1"/><p>At '
          '<rs ref="place:markova" resp="#mz">Markova</rs>.</p>')
     _scan(root, "1-021")

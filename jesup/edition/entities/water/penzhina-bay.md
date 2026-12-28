@@ -1,6 +1,7 @@
 # water:penzhina-bay — Penzhina Bay
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: water:okhotsk-sea
 - geo: marine:penzhina-bay
 - link: wikipedia:Penzhina_Bay
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

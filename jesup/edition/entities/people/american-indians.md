@@ -1,6 +1,7 @@
 # people:american-indians — American Indians
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q36747
 - link: wikipedia:Indigenous_peoples_of_the_Americas
 
@@ -11,16 +12,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | American Indians | | yes | |
 | Indians | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

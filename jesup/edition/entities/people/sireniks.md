@@ -1,6 +1,7 @@
 # people:sireniks — Sireniks
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: people:siberian-yupik
 - geo: place:sirenik
 - geo: place:chenlin
@@ -13,8 +14,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

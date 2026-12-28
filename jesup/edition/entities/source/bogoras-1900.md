@@ -1,6 +1,7 @@
 # source:bogoras-1900 — Bogoras, Chukchee Materials
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: bogoras1900
 - link: text:bogoras-materials
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

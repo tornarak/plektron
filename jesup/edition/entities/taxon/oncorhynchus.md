@@ -1,6 +1,7 @@
 # taxon:oncorhynchus — Oncorhynchus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:salmonidae
 - link: wikidata:Q133325
 - link: wikipedia:Oncorhynchus
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

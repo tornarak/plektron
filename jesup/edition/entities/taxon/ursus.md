@@ -1,6 +1,7 @@
 # taxon:ursus — Ursus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:carnivora
 - link: wikidata:Q243359
 - link: wikipedia:Ursus_(mammal)
@@ -12,16 +13,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | bear | en | no | the word runs to either species and only the sentence says which; also the verb, first on about 23 of its pages |
 | bears | en | no | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

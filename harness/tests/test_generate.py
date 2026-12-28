@@ -842,14 +842,14 @@ def test_an_entry_ruled_on_a_form_inside_a_longer_name_is_refused(tmp_path):
     assert "entity candidate" not in doc
 
 
-def test_an_unratified_owner_is_named_as_unratified_and_not_as_auto_no(tmp_path):
+def test_an_unapproved_owner_is_named_as_unapproved_and_not_as_auto_no(tmp_path):
     """`auto_forms` withholds a link for three reasons; the comment names the one."""
-    entry(tmp_path, "place:markova", status="proposed", canonical="Markova",
+    entry(tmp_path, "place:markova", review="mz", canonical="Markova",
           aliases=[("Markova", True)])
     blocks = [("MainZone-P", lines_at(["the fair at Markova is large"]))]
     doc, _ = page(tmp_path, "1-021", blocks)
-    assert "still `proposed`" in doc
-    assert "harness entity ratify place:markova" in doc
+    assert "the editor has not approved" in doc
+    assert "harness entity approve place:markova" in doc
     assert "auto: no" not in doc
 
 
@@ -1026,7 +1026,7 @@ def test_a_disambiguation_is_linked_once_a_page_per_spelling(tmp_path):
 def test_a_collision_with_a_proposed_claimant_stays_a_question(tmp_path):
     """Every claimant must be ratified, as for a single one."""
     entry(tmp_path, "people:mongoloids", aliases=[("Mongolian", False)])
-    entry(tmp_path, "people:mongols", status="proposed",
+    entry(tmp_path, "people:mongols", review="mz",
           aliases=[("Mongolian", False)])
     blocks = [("MainZone-P", lines_at(["A Mongolian type."]))]
     doc, _ = page(tmp_path, "1-021", blocks)

@@ -1,6 +1,7 @@
 # taxon:vulpes-vulpes — Vulpes vulpes
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:vulpes
 - link: wikidata:Q8332
 - link: wikipedia:Red_fox
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|
@@ -26,8 +25,6 @@
 | gray foxes | en | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

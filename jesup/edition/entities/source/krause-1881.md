@@ -1,6 +1,7 @@
 # source:krause-1881 — Krause, I
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: krause1881
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

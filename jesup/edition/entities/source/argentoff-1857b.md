@@ -1,6 +1,7 @@
 # source:argentoff-1857b — Argentoff, II
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: argentoff1857b
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # source:observatory-1900 — Annual Report of the Main Physical Observatory
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: observatory1900
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

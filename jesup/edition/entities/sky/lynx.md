@@ -1,6 +1,7 @@
 # sky:lynx — Lynx
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q10443
 - link: wikipedia:Lynx_(constellation)
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

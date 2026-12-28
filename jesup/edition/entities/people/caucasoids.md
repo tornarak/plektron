@@ -1,6 +1,7 @@
 # people:caucasoids — Caucasoids
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: people:physical-anthropology
 - link: wikidata:Q7129609
 - link: wikipedia:Caucasian_race
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

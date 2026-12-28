@@ -1,6 +1,7 @@
 # source:patkanov-1903 — Patkanov, Essai d’une statistique
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: patkanov1903
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

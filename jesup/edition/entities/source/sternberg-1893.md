@@ -1,6 +1,7 @@
 # source:sternberg-1893 — The Giliak of Saghalien
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: sternberg1893
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

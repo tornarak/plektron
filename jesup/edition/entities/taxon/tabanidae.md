@@ -1,6 +1,7 @@
 # taxon:tabanidae — Tabanidae
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:diptera
 - link: wikidata:Q228241
 - link: wikipedia:Tabanidae
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

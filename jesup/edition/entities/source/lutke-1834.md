@@ -1,6 +1,7 @@
 # source:lutke-1834 — Lutke 1834
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: lutke1834
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # people:mongoloids — Mongoloids
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: people:physical-anthropology
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

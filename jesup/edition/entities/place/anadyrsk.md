@@ -1,6 +1,7 @@
 # place:anadyrsk — Anadyrsk
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:anadyr
 
 ## aliases
@@ -10,16 +11,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Anadyrsk | | yes | |
 | fortress of Anadyr | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

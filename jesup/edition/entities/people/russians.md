@@ -1,6 +1,7 @@
 # people:russians — Russians
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q49542
 - link: wikipedia:Russians
 
@@ -15,8 +16,6 @@
 | {Le'lu-re'mki_n} | ckt | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

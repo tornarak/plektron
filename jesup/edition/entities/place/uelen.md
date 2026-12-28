@@ -1,6 +1,7 @@
 # place:uelen — Uelen
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukchi-peninsula
 - geo: 66.1607 -169.8183
 - link: wikidata:Q860712
@@ -13,16 +14,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | {Uwe'len} | ckt | yes | |
 | {U'lak} | ypk | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

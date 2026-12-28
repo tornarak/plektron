@@ -1,6 +1,7 @@
 # taxon:araneae — Araneae
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:animalia
 - link: wikidata:Q1357
 - link: wikipedia:Spider
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

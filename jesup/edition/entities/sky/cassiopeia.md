@@ -1,6 +1,7 @@
 # sky:cassiopeia — Cassiopeia
 
-- status: ratified
+- by: unrecorded
+- review: ed
 
 ## aliases
 
@@ -9,16 +10,12 @@
 
 ## aliases: chukchi-materials
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Кассіопея | ru | yes | |
 | {chukchi-materials:yl_0ve_1'mkyn} | ckt | yes | |
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

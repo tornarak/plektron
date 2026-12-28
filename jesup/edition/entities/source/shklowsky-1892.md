@@ -1,6 +1,7 @@
 # source:shklowsky-1892 — Shklowsky 1892
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: shklowsky1892
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

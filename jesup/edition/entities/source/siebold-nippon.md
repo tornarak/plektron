@@ -1,6 +1,7 @@
 # source:siebold-nippon — Siebold, Nippon
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: siebold
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

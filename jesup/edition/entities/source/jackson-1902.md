@@ -1,6 +1,7 @@
 # source:jackson-1902 — Jackson, II
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: jackson1902
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

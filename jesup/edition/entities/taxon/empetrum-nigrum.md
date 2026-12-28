@@ -1,6 +1,7 @@
 # taxon:empetrum-nigrum — Empetrum nigrum
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:plantae
 - link: wikidata:Q202305
 - link: wikipedia:Empetrum_nigrum
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

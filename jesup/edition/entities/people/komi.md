@@ -1,6 +1,7 @@
 # people:komi — Komi
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q203319
 - link: wikipedia:Komi_peoples
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

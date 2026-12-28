@@ -1,6 +1,7 @@
 # source:calendars-1784 — Papers selected from calendars
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: calendars1784
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

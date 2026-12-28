@@ -1,6 +1,7 @@
 # taxon:coregonus — Coregonus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:coregonidae
 - link: wikidata:Q311392
 - link: wikipedia:Coregonus
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

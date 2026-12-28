@@ -1,6 +1,7 @@
 # land:palpal — Palpal
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukotka
 - geo: 62.3618 171.5486
 - frame: 169.30 62.10 172.60 62.65
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

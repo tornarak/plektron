@@ -1,6 +1,7 @@
 # source:bogoras-1901 — Bogoras, Chukchee Material Life
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: bogoras1901
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # taxon:gavia — Gavia
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:aves
 - link: wikidata:Q3758978
 - link: wikipedia:Loon
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

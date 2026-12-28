@@ -1,6 +1,7 @@
 # being:scabies — Scabies
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q167178
 - link: wikipedia:Scabies
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

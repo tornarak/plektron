@@ -1,6 +1,7 @@
 # source:parry-second-voyage — Parry, Second Voyage
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q51496923
 - link: url:https://archive.org/details/journalofsecondv00parr
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

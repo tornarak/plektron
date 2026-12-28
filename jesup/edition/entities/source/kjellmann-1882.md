@@ -1,6 +1,7 @@
 # source:kjellmann-1882 — Kjellmann 1882
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: kjellmann1882
 
 ## aliases
@@ -11,14 +12,10 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

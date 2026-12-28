@@ -1,6 +1,7 @@
 # source:veniaminoff-unalashka — Veniaminoff, Notes on the Islands of Unalashka District
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: veniaminoff
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

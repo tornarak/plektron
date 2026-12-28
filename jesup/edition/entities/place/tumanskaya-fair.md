@@ -1,6 +1,7 @@
 # place:tumanskaya-fair — Tumanskaya Fair
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:krasnaya
 - geo: 63.901961 174.481993
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

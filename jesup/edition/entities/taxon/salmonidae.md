@@ -1,6 +1,7 @@
 # taxon:salmonidae — Salmonidæ
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:pisces
 - link: wikidata:Q184238
 - link: wikipedia:Salmonidae
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

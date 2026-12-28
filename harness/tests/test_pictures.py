@@ -36,7 +36,7 @@ def _ledger(root: Path, p18=None, files=None) -> None:
 
 
 def _parse(extra: str, ident: str = "taxon:x") -> dict:
-    return entities.parse(f"# {ident} — X\n\n- status: ratified\n{extra}"
+    return entities.parse(f"# {ident} — X\n\n- by: ed\n- review: ed\n{extra}"
                           "\n## gloss\n\nx\n")
 
 

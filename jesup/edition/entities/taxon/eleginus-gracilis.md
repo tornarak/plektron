@@ -1,6 +1,7 @@
 # taxon:eleginus-gracilis — Eleginus gracilis
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:gadidae
 - link: wikidata:Q957840
 - link: wikipedia:Saffron_cod
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

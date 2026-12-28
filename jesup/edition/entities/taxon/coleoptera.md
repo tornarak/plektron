@@ -1,6 +1,7 @@
 # taxon:coleoptera — Coleoptera
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:insecta
 - link: wikidata:Q22671
 - link: wikipedia:Beetle
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

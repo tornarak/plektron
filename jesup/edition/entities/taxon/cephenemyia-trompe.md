@@ -1,6 +1,7 @@
 # taxon:cephenemyia-trompe — Cephenemyia trompe
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:diptera
 - link: wikidata:Q13493830
 - link: wikipedia:Cephenemyia_trompe
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

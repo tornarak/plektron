@@ -1,6 +1,7 @@
 # source:boas-sagen — Boas, Indianische Sagen
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: boassagen
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

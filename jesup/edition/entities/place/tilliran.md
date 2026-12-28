@@ -1,6 +1,7 @@
 # place:tilliran — {Ti_'l.l.i_ran}
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:kamchatka
 - geo: 60.4297 166.066
 - link: geonames:2120591
@@ -13,8 +14,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

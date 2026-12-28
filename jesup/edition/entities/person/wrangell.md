@@ -1,6 +1,7 @@
 # person:wrangell — Ferdinand von Wrangell
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q135329
 - link: wikipedia:Ferdinand_von_Wrangel
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # taxon:ursus-maritimus — Ursus maritimus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:ursus
 - link: wikidata:Q33609
 - link: wikipedia:Polar_bear
@@ -12,8 +13,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | polar bear | en | yes | |
@@ -22,8 +21,6 @@
 | white bear | en | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

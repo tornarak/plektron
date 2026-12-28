@@ -1,6 +1,7 @@
 # taxon:enhydra-lutris — Enhydra lutris
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:lutrinae
 - link: wikidata:Q41407
 - link: wikipedia:Sea_otter
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

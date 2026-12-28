@@ -1,6 +1,7 @@
 # person:gilder — William Henry Gilder
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q8011998
 - link: wikipedia:William_Henry_Gilder_(explorer)
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # person:shestakoff — A. Shestakoff
 
-- status: ratified
+- by: unrecorded
+- review: ed
 ## aliases
 
 | form | lang | auto | note |
@@ -8,15 +9,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Shestakoff | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

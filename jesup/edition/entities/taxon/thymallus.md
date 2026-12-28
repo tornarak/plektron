@@ -1,6 +1,7 @@
 # taxon:thymallus — Thymallus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:pisces
 - link: wikidata:Q256739
 - link: wikipedia:Thymallus
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

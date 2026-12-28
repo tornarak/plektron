@@ -1,6 +1,7 @@
 # river:yenisei — Yenisei
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:russian-far-east
 - geo: watershed:yenisei
 - link: wikidata:Q78707
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

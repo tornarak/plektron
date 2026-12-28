@@ -1,6 +1,7 @@
 # place:chikayeva — Chikayeva
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:anadyr
 - geo: place:under-the-cliffs
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

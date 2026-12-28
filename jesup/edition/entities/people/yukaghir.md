@@ -1,6 +1,7 @@
 # people:yukaghir — Yukaghir
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - image: file:edition/images/amnh-AN1117115.jpg
 - image-source: https://digitalcollections.amnh.org/asset-management/2URM1TH4MJKQ
 - image-caption: Yukaghir men, women and children, 1897–1902. American Museum of Natural History Library, image AN1117115.
@@ -15,8 +16,6 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Yukaghir | | once | |
@@ -25,8 +24,6 @@
 | Russo-Yukaghir | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

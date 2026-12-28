@@ -1,6 +1,7 @@
 # river:bolshoy-anyuy — Bolshoy Anyuy
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:kolyma
 - geo: watershed:bolshoy-anyuy-or-large-anuy
 
@@ -11,16 +12,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Large Anui | | yes | |
 | Big Anui | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

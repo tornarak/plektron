@@ -1,6 +1,7 @@
 # river:khatyrka — Khatyrka
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:kamchatka
 - geo: watershed:khatyrka-or-ilpi
 - link: wikipedia:Khatyrka_(river)
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

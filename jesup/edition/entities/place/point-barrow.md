@@ -1,6 +1,7 @@
 # place:point-barrow — Point Barrow
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:alaska
 - geo: 71.3919 -156.361
 - link: wikipedia:Point_Barrow
@@ -12,8 +13,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # source:wrangell-1839 — Wrangell 1839
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: wrangell1839
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

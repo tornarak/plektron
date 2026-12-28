@@ -1,6 +1,7 @@
 # source:gedenstrom-fragments — Gedenstrom, Siberian Fragments
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: gedenstrom
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

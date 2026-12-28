@@ -1,6 +1,7 @@
 # source:morice-1905 — Morice, in the Annual Archæological Report
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: morice1905
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

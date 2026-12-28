@@ -1,6 +1,7 @@
 # source:baramygin-1855 — Baramygin 1855
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: baramygin1855
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

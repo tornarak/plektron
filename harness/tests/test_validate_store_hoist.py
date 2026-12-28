@@ -20,7 +20,7 @@ def repo(tmp_path: Path) -> Path:
     d.mkdir(parents=True)
     (d / "mariinsky-post.md").write_text(
         "# place:mariinsky-post — Mariinsky Post\n\n"
-        "- status: ratified\n\n"
+        "- by: ed\n- review: ed\n\n"
         "## aliases\n\n"
         "| form | lang | auto | note |\n"
         "|---|---|---|---|\n"

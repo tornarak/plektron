@@ -1,6 +1,7 @@
 # place:ilir — {I'lir}
 
-- status: proposed
+- by: unrecorded
+- review: mz
 - within: land:kamchatka
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: proposed
 
 | form | lang | auto | note |
 |---|---|---|---|

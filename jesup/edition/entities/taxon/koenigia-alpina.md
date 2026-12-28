@@ -1,6 +1,7 @@
 # taxon:koenigia-alpina — Koenigia alpina
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:polygonum
 - link: wikidata:Q29032505
 - link: wikipedia:Koenigia_alpina
@@ -12,8 +13,6 @@
 | Polygonum polymorphum | la | yes | |
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

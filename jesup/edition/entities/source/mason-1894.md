@@ -1,6 +1,7 @@
 # source:mason-1894 — Mason 1894
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: mason1894
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

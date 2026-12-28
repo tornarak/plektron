@@ -1,6 +1,7 @@
 # land:kingsmill-island — Kingsmill Island
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q271876
 - link: wikipedia:Gilbert_Islands
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # source:maydell-1893 — Maydell, I, II
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: maydell1893
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

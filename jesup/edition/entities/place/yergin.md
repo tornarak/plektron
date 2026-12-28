@@ -1,6 +1,7 @@
 # place:yergin — Yergin
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:kihini
 - geo: 64.6885 -172.5181
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

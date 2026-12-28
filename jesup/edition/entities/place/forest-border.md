@@ -1,6 +1,7 @@
 # place:forest-border — Forest Border
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:kolyma
 - geo: 69.1642 161.443
 - link: geonames:2124158
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # person:bogoras — Waldemar Bogoras
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q113480
 - link: wikipedia:Vladimir_Bogoraz
 
@@ -12,14 +13,10 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # source:sieroszevsky-1896 — Sieroszevsky 1896
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: sieroszevsky1896
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

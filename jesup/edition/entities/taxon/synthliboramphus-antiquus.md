@@ -1,6 +1,7 @@
 # taxon:synthliboramphus-antiquus — Synthliboramphus antiquus
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:aves
 - link: wikidata:Q1260205
 - link: wikipedia:Ancient_murrelet
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

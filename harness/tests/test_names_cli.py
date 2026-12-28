@@ -34,28 +34,28 @@ def forms(root, ident):
 
 
 def test_an_entity_is_named_by_key(root, capsys):
-    assert run(root, "entity", "new", "place:uelen", "--canonical", "{Uwe'len} village",
+    assert run(root, "entity", "new", "--by", "model:a", "place:uelen", "--canonical", "{Uwe'len} village",
                "--alias", "{Uwe'len}", "--commit") == 0
     rec = entities.load(root)["place:uelen"]
     assert rec["canonical"] == nfd("Uweˊlen village") and forms(root, "place:uelen") == [
         nfd("Uweˊlen")]
-    assert run(root, "entity", "new", "place:x", "--canonical", "Uweˊlen", "--commit") == 2
+    assert run(root, "entity", "new", "--by", "model:a", "place:x", "--canonical", "Uweˊlen", "--commit") == 2
     assert "{Uwe'len}" in capsys.readouterr().err
 
 
 def test_an_alias_takes_each_spelling_the_book_has(root, capsys):
     entry(root, "being:kele", aliases=[("X", False)])
     for key in ("{ke'let}", "{ke'li_t}"):
-        assert run(root, "entity", "alias", "being:kele", key, "--auto", "no",
+        assert run(root, "entity", "alias", "--by", "ed", "being:kele", key, "--auto", "no",
                    "--note", "beside {Uwe'len}", "--shared", "--commit") == 0
     assert forms(root, "being:kele") == ["X", nfd("keˊlet"), nfd("keˊlɪt")]
     assert "beside {Uwe'len}" in (root / "edition/entities/being/kele.md").read_text()
-    assert run(root, "entity", "alias", "being:kele", "keˊlet", "--auto", "no") == 2
+    assert run(root, "entity", "alias", "--by", "ed", "being:kele", "keˊlet", "--auto", "no") == 2
 
 
 def test_a_name_no_book_prints_is_let_through_and_said(root, capsys):
     entry(root, "being:kele", aliases=[("X", False)])
-    assert run(root, "entity", "alias", "being:kele", "{=Łódź}", "--auto", "no",
+    assert run(root, "entity", "alias", "--by", "ed", "being:kele", "{=Łódź}", "--auto", "no",
                "--shared", "--commit") == 0
     assert forms(root, "being:kele")[-1] == nfd("Łódź")
     assert nfd("no book prints Łódź") in nfd(capsys.readouterr().err)
@@ -125,12 +125,12 @@ def test_an_editors_note_takes_names_and_quotes_its_english(root, monkeypatch):
 
 def test_what_a_command_writes_is_the_key(root):
     """And every key already there stays one, whoever rewrites the file."""
-    assert run(root, "entity", "new", "place:uelen", "--canonical", "{Uwe'len} village",
+    assert run(root, "entity", "new", "--by", "model:a", "place:uelen", "--canonical", "{Uwe'len} village",
                "--alias", "{Uwe'len}", "--alias", "{=Łódź}", "--commit") == 0
     p = root / "edition/entities/place/uelen.md"
     keys = "# place:uelen — {Uwe'len} village", "| {Uwe'len} | | no | |", nfd("| {=Łódź} |")
-    assert run(root, "entity", "ratify", "place:uelen", "--commit") == 0
-    assert run(root, "entity", "alias", "place:uelen", "{ke'let}", "--auto", "no",
+    assert run(root, "entity", "approve", "place:uelen", "--commit") == 0
+    assert run(root, "entity", "alias", "--by", "ed", "place:uelen", "{ke'let}", "--auto", "no",
                "--note", "beside {Uwe'len}", "--commit") == 0
     assert run(root, "entity", "locate", "place:uelen", "--geo", "66.1 -169.8", "--commit") == 0
     text = p.read_text()
@@ -166,8 +166,7 @@ def test_the_web_view_writes_keys(root):
                             "aliases": ["Uweˊlen"]}, root) == {"ok": True}
     p = root / "edition/entities/place/uelen.md"
     assert "— {Uwe'len}\n" in p.read_text() and "| {Uwe'len} | | no | |" in p.read_text()
-    assert edition_ui._ratify("place:uelen", root)["ok"]
-    assert "— {Uwe'len}\n" in p.read_text() and "proposed" not in p.read_text()
+    assert "- by: ed\n- review: ed\n" in p.read_text(), "the editor's own needs no approval"
 
 
 @pytest.mark.parametrize("group", ["entity", "annotation"])

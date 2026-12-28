@@ -1,6 +1,7 @@
 # land:kihini — Kihini
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: water:bering-strait
 - geo: region:kihini
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # person:jackson — Sheldon Jackson
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q7493513
 - link: wikipedia:Sheldon_Jackson
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

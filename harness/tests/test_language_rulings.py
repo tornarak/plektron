@@ -51,7 +51,7 @@ def test_an_alias_language_is_written_by_rule(tmp_path):
 
 
 def test_an_unratified_alias_writes_nothing(tmp_path):
-    entry(tmp_path, "place:uelen", status="proposed", aliases=[("Uweˊlen", "yes", "ckt")])
+    entry(tmp_path, "place:uelen", review="mz", aliases=[("Uweˊlen", "yes", "ckt")])
     assert _claim(_page(tmp_path)) is None
 
 

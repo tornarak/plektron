@@ -1,6 +1,7 @@
 # source:murdoch-1884 — Murdoch 1884
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: murdoch1884
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

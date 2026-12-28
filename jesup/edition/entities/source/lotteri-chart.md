@@ -1,6 +1,7 @@
 # source:lotteri-chart — Lotteri's chart
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q106511
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

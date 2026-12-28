@@ -1,6 +1,7 @@
 # river:maliy-anyuy — Maliy Anyuy
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:kolyma
 - geo: watershed:maliy-anyuy-or-dry-anuy
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

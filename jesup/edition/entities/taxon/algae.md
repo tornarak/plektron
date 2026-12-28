@@ -1,6 +1,7 @@
 # taxon:algae — Algae
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:pseudo-taxa
 - link: wikidata:Q237169
 - link: wikipedia:Seaweed
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

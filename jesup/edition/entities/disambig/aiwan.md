@@ -1,6 +1,7 @@
 # disambig:aiwan
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - title: {Ai'wan}
 - members: people:siberian-yupik people:maritime-chukchi
 

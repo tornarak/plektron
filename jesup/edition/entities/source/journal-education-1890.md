@@ -1,6 +1,7 @@
 # source:journal-education-1890 — Journal of the Department of Education 1890
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: journaleducation1890
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

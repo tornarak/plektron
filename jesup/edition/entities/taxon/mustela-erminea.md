@@ -1,6 +1,7 @@
 # taxon:mustela-erminea — Mustela erminea
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:mustelidae
 - link: wikidata:Q25345
 - link: wikipedia:Stoat
@@ -12,16 +13,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | ermine | en | yes | |
 | ermines | en | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

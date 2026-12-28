@@ -1,6 +1,7 @@
 # people:kerek — Kerek
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikipedia:Kereks
 - link: wikidata:Q1190792
 
@@ -11,15 +12,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Kerek | | once | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

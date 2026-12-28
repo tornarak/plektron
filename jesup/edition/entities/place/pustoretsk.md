@@ -1,6 +1,7 @@
 # place:pustoretsk — Pustoretsk
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:kamchatka
 - geo: 60.2333 162.533
 - link: geonames:2121759
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

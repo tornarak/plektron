@@ -1,6 +1,7 @@
 # place:cape-anannon — Cape Anannon
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:kamchatka
 - geo: 59.935955 170.286554
 - link: geonames:2122521
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

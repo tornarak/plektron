@@ -294,8 +294,7 @@ The distinction was the edition's and not the book's: **every language Bogoras
 names is its people's**, coextensive with the ethnicity, and an edition that
 splits them invents a question the source does not pose. So the class is gone,
 each `X language` alias moved onto the people it names, and `people:aleut` and
-`people:russians` written — both `proposed`, because ratifying is a human act
-and neither has been read against its pages. `people:aleut` carries
+`people:russians` written. `people:aleut` carries
 `langarea:aleu1260`, which would otherwise have gone unclaimed.
 
 What genuinely goes with it: a sentence meaning the language and not the people
@@ -306,7 +305,8 @@ paying 423 questions for it.
 
     # event:jesup-expedition — Jesup North Pacific Expedition
 
-    - status: ratified
+    - by: ed
+    - review: ed
     - link: wikidata:Q1683389
     - geo: 66.05 -169.6
     - authority: jochelson1900
@@ -343,7 +343,8 @@ sprachraum and unclaimed-watershed seeding stalled. `entity occurrences --all`
 is where an unwitnessed entry shows up now, as a row reading 0 and 0, and that
 row cannot be answered by writing a number in a file.
 
-- **`status:`** is `proposed` or `ratified`, and only a human moves it.
+- **`by:` and `review:`** say who wrote it and who has read it ("Who writes what").
+  Only a human's yes is `ed`.
 - **`within:` is where a thing is**, and the atlas is one reader of it. It must
   resolve and the chain must be acyclic — a cycle would hang a tree walk rather
   than fail it. `entities.children` and `entities.relatives` walk it and read no
@@ -551,12 +552,12 @@ are mechanical:
 2. **That claim is not `auto: no`** — the author's declaration that the form
    means this entity wherever it appears. Bare "Jesup" does not qualify even
    though one entity claims it, because the man it is named after is in the book.
-3. **The entity is ratified.** A link resting on an unaudited entry would let
-   the store's unread half into the edition.
+3. **The entity and the spelling are approved.** A link resting on an unread entry would
+   let the store's unread half into the edition.
 
 Everything failing the second or third is still surfaced — as an `<!-- entity
 candidate -->` comment in the generated page and a row in `reading context` — and the
-comment names what answers it: `entity ratify` for an unaudited entry, else a row
+comment names what answers it: `entity approve` for an unapproved entry, else a row
 of `rulings/entity_link` against its line, naming the entry or `none`, which
 links at the row's rank. What is refused is the *silent* link. **Failing the
 first is not a question any more: it is a link to the form's disambiguation**,
@@ -570,8 +571,8 @@ that a referent — `disambig:eskimo`, a card listing every entry claiming the f
 each with the opening of its gloss — and the rule links it, **once a page per
 spelling** (the editor, 2026-12-24: 1-031's "taˊn˙ñɪtan (pl. taˊn˙ñɪt)" links
 both), at `#mz`, re-derived by `validate` like any other rule link: the span is
-still one of the contested spellings, every claimant is still ratified, and the
-page links that spelling to the card once. A collision with a `proposed`
+still one of the contested spellings, every claimant is still approved, and the
+page links that spelling to the card once. A collision with an unapproved
 claimant stays a candidate, on condition three's reason.
 
 **It was a question asked per page about the store.** As a candidate, the collision
@@ -594,7 +595,7 @@ members). An alphabetical list is no account of a word: it set the Americans
 first under *taˊn˙ñɪt*, which named the Koryak and the rest by extension. And
 a word with eleven spellings, claimed by four entries, was eleven alias rows on
 each of them, each row's note restating the account. So a file under
-`edition/entities/disambig/`, `parse_card`'s, holds `- status:`, `- title:`
+`edition/entities/disambig/`, `parse_card`'s, holds `- by:`, `- review:`, `- title:`
 (one of its forms, to head the card), `- members:` (the entries the word can
 mean, the usual sense first), `## forms` (a `| form | lang |` table, the
 word's spellings) and `## gloss`, the account. `entities.card_claims` lends
@@ -610,11 +611,9 @@ is allowed beside the Raven card's `Raven`, because the bird is a member), and
 a member the store does not hold. A spelling only one entry ever names stays
 that entry's alias: *Lɪˊê-taˊn˙ñɪt* is the Koryak's, not the word's, and the
 Materials' «айваны» link to the Eskimo outright. **A card's claim stands at
-the card's status**, not each member's: the member list is what the editor
-read, and that is the audit a link to "one of these" rests on, so the
-Americans, ratified for *The Chukchee* alone, still appear on the card the
-Materials' «таньги» links to. A `proposed` card claims at `proposed`, and its
-account renders with its pill until the editor sets it `ratified`.
+the card's approval**, not each member's: the member list is what the editor
+read, and a link to "one of these" rests on that. An unapproved card's account renders
+with its pill until the editor approves it.
 
 **The cards are listed**, after the classes on the encyclopedia and on a page of
 their own, the `disambig` class's: a row a card, its title, forms and members in reading
@@ -839,7 +838,7 @@ converge — every page a reader keys can start a sentence with any word in the
 book.
 
 Two things the ladder does not do. **It never descends**, so no lower-case page
-is reached from a capitalized row: doing so would edit a ratified identity by a
+is reached from a capitalized row: doing so would edit an approved identity by a
 keystroke nobody reviewed. And **a shape it cannot rank gets only itself** —
 `Brown Bear` is neither the capitalization of `brown bear` nor its uppercase, so
 `_case_rank` returns `None` and `taxon:ursus-arctos` can still say that the
@@ -876,12 +875,12 @@ which questions are still open.
 
 The mechanical rank's one surface in the TEI, admitted on exactly the terms
 `#gt` was and nothing
-more. It says: a human wrote an alias row and ratified the entry; a rule applied
+more. It says: a human approved the entry and its spelling; a rule applied
 it here. No model chose it, so `#llm` is false; no human read this page, so `#ed`
 is false. The responsible act happened one artifact upstream.
 
 **It is not taken on trust, and that is its whole licence.** Every `#mz` link is
-re-derived on every validation run — entry present, still ratified, alias
+re-derived on every validation run — entry present, still approved, alias
 intact, still uncontested, element text still matching; and for a link the
 citation rule made, that the page still prints a locator after the name, that
 the sigla still resolve it to one work, and that the entry still says it is that
@@ -892,8 +891,8 @@ because a rank that quietly stopped being checked would look exactly like one
 that was.
 
 It is confined to what a store can be asked: a rule link's `@ref`, a printed
-cross-reference's `<ref>`, a heading's `<milestone>` (below), and the language a
-ratified alias states. The `<seg>` holding a Tier-1 form's glyphs claiming `#mz`
+cross-reference's `<ref>`, a heading's `<milestone>` (below), and the language an
+approved alias states. The `<seg>` holding a Tier-1 form's glyphs claiming `#mz`
 is refused in both validation modes: a rule may say what a string refers to and
 may never originate a reading of a glyph.
 
@@ -1007,22 +1006,20 @@ run-in depths in small caps and italics.
 
 | act | who | how |
 |---|---|---|
-| propose an entry | a model, or the coordinator | `entity new` — always `proposed` |
-| ratify one | a human | `entity ratify --commit`, or the browser |
+| propose an entry | a model, or the coordinator | `entity new --by model:NAME` |
+| approve one | a human | `entity approve --commit`, or the browser |
 | amend an existing entry | a human | by hand, or the browser |
 | name a form in any of these | whoever writes | its key, `{key}`, which is what the file keeps; a page shows the form |
 | link a form by rule | `tei generate` | `resp="#mz"`, re-derived every run |
 | rule what one occurrence names | a model, or the editor | a row of `rulings/entity_link`: `#llm` while `proposed`, `#gt` once ratified |
 
-**An entity is ratified once; its aliases per text.** Whether `river:kolyma` is the Kolyma is one fact, whichever book is open, so `- status:` is the workspace's. What a form means is a fact about a book, so a card holds `## aliases`, which every text reads, and one `## aliases: STEM` per text, ratified for that text by its own `- status:` line. `entities.for_text` hands each text the shared rows and its own, its own at the table's status and never above the entity's; another text's table is not there at all. So a new text starts with only the shared forms licensed, and `entity ratify` run from it ratifies the entity and that text's table in one act. A form stands in one table of a card: a form two texts share is one row, in `## aliases`. This replaced a status line naming its texts (`ratified chukchi`), which made the *identity* per text and so ratified every row of a card at once: from the *Materials*, licensing «Колыма» [the Kolyma] would have licensed `place:paren`'s «Парень» [lad] with it. On 2026-12-24 every card's rows went to `## aliases: chukchi` en bloc, the store being *The Chukchee*'s; the four cards ratified for both texts kept theirs in `## aliases`.
+**An entry says who wrote it and who has read it**, in the rulings' words: `- by:` is `ed`, `model:NAME`, or `unrecorded` for what stood here before anything said; `- review:` is `mz` where nobody has read it over, `model:NAME`, or `ed`, the editor's yes. A spelling stands at its entry's marks, unless its row has its own in two more columns, `by` and `review`: a model may add a spelling to an entry the editor approved. A rule links a spelling once both it and its entry are approved.
 
-**A model may propose, and that is safe because a proposal is inert.** `entity
-new` writes `status: proposed` and `auto_forms` links only ratified entries, so
-nothing a model mints can reach a page by itself.
+**What a form means is a fact about a book**, so a card holds `## aliases`, which every text reads, and one `## aliases: STEM` per text, whose rows the others never see. A new text starts with only the shared forms. `entity approve` run from a text approves the entry and the spellings that text sees, and leaves another's as they stood. A form stands in one table of a card: a form two texts share is one row, in `## aliases`.
 
 The coordinator reads proposals **against each other**: two proposals meeting
-the same man on two pages mint two slugs for him. Merge before ratifying, never
-after — a ratified id is one other pages' `@ref` may already point at.
+the same man on two pages mint two slugs for him. Merge before approving, never
+after — an approved id is one other pages' `@ref` may already point at.
 
 ### The mentions took the explaining off the gloss
 
@@ -2807,7 +2804,7 @@ all without finding much else. The word agent gives a form's meaning with its
 language, and what a page's reader noted, scan open, is put in front of it (`said`).
 
 **Where no ruling stands, the entity store may answer.** An alias already says
-what language a name is in; where every claim on a form is ratified and names
+what language a name is in; where every claim on a form is approved and names
 one language (`entities.alias_langs`), the generator writes it at `#mz`. A
 ruling on one line outranks a form's row, and a row outranks an alias.
 
@@ -2823,7 +2820,7 @@ speaking for both would carry the glyphs' `#gt` onto the language, and a model's
 language would read as ratified. It is the shape
 `<rs resp="#mz">` already has over a `<foreign>`. A ruling `by` a model is `#llm`, one
 by the editor `#gt`, an alias's `#mz`; `validate` re-derives the last two from
-their stores on every run, so a ruling withdrawn or an alias un-ratified fails
+their stores on every run, so a ruling withdrawn or an alias unapproved fails
 the page rather than standing.
 
 **The proposals come by form, from a reader that sees every context.**
@@ -3014,7 +3011,7 @@ width.
 
 **It writes `edition/entities/`, and the click is the human act** — the `zones edit`
 precedent, not a new licence: a loopback server, a tracked store, git as the
-witness. Ratifying in the browser is the same act as `entity ratify --commit`,
+witness. Approving in the browser is the same act as `entity approve --commit`,
 done where the evidence is. Every write runs `entity check` on the result and
 **rolls back** one that would leave the store incoherent, because every `@ref` in
 the corpus resolves against it and a broken store breaks pages nobody is looking

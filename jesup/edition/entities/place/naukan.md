@@ -1,6 +1,7 @@
 # place:naukan — Naukan
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukchi-peninsula
 - geo: 66.0267 -169.7019
 - link: wikidata:Q4314287
@@ -13,16 +14,12 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | {No_'o_kan} | ckt | yes | |
 | {Nabu'qak} | ypk | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

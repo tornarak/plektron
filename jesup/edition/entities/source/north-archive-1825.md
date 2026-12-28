@@ -1,6 +1,7 @@
 # source:north-archive-1825 — North Archive 1825
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: northarchive1825
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

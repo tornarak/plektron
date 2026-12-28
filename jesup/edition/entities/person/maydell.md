@@ -1,6 +1,7 @@
 # person:maydell — Gerhard von Maydell
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q12276958
 - link: wikipedia:Gerhard_von_Maydell
 
@@ -11,15 +12,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Maydell | | no | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # source:krause-1882 — Krause, II
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: krause1882
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

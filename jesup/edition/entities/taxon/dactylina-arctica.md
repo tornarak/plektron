@@ -1,6 +1,7 @@
 # taxon:dactylina-arctica — Dactylina arctica
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: taxon:cetraria
 - link: wikidata:Q5207786
 - link: wikipedia:Dactylina_arctica
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

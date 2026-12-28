@@ -1,6 +1,7 @@
 # disambig:anui
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - title: Anui
 - members: river:bolshoy-anyuy river:maliy-anyuy
 

@@ -1,6 +1,7 @@
 # person:kuvar — {Kuva'r}
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - image: file:edition/images/amnh-AN1126381.jpg
 - image-source: https://digitalcollections.amnh.org/asset-management/2URM1THQ9OB1
 - image-caption: {Kuva'r}. American Museum of Natural History Library, image AN1126381.
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

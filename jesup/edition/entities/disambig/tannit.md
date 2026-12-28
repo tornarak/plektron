@@ -1,6 +1,7 @@
 # disambig:tannit
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - title: {ta'n*n~i_t}
 - members: people:koryak people:russians people:chuvans people:americans
 

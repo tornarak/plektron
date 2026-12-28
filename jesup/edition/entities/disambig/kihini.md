@@ -1,6 +1,7 @@
 # disambig:kihini
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - title: {Kihi'ni}
 - members: place:kihini land:kihini
 

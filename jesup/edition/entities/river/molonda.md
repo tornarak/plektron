@@ -1,6 +1,7 @@
 # river:molonda — Molonda
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: river:omolon
 - geo: watershed:molongda-or-molonda
 - link: url:https://www.openstreetmap.org/relation/21774680
@@ -11,8 +12,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

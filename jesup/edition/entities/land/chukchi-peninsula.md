@@ -1,6 +1,7 @@
 # land:chukchi-peninsula — Chukchi Peninsula
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - within: land:chukotka
 - geo: region:chukchi-peninsula
 - frame: 180.7 63.7 190.9 68.6
@@ -14,15 +15,11 @@
 
 ## aliases: chukchi
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Chukchee Peninsula | | yes | |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

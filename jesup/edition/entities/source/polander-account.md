@@ -1,6 +1,7 @@
 # source:polander-account — Palander's account
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q377125
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

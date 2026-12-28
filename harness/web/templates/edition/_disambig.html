@@ -9,8 +9,8 @@
 {% set h = card_h | default('h4') %}
 <{{ h }}>{{ title }}</{{ h }}>
 {% if not static %}<div class='meta'><code>{{ ident }}</code></div>{% endif %}
-{% if lore %}<div class='gloss lore'>{% if lore_status == 'proposed'
-  %}<span class='pill proposed' title='drafted; not yet ratified by the editor'>proposed</span> {%
+{% if lore %}<div class='gloss lore'>{% if drafted
+  %}<span class='pill proposed' title='drafted; not yet approved by the editor'>proposed</span> {%
   endif %}{{ lore | safe }}</div>{% endif %}
 <ul class='disambig' title='the sentence decides which{% if ranked %}; the usual sense first{% endif %}'>
 {% for m in members %}
@@ -19,7 +19,7 @@
   {%- if m.gloss %}<div class='gloss'>{{ m.gloss | safe }}</div>{% endif %}</li>
 {% endfor %}
 </ul>
-{% if lore and lore_status == 'proposed' and not static %}
+{% if lore and drafted and not static %}
 <div class='ratify-row'><button class='ratify' data-id='{{ ident }}'
 title="the edition then shows the account as the editor's">ratify</button></div>
 {% endif %}

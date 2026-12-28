@@ -1,6 +1,7 @@
 # source:plenisner-1852 — Plenisner 1852
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: plenisner1852
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

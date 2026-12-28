@@ -1,6 +1,7 @@
 # source:kyber-1824 — Kyber, II
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: kyber1824
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

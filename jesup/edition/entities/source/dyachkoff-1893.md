@@ -1,6 +1,7 @@
 # source:dyachkoff-1893 — Dyachkoff 1893
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: dyachkoff1893
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

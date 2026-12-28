@@ -1,6 +1,7 @@
 # people:kavralit — {Kavra'li_t}
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - part-of: people:chukchi
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|
@@ -22,8 +21,6 @@
 | {Dog-kavra'li_t} | | yes | the book's English for {A'e_1tti_-kavra'li_t} |
 
 ## aliases: chukchi-materials
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # sky:pole-star — Pole Star
 
-- status: ratified
+- by: unrecorded
+- review: ed
 
 ## aliases
 
@@ -9,16 +10,12 @@
 
 ## aliases: chukchi-materials
 
-- status: ratified
-
 | form | lang | auto | note |
 |---|---|---|---|
 | Полярная Звѣзда | ru | yes | |
 | {chukchi-materials:u'np-e_1'n_1e_1r} | ckt | yes | |
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 # source:nelson-1899 — Nelson 1899
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - authority: nelson1899
 
 ## aliases
@@ -9,8 +10,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|

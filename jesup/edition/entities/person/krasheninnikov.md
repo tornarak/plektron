@@ -1,6 +1,7 @@
 # person:krasheninnikov — Stepan Krasheninnikov
 
-- status: ratified
+- by: unrecorded
+- review: ed
 - link: wikidata:Q469780
 - link: wikipedia:Stepan_Krasheninnikov
 
@@ -10,8 +11,6 @@
 |---|---|---|---|
 
 ## aliases: chukchi
-
-- status: ratified
 
 | form | lang | auto | note |
 |---|---|---|---|
