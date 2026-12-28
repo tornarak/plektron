@@ -393,10 +393,7 @@ def index(request: Request):
             f"{f': {work['subtitle']}' if work['subtitle'] else ''}. {here}.")
     from ..epub import package
     text = bool(generated) and (root / CORPUS_HEADER).exists()
-    declared = layout.image(root)
-    cover = ({"src": cover_url(root, _base(request), COVER_WIDTHS[0]),
-              "full": cover_url(root, _base(request), COVER_WIDTHS[-1]),
-              "caption": declared["caption"]} if declared else None)
+    cover = declared(root, _base(request))
     return templates.TemplateResponse(
         request,
         "edition/index.html",
@@ -478,139 +475,88 @@ def thumb(request: Request, ref: str):
 COVER_WIDTHS = (640, 1200)
 
 
-#: A chapter's own picture, the editor's choice, keyed by ToC id, in the shape of
-#: `layout.image`. A chapter without one takes the text's.
-CHAPTER_IMAGES = "chapter_images.json"
-
-
-def chapter_images(root: Path) -> dict[str, dict]:
-    p = Path(root) / "edition" / CHAPTER_IMAGES
-    return json.loads(p.read_text(encoding="utf-8"))["images"] if p.exists() else {}
-
-
-def _declared(root: Path, toc_id: str = "") -> dict | None:
-    """The text's image, or with `toc_id` that chapter's own and only its own, so a URL
+def _hung(root: Path, toc_id: str = "") -> dict | None:
+    """The text's picture, or with `toc_id` that chapter's own and only its own, so a URL
     for a chapter's picture never serves a different one. Falling back is `preview`'s."""
-    return chapter_images(root).get(toc_id) if toc_id else layout.image(root)
+    return pictures.chapters(root).get(toc_id) if toc_id else layout.image(root)
 
 
-def cover_source(root: Path, toc_id: str = "") -> Path | None:
-    """The file behind a declared image, the editor's crop over the machine's, or
-    None where none is declared. Nothing infers one."""
-    declared = _declared(root, toc_id)
-    if not declared:
+def declared(root: Path, base: str, toc_id: str = "") -> dict | None:
+    """`_hung`'s, as the `picture` macro prints it, or None where none is declared.
+    Nothing infers one."""
+    if not (rec := _hung(root, toc_id)):
         return None
-    if "file" in declared:
-        # A picture from outside the book, kept in the text's tree.
-        return Path(root) / declared["file"]
-    if "leaf" in declared:
-        # The leaf's own raster, as `scans extract` cut it.
-        from ..lines import raster_path
-        return raster_path(declared["leaf"], root)
-    ref, key = declared["fig"].split("/")
-    return F.crop_source(ref, key, root)[0]
-
-
-def cover_url(root: Path, base: str, width: int, toc_id: str = "") -> str | None:
-    if not _declared(root, toc_id):
-        return None
-    return (f"{base}/{addresses.cover(toc_id, width)}" if toc_id
-            else f"{base}/cover-{width}.jpg")
+    return pictures.at(pictures.resolve(rec, stores.picture_ledger(root)), root,
+                       f"{base}/{addresses.cover(toc_id)}", COVER_WIDTHS, base)
 
 
 def preview(root: Path, toc_id: str = "") -> dict | None:
     """A view's link-preview picture for `meta.head`: the chapter's, else the text's."""
     for tid in ((toc_id, "") if toc_id else ("",)):
-        if declared := _declared(root, tid):
-            return {"src": cover_url(root, "", COVER_WIDTHS[-1], tid),
-                    "alt": declared["caption"]}
+        if pic := declared(root, "", tid):
+            return {"src": pic["full"], "alt": pic["caption"]}
     return None
 
 
-def _cover(root: Path, width: int, toc_id: str = "") -> Response:
-    if width not in COVER_WIDTHS:
-        raise HTTPException(404, f"no cover at width {width}: {COVER_WIDTHS}")
-    declared = _declared(root, toc_id)
-    if declared is None:
-        raise HTTPException(404, f"no image declared for {toc_id}"
-                                 f" in edition/{CHAPTER_IMAGES}" if toc_id else
-                                 f"{root.name} declares no `image` in its project.json")
+def _served(root: Path, rec: dict | None, width: int, widths: tuple[int, ...],
+            whose: str) -> Response:
+    """The picture a record names, scaled as a leaf's thumbnail is. **The path comes from
+    the record, never from the request**, so only a declared file is reachable."""
+    path = pictures.source_path(rec["image"], root) if rec else None
+    if width not in widths or path is None:
+        raise HTTPException(404, f"{whose} has no picture served here at {width}")
     try:
-        data = ui.leaf_thumb(cover_source(root, toc_id), width, declared.get("turn", 0))
+        data = ui.leaf_thumb(path, width)
     except OSError:
-        raise HTTPException(404, f"no crop for {declared.get('fig') or declared.get('leaf') or declared.get('file')} — "
-                                 "`harness views build fig-crops` builds them") from None
+        raise HTTPException(404, f"{path}, which {whose} names, is not there. A figure's "
+                                 "crop is `harness views build fig-crops`'") from None
     return Response(data, media_type="image/jpeg")
 
 
 @router.get("/cover-{width}.jpg")
 def cover(request: Request, width: int):
-    return _cover(_root(request), width)
+    root = _root(request)
+    return _served(root, _hung(root), width, COVER_WIDTHS, f"{root.name}'s project.json")
 
 
 @router.get("/cover/{name}.jpg")
 def chapter_cover(request: Request, name: str):
     """At `addresses.cover`'s address, whose toc id is lowercased. Folded back
-    through the ids that declare a picture (`chapter_images`), refusing two that
+    through the ids that declare a picture (`pictures.chapters`), refusing two that
     fold together rather than picking one."""
     lowered, _, width = name.rpartition("-")
     if not lowered or not width.isdigit():
         raise HTTPException(404, f"{name!r} is not TOC-ID-WIDTH")
     root = _root(request)
-    ids = [t for t in chapter_images(root) if t.lower() == lowered]
+    ids = [t for t in pictures.chapters(root) if t.lower() == lowered]
     if len(ids) > 1:
         raise HTTPException(500, f"toc ids {ids} fold to one cover address")
     if not ids:
         raise HTTPException(404, f"no image declared for a toc id folding to {lowered!r}"
-                                 f" in edition/{CHAPTER_IMAGES}")
-    return _cover(root, int(width), ids[0])
+                                 f" in {pictures.CHAPTER_IMAGES}")
+    return _served(root, _hung(root, ids[0]), int(width), COVER_WIDTHS, ids[0])
 
 
 def _picture(root: Path, rec: dict, base: str = ui.BASE) -> dict | None:
-    """`pictures.resolve`, with a repository file's two URLs filled in: the card
-    serves it (`entity_image`), where a Commons picture is hotlinked."""
-    pic = pictures.resolve(rec, stores.picture_ledger(root))
-    if pic and pic.get("local"):
-        at = f"{base}/{addresses.entity(rec['id'])}/image"
-        pic = {**pic, "thumb": f"{at}-{ui.ENTITY_IMAGE_WIDTHS[0]}.jpg",
-               "full": f"{at}-{ui.ENTITY_IMAGE_WIDTHS[-1]}.jpg"}
-    return pic
+    """An entry's picture as its card prints it (`pictures`)."""
+    return pictures.at(pictures.resolve(rec, stores.picture_ledger(root)), root,
+                       f"{base}/{addresses.entity(rec['id'])}/image",
+                       ui.ENTITY_IMAGE_WIDTHS, base)
 
 
 @router.get("/entity/{cls}/{slug}/image-{width}.jpg")
 def entity_image(request: Request, cls: str, slug: str, width: int):
-    """An entry's own picture, a file the repository keeps (`image: file:`),
-    scaled as a leaf's thumbnail is. Only an entry's declared file is reachable
-    here: the path comes from the entry, never from the request."""
-    root = _root(request)
-    rec = stores.load(root).get(f"{cls}:{slug}")
-    if width not in ui.ENTITY_IMAGE_WIDTHS or rec is None \
-            or not pictures.is_file(rec["image"]):
-        raise HTTPException(404, f"{cls}:{slug} keeps no picture of its own at {width}")
-    return _kept_picture(root, rec, width, "entity check")
+    """An entry's own picture, where it is one served from here."""
+    root, ident = _root(request), f"{cls}:{slug}"
+    return _served(root, stores.load(root).get(ident), width, ui.ENTITY_IMAGE_WIDTHS, ident)
 
 
 @router.get("/annotation/{cls}/{slug}/image-{width}.jpg")
 def annotation_image(request: Request, cls: str, slug: str, width: int):
-    """An annotation's own picture, by `entity_image`'s rule: the path comes from the
-    file, never from the request. Served whatever its status, as its page is."""
-    root = _root(request)
-    rec = stores.annotations(root).get(f"{cls}:{slug}")
-    if width not in ui.ANNOTATION_IMAGE_WIDTHS or rec is None or not rec["image"]:
-        raise HTTPException(404, f"{cls}:{slug} keeps no picture of its own at {width}")
-    return _kept_picture(root, rec, width, "annotation check")
-
-
-def _kept_picture(root: Path, rec: dict, width: int, gate: str) -> Response:
-    """The file a record's `image: file:` names, scaled. `gate` is the verb that
-    reports it missing."""
-    path = layout.shared(root, rec["image"][len(pictures.FILE_PREFIX):])
-    try:
-        data = ui.leaf_thumb(path, width)
-    except OSError:
-        raise HTTPException(404, f"{path} — the record names a file that is not "
-                                 f"there; `{gate}` says so") from None
-    return Response(data, media_type="image/jpeg")
+    """An annotation's own picture. Served whatever its status, as its page is."""
+    root, ident = _root(request), f"{cls}:{slug}"
+    return _served(root, stores.annotations(root).get(ident), width,
+                   ui.ANNOTATION_IMAGE_WIDTHS, ident)
 
 
 def _entity_preview(root: Path, rec: dict | None) -> dict | None:
@@ -1578,10 +1524,7 @@ def _chapter_page(request: Request, run: dict, root: Path):
     # A run's declared picture (`chapter_images.json`), its link preview's, heads it too
     # (the editor, 2026-12-01).
     tid = run.get("toc_id") or ""
-    own = chapter_images(root).get(tid) if tid else None
-    picture = ({"src": cover_url(root, _base(request), COVER_WIDTHS[0], tid),
-                "full": cover_url(root, _base(request), COVER_WIDTHS[-1], tid),
-                "caption": own["caption"]} if own else None)
+    picture = declared(root, _base(request), tid) if tid else None
     prev, next_ = _neighbours(request, head)
     gaps = sum(1 for leaf in leaves if leaf["kind"] == "gap")
     text = [leaf for leaf in leaves if leaf["kind"] == "text" and leaf["doc"].get("ok")]
@@ -1912,8 +1855,9 @@ def _leaf_doc(path: Path, ref: str, root: Path, place: bool = True,
     opened = toc_containing([e for e in toc if e.get("id") not in marked], folio)
     anns = annots.for_page(ann_store, ref, opened + sorted(marked))
     store = stores.load(root)
-    notices = ui.annotation_blocks(anns["top"], store, base)
-    supplements = ui.annotation_blocks(anns["bottom"], store, base)
+    ledger = stores.picture_ledger(root)
+    notices = ui.annotation_blocks(anns["top"], store, root, ledger, base)
+    supplements = ui.annotation_blocks(anns["bottom"], store, root, ledger, base)
     if place:
         html, notices, supplements = _place_annotations(
             doc["html"], notices, supplements, root, opened=opened)
@@ -2045,13 +1989,14 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
         "kin_nodes": ui.kin_tree(ident, store),
         "trails": ui.entity_trails(ident, store, root, base),
         "mentions": _mentions(ident, refs, root),
-        **_ann_ctx(annots.for_entity(stores.annotations(root), ident), store, base),
+        **_ann_ctx(annots.for_entity(stores.annotations(root), ident), store, root, base),
     }
 
 
-def _ann_ctx(anns: dict, store: dict, base: str = ui.BASE) -> dict:
-    return {"notices": ui.annotation_blocks(anns["top"], store, base),
-            "supplements": ui.annotation_blocks(anns["bottom"], store, base)}
+def _ann_ctx(anns: dict, store: dict, root: Path, base: str = ui.BASE) -> dict:
+    ledger = stores.picture_ledger(root)
+    return {"notices": ui.annotation_blocks(anns["top"], store, root, ledger, base),
+            "supplements": ui.annotation_blocks(anns["bottom"], store, root, ledger, base)}
 
 
 @router.get("/entity/{cls}/{slug}")
@@ -2370,7 +2315,8 @@ def annotation_card(request: Request, cls: str, slug: str):
                annots.expand_links(rec["summary"], rec["links"]), store, base)
            if rec else "",
            "full_html": ui.annotation_full_html(rec, store, base) if rec else "",
-           "image": ui.annotation_picture(rec, base) if rec else None,
+           "image": ui.annotation_picture(
+               rec, root, stores.picture_ledger(root), base) if rec else None,
            "attached": _attached_rows(rec, root, _located(request), base)
            if rec else [],
            "trails": ui.annotation_trail(rec, _ANN_TITLES[rec["class"]], base)

@@ -23,7 +23,7 @@ from html import escape
 from io import BytesIO
 from pathlib import Path
 
-from . import addresses, geo
+from . import addresses, geo, pictures
 from .entities import (
     DISAMBIG,
     GEO_CLASSES,
@@ -120,13 +120,11 @@ THUMBS = {"cover": 100, "map": 720}
 
 
 @lru_cache(maxsize=32)
-def _thumb(path: str, _mtime_ns: int, width: int, turn: int = 0) -> bytes:
+def _thumb(path: str, _mtime_ns: int, width: int) -> bytes:
     from PIL import Image
 
     with Image.open(path) as im:
         im = im.convert("L" if im.mode in ("1", "L") else "RGB")
-        if turn:                          # `rotate` runs anticlockwise; `turn` does not
-            im = im.rotate(-turn, expand=True)
         w = min(width, im.width)
         small = im.resize((w, max(1, round(im.height * w / im.width))),
                           Image.Resampling.LANCZOS)
@@ -135,11 +133,10 @@ def _thumb(path: str, _mtime_ns: int, width: int, turn: int = 0) -> bytes:
     return buf.getvalue()
 
 
-def leaf_thumb(path: Path, width: int, turn: int = 0) -> bytes:
-    """A leaf downscaled for the index and rotated `turn` degrees clockwise, since a plate
-    may print a picture sideways. **Reading view only**, never read as evidence. Cached
-    on the mtime, so a replaced file is seen."""
-    return _thumb(str(path), Path(path).stat().st_mtime_ns, width, turn)
+def leaf_thumb(path: Path, width: int) -> bytes:
+    """A leaf or a picture downscaled. **Reading view only**, never read as evidence.
+    Cached on the mtime, so a replaced file is seen."""
+    return _thumb(str(path), Path(path).stat().st_mtime_ns, width)
 
 
 # --------------------------------------------------------------- the page
@@ -877,21 +874,20 @@ def _ratify(ident: str, root: Path) -> dict:
 
 #: The widths an annotation's picture is served at: the block's, and the lightbox's.
 ANNOTATION_IMAGE_WIDTHS = (800, 1920)
-#: The widths an entity's own file is served at: the card's, and the lightbox's.
+#: The widths an entry's own picture is served at: the card's, and the lightbox's.
 ENTITY_IMAGE_WIDTHS = (330, 1920)
 
 
-def annotation_picture(rec: dict, base: str = BASE) -> dict | None:
-    """What `_annotations.html`'s `picture` macro prints, or None."""
+def annotation_picture(rec: dict, root: Path, ledger: dict, base: str = BASE) -> dict | None:
+    """What the `picture` macro prints for an annotation, or None."""
     if not rec.get("image"):
         return None
-    at = f"{base}/{addresses.annotation(rec['id'])}/image"
-    return {"thumb": f"{at}-{ANNOTATION_IMAGE_WIDTHS[0]}.jpg",
-            "full": f"{at}-{ANNOTATION_IMAGE_WIDTHS[-1]}.jpg",
-            "page": rec["image_source"], "caption": rec["image_caption"]}
+    return pictures.at(pictures.resolve(pictures.of(rec), ledger), root,
+                       f"{base}/{addresses.annotation(rec['id'])}/image",
+                       ANNOTATION_IMAGE_WIDTHS, base)
 
 
-def annotation_blocks(recs: list[dict], store: dict,
+def annotation_blocks(recs: list[dict], store: dict, root: Path, ledger: dict,
                       base: str = BASE) -> list[dict]:
     """Annotation records → what a template prints.
 
@@ -911,7 +907,7 @@ def annotation_blocks(recs: list[dict], store: dict,
             "title": rec["title"],
             "status": rec["status"],
             "url": f"{base}/{addresses.annotation(rec['id'])}",
-            "image": annotation_picture(rec, base),
+            "image": annotation_picture(rec, root, ledger, base),
             "summary_html": gloss_html(
                 ann.expand_links(rec["summary"], rows), store, base),
             # `embed` is None unless the row's URL is a YouTube one.

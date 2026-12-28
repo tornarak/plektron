@@ -13,6 +13,7 @@ import pytest
 from conftest import write_project
 from test_edition import page
 from test_edition_build import _files
+from test_edition_exempt import _fig_alto
 from test_edition_runs import _scan
 from test_entities import entry
 
@@ -348,9 +349,11 @@ def _declare_image(root: Path, stem: str, *, crop: bool = True) -> None:
     from PIL import Image
     p = root / layout.PROJECT_JSON
     rec = json.loads(p.read_text(encoding="utf-8"))
-    rec["image"] = {"fig": "1-021/001", "caption": "A plate."}
+    rec["image"] = {"image": f"fig:{stem}-1-021/001", "image-caption": "A plate."}
     p.write_text(json.dumps(rec), encoding="utf-8")
     layout._project.cache_clear()
+    _fig_alto(root, "1-021", [("fig_1-021_001", "GraphicZone", 0, 0, 1000, 500)])
+    _as_own(root / "gt" / "fig" / "chukchi-1-021.xml", stem)
     if crop:
         out = root / "scans" / "fig-crops" / f"{stem}-1-021-001.png"
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -378,7 +381,7 @@ def test_a_whole_leaf_can_stand_for_a_text_with_no_pictures(repo, tmp_path):
     from PIL import Image
     p = repo / ONE / layout.PROJECT_JSON
     rec = json.loads(p.read_text(encoding="utf-8"))
-    rec["image"] = {"leaf": "1-021", "caption": "The wrapper."}
+    rec["image"] = {"image": "leaf:one-1-021", "image-caption": "The wrapper."}
     p.write_text(json.dumps(rec), encoding="utf-8")
     layout._project.cache_clear()
     scans = repo / ONE / "scans"
@@ -395,8 +398,8 @@ def test_a_picture_from_outside_the_book_is_kept_in_its_tree(repo, tmp_path):
     from PIL import Image
     p = repo / ONE / layout.PROJECT_JSON
     rec = json.loads(p.read_text(encoding="utf-8"))
-    rec["image"] = {"file": "edition/cover.jpg", "source": "https://example.org/a",
-                    "caption": "A photograph."}
+    rec["image"] = {"image": "file:edition/cover.jpg", "image-source": "https://example.org/a",
+                    "image-caption": "A photograph."}
     p.write_text(json.dumps(rec), encoding="utf-8")
     layout._project.cache_clear()
     (repo / ONE / "edition").mkdir(exist_ok=True)
@@ -426,11 +429,14 @@ def test_a_declared_image_with_no_crop_refuses_before_anything_builds(repo, tmp_
     assert not (tmp_path / "out" / ONE).exists()
 
 
-@pytest.mark.parametrize("image", ["1-021/001", {"fig": "1-021/001"}, {"fig": "21", "caption": "x"},
-                                   {"leaf": "21", "caption": "x"},
-                                   {"fig": "1-021/001", "leaf": "1-021", "caption": "x"},
-                                   {"file": "edition/cover.jpg", "caption": "x"},
-                                   {"file": "../cover.jpg", "source": "s", "caption": "x"}])
+@pytest.mark.parametrize("image", [
+    "fig:one-1-021/001", {"image": "fig:1-021/001"}, {"image": "fig:one-1-021"},
+    {"image": "leaf:one-1-021"}, {"image": "none"}, {"image-caption": "x"},
+    {"image": "fig:one-1-021/001", "turn": 90},
+    {"image": "fig:one-1-021/001", "image-source": "https://example.org/a"},
+    {"image": "file:edition/cover.jpg", "image-caption": "x"},
+    {"image": "file:../cover.jpg", "image-source": "https://a.example/", "image-caption": "x"},
+    {"image": "file:c.jpg", "image-source": "javascript:x", "image-caption": "x"}])
 def test_a_malformed_image_is_a_manifest_error(repo, image):
     p = repo / ONE / layout.PROJECT_JSON
     rec = json.loads(p.read_text(encoding="utf-8"))
@@ -468,33 +474,13 @@ def test_the_index_is_headed_by_the_books_title(repo, tmp_path):
     assert "<h1>A Book</h1>" in html and "<p>Writer</p>" in html
 
 
-def test_a_declared_turn_stands_a_sideways_picture_up(repo, tmp_path):
+def test_a_figure_whose_crop_is_upright_is_not_turned_again(repo, tmp_path):
+    """The crop is cut upright (`figures.turns`), and a record that turned it too laid the
+    *Chukchee*'s cover and twelve chapters' pictures on their sides (2026-12-28)."""
     from PIL import Image
     _declare_image(repo / ONE, "one")
-    p = repo / ONE / layout.PROJECT_JSON
-    rec = json.loads(p.read_text(encoding="utf-8"))
-    rec["image"]["turn"] = 90
-    p.write_text(json.dumps(rec), encoding="utf-8")
-    layout._project.cache_clear()
     build_site(repo, tmp_path / "out", jobs=1)
     with Image.open(tmp_path / "out" / ONE / "cover-640.jpg") as im:
-        # 1000 x 500 on disk, so upright it is the taller way round.
-        assert im.size == (500, 1000)
+        assert im.size == (640, 320)
 
 
-def test_a_cover_turns_clockwise():
-    """Pillow's own `rotate` runs the other way."""
-    import tempfile
-    from io import BytesIO
-
-    from PIL import Image
-
-    from harness.edition_ui import _thumb
-    with tempfile.TemporaryDirectory() as d:
-        src = Path(d) / "x.png"
-        im = Image.new("L", (40, 20), 255)
-        im.paste(0, (0, 0, 20, 20))               # the left half dark
-        im.save(src)
-        out = Image.open(BytesIO(_thumb(str(src), 0, 40, 90)))
-    # Clockwise puts what was on the left at the top.
-    assert out.getpixel((10, 5)) < 60 and out.getpixel((10, 35)) > 200

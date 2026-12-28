@@ -28,7 +28,7 @@ from .. import (
 )
 from .. import edition_ui as ui
 from ..edition_ui import BASE
-from ..layout import PROJECT_JSON, page_files, shared, stem_for
+from ..layout import PROJECT_JSON, image, page_files, shared, stem_for, workspace_texts
 from ..ns import TEI_NS
 from ..refs import norm_ref
 from ..state import load_toc
@@ -548,7 +548,9 @@ def _joined_key(root: Path) -> bytes:
         _entity_key(root), _meanings_key(root), _native_key(root),
         _keyed(root, ANNDIR, _annotation_files(root)),
         _ruled(root, "figure_number", "reference_here"),
-        stamp([Path(root) / CORPUS_HEADER, *_runs_files(root), *_fig_files(root),
+        stamp([Path(root) / CORPUS_HEADER, *_runs_files(root),
+               # Another book's too: an entry may show one of its figures.
+               *(p for t in workspace_texts(root) for p in _fig_files(t)),
                *_split_files(root), *_ledger_files(root), *_geo_files(root)])])
 
 
@@ -570,12 +572,13 @@ def tei_book(root: Path) -> bytes:
 @listing
 def _picture_files(root: Path) -> list[Path]:
     """Every picture an EPUB may hold but the maps: the crops, the editor's own over them,
-    what the text and its workspace keep from outside the book, and the copies of
-    Commons'."""
+    each file a cover, an entry or an annotation names, and the copies of Commons'."""
     at = [Path(root) / figures.CROPDIR, Path(root) / figures.FIG_IMG,
-          Path(root) / "edition" / "images", shared(root, "edition/images"),
           shared(root, pictures.KEPT)]
-    return sorted({p for d in at for p in d.glob("*")})
+    named = [*load(root).values(), *annotations(root).values(), image(root) or {}]
+    return sorted({p for d in at for p in d.glob("*")}
+                  | {p for r in named if (v := r.get("image"))
+                     and (p := pictures.source_path(v, root))})
 
 
 @lru_cache(maxsize=2)
@@ -596,10 +599,8 @@ def epub(root: Path) -> bytes:
     for, and again when the book, a picture, the cover or the last commit has moved. A
     ValueError with the reason where it is refused."""
     from ..epub.make import modified
-    from .edition import cover_source
-    cover = cover_source(root)
     got = _epub(str(root), _joined_key(root), stamp(
-        [Path(root) / PROJECT_JSON, *([cover] if cover else []), *_picture_files(root),
+        [Path(root) / PROJECT_JSON, *_picture_files(root),
          *_maps.CODE]), modified(root))
     if isinstance(got, str):
         raise ValueError(got)

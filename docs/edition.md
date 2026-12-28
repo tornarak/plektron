@@ -144,10 +144,9 @@ for the page an entry came from: the card derives every page it is on, and `enti
   `edition_ui.LINK_KINDS` has the addresses. `text:NAME` names a sibling text of the workspace
   as this source's edition, and `text:NAME/TOC-ID` a tale in it (`docs/multitext.md`,
   "Citations between texts").
-- **`image:`** is an editor's choice of picture: `commons:<file title>`; `none`; or
-  `file:<path>`, one the workspace keeps under `edition/images/`, which takes `image-source:`,
-  the record's URL, and `image-caption:`, the credit, both required. Without it an entry takes
-  its Wikidata item's. Only the classes in `pictures.IMAGE_CLASSES` have one ("Pictures").
+- **`image:`** is an editor's choice of picture, named as every picture is ("Pictures"), or
+  `none`. Without it an entry takes its Wikidata item's. Only the classes in
+  `pictures.IMAGE_CLASSES` have one.
 
 **A citation names its book.** The entries live in the workspace, so a page cited in a
 description or a note is `chukchi-1-044`, the text's stem and then the ref; `entity check`
@@ -1769,14 +1768,12 @@ asserting something no human signed. Reviewing it before ratifying is exactly
 what the standalone page is for, and a store whose unratified entries were
 unreachable would have no review step at all.
 
-### One picture, kept in the repository
+### One picture
 
-`image:`, `image-source:` and `image-caption:` are the entity store's three fields for
-a kept file, with its meaning, and an annotation takes all three or none. The picture
-stands above the summary, in the block and on the annotation's own page. `commons:` is
-refused: a Commons picture's credit comes from the entity ledger, which is filled from
-entries and holds no row for an annotation. It exists for a person or a scene the book
-does not name, who therefore earns no entry to hang a picture on.
+`image:`, with `image-source:` and `image-caption:` where it needs them, named as every
+picture is ("Pictures"). It stands above the summary, in the block and on the annotation's
+own page, for a person or a scene the book does not name, who therefore earns no entry to
+hang a picture on.
 
 ### The prose points into the links table by alias
 
@@ -2286,10 +2283,32 @@ name is asked first and alone; a row reached by a spelling prints `[alias]`, one
 search `[search]`. A `source:` is asked for by its title in `edition/authorities.json`.
 `animal:` is not searched: a herder's reindeer is in no database.
 
-### Pictures: `tools/entity_images.py`
+### Pictures
 
-A `taxon:`, `person:`, `people:`, `place:`, `land:`, `water:` or `river:` entry shows a
-picture, **hotlinked from Wikimedia Commons** unless it names a file of the edition's own.
+**One way to name a picture, wherever one stands**: a book's cover (`image` in
+`project.json`), a chapter's head (`edition/chapter_images.json`, by ToC id), an entry, an
+annotation. Three fields with the same names in all four, a line each in an entry or an
+annotation and a key each in the JSON:
+
+| `image` | is | `image-source` | `image-caption` |
+|---|---|---|---|
+| `fig:chukchi-2-181/007` | a figure of a book here: its page, and its box's number there | — | the book's own, unless given |
+| `leaf:chukchi-2-181` | a whole leaf | — | required |
+| `file:edition/images/x.jpg` | a file kept here, under the text or the workspace | required, a URL | required: its credit |
+| `commons:Title.jpg` | a file on Wikimedia Commons | — | optional, before the credit the ledger gives |
+
+What is shown always says where it is from: a kept file links its source; a figure or a leaf
+the page of the book it is on, in that book's own edition if it is another; a Commons file its
+author, licence and page. A figure is the touched-up one of `edition/fig-img/` where there is
+one, and stands upright by the turn its box records, which no record repeats. `entity check`
+and `annotation check` refuse a figure no box is drawn for; `site build` refuses a cover with
+no picture behind it. `harness/pictures.py` is the whole of it.
+
+### Pictures from Commons: `tools/entity_images.py`
+
+A `taxon:`, `person:`, `people:`, `place:`, `land:`, `water:`, `river:` or `sky:` entry that
+names no picture shows its Wikidata item's, **hotlinked from Wikimedia Commons**, as every
+`commons:` picture is.
 `edition/entity-images.json` is the ledger of what the offline card cannot fetch: the file, its
 thumbnail's address and size, its sha1, and its author, licence and page. The scope, the
 licences and the gate are `harness/pictures.py`'s.
@@ -2309,7 +2328,7 @@ it catches a row edited by hand and nothing more.
 **A failed lookup keeps the row it had**: `+` new, `~` changed, `-` dropped, `=` unchanged, `!`
 failed. What no check here can see is a file changed on Commons since the last run.
 
-**An EPUB cannot hotlink**, so `--keep` fetches each picture an entry shows, 500 px wide, into
+**An EPUB cannot hotlink**, so `--keep` fetches each Commons picture shown, 500 px wide, into
 the workspace's `cache/commons/`, which git ignores.
 
 ### One location field, and its three kinds of member

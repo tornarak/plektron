@@ -3,16 +3,7 @@
    `summary_html` is `edition_ui.gloss_html` output (escaped first, then a closed set of
    markup rules, only http/https surviving into an `href`), which is why it alone here
    may be marked safe. #}
-{# An annotation's picture, one the repository keeps. The caption is its credit and is not
-   optional; a plain click opens the lightbox. #}
-{% macro picture(p, title) %}
-<figure class='ann-img'><a class='pic' href='{{ p.page }}' target='_blank'
-   rel='noopener noreferrer'><img src='{{ p.thumb }}' alt='{{ title }}'
-   data-full='{{ p.full }}' loading='lazy'></a>
-<figcaption>{{ p.caption }} · <a class='out' href='{{ p.page }}' target='_blank'
-   rel='noopener noreferrer'>source</a></figcaption>
-</figure>
-{% endmacro %}
+{% import "edition/_picture.html" as pic %}
 
 {% macro blocks(items) %}
 {% for a in items %}
@@ -20,7 +11,7 @@
     <h5><a target="_blank" href='{{ a.url }}'>{{ a.title }}</a>
     {%- if a.status != 'ratified' %}
     <span class='pill {{ a.status }}'>{{ a.status }}</span>{% endif %}</h5>
-  {% if a.image %}{{ picture(a.image, a.title) }}{% endif %}
+  {% if a.image %}{{ pic.picture(a.image, a.title, 'ann-img') }}{% endif %}
   <div class='summary'>{{ a.summary_html | safe }}</div>
   {# No shelf of links here: this is a preview over a page of the book, and
      `supplement:music` holds 45 rows. The shelf is on the annotation's own page

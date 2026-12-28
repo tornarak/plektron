@@ -31,6 +31,7 @@ from collections.abc import Iterable
 from functools import cache
 from pathlib import Path
 
+from . import picture_names
 from .langs import NOT_LANGUAGES, base, is_known
 from .refs import REF_RE, norm_ref, parse_ref
 
@@ -47,16 +48,6 @@ PUBLISH = frozenset({"edition", None})
 #: `dispatch.reading_tracks`' question.
 READER_RE = re.compile(r"^[a-z][a-z0-9-]*$")
 DEFAULT_READER = "groundtruth-reader"
-#: A figure by its leaf and the zone's suffix, as `/fig/{ref}/{key}.png` names one.
-FIG_RE = re.compile(r"^\d+-\d+/\w+$")
-LEAF_RE = re.compile(r"^\d+-\d{3}$")
-#: An `image`'s possible sources, each with its shape test. A `file` is a path
-#: inside the text's tree: relative, and never climbing out of it.
-IMAGE_SOURCES = {
-    "fig": lambda v: bool(FIG_RE.match(v)),
-    "leaf": lambda v: bool(LEAF_RE.match(v)),
-    "file": lambda v: bool(v) and not v.startswith("/") and ".." not in Path(v).parts,
-}
 
 #: What a manifest that says nothing about these means.
 DEFAULT_LANG = "en"
@@ -170,22 +161,11 @@ def _project(path: str) -> dict:
     if not isinstance(rec.get("epub", False), bool):
         raise ProjectError(f"{p}: `epub` is true where the text offers an EPUB, or absent; "
                            f"got {rec['epub']!r}")
-    image = rec.get("image")
-    # Exactly one source: a figure's crop; a whole leaf, for a text with no pictures; or a
-    # picture from outside the book, kept in the text's tree (`file`, relative, with the
-    # `source` it was taken from).
-    sources = [k for k in IMAGE_SOURCES if isinstance(image, dict) and k in image]
-    if image is not None and not (
-            isinstance(image, dict) and isinstance(image.get("caption"), str)
-            and image["caption"] and len(sources) == 1
-            and IMAGE_SOURCES[sources[0]](str(image[sources[0]]))
-            and ("file" not in image or (isinstance(image.get("source"), str)
-                                         and image["source"]))
-            and image.get("turn", 0) in (0, 90, 180, 270)):
-        raise ProjectError(f"{p}: `image` must be one of {{\"fig\": \"PP-NNN/key\"}}, "
-                           f"{{\"leaf\": \"PP-NNN\"}} or {{\"file\": \"relative/path\", "
-                           f"\"source\": \"where it came from\"}}, with a \"caption\" and "
-                           f"an optional `turn` of 90, 180 or 270, or absent; got {image!r}")
+    if "image" in rec:
+        try:
+            picture_names.record(rec["image"], "`image`")
+        except ValueError as e:
+            raise ProjectError(f"{p}: {e}") from None
     if not isinstance(rec.get("hyphen_leads", False), bool):
         raise ProjectError(f"{p}: `hyphen_leads` is true or false, or absent; "
                            f"got {rec['hyphen_leads']!r}")
@@ -540,10 +520,10 @@ def epub(root: Path) -> bool:
 
 
 def image(root: Path) -> dict | None:
-    """The picture that stands for this text on the landing page: one of `IMAGE_SOURCES`,
-    a `caption`, and a clockwise `turn` for one the plate prints sideways. An editor's
-    choice, never inferred."""
-    return project(root).get("image")
+    """The picture that stands for this text on the landing page, as a parsed record
+    (`picture_names.record`). An editor's choice, never inferred."""
+    given = project(root).get("image")
+    return picture_names.record(given, "`image`") if given else None
 
 
 def site_base(root: Path) -> str:

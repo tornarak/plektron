@@ -127,6 +127,7 @@ def test_the_texts_picture_previews_the_text_and_no_view_that_is_about_something
 def test_a_chapter_previews_its_own_picture_else_the_texts(repo):
     from fastapi.testclient import TestClient
 
+    from harness import pictures
     from harness.web import edition
     from harness.web.build import site_app
     root = repo / ONE
@@ -134,8 +135,8 @@ def test_a_chapter_previews_its_own_picture_else_the_texts(repo):
     _declare_image(root, "one")
     assert edition.preview(root, "chI") == {"src": "/cover-1200.jpg", "alt": "A plate."}
     (root / "edition").mkdir(exist_ok=True)
-    (root / "edition" / edition.CHAPTER_IMAGES).write_text(json.dumps({"images": {
-        "chI": {"fig": "1-021/001", "turn": 90, "caption": "Its own."}}}), encoding="utf-8")
+    (root / pictures.CHAPTER_IMAGES).write_text(json.dumps({"images": {
+        "chI": {"image": "fig:one-1-021/001", "image-caption": "Its own."}}}), encoding="utf-8")
     # Lowercased by `addresses.cover`.
     assert edition.preview(root, "chI") == {"src": "/cover/chi-1200.jpg", "alt": "Its own."}
     assert edition.preview(root, "chII")["src"] == "/cover-1200.jpg"

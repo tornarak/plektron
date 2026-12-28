@@ -11,7 +11,7 @@ HARNESS = Path(__file__).resolve().parent.parent
 
 #: Adding a module here is how a new leaf declares itself.
 LEAVES = ("refs.py", "ns.py", "atomic.py", "mets.py", "train.py", "langs.py",
-          "addresses.py", "tei_text.py", "tags.py")
+          "addresses.py", "tei_text.py", "tags.py", "picture_names.py")
 
 #: Modules that import only leaves, and so cannot join a cycle either.
 #: `provenance.py` takes its namespaces from `ns.py`.

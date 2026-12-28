@@ -1547,6 +1547,14 @@ would illustrate the reading, not the being. `sky:`, `event:`, `institution:`,
 does not. `people:` is in, by the editor's decision, after the question of
 ethnographic photographs of identifiable individuals was raised.
 
+**One way to name a picture (the editor, 2026-12-28).** A cover and a chapter took a figure
+of the book or a kept file, an entry a kept file or Commons', an annotation a kept file only,
+each checked and served by code of its own; so a shaman whose portrait is a plate of the
+book could not be shown it. All four now take all four sources, through `harness/pictures.py`.
+The old form had each cover and chapter state the turn that stands its plate upright. Once
+the boxes recorded the turn and the crops were cut by it, the two were applied together, and
+the cover and twelve chapters' pictures lay on their sides for three days.
+
 **Keyed by QID and file title, never by entity id.** An entity-keyed ledger
 would have been one more store for `entity rename` to rewrite, and it would
 orphan pictures silently the first time a rename missed it. The class is read

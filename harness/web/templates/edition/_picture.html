@@ -1,0 +1,24 @@
+{# A picture and what is owed for it, wherever one stands (`harness/pictures.py`'s `at`): a
+   cover, a chapter's head, an entry's card, an annotation. The credit is not optional: a
+   kept file's source, the page of the book a figure is on, or Commons' author, licence and
+   file page, "via Wikidata" marking the rule's pick, which nobody here looked at.
+
+   A plain click opens the lightbox at `data-full`'s size, and a modified one the page the
+   credit links. Commons' is hotlinked, and asked for with no referrer. #}
+{% macro credit(p) %}{% if p.caption %}{{ p.caption }} · {% endif %}
+  {%- if not p.local %}{{ p.artist or 'unknown author' }} ·
+  {% if p.licence_url %}<a class='out' href='{{ p.licence_url }}' target='_blank'
+     rel='noopener noreferrer'>{{ p.licence }}</a>{% else %}{{ p.licence }}{% endif %} ·
+  {% endif %}<a {% if not p.inside %}class='out' {% endif %}href='{{ p.page }}' target='_blank'
+   rel='noopener noreferrer'>{{ p.credit }}</a>
+  {%- if p.source == 'wikidata:P18' %} <span class='dim'>via Wikidata</span>{% endif %}
+{%- endmacro %}
+
+{% macro picture(p, alt, cls) %}
+<figure class='{{ cls }}'><a class='pic' href='{{ p.page }}' target='_blank'
+   rel='noopener noreferrer'><img src='{{ p.thumb }}' alt='{{ alt }}'
+   data-full='{{ p.full }}'{% if not p.local %} width='{{ p.width }}' height='{{ p.height }}'
+   referrerpolicy='no-referrer'{% endif %} loading='lazy'></a>
+<figcaption>{{ credit(p) }}</figcaption>
+</figure>
+{% endmacro %}

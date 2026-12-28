@@ -447,11 +447,13 @@ the two being one builder's work. `refresh_pages` rebuilds every page whose text
 of the entities given (`entities.naming`) and returns those that changed: `entity alias`,
 `entity approve` and an approval in the reading view all go through it.
 
-**`pictures.py`** — an entity's picture: Wikidata's P18 through the entry's own
-`link: wikidata:` (`#mz`), or an editor's `image:` line, which overrides it.
-The bytes stay on Commons; `edition/entity-images.json` is the ledger of which file
-and under what licence, keyed by Wikidata and Commons ids so `entity rename` never
-has to touch it.
+**`pictures.py`** — the one way a picture is named, wherever the edition hangs one: a
+cover, a chapter's head, an entry, an annotation (`docs/edition.md`, "Pictures"). Every
+reader of an `image` field goes through it, the EPUB and the joined book too; the grammar
+is `picture_names.py`'s, a leaf. An entry
+that names none takes Wikidata's P18 through its own `link: wikidata:` (`#mz`). Commons'
+bytes stay on Commons; `edition/entity-images.json` is the ledger of which file and under
+what licence, keyed by Wikidata and Commons ids so `entity rename` never has to touch it.
 
 **`addresses.py`** — every address the edition writes for a thing whose identity
 is not already one, and a leaf. An identity (`person:bogoras`, a form's exact NFD

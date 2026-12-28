@@ -128,9 +128,9 @@ def test_a_picture_that_is_not_there_is_refused_by_name(tmp_path):
 
 
 def test_a_cover_is_the_first_page_and_the_covers_picture(picture):
-    z = _build(picture, cover=package.jpeg(picture, turn=90))
+    z = _build(picture, cover=package.jpeg(picture))
     with Image.open(io.BytesIO(z.read("epub/img/cover.jpg"))) as im:
-        assert im.size == (600, 1200)
+        assert im.size == (1200, 600)
     opf = _xml(z, "package.opf")
     assert opf.xpath("//*[@properties='cover-image']/@href") == ["img/cover.jpg"]
     assert opf.xpath("//*[local-name()='itemref']/@idref")[0] == "cover.xhtml"
@@ -443,7 +443,8 @@ def test_a_refused_epub_is_made_once_and_again_when_a_store_moves(offered, passe
 def test_another_cover_is_in_the_next_download(offered, passes):
     p = offered / "project.json"
     p.write_text(json.dumps(json.loads(p.read_text()) | {
-        "image": {"file": "art/c.png", "caption": "x", "source": "https://a.example/c"}}))
+        "image": {"image": "file:art/c.png", "image-caption": "x",
+                  "image-source": "https://a.example/c"}}))
     from harness.layout import _project
     _project.cache_clear()
     (offered / "art").mkdir()

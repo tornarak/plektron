@@ -36,7 +36,7 @@ from collections.abc import Callable, Iterator
 from functools import lru_cache
 from pathlib import Path
 
-from . import langs, names, pictures, russian
+from . import langs, names, picture_names, pictures, russian
 from .chapters import slugify
 from .geo import index as geo_index
 from .langs import ALIAS_LANGS, is_known
@@ -547,7 +547,7 @@ def parse(text: str, where: str = "", root: Path = Path(".")) -> dict:
     image = one("image")
     if image:
         try:
-            image = pictures.image_value(image)
+            image = picture_names.image_value(image)
         except ValueError as e:
             raise Malformed(f"{at}{e}") from None
     return {
@@ -1797,11 +1797,7 @@ def check(root: Path = Path("."), tick: Callable | None = None,
 
     # The picture ledger's errors are this store's: `image:` is a field of an entry.
     ledger = pictures.load(root)
-    pic_errors, pic_rows = pictures.audit(store, ledger)
-    # A `file:` picture is the repository's, under the workspace beside the store.
-    pic_errors += [f"{r['path']}: `image: {r['image']}` — no such file"
-                   for r in store.values() if pictures.is_file(r["image"])
-                   and not shared(root, r["image"][len(pictures.FILE_PREFIX):]).is_file()]
+    pic_errors, pic_rows = pictures.audit(store, ledger, root, pictures.elsewhere(root))
     errors += pic_errors
 
     auto = auto_forms(idx)

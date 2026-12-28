@@ -362,10 +362,10 @@ def test_a_picture_is_a_kept_file_with_its_source_and_credit():
 
 
 @pytest.mark.parametrize("old,new,why", [
-    ("- image-caption: P. A library, image 1.\n", "", "together"),
-    ("- image: file:edition/images/p.jpg\n", "", "together"),
-    ("file:edition/images/p.jpg", "commons:P.jpg", "one the repository keeps"),
-    ("file:edition/images/p.jpg", "file:../p.jpg", "never above it"),
+    ("- image-caption: P. A library, image 1.\n", "", "wants `image-source:`"),
+    ("- image: file:edition/images/p.jpg\n", "", "names the picture"),
+    ("file:edition/images/p.jpg", "commons:P.jpg", "belongs to `image: file:"),
+    ("file:edition/images/p.jpg", "file:../p.jpg", "never above the workspace"),
     ("https://example.org/r", "javascript:x", "not an http"),
 ], ids=["uncredited", "no-file", "commons", "outside", "scheme"])
 def test_a_picture_the_block_cannot_attribute_is_refused(old, new, why):

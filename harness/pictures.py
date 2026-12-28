@@ -1,6 +1,20 @@
-"""An entity's picture: which one, from where, and under what licence.
+"""A picture the edition hangs on something: a book's cover, a chapter's head, an entry, an
+annotation. **One way to name one, the same in all four**: three fields, `image`,
+`image-source` and `image-caption`, whose `image` is
 
-**The bytes are Wikimedia's and stay there.** The card hotlinks a Commons thumbnail, and an
+    fig:STEM-PP-NNN/KEY    a figure of a book here, as `leaf edit` boxed it
+    leaf:STEM-PP-NNN       a whole leaf of one
+    file:PATH              a file kept here, under the text or its workspace
+    commons:TITLE          a file on Wikimedia Commons
+    none                   an entry's only: no picture, whatever Wikidata has
+
+The grammar is `picture_names`'; here `missing` says whether the thing named is there,
+`resolve` what to show, `at` where it is served from, and `source_path` the file.
+
+**A figure says for itself what it is**: its caption is the book's where the record gives
+none, and its crop is already upright (`figures.turns`), so no record states a turn.
+
+**Commons' bytes stay there.** The card hotlinks a Commons thumbnail, and an
 EPUB, which cannot, is made with copies no repository holds (`kept`). The repository holds
 `edition/entity-images.json`, the ledger of which file each picture is and what the reader
 must be told about it: author, licence, the file's own page. It is derived but tracked,
@@ -14,8 +28,8 @@ looked at it. An `image:` line in the entity file is an editor's choice and over
 **The ledger is keyed by Wikidata and by Commons, never by entity id**, which `entity
 rename` changes and a QID or a file title survives.
 
-Imports only `layout`, to stay out of any import cycle: `entities.check` and the card both
-read it.
+Imports only `layout` and a leaf at the top, to stay out of any import cycle: the stores'
+checks and the card all read it.
 """
 from __future__ import annotations
 
@@ -25,7 +39,8 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import quote
 
-from .layout import shared
+from .layout import PROJECT_JSON, shared, site_base, stem, workspace_texts
+from .picture_names import FIELDS, KINDS, problems, record, split
 
 LEDGER = "edition/entity-images.json"
 #: The copies of Commons' files an EPUB is made with. Derived and ignored:
@@ -61,61 +76,101 @@ FILE_FIELDS = ("page", "thumb", "width", "height", "sha1", "licence",
 LIGHTBOX = 1920
 _FILEPATH = "https://commons.wikimedia.org/wiki/Special:FilePath/"
 
-#: `image:`'s Commons form. A title, never a URL: the store holds the identifier and the
-#: card holds the address, as for `link:`.
-_IMAGE = re.compile(r"^commons:(?!File:)([^/|#<>\[\]{}]+\.[A-Za-z0-9]+)$")
+#: Every chapter's own picture, keyed by ToC id, in one file of the text's.
+CHAPTER_IMAGES = "edition/chapter_images.json"
 
 
 def licence_ok(name: str) -> bool:
     return bool(LICENCE.match(name.strip()))
 
 
-def file_key(title: str) -> str:
-    """A Commons title as the ledger keys it: NFD, underscores, first letter up.
-
-    MediaWiki folds all three, so `Canis lupus.jpg` and `canis_lupus.jpg` are one file and
-    must be one ledger row. NFD because `edition/*.json` is inside `corpus normalize`'s
-    scope; the tool turns it back into NFC for the API.
-    """
-    t = unicodedata.normalize("NFD", title.strip()).replace(" ", "_")
-    if t[:5].lower() == "file:":
-        t = t[5:]
-    return t[:1].upper() + t[1:]
+def chapters(root: Path) -> dict[str, dict]:
+    """Every chapter's own picture, by ToC id."""
+    p = Path(root) / CHAPTER_IMAGES
+    if not p.exists():
+        return {}
+    return {tid: record(given, f"{CHAPTER_IMAGES} {tid}")
+            for tid, given in json.loads(p.read_text(encoding="utf-8"))["images"].items()}
 
 
-#: **A picture from outside Commons, kept in the repository**: `file:` and a path
-#: under the workspace, beside the entity store (`edition/images/…`). `image-source:` says
-#: where it came from and `image-caption:` gives its credit, both required, since the card
-#: can attribute only what the entry says. The text's own title image takes the same shape
-#: (`layout.IMAGE_SOURCES`).
-FILE_PREFIX = "file:"
+def of(rec: dict) -> dict:
+    """An annotation's picture as a record of its own, with no class for `resolve` to read."""
+    return {k: rec[k] for k in ("id", *FIELDS.values())}
 
 
-def is_file(image: str) -> bool:
-    return image.startswith(FILE_PREFIX)
+def elsewhere(root: Path) -> list[dict]:
+    """Every picture of the workspace that is no entry's: each text's cover, chapters and
+    annotations. The ledger is shared, so what it must hold is asked of all of them."""
+    from . import annotations, layout
+    out = []
+    for t in workspace_texts(root):
+        if not (t / PROJECT_JSON).exists():
+            continue
+        out += [r for r in (layout.image(t),) if r] + list(chapters(t).values())
+        out += [of(r) for r in annotations.load(t).values() if r["image"]]
+    return out
 
 
-def image_value(raw: str) -> str:
-    """An `image:` field's value, checked. Raises ValueError with the reason."""
-    if raw == "none":
-        return raw
-    if is_file(raw):
-        path = raw[len(FILE_PREFIX):]
-        if not path or path.startswith("/") or ".." in Path(path).parts:
-            raise ValueError(f"`image: {raw}` — `file:` and a path under the "
-                             f"workspace, never absolute, never above it")
-        return raw
-    m = _IMAGE.match(raw)
-    if not m:
-        raise ValueError(
-            f"`image: {raw}` — `commons:<file title>` (no `File:`, not a URL), "
-            f"`file:<path>`, or `none`")
-    return f"commons:{file_key(m.group(1))}"
+def _in_a_book(image: str, root: Path) -> tuple[str, Path | None, str, str] | None:
+    """A figure or a leaf as `(book's stem, its root, ref, key)`, the root None where no text
+    here is that; None for a picture that is neither."""
+    kind, what = split(image)
+    m = KINDS[kind].match(what) if kind in ("fig", "leaf") else None
+    if m is None:
+        return None
+    name, ref, *key = m.groups()
+    return (name, next((t for t in workspace_texts(root) if stem(t) == name), None), ref,
+            key[0] if key else "")
+
+
+def books(root: Path) -> set[Path]:
+    """Every text a figure or a leaf shown on this one's pages is taken from."""
+    from . import annotations, entities, layout
+    named = [*entities.load(root).values(), *annotations.load(root).values(),
+             *chapters(root).values(), layout.image(root) or {}]
+    at = [_in_a_book(image, root) for image in {r.get("image", "") for r in named}]
+    return {got[1].resolve() for got in at if got and got[1]}
+
+
+def source_path(image: str, root: Path) -> Path | None:
+    """The file behind a picture that is here, whether or not it is there now; None for
+    Commons' and for a book this workspace has not got."""
+    kind, what = split(image)
+    if kind == "file":
+        return shared(root, what)
+    if (got := _in_a_book(image, root)) is None or got[1] is None:
+        return None
+    _name, t, ref, key = got
+    if kind == "fig":
+        from .figures import crop_source
+        return crop_source(ref, key, t)[0]
+    return t / "scans" / f"{what}.png"
+
+
+def missing(image: str, root: Path) -> str:
+    """Why the thing a picture names is not there, or "". A figure is looked for among the
+    boxes and a leaf among the book's, never as a file: `scans/` is in no clone."""
+    kind, what = split(image)
+    if kind == "file":
+        return "" if shared(root, what).is_file() else f"`image: {image}` — no such file"
+    if (got := _in_a_book(image, root)) is None:
+        return ""
+    name, t, ref, key = got
+    if t is None:
+        return f"`image: {image}` — no text here is `{name}`"
+    return "" if kind == "leaf" or _figure(t, ref, key) else (
+        f"`image: {image}` — no picture is boxed as {key} on {ref}")
+
+
+def _figure(root: Path, ref: str, key: str) -> dict | None:
+    from .figures import paired, zone_suffix
+    return next((f for f in paired(ref, root)["figures"]
+                 if zone_suffix(f["zone_id"]) == key), None)
 
 
 def qid(rec: dict) -> str:
     """The entry's Wikidata item, or "". The first `link: wikidata:` row."""
-    for ln in rec["links"]:
+    for ln in rec.get("links", ()):
         kind, _, rest = ln.partition(":")
         if kind == "wikidata":
             return rest.strip()
@@ -142,27 +197,54 @@ def dump(ledger: dict) -> str:
 
 
 def resolve(rec: dict, ledger: dict) -> dict | None:
-    """The picture an entry shows, or None.
+    """The picture a record shows, or None.
 
-    An editor's `image:` line beats the rule, and `none` beats both.
+    An editor's `image` line beats the rule, and `none` beats both. Only an entry has a
+    class, and with it a Wikidata item and a list of classes that may show one.
+
+    `local` is one served from here, which `at` finishes; Commons' is the ledger's row.
     """
-    if rec["class"] not in IMAGE_CLASSES or rec["image"] == "none":
+    if rec["image"] == "none" or rec.get("class", IMAGE_CLASSES[0]) not in IMAGE_CLASSES:
         return None
-    if is_file(rec["image"]):
-        # The repository's own file: no ledger row, the entry's caption and
-        # source are its credit, and the card serves it (`thumb` and `full` are
-        # the route's to fill, knowing the base).
-        return {"file": rec["image"][len(FILE_PREFIX):], "source": "editor",
-                "local": True, "page": rec.get("image_source", ""),
-                "caption": rec.get("image_caption", "")}
-    if rec["image"]:
-        f, source = rec["image"].removeprefix("commons:"), "editor"
+    kind, what = split(rec["image"])
+    caption = rec.get("image_caption") or ""
+    if kind and kind != "commons":
+        return {"file": what, "kind": kind, "image": rec["image"], "source": "editor",
+                "local": True, "page": rec.get("image_source") or "", "caption": caption}
+    if kind:
+        f, source = what, "editor"
     else:
         f, source = ledger["p18"].get(qid(rec), ""), "wikidata:P18"
     row = ledger["files"].get(f)
     if not row:
         return None
-    return {**row, "file": f, "source": source, "full": full_url(f)}
+    return {**row, "file": f, "kind": "commons", "source": source, "caption": caption,
+            "full": full_url(f)}
+
+
+def at(pic: dict | None, root: Path, served: str, widths: tuple[int, int],
+       base: str = "") -> dict | None:
+    """`resolve`'s answer with its addresses and what is said of it filled in: `thumb` and
+    `full`, one served here as `SERVED-WIDTH.jpg` at the two `widths`; for a figure or a
+    leaf its `page`, where the book shows it, and the book's caption; and `credit`, what
+    the link to `page` says. `base` is the served text's own."""
+    if pic is None:
+        return None
+    if not pic.get("local"):
+        return pic | {"credit": "Wikimedia Commons"}
+    out = pic | {"thumb": f"{served}-{widths[0]}.jpg", "full": f"{served}-{widths[1]}.jpg",
+                 "credit": "source"}
+    if (got := _in_a_book(pic["image"], root)) is None:
+        return out
+    _name, t, ref, key = got
+    if t is None:
+        return None
+    own = Path(t).resolve() == Path(root).resolve()
+    if pic["kind"] == "fig" and not pic["caption"]:
+        out["caption"] = (_figure(t, ref, key) or {}).get("caption", "")
+    from .web.stores import work
+    return out | {"page": f"{base if own else site_base(t)}/page/{ref}", "inside": True,
+                  "credit": "in the book" if own else work(t)["short"]}
 
 
 def full_url(f: str, width: int = LIGHTBOX) -> str:
@@ -176,8 +258,19 @@ def kept(row: dict, root: Path = Path(".")) -> Path:
     return shared(root, KEPT) / row["sha1"]
 
 
-def audit(store: dict, ledger: dict) -> tuple[list[str], list[dict]]:
-    """`entity check`'s half for pictures: (errors, rows to report).
+def held(rec: dict | None, root: Path) -> Path | None:
+    """The file here of the picture a record shows, Commons' being the copy `kept` of it;
+    None where it shows none. What a thing made to be read offline is made with."""
+    pic = resolve(rec, load(root)) if rec else None
+    if pic is None:
+        return None
+    return source_path(rec["image"], root) if pic.get("local") else kept(pic, root)
+
+
+def audit(store: dict, ledger: dict, root: Path = Path("."),
+          others: list[dict] | None = None) -> tuple[list[str], list[dict]]:
+    """`entity check`'s half for pictures: (errors, rows to report). `others` is
+    `elsewhere`'s, whose Commons files the one ledger holds too.
 
     **The licence gate here is one witness, not two**: the tool applied the same pattern
     before it wrote, so this catches a hand-edited row, or a pattern narrowed since.
@@ -192,27 +285,20 @@ def audit(store: dict, ledger: dict) -> tuple[list[str], list[dict]]:
             errors.append(
                 f"{rec['path']}: `image: {rec['image']}` on a `{rec['class']}:` "
                 f"entry. Pictures are for {', '.join(IMAGE_CLASSES)}")
-        elif is_file(rec["image"]):
-            if not (rec.get("image_source") and rec.get("image_caption")):
-                errors.append(
-                    f"{rec['path']}: `image: {rec['image']}` wants `image-source:` "
-                    f"and `image-caption:` — the card attributes only what the "
-                    f"entry says")
-        elif rec.get("image_source") or rec.get("image_caption"):
-            errors.append(
-                f"{rec['path']}: `image-source:` and `image-caption:` belong to an "
-                f"`image: file:` picture; a Commons file's credit is the ledger's")
-        elif rec["image"].startswith("commons:") \
-                and rec["image"][8:] not in ledger["files"]:
-            rows.append({"id": rec["id"], "file": rec["image"][8:],
-                         "state": "awaiting fetch"})
+        else:
+            why = problems(rec) + ([m] if (m := missing(rec["image"], root)) else [])
+            errors += [f"{rec['path']}: {w}" for w in why]
+    named = [r for r in [*store.values(), *(others or [])]
+             if split(r["image"])[0] == "commons"]
+    rows += [{"id": r["id"], "file": r["image"][8:], "state": "awaiting fetch"}
+             for r in named if r["image"][8:] not in ledger["files"]]
     for q, f in sorted(ledger["p18"].items()):
         if f not in ledger["files"]:
             errors.append(f"{LEDGER}: p18 {q} names {f!r}, which has no files row")
     for f, row in sorted(ledger["files"].items()):
-        missing = [k for k in FILE_FIELDS if k not in row]
-        if missing:
-            errors.append(f"{LEDGER}: {f!r} lacks {', '.join(missing)}")
+        lacks = [k for k in FILE_FIELDS if k not in row]
+        if lacks:
+            errors.append(f"{LEDGER}: {f!r} lacks {', '.join(lacks)}")
         elif not licence_ok(row["licence"]):
             errors.append(
                 f"{LEDGER}: {f!r} is {row['licence']!r}, outside the licences "
@@ -222,8 +308,7 @@ def audit(store: dict, ledger: dict) -> tuple[list[str], list[dict]]:
     linked = {qid(r) for r in store.values()
               if r["class"] in IMAGE_CLASSES and not r["image"]}
     reached = {ledger["p18"][q] for q in linked if q in ledger["p18"]} \
-        | {r["image"][8:] for r in store.values()
-           if r["image"].startswith("commons:")}
+        | {r["image"][8:] for r in named}
     rows += [{"id": q, "file": f, "state": "orphaned p18"}
              for q, f in sorted(ledger["p18"].items()) if q not in linked]
     rows += [{"id": "", "file": f, "state": "orphaned file"}

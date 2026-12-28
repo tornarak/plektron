@@ -222,7 +222,8 @@ def test_a_run_with_a_declared_picture_is_headed_by_it(tmp_path, client):
     page(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "1-004", _opens("chII"))
     tmp_path.joinpath("edition", "chapter_images.json").write_text(json.dumps({"images": {
-        "chI": {"file": "edition/one.jpg", "source": "s", "caption": "A tale's picture."}}}),
+        "chI": {"image": "file:edition/one.jpg", "image-source": "https://a.example/",
+                "image-caption": "A tale's picture."}}}),
         encoding="utf-8")
     c = client()
     one = c.get("/edition/chapter/i/chapter-i").text

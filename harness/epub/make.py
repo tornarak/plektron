@@ -70,20 +70,19 @@ def pictures(root: Path) -> Callable[[str], Path | bytes | None]:
             except mapshots.Unavailable as e:
                 raise Unequipped(str(e)) from None
         rec = own.get(f"{kind}:{a}")
-        return (layout.shared(root, rec["image"][len(pics.FILE_PREFIX):])
-                if rec and pics.is_file(rec["image"]) else None)
+        return pics.source_path(rec["image"], root) if rec else None
     return find
 
 
 def cover(root: Path) -> bytes | None:
     """The picture the manifest names for the text, as its page on the site has it."""
-    from ..web.edition import cover_source
-    path = cover_source(root)
+    from .. import pictures as pics
+    path = pics.held(layout.image(root), root)
     if path is None:
         return None
     if not path.is_file():
         raise ValueError(f"the cover, {path}, is not there")
-    return package.jpeg(path, (layout.image(root) or {}).get("turn") or 0)
+    return package.jpeg(path)
 
 
 def make(root: Path, tick: Callable | None = None,

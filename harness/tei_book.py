@@ -720,15 +720,43 @@ def on_the_map(ident: str, store: dict, root: Path) -> bool:
     return bool(geo.extent_of(ident, store, root) or store[ident]["frame"])
 
 
-def _shows(kind: str, rank: str, url: str, *credit):
+def _figure(url: str, *credit):
     fig, says = _make("figure"), _make("p")
     fig.append(_make("graphic", url=url))
     for bit in credit:
         _say(says, bit) if isinstance(bit, str) else says.append(bit)
     fig.append(says)
+    return fig
+
+
+def _shows(kind: str, rank: str, url: str, *credit):
     out = _make("note", type=kind, resp=rank)
-    out.append(fig)
+    out.append(_figure(url, *credit))
     return out
+
+
+def _placed(rec: dict, root: Path, ledger: dict, site: str, address: str,
+            widths: tuple[int, int]) -> dict | None:
+    """A record's picture (`pictures`) at its whole address, the joined book being read
+    away from the site."""
+    pic = pictures.at(pictures.resolve(rec, ledger), root, f"{site}/{address}/image",
+                      widths, site)
+    if pic and pic["page"].startswith("/"):           # another book's, on the same site
+        pic["page"] = origin(root) + pic["page"]
+    return pic
+
+
+def _credit(pic: dict) -> list:
+    """What is said under a picture. **One served from here is linked from its own caption**;
+    Commons' author, licence and page are each owed."""
+    link = lambda said, to: _make("ref", said, target=to)
+    if pic.get("local"):
+        return [link(pic["caption"] or pic["credit"], pic["page"])]
+    return [f"{pic['caption']} · " if pic["caption"] else "",
+            f"{pic['artist'] or 'unknown author'} · ",
+            link(pic["licence"], pic["licence_url"]) if pic["licence_url"] else pic["licence"],
+            " · ", link(pic["credit"], pic["page"]),
+            "" if pic["source"] == "editor" else ", via Wikidata"]
 
 
 def _shown(rec: dict, store: dict, root: Path, ledger: dict, site: str, rank: str) -> list:
@@ -736,17 +764,11 @@ def _shown(rec: dict, store: dict, root: Path, ledger: dict, site: str, rank: st
     picture reached through Wikidata is a rule's pick; one the entry names is as sure as
     the entry (`rank`)."""
     from .edition_ui import ENTITY_IMAGE_WIDTHS
-    out, link = [], lambda said, to: _make("ref", said, target=to)
-    if (pic := pictures.resolve(rec, ledger)) and pic.get("local"):
-        out.append(_shows("picture", rank, f"{site}/{addresses.entity(rec['id'])}/image-"
-                          f"{max(ENTITY_IMAGE_WIDTHS)}.jpg", link(pic["caption"], pic["page"])))
-    elif pic:
-        ruled = pic["source"] != "wikidata:P18"
-        out.append(_shows(
-            "picture", rank if ruled else "#mz", pic["full"],
-            f"{pic['artist'] or 'unknown author'} · ",
-            link(pic["licence"], pic["licence_url"]) if pic["licence_url"] else pic["licence"],
-            " · ", link("Wikimedia Commons", pic["page"]), "" if ruled else ", via Wikidata"))
+    out = []
+    if pic := _placed(rec, root, ledger, site, addresses.entity(rec["id"]),
+                      ENTITY_IMAGE_WIDTHS):
+        out.append(_shows("picture", rank if pic["source"] == "editor" else "#mz",
+                          pic["full"], *_credit(pic)))
     if on_the_map(rec["id"], store, root):
         out.append(_shows("map", "#mz", f"{site}/{addresses.map_preview(rec['id'])}",
                           f"{rec['canonical']}, on the map"))
@@ -1060,6 +1082,7 @@ def annotations_div(doc, root: Path, notes: dict[str, dict], store: dict, held: 
     if not notes:
         return None
     ids, own = {e.get(_ID): e for e in doc.iter(etree.Element) if e.get(_ID)}, stem(root)
+    ledger = pictures.load(root)
     here = lambda ref: targets.leaf_id(ref) in ids
     aim = {"page": targets.leaf_id, "entity": targets.entity_id, "toc": str}
     out = _make("div", type="annotations", id="annotations")
@@ -1083,13 +1106,10 @@ def annotations_div(doc, root: Path, notes: dict[str, dict], store: dict, held: 
                 rows.append(item)
             box.append(rows)
             div.append(box)
-        if rec["image"]:
-            fig, says = _make("figure"), _make("p")
-            fig.append(_make("graphic", url=f"{site}/{addresses.annotation(ident)}/image-"
-                                            f"{max(ANNOTATION_IMAGE_WIDTHS)}.jpg"))
-            says.append(_make("ref", rec["image_caption"], target=rec["image_source"]))
-            fig.append(says)
-            div.append(fig)
+        if rec["image"] and (pic := _placed(
+                pictures.of(rec), root, ledger, site, addresses.annotation(ident),
+                ANNOTATION_IMAGE_WIDTHS)):
+            div.append(_figure(pic["full"], *_credit(pic)))
         div.tail = "\n"
         out.append(div)
         for t in rec["attaches"]:

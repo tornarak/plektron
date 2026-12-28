@@ -110,10 +110,11 @@ def map_preview(ident: str) -> str:
     return f"map/{cls}/{slug}.png"
 
 
-def cover(toc_id: str, width: int) -> str:
-    """A chapter's link-preview picture: `cover/chxii-1200.jpg`. Toc ids keep the
-    roman's capitals (`chXII`), which `SAFE` does not admit; the route folds them back."""
-    return f"cover/{toc_id.lower()}-{width}.jpg"
+def cover(toc_id: str = "") -> str:
+    """A declared picture, less its `-WIDTH.jpg`: the text's, `cover`, or a chapter's,
+    `cover/chxii`. Toc ids keep the roman's capitals (`chXII`), which `SAFE` does not
+    admit; the route folds them back."""
+    return f"cover/{toc_id.lower()}" if toc_id else "cover"
 
 
 def chapter_ref(roman: str) -> str:

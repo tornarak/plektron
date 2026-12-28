@@ -1,5 +1,6 @@
 {% extends "edition/base.html" %}
 {% from "edition/_lightbox.html" import lightbox %}
+{% import "edition/_picture.html" as pic %}
 {% import "edition/_translation_note.html" as tr %}
 {% import "edition/_bilingual.html" as bi %}
 {% block title %}{{ work.short }}{% endblock %}
@@ -59,10 +60,7 @@
   {% if work.author or work.date %}<p>{{ work.author }}{%
     if work.author and work.date %}, {% endif %}{{ work.date }}</p>{% endif %}
   {# The text's one declared picture (`project.json` `image`), the landing's. #}
-  {% if cover %}<figure class='index-cover'><a href='{{ cover.full }}'
-    data-lightbox='{{ cover.full }}' data-full='{{ cover.full }}'
-    data-caption='{{ cover.caption }}'><img src='{{ cover.src }}'
-    alt='{{ cover.caption }}'></a><figcaption>{{ cover.caption }}</figcaption></figure>{% endif %}
+  {% if cover %}{{ pic.picture(cover, cover.caption or work.title, 'index-cover') }}{% endif %}
   {% if epub %}<p class='download'><a href='{{ epub }}' download>Download the edition as an EPUB</a></p>{% endif %}
   {% if tei %}<p class='download'><a href='{{ tei }}' download>Download the text as TEI XML</a></p>{% endif %}
 </div>

@@ -47,6 +47,7 @@ from harness import pictures  # noqa: E402
 from harness.atomic import write_atomic  # noqa: E402
 from harness.entities import load  # noqa: E402
 from harness.layout import shared  # noqa: E402
+from harness.picture_names import file_key  # noqa: E402
 from tools.gazetteer import _get, entities  # noqa: E402
 
 COMMONS = "https://commons.wikimedia.org/w/api.php"
@@ -133,8 +134,10 @@ def imageinfo(keys: list[str], today: str, get=_get) -> dict[str, dict]:
     return out
 
 
-def sweep(store: dict, prior: dict, items: dict, info: dict) -> tuple[dict, list[dict]]:
-    """The new ledger, and one report row per entry it touches. No network.
+def sweep(store: dict, prior: dict, items: dict, info: dict,
+          others: list[dict] | None = None) -> tuple[dict, list[dict]]:
+    """The new ledger, and one report row per entry it touches, and per picture of
+    `others` (`pictures.elsewhere`) on Commons. No network.
 
     `items` is `gazetteer.entities` over the QIDs; `info` is `imageinfo` over the files.
     """
@@ -156,7 +159,7 @@ def sweep(store: dict, prior: dict, items: dict, info: dict) -> tuple[dict, list
         else:
             f, n = choose(got["p18"])
             if f:
-                p18[q] = chosen[q] = pictures.file_key(f)
+                p18[q] = chosen[q] = file_key(f)
                 if n > 1:
                     notes[q] = f"of {n}"
             else:
@@ -192,11 +195,12 @@ def sweep(store: dict, prior: dict, items: dict, info: dict) -> tuple[dict, list
     new = {"p18": p18, "files": files}
 
     rows = []
-    for rec in sorted(store.values(), key=lambda r: r["id"]):
-        if rec["class"] not in pictures.IMAGE_CLASSES or rec["image"] == "none":
+    for rec in [*sorted(store.values(), key=lambda r: r["id"]), *(others or [])]:
+        if rec.get("class", pictures.IMAGE_CLASSES[0]) not in pictures.IMAGE_CLASSES \
+                or rec["image"] == "none":
             continue
-        if pictures.is_file(rec["image"]):
-            continue                  # the repository's own file: nothing to fetch
+        if pictures.split(rec["image"])[0] not in ("", "commons"):
+            continue                  # served from here: nothing to fetch
         q = pictures.qid(rec)
         if not (q or rec["image"]):
             continue
@@ -219,7 +223,7 @@ def sweep(store: dict, prior: dict, items: dict, info: dict) -> tuple[dict, list
         rows.append({"mark": mark, "id": rec["id"], "file": key,
                      "licence": (b or {}).get("licence", ""), "note": note,
                      "wikipedia": any(ln.startswith("wikipedia:")
-                                      for ln in rec["links"])})
+                                      for ln in rec.get("links", ()))})
     return new, rows
 
 
@@ -235,7 +239,7 @@ def keep(root: Path, get=_fetch) -> tuple[int, list[str]]:
     (`pictures.kept`): `(how many, what failed and why)`. **Told to wait, it waits as long
     as it is told; told again, it stops**, and the next run goes on from there."""
     ledger = pictures.load(root)
-    want = {p["file"]: p for r in load(root).values()
+    want = {p["file"]: p for r in [*load(root).values(), *pictures.elsewhere(root)]
             if (p := pictures.resolve(r, ledger)) and not p.get("local")}
     got, failed = 0, []
     for f, row in sorted(want.items()):
@@ -282,19 +286,21 @@ def main(argv: list[str] | None = None) -> int:
     store = load(a.root)
     prior = pictures.load(a.root)
     today = datetime.date.today().isoformat()
+    others = pictures.elsewhere(a.root)
     qids = sorted({pictures.qid(r) for r in store.values()
                    if r["class"] in pictures.IMAGE_CLASSES
                    and not r["image"] and pictures.qid(r)})
     print(f"  {len(qids)} items on Wikidata …", file=sys.stderr)
     items = entities(qids)
-    keys = {pictures.file_key(choose(v["p18"])[0])
+    keys = {file_key(choose(v["p18"])[0])
             for v in items.values() if "failed" not in v and choose(v["p18"])[0]}
     keys |= {r["image"][8:] for r in store.values()
              if r["image"].startswith("commons:")
              and r["class"] in pictures.IMAGE_CLASSES}
+    keys |= {r["image"][8:] for r in others if r["image"].startswith("commons:")}
     print(f"  {len(keys)} files on Commons …", file=sys.stderr)
     info = imageinfo(sorted(keys), today)
-    new, rows = sweep(store, prior, items, info)
+    new, rows = sweep(store, prior, items, info, others)
 
     for r in rows:
         if r["mark"] == " " and not r["note"]:

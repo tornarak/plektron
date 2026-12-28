@@ -1,6 +1,7 @@
 {# One entity's card, rendered alone into the stack (`/partial/entity/…`) or wrapped in a
    page of its own. #}
 {% import "edition/_annotations.html" as ann %}
+{% import "edition/_picture.html" as pic %}
 {% import "edition/_crumbs.html" as crumbs %}
 {% if not rec %}
 <p>No entry for <code>{{ ident }}</code>.</p>
@@ -29,33 +30,7 @@
    href='{{ base }}/{{ addr.entity(w.id) }}'>{{ w.title }}</a>
 {%- if not loop.last %}, {% endif %}{% endfor %}</div>
 {% endif %}
-{# The picture, hotlinked from Commons (`pictures.py`). The caption is the licence's due
-   and is not optional: author, licence, the file's page. "via Wikidata" marks the rule's
-   pick, which nobody here looked at. A plain click opens the lightbox at `data-full`'s
-   size. #}
-{# A picture the repository keeps (`image: file:`): the entry's own caption is its credit,
-   and the anchor its record's page. #}
-{% if image and image.local %}
-<figure class='entity-img'><a class='pic' href='{{ image.page }}' target='_blank'
-   rel='noopener noreferrer'><img src='{{ image.thumb }}' alt='{{ rec.canonical }}'
-   data-full='{{ image.full }}' loading='lazy'></a>
-<figcaption>{{ image.caption }} · <a class='out' href='{{ image.page }}' target='_blank'
-   rel='noopener noreferrer'>source</a></figcaption>
-</figure>
-{% elif image %}
-<figure class='entity-img'><a class='pic' href='{{ image.page }}' target='_blank'
-   rel='noopener noreferrer'><img src='{{ image.thumb }}' alt='{{ rec.canonical }}'
-   data-full='{{ image.full }}'
-   width='{{ image.width }}' height='{{ image.height }}' loading='lazy'
-   referrerpolicy='no-referrer'></a>
-<figcaption>{{ image.artist or 'unknown author' }} ·
-  {% if image.licence_url %}<a class='out' href='{{ image.licence_url }}' target='_blank'
-     rel='noopener noreferrer'>{{ image.licence }}</a>{% else %}{{ image.licence }}{% endif %}
-  · <a class='out' href='{{ image.page }}' target='_blank'
-     rel='noopener noreferrer'>Wikimedia Commons</a>
-  {%- if image.source == 'wikidata:P18' %} <span class='dim'>via Wikidata</span>{% endif %}</figcaption>
-</figure>
-{% endif %}
+{% if image %}{{ pic.picture(image, rec.canonical, 'entity-img') }}{% endif %}
 {{ ann.blocks(notices) }}
 {# `gloss` is empty for an entry nobody has written one for (`(unwritten)` in the file). #}
 {% if gloss %}<div class='gloss'>{{ gloss | safe }}</div>{% endif %}

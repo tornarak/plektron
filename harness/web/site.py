@@ -78,9 +78,11 @@ def upstream(root: Path) -> Iterator[Path]:
         siblings = {p.parent.name for p in ws.glob(f"*/{layout.PROJECT_JSON}")}
         yield from _walk(ws, frozenset({"models"}) | siblings)
         # **A sibling this text's pages link into is read too** (`intertext`): a page
-        # keyed there changes where a cited folio's link goes here.
-        from .. import intertext
-        for t in sorted(set(intertext.sources(root).values()) - {root}):
+        # keyed there changes where a cited folio's link goes here. So is one whose
+        # figure an entry or an annotation here shows (`pictures`).
+        from .. import intertext, pictures
+        for t in sorted((set(intertext.sources(root).values())
+                         | pictures.books(root)) - {root}):
             yield from _walk(t.resolve(), _UNREAD)
     code = layout.repo_root()
     yield from _walk(code / "harness", frozenset({"tests", STATIC.name}))
@@ -255,7 +257,7 @@ def _landing(repo: Path, out: Path, published: list[Path]) -> None:
     counts on it change without any text needing a rebuild.
 
     A text's picture is the one its own build wrote (`edition.cover`)."""
-    from .edition import COVER_WIDTHS, cover_url
+    from .edition import declared
 
     prose = Path(repo) / LANDING_PROSE
     if not prose.is_file():
@@ -268,12 +270,8 @@ def _landing(repo: Path, out: Path, published: list[Path]) -> None:
         ws = layout.workspace_root(root)
         assert ws is not None             # `build_site` refused any other
         pages = tei_html.readable(root)
-        image = None
-        if declared := layout.image(root):
-            image = {"src": cover_url(root, layout.site_base(root), COVER_WIDTHS[0]),
-                     "caption": declared["caption"]}
         groups.setdefault(ws, {"title": _workspace_title(ws), "texts": []})["texts"].append({
-            "image": image,
+            "image": declared(root, layout.site_base(root)),
             "url": layout.site_base(root) + "/",
             "work": stores.work(root),
             "pages": len(pages),
@@ -282,13 +280,14 @@ def _landing(repo: Path, out: Path, published: list[Path]) -> None:
     # The site's address, where every published text's header agrees on one.
     origins = {stores.work(r)["origin"] for r in published} - {""}
     origin = origins.pop() if len(origins) == 1 else ""
-    pictured = next((r for r in published if layout.image(r)), None)
+    pictured = next((p for r in published
+                     if (p := declared(r, layout.site_base(r)))), None)
     site_meta = {
         "description": meta.clip(meta.lead(meta.first_paragraph(text))),
         "canonical": f"{origin}/" if origin else "",
-        "image": (f"{origin}{cover_url(pictured, layout.site_base(pictured), COVER_WIDTHS[-1])}"
+        "image": (("" if pictured["full"].startswith("http") else origin) + pictured["full"]
                   if origin and pictured else ""),
-        "image_alt": layout.image(pictured)["caption"] if pictured else "",
+        "image_alt": pictured["caption"] if pictured else "",
         "site_name": meta.SITE_NAME,
     }
     html = templates.env.get_template("site/index.html").render(
@@ -327,11 +326,19 @@ def build_site(repo: Path, out: Path, force: bool = False, jobs: int | None = No
         raise ValueError(f"no text under {repo} declares `publish` in its "
                          f"{layout.PROJECT_JSON}: nothing to build")
     # Before any text builds, since a crawl takes a minute.
-    from .edition import cover_source
+    from .. import pictures
+    from .edition import declared
 
     for root in published:
-        if (declared := layout.image(root)) and not cover_source(root).is_file():
-            raise ValueError(f"{root}: `image` names {declared.get('fig') or declared.get('leaf') or declared.get('file')}, which has no crop: "
+        if not (rec := layout.image(root)):
+            continue
+        if why := pictures.missing(rec["image"], root):
+            raise ValueError(f"{root}: {why}")
+        if declared(root, "") is None:
+            raise ValueError(f"{root}: `{rec['image']}` is not in the ledger yet: "
+                             "`uv run python tools/entity_images.py --commit` fetches it")
+        if (path := pictures.source_path(rec["image"], root)) and not path.is_file():
+            raise ValueError(f"{root}: `{rec['image']}` has no crop: "
                              "`harness views build fig-crops` builds them")
 
     out.mkdir(parents=True, exist_ok=True)

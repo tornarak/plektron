@@ -38,16 +38,14 @@ _TYPES = {".xhtml": "application/xhtml+xml", ".css": "text/css", ".jpg": "image/
           ".ttf": "font/ttf", ".txt": "text/plain"}
 
 
-def jpeg(source: Path | bytes, turn: int = 0, side: int = SIDE) -> bytes:
-    """A picture as the EPUB carries it, turned `turn` degrees clockwise."""
+def jpeg(source: Path | bytes, side: int = SIDE) -> bytes:
+    """A picture as the EPUB carries it."""
     from PIL import Image
     with Image.open(io.BytesIO(source) if isinstance(source, bytes) else source) as im:
         if "A" in im.getbands() or "transparency" in im.info:
             im = im.convert("RGBA")       # JPEG has no transparency: what shows through
             im = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im)   # is white
         im = im.convert("L" if im.mode in ("1", "L") else "RGB")
-        if turn:                          # `rotate` runs anticlockwise; `turn` does not
-            im = im.rotate(-turn, expand=True)
         im.thumbnail((side, side), Image.Resampling.LANCZOS)
         buf = io.BytesIO()
         im.save(buf, "JPEG", quality=QUALITY, optimize=True)
