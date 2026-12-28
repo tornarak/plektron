@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
 from test_entities import entry
 from test_generate import ruled
 
@@ -262,17 +261,14 @@ def test_an_already_linked_span_is_not_also_counted_as_unlinked():
     assert len(sought) == len(shown)
 
 
-@pytest.mark.parametrize("ratified", [False, True])
-def test_no_tier1_span_may_claim_the_rule_applied_rank(tmp_path, ratified):
-    """A rule may say what a string refers to, never what a glyph is. Both modes,
-    because `--ratified` softens other rank errors to worklist lines."""
+def test_no_tier1_span_may_claim_the_rule_applied_rank(tmp_path):
+    """A rule may say what a string refers to, never what a glyph is."""
     seeded(tmp_path)
     p = page(tmp_path, "1-021",
              '<pb n="1"/><!-- opens: indented -->'
              '<p><foreign xml:lang="ckt" resp="#mz">a</foreign></p>')
     rep = validate(p, ctx={"root": str(tmp_path), "page_ref": "1-021",
-                           "expected_folio": None, "folio_basis": ""},
-                   ratified=ratified)
+                           "expected_folio": None, "folio_basis": ""})
     assert any("No rule may originate" in e for e in rep.errors)
 
 

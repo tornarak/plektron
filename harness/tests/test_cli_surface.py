@@ -255,6 +255,17 @@ def test_a_name_moved_twice_goes_to_where_it_is_now(parser_surface):
         assert tuple(new.split()[:2]) in s, new
 
 
+def test_the_seam_and_id_reports_say_what_to_use_instead(parser_surface):
+    """`tei state`, `tei ids` and `tei ledger` went on 2026-12-28, under both spellings."""
+    from harness.cli._common import check_renamed
+    s = parser_surface
+    for old, new in (("state", "reading context"), ("ids", "tei validate"),
+                     ("ledger", "corpus state")):
+        assert ("tei", old) not in s
+        for argv in ([old, "1-048"], ["tei", old, "1-048"]):
+            assert (check_renamed(argv, s) or "").startswith(new), argv
+
+
 def test_write_enable_is_commit_everywhere(parser_surface):
     retired = {"--convert", "--dry-run"}
     for key, flags in parser_surface.items():
@@ -327,9 +338,6 @@ NO_ALL_OK = {
         "kind clears every keyed page it names — `zones delete`'s reason",
     ("leaf", "answer"): "the editor's word on leaves they have looked at",
     ("text", "grep"): "with no refs it searches every page: see STAR_WITHOUT_ALL_OK",
-    ("tei", "state"):
-        "`tei ledger` IS the corpus form, and a second spelling of one report is "
-        "how two answers to one question start to drift",
     ("reading", "queue"):
         "a batch is what you are about to spend that many agents on, so it is "
         "named page by page and never implied. `--all` here would deal out every "

@@ -634,7 +634,7 @@ put new text on the same lines but never new lines.
 **Reads** the `--store` store, the page's fixes, both stores' `_ink_exempt.json`.
 **Writes** —
 **Exit** always 0.
-**Note** **not a table.** Bare newline-separated lines, `tei ledger --untranscribed`'s shape and for its reason: the payload is a pipe target and structure is in the way of one. `--json` gives `{ref, lines}` records instead. Several refs print under a `# PP-NNN` heading each; **one ref prints the page and nothing else**, which is the form anything downstream is likeliest to be reading.
+**Note** **not a table.** Bare newline-separated lines, `corpus state --refs`'s shape and for its reason: the payload is a pipe target and structure is in the way of one. `--json` gives `{ref, lines}` records instead. Several refs print under a `# PP-NNN` heading each; **one ref prints the page and nothing else**, which is the form anything downstream is likeliest to be reading.
 **Note** **the empties are dropped here and kept by `lines list`.** An empty record is a *box with nothing keyed in it* — a fact about the segmentation, and the corrector's table is where it belongs. In a dump it is a blank line carrying no information.
 **Note** the apparatus lines stay in — a running head, a folio, a signature line is part of what the store holds for that page. `reading context`'s `ocr_lines` is the body-only reading, and it drops them for a reason that does not apply here: that list is the set of `@facs` targets, and this is not.
 ```
@@ -2317,14 +2317,14 @@ is one keystroke from a `geo:` that borrows an entity's extent by mistake.
 
 ## tei
 
-The edition's TEI, the rulings the generator joins into it, its structural ids,
-and the seam state.
+The edition's pages: built from the stores and their rulings, checked, and joined into
+one document.
 
 **One store, and nobody edits it.** `tei/` is what `tei generate` builds from
 `gt/zones/`, `gt/ocr/` and every ruling store, rebuilt on every run and ignored by
 git (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"). A
-judgement a page needs lives once, in a store keyed by what it judges; `tei
-blocks` and `ruling check` are the worklist and the check over those stores.
+judgement a page needs lives once, in a store keyed by what it judges; `ruling open` and
+`ruling check` are the worklist and the check over those stores.
 Structure no kind name carries — a table, verse — is a patch in `tei/patches/`
 (`ruling patch`).
 
@@ -2372,7 +2372,6 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 **Reads** `tei/`, plus everything `context` reads.
 **Writes** —
 **Exit** 1 on FAIL — the worst across refs, so one failing page fails the batch.
-**Note** a Tier-1 span that is **neither glossed nor identified** is a warning, plus the metric `tier1_unglossed`. Glossed means a `<gloss target>` points at its `xml:id`, and nothing else — a span with no id is unglossed exactly, since the id scheme's own rule is that an id exists iff something points at it, so there is no containment fallback to write. Identified means a `<name>` with a declared `@type`, or an entity `@ref` on the span or its wrapper; a bare `<name>` does not clear it, deliberately and unlike `names_untyped`, because "a name of some kind" places a native word nowhere. A form the same page glosses elsewhere does not warn again. A **warning** and not an error: the book leaves forms bare, and no model may write a gloss the page does not carry.
 **Note** **every `#mz` claim is re-derived here, and there are two kinds of them.** An entity link is re-derived from `edition/entities/` — the entry still exists, is still ratified, the alias is still uncontested, the text still matches; or, where the form is contested and the page *cites* it, that the locator is still printed after the name, the sigla still resolve it to one work, and that work's entry is still this one. A `<ref>` cross-reference is re-derived from the page's own text: block by block, the same scan the generator ran, with the same `Authorities Quoted` guard. Both directions are checked and the asymmetry is deliberate — a mark the text no longer supports is an **error**, since it is a working link the page does not make, and a printed reference carrying no mark is a **worklist** line. The block cut matters: an anchored `<note>` is scanned as its own block and puts its printed marker back where the element stands, or `illustrated by Nelson.¹ Fig. 22` reads as `Nelson.` in front of this book's own figure and the guard refuses a mark the rule correctly wrote. Metrics `figrefs` and `figrefs_unmarked`.
 **Note** `--json` swaps the rendered report for `{ok, errors, warnings, worklist, metrics}`.
 **Note** **the one action that does not pool.** Its payload is a rendered report and prose does not tabulate, so several refs print several reports under `# REF` lines. One ref prints exactly what it always did, with no header.
@@ -2380,40 +2379,8 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 **Note** `--schema` adds the **conformance** check — is this actually TEI — against the committed `data/tei_all.rng` (P5 4.12.0). It catches what no project rule can: an invented attribute, a value of the wrong datatype. The two are complementary and neither subsumes the other — every project rule is expressible in conformant TEI, so the schema is silent on all of them, and a file can satisfy all of them while using an attribute TEI never defined. **On by default** here, off in the library function `validate()`, which the test suite calls hundreds of times. A page is checked against the grammar cut to the elements it holds, milliseconds, and only one that fails is put to the whole of `tei_all`, which costs ~12 s to compile, once per process. `tei_all` and not `tei_lite`: the smaller customizations are strict subsets, so one would reject markup this project legitimately writes, and a gate that fails correct input teaches a reader to ignore it. An unruled form's `index=` is not a TEI attribute, so a page carrying one fails here too, as it fails the project rules.
 ```
 --all        every page in tei/
---ratified   expect '#ed' instead of '#llm'; a remaining '#llm' becomes a worklist line [off]
 --schema     also check the file is conformant TEI, against data/tei_all.rng [on]
 --no-schema  skip conformance — a page that fails it costs ~12 s, the whole grammar's compile
---root --json --toon --pager
-```
-
-### tei state REF [REF ...]
-**Does** one page's seam record — predicted folio, what it rests on, headings believed open.
-**Reads** `tei/`.
-**Writes** —
-**Exit** always 0.
-**Note** **no `--all`** — `tei ledger` *is* the corpus form of this, and a second spelling of one report is how two answers to one question start to drift.
-```
---root --json --toon --pager
-```
-
-### tei ids [REF ...]
-**Does** checks structural ids against `{kind}-{PP-NNN}-{ordinal}`, listing each move with the neighbours' `@prev`/`@next` that name the old id.
-**Reads** `tei/` (the page and its neighbours).
-**Writes** — the generator mints these ids, and a page is rebuilt on every run, so a move is a generator defect to fix there.
-**Exit** always 0.
-```
---all     every page in tei/
---root --json --toon --pager
-```
-
-### tei ledger
-**Does** the seam table across every scan — folio, heading fold, boundary state.
-**Reads** `tei/`.
-**Writes** —
-**Exit** always 0.
-```
---part N        restrict to one part [all]
---untranscribed refs with no page in tei/: bare lines, or a JSON array under --json [off]
 --root --json --toon --pager
 ```
 

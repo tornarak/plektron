@@ -13,14 +13,12 @@ from harness.validate import (
     RULED,
     TEI_NS,
     Report,
-    _rule_bibl_extent,
     _rule_block_kinds,
     _rule_errata,
     _rule_figures,
     _rule_folio,
     _rule_foreign_lang,
     _rule_line_and_division,
-    _rule_measures,
     _rule_milestones,
     _rule_notes,
     _rule_patches,
@@ -29,7 +27,6 @@ from harness.validate import (
     _rule_provenance_summary,
     _rule_seam_shape,
     _rule_tier1_facs,
-    _rule_tier1_unglossed,
     _rule_transpositions,
     _rule_unexpanded_handle,
 )
@@ -238,24 +235,6 @@ class TestTier1Facs:
         assert not r.errors
 
 
-class TestTier1Unglossed:
-    def test_a_bare_tier1_span_warns_and_counts(self):
-        r = Report()
-        n = _rule_tier1_unglossed(
-            page('<pb n="1"/><p><foreign xml:lang="ckt">keliˊlın</foreign></p>'),
-            q, None, r)
-        assert n == 1
-        assert not r.errors, "a bare form is the book's doing, never an error"
-        assert "neither glossed nor identified" in r.warnings[0]
-
-    def test_an_entity_ref_over_it_is_enough(self):
-        r = Report()
-        n = _rule_tier1_unglossed(
-            page('<pb n="1"/><p><rs ref="place:x">'
-                 '<foreign xml:lang="ckt">keliˊlın</foreign></rs></p>'), q, None, r)
-        assert n == 0 and not r.warnings
-
-
 # ------------------------------------------------------------- provenance
 
 class TestProvenance:
@@ -276,14 +255,12 @@ class TestProvenance:
         assert "is not a declared rank" in only(r)
 
     def test_the_mechanical_rank_is_refused_on_a_glyph(self):
-        """No rule may originate a Tier-1 reading. An error in both modes, never a
-        worklist line."""
-        for ratified in (False, True):
-            r = Report()
-            _rule_provenance(
-                page(f'<pb n="1"/><p><foreign xml:lang="ckt" resp="{RULED}">'
-                     "x</foreign></p>"), q, None, r, ratified)
-            assert "No rule may originate" in only(r), f"ratified={ratified}"
+        """No rule may originate a Tier-1 reading."""
+        r = Report()
+        _rule_provenance(
+            page(f'<pb n="1"/><p><foreign xml:lang="ckt" resp="{RULED}">'
+                 "x</foreign></p>"), q, None, r)
+        assert "No rule may originate" in only(r)
 
     def test_the_pass_may_not_claim_a_human_rank(self):
         r = Report()
@@ -299,14 +276,6 @@ class TestProvenance:
                  "x</foreign></p>"), q, None, r)
         assert not r.errors
 
-    def test_ratified_mode_turns_a_remaining_proposal_into_a_worklist_line(self):
-        r = Report()
-        _rule_provenance(
-            page(f'<pb n="1"/><p><foreign xml:lang="ckt" resp="{PROPOSED}">'
-                 "x</foreign></p>"), q, None, r, ratified=True)
-        assert not r.errors
-        assert "unratified:" in r.worklist[0]
-
     def test_adopted_without_ground_truth_is_refused(self):
         """`#gt` is checked against `gt/ocr/`, never taken on trust."""
         r = Report()
@@ -317,97 +286,50 @@ class TestProvenance:
 
 
 class TestProvenanceSummary:
-    def test_proposals_are_reported_when_unratified(self):
+    def test_proposals_are_reported(self):
         r = Report()
-        _rule_provenance_summary(3, 0, False, r)
+        _rule_provenance_summary(3, 0, r)
         assert PROPOSED in r.worklist[0] and "3 Tier-1" in r.worklist[0]
-
-    def test_proposals_are_not_reported_in_ratified_mode(self):
-        """There `provenance` already gives each span its own worklist line."""
-        r = Report()
-        _rule_provenance_summary(3, 0, True, r)
-        assert not any(PROPOSED in w for w in r.worklist)
 
     def test_adopted_spans_are_reported_as_wanting_no_reading(self):
         """A `#gt` span was read against the page when `gt/ocr/` was ratified."""
         r = Report()
-        _rule_provenance_summary(3, 2, False, r)
+        _rule_provenance_summary(3, 2, r)
         line = next(w for w in r.worklist if ADOPTED in w)
         assert "want no" in line and "2 Tier-1" in line
 
     def test_a_page_with_no_tier1_says_nothing(self):
         r = Report()
-        _rule_provenance_summary(0, 0, False, r)
+        _rule_provenance_summary(0, 0, r)
         assert not r.worklist
 
 
 # ----------------------------------------------------------------- counts
-
-class TestBiblExtent:
-    def test_it_counts_and_stays_silent(self):
-        r = Report()
-        assert _rule_bibl_extent(page("<pb n='1'/><p><bibl>Nelson</bibl></p>"),
-                                 q, None, r) == 1
-        assert not r.errors
-
-    def test_naming_which_work_is_refused(self):
-        """The key is the annotation pass's, over finished TEI."""
-        r = Report()
-        _rule_bibl_extent(page("<pb n='1'/><p><bibl ref='x'>N</bibl></p>"),
-                          q, None, r)
-        assert "which work is cited" in only(r)
-
-
-class TestMeasures:
-    def test_an_untyped_measure_is_refused(self):
-        r = Report()
-        _rule_measures(page("<pb n='1'/><p><measure>30 kopeks</measure></p>"),
-                       q, None, r)
-        assert "carries no @type" in only(r)
-
-    def test_an_undeclared_type_is_refused(self):
-        r = Report()
-        _rule_measures(
-            page("<pb n='1'/><p><measure type='zzz'>30</measure></p>"), q, None, r)
-        assert "not a declared type" in only(r)
-
-    def test_an_empty_group_records_nothing(self):
-        r = Report()
-        _rule_measures(page("<pb n='1'/><p><measureGrp/></p>"), q, None, r)
-        assert "holds no <measure>" in only(r)
-
-    def test_it_returns_both_counts(self):
-        r = Report()
-        m, g = _rule_measures(
-            page("<pb n='1'/><p><measureGrp><measure type='currency'>30 k"
-                 "</measure></measureGrp></p>"), q, None, r)
-        assert (m, g) == (1, 1) and not r.errors
-
 
 class TestBlockKinds:
     def test_a_clean_page_and_a_proposed_block_are_silent(self):
         r = Report()
         _rule_block_kinds(page("<pb n='1'/><p>Plain.</p>"
                                f"<quote resp='{PROPOSED}'><p>Q.</p></quote>"),
-                          q, None, r, False)
+                          q, None, r)
         assert not r.errors
 
     def test_a_rule_rank_is_refused(self):
         """No rule decides what a MainZone-Other band is."""
         r = Report()
-        _rule_block_kinds(page(f"<pb n='1'/><p resp='{RULED}'>X.</p>"), q, None, r, False)
+        _rule_block_kinds(page(f"<pb n='1'/><p resp='{RULED}'>X.</p>"), q, None, r)
         assert RULED in only(r)
 
     def test_a_heading_label_names_its_rank(self):
         r = Report()
         _rule_block_kinds(page("<pb n='1'/><p><label type='heading'>H.</label></p>"),
-                          q, None, r, False)
+                          q, None, r)
         assert "carries no @resp" in only(r)
 
     def test_an_adopted_block_with_no_store_to_read_fails(self):
         r = Report()
         _rule_block_kinds(page(f"<pb n='1'/><quote resp='{ADOPTED}'><p>Q.</p></quote>"),
-                          q, None, r, False)
+                          q, None, r)
         assert "rulings/band" in only(r)
 
 
@@ -416,20 +338,20 @@ class TestErrata:
         r = Report()
         _rule_errata(page(f"<pb n='1'/><p>a <choice><sic>teh</sic>"
                           f"<corr resp='{PROPOSED}'>the</corr></choice></p>"),
-                     q, None, r, False)
+                     q, None, r)
         assert not r.errors
 
     def test_a_correction_is_never_a_rule(self):
         r = Report()
         _rule_errata(page(f"<pb n='1'/><p><choice><sic>teh</sic>"
                           f"<corr resp='{RULED}'>the</corr></choice></p>"),
-                     q, None, r, False)
+                     q, None, r)
         assert "from its row's status" in only(r)
 
     def test_a_correction_without_its_print_is_refused(self):
         r = Report()
         _rule_errata(page(f"<pb n='1'/><p><corr resp='{PROPOSED}'>the</corr></p>"),
-                     q, None, r, False)
+                     q, None, r)
         assert "outside a <choice>" in only(r)
 
 
@@ -437,19 +359,19 @@ class TestPhrases:
     def test_a_proposed_phrase_needs_no_store(self):
         r = Report()
         _rule_phrases(page(f"<pb n='1'/><p><phr resp='{PROPOSED}'>a b</phr></p>"),
-                      q, None, r, False)
+                      q, None, r)
         assert not r.errors
 
     def test_a_phrase_is_never_a_rule(self):
         r = Report()
         _rule_phrases(page(f"<pb n='1'/><p><phr resp='{RULED}'>a b</phr></p>"),
-                      q, None, r, False)
+                      q, None, r)
         assert "from its row's status" in only(r)
 
     def test_an_adopted_phrase_with_no_store_to_read_fails(self):
         r = Report()
         _rule_phrases(page(f"<pb n='1'/><p><phr resp='{ADOPTED}'>a b</phr></p>"),
-                      q, None, r, False)
+                      q, None, r)
         assert "rulings/language" in only(r)
 
     def test_a_ratified_phrase_holding_an_erratum_reads_as_printed(self, tmp_path):
@@ -461,7 +383,7 @@ class TestPhrases:
         _rule_phrases(page(f"<pb n='1'/><p><phr resp='{ADOPTED}'>vice <choice>"
                            f"<sic>versá</sic><corr resp='{ADOPTED}'>versâ</corr>"
                            f"</choice></phr></p>"),
-                      q, {"root": str(tmp_path)}, r, False)
+                      q, {"root": str(tmp_path)}, r)
         assert not r.errors, r.errors
 
 
@@ -476,19 +398,19 @@ class TestTranspositions:
     def test_a_proposed_reading_order_needs_no_store(self):
         r = Report()
         _rule_transpositions(page("<pb n='1'/>" + self.PAIR.format(meta=self.meta())),
-                             q, None, r, False)
+                             q, None, r)
         assert not r.errors
 
     def test_a_reading_order_is_never_a_rule(self):
         r = Report()
         _rule_transpositions(page("<pb n='1'/>" + self.PAIR.format(
-            meta=self.meta(resp=RULED))), q, None, r, False)
+            meta=self.meta(resp=RULED))), q, None, r)
         assert "from its row's status" in only(r)
 
     def test_a_reordered_segment_nothing_names_is_refused(self):
         r = Report()
         _rule_transpositions(page("<pb n='1'/>" + self.PAIR.format(meta="")),
-                             q, None, r, False)
+                             q, None, r)
         assert any("named by 0" in e for e in r.errors)
 
 
@@ -498,31 +420,31 @@ class TestPatches:
     def test_structure_no_patch_set_is_refused(self):
         r = Report()
         _rule_patches(page("<pb n='1'/><table><row><cell>x</cell></row></table>"),
-                      q, None, r, False)
+                      q, None, r)
         assert "structure no patch set" in only(r)
 
     def test_a_proposed_patch_needs_no_store(self):
         r = Report()
         _rule_patches(page(f"<pb n='1'/><list resp='{PROPOSED}' source='{self.SRC}'>"
-                           "<item>x</item></list>"), q, None, r, False)
+                           "<item>x</item></list>"), q, None, r)
         assert not r.errors
 
     def test_a_patch_is_never_a_rule(self):
         r = Report()
         _rule_patches(page(f"<pb n='1'/><lg resp='{RULED}' source='{self.SRC}'>"
-                           "<l>x</l></lg>"), q, None, r, False)
+                           "<l>x</l></lg>"), q, None, r)
         assert "from the patch's status" in only(r)
 
     def test_an_adopted_patch_with_no_store_to_read_fails(self):
         r = Report()
         _rule_patches(page(f"<pb n='1'/><sp resp='{ADOPTED}' source='{self.SRC}'>"
-                           "<speaker>A.</speaker><p>x</p></sp>"), q, None, r, False)
+                           "<speaker>A.</speaker><p>x</p></sp>"), q, None, r)
         assert "tei/patches/ can back" in only(r)
 
     def test_a_patchs_paragraph_is_not_a_block_ruling(self):
         r = Report()
         _rule_block_kinds(page(f"<pb n='1'/><p resp='{ADOPTED}' source='{self.SRC}'>"
-                               "x</p>"), q, None, r, False)
+                               "x</p>"), q, None, r)
         assert not r.errors
 
 

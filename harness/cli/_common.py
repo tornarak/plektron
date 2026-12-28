@@ -552,11 +552,12 @@ def sit_down(editor: str, a, session: dict, path: str, what: str,
 RENAMED_VERBS = {
     "context": "reading context REF",
     "validate": "tei validate REF",
-    "state": "tei state REF",
-    "ids": "tei ids REF",
+    "state": "reading context REF  (its `expected_folio` and `toc_window`)",
+    "ids": "tei validate REF",
     "seam": "ruling answer page_join REF --set ruling=fresh",
     "header": "tei header",
-    "ledger": "tei ledger",
+    "ledger": "corpus state --all  (page turns nothing settles: `ruling open --kind "
+              "page_join`)",
     "pages": "corpus state --all  (its `ocr` and `stage` columns)",
     "zoom": "reading zoom REF",
     "review": "reading edit [REF]",
@@ -597,9 +598,6 @@ RENAMED_FLAGS = {
     ("lexicon", "--digraphs"): "reading counts digraphs",
     ("lexicon", "--glosses"): "ruling open --kind word",
     ("corpus", "--path"): "corpus normalize REF|PATH [REF|PATH ...]  (or --all)",
-    # `check_renamed` skips a flag the named action really has, so this fires only on the
-    # `tei` actions without `--all`, and the message must read sensibly for each.
-    ("tei", "--all"): "tei ledger  (the corpus form of `state`)",
     # Covers `entity new` as well as `entity locate`.
     ("entity", "--area"): "entity locate ID --geo KIND:SLUG  (--geo takes a "
                           "point, a shape or another entity, and repeats)",
@@ -707,6 +705,10 @@ RENAMED_ACTIONS = {
     ("tei", "context"): "reading context",
     # The commands over the rulings, one group since 2026-12-27.
     ("tei", "blocks"): "ruling open --kind band",
+    ("tei", "state"): "reading context REF  (its `expected_folio` and `toc_window`)",
+    ("tei", "ids"): "tei validate REF",
+    ("tei", "ledger"): "corpus state --all  (page turns nothing settles: `ruling open "
+                       "--kind page_join`)",
     ("tei", "gaps"): "ruling open --kind page_join",
     ("tei", "compounds"): "ruling open --kind compound",
     ("text", "hyphens"): "ruling open --kind hyphen",

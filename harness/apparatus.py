@@ -228,8 +228,8 @@ def folio_index(root: Path = Path(".")) -> dict[int, list[dict]]:
         seen.add((f, ref))
         out.setdefault(f, []).append({"ref": ref, "witness": witness})
 
-    # The page's own `<pb n>`, read per file and not through `state.build_ledger`, which
-    # requires `scans/`; this index must work on a clone without it.
+    # The page's own `<pb n>`, read per file: this index must work on a clone without
+    # `scans/`.
     for p in sorted(page_files(Path(root) / "tei", ".xml", root)):
         facts = _tei_facts(p)
         if facts is not None:

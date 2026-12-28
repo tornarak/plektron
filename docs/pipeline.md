@@ -475,8 +475,7 @@ What the EPUB does with it (`harness/epub/`), for a text whose `project.json` sa
    `gt/` and every ruling store, rebuilt on every run, derived and gitignored, and
    edited by nobody. It records its producer in `<appInfo>`, with the generator's
    version; the page is its own freshness witness, rebuilt and compared byte for
-   byte on every run. `harness tei ledger` folds the pages into the per-ref seam ledger;
-   the seam (`@part`) is the generator's, from the two witnesses where they agree
+   byte on every run. The seam (`@part`) is the generator's, from the two witnesses where they agree
    and `rulings/page_join` where they do not.
 6. ???
 7. PROFIT!

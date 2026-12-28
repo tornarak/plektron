@@ -261,7 +261,7 @@ judgement a page needs lives once in a store keyed by what it judges, and the
 generator joins them. What no kind name carries — a table, verse — is a
 structure patch (`ruling patch`), its text the generator's own.
 
-What crosses a page boundary is folded by `harness tei ledger` out of `tei/`. A page
+What crosses a page boundary is ruled on by its two witnesses. A page
 carries `<!-- opens: … -->`, the first line's indent as `zones opens` measured it
 off the raster, beside the keyed label's `zone-opens:`. Where the two agree the
 generator writes the seam (`@part`) on both pages; `ruling open --kind page_join` lists the gaps they

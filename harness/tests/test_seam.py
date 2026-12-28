@@ -176,6 +176,14 @@ def test_prev_next_in_the_middle_of_a_page_is_refused(tmp_path):
                for e in gate(tmp_path, "1-010").errors)
 
 
+def scans(tmp_path: Path, *refs):
+    """The pages near one are found in scan order, so the rasters must exist."""
+    d = tmp_path / "scans"
+    d.mkdir(parents=True, exist_ok=True)
+    for r in refs:
+        (d / f"chukchi-{r}.png").write_bytes(b"")
+
+
 def test_a_neighbours_gloss_travels_with_its_term(tmp_path):
     """`foreign_terms_nearby` reads the headwords of a gloss list, not only `<foreign>`.
     For reference: neither term nor gloss may be copied."""
@@ -198,56 +206,6 @@ def test_an_unglossed_foreign_span_still_appears(tmp_path):
     page(tmp_path, "1-010",
          '<pb n="1"/><p><foreign xml:lang="ckt" resp="#llm">qoˊra</foreign></p>')
     assert foreign_terms_nearby("1-011", tmp_path)[0]["gloss"] == ""
-
-
-# ------------------------------------------------- the ledger's boundary column
-
-def scans(tmp_path: Path, *refs):
-    """`build_ledger` walks physical scan order, so the rasters must exist."""
-    d = tmp_path / "scans"
-    d.mkdir(parents=True, exist_ok=True)
-    for r in refs:
-        (d / f"chukchi-{r}.png").write_bytes(b"")
-
-
-def boundary(tmp_path: Path, ref: str) -> str:
-    from harness.state import build_ledger
-    return build_ledger(tmp_path)[ref]["boundary"]
-
-
-def test_a_linked_list_reads_open_though_it_carries_no_part(tmp_path):
-    """TEI's att.fragmentable excludes `<list>`, so a run-on list, as on 1-100, is
-    spelled with `@next`."""
-    scans(tmp_path, "1-010", "1-011")
-    page(tmp_path, "1-010",
-         '<pb n="1"/><list next="#list-1-011-1"><item>a</item></list>')
-    page(tmp_path, "1-011", '<pb n="2"/><list><item>b</item></list>')
-    assert boundary(tmp_path, "1-010") == "open"
-
-
-def test_both_pages_collated_and_unmarked_reads_closed(tmp_path):
-    scans(tmp_path, "1-010", "1-011")
-    two_pages(tmp_path)
-    assert boundary(tmp_path, "1-010") == "closed"
-
-
-def test_an_uncollated_successor_reads_unknown_not_closed(tmp_path):
-    """`seam` refuses unless both pages exist, so nothing could have settled this gap."""
-    scans(tmp_path, "1-010", "1-011")
-    page(tmp_path, "1-010", '<pb n="1"/><p>a</p>')
-    assert boundary(tmp_path, "1-010") == "unknown"
-
-
-def test_an_uncollated_page_reads_unknown(tmp_path):
-    scans(tmp_path, "1-010", "1-011")
-    page(tmp_path, "1-011", '<pb n="2"/><p>b</p>')
-    assert boundary(tmp_path, "1-010") == "unknown"
-
-
-def test_the_last_scan_of_a_part_has_no_gap_after_it(tmp_path):
-    scans(tmp_path, "1-010", "1-011")
-    two_pages(tmp_path)
-    assert boundary(tmp_path, "1-011") == "unknown"
 
 
 # ------------------------------------------------------- the opening witness

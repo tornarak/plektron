@@ -988,8 +988,7 @@ picking a side there is the inference this refuses.
 
 The outer tag is `link_tags`' choice, as in bare prose: a `<foreign>` asserts no
 proper noun, so a geographic entry's link around one is a typed `<name>` and any
-other an `<rs>`. That is why the unglossed gate below accepts a bare `@ref`
-alongside a typed name — an `<rs>` link has no `@type` to offer, by design.
+other an `<rs>`.
 
 A language ruling of `none`, saying the form was never foreign, drops the
 `<foreign>` and **leaves the link standing**. That a word names Anadyr does not
@@ -2935,27 +2934,6 @@ the assigned forms would hide; `ruling open --kind word` is their worklist.
 A form two pages set in two different languages is listed under neither, and
 carries a pill saying so. The corpus disagreeing with itself is a
 finding, not something for the index to settle.
-
-### The gate that sends a reader here
-
-`tei validate` warns when a Tier-1 span is **neither glossed nor identified** —
-no `<gloss target>` points at its `xml:id`, no `<name>` with a declared `@type`
-covers it, no entity `@ref` stands over it. The reader has nowhere to go, which
-is the same condition this store exists to answer.
-
-It is deliberately **not** satisfied by a lexicon entry. What the gate asks is
-whether *this page* says anything about the form; an entry written elsewhere is
-not that, and a gate coupled to the store would go quiet exactly as the store
-filled — failing in the direction nobody would notice.
-
-Glossed is decided by `xml:id` membership and nothing else. A span with no id is
-unglossed *exactly* rather than approximately, because the id scheme's own rule
-is that an id exists iff something points at it — so there is no containment
-fallback to write, and writing one would be the inference `ids.page_glossary`
-refuses in writing. A form the same page glosses elsewhere does not warn twice.
-
-A warning and not an error: the book prints bare forms, and clearing the warning
-by writing English the page does not say is worse than leaving it standing.
 
 ## The pronunciation on that card, and why it may be there
 

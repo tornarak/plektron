@@ -686,8 +686,7 @@ carries the printed sigla onto the `source:` entries as aliases, so a siglum lin
 the ordinary alias rule; a bare surname with a page locator after it is resolved by
 `citations.py` among the entries already claiming the name. Both link at `#mz`
 through an entity `@ref`. Nothing draws a reference's *extent* as `<bibl>`
-(`plektron-6qt`), and `harness tei validate` refuses `@corresp`, `@ref`,
-`@key` and `@sameAs` on `<bibl>`, so a work is named only through its entry.
+(`plektron-6qt`), so a work is named only through its entry.
 
 **The payload is `cited_as`.** The book cites in short form and this list is the only
 witness to what those resolve to. It is **structured — `{name, volume, short_title}` —

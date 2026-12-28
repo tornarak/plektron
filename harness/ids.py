@@ -118,33 +118,6 @@ def referenced_ids(root_el, attrs=IN_FILE_POINTERS + CROSS_FILE_POINTERS) -> set
     return {p["id"] for p in pointers_in(root_el, attrs)}
 
 
-def renumber(root_el, ref: str) -> dict:
-    """Rewrite this page's ids to canonical form. Returns {old: new}, changed only.
-
-    Mutates the tree: every `xml:id` that is not what its position says, plus every
-    pointer at one in this file. Pointers into this page from another file are *not*
-    handled; the caller (`check_page`) reports them.
-    """
-    canonical = canonical_map(root_el, ref)
-    moves = {}
-    for el, want in canonical.items():
-        have = el.get(XML_ID)
-        if have and have != want:
-            moves[have] = want
-    if not moves:
-        return {}
-    for el, want in canonical.items():
-        if el.get(XML_ID):
-            el.set(XML_ID, want)
-    for p in pointers_in(root_el):
-        if p["id"] in moves:
-            el, attr = p["el"], p["attr"]
-            el.set(attr, " ".join(
-                f"#{moves.get(t.lstrip('#'), t.lstrip('#'))}"
-                for t in el.get(attr).split()))
-    return moves
-
-
 def text_of(el) -> str:
     """The element's running text, with `<note>` subtrees removed.
 
@@ -339,33 +312,3 @@ def glossary(root: Path = Path("."), tick: Callable | None = None) -> dict:
             # Not a defect on its own, but a rising count means terms are being written
             # without their glosses being linked.
             "unlinked_terms": unlinked}
-
-
-def check_page(ref: str, root: Path = Path(".")) -> dict:
-    """The ids on one page that are not canonical, and the pointers into them.
-
-    A move is reported with every neighbour pointer that names the old id. Nothing is
-    written: the generator mints the ids (`generate._mint_ids` and its emitters), so a
-    move here is a defect to fix there.
-    """
-    from .seam import next_ref, prev_ref, tei_path
-
-    ref = norm_ref(ref)
-    path = tei_path(ref, root)
-    if not path.exists():
-        raise ValueError(f"no TEI for {ref} at {path}")
-    moves = renumber(etree.parse(str(path)).getroot(), ref)
-    out = {"ref": ref, "moves": [{"from": k, "to": v} for k, v in moves.items()],
-           "neighbours": []}
-    if not moves:
-        return out
-    for nref in (prev_ref(ref), next_ref(ref)):
-        npath = tei_path(nref, root) if nref else None
-        if not npath or not npath.exists():
-            continue
-        touched = sum(1 for p in pointers_in(etree.parse(str(npath)).getroot(),
-                                              CROSS_FILE_POINTERS)
-                      if p["id"] in moves)
-        if touched:
-            out["neighbours"].append({"ref": nref, "pointers": touched})
-    return out

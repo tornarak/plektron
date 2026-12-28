@@ -1795,7 +1795,8 @@ edited. So:
 - `tei diff` and `drifted` lose their purpose, since there is no hand-edited
   copy to compare;
 - the seam's `@part`, `@prev` and `@next` need a store of their own;
-- `tei ledger` reads stores, not committed pages.
+- `tei ledger` reads stores, not committed pages. (It went on 2026-12-28 with
+  `tei state` and `tei ids`: nothing ran them.)
 
 **Each store carries its own provenance.** A row says who proposed it (`by`), at
 what rank (`status`: proposed renders `#llm`, ratified renders `#gt`, which

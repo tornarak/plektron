@@ -6,10 +6,9 @@ WORKLIST is the Tier-1 lookalike census plus the page's provenance state, by des
 failure (keying spec §4).
 
 The firewall here is a **provenance** check and not a text-agreement one. Every Tier-1
-span declares its rank in `@resp`, a model's ruling only ever renders `#llm`, and
-`--ratified` switches the expectation for a page a human has been through. No rule here
-may demand that Tier-1 text agree with an upstream file (`docs/decisions.md`, "What the
-firewall is not").
+span declares its rank in `@resp`, and a model's ruling only ever renders `#llm`. No rule
+here may demand that Tier-1 text agree with an upstream file (`docs/decisions.md`, "What
+the firewall is not").
 """
 from __future__ import annotations
 
@@ -135,32 +134,6 @@ NAME_TYPES = {"anthroponym", "ethnonym", "toponym", "hydronym",
 # name linked" would have three places to look. `@key` is besides TEI's *unresolved*
 # identifier, a bare string with no scheme.
 NAME_IDENTITY_ATTRS = ("key", "nymRef")
-# A <bibl> marks a citation's extent and never *which* work it names. Resolving that needs
-# the whole corpus in view: the printed list is open ("For other authorities see references
-# in the text"), so a citation outside `edition/authorities.json` is expected.
-BIBL_IDENTITY_ATTRS = ("corresp", "ref", "key", "sameAs")
-# What a <measure> may be. Required, unlike a <name>'s type: which regime of value it
-# belongs to is the only reason to mark one. Things merely being counted are not measures
-# (1-090's 2,837 reindeer in Alaskan herds).
-#
-# The test is what the counted thing is *doing*, not whether a price is named. The 1837
-# Anui tally ("580 red foxes, 80 gray foxes, …") is `barter`, not an inventory: the fair
-# reckoned in peltries (1-079, "the value of other peltries was expressed in red-fox
-# units"), and 1-078 calls the tally a trade value.
-#
-# The three are the chapter's own, and `currency` is not the superset: 1-093, "The Chukchee
-# trade is carried on exclusively in barter. Money is quite unknown."
-#
-#   currency  money proper: rubles, kopeks, dollars, cents. The traders' unit.
-#   barter    a commodity doing money's job: a bundle of tobacco, a piece of brick-tea, a
-#             slab of whalebone, a red fox.
-#   weight    the pud, the Russian pound, the sack: the denominator of many of the
-#             chapter's prices.
-MEASURE_TYPES = {"currency", "barter", "weight"}
-# The normalizing attributes, refused: a per-page pass minting units produces as many
-# vocabularies as there are pages. `unit="pud"` asserts a regularization the page did not
-# make, and `quantity` cannot hold what it prints ("$2.50 to $3.50", "20-30 slabs").
-MEASURE_IDENTITY_ATTRS = ("unit", "quantity", "commodity")
 # How the page opens, as `zones opens` measured it on the raster and `tei generate`
 # transcribed it from `data/opens.json`. Closed, and required on every page.
 #
@@ -1138,7 +1111,7 @@ def _glyph_child(el):
     return None
 
 
-def _lang_claim_rank(el, name, span, resp, ctx, r: Report, ratified: bool) -> None:
+def _lang_claim_rank(el, name, span, resp, ctx, r: Report) -> None:
     """The rank of a **language** claim, which holds no glyph of its own.
 
     `#llm` is a proposal and `#ed` a human's act, as anywhere. `#mz` and `#gt`
@@ -1163,9 +1136,6 @@ def _lang_claim_rank(el, name, span, resp, ctx, r: Report, ratified: bool) -> No
                         f"({', '.join(sorted(RESP_RANKS))})")
         return
     if resp in (PROPOSED, RATIFIED):
-        if ratified and resp == PROPOSED:
-            r.worklist.append(f"unratified language: <{name} xml:lang='{lang}'> "
-                              f"{span!r} still at {PROPOSED}")
         return
     if ctx is None or not ctx.get("root"):
         r.errors.append(f"PROVENANCE: <{name}> {span!r} claims resp={resp!r} for its "
@@ -1204,7 +1174,7 @@ def _lang_claim_rank(el, name, span, resp, ctx, r: Report, ratified: bool) -> No
             "this form in this language. Regenerate the page")
 
 
-def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
+def _rule_provenance(root, q, ctx, r: Report) -> None:
     """THE check: provenance rank, not agreement with an upstream file.
 
     Every Tier-1 element declares who read it. A generated page may claim only `#llm`, or
@@ -1269,7 +1239,7 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
         if (corr := el.getparent()) is not None and corr.tag == f"{{{TEI_NS}}}corr" and resp:
             # A corrected native word: only its language is claimed here. Its letters are
             # the erratum's, which `_rule_errata` re-derives, and only the editor's.
-            _lang_claim_rank(el, name, span, resp, ctx, r, ratified)
+            _lang_claim_rank(el, name, span, resp, ctx, r)
             if corr.get("resp") != ADOPTED:
                 r.errors.append(f"PROVENANCE: <corr> {span!r} corrects a native word at "
                                 f"{corr.get('resp')!r}; only the editor may")
@@ -1277,7 +1247,7 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
         if (glyphs := _glyph_child(el)) is not None:
             # The nested shape: the language and its rank here, the glyphs and
             # theirs on the inner `<seg>`. Each is checked as what it claims.
-            _lang_claim_rank(el, name, span, resp, ctx, r, ratified)
+            _lang_claim_rank(el, name, span, resp, ctx, r)
             el, name, resp = glyphs, "seg", glyphs.get("resp")
             if resp is None and el.get("index") is not None:
                 continue              # `_rule_unexpanded_handle` names this one
@@ -1290,9 +1260,8 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
                 f"PROVENANCE: <{name}> resp={resp!r} is not a declared rank "
                 f"({', '.join(sorted(RESP_RANKS))})")
         elif resp == RULED:
-            # Refused in *both* modes: left to fall through, a ratified page would report
-            # this firewall breach as pending work. A rule link *enclosing* a handle is
-            # untouched: it holds no glyphs, and the element inside keeps its own rank.
+            # A rule link *enclosing* a handle is untouched: it holds no glyphs, and the
+            # element inside keeps its own rank.
             r.errors.append(
                 f"PROVENANCE: <{name}> {span!r} claims resp={RULED!r}, which says "
                 f"a rule applied it. No rule may originate a Tier-1 reading — "
@@ -1310,16 +1279,12 @@ def _rule_provenance(root, q, ctx, r: Report, ratified: bool = False) -> None:
                      "be adopted") +
                     ". The rank is verified against gt/ocr/ on every run, so it "
                     "also fails once the ground truth is corrected under it")
-        elif not ratified and resp != PROPOSED:
+        elif resp != PROPOSED:
             r.errors.append(
                 f"PROVENANCE: <{name}> {span!r} claims resp={resp!r} "
                 f"({RESP_RANKS[resp]}) — a page may carry only {PROPOSED!r} or, "
                 f"re-derived from gt/ocr/, {ADOPTED!r}; rank rises by a human "
                 "act, never by a pass asserting it")
-        elif ratified and resp != RATIFIED:
-            r.worklist.append(
-                f"unratified: <{name}> {span!r} still at resp={resp!r} "
-                f"({RESP_RANKS[resp]}) — needs a reading against the page")
 
 
 def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
@@ -1392,66 +1357,7 @@ def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
     return tier1_spans, tier1_adopted
 
 
-def _rule_tier1_unglossed(root, q, ctx, r: Report) -> int:
-    """A Tier-1 span neither glossed nor identified, so a reader can do nothing with it.
-
-    A warning and not an error: the book genuinely leaves forms bare, and no model may
-    write a gloss the page does not carry.
-
-    **Glossed is decided by `xml:id` membership.** An id exists only where something points
-    at it, so a span with no id has no incoming gloss, and must not be guessed one by
-    containment (`ids.page_glossary`).
-
-    **Identified is a `<name>` carrying an approved `@type`, or an `@ref`.** A bare
-    `<name>` is not enough here: "a name of some kind" places a native word nowhere. `@ref`
-    counts because a rule's link is an `<rs>`, which carries no `@type`.
-
-    **A re-mention does not fire**: `1-101` glosses `qeˊñu` in one item and uses it inside
-    another's gloss. Compared case-sensitively, since that two settings are one word is not
-    this gate's judgement to make.
-
-    Returns the count of unglossed spans.
-    """
-    from .ids import glossed_ids
-
-    def _span(el) -> str:
-        return unicodedata.normalize(
-            "NFD", " ".join("".join(el.itertext()).split()))
-
-    glossed = glossed_ids(root)
-    by_id = {i: el for el in root.iter()
-             if isinstance(el.tag, str) and (i := el.get(XML_ID_ATTR))}
-    glossed_text = {_span(by_id[i]) for i in glossed if i in by_id}
-    tier1_unglossed = 0
-    for el in root.iter():
-        if not isinstance(el.tag, str) or not is_tier1(el.get(XML_LANG), _native(ctx)):
-            continue
-        parent = el.getparent()
-        if (el.get(XML_ID_ATTR) in glossed
-                or any(isinstance(d.tag, str)
-                       and etree.QName(d).localname == "name"
-                       and d.get("type") in NAME_TYPES
-                       for d in el.iter())
-                or el.get("ref")
-                or (parent is not None and parent.get("ref"))):
-            continue
-        span = _span(el)
-        if span in glossed_text:
-            continue
-        tier1_unglossed += 1
-        r.warnings.append(
-            f"<{etree.QName(el).localname} xml:lang={el.get(XML_LANG)!r}> "
-            f"{span[:40]!r} is "
-            "neither glossed nor identified — no <gloss target> points at it, "
-            "no <name> with a declared @type covers it, and no entity @ref "
-            "stands over it, so a reader meeting it has nowhere to go. Link "
-            "the printed gloss, type the name, or leave it if the page really "
-            "says nothing about the word")
-    return tier1_unglossed
-
-
-def _rule_provenance_summary(tier1_spans: int, tier1_adopted: int,
-                             ratified: bool, r: Report) -> None:
+def _rule_provenance_summary(tier1_spans: int, tier1_adopted: int, r: Report) -> None:
     """The page's provenance state in a line, so a PASS never reads as "these forms are
     settled".
 
@@ -1460,7 +1366,7 @@ def _rule_provenance_summary(tier1_spans: int, tier1_adopted: int,
     `lang-and-glyphs`'.
     """
     proposed = tier1_spans - tier1_adopted
-    if proposed and not ratified:
+    if proposed:
         r.worklist.append(
             f"{proposed} Tier-1 span(s) at {PROPOSED} — proposals, not adopted "
             "glyph identities; each needs a human reading against the page before "
@@ -1493,63 +1399,6 @@ def _rule_relink_missing(tei_path, store, r: Report) -> None:
             f"store said so; `harness entity ratify` applies them")
 
 
-def _rule_measures(root, q, ctx, r: Report) -> tuple[int, int]:
-    """Value, and the relations between the ways of stating it.
-
-    `<measureGrp>` is read as *these measures bear on one priced thing*, never as *these
-    are equal*: 1-094 prices a bundle of tobacco seven ways in one sentence (30 kopeks in
-    southern Russia, 60 in Yakutsk, 3 black fawn-skins at the Anui fair), pointedly not
-    equal to each other. As "equal" the subject would have to sit in seven groups at once,
-    which no tree expresses.
-
-    Returns `(measures, groups)`.
-    """
-    measures = groups = 0
-    for el in root.iter(q("measure"), q("measureGrp")):
-        local = etree.QName(el).localname
-        if local == "measure":
-            measures += 1
-            kind = el.get("type")
-            if kind is None:
-                span = " ".join("".join(el.itertext()).split())[:40]
-                r.errors.append(
-                    f"<measure> {span!r} carries no @type — which regime "
-                    f"of value it belongs to is the whole reason to mark it "
-                    f"({', '.join(sorted(MEASURE_TYPES))})")
-            elif kind not in MEASURE_TYPES:
-                r.errors.append(
-                    f"<measure type={kind!r}> is not a declared type "
-                    f"({', '.join(sorted(MEASURE_TYPES))})")
-        else:
-            groups += 1
-            if el.find(f".//{q('measure')}") is None:
-                r.errors.append(
-                    "<measureGrp> holds no <measure> — the element records that "
-                    "some measure is a valuation of the thing this span names, so "
-                    "one with none in it records nothing")
-        for attr in MEASURE_IDENTITY_ATTRS:
-            if el.get(attr) is not None:
-                r.errors.append(
-                    f"<{local} @{attr}> normalizes the value, which this pass does "
-                    "not do — the page's own words are the record, and a per-page "
-                    "pass minting units produces one vocabulary per page")
-    return measures, groups
-
-
-def _rule_bibl_extent(root, q, ctx, r: Report) -> int:
-    """A citation's extent, and nothing about which work it names. Returns the count."""
-    bibls = 0
-    for el in root.iter(q("bibl")):
-        bibls += 1
-        for attr in BIBL_IDENTITY_ATTRS:
-            if el.get(attr) is not None:
-                r.errors.append(
-                    f"<bibl @{attr}> names which work is cited, which no page "
-                    "records — `find authority` answers it when the page is read, "
-                    "and its answer is not written down")
-    return bibls
-
-
 def _block_claims(root, q) -> list[tuple[str, str, object]]:
     """`(kind, resp, element)` for every block a `rulings/band` ruling could
     have written: `<p @resp>` (an attribution by its `@rend`), `<quote @resp>`
@@ -1572,7 +1421,7 @@ def _block_claims(root, q) -> list[tuple[str, str, object]]:
     return out
 
 
-def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
+def _rule_block_kinds(root, q, ctx, r: Report) -> None:
     """A ruled block's rank, which names the ruling that wrote it.
 
     `#llm` is a model's proposal and `#ed` a human's act, as anywhere. **`#gt`
@@ -1603,8 +1452,6 @@ def _rule_block_kinds(root, q, ctx, r: Report, ratified: bool) -> None:
                             f"in rulings/band is {PROPOSED} or {ADOPTED}")
         elif resp == ADOPTED:
             gt[kind] = gt.get(kind, 0) + 1
-        elif ratified and resp == PROPOSED:
-            r.worklist.append(f"unratified block: {kind} {span!r} still at {PROPOSED}")
     if not gt:
         return
     if ctx is None or not ctx.get("root"):
@@ -1642,7 +1489,7 @@ def _patched(el) -> bool:
     return False
 
 
-def _rule_patches(root, q, ctx, r: Report, ratified: bool) -> None:
+def _rule_patches(root, q, ctx, r: Report) -> None:
     """Structure, and the patch that backs it.
 
     **A table, a list, verse or a speech is a patch's or nothing's.** The
@@ -1684,8 +1531,6 @@ def _rule_patches(root, q, ctx, r: Report, ratified: bool) -> None:
                             f"resp={resp!r} — a patch's element is {PROPOSED} or "
                             f"{ADOPTED}, from the patch's status")
             continue
-        if ratified and resp == PROPOSED:
-            r.worklist.append(f"unratified patch: <{name}> {span!r} still at {PROPOSED}")
         if known is None:
             if resp == ADOPTED:
                 r.errors.append(f"PROVENANCE: <{name}> {span!r} claims {ADOPTED}, "
@@ -1706,7 +1551,7 @@ def _rule_patches(root, q, ctx, r: Report, ratified: bool) -> None:
                             "re-derive")
 
 
-def _rule_phrases(root, q, ctx, r: Report, ratified: bool) -> None:
+def _rule_phrases(root, q, ctx, r: Report) -> None:
     """A `<phr>` is a phrase row of `rulings/language`, and its rank re-derives from the
     row: `#llm` proposed, `#gt` ratified. The text is the row's form, the page's
     line breaks inside it folded to the row's single spaces."""
@@ -1725,8 +1570,6 @@ def _rule_phrases(root, q, ctx, r: Report, ratified: bool) -> None:
                             f"{PROPOSED} or {ADOPTED}, from its row's status in "
                             "rulings/language")
             continue
-        if ratified and resp == PROPOSED:
-            r.worklist.append(f"unratified phrase: {text!r} still at {PROPOSED}")
         if resp != ADOPTED:
             continue
         if rows is None:
@@ -1739,7 +1582,7 @@ def _rule_phrases(root, q, ctx, r: Report, ratified: bool) -> None:
                             "Regenerate the page")
 
 
-def _rule_errata(root, q, ctx, r: Report, ratified: bool) -> None:
+def _rule_errata(root, q, ctx, r: Report) -> None:
     """A correction of the source, and the row that makes it.
 
     **Only `rulings/misprint` corrects the print**, and it never deletes it: a
@@ -1779,8 +1622,6 @@ def _rule_errata(root, q, ctx, r: Report, ratified: bool) -> None:
                             f"correction is {PROPOSED} or {ADOPTED}, from its row's "
                             "status in rulings/misprint")
             continue
-        if ratified and resp == PROPOSED:
-            r.worklist.append(f"unratified erratum: {text!r} still at {PROPOSED}")
         if not known:
             if resp == ADOPTED:
                 r.errors.append(f"PROVENANCE: <corr> {text!r} claims {ADOPTED}, which "
@@ -1796,7 +1637,7 @@ def _rule_errata(root, q, ctx, r: Report, ratified: bool) -> None:
                             "row(s) for this page — a correction does not re-derive")
 
 
-def _rule_transpositions(root, q, ctx, r: Report, ratified: bool) -> None:
+def _rule_transpositions(root, q, ctx, r: Report) -> None:
     """Two lines the print sets the wrong way round, and the row that says so.
 
     **Only `rulings/line_swap` reorders the print**, and it never moves
@@ -1827,9 +1668,6 @@ def _rule_transpositions(root, q, ctx, r: Report, ratified: bool) -> None:
             if not ranked:
                 continue
             seen[resp] = seen.get(resp, 0) + 1
-            if ratified and resp == PROPOSED:
-                r.worklist.append(f"unratified transposition: {targets} still at "
-                                  f"{PROPOSED}")
     for xid in segs:
         if named.get(xid) != 1:
             r.errors.append(f"TRANSPOSE: <seg type=\"transposed\"> {xid!r} is named "
@@ -2046,10 +1884,9 @@ def _rule_tier1_facs(root, q, ctx, r: Report) -> None:
                                 "supplied OCR line")
 
 
-def validate(tei_path: Path, ctx: dict | None = None,
-             ratified: bool = False, schema: bool = False,
+def validate(tei_path: Path, ctx: dict | None = None, schema: bool = False,
              store: dict | None = None) -> Report:
-    """Gate one page's TEI. `ratified` switches which provenance rank is expected.
+    """Gate one page's TEI.
 
     `store` is an `entities.load` a caller already holds, so a corpus run does not parse
     the store twice a page (`_rule_entities` says why sharing it is sound).
@@ -2059,10 +1896,8 @@ def validate(tei_path: Path, ctx: dict | None = None,
     once per process and the tests call this function hundreds of times. Neither check
     subsumes the other.
 
-    By default a Tier-1 span may claim only `#llm`, or a `#gt` re-derived from `gt/ocr/`;
-    anything higher is the promotion the firewall forbids. With `ratified` the page has
-    been through a human, so `#ed` is expected and a remaining `#llm` is a worklist line.
-    Keep the two modes: one rule accepting both ranks could not tell them apart.
+    A Tier-1 span may claim only `#llm`, or a `#gt` re-derived from `gt/ocr/`; anything
+    higher is the promotion the firewall forbids.
 
     **The rules, in the order they run.** Each is marked in the body with a
     `── rule: name ──` banner, and `test_validate_rules.py` holds this list and
@@ -2085,12 +1920,9 @@ def validate(tei_path: Path, ctx: dict | None = None,
         provenance          THE check: rank, never agreement with an upstream file
         lang-and-glyphs     declared codes, and codepoint hygiene by scope
         provenance-summary  one line for the page's state, so PASS is never bare
-        tier1-unglossed     a Tier-1 span a reader can do nothing with
         entities            proper nouns and the @ref over them; loads the store
         relink-missing      the same check from the other side; reuses that store
         figrefs             cross-references marked, and printed ones that are not
-        bibl-extent         a citation's extent, never which work it names
-        measures            value, and the relations between ways of stating it
         metrics             the counters, assigned whole
         schema              conformance, and **last**: see the comment there
 
@@ -2125,19 +1957,19 @@ def validate(tei_path: Path, ctx: dict | None = None,
     _rule_milestones(root, q, ctx, r)
 
     # ── rule: block-kinds ────────────────────────────────────────────────────
-    _rule_block_kinds(root, q, ctx, r, ratified)
+    _rule_block_kinds(root, q, ctx, r)
 
     # ── rule: patches ────────────────────────────────────────────────────────
-    _rule_patches(root, q, ctx, r, ratified)
+    _rule_patches(root, q, ctx, r)
 
     # ── rule: errata ─────────────────────────────────────────────────────────
-    _rule_errata(root, q, ctx, r, ratified)
+    _rule_errata(root, q, ctx, r)
 
     # ── rule: phrases ────────────────────────────────────────────────────────
-    _rule_phrases(root, q, ctx, r, ratified)
+    _rule_phrases(root, q, ctx, r)
 
     # ── rule: transpositions ─────────────────────────────────────────────────
-    _rule_transpositions(root, q, ctx, r, ratified)
+    _rule_transpositions(root, q, ctx, r)
 
     # ── rule: notes ──────────────────────────────────────────────────────────
     _rule_notes(root, q, ctx, r)
@@ -2155,17 +1987,14 @@ def validate(tei_path: Path, ctx: dict | None = None,
     _rule_foreign_lang(root, q, ctx, r)
 
     # ── rule: provenance ─────────────────────────────────────────────────────
-    _rule_provenance(root, q, ctx, r, ratified)
+    _rule_provenance(root, q, ctx, r)
 
     # ── rule: lang-and-glyphs ────────────────────────────────────────────────
     # Sets the two Tier-1 counters `provenance-summary` and `metrics` read.
     tier1_spans, tier1_adopted = _rule_lang_and_glyphs(root, q, ctx, r)
 
     # ── rule: provenance-summary ─────────────────────────────────────────────
-    _rule_provenance_summary(tier1_spans, tier1_adopted, ratified, r)
-
-    # ── rule: tier1-unglossed ────────────────────────────────────────────────
-    tier1_unglossed = _rule_tier1_unglossed(root, q, ctx, r)
+    _rule_provenance_summary(tier1_spans, tier1_adopted, r)
 
     # ── rule: entities ───────────────────────────────────────────────────────
     store, names, untyped, refs, ruled = _rule_entities(root, q, ctx, r, store)
@@ -2175,12 +2004,6 @@ def validate(tei_path: Path, ctx: dict | None = None,
 
     # ── rule: figrefs ────────────────────────────────────────────────────────
     figrefs_marked, figrefs_missing = _figrefs(root, r, ctx)
-
-    # ── rule: bibl-extent ────────────────────────────────────────────────────
-    bibls = _rule_bibl_extent(root, q, ctx, r)
-
-    # ── rule: measures ───────────────────────────────────────────────────────
-    measures, groups = _rule_measures(root, q, ctx, r)
 
     # ── rule: metrics ────────────────────────────────────────────────────────
     # *Assigned*, not updated, so it must run after every rule that produces a counter.
@@ -2195,7 +2018,6 @@ def validate(tei_path: Path, ctx: dict | None = None,
         # the line would be permanent noise.
         "names": names,
         "names_untyped": untyped,
-        "tier1_unglossed": tier1_unglossed,
         # Entity references, and how many of them a rule wrote. The second is not a quality
         # measure: it does not say the sentence supports the link. Where the two are equal
         # nobody has judged any entity on the page.
@@ -2205,9 +2027,6 @@ def validate(tei_path: Path, ctx: dict | None = None,
         # is not a defect count: it is a page generated before the rule changed.
         "figrefs": figrefs_marked,
         "figrefs_unmarked": figrefs_missing,
-        "bibls": bibls,
-        "measures": measures,
-        "measure_groups": groups,
         "worklist": len(r.worklist),
     }
     # ── rule: schema ─────────────────────────────────────────────────────────

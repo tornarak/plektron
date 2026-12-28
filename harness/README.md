@@ -566,17 +566,11 @@ propagates forward; `expected_folio` is null wherever the chain breaks, and null
 the answer, not a failure. Also the ToC lookups (`toc_window`, `toc_search`,
 `toc_starts`, `toc_containing`).
 
-**`entry_state` and `build_ledger` answer different questions and neither calls the
-other.** The ledger walks every scan and computes a `boundary` column needing each
-page's *successor*, which is what `tei ledger` reports and wants. `entry_state`
-needs two bounded things: a backward walk stopping at the first untranscribed page,
-and the milestone fold over its **own part** up to itself. It used to get them by
-building the whole ledger, which is quadratic once `tei validate --all` and every
-`reading context` pay it per page. The only memo is a dict local to one call, so the
-walk and the fold do not parse a page twice; nothing is stored, so nothing needs
-invalidating. The narrowing is invisible in the output — the answers are
-byte-identical — so `test_folio_fold.py` holds it by spying on `_tei_facts` and
-asserting what gets *opened*.
+**`entry_state` reads two bounded things**: a backward walk stopping at the first
+untranscribed page, and the milestone fold over its **own part** up to itself, since
+`tei validate --all` and every `reading context` pay it per page. The only memo is a dict
+local to one call, so nothing is stored and nothing needs invalidating;
+`test_folio_fold.py` holds it by spying on `_tei_facts` and asserting what gets *opened*.
 
 **`ids.py`** — structural ids, `{kind}-{PP-NNN}-{ordinal}`. The ordinal is the
 element's **position** among same-kind elements in document order, not a tally of

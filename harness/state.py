@@ -1,21 +1,12 @@
 """Seam state — what is true at the boundary between two pages.
 
 Everything here is *derived*. `tei generate` writes each page's `<pb n>` and
-milestones, and this module folds those facts forward. Three seam facts, three
-producers, one table keyed by PP-NNN ref:
+milestones, and this module folds those facts forward to the page after:
 
   folio        printed folio, from `tei/`'s <pb n>.
                None = page carries no printed folio (plate, blank, title).
   toc_window   the ToC entries *surrounding* this page's folio, each marked
                open / starts-here — a neighbourhood, not a resolution.
-  boundary     whether an element runs across the gap *after* this page, read
-               off `tei/`: the last top-level body element carries `@part` of I
-               or M, or carries `@next`. Written by `tei generate` where the
-               gap's two witnesses agree, and by a `ruling answer page_join` ruling where they
-               do not.
-
-               Three states. A mark says "open". Absence reads "closed" only where
-               the *next* page exists too; else "unknown" (`build_ledger`).
 
 NNN is a scan index, not a folio, and neither is derivable from the other (see
 context.py), so a scan's folio is known only where someone read it off the page. Once
@@ -52,7 +43,7 @@ NEARBY = 5
 
 
 def _tei_facts(tei_path: Path) -> dict | None:
-    """The folio, milestone ids and open-after mark of one TEI page file.
+    """The folio and milestone ids of one TEI page file.
 
     None if the file is absent, does not parse, or has no <pb>: not transcribed, which is
     distinct from transcribed as unpaginated.
@@ -67,23 +58,9 @@ def _tei_facts(tei_path: Path) -> dict | None:
     if pb is None:
         return None
     n = pb.get("n")
-    # The gap *after* this page, read off the page's own last top-level element.
-    # Two spellings, because TEI's att.fragmentable covers <p> and <quote> but not
-    # <list>/<table>: an element left open carries @part of I or M, or, where it is not
-    # fragmentable, @next (1-100 ends in a run-on list).
-    from .seam import flow_elements, part_bearer
-    # The last *flow* element: a page's footnotes stand after its last paragraph.
-    # Its seam is on its last `<p>` where it is a quotation (`seam.part_bearer`).
-    els = flow_elements(tree.getroot())
-    last = els[-1] if els else None
-    bearer = part_bearer(last, "last")
-    open_after = last is not None and (
-        (bearer is not None and bearer.get("part") in ("I", "M"))
-        or last.get("next") is not None)
     return {
         "folio": int(n) if n is not None and n.isdigit() else None,
         "folio_raw": n,
-        "marked_open": open_after,
         "milestones": [ms.get("n") for ms in tree.iter(f"{{{TEI_NS}}}milestone")
                        if ms.get("n")],
     }
@@ -151,87 +128,6 @@ def _arabic(v) -> int | None:
     return v if isinstance(v, int) and not isinstance(v, bool) else None
 
 
-def build_ledger(root: Path = Path(".")) -> dict[str, dict]:
-    """Fold every page in `tei/` into a per-ref seam record.
-
-    Refs are folded in (part, scan index) order; the fold restarts at each part
-    boundary, since heading state does not carry across a physical volume.
-    """
-    from .layout import stem_for
-    from .paths import all_scans
-    from .refs import parse_ref
-
-    toc = load_toc(root)
-    levels = {e["id"]: e.get("level", 0) for e in toc if e.get("id")}
-
-    ledger: dict[str, dict] = {}
-    open_h: dict[int, str] = {}
-    prev_part = None
-
-    for ref in all_scans(root):
-        part, _ = parse_ref(ref)
-        if part != prev_part:
-            open_h = {}
-            prev_part = part
-        facts = _tei_facts(root / "tei" / f"{stem_for(ref, root)}.xml")
-        entry = [open_h[k] for k in sorted(open_h)]
-        if facts is not None:
-            open_h = _apply_milestones(open_h, facts["milestones"], levels)
-        ledger[ref] = {
-            "folio": facts["folio"] if facts else None,
-            "transcribed": facts is not None,
-            "open_in": entry,
-            "open_out": [open_h[k] for k in sorted(open_h)],
-            "marked_open": bool(facts and facts["marked_open"]),
-        }
-
-    # Three states. *Absence* of a mark is equally "a clean break" and "nobody has looked",
-    # so it must not read "closed" until somebody could have looked. A seam takes a
-    # witness off each page, and `harness ruling answer page_join` refuses without both, so until both
-    # pages exist the answer is "unknown". Once they do, "closed" also covers a gap the
-    # witnesses leave unsettled and no ruling answers, which `ruling open --kind page_join` lists.
-    for ref, row in ledger.items():
-        nxt = _next_scan(ref, ledger)
-        adjudicable = row["transcribed"] and nxt and ledger[nxt]["transcribed"]
-        row["boundary"] = (
-            "open" if row["marked_open"]
-            else "closed" if adjudicable
-            else "unknown")
-        del row["marked_open"]
-    return ledger
-
-
-def _next_scan(ref: str, ledger: dict) -> str | None:
-    """The following scan in the same part. Gaps never cross a part boundary."""
-    from .refs import parse_ref
-    part, idx = parse_ref(ref)
-    nxt = f"{part}-{idx + 1:03d}"
-    return nxt if nxt in ledger else None
-
-
-def ledger_rows(root: Path = Path("."), part: int | None = None) -> list[dict]:
-    """`build_ledger` flattened to uniform records, `ref` promoted to a field.
-
-    The tabular encoder (see emit.py) collapses only records with identical key sets and
-    no list-valued cell, so sequences of strings are joined.
-    """
-    from .refs import parse_ref
-
-    rows = []
-    for ref, v in build_ledger(root).items():
-        if part is not None and parse_ref(ref)[0] != part:
-            continue
-        rows.append({
-            "ref": ref,
-            "folio": v["folio"],
-            "transcribed": v["transcribed"],
-            "open_in": "/".join(v["open_in"]),
-            "open_out": "/".join(v["open_out"]),
-            "boundary": v["boundary"],
-        })
-    return rows
-
-
 def foreign_terms_nearby(ref: str, root: Path = Path("."),
                          span: int = NEARBY) -> list[dict]:
     """Foreign spans on the pages physically around `ref`.
@@ -295,8 +191,8 @@ def entry_state(ref: str, root: Path = Path(".")) -> dict:
     untranscribed predecessor, or the first scan of a part). None means "read it off the
     image and don't guess".
 
-    Never build this on `build_ledger`, which walks the whole corpus: `tei validate
-    --all` calls this per page. It looks at nothing past `ref` and at no other part.
+    `tei validate --all` calls this per page, so it looks at nothing past `ref` and at no
+    other part.
     """
     from .layout import stem_for
     from .paths import all_scans
@@ -337,8 +233,7 @@ def entry_state(ref: str, root: Path = Path(".")) -> dict:
             j -= 1
 
     # The state *entering* the page, so its own milestones are not applied. An
-    # untranscribed page passes the state through unchanged, as in `build_ledger`, and
-    # the two folds must agree.
+    # untranscribed page passes the state through unchanged.
     levels = {e["id"]: e.get("level", 0) for e in load_toc(root) if e.get("id")}
     open_h: dict[int, str] = {}
     for r in refs[:i]:

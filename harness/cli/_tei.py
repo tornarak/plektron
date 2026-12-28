@@ -1,10 +1,9 @@
-"""`harness tei` — the edition's TEI, the rulings it joins, and the seam state.
+"""`harness tei` — the edition's TEI: the pages, and what gates them.
 
 The group's domain is `tei/`, which the generator writes and nothing else does
 (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"): how a
-page is built (`generate`), what gates it (`validate`, `header`), what names the
-elements inside it (`ids`), and what crosses a page boundary (`state`, `ledger`).
-What it joins, and what is still unanswered, is `harness ruling`'s.
+page is built (`generate`), what gates it (`validate`, `header`), and the pages made one
+document (`book`). What it joins, and what is still unanswered, is `harness ruling`'s.
 """
 from __future__ import annotations
 
@@ -12,14 +11,11 @@ import sys
 from pathlib import Path
 
 from ..context import build_context
-from ..emit import emit_lines
 from ..entities import load as load_entities
 from ..generate import Unready, generate
-from ..ids import check_page as check_ids
 from ..layout import stem_for
 from ..parallel import ptrack
 from ..render import mode, progress, report, rule
-from ..state import build_ledger, entry_state, ledger_rows
 from ..text import held
 from ..validate import CORPUS_HEADER, check_corpus_header, validate
 from ._common import (
@@ -27,7 +23,6 @@ from ._common import (
     group,
     opt,
     out,
-    out_per_ref,
     page_refs,
     refs_arg,
     say_unread,
@@ -35,10 +30,9 @@ from ._common import (
 
 
 def register(cli):
-    g = group(cli, "tei", "the edition's TEI: built by rule from the stores "
-              "and their rulings, the gates on it, structural ids, and the "
-              "seam state",
-              sections=("The edition", "Structure", "Seam state"))
+    g = group(cli, "tei", "the edition's pages: built by rule from the stores "
+              "and their rulings, and the gates on them",
+              sections=("The edition",))
 
 
     p = action(g, "generate", run_generate, section="The edition",
@@ -58,40 +52,7 @@ def register(cli):
     refs_arg(p, all_="every page in tei/",
              extra=", each rendered as its own report under a `# REF` line — "
                    "prose does not pool, so this is the one action that does not")
-    opt(p, "--ratified", is_flag=True,
-        help="expect human-ratified provenance (resp='#ed') on Tier-1 "
-             "spans instead of a model's '#llm'; a "
-             "remaining '#llm' becomes a worklist line")
     _schema_opt(p)
-
-    p = action(g, "state", run_state, section="Seam state",
-               help="one page's seam record — the folio predicted for it, "
-               "what that prediction rests on, and which headings are believed "
-               "open. expected_folio is null wherever the chain of transcribed "
-               "pages breaks, which means read it off the image, not that anything "
-               "failed")
-    # No `--all`: `tei ledger` *is* the corpus form of this.
-    refs_arg(p)
-
-    p = action(g, "ids", run_ids, section="Structure",
-               help="check one page's structural ids against the scheme "
-               "{kind}-{PP-NNN}-{ordinal}, where the ordinal is the element's "
-               "position among same-kind elements in document order — so every id "
-               "is recomputable from the tree alone. Each move is listed with the "
-               "neighbours' @prev/@next that name the old id. Writes nothing: the "
-               "generator mints these ids, so a move is a generator defect")
-    refs_arg(p, all_="every page in tei/")
-
-    p = action(g, "ledger", run_ledger, section="Seam state",
-               help="the seam table across every scan — folio, heading "
-               "fold, and whether an element runs across the gap after each page. "
-               "That last is read off the pages' @part/@next in tei/, which the "
-               "generator writes; 'unknown' means this page or the next is not in "
-               "tei/, not that it is closed")
-    opt(p, "--part", type=int, default=None, help="restrict to one part")
-    opt(p, "--untranscribed", is_flag=True,
-        help="refs with no page in tei/ — bare, one per line, to "
-             "pipe into xargs; a JSON array under --json")
 
     p = action(g, "header", run_header, section="The edition",
                help="the gate on the corpus teiHeader — that it exists, "
@@ -226,8 +187,7 @@ def run_validate(a) -> int:
             ctx = build_context(r, a.root, store=store)
             page = a.root / "tei" / f"{stem_for(ctx['page_ref'], a.root)}.xml"
             reps.append((r if len(refs) > 1 else None,
-                         validate(page, ctx, store=store, ratified=a.ratified,
-                                  schema=a.schema)))
+                         validate(page, ctx, store=store, schema=a.schema)))
     worst = 0
     for name, rep in reps:
         worst = max(worst, _render_gate(a, rep, name))
@@ -256,35 +216,3 @@ def run_book(a) -> int:
     if errors:
         out(a, [{"error": e} for e in errors], name="errors", heading=True)
     return 1 if errors else 0
-
-
-def run_state(a) -> int:
-    with progress("reading seam state") as tick:
-        rows = [(r, entry_state(r, a.root)) for r in ptrack(page_refs(a), tick)]
-    out_per_ref(a, rows)
-    return 0
-
-
-def run_ids(a) -> int:
-    refs = page_refs(a) or _in_tei(a.root)
-    with progress("checking") as tick:
-        rows = [(r, check_ids(r, a.root)) for r in ptrack(refs, tick)]
-    out_per_ref(a, rows)
-    return 0
-
-
-def run_ledger(a) -> int:
-    if a.untranscribed:
-        # A work queue, not a document: bare refs pipe into xargs.
-        from ..refs import parse_ref
-        led = build_ledger(a.root)
-        refs = [r for r, v in led.items()
-                if not v["transcribed"]
-                and (a.part is None or parse_ref(r)[0] == a.part)]
-        if getattr(a, "json", False):
-            out(a, refs)
-        else:
-            print(emit_lines(refs))
-        return 0
-    out(a, ledger_rows(a.root, part=a.part))
-    return 0

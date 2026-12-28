@@ -30,5 +30,5 @@ def emit(obj, as_json: bool = False) -> str:
 
 def emit_lines(items) -> str:
     """Bare newline-separated values, for payloads that are pipe targets
-    (`ledger --untranscribed` into xargs)."""
+    (`corpus state --refs` into xargs)."""
     return "\n".join(str(i) for i in items)
