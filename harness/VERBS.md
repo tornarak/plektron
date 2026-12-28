@@ -1450,8 +1450,8 @@ opinion of which pages are held out.
 ```
 
 ### zones claim
-**Does** takes the next unclaimed ref off `review/_zones_queue.txt` and prints that page's block: the ref, its band count, its unbanded lines, its flags, and the `zones bands` command.
-**Reads** `review/_zones_queue.txt`, `review/_zones_claims/`, `dispatch.md`, `mz/zones/`, `mz/ocr/`.
+**Does** takes the next unclaimed ref off `review/_zones_queue.txt` and prints that page's block: the ref, its band count, its unbanded lines, its flags, and the `zones bands` command; then what the editor has settled about the whole book since the batch was queued, and the questions still open.
+**Reads** every `review/PP-NNN/zones.json`, `review/_zones_queue.txt`, `review/_zones_claims/`, `dispatch.md`, `mz/zones/`, `mz/ocr/`.
 **Writes** `review/_zones_claims/PP-NNN`, stamped with the local time.
 **Exit** 0 with a block; 1 when the queue is empty or every ref on it is taken.
 **Note** the lock is `reading claim`'s, shared through `dispatch.Track` rather than reimplemented. A reviewer claims again after each page, up to its contract's limit.
@@ -1495,7 +1495,7 @@ opinion of which pages are held out.
 ```
 
 ### zones doubts [REF ...]
-**Does** what is still asked of the editor about each page: `held` (why `zones accept` will not take it), `print in no line`, `read twice` (what two reviewers made otherwise: a line, a zone, or the order), `note` (the reviewer's).
+**Does** what is still asked of the editor about each page: `held` (why `zones accept` will not take it), `print in no line`, `read twice` (what two reviewers made otherwise: a line, a zone, or the order), `note` (the reviewer's). With `--all`, first the questions asked of the whole book, each once, with its pages and what its places are zoned as for now (`zones settle`).
 **Reads** as `zones accept`, and `review/PP-NNN/zones_second.json`. **Writes** —
 **Exit** always 0.
 **Note** nothing is asked of a page the editor saved, nor where they have answered: an answer about a zone settles a note on a line of it.
@@ -1505,10 +1505,26 @@ opinion of which pages are held out.
 --root --json --toon --pager
 ```
 
+### zones settle NAME
+**Does** answers a question about the whole book, by its name in `zones doubts`: what the thing is (`--label`), or that it is part of the zone above it (`--above`), with the rule in words (`--rule`). Every place it came up takes the answer, but on a page the editor saved or in a zone they answered for, and so does a page reviewed later; the rule goes into the book's `config/zoning.md`, under "Settled in review". Or, with `--same-as`, says two questions are one.
+**Reads** every `review/PP-NNN/zones.json`, and as `zones accept`. **Writes** under `--commit`, `gt/zones/_questions.json`, `config/zoning.md` and the `llm/zones/` file of each place; `--same-as`, `llm/zones/_questions.json`.
+**Exit** 2 when nobody has asked it, or the answer is no declared type or has no rule; 0 otherwise.
+**Note** without `--commit` it shows the wording and every place, with what each is and becomes: show the editor both first.
+**Note** settling it again changes the answer, its rule and its places. Where a place's page is read already, `ruling check` lists what the change unsettles.
+```
+--label TYPE    what it is
+--above         it is part of the zone above it
+--rule TEXT     the convention, in words
+--same-as NAME  the question this one repeats
+--by WHO        with --same-as: model:NAME, or ed
+--commit        write it; report otherwise [off]
+--root --json --toon --pager
+```
+
 ### zones answer REF
 **Does** the editor's word on one thing, the rest of the page left an agent's: `--zone`, one zone by its number, relabelled, moved or `--gone`; `--line`, a line is right as it stands. **With neither it lists the page's zones with their numbers. With `--zone` and nothing else it is right as it stands.** A line is put right with `lines add`, `split`, `move`, `box` and `omit`, `--by ed`; a smudge the machine numbered, or print outside every zone that is none, is an `omit`.
 **Reads** as `zones accept`. **Writes** under `--commit`, `review/PP-NNN/zones_answers.json` and the page's `llm/zones/` file, or `gt/zones/` where the editor saved the page; a line into `gt/lines/`.
-**Exit** 1 when the page has no such zone or line, or the answer leaves an overlap or an unknown label; 0 otherwise.
+**Exit** 2 when the page has no such zone or line, or the answer leaves an overlap or an unknown label; 0 otherwise.
 **Note** **a human's act and nobody else's**, and it outlives another review of the page. The page is no part of the segmenter's training set until it is saved whole.
 ```
 --zone N      its number, or 0 for one nobody drew

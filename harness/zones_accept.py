@@ -13,14 +13,14 @@ on 6, every one real; the editor's own zones leave a line out on none.
 
 `asked` is what waits on the editor: why a page is held, print still in no line, what a second
 reviewer made otherwise (`zones_twice`), and the reviewer's notes. `answer` makes one zone or
-line theirs; **the page stays an agent's until they save it whole**, so the segmenter never
+line theirs, and a question about the whole book is `zone_questions`'; **the page stays an agent's until they save it whole**, so the segmenter never
 trains on a page they have checked in part.
 """
 from __future__ import annotations
 
 from pathlib import Path
 
-from . import fixes, leaves, provenance, zone_answers
+from . import fixes, leaves, provenance, zone_answers, zone_questions
 from . import zones as zmod
 from . import zones_config as zc
 from . import zones_review as zr
@@ -103,6 +103,15 @@ def accept(ref: str, root: Path = Path("."), by: str = "", cfg: dict | None = No
         "bands_by": base["producer"], "verdict": f"review/{ref}/zones.json",
         "verdict_sha256": provenance.digest(verdict_path(ref, root)), "verdict_by": by})
     return row
+
+
+def lay_again(ref: str, root: Path, cfg: dict | None = None) -> None:
+    """The zones of a page taken in, once more, with what the editor has said since in them."""
+    made = provenance.read_producer(zmod.alto_for(ref, root, LLM_ZONES))
+    rec = zr.issues(ref, root, cfg)
+    if rec["errors"]:
+        raise ValueError(f"{ref}: {'; '.join(e['detail'] for e in rec['errors'])}")
+    _lay(ref, root, rec["zones"], {k: v for k, v in made.inputs.items() if k != "answers_sha256"})
 
 
 def _lay(ref: str, root: Path, zones: list[dict], inputs: dict) -> None:
@@ -262,10 +271,12 @@ def items(ref: str, root: Path = Path("."), now: dict | None = None) -> list[dic
         raise ValueError(f"{ref}: {'; '.join(now['held']) or 'no zones'}")
     said = {(a["y0"], a["y1"], a["label"]) for a in zone_answers.load(ref, root)["zones"]}
     whole = zmod.has_zones(ref, root)
+    ruled = [] if whole else zone_questions.settled(ref, root, now["zones"])
     return [{"zone": i, "label": z["label"], "y0": z["y0"], "y1": z["y1"],
              "lines": " ".join(str(r["index"]) for r in now["lines"]
                                if line_band(r, now["zones"]) == i - 1),
-             "by": "editor" if whole or (z["y0"], z["y1"], z["label"]) in said else "agent"}
+             "by": "editor" if whole or (z["y0"], z["y1"], z["label"]) in said
+             or i - 1 in ruled else "agent"}
             for i, z in enumerate(now["zones"], 1)]
 
 
@@ -318,8 +329,7 @@ def answer(ref: str, root: Path = Path("."), zone: int | None = None, line: int 
         return row
     zone_answers.keep(ref, {**said, "zones": zone_answers.add(said["zones"], new)}, root)
     if accepted(ref, root):
-        made = provenance.read_producer(zmod.alto_for(ref, root, LLM_ZONES))
-        _lay(ref, root, clean, {k: v for k, v in made.inputs.items() if k != "answers_sha256"})
+        lay_again(ref, root, cfg)
     return row
 
 

@@ -17,7 +17,7 @@ import shutil
 from pathlib import Path
 
 from . import corrections as corr
-from . import fixes, zone_answers
+from . import fixes, zone_answers, zone_questions
 from . import twice as T
 from . import zones as zmod
 from . import zones_review as zr
@@ -132,7 +132,11 @@ def differ(ref: str, root: Path, now: dict) -> list[dict]:
     """Where the page as it stands and its second review part (`zones_accept.compare`)."""
     from .zones_accept import compare
     b = second(ref, root)
-    return compare(now, b) if b and now.get("zones") and now.get("lines") else []
+    if not (b and now.get("zones") and now.get("lines")):
+        return []
+    asked = zone_questions.on_page(ref, root)       # of the whole book, and once
+    return [d for d in compare(now, b) if not (d["what"] == "zone" and any(
+        lo <= (d["y0"] + d["y1"]) / 2 <= hi for lo, hi in asked))]
 
 
 def wrong(ref: str, root: Path) -> bool:

@@ -37,7 +37,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import fixes, line_review, provenance, zone_answers
+from . import fixes, line_review, provenance, zone_answers, zone_questions
 from . import zones as zmod
 from . import zones_config as zc
 from .lines import alto_for_lines, line_band, page_lines
@@ -49,7 +49,7 @@ OPS = ("relabel", "merge", "split", "absorb", "add", *line_review.FIELDS)
 FIELDS = {"relabel": ("band", "label"), "merge": ("band",),
           "split": ("line", "label"), "absorb": ("line", "into"),
           "add": ("y0", "y1", "label"), **line_review.FIELDS}
-KEYS = ("ref", "reviewed", "bands", "edits", "notes")
+KEYS = ("ref", "reviewed", "bands", "edits", "notes", "questions")
 OCR_STORE = "mz/ocr"
 
 
@@ -485,8 +485,9 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None,
     result, `None` wherever an error stopped it being computed. `lines` are the page's lines
     with the verdict's fixes on them, `rows` those fixes and `omits` the ink it calls no type.
     `open` is text the applied bands still leave out (`loose`), which fails nothing here and
-    holds the page from `zones accept`; `unlined` is print in a band and in no line. What the
-    editor has answered of single zones is in it (`zone_answers`), unless `answers` is off.
+    holds the page from `zones accept`; `unlined` is print in a band and in no line. The
+    editor's answers to the book's questions are in it (`zone_questions`), and, unless
+    `answers` is off, what they have said of single zones (`zone_answers`).
     """
     ref = norm_ref(ref)
     cfg = cfg or zc.load_config(root)
@@ -520,6 +521,9 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None,
     added = [{"index": -k, "vpos": e["y0"], "height": e["y1"] - e["y0"]} for k, e in said
              if e["op"] == "add-line" and all(isinstance(e.get(y), int) for y in ("y0", "y1"))]
     rec["errors"] = _edit_errors(v, base, cfg, added)
+    if not any(e["rule"] == "stale" for e in rec["errors"]):
+        rec["errors"] += [{"rule": "question", "detail": q} for q in zone_questions.errors(
+            v, ref, root, {int(r["index"]) for r in base["lines"]})]
     if not rec["errors"] and said:
         rows, rec["omits"], wrong = line_review.rows(
             ref, said, base["lines"], root, ink, frozenset(
@@ -539,6 +543,7 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None,
     fixed = have + [r for r in rec["rows"] if fixes.said(r) not in known]
     rec["lines"] = base["lines"] if fixed == base["rows"] else page_lines(
         alto_for_lines(ref, root, OCR_STORE), root, ref=ref, rows=fixed)
+    got = zone_questions.overlay(v, got, base["lines"], root)
     if answers and (said_by_editor := zone_answers.load(ref, root)["zones"]):
         got = zone_answers.overlay(got, said_by_editor, rec["lines"])
     geo = geometry(ref, root, cfg, ink)

@@ -81,7 +81,8 @@ exits 1 (the queue is out): say so and stop, never pick a page yourself.
    {"op": "split-line", "line": 24, "at": 1012, "why": "…"},
    {"op": "move-line",  "line": "24b", "after": 27, "why": "…"},
    {"op": "omit",       "x0": 212, "y0": 900, "x1": 640, "y1": 912, "why": "…"}],
- "notes": [{"line": 21, "text": "…"}]}
+ "notes": [{"line": 21, "text": "…"}],
+ "questions": [{"name": "attribution-line", "lines": [7], "ask": "…"}]}
 ```
 
 - **`reviewed` and `bands` are copied from `zones bands`.** They are the witness that you
@@ -121,6 +122,12 @@ exits 1 (the queue is out): say so and stop, never pick a page yourself.
 - **A note is a doubt you could not settle by looking**, and it costs a human's time: a
   page with one goes to them, and a page without may be read as you left it. So note what
   is truly open, and nothing else. `line` is optional.
+- **A kind of thing is a question, not a note**: what the conventions leave open and this book
+  will set again. The editor is asked it once, for the book. Zone the thing as you judge best,
+  in a band of its own, and give its `lines` here. `claim` lists what is asked already: where
+  your page has one of those, use its `name` and leave `ask` out. A new one takes a `name` of
+  two or three words and, in `ask`, the question in one sentence, with what the book prints
+  and what the labels to choose between are.
 
 ## The bar
 

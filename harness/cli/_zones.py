@@ -213,9 +213,25 @@ def register(cli):
 
     p = action(g, "doubts", run_doubts, section="The editor's",
                help="what is still asked about these pages: why one is held, print in no "
-               "line, where two reviews part, a reviewer's note")
+               "line, where two reviews part, a reviewer's note. With --all, first the "
+               "questions asked of the whole book")
     refs_arg(p, all_="every page reviewed and not saved")
     add_jobs(p)
+
+    p = action(g, "settle", run_settle, section="The editor's",
+               help="the editor's answer to a question about the whole book, by its name in "
+               "`doubts`: what the thing is (--label), or that it is part of the zone above "
+               "it (--above), and the rule in words (--rule). Every place it came up is "
+               "relabelled but where the editor has spoken, and the rule goes into the "
+               "book's config/zoning.md. Or, --same-as, that two names are one question. "
+               "Reports the wording and the places; --commit writes")
+    arg(p, "name", metavar="NAME")
+    opt(p, "--label", metavar="TYPE", help="what it is")
+    opt(p, "--above", is_flag=True, help="it is part of the zone above it")
+    opt(p, "--rule", metavar="TEXT", default="", help="the convention, in words")
+    opt(p, "--same-as", metavar="NAME", help="the question this one repeats")
+    opt(p, "--by", metavar="WHO", default="", help="with --same-as: model:NAME, or ed")
+    opt(p, "--commit", is_flag=True, help="write it; report otherwise")
 
     p = action(g, "answer", run_answer, section="The editor's",
                help="the editor's word on one zone (--zone) or line (--line), the rest of the "
@@ -629,7 +645,24 @@ def run_doubts(a) -> int:
     with progress("reading the pages") as tick:
         rows = [q for qs in pmap(lambda r: asked(r, a.root, cfg), refs, a.jobs, tick)
                 for q in qs]
+    if a.all:
+        from ..zone_questions import listed
+        out(a, listed(a.root, cfg), name="of the whole book", heading=True)
     out(a, rows, name="asked", heading=True)
+    return 0
+
+
+def run_settle(a) -> int:
+    from .. import zone_questions as Q
+    if a.same_as:
+        if a.label or a.above or a.rule:
+            raise click.UsageError("--same-as answers nothing: settle the one it repeats")
+        out(a, [Q.join(a.name, a.same_as, a.root, a.by, a.commit)], "joined")
+        return 0
+    with progress("the places") as tick:
+        rec = Q.settle(a.name, a.root, a.label, a.above, a.rule, a.commit, tick)
+    out(a, {k: v for k, v in rec.items() if k != "places"} | {"commit": a.commit})
+    out(a, rec["places"], "places", heading=True)
     return 0
 
 

@@ -786,6 +786,10 @@ of the segmenter name `gt/zones/` and must go on doing so.
 **`zone_answers.py`** — the editor's word on single zones of an agent's page
 (`review/PP-NNN/zones_answers.json`), kept by place and laid over whatever review comes after.
 
+**`zone_questions.py`** — a question about how the whole book is zoned, asked once: its places
+are in the reviews that name it, the editor's answer in `gt/zones/_questions.json`, laid over
+each as it is read, and an agent's word that two are one in `llm/zones/_questions.json`.
+
 **`zones_twice.py`** — pages zoned twice (`zones twice`), in `twice`'s manner. The second
 review comes home as zones and lines in their places, not as edits: its numbers are its copy's.
 

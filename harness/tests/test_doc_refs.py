@@ -135,6 +135,8 @@ EXPECTED_ABSENT = {
     "data/rulings_twice.json",
     # Written the first time an editor says of a leaf that it is text, or has no picture.
     "gt/zones/_text.lst",
+    "gt/zones/_questions.json",
+    "llm/zones/_questions.json",
     "gt/fig/_none.lst",
     "review/_zones_claims",
     # Removed on purpose: a committed METS manifest is a second copy of its store's

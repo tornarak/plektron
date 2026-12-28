@@ -48,13 +48,21 @@ zone; the rest of a batch goes in. Bring the editor `zones doubts`, each with wh
 shows and what you would do; they answer with `zones answer` or `lines … --by ed`. An answer
 is one zone's or line's: the page stays the agents' until the editor saves it whole.
 
+**A question about the whole book comes first** in `zones doubts --all`, once, with the pages
+it came up on. Where two ask the same thing, `zones settle NAME --same-as OTHER`. Put it to the
+editor with a picture of one place, what you would answer, and the wording of the rule you
+would write; they answer once (`zones settle NAME --label TYPE --rule "…"`), and every place
+takes it. A question answered while a batch is out reaches its reviewers with their next page.
+Where such a page is read already, run `ruling check`: it lists the rulings the change unsettles.
+
 `queue` refuses a ruled leaf, a page keyed in `gt/zones/`, a page with no machine file,
 and a page already holding a fresh verdict. Under `--all` a refused page is left out and
 listed; a named page refuses the batch. **Every page is reviewed**: a flag is a hint.
 
 **On a new book, have the editor key the first pages.** The segmenter learned *The
-Chukchee*; another layout may start worse, and the sample only says so after publishing.
-A convention the editor settles goes in `config/zoning.md`, never in the agent.
+Chukchee*; another layout may start worse.
+A convention the editor settles goes in `config/zoning.md` (`zones settle` writes it), never in
+the agent.
 
 ## After the batch
 

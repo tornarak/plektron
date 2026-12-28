@@ -307,11 +307,14 @@ def zoning_build(ref: str, root: Path = Path("."), note: str | None = None) -> d
         raise Unready(
             f"{r}: review/{r}/zones.json already holds a verdict against this "
             "file. Delete it to review the page again.")
+    queue = queue_path(root, ZONING)
+    from .zone_questions import block
+    asked = block(Path(root), queue.stat().st_mtime if queue.exists() else 0)
     text = template(repo_root(), doc_path=ZONE_DOC).format(
         ref=r, flags=base["flags"] or "none", bands=len(base["bands"]),
         unbanded=len(base["unbanded"]), root=Path(root).resolve(), note=f" {note.strip()}" if note else "")
     return {"ref": r, "flags": base["flags"] or "", "bands": len(base["bands"]),
-            "page_block": text}
+            "page_block": text + asked}
 
 
 def _verdict(ref: str, root: Path) -> Path:

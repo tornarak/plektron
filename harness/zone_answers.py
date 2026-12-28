@@ -46,7 +46,7 @@ def add(said: list[dict], new: dict) -> list[dict]:
 def overlay(zones: list[dict], said: list[dict], lines: list[dict]) -> list[dict]:
     """The page's zones with the editor's in place of whatever stood there, those `by` them.
     What is left of a zone one cuts through stays, where it still holds a line: below, it runs
-    on what stands above it."""
+    on what stands above it. One with `fill` takes in the rest of it where that holds no line."""
     out = [dict(z) for z in zones]
     x = {k: zones[0][k] for k in ("x0", "x1")} if zones else {}
     for a in said:
@@ -71,6 +71,10 @@ def overlay(zones: list[dict], said: list[dict], lines: list[dict]) -> list[dict
                 parts.append({k: v for k, v in dict(
                     z, y0=hi, **({"label": "MainZone-Continued"} if runs_on else {})).items()
                     if k != "id" or z["y0"] >= lo})
-            kept += [p for p in parts if any(line_band(r, [p]) is not None for r in lines)]
+            for p in parts:
+                if any(line_band(r, [p]) is not None for r in lines):
+                    kept.append(p)
+                elif a.get("fill"):
+                    lo, hi = min(lo, p["y0"]), max(hi, p["y1"])
         out = [*kept, {**x, "y0": lo, "y1": hi, "label": a["label"], "by": "editor"}]
     return sorted(out, key=lambda z: z["y0"])
