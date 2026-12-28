@@ -202,12 +202,12 @@ says who told it or where: `iwčuˊwg̣i`, `the long one`, is `shamanic personif
 needle`, not `the name the needle gives itself when it appears to a shaman as a spirit`. It
 is what a reader meeting the bare form needs and the gloss alone does not give:
 
-- what kind of thing it is: `a woman's name`, `a village of the Maritime Chukchee`,
+- what kind of thing it is: `a female name`, `a village of the Maritime Chukchee`,
   `a dog-driving call`, `the fifth month of the Chukchee year`;
-- **a person's name is a name, and that is all** (the editor, 2026-12-27): `a man's name`,
-  `a woman's name`, `a personal name` where the book does not say which. Never who bore it: not
+- **a person's name is a name, and that is all** (the editor, 2026-12-27): `a male name`,
+  `a female name`, `a personal name` where the book does not say which. Never who bore it: not
   the hero of which tale, nor the teller, nor whose father. A person who matters has an entity,
-  and the name leads to it. What the book says of the name itself stays: `a man's name, one
+  and the name leads to it. What the book says of the name itself stays: `a male name, one
   of those referring to the return of the deceased from another world`;
 - what a literal gloss means: `eñeˊñɪlɪn`, `having eˊñeñ`, is `shaman`;
 - whose word it is, or which form of it: `the female pronunciation of
