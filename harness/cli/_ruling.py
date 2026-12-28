@@ -202,7 +202,11 @@ def register(cli):
             ("change", run_change, "replace rows already there, whole or not at all; a column "
              "the batch's table leaves out stays as it is. A ratified row changes only "
              "`--by ed`. The old answer stays in `ruling log`")):
-        p = action(g, name, fn, section="The database", help=what)
+        p = action(g, name, fn, section="The database", help=what + (
+            ". FILE is markdown tables, every line between pipes. A native word is written "
+            "as its key, `{Ai'g.i_nto}`, in a note as in a form, and never in its own "
+            "letters; a `lang` row's note quotes the book, three words or more, in straight "
+            "double quotes"))
         arg(p, "batches", nargs=-1, required=True, metavar="FILE...")
         by(p)
         opt(p, "--round", "round_", default="", metavar="ID",
