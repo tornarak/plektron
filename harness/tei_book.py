@@ -435,7 +435,7 @@ class _Pages:
         self.to = targets.of(root)
         self.text = book(root)
         self.read_pages = frozenset(self.text.refs)
-        self.site = _origin(root) + site_base(root)
+        self.site = origin(root) + site_base(root)
         self.plates = {h["ref"]: n for n, h in self.to.by_plate.items()}
         self.source = lambda ref: tei_html.page_source(ref, root)[0]
         self.kinds = {r: k for r, k in load_splits(root).items() if k in LEAF_KINDS}
@@ -1062,7 +1062,7 @@ def _point_words(doc) -> None:
 # ----------------------------------------------------------------------- the book
 
 
-def _origin(root: Path) -> str:
+def origin(root: Path) -> str:
     """Where the edition is published, off the header's own `<ptr>`."""
     head = etree.parse(str(Path(root) / CORPUS_HEADER))
     ptr = head.find(f".//{_T}publicationStmt/{_T}ptr")

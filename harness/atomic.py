@@ -27,14 +27,14 @@ def tmp_for(path: Path, suffix: str = ".tmp") -> Path:
     return path.with_name(f"{path.name}.{os.getpid()}{suffix}")
 
 
-def write_atomic(path: Path, text: str, encoding: str = "utf-8") -> None:
+def write_atomic(path: Path, text: str | bytes, encoding: str = "utf-8") -> None:
     """Write `text` to `path` through a pid-named temp, then rename. Creates the parent
     directory."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
     try:
-        tmp.write_text(text, encoding=encoding)
+        tmp.write_bytes(text if isinstance(text, bytes) else text.encode(encoding))
         tmp.replace(path)
     except BaseException:
         # `*.tmp` is gitignored and the stores are walked by glob, so a stray one would go

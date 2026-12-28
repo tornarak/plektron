@@ -1,0 +1,268 @@
+"""The EPUB file: what is in it, the gate, the command (`harness/epub/package.py`,
+`harness/epub/make.py`)."""
+from __future__ import annotations
+
+import ast
+import io
+import json
+import zipfile
+from pathlib import Path
+
+import pytest
+from lxml import etree
+from PIL import Image
+
+from harness import addresses, tei_book
+from harness.epub import make, package
+from harness.ns import TEI_NS
+from harness.tests import test_epub_back as back
+from harness.tests.test_epub_xhtml import _all, _said
+from harness.tests.test_tei_book import annotated, listed, native, small  # noqa: F401
+
+WHEN = "2026-12-27T10:00:00Z"
+HEADER = f"""<teiHeader xmlns="{TEI_NS}"><fileDesc><titleStmt>
+<title type="main">The Chukchee</title><title type="sub">an annotated digital edition</title>
+<author><persName><forename>Waldemar</forename> <surname>Bogoras</surname></persName></author>
+</titleStmt><publicationStmt><authority>Plectrum Press</authority>
+<ptr target="https://plectrum.example/"/><availability>
+<licence target="https://creativecommons.org/publicdomain/zero/1.0/"><p><hi rend="bold">CC0 1.0
+Universal</hi>. The contents of <gi>p</gi>.</p></licence></availability></publicationStmt>
+<sourceDesc><p>s</p></sourceDesc></fileDesc></teiHeader>"""
+PLATE = ('<figure type="plate" n="I" xml:id="plate-I"><figure xml:id="fig-1-045-001">'
+         '<figDesc>Fig. 1. A camp.</figDesc>'
+         '<graphic url="https://x.example/fig/1-045/001.png"/></figure></figure>')
+
+
+def _book(chapter: str = "<p>He came.</p>"):
+    doc = back._doc(chapter + f'<pb n="17" xml:id="leaf-1-045"/>{PLATE}')
+    doc.insert(0, etree.fromstring(HEADER))
+    text = doc.find(f"{{{TEI_NS}}}text")
+    text.find(f"{{{TEI_NS}}}front").append(etree.fromstring(
+        f'<div xmlns="{TEI_NS}" type="contents" xml:id="contents"><head>Contents</head><list>'
+        '<item><ref target="#chI">I. Names</ref><list><item><ref target="#chI.1">Of the people'
+        "</ref></item></list></item></list></div>"))
+    return doc
+
+
+SECTION = '<div type="section" xml:id="chI.1"><p><label>PEOPLE.</label> They.</p></div>'
+
+
+@pytest.fixture
+def picture(tmp_path: Path) -> Path:
+    path = tmp_path / "crop.png"
+    Image.new("L", (3000, 1500), 200).save(path)
+    return path
+
+
+def _build(path: Path | None, doc=None, **kw) -> zipfile.ZipFile:
+    data = package.build(doc if doc is not None else _book(SECTION), lambda url: path,
+                         address="https://plectrum.example/a/b", modified=WHEN,
+                         cover=kw.get("cover"))
+    return zipfile.ZipFile(io.BytesIO(data))
+
+
+def _xml(z: zipfile.ZipFile, name: str):
+    return etree.fromstring(z.read(f"epub/{name}"))
+
+
+def test_the_mimetype_is_first_and_stored(picture):
+    first = _build(picture).infolist()[0]
+    assert (first.filename, first.compress_type) == ("mimetype", zipfile.ZIP_STORED)
+
+
+def test_two_builds_are_the_same_bytes(picture):
+    one, two = (package.build(_book(SECTION), lambda url: picture, modified=WHEN, cover=None,
+                              address="https://plectrum.example/a/b") for _ in range(2))
+    assert one == two
+
+
+def test_the_document_given_is_left_as_it_was(picture):
+    """The site keeps one joined book and hands it to both downloads."""
+    doc = _book(SECTION)
+    was = etree.tostring(doc)
+    _build(picture, doc)
+    assert etree.tostring(doc) == was
+
+
+def test_every_name_inside_is_safe(picture):
+    names = _build(picture).namelist()
+    assert [n for n in names if not addresses.is_safe(n)] == ["META-INF/container.xml"]
+    assert len(set(names)) == len(names)
+
+
+def test_the_contents_nest_and_the_page_list_has_every_printed_number(picture):
+    nav = _xml(_build(picture), "nav.xhtml")
+    toc, = _all(nav, "//h:nav[@epub:type='toc']")
+    assert [_said(a) for a in _all(toc, "./h:ol/h:li/h:a")][:4] == [
+        "Title page", "Contents", "I. Names", "Notices"]
+    assert [a.get("href") for a in _all(toc, "./h:ol/h:li[3]/h:ol/h:li/h:a")] == [
+        "ch-i.xhtml#chI.1"]
+    assert [_said(a) for a in _all(nav, "//h:nav[@epub:type='page-list']//h:a")] == ["16", "17"]
+
+
+def test_the_title_page_and_the_colophon_say_whose_it_is(picture):
+    z = _build(picture)
+    title = _said(_xml(z, "title.xhtml"))
+    assert "The Chukchee" in title and "Waldemar Bogoras" in title and "Plectrum" in title
+    end = _said(_xml(z, "colophon.xhtml"))
+    assert "CC0 1.0 Universal" in end and "Charis SIL" in end and "SIL Open Font License" in end
+    opf = _xml(z, "package.opf")
+    dc = lambda n: opf.findtext(f".//{{http://purl.org/dc/elements/1.1/}}{n}")
+    assert (dc("creator"), dc("publisher"), dc("language")) == (
+        "Waldemar Bogoras", "Plectrum Press", "en")
+    assert WHEN in opf.xpath("//*[@property='dcterms:modified']/text()")
+
+
+def test_a_picture_is_a_jpeg_no_side_over_1200(picture):
+    data = _build(picture).read("epub/img/fig-1-045-001.jpg")
+    with Image.open(io.BytesIO(data)) as im:
+        assert (im.format, im.size) == ("JPEG", (1200, 600))
+
+
+def test_a_picture_that_is_not_there_is_refused_by_name(tmp_path):
+    for path in (None, tmp_path / "gone.png"):
+        with pytest.raises(ValueError, match=r"fig/1-045/001\.png"):
+            _build(path)
+
+
+def test_a_cover_is_the_first_page_and_the_covers_picture(picture):
+    z = _build(picture, cover=package.jpeg(picture, turn=90))
+    with Image.open(io.BytesIO(z.read("epub/img/cover.jpg"))) as im:
+        assert im.size == (600, 1200)
+    opf = _xml(z, "package.opf")
+    assert opf.xpath("//*[@properties='cover-image']/@href") == ["img/cover.jpg"]
+    assert opf.xpath("//*[local-name()='itemref']/@idref")[0] == "cover.xhtml"
+
+
+def test_only_what_is_used_is_in_the_manifest(picture):
+    z = _build(picture)
+    opf = _xml(z, "package.opf")
+    named = {f"epub/{h}" for h in opf.xpath("//*[local-name()='item']/@href")}
+    assert named == set(z.namelist()) - {"mimetype", "META-INF/container.xml",
+                                         "epub/package.opf"}
+    text = b"".join(z.read(n) for n in z.namelist() if n.endswith((".xhtml", ".css")))
+    unused = {n for n in named if n.endswith((".jpg", ".ttf", ".css"))
+              and n.removeprefix("epub/").encode() not in text}
+    assert unused == set()
+
+
+def test_an_annotations_picture_is_found_where_the_workspace_keeps_it(annotated):  # noqa: F811
+    """`…/annotation/notice/one/image-1920.jpg` is the store's own file, not a crop."""
+    p = annotated / "edition" / "annotations" / "notice" / "one.md"
+    p.write_text(p.read_text().replace(
+        "- status: ratified\n", "- status: ratified\n- image: file:edition/images/a.jpg\n"
+        "- image-source: https://x.example/a\n- image-caption: A camp\n", 1))
+    (annotated / "edition" / "images").mkdir()
+    Image.new("RGB", (40, 30)).save(annotated / "edition" / "images" / "a.jpg")
+    find = make.pictures(annotated)
+    assert find("https://x.example/a/annotation/notice/one/image-1920.jpg") == (
+        annotated / "edition" / "images" / "a.jpg")
+    assert find("https://x.example/a/annotation/notice/two/image-1920.jpg") is None
+
+
+# ------------------------------------------------------------------------------ the gate
+
+
+needs_checker = pytest.mark.skipif(package.checker() is None, reason="no EPUBCheck here")
+
+
+@needs_checker
+def test_epubcheck_passes_the_small_book(picture):
+    data = package.build(
+        _book(f'{SECTION}<p>a<ref type="note" n="1" target="#note-1-045-1">¹</ref> '
+              "<choice><sic>wrod</sic><corr>word</corr></choice></p>"
+              "<table><head>T</head><row role='label'><cell>h</cell></row>"
+              "<row><cell>c</cell></row></table>" + back.FOOT),
+        lambda url: picture, address="https://plectrum.example/a/b", modified=WHEN,
+        cover=package.jpeg(picture))
+    assert package.check(data) == []
+
+
+@needs_checker
+def test_epubcheck_faults_what_is_broken():
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("mimetype", "application/epub+zip")
+    assert package.check(buf.getvalue())
+
+
+@pytest.fixture
+def offered(listed: Path) -> Path:  # noqa: F811
+    """A text that offers an EPUB, with every kind of part."""
+    p = listed / "project.json"
+    p.write_text(json.dumps(json.loads(p.read_text()) | {"epub": True}))
+    from harness.layout import _project
+    _project.cache_clear()
+    return listed
+
+
+@pytest.fixture
+def passes(monkeypatch):
+    """EPUBCheck, finding nothing."""
+    monkeypatch.setattr(package, "checker", lambda: ["true"])
+    monkeypatch.setattr(package, "check", lambda data: [])
+
+
+def _cli(root: Path, *more: str) -> int:
+    from harness.cli import main
+    return main(["edition", "epub", "--root", str(root), *more])
+
+
+def test_the_command_writes_the_file(offered, passes, tmp_path_factory):
+    assert _cli(offered) == 0
+    with zipfile.ZipFile(offered / "tei" / "chukchi.epub") as z:
+        assert "epub/ch-i.xhtml" in z.namelist() and "epub/illustrations.xhtml" in z.namelist()
+        # In no repository, so its date is a fixed one and never the build's.
+        assert b"1980-01-01T00:00:00Z" in z.read("epub/package.opf")
+    out = tmp_path_factory.mktemp("out") / "a.epub"
+    assert _cli(offered, "--out", str(out)) == 0 and out.exists()
+
+
+def test_a_text_that_does_not_offer_one_is_refused(listed, passes, capsys):  # noqa: F811
+    assert _cli(listed) == 1
+    assert "project.json" in capsys.readouterr().err
+    assert not (listed / "tei" / "chukchi.epub").exists()
+
+
+def test_with_no_checker_nothing_is_written(offered, monkeypatch, capsys):
+    monkeypatch.setattr(package, "checker", lambda: None)
+    assert _cli(offered) == 1 and "EPUBCHECK" in capsys.readouterr().err
+    assert not (offered / "tei" / "chukchi.epub").exists()
+
+
+def test_a_file_epubcheck_faults_is_not_written(offered, passes, monkeypatch, capsys):
+    monkeypatch.setattr(package, "check", lambda data: ["RSC-005 ch-i.xhtml:3 bad"])
+    assert _cli(offered) == 1 and "RSC-005" in capsys.readouterr().err
+    assert not (offered / "tei" / "chukchi.epub").exists()
+
+
+def test_a_book_that_is_not_tei_is_refused(offered, passes, monkeypatch):
+    monkeypatch.setattr(tei_book, "errors", lambda *a: ["no such element"])
+    with pytest.raises(ValueError, match="no such element"):
+        make.make(offered)
+
+
+def test_a_checker_that_is_named_and_not_there_is_none(monkeypatch, tmp_path):
+    monkeypatch.setenv("EPUBCHECK", str(tmp_path / "epubcheck.jar"))
+    assert package.checker() is None
+
+
+def test_the_manifest_field_is_true_or_false(listed):  # noqa: F811
+    from harness import layout
+    p = listed / "project.json"
+    p.write_text(json.dumps(json.loads(p.read_text()) | {"epub": "yes"}))
+    layout._project.cache_clear()
+    with pytest.raises(layout.ProjectError, match="epub"):
+        layout.epub(listed)
+
+
+def test_the_back_half_reads_no_store():
+    """What the EPUB says is what the TEI says: only `make` knows the text's folder."""
+    here = Path(package.__file__).parent
+    for name in ("xhtml", "back", "package"):
+        said = {part for node in ast.walk(ast.parse((here / f"{name}.py").read_text()))
+                if isinstance(node, ast.Import | ast.ImportFrom)
+                and getattr(node, "module", "") != "__future__"
+                for n in [*(a.name for a in node.names), getattr(node, "module", "") or ""]
+                for part in n.split(".")}
+        assert not said & {"entities", "lexicon", "annotations", "rulings", "layout", "web"}

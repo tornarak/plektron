@@ -64,6 +64,14 @@ def register(cli):
              "names [/workspace/text, from the folders]")
     add_jobs(p, processes=True, help=JOBS_HELP_CRAWL)
 
+    p = action(g, "epub", run_epub,
+               help="make the text's EPUB, tei/STEM.epub, out of the joined book (`tei "
+               "book`): a file a chapter with its footnotes, the pictures, the editor's "
+               "notices, the encyclopedia, the lexicon and an index of places. Only a text "
+               "whose project.json says `epub`. EPUBCheck is the gate: a file it faults is "
+               "not written, nor is one where it is not installed, and either exits 1")
+    opt(p, "--out", metavar="FILE", help="where to write it [tei/STEM.epub]")
+
     p = action(g, "runs", run_runs, pageable=False,
                help="the page-runs the reading view serves as one document "
                "instead of a leaf at a time — the printed Contents, List of "
@@ -145,6 +153,24 @@ def run_build(a) -> int:
               f"stderr: {site.worker_log['stderr_log']}", file=sys.stderr)
     say_unread(a.root)
     return 1 if site.rows else 0
+
+
+def run_epub(a) -> int:
+    from pathlib import Path
+
+    from ..atomic import write_atomic
+    from ..epub.make import make
+    from ..layout import stem
+    path = Path(a.out) if a.out else a.root / "tei" / f"{stem(a.root)}.epub"
+    try:
+        with progress("making") as tick:
+            data, counts = make(a.root, tick)
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        return 1
+    write_atomic(path, data)
+    out(a, {"file": str(path), **counts}, name="epub")
+    return 0
 
 
 def run_figrefs(a) -> int:

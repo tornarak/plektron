@@ -746,7 +746,7 @@ RULES: dict[str, Callable[[Page, etree._Element], str]] = {
     "pb": _pb, "label": _label, "bibl": _bibl, "gap": _gap,
     "lb": lambda page, el: "<br/>",
     "emph": lambda page, el: f"<em>{page.inline(el)}</em>",
-    "code": lambda page, el: f"<code>{page.inline(el)}</code>",
+    **dict.fromkeys(("code", "gi"), lambda page, el: f"<code>{page.inline(el)}</code>"),
     "unclear": _span("unclear"), "supplied": _span("supplied"), "speaker": _span("speaker"),
     "listTranspose": _nothing, "entry": _entry,
     **dict.fromkeys(("listPerson", "listOrg", "listPlace", "listBibl", "listEvent"), _records),
