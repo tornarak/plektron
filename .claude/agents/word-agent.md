@@ -174,7 +174,12 @@ Where the page gives the pieces apart, join them with ` … `: `iron file …
   A gloss of a longer phrase the form stands inside is
   not the form's: it belongs to the phrase's own row (`Qoˊrên vaˊɪrg̣ɪn`, its words
   one space apart), and where the dictionary holds none, say so in the report. The
-  word's cells hold only what the page says of the word.
+  word's cells hold only what the page says of the word. **A phrase given word for word
+  gives each word its share**: `а̂́тты-ра́мкычһын ва́јєнӄат ва́ркын` is `«собачій народъ
+  поближе есть»`, so the first is `собачій народъ` and the second `поближе`. Only where
+  every word of the phrase plainly has its own part of the gloss; else the word's `gloss`
+  is blank and `description` says which phrase it stands in. Never the whole gloss for
+  one word.
 - **Never your own words in `gloss`, and never a gloss from outside the book.**
   A gloss whose words the book does not print is refused. What you
   know of Chukchi from anywhere else does not enter this file.
