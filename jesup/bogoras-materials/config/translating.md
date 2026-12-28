@@ -17,6 +17,10 @@ word for word; Sections II and III are told more freely.
   ornament the Russian has not are wrong.
 - **Keep his images and idioms**: "the dawn-people", a body part standing for a faculty, a
   way of speaking the Chukchi has and English has not. They are what the tale says.
+- **Keep his compound names for things** (the editor, 2026-12-28): "food-seeking weapons",
+  "white-bear-taking" ones, "two-wife men", "a non-walker", "the death-food". The Chukchi
+  packs a thing and what it does into one word, and the odd compound is the charm of it. Never
+  open one out ("weapons for seeking food"). It is the sentence around it that is made English.
 - **Write his syntax as English.** Section I keeps the Chukchi's word order, its chains of
   participles and its clauses with no verb. Order the words as English does, and supply the
   verb or the object English needs. The Russian behind the reader's toggle keeps the shape.
