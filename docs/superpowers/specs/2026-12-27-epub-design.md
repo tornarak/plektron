@@ -18,6 +18,9 @@ is made from, so what it lacks every export lacks.
   summary, full text, links, picture. What it attaches to (a division, a page, an entity's
   record) points at it (`@ana`). Not set inside the chapters: one supplement attaches to
   six places, and Bogoras's text stays his.
+- **The printed lists** (the editor, 2026-12-27): the List of Illustrations, each entry
+  pointing at its picture and its page; Authorities Quoted, as printed, with the full title
+  on each work's record; and the alphabet key of p. 10.
 - **Ranks** as the stores have them: a dictionary row `#llm`, IPA `#mz`, a ratified note or
   annotation `#ed`, an unratified lexicon note `#llm`. An unratified annotation is left out,
   since on the site it attaches to nothing.
@@ -65,7 +68,5 @@ is made from, so what it lacks every export lacks.
 - Your essays cite scans (`2-003`), which a reader of the EPUB cannot look up. They link, and
   show the printed page instead.
 - The pictures on the site's entity cards stay on the site.
-- **Open**: the printed List of Illustrations and Authorities Quoted are not in the joined TEI,
-  which marks their pages and no more. The site serves both. Each picture does carry its
-  caption, and 135 of the 138 works quoted have an entry, by its short name alone, without
-  the full title the site's card gives.
+- Page 10's printed alphabet key goes in with the two lists. It was missing in the same way,
+  and it is what says how every native form is read.
