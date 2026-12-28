@@ -87,6 +87,7 @@ EXPECTED_ABSENT = {
     "llm/zones",
     "llm/fig",
     # Derived stores, regenerable and gitignored.
+    "tei/.rulings.json",
     "scans/chukchi-PP-NNN.png",
     "gt/fig/chukchi-PP-NNN.xml",
     "ocr/chukchi-PP-NNN.xml",

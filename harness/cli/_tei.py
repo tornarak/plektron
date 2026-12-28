@@ -10,7 +10,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from ..pages import Pages
+from ..pages import Pages, remember
 from ..refs import norm_ref
 from ..render import mode, progress, report, rule
 from ..text import held
@@ -177,6 +177,8 @@ def _generate(a) -> int:
               file=sys.stderr)
     elif used is not None:
         dead_and_moved(a, unreached(a.root, refs, used, []))
+    if used is not None:
+        remember(a.root)
     return 1 if unready or failed else 0
 
 

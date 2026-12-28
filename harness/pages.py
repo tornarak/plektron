@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import dataclasses
 import gc
+import json
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from difflib import SequenceMatcher
@@ -24,6 +25,8 @@ from typing import NamedTuple
 from lxml import etree
 
 from . import generate as gen
+from . import rulings_db
+from .atomic import write_atomic
 from .parallel import cpu_workers, pchunks, ptrack
 from .rulings import Consulted
 from .validate import Report, validate
@@ -154,3 +157,35 @@ class Pages:
             if reached is not None:
                 _merge(used, reached)
         return out
+
+
+# --------------------------------------------- the rulings the pages were built from
+
+#: What the rulings were at the last full build. Derived, like the pages beside it.
+RECORD = Path("tei") / ".rulings.json"
+
+
+def _as_ruled(root: Path) -> dict[str, str]:
+    """Every table of the book's rulings by a digest of its rows, and the patches."""
+    import hashlib
+    patches = hashlib.sha256()
+    for p in sorted((root / "tei" / "patches").glob("*.xml")):
+        patches.update(p.name.encode() + p.read_bytes())
+    return {**{t: rulings_db.digest(root, t).hex()[:16] for t in rulings_db.TABLES},
+            "patch": patches.hexdigest()[:16]}
+
+
+def remember(root: Path) -> None:
+    """After a full build: these are the rulings its pages have."""
+    write_atomic(root / RECORD, json.dumps(_as_ruled(root), indent=1) + "\n")
+
+
+def moved(root: Path) -> list[str] | None:
+    """The tables that say something else than at the last full build, or None where there
+    is no record of one. Which pages they reach is known only by building them."""
+    try:
+        then = json.loads((root / RECORD).read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+    now = _as_ruled(root)
+    return sorted(t for t in now.keys() | then.keys() if now.get(t) != then.get(t))

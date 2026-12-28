@@ -217,7 +217,21 @@ def run_state(a) -> int:
         out(a, [r["ref"] for r in rows])
     else:
         out(a, rows)
+    _say_moved(a.root)
     return 0
+
+
+def _say_moved(root) -> None:
+    """On stderr, so that no table a reader takes in changes shape: whether the pages were
+    built from the rulings as they are."""
+    from ..pages import moved
+    from ..tei_html import readable
+    if not readable(root) or (tables := moved(root)) == []:
+        return
+    why = ("there is no record of which rulings the pages were built from" if tables is None
+           else f"the rulings have changed since the last full build ({', '.join(tables)})")
+    print(f"{why}: `harness tei generate --all` brings the pages up to date and lists those "
+          "that change, which nothing can name without building them", file=sys.stderr)
 
 
 def run_normalize(a) -> int:

@@ -774,6 +774,40 @@ def test_a_build_says_how_many_rulings_nobody_has_read(book, capsys):
     assert "3 rulings" in capsys.readouterr().err
 
 
+def test_the_census_says_when_the_rulings_have_moved_past_the_pages(book, capsys):
+    """It names the tables, and not the pages: which those are is known by building them."""
+    def census() -> str:
+        assert main(["corpus", "state", "--all", "--root", str(book)]) == 0
+        return capsys.readouterr().err
+
+    def build(*refs) -> None:
+        main(["tei", "generate", *(refs or ["--all"]), "--root", str(book)])
+        capsys.readouterr()
+    assert census() == ""                       # no page, so none is behind
+    build("1-021")
+    assert "no record" in census() and "tei generate --all" in census()
+    build()
+    assert census() == ""
+    assert add(book, UWELEN) == 0
+    capsys.readouterr()
+    said = census()
+    assert "language" in said and "misprint" not in said and "tei generate --all" in said
+    build("1-021")
+    assert "language" in census()               # one page is no word of the others
+    build()
+    assert census() == ""
+
+
+def test_an_edited_patch_is_a_ruling_moved(book):
+    from harness import pages
+    pages.remember(book)
+    assert pages.moved(book) == []
+    d = book / "tei" / "patches"
+    d.mkdir(parents=True)
+    (d / "mz_1-021_l1.xml").write_text("<patch/>")
+    assert pages.moved(book) == ["patch"]
+
+
 def as_it_was(book: Path) -> None:
     """The database as it stood before `review`: `status` in its place."""
     with db._alone(book) as d:

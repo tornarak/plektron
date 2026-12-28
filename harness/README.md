@@ -343,7 +343,9 @@ must not carry.
 
 **`pages.py`** — many pages built and checked over the processor's cores, for `tei
 generate` and `tei validate`: `Pages`, whose processes are forked once the stores are read
-and used for both passes. The caller holds the stores still (`text.held`).
+and used for both passes. The caller holds the stores still (`text.held`). `remember`
+and `moved` say whether the rulings have changed since the last full build, for `corpus
+state`.
 
 **`context.py`** — `build_context`, the per-page contract `reading context` prints;
 `expected`, the part of it `tei validate` checks a page against; and `tier1_terms`, the Tier-1 tokens a human

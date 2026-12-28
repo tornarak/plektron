@@ -245,6 +245,8 @@
 # the losable-file failure in a different costume. This way a new authored name shows
 # up in `git status` and only the page files are dropped.
 /*/tei/*-[0-9]*-[0-9]*.xml
+# Which rulings those were built from (`harness/pages.py`).
+/*/tei/.rulings.json
 # The pages joined into one book (`tei book`), made whole on every run.
 /*/tei/book.xml
 /*/tei/*.epub
