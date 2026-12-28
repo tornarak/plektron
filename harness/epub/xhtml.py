@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 
 from lxml import etree
 
-from .. import targets
+from .. import langs, targets
 from ..ns import TEI_NS, XML_ID, XML_LANG
 
 _T = f"{{{TEI_NS}}}"
@@ -448,6 +448,8 @@ def _p(page: Page, el) -> str:
 def _note(page: Page, el) -> str:
     """The book's own notes: a footnote, at its chapter's end, or one of the *Materials*'
     commentary, where the book sets it."""
+    if el.get("type") in ("notice", "supplement"):
+        return _annotation(page, el)
     if el.get("type") == "commentary":
         return page.holding("p", el, attrs(el, "commentary"))
     if el.get("place") != "bottom":
@@ -503,6 +505,8 @@ def _figure(page: Page, el) -> str:
 
 def _list(page: Page, el) -> str:
     """A list. A leaf's mark between two items goes into the second."""
+    if name_of(el.getparent()) == "standOff":
+        return _records(page, el)
     was, page.held = page.held, None
     before, items, lead = "", [], ""
     for k in _kids(el):
@@ -596,6 +600,143 @@ def _bibl(page: Page, el) -> str:
     return page.inline(el)
 
 
+# ------------------------------------------------- the edition's own: blocks, entries
+
+
+def _annotation(page: Page, el) -> str:
+    """An editor's notice or supplement where it attaches (`back.place_annotations`): its
+    title, its summary, and the way to the whole. Boxed, so it is not taken for the book."""
+    kind = el.get("type")
+    title, *summary = _kids(el)
+    whole = page.link(etree.Element("x"), el.get("target"), "made", f"The whole {kind}")
+    return (f'<aside class="{kind}"><p class="title">{page.inline(title)}</p>'
+            f'{"".join(page.set(k) for k in summary)}<p class="whole">{whole}</p></aside>')
+
+
+def tag(el) -> str:
+    """The mark on what a model wrote and no one has checked, as on the site."""
+    return ' <span class="made rank">#llm</span>' if el.get("resp") == "#llm" else ""
+
+
+def made(text: str) -> str:
+    return f'<span class="made">{escape(text)}</span>'
+
+
+def _joined(page: Page, els: list, between: str = ", ") -> str:
+    return between.join(f"<span{attrs(k)}>{page.inline(k)}</span>" if k.get(XML_LANG)
+                        else page.inline(k) for k in els)
+
+
+def _records(page: Page, el) -> str:
+    """One class of the encyclopedia."""
+    return (f'<section{attrs(el, "records")}><h1>{escape(page.part.title)}</h1>'
+            f'{"".join(_record(page, r) for r in _kids(el))}</section>')
+
+
+#: What names a thing in its record: the first is its entry's, those of a `@type` its others.
+_NAMES = ("persName", "orgName", "placeName", "name", "label", "title")
+_OF_A_WORK = ("author", "title", "pubPlace", "date")
+
+
+def _record(page: Page, el) -> str:
+    """A thing's entry: its name, its other names, what the edition says of it, where the
+    book names it, and who else describes it."""
+    names = [k for k in _kids(el) if name_of(k) in _NAMES and k.get("type") in (None, "form")]
+    lines = [f"<h2>{_joined(page, names[:1])}{tag(el)}</h2>"]
+    if names[1:]:
+        lines.append(f'<p class="also">{made("Also ")}{_joined(page, names[1:])}</p>')
+    if work := _work(page, el):
+        lines.append(f'<p class="work">{work}</p>')
+    see = []
+    for k in _kids(el):
+        kind = k.get("type")
+        if k in names or (name_of(el) == "bibl" and name_of(k) in _OF_A_WORK):
+            continue
+        if name_of(k) == "location":
+            lat, lon = map(float, "".join(k.itertext()).split())
+            lines.append(f'<p class="at">{abs(lat):.2f}° {"N" if lat >= 0 else "S"}, '
+                         f'{abs(lon):.2f}° {"E" if lon >= 0 else "W"}</p>')
+        elif name_of(k) == "list":
+            lines.append(page.set(k))
+        elif name_of(k) != "note":
+            raise Unknown(f"no rule for <{name_of(k)}> in an entry", k)
+        elif kind == "see":
+            see.append(page.inline(k) + tag(k))
+        elif kind in _LINES:
+            lines.append(_said(page, k, _LINES[kind]))
+        elif kind == "gloss":
+            lines.append(f'<div class="gloss">{page.inline(k)}</div>')
+        else:
+            raise Unknown(f"no rule for a <note> of the type {kind}", k)
+    if see:
+        lines.append(f'<p class="see">{made("Elsewhere: ")}{", ".join(see)}</p>')
+    return f'<section{attrs(el, "entry")}>{"".join(lines)}</section>'
+
+
+def _work(page: Page, el) -> str:
+    """What the bibliography says of a cited work, as one sentence would."""
+    if name_of(el) != "bibl":
+        return ""
+    has = {name_of(k) + (f".{k.get('type')}" if k.get("type") else ""): k for k in _kids(el)}
+    say = lambda key, a="", b="": (a + _joined(page, [has[key]]) + b) if key in has else ""
+    title = say("title.full", "<cite>", "</cite>")
+    parts = [say("author"), " ".join(filter(None, (title, say("title.translation", "[", "]")))),
+             say("title.in", made("In ") + "<cite>", "</cite>"),
+             ", ".join(filter(None, (say("pubPlace"), say("date"))))]
+    return " ".join(p if p.rstrip("</cite>").endswith(".") else f"{p}." for p in parts if p)
+
+
+#: A line of an entry, by its note's or its reference's type: what is said before it.
+_LINES = {"within": "Within ", "part-of": "Part of ", "pages": "Pages: ",
+          "notice": "Notice: ", "supplement": "Supplement: ",
+          "spellings": "Also spelled ", "in-phrase": "In ", "words": "Its words: ",
+          "names": "Names ", "see": "See "}
+
+
+def _said(page: Page, el, before: str) -> str:
+    return f'<p class="{el.get("type")}">{made(before)}{page.inline(el)}{tag(el)}</p>'
+
+
+def _entry(page: Page, el) -> str:
+    """A native word's entry. The first line is the word and what the dictionary makes of
+    it, with one tag for the whole: all of it is a model's until an editor rules."""
+    found = lambda name, kind=None: [k for k in el.iter(_T + name) if k.get("type") == kind]
+    orth, sound, gram = found("orth"), found("pron"), found("gram")
+    said = [langs.name(o.get(XML_LANG)) for o in orth if o.get(XML_LANG) != "und"]
+    head = [f"<b{attrs(orth[0])}>{page.inline(orth[0])}</b>"]
+    if said:
+        head.append(f'<span class="lang">{escape(", ".join(said))}</span>')
+    if sound:
+        head.append(f'<span class="ipa">[{page.inline(sound[0])}]</span> {made("imputed")}')
+    of = found("xr", "form-of")
+    reads = [_joined(page, gram)
+             + (made(" of ") + _joined(page, list(_kids(of[0]))) if of else "")] * bool(gram)
+    reads += [made("another spelling of ") + page.inline(x) for x in found("xr", "spelling-of")]
+    reads += [_joined(page, list(_kids(s))) for s in el.iterchildren(_T + "sense")]
+    if reads:
+        unchecked = [k for k in (*gram, *of, *found("xr", "spelling-of"),
+                                 *el.iterchildren(_T + "sense")) if tag(k)]
+        head.append("; ".join(reads) + (tag(unchecked[0]) if unchecked else ""))
+    lines, together = [], {}
+    for k in _kids(el):
+        kind = k.get("type")
+        if name_of(k) in ("form", "gramGrp", "sense") or kind in ("form-of", "spelling-of"):
+            continue
+        if kind == "editor":
+            lines.append(f'<div class="editor">{page.inline(k)}{tag(k)}</div>')
+        elif kind == "has-form":
+            lines.append(_said(page, k, f"{k.get('n')}: "))
+        elif kind in _LINES:
+            together.setdefault(kind, []).append(k)
+        else:
+            raise Unknown(f"no rule for <{name_of(k)}> of the type {kind} in an entry", k)
+    for kind, els in together.items():
+        rank = next((tag(k) for k in els if tag(k)), "")
+        lines.append(f'<p class="{kind}">{made(_LINES[kind])}'
+                     f'{", ".join(page.inline(k) for k in els)}{rank}</p>')
+    return f'<div{attrs(el, "entry")}><p>{" ".join(head)}</p>{"".join(lines)}</div>'
+
+
 #: Element name to its rule: the whole of what this converter knows.
 RULES: dict[str, Callable[[Page, etree._Element], str]] = {
     **dict.fromkeys(("phr", "sic", "corr", "term", "measure", "measureGrp", "title",
@@ -607,7 +748,8 @@ RULES: dict[str, Callable[[Page, etree._Element], str]] = {
     "emph": lambda page, el: f"<em>{page.inline(el)}</em>",
     "code": lambda page, el: f"<code>{page.inline(el)}</code>",
     "unclear": _span("unclear"), "supplied": _span("supplied"), "speaker": _span("speaker"),
-    "listTranspose": _nothing,
+    "listTranspose": _nothing, "entry": _entry,
+    **dict.fromkeys(("listPerson", "listOrg", "listPlace", "listBibl", "listEvent"), _records),
     "div": _div, "head": _head, "p": _p, "note": _note, "figure": _figure,
     "list": _list, "table": _table, "sp": _sp,
     "quote": _box("blockquote"), "ab": _box("div", "ab"), "closer": _box("div", "closer"),
