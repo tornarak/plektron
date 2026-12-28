@@ -200,7 +200,9 @@ def test_a_sweep_looks_for_a_change_once_and_not_once_a_page(tmp_path, monkeypat
     looks, real = [], text._stamp
     monkeypatch.setattr(text, "_stamp", lambda root: looks.append(root) or real(root))
     if sweep == "generate":
-        assert main(["tei", "generate", "--all", "--root", str(tmp_path)]) == 0
+        # The pages fail their check, which is no matter here: they are built.
+        main(["tei", "generate", "--all", "--root", str(tmp_path)])
+        assert len([*(tmp_path / "tei").glob("*.xml")]) == len(refs)
     else:
         getattr(rulings, sweep)(tmp_path, refs)
     assert len(looks) <= 3, len(looks)
@@ -322,3 +324,13 @@ def test_a_ruling_on_a_language_leaves_the_text_and_is_read_at_once(tmp_path):
     assert b.languages[nfd("keˊlat")][0] == "ckt"
     ruled(tmp_path, "language", nfd(f"Uweˊlen | {rulings.NOT_FOREIGN}"))
     assert text._stamp(tmp_path) != before
+
+
+def test_what_the_book_prints_anywhere_follows_a_correction(tmp_path):
+    """The list is kept with the book, and a correction is made without cutting it again."""
+    from harness import text
+    stores(tmp_path, "1-021", [("MainZone-P", lines_at(["the riendeer ran home."]))])
+    assert text.book(tmp_path).everything == ["the riendeer ran home."]
+    line = text.book(tmp_path).lines("1-021")[0]["line_id"]
+    ruled(tmp_path, "misprint", f"{line} | riendeer | reindeer", by="ed")
+    assert text.book(tmp_path).everything == ["the reindeer ran home."]

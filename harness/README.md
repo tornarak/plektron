@@ -341,8 +341,12 @@ file and witness nothing.
 `farms.require` to tell an unbuilt derived tree from an empty store, which a leaf
 must not carry.
 
-**`context.py`** — `build_context`, the per-page contract `reading context` prints and
-`tei validate` checks a page against, and `tier1_terms`, the Tier-1 tokens a human
+**`pages.py`** — many pages built and checked over the processor's cores, for `tei
+generate` and `tei validate`: `Pages`, whose processes are forked once the stores are read
+and used for both passes. The caller holds the stores still (`text.held`).
+
+**`context.py`** — `build_context`, the per-page contract `reading context` prints;
+`expected`, the part of it `tei validate` checks a page against; and `tier1_terms`, the Tier-1 tokens a human
 has keyed on a page, which `tei generate` copies into it and stamps `#gt`.
 Everything in it is deterministic and precomputed: a reader that re-derived any of
 it could disagree with the validator that checks it.
@@ -586,7 +590,9 @@ What stays here is the flow elements a seam marks, the neighbouring refs, and
 as *markup*, since a flattened excerpt loses the `@n` and `xml:lang` that are the
 seam's actual witnesses.
 
-**`validate.py`** — the gate. `validate()` plus `Report`; exit 1 on FAIL. Also
+**`validate.py`** — the gate. `validate()` plus `Report`, whose `at(rule)` files what is
+found under the rule that found it, and `FIXES`, the step and command that put it right.
+Exit 1 on FAIL. Also
 `check_corpus_header()`, behind `harness tei header`, which holds `RESP_RANKS` and
 `tei/corpus-header.xml` to each other: two files carry one fact, and per-page
 validation deliberately never resolves `@resp` locally, so nothing else could notice

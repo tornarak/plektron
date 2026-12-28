@@ -37,7 +37,8 @@ from __future__ import annotations
 
 import os
 from collections.abc import Callable, Iterable
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import Executor, ThreadPoolExecutor, as_completed
+from contextlib import nullcontext
 from pathlib import Path
 
 # The default cap. Past roughly this many threads the GIL-bound part of a page (parsing
@@ -158,18 +159,19 @@ def cpu_workers(jobs: int | None, n_items: int) -> int:
 
 
 def pchunks(fn: Callable, chunks: list, jobs: int | None = None,
-            tick: Callable | None = None) -> list:
+            tick: Callable | None = None, pool: Executor | None = None) -> list:
     """`[fn(c) for c in chunks]`, in **processes**, in order.
 
     `pmap`'s contract with a process pool underneath, `tick` taking the chunk.
 
     `fn` and every chunk must be picklable: pass plain tuples of paths and integers and let
-    the worker open its own handle, never a closure over an open `Document`.
+    the worker open its own handle, never a closure over an open `Document`. `pool` is for
+    a caller whose processes hold something worth keeping from one call to the next.
     """
     chunks = list(chunks)
     n = cpu_workers(jobs, len(chunks))
     total = len(chunks)
-    if n == 1 or total < 2:
+    if pool is None and (n == 1 or total < 2):
         out = []
         for done, c in enumerate(chunks, 1):
             out.append(_call(fn, c))
@@ -181,7 +183,7 @@ def pchunks(fn: Callable, chunks: list, jobs: int | None = None,
 
     results: list = [None] * total
     errors: dict[int, BaseException] = {}
-    with ProcessPoolExecutor(max_workers=n) as pool:
+    with nullcontext(pool) if pool else ProcessPoolExecutor(max_workers=n) as pool:
         futures = {pool.submit(fn, c): i for i, c in enumerate(chunks)}
         for done, fut in enumerate(as_completed(futures), 1):
             i = futures[fut]

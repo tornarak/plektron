@@ -10,13 +10,11 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from ..context import build_context
-from ..generate import Unready, generate, stores
-from ..layout import stem_for
-from ..parallel import ptrack
+from ..pages import Pages
+from ..refs import norm_ref
 from ..render import mode, progress, report, rule
 from ..text import held
-from ..validate import CORPUS_HEADER, check_corpus_header, validate
+from ..validate import CORPUS_HEADER, FIXES, REBUILD, check_corpus_header
 from ._common import (
     action,
     group,
@@ -39,8 +37,12 @@ def register(cli):
                "stores' rulings into tei/ — paragraph boundaries off the keyed zone "
                "labels, the folio off the running title, every ruling joined, and "
                "every judgement no store answers yet left as a comment naming "
-               "itself. Written where the page built differs from the file on disk")
+               "itself. Written where the page built differs from the file on disk. "
+               "Lists the lines that changed, then checks what it built as `tei "
+               "validate` does. Exit 1 where a page cannot be built or fails")
     refs_arg(p, all_="every page with a text, published unreviewed or keyed")
+    opt(p, "--full", is_flag=True,
+        help="every changed line, however many: past 60 a page is a count of them")
 
     p = action(g, "validate", run_validate, section="The edition",
                help="the gate on a page's TEI. Exit 1 on FAIL. Checks "
@@ -116,12 +118,16 @@ def _generatable(root: Path) -> list[str]:
     return sorted(set(text_refs(root)) & set(zone_refs(root)))
 
 
+#: More changed lines than this and a page is a count of them, unless `--full`.
+SHOWN = 60
+
+
 def run_generate(a) -> int:
-    """Report per ref. A page it cannot build is `Unready` with the verb that fixes it:
-    a row, with the rest still built, and exit 1.
+    """Build, say what changed, check what was built. A page it cannot build is a row with
+    the command that fixes it, the rest still built, and exit 1; so is one that fails its
+    check.
 
     A full build also lists the rulings no page reached (`ruling check`, which gates)."""
-    from ..text import held
     with held():
         code = _generate(a)
     say_unread(a.root)
@@ -135,27 +141,43 @@ def _generate(a) -> int:
     # Text with no zones is in the list, unlike `_generatable`'s, so that it is refused by
     # name. Zones with no text are the ordinary state of a book half read, and stay out.
     named = page_refs(a)
-    refs = named or text_refs(a.root)
+    refs = [norm_ref(r) for r in named or text_refs(a.root)]
     used = None if named else Consulted()
-    # The stores that are the same on every page, read once for the run. A single ref
-    # would pay the same read inside `build`.
-    shared = stores(a.root) if len(refs) > 1 else None
-    rows, unready = [], 0
-    with progress("generating") as tick:
-        for r in ptrack(refs, tick):
-            try:
-                rows.append(generate(r, a.root, shared=shared, consulted=used))
-            except Unready as e:
-                from ..generate import skipped
-                rows.append(skipped(r, str(e)))
-                unready += 1
-    out(a, rows)
+    with Pages(a.root, len(refs)) as run:
+        with progress("building") as tick:
+            built = run.build(refs, used, tick)
+        good = [b.ref for b in built if not b.why]
+        with progress("checking") as tick:
+            reps = run.check(good, schema=True, tick=tick)
+    changed = [b for b in built if b.changed]
+    if changed:
+        few = a.full or sum(len(b.changed) for b in changed) <= SHOWN
+        out(a, [{"ref": b.ref, "line": n, "was": was, "now": now}
+                for b in changed for n, was, now in b.changed] if few else
+            [{"ref": b.ref, "lines": len(b.changed)} for b in changed],
+            "changed", heading=True)
+    unready = [{"ref": b.ref, "why": b.why} for b in built if b.why]
+    if unready:
+        out(a, unready, "not built", heading=True)
+    found = [{"ref": ref, "kind": f.kind, "finding": f.text, "step": f.step,
+              # Just built from the stores as they are: building again changes nothing.
+              "fix": "a fault in the builder, not in the book: report it"
+                     if (f.step, f.rule in FIXES) == (REBUILD[0], False) else f.fix}
+             for ref, rep in zip(good, reps, strict=True) for f in rep.found()]
+    if found:
+        out(a, found, "found", heading=True)
+    failed = sum(not rep.ok for rep in reps)
+    new = sum(b.new for b in built)
+    out(a, {"pages": len(built), "new": new, "changed": len(changed),
+            "unchanged": len(good) - new - len(changed), "not_built": len(unready),
+            "failed": failed}, "built", heading=True)
     if used is not None and unready:
         # What only an unbuilt page reaches would read as dead.
-        print(f"rulings not checked: {unready} page(s) could not be built", file=sys.stderr)
+        print(f"rulings not checked: {len(unready)} page(s) could not be built",
+              file=sys.stderr)
     elif used is not None:
         dead_and_moved(a, unreached(a.root, refs, used, []))
-    return 1 if unready else 0
+    return 1 if unready or failed else 0
 
 
 def dead_and_moved(a, r: dict) -> None:
@@ -171,25 +193,15 @@ def dead_and_moved(a, r: dict) -> None:
 
 
 def run_validate(a) -> int:
-    # The one action that does not pool: its payload is a rendered report. Exit is the
-    # worst across refs.
-    refs = page_refs(a) or _in_tei(a.root)
-    # Read once for the run: `build_context` and `validate` each want the entity store on
-    # every page, and `validate` builds the page again to see whether it is behind.
-    shared = stores(a.root)
-    # Validated under the bar, rendered after it: a `print` inside the loop would be
-    # redrawn over.
-    reps = []
-    with progress("validating") as tick, held():
-        for r in ptrack(refs, tick):
-            ctx = build_context(r, a.root, store=shared.store)
-            page = a.root / "tei" / f"{stem_for(ctx['page_ref'], a.root)}.xml"
-            reps.append((r if len(refs) > 1 else None,
-                         validate(page, ctx, store=shared.store, schema=a.schema,
-                                  shared=shared)))
+    # The one action that does not pool its rows: its payload is a rendered report. Exit
+    # is the worst across refs. Checked under the bar, rendered after it: a `print` inside
+    # the loop would be redrawn over.
+    refs = [norm_ref(r) for r in page_refs(a) or _in_tei(a.root)]
+    with held(), Pages(a.root, len(refs)) as run, progress("checking") as tick:
+        reps = run.check(refs, schema=a.schema, behind=True, tick=tick)
     worst = 0
-    for name, rep in reps:
-        worst = max(worst, _render_gate(a, rep, name))
+    for ref, rep in zip(refs, reps, strict=True):
+        worst = max(worst, _render_gate(a, rep, ref if len(refs) > 1 else None))
     return worst
 
 

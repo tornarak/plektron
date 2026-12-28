@@ -27,6 +27,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 
 from lxml import etree
@@ -48,8 +49,16 @@ def _tei_facts(tei_path: Path) -> dict | None:
     None if the file is absent, does not parse, or has no <pb>: not transcribed, which is
     distinct from transcribed as unpaginated.
     """
-    if not tei_path.exists():
+    try:
+        at = tei_path.stat()
+    except OSError:
         return None
+    return _facts_of(tei_path, at.st_mtime_ns, at.st_size)
+
+
+@lru_cache(maxsize=4096)
+def _facts_of(tei_path: Path, _mtime: int, _size: int) -> dict | None:
+    """`_tei_facts` of the file as it stands: every page asks for all those before it."""
     try:
         tree = etree.parse(str(tei_path))
     except (etree.XMLSyntaxError, OSError):

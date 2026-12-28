@@ -20,7 +20,7 @@ from harness import rulings
 from harness.lines import page_lines
 from harness.tests.test_entities import entry
 from harness.tests.test_figure_pairing import _fig_alto
-from harness.tests.test_generate import lines_at, ruled, stores
+from harness.tests.test_generate import lines_at, measured, ruled, stores
 from harness.tests.test_lexicon_tokens import nfd
 
 FORM = nfd("Uweˊlen")
@@ -473,6 +473,7 @@ def test_a_full_build_lists_the_dead_rulings_and_a_partial_one_does_not(tmp_path
     on another, nor is a run with a page it could not build. The exit stays the build's."""
     from harness.cli import main
     stores(tmp_path, "1-021", BLOCKS)
+    measured(tmp_path, "1-021")
     ruled(tmp_path, "language", "Uweˊlen | ckt", "Qoˊla | ckt")
     ruled(tmp_path, "language_here", "mz_1-021_l1_9 | Uweˊlen | ypk", by="ed")
     root = ["--root", str(tmp_path)]

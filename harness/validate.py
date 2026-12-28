@@ -17,6 +17,7 @@ import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import NamedTuple
 
 from lxml import etree
 
@@ -160,12 +161,60 @@ FORBIDDEN_PROSE = set("\u00B4\u02BC\u02BB\u2010\u2013")
 NOTE_CONT_COMMENT = "footnote continuation, no marker on this page"
 
 
+#: Which step puts a finding right, and the command, by the rule that made it. A page is
+#: never put right by hand: what the stores say is, and the page is built again.
+REBUILD = ("Page", "harness tei generate {ref}")
+FIXES = {
+    "folio": ("Reading", "harness reading edit {ref}"),
+    "opens": ("Zones", "harness zones opens {ref} --commit"),
+    "milestones": ("Reading", "harness reading edit {ref}"),
+    "seam-shape": ("Rulings", "harness ruling edit {ref}"),
+    "block-kinds": ("Rulings", "harness ruling check"),
+    "patches": ("Rulings", "harness ruling check"),
+    "errata": ("Rulings", "harness ruling check"),
+    "phrases": ("Rulings", "harness ruling check"),
+    "transpositions": ("Rulings", "harness ruling check"),
+    "notes": ("Reading", "harness reading edit {ref}"),
+    "figures": ("Leaves", "harness leaf edit {ref}"),
+    "foreign-lang": ("Rulings", "harness ruling edit {ref}"),
+    "lang-and-glyphs": ("Reading", "harness reading edit {ref}"),
+    "entities": ("Entries", "harness entity check"),
+}
+
+
+class Finding(NamedTuple):
+    """One error or warning, the rule that made it, and what puts it right."""
+    kind: str
+    rule: str
+    text: str
+    step: str
+    fix: str
+
+
 @dataclass
 class Report:
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     worklist: list[str] = field(default_factory=list)
     metrics: dict = field(default_factory=dict)
+    #: The page, where the caller said which.
+    ref: str = ""
+    #: `(rule, errors so far, warnings so far)` as each rule began.
+    marks: list[tuple[str, int, int]] = field(default_factory=list)
+
+    def at(self, rule: str) -> None:
+        """What is found from here on is this rule's."""
+        self.marks.append((rule, len(self.errors), len(self.warnings)))
+
+    def found(self) -> list[Finding]:
+        """The errors and then the warnings, each with the step that puts it right."""
+        out = []
+        for n, (kind, said) in enumerate((("error", self.errors), ("warning", self.warnings)), 1):
+            for i, text in enumerate(said):
+                rule = next((m[0] for m in reversed(self.marks) if m[n] <= i), "")
+                step, fix = FIXES.get(rule, REBUILD)
+                out.append(Finding(kind, rule, text, step, fix.format(ref=self.ref or "REF")))
+        return out
 
     @property
     def ok(self) -> bool:
@@ -173,8 +222,9 @@ class Report:
 
     def render(self) -> str:
         out = [f"RESULT: {'PASS' if self.ok else 'FAIL'}"]
-        for label, items in (("ERROR", self.errors), ("WARN", self.warnings)):
-            out += [f"{label}: {i}" for i in items]
+        for f in self.found():
+            out += [f"{'ERROR' if f.kind == 'error' else 'WARN'}: {f.text}",
+                    f"  → {f.step}: {f.fix}"]
         if self.worklist:
             out.append(f"WORKLIST ({len(self.worklist)} items — Tier-1 lookalike "
                        "census and provenance state, not defects):")
@@ -827,18 +877,12 @@ def _rule_foreign_lang(root, q, ctx, r: Report) -> None:
             "not one at all")
 
 
-def _rule_entities(root, q, ctx, r: Report, store=None):
+def _rule_entities(root, q, ctx, r: Report, store: dict, idx: dict):
     """Proper nouns, and the entity references over them. The page marks *category*;
     identity resolves here, against `edition/entities/`.
 
     Returns `(names, untyped, refs, ruled)`.
     """
-    # The caller may supply `store`, unlike `tier1_terms`, which must be re-read from
-    # `gt/ocr/`: the store is the reference identity resolves against, nothing the page
-    # holds, so sharing the read merges no two witnesses.
-    store = load(Path(ctx["root"]) if ctx and ctx.get("root") else Path(".")) \
-        if store is None else store
-    idx = alias_index(store)
     autos = auto_forms(idx)
     dis = disambiguations(idx)
     # The printed resolution table, for the names the alias table cannot resolve
@@ -1110,7 +1154,7 @@ def _glyph_child(el):
     return None
 
 
-def _lang_claim_rank(el, name, span, resp, ctx, r: Report) -> None:
+def _lang_claim_rank(el, name, span, resp, ctx, idx: dict, r: Report) -> None:
     """The rank of a **language** claim, which holds no glyph of its own.
 
     `#llm` is a proposal and `#ed` a human's act, as anywhere. `#mz` and `#gt`
@@ -1152,7 +1196,7 @@ def _lang_claim_rank(el, name, span, resp, ctx, r: Report) -> None:
             if isinstance(corr.tag, str) and etree.QName(corr).localname == "corr":
                 form = unicodedata.normalize("NFD", "".join(corr.itertext())).strip()
     if resp == RULED:
-        if alias_langs(alias_index(load(root_p))).get(form) != lang:
+        if alias_langs(idx).get(form) != lang:
             r.errors.append(
                 f"PROVENANCE: <{name} xml:lang='{lang}'> {span!r} claims {RULED}, a "
                 "language a rule took from the entity store, but no ratified alias "
@@ -1173,7 +1217,7 @@ def _lang_claim_rank(el, name, span, resp, ctx, r: Report) -> None:
             "this form in this language. Regenerate the page")
 
 
-def _rule_provenance(root, q, ctx, r: Report) -> None:
+def _rule_provenance(root, q, ctx, r: Report, idx: dict | None = None) -> None:
     """THE check: provenance rank, not agreement with an upstream file.
 
     Every Tier-1 element declares who read it. A generated page may claim only `#llm`, or
@@ -1238,7 +1282,7 @@ def _rule_provenance(root, q, ctx, r: Report) -> None:
         if (corr := el.getparent()) is not None and corr.tag == f"{{{TEI_NS}}}corr" and resp:
             # A corrected native word: only its language is claimed here. Its letters are
             # the erratum's, which `_rule_errata` re-derives, and only the editor's.
-            _lang_claim_rank(el, name, span, resp, ctx, r)
+            _lang_claim_rank(el, name, span, resp, ctx, idx or {}, r)
             if corr.get("resp") != ADOPTED:
                 r.errors.append(f"PROVENANCE: <corr> {span!r} corrects a native word at "
                                 f"{corr.get('resp')!r}; only the editor may")
@@ -1246,7 +1290,7 @@ def _rule_provenance(root, q, ctx, r: Report) -> None:
         if (glyphs := _glyph_child(el)) is not None:
             # The nested shape: the language and its rank here, the glyphs and
             # theirs on the inner `<seg>`. Each is checked as what it claims.
-            _lang_claim_rank(el, name, span, resp, ctx, r)
+            _lang_claim_rank(el, name, span, resp, ctx, idx or {}, r)
             el, name, resp = glyphs, "seg", glyphs.get("resp")
             if resp is None and el.get("index") is not None:
                 continue              # `_rule_unexpanded_handle` names this one
@@ -1759,7 +1803,7 @@ def _rule_seam_shape(root, q, ctx, r: Report) -> None:
     or last element of the page's flow, since nothing in the middle can span either gap.
     @prev/@next are the same fact for a container outside `att.fragmentable` (a `<quote>`,
     `<list>` or `<table>`, and an `<item>` or `<row>` inside one) and stand at the same
-    edges; that the pointer resolves is `_check_ids`'.
+    edges; that the pointer resolves is `ids`'.
     """
     from .seam import flow_elements, part_bearer, unit_bearer
     # The edges of the *flow*: a page's notes and figures stand after its last
@@ -1800,7 +1844,6 @@ def _rule_seam_shape(root, q, ctx, r: Report) -> None:
                     f"<{name}> carries both @part and @{att} — one gap, two "
                     "spellings; a fragmentable element is parted, a linkable one "
                     "is linked, never both")
-    _check_ids(r, root, ctx)
 
 
 def _rule_folio(body, q, ctx, r: Report) -> None:
@@ -1827,8 +1870,6 @@ def _rule_folio(body, q, ctx, r: Report) -> None:
                 f"(predicted from {basis.get('basis_ref')} = "
                 f"{basis.get('basis_folio')}) — mismatch comment required "
                 "(harness: folio wins, the prediction is only a prediction)")
-
-    _opening_witness(body, q, r)
 
 
 def _rule_figures(root, q, ctx, r: Report) -> None:
@@ -1892,8 +1933,8 @@ def validate(tei_path: Path, ctx: dict | None = None, schema: bool = False,
     """Gate one page's TEI.
 
     `store` is an `entities.load` a caller already holds, so a corpus run does not parse
-    the store twice a page (`_rule_entities` says why sharing it is sound). `shared` is a
-    `generate.Stores`, which `out-of-date` builds the page from to compare.
+    the store twice a page. `shared` is a `generate.Stores`, which `out-of-date` builds the
+    page from to compare: left out where the page has just been built.
 
     `schema` adds the **conformance** check against the committed `data/tei_all.rng`
     (`schema.py`). Off here and on at the CLI, because a page that fails it costs ~12 s
@@ -1903,12 +1944,14 @@ def validate(tei_path: Path, ctx: dict | None = None, schema: bool = False,
     A Tier-1 span may claim only `#llm`, or a `#gt` re-derived from `gt/ocr/`; anything
     higher is the promotion the firewall forbids.
 
-    **The rules, in the order they run.** Each is marked in the body with a
-    `── rule: name ──` banner, and `test_validate_rules.py` holds this list and
-    those banners to each other.
+    **The rules, in the order they run.** Each opens with `r.at(name)`, which files its
+    findings under it (`FIXES` says what puts one right), and `test_validate_rules.py`
+    holds this list and those marks to each other.
 
         folio               <pb> first, @n against the predicted folio
+        opens               the measured indent of the first line, right after <pb>
         seam-shape          @part/@prev/@next legal and only at the edges
+        ids                 every id of the scheme, and every pointer naming one
         line-and-division   no bare <lb>, no <div>: ALTO holds lines, pages are div-less
         milestones          heading ids exist in the ToC; #mz ones re-derived
         block-kinds         a ruled block's rank; #gt re-derived from rulings/band
@@ -1924,7 +1967,7 @@ def validate(tei_path: Path, ctx: dict | None = None, schema: bool = False,
         provenance          THE check: rank, never agreement with an upstream file
         lang-and-glyphs     declared codes, and codepoint hygiene by scope
         provenance-summary  one line for the page's state, so PASS is never bare
-        entities            proper nouns and the @ref over them; loads the store
+        entities            proper nouns and the @ref over them
         out-of-date         what the stores would now build here and this page lacks
         figrefs             cross-references marked, and printed ones that are not
         metrics             the counters, assigned whole
@@ -1934,7 +1977,7 @@ def validate(tei_path: Path, ctx: dict | None = None, schema: bool = False,
     `tier1_spans`/`tier1_adopted` counters that **`lang-and-glyphs`** sets (not
     `provenance`), and `metrics` gathers counters from the whole length of the body.
     """
-    r = Report()
+    r = Report(ref=(ctx or {}).get("page_ref") or "")
     try:
         tree = etree.parse(str(tei_path))
     except (etree.XMLSyntaxError, OSError) as e:
@@ -1946,69 +1989,81 @@ def validate(tei_path: Path, ctx: dict | None = None, schema: bool = False,
     if body is None:
         r.errors.append("no <body>")
         return r
+    # The entity store is what an identity resolves against and nothing the page holds, so
+    # a caller may hand over the one it has: that makes no two witnesses one.
+    if store is None:
+        store = shared.store if shared else load(
+            Path(ctx["root"]) if ctx and ctx.get("root") else Path("."))
+    idx = shared.ents if shared and store is shared.store else alias_index(store)
 
-    # ── rule: folio ──────────────────────────────────────────────────────────
+    r.at("folio")
     _rule_folio(body, q, ctx, r)
 
-    # ── rule: seam-shape ─────────────────────────────────────────────────────
+    r.at("opens")
+    _opening_witness(body, q, r)
+
+    r.at("seam-shape")
     _rule_seam_shape(root, q, ctx, r)
 
-    # ── rule: line-and-division ──────────────────────────────────────────────
+    r.at("ids")
+    _check_ids(r, root, ctx)
+
+    r.at("line-and-division")
     _rule_line_and_division(root, q, ctx, r)
 
-    # ── rule: milestones ─────────────────────────────────────────────────────
+    r.at("milestones")
     _rule_milestones(root, q, ctx, r)
 
-    # ── rule: block-kinds ────────────────────────────────────────────────────
+    r.at("block-kinds")
     _rule_block_kinds(root, q, ctx, r)
 
-    # ── rule: patches ────────────────────────────────────────────────────────
+    r.at("patches")
     _rule_patches(root, q, ctx, r)
 
-    # ── rule: errata ─────────────────────────────────────────────────────────
+    r.at("errata")
     _rule_errata(root, q, ctx, r)
 
-    # ── rule: phrases ────────────────────────────────────────────────────────
+    r.at("phrases")
     _rule_phrases(root, q, ctx, r)
 
-    # ── rule: transpositions ─────────────────────────────────────────────────
+    r.at("transpositions")
     _rule_transpositions(root, q, ctx, r)
 
-    # ── rule: notes ──────────────────────────────────────────────────────────
+    r.at("notes")
     _rule_notes(root, q, ctx, r)
 
-    # ── rule: figures ────────────────────────────────────────────────────────
+    r.at("figures")
     _rule_figures(root, q, ctx, r)
 
-    # ── rule: tier1-facs ─────────────────────────────────────────────────────
+    r.at("tier1-facs")
     _rule_tier1_facs(root, q, ctx, r)
 
-    # ── rule: unexpanded-handle ──────────────────────────────────────────────
+    r.at("unexpanded-handle")
     _rule_unexpanded_handle(root, q, ctx, r)
 
-    # ── rule: foreign-lang ───────────────────────────────────────────────────
+    r.at("foreign-lang")
     _rule_foreign_lang(root, q, ctx, r)
 
-    # ── rule: provenance ─────────────────────────────────────────────────────
-    _rule_provenance(root, q, ctx, r)
+    r.at("provenance")
+    _rule_provenance(root, q, ctx, r, idx)
 
-    # ── rule: lang-and-glyphs ────────────────────────────────────────────────
+    r.at("lang-and-glyphs")
     # Sets the two Tier-1 counters `provenance-summary` and `metrics` read.
     tier1_spans, tier1_adopted = _rule_lang_and_glyphs(root, q, ctx, r)
 
-    # ── rule: provenance-summary ─────────────────────────────────────────────
+    r.at("provenance-summary")
     _rule_provenance_summary(tier1_spans, tier1_adopted, r)
 
-    # ── rule: entities ───────────────────────────────────────────────────────
-    names, untyped, refs, ruled = _rule_entities(root, q, ctx, r, store)
+    r.at("entities")
+    names, untyped, refs, ruled = _rule_entities(root, q, ctx, r, store, idx)
 
-    # ── rule: out-of-date ────────────────────────────────────────────────────
+    r.at("out-of-date")
     _rule_out_of_date(ctx, shared, r)
 
-    # ── rule: figrefs ────────────────────────────────────────────────────────
+    r.at("figrefs")
     figrefs_marked, figrefs_missing = _figrefs(root, r, ctx)
 
-    # ── rule: metrics ────────────────────────────────────────────────────────
+    r.at("metrics")
     # *Assigned*, not updated, so it must run after every rule that produces a counter.
     r.metrics = {
         "tier1_spans": tier1_spans,
@@ -2032,7 +2087,7 @@ def validate(tei_path: Path, ctx: dict | None = None, schema: bool = False,
         "figrefs_unmarked": figrefs_missing,
         "worklist": len(r.worklist),
     }
-    # ── rule: schema ─────────────────────────────────────────────────────────
+    r.at("schema")
     # **Must stay last**: met among the edition's own rules, "not conformant TEI" would be
     # taken for one of them.
     if schema:

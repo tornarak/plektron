@@ -325,11 +325,8 @@ def stands(root: Path, line: str, form: str) -> bool:
     from .text import book
     b, ref = book(root), ref_of_line(line)
     if not line:
-        from .paths import all_refs
         word = re.compile(rf"(?<!\w){re.escape(form)}(?!\w)", re.I if form.isascii() else 0)
-        return any(word.search(unicodedata.normalize("NFD", p))
-                   for r in sorted({*b.refs, *all_refs(root, "gt/fig")})
-                   for p in b.passages(r))
+        return any(map(word.search, b.everything))
     if line.startswith("fig:"):
         cap = b.captions(ref).get(line.rpartition("/")[2])
         words = cap["words"] if cap else []

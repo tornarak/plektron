@@ -341,69 +341,23 @@ def entity_hits(ref: str, root: Path = Path("."),
     return out
 
 
-def build_context(ref: str, root: Path = Path("."),
-                  store: dict | None = None) -> dict:
-    """The whole per-page input contract, as one dict.
-
-    Precomputed, since a reader that re-derived any of it could disagree with the validator
-    that checks it.
-
-    `store` (an `entities.load`) is for a caller looping over pages to build once; it
-    changes no verdict.
-    """
-    from .generate import GENDIR  # local: `generate` imports this module
-    from .seam import tail as seam_tail
+def expected(ref: str, root: Path = Path(".")) -> dict:
+    """What the page before it, the ToC and its own captions say a page should hold: all
+    `validate` holds it to, and the part of `build_context` that is cheap."""
     ref = norm_ref(ref)
-    stem = stem_for(ref, root)
-    # The text `tei generate` reads (`readings.text_source`): ground truth, or the
-    # published reading where the text's ruling allows one.
     ocr, _ = text_source(ref, root)
     if not ocr.exists():
         raise FileNotFoundError(f"no {ocr} — {ref} has no ground truth yet; "
                                 "the page is built only from gt/ocr/")
-
-    state = entry_state(ref, root)
     from .lines import page_lines
-    recs = page_lines(ocr, root)
-    # **The flags fire over the body text alone** (`text.Book.body`): a caption is read in
-    # `gt/fig/`, and the running head and signature line are the printer's. They are
-    # excluded here and never in `lines predict`, which would lose the OCR's only record of
-    # the printed folio.
-    #
-    # Broken words are whole there, or `direc`/`tions` would be reported as words no
-    # dictionary knows. A flag names the line its word starts on; a line left with no text
-    # of its own is not there, so `_balance` sees one paragraph per page.
-    from .rulings import as_printed
-    from .text import book
-    joined = [(t, str(i)) for i, t in book(root).body(ref)]
-    detected = detect_all([t for t, _ in joined], root,
-                          indices=[i for _, i in joined])
-    figures = _figures_on_page(ref, root)
-    # A term with a handle is not flagged too: the flag would invite a reader to read the
-    # form instead of naming it. Suppressed on the pair of line and token, never on the
-    # token alone, so the same form elsewhere stays flagged. The comparison holds only
-    # because both sides cut `EDGE_PUNCT`. `t["line"]`, not `t["index"]`, which is the
-    # page-local token handle.
-    terms = tier1_terms(ref, root)
-    ratified = {(str(t["line"]), t["text"]) for t in terms}
-    ids = {str(r["index"]): r.get("line_id") for r in recs}
-    odd = as_printed(root)
-    detected["tokens"] = [f for f in detected["tokens"]
-                          if (f["index"], f["token"]) not in ratified
-                          and (ids.get(f["index"]), f["token"]) not in odd]
-
-    running = _running_title(recs, ref, root)
+    state = entry_state(ref, root)
+    running = _running_title(page_lines(ocr, root), ref, root)
     window_folio, window_witness = _window_folio(state["expected_folio"], running)
-
     return {
-        # The validator's two fields: `root` for the full ToC id set, and `page_ref` to
-        # re-read `tier1_terms` from the store and never from this dict, which would be
-        # one witness twice.
+        # `page_ref` and `root`: `validate` reads the stores itself, and never a copy of
+        # them out of this dict, which would be one witness twice.
         "page_ref": ref,
         "root": str(root),
-        "page_image": str(scan_for(ref, root)),
-        # The page itself, by path: never a second copy of its text.
-        "generated": str(root / GENDIR / f"{stem}.xml"),
         # Folio is a prediction from the preceding transcribed page, or null.
         # Null is not a defect: it means read it off the image and don't guess.
         "expected_folio": state["expected_folio"],
@@ -419,13 +373,72 @@ def build_context(ref: str, root: Path = Path("."),
                                  state["believed_open"]),
         # Which folio centred the window above, since an empty one has two causes.
         "toc_window_folio": {"folio": window_folio, "witness": window_witness},
+        "figures_on_page": _figures_on_page(ref, root),
+        "ocr_lines": _ocr_lines(ocr, root, ref),
+    }
+
+
+def build_context(ref: str, root: Path = Path("."),
+                  store: dict | None = None) -> dict:
+    """The whole per-page input contract, as one dict.
+
+    Precomputed, since a reader that re-derived any of it could disagree with the validator
+    that checks it: both are handed `expected`.
+
+    `store` (an `entities.load`) is for a caller looping over pages to build once; it
+    changes no verdict.
+    """
+    from .generate import GENDIR  # local: `generate` imports this module
+    from .seam import tail as seam_tail
+    ref = norm_ref(ref)
+    page = expected(ref, root)
+    stem = stem_for(ref, root)
+    # The text `tei generate` reads (`readings.text_source`): ground truth, or the
+    # published reading where the text's ruling allows one.
+    ocr, _ = text_source(ref, root)
+    from .lines import page_lines
+    recs = page_lines(ocr, root)
+    # **The flags fire over the body text alone** (`text.Book.body`): a caption is read in
+    # `gt/fig/`, and the running head and signature line are the printer's. They are
+    # excluded here and never in `lines predict`, which would lose the OCR's only record of
+    # the printed folio.
+    #
+    # Broken words are whole there, or `direc`/`tions` would be reported as words no
+    # dictionary knows. A flag names the line its word starts on; a line left with no text
+    # of its own is not there, so `_balance` sees one paragraph per page.
+    from .rulings import as_printed
+    from .text import book
+    joined = [(t, str(i)) for i, t in book(root).body(ref)]
+    detected = detect_all([t for t, _ in joined], root,
+                          indices=[i for _, i in joined])
+    # A term with a handle is not flagged too: the flag would invite a reader to read the
+    # form instead of naming it. Suppressed on the pair of line and token, never on the
+    # token alone, so the same form elsewhere stays flagged. The comparison holds only
+    # because both sides cut `EDGE_PUNCT`. `t["line"]`, not `t["index"]`, which is the
+    # page-local token handle.
+    terms = tier1_terms(ref, root)
+    ratified = {(str(t["line"]), t["text"]) for t in terms}
+    ids = {str(r["index"]): r.get("line_id") for r in recs}
+    odd = as_printed(root)
+    detected["tokens"] = [f for f in detected["tokens"]
+                          if (f["index"], f["token"]) not in ratified
+                          and (ids.get(f["index"]), f["token"]) not in odd]
+
+    return {
+        "page_ref": ref,
+        "root": str(root),
+        "page_image": str(scan_for(ref, root)),
+        # The page itself, by path: never a second copy of its text.
+        "generated": str(root / GENDIR / f"{stem}.xml"),
+        **{k: page[k] for k in ("expected_folio", "folio_basis", "running_title",
+                                "toc_window", "toc_window_folio")},
         # The end of the previous page in `tei/`, so a reader can see whether this page
         # opens mid-element, as most do. Null when the predecessor has no page: then the
         # seam is unknown and `harness ruling answer page_join` refuses it too.
         "prev_tail": seam_tail(ref, root),
-        "figures_on_page": figures,
+        "figures_on_page": page["figures_on_page"],
         "figure_line_warnings": _figure_line_warnings(recs, ref, root),
-        "ocr_lines": _ocr_lines(ocr, root, ref),
+        "ocr_lines": page["ocr_lines"],
         "tier1_terms": terms,
         # Foreign spans on the neighbouring pages, for cross-checking a term keyed two
         # ways. Never a source to copy from: this page's `gt/ocr/` is the only source for

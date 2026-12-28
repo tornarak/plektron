@@ -373,6 +373,16 @@ def test_the_handle_is_what_the_gate_refuses(tmp_path):
     assert any("carries no xml:lang" in e for e in errs)
 
 
+def measured(root: Path, *refs: str) -> None:
+    """Each page's first line measured, without which a page fails its check."""
+    from harness.zones import zones_digest
+    p = root / "data" / "opens.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"pages": {
+        r: {"opens": "indented", "indent": 0, "welded": False, "zones": zones_digest(r, root)}
+        for r in refs}}), encoding="utf-8")
+
+
 def _measured(tmp_path: Path, ref: str, opens: str, digest: str | None = None) -> None:
     """A `data/opens.json` entry, as `zones opens --commit` writes one."""
     from harness.zones import zones_digest

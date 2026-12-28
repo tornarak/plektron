@@ -122,6 +122,7 @@ class Book:
         stays cut, since a correction is made on the words (`_correct`)."""
         new = copy(self)
         new.errata = new._errata()
+        new.__dict__.pop("everything", None)        # the one thing kept that is corrected
         return new
 
     @cached_property
@@ -367,6 +368,20 @@ class Book:
         letters. **Not `_lexicon`'s**: that resolves the store's keys, which needs this
         text. A keyed name is a native word, which no list here may close."""
         return _base_lexicon(self.root) | written_names(self.root)
+
+    def warm(self) -> None:
+        """Work out now what the pages all ask of the whole book, for a caller about to
+        fork: left to first use, every process walks the book for itself."""
+        _ = self.census, self.words, self._before
+
+    @cached_property
+    def everything(self) -> list[str]:
+        """Every leaf's `passages`, the plates' among them: what "does the book print this
+        anywhere" is asked of."""
+        from .paths import all_refs
+        return [unicodedata.normalize("NFD", p)
+                for r in sorted({*self.refs, *all_refs(self.root, "gt/fig")})
+                for p in self.passages(r)]
 
     def _decide(self, w: dict, ref: str) -> dict | None:
         """Settle the hyphens a line end or page turn put in the word: the verdict."""
