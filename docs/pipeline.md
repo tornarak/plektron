@@ -353,8 +353,8 @@ with the page, and the set of those comments is stage 7's worklist.
 `tei/book.xml` (derived, ignored), and the site serves the same as `/STEM.xml`. The
 **reading view** is the other surface: `harness edition serve` renders `tei/` in two
 columns with the entities, notes and scan crops beside it, and `harness edition build`
-writes the same routes out as a static site. An epub is to be made from the joined
-document; print is TBD.
+writes the same routes out as a static site. The **EPUB**, `harness edition epub`, is
+made from the joined document and served as `/STEM.epub`; print is TBD.
 
 What the join does (`harness/tei_book.py`):
 
@@ -382,6 +382,23 @@ What the join does (`harness/tei_book.py`):
   the site. Nothing of the editor's is set inside Bogoras's text.
 
 Not in it: the *Materials*' English, and what a word means in another book.
+
+What the EPUB does with it (`harness/epub/`), for a text whose `project.json` says `epub`:
+
+- **It is made of the joined document**, the picture files it names and the cover, and of
+  no store: what the EPUB should say goes in the TEI first.
+- **EPUBCheck is the gate.** A file it faults is not written, and none is where it is not
+  installed: `$EPUBCHECK` names its jar, which needs Java, or `epubcheck` is on the path.
+- **Nothing is lost in silence.** An element with no rule is refused by name, and so are a
+  link that would not land and a picture that is not there.
+- **A file a chapter**, its footnotes at its end with a way back to each mark, its printed
+  page numbers where they fall and in the page list, its notices and supplements in brief
+  where they attach and whole at the back. Then the encyclopedia, the lexicon and an index
+  of places, each entry with the pages that name it.
+- **A rank shows where it is `#llm`**, as on the site, and an imputed pronunciation says so.
+- **The same stores at one commit make the same bytes.** Its date is the last commit's.
+- **Charis SIL is embedded whole**, for the letters a reader's own faces lack. The few Greek
+  letters of an etymology are not in it and fall to the reader's.
 
 ## Final Product
 

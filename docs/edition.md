@@ -2266,6 +2266,11 @@ hit there is silent; here they are tolerable only because a tie rebuilds and
 **A withdrawn text comes down.** A folder this verb built that no text publishes
 now is deleted, since leaving it would keep serving what the manifest took back.
 
+**The index offers the EPUB where the manifest does** (`epub`, `docs/multitext.md`) **and
+EPUBCheck can check it.** `serve` makes it when it is first asked for and again when a store
+has moved; a static build on a host without EPUBCheck refuses the row, so the site is not
+taken for whole. What is in the file is `docs/pipeline.md`'s, "Compilation".
+
 ## The prose points at itself, and now the pointing works
 
 The book cross-references constantly — `(Plate XXVII, Fig. 3)`, `(see Plate

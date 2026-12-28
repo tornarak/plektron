@@ -92,7 +92,7 @@ There are four provenance levels:
 8. Populate the encyclopedia. Read the pages in `harness edition serve`, taking note of the most frequent references to things that require context or explanation, like obscure places or peoples or recondite historical events. Ask your agent to produce entities from the most disproportionately common content-words in the text as produced by `harness lexicon misses [--common N]`. We're not writing XML schemas here - outside of basic top-level coherence checks (unique names, non-circular parent-child relations) the encyclopedia is quite liberal in what it can represent. Perhaps its most important function is its table of aliases that are auto-linked in the text. See [curate-entities](.claude/skills/curate-entities/SKILL.md).
 9. Gloss the native forms. The same [word-agent](.claude/agents/word-agent.md) writes what each form means, from what the page itself says; the reading view shows it on hover. `harness ruling open --kind word` is the worklist.
 10. Translate, if the text isn't in English. [translator](.claude/agents/translator.md) agents write the English unit by unit at `#llm`, native forms verbatim, beside the source the reader can toggle back to. `harness translation pending` lists what is untranslated or stale.
-11. Publish. `harness edition build` writes the reading view as a static site; `harness site build` writes the landing page and every published text. EPUB TBD.
+11. Publish. `harness edition build` writes the reading view as a static site; `harness site build` writes the landing page and every published text; `harness edition epub` makes the EPUB, which the site offers beside the TEI.
 
 ### Stages
 
