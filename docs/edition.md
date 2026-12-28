@@ -2777,7 +2777,10 @@ sense after it: `interjection: "hello"; literally "you came?"`.
 
 **A phrase is a row of several words**, one space apart (`Qoˊrên vaˊɪrg̣ɪn`, "the
 Reindeer Being"), and its gloss is the phrase's, so each word keeps only what the
-page says of it. No token is a phrase, so the row rules no word's language;
+page says of it. **A gloss of several words together is always the whole phrase's**
+(the editor, 2026-12-27): Chukchi is polysynthetic, a part of a phrase may be inflected
+for its place in it or never stand alone, and so no piece of the translation is a gloss
+of one word, however plainly the two line up. No token is a phrase, so the row rules no word's language;
 `generate` sets `<phr resp>` round the words wherever a block prints them in that
 order, across a line too, with each word's own `<foreign>` inside, and the rank
 re-derives from the row as an erratum's does. `<phr>` carries no `xml:lang`: the

@@ -170,16 +170,17 @@ Where the page gives the pieces apart, join them with ` … `: `iron file …
   alone. **Where no printed piece does, `gloss` is blank** and `description` says
   what the form is.
 - **Only the gloss of this form.** In a list, `(“large moss”)` belongs to the form
-  it follows, not the next one; one gloss printed for two forms together is each one's.
-  A gloss of a longer phrase the form stands inside is
-  not the form's: it belongs to the phrase's own row (`Qoˊrên vaˊɪrg̣ɪn`, its words
-  one space apart), and where the dictionary holds none, say so in the report. The
-  word's cells hold only what the page says of the word. **A phrase given word for word
-  gives each word its share**: `а̂́тты-ра́мкычһын ва́јєнӄат ва́ркын` is `«собачій народъ
-  поближе есть»`, so the first is `собачій народъ` and the second `поближе`. Only where
-  every word of the phrase plainly has its own part of the gloss; else the word's `gloss`
-  is blank and `description` says which phrase it stands in. Never the whole gloss for
-  one word.
+  it follows, not the next one; one gloss printed for two names of one thing (`X or Y,
+  “food”`) is each one's.
+- **A gloss of several words together is the whole phrase's, always** (the editor,
+  2026-12-27). These languages build and inflect whole phrases, so no part of the
+  translation shows what one word means by itself, however plainly the two seem to line
+  up, and even where the page renders them literally, word for word. Give the phrase a row in both
+  tables, its words' keys one space apart, `gloss` the whole translation:
+  `а̂́тты-ра́мкычһын ва́јєнӄат ва́ркын` is `собачій народъ поближе есть`. Its words never
+  take that gloss or a piece of it: each has only what the book says of it alone, and
+  where that is nothing, a blank `gloss` and `a word of {the phrase's words}` for its
+  `description`.
 - **Never your own words in `gloss`, and never a gloss from outside the book.**
   A gloss whose words the book does not print is refused. What you
   know of Chukchi from anywhere else does not enter this file.
