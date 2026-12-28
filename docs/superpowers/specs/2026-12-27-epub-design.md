@@ -23,12 +23,13 @@ is made from, so what it lacks every export lacks.
 
 ## 2. The EPUB: `harness edition epub`
 
-- **Made from the joined TEI alone**, with the picture files it names. It asks no store.
+- **Made from the joined TEI alone**, with the picture files it names and the text's cover.
+  It asks no store what the edition says.
 - **One file a chapter**, the nested Contents, the printed page numbers as the page list.
 - **Footnotes** pop up where the reader app can, and link back where it cannot.
 - **Entity names look like the text around them** and open the entity's entry: its gloss,
   its other spellings, the pages that name it. **A native word** opens its lexicon entry.
-  Where a word has both, the entity wins. Words in a heading link nowhere.
+  Where a word has both, the entity wins. Words and names in a heading link nowhere.
 - **A notice stands above, a supplement below**, the narrowest division of the chapter it
   attaches to, once a chapter: title, summary, and a link to the whole at the back. Films
   and music are web links.
@@ -57,4 +58,12 @@ is made from, so what it lacks every export lacks.
 - The `#llm` tag stays on each lexicon reading, as on the site.
 - What a word means in the *Materials* is not in *The Chukchee*'s file: the file is one book.
 - The cover is the picture the text's manifest names for the site.
-- Two builds of one commit are byte-identical: the file's date is the commit's.
+- Two builds of the same stores at one commit are byte-identical: the file's date is the
+  commit's. The rulings are in no commit, so a ruling changes the file and not its date.
+- Your essays cite scans (`2-003`), which a reader of the EPUB cannot look up. They link, and
+  show the printed page instead.
+- The pictures on the site's entity cards stay on the site.
+- **Open**: the printed List of Illustrations and Authorities Quoted are not in the joined TEI,
+  which marks their pages and no more. The site serves both. Each picture does carry its
+  caption, and 135 of the 138 works quoted have an entry, by its short name alone, without
+  the full title the site's card gives.
