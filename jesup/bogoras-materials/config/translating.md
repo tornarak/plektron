@@ -43,6 +43,11 @@ word for word; Sections II and III are told more freely.
   people or more than one. Never "Tang" or "Tangi". A form printed in the notation
   (`та́ньга`) is copied as printed.
 - **Peoples and places** take their usual English names: Chukchi, Lamut, Kolyma, Anadyr.
+- **A tale he names in *The Chukchee* keeps his English name**, in its title and wherever it
+  is spoken of: 78 The Scabby Shaman, 81 The Contest of Two Shamans, 82 The Shaman with
+  Warts, 83 Baby, 88 The Transformed Shaman, 93 The Happy Suitor, 94 The Bigamist,
+  134 Elendi and his Sons, 135 {chukchi:Ta'lo}, the {chukchi:Ta'n*n~i_n} Nursling,
+  140 Violent-One Murdered.
 - **A word Bogoras discusses as a word** (a note on the local term «зимушка») stays as
   printed.
 
