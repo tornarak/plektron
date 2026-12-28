@@ -45,6 +45,10 @@ Two runs made it: three epochs on every training line, from CATMuS (99.87%), the
 that checkpoint on `--right-lines 4000`, the fifth the best. The held-out pages chose the
 epoch too, so the score may flatter it a little.
 
+Both scores are against the text as it stood that evening, which was itself wrong in places the
+model had right. Against the text as corrected since, the model has 99 characters wrong
+(99.95%); CATMuS was not counted again.
+
 `lines predict` reads with CATMuS unless `--rec-model` names this one. **Do not run it over
 *The Chukchee***: it would replace the drafts `--right-lines` chooses its lines by.
 
@@ -59,11 +63,39 @@ these pages from CATMuS and score the same 72.
 
 ## What it is good for beside a reader
 
-**A second witness, and it is wrong in other places.** On the 3,025 held-out lines both had
-read, against the corrected text, the readers had 48 characters wrong and the model 179; the
-readers' figure is the kinder, since the text began as their reading and a slip nobody
-caught counts as right. They are better at rare letters and note numbers, the model at
-punctuation.
+**A second witness, and it is wrong in other places.** On the 3,075 held-out lines both had
+read, against the corrected text (2026-12-28), the two are close:
+
+| | readers | model |
+|---|---|---|
+| wrong characters | 87, 33 of them the zeros of 3-182 | 99, 28 of them on 1-147 |
+| lines with a mistake | 35 | 67 |
+
+The readers' count leaves out 2-175, where two notes' line boxes were swapped and nothing was
+misread. The corrections were found where the model differed, which favours it a little.
+
+The readers' commonest mistakes look right on the page, and the model seldom makes them:
+
+| | readers, all pages | model, all pages | readers, held out | model, held out |
+|---|---|---|---|---|
+| dot left off `g̣` | 118 | 5 | 4 | 3 |
+| comma added | 49 | 1 | 4 | 1 |
+| `ɪ` and `i` confused | 38 | 2 | 1 | 0 |
+| `“` read as `”` | 20 | 0 | 0 | 0 |
+| comma as full stop, colon as semicolon | 23 | 3 | 5 | 1 |
+| grave or circumflex left off | 23 | 0 | 1 | 0 |
+| `ˊ` read as `’` | 12 | 0 | 0 | 0 |
+| zeros read as `o` | 11 | 2 | 11 | 1 |
+| together | 294 | 13 | 26 | 6 |
+
+It trained on 645 of the 717 pages, so only the held-out columns say what it does on a new one.
+At 5 of the 294 spots it made the reader's own mistake; at the rest, comparing the two shows it.
+The model's own mistakes are rare symbols, a character lost or added at a line's end, note
+numbers, and page headers, and there a reader is better.
+
+**Score a reader and a model against corrected text only.** Before the corrections the same
+count gave the readers 48 and the model 179, since the text had begun as the readers' reading
+and every slip nobody had caught was charged to the model.
 
 Run over all 717 pages it differed from the text on 393 lines of 30,051. About 105 of the
 likeliest were looked at on the scan, and the text was wrong in 32 and in a table of zeros
