@@ -39,10 +39,10 @@ def test_whitespace_is_the_empty_query(blank):
 def test_a_group_lookup_carries_the_conventions_block():
     """No entry restates the conventions. `--commit` is looked for besides the heading,
     so an empty stub fails."""
-    out = verbs.lookup("ocr")
-    assert out["query"] == "ocr"
+    out = verbs.lookup("lines")
+    assert out["query"] == "lines"
     assert len(out["actions"]) > 1
-    assert all(a.startswith("ocr ") for a in out["actions"])
+    assert all(a.startswith("lines ") for a in out["actions"])
     assert "## Conventions" in out["text"]
     assert "--commit" in out["text"]
     assert out["actions"] == sorted(out["actions"])

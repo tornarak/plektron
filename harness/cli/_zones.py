@@ -16,8 +16,8 @@ argument.
 
 **The review pass** sits between the two. An agent reads the `mz/zones/` file and writes
 `review/PP-NNN/zones.json`, edits against it (`#llm`); the editor shows them applied, and
-a save still writes `gt/zones/`. `bands` is what the agent reads, `verdict` the gate on
-what it wrote, and `queue`/`claim`/`reconcile` the dispatch.
+a save still writes `gt/zones/`. It may put the page's lines right with them
+(`line_review`). `bands` is what the agent reads, `check` the gate on what it wrote, and `queue`/`claim`/`reconcile` the dispatch.
 """
 from __future__ import annotations
 
@@ -30,7 +30,6 @@ from ..render import progress
 from ._common import (
     action,
     add_jobs,
-    arg,
     group,
     one_page_only,
     opt,
@@ -74,21 +73,21 @@ def register(cli):
               section="The passes")
 
     def store_flag(p):
-        return opt(p, "--store", type=click.Choice(("gt", "mz")), default="gt",
-                   help="which store to read: 'gt' (default) is the human one "
-                        "and errors set the exit code; 'mz' is the machine "
-                        "one and is measurement — it always exits 0. A closed "
-                        "set of two rather than a free directory, and the "
-                        "view is deliberately not offered")
+        return opt(p, "--store", type=click.Choice(("gt", "mz")), default=None,
+                   help="read one store and no review: 'gt' is the editor's, and "
+                        "errors set the exit code; 'mz' is the machine's and is "
+                        "measurement, which always exits 0")
 
-    p = store_flag(action(g, "check", run_check, section="The store", help="the gate. Named pages give their errors "
-                   "and warnings in full; --all sweeps every keyed page. "
+    p = store_flag(action(g, "check", run_check, section="The store", help="the gate, on the editor's "
+                   "zones where they have saved the page and else on the agent's review of "
+                   "it, its line edits included. Named pages give their errors "
+                   "and warnings in full; --all sweeps every page with either. "
                    "Errors are mechanical (a width no column offers, two zones on "
                    "top of each other) and set the exit code; the ordering "
                    "assumptions are warnings, configurable and exemptible, "
                    "because a page that breaks them is the interesting page "
                    "rather than the rejected one"))
-    refs_arg(p, all_="every page the store holds")
+    refs_arg(p, all_="every page the editor has saved and every other with a review")
     add_jobs(p)
     opt(p, "--itinerary", metavar="LST", default=None,
                    help=f"scope the sweep to a work-list. {ITIN_HELP}")
@@ -146,7 +145,7 @@ def register(cli):
     opt(p, "--device", default="auto", help=DEVICE_HELP)
 
     p = action(g, "propose", run_propose, section="The segmenter", help="derive zones by rule off the text layer's rows "
-            "(mz/ocr/, as `ocr import` wrote it) into mz/zones/ — the machine "
+            "(mz/ocr/, as `lines import` wrote it) into mz/zones/ — the machine "
             "store, never gt/. A rule, not a model: its file says `kind: rule` "
             "and carries every threshold it used. Only a text whose "
             "config/zones.json holds a `text_rule` block can be proposed")
@@ -159,46 +158,14 @@ def register(cli):
                    help="replace a page's existing mz/zones/ file, whichever "
                         "producer wrote it")
 
-    p = action(g, "discard", run_discard, section="The segmenter",
-               help="relabel a saved gt/zones/ page's Chukchi body bands as "
-               "DiscardZone: a MainZone-P or -Continued band whose text-layer rows "
-               "all sit above the page's first full-width stream rule, measured as "
-               "`zones propose` measures it. Headings and every other band are left "
-               "as saved. Only a text declaring DiscardZone is relabelled")
-    refs_arg(p, all_="every page marked train or eval",
-             extra=". A page with no stream rule, or none to relabel, is reported "
-                   "and left")
-    opt(p, "--commit", is_flag=True,
-                   help="save the relabelled pages to gt/zones/ (with .prev and a "
-                        "journal line); report only otherwise")
-    opt(p, "--parallel", is_flag=True,
-                   help="also take a parallel-column block on the rule as stream: "
-                        "for pages whose two columns are both Chukchi, named from "
-                        "the ToC, since a Chukchi-beside-Russian block (the oath, "
-                        "no. 47) has the same shape")
-
     p = action(g, "bands", run_bands, section="The review pass",
                help="one page's mz/zones/ file as the review pass edits it: its "
                "digest and flags, each band numbered with the line indices whose "
-               "vertical centre it holds, the lines no band holds, and the declared "
-               "types. Read off the file, never re-derived, so it describes the "
+               "vertical centre it holds, the lines no band holds, the print no line "
+               "holds, and the declared types. Read off the file, never re-derived, so it describes the "
                "file a verdict is against. Measurement — exit 0; exit 2 for a page "
                "with no mz/zones/ or mz/ocr/ file")
     refs_arg(p)
-
-    p = action(g, "verdict", run_verdict, section="The review pass",
-               help="the gate on review/PP-NNN/zones.json: it must name the rule's "
-               "bands as they now are, every op must refer to a band or line the file "
-               "has, no two ops may conflict, every op says why, and the bands it "
-               "yields must pass the zone errors `check` raises. Errors the rule's "
-               "own file already carries are reported as inherited and fail "
-               "nothing. Exit 1 when any named verdict fails or is missing")
-    refs_arg(p, all_="every page holding a review/PP-NNN/zones.json")
-    opt(p, "--restamp", is_flag=True,
-        help="migrate verdicts that name the rule file's whole-file sha256 to the "
-             "bands digest, only where that sha256 is the file's current one; "
-             "reports what each would become, and writes under --commit")
-    opt(p, "--commit", is_flag=True, help="with --restamp, write the verdicts")
 
     p = action(g, "queue", run_queue, section="The review pass",
                help="validate a batch for the zone review pass, write it to "
@@ -252,23 +219,6 @@ def register(cli):
     opt(p, "--commit", is_flag=True,
                    help="actually remove; preview otherwise")
 
-    p = action(g, "mark", run_mark, section="The store", help="put each named page in the "
-            "segmenter's `train` or `eval` list. What a leaf is, plate or blank or text, "
-            "is `leaf answer --kind`'s to say")
-    from ..zones import TEXT_SPLITS
-    arg(p, "split", type=click.Choice(TEXT_SPLITS), metavar="SPLIT")
-    # No `--all`: it would put every page in one list.
-    refs_arg(p)
-    opt(p, "--commit", is_flag=True,
-                   help="actually write the marks; preview otherwise")
-
-    p = action(g, "diff", run_diff, section="The store", help="what differs between gt/zones/ and mz/zones/ — paired "
-            "by vertical overlap, reported as only_in_gt (a missed region), "
-            "only_in_mz (an invented one), label (paired but named differently) "
-            "or edge (same region, cut elsewhere, beyond min_zone_h_px). "
-            "Measurement — exit 0")
-    refs_arg(p, all_="every page present in both stores")
-
     p = action(g, "paragraphs", run_paragraphs, section="The store", help="audit the paragraph-boundary rule, both "
             "directions. `false_negative` = a boundary gt asserts that the rule "
             "would not recover, which is a trustworthy recall figure; "
@@ -305,12 +255,25 @@ def _itin(a, zmod):
 
 
 def run_check(a) -> int:
+    from ..paths import page_refs_under, verdict_path
+    from ._common import verdict
     zmod, load_config = _mod()
-    store = {"gt": zmod.ZONEDIR, "mz": zmod.MZDIR}[a.store]
-    cfg = load_config(a.root)
-    refs = page_refs(a)
+    cfg, refs = load_config(a.root), page_refs(a)
+    one_page_only(a, {"lines": "--lines"}, refs)
+
+    def saved(r: str) -> bool:
+        return zmod.has_zones(r, a.root) or zmod.is_exempt(r, a.root)
+    if refs and not a.store and not a.lines:
+        theirs = [r for r in refs if not saved(r)]
+        refs = [r for r in refs if r not in theirs]
+    elif a.all and not a.store:
+        theirs = [r for r in page_refs_under(a.root)
+                  if verdict_path(r, a.root).exists() and not saved(r)]
+    else:
+        theirs = []
+    store = zmod.MZDIR if a.store == "mz" else zmod.ZONEDIR
+    bad = []
     if refs:
-        one_page_only(a, {"lines": "--lines"}, refs)
         # **Named pages always ink-check, however many**: it is the only check that can
         # see a *missing* zone. `--ink` is for sweeps, where it costs ~0.20 s a page.
         reps = [(r, zmod.validate_page(r, a.root, cfg, ink=True, store=store))
@@ -321,16 +284,24 @@ def run_check(a) -> int:
                 for r in refs]
         if any(v for _, v in rows):
             out_per_ref(a, rows, "lines" if a.lines else "zones")
-        bad = any(rep["errors"] for _, rep in reps)
-        return 1 if (bad and store == zmod.ZONEDIR) else 0
-    with progress("checking zones") as tick:
-        summary, rows = zmod.validate_corpus(a.root, cfg, ink=a.ink,
-                                             refs=_itin(a, zmod), store=store,
-                                             jobs=a.jobs, tick=tick)
-    out(a, summary)
-    if rows:
-        out(a, rows, "pages")
-    return 1 if (summary["errors"] and store == zmod.ZONEDIR) else 0
+        bad = [r for r, rep in reps if rep["errors"]]
+    elif not theirs or a.all:
+        with progress("checking zones") as tick:
+            summary, rows = zmod.validate_corpus(a.root, cfg, ink=a.ink,
+                                                 refs=_itin(a, zmod), store=store,
+                                                 jobs=a.jobs, tick=tick)
+        out(a, summary)
+        if rows:
+            out(a, rows, "pages")
+        bad = [r["ref"] for r in rows if r["errors"]] or ["?"] * bool(summary["errors"])
+    if store == zmod.MZDIR:
+        return 0
+    if not theirs:
+        return 1 if bad else 0
+    failed = _reviews(a, theirs)
+    return verdict(a, 1 if bad or failed else 0,
+                   f"{len(failed)} of {len(theirs)} reviews fail: {', '.join(failed)}" if failed
+                   else f"{len(theirs)} reviews sound" + (", and a saved page fails" if bad else ""))
 
 
 def run_edit(a) -> int:
@@ -441,35 +412,12 @@ def run_propose(a) -> int:
     return 0
 
 
-def run_discard(a) -> int:
-    from .. import zones_rule
-    from ..zones_config import ConfigError
-
-    zmod, _ = _mod()
-    refs = page_refs(a)
-    if not refs:
-        splits = zmod.load_splits(a.root)
-        refs = sorted((r for r, s in splits.items() if s in zmod.TEXT_SPLITS),
-                      key=zmod.parse_ref)
-    try:
-        with progress("measuring") as tick:
-            rows = zones_rule.discard_many(refs, a.root, commit=a.commit, tick=tick,
-                                           parallel=a.parallel)
-    except ConfigError as e:
-        raise click.UsageError(str(e)) from None
-    out(a, [r for r in rows if r["relabelled"]], name="relabelled")
-    left = [r for r in rows if not r["relabelled"]]
-    if left:
-        out(a, left, name="left", heading=True)
-    return 0
-
-
 def run_bands(a) -> int:
     from .. import zones_review as zr
     from ..zones_config import load_config
 
     cfg = load_config(a.root)
-    heads, bands, unbanded, uncovered = [], [], [], []
+    heads, bands, unbanded, uncovered, unlined = [], [], [], [], []
     for ref in page_refs(a):
         try:
             b = zr.baseline(ref, a.root)
@@ -480,8 +428,10 @@ def run_bands(a) -> int:
         uncovered += [{"ref": b["ref"], "y0": o["y0"], "y1": o["y1"]}
                       for o in zr.loose(b["ref"], b["zones"], b["lines"], a.root, cfg)
                       if o["line"] is None]
+        unlined += [{"ref": b["ref"], **u}
+                    for u in zr.unlined(b["ref"], b["zones"], b["lines"], a.root)]
         heads.append({"ref": b["ref"], "file": b["file"],
-                      "bands_sha256": b["bands_sha256"],
+                      "bands_sha256": b["bands_sha256"], "lines_sha256": b["lines_sha256"],
                       "bands": len(b["bands"]), "producer": b["producer"],
                       "version": b["version"],
                       "flags": "(predates flags)" if b["flags"] is None
@@ -494,55 +444,37 @@ def run_bands(a) -> int:
         out(a, unbanded, name="unbanded", heading=True)
     if uncovered:
         out(a, uncovered, name="uncovered", heading=True)
+    if unlined:
+        out(a, unlined, name="unlined", heading=True)
     out(a, zr.types_table(cfg), name="types", heading=True)
     return 0
 
 
-def run_verdict(a) -> int:
+def _reviews(a, refs: list[str]) -> list[str]:
+    """Judge the agents' reviews of these pages; the pages that fail."""
+    from .. import line_review
     from .. import zones_review as zr
-    from ..paths import page_refs_under, verdict_path
     from ..zones_config import load_config
-    from ._common import verdict
 
-    refs = page_refs(a)
-    if not refs:
-        refs = [r for r in page_refs_under(a.root) if verdict_path(r, a.root).exists()]
-    if a.commit and not a.restamp:
-        raise click.UsageError("--commit writes only with --restamp; the gate "
-                               "writes nothing")
-    if a.restamp:
-        rows = [{"ref": r, "result": zr.restamp(r, a.root, commit=a.commit)}
-                for r in refs]
-        out(a, rows, name="restamp")
-        n = sum(1 for r in rows if r["result"] == "restamped")
-        return verdict(a, 0, f"{n} of {len(refs)} verdicts "
-                             f"{'restamped' if a.commit else 'would be restamped'}")
     cfg = load_config(a.root)
-    pages, errors, inherited, left = [], [], [], []
     with progress("judging") as tick:
         recs = [zr.issues(ref, a.root, cfg) for ref in ptrack(refs, tick)]
+    pages, tables = [], {"errors": [], "inherited": [], "open": [], "unlined": []}
     for rec in recs:
-        v = rec["verdict"] or {}
-        got = rec["zones"]
-        pages.append({"ref": rec["ref"], "edits": len(v.get("edits") or []),
-                      "notes": len(v.get("notes") or []),
-                      "errors": len(rec["errors"]),
+        v, got = rec["verdict"] or {}, rec["zones"]
+        edits = [e for e in v.get("edits") or [] if isinstance(e, dict)]
+        lines = sum(e.get("op") in line_review.FIELDS for e in edits)
+        pages.append({"ref": rec["ref"], "zone_edits": len(edits) - lines, "line_edits": lines,
+                      "notes": len(v.get("notes") or []), "errors": len(rec["errors"]),
                       "labels": " ".join(z["label"] for z in got) if got else ""})
-        errors += [{"ref": rec["ref"], **e} for e in rec["errors"]]
-        inherited += [{"ref": rec["ref"], **e} for e in rec["inherited"]]
-        left += [{"ref": rec["ref"], "outside every band": o} for o in rec["open"]]
-    out(a, pages, name="pages")
-    if errors:
-        out(a, errors, name="errors", heading=True)
-    if inherited:
-        out(a, inherited, name="inherited", heading=True)
-    if left:
-        out(a, left, name="open", heading=True)
-    bad = sorted({e["ref"] for e in errors})
-    if bad:
-        return verdict(a, 1, f"{len(bad)} of {len(refs)} verdicts fail: "
-                             f"{', '.join(bad)}")
-    return verdict(a, 0, f"{len(refs)} verdicts pass")
+        for k in ("errors", "inherited", "unlined"):
+            tables[k] += [{"ref": rec["ref"], **e} for e in rec[k]]
+        tables["open"] += [{"ref": rec["ref"], "outside every band": o} for o in rec["open"]]
+    out(a, pages, name="reviews")
+    for k, rows in tables.items():
+        if rows:
+            out(a, rows, name=k, heading=True)
+    return sorted({e["ref"] for e in tables["errors"]})
 
 
 def _candidates(a) -> list[str]:
@@ -676,7 +608,7 @@ def run_reconcile(a) -> int:
     missing = [r["ref"] for r in rows if r["state"] != ZONING.done]
     if missing:
         click.echo(f"{len(missing)} of {len(rows)} came back with no verdict: "
-                   f"{', '.join(missing)}. `zones verdict` judges the rest.", err=True)
+                   f"{', '.join(missing)}. `zones check` judges the rest.", err=True)
         return 1
     return 0
 
@@ -750,43 +682,6 @@ def run_delete(a) -> int:
         rows = [(r, zmod.delete_zones(r, a.root, commit=a.commit))
                 for r in ptrack(page_refs(a), tick)]
     out_per_ref(a, rows)
-    return 0
-
-
-def run_mark(a) -> int:
-    zmod, _ = _mod()
-    rows = zmod.mark(page_refs(a), a.split, a.root, commit=a.commit)
-    out(a, rows, name="marks")
-    return 0
-
-
-def run_diff(a) -> int:
-    from collections import Counter
-    zmod, load_config = _mod()
-    cfg = load_config(a.root)
-    # An aggregate: refs scope it and do not multiply it.
-    scope = page_refs(a) or sorted(
-        set(zmod.zone_refs(a.root)) & set(zmod.zone_refs(a.root, zmod.MZDIR)),
-        key=zmod.parse_ref)
-    with progress("diffing zones") as tick:
-        rows = [r for ref_ in ptrack(scope, tick)
-                for r in zmod.zone_diff(ref_, a.root, cfg)]
-    out(a, {"pages": len(scope), "differences": len(rows),
-            "pages_differing": len({r["ref"] for r in rows}),
-            "by_kind": " ".join(f"{k}:{v}" for k, v in
-                                sorted(Counter(r["kind"] for r in rows).items()))})
-    if rows:
-        out(a, rows, "differences")
-    # Per-page departure: not *what* differs but **how far the human went beyond the
-    # model**, the scale `_independent` reads.
-    #
-    # **Its scope is the keyed store, not the intersection the rows above use**, or `no
-    # prediction`, the strongest independence claim in the table, could never appear. The
-    # two sections' page counts rightly differ by the pages nothing predicted.
-    with progress("measuring departure") as tick:
-        dep = zmod.departures(page_refs(a) or zmod.zone_refs(a.root), a.root,
-                              tick=tick)
-    out(a, dep, "departure")
     return 0
 
 

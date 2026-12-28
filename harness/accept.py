@@ -109,9 +109,9 @@ def _lay(ref: str, root: Path, store: str, commit: bool, to: str = LLM_STORE,
          texts: dict[int, str] | None = None) -> dict:
     """Write the page's reading into `to`, keeping `store`'s geometry: every line has
     exactly one `String`, so this sets `@CONTENT` and no box moves. `texts` is a page read
-    by hand (`hand.save`), which rests on no reading. Into `gt/ocr/`, the page takes the
-    place of the unchecked text and is stored as it is read, since a checked page's order is
-    its file's: `rekey` takes its answers along. The report is `{ref,
+    by hand (`hand.save`), which rests on no reading. The page is stored as it is read, since
+    the order of a page in the text is its file's: `rekey` takes its answers along. Into
+    `gt/ocr/` it takes the place of the unchecked text. The report is `{ref,
     lines, read, answered, written}`: `read` and `answered` name the lines that went in on
     the reader's word and on the editor's, and `written` is False where the page already said
     exactly this.
@@ -139,9 +139,8 @@ def _lay(ref: str, root: Path, store: str, commit: bool, to: str = LLM_STORE,
         read = []
 
     src = alto_for_lines(ref, root, store)
-    # A line boxed in `gt/lines/` is folded in after the ALTO's last index. `ref` is passed
-    # here and in the verification below: the scratch file's stem parses as no ref, and
-    # would fold none.
+    # With the page's fixes on them. `ref` is passed here and in the verification below: the
+    # scratch file's stem parses as no ref, and would take none.
     recs = page_lines(src, root, ref=ref)
 
     # A line in a DiscardZone is written empty and asked for no reading: the edition does
@@ -164,7 +163,7 @@ def _lay(ref: str, root: Path, store: str, commit: bool, to: str = LLM_STORE,
         raise ValueError(
             f"{ref}: readings {orphans[:12]} name no line — the page holds {len(recs)} "
             f"(indices {min(held, default=0)}–{max(held, default=0)}). Print the machine "
-            "missed gets a box with `harness reading add`; otherwise drop the key")
+            "missed gets a box with `harness lines add`; otherwise drop the key")
 
     # Nobody has looked for a line the segmenter missed, and the draft and the reading
     # lack it together.
@@ -172,8 +171,8 @@ def _lay(ref: str, root: Path, store: str, commit: bool, to: str = LLM_STORE,
         at = ", ".join(f"y {b['vpos']} ({b['width']}x{b['height']} px)" for b in lost[:6])
         raise ValueError(
             f"{ref}: print no line holds, at {at}{', …' if len(lost) > 6 else ''}. A line may "
-            f"be missing from the text: give it a box with `harness reading add {ref}`, or "
-            "say what the mark is with `reading omit`")
+            f"be missing from the text: give it a box with `harness lines add {ref}`, or "
+            "say what the mark is with `lines omit`")
 
     rules = keying.rules(root)
     if bad := [f"line {i}: {h['mark']} on {h['base']} (licensed on {h['licensed_on']}) in "
@@ -184,14 +183,15 @@ def _lay(ref: str, root: Path, store: str, commit: bool, to: str = LLM_STORE,
             "not contain (keying spec 2.6), not readings to weigh, so key them again:\n  "
             + "\n  ".join(bad))
 
-    # **The source's own line order**, so an index names one line in the reading, the
-    # answer and the page alike.
-    filed = sorted(recs, key=lambda r: r["index"])
-    order = recs if to == GT_STORE else filed
-    keys = [[r["line_id"] for r in rows] for rows in (filed, order)]
+    # Its answers name the lines by the numbers they had while it was read; one a fix took
+    # away since left its number to nobody.
+    old: list[str | None] = [None] * (max(held, default=-1) + 1)
+    for r in recs:
+        old[r["index"]] = r["line_id"]
+    keys = old, [r["line_id"] for r in recs]
     rekey(ref, root, *keys)
     tree = etree.parse(str(src))
-    lay_out(tree, order,
+    lay_out(tree, recs,
             {r["line_id"]: texts[r["index"]] for r in recs})
     target = root / to / stem
     target.parent.mkdir(parents=True, exist_ok=True)

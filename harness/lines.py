@@ -24,7 +24,6 @@ from typing import TYPE_CHECKING, TypedDict
 from lxml import etree
 
 from . import provenance
-from .corrections import CORR_ID_PREFIX
 from .figures import RASTER_VERSION, _bbox, _scale_for
 from .layout import DEFAULT_DPI, at_dpi, px, stem_for
 from .layout import dpi as text_dpi
@@ -310,15 +309,16 @@ def _banded(recs: list[dict]) -> list[dict]:
     return out
 
 
-def is_gt_alto(path: Path) -> bool:
-    """Whether `path` is a `gt/ocr/` page (or the temp sibling a write makes
-    beside one), whose line order is the file's (`line_order`)."""
-    return path.parent.name == "ocr" and path.parent.parent.name == "gt"
+def is_text_alto(path: Path) -> bool:
+    """Whether `path` is a page of the text, `gt/ocr/`'s or `llm/ocr/`'s (or the temp
+    sibling a write makes beside one), whose line order is the file's (`line_order`)."""
+    return path.parent.name == "ocr" and path.parent.parent.name in ("gt", "llm")
 
 
-def _gt_tree(ref: str, root: Path):
-    """The page's `gt/ocr/` tree, or `None` for a page without ground truth."""
-    p = Path(root) / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
+def _text_tree(ref: str, root: Path):
+    """The page's tree in the text, or `None` for a page in none yet."""
+    from .readings import text_source
+    p = text_source(ref, Path(root))[0]
     return etree.parse(str(p)) if p.exists() else None
 
 
@@ -329,12 +329,12 @@ def _ranked(recs: list[dict]) -> list[dict]:
 
 
 def stored_order(recs: list[dict]) -> list[dict]:
-    """A `gt/` page's order: its lines as the file sets them, never re-sorted.
+    """A page of the text's order: its lines as the file sets them, never re-sorted.
 
-    A `gt/lines/` correction not yet laid into the file (`src: "corr"`) has no
+    A line added since and not yet laid into the file (`src: "corr"`) has no
     place in it, so it takes the one geometry gives: straight after the file line
-    `reading_order` puts before it. That is staging, not a store: `reading answer`
-    lays it into the file, where it stays.
+    `reading_order` puts before it. `reading answer` lays it into the file, where it
+    stays.
     """
     staged = [r for r in recs if r["src"] == "corr"]
     if not staged:
@@ -354,21 +354,23 @@ def stored_order(recs: list[dict]) -> list[dict]:
 
 
 def renumber(recs: list[dict], gt, ref: str, root: Path) -> list[dict]:
-    """Give a machine read of a checked page the checked page's indices, by `@ID`.
+    """Give a machine read of a page in the text that page's indices, by `@ID`.
 
-    `index` keys the page's `decision.json` and `proposal.json`, and on a page with
-    ground truth those are keyed to `gt/ocr/`'s order. So an `mz/` read of it —
+    `index` keys the page's `decision.json` and `proposal.json`, and once the page is in the
+    text those are keyed to its file's order. So an `mz/` read of it —
     `reading witness`'s default witness — numbers each line by its place
-    there, and a line the checked page lacks (a caption since moved to `gt/fig/`)
+    there, and a line that page lacks (a caption since moved to `gt/fig/`)
     after every line it holds, where no key names it.
     """
-    from . import corrections as corr
+    from . import fixes
     ids = [tl.get("ID") for tl in gt.iter("{*}TextLine")]
     held = set(ids)
-    ids += [r["id"] for r in corr.load_lines(ref, root) if r["id"] not in held]
+    ids += [r["id"] for r in sorted((r for r in fixes.load(ref, root) if r["op"] == "add"),
+                                    key=lambda r: (r["box"][1], r["box"][0]))
+            if r["id"] not in held]
     at = {i: n for n, i in enumerate(ids)}
     extra = len(ids)
-    for r in sorted(recs, key=lambda r: r["index"]):
+    for r in sorted(recs, key=lambda r: (r["index"] is None, r["index"] or 0)):
         if r["line_id"] in at:
             r["index"] = at[r["line_id"]]
         else:
@@ -475,77 +477,49 @@ def _zones_for(ref: str, root: Path = Path(".")) -> list[dict]:
     return read_zones(ref, root, store=zone_source(ref, root)[0])
 
 
-def _fold_corrections(out: list[dict], root: Path | None, ref: str | None,
-                      page, zones: list[dict] | None = None) -> list[dict]:
-    """Append this page's `gt/lines/` corrections to the ALTO's own records.
+def _fold_added(out: list[dict], root: Path, ref: str, page) -> None:
+    """Append the lines added to this page since it went into the text (`fixes`, `add`).
 
-    `corrections.py` owns the *store*; this owns what a page's lines are. `zones` is the
-    page's bands if the caller has already read them.
-
-    **Indices are assigned after the ALTO's maximum, never interleaved**, so an existing
-    `proposal.json` or `decision.json` still names the lines it named. Ordering puts the
-    correction in its place on the page without touching identity.
-
-    The fragment is in **raster** coordinates and the ALTO may not be, so the scale is
-    taken per axis from the fragment's own declared page size.
+    **Numbered after the page's own last, never between**, so an answer still names the line
+    it named; their place on the page is the order's to say. One already laid into the file
+    is a line of the file.
     """
-    from . import corrections as corr
-    if ref is None or page is None:
-        return out
-    # A correction already laid into the ALTO is a line of the
-    # file now: the fragment is staging, and an id in both is the file's.
+    from . import fixes
     held = {o["line_id"] for o in out}
-    recs = [r for r in corr.load_lines(ref, root or Path(".")) if r["id"] not in held]
-    if not recs:
-        return out
-
-    page_zones = zones if zones is not None else _zones_for(ref, root or Path("."))
-    aw, ah = float(page.get("WIDTH") or 0), float(page.get("HEIGHT") or 0)
-    # Taken once, since `out` grows in the loop: `accept` refuses a hole in the indices.
+    rows = sorted((r for r in fixes.load(ref, root)
+                   if r["op"] == "add" and r["id"] not in held),
+                  key=lambda r: (r["box"][1], r["box"][0]))
+    if not rows or page is None:
+        return
+    laid = fixes.laid_page(out, page, rows[0]["page"])
     base = len(out)
-    for j, r in enumerate(recs):
-        rw, rh = r["page_w"] or aw, r["page_h"] or ah
-        sx, sy = (rw / aw if aw else 1.0), (rh / ah if ah else 1.0)
-        # Containment is asked in raster space, where both the fragment and the
-        # zones live; the geometry is scaled into the ALTO's space afterwards.
-        band = {"vpos": r["y0"], "height": r["y1"] - r["y0"]}
-        x, y = round(r["x0"] / sx), round(r["y0"] / sy)
-        w, h = round((r["x1"] - r["x0"]) / sx), round(band["height"] / sy)
-        out.append({
-            "index": base + j,
-            "line_id": r["id"],
-            "block_id": f"{r['id']}_block",
-            "zone": _line_zone(band, page_zones),
-            "text": r["text"],
-            "hpos": x, "vpos": y, "width": w, "height": h,
-            "baseline": f"{x} {y + h} {x + w} {y + h}",
-            "points": f"{x} {y} {x + w} {y} {x + w} {y + h} {x} {y + h}",
-        })
-    return out
+    for j, r in enumerate(rows):
+        laid.new(r["id"], r["box"], r["by"])["index"] = base + j
 
 
 def page_lines(alto_path: Path, root: Path | None = None,
-               ref: str | None = None) -> list[dict]:
+               ref: str | None = None, rows: list[dict] | None = None) -> list[dict]:
     """One flat record per line, **reading order**, empties included.
 
-    **A `gt/ocr/` page is read in file order and never re-sorted**: a human has checked it,
-    and its order is stored as its text is (`line_order`). An `mz/` page is ordered by
-    geometry (`reading_order`), which is a guess.
+    **A page of the text is read in file order and never re-sorted**: its order is stored as
+    its text is (`line_order`). An `mz/` page is ordered by geometry (`reading_order`), which
+    is a guess, and then by what somebody said of it.
 
-    `index` is the line's place in the file. An `mz/` read of a page that has ground truth
-    takes the `gt/` page's indices by `@ID` (`renumber`), so the review files mean the same
-    line whichever store is read; without one it keeps its segmenter's order, and its
-    indices then appear out of sequence in reading order.
+    **A page's lines are the machine's with its fixes on them** (`fixes`), and only this
+    decides so. A page in the text has them in its file already, all but a line added since,
+    which is appended with `src: "corr"` until it is read.
 
-    **A page's lines are the store's plus `gt/lines/`'s**, and only this decides so. A
-    correction is a box a human drew over ink the segmenter left unboxed; until `accept` or
-    `reading answer` lays it into the page it is appended after the last index with `src: "corr"`.
+    `index` is the line's number: in the text, its place in the file, and an `mz/` read of
+    such a page takes the same numbers by `@ID` (`renumber`); before that, `fixes.number`'s.
 
     **`ref` and `root` are derived from the path when not given, and the derivation can
-    fail quietly**: no figure marks, no zones, no corrections. `accept` compares a page
+    fail quietly**: no figure marks, no zones, no fixes. `accept` compares a page
     against its `.xml.tmp`, whose stem parses as no ref, so pass `ref` on both sides of
     such a comparison or on neither. A `gt/ocr` or `mz/ocr` path derives `<root>/gt` or
     `<root>/mz` as the root, so pass `root` too.
+
+    `rows` is an `mz/` page as it stood with those fixes and before anybody read it, which
+    is what a zone review was made of (`fixes.states`).
 
     `line_id` is the ALTO `@ID`, or `line-<n>` where the file omits it.
 
@@ -553,42 +527,46 @@ def page_lines(alto_path: Path, root: Path | None = None,
     never read off the ALTO, where a stored copy would go stale on the first re-cut. `""`
     where the page has no zones or the line sits in none.
     """
+    from . import fixes
     tree = etree.parse(str(alto_path))
     out = _alto_records(tree)
 
     at = root if root is not None else alto_path.parent.parent
-    gt = None
+    text = is_text_alto(alto_path)
     try:
         found = norm_ref(ref) if ref else ref_in(alto_path.stem)
         mark_figure_overlap(out, found, at)
     except ValueError:
-        found = None
         for rec in out:
             rec["in_figdesc"] = rec["in_graphic"] = rec["figdesc_straddle"] = None
-    if found:
-        zones = _zones_for(found, at)
-        for rec in out:
-            rec["zone"] = _line_zone(rec, zones)
-        page = tree.getroot().find(".//{*}Page")
-        before = len(out)
-        # The machine's page of a checked one lacks the lines a human drew, which
-        # laid into `gt/ocr/` since: they are added here as corrections.
-        gt = None if is_gt_alto(alto_path) else _gt_tree(found, at)
-        if gt is not None:
-            held = {r["line_id"] for r in out}
-            for r in _alto_records(gt):
-                if r["line_id"] not in held and r["line_id"].startswith(CORR_ID_PREFIX):
-                    r["zone"] = _line_zone(r, zones)
-                    out.append(r)
-        _fold_corrections(out, at, found, page, zones)
-        for rec in out[before:]:
-            rec["src"] = "corr"
-            rec["in_figdesc"] = rec["in_graphic"] = rec["figdesc_straddle"] = None
-    if is_gt_alto(alto_path):
-        return _ranked(stored_order(out))
-    out = reading_order(out)
-    if found and gt is not None:
-        renumber(out, gt, found, at)
+        return _ranked(out) if text else reading_order(out)
+    page = tree.getroot().find(".//{*}Page")
+    if text:
+        _fold_added(out, at, found, page)
+        out = _ranked(stored_order(out))
+    else:
+        held = _text_tree(found, at) if rows is None else None
+        # The machine's page of one in the text lacks the lines given a box in the file.
+        beside = [] if held is None else [
+            r for r in _alto_records(held) if r["line_id"].startswith(fixes.CORR_ID_PREFIX)]
+
+        def order(recs):
+            there = {r["line_id"] for r in recs}
+            return reading_order(recs + [dict(r, src="corr", in_figdesc=None, in_graphic=None,
+                                              figdesc_straddle=None)
+                                         for r in beside if r["line_id"] not in there])
+        out = fixes.lay(out, found, at, fixes.page_size(page), order, rows)[0]
+        if rows is not None:
+            for i, r in enumerate(out):
+                r["index"] = i
+        elif held is not None:
+            renumber(out, held, found, at)
+        else:
+            fixes.number(out, found, at)
+    zones = _zones_for(found, at)
+    for rec in out:
+        rec["zone"] = _line_zone(rec, zones)
+        rec.setdefault("fixed", "")
     return out
 
 
@@ -881,13 +859,13 @@ def annexed_bands(ref: str, root: Path = Path(".")) -> dict[int, list[dict]]:
     """Per line index, the ruled bands a human has said that line's box is short of.
 
     A `covered_by` ruling is an instruction to look wider at that line, so it must reach
-    whoever reads the line and not only `reading gaps`: `1-073`'s line 1 has an 11 px box
+    whoever reads the line and not only `lines gaps`: `1-073`'s line 1 has an 11 px box
     holding `5` where the page prints `51`.
     """
     ref = norm_ref(ref)
     from . import corrections as corr
     out: dict[int, list[dict]] = {}
-    for r in corr.load_ink_exempt(root).get(ref, []):
+    for r in corr.page_rulings(ref, root):
         if r.get("covered_by") is None:
             continue
         out.setdefault(int(r["covered_by"]), []).append(r)
@@ -907,8 +885,7 @@ def covered_faults(ref: str, root: Path, store: str) -> list[dict]:
     """
     ref = norm_ref(ref)
     from . import corrections as corr
-    regions = [r for r in corr.load_ink_exempt(root).get(ref, [])
-               if r.get("covered_by") is not None]
+    regions = [r for r in corr.page_rulings(ref, root) if r.get("covered_by") is not None]
     if not regions:
         return []
     alto = alto_for_lines(ref, root, store)
@@ -932,7 +909,7 @@ def covered_faults(ref: str, root: Path, store: str) -> list[dict]:
 
 
 def line_gaps(ref: str, root: Path, store: str,
-              scans: str = "scans") -> list[dict]:
+              scans: str = "scans", recs: list[dict] | None = None) -> list[dict]:
     """Bands of ink on the page that no `TextLine` covers — dropped lines.
 
     The segmenter drops whole printed lines (docs/decisions.md, "Dropped lines"), and no
@@ -943,7 +920,7 @@ def line_gaps(ref: str, root: Path, store: str,
 
     **A band a human already ruled carries that ruling**, so no model re-adjudicates it,
     and is **flagged, never suppressed**: dropping it would hide a wrong ruling, and the
-    next dropped line there with it.
+    next dropped line there with it. `recs` stand in for the page's lines.
     """
     from PIL import Image
     ref = norm_ref(ref)
@@ -955,7 +932,7 @@ def line_gaps(ref: str, root: Path, store: str,
 
     # `root` and `ref` both, or the corrections are not found and a line somebody drew
     # reports as missing (see `page_lines`).
-    recs = page_lines(alto, root, ref=ref)
+    recs = page_lines(alto, root, ref=ref) if recs is None else recs
     # The measured column, which `zones.uncovered_ink` also bounds itself by, so the two
     # detectors look at one strip of paper. Never the extent of the segmenter's own boxes:
     # that is circular for a detector of boxes the segmenter failed to make. `img` is
@@ -973,7 +950,7 @@ def line_gaps(ref: str, root: Path, store: str,
     p0, p1 = min(p0, col0), max(p1, col1)
 
     import numpy as np
-    # **Boxes, exactly as `ocr blot` paints them**, never whole rows: `1-037`'s folio sits
+    # **Boxes, exactly as `lines blot` paints them**, never whole rows: `1-037`'s folio sits
     # in the running title's rows and outside its box, so a row mask would hide it.
     covered = np.zeros((h, w), dtype=bool)
     pad = px(root, COVER_PAD)
@@ -1024,7 +1001,7 @@ def line_gaps(ref: str, root: Path, store: str,
     # `zones check --ink`, which masks by row, never offers them.
     from . import corrections as corr
     from .zones import load_ink_exempt as _zone_exempt
-    by_layer = {"lines": corr.load_ink_exempt(root).get(ref, []),
+    by_layer = {"lines": corr.page_rulings(ref, root),
                 "zones": _zone_exempt(root).get(ref, [])}
     # `reason` says how it was ruled: `covered` (type, keyed by the line `covered_by`
     # names), `untranscribed`, or `not_type`.
@@ -1055,23 +1032,25 @@ PRINT_WIDE = 150            # px at 300 dpi, whatever the height
 PRINT_EDGE = 36             # px at 300 dpi
 
 
-def missing_print(ref: str, root: Path, store: str) -> list[dict]:
+def missing_print(ref: str, root: Path, store: str,
+                  recs: list[dict] | None = None) -> list[dict]:
     """The bands of `line_gaps` that look like print and that nobody has ruled on.
 
     The judgement a run nobody is watching needs: a line missing from the machine's text
     is missing from the reading made of it too, so the two agree. A page with no line at
-    all has every band of its print here."""
+    all has every band of its print here. `recs` stand in for the page's lines."""
     from PIL import Image
 
     # A page with no scan raises here: with nothing to look at, `[]` would say that
     # nothing is missing.
     with Image.open(raster_path(ref, root)) as img:
         h = img.height
-    tall = [r["height"] for r in page_lines(alto_for_lines(ref, root, store), root, ref=ref)
+    recs = page_lines(alto_for_lines(ref, root, store), root, ref=ref) if recs is None else recs
+    tall = [r["height"] for r in recs
             if r.get("height") and (r["text"] or "").strip()]
     least = PRINT_HEIGHT * statistics.median(tall) if tall else 0
     edge = px(root, PRINT_EDGE)
-    return [b for b in line_gaps(ref, root, store)
+    return [b for b in line_gaps(ref, root, store, recs=recs)
             if not b["exempted"] and b["where"] == "column"
             and b["vpos"] > edge and b["vpos"] + b["height"] < h - edge
             and (b["width"] >= px(root, PRINT_WIDE)
@@ -1175,7 +1154,7 @@ def write_blot(ref: str, out_dir: Path, root: Path,
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{stem_for(ref, root)}.png"
     img.save(path, pnginfo=provenance.png_meta(_raster_producer(
-        "harness ocr blot" + ("" if exemptions else " --no-exemptions"),
+        "harness lines blot" + ("" if exemptions else " --no-exemptions"),
         "line, zone and ruling coverage painted out",
         raster_path(ref, root, scans),
         {"ref": ref, "store": store, "lines": n_lines, "zones": n_zones,
@@ -1327,7 +1306,7 @@ def _numbered_producer(ref: str, root: Path, store: str, scans: str,
     The early exit is a page whose ALTO has no drawable line. `--zones` is in the step,
     since it changes what the image shows.
     """
-    step = "harness reading numbered" + (f" --zones {zone_store}" if zone_store else "")
+    step = "harness lines numbered" + (f" --zones {zone_store}" if zone_store else "")
     inputs = {"ref": ref, "store": store, "lines": lines, "bands": bands,
               "in_figures": dropped}
     if zone_store:
@@ -1858,7 +1837,7 @@ def write_line_crops(ref: str, out_dir: Path, root: Path,
         path = out_dir / f"{rec['y_rank']:03d}-{rec['index']:03d}-{rec['line_id']}.png"
         if not (path.exists() and path.stat().st_mtime >= src):
             crop.save(path, pnginfo=provenance.png_meta(_raster_producer(
-                "harness ocr crops", "one line's box cut from the page", raster,
+                "harness lines crops", "one line's box cut from the page", raster,
                 {"ref": ref, "store": store, "index": rec["index"],
                  "y_rank": rec["y_rank"], "line_id": rec["line_id"]}, sha=sha)))
         out.append({**rec, "crop": str(path)})

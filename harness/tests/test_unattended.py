@@ -87,7 +87,7 @@ def test_an_unreadable_page_does_not_stop_the_recognition(tmp_path, monkeypatch,
     monkeypatch.setattr(recognize, "predict", _bad)
     rep = recognize.predict_all(tmp_path, ["1-048", "1-049", "1-051"], jobs=1)
     assert rep["predicted"] == 2 and [f["ref"] for f in rep["failures"]] == ["1-049"]
-    assert main(["ocr", "predict", "1-048", "1-049", "--jobs", "1",
+    assert main(["lines", "predict", "1-048", "1-049", "--jobs", "1",
                  "--root", str(tmp_path)]) == 1
     assert "cannot identify" in capsys.readouterr().out
 
@@ -160,8 +160,8 @@ def test_a_damaged_page_file_is_an_error_that_names_it(tmp_path, capsys):
 # ------------------------------------------------- nothing done is not success
 
 @pytest.mark.parametrize("argv", [
-    ["tei", "generate", "1-999"], ["ocr", "predict", "1-999"],
-    ["zones", "predict", "1-999"], ["ocr", "import", "1-999"]])
+    ["tei", "generate", "1-999"], ["lines", "predict", "1-999"],
+    ["zones", "predict", "1-999"], ["lines", "import", "1-999"]])
 def test_a_page_that_could_not_be_done_is_not_a_clean_exit(tmp_path, argv, monkeypatch):
     monkeypatch.setattr(recognize, "recognizer_sha", lambda *a, **k: "sha")
     assert main([*argv, "--root", str(tmp_path)]) == 1
@@ -319,5 +319,5 @@ def test_a_page_the_pdf_does_not_give_is_refused_not_a_traceback(
     pdf = _text(tmp_path, [("строка", 100, 100)])
     if damage:
         pdf.write_bytes(b"cut short")
-    assert main(["ocr", "import", ref, "--root", str(tmp_path)]) == 1
+    assert main(["lines", "import", ref, "--root", str(tmp_path)]) == 1
     assert ref in capsys.readouterr().out

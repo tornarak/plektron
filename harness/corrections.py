@@ -1,10 +1,15 @@
-"""Human line corrections, and the line half of the ink question.
+"""Repairs to a page's lines, and the line half of the ink question.
+
+**A repair works wherever the page has got to.** On a page in the text it changes the text's
+file, words and all; on one in no text yet it is a row over the machine's lines (`fixes`).
+`by` says whose it is, `ed` or `model:NAME`, and an agent's never touches what the editor has
+checked (`may_fix`).
 
 Two ink checks run over these pages and ask **different questions**:
 
 - `zones check --ink`: is this ink inside any zone? Ink outside every zone is a defect
   in the zoning.
-- `reading gaps`: is this ink inside any line? Ink no `TextLine` covers is a dropped line,
+- `lines gaps`: is this ink inside any line? Ink no `TextLine` covers is a dropped line,
   invisible to every text-level check because the text that is there is correct.
 
 **So each has its own exemption file, never merged**: in one file, a band marked "scanner
@@ -15,9 +20,9 @@ editor shows the other's layer.
 not; a zone-layer ruling settles only what is outside every zone. A line ruling is not
 confined to zones because the two checks do not see the same ink: `zones.uncovered_ink`
 masks coverage by row and `lines.line_gaps` by box, so a band *beside* a zone (`1-034`)
-is reported only by the second, and `reading omit` is the only place to rule on it.
+is reported only by the second, and `lines omit` is the only place to rule on it.
 
-But `reading add` refuses a *correction* (a drawn line) outside every zone, naming
+But `lines add` refuses a line outside every zone, naming
 `zones edit`: a line inside no region would mean a region is missing.
 
 The mechanism both layers share lives here, and `zones.py` calls it for its own
@@ -31,18 +36,14 @@ from pathlib import Path
 
 from lxml import etree
 
-from .atomic import tmp_for, write_atomic
-from .layout import px, stem_for
-from .ns import ALTO_NS
+from . import fixes
+from .atomic import write_atomic
+from .fixes import CORR_ID_PREFIX, ED, GT_LINES
+from .layout import px
 from .refs import norm_ref, parse_ref
 
 INK_EXEMPT_JSON = "_ink_exempt.json"
 
-
-# Provenance travelling with the data, as `zones.ID_PREFIX` does. A line whose id starts
-# with this was given its box by hand: `reading add` over ink the segmenter left unboxed,
-# or split off by `split_line`.
-CORR_ID_PREFIX = "corr_"
 
 LINE_EXEMPT_ABOUT = (
     "Bands of ink that a human has ruled are not a dropped line, in a zone or "
@@ -55,163 +56,99 @@ LINE_EXEMPT_ABOUT = (
     "reason it was ruled so, and each is scoped to its own band: exempting a "
     "whole page would hide the next dropped line on it. A matched band still "
     "reports, flagged `exempted` and carrying its note. This is the *line* "
-    "layer; a ruling made during zoning lives in gt/zones/_ink_exempt.json. Keyed PP-NNN.")
+    "layer; a ruling made during zoning lives in gt/zones/_ink_exempt.json. Keyed PP-NNN. "
+    "On a page in no text yet a line is named by its box, `line`, not its number.")
 
 
 def lines_dir(root: Path = Path(".")) -> Path:
-    """The line-correction store. Authored and tracked, like `gt/zones/`."""
-    return Path(root) / "gt" / "lines"
+    """The editor's line fixes and ink rulings. Authored and tracked, like `gt/zones/`."""
+    return Path(root) / GT_LINES
 
 
-def lines_path(ref: str, root: Path = Path(".")) -> Path:
-    return lines_dir(root) / f"{stem_for(ref, root)}.xml"
-
-
-# --------------------------------------------------------------- the fragment
-
-def load_lines(ref: str, root: Path = Path(".")) -> list[dict]:
-    """This page's corrections, in raster coordinates. `[]` when there are none.
-
-    No file means no human has drawn a line on this page. There is deliberately no way to
-    record "looked and found nothing".
-    """
-    p = lines_path(ref, root)
-    if not p.exists():
-        return []
-    root_el = etree.parse(str(p)).getroot()
-    page = root_el.find(".//{*}Page")
-    pw = int(page.get("WIDTH") or 0) if page is not None else 0
-    ph = int(page.get("HEIGHT") or 0) if page is not None else 0
-    out = []
-    for tl in root_el.iter("{*}TextLine"):
-        s = tl.find("{*}String")
-        x, y = int(tl.get("HPOS")), int(tl.get("VPOS"))
-        w, h = int(tl.get("WIDTH")), int(tl.get("HEIGHT"))
-        out.append({"id": tl.get("ID"), "x0": x, "y0": y, "x1": x + w,
-                    "y1": y + h, "text": (s.get("CONTENT") or "") if s is not None
-                    else "", "page_w": pw, "page_h": ph})
-    return sorted(out, key=lambda r: (r["y0"], r["x0"]))
-
-
-def build_fragment(ref: str, boxes: list[dict], size: tuple[int, int]):
-    """The store's ALTO, in the dialect `page_lines` parses: a file of its own at raster
-    scale, folded over whichever store answers for the page, so a page with no ground
-    truth can be corrected too.
-
-    **Nothing here originates a reading.** The editor draws a box and its `String` is
-    empty; text arrives from `reading answer`, or from a reading once accepted.
-    """
-    w, h = size
-    nsmap = {None: ALTO_NS}
-    root_el = etree.Element(f"{{{ALTO_NS}}}alto", nsmap=nsmap)
-    layout = etree.SubElement(root_el, f"{{{ALTO_NS}}}Layout")
-    page = etree.SubElement(layout, f"{{{ALTO_NS}}}Page", {
-        "ID": f"corr_page_{ref}", "PHYSICAL_IMG_NR": "1",
-        "WIDTH": str(w), "HEIGHT": str(h)})
-    ps = etree.SubElement(page, f"{{{ALTO_NS}}}PrintSpace", {
-        "HPOS": "0", "VPOS": "0", "WIDTH": str(w), "HEIGHT": str(h)})
-    for b in boxes:
-        x, y = int(b["x0"]), int(b["y0"])
-        bw, bh = int(b["x1"]) - x, int(b["y1"]) - y
-        ident = b.get("id") or f"{CORR_ID_PREFIX}{ref}-{y}"
-        geom = {"HPOS": str(x), "VPOS": str(y),
-                "WIDTH": str(bw), "HEIGHT": str(bh)}
-        rect = f"{x} {y} {x + bw} {y} {x + bw} {y + bh} {x} {y + bh}"
-        blk = etree.SubElement(ps, f"{{{ALTO_NS}}}TextBlock",
-                               {"ID": f"{ident}_block", **geom})
-        etree.SubElement(etree.SubElement(blk, f"{{{ALTO_NS}}}Shape"),
-                         f"{{{ALTO_NS}}}Polygon", {"POINTS": rect})
-        tl = etree.SubElement(blk, f"{{{ALTO_NS}}}TextLine", {
-            "ID": ident, "BASELINE": f"{x} {y + bh} {x + bw} {y + bh}", **geom})
-        etree.SubElement(etree.SubElement(tl, f"{{{ALTO_NS}}}Shape"),
-                         f"{{{ALTO_NS}}}Polygon", {"POINTS": rect})
-        etree.SubElement(tl, f"{{{ALTO_NS}}}String",
-                         {"CONTENT": b.get("text") or "", **geom})
-    return etree.ElementTree(root_el)
-
-
-def save_lines(ref: str, boxes: list[dict], root: Path = Path("."),
-               withdraw: bool = False) -> dict:
-    """Write this page's corrections, keeping one `.prev` beside the file.
-
-    No **store** parameter, on purpose, as in `save_zones`: nothing can write a human's
-    geometry into a machine store by passing the wrong string.
-
-    **An empty save deletes the file, and only with `withdraw`; without it, it raises.**
-    The file's *existence* is the record, so a file holding no corrections would be false.
-    But an empty list is also what an absent key, a malformed payload or a probe looks
-    like here, so withdrawing must be stated. This is the last place that can tell the
-    two apart, and some callers have no browser dialog in front of them.
-
-    **Text in the store is carried forward by id** where the caller sends none: the editor
-    is geometry-only, and nudging a box must not lose the text it holds. The id is
-    minted where the line was first drawn and travels with it.
-    """
-    from .zones import raster_size
-    ref = norm_ref(ref)
-    p = lines_path(ref, root)
-
-    keep = {r["id"]: r["text"] for r in load_lines(ref, root) if r["text"]}
-    boxes = [dict(b, text=b.get("text") or keep.get(b.get("id"), ""))
-             for b in boxes or []]
-
-    if not boxes:
-        existed = p.exists()
-        if existed and not withdraw:
-            held = len(load_lines(ref, root))
-            raise ValueError(
-                f"{ref}: refusing to delete {held} correction(s) on an empty "
-                f"save. Absence of the file is how this store records 'nothing "
-                f"was corrected here', so an empty save would withdraw a human's "
-                f"geometry — boxes drawn over ink the segmenter missed, which "
-                f"exist nowhere else. If that is what you mean, say so: "
-                f"`withdraw=True`, which the editor sends after asking. "
-                f"{p.with_suffix('.xml.prev').name} holds one save either way.")
-        if existed:
-            p.with_suffix(".xml.prev").write_bytes(p.read_bytes())
-            p.unlink()
-        return {"ref": ref, "path": str(p), "lines": 0, "removed": existed}
-
-    tree = build_fragment(ref, boxes, raster_size(ref, root))
-    p.parent.mkdir(parents=True, exist_ok=True)
-    if p.exists():
-        p.with_suffix(".xml.prev").write_bytes(p.read_bytes())
-    tmp = tmp_for(p)
-    tree.write(str(tmp), xml_declaration=True, encoding="UTF-8",
-               standalone=None, pretty_print=True)
-    tmp.replace(p)
-    return {"ref": ref, "path": str(p), "lines": len(boxes), "removed": False}
-
-
-# --------------------------------------------------------------- adding a line
+# ------------------------------------------------------------- whose, and on what
 
 def _page_alto(ref: str, root: Path) -> Path:
-    """The page's own lines, `gt/ocr/`'s where a human has been through them."""
-    name = f"{stem_for(ref, root)}.xml"
-    gt = Path(root) / "gt" / "ocr" / name
-    return gt if gt.exists() else Path(root) / "mz" / "ocr" / name
+    """The page's own lines: the text's where it is in the text, else the machine's."""
+    from .readings import text_source
+    path = text_source(ref, root)[0]
+    return path if path.exists() else fixes.machine_alto(ref, root)
 
 
-def _raster_lines(ref: str, root: Path) -> list[dict]:
-    """The page's lines with their boxes in raster coordinates, `added` where one is a
-    correction's."""
+def _lines(ref: str, root: Path) -> list[dict]:
     from .lines import page_lines
-    from .zones import raster_size
     alto = _page_alto(ref, root)
-    if not alto.exists():
-        return []
-    page = etree.parse(str(alto)).find(".//{*}Page")
+    return page_lines(alto, root, ref=ref) if alto.exists() else []
+
+
+def _scale(ref: str, root: Path) -> tuple[float, float]:
+    """What a box of the page's own file is multiplied by to be in raster pixels."""
+    from .zones import raster_size
+    page = etree.parse(str(_page_alto(ref, root))).find(".//{*}Page")
     w, h = raster_size(ref, root)
-    sx, sy = w / float(page.get("WIDTH") or w), h / float(page.get("HEIGHT") or h)
-    return [{"index": int(r["index"]), "added": r["src"] == "corr",
-             "x0": r["hpos"] * sx, "x1": (r["hpos"] + r["width"]) * sx,
-             "y0": r["vpos"] * sy, "y1": (r["vpos"] + r["height"]) * sy}
-            for r in page_lines(alto, root, ref=ref) if r.get("hpos") is not None]
+    return w / float(page.get("WIDTH") or w), h / float(page.get("HEIGHT") or h)
 
 
-def _centre_in(a: dict, b: dict) -> bool:
-    return (b["x0"] <= (a["x0"] + a["x1"]) / 2 <= b["x1"]
-            and b["y0"] <= (a["y0"] + a["y1"]) / 2 <= b["y1"])
+def _boxed(ref: str, root: Path) -> list[tuple[dict, tuple]]:
+    """The page's lines, each with its box in raster pixels."""
+    recs = _lines(ref, root)
+    if not recs:
+        return []
+    sx, sy = _scale(ref, root)
+    return [(r, b) for r in recs if (b := fixes.box_of(r, sx, sy))]
+
+
+def may_fix(ref: str, root: Path, by: str, rec: dict | None = None) -> None:
+    """Refuse an agent's fix to what the editor has checked: a page of `gt/ocr/`, a line they
+    have answered for, a line they have fixed."""
+    from .readings import checked, text_source
+    from .rulings_db import MAKER
+    if not MAKER.fullmatch(by):
+        raise ValueError(f"--by {by!r}: `ed`, or `model:NAME`")
+    if by == ED:
+        return
+    done = checked(ref, root)
+    if done is None and text_source(ref, root)[0].exists():
+        raise ValueError(f"{ref} is checked text, which only the editor changes: bring them "
+                         "what is wrong with it")
+    if rec is not None and ((done and rec["index"] in done) or rec.get("fixed") == ED):
+        raise ValueError(f"{ref} line {rec['index']} is the editor's, and stays as they left it")
+
+
+def _line(ref: str, index: int, root: Path) -> tuple[dict, tuple]:
+    have = {r["index"]: (r, b) for r, b in _boxed(ref, root)}
+    if index not in have:
+        raise ValueError(f"{ref}: no line {index} — the page holds {len(have)}")
+    return have[index]
+
+
+def _bands(ref: str, root: Path) -> list[dict]:
+    """The zones a line may be given a box in: the page's own, else the machine's."""
+    from .readings import zone_source
+    from .zones import MZDIR, has_zones, read_zones
+    for store in (zone_source(ref, root)[0], MZDIR):
+        if has_zones(ref, root, store):
+            return read_zones(ref, root, store=store)
+    raise ValueError(f"{ref} has no zoning, and a line is added inside a zone: key it "
+                     f"in `harness zones edit {ref}`, or run `harness zones predict {ref}`")
+
+
+def withdraw_fix(ref: str, op: str, index: int, root: Path, commit: bool, by: str) -> dict:
+    """Take back the last `op` on line `index` of a page whose text is not in."""
+    ref = norm_ref(ref)
+    rec, _ = _line(ref, index, root)
+    may_fix(ref, root, by)
+    if fixes.in_text(ref, root):
+        raise ValueError(f"{ref} is in the text, with its fixes in it: put the line right "
+                         "again instead")
+    hit = [r for r, i in fixes.hits(ref, root) if r["op"] == op
+           and rec["line_id"] in (i, r.get("id"))]
+    if not hit:
+        raise ValueError(f"{ref}: line {index} has no {op} to take back")
+    may_fix(ref, root, by, {**rec, "fixed": hit[-1]["by"]})
+    if commit:
+        fixes.change(ref, root, hit[-1]["by"], drop=hit[-1])
+    return {"ref": ref, "withdrawn": {k: v for k, v in hit[-1].items() if k != "page"},
+            "commit": commit}
 
 
 def _box(edges: dict[str, int]) -> dict[str, int]:
@@ -222,50 +159,55 @@ def _box(edges: dict[str, int]) -> dict[str, int]:
 
 
 def add_line(ref: str, edges: dict[str, int], root: Path = Path("."),
-             commit: bool = False, withdraw: bool = False) -> dict:
-    """Give a printed line the segmenter missed a box in `gt/lines/`, holding no text.
+             commit: bool = False, withdraw: bool = False, by: str = ED) -> dict:
+    """Give a printed line the segmenter missed a box, holding no text.
 
     **Refused in no zone**: ink no region covers means the zoning missed a region, and a
     line recorded inside none would leave it missing. Refused too over a line that is
     there, whose box `box_line` moves. `withdraw` takes back the added line with this
-    centre, unless it holds text by now. Report by default; `commit` writes.
+    centre, unless it is in the text by now. Report by default; `commit` writes.
     """
     from .lines import _band_zone
-    from .zones import has_zones, raster_size, read_zones
+    from .zones import raster_size
     ref, box = norm_ref(ref), _box(edges)
-    have = load_lines(ref, root)
+    here = tuple(box[k] for k in ("x0", "y0", "x1", "y1"))
+    may_fix(ref, root, by)
     rep = {"ref": ref, **box, "commit": commit}
     if withdraw:
-        hit = [r for r in have if _centre_in(box, r)]
+        rows = [r for r in fixes.load(ref, root) if r["op"] == "add"]
+        hit = [r for r in rows if fixes.inside(here, r["box"])]
         if not hit:
             raise ValueError(f"{ref}: no added line at {box}")
-        if any(r["text"] for r in hit):
-            raise ValueError(f"{ref}: the line there is keyed, {hit[0]['text']!r}; a line "
+        row = hit[-1]
+        rec = next((r for r in _lines(ref, root) if r["line_id"] == row["id"]), {})
+        if rec.get("text"):
+            raise ValueError(f"{ref}: the line there is keyed, {rec['text']!r}; a line "
                              "that is read is not withdrawn")
+        may_fix(ref, root, by, {"index": rec.get("index"), "fixed": row["by"]})
         if commit:
-            save_lines(ref, [r for r in have if r not in hit], root, withdraw=True)
-        return {**rep, "withdrawn": len(hit)}
+            fixes.change(ref, root, row["by"], drop=row)
+        return {**rep, "withdrawn": 1}
     w, h = raster_size(ref, root)
     if box["x1"] > w or box["y1"] > h:
         raise ValueError(f"{ref}: {box} leaves the page, {w}×{h}")
-    if not has_zones(ref, root):
-        raise ValueError(f"{ref} has no zoning, and a line is added inside a zone: key it "
-                         f"in `harness zones edit {ref}` first")
     zone = _band_zone({"hpos": box["x0"], "vpos": box["y0"],
                        "width": box["x1"] - box["x0"],
-                       "height": box["y1"] - box["y0"]}, read_zones(ref, root))
+                       "height": box["y1"] - box["y0"]}, _bands(ref, root))
     if not zone:
         raise ValueError(f"{ref}: {box} lies in no zone, so it is the zoning that is short: "
                          f"draw the zone in `harness zones edit {ref}`, or say the ink is "
-                         "no type with `harness reading omit --kind ink`")
-    over = [r["index"] for r in _raster_lines(ref, root)
-            if _centre_in(box, r) or _centre_in(r, box)]
+                         "no type with `harness lines omit --kind ink`")
+    have = _boxed(ref, root)
+    over = [r["index"] for r, b in have if fixes.inside(here, b) or fixes.inside(b, here)]
     if over:
         raise ValueError(f"{ref}: {box} lies over line {', '.join(map(str, over))}, which "
-                         "is there already; `harness reading box` moves its edges")
+                         "is there already; `harness lines box` moves its edges")
+    ident = f"{CORR_ID_PREFIX}{ref}-{box['y0']}"
+    if ident in {r["line_id"] for r, _ in have}:
+        ident += f"-{box['x0']}"
     if commit:
-        save_lines(ref, [*have, box], root)
-    return {**rep, "zone": zone}
+        fixes.change(ref, root, by, add={"op": "add", "box": list(here), "id": ident})
+    return {**rep, "zone": zone, "line_id": ident}
 
 
 # --------------------------------------------------------------- splitting a line
@@ -275,266 +217,312 @@ def add_line(ref: str, edges: dict[str, int], root: Path = Path("."),
 SPLIT_CLEAR_PX = 4
 
 
-def split_line(ref: str, index: int, at: int, before: str, root: Path = Path("."),
-               commit: bool = False) -> dict:
-    """Part one `gt/ocr/` line that the segmenter ran across a gutter into two.
+def _inked(ref: str, root: Path, strips: dict[str, tuple[int, int, int, int]]):
+    """Each strip `(x0, y0, x1, y1)` of the scan that holds ink, by name, and the scan's."""
+    from .lines import ink_mask
+    from .paths import scan_for
+    mask = ink_mask(scan_for(ref, root))
+    for name, (x0, y0, x1, y1) in strips.items():
+        if mask[max(0, y0):y1, max(0, x0):x1].any():
+            yield name, mask
+
+
+def cut_fault(mask, box: tuple, at: int, root: Path) -> str:
+    """Why a line in `box` may not be cut at x `at`, or `""`: the scan's `mask` holds ink
+    there, across the line."""
+    c, (_, y0, _, y1) = px(root, SPLIT_CLEAR_PX), box
+    if not mask[max(0, y0):y1, max(0, at - c):at + c + 1].any():
+        return ""
+    return (f"there is ink at x {at} across the line — a cut there parts a letter. The widest "
+            f"bare runs in the line are at x {_widest_bare(mask, box)}")
+
+
+def _widest_bare(mask, box) -> str:
+    """Where the paper is bare across a line: the widest runs of inkless columns."""
+    x0, y0, x1, y1 = box
+    runs, start = [], None
+    for i, inked in enumerate([*mask[y0:y1, x0:x1].any(axis=0), True]):
+        if not inked and start is None:
+            start = i
+        elif inked and start is not None:
+            runs.append((i - start, x0 + start, x0 + i - 1))
+            start = None
+    return ", ".join(f"{a}–{b} ({n} px)" for n, a, b in sorted(runs)[::-1][:3])
+
+
+def _same_space(ref: str, root: Path) -> None:
+    if _scale(ref, root) != (1.0, 1.0):
+        raise ValueError(f"{ref}: the page's lines are at another size than its scan, and "
+                         "the ink check needs one coordinate space")
+
+
+def _note(ref: str, root: Path, index: int, note: str) -> None:
+    """Keep `note` on a line's row in `decision.json`, where it has one."""
+    dec = Path(root) / "review" / ref / "decision.json"
+    if not dec.exists():
+        return
+    data = json.loads(dec.read_text(encoding="utf-8"))
+    if (line := (data.get("lines") or {}).get(str(index))) is not None:
+        line["note"] = "; ".join(x for x in (line.get("note", ""), note) if x)
+        # The review server's own format, to the byte: indent 1, no final newline.
+        write_atomic(dec, json.dumps(data, ensure_ascii=False, indent=1))
+
+
+def split_line(ref: str, index: int, at: int, before: str | None = None,
+               root: Path = Path("."), commit: bool = False, by: str = ED) -> dict:
+    """Part one line that the segmenter ran across a gutter into two.
 
     `1-100`'s colour list is the case: two columns, four rows boxed across both. **The
-    left part keeps the line's identity** (`index`, `@ID`), its box cut at x `at` and its
-    text cut before `before`; **the right part becomes a line of its own**, under a
-    `corr_` id, straight after the left, from where `reading move` can take it.
+    left part keeps the line's identity** (`index`, `@ID`), its box cut at x `at`;
+    **the right part becomes a line of its own**, under a `corr_` id.
 
-    **Nothing is retyped**: the text is divided at a substring that must occur once in
-    the line and not at its start. **The cut must fall on bare paper**: no ink in the
-    strip `SPLIT_CLEAR_PX` either side of `at` across the line's height, on the scan.
+    **In the text**, the words are divided before `before`, a substring that must occur
+    once in the line and not at its start, so nothing is retyped; the right part stands
+    straight after the left, and every key after it moves down one (`line_order.rekey`).
+    **Before that** both parts start empty, for the reader to type, and a reading the line
+    already had is taken out (`dropped`), since it reads neither.
 
-    `review/<ref>/decision.json` is split with it, each half noted, or a revision `reading
-    restore` would put the merged line back; every key after the line moves down one
-    (`line_order.rekey`). Report by default; `commit` writes.
+    **The cut must fall on bare paper**: no ink in the strip `SPLIT_CLEAR_PX` either side of
+    `at` across the line's height, on the scan. Report by default; `commit` writes.
     """
     import unicodedata
 
+    ref = norm_ref(ref)
+    rec, box = _line(ref, index, root)
+    may_fix(ref, root, by, rec)
+    x0, y0, x1, y1 = (round(v) for v in box)
+    if not x0 < at < x1:
+        raise ValueError(f"{ref} line {index}: x {at} is not inside its box, {x0}–{x1}")
+    in_text = fixes.in_text(ref, root)
+    left = right = ""
+    if in_text:
+        text = rec["text"]
+        before = unicodedata.normalize("NFD", before or "")  # the store is NFD; a typed Č is not
+        if not before or text.count(before) != 1 or text.startswith(before):
+            raise ValueError(f"{ref} line {index}: --before {before!r} must occur exactly "
+                             f"once, and not at the start, in {text!r}")
+        cut = text.index(before)
+        left, right = text[:cut].rstrip(), text[cut:].strip()
+    elif before is not None:
+        raise ValueError(f"{ref} is in no text yet, so there are no words to divide: both "
+                         "parts start empty. Leave --before out")
+    _same_space(ref, root)
     from .lines import ink_mask
     from .paths import scan_for
-    from .zones import raster_size
+    if why := cut_fault(ink_mask(scan_for(ref, root)), (x0, y0, x1, y1), at, root):
+        raise ValueError(f"{ref} line {index}: {why}")
 
-    ref = norm_ref(ref)
-    before = unicodedata.normalize("NFD", before)   # the store is NFD; a typed Č is not
-    alto = Path(root) / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
-    tree = etree.parse(str(alto))
-    lines = list(tree.iter("{*}TextLine"))
-    if not 0 <= index < len(lines):
-        raise ValueError(f"{ref}: no line {index} — gt/ocr/ holds {len(lines)}")
-    tl = lines[index]
-    s = tl.find("{*}String")
-    text = (s.get("CONTENT") or "") if s is not None else ""
-    x, y = int(tl.get("HPOS")), int(tl.get("VPOS"))
-    w, h = int(tl.get("WIDTH")), int(tl.get("HEIGHT"))
-    if not x < at < x + w:
-        raise ValueError(f"{ref} line {index}: x {at} is not inside its box, {x}–{x + w}")
-    if text.count(before) != 1 or text.startswith(before):
-        raise ValueError(f"{ref} line {index}: {before!r} must occur exactly once, "
-                         f"and not at the start, in {text!r}")
-    cut = text.index(before)
-    left, right = text[:cut].rstrip(), text[cut:].strip()
-
-    page = tree.getroot().find(".//{*}Page")
-    size = (int(page.get("WIDTH")), int(page.get("HEIGHT")))
-    if size != tuple(raster_size(ref, root)):
-        raise ValueError(f"{ref}: gt/ocr/ is {size} and the scan "
-                         f"{tuple(raster_size(ref, root))}; the ink check needs one "
-                         "coordinate space")
-    mask = ink_mask(scan_for(ref, root))
-    c = px(root, SPLIT_CLEAR_PX)
-    strip = mask[y:y + h, at - c:at + c + 1]
-    if strip.any():
-        # Say where the paper is bare: the widest runs of inkless columns.
-        cols = mask[y:y + h, x:x + w].any(axis=0)
-        runs, start = [], None
-        for i, inked in enumerate([*cols, True]):
-            if not inked and start is None:
-                start = i
-            elif inked and start is not None:
-                runs.append((i - start, x + start, x + i - 1))
-                start = None
-        gaps = ", ".join(f"{a}–{b} ({n} px)" for n, a, b in sorted(runs)[::-1][:3])
-        raise ValueError(f"{ref} line {index}: there is ink at x {at} across the "
-                         f"line — a cut there parts a letter. The widest bare runs "
-                         f"in the line are at x {gaps}")
-
-    cid = f"{CORR_ID_PREFIX}{ref}-{y}-{at}"
-    rep = {"ref": ref, "index": index, "line_id": tl.get("ID"), "at": at,
+    cid = f"{CORR_ID_PREFIX}{ref}-{y0}-{at}"
+    row = {"op": "split", "line": [x0, y0, x1, y1], "at": at, "id": cid}
+    rep = {"ref": ref, "index": index, "line_id": rec["line_id"], "at": at,
            "left": left, "right": right, "right_id": cid, "commit": commit}
+    if not in_text:
+        dropped = _drop_reading(ref, index, root, commit)
+        if commit:
+            fixes.change(ref, root, by, add=row)
+        return {**rep, "dropped": dropped}
     if not commit:
         return rep
 
-    # The left part, in place: box, baseline, polygon and text.
-    base = (tl.get("BASELINE") or f"{x} {y + h} {x + w} {y + h}").split()
-    by = base[1] if len(base) > 1 else str(y + h)
-    tl.set("WIDTH", str(at - x))
-    tl.set("BASELINE", f"{x} {by} {at} {by}")
-    poly = tl.find("{*}Shape/{*}Polygon")
-    if poly is not None:
-        poly.set("POINTS", f"{x} {y} {at} {y} {at} {y + h} {x} {y + h}")
-    if s is not None:
-        s.set("CONTENT", left)
-        if s.get("WIDTH") is not None:
-            s.set("WIDTH", str(at - x))
-
-    # The right part, a line of the file straight after the left.
-    from .line_order import new_line, rekey, write_tree
+    from .line_order import lay_text, new_line, rekey, set_shape, write_tree
+    alto = _page_alto(ref, root)
+    tree = etree.parse(str(alto))
+    lines = list(tree.iter("{*}TextLine"))
+    tl = next(x for x in lines if x.get("ID") == rec["line_id"])
+    page = fixes.laid_page([rec], tree.getroot().find(".//{*}Page"), _size_of(ref, root))
+    page.apply({**row, "by": by})
+    half = page.recs[-1]
+    set_shape(tl, rec)
+    lay_text(tree, {rec["line_id"]: left})
     old = [ln.get("ID") for ln in lines]
-    tl.addnext(new_line(tl.getparent(), {
-        "line_id": cid, "hpos": at, "vpos": y, "width": x + w - at, "height": h,
-        "baseline": f"{at} {by} {x + w} {by}",
-        "points": f"{at} {y} {x + w} {y} {x + w} {y + h} {at} {y + h}"}, right))
+    tl.addnext(new_line(tl.getparent(), half, right))
     new = [ln.get("ID") for ln in tree.iter("{*}TextLine")]
     write_tree(tree, alto)
     rekey(ref, root, old, new, commit=True)
-
-    # The adjudicated record, so the answers keep the split.
-    dec = Path(root) / "review" / ref / "decision.json"
-    if dec.exists():
-        data = json.loads(dec.read_text(encoding="utf-8"))
-        lines_ = data.get("lines") or {}
-        line = lines_.get(str(index))
-        if line is not None:
-            line["text"] = left
-            # The other half is named by its id: an index moves with the next edit.
-            cut = f"split at x {at}: the right column's text is {cid}"
-            line["note"] = "; ".join(n for n in (line.get("note"), cut) if n)
-            lines_[str(index + 1)] = {
-                "text": right, "edited": False,
-                "note": f"split at x {at} from {tl.get('ID')}"}
-            data["lines"] = {k: lines_[k] for k in sorted(lines_, key=int)}
-            # The review server's own format, to the byte: indent 1, no final newline.
-            write_atomic(dec, json.dumps(data, ensure_ascii=False, indent=1))
+    _divide(ref, index, at, left, right, cid, rec["line_id"], root)
+    _remember(ref, root, by, row)
     return rep
 
 
+def _size_of(ref: str, root: Path) -> list[int]:
+    from .zones import raster_size
+    return list(raster_size(ref, root))
+
+
+def _remember(ref: str, root: Path, by: str, row: dict) -> None:
+    """Keep a fix to an unchecked page as a row too: accepting its reading again lays the
+    page anew off the machine's lines."""
+    from .readings import GT_RANK, text_source
+    if text_source(ref, root)[1] != GT_RANK:
+        fixes.change(ref, root, by, add=row)
+
+
+def _drop_reading(ref: str, index: int, root: Path, commit: bool) -> dict:
+    """Take the reading and the answer of a line no longer there out of the page's review:
+    `{file: the text it had}`."""
+    out = {}
+    for name in ("proposal", "decision"):
+        p = Path(root) / "review" / ref / f"{name}.json"
+        data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        if (was := (data.get("lines") or {}).pop(str(index), None)) is None:
+            continue
+        out[name] = was.get("text", "")
+        if commit:
+            write_atomic(p, json.dumps(data, ensure_ascii=False,
+                                       indent=1 if name == "decision" else 2)
+                         + ("\n" if name == "proposal" else ""))
+    return out
+
+
+def _divide(ref: str, index: int, at: int, left: str, right: str, cid: str, line_id: str,
+            root: Path) -> None:
+    """Split a line's answer, and an unchecked page's reading of it, with the line, so
+    neither puts the whole line back. The other half is named by its id: an index moves with
+    the next edit."""
+    from .readings import GT_RANK, text_source
+    names = ["decision"] + ["proposal"] * (text_source(ref, root)[1] != GT_RANK)
+    for name in names:
+        p = Path(root) / "review" / ref / f"{name}.json"
+        if not p.exists():
+            continue
+        data = json.loads(p.read_text(encoding="utf-8"))
+        lines = data.get("lines") or {}
+        if (line := lines.get(str(index))) is None:
+            continue
+        line["text"] = left
+        line.pop("as_typed", None)
+        said = f"split at x {at}: the right column's text is {cid}"
+        line["note"] = "; ".join(n for n in (line.get("note"), said) if n)
+        lines[str(index + 1)] = {"text": right, "note": f"split at x {at} from {line_id}"} | (
+            {"edited": False} if name == "decision" else {})
+        data["lines"] = {k: lines[k] for k in sorted(lines, key=int)}
+        write_atomic(p, json.dumps(data, ensure_ascii=False, indent=1)
+                     if name == "decision" else
+                     json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+
 def box_line(ref: str, index: int, edges: dict[str, int | None], note: str,
-             root: Path = Path("."), commit: bool = False) -> dict:
-    """Move edges of one `gt/ocr/` line's box: `x0 x1 y0 y1`, each given or kept.
+             root: Path = Path("."), commit: bool = False, by: str = ED) -> dict:
+    """Move edges of one line's box: `x0 x1 y0 y1`, each given or kept.
 
     For a box that misses its ink (`1-172`'s `25.`, 50 px above its digits). A line's
-    identity is its `@ID` and its place in the file, neither of which this touches. Two
+    identity is its `@ID` and its place on the page, neither of which this touches. Two
     things are refused:
 
     - **changing the line's zone**: a line belongs to the band holding its vertical
       centre (`lines._line_zone`), so an edge may not move the centre into another band;
     - **cutting a letter**: every moved edge must fall on bare paper, `split_line`'s rule.
 
-    Box, baseline, polygon and the line's one `String` move together. The note goes on
-    the line's row in `decision.json` where it has one. Report by default; `commit`
-    writes.
+    In the text, box, baseline, polygon and the line's one `String` move together, and the
+    note goes on the line's row in `decision.json` where it has one. Report by default;
+    `commit` writes.
     """
-    from .lines import _line_zone, _zones_for, ink_mask
-    from .paths import scan_for
-    from .zones import raster_size
+    from .lines import _line_zone
 
     ref = norm_ref(ref)
     note = (note or "").strip()
     if not note:
         raise ValueError("a box needs a note: it is the record of what the box missed")
-    alto = Path(root) / "gt" / "ocr" / f"{stem_for(ref, root)}.xml"
-    if not alto.exists():
-        raise ValueError(f"{ref}: no gt/ocr/ page")
-    tree = etree.parse(str(alto))
-    lines = list(tree.iter("{*}TextLine"))
-    if not 0 <= index < len(lines):
-        raise ValueError(f"{ref}: no line {index} — gt/ocr/ holds {len(lines)}")
-    tl = lines[index]
-    strings = tl.findall("{*}String")
-    if len(strings) != 1:
-        raise ValueError(f"{ref} line {index}: {len(strings)} strings — a box is "
-                         "moved on a line holding exactly one")
-    x, y = int(tl.get("HPOS")), int(tl.get("VPOS"))
-    w, h = int(tl.get("WIDTH")), int(tl.get("HEIGHT"))
-    old = {"x0": x, "x1": x + w, "y0": y, "y1": y + h}
+    rec, box = _line(ref, index, root)
+    may_fix(ref, root, by, rec)
+    old = dict(zip(("x0", "y0", "x1", "y1"), (round(v) for v in box), strict=True))
     new = {k: (old[k] if edges.get(k) is None else int(edges[k])) for k in old}
     if not (new["x0"] < new["x1"] and new["y0"] < new["y1"]):
         raise ValueError(f"{ref} line {index}: an empty box, {new}")
-    page = tree.getroot().find(".//{*}Page")
-    size = (int(page.get("WIDTH")), int(page.get("HEIGHT")))
-    if size != tuple(raster_size(ref, root)):
-        raise ValueError(f"{ref}: gt/ocr/ is {size} and the scan "
-                         f"{tuple(raster_size(ref, root))}; the ink check needs one "
-                         "coordinate space")
-    if not (0 <= new["x0"] and new["x1"] <= size[0] and 0 <= new["y0"]
-            and new["y1"] <= size[1]):
-        raise ValueError(f"{ref} line {index}: {new} leaves the page, {size}")
+    _same_space(ref, root)
+    w, h = _size_of(ref, root)
+    if not (0 <= new["x0"] and new["x1"] <= w and 0 <= new["y0"] and new["y1"] <= h):
+        raise ValueError(f"{ref} line {index}: {new} leaves the page, {w}×{h}")
 
-    zones = _zones_for(ref, root)
-    was = _line_zone({"vpos": y, "height": h}, zones)
+    try:
+        zones = _bands(ref, root)
+    except ValueError:
+        zones = []
+    was = _line_zone({"vpos": old["y0"], "height": old["y1"] - old["y0"]}, zones)
     now = _line_zone({"vpos": new["y0"], "height": new["y1"] - new["y0"]}, zones)
     if was != now:
         raise ValueError(f"{ref} line {index}: the box's centre moves from "
                          f"{was or 'no zone'} to {now or 'no zone'} — a line's zone "
                          "is the keying's, and `zones edit` is where it changes")
 
-    mask = ink_mask(scan_for(ref, root))
     c = px(root, SPLIT_CLEAR_PX)
-    for k in (k for k in new if new[k] != old[k]):
-        v = new[k]
-        if k in ("x0", "x1"):
-            strip = mask[new["y0"]:new["y1"], max(0, v - c):v + c + 1]
-        else:
-            strip = mask[max(0, v - c):v + c + 1, new["x0"]:new["x1"]]
-        if strip.any():
-            raise ValueError(f"{ref} line {index}: there is ink at {k} {v} across "
-                             "the box — an edge there cuts a letter")
+    strips = {k: ((new[k] - c, new["y0"], new[k] + c + 1, new["y1"]) if k[0] == "x" else
+                  (new["x0"], new[k] - c, new["x1"], new[k] + c + 1))
+              for k in new if new[k] != old[k]}
+    for k, _ in _inked(ref, root, strips):
+        raise ValueError(f"{ref} line {index}: there is ink at {k} {new[k]} across "
+                         "the box — an edge there cuts a letter")
 
-    rep = {"ref": ref, "index": index, "line_id": tl.get("ID"),
-           "text": strings[0].get("CONTENT") or "", "zone": was,
+    rep = {"ref": ref, "index": index, "line_id": rec["line_id"],
+           "text": rec["text"], "zone": was,
            "was": old, "now": new, "note": note, "commit": commit}
     if not commit or new == old:
         return rep
-
-    x0, x1, y0, y1 = new["x0"], new["x1"], new["y0"], new["y1"]
-    base = (tl.get("BASELINE") or "").split()
-    by = int(base[1]) if len(base) > 1 else y1 - 1
-    if not y0 < by <= y1:
-        by = y1 - 1             # the old baseline lies outside the new box
-    for el in (tl, strings[0]):
-        el.set("HPOS", str(x0))
-        el.set("VPOS", str(y0))
-        el.set("WIDTH", str(x1 - x0))
-        el.set("HEIGHT", str(y1 - y0))
-    tl.set("BASELINE", f"{x0} {by} {x1} {by}")
-    poly = tl.find("{*}Shape/{*}Polygon")
-    if poly is not None:
-        poly.set("POINTS", f"{x0} {y0} {x1} {y0} {x1} {y1} {x0} {y1}")
-    from .line_order import write_tree
+    row = {"op": "box", "line": list(old.values()), "to": list(new.values()), "note": note}
+    if not fixes.in_text(ref, root):
+        fixes.change(ref, root, by, add=row)
+        return rep
+    from .line_order import set_shape, write_tree
+    alto = _page_alto(ref, root)
+    tree = etree.parse(str(alto))
+    tl = next(x for x in tree.iter("{*}TextLine") if x.get("ID") == rec["line_id"])
+    page = fixes.laid_page([rec], tree.getroot().find(".//{*}Page"), [w, h])
+    page.apply({**row, "by": by})
+    set_shape(tl, rec)
     write_tree(tree, alto)
-
-    dec = Path(root) / "review" / ref / "decision.json"
-    if dec.exists():
-        data = json.loads(dec.read_text(encoding="utf-8"))
-        line = (data.get("lines") or {}).get(str(index))
-        if line is not None:
-            line["note"] = "; ".join(x for x in (line.get("note", ""), note) if x)
-            # The review server's own format, to the byte: indent 1, no final newline.
-            write_atomic(dec, json.dumps(data, ensure_ascii=False, indent=1))
+    _note(ref, root, index, note)
+    _remember(ref, root, by, row)
     return rep
 
 
 def omit_ink(ref: str, edges: dict[str, int], kind: str, note: str,
-             root: Path = Path("."), commit: bool = False, by: int | None = None,
-             withdraw: bool = False) -> dict:
+             root: Path = Path("."), commit: bool = False, line: int | None = None,
+             withdraw: bool = False, by: str = ED) -> dict:
     """Say why a patch of ink has no line of its own: `clean_regions`' three dispositions.
 
-    `ink` is no type at all; `keyed` is type line `by` already holds; `column` is type
+    `ink` is no type at all; `keyed` is type `line` already holds; `column` is type
     deliberately not transcribed. `1-203`'s oath sets the Chukchi beside its Russian, and
     the edition keys only the Russian. A zone is a full-width band, so a `DiscardZone`
     cannot say this of one column; `tei generate` sets a `<gap>` where it stands.
 
     **A column is refused where a line with text lies wholly inside it**, which would say
     it was transcribed. An empty line there may stand, and so may one whose box runs across
-    the gutter into the keyed column (`1-204`'s margin numbers). `withdraw` takes back the
+    the gutter into the keyed column (`1-204`'s margin numbers). Before the page is in the
+    text nothing there is transcribed yet, and the reader leaves those lines empty. `withdraw` takes back the
     ruling with this box.
     """
     ref, box = norm_ref(ref), _box(edges)
-    have = load_ink_exempt(root).get(ref, [])
+    may_fix(ref, root, by)
     if withdraw:
-        hit = [r for r in have if {k: r.get(k) for k in box} == box]
+        hit = [(b, r) for b in ((ED, "model") if by == ED else ("model",))
+               for r in _ink_of(root, b).get(ref, []) if {k: r.get(k) for k in box} == box]
         if not hit:
             raise ValueError(f"{ref}: no such ruling, at {box}")
-        if commit:
-            set_ink_exempt(ref, [r for r in have if r not in hit], root)
-        return {"ref": ref, "withdrawn": hit, "commit": commit}
-    if (kind == "keyed") != (by is not None):
-        raise ValueError("--by names the line that holds the ink, and goes with "
+        for b, r in hit if commit else ():
+            _set_ink(ref, [x for x in _ink_of(root, b)[ref] if x != r], root, b)
+        return {"ref": ref, "withdrawn": [r for _, r in hit], "commit": commit}
+    if (kind == "keyed") != (line is not None):
+        raise ValueError("--in names the line that holds the ink, and goes with "
                          "--kind keyed alone")
-    said = {"ink": {}, "keyed": {"covered_by": by}, "column": {"untranscribed": True}}[kind]
-    region = clean_regions(ref, [{**box, "note": note, **said}])[0]
     alto = _page_alto(ref, root)
     if kind != "ink" and not alto.exists():
         raise ValueError(f"{ref}: no page of lines to check this against")
-    if kind == "keyed" and by not in {r["index"] for r in _raster_lines(ref, root)}:
-        raise ValueError(f"{ref} has no line {by}")
+    said: dict = {"untranscribed": True} if kind == "column" else {}
+    if kind == "keyed":
+        named = next((b for r, b in _boxed(ref, root) if r["index"] == line), None)
+        if named is None:
+            raise ValueError(f"{ref} has no line {line}")
+        # Lines found again reuse the numbers, so until the page is in the text the line is
+        # named by its place.
+        said = {"covered_by": line} if fixes.in_text(ref, root) else {
+            "line": [round(v) for v in named]}
+    region = clean_regions(ref, [{**box, "note": note, **said}])[0]
+    if by != ED:
+        region["by"] = by
+    have = _ink_of(root, by).get(ref, [])
     inside = []
     for i, tl in enumerate(etree.parse(str(alto)).iter("{*}TextLine")
-                           if kind == "column" else ()):
+                           if kind == "column" and fixes.in_text(ref, root) else ()):
         x, w = int(tl.get("HPOS")), int(tl.get("WIDTH"))
         cy = int(tl.get("VPOS")) + int(tl.get("HEIGHT")) / 2
         text = "".join(s.get("CONTENT") or "" for s in tl.iter("{*}String")).strip()
@@ -550,7 +538,7 @@ def omit_ink(ref: str, edges: dict[str, int], kind: str, note: str,
         rep["already"] = True
         return rep
     if commit:
-        set_ink_exempt(ref, [*have, region], root)
+        _set_ink(ref, [*have, region], root, by)
     return rep
 
 
@@ -595,7 +583,7 @@ def clean_regions(ref: str, regions: list[dict] | None) -> list[dict]:
     **Three dispositions.** Bare, a ruling says *not type*: a smudge, a gutter blob,
     offset from the facing page. `covered_by: N` says *type, and already keyed*: ink of
     line N that N's box cut off, for a box a human leaves as it is (one that plainly
-    misses its ink can be corrected with `reading box`). `untranscribed` says *type, and
+    misses its ink can be corrected with `lines box`). `untranscribed` says *type, and
     deliberately not keyed*, and needs `x0`/`x1`.
     """
     clean = []
@@ -630,6 +618,8 @@ def clean_regions(ref: str, regions: list[dict] | None) -> list[dict]:
                     f"ink exemption for {ref} at y={y0} names covered_by={idx} — "
                     "a line index, and no line has a negative one")
             out["covered_by"] = idx
+        if r.get("line"):
+            out["line"] = [int(v) for v in r["line"]]
         clean.append(out)
     clean.sort(key=lambda r: r["y0"])
     return clean
@@ -670,31 +660,57 @@ def ink_excuse(band: dict, regions: list[dict]) -> dict | None:
 
 def untranscribed(ref: str, root: Path = Path(".")) -> list[dict]:
     """This page's `untranscribed` rulings, which `tei generate` sets as `<gap>`s."""
-    return [r for r in load_ink_exempt(root).get(norm_ref(ref), [])
+    return [r for r in page_rulings(ref, root)
             if r.get("untranscribed")]
 
 
 # --------------------------------------------------------------- the line layer
 
+def _ink_of(root: Path, by: str) -> dict[str, list[dict]]:
+    return load_exemptions(Path(root) / fixes.store_of(by))
+
+
 def load_ink_exempt(root: Path = Path(".")) -> dict[str, list[dict]]:
-    """Line-level rulings: bands that are not dropped lines."""
-    return load_exemptions(lines_dir(root))
+    """Every line-level ruling, bands that are not dropped lines: the editor's, and after
+    them agents', which carry `by`."""
+    out = _ink_of(root, ED)
+    for ref, rows in _ink_of(root, "model").items():
+        out[ref] = [*out.get(ref, []), *rows]
+    return out
 
 
-def set_ink_exempt(ref: str, regions: list[dict],
-                   root: Path = Path(".")) -> dict:
-    """Replace this page's line-level rulings; none withdraws them.
+def page_rulings(ref: str, root: Path = Path(".")) -> list[dict]:
+    """This page's line-level rulings, one that names its line by place (`line`) given the
+    number that line has now (`covered_by`), or -1 where it is gone."""
+    ref = norm_ref(ref)
+    rows = load_ink_exempt(root).get(ref, [])
+    if not any("line" in r for r in rows):
+        return rows
+    have = _boxed(ref, root)
+    at = [fixes.match([tuple(r["line"])] if "line" in r else [None], [b for _, b in have])
+          for r in rows]
+    return [r if "line" not in r else
+            {**r, "covered_by": have[hit[0]][0]["index"] if hit else -1}
+            for r, hit in zip(rows, at, strict=True)]
+
+
+def set_ink_exempt(ref: str, regions: list[dict], root: Path = Path("."), by: str = ED
+                   ) -> dict:
+    """Replace this page's line-level rulings in one store; none withdraws them.
 
     Scoped to bands, never to the page: the next dropped line on the same leaf must still
     report. The zone layer's equivalent is `zones.set_ink_exempt`, and the two files are
     never merged: see this module's docstring for why.
     """
     ref = norm_ref(ref)
-    clean = clean_regions(ref, regions)
-    data = load_ink_exempt(root)
-    if clean:
-        data[ref] = clean
+    return _set_ink(ref, clean_regions(ref, regions), root, by)
+
+
+def _set_ink(ref: str, rows: list[dict], root: Path, by: str) -> dict:
+    data = _ink_of(root, by)
+    if rows:
+        data[ref] = sorted(rows, key=lambda r: r["y0"])
     else:
         data.pop(ref, None)
-    write_exemptions(lines_dir(root), data, LINE_EXEMPT_ABOUT)
+    write_exemptions(Path(root) / fixes.store_of(by), data, LINE_EXEMPT_ABOUT)
     return {"ref": ref, "ink_exempt": data.get(ref, [])}

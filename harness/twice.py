@@ -31,7 +31,8 @@ SECOND = "second.json"
 #: At the copy's top: the pages it was laid out for, each with a digest of its first reading.
 PAGES = "pages.json"
 #: What of a drawn page's `review/` directory is no part of its reading.
-_BEFORE = ("leaf.json", "leaf_second.json", "leaf_answers.json", "zones.json")
+_BEFORE = ("leaf.json", "leaf_second.json", "leaf_answers.json", "zones.json",
+           "lines.json")
 
 
 def drawn(root: Path) -> list[str]:

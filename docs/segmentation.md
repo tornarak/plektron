@@ -50,7 +50,7 @@ The second attempt narrows the claim until it is checkable. Three things change:
   worst-case over the 20 line-precise `gt/ocr` pages, 11 px over the 45 keyed by
   hand — because either alone would have missed one of the two failures.
 - **Training runs on figure-blotted rasters** (`harness views build w-figs-blotted`,
-  `scans/w-figs-blotted/`, painted **white** — `ocr blot`'s conspicuous pink and
+  `scans/w-figs-blotted/`, painted **white** — `lines blot`'s conspicuous pink and
   blue are for a human and would be a feature the model could key on). Whether a
   paragraph wraps around an illustration is a fact about the ink and not about the
   coding, so the figures come out before the segmenter ever sees the page. The
@@ -197,7 +197,7 @@ reports, flagged and carrying its note; a region that matches nothing any more
 reports as `stale-ink-exemption`.
 
 **That file answers this stage's question and only this one.** There is a second
-ink check downstream — `reading gaps`, which asks whether ink *inside* a zone is
+ink check downstream — `lines gaps`, which asks whether ink *inside* a zone is
 inside any line — and for a while both read this one file. So a band ruled
 "scanner smudge" while zoning, which is a claim about what the **zoning** need not
 cover, also stopped the line check from ever reporting that strip of paper again,
@@ -211,7 +211,7 @@ ever the first question, a printed rule inside a `MainZone` only ever the second
 One exemption file each, and each check reports the ruling of either — because a
 band the line check finds *outside* every zone is either a
 miss by this check or a standing ruling of it, and that boundary is a mutual
-audit. `harness/corrections.py` carries the argument; `harness reading add` and
+audit. `harness/corrections.py` carries the argument; `harness lines add` and
 `omit` write the line stage's.
 
 ### The model exists, and so does a second store

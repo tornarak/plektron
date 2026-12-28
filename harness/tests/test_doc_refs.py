@@ -106,6 +106,8 @@ EXPECTED_ABSENT = {
     "gt/zones/_columns.json",
     "gt/zones/_order.json",
     "gt/lines/chukchi-1-097.xml",
+    # Agents' line fixes: no page of either book has one yet.
+    "llm/lines", "llm/lines/PAGE.json", "gt/lines/PAGE.json",
     # Retired ("The rulings are a database, and Dolt tracks it").
     "rulings/languages",
     "config/marks_exempt.json", "edition/figure_numbers.json", "edition/editorial",
@@ -154,7 +156,7 @@ EXPECTED_ABSENT = {
     "b1937-md/_order_exempt.md",
     "b1937-md/en/b1937-NNN.en.md",
     "b1937-md/translation-conventions.md",
-    # Derived raster farms: `ocr blot`'s output and the line editor's copy.
+    # Derived raster farms: `lines blot`'s output and the line editor's copy.
     "scans/w-blotted",
     # Named relative to the web root; the file is under `harness/web/`.
     "static/js/edition.js",

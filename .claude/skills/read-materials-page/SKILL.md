@@ -70,10 +70,10 @@ the last look a Russian line gets. Per page:
 - The same name across the batch's pages is spelled one way, or the difference
   is in a `doubt`. Readers in one batch do not see each other's forms, so this is
   the only place two spellings meet before the editor's queue.
-- No block of boxes sits a line off its print. `reading gaps` shows it as a
+- No block of boxes sits a line off its print. `lines gaps` shows it as a
   full-width band in the text column: one printed line with no box, and one box
   of the block on blank paper or a rule. Give it its box
-  with `reading add`; then `reading shift REF FIRST LAST --into N --move down|up` moves
+  with `lines add`; then `reading shift REF FIRST LAST --into N --move down|up` moves
   the block's entries, and `reading set` gives the vacated box `artifact` and
   why. `1-432`, `1-342`; a sweep on 2026-12-01 found `1-361` and `1-423` (body)
   and `1-363` (footnotes) among the unread pages. Draw the page first: a block

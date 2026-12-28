@@ -20,6 +20,7 @@ from pathlib import Path
 from . import judgements, keying
 from .accept import _lay
 from .doubts import _nfd, answer, asked, dismiss, rule
+from .fixes import freeze
 from .proposal_check import _said, _value
 from .readings import GT_RANK, GT_STORE, text_source
 from .refs import DISCARD_ZONES, norm_ref
@@ -64,7 +65,7 @@ def page(ref: str, root: Path = Path(".")) -> dict:
     final = there and rank == GT_RANK
     alto = path if there else alto_for_lines(ref, root, DRAFT)
     if not alto.exists():
-        raise ValueError(f"{ref} has no lines to read yet: `harness ocr predict {ref}` "
+        raise ValueError(f"{ref} has no lines to read yet: `harness lines predict {ref}` "
                          "finds them")
     said, out = load_decisions(ref, root), []
     asks: dict[int, list[dict]] = {}
@@ -158,7 +159,7 @@ def _read(ref: str, edits: list[dict], lines: dict[int, dict], root: Path) -> di
             text = _nfd(_value(re.sub(r"\s*\n\s*", " ", given), "text", root)[0])
         if not text.strip():
             raise ValueError(f"{ref}:{i} is empty. Nothing was written. A mark that is not "
-                             f"print is ruled out with `harness reading omit {ref}`")
+                             f"print is ruled out with `harness lines omit {ref}`")
         if bad := unlicensed_marks(text, rules):
             raise ValueError(f"{ref}:{i}: unlicensed mark: " + "; ".join(
                 f"{h['mark']} on {h['base']} in {h['context']!r}" for h in bad)
@@ -196,6 +197,7 @@ def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = Fal
     was = page(ref, root)
     ref, root, lines = was["ref"], Path(root), {x["index"]: x for x in was["lines"]}
     texts = _read(ref, edits, lines, root)
+    freeze(ref, root)
     # Not stripped: `form => ` is one meant as printed for no reason given.
     said = {int(e["index"]): {k: e.get(k) or "" for k in ("note", *RULED)}
             for e in edits if not e.get("dismiss")}

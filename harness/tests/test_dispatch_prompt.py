@@ -120,7 +120,7 @@ def test_no_note_leaves_no_dangling_space(tmp_path):
     ({"zones": False}, "No zones, no dispatch"),
     ({"exempt": True}, "not a text page"),
     ({"gt": True}, "independent witness"),
-    ({"mz": False}, "ocr predict"),
+    ({"mz": False}, "lines predict"),
 ])
 def test_a_page_that_is_not_a_candidate_is_refused_with_its_remedy(
         tmp_path, kw, expected):
@@ -131,13 +131,13 @@ def test_a_page_that_is_not_a_candidate_is_refused_with_its_remedy(
 
 
 def test_a_prediction_with_no_lines_is_refused(tmp_path):
-    """`ocr predict` writes the file whether or not it found a baseline, as on `2-100`."""
+    """`lines predict` writes the file whether or not it found a baseline, as on `2-100`."""
     make_page(tmp_path)
     (tmp_path / "mz/ocr/chukchi-3-063.xml").write_text(
         '<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#"><Layout>'
         '<Page WIDTH="2550" HEIGHT="3525"><PrintSpace><TextBlock ID="b1"/>'
         '</PrintSpace></Page></Layout></alto>', encoding="utf-8")
-    with pytest.raises(Unready, match="reading add 3-063"):
+    with pytest.raises(Unready, match="lines add 3-063"):
         build("3-063", tmp_path)
 
 
@@ -214,7 +214,7 @@ def test_queue_refuses_the_whole_batch_on_one_bad_page(tmp_path):
     """Before anything is written: a reader could not act on the failure."""
     make_page(tmp_path, "3-063")
     make_page(tmp_path, "3-064", mz=False)
-    with pytest.raises(Unready, match="ocr predict"):
+    with pytest.raises(Unready, match="lines predict"):
         queue_refs(["3-063", "3-064"], tmp_path)
     assert not (tmp_path / "review/_queue.txt").exists()
 

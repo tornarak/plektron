@@ -19,8 +19,8 @@ TWO INTEGRITY GATES. The text digest hashes nothing in a store without text (`gt
 `gt/fig/`, `mz/zones/`), so a **structural** digest covers what a translation cannot
 change: the ids, the `OtherTag/@LABEL`s, and every box's width and height.
 
-IDS ARE NEVER RE-MINTED. Captions are keyed on block ids, and `corrections.save_lines`
-carries lines forward by id. A `gt/lines/` correction id encodes the y it was made at
+IDS ARE NEVER RE-MINTED. Captions are keyed on block ids, and a line's rulings
+go by its id. A `gt/lines/` correction id encodes the y it was made at
 (`corr_PP-NNN-671`) and is left alone: it is a key, not a measurement. The report names
 those pages.
 """

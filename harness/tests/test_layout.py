@@ -226,7 +226,7 @@ def _figured_page(tmp_path, ref: str = "1-048", w: int = 900, h: int = 700):
 
 
 def test_a_masked_figure_carries_its_placard(tmp_path):
-    """`reading numbered` paints figures out, because the artwork eats the image's token budget
+    """`lines numbered` paints figures out, because the artwork eats the image's token budget
     and raises false baselines. Left blank, the gap would read as empty paper."""
     from PIL import Image
 

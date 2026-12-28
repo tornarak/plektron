@@ -114,7 +114,7 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             layers built from the tracked master. Derived; ignored. **No view over
             any pair**: every read names `gt/` or `mz/`, and the `ocr/` and
             `zones/` symlink views that once blended them are gone.
-    llm/{ocr,zones,fig}/  unreviewed: accepted readings, zones and figures,
+    llm/{ocr,zones,fig,lines}/  unreviewed: accepted readings, zones, figures, line fixes,
             and in lists in `llm/zones/` the leaves out of the text on agents'
             word alone. Never ground truth. Tracked.
     tei/    the edition's pages: `tei generate`'s join of gt/ and every ruling
@@ -183,8 +183,8 @@ modules are open.
 `harness/` is a console script; every path resolves against the text's
 directory: `--root`, else the one the cwd is in.
 
-**Two tiers: a group, then an action** — `tei`, `text`, `ocr`, `reading`, `leaf`, `zones`,
-`scans`, `views`, `train`, `lexicon`, `ruling`, `entity`, `annotation`, `geo`, `edition`,
+**Two tiers: a group, then an action** — `scans`, `leaf`, `lines`, `zones`, `reading`, `text`,
+`tei`, `views`, `train`, `lexicon`, `ruling`, `entity`, `annotation`, `geo`, `edition`,
 `site`, `find`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
 action what it does.
 
@@ -269,7 +269,7 @@ do not settle, and `ruling answer page_join` rules one in `rulings/page_join`.
 
 # Current pipeline
 
-A new or half-done book: `/take-on-a-volume`. `leaf queue` first; `zones predict` → editor → `gt/zones/`; `ocr predict` → `mz/ocr/`;
+A new or half-done book: `/take-on-a-volume`. `leaf queue` first; `zones predict` → editor → `gt/zones/`; `lines predict` → `mz/ocr/`;
 both → `/rebuild-groundtruth` → `gt/ocr/` (bare lines — a line's zone is derived by containment on every read,
 never stored in the ALTO) → **`tei generate` → `tei/`** (by rule: the keyed
 zone labels are the paragraph boundaries, every ruling store joined, gated by `tei

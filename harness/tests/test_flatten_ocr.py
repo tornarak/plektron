@@ -51,7 +51,7 @@ def _labelled_page(root: Path, store: str, ref: str = "1-060",
     steps = "".join(
         f'<Processing ID="{ident}"><processingStepDescription>x'
         f'</processingStepDescription><processingStepSettings>'
-        f'harness: 1; kind: model; step: harness ocr predict; label: {label}; '
+        f'harness: 1; kind: model; step: harness lines predict; label: {label}; '
         f'version: kraken 7.0.3; model: m; sha256: {sha}'
         f'</processingStepSettings></Processing>'
         for ident, label, sha in (("OCR_a", "baseline segmentation", "seg"),

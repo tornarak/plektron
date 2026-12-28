@@ -7,7 +7,7 @@ A model's reading of a fixed ten-page sample a book, off the 300 dpi scans, 2026
 **Status: a model's reading of a sample (`#llm`-rank), not ratified.** Read off
 `scans/chukchi-PP-NNN.png` directly, with `harness reading zoom` (2x, gt store) on
 1-066 (native forms, Latin quote, side-head), 1-350 (plate numerals) and 3-166
-(heavy-looking words). Line = ALTO index from `harness ocr lines --store gt`.
+(heavy-looking words). Line = ALTO index from `harness lines list --store gt`.
 
 Conventions of this tally:
 - Native (Tier-1) forms are set in **roman** throughout the sample (confirmed at
@@ -294,4 +294,4 @@ Columns count runs. "spaced-body" means letterspacing in running prose or a note
 | 1-426 | 41 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
 | **total** | **372** | **14** | **8** | **13** | **10** | **5** | **0** | **1** | **27** | **26** | **16** | **1** | **9** |
 
-Per-face totals: letterspaced 35 (14 in running text or notes, 8 running heads, 13 titles and headings); italic 10 (all "(стр. N)" note openers); bold 5 (all section numbers); smallcaps 0; other 71 (1 display title, 1 unspaced capital running head, 27 note-face blocks, 26 native forms in body face inside notes, 16 marginal line numbers); superscripts 9. The mz/ocr text records none of the face distinctions. It sets 4 of the 9 superscripts as baseline "N)" and gives 1 of the other 5 the wrong digit.
+Per-face totals: letterspaced 35 (14 in running text or notes, 8 running heads, 13 titles and headings); italic 10 (all "(стр. N)" note openers); bold 5 (all section numbers); smallcaps 0; other 71 (1 display title, 1 unspaced capital running head, 27 note-face blocks, 26 native forms in body face inside notes, 16 marginal line numbers); superscripts 9. The mz/lines text records none of the face distinctions. It sets 4 of the 9 superscripts as baseline "N)" and gives 1 of the other 5 the wrong digit.

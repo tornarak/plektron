@@ -117,7 +117,7 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
         if w["id"] in seen:
             _refuse(p, f"witness id {w['id']!r} is declared twice")
         seen.add(w["id"])
-        # The editor's pairings for pages the text alone cannot settle (`ocr pair`):
+        # The editor's pairings for pages the text alone cannot settle (`reading pair`):
         # a copy-A ref to the 1-based page of the witness PDF that is its reading.
         wmap = w.get("map", {})
         if not (isinstance(wmap, dict) and all(

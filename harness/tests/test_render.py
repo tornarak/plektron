@@ -315,7 +315,7 @@ def test_no_bar_when_stderr_is_not_a_terminal(monkeypatch):
 
 def test_a_short_sweep_draws_nothing(monkeypatch):
     """The threshold is elapsed time: an item count cannot tell a 4-page raster sweep
-    from a 40-page `ocr lines`."""
+    from a 40-page `lines list`."""
     from harness.parallel import pmap
 
     buf = _FakeTTY()

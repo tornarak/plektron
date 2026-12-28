@@ -966,7 +966,7 @@ def geometry_dependents(root: Path = Path("."), dry: dict | None = None
         n = sum(1 for _ in (root / "review").glob(f"*/{d}")) \
             if (root / "review").is_dir() else 0
         out.append(row(f"review/*/{d}", "derived images", n, n, "discarded",
-                       "harness ocr crops / sheets / zoom"))
+                       "harness lines crops / sheets / zoom"))
     return out
 
 

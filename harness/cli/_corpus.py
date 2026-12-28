@@ -67,7 +67,7 @@ def register(cli):
              + ", ".join((*STAGES, EXEMPT_STAGE)))
     opt(p, "--next", "next_", multiple=True, metavar="STEP",
         help="only pages waiting on this step, as the `next` column names it "
-             "(repeatable): `--next 'ocr predict'`; `(editor)` may be left off")
+             "(repeatable): `--next 'lines predict'`; `(editor)` may be left off")
     opt(p, "--skipped", is_flag=True,
         help="only pages that missed a rung below the one they reached")
     opt(p, "--tally", is_flag=True,

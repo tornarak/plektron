@@ -99,7 +99,7 @@ def _keyed(tmp_path, keys, ref="1-048"):
 
 
 def test_a_line_index_the_store_lacks_is_not_this_checks_finding(tmp_path):
-    """The remedy is a box drawn in `reading add`, which is not the reader's to do.
+    """The remedy is a box drawn in `lines add`, which is not the reader's to do.
     `accept` refuses the orphan key (`test_accept.py`)."""
     root = _alto(tmp_path, indices=(0, 1))
     path = _keyed(tmp_path, ["0", "1", "7"])

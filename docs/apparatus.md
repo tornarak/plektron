@@ -104,7 +104,7 @@ A save sends the figure list **only when that layer was touched**, so ordinary z
 keying never rewrites the figure store.
 
 **`1-191` is what the track was built for.** Its photograph (y≈953–1379) sat as
-unaccounted ink in both `zones check --ink` and `reading gaps` with no tool able to
+unaccounted ink in both `zones check --ink` and `lines gaps` with no tool able to
 declare it a figure — the page already had four blocks, so it was incompletely
 annotated rather than absent. Declaring it silenced both detectors **with no
 change to either**, since both already masked through `gt/fig/`; corpus-wide the
@@ -816,7 +816,7 @@ second edition.
 One reading is unresolved and flagged in the file: `melikoff1896`'s Russian quoted
 title closes with a mark whose form is not separable at this magnification. That is
 a **tooling gap** as much as a reading one — these pages have no ALTO, so `harness
-reading zoom` and `harness ocr lines` cannot reach them, and no verb magnifies an
+reading zoom` and `harness lines list` cannot reach them, and no verb magnifies an
 arbitrary region of a page with no lines.
 
 **Cyrillic `й` is `и` + U+0306 by canonical decomposition**, so corpus-wide NFD turns

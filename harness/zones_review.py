@@ -7,10 +7,15 @@ restatement of it** — a model never authors structure a store already holds
 applied (`zones edit`, the `llm` view), and a human save is what writes `gt/zones/`.
 Nothing here writes a zone file.
 
+**It covers the page's lines too**: a verdict may add a line, part one, set one in its place
+or say a mark is no type (`line_review`). `zones accept` puts both in.
+
 **Edits name band numbers and line indices.** A band is numbered 1… in
 `zones.read_zones` order; a line is its `page_lines` index; a line belongs to the
 band holding its vertical centre (`lines.line_band`). The verdict names the **bands'
-digest** (`bands_digest`), so it goes stale visibly when the bands it numbers change.
+digest** (`bands_digest`), and its lines' (`lines_digest`), so it goes stale visibly when
+what it numbers changes. **A fix made to a line since does not stale it**: `baseline` goes
+back to the page as the review saw it (`fixes.states`), and what it says is laid by place.
 
 **The digest is of the bands, not the file** (the editor, 2026-11-15). An edit's
 meaning depends on each band's label, its y-range and the lines it holds, and on
@@ -18,31 +23,32 @@ the lines no band holds. The file's digest also covers the zones' x, so moving t
 column window would stale every verdict with its bands unchanged.
 
 **Ops apply in a fixed order and always to the original numbering**: relabel,
-then merge, then split, then absorb, then add. Each refers to the bands and lines `zones
+then merge, then split, then absorb, then add; the line edits after them. Each refers to the bands and lines `zones
 bands` printed, never to a band an earlier op made, so no edit's meaning depends
 on another's.
 
-**`add` alone names pixels**, being for text the machine zoned nothing over. Its `y0`/`y1`
+**`add` names pixels**, being for text the machine zoned nothing over. Its `y0`/`y1`
 are the ones `zones bands` printed beside the loose lines or the uncovered ink, and the
-bands it yields may not overlap another's.
+bands it yields may not overlap another's. A `split` names one, `y0` in place of `line`, where
+the new band opens with a line the verdict itself adds.
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-from . import provenance
+from . import fixes, line_review, provenance
 from . import zones as zmod
 from . import zones_config as zc
 from .lines import alto_for_lines, line_band, page_lines
 from .paths import verdict_path
 from .refs import norm_ref
 
-OPS = ("relabel", "merge", "split", "absorb", "add")
+OPS = ("relabel", "merge", "split", "absorb", "add", *line_review.FIELDS)
 #: Each op's fields beyond `op` and `why`. A field outside these is refused.
 FIELDS = {"relabel": ("band", "label"), "merge": ("band",),
           "split": ("line", "label"), "absorb": ("line", "into"),
-          "add": ("y0", "y1", "label")}
+          "add": ("y0", "y1", "label"), **line_review.FIELDS}
 KEYS = ("ref", "reviewed", "bands", "edits", "notes")
 OCR_STORE = "mz/ocr"
 
@@ -61,16 +67,26 @@ def bands_digest(bands: list[dict], unbanded: list[int]) -> str:
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
+def lines_digest(lines: list[dict]) -> str:
+    """sha256 over what a verdict's line numbers mean: where each stands."""
+    import hashlib
+    doc = sorted([int(r["index"]), *(round(v) for v in fixes.box_of(r) or ())] for r in lines)
+    return hashlib.sha256(json.dumps(doc, separators=(",", ":")).encode()).hexdigest()
+
+
 def _rel(p: Path, root: Path) -> str:
     r, p = Path(root).resolve(), Path(p).resolve()
     return str(p.relative_to(r)) if p.is_relative_to(r) else str(p)
 
 
-def baseline(ref: str, root: Path = Path(".")) -> dict:
-    """One page's `mz/zones/` file as the agent edits it, read and never re-derived.
+def baseline(ref: str, root: Path = Path("."), reviewed: dict | None = None) -> dict:
+    """One page's `mz/zones/` file as the agent edits it, read and never re-derived. With a
+    verdict's `reviewed`, the page as that review saw it, where it can be had back; else as it
+    stands, whose digests are then not the verdict's.
 
     `bands` are numbered from 1 with their line indices; `unbanded` are the lines
-    whose centre no band holds. `zones` and `lines` are the raw inputs `apply` takes.
+    whose centre no band holds. `zones` and `lines` are the raw inputs `apply` takes,
+    `rows` the fixes on those lines.
     """
     ref = norm_ref(ref)
     src = zmod.alto_for(ref, root, zmod.MZDIR)
@@ -81,12 +97,31 @@ def baseline(ref: str, root: Path = Path(".")) -> dict:
     ocr = alto_for_lines(ref, root, OCR_STORE)
     if not ocr.exists():
         raise Missing(f"{ref}: no {OCR_STORE}/ file, so no line can be placed in a "
-                      "band. `harness ocr predict` writes one off the scan, or "
-                      "`ocr import` from a PDF's text layer")
+                      "band. `harness lines predict` writes one off the scan, or "
+                      "`lines import` from a PDF's text layer")
     zones = zmod.read_zones(ref, root, store=zmod.MZDIR)
+    p = provenance.read_producer(src)
+    head = {
+        "ref": ref, "file": _rel(src, root), "sha256": provenance.digest(src),
+        "producer": p.step if p else "", "version": p.version if p else "",
+        # None, not "", where the file predates the flags: "" means none fired.
+        "flags": p.inputs.get("flags") if p else None, "zones": zones}
+    now = head | _over(zones, page_lines(ocr, root, ref=ref)) | {
+        "rows": fixes.load(ref, root)}
+    said = {k: v for k, v in (reviewed or {}).items() if k in ("bands_sha256", "lines_sha256")}
+    if not said or all(now[k] == v for k, v in said.items()):
+        return now
+    for rows in fixes.states(ref, root):
+        then = _over(zones, page_lines(ocr, root, ref=ref, rows=rows))
+        if all(then[k] == v for k, v in said.items()):
+            return head | then | {"rows": rows}
+    return now
+
+
+def _over(zones: list[dict], lines: list[dict]) -> dict:
+    """`lines` told off to the `zones` that hold them, and the digests of both."""
     # A line with no box cannot be in a band.
-    lines = [r for r in page_lines(ocr, root, ref=ref)
-             if r.get("vpos") is not None and r.get("height") is not None]
+    lines = [r for r in lines if r.get("vpos") is not None and r.get("height") is not None]
     members: dict[int, list[int]] = {i: [] for i in range(len(zones))}
     unbanded = []
     for r in lines:
@@ -95,24 +130,16 @@ def baseline(ref: str, root: Path = Path(".")) -> dict:
             unbanded.append(r)
         else:
             members[i].append(int(r["index"]))
-    p = provenance.read_producer(src)
     bands = [{"band": i + 1, "label": z["label"], "y0": z["y0"], "y1": z["y1"],
               "lines": " ".join(str(k) for k in members[i])}
              for i, z in enumerate(zones)]
     return {
-        "ref": ref,
-        "file": _rel(src, root),
-        "sha256": provenance.digest(src),
         "bands_sha256": bands_digest(bands, [int(r["index"]) for r in unbanded]),
-        "producer": p.step if p else "",
-        "version": p.version if p else "",
-        # None, not "", where the file predates the flags: "" means none fired.
-        "flags": p.inputs.get("flags") if p else None,
+        "lines_sha256": lines_digest(lines),
         "bands": bands,
         "unbanded": [{"index": int(r["index"]), "y0": r["vpos"],
                       "y1": r["vpos"] + r["height"], "text": r.get("text") or ""}
                      for r in unbanded],
-        "zones": zones,
         "lines": lines,
     }
 
@@ -254,8 +281,23 @@ def loose(ref: str, zones: list[dict], lines: list[dict], root: Path = Path(".")
     return sorted(out, key=lambda o: o["y0"])
 
 
-def _edit_errors(v: dict, base: dict, cfg: dict) -> list[dict]:
-    """Everything wrong with the verdict before it is applied."""
+def unlined(ref: str, zones: list[dict], lines: list[dict], root: Path = Path("."),
+            omits: list[dict] = ()) -> list[dict]:
+    """Print inside a zone and in no line, `{x0, y0, x1, y1}`: `lines.missing_print` over the
+    page as `zones` and `lines` would have it, less the ink `omits` say is no type."""
+    from .corrections import ink_excuse
+    from .lines import _band_zone, missing_print
+    from .refs import DISCARD_ZONES
+    return [{"x0": int(b["hpos"]), "y0": int(b["vpos"]), "x1": int(b["hpos"] + b["width"]),
+             "y1": int(b["vpos"] + b["height"])}
+            for b in missing_print(ref, root, OCR_STORE, recs=lines)
+            if (z := _band_zone(b, zones)) and z not in DISCARD_ZONES
+            and not ink_excuse(b, list(omits))]
+
+
+def _edit_errors(v: dict, base: dict, cfg: dict, added: list[dict]) -> list[dict]:
+    """Everything wrong with the verdict before it is applied, but what its line edits are
+    held to (`line_review.rows`). `added` are the lines those add, numbered below 0."""
     errors: list[dict] = []
 
     def err(rule: str, detail: str):
@@ -269,13 +311,11 @@ def _edit_errors(v: dict, base: dict, cfg: dict) -> list[dict]:
     if rev.get("file") != base["file"]:
         err("wrong-file", f"reviewed {rev.get('file')!r}, not {base['file']}")
     if "bands_sha256" not in rev:
-        err("stale", "names no bands_sha256: it predates the bands digest, and "
-                     "`zones verdict --restamp` migrates a verdict that was fresh")
+        err("stale", "names no bands_sha256: review the page again")
         return errors
-    if rev.get("bands_sha256") != base["bands_sha256"]:
-        err("stale", f"reviewed bands with digest {str(rev.get('bands_sha256'))[:12]}…; "
-                     f"{base['file']}'s are now {base['bands_sha256'][:12]}… — the "
-                     "bands changed under the verdict, so its band numbers mean nothing")
+    if any(rev.get(k, base[k]) != base[k] for k in ("bands_sha256", "lines_sha256")):
+        err("stale", f"the zones or the lines of {base['file']}'s page have changed under the "
+                     "verdict, so its numbers mean nothing: review the page again")
         return errors
     n = len(base["zones"])
     if v.get("bands") != n:
@@ -283,12 +323,13 @@ def _edit_errors(v: dict, base: dict, cfg: dict) -> list[dict]:
 
     labels = set(zc.types_by_label(cfg))
     member = {}
-    for r in base["lines"]:
+    lines = [*base["lines"], *added]
+    for r in lines:
         i = line_band(r, base["zones"])
         member[int(r["index"])] = i
     openers = set()
     for i in range(n):
-        mine = sorted((r for r in base["lines"] if member[int(r["index"])] == i), key=_cy)
+        mine = sorted((r for r in lines if member[int(r["index"])] == i), key=_cy)
         if mine:
             openers.add(int(mine[0]["index"]))
 
@@ -305,7 +346,15 @@ def _edit_errors(v: dict, base: dict, cfg: dict) -> list[dict]:
             err("op", f"{at}: op must be one of {', '.join(OPS)}")
             continue
         op = e["op"]
+        if op in line_review.FIELDS and "lines_sha256" not in rev:
+            err("stale", f"{at} ({op}): `reviewed` names no lines_sha256, so no line number "
+                         "can be trusted")
+            continue
         want = {"op", "why", *FIELDS[op]}
+        if op == "split" and "y0" in e:
+            want = {"op", "why", "y0", "label"}
+        if op == "move-line":
+            want |= {s for s in line_review.SIDES if s in e}
         for f in sorted(set(e) - want):
             err("field", f"{at} ({op}): {f!r} is not one of its fields")
         for f in sorted(want - set(e)):
@@ -318,8 +367,16 @@ def _edit_errors(v: dict, base: dict, cfg: dict) -> list[dict]:
             if not isinstance(b, int) or isinstance(b, bool) or not 1 <= b <= n:
                 err("band-range", f"{at} ({op}): band {b!r} is not 1..{n}")
                 continue
-        if "line" in FIELDS[op]:
-            ln = e.get("line")
+        if op in line_review.FIELDS:
+            continue
+        ln = e.get("line")
+        if op == "split" and "y0" in e:
+            ln = next((int(r["index"]) for r in added if r["vpos"] == e["y0"]), None)
+            if ln is None:
+                err("line-range", f"{at} ({op}): no line this verdict adds has its top at "
+                                  f"y {e['y0']!r}")
+                continue
+        elif "line" in FIELDS[op]:
             if not isinstance(ln, int) or isinstance(ln, bool) or ln not in member:
                 err("line-range", f"{at} ({op}): line {ln!r} is not a line of the page")
                 continue
@@ -340,7 +397,6 @@ def _edit_errors(v: dict, base: dict, cfg: dict) -> list[dict]:
                 err("conflict", f"{at}: band {b} is merged twice")
             merged.add(b)
         elif op == "split":
-            ln = e["line"]
             if member[ln] is None:
                 err("conflict", f"{at}: line {ln} is in no band; absorb it instead")
             elif ln in openers:
@@ -349,7 +405,6 @@ def _edit_errors(v: dict, base: dict, cfg: dict) -> list[dict]:
                 err("conflict", f"{at}: two splits at line {ln}")
             split_at.add(ln)
         elif op == "absorb":
-            ln = e["line"]
             if member[ln] is not None:
                 err("conflict", f"{at}: line {ln} is in band {member[ln] + 1} already")
             if ln in absorbed:
@@ -414,14 +469,15 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
 
     `inherited` are zone errors the rule's own file already carries, which an edit
     did not introduce and the verdict is not failed for; `zones` is the applied
-    result, `None` wherever an error stopped it being computed. `open` is text the
-    applied bands still leave out, which fails nothing here and holds the page from
-    `zones publish`.
+    result, `None` wherever an error stopped it being computed. `lines` are the page's lines
+    with the verdict's fixes on them, `rows` those fixes and `omits` the ink it calls no type.
+    `open` is text the applied bands still leave out, which fails nothing here and holds the
+    page from `zones publish`; `unlined` is print in a band and in no line.
     """
     ref = norm_ref(ref)
     cfg = cfg or zc.load_config(root)
     rec = {"ref": ref, "errors": [], "inherited": [], "verdict": None, "zones": None,
-           "base": None, "open": []}
+           "base": None, "open": [], "lines": [], "rows": [], "omits": [], "unlined": []}
     try:
         v = load(ref, root)
     except ValueError as e:
@@ -436,17 +492,33 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
         return rec
     rec["verdict"] = v
     try:
-        base = baseline(ref, root)
+        rev = v.get("reviewed")
+        base = baseline(ref, root, rev if isinstance(rev, dict) else None)
     except Missing as e:
         rec["errors"].append({"rule": "no-baseline", "detail": str(e)})
         return rec
     rec["base"] = base
-    rec["errors"] = _edit_errors(v, base, cfg)
-    if rec["errors"]:
-        return rec
-    got = apply(base["zones"], base["lines"], v.get("edits") or [])
+    edits = v.get("edits") if isinstance(v.get("edits"), list) else []
+    said = [(k, e) for k, e in enumerate(edits, 1)
+            if isinstance(e, dict) and e.get("op") in line_review.FIELDS]
     from .lines import ink_mask
     ink = ink_mask(zmod.scan_for(ref, root))
+    added = [{"index": -k, "vpos": e["y0"], "height": e["y1"] - e["y0"]} for k, e in said
+             if e["op"] == "add-line" and all(isinstance(e.get(y), int) for y in ("y0", "y1"))]
+    rec["errors"] = _edit_errors(v, base, cfg, added)
+    if not rec["errors"] and said:
+        rows, rec["omits"], wrong = line_review.rows(ref, said, base["lines"], root, ink)
+        rec["errors"] = [{"rule": "line", "detail": w} for w in wrong]
+        size = list(zmod.raster_size(ref, root))
+        rec["rows"] = [{**r, "by": "model", "page": size} for r in rows]
+    if rec["errors"]:
+        return rec
+    tops = {r["vpos"]: r["index"] for r in added}
+    got = apply(base["zones"], [*base["lines"], *added],
+                [{**e, "line": tops[e["y0"]]} if e["op"] == "split" and "y0" in e else e
+                 for e in edits if e["op"] not in line_review.FIELDS])
+    rec["lines"] = base["lines"] if not rec["rows"] else page_lines(
+        alto_for_lines(ref, root, OCR_STORE), root, ref=ref, rows=[*base["rows"], *rec["rows"]])
     geo = _geometry(ref, root, cfg, ink)
     before = {(e["rule"], e["detail"]) for e in zmod.zone_list_errors(base["zones"], cfg, *geo)}
     for e in zmod.zone_list_errors(got, cfg, *geo):
@@ -457,7 +529,8 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
     rec["zones"] = got
     rec["open"] = [(f"line {o['line']}" if o["line"] is not None else "ink")
                    + f" at {o['y0']}-{o['y1']}"
-                   for o in loose(ref, got, base["lines"], root, cfg, geo[2], ink)]
+                   for o in loose(ref, got, rec["lines"], root, cfg, geo[2], ink)]
+    rec["unlined"] = unlined(ref, got, rec["lines"], root, rec["omits"])
     return rec
 
 
@@ -480,41 +553,10 @@ def fresh(ref: str, root: Path = Path(".")) -> bool:
     """Whether a verdict exists and names the rule's bands as they now are."""
     try:
         v = load(ref, root)
-        base = baseline(ref, root)
+        rev = (v if isinstance(v, dict) else {}).get("reviewed") or {}
+        base = baseline(ref, root, rev)
     except (ValueError, Missing):
         return False
-    if not isinstance(v, dict):
-        return False
-    return (v.get("reviewed") or {}).get("bands_sha256") == base["bands_sha256"]
+    return (rev.get("bands_sha256") == base["bands_sha256"]
+            and rev.get("lines_sha256", base["lines_sha256"]) == base["lines_sha256"])
 
-
-def restamp(ref: str, root: Path = Path("."), commit: bool = False) -> str:
-    """Migrate one verdict to the bands digest, where it is fresh by the old one.
-
-    Only a verdict naming the rule file's current whole-file sha256 was checked against
-    exactly these bands. Anything else is left as it is. Returns what happened.
-    """
-    ref = norm_ref(ref)
-    try:
-        v = load(ref, root)
-    except ValueError:
-        return "unreadable"
-    if not isinstance(v, dict):
-        return "no verdict"
-    rev = v.get("reviewed") or {}
-    if "bands_sha256" in rev:
-        return "already"
-    try:
-        base = baseline(ref, root)
-    except Missing:
-        return "no rule file"
-    if rev.get("sha256") != base["sha256"]:
-        return "stale"
-    if commit:
-        v["reviewed"] = {"file": rev.get("file"), "bands_sha256": base["bands_sha256"]}
-        p = verdict_path(ref, root)
-        tmp = p.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(v, ensure_ascii=False, indent=1) + "\n",
-                       encoding="utf-8")
-        tmp.replace(p)
-    return "restamped"

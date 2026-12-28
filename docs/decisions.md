@@ -55,7 +55,7 @@ the pilot set (fig. 213's 27-line gloss list), i.e. the worst page to have
 unexamined. Read through in 2026-08 and corrected in six places. **Every page in
 `gt/ocr/` now has a proposal**, so the state is closed rather than merely rare —
 but the shape that produced it is not, and a `gt`-with-no-proposal page is
-invisible to `ocr pages`, which reports the store rather than the review
+invisible to the store's page list, which reports the store rather than the review
 directory.
 
 What that page settled is worth more than its six corrections: **`gt/ocr/` and the
@@ -111,7 +111,7 @@ the paper does. `1-053` reached restored ground truth missing a two-line closing
 paragraph, found only because the footnote-marker check reported a marker whose
 body reference did not exist.
 
-`harness reading gaps PP-NNN` is the detector: row-wise ink off the raster, masked
+`harness lines gaps PP-NNN` is the detector: row-wise ink off the raster, masked
 by the existing line boxes *and* by `gt/fig/` zones, contiguous bands reported with
 measured geometry. It found **three** of the 20 restored pages and was silent on
 the other seventeen. All three are now repaired and the corpus reports **zero**:
@@ -154,17 +154,18 @@ And it was used **once**, on three pages, in its entire life: the orchestration
 doc that should have invoked it never mentioned it, so the route depended on a
 human remembering this file.
 
-What replaces it is a store and an editor. `gt/lines/` holds boxes a human drew
+What replaced it is a store and an editor (since 2026-12-27 the store holds every kind of
+line fix, an agent's too: `harness/fixes.py`). `gt/lines/` holds boxes a human drew
 over ink the segmenter left unboxed, in raster coordinates, folded into every
 page's lines by `lines.page_lines` — so a correction is reachable whichever store
-answers for the page. `harness reading add` is where one is given its box, or rules
+answers for the page. `harness lines add` is where one is given its box, or rules
 that a band is not a line at all; it draws and never keys, because the text of a
 recovered line is adjudicated in `reading review` and written by `restore` like any
 other line's. The three lines `adopt-gap` did create stay exactly as they are:
 ratified, adjudicated ALTO. The mechanism died; the data stands.
 
 The same census forced the two ink checks apart. `zones check --ink` asks whether
-ink is inside any zone; `reading gaps` asks whether *in-zone* ink is inside any line.
+ink is inside any zone; `lines gaps` asks whether *in-zone* ink is inside any line.
 They had been sharing one exemption file, so a band ruled "scanner smudge" while
 zoning — a claim about what the zoning need not cover — also stopped the line
 check from ever reporting that strip again. A folio dropped inside a
@@ -1213,7 +1214,7 @@ silent — the shape `reading witness` refuses outright, one verb over.
 
 **The default was sized to the census, and that was the wrong measure.** The first
 replacement put `gt/ocr` where the view had been, because every page was restored.
-But the `ocr` group's verbs are used while a page has *only* a machine reading — a
+But the `lines` group's verbs are used while a page has *only* a machine reading — a
 fresh book has no `gt/ocr/` when `lines`, `crops`, `review` and `restore` are
 running, and `restore` needs `mz/ocr/` as its skeleton. So the group defaults to
 `mz`, the library takes no default at all, and the readers of the loop's output
@@ -1221,7 +1222,7 @@ name `gt/ocr/`. A default follows the lifecycle stage a verb runs at, not what t
 finished corpus happens to hold; the census is evidence that a blend has stopped
 firing, never for what a default should be.
 
-**The baked line→zone association was the same defect in the ALTO.** `ocr predict`
+**The baked line→zone association was the same defect in the ALTO.** `lines predict`
 wrote the keyed zones in as labelled regions, and `restore` copied that skeleton
 into `gt/ocr/` — so the ratified store held 717 pages of `TAGREFS` while two
 docstrings said it held none. Every consumer had already gone back to geometry for
@@ -1229,7 +1230,7 @@ the reason `generate._assign` records: the bands may have been cut since the
 blocks were written. Measured before the labels were removed: 30,026 lines agreed
 with containment and 16 did not, on two pages, every one a band re-labelled or
 added since prediction — the staleness exactly. `page_lines` derives `zone` by
-containment for every record now, `ocr predict` writes bare lines, and
+containment for every record now, `lines predict` writes bare lines, and
 `tools/flatten_ocr.py` gave every earlier page the same shape, refusing on any
 drift in line ids, boxes or text.
 
@@ -1631,7 +1632,7 @@ form was most likely to suffer from.
 
 The pages are paired by their text for the same reason a line is: copy B
 scanned two of its pages twice, and a fixed offset would compare a page with its
-neighbour and report nothing. `ocr pair` names a page that matches two (`1-058`,
+neighbour and report nothing. `reading pair` names a page that matches two (`1-058`,
 `1-059`, and the title page the book prints twice) and leaves the choice to the
 editor's `map`.
 
@@ -1838,7 +1839,7 @@ each pointed at the line two after it, for seven weeks. Nothing noticed: `restor
 refused the page, and the review editor would have shown the wrong text against
 each line. The cure was the rule this kept out of reach: **an act that moves a line
 moves its keys, in the same act, joined by `@ID`** (`line_order.rekey`). `restore`,
-`reading split` and `reading move` all do it.
+`lines split` and `lines move` all do it.
 
 **One numbering per page, whichever store is read.** `reading review` and `reading witness`
 read `mz/` by default, even on a checked page, because it is the independent
@@ -1930,7 +1931,7 @@ and that zones must be discernible from the scan alone.
 
 **The scan route is the general one.** `zones propose` reads the rows of a PDF's text
 layer, which the *Materials* have; a score of it says nothing about a book without one.
-`zones predict` and `ocr predict` read the raster, and the review agent corrects them
+`zones predict` and `lines predict` read the raster, and the review agent corrects them
 over the page image.
 
 **Measured on *The Chukchee*'s held-out pages.** The segmenter alone is wrong on 37 of

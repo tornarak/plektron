@@ -113,7 +113,7 @@ finish.
      the others (capitals, `н п ӈ и`, `ð ѵ һ`, `І l`, the circumflex and breve). The prose rules and the ending priors below still say what the
      letter is when the ink is broken; the key is the intact print.
    - **The running head, folio and signature cannot be zoomed** (the verb refuses
-     apparatus). Read them off `uv run harness reading numbered REF`.
+     apparatus). Read them off `uv run harness lines numbered REF`.
 4. **`uv run harness reading lookup --for REF Q …` again, once, with every
    native form as you read it off the scan** — not as the copies spell it. The
    first lookup asks with the copies' misreadings, and a misreading outside the

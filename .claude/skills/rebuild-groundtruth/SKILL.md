@@ -27,7 +27,7 @@ readers, this one by whoever dispatches them, and neither repeats the other.
 why each refusal exists, what the two templates carry, and what to check when the
 batch returns. In short:
 
-    uv run harness ocr predict PP-NNN ...     in the parent — it wants the GPU
+    uv run harness lines predict PP-NNN ...     in the parent — it wants the GPU
     uv run harness reading queue PP-NNN ...       validates, writes the queue, prints
                                               THE prompt
     …spawn one groundtruth-reader per page with that prompt, unedited and

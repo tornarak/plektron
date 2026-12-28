@@ -56,8 +56,9 @@ STEP = "harness zones propose"
 LABEL = "region segmentation by rule, off the text layer"
 ID_PREFIX = "rule_"
 OCR_STORE = "mz/ocr"
-#: The only producer whose rows this rule reads: the PDF's text layer.
-TEXT_LAYER_STEP = "harness ocr import"
+#: The only producer whose rows this rule reads: the PDF's text layer, under the command's
+#: name now and the one the files made before 2026-12-27 record.
+TEXT_LAYER_STEPS = ("harness lines import", "harness ocr import")
 
 HEAD = "RunningTitleZone"
 P = "MainZone-P"
@@ -569,7 +570,7 @@ def skip_reason(ref: str, root: Path, splits: dict, force: bool) -> str:
     if not src.exists():
         return "no text layer in mz/ocr"
     p = provenance.read_producer(src)
-    if p is None or p.step != TEXT_LAYER_STEP:
+    if p is None or p.step not in TEXT_LAYER_STEPS:
         return (f"mz/ocr is not the text layer (written by "
                 f"{p.step if p else 'an unrecorded producer'})")
     if not force and zmod.has_zones(ref, root, zmod.MZDIR):
@@ -649,79 +650,6 @@ def propose(ref: str, root: Path = Path("."), cfg: dict | None = None,
         tree.write(str(tmp), xml_declaration=True, encoding="UTF-8", pretty_print=True)
         tmp.replace(dest)
     return row, unzoned
-
-
-def discard(ref: str, root: Path = Path("."), cfg: dict | None = None,
-            commit: bool = False, splits: dict | None = None,
-            parallel: bool = False) -> dict:
-    """Relabel a saved `gt/zones/` page's Chukchi body bands as DiscardZone.
-
-    The same measurement `derive` applies to `mz/zones/` (`chukchi_bands`). Every other
-    band is left as saved. Under `commit` the page goes through `save_zones`, so it gets
-    `.prev` and a journal line like any save.
-    """
-    from .lines import ink_mask, page_lines
-
-    ref = norm_ref(ref)
-    cfg = cfg or zc.load_config(root)
-    splits = zmod.load_splits(root) if splits is None else splits
-    row = {"ref": ref, "stream_y": "", "relabelled": "", "skipped": ""}
-    if DISCARD not in {x["label"] for x in cfg["types"]}:
-        row["skipped"] = f"this text declares no {DISCARD}"
-        return row
-    if not zmod.has_zones(ref, root):
-        row["skipped"] = "no gt/zones file"
-        return row
-    why = skip_reason(ref, root, splits, force=True)
-    if why:
-        row["skipped"] = why
-        return row
-    recs = page_lines(alto_for_lines(ref, root, OCR_STORE), root, ref=ref)
-    measure = int(zc.part_spec(cfg, ref)["measure"])
-    x0 = row_column(recs, measure, float(cfg["width_tolerance_px"]))
-    if x0 is None:
-        row["skipped"] = "no full-width row to measure the column off"
-        return row
-    got = derive(recs, x0, measure, ink_mask(zmod.scan_for(ref, root)), cfg)
-    if not got.stream_ys:
-        row["skipped"] = "no stream rule"
-        return row
-    row["stream_y"] = " ".join(str(y) for y in got.stream_ys)
-
-    zones = zmod.read_zones(ref, root)
-    # A saved Other band is a parallel block where the rule found one in it:
-    # most of its height inside one of the rule's parallel bands.
-    blocks = [b for b in got.bands if b.get("parallel")]
-    native = frozenset(
-        i for i, z in enumerate(zones) if parallel and z["label"] == OTHER
-        and any(min(z["y1"], b["y1"]) - max(z["y0"], b["y0"])
-                > (z["y1"] - z["y0"]) / 2 for b in blocks))
-    hit = []
-    for i in chukchi_bands(zones, got.stream_ys, native):
-        hit.append(f"{i + 1}:{zones[i]['label']}")
-        zones[i]["label"] = DISCARD
-    row["relabelled"] = " ".join(hit)
-    if commit and hit:
-        zmod.save_zones(ref, [{k: z[k] for k in ("label", "x0", "y0", "x1", "y1", "id")
-                               if k in z} for z in zones], root)
-    return row
-
-
-def discard_many(refs: list[str], root: Path = Path("."), commit: bool = False,
-                 tick=None, parallel: bool = False) -> list[dict]:
-    cfg = zc.load_config(root)
-    if "text_rule" not in cfg:
-        raise zc.ConfigError(
-            f"{zc.config_path(root)} has no text_rule block: this text's zones "
-            "were never calibrated to be derived off a text layer")
-    splits = zmod.load_splits(root)
-    rows = []
-    for ref in refs:
-        rows.append(discard(ref, root, cfg, commit=commit, splits=splits,
-                            parallel=parallel))
-        if tick:
-            tick()
-    return rows
 
 
 def propose_many(refs: list[str], root: Path = Path("."), commit: bool = False,

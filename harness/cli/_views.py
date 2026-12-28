@@ -39,7 +39,7 @@ def register(cli):
 def _farm_arg(p, pool):
     """The farm selector, identical on both actions.
 
-    A **positional**, never `--only`, which means "line indices" throughout `ocr`: one
+    A **positional**, never `--only`, which means "line indices" throughout `lines`: one
     meaning per flag name.
 
     "Everything" is `--all` and must be *said*, never implied by a bare invocation: on

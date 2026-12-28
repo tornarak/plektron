@@ -539,9 +539,7 @@ RENAMED_VERBS = {
     "seam": "ruling answer page_join REF --set ruling=fresh",
     "header": "tei header",
     "ledger": "tei ledger",
-    "pages": "ocr pages",
-    "lines": "ocr lines REF  (--gaps/--crops/--sheets/--blot are now `reading gaps`/"
-             "`ocr crops`/`reading sheets`/`ocr blot`; --adopt-gap is `reading add`)",
+    "pages": "corpus state --all  (its `ocr` and `stage` columns)",
     "zoom": "reading zoom REF",
     "review": "reading edit [REF]",
     "restore": "reading accept REF",
@@ -568,16 +566,13 @@ RENAMED_FLAGS = {
     ("zones", "--remap-model"): "train remap zones",
     ("zones", "--remark-eval"): "train remark-eval zones",
     ("zones", "--delete"): "zones delete REF",
-    ("zones", "--diff"): "zones diff [REF]",
+    ("zones", "--diff"): "train diff zones [REF]",
     ("zones", "--paragraphs"): "zones paragraphs [REF]",
     ("zones", "--blot"): "views build w-figs-blotted",
     ("zones", "--ink"): "zones check --ink",
     ("zones", "--lines"): "zones check --lines",
     ("zones", "--from"): "zones check --store gt|mz",
     ("ocr", "--ref"): "reading corrections PP-NNN [PP-NNN ...]  (or --all)",
-    # `{action}` is filled in from what was typed: a group-wide flag rename has no
-    # single action to name.
-    ("ocr", "--from"): "ocr {action} --store gt|mz",
     ("lexicon", "--native"): "reading counts native",
     ("lexicon", "--marks"): "reading counts marks",
     ("lexicon", "--suffixes"): "reading counts suffixes",
@@ -633,15 +628,15 @@ RENAMED_ACTIONS = {
     # The page-reading commands, one group since 2026-12-27.
     ("ocr", "grep"): "text grep PATTERN  (every book, every page; the lines as printed: "
                      "--print)",
-    ("ocr", "gaps"): "reading gaps",
-    ("ocr", "split"): "reading split",
-    ("ocr", "move"): "reading move",
-    ("ocr", "box"): "reading box",
-    ("ocr", "omit"): "reading omit",
+    ("ocr", "gaps"): "lines gaps",
+    ("ocr", "split"): "lines split",
+    ("ocr", "move"): "lines move",
+    ("ocr", "box"): "lines box",
+    ("ocr", "omit"): "lines omit",
     ("ocr", "queue"): "reading queue",
     ("ocr", "claim"): "reading claim",
     ("ocr", "reconcile"): "reading reconcile",
-    ("ocr", "numbered"): "reading numbered",
+    ("ocr", "numbered"): "lines numbered",
     ("ocr", "sheets"): "reading sheets",
     ("ocr", "calls"): "reading calls",
     ("ocr", "zoom"): "reading zoom",
@@ -654,6 +649,25 @@ RENAMED_ACTIONS = {
     ("reading", "triage"): "reading doubts",
     ("reading", "review"): "reading edit  (a plain list: `reading doubts`)",
     ("reading", "restore"): "reading accept  (a line of a finished page: `reading answer`)",
+    # The commands over a page's lines, one group since 2026-12-27.
+    ("ocr", "lines"): "lines list",
+    ("ocr", "text"): "lines text",
+    ("ocr", "crops"): "lines crops",
+    ("ocr", "blot"): "lines blot",
+    ("ocr", "predict"): "lines predict",
+    ("ocr", "import"): "lines import",
+    ("ocr", "pages"): "corpus state --all  (its `ocr` and `stage` columns)",
+    ("ocr", "pair"): "reading pair",
+    ("reading", "gaps"): "lines gaps",
+    ("reading", "numbered"): "lines numbered",
+    ("reading", "split"): "lines split",
+    ("reading", "move"): "lines move",
+    ("reading", "box"): "lines box",
+    ("reading", "add"): "lines add",
+    ("reading", "omit"): "lines omit",
+    ("zones", "verdict"): "zones check",
+    ("zones", "mark"): "train mark zones",
+    ("zones", "diff"): "train diff zones",
     ("ocr", "corrections"): "reading corrections",
     ("ocr", "clean"): "reading accept",
     ("reading", "clean"): "reading accept  (the images go with the page; `reading calls "
@@ -662,7 +676,7 @@ RENAMED_ACTIONS = {
     ("ocr", "order"): "reading queue --order",
     ("ocr", "drift"): "reading check --text",
     ("ocr", "diff"): "reading witness",
-    ("ocr", "edit"): "reading add",
+    ("ocr", "edit"): "lines add",
     ("lexicon", "lookup"): "reading lookup",
     ("lexicon", "conflicts"): "reading check --text",
     ("lexicon", "native"): "reading counts native",
@@ -753,7 +767,7 @@ def check_renamed(argv: list[str], surface: dict[tuple[str, str], set[str]]
 
     Runs before the parser. Only the first match is reported.
 
-    **A retired flag is reported even when a live action was named (`ocr lines --from`),
+    **A retired flag is reported even when a live action was named (`zones check --from`),
     but only if it is not a flag of that action**: `--ink` and `--lines` are retired
     spellings under `zones` *and* live flags of `zones check`.
 
@@ -786,7 +800,7 @@ def check_renamed(argv: list[str], surface: dict[tuple[str, str], set[str]]
 def die_renamed(new: str) -> int:
     print(f"That spelling is gone. This is now:\n\n    harness {new}\n\n"
           "The verbs are two-tier since the reorganization: a group "
-          "(tei/ocr/reading/zones/lexicon/find/corpus) then an action. "
+          "(leaf/lines/zones/reading/ruling/tei/corpus) then an action. "
           "`harness --help`, or harness/VERBS.md for the full reference.",
           file=sys.stderr)
     return 2

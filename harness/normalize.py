@@ -519,7 +519,7 @@ def _folds_apply(p: Path, root: Path) -> bool:
         return True
 
 
-#: An ALTO file's `<Description>` is provenance: `ocr import` records there the folds it
+#: An ALTO file's `<Description>` is provenance: `lines import` records there the folds it
 #: applied, from and to, so **no fold may run over it**.
 _ALTO_DESCRIPTION = re.compile(r"<Description>.*?</Description>", re.S)
 

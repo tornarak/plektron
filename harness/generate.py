@@ -1835,7 +1835,7 @@ def build(ref: str, root: Path = Path("."),
         body.extend(held)
         held.clear()
 
-    #: Columns a human ruled deliberately not transcribed (`reading omit`), each set
+    #: Columns a human ruled deliberately not transcribed (`lines omit`), each set
     #: as a <gap> at the first band it stands in.
     from .corrections import untranscribed
     omitted = untranscribed(ref, root)

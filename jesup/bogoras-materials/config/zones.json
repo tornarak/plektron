@@ -68,7 +68,7 @@
   },
 
   "text_rule": {
-    "_about": "What `harness zones propose` reads (harness/zones_rule.py): the thresholds of the rule that zones this book off its text layer's rows. Measured with `ocr lines` over the 451 text pages of mz/ocr/ (2026-11-07). A row's box is a font-metric one, not ink.",
+    "_about": "What `harness zones propose` reads (harness/zones_rule.py): the thresholds of the rule that zones this book off its text layer's rows. Measured with `lines list` over the 451 text pages of mz/ocr/ (2026-11-07). A row's box is a font-metric one, not ink.",
     "_provenance": {
       "head_max_y": "The first row's top lies in 400-699 on 449 of the 451 text pages; the two others are chapter openers (1-015, 1-021), first row 2156+. The first body row is never above 745.",
       "foot_max_w": "The signature (`16`, 1-177) and the chapter-foot folio (`I`, 1-021) are 46-91 px wide; a heading number (`26.`, `44.`) is 141-145 px but is never a page's last row.",

@@ -367,7 +367,7 @@ def build_context(ref: str, root: Path = Path("."),
     recs = page_lines(ocr, root)
     # **The flags fire over the body text alone** (`text.Book.body`): a caption is read in
     # `gt/fig/`, and the running head and signature line are the printer's. They are
-    # excluded here and never in `ocr predict`, which would lose the OCR's only record of
+    # excluded here and never in `lines predict`, which would lose the OCR's only record of
     # the printed folio.
     #
     # Broken words are whole there, or `direc`/`tions` would be reported as words no

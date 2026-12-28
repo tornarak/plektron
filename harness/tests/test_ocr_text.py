@@ -1,4 +1,4 @@
-"""The reading verb over the ALTO stores' text: `ocr text`."""
+"""The reading verb over the ALTO stores' text: `lines text`."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ def run(*argv):
 
 
 def test_text_is_plain_lines_and_one_page_carries_no_heading():
-    out = run("ocr", "text", "1-042", "--store", "gt")
+    out = run("lines", "text", "1-042", "--store", "gt")
     lines = out.splitlines()
     assert not any(line.startswith("# ") for line in lines)
     assert "BOGORAS, THE CHUKCHEE." in lines
@@ -27,19 +27,19 @@ def test_text_is_plain_lines_and_one_page_carries_no_heading():
 
 
 def test_several_pages_each_carry_their_ref():
-    out = run("ocr", "text", "1-042", "1-043", "--store", "gt")
+    out = run("lines", "text", "1-042", "1-043", "--store", "gt")
     assert [ln for ln in out.splitlines() if ln.startswith("# ")] == ["# 1-042",
                                                                      "# 1-043"]
 
 
 def test_the_dump_and_the_line_table_are_the_same_reading():
-    """`ocr text` is `ocr lines` with the geometry taken off."""
-    dumped = run("ocr", "text", "1-042", "--store", "gt").splitlines()
-    table = json.loads(run("ocr", "lines", "1-042", "--store", "gt", "--json"))
+    """`lines text` is `lines list` with the geometry taken off."""
+    dumped = run("lines", "text", "1-042", "--store", "gt").splitlines()
+    table = json.loads(run("lines", "list", "1-042", "--store", "gt", "--json"))
     kept = [rec["text"] for rec in table if rec["text"].strip()]
     assert dumped == kept
 
 
 def test_naming_no_page_is_an_error_rather_than_a_sweep(capsys):
-    assert main(["ocr", "text"]) == 2
+    assert main(["lines", "text"]) == 2
     assert "--all" in capsys.readouterr().err

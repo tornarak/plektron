@@ -21,7 +21,7 @@ figure box and not a pixel more, since body text sits hard against an inset figu
 (`1-283`). Captions go with the pictures; they live in `gt/fig/`.
 
 **Every line `blla` finds is kept.** Junk in a draft is visible to the human reading it; a
-dropped line is a hole that no detector sees. `reading gaps` and `zones check --ink` ask which
+dropped line is a hole that no detector sees. `lines gaps` and `zones check --ink` ask which
 lines and bands disagree.
 
 ## What work remains is read off `mz/ocr/`, not off an input
@@ -266,7 +266,8 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
             rec_model: str | Path = DEFAULT_REC_MODEL,
             device: str = "auto", batch_size: int = REC_BATCH,
             line_workers: int = REC_LINE_WORKERS) -> dict:
-    """Segment lines, recognize them, and write ALTO into `mz/ocr/`.
+    """Segment lines, recognize them, and write ALTO into `mz/ocr/`: `kept` says why not, or
+    what is odd about it (`fixes.settle`), and `unfit` how many fixes no longer fit.
 
     A loaded model may be passed in, but then its sha must come with it: an empty
     `sha256` in the file would read as recorded and say nothing.
@@ -330,13 +331,13 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
     kv = provenance.kraken_version()
     steps = [
         provenance.kraken_step(provenance.Producer(
-            step="harness ocr predict", label="baseline segmentation",
+            step="harness lines predict", label="baseline segmentation",
             kind="model", version=kv, model=str(seg_model), sha256=seg_sha,
             device=dev,
             inputs={"raster": f"{Z.BLOTDIR}/{stem_for(ref, root)}.png"}),
             ident="harness-ocr-predict-lines"),
         provenance.kraken_step(provenance.Producer(
-            step="harness ocr predict", label=REC_LABEL,
+            step="harness lines predict", label=REC_LABEL,
             kind="model", version=kv, model=str(rec_model), sha256=rec_sha,
             device=dev), ident="harness-ocr-predict-text"),
     ]
@@ -353,6 +354,11 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
     from lxml import etree
     tree = etree.fromstring(xml.encode("utf-8"))
     flatten_page(tree, ref)
+    from .fixes import settle, unfit
+    goes, said = settle(tree, ref, root)
+    if not goes:
+        return {"ref": ref, "path": str(alto_for(ref, root, MZDIR)), "lines": len(lines),
+                "chars": 0, "unfit": 0, "kept": said}
     xml = etree.tostring(tree, xml_declaration=True, encoding="UTF-8",
                          pretty_print=True).decode("utf-8")
 
@@ -364,7 +370,8 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
     tmp.replace(dest)
 
     chars = sum(len(t) for t in text)
-    return {"ref": ref, "path": str(dest), "lines": len(lines), "chars": chars}
+    return {"ref": ref, "path": str(dest), "lines": len(lines), "chars": chars,
+            "unfit": len(unfit(ref, root)), "kept": said}
 
 
 #: The one refusal of `predict_skip` that is a page not done, so the command fails on it.
@@ -389,7 +396,7 @@ def predict_skip(ref: str, root: Path = Path("."), force: bool = False,
     # must not replace it in silence.
     from .textlayer import imported
     if not force and imported(ref, root):
-        return "imported from the PDF's text layer (`ocr import`)"
+        return "imported from the PDF's text layer (`lines import`)"
     if not (Z.blot_dir(root) / f"{stem_for(ref, root)}.png").exists():
         return NO_BLOT
     if not force and recognized_by(ref, rec_sha, root):
@@ -457,7 +464,7 @@ _WORKER: dict = {}
 
 
 # kraken raises this once per recognition call. It is a property of the pinned
-# `models/blla.mlmodel`, not of any page (`VERBS.md`, `ocr predict`). Filtered in the pool's
+# `models/blla.mlmodel`, not of any page (`VERBS.md`, `lines predict`). Filtered in the pool's
 # workers alone: a child's stderr goes straight to the terminal and breaks the progress
 # bar, where rich catches the serial path's (`.claude/rules/zones.md`). Defined in `zones`,
 # which filters it too and may not import this module.
@@ -715,15 +722,14 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         # Counted from the store, to compare with what `ketos compile` reports. Empty
         # lines are excluded because `--skip-empty-lines` is kraken's default.
         #
-        # **`src: "corr"` lines are counted apart and do not train**: until its text
-        # is laid into `gt/ocr/`, `page_lines` appends it at read time and it is
-        # *not* in the ALTO `ketos compile` reads.
+        # **`src: "corr"` lines are counted apart and do not train**: added since and not
+        # read yet, they are not in the ALTO `ketos compile` reads.
         for rec in page_lines(alto_for(ref, root, GTDIR), root, ref):
-            text = (rec.get("text") or "").strip()
-            if not text:
-                continue
             if rec.get("src") == "corr":
                 corrections += 1
+                continue
+            text = (rec.get("text") or "").strip()
+            if not text:
                 continue
             lines[split] += 1
             chars[split] += len(text)
@@ -766,7 +772,7 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         "missing_blot": " ".join(missing),
         "base": base,
         "base_why": why,
-        "raster": "scans/w-figs-blotted/ — what `ocr predict` reads",
+        "raster": "scans/w-figs-blotted/ — what `lines predict` reads",
         "note": ("flags verified against `ketos --help` and kraken 7.0.3's own "
                  "source, not against a tutorial: -s/-d/--workers are "
                  "group-level, --resize implements only fail/union/new, and -e "
@@ -795,7 +801,7 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         rep["note"] += (f" {len(unmarked)} keyed pages carry no split mark and "
                         "are in neither list — run `train remark-eval ocr --commit`.")
     if corrections:
-        rep["note"] += (f" {corrections} ratified lines live in gt/lines/ rather "
-                        "than in the ALTO and cannot be compiled from it; they "
-                        "are excluded and counted, not silently folded in.")
+        rep["note"] += (f" {corrections} lines were added to these pages and are "
+                        "not read yet, so not in the ALTO: they are excluded and "
+                        "counted, not silently folded in.")
     return rep

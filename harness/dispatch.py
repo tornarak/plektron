@@ -212,10 +212,10 @@ def _refuse_unreadable(s: dict, r: str, root: Path) -> None:
         raise Unready(
             f"{r}: nothing in mz/ocr/ — an agent sent at it has no line indices to "
             f"key against and will stall or invent a numbering. "
-            f"Run `uv run harness ocr predict {r}` first, in the parent: it wants the "
+            f"Run `uv run harness lines predict {r}` first, in the parent: it wants the "
             "GPU, and several agents racing for it is slower than one loop. A text read "
-            f"off its PDF's own text layer wants `ocr import {r}` instead.")
-    # **A file is not a prediction.** `ocr predict` writes the ALTO whether or not the
+            f"off its PDF's own text layer wants `lines import {r}` instead.")
+    # **A file is not a prediction.** `lines predict` writes the ALTO whether or not the
     # segmenter found a baseline (`2-100`). Counted through `page_lines`, so lines a human
     # adopted in `gt/lines/` count.
     if not s["lines"]:
@@ -223,7 +223,7 @@ def _refuse_unreadable(s: dict, r: str, root: Path) -> None:
             f"{r}: mz/ocr/{stem_for(r, root)}.xml holds no lines — the segmenter found no "
             "baseline on this page, so a reader has nothing to key against. "
             f"Re-predicting gives the same answer; give each its box with `uv run "
-            f"harness reading add {r}`, then queue it.")
+            f"harness lines add {r}`, then queue it.")
 
 
 def build(ref: str, root: Path = Path("."), note: str | None = None) -> dict:
@@ -449,7 +449,7 @@ def _reading(doc: Path, agent: Path) -> Track:
 
 READING = _reading(DOC, AGENT)
 # `claim` writes nothing, so the verdict's presence means the agent came back.
-# Whether what it came back with is sound is `zones verdict`'s question.
+# Whether what it came back with is sound is `zones check`'s question.
 ZONING = Track("zoning", ZONE_DOC, ZONE_AGENT, ZONE_QUEUE, ZONE_CLAIMS,
                zoning_build, _verdict, done="reviewed", missing="CLAIMED, no verdict",
                prompt=zoning_prompt)
@@ -608,6 +608,10 @@ def claim(root: Path = Path("."), track: Track = READING) -> dict | None:
         return None
     ref, note = taken
     try:
+        # Its answers are about to hang on the lines' numbers.
+        if track.name == READING.name:
+            from .fixes import freeze
+            freeze(ref, root)
         block = track.build(ref, root, note or None)
         block["page_block"] = _project_line(root) + block["page_block"]
         return block

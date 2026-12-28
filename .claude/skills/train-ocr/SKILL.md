@@ -80,7 +80,7 @@ which is the direction nobody goes looking. `remark-eval` marks whole pages and
 
 **It trains on `scans/w-figs-blotted/`, the exact mirror of `train-figures`.**
 That track links the raw scan because the blot paints its target white; this one
-links the blot because the blot is what `ocr predict` reads. Same rule, opposite
+links the blot because the blot is what `lines predict` reads. Same rule, opposite
 conclusions: a model is trained on the raster it will be asked to read. A line
 polygon that runs up against an inset figure — `1-283` is the standing case — is
 dewarped with that figure's ink in it on the raw page and with white in it on
@@ -111,10 +111,9 @@ model that underperforms.
   count `ketos compile` prints against `assemble`'s `train_lines`/`eval_lines`.**
   They should differ by nothing: `assemble` already excludes the empty lines
   that `--skip-empty-lines` would drop.
-- **22 ratified lines are not in the ALTO.** A `gt/lines/` correction is a box a
-  human drew over ink the segmenter left unboxed; `lines.page_lines` appends it
-  at read time, so every other consumer in the harness sees it and
-  `ketos compile -f alto` cannot. `assemble` counts them apart as
+- **A line added to a checked page and not read yet is not in the ALTO.**
+  `lines.page_lines` appends it at read time, so every other consumer in the
+  harness sees it and `ketos compile -f alto` cannot. `reading answer` puts it in. `assemble` counts them apart as
   `corrections_excluded` rather than folding them into a total — this is the one
   place in the harness where taking the merged view would overstate the set, by
   exactly the lines somebody went out of their way to add.
@@ -190,7 +189,7 @@ since a recognizer's codec maps codepoints rather than named channels.
 
 Until then: copy the checkpoint into `models/text-rec/` by hand, **copy
 `train/text-rec/data/*.lst` beside it** (or nothing can say later which pages
-the model saw), and point `ocr predict --rec-model` at it. `train/` is pure
+the model saw), and point `lines predict --rec-model` at it. `train/` is pure
 scratch and `assemble` clears it on every run.
 
 ## Do not

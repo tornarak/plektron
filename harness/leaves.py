@@ -1,6 +1,6 @@
 """What is on each leaf, before anything is read: its kind, its pictures, its captions.
 
-**The first model pass on a scan.** `ocr predict` and `zones predict` read a raster with
+**The first model pass on a scan.** `lines predict` and `zones predict` read a raster with
 the pictures painted out, so a picture nobody boxed is read as type. A `leaf-reader` agent
 looks at the leaf (`review/PP-NNN/grid.png`: the scan under a ruler, `mz/fig/`'s boxes
 numbered) and writes `review/PP-NNN/leaf.json`, `#llm`. Two things come of it:

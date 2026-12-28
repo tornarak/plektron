@@ -19,9 +19,10 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | path | what | written by |
 |---|---|---|
 | `scans/` | 832 rasters at 300 dpi, bitonal where the page has no photograph, each carrying a PNG `tEXt` chunk naming the PDF it was cut from. **Derived** from `pdfs/`, not in git | `scans extract --all --rasters DIR`, then `scans swap DIR` |
-| `gt/ocr/` | human ground truth — the pages a reader has been through and an adjudicator has signed. **Bare lines**: one unlabelled block a page, a line's zone derived by containment against `gt/zones/` on every read and never stored here. **The lines stand in reading order**, which is stored and never re-derived (`line_order.py`) | `reading restore --commit`, and a restored page's repairs: `reading split`, `reading move`, `reading box` |
-| `gt/lines/` | the **corrections overlay**: boxes a human drew over ink the segmenter left unboxed, per page, in raster coordinates, `+ gt/lines/_ink_exempt.json`. Folded into every page's lines by `lines.page_lines`, so a correction is reachable on the pages that have no ground truth at all. **Staging, for a page with ground truth**: `restore` lays each correction into `gt/ocr/` as a line and takes it out of here | `reading add` (geometry), `reading restore --commit` (into `gt/ocr/`) |
-| `mz/ocr/` | what the models emitted: lines from `blla`, text from CATMuS, the same bare-lines shape as `gt/ocr/` — `accept` copies this skeleton. Derived, ignored | `ocr predict` |
+| `gt/ocr/` | human ground truth — the pages a reader has been through and an adjudicator has signed. **Bare lines**: one unlabelled block a page, a line's zone derived by containment against `gt/zones/` on every read and never stored here. **The lines stand in reading order**, which is stored and never re-derived (`line_order.py`) | `reading restore --commit`, and a restored page's repairs: `lines split`, `lines move`, `lines box` |
+| `gt/lines/`, `llm/lines/` | a page's **line fixes**, the editor's and agents' (`fixes.py`): a line added, split, given another box or read in another place, one row each in `PAGE.json`, naming its line by its place in raster pixels; `+ _ink_exempt.json`, ink with no line and why. `lines.page_lines` lays them over the machine's lines, so whatever reads a page has them; once the page is in the text they are in its file | `lines add`, `split`, `box`, `move`, `omit` |
+| `review/<ref>/lines.json` | the numbers a page's lines have had since somebody started to read it, by `@ID` and box. Tracked, since its reading is keyed by them | `reading claim`, `reading set`, `reading edit` |
+| `mz/ocr/` | what the models emitted: lines from `blla`, text from CATMuS, the same bare-lines shape as `gt/ocr/` — `accept` copies this skeleton. Derived, ignored | `lines predict` |
 | `gt/fig/` | figure ALTOs: boxes for pictures and captions, each caption block holding its adjudicated text | `leaf edit` (`leaves_ui.save` → `leaves.save` → `figures.save_figs`), and `zones edit`'s figure track for the boxes |
 | `gt/zones/` | the **current** segmentation: the types the text's `config/zones.json` declares, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json` | `zones edit` |
 | `mz/zones/` | the machine's bands: configured-width ones, `dp_` ids off the segmenter or `rule_` off a text layer. Under `--decode raw`, kraken's own free polygons and ids. Derived, ignored | `zones predict`, `zones propose` |
@@ -43,7 +44,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `mz/native.json` | every native word of the text with the line it stands on, checked pages and unchecked apart, so that a lookup need not read every page (`detectors.native_corpus_context`). Derived, ignored | `reading lookup`, `reading edit`, whatever asks how a word is spelled |
 | `edition/geo/` | the compiled shape store the atlas draws: watersheds, language areas, coastline, `+ index.json SOURCES.md`. **Derived but tracked** — its sources are outside the repository, so a clone cannot rebuild it | `tools/build_geo.py --commit` |
 | `data/pdf_images.json` | the source PDFs' own embedded-image geometry: each page's master, the photographs on it, the shift from the legacy render space, and `_sources`, which digests the PDFs themselves. **Derived but tracked**, `edition/geo/`'s split and for its reason. The one witness to a figure's place that no person and no model produced | `scans extract --all --commit` |
-| `review/<ref>/` | `proposal.json` + `decision.json` authored; crops/sheets/zoom/html derived | `reading set`, `reading answer`, `ocr crops`, `reading zoom` |
+| `review/<ref>/` | `proposal.json` + `decision.json` authored; crops/sheets/zoom/html derived | `reading set`, `reading answer`, `lines crops`, `reading zoom` |
 | `scans/w-figs-blotted/` | training rasters: figures painted **white**. Derived, ignored; the 580 figure-less pages are symlinks | `views build w-figs-blotted` |
 | `scans/w-figs/` | the raster of every page carrying a `gt/fig/` ALTO — a selection, not a view. Derived, ignored | `views build w-figs` |
 | `scans/w-ocr/` | raster beside ALTO for every page a human has been through. Membership is `gt/ocr/`, and so is the ALTO the link names. Derived, ignored | `views build w-ocr` |
@@ -57,7 +58,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 **Every read names its store, and there is no view over any pair** — a view blending
 the human file with the machine's would put a blend of ranks in front of the one
 layer whose subject is rank. The OCR library's `store` parameters have no default,
-the `ocr` CLI group defaults to `mz` (every verb there runs while the page has only
+the `lines` CLI group defaults to `mz` (every verb there runs while the page has only
 a machine reading), a corpus count names `gt/ocr/`, and a reader of one page's text
 asks `readings.text_source`, which answers with the rank beside the path. `accept`
 writes `llm/ocr/` by name. The one surface that chooses a store for a human — the
@@ -78,7 +79,7 @@ report is measurement and always exits 0, because nothing there is ratified.
 
 ## Modules
 
-**`cli/`** — the two-tier command tree, **click**, one module per group: `_tei _ocr
+**`cli/`** — the two-tier command tree, **click**, one module per group: `_tei _lines
 _reading _leaf _zones _lexicon _ruling _entity _annotation _geo _edition _site _find _corpus
 _scans _text _views _train _agents _translation _verbs`, each exposing `register(cli)` and
 one `run_*` handler per action, which returns the exit code. `__init__.py` holds
@@ -244,7 +245,7 @@ verbs were benched and left serial (pure-Python scanning gets *slower*; 0.12 ms 
 lxml per page is under the dispatch cost) and the trap that cProfile's per-call
 overhead overstates call-heavy code by 6×.
 
-**`ocr predict`, `scans extract` and the zone scoring pass use processes, not
+**`lines predict`, `scans extract` and the zone scoring pass use processes, not
 this.** Recognition's cost is not a decode but baseline vectorization on one core, which is only partly GIL-free — so
 threads plateau where processes do not. The measurements are `recognize.py`'s
 entry below, once.
@@ -255,11 +256,11 @@ entry below, once.
 composition: a store under the text if there, else under the workspace, by one
 relative path) and `site_base`, the static site's prefix from the folders.
 
-**`textlayer.py`** — `ocr import`: a source PDF's own OCR layer into `mz/ocr/`,
+**`textlayer.py`** — `lines import`: a source PDF's own OCR layer into `mz/ocr/`,
 rows rebuilt by rule, provenance `kind=model` with the PDF as its checkpoint.
 `docs/multitext.md` has why the PDF is the model.
 
-**`witness.py`** — `ocr pair` and `reading witness`: a second copy's text layer set
+**`witness.py`** — `reading pair` and `reading witness`: a second copy's text layer set
 beside the master's, pages paired and lines aligned by text, never by index. An
 ambiguous page is named for the editor's `map` in `project.json`, never chosen;
 the receipt is `data/witness-b.json`. Both copies were read by one engine, so
@@ -645,7 +646,7 @@ the file: `page_lines` reads it so and never re-sorts it, where an `mz/` page is
 ordered by geometry (`lines.reading_order`). Two halves every act that moves a line
 shares — `lay_out`, setting a tree's lines in an order, and `rekey`, moving every
 key that names a line by index (`decision.json`, `proposal.json`, `covered_by`) with
-its line by `@ID` — and `move_line`, `reading move`. Caller invariant: **a write that
+its line by `@ID` — and `move_line`, `lines move`. Caller invariant: **a write that
 moves a line moves its keys in the same act**; a key left behind names whatever line
 comes to stand at its index, which is what `2-068`'s review held for seven weeks.
 An `mz/` read of a checked page takes the checked page's indices by `@ID`
@@ -910,6 +911,10 @@ layer's rows and the scan, for a text whose config carries a `text_rule` block.
 an unmarked page and rows a recognizer wrote, and stamps `kind: rule` with every
 threshold it read, and the page's `flags`. The rule itself is `docs/multitext.md`'s.
 
+**`line_review.py`** — the line edits of a zone review (`add-line`, `split-line`,
+`move-line`, `omit`): each checked against the scan and made the row the same act by hand
+leaves (`fixes`). Writes nothing.
+
 **`zones_review.py`** — the zone review pass: `review/PP-NNN/zones.json`, an
 agent's edits against a page's `mz/zones/` file (`#llm`). `baseline` reads the file
 numbered, never re-derived; `apply` is pure, and every op names an original band
@@ -997,7 +1002,7 @@ store rule.
 
 **`corrections.py`** — human line corrections, and the line half of the ink
 question. Two checks run over these pages: `zones check --ink` asks whether ink is
-inside any zone, `reading gaps` asks whether *in-zone* ink is inside any line. They
+inside any zone, `lines gaps` asks whether *in-zone* ink is inside any line. They
 shared one exemption file, so a band ruled "scanner smudge" while zoning — a claim
 about what the zoning need not cover — also stopped the line check from ever
 reporting that strip again, and a folio dropped inside a `RunningTitleZone` is
@@ -1362,7 +1367,7 @@ columns and neither has to say so. Four properties bind callers:
   against `--jobs 1`, and it is measured: 11.8 / 11.0 / 0.7 s against the 11.2 /
   10.9 / 0.7 s baselines. The bar starts on **elapsed time** (`PROGRESS_AFTER`),
   never item count — a count cannot tell a 4-page raster sweep from a 40-page
-  `ocr lines`, one being seconds and the other milliseconds — and it is
+  `lines list`, one being seconds and the other milliseconds — and it is
   `transient`, so what stays on screen is the payload.
 - **The pager is opt-in — `--pager`, `$PAGER`, default `less -SRFX`, table mode
   only.** It was on by default on git's reasoning, `-F` printing and exiting when

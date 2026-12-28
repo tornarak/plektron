@@ -35,7 +35,7 @@ def root(tmp_path: Path) -> Path:
 
 
 def call(root, *argv) -> dict:
-    assert main(["reading", *argv, "--root", str(root), "--json"]) == 0
+    assert main(["lines" if argv[0] == "numbered" else "reading", *argv, "--root", str(root), "--json"]) == 0
     return read_calls("1-048", root)[-1]
 
 

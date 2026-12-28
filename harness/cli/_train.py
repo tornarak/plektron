@@ -1,10 +1,10 @@
 """`harness train` — the three model-training tracks under one verb.
 
 An action lands here if its subject is *training a model*; everything about the
-**stores**, `predict` included, stays in `leaf`, `zones` and `ocr`.
+**stores**, `predict` included, stays in `leaf`, `zones` and `lines`.
 
-**TRACK is a positional with a per-action pool.** There is no `--all`: these are the most
-expensive verbs in the harness, and three training sets are not one act.
+**TRACK is a positional with a per-action pool.** What spends the GPU has no `--all`: these are
+the most expensive verbs in the harness, and three training sets are not one act.
 
 **A flag that does not apply to the named track is refused, never ignored**
 (`_track_only`). `--model` means "score this checkpoint in memory", so it is refused for
@@ -17,7 +17,10 @@ import click
 
 from .. import figures as F
 from .. import train as T
-from ._common import action, arg, group, opt, out
+from ..parallel import ptrack
+from ..render import progress
+from ..zones import TEXT_SPLITS
+from ._common import action, arg, group, opt, out, page_refs, refs_arg
 from ._common import add_jobs as _add_jobs
 from ._zones import DECODE_HELP, DEVICE_HELP, MODEL_HELP
 
@@ -27,6 +30,23 @@ def register(cli):
               "the zone segmenter, the figure segmenter and the text "
               "recognizer, one track each",
               section="Whole-corpus")
+
+    p = action(g, "mark", run_mark, pageable=False, help="put each named page in the "
+               "track's `train` or `eval` list. What a leaf is, plate or blank or text, "
+               "is `leaf answer --kind`'s to say")
+    _track_arg(p, ("zones",))
+    arg(p, "split", type=click.Choice(TEXT_SPLITS), metavar="SPLIT")
+    # No `--all`: it would put every page in one list.
+    refs_arg(p)
+    opt(p, "--commit", is_flag=True, help="actually write the marks; preview otherwise")
+
+    p = action(g, "diff", run_diff, help="what differs between a track's ground truth and "
+               "its mz/ store — paired by vertical overlap, reported as only_in_gt (a "
+               "missed region), only_in_mz (an invented one), label (paired but named "
+               "differently) or edge (same region, cut elsewhere, beyond min_zone_h_px). "
+               "Measurement — exit 0")
+    _track_arg(p, ("zones",))
+    refs_arg(p, all_="every page present in both stores")
 
     p = action(g, "remark-eval", run_remark_eval, pageable=False,
                help="mint or extend a track's train/eval split. Stratified per "
@@ -143,6 +163,45 @@ def _fill(a, **defaults):
 #: own CLI module, but for the figure track's, which are at the foot of this one.
 
 
+def run_mark(a) -> int:
+    from .. import zones as zmod
+    rows = zmod.mark(page_refs(a), a.split, a.root, commit=a.commit)
+    out(a, rows, name="marks")
+    return 0
+
+
+def run_diff(a) -> int:
+    from collections import Counter
+
+    from .. import zones as zmod
+    from ..zones_config import load_config
+    cfg = load_config(a.root)
+    # An aggregate: refs scope it and do not multiply it.
+    scope = page_refs(a) or sorted(
+        set(zmod.zone_refs(a.root)) & set(zmod.zone_refs(a.root, zmod.MZDIR)),
+        key=zmod.parse_ref)
+    with progress("diffing zones") as tick:
+        rows = [r for ref_ in ptrack(scope, tick)
+                for r in zmod.zone_diff(ref_, a.root, cfg)]
+    out(a, {"pages": len(scope), "differences": len(rows),
+            "pages_differing": len({r["ref"] for r in rows}),
+            "by_kind": " ".join(f"{k}:{v}" for k, v in
+                                sorted(Counter(r["kind"] for r in rows).items()))})
+    if rows:
+        out(a, rows, "differences")
+    # Per-page departure: not *what* differs but **how far the human went beyond the
+    # model**, the scale `_independent` reads.
+    #
+    # **Its scope is the keyed store, not the intersection the rows above use**, or `no
+    # prediction`, the strongest independence claim in the table, could never appear. The
+    # two sections' page counts rightly differ by the pages nothing predicted.
+    with progress("measuring departure") as tick:
+        dep = zmod.departures(page_refs(a) or zmod.zone_refs(a.root), a.root,
+                              tick=tick)
+    out(a, dep, "departure")
+    return 0
+
+
 def run_remark_eval(a) -> int:
     a = _fill(a, fraction=T.BY_NAME[a.track].fraction)
     if a.track == "zones":
@@ -150,7 +209,7 @@ def run_remark_eval(a) -> int:
     elif a.track == "fig":
         delegate = _fig_remark
     else:
-        from ._ocr import run_remark_eval as delegate
+        from ._lines import run_remark_eval as delegate
     return delegate(a)
 
 
@@ -162,7 +221,7 @@ def run_assemble(a) -> int:
     elif a.track == "fig":
         delegate = _fig_assemble
     else:
-        from ._ocr import run_assemble as delegate
+        from ._lines import run_assemble as delegate
     return delegate(a)
 
 

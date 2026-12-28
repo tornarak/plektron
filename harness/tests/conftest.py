@@ -215,6 +215,14 @@ def write_scan(tmp_path: Path, ref: str, size: tuple[int, int] = A4_300,
     return write_png(tmp_path / "scans" / f"chukchi-{ref}.png", size, mode, ink)
 
 
+def add_lines(root: Path, ref: str, boxes: list[dict], by: str = "ed") -> None:
+    """The lines added to a page, as `lines add` keeps them, whatever stands under them."""
+    from harness import fixes
+    fixes.write(ref, [{"op": "add", "box": [b["x0"], b["y0"], b["x1"], b["y1"]],
+                       "id": b.get("id") or f"corr_{ref}-{b['y0']}", "by": by}
+                      for b in boxes], root, by)
+
+
 def write_zones(root: Path, ref: str, bands: list[tuple[str, int, int]],
                 x0: int = 100, x1: int = 1800) -> Path:
     """A keyed page in `gt/zones/`: one labelled block per `(label, y0, y1)` band.

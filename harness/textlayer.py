@@ -1,7 +1,7 @@
 """A source PDF's own text layer, read into `mz/ocr/` as ALTO.
 
 For a text whose PDF carries an OCR layer better than kraken's reading would be (the
-1900 *Materials*: kraken has no Cyrillic model). The file has the shape `ocr predict`
+1900 *Materials*: kraken has no Cyrillic model). The file has the shape `lines predict`
 writes.
 
 **Carried, not trusted.** Another engine inferred the glyphs from a raster, so the file
@@ -19,7 +19,7 @@ master's.
 
 **The boxes come from font metrics, not ink.** A box a little tall or short is harmless,
 since zones and the generator place a line by its vertical centre; an offset one is not,
-so overlay a sample with `ocr crops` before importing a whole text. The *Materials*'
+so overlay a sample with `lines crops` before importing a whole text. The *Materials*'
 boxes drift down the page, so `align` moves them onto the scan's ink, y only, with the
 fit recorded.
 """
@@ -44,7 +44,7 @@ ROW_OVERLAP = 0.5
 #: The `label` every file this writes carries, which is how a later reader asks
 #: whether a page in `mz/ocr/` came from a text layer or from a recognizer.
 LABEL = "text layer of the source PDF"
-STEP = "harness ocr import"
+STEP = "harness lines import"
 
 
 #: The scans every `ALIGN_*_PX` below was measured on, the 1900 Materials'. `align`
@@ -356,7 +356,7 @@ def producer(pdf: Path, pdf_page: int, copy: str, overlap: float = ROW_OVERLAP,
 
 def alto(ref: str, root: Path, row_px: list[dict], size: tuple[int, int],
          prod: provenance.Producer):
-    """One page as `ocr predict` writes one: a bare block of lines, document order
+    """One page as `lines predict` writes one: a bare block of lines, document order
     down the page, one `String` per line, ids `mz_<ref>_l<i>`."""
     from lxml import etree
 
@@ -427,13 +427,18 @@ def import_page(ref: str, root: Path = Path("."), force: bool = False,
     tree = alto(ref, root, row_px, size,
                 producer(pdf, index, "master", overlap, root, folds=rules.folds,
                          align=fit, word_folds=rules.word_folds_record))
+    from .fixes import settle, unfit
+    goes, said = settle(tree, ref, root)
+    rep = {"ref": ref, "path": str(dest), "lines": len(row_px),
+           "chars": sum(len(r["text"]) for r in row_px), "align": fit, "kept": said}
+    if not goes:
+        return {**rep, "unfit": 0}
     mz_dir(root).mkdir(parents=True, exist_ok=True)
     tmp = tmp_for(dest)
     tmp.write_bytes(etree.tostring(tree, xml_declaration=True, encoding="UTF-8",
                                    pretty_print=True))
     tmp.replace(dest)
-    return {"ref": ref, "path": str(dest), "lines": len(row_px),
-            "chars": sum(len(r["text"]) for r in row_px), "align": fit}
+    return {**rep, "unfit": len(unfit(ref, root))}
 
 
 def _aligned(ref: str, root: Path, row_px: list[dict],

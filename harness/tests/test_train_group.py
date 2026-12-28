@@ -141,6 +141,8 @@ def test_score_fig_refuses_model_rather_than_ignoring_it(capsys):
     (("fig", "remark-eval"), "train remark-eval fig"),
     (("ocr", "assemble"), "train assemble ocr"),
     (("ocr", "remark-eval"), "train remark-eval ocr"),
+    (("zones", "mark"), "train mark zones"),
+    (("zones", "diff"), "train diff zones"),
 ])
 def test_every_moved_spelling_names_its_replacement(old, new):
     """Click answers a removed action with only "No such command"."""
