@@ -66,14 +66,16 @@ def cover(root: Path) -> bytes | None:
     return package.jpeg(path, (layout.image(root) or {}).get("turn") or 0)
 
 
-def make(root: Path, tick: Callable | None = None) -> tuple[bytes, dict]:
-    """`(the EPUB, what is in it)`. A ValueError with the reason where it is refused."""
+def make(root: Path, tick: Callable | None = None,
+         book: tei_book.Book | None = None) -> tuple[bytes, dict]:
+    """`(the EPUB, what is in it)`, of `book` where the caller has joined it already. A
+    ValueError with the reason where it is refused."""
     root = Path(root)
     if not layout.epub(root):
         raise ValueError("this text offers no EPUB: its project.json does not say `epub`")
     if package.checker() is None:
         raise ValueError(NO_CHECKER)
-    book = tei_book.build(root, tick)
+    book = book or tei_book.build(root, tick)
     if why := tei_book.errors(book, root):
         raise ValueError(f"the joined book is not conformant TEI: {why[0]}")
     data = package.build(book.doc, pictures(root), address=address(root),

@@ -29,7 +29,7 @@ from .. import (
 )
 from .. import edition_ui as ui
 from ..edition_ui import BASE
-from ..layout import page_files, shared, stem_for
+from ..layout import PROJECT_JSON, page_files, shared, stem_for
 from ..ns import TEI_NS
 from ..refs import norm_ref
 from ..state import load_toc
@@ -543,10 +543,28 @@ def printed_numbers(root: Path) -> tuple[frozenset, frozenset]:
                             stamp([Path(root) / src] if src else []))
 
 
-@lru_cache(maxsize=4)
-def _tei_book(root: str, _key: bytes) -> bytes:
+@lru_cache(maxsize=2)
+def _joined(root: str, _key: bytes):
+    """The joined book, which both downloads are made of. **Neither may change it.**"""
     from .. import tei_book
-    book = tei_book.build(Path(root))
+    return tei_book.build(Path(root))
+
+
+def _joined_key(root: Path) -> bytes:
+    """Everything `tei_book.build` reads, as it stands now."""
+    from ..annotations import ANNDIR
+    return b"".join([
+        _entity_key(root), _meanings_key(root), _native_key(root),
+        _keyed(root, ANNDIR, _annotation_files(root)),
+        _ruled(root, "figure_number", "reference_here"),
+        stamp([Path(root) / CORPUS_HEADER, *_runs_files(root), *_fig_files(root),
+               *_split_files(root)])])
+
+
+@lru_cache(maxsize=4)
+def _tei_book(root: str, key: bytes) -> bytes:
+    from .. import tei_book
+    book = _joined(root, key)
     if why := tei_book.errors(book, Path(root)):
         raise ValueError(f"the joined book is not conformant TEI: {why[0]}")
     return tei_book.serialize(book).encode()
@@ -555,10 +573,31 @@ def _tei_book(root: str, _key: bytes) -> bytes:
 def tei_book(root: Path) -> bytes:
     """The whole book as one TEI file (`harness/tei_book.py`), made when first asked for
     and again when a store it is made of has moved."""
-    return _tei_book(str(root), b"".join([
-        _entity_key(root), _ruled(root, "figure_number", "reference_here"),
-        stamp([Path(root) / CORPUS_HEADER, *_runs_files(root), *_fig_files(root),
-               *_gt_ocr_files(root), *_split_files(root)])]))
+    return _tei_book(str(root), _joined_key(root))
+
+
+@listing
+def _picture_files(root: Path) -> list[Path]:
+    """Every picture an EPUB may hold: the crops, the editor's own over them, and what the
+    text and its workspace keep from outside the book."""
+    at = [Path(root) / figures.CROPDIR, Path(root) / figures.FIG_IMG,
+          Path(root) / "edition" / "images", shared(root, "edition/images")]
+    return sorted({p for d in at for p in d.glob("*")})
+
+
+@lru_cache(maxsize=2)
+def _epub(root: str, key: bytes, _pictures: bytes, _when: str) -> bytes:
+    from ..epub.make import make
+    return make(Path(root), book=_joined(root, key))[0]
+
+
+def epub(root: Path) -> bytes:
+    """The text's EPUB (`harness/epub/make.py`), as `tei_book` is: made when first asked
+    for, and again when the book, a picture or the last commit has moved. A ValueError with
+    the reason where it is refused."""
+    from ..epub.make import modified
+    return _epub(str(root), _joined_key(root),
+                 stamp([Path(root) / PROJECT_JSON, *_picture_files(root)]), modified(root))
 
 
 def targets(root: Path):

@@ -46,9 +46,11 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from lxml import html as LH
 
-from .. import addresses, apparatus, parallel, rulings_db
+from .. import addresses, apparatus, layout, parallel, rulings_db
 from ..annotations import ANNOTATION_CLASSES
 from ..entities import ENTITY_CLASSES
+from ..epub import package
+from ..epub.make import NO_CHECKER
 from . import STATIC, cache, stores
 
 #: The file that marks a directory as a build's own to clear.
@@ -312,6 +314,10 @@ def build(root: Path, out: Path, base: str = "",
         # Not reached, as distinct from reached and refused: that row is written.
         for url in sorted(_expected(root, base) - seen):
             site.refuse(url, "nothing links to it")
+        # The index shows no link to an EPUB that cannot be checked, so nothing above asks
+        # for it, and a site built without one would pass for whole.
+        if layout.epub(root) and stores.readable(root) and package.checker() is None:
+            site.refuse(f"{base}/{layout.stem(root)}.epub", NO_CHECKER)
     return site
 
 

@@ -256,6 +256,80 @@ def test_the_manifest_field_is_true_or_false(listed):  # noqa: F811
         layout.epub(listed)
 
 
+# ------------------------------------------------------------------------------ the site
+
+
+def _site(root: Path):
+    from harness.tests.test_edition_runs import _app
+    return _app(root)
+
+
+def _page_of(data: bytes, name: str) -> str:
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        return z.read(f"epub/{name}").decode()
+
+
+def test_the_site_offers_the_epub_where_the_text_does(offered, passes):
+    site = _site(offered)
+    assert "/edition/chukchi.epub" in site.get("/edition/").text
+    got = site.get("/edition/chukchi.epub")
+    assert (got.status_code, got.headers["content-type"]) == (200, "application/epub+zip")
+    assert "Said of" in _page_of(got.content, "ch-i.xhtml")
+    assert site.get("/edition/koryak.epub").status_code == 404
+
+
+def test_the_site_offers_none_where_the_text_does_not(listed, passes):  # noqa: F811
+    site = _site(listed)
+    assert ".epub" not in site.get("/edition/").text
+    assert site.get("/edition/chukchi.epub").status_code == 404
+
+
+def test_no_link_is_shown_where_the_file_cannot_be_checked(offered, monkeypatch):
+    monkeypatch.setattr(package, "checker", lambda: None)
+    site = _site(offered)
+    assert ".epub" not in site.get("/edition/").text
+    got = site.get("/edition/chukchi.epub")
+    assert got.status_code == 500 and "EPUBCHECK" in got.text
+
+
+def test_a_word_ruled_since_is_in_the_next_download(offered, passes):
+    """The dictionary, a lexicon note and an annotation are each a store of their own."""
+    from harness.tests.test_generate import ruled
+    from harness.tests.test_tei_book import OWNER, _annotate, _ckt, _page
+    _page(offered, f'<milestone unit="chapter" n="chI"/><p>The {_ckt(OWNER)} came.</p>')
+    site = _site(offered)
+    get = lambda name: _page_of(site.get("/edition/chukchi.epub").content, name)
+    assert "a rich man" not in get("lexicon-1.xhtml")
+    ruled(offered, "dictionary", f"{OWNER} | | a rich man |")
+    assert "a rich man" in get("lexicon-1.xhtml")
+    assert b"a rich man" in site.get("/edition/chukchi.xml").content
+    _annotate(offered, "notice:one", "toc:chI", summary="Said since.")
+    assert "Said since." in get("ch-i.xhtml")
+    from harness import lexicon
+    p = lexicon.path_for(OWNER, offered)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(f"# {OWNER}\n\n- status: ratified\n\n## editor's note\n\nNoted since.\n",
+                 encoding="utf-8")
+    assert "Noted since." in get("lexicon-1.xhtml")
+
+
+def test_a_static_build_writes_the_epub_as_a_file(offered, passes, tmp_path_factory):
+    from harness.web.build import build
+    out = tmp_path_factory.mktemp("site") / "out"
+    site = build(offered, out, base="/b", jobs=1)
+    assert "Said of" in _page_of((out / "chukchi.epub").read_bytes(), "ch-i.xhtml")
+    assert not [r for r in site.rows if "epub" in r["url"]]
+
+
+def test_a_static_build_that_cannot_check_it_says_so(offered, monkeypatch, tmp_path_factory):
+    from harness.web.build import build
+    monkeypatch.setattr(package, "checker", lambda: None)
+    out = tmp_path_factory.mktemp("site") / "out"
+    row, = [r for r in build(offered, out, base="/b", jobs=1).rows if "epub" in r["url"]]
+    assert row["url"] == "/b/chukchi.epub" and "EPUBCHECK" in row["why"]
+    assert not (out / "chukchi.epub").exists()
+
+
 def test_the_back_half_reads_no_store():
     """What the EPUB says is what the TEI says: only `make` knows the text's folder."""
     here = Path(package.__file__).parent

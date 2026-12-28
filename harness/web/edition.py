@@ -392,6 +392,8 @@ def index(request: Request):
     by = ", ".join(x for x in (work["author"], work["date"]) if x)
     desc = (f"{work['title']}{f' ({by})' if by else ''}"
             f"{f': {work['subtitle']}' if work['subtitle'] else ''}. {here}.")
+    from ..epub import package
+    text = bool(generated) and (root / CORPUS_HEADER).exists()
     declared = layout.image(root)
     cover = ({"src": cover_url(root, _base(request), COVER_WIDTHS[0]),
               "full": cover_url(root, _base(request), COVER_WIDTHS[-1]),
@@ -401,8 +403,10 @@ def index(request: Request):
         "edition/index.html",
         _ctx(request, refs=refs, here=here,
              rows=_outline(request), cover=cover,
-             tei=(f"{_base(request)}/{layout.stem(root)}.xml"
-                  if generated and (root / CORPUS_HEADER).exists() else ""),
+             tei=f"{_base(request)}/{layout.stem(root)}.xml" if text else "",
+             # No link where the file could not be checked, and so could not be made.
+             epub=(f"{_base(request)}/{layout.stem(root)}.epub"
+                   if text and layout.epub(root) and package.checker() else ""),
              meta={"title": work["title"], "kind": "book", "description": desc,
                    "image": preview(root)}),
     )
@@ -420,6 +424,21 @@ def tei_book(request: Request, name: str):
         raise HTTPException(500, str(e)) from None
     return Response(body, media_type="application/xml", headers={
         "Content-Disposition": f'attachment; filename="{name}.xml"'})
+
+
+@router.get("/{name}.epub")
+def epub(request: Request, name: str):
+    """The whole book as an EPUB, where the text offers one."""
+    root = _root(request)
+    if (name != layout.stem(root) or not layout.epub(root)
+            or not (root / CORPUS_HEADER).exists()):
+        raise HTTPException(404, f"no {name}.epub here")
+    try:
+        body = stores.epub(root)
+    except ValueError as e:
+        raise HTTPException(500, str(e)) from None
+    return Response(body, media_type="application/epub+zip", headers={
+        "Content-Disposition": f'attachment; filename="{name}.epub"'})
 
 
 @router.get("/page/{ref}.png")
