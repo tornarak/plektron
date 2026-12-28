@@ -1381,7 +1381,7 @@ opinion of which pages are held out.
 ### zones edit [REF ...]
 **Does** a page's zones and its numbered lines by hand, on 127.0.0.1, with the questions it is asked. **With no page named** it opens on the pages something is asked about (`zones doubts`, a whole-book question included), or, with none, on those nobody has finished. `/` and `?` cycle the store shown (`gt`, `mz`, `llm`, `paras`); a machine page opens as an unsaved proposal.
 **Reads** the zone and line stores, `review/PP-NNN/zones.json`, `config/zones.json`, `scans/`.
-**Writes** `gt/zones/` on save; `gt/lines/` as each line is put right; the answers `zones answer` and `zones settle` write. No `--commit`: the key is the human act.
+**Writes** `gt/zones/` on save, and how the page opens (`data/opens.json`, `zones opens`); `gt/lines/` as each line is put right; the answers `zones answer` and `zones settle` write. No `--commit`: the key is the human act.
 **Exit** 0; 2 on a page that is not there.
 **Note** **saving a page makes all of it the editor's**: its zones, and what an agent did to its lines, so long as it was saved off the agents' view (`llm`). Saved off the machine's own (`mz`), a review not taken in yet is left behind.
 **Note** **one thing at a time**: `answer` (`y`) makes the selected zone theirs, or whatever they have changed on the page, and leaves the rest an agent's; on the line track, the selected line. A question about the whole book is answered in the panel, which shows the rule it will write and how many places it changes before it writes.
@@ -1474,7 +1474,7 @@ opinion of which pages are held out.
 
 ### zones accept [REF ...]
 **Does** takes each page as its reviewer left it, at `#llm`: its zones into `llm/zones/`, the editor's single answers in their place, and its line fixes into `llm/lines/`. **Held** instead: a page whose leaf is neither accepted nor saved, whose review is missing, stale or has an error, or with print outside every zone; one the editor saved; a ruled leaf. A question holds nothing.
-**Reads** `review/PP-NNN/zones.json` and `zones_answers.json`, `mz/zones/`, `mz/ocr/`, `gt/lines/`, `llm/lines/`, `llm/fig/`, `gt/fig/`, `scans/`, `config/zones.json`. **Writes** under `--commit`, `llm/zones/`, `llm/lines/`; without it, `review/PP-NNN/reviewed.png` for each page a review changed. Never `gt/zones/`, which the segmenter trains on.
+**Reads** `review/PP-NNN/zones.json` and `zones_answers.json`, `mz/zones/`, `mz/ocr/`, `gt/lines/`, `llm/lines/`, `llm/fig/`, `gt/fig/`, `scans/`, `config/zones.json`. **Writes** under `--commit`, `llm/zones/`, `llm/lines/` and how each page opens (`data/opens.json`, `zones opens`); without it, `review/PP-NNN/reviewed.png` for each page a review changed. Never `gt/zones/`, which the segmenter trains on.
 **Exit** 1 when any page is held; 2 for `--commit` without `--by`; 0 otherwise. Under `--all` the rest go in; with refs named, one held page writes nothing.
 **Note** **the coordinator looks at every page in `look` before `--commit`**: it is the page as the review would have it, zones and numbers drawn on.
 **Note** the same review taken again changes nothing. A page somebody has started to read takes no new line: its numbers are fixed.
@@ -1567,7 +1567,7 @@ opinion of which pages are held out.
 ```
 
 ### zones opens [REF ...]
-**Does** measures how each page's first prose line sits — `indented`, `flush to the measure`, or `no witness` where the first flow band is `MainZone-Other` — and sets it beside what the keyed label of the same band asserts (`P` indented, `Continued` flush). Reports the tallies, and a row for every disagreement and every weld (a first line over 1.5× the page's median height, which can hide an indent).
+**Does** measures again what saving a page (`zones edit`) or taking one in (`zones accept`, `zones answer`, `zones settle`) has measured already: for a book whose indent setting or scans have changed. It is how each page's first prose line sits — `indented`, `flush to the measure`, or `no witness` where the first flow band is `MainZone-Other` — and sets it beside what the keyed label of the same band asserts (`P` indented, `Continued` flush). Reports the tallies, and a row for every disagreement and every weld (a first line over 1.5× the page's median height, which can hide an indent).
 **Reads** the page's zones (`gt/zones/`, else `llm/zones/`), `gt/fig/`, `scans/w-figs-blotted/`, `config/zones.json`.
 **Writes** with `--commit`, `data/opens.json` — tracked: each page's value, indent, weld flag and the digest of the `gt/zones` file it was measured against, under a producer recording the method's parameters. `--all` rewrites the page table; named refs are merged into it.
 **Exit** always 0 — measurement.

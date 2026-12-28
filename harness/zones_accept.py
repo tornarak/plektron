@@ -129,6 +129,7 @@ def _lay(ref: str, root: Path, zones: list[dict], inputs: dict) -> None:
     tmp = zmod.tmp_for(dest)
     tree.write(str(tmp), xml_declaration=True, encoding="UTF-8", pretty_print=True)
     tmp.replace(dest)
+    zmod.measure_opens(ref, root)
 
 
 def picture(ref: str, root: Path = Path("."), rec: dict | None = None) -> Path:

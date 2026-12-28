@@ -34,6 +34,7 @@ whatever last ran the check, stamped with the mtimes it was true for.
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import os
@@ -2547,9 +2548,36 @@ def write_opens(rows: list[dict], root: Path, cfg: dict, replace: bool) -> Path:
     `replace` rewrites the page table (an `--all` run); otherwise the named pages
     are merged into the receipt that exists.
     """
+    path = opens_receipt_path(root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Agents take their pages in at the same time, and each adds to the one file.
+    with _one_at_a_time(path.parent):
+        return _write_opens(path, rows, root, cfg, replace)
+
+
+@contextlib.contextmanager
+def _one_at_a_time(folder: Path):
+    import fcntl
+    fd = os.open(folder, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
+
+
+def measure_opens(ref: str, root: Path = Path("."), cfg: dict | None = None) -> None:
+    """Measure one page's opening and record it, as the page is saved or taken in. A page
+    with no raster to measure keeps none, and `validate` says so."""
+    from .readings import zone_source
+    cfg = cfg or zc.load_config(root)
+    if row := page_opens(ref, root, cfg, store=zone_source(ref, root)[0]):
+        write_opens([row], root, cfg, replace=False)
+
+
+def _write_opens(path: Path, rows: list[dict], root: Path, cfg: dict, replace: bool) -> Path:
     spec = cfg.get("paragraph_split") or {}
-    old = {} if replace else load_opens(root).get("pages", {})
-    pages = dict(old)
+    pages = {} if replace else dict(load_opens(root).get("pages", {}))
     for r in rows:
         pages[r["ref"]] = {"opens": r["opens"], "indent": r["indent"],
                            "welded": r["welded"], "zones": zones_digest(r["ref"], root)}
@@ -2561,8 +2589,6 @@ def write_opens(rows: list[dict], root: Path, cfg: dict, replace: bool) -> Path:
                      "speck_max_w": SPECK_MAX_W, "speck_min_gap": SPECK_MIN_GAP},
         "pages": {k: pages[k] for k in sorted(pages, key=parse_ref)},
     }
-    path = opens_receipt_path(root)
-    path.parent.mkdir(parents=True, exist_ok=True)
     write_atomic(path, json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     return path
 

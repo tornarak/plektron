@@ -193,8 +193,9 @@ construction. The judgements and their keys (formats in `harness/rulings.py`):
   printed: the word, `rulings/hyphen`;
 - foot-text with no marker: its first line's `@ID`, `rulings/note_runover`;
 - a gap between pages the two witnesses do not settle: the page after it,
-  `rulings/page_join` (`ruling open --kind page_join`, `ruling answer page_join`); the ink witness is measured by
-  `zones opens` into `data/opens.json`;
+  `rulings/page_join` (`ruling open --kind page_join`, `ruling answer page_join`); the ink witness is measured
+  into `data/opens.json` as a page is saved in `zones edit` or taken in by `zones accept`
+  (`zones opens` measures a whole book again);
 - what a `MainZone-Other` band is: its first and last line `@ID`,
   `rulings/band` (`ruling open --kind band`);
 - an entity hit no alias may link: page, line `@ID` and form,

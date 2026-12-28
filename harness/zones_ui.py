@@ -406,6 +406,7 @@ def save_payload(payload: dict, root: Path, cfg: dict) -> dict:
     zones_hand.take(ref, root, theirs)
     res["line_state"] = zones_hand.line_state(ref, root, "gt", cfg)
     res.update(_save_figs(payload, ref, root, cfg))
+    zn.measure_opens(ref, root, cfg)
     return res
 
 

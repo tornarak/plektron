@@ -391,3 +391,49 @@ def test_a_segmenters_page_queues_without_the_rules_flags(root):  # noqa: F811
     import re
     p.write_text(re.sub(r"in\.flags: [^;<]*;? ?", "", s), encoding="utf-8")
     assert dispatch.zoning_build(REF, root)["flags"] == ""
+
+
+def _opens(book):
+    got = Z.zmod.load_opens(book).get("pages", {}).get(LREF)
+    return got and (got["opens"], got["zones"] == Z.zmod.zones_digest(LREF, book))
+
+
+def test_how_a_page_opens_is_measured_as_it_goes_in_and_again_as_it_changes(lined, monkeypatch):
+    """Its record is what `tei generate` reads, and one taken against other zones is no
+    witness: nobody has to remember to measure."""
+    monkeypatch.setattr(Z.zmod, "_para_ink", _ink_of_scan)
+    said_of(lined, SPLIT)
+    P.accept(LREF, lined)
+    assert _opens(lined) is None
+    P.accept(LREF, lined, A, commit=True)
+    assert _opens(lined) == ("flush to the measure", True)
+    P.answer(LREF, lined, zone=1, label="MainZone-Other", commit=True)
+    assert _opens(lined) == ("no witness", True)
+
+
+def test_saving_a_page_measures_how_it_opens(lined, monkeypatch):
+    from harness import zones_ui
+    from harness.zones_config import load_config
+    monkeypatch.setattr(Z.zmod, "_para_ink", _ink_of_scan)
+    zones_ui.save_payload({"ref": LREF, "split": "train", "zones": [
+        {"label": "MainZone-P", "y0": 100, "y1": 1000, "column": 0}]}, lined, load_config(lined))
+    assert _opens(lined)[1]
+
+
+def _ink_of_scan(ref, book):
+    from harness.lines import ink_mask
+    from harness.paths import scan_for
+    return ink_mask(scan_for(ref, book))
+
+
+def test_pages_taken_in_at_once_all_keep_their_record(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    refs = [f"1-{n:03d}" for n in range(1, 41)]
+    for r in refs:
+        p = Z.zmod.alto_for(r, tmp_path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(r)
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(lambda r: Z.zmod.write_opens([{"ref": r, "opens": "indented", "indent": 90,
+                    "welded": False}], tmp_path, {}, replace=False), refs))
+    assert sorted(Z.zmod.load_opens(tmp_path)["pages"]) == refs

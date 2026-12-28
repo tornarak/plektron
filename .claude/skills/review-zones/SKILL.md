@@ -35,7 +35,6 @@ text whose PDF carries a good text layer and whose config has a `text_rule` bloc
     …look at every page it names (`review/PP-NNN/reviewed.png`); put a wrong
       review right in its file, or queue the page again…
     uv run harness zones accept --all --commit --by model:NAME
-    uv run harness zones opens --all --commit   the seams' ink witness
     uv run harness zones twice --commit         a random share, to second reviewers;
                                                 again when they are done
     uv run harness zones doubts --all           what is left for the editor
