@@ -192,7 +192,7 @@ def _fills(root: Path) -> list[dict]:
 
 
 #: What a form is most often of its word, whatever the book.
-_COMMON = ("diminutive", "possessive", "singular", "plural")
+_COMMON = ("diminutive", "possessive", "plural")
 
 
 def _tags(root: Path) -> list[dict]:

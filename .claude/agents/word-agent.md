@@ -249,14 +249,16 @@ are blank, but where the book gives it a meaning beyond that: `ireˊlɪt`, `#plu
 - **The tag is the native form's, never its translation's.** A Russian gloss stands in
   whatever case its sentence wants (`та́н̀ӈыт`, «таньгами»): that is no tag, and no
   remark in `description` either.
-- The word is the plainer form. Where the book explains only the plural, that is the word, and
-  the other is its `#singular`. Where the book has no such word, `word` is blank and the tag
-  stands alone.
+- **The word is the singular wherever the book prints one**, even where it explains only the
+  plural (the editor, 2026-12-27). The plural then keeps the book's words as its `gloss`,
+  and the singular's `description` says what one of them is: `añqaˊlɪt`, `#plural` of
+  `añqaˊlɪn` "one of the sea people", is “sea people”. Where the book prints no singular,
+  `word` is blank and the tag stands alone.
 - A second spelling of a plural is filed as the first is, under the same word with the same tag.
 - Several may stand together (`#genitive #plural`). They are: `diminutive` `augmentative`
   `possessive` `nominative` `absolutive` `ergative` `accusative` `genitive` `partitive`
   `dative` `allative` `ablative` `locative` `instrumental` `comitative` `essive`
-  `vocative` `singular` `dual` `plural`.
+  `vocative` `dual` `plural`.
 
 **A capitalised form with a sense of its own says it**, tied to its word all the same:
 `Eˊñeñ`, of the word `eˊñeñ`, is `God (of Christianity)`. Otherwise give the variant's row

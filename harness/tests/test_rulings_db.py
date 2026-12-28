@@ -171,7 +171,8 @@ def test_a_form_is_tagged_with_what_it_is_of_its_word(book, capsys):
     r = rows(book, "dictionary")[nfd("keˊlet")]
     assert (r["word"], r["tags"], r["gloss"]) == (nfd("Keˊlet"), "genitive plural", "")
     capsys.readouterr()
-    for tags, why in (("#plurel", "no tag plurel"), ("#dual #plural", "not both")):
+    for tags, why in (("#plurel", "no tag plurel"), ("#dual #plural", "not both"),
+                      ("#singular", "no tag singular")):
         assert run(book, "change", batch(book, TAGGED + f"| ke'let | Ke'let | {tags} | | | |"),
                    "--by", A, "--commit") == 1
         assert why in capsys.readouterr().out

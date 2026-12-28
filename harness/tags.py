@@ -2,7 +2,8 @@
 for every book, whether or not one of them has a form of the kind.
 
 A tag is about the native form, and only where the book shows it; the case of the words a
-form is translated by is none. **This module imports nothing from this package.**
+form is translated by is none. There is no `singular`: a word is filed under its singular
+wherever the book prints one. **This module imports nothing from this package.**
 """
 from __future__ import annotations
 
@@ -11,10 +12,10 @@ TAGS = (
     "diminutive", "augmentative", "possessive",
     "nominative", "absolutive", "ergative", "accusative", "genitive", "partitive", "dative",
     "allative", "ablative", "locative", "instrumental", "comitative", "essive", "vocative",
-    "singular", "dual", "plural",
+    "dual", "plural",
 )
 #: Of a set, a form has one at most.
-_ONE_OF = (("singular", "dual", "plural"),)
+_ONE_OF = (("dual", "plural"),)
 
 
 def tidy(said: str) -> str:

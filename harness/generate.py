@@ -250,13 +250,12 @@ def _figures_with_geometry(ref: str, root: Path,
 def _caption(f: dict, by_line: dict, native: frozenset[str], lang_of,
              phrases: dict[str, tuple[str, str]], phrases_at: re.Pattern | None,
              consulted: rulings.Consulted | None) -> str:
-    """One caption's text with its native forms and phrases marked, as the prose marks
-    them."""
-    spans = _tier1_spans([(f["zone"], f["caption"])], by_line, [0], native, lang_of,
-                         f["resp"])
-    return _emit(f["caption"], spans + _phrase_spans(
-        f["caption"], phrases_at, phrases,
-        consulted.forms if consulted is not None else None), "")
+    """One caption's text with its native forms marked, as the prose marks them. A phrase
+    is counted as met and not marked: TEI takes no `<phr>` in a `<figDesc>`."""
+    if consulted is not None:
+        _phrase_spans(f["caption"], phrases_at, phrases, consulted.forms)
+    return _emit(f["caption"], _tier1_spans([(f["zone"], f["caption"])], by_line, [0],
+                                            native, lang_of, f["resp"]), "")
 
 
 def captions_marked(ref: str, root: Path = Path("."),
