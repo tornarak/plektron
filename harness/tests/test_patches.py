@@ -330,6 +330,6 @@ def test_a_closer_sets_the_signature_and_the_date_with_their_english(tmp_path):
     assert [translation.source_text(b) for b in translation.blocks(p)] == [
         "Text.", "A. B.", "May 1900."]
     en = {translation.digest("A. B."): "Ay Bee.", translation.digest("May 1900."): "May."}
-    html = tei_html.render(p, translations=en)["html"]
+    html = tei_html.render(p, flags=False, translations=en)["html"]
     assert '<div class="closer"><div class="signed"><div class="tr">' in html
     assert '<div class="dateline"><div class="tr"><p class="en" lang="en">May.</p>' in html
