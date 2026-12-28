@@ -198,8 +198,8 @@ def test_a_contested_name_says_what_it_may_mean(book):
 
 def test_a_words_entry_lists_its_other_spellings_its_plural_its_phrases_and_pages(book):
     lines = [_said(k) for k in _by_id(book["lexicon-1.xhtml"], "word-anqa-1")]
-    assert lines[0] == "aˊñqᴀ Chukchi [a] imputed “sea” #llm"
-    assert set(lines[1:]) == {"plural: aˊñqᴀt", "Also spelled aˊnkᴀ", "In aˊñqᴀ vai",
+    assert lines[:2] == ["aˊñqᴀ Chukchi [a] (imputed)", "“sea” #llm"]
+    assert set(lines[2:]) == {"plural: aˊñqᴀt", "Also spelled aˊnkᴀ", "In aˊñqᴀ vai",
                               "As he says.", "Pages: 16"}
     phrase = [_said(k) for k in _by_id(book["lexicon-1.xhtml"], "word-anqa-vai-4")]
     assert "Its words: aˊñqᴀ" in phrase
@@ -207,9 +207,9 @@ def test_a_words_entry_lists_its_other_spellings_its_plural_its_phrases_and_page
 
 def test_an_unchecked_reading_carries_its_tag(book):
     page = book["lexicon-1.xhtml"]
-    word = lambda i: _said(_by_id(page, i)[0])
-    assert word("word-anqat-2") == "aˊñqᴀt Chukchi [a] imputed plural of aˊñqᴀ, “sea” #llm"
-    assert word("word-anka-3") == "aˊnkᴀ Chukchi [a] imputed another spelling of aˊñqᴀ #llm"
+    reads = lambda i: _said(_by_id(page, i)[1])
+    assert reads("word-anqat-2") == "plural of aˊñqᴀ, “sea” #llm"
+    assert reads("word-anka-3") == "another spelling of aˊñqᴀ #llm"
     note, = _all(page, "//h:div[@class='editor']")
     assert _said(note) == "As he says."                          # `#ed`, so no tag
 

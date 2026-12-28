@@ -100,7 +100,7 @@ def about(doc) -> dict:
     }
 
 
-def _title_page(book: dict, address: str) -> Part:
+def _namedpage(book: dict, address: str) -> Part:
     say = lambda cls, text: [_make("p", text, rend=cls)] if text else []
     online = _make("p", rend="address")
     online.append(_make("ref", address, target=address))
@@ -151,8 +151,9 @@ def _cover_page(title: str) -> bytes:
 # ------------------------------------------------------------------- the contents, pages
 
 
-def _nested(contents, places: xhtml.Places) -> dict[str, str]:
-    """`{a part's id: what the printed Contents nests under it}`, as nav lists."""
+def _nested(contents, places: xhtml.Places) -> dict[str, tuple[str, str]]:
+    """`{a part's id: (the Contents' name for it, what it nests under it)}`, the second as
+    a nav list."""
     def rows(lst) -> str:
         out = ""
         for item in lst.iterfind(_T + "item"):
@@ -167,10 +168,11 @@ def _nested(contents, places: xhtml.Places) -> dict[str, str]:
         return out
     if contents is None:
         return {}
-    return {ref.get("target")[1:]: rows(item.find(_T + "list"))
+    return {ref.get("target")[1:]: (
+                " ".join(plain(ref).split()),
+                rows(sub) if (sub := item.find(_T + "list")) is not None else "")
             for item in contents.el.iterfind(f"{_T}list/{_T}item")
-            if (ref := item.find(_T + "ref")) is not None and ref.get("target")
-            and item.find(_T + "list") is not None}
+            if (ref := item.find(_T + "ref")) is not None and ref.get("target")}
 
 
 def _nav(parts: list[Part], places: xhtml.Places, title: str, cover: bool) -> bytes:
@@ -178,8 +180,8 @@ def _nav(parts: list[Part], places: xhtml.Places, title: str, cover: bool) -> by
     under = _nested(next((p for p in parts if p.kind == "contents"), None), places)
     rows, group = [], {}
     for part in parts:
-        link = f'<a href="{part.name}">{escape(part.title)}</a>'
-        nested = under.get(part.el.get(XML_ID) or "", "")
+        named, nested = under.get(part.el.get(XML_ID) or "", (part.title, ""))
+        link = f'<a href="{part.name}">{escape(named)}</a>'
         if part.kind == "annotations":
             nested = "".join(
                 f'<li><a href="{part.name}#{d.get(XML_ID)}">'
@@ -306,7 +308,7 @@ def build(doc, pictures: Callable[[str], Path | None], address: str, modified: s
         back.place_annotations(part, doc)
     said, names = back.mentions(doc), xhtml.leaf_names(doc)
     index = back.place_index(doc, said, names)
-    parts = [_title_page(book, address), *parts, *back.entity_parts(doc, said, names),
+    parts = [_namedpage(book, address), *parts, *back.entity_parts(doc, said, names),
              *back.lexicon_parts(doc, said, names), *([index] if index else []),
              _colophon(book, address, modified)]
     places = xhtml.Places(parts, doc)

@@ -698,8 +698,8 @@ def _said(page: Page, el, before: str) -> str:
 
 
 def _entry(page: Page, el) -> str:
-    """A native word's entry. The first line is the word and what the dictionary makes of
-    it, with one tag for the whole: all of it is a model's until an editor rules."""
+    """A native word's entry: the word, then what the dictionary makes of it, with one tag
+    for the whole, since all of it is a model's until an editor rules, then the rest."""
     found = lambda name, kind=None: [k for k in el.iter(_T + name) if k.get("type") == kind]
     orth, sound, gram = found("orth"), found("pron"), found("gram")
     said = [langs.name(o.get(XML_LANG)) for o in orth if o.get(XML_LANG) != "und"]
@@ -707,17 +707,18 @@ def _entry(page: Page, el) -> str:
     if said:
         head.append(f'<span class="lang">{escape(", ".join(said))}</span>')
     if sound:
-        head.append(f'<span class="ipa">[{page.inline(sound[0])}]</span> {made("imputed")}')
+        head.append(f'<span class="ipa">[{page.inline(sound[0])}]</span> {made("(imputed)")}')
     of = found("xr", "form-of")
     reads = [_joined(page, gram)
              + (made(" of ") + _joined(page, list(_kids(of[0]))) if of else "")] * bool(gram)
     reads += [made("another spelling of ") + page.inline(x) for x in found("xr", "spelling-of")]
     reads += [_joined(page, list(_kids(s))) for s in el.iterchildren(_T + "sense")]
+    lines, together = [], {}
     if reads:
         unchecked = [k for k in (*gram, *of, *found("xr", "spelling-of"),
                                  *el.iterchildren(_T + "sense")) if tag(k)]
-        head.append("; ".join(reads) + (tag(unchecked[0]) if unchecked else ""))
-    lines, together = [], {}
+        lines.append(f'<p class="reads">{"; ".join(reads)}'
+                     f'{tag(unchecked[0]) if unchecked else ""}</p>')
     for k in _kids(el):
         kind = k.get("type")
         if name_of(k) in ("form", "gramGrp", "sense") or kind in ("form-of", "spelling-of"):

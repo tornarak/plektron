@@ -39,7 +39,7 @@ def _book(chapter: str = "<p>He came.</p>"):
     text = doc.find(f"{{{TEI_NS}}}text")
     text.find(f"{{{TEI_NS}}}front").append(etree.fromstring(
         f'<div xmlns="{TEI_NS}" type="contents" xml:id="contents"><head>Contents</head><list>'
-        '<item><ref target="#chI">I. Names</ref><list><item><ref target="#chI.1">Of the people'
+        '<item><ref target="#chI">I. Of names</ref><list><item><ref target="#chI.1">Of the people'
         "</ref></item></list></item></list></div>"))
     return doc
 
@@ -93,8 +93,9 @@ def test_every_name_inside_is_safe(picture):
 def test_the_contents_nest_and_the_page_list_has_every_printed_number(picture):
     nav = _xml(_build(picture), "nav.xhtml")
     toc, = _all(nav, "//h:nav[@epub:type='toc']")
+    # The chapter by the Contents' name for it, where its own heading has another.
     assert [_said(a) for a in _all(toc, "./h:ol/h:li/h:a")][:4] == [
-        "Title page", "Contents", "I. Names", "Notices"]
+        "Title page", "Contents", "I. Of names", "Notices"]
     assert [a.get("href") for a in _all(toc, "./h:ol/h:li[3]/h:ol/h:li/h:a")] == [
         "ch-i.xhtml#chI.1"]
     assert [_said(a) for a in _all(nav, "//h:nav[@epub:type='page-list']//h:a")] == ["16", "17"]
