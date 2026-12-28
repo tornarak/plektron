@@ -71,7 +71,7 @@ FIG = Track(
 OCR = Track(
     name="ocr", workdir="train/text-rec", modeldir="models/text-rec",
     model_name="text-rec",
-    default_model="models/text-rec/text-rec.mlmodel",
+    default_model="models/text-rec/text-rec.safetensors",
     split_store="gt/ocr", mz_store="mz/ocr", fraction=0.10,
     trainer="train")
 

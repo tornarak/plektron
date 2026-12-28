@@ -34,7 +34,7 @@ def test_the_record_reproduces_every_constant_it_replaced():
         "train/text-rec", "train/text-rec/data", "train/text-rec/model")
     assert R.MODELDIR == "models/text-rec"
     assert R.MODEL_NAME == "text-rec"
-    assert R.INSTALLED_MODEL == "models/text-rec/text-rec.mlmodel"
+    assert R.INSTALLED_MODEL == "models/text-rec/text-rec.safetensors"
     assert R.SPLIT_STORE == "gt/ocr"
 
 
