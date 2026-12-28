@@ -439,7 +439,7 @@ regenerates every page that names the old one.
 validate`'s `out-of-date` rule, which says how old a page is and never whether it is right,
 the two being one builder's work. `refresh_pages` rebuilds every page whose text has a name
 of the entities given (`entities.naming`) and returns those that changed: `entity alias`,
-`entity sigla`, `entity approve` and an approval in the reading view all go through it.
+`entity approve` and an approval in the reading view all go through it.
 
 **`pictures.py`** — an entity's picture: Wikidata's P18 through the entry's own
 `link: wikidata:` (`#mz`), or an editor's `image:` line, which overrides it.
@@ -1274,7 +1274,8 @@ and form; `validate` re-derives a link at `#llm` or `#gt` from its row.
 `evidence.py`, the places in the book a row rests on; `answers.py`, the editor's answer in any
 table; `rulings_twice.py`, the share ruled again; and `cards.py`, a question as the rulings
 screen puts it (`ruling edit`), whose routes are `harness/web/ruling.py` and whose keys
-`harness/web/static/js/ruling.js`. A new kind of question is a row of `questions.KINDS` and a
+`harness/web/static/js/ruling.js`. What the entries themselves lack is `lacks.py`'s (`entity
+open`). A new kind of question is a row of `questions.KINDS` and a
 function in `cards._ABOUT`.
 
 **`patch.py`** — structure patches (`tei/patches/`, loaded by `rulings.patches`):

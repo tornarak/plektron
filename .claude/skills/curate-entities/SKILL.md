@@ -149,9 +149,7 @@ is not a decision.
 **An alias note is held to the same rule, and is usually empty.** The card derives
 where a form occurs, so no page list and no quotation. A note says what else the form
 means ("also the character in it") or what kind of spelling it is ("the running text's
-spelling"), never why the row has its mode. One exception: a `no` row on a `source:`
-entry for one of that work's cited surnames keeps a note, because `entity sigla` reads
-an empty one as nobody having ruled and raises the row.
+spelling"), never why the row has its mode.
 
 The anti-pattern, as it stood on `taxon:rangifer-tarandus`:
 

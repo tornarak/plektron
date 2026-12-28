@@ -611,6 +611,7 @@ RENAMED_VALUES = {
 # (`ocr link`, `zones link`) is not listed: click's "No such command" is the whole truth.
 RENAMED_ACTIONS = {
     ("entity", "ratify"): "entity approve",
+    ("entity", "sigla"): "entity open --kind printed_name  (`entity alias` adds one)",
     ("fig", "mets"): "corpus mets gt/fig",
     # The first step's commands, one group since 2026-12-27.
     ("fig", "check"): "leaf check",

@@ -777,38 +777,21 @@ the book does not use — so a reader holding a footnote had nothing in the
 encyclopedia to match, and the generator, matching on the bare surname alone, put
 the mark on half the siglum: `<rs>Maydell</rs> I, p. 331.`
 
-`harness entity sigla` carries `Authorities Quoted`'s `cited_as` onto the
-`source:` entries, as the entry's name and as alias rows. The name is what
-`[Cited, MAYDELL, I, II.]` prints — a two-volume work is one work — and the
-aliases split the volumes, because a footnote cites one at a time. Each volume
-yields two rows, comma and no comma: `Maydell I, p. 331.` and `Maydell, I,
-pp. 627-680.` sit in the same apparatus, which is the fact `parse_citation` was
-built around, so the comma carries no information and both spellings are the
-store's.
+A work's entry therefore carries the printed siglum as alias rows, split by volume because a
+footnote cites one at a time, and two to a volume, comma and no comma: `Maydell I, p. 331.`
+and `Maydell, I, pp. 627-680.` sit in the same apparatus. `entity open --kind printed_name`
+lists those the bibliography gives and an entry lacks. `Boas, Central Eskimo` is claimed by
+one entry, so it links by the ordinary rule and the mark covers the siglum whole.
 
-**A bare surname is a form like the others, on the same condition.** Where a
-`person:` claims it too — `person:maydell`, `person:wrangell` — the *alias
-table* cannot decide, an alias being a context-free string match, and the row
-stays `auto: no`. **That is not undecidable, and saying so would be the
-overstatement this whole apparatus is against.** `Wrangell, p. 338` names the
-book and nothing else, which is what `citations.py` links on. Where the book
-only ever *quotes* the man there is no person entry (the rule above), the
-surname is the work's alone, and `entity sigla` raises the row it already holds
-to `auto: yes` — a row with a note in it is a ruling and stands. It used to
-leave every bare surname alone, on the ground that a person might claim it;
-once the persons who were only ever cited were dropped, that ground was gone
-for most of the store. What the sigla add besides is the half the alias table
-could always take: `Boas, Central Eskimo` is claimed by one entry, so it links
-by the ordinary rule with no citation evidence needed, and the mark covers the
-siglum whole. `auto: yes` only where nothing else in the store claims the form,
-which is condition 1 applied before the row is written.
+**A bare surname is a form like the others, on the same condition.** Where a `person:`
+claims it too — `person:maydell`, `person:wrangell` — the *alias table* cannot decide, an
+alias being a context-free string match, and the row stays `auto: no`. `Wrangell, p. 338`
+still names the book and nothing else, which is what `citations.py` links on. Where the book
+only ever *quotes* the man there is no person entry (the rule above), and the surname can be
+the work's at `auto: yes`.
 
-**The rename follows from what a siglum is worth as a heading, not from
-ambiguity.** `Maydell, I` earns it because it says *which work*; `Steller` names
-the man as readily as the book and costs the heading the year that told them
-apart. `siglum_forms` already returned nothing for a bare surname, but the guard
-was written on that half only, so 17 entries came out titled `Steller`, `Nelson`,
-`Murdoch` before both halves were made to mean the same thing.
+**A siglum titles its entry where it says which work.** `Maydell, I` does; `Steller` names
+the man as readily as the book and costs the heading the year that told them apart, so
 `source:steller-1774 — Steller 1774` stands.
 
 Measured over the 274 generated pages: **130 `#mz` links to a `source:` entry, 66
@@ -3524,12 +3507,8 @@ identical from outside, and only one of them is finished.
 
 ### Providing a coordinate or a boundary
 
-`geo verify` reports the worklist from both ends. `unclaimed` is what the atlas
-holds that no entity points at; **`unlocated`** is its inverse — entities inside
-a subtree the atlas can draw whose `geo:` puts nothing on it, so they ride
-on a parent's frame and put nothing on it. Scoped by the tree rather than by
-class, because every person and source in the store is unlocated and always will
-be, and a worklist mostly made of rows nobody will act on is one nobody reads.
+`geo verify`'s `unclaimed` is what the atlas holds that no entity points at. The other end,
+the entities nothing puts on the map, is `entity open --kind position`.
 Its `wants` column separates an entity that needs a coordinate from one already
 framed by its members: asking for a boundary for Chukotka is the one thing this
 atlas refuses to invent.

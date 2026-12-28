@@ -1041,7 +1041,7 @@ def test_nothing_unapproved_changes_what_an_approved_name_does(tmp_path, auto):
     entry(tmp_path, "person:markova", review="mz", aliases=[("Markova", True)])
     assert _markova(tmp_path) == alone
     rep = entities.check(tmp_path)
-    assert rep["ok"] and rep["collisions"][0]["gives_way"] == "person:markova"
+    assert rep["ok"] and rep["collisions"][0]["unapproved"] == "person:markova"
 
 
 def test_two_unapproved_claims_are_a_question(tmp_path):

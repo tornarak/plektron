@@ -45,12 +45,7 @@ def register(cli):
            "a river's point is its mouth, which is *on* the basin boundary, so "
            "this is not a defect by itself), a shape two entities claim (legal: "
            "a people and a subgroup inside it may share the one Asher "
-           "polygon), and shapes nothing claims. **And the inverse of that "
-           "last one** — entities inside a subtree the atlas can draw that "
-           "carry neither `geo:` nor `area:`, which is the worklist a human "
-           "supplying coordinates actually wants; `entity locate` answers a "
-           "row of it. Scoped by the tree rather than by class, because every "
-           "person and source in the store is unlocated and always will be. "
+           "polygon), and shapes nothing claims. "
            "Reports; never gates")
 
 
@@ -106,5 +101,4 @@ def run_verify(a) -> int:
     out(a, r["containment"], name="containment", heading=True)
     out(a, r["shared"], name="shared", heading=True)
     out(a, r["unclaimed"], name="unclaimed", heading=True)
-    out(a, r["unlocated"], name="unlocated", heading=True)
     return 0

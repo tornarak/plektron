@@ -221,7 +221,7 @@ def test_a_coarse_delineation_is_not_read_as_a_disagreement():
 def test_verify_reports_and_never_gates():
     r = geo.verify(PROJECT)
     assert set(r) == {"scope", "nesting", "meridian", "containment", "shared",
-                      "unclaimed", "unlocated"}
+                      "unclaimed"}
     assert all("reading" in row for row in r["containment"])
 
 

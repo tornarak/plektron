@@ -187,7 +187,7 @@ def siglum_forms(cited_as: list[dict]) -> list[str]:
     A volume yields two spellings, since the book prints both `Maydell I, p. 331.` and
     `Maydell, I, pp. 627-680.`; a short title, always set with the comma, yields one. A
     siglum that is only a surname yields nothing, since it does not say which work:
-    whether it links is `entity sigla`'s question.
+    `citations.py` links it on its page number.
     """
     out: list[str] = []
     for c in cited_as:

@@ -1767,12 +1767,11 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
     for form in sorted(set(lowest.values())):
         met = by_variant[form]
         ids = sorted(met)
-        stand = {c["id"] for c in standing([c for _, c in met.values()])}
         autos = [i for i in ids if met[i][1]["auto"]]
         rows = sorted({met[i][0] for i in ids})
         collisions.append({"form": form, "claimed_by": " ".join(ids),
                            "auto": len(autos),
-                           "gives_way": " ".join(i for i in ids if i not in stand),
+                           "unapproved": " ".join(i for i in ids if not met[i][1]["approved"]),
                            "rows": " ".join(rows) if rows != [form] else ""})
         # What is unapproved gives way, or waits as a question, and fails nothing.
         autos = [i for i in autos if met[i][1]["approved"]]

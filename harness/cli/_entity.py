@@ -33,6 +33,7 @@ from ..entities import (
     written_by,
 )
 from ..geo import index as geo_index
+from ..lacks import KINDS as LACKS
 from ..layout import page_files, ref_of, stem
 from ..parallel import ptrack
 from ..render import progress
@@ -145,18 +146,13 @@ def register(cli):
     opt(p, "--commit", is_flag=True,
         help="write it. Without this the row is reported and not added")
 
-    p = action(g, "sigla", run_sigla,
-               help="carry `Authorities Quoted`'s printed sigla onto the "
-               "`source:` entries as their name and their aliases. **The "
-               "siglum is how the book names a work** — `Maydell, I` and not "
-               "`Maydell 1893` — so it is what a reader meets in a footnote "
-               "and what the alias table needs in order to link one. A bare "
-               "surname is left alone: it is already the entry's alias and it "
-               "is the ambiguous case, since `person:maydell` claims it too. "
-               "Adds and renames; never removes a row a human wrote, and never "
-               "touches an entry whose authority lists no siglum")
-    opt(p, "--commit", is_flag=True,
-        help="write them. Without this every change is reported and none made")
+    p = action(g, "open", run_open,
+               help="what the entries themselves lack, counted by kind: the editor's "
+               "approval, a second reader, a name two claim, a description, a position, the "
+               "short name the book prints for a cited work. With --kind, those rows. What "
+               "the text leaves open about a name is `ruling open`'s. Always exits 0")
+    opt(p, "--kind", type=click.Choice(tuple(LACKS)), default=None,
+        help="list the rows of this kind [counts]")
 
     p = action(g, "locate", run_locate,
                help="set or replace an existing entry's `geo:` members, its "
@@ -164,7 +160,7 @@ def register(cli):
                "map**, and it is a human's: a coordinate for a toponym Bogoras "
                "wrote in 1904, or the judgement that two sourced polygons are "
                "one speaker area, is an assertion about the world that no rule "
-               "may make. `geo verify`'s `unlocated` report is the worklist "
+               "may make. `entity open --kind position` is the worklist "
                "this answers a row of. One ID, because the flags name one "
                "entity's fields"
                "\n\nID: `class:slug`, e.g. `place:chukchi-peninsula`",
@@ -739,100 +735,14 @@ def run_rename(a) -> int:
     return 0
 
 
-def run_sigla(a) -> int:
-    """`Authorities Quoted`'s printed sigla, carried onto the `source:` entries.
-
-    The siglum (`Maydell, I`) is the name the book's footnotes use, so it titles the entry
-    and its spellings, comma and no comma, are aliases. `docs/edition.md`, "The siglum is a
-    name".
-
-    **It adds, it raises, and it renames; it never removes a row a human wrote**, and it
-    leaves an entry whose authority lists no siglum alone. `auto` is `yes` only where
-    nothing else in the store claims the form.
-
-    **A bare surname** stays `no` where another entry, such as the `person:`, claims it
-    too; `citations.py` then links a footnote on its locator. Where none does, a row
-    already present at `auto: no` with an empty note is raised to `yes`; a row carrying a
-    note is a human's ruling and stands. A bare surname never renames an entry: it names
-    the man as readily as the book.
-    """
-    from .. import authorities
-    from ..entities import alias_index, parse
-
-    store = _store(a)
-    works = {w["key"]: w for w in authorities.load(a.root)}
-    idx = alias_index(store)
-    #: Forms this run has already written. `idx` is a snapshot from before the first write,
-    #: and without this two entries whose sigla collide would both come out `auto: yes`.
-    added: dict[str, str] = {}
-    rows, renamed = [], []
-    for ident in sorted(store):
-        rec = store[ident]
-        work = works.get(rec.get("authority") or "")
-        if not work or not work["cited_as"]:
-            continue
-        forms = authorities.siglum_forms(work["cited_as"])
-        name = authorities.siglum_name(work["cited_as"])
-        surnames = sorted({c["name"] for c in work["cited_as"] if c.get("name")})
-        have = {t["form"]: t for t in rec["aliases"]}
-        want = [f for f in forms if f not in have]
-        # **Only a surname row that exists is raised; none is added.** `Acts` and
-        # `Monuments` are sigla and English words both, and a row minted at `yes` would
-        # link prose nobody was asked about.
-        raise_ = [s for s in surnames
-                  if s in have and not have[s]["auto"]
-                  and not have[s].get("note")
-                  and not any(c["id"] != ident for c in idx.get(s, []))
-                  and added.get(s, ident) == ident]
-        rename = bool(forms) and rec["canonical"] != name
-        if not want and not raise_ and not rename:
-            continue
-        p = Path(rec["path"])
-        text = p.read_text(encoding="utf-8")
-        if rename:
-            renamed.append({"id": ident, "was": rec["canonical"], "now": name,
-                            "wrote": bool(a.commit)})
-            s, e = _HDR.search(text).span(3)
-            text = text[:s] + _keyed(a, name) + text[e:]
-        if want:
-            start, end = _alias_rows(text)
-            body = text[start:end].rstrip("\n")
-            new = []
-            for f in want:
-                # A form two entries claim is a question for a human, not a licence.
-                claimed = (any(c["id"] != ident for c in idx.get(f, []))
-                           or added.get(f, ident) != ident)
-                auto = "no" if claimed else "yes"
-                note = "" if auto == "yes" else "also names another entry"
-                added.setdefault(f, ident)
-                new.append(f"| {_keyed(a, f)} | | {auto} | {note} |".replace("|  |", "| |"))
-                rows.append({"id": ident, "form": f, "auto": auto == "yes",
-                             "wrote": bool(a.commit)})
-            text = text[:start] + body + "\n" + "\n".join(new) + "\n\n" + text[end:]
-        for s in raise_:
-            text, n = re.subn(
-                rf"^(\|\s*(?:{re.escape(s)}|{re.escape(_keyed(a, s))})\s*\|[^|\n]*\|\s*)"
-                r"no(\s*\|\s*\|)\s*$",
-                r"\1yes\2", text, count=1, flags=re.M)
-            if n:
-                added.setdefault(s, ident)
-                rows.append({"id": ident, "form": s, "auto": True,
-                             "wrote": bool(a.commit)})
-        parse(text, where=str(p), root=a.root)
-        if a.commit:
-            p.write_text(text, encoding="utf-8")
-    out(a, rows, "aliases added")
-    out(a, renamed, "entries renamed", heading=True)
-    if not a.commit:
-        return verdict(a, 0, "reported; --commit writes")
-    # An added `auto` form is a licence, as in `run_alias`.
-    from ..refresh import refresh_pages
-
-    after = _store(a)
-    touched = sorted({r["id"] for r in rows if r["auto"]})
-    stale = refresh_pages(a.root, after, touched, write=True)
-    if stale:
-        out(a, [{"ref": r} for r in stale], "pages regenerated", heading=True)
+def run_open(a) -> int:
+    from .. import lacks
+    got = lacks.ask(a.root)
+    if a.kind:
+        out(a, got[a.kind], a.kind)
+        return 0
+    out(a, [{"kind": k, "open": len(rows), "asks": LACKS[k].asks, "answer": LACKS[k].answer}
+            for k, rows in got.items()], "open")
     return 0
 
 

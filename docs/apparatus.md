@@ -663,7 +663,7 @@ validator has been enforcing it.
 (printed folios 3–9, ToC `front.authorities-quoted`): **73 works**, one record each,
 keyed with a BibTeX-style moniker (`bogoras1900`, `krause1882`, `nordquist1882a`). The
 third apparatus store alongside `loi.json` and `toc.json`, and apparatus for the same
-reason — reachable without parsing TEI. `find authority` and `entity sigla` read it.
+reason — reachable without parsing TEI. `find authority` and `entity open` read it.
 
 **73 is the printed count, not the record count.** The store holds **138**, the
 extras being the sixty-five `source.unprinted` records the provision below
@@ -681,9 +681,9 @@ titles, then the printed blocks, reports which of those caught each hit, and
 manufactured, and no hit at all is a legitimate outcome on an open list. It
 resolves nothing; a human reads the candidates.
 
-**The generator is the second consumer, and it writes nothing back.** `entity sigla`
-carries the printed sigla onto the `source:` entries as aliases, so a siglum links by
-the ordinary alias rule; a bare surname with a page locator after it is resolved by
+**The generator is the second consumer, and it writes nothing back.** The
+printed sigla are aliases of the `source:` entries (`entity open --kind printed_name` lists
+what is missing), so a siglum links by the ordinary alias rule; a bare surname with a page locator after it is resolved by
 `citations.py` among the entries already claiming the name. Both link at `#mz`
 through an entity `@ref`. Nothing draws a reference's *extent* as `<bibl>`
 (`plektron-6qt`), so a work is named only through its entry.

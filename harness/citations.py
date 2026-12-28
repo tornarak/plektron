@@ -5,7 +5,7 @@
 link it. A page locator after a name is what a citation is: `Wrangell, p. 338` is the
 book; `in conversation with Wrangell` (1-036) is the man, and is refused here. A whole
 printed siglum (`Boas, Central Eskimo`) is an alias of its `source:` entry
-(`entity sigla`) and needs nothing from this module. See `docs/edition.md`.
+(`entity open --kind printed_name`) and needs nothing from this module. See `docs/edition.md`.
 
 **It never introduces a claim, only chooses among the store's own.** The caller requires
 the work it resolves to be one of the entities already claiming the form, so the alias

@@ -571,7 +571,7 @@ def verify(root: Path = Path("."), tick: Callable | None = None) -> dict:
       *pair*: the geometry cannot say which of the two authored facts is wrong.
     - **shared**: a shape two entities claim, which is legal. A people and a subgroup
       inside it may both point at the one Asher polygon.
-    - **unclaimed**, a shape nothing claims, and its inverse, **unlocated** (`unlocated`).
+    - **unclaimed**, a shape nothing claims.
     """
     from .entities import load
 
@@ -613,7 +613,6 @@ def verify(root: Path = Path("."), tick: Callable | None = None) -> dict:
 
     unclaimed = sorted(i for i, s in idx["shapes"].items()
                        if s.get("kind") != "base" and i not in claims)
-    open_rows = unlocated(store, root)
     nested = nesting(store)
     seams = meridian(root)
     return {
@@ -623,14 +622,12 @@ def verify(root: Path = Path("."), tick: Callable | None = None) -> dict:
                    "nesting": len(nested),
                    "seams": len(seams),
                    "shared": len(shared),
-                   "unclaimed": len(unclaimed),
-                   "unlocated": len(open_rows)}],
+                   "unclaimed": len(unclaimed)}],
         "nesting": nested,
         "meridian": seams,
         "containment": containment,
         "shared": shared,
         "unclaimed": [{"shape": i} for i in unclaimed],
-        "unlocated": open_rows,
     }
 
 
