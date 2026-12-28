@@ -26,7 +26,7 @@
 {% if c.boxes %}<div class=boxes>
 {% for b in c.boxes %}<label><span>{{ b.label }}</span>
 <textarea rows=1 class="box{{ ' short' if b.col in ('lang', 'part', 'number') }}" spellcheck=false autocomplete=off data-table="{{ b.table }}" data-row="{{ b.row or c.row }}" data-col="{{ b.col }}" data-text="{{ b.value }}"></textarea>
-{% if b.col == 'lang' and c.fills %}<span class=fills>{% for f in c.fills %}<button type=button data-fill="{{ f.value }}">{{ f.label }}</button>
+{% if b.col == 'lang' and c.fills %}<span class=fills>{% for f in c.fills %}<button type=button role=checkbox aria-checked=false data-fill="{{ f.value }}"{% if f.alone %} data-alone{% endif %}>{{ f.label }}</button>
 {% endfor %}</span>{% endif %}</label>
 {% endfor %}</div>{% endif %}
 <div class=trouble role=alert hidden></div>

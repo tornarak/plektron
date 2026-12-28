@@ -21,7 +21,9 @@
 .boxes textarea.short{width:10rem}
 .fills{grid-column:2;display:flex;flex-wrap:wrap;gap:.3rem}
 .fills button{font:14px system-ui,sans-serif;color:#111;background:#fff;border:1px solid #777;border-radius:4px;padding:.15rem .5rem;cursor:pointer}
-.fills button.on{background:#111;color:#fff}
+.fills button::before{content:"";display:inline-block;box-sizing:border-box;width:1em;height:1em;margin-right:.4em;border:1.5px solid currentColor;border-radius:2px;vertical-align:-.12em;font:700 13px/1 system-ui,sans-serif;text-align:center}
+.fills button[aria-checked=true]{border-color:#111;font-weight:600}
+.fills button[aria-checked=true]::before{content:"✓";background:#111;color:#fff;border-color:#111}
 .card .crop{margin:.4rem 0}
 .card .where{font:14px system-ui,sans-serif}
 .card .where:empty{display:none}
@@ -31,4 +33,4 @@
 .card .ask kbd{visibility:hidden}
 .card.at .ask kbd{visibility:visible}
 .more-to-come{height:1px}
-@media(prefers-color-scheme:dark){.places li a{color:#8ec7ff}.places li b{background:#6b5200;color:#fff}.places li i{color:#f0b070}.doubted,.stands{color:#f2f2f2}.doubted{background:#10243d;border-left-color:#8ec7ff}.stands .ref,.fact,.boxes label{color:#ddd}.fills button{background:#111;color:#f2f2f2;border-color:#999}.fills button.on{background:#f2f2f2;color:#111}.card.done{border-left-color:#4fd47a}.card.done .ask{background:#12281a;border-left-color:#4fd47a}.card.done .q::before{color:#4fd47a}.boxes textarea{border-color:#888}}
+@media(prefers-color-scheme:dark){.places li a{color:#8ec7ff}.places li b{background:#6b5200;color:#fff}.places li i{color:#f0b070}.doubted,.stands{color:#f2f2f2}.doubted{background:#10243d;border-left-color:#8ec7ff}.stands .ref,.fact,.boxes label{color:#ddd}.fills button{background:#111;color:#f2f2f2;border-color:#999}.fills button[aria-checked=true]{border-color:#f2f2f2}.fills button[aria-checked=true]::before{background:#f2f2f2;color:#111;border-color:#f2f2f2}.card.done{border-left-color:#4fd47a}.card.done .ask{background:#12281a;border-left-color:#4fd47a}.card.done .q::before{color:#4fd47a}.boxes textarea{border-color:#888}}

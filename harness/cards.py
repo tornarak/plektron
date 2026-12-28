@@ -181,6 +181,16 @@ def _boxes(table: str, row: dict, cols: tuple[str, ...]) -> list[dict]:
             for c in cols]
 
 
+def _fills(root: Path) -> list[dict]:
+    """The languages to tick into a language's box, several where the book gives a word to
+    each. Ticking only fills the box: the meaning is still to be said."""
+    from .layout import native_langs
+    from .rulings import NOT_FOREIGN, UNDETERMINED
+    alone = (NOT_FOREIGN, UNDETERMINED)
+    return [{"value": c, "label": _called("lang", c), "alone": c in alone}
+            for c in (*sorted(native_langs(root)), *alone)]
+
+
 def _split(text: str, form: str) -> list[str]:
     """A passage with the form in it, every other piece the form."""
     return re.split(f"({re.escape(form)})", text) if form else [text]
@@ -199,7 +209,6 @@ def _standing(book: Book, form: str) -> list[dict]:
 
 def _word(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> None:
     """A word's language and its meaning, in two tables and one card."""
-    from .layout import native_langs
     root, form = book.root, row["form"]
     lang = next((r for r in db.stored(root, "language") if r["form"] == form), None)
     means = next((r for r in db.stored(root, "dictionary") if r["form"] == form), None)
@@ -227,9 +236,7 @@ def _word(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> N
         out["at"] = out["places"][0]["line"] if out["places"] else ""
     # Asked on some pages, its places are those pages' alone.
     out["forms"] = [form] if asked or len(out["places"]) == MOST else []
-    # Pressed, a language goes in its box: the meaning is still to be said.
-    out["fills"] = [{"col": "lang", "value": c, "label": _called("lang", c)}
-                    for c in (*sorted(native_langs(root)), "none", "und")]
+    out["fills"] = _fills(root)
     out["boxes"] = [*_boxes("language", lang or {}, ("lang",)),
                     *_boxes("dictionary", means or {}, ("word", "gloss", "description"))]
     out["name"] = db.row_name(root, "language", {"form": form})
@@ -252,6 +259,8 @@ def _here(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> N
     if not line.startswith("fig:"):
         out["strips"] = [f"{line}/{line}"]
     out["boxes"] = _boxes(table, out_row(row), tuple(c for c in settable(table) if c != "note"))
+    if table == "language_here":
+        out["fills"] = _fills(book.root)
     if table == "misprint" and row.get("corrected"):
         out["forms"].append(row["corrected"])
 

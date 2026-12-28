@@ -23,12 +23,25 @@ function trouble(c, m) {
   if (m) say('not saved: see the question', 'bad');
 }
 
+const codes = t => t.value.split(/\s+/).filter(Boolean);
+// Tick a language, or untick it: a word may be of several. What stands alone clears the rest,
+// and any other clears it. A code typed that has no button stays, after those that have.
+function tick(c, f) {
+  const t = boxes(c).find(b => b.dataset.col === 'lang'), v = f.dataset.fill, fs = all('[data-fill]', c);
+  const alone = fs.filter(x => 'alone' in x.dataset).map(x => x.dataset.fill), had = codes(t);
+  const now = had.includes(v) ? had.filter(x => x !== v)
+    : 'alone' in f.dataset ? [v] : [...had.filter(x => !alone.includes(x)), v];
+  const order = fs.map(x => x.dataset.fill);
+  t.value = [...order.filter(x => now.includes(x)), ...now.filter(x => !order.includes(x))].join(' ');
+  draw(); t.focus();
+}
+
 function draw() {
   for (const c of all('.card')) {
     c.classList.toggle('at', c === at);
     for (const b of boxes(c)) b.classList.toggle('edited', b.value !== b.dataset.text);
     const lang = boxes(c).find(b => b.dataset.col === 'lang');
-    for (const f of all('[data-fill]', c)) f.classList.toggle('on', lang.value.split(' ').includes(f.dataset.fill));
+    for (const f of all('[data-fill]', c)) f.setAttribute('aria-checked', codes(lang).includes(f.dataset.fill));
   }
   let sum = 0;
   for (const s of lists) {
@@ -243,10 +256,7 @@ document.addEventListener('click', e => {
   if (!b) return;
   if ('answer' in b.dataset) press(c, b);
   if ('dismiss' in b.dataset) dismiss(c);
-  if ('fill' in b.dataset) {
-    const t = boxes(c).find(x => x.dataset.col === 'lang');
-    t.value = t.value === b.dataset.fill ? '' : b.dataset.fill; draw(); t.focus();
-  }
+  if ('fill' in b.dataset) tick(c, b);
   if (b.dataset.act === 'note') { c.querySelector('.more').hidden = false; note(c).focus(); }
 });
 for (const b of all('#show button')) b.addEventListener('click', () => {

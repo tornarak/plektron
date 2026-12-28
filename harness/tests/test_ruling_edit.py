@@ -56,6 +56,20 @@ def test_each_question_shows_the_places_that_decide_it(book):
     assert [b["col"] for b in q["boxes"]] == ["lang", "word", "gloss", "description"]
 
 
+def test_a_languages_buttons_are_boxes_to_tick(book):
+    """A word may be of several languages; "none" and "undetermined" stand alone."""
+    here = {"table": "language_here", "row": "", "said": [], "stands": {
+        "line": "mz_1-021_l1", "form": nfd("Uweˊlen"), "lang": "ckt", "by": A, "review": "mz"}}
+    for q in (sitting(book, "word").cards("word", 0, 1)[0],
+              C.card(C.Book(book), "word", here)):
+        fills = {f["value"]: f["alone"] for f in q["fills"]}
+        assert not fills["ckt"] and not fills["ypk"] and fills["none"] and fills["und"]
+    c, _ = screen(book)
+    drawn = c.get("/ruling/cards/word").text
+    assert 'role=checkbox aria-checked=false data-fill="ckt"' in drawn
+    assert 'data-fill="none" data-alone' in drawn
+
+
 def test_what_is_doubted_comes_first_and_is_asked_once(book):
     assert run(book, "add", batch(book, UWELEN), "--by", A, "--commit") == 0
     assert run(book, "add", batch(book, DOUBT), "--by", "model:b", "--commit") == 0
