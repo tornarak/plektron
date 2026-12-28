@@ -74,7 +74,7 @@ def test_the_other_books_form_carries_its_book(capsys, monkeypatch, tmp_path):
     from harness import counterpart
     monkeypatch.setattr(counterpart, "record_shown", lambda *a, **k: None)
     form = nfd("Та́н̀ӈен")
-    rows = list(_rows(_json(capsys, MATERIALS, "lexicon", "counterpart", "1-126", form),
+    rows = list(_rows(_json(capsys, MATERIALS, "reading", "counterpart", "1-126", form),
                       "counterpart_key"))
     assert rows
     assert expand("{" + rows[0]["counterpart_key"] + "}", MATERIALS).text \

@@ -565,7 +565,7 @@ html.show-source :is(.block-head, .book-title) > .src { display:block; color:var
 /* `.cp`, below: a Chukchi form's spelling in The Chukchee's notation, set after its
    first occurrence on a page (`tei_html.Renderer._counterpart`). Rule output, and the
    title says which: attested there (upright), uncertain (`cf.`), imputed (`*`, italic);
-   or the editor's `lexicon link`, upright and titled as the editor's. */
+   or the dictionary's link, upright and titled as whose it is. */
 /* The notes on a paragraph of the English, set just below it: the translator's (a
    model's) and the editor's, which leads with the phrase it is about. A model's draft of
    an editor's note is marked until the editor makes it theirs. */

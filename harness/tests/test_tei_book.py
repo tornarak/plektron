@@ -497,20 +497,13 @@ def test_ipa_is_there_only_where_every_letter_resolved(native):
 
 
 @pytest.mark.parametrize("status, resp", [("proposed", "#llm"), ("ratified", "#ed")])
-def test_an_unratified_note_is_llm_and_a_ratified_one_ed(native, status, resp):
-    from harness import lexicon
-    from harness.targets import word_id
-    p = lexicon.path_for(OWNERS, native)
-    p.parent.mkdir(parents=True)
-    p.write_text(f"# {OWNERS}\n\n- status: {status}\n- see: {CHIEF}\n\n"
-                 "## editor's note\n\nSaid of *many* (1-021).\n", encoding="utf-8")
+def test_an_unapproved_note_is_llm_and_an_approved_one_ed(native, status, resp):
+    ruled(native, "dictionary", f"{OWNERS} | | | | | | Said of *many* (1-021).", status=status)
     e = _entry(native, OWNERS)
     note = e.find("t:note", NS)
     assert (note.get("type"), note.get("resp")) == ("editor", resp)
     assert _said(note) == "Said of many (1-021)."
     assert note.find(".//t:ref", NS).get("target") == "#leaf-1-021"
-    assert _refs(e, "see") == [(f"#{word_id(_nfd(CHIEF))}", _nfd(CHIEF))]
-    assert _entry(native, CHIEF) is not None
 
 
 def test_a_word_that_names_an_entry_points_at_its_record(native):

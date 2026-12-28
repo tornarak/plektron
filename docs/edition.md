@@ -1,15 +1,13 @@
 # The encyclopedia, the lexicon, and the reading view over them
 
 Things that arrived together because none is much use alone: a store of entities
-the corpus can point at, a second store of what an editor has written about a
-native word, and a browser that shows a page of the edition with both beside it. This
-document owns both stores' formats, the rule that decides when a machine may link
-a form, and the design of the view.
+the corpus can point at, a card for every native word, and a browser that shows a page of
+the edition with both beside it. This document owns the store's format, the rule that
+decides when a machine may link a form, and the design of the view.
 
-The two stores are shaped by the same question answered twice. An entity entry is
-mostly authored, because who Nordenskiöld was is not derivable from the page; a
-lexicon entry is almost entirely derived, because a form's sound, its pages and
-its printed gloss all are. What each file holds is what nothing else could say.
+An entity entry is mostly authored, because who Nordenskiöld was is not derivable from
+the page; a word's card is derived, its sound by rule and its pages from the text, its
+meaning from the dictionary's row.
 
 ## `edition/` is a layer, not a rank
 
@@ -330,7 +328,7 @@ absence is `{}`. NFD matters more here than tidiness — an alias the store hold
 precomposed silently fails to match a page that holds it decomposed, and a
 silent miss is the failure class the project is organised against.
 
-**There is no `since:`.** Both this store and the lexicon carried one — the page
+**There is no `since:`.** This store carried one — the page
 whose reading prompted the entry — required on the argument that an apparatus
 store which cannot be traced back to a page is unauditable. `edition/toc.json` is
 still the standing case for that, and the argument was right. Its answer got
@@ -1099,22 +1097,14 @@ Two properties keep this from being a hole in the firewall. `lexicon_miss` tests
 only ASCII components of length > 3, so a Tier-1 form in an alias table is inert
 there **by construction** — which is what lets an entity carry a native alias
 without the alias table becoming a way to blind the one detector that could
-catch an unmarked romanized form. And `harness lexicon misses` reports what the
-store suppressed, under `suppressed`, so the second source is never a silent one:
-detection runs against the dictionary and the whitelist alone, and each hit is
-re-tested against the store.
+catch an unmarked romanized form. And `ruling open --kind spelling` detects against the
+dictionary and the ruled words alone and then re-tests each hit against the store.
 
 **What that arrangement cannot find is a name English already spells.** A
 dictionary accounts for `Wolf`, `Frost`, `Bering` and a man called `Ten`
-regardless of what they are on the page, so the miss list — which is how this
-store gets populated — is blindest to exactly the entity it exists to surface.
-The blind spot is a property of asking a dictionary, not a defect to be fixed
-inside one, so it is answered by asking a different question rather than by
-loosening the first: `lexicon misses --common N` drops the dictionary entirely
-and reports every token the corpus prints, less the corpus's own N commonest
-word forms and less what this store already accounts for. It is a worklist and
-not a finding — most of what comes back is ordinary English — and the flag's
-mechanics are `harness/VERBS.md`'s.
+regardless of what they are on the page. The blind spot is a property of asking a
+dictionary, so a name is looked for by asking a different question
+(`detectors.suggest_lexicon`, `common`).
 
 Status is deliberately not consulted. `auto_forms` demands `ratified` because a
 machine link into the edition is at stake; suppression writes nothing and only
@@ -2683,8 +2673,6 @@ it.
 
 ## The lexicon, keyed on the form
 
-The interesting thing about the lexicon store is how little it holds.
-
 **Americanist notation is phonetic.** A form's sound follows from the notation by
 rule, without anyone knowing what language it is in — which is why `ipa.impute`
 takes a form and no language, and why the lexicon stands on ground truth alone.
@@ -2697,24 +2685,16 @@ an id holding a language would leave every unruled form unaddressable. And
 the book sets one word two ways — `Čeˊwɪn` on 1-042, `Čeˊwin` on 1-052, ruled a
 real ambiguity in `rulings/as_printed` — where a headword scheme would have
 to pick a side, which is exactly what that ruling says not to do. Here they are
-two entries, and `see:` may point one at the other without claiming they are one
-word. The inverse of `see:` is derived at render time, as `contains` is: a
-hand-maintained pair of pointers is two facts that will disagree.
+two cards, and the dictionary may file one as a spelling of the other.
 
-**An entry holds an editor's note and nothing else.** Everything else on the card
-— the imputed pronunciation, the pages and printed lines from `gt/ocr/`, the
-language and the gloss from its ruling (below) — is derived on every load and
-never copied in. A stored copy would go stale in the direction that hides it: the
-entry would still read as an entry. `## glosses` and `## attestations` are
-refused at the parser so they cannot be written by accident, not merely left
-unused. What is left is the one thing nothing derives — the extra-textual
-clarification the book cannot make, because it was written in 1904 and the reader
-is not.
+**Everything on the card is derived on every load**: the imputed pronunciation, the pages
+and printed lines from the text, the language and the meaning from their rulings.
 
-**A file exists only where somebody wrote a note.** `edition/entities/` holds a hundred
-files against thousands of proper nouns; it is not a census, it is where somebody
-had something to say. A form with no file is not missing from the lexicon — its
-card renders in full from the derived half, and says which part of it is absent.
+**A longer note is a column of the dictionary**, `remark`: what the book could not say,
+because it was written in 1904 and the reader is not. It is in the editor's voice, on the
+word's card alone (the site's, the joined book's and the EPUB's), and marked unapproved
+until the editor says yes to the row. Hardly a word has one, and a word nobody has ruled native has
+a card only where it has. It was a store of its own until 2026-12-28, a file a word.
 
 **The population is every attested form, not every addressable one.** That
 distinction cost three forms before it was noticed. `lookup.index` buckets what
@@ -2749,7 +2729,7 @@ writes as BCP-47's `mul` because `xml:lang` holds one tag; or **`und`**, the
 contexts read and the book not settling it — an answer, where no row means
 nobody has looked; or `none` for a form that is not foreign at all — `Döring`,
 whose diaeresis the detector rightly fires on. The form is the lexicon's own
-identity, exact and NFD. `lexicon check` gates them.
+identity, exact and NFD.
 
 **What a form means is a table of its own**, `rulings/dictionary`, one row a form. `gloss` is
 the page's words for the form, copied as printed:
@@ -2902,12 +2882,7 @@ differing only in case** — `Ai'wan` and `ai'wan` — which a case-insensitive
 filesystem collapses to one file, and **keys containing `:`**, the portability trap `entities.py` says the
 class-as-directory layout exists to avoid. Worse, the obvious check cannot see
 it: "the heading's form re-keys to the filename" passes on *both* of a colliding
-pair while only one file can exist. That was the reason file names were once
-authored. **Now a note file is named by its form's address**, the same
-`<stem>-<hash8>` the card is served at: lowercase, so no two fold together, and
-hashed, so `Aiˊwan` and `aiˊwan` are two files on any disk. `lexicon new` writes
-the name and nobody chooses it, and `check` refuses a file whose name is not its
-heading's address.
+pair while only one file can exist.
 
 ### The index is grouped by language, unruled forms included
 
@@ -2996,7 +2971,7 @@ stressed *syllable*, and placing it needs syllabification. It still earns its
 keep on the way out — `au` is one diphthong and `aˊu` is two vowels, because
 longest match sees the mark standing between them.
 
-**Nearly every native form resolves completely** (`lexicon ipa --all` counts them;
+**Nearly every native form resolves completely** (`edition ipa --all` counts them;
 1,520 of 1,559 on 2026-12-26). Those that do not are a worklist, not noise: most
 want a row for a sort that has only a gloss.
 

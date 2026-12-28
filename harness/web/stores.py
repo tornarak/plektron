@@ -22,7 +22,6 @@ from .. import (
     entities,
     figures,
     geo,
-    lexicon,
     lookup,
     pictures,
     tei_html,
@@ -46,10 +45,6 @@ def _entity_files(root: Path) -> list[Path]:
 
 
 @listing
-def _lexicon_files(root: Path) -> list[Path]:
-    return sorted(shared(root, lexicon.LEXDIR).glob("*.md"))
-
-
 @listing
 def _annotation_files(root: Path) -> list[Path]:
     return sorted((Path(root) / "edition" / "annotations").glob("*/*.md"))
@@ -104,10 +99,6 @@ def _keyed(root: Path, store: str, paths: list[Path]) -> bytes:
 
 def _entity_key(root: Path) -> bytes:
     return _keyed(root, entities.ENTDIR, _entity_files(root))
-
-
-def _lexicon_key(root: Path) -> bytes:
-    return _keyed(root, lexicon.LEXDIR, _lexicon_files(root))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -668,16 +659,6 @@ def in_reading_order(root: Path) -> list[str]:
 
 
 @lru_cache(maxsize=MAXSIZE)
-def _lexicon(root: str, _key: bytes) -> dict:
-    return lexicon.load(Path(root))
-
-
-def lexicon_store(root: Path) -> dict:
-    """The edition lexicon — the authored half, which is one field per form."""
-    return _lexicon(str(root), _lexicon_key(root))
-
-
-@lru_cache(maxsize=MAXSIZE)
 def _native(root: str, _key: bytes) -> dict:
     from ..marks import MarksConfigError
     try:
@@ -740,25 +721,18 @@ def _dictionary_roots(root: Path) -> list[Path]:
 
 
 def _meanings_key(root: Path) -> bytes:
-    return _lexicon_key(root) + b"".join(
-        _ruled(r, "dictionary") for r in _dictionary_roots(root))
+    return b"".join(_ruled(r, "dictionary") for r in _dictionary_roots(root))
 
 
 def dictionary(root: Path) -> dict:
-    """What each form means (`rulings.dictionary`). **A form the note store holds and this
-    book has no row for is read out of the book that has one**: the notes are the
-    workspace's, so such a form has a card here though only the other book prints it."""
+    """What each form means (`rulings.dictionary`)."""
     return _dictionary(str(root), _meanings_key(root))
 
 
 @lru_cache(maxsize=MAXSIZE)
 def _dictionary(root: str, _key: bytes) -> dict:
     from ..rulings import dictionary as read
-    own, *others = (read(r) for r in _dictionary_roots(Path(root)))
-    noted = lexicon.load(Path(root))
-    for rows in others:
-        own.update({f: rows[f] for f in noted if f in rows and f not in own})
-    return own
+    return read(Path(root))
 
 
 def elsewhere(root: Path, form: str) -> list[dict]:
@@ -798,11 +772,11 @@ class AddressCollision(ValueError):
 
 
 @lru_cache(maxsize=MAXSIZE)
-def _lexicon_addresses(root: str, _key: bytes, _lkey: bytes, _tkey: bytes) -> dict[str, str]:
+def _lexicon_addresses(root: str, _key: bytes, _mkey: bytes, _tkey: bytes) -> dict[str, str]:
     r = Path(root)
-    forms = (({lexicon.norm_form(f["form"]) for f in lookup.attested(native(r))}
+    forms = (({lookup.norm_form(f["form"]) for f in lookup.attested(native(r))}
               - not_native(r))
-             | set(attestations(r)) | set(lexicon_store(r)))
+             | set(attestations(r)) | {f for f, m in dictionary(r).items() if m.remark})
     if clash := addresses.collisions(forms):
         raise AddressCollision(
             "two forms share a lexicon address: "
@@ -812,13 +786,12 @@ def _lexicon_addresses(root: str, _key: bytes, _lkey: bytes, _tkey: bytes) -> di
 
 def lexicon_addresses(root: Path) -> dict[str, str]:
     """`{hash: form}` over the lexicon's whole population — every form `gt/ocr/`
-    attests, every one a page in `tei/` sets, and every one the note store
-    holds. It is what a card's address is looked up in (`addresses.lexicon_hash`),
+    attests, every one a page in `tei/` sets, and every one with a longer note. It is what a card's address is looked up in (`addresses.lexicon_hash`),
     so every form the reading view links has a card. Refuses to build if two
     forms share a hash: the route must never open one card for another's
     address."""
     return _lexicon_addresses(str(root), _native_key(root),
-                              _lexicon_key(root), stamp(_tei_files(root)))
+                              _meanings_key(root), stamp(_tei_files(root)))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -863,7 +836,7 @@ def _attestations(root: str, _key: bytes) -> dict:
             lang = el.get(XML_LANG)
             if not is_tier1(lang, native):
                 continue
-            text = lexicon.norm_form("".join(el.itertext()))
+            text = lookup.norm_form("".join(el.itertext()))
             if (text, lang) in seen or not text:
                 continue
             seen.add((text, lang))
@@ -914,6 +887,16 @@ def _counterparts(root: Path):
 
 
 
+def linked(root: Path, book: str) -> tuple[dict[str, str], dict[str, str]]:
+    """Which word of `book` each form here is, as the dictionary's `same_as` has it: those
+    whose row the editor has approved, and the rest."""
+    out: tuple[dict[str, str], dict[str, str]] = {}, {}
+    for f, m in dictionary(root).items():
+        if m.there and m.there.book == book:
+            out[not m.approved][f] = m.there.form
+    return out
+
+
 @lru_cache(maxsize=4)
 def _counterparts_once(root: str, _table: int, _links: bytes):
     """**The other text's index once per process**, as `_known_once` and for its reason:
@@ -921,14 +904,11 @@ def _counterparts_once(root: str, _table: int, _links: bytes):
     server sets a counterpart from that text as it stood at start; a site build is a fresh
     process and exact. The table itself is in the page's key."""
     from .. import addresses, counterpart, langs, layout
-    from .. import lexicon as lex
     r = Path(root)
     t = counterpart.table(r)
     oidx = counterpart.other_index(r, t)
-    links = {f: rec["counterpart"] for f, rec in lex.load(r).items() if rec["counterpart"]}
     other = t.other_root(r)
-    said = {f: m.there.form for f, m in dictionary(r).items()
-            if m.there and m.there.book == layout.stem(other)}
+    links, said = linked(r, layout.stem(other))
     cards = _known(other)
     base = layout.site_base(other)
 
@@ -970,7 +950,7 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
     """One page's HTML, memoised on the page and on every other file that decides its
     bytes: the ToC (a `<milestone>` carries an id, and its words come from
     `edition/toc.json`), the page's translation and editor's notes, the counterpart
-    table, the lexicon notes, the entities, and `rulings/dictionary`. `base` is in
+    table, the entities, and `rulings/dictionary`. `base` is in
     the key too, since every link names the mount.
 
     **Never the figure geometry**, which the route joins (see `_render`).

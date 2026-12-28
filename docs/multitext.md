@@ -213,9 +213,8 @@ stand on your reading"); the pages finished under it are confirmed text and stay
 ## Counterparts in *The Chukchee*
 
 **Built:** the table (`config/counterpart.json`), the match
-(`harness/counterpart.py`), the reader's verb (`lexicon counterpart`, logged per
-page), the flag and context in `reading edit`, and the confirmed link in the lexicon
-(`lexicon link`, the entry's `counterpart:`).
+(`harness/counterpart.py`), the reader's verb (`reading counterpart`, logged per
+page), the flag and context in `reading edit`, and the link (the dictionary's `same_as`).
 
 The 1900 *Materials* and *The Chukchee* are one author's transcriptions, set from
 the same field notes, so a native word in one is very often in the other:
@@ -265,7 +264,7 @@ nearly anything, and that skipped exactly the short, productive elements: `ӄо�
 `lые-та́н̀ӈыт` (*Lɪˊê-taˊn˙ñɪt*). The table's `elements` lists them, each with the
 editor's gloss and its ruling. A listed element is tried at any length, matches
 with its marks set aside and so near at best, and its gloss is shown with every
-form that holds it (`lexicon counterpart` `gloss`, the review page's context
+form that holds it (`reading counterpart` `gloss`, the review page's context
 line). The list grows only by a gloss the editor gives; no element is inferred.
 
 **What this witness is.** Unlike the two text-layer copies, which one engine read,
@@ -293,7 +292,7 @@ shown in `reading edit` beside the reading, with the other text's line, and a
 disagreement (≈) is a flag. It is never a key and never enters a proposal.
 
 **A reader may see it before keying, recorded** (the editor, 2026-11-16): the
-English line is the best context a `semantic` note can have. `lexicon counterpart`
+English line is the best context a `semantic` note can have. `reading counterpart`
 appends what it showed to `review/PP-NNN/counterparts.jsonl`, written by the verb
 and never by the reader, and `reading edit` marks each form whose counterpart that
 page's reader saw ("reader saw it"). Its agreement is then no check, since a
@@ -301,20 +300,11 @@ reading made with the other spelling in view agrees by construction: two
 witnesses collapsed into one, and the page says so. The reader's contract keeps
 the scan as the source and forbids respelling a form to match.
 
-**The editor confirms a link** in review, against the scan, or forces one the
-table cannot find (`lexicon link FORM OTHER`, 2026-12-23: `та́ньга` is *Taˊn˙ñɪt*,
-a Russianization no pair derives). It is the entry's `counterpart:`, and the
-English sets it **confirmed**, ahead of every rule-made reading. The confirmed link is
-`#ed` and lives in the Cyrillic form's entry in the shared `edition/lexicon/`,
-whose identity is the exact surface form with no language, so a Materials form
-has its entry beside *The Chukchee*'s. It is a new relation, "the same word in
-another notation". `see:` points between entries without claiming they are one
-word, and widening it would make one field mean two things on the card. The
-*Chukchee* card derives the inverse, as it does for `see:`.
-
-**A model links in the dictionary** (the editor, 2026-12-27): a *Materials* row's `same_as`
-names *The Chukchee*'s word, judged by what the two mean, and brings its meaning; the English
-sets it *linked*, at `#llm`, behind the editor's own link and ahead of the rule.
+**The dictionary links the two** (the editor, 2026-12-27): a *Materials* row's `same_as`
+names *The Chukchee*'s word, judged by what the two mean, and brings its meaning; the
+*Chukchee* card derives the inverse. The English sets a link **confirmed** where the editor
+has approved its row, as `та́ньга` is *Taˊn˙ñɪt*, a Russianization no pair derives, and
+*linked*, at `#llm`, where nobody has. Both go ahead of every rule-made reading.
 
 **The English shows every form's counterpart, by rule** (the editor,
 2026-12-23). After a Chukchi form's first occurrence on a page, the English

@@ -117,17 +117,6 @@ def test_check_notices_the_geo_census(tmp_path, monkeypatch):
          ("edition/geo/index.json", lambda: write(census, '{"shapes": {}}')))
 
 
-def test_lexicon_is_keyed_on_every_note(tmp_path, monkeypatch):
-    files = lambda: sorted((tmp_path / "edition" / "lexicon").glob("*.md"))  # noqa: E731
-    monkeypatch.setattr("harness.lexicon.load", Probe(files))
-    write(tmp_path / "edition" / "lexicon" / "a.md", "one")
-
-    pins(lambda: stores.lexicon_store(tmp_path),
-         ("an edit to a note",
-          lambda: write(tmp_path / "edition" / "lexicon" / "a.md", "two")),
-         ("a new note", lambda: write(tmp_path / "edition" / "lexicon" / "b.md", "three")))
-
-
 # ------------------------------------------------------------------ page lists
 
 

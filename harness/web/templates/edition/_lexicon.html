@@ -1,7 +1,6 @@
 {# A Tier-1 form's card, which needs no entry: the pronunciation follows from the form by
-   rule, and the pages and printed lines from ground truth. An entry adds only an
-   editor's note. Nothing here is stored; the languages, the attesting pages and the note
-   are re-read from their stores on every request. #}
+   rule, and the pages and printed lines from ground truth. Nothing here is stored; the
+   languages, the attesting pages and the dictionary are re-read on every request. #}
 {# `card_h` is `card.html`'s: `h1` on a page of its own, `h4` in the stack. An address that
    is no form's must never reach here (the route answers 404): a string rendered as a
    headword would be an invented word. #}
@@ -55,20 +54,8 @@ data-key='{{ f }}' href='{{ base }}/{{ addr.lexicon(f) }}'>{{ f }}</a>
 {% endfor %}
 
 {% if note %}
-<div class='gloss'>{{ note | safe }}{% if rec and rec.status != 'ratified' %} <span
-class='pill {{ rec.status }}' title="the editor's note, not yet ratified">{{ rec.status }}</span>{% endif %}</div>
-{% endif %}
-
-{% if rec and rec.see %}
-<div class='meta'>see also <a class='tier1 lex' data-key='{{ rec.see }}'
-href='{{ base }}/{{ addr.lexicon(rec.see) }}'
-title='a pointer, not a claim that the two are one word'>{{ rec.see }}</a></div>
-{% endif %}
-{# The inverse of `see`, derived and never written back. #}
-{% if seen_by %}
-<div class='meta'>pointed at by {% for f in seen_by %}<a class='tier1 lex'
-data-key='{{ f }}' href='{{ base }}/{{ addr.lexicon(f) }}'>{{ f }}</a>
-{%- if not loop.last %}, {% endif %}{% endfor %}</div>
+<div class='gloss'>{{ note | safe }}{% if not remark.approved %} <span
+class='pill proposed' title="the editor's note, not yet ratified">proposed</span>{% endif %}</div>
 {% endif %}
 
 {% if pages %}

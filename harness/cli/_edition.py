@@ -7,7 +7,11 @@ from __future__ import annotations
 
 import sys
 
+import click
+
 from .. import edition_ui
+from ..detectors import suggest_native_forms
+from ..ipa import rows as ipa_rows
 from ..layout import site_base
 from ..render import progress
 from ._common import (
@@ -86,6 +90,28 @@ def register(cli):
                "resolves it, and the disagreement is usually a misread running "
                "title worth seeing")
 
+
+    p = action(g, "ipa", run_ipa,
+               help="imputed IPA for a keyed native form, as its card shows it. "
+               "**The table is a rule "
+               "table and nothing here is evidence** — it reads no scan, settles "
+               "no glyph, and is a pronunciation sketch of a form a human already "
+               "keyed. Rows are graded: `myth` is Bogoras's own account of his "
+               "notation in the front matter to *Chukchee Mythology*, `key` is the "
+               "printed key at Part 1 p. 10 for the unmarked ASCII sorts it does "
+               "not reach. A form containing a sort with no row, or the "
+               "undecidable U+0027, or a letter of another script, comes back "
+               "`partial` with the characters named and no IPA, rather than "
+               "carrying them across. Reports; never gates"
+               "\n\nFORM: a keyed form, NFD or not; several are several rows")
+    arg(p, "forms", nargs=-1, required=False, metavar="FORM")
+    opt(p, "--all", "every_form", is_flag=True,
+        help="every native form in restored gt/ocr/ instead of the named ones — "
+             "the coverage report, which is what says whether the table reaches "
+             "the corpus [off]")
+    opt(p, "--partial", is_flag=True,
+        help="only the forms that did not resolve, which is the worklist "
+             "the table is extended from [off]")
 
     action(g, "informants", run_informants, pageable=False,
            help="the informant ledger `edition/informants.json` — who each "
@@ -212,6 +238,25 @@ def run_informants(a) -> int:
           f"{len(rep['errors'])} error(s), {len(rep['warnings'])} warning(s)",
           file=sys.stderr)
     return 1 if rep["errors"] else 0
+
+
+def run_ipa(a) -> int:
+    if a.every_form:
+        with progress("reading the corpus") as tick:
+            forms = [r["form"] for r in suggest_native_forms(a.root, tick)]
+    else:
+        forms = list(a.forms)
+    if not forms:
+        raise click.UsageError("name a FORM, or --all for every native form in gt/ocr/")
+    rows = ipa_rows(forms)
+    scope = {"forms": len(rows),
+             "complete": sum(r["state"] == "complete" for r in rows),
+             "partial": sum(r["state"] == "partial" for r in rows)}
+    if a.partial:
+        rows = [r for r in rows if r["state"] == "partial"]
+    out(a, [scope], name="scope")
+    out(a, rows, name="forms", heading=True)
+    return 0
 
 
 def run_runs(a) -> int:

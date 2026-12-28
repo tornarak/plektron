@@ -754,7 +754,7 @@ def _work(page: Page, el) -> str:
 _LINES = {"within": "Within ", "part-of": "Part of ", "pages": "Pages: ",
           "notice": "Notice: ", "supplement": "Supplement: ",
           "spellings": "Also spelled ", "in-phrase": "In ", "words": "Its words: ",
-          "names": "Names ", "see": "See "}
+          "names": "Names "}
 
 
 def _said(page: Page, el, before: str) -> str:

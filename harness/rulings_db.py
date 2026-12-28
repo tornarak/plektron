@@ -73,7 +73,8 @@ Which language each native form is in, wherever this book prints it. `lang` is a
 `und` where the book names no language for it; `mul` for a word used across the region's
 languages and owned by none; `none` for a form that is not foreign at all. `note` quotes
 what decided it."""),
-    "dictionary": Table(("form",), ("word", "tags", "same_as", "gloss", "description"), """\
+    "dictionary": Table(("form",), ("word", "tags", "same_as", "gloss", "description",
+                                    "remark"), """\
 # Dictionary: what each form means
 
 `word` is blank, or names the form this one is of, whose own `word` is blank: a spelling of
@@ -83,7 +84,9 @@ such word. `gloss` of a tagged form is only what it means beyond that.
 `same_as` names the same word in another book of the workspace, `chukchi:kɪˊtkaw`, whose
 meaning there is then shown here and this one's there; its own cells hold what this book says.
 `gloss` is what the page prints for the form, in the book's own words; `description` says
-what the form is, in the row-writer's. A spelling with neither has its word's."""),
+what the form is, in the row-writer's. A spelling with neither has its word's. `remark` is
+a longer note in the editor's voice, shown on the word's card alone: blank for nearly every
+word."""),
     "language_here": Table(("line", "form"), ("lang",), """\
 # Languages: one ruling per place
 
@@ -249,9 +252,11 @@ _REVIEWS = f"review in ('{UNREAD}','ed') or review like 'model:_%'"
 #: coordinator had read every round. Its commit is where `log` changes from one to the other.
 _BEFORE = {"ratified": "ed", "proposed": "model:claude-opus-5-5"}
 _CHANGED = "review in place of status: who has read each row over"
-#: Columns added since, a table's each: `(table, column, the one it follows)`. A database
-#: without one is read as saying nothing there, and gets it with the first row that does.
-_ADDED = (("dictionary", "tags", "word"), ("dictionary", "same_as", "tags"))
+#: Columns added since, a table's each: `(table, column, the one it follows, how long)`. A
+#: database without one is read as saying nothing there, and gets it with the first row that
+#: does.
+_ADDED = (("dictionary", "tags", "word", 255), ("dictionary", "same_as", "tags", 255),
+          ("dictionary", "remark", "description", 4000))
 
 
 def _bring_up(d: Path) -> None:
@@ -273,9 +278,9 @@ def _bring_up(d: Path) -> None:
         _sql(d, "\n".join([*sql, f"call dolt_commit('-Am', {_q(_CHANGED)});"]))
     _sql(d, "drop table if exists `written`;")      # what each file last held, while there were
     has = _has(d)
-    for t, c, after in _ADDED:
+    for t, c, after, most in _ADDED:
         if t in has and c not in has[t]:
-            _sql(d, f"alter table `{t}` add column `{c}` varchar(255) not null default '' "
+            _sql(d, f"alter table `{t}` add column `{c}` varchar({most}) not null default '' "
                     f"after `{after}`; call dolt_commit('-Am', {_q(f'{t}: a column for {c}')});")
 
 
@@ -292,14 +297,14 @@ _COLUMNS = ("select table_name as t, column_name as c from information_schema.co
 
 
 def _schema() -> str:
-    out = [_BASE]
+    out, most = [_BASE], {a[:2]: a[3] for a in _ADDED}
     for name, t in TABLES.items():
         cols = ["book varchar(60) not null"]
         cols += [f"`{c}` varchar(255) not null" for c in t.key]
         for c in t.answer:
             cols.append("word varchar(255)" if c == "word" else
-                        f"`{c}` varchar(255) not null default ''"
-                        if (name, c) in {a[:2] for a in _ADDED} else f"`{c}` text not null")
+                        f"`{c}` varchar({most[name, c]}) not null default ''"
+                        if (name, c) in most else f"`{c}` text not null")
         cols += ["`by` varchar(80) not null",
                  f"review varchar(80) not null default '{UNREAD}'", "note text not null",
                  f"primary key (book, {', '.join(t.key)})",
@@ -613,7 +618,7 @@ def _take(d: Path) -> Copy:
             # One made before there were doubts has none, and gets the table with its first;
             # so with a column.
             has = _has(d)
-            late |= {(t, c) for t, c, _ in _ADDED if c not in has.get(t, {c})}
+            late |= {(t, c) for t, c, *_ in _ADDED if c not in has.get(t, {c})}
             if DOUBT not in has:
                 asked.remove(DOUBT)
             elif not late:
@@ -856,7 +861,7 @@ def _parse(root: Path, paths: list[Path],
                         bad.append(why)
                 except ValueError as e:
                     bad.append(str(e))
-                for c in ("gloss", "description", "note"):
+                for c in ("gloss", "description", "remark", "note"):
                     if c in r and table != "editorial_note":
                         e = expand(r[c], root)
                         bad += [f"{c}: {w}" for w in e.refused]
@@ -1016,8 +1021,7 @@ def _bad_words(rows: dict[tuple, dict], touched: set[tuple], ruled: set[str] | N
         head = rows.get((r["word"],))
         if ruled is not None and r["form"] not in ruled:
             out[k] = "no language is ruled for it in this book: rule that first"
-        elif not (r["word"] or r["tags"] or r["same_as"] or r["gloss"] or r["description"] or r["note"]
-                  or r["form"] in named):
+        elif not (any(r[c] for c in (*TABLES["dictionary"].answer, "note")) or r["form"] in named):
             out[k] = ("the row says nothing: give a word, a tag, a gloss or a description, or, "
                       "where the book says nothing of the word, a note of what it does say")
         elif r["word"] == r["form"]:
@@ -1283,7 +1287,7 @@ def named(root: Path, table: str, rows: list[dict]) -> list[dict]:
 
 def _late(c: Copy, table: str, rows: list[dict]) -> frozenset[str]:
     """The columns this database lacks and none of these rows has a use for: not written."""
-    return frozenset(x for t, x, _ in _ADDED if t == table and f"{t}.{x}" in c.lacks
+    return frozenset(x for t, x, *_ in _ADDED if t == table and f"{t}.{x}" in c.lacks
                      and not any(r.get(x) for r in rows))
 
 

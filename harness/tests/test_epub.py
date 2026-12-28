@@ -395,7 +395,7 @@ def test_no_link_is_shown_where_the_file_cannot_be_checked(offered, monkeypatch)
 
 
 def test_a_word_ruled_since_is_in_the_next_download(offered, passes):
-    """The dictionary, a lexicon note and an annotation are each a store of their own."""
+    """The dictionary, with its longer notes, and an annotation are each a store."""
     from harness.tests.test_generate import ruled
     from harness.tests.test_tei_book import OWNER, _annotate, _ckt, _page
     _page(offered, f'<milestone unit="chapter" n="chI"/><p>The {_ckt(OWNER)} came.</p>')
@@ -407,11 +407,7 @@ def test_a_word_ruled_since_is_in_the_next_download(offered, passes):
     assert b"a rich man" in site.get("/edition/chukchi.xml").content
     _annotate(offered, "notice:one", "toc:chI", summary="Said since.")
     assert "Said since." in get("ch-i.xhtml")
-    from harness import lexicon
-    p = lexicon.path_for(OWNER, offered)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(f"# {OWNER}\n\n- status: ratified\n\n## editor's note\n\nNoted since.\n",
-                 encoding="utf-8")
+    ruled(offered, "dictionary", f"{OWNER} | | | | a rich man | | Noted since.")
     assert "Noted since." in get("lexicon-1.xhtml")
 
 

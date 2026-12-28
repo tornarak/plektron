@@ -174,6 +174,11 @@ def test_a_pointer_matching_no_id_in_a_collated_neighbour_errors(tmp_path):
 
 # ------------------------------------------------------- supplied glosses
 
+def glossary(root):
+    p, = (root / "tei").glob("chukchi-*.xml")
+    return ids.page_glossary(etree.parse(str(p)).getroot(), p.stem[-5:], root)
+
+
 def test_a_printed_gloss_carries_no_rank(tmp_path):
     """It is transcription. Authored text goes in <supplied>, which takes @resp."""
     page(tmp_path, "1-100",
@@ -189,7 +194,7 @@ def test_a_supplied_gloss_is_one_holding_supplied_text(tmp_path):
          '</supplied></gloss></item></list>')
     rep = gate(tmp_path, "1-100")
     assert not rep.errors
-    assert ids.glossary(tmp_path)["pairs"][0]["supplied"] is True
+    assert glossary(tmp_path)["pairs"][0]["supplied"] is True
 
 
 def test_a_literal_gloss_says_so(tmp_path):
@@ -200,7 +205,7 @@ def test_a_literal_gloss_says_so(tmp_path):
          ' [<gloss type="literal" target="#term-1-100-1">“whetting-stone”</gloss>])'
          '</item></list>')
     assert not gate(tmp_path, "1-100").errors
-    assert sorted(g["type"] for g in ids.glossary(tmp_path)["pairs"]) == [
+    assert sorted(g["type"] for g in glossary(tmp_path)["pairs"]) == [
         "", "literal"]
 
 
@@ -211,7 +216,7 @@ def test_one_gloss_may_reach_two_terms(tmp_path):
          '<pb n="1"/><list><item><term xml:id="term-1-100-1">a</term> and '
          '<term xml:id="term-1-100-2">b</term>, '
          '<gloss target="#term-1-100-1 #term-1-100-2">young</gloss>.</item></list>')
-    assert [g["term"] for g in ids.glossary(tmp_path)["pairs"]] == ["a", "b"]
+    assert [g["term"] for g in glossary(tmp_path)["pairs"]] == ["a", "b"]
 
 
 # ------------------------------------------------------------ the glossary
@@ -225,7 +230,7 @@ def glossed(tmp_path, ref="1-100", extra=""):
 
 def test_the_glossary_resolves_a_pair(tmp_path):
     glossed(tmp_path)
-    got = ids.glossary(tmp_path)
+    got = glossary(tmp_path)
     assert got["pairs"] == [{"term": "a", "kind": "term", "lang": "ckt",
                              "gloss": "“g”", "type": "", "supplied": False,
                              "scope": "", "scope_supplied": False,
@@ -236,25 +241,25 @@ def test_a_gloss_is_read_through_its_trailing_text(tmp_path):
     """On a real page `).` follows every <gloss>, and lxml serializes an element with
     its tail."""
     glossed(tmp_path)
-    assert ids.glossary(tmp_path)["pairs"][0]["gloss"] == "“g”"
+    assert glossary(tmp_path)["pairs"][0]["gloss"] == "“g”"
 
 
 def test_a_footnote_inside_a_gloss_is_not_the_definition(tmp_path):
     """1-100 anchors a note on albino reindeer inside the gloss for Ilhɪ-lileˊ."""
     glossed(tmp_path, extra='<note n="1" place="bottom">Albinos have pink '
                             'eyes.</note>')
-    assert ids.glossary(tmp_path)["pairs"][0]["gloss"] == "“g”"
+    assert glossary(tmp_path)["pairs"][0]["gloss"] == "“g”"
 
 
 def test_text_after_a_note_survives(tmp_path):
     glossed(tmp_path, extra='<note n="1" place="bottom">N.</note> and more')
-    assert ids.glossary(tmp_path)["pairs"][0]["gloss"] == "“g” and more"
+    assert glossary(tmp_path)["pairs"][0]["gloss"] == "“g” and more"
 
 
 def test_the_glossary_never_pairs_by_containment(tmp_path):
     page(tmp_path, "1-100",
          '<pb n="1"/><list><item n="1"><term>a</term><gloss>g</gloss></item></list>')
-    got = ids.glossary(tmp_path)
+    got = glossary(tmp_path)
     assert got["pairs"] == [] and got["unlinked_terms"] == 1
 
 
@@ -423,14 +428,14 @@ def test_a_glossed_name_reaches_the_dictionary_as_a_name(tmp_path):
     page(tmp_path, "1-101",
          '<pb n="1"/><p>e. g., <gloss target="#name-1-101-1">Mushroom-Eater</gloss>'
          ' (<name xml:id="name-1-101-1" xml:lang="ckt" resp="#llm">a</name>).</p>')
-    got = ids.glossary(tmp_path)["pairs"][0]
+    got = glossary(tmp_path)["pairs"][0]
     assert got["kind"] == "name" and got["gloss"] == "Mushroom-Eater"
 
 
 def test_an_unglossed_name_is_not_an_unlinked_term(tmp_path):
     """Most proper nouns are never glossed, so they are not gaps in the dictionary."""
     page(tmp_path, "1-101", '<pb n="1"/><p>To <name>Karagha</name>.</p>')
-    assert ids.glossary(tmp_path)["unlinked_terms"] == 0
+    assert glossary(tmp_path)["unlinked_terms"] == 0
 
 
 def test_an_untyped_name_passes(tmp_path):

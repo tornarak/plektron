@@ -24,14 +24,11 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from collections.abc import Callable
 from pathlib import Path
 
 from lxml import etree
 
-from .layout import page_files
 from .ns import TEI_NS, XML_ID
-from .parallel import ptrack
 from .refs import norm_ref
 
 # Each kind has a referrer. `term` and `name`: a `<gloss target>` (1-101 glosses a proper
@@ -286,29 +283,3 @@ def page_glossary(root_el, ref: str, root: Path = Path("."),
     unlinked = sum(1 for t in root_el.iter(f"{{{TEI_NS}}}term")
                    if t.get(XML_ID) not in seen_terms)
     return {"pairs": linked, "unlinked_terms": unlinked}
-
-
-def glossary(root: Path = Path("."), tick: Callable | None = None) -> dict:
-    """Every resolved term↔gloss pair in `tei/`, corpus-wide."""
-    from .layout import ref_of as _n
-
-    # One cache across the whole sweep, for `list_scope`'s walk back through @prev.
-    pairs, unlinked, pages, cache = [], 0, 0, {}
-    for p in ptrack(sorted(page_files(root / "tei", ".xml", root)), tick):
-        try:
-            ref = _n(p.stem, root)
-        except ValueError:
-            continue
-        try:
-            tree = etree.parse(str(p))
-        except (etree.XMLSyntaxError, OSError):
-            continue
-        cache[ref] = tree.getroot()
-        got = page_glossary(tree.getroot(), ref, root, cache)
-        pairs += got["pairs"]
-        unlinked += got["unlinked_terms"]
-        pages += 1
-    return {"pages": pages, "pairs": pairs,
-            # Not a defect on its own, but a rising count means terms are being written
-            # without their glosses being linked.
-            "unlinked_terms": unlinked}

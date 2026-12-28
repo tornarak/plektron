@@ -57,13 +57,9 @@ def attest(root: Path, form: str, ref: str = "1-090", lang: str = "ckt") -> str:
 
 
 def note(root: Path, form: str, text: str = "a note") -> str:
-    """An editor's note on `form`, which makes it one of the lexicon's forms
+    """A longer note on `form` in the dictionary, which makes it one of the lexicon's forms
     whether or not any page sets it; returns its card's address."""
-    from harness import lexicon
-    p = lexicon.lex_dir(root) / f"{addresses.lexicon_name(form)}.md"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(f"# {form}\n\n- status: proposed\n\n## editor's note\n\n{text}\n",
-                 encoding="utf-8")
+    ruled(root, "dictionary", f"{form} | | | | | | {text}")
     return lex(form)
 
 
@@ -1841,7 +1837,10 @@ def test_an_editors_note_reaches_the_card(server):
     _gt(root, "1-042", ["south of Kuluˊči Bay lies the"])
     path = note(root, "Kuluˊči", "A bay on the [[place:markova]] side.")
     got = get(base + "/partial" + path)
-    assert "A bay on the" in got
+    assert "A bay on the" in got and ">proposed</span>" in got
+    ruled(root, "dictionary", "Kuluˊči | | | | | | A bay.", by="ed")
+    got = get(base + "/partial" + path)
+    assert "A bay." in got and "proposed" not in got
 
 
 def test_the_language_tables_reading_reaches_the_card_as_a_models(server):
@@ -1889,20 +1888,6 @@ def test_what_a_plurals_word_means_is_said_shortly(gloss, description, says):
     rows = {"a": Meaning("a", "", gloss, description), "b": Meaning("b", "a", "", "", "plural")}
     assert gloss_line(rows, rows["b"]) == "plural of a" + (f" ({says})" if says else "")
     assert description.partition(";")[0] in gloss_line(rows, rows["a"])
-
-
-def test_a_noted_form_this_book_never_prints_has_the_other_books_meaning(tmp_path):
-    """The notes are the workspace's, so `Toy` has a card in every book of it."""
-    from harness.web import edition, stores
-    (tmp_path / "workspace.json").write_text("{}")
-    for b in ("one", "two"):
-        (tmp_path / b).mkdir()
-        (tmp_path / b / "project.json").write_text(f'{{"stem": "{b}"}}')
-    ruled(tmp_path / "two", "dictionary", "Toy | | Stop! | a call", "Mra | | right |")
-    one = tmp_path / "one"
-    note(one, "Toy")
-    assert edition._reading(one, "Toy")["reading"] == {"gloss": "“Stop!”", "note": "a call"}
-    assert stores.glosses(one) == {"Toy": "“Stop!” — a call"}
 
 
 def test_a_form_and_a_phrase_show_their_gloss_on_hover(tmp_path):

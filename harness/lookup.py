@@ -52,6 +52,11 @@ HANDLE = re.compile(r"\{([A-Za-z0-9!\-_'.:~)=^*+]+)\}")
 SPELLED = re.compile(r"\{\?([A-Za-z0-9!\-_'.:~)=^*+]+)\}")
 
 
+def norm_form(form: str) -> str:
+    """A form as its card is keyed: NFD, inner whitespace collapsed."""
+    return unicodedata.normalize("NFD", " ".join(form.split()))
+
+
 def index(root: Path = Path("."),
           exclude: str | Collection[str] | None = None,
           tick: Callable | None = None, over: str = "confirmed") -> dict:

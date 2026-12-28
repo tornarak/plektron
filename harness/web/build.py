@@ -349,7 +349,7 @@ def _warm(root: Path) -> None:
     Only an optimisation: one left off this list is built by the first worker that needs
     it, and one that fails here fails again, with its own traceback, on the request that
     needs it."""
-    for fn in (stores.load, stores.annotations, stores.lexicon_store, stores.runs,
+    for fn in (stores.load, stores.annotations, stores.dictionary, stores.runs,
                stores.heads, stores.folio_index, stores.folio_by_ref,
                stores.heading_urls, stores.native,
                stores.occurrences, stores.atlas, stores.mapshots,

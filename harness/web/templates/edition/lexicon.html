@@ -25,7 +25,7 @@ character outside the notation'>—</span>{% endif %}
     {%- if r.langs | length > 1 %}
     <span class='pill unsettled'>read as {{ r.langs | join(", ") }}</span>
     {%- endif %}
-    {%- if r.status and r.status != 'ratified' %}<span class='pill {{ r.status }}'>{{ r.status }}</span>{% endif %}
+    {%- if r.proposed %}<span class='pill proposed'>proposed</span>{% endif %}
 </li>
 {% endfor %}</ul>
 {%- endif %}

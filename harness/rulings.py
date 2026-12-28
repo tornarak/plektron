@@ -667,6 +667,11 @@ class Meaning(NamedTuple):
     tags: str = ""
     #: The same word in another book, and what that one says of it.
     there: There | None = None
+    #: A longer note, shown on the word's card and nowhere else.
+    remark: str = ""
+    #: Whether the editor has said yes to the row: what the note's rank goes by, and whose
+    #: `there` is.
+    approved: bool = False
 
 
 def dictionary(root: Path = Path(".")) -> dict[str, Meaning]:
@@ -689,7 +694,8 @@ def dictionary(root: Path = Path(".")) -> dict[str, Meaning]:
 
 
 def _row(r: dict) -> Meaning:
-    return Meaning(r["form"], r["word"], r["gloss"], r["description"], r["tags"])
+    return Meaning(r["form"], r["word"], r["gloss"], r["description"], r["tags"],
+                   remark=r["remark"], approved=r["review"] == "ed")
 
 
 def book_title(root: Path) -> str:

@@ -45,12 +45,12 @@ TOOL=$(printf '%s' "$INPUT" | jq -r '.tool_name // empty')
 PROPOSAL='proposal.json'
 # Which reader this is: its agent file passes its own name. The two differ in
 # their memory, their pass doc, and two verbs (`reading witness`, the Materials'
-# second copy, and `lexicon counterpart`, its matches in The Chukchee); every
+# second copy, and `reading counterpart`, its matches in The Chukchee); every
 # refusal below is the same for both.
 AGENT="${1:-groundtruth-reader}"
 case "$AGENT" in
-  groundtruth-reader) SKILL='rebuild-groundtruth'; EXTRA=''; LEXTRA='' ;;
-  materials-reader) SKILL='read-materials-page'; EXTRA='|witness'; LEXTRA='|counterpart' ;;
+  groundtruth-reader) SKILL='rebuild-groundtruth'; EXTRA='' ;;
+  materials-reader) SKILL='read-materials-page'; EXTRA='|witness|counterpart' ;;
   *) echo "Blocked: the reader guard knows no agent '$AGENT'." >&2; exit 2 ;;
 esac
 MEMORY=".claude/agent-memory/$AGENT/"
@@ -287,7 +287,7 @@ esac
 # only after burning the turn.
 case "$COMMAND" in
   # **`reading counts native` was the hole in this allowlist, and it was open for four
-  # batches.** The arm used to read `lexicon [a-z]+` under a comment calling the
+  # batches.** The arm then read `lexicon [a-z]+` under a comment calling the
   # group "measurement" — true of `marks`, `digraphs` and `suffixes`, which report
   # distributions, and false of `native`, which emits 490 ratified forms in a bare
   # list. A prior says *look again*; a list of spellings says *write this*, and the
@@ -362,8 +362,7 @@ esac
 # The reader's whole legitimate surface, and it is read-only over the stores
 # bar one marker: `claim` is the exception and has to be, since taking a ref off
 # the queue is how the reader learns which page is its own. `corpus normalize`
-# gates the reader's own proposal, `lexicon` and `find` are measurement and
-# always exit 0.
+# gates the reader's own proposal, and `find` is measurement and always exits 0.
 #
 # `queue` and `reconcile` are the coordinator's and stay out: a reader that can
 # queue can deal itself a batch, and one that can reconcile is auditing a run it
@@ -417,7 +416,7 @@ esac
 
 READING="claim|calls|sheets|zoom|set|codepoints|lookup$EXTRA"
 KINDS="( (marks|suffixes|digraphs|--json|--toon|--root[ =][^ ]+))+"
-if printf '%s' "$COMMAND" | grep -qE "^uv run harness (lines (list|gaps|numbered)|reading ($READING)|corpus normalize|lexicon (glosses|misses$LEXTRA)|find [a-z]+|verbs show)( |\$)|^uv run harness reading check [^\"'\\\\]*\$|^uv run harness reading counts$KINDS *\$"; then
+if printf '%s' "$COMMAND" | grep -qE "^uv run harness (lines (list|gaps|numbered)|reading ($READING)|corpus normalize|find [a-z]+|verbs show)( |\$)|^uv run harness reading check [^\"'\\\\]*\$|^uv run harness reading counts$KINDS *\$"; then
   case "$COMMAND" in
     *--all*)
       echo "Blocked: no --all form of anything; you have exactly one page." >&2
@@ -441,5 +440,5 @@ if printf '%s' "$COMMAND" | grep -qE "^uv run harness (lines (list|gaps|numbered
   allow "$AGENT running a verb from its closed surface, on one page"
 fi
 
-echo "Blocked: Glob answers existence, Read answers content, and the verbs answer everything else — reach for those three before the shell. Your Bash surface is exactly: uv run harness {lines list|gaps|numbered, reading claim|calls|sheets|zoom|lookup|counts|set|codepoints|check, corpus normalize, lexicon glosses|misses, find *, verbs show}, plus 'ls'/'cat' over review/ and your own memory, and 'echo'. Chain them with '&&' or ';' as much as you like — each segment is checked on its own — but no pipes, redirection or substitution, and no --all. If you want to know what a command does, that is 'verbs show reading zoom', not a Read of the reference. Everything else (restore, review, clean, views, git, python3) is not yours. If a tool you genuinely need is missing from this list, say so in your report rather than working around it." >&2
+echo "Blocked: Glob answers existence, Read answers content, and the verbs answer everything else — reach for those three before the shell. Your Bash surface is exactly: uv run harness {lines list|gaps|numbered, reading claim|calls|sheets|zoom|lookup|counts|set|codepoints|check, corpus normalize, find *, verbs show}, plus 'ls'/'cat' over review/ and your own memory, and 'echo'. Chain them with '&&' or ';' as much as you like — each segment is checked on its own — but no pipes, redirection or substitution, and no --all. If you want to know what a command does, that is 'verbs show reading zoom', not a Read of the reference. Everything else (restore, review, clean, views, git, python3) is not yours. If a tool you genuinely need is missing from this list, say so in your report rather than working around it." >&2
 exit 2

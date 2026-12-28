@@ -56,8 +56,8 @@ An argument that is a form takes the key, braces or none; one that is prose, a t
 note takes `{key}` in it, and `{=…}` for a name in such letters that no book prints, which
 is let through and listed. A form typed outright, a key that names nothing and a stray
 brace are refused, and the message says what to write.
-**A file edited by hand holds the key itself**: an entity's, an annotation's, a lexicon
-note's. The commands that write one write keys, and loading it makes each the form. An
+**A file edited by hand holds the key itself**: an entity's, an
+annotation's. The commands that write one write keys, and loading it makes each the form. An
 unqualified key there is a word of the text that holds the file, or, in a store the texts
 share, of the one `workspace.json` names as `text`, whichever text is being built. A key
 that names no word, or several, stops the load, naming the file and line. The store's
@@ -91,8 +91,8 @@ master that is already stamped.
 
 **Exit codes.** `0` clean · `1` a documented gate failed · `2` usage error or a
 caught exception. Measurement never gates: `zones check --store mz`, `train
-score`, `train diff zones`, `zones paragraphs`, everything under `find`, and every
-`lexicon` action that only reports always exit 0.
+score`, `train diff zones`, `zones paragraphs`, everything under `find`, `reading
+counts` and `edition ipa` always exit 0.
 
 **A closed set is written `{a,b,c}`, and the gate reads it.** One spelling, on
 flags and positionals alike, because `test_cli_surface` holds every
@@ -275,7 +275,7 @@ is for, and which of its commands to run by hand and which with agents, is
 | 5. Reading | `reading` |
 | 6. The text | `text` |
 | 7. Rulings | `ruling` |
-| 8. Entries | `entity`, `lexicon`, `annotation`, `geo` |
+| 8. Entries | `entity`, `annotation`, `geo` |
 | 9. The page | `tei` |
 | 10. English | `translation` |
 | 11. The edition | `edition`, `site` |
@@ -1242,6 +1242,17 @@ QUERY...       any substring; several are an OR, and one call is one index
 **Note** **the floor counts pages per fold, over all a word's spellings together, and ambiguity is judged before it applies.** Per-form would delete that same instance rather than refuse it — one page each, both below the default — so a floor could hide a conflict. It may withhold a handle from a form the corpus barely attests; it may never do the other thing.
 **Note** the `floor` row is printed on every run because **an empty result is not a corpus-wide negative**: selection requires an inventory glyph, so a native token carrying no mark at all (a bare `c`, `s`, `j`, `x`, `h`) is invisible here by construction. `unkeyable` counts forms carrying something the key table does not reach, an English possessive on a native name among them.
 
+### reading counterpart REF FORM...
+**Does** each native FORM's counterpart in the other text by the same author that the text's `config/counterpart.json` names — for the 1900 *Materials*, *The Chukchee* — with that text's pages and the first line it is printed on. `exact` where a spelling the table derives is a ratified form there; `near` where the letters agree once marks, an obscure vowel (*ᴀ ᴇ ɪ*), a hyphen or an ending of up to two letters are set aside, or where only a part of a compound matches; else `none`.
+**Reads** `config/counterpart.json`, the other text's `gt/ocr/` through its ratified index. **Writes** appends what it showed to `review/PP-NNN/counterparts.jsonl`. **Exit** 0; 2 for a text with no table.
+**Note** **a witness against a misreading, never a source.** One author made both books from one set of notes, so a disagreement is where to look on the scan; a reading is still keyed off the scan, and agreement raises no rank. The editor allowed readers to see a counterpart before keying (2026-11-16) on condition that it is recorded, so the log is written by the verb, never by the reader, and `reading edit` marks every form whose counterpart the page's reader was shown: its agreement is no check. The design is `docs/multitext.md`, "Counterparts in *The Chukchee*".
+```
+REF       the page the forms are for; its record is appended to
+FORM...   native forms as printed; a page's forms belong in one call
+--root --json --toon --pager
+```
+**Emits** `forms` (each form, its status, its best counterpart, whether that is part of a compound, its pages, its line, and `gloss`: the editor's gloss of each short element the form holds, from the table's `elements`), and `also` (the other counterparts, when there are several).
+
 ### reading counts KIND...
 **Does** how often the pages read so far set something, for a prior before the raster is opened. `native` is the commonest native word forms, for spotting a misspelling by comparison rather than by dictionary; `marks` each base letter bare against marked (is a bare `g` or a dotted `g̣` the likelier reading); `suffixes` word endings of 2–8 letters, marks stripped; `digraphs` letter pairs and triples, marks and the commonest endings stripped. Several kinds are several tables.
 **Reads** `gt/ocr/`. **Writes** — **Exit** 0.
@@ -1715,7 +1726,7 @@ With `--answers`, takes in the coordinator's file, all of it or none:
 
 **Reads** the database, the book's text. **Writes** the database, with `--commit`. **Exit** 0; 1 where any row is refused, and then none is written.
 **Note** **a misprint is what the compositor got wrong.** The page keeps the print in `<sic>` and sets the correction in `<corr>`. What a recognizer misread is a correction to `gt/ocr/`, and so is a letter the type wore down: `1-046`'s "reguiarly" is an abraded l. `printed` must stand once on its line, read as the edition sets it: a word broken over a line end is whole on the line it starts on. Named by its page, it is found where one line prints it, and otherwise the lines that do are listed.
-**Note** **a gloss is the book's own words**, and is refused where the book does not print them, the editor's as an agent's; what the editor says of a word is its `description`.
+**Note** **a gloss is the book's own words**, and is refused where the book does not print them, the editor's as an agent's; what the editor says of a word is its `description`, and at length, for its card, its `remark`.
 **Note** **a page turn has three answers**, for two questions: does the element run across, and does its unit, a quotation's paragraph, a list's item, a table's row? `continues` is yes to both, `resumes` yes and no, `fresh` no. It overrides what the page's own signs say, so a model's wants a note.
 **Note** **two swapped lines are two consecutive lines of one block**, `first` the one the print sets above. The page keeps the print's order and states the reading order beside it (`<listTranspose>`).
 ```
@@ -2019,128 +2030,6 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 
 ---
 
-## lexicon
-
-Two halves. **The store** — `new`, `check`, `show`, `ratify` — is `edition/lexicon/`,
-one entry per Tier-1 form an editor has written a note about; it takes the
-`--commit` discipline and `check` exits 1 on a defect. **The reports** are
-frequency arms over the native corpus in `gt/ocr/`, plus `glosses`,
-which reads `tei/` instead; those are report-only and exit 0.
-
-An entry is deliberately thin. The identity is the **exact surface form**, NFD,
-carrying no language — a form's language is a ruling in `rulings/language`,
-not part of the form, so an id holding a language would leave an unruled form
-unaddressable in a store whose premise is that Americanist notation is
-phonetic and a form is readable before anyone knows its language. Everything a
-card shows except the note is derived on every load: the pronunciation by rule
-from the notation, the attesting pages and printed lines from `gt/ocr/`, the
-language and the printed gloss from `tei/`. A copy of any of it here
-would go stale in the direction that hides it — the entry would still read as an
-entry.
-
-### lexicon new FORM
-**Does** scaffolds an entry at `status: proposed`, named by the form's address (`addresses.lexicon_name`): the same `<stem>-<hash8>` its card is served at.
-**Reads** `edition/lexicon/`. **Writes** `edition/lexicon/<stem>-<hash8>.md`, with `--commit`.
-**Exit** 0, or 1 if the file exists.
-**Note** the name is **not** the key, and nobody chooses it. `handle_key` yields pairs differing only in case (`Aiˊwan`/`aiˊwan` → `Ai'wan`/`ai'wan`), which a case-insensitive filesystem collapses to one file, and keys containing `:`. An address is lowercase and colon-free, and its hash keeps such a pair two files on any disk.
-**Note** `--see` is a pointer and never a claim that two forms are one word. The book sets `Čeˊwɪn` and `Čeˊwin`, and `rulings/as_printed` rules that ambiguity real; nothing in this store overrides that ruling.
-```
---see FORM       another form in the store this one points at
---commit         write it
---root --json --toon --pager
-```
-
-### lexicon check
-**Does** the store gate: every file parses, every native word is a key that names one word (Conventions), every identity is unique, every file is named by its heading's address, every `see:` resolves, and every `counterpart:` names a ratified form of the other text (`lexicon link`).
-**Reads** `edition/lexicon/` and the text of every book. **Writes** — **Exit** 1 on any defect.
-**Note** a form `handle_key` cannot spell is **reported, never fatal**. A few carry a character outside the inventory (`Kereˊt-kun’s`, `□ña`). The entry is fine and has its address; what it has not got is a typeable key, so `reading lookup` cannot reach it by one.
-```
---root --json --toon --pager
-```
-
-### lexicon show FORM...
-**Does** whole records, the editor's note included.
-**Reads** `edition/lexicon/`. **Writes** — **Exit** 0, or 2 if a named form is not in the store.
-```
---root --json --toon --pager
-```
-
-### lexicon ratify FORM...
-**Does** `proposed` → `ratified`.
-**Reads** `edition/lexicon/`. **Writes** `edition/lexicon/<stem>-<hash8>.md`, with `--commit`. **Exit** 0.
-**Note** unlike `entity ratify` this licenses no rule — nothing links a form because its note was ratified. It says the note has been read against the pages the form occurs on.
-```
---commit         write the change
---root --json --toon --pager
-```
-
-### lexicon link FORM OTHER
-**Does** the editor's link: FORM, as this text prints it, is the same word as OTHER, as the other text prints it. Written as FORM's `counterpart:`, creating its entry (at `proposed`, as `lexicon new` writes one) where it has none, or replacing the link it had.
-**Reads** `edition/lexicon/`, `config/counterpart.json` and the other text's ratified index. **Writes** `edition/lexicon/<stem>-<hash8>.md`, with `--commit`. **Exit** 0; 1 where OTHER is no ratified form of the other text, with a case-folded near miss offered.
-**Note** **the one link the English takes over the rule.** The correspondence table can only find what it can derive: `та́ньга` is a Russianization of *taˊn˙ñɪt* (the editor, 2026-12-23), and no pair turns `нь` into *n˙ñ*, so the rule imputed *\*taˊnga*. A linked form is set **confirmed**, upright and linked to the other text's card, titled as the editor's (`counterpart.reading`). Unlike `see:` it claims the two are one word. Only this verb writes the field, and only with `--commit`, so the link is `#ed` whatever the entry's status says about its note.
-```
---commit         write the link
---root --json --toon --pager
-```
-
-### lexicon misses
-**Does** frequency-ranked `lexicon_miss` tokens, for bulk approval — a proper noun into `edition/entities/`, any other word the book means into `rulings/as_printed`, its line left blank. Two lists: `tokens` is what neither source accounts for, `suppressed` what the entity store already does.
-**Reads** the one text (`docs/text.md`), checked pages and captions only, `rulings/as_printed`, `edition/entities/`. **Never a machine's reading**: every recognizer error is a token no dictionary carries, i.e. a `lexicon_miss`, and this list feeds committed human-edited stores that suppress the detector meant to catch them.
-**Writes** — **Exit** 0.
-**Note** `suppressed` exists because the entity store is the *second* source and could otherwise absorb a name silently. Detection runs against the dictionary and the words ruled the book's own alone; each hit is then re-tested against the store's canonicals and alias forms, so what the move to `edition/entities/` took off this list is on it, named. A Tier-1 form is inert here regardless — `lexicon_miss` tests only ASCII components of length > 3.
-**Note** **`--common N` asks the other question**, and exists because the dictionary is a floor in the sense CLAUDE.md means: it accounts for every proper noun English happens to spell the same way as a word — `Wolf`, `Frost`, `Bering`, a man called `Ten` — which is precisely the class of entity candidate the default arm cannot see. So the flag drops the dictionary and the ruled words and reports every token the corpus prints, less the N commonest word forms and less what `edition/entities/` accounts for. The result is a **worklist and not a finding**: most of it is ordinary English, and the reader is scanning for the proper nouns. Measured on today's 275 finished pages at N=1000: 8,237 distinct forms, 1,030 cut, 7,462 reported, 205 suppressed and 17 held back as sentence heads. `scope` carries `forms` and `spellings` both, because either alone reads as the other — the cut ranks folded forms and the rows are spellings, so more spellings than forms can survive it without anything being wrong.
-**Note** the flag changes **which lexicon counts as accounting for a word**, and one thing about what counts as a word. The shape floor is the same call with an empty lexicon — still alphabetic, still longer than three characters, still split on the internal hyphen and apostrophe — but it runs `admit_foreign=True`, which is the one axis the two arms differ on. Which is also why the stoplist is ranked over *reportable* tokens only: `the`, `of` and `and` never reach this report, and ranking over raw tokens would spend most of N on words that were already invisible.
-**Note** **`admit_foreign` exists because the shared floor was hiding names, and it hid taxa first.** As a detector `lexicon_miss` is ASCII-only for a good reason — a non-ASCII token is the *inventory* branch's business and this branch's silence is deliberate — but as a worklist floor that same test silently said "this is not a word" of `Œstrus`. A Latin binomial is where this book keeps its ligatures, so what it cost was `Salmonidæ`, `Coregonidæ`, `Œstrus`, `Œdemagena` and `chamæmorus`, none of which had ever appeared in any report; `Coregonidæ` is printed once, at 1-188, and names a fish family the entity store did not hold. **The axis is not ASCII**: dropping `isascii` outright takes `forms` from 9,367 to 9,860, five hundred of them the corpus's own Tier-1 romanizations, which are not English word forms. What widens is *a word carrying no inventory mark* — measured on one corpus with one call, both settings, **+80 forms and +31 rows, no ASCII row moving**. Eight are the ligatures and 23 are Russian (`нерпа`, `ларга`, `лахтакъ` off 1-151, beside the `акипка` the store already holds as an alias), which is wanted: this list feeds two stores that hold Russian. `test_lexicon_tokens.py` holds the two floors apart in both directions, as `test_lookalike_scope.py` does for the lookalike tables.
-**Note** **N is a request; the cut lands on a frequency boundary.** Splitting a tie by sort order would stoplist one word and keep its equally frequent neighbour on nothing but alphabet, so every form as frequent as the Nth is cut and `scope.cut` says how many that was — 1,027 for a requested 1,000, at a `floor` of 11 occurrences. Asking for more than the corpus has forms cuts all of them and reports nothing, which is the honest answer to the question as asked. The cut folds case (`The` and `the` are one word for a stoplist) where the rows do not (`Frost` and `frost` are two findings, one of which may be a person).
-**Note** the stoplist is **the corpus's own frequency table and not an imported list**, and its tail is printed back as `boundary` — the twenty least frequent forms N swallowed, which is the part that says whether N was well chosen. The head is a count, because a thousand rows of `which`/`their`/`reindeer` at a terminal every run is noise; a stoplist nobody can see at all would be the defect this group already refuses in a whitelist.
-**Note** **two things `--common` has to fold, because dropping the dictionary exposes them.** Both were invisible while the dictionary did the filtering, and each turned one name into two findings or into a hundred. **A possessive is not a form**: `EDGE_PUNCT` cannot reach the apostrophe in `Orion’s` — the token ends in `s`, so the strip stops before it — and a name the book mostly sets possessively ranked twice. It is folded, so the count and the `first_seen` are the name's own; an apostrophe *inside* a compound (`Raven’s-Beak`, `cat’s-cradle`) is untouched. **And a capital at a sentence head is the printer's**: `Nevertheless`, `Nowadays`, `Regarding`, `Meanwhile`, `Owing` were the largest single noise class in the report. Every row now carries `initial`, how many of its occurrences opened a sentence, and a row seen **more than once**, whose occurrences are **all** initial, and whose form the dictionary carries, moves to a third list, `sentence_heads` — 17 of them at N=1000, led by `Nevertheless` and `Nowadays` at six each.
-**Note** **the drop takes all three conditions and never any alone**, because each on its own is wrong in the direction that loses a name silently. On position alone, a toponym that happens never to fall mid-sentence disappears. On the dictionary alone, so does `Wolf`, `Frost` and `Bering` — what this flag exists not to do — and the word list is not a test for ordinary English anyway: it carries `allen`, `ross`, `parry`, `peters`. **And without the repetition floor the other two are not evidence at all**: "every occurrence opens a sentence" is a coin that came up heads once, and the first cut without it held back `Birch`, `Goose`, `Ross`, `Peters`, `Rudolf`, `Walruses`, `Ptarmigans` and `Hildebrand`, each seen exactly once. The floor costs most of the filter's reach — 152 of 169 were singletons — and is still right, because what survives it is what *ranks*, and because `initial` is on every row: a reader who wants to skim the singletons can, on evidence the report shows them rather than on a rule applied behind their back. `sentence_heads` is a list beside the others rather than a silence — `suppressed`'s argument exactly. A line break is not a sentence break: the scan walks the joined draft, since asking "first token of its line" would call every line's opening word a head, which is most of the page.
-**Note** **the possessive fold is `--common`'s alone and must stay there.** `detect_all`'s tokenizer is the obvious place for it and is the wrong one: U+0027 survives that strip deliberately, because inside a Tier-1 form it is a mistyped stress mark (`keying_spec.md` §2.1) and has to be reported, so folding a trailing `'s` there would hide it. Only this branch is asking about English word forms.
-**Note** `suppressed` catches more under `--common` than under the default arm, because `entity_forms` contributes each *component* of a multi-word name: `Bering Sea` accounts for a bare `sea`, and a person called `Wolf` would be suppressed by a `Wolf Creek`. That is the same rule both arms use rather than a second one invented here, and the list is printed for exactly this reason.
-**Note** **under `--common` a Russian word is counted once, not once per case, and the Russian dictionary is the floor the English one is** (`russian.lemma`). A word in Russian prose letters is put in the 1918 spelling (`russian.modern`: ѣ → е, the final ъ gone, «-аго» → «-ого») and looked up in pymorphy3: a known word counts under its lemma, so «бѣжали», «бѣжалъ» and «бѣжать» are one row; an unknown one, a native name declined in Russian, loses the longest ending of `russian.py`'s declension table instead of taking the analyser's guess, which varies with the ending. A row is named by its commonest spelling, with `key` and `spellings`. A row the dictionary holds as a common word, with no capital the sentence heads leave unexplained, moves to `known`; a capital elsewhere keeps it, as `Frost` is kept. A hyphen the dictionary explains folds too: joined, a known word is a line-break hyphen left inside it (`known`, and a worklist for `gt/ocr/`); apart, known words are the particles the old spelling hyphenates («тотъ-же»). A card accounts for a row by key, so «Павлуцкій» suppresses «Павлуцкаго». A word after an opening quotation mark is a sentence head (`opens_sentence`). Measured on the *Materials* at `--common 1000` (2026-12-25): 20,047 spellings, 10,510 words; 1,553 `tokens`, 7,283 `known`, 125 `suppressed`. Only Russian prose is looked up; a native form, which carries a stress mark or a native letter, and English are their own keys.
-```
---common N       report every token instead of the dictionary misses, less the
-                 N commonest word forms and less what edition/entities/ accounts for.
-                 Bare, N is 1000 [off]
---root --json --toon --pager
-```
-
-### lexicon counterpart REF FORM...
-**Does** each native FORM's counterpart in the other text by the same author that the text's `config/counterpart.json` names — for the 1900 *Materials*, *The Chukchee* — with that text's pages and the first line it is printed on. `exact` where a spelling the table derives is a ratified form there; `near` where the letters agree once marks, an obscure vowel (*ᴀ ᴇ ɪ*), a hyphen or an ending of up to two letters are set aside, or where only a part of a compound matches; else `none`.
-**Reads** `config/counterpart.json`, the other text's `gt/ocr/` through its ratified index. **Writes** appends what it showed to `review/PP-NNN/counterparts.jsonl`. **Exit** 0; 2 for a text with no table.
-**Note** **a witness against a misreading, never a source.** One author made both books from one set of notes, so a disagreement is where to look on the scan; a reading is still keyed off the scan, and agreement raises no rank. The editor allowed readers to see a counterpart before keying (2026-11-16) on condition that it is recorded, so the log is written by the verb, never by the reader, and `reading edit` marks every form whose counterpart the page's reader was shown: its agreement is no check. The design is `docs/multitext.md`, "Counterparts in *The Chukchee*".
-```
-REF       the page the forms are for; its record is appended to
-FORM...   native forms as printed; a page's forms belong in one call
---root --json --toon --pager
-```
-**Emits** `forms` (each form, its status, its best counterpart, whether that is part of a compound, its pages, its line, and `gloss`: the editor's gloss of each short element the form holds, from the table's `elements`), and `also` (the other counterparts, when there are several).
-
-### lexicon ipa [FORM...]
-**Does** imputes IPA for a keyed native form, by rule. Feeds the pronunciation line and the speaker on a lexicon card in `edition serve`.
-**Reads** `gt/ocr/` (with `--all`). **Writes** — **Exit** 0.
-```
-FORM...        a keyed form, NFD or not; several are several rows
---all          every native form in gt/ocr/ instead of the named ones [off]
---partial      only the forms that did not fully resolve [off]
---root --json --toon --pager
-```
-**Emits** `scope` (`forms`, `complete`, `partial`) and `forms` (one row per form: `form`, `ipa`, `state`, `unresolved`, `hedged`, `grades`).
-**Note** **nothing here is evidence, and the firewall is not what is at stake.** The table reads no scan and proposes no glyph — it is applied to a form a human already keyed and ratified. What is at stake is the other failure mode: a pronunciation that reads as authoritative because it is spelled in IPA. So the card labels it imputed, and `state` goes `partial` the moment a character falls through, with `ipa` empty: a letter with no row is never carried across, which for a Cyrillic form of the 1900 *Materials* would print a Russian spelling as IPA.
-**Note** rows are graded. `myth` is Bogoras's own account of his notation in the front matter to *Chukchee Mythology* (1910); `key` is the printed key at Part 1 p. 10, which supplies the unmarked ASCII sorts that account does not reach (`c` is English *sh*, `j` is French *jour*, `x` is *Bach*) and the seventh member of the palatalization series. A row whose source gives two values (`g̣` is ɣ ~ ɡ) emits the first and names itself in `hedged` rather than the choice being made by which value looked better.
-**Note** **five sorts have no row on purpose** — `š`, `ë`, `ṛ`, `ḷ` and plain `g`. Each has a *gloss* in the p. 10 key and no IPA value, and turning "like *a* in *make*" into a symbol is a judgement rather than a lookup. They fall through, are named in `unresolved`, and `--partial` is the worklist. Likewise U+0027, which is both the spirant and the pause mark and which `keying_spec.md` says outright not to propose: it is refused rather than read in one direction for the sake of a complete-looking answer.
-**Note** stress is dropped. U+02CA follows the stressed vowel where IPA's `ˈ` precedes the stressed *syllable*, so placing it needs syllabification and any rule for that is a guess. It still does work on the way out: `au` is one diphthong and `aˊu` is two vowels, because longest match sees the mark between them.
-**Note** nearly every native form resolves completely (1,520 of 1,559 on 2026-12-26). What does not is the bare `g` above, a European name inside a Tier-1 span (`Nordenskiöld`, `Lütke`), a form carrying `ṛ`/`ḷ`/`š`, or one carrying a curly apostrophe — which the Tier-1 ASCII policy forbids and which is a ground-truth defect rather than a gap here.
-
-### lexicon glosses
-**Does** the term↔gloss dictionary from `tei/`. Pairs come from `@target`, never from containment, so terms nobody linked are a count rather than a guess. `scope` is the frame the gloss list supplies once, resolved back through `@prev` across a seam.
-**Reads** `tei/`. **Writes** — **Exit** 0.
-```
---root --json --toon --pager
-```
-
----
-
 ## annotation
 
 The editor's own voice over the book: one markdown file per annotation at
@@ -2192,7 +2081,7 @@ Human-authored and tracked, so `--commit` gates the three actions that write.
 --commit  write it; without this the file is reported and not created
 --root --json --toon --pager
 ```
-**Note** the scaffold writes `(unwritten)` into both prose sections, as `entity new` and `lexicon new` do. It attaches to nothing until a target is given, and `check` refuses that state — which is the worklist row, not a defect in the scaffold.
+**Note** the scaffold writes `(unwritten)` into both prose sections, as `entity new` does. It attaches to nothing until a target is given, and `check` refuses that state — which is the worklist row, not a defect in the scaffold.
 
 ### annotation attach ID TARGET
 **Does** add one target to an annotation that exists, or drop one with `--remove`. Re-parses the file before writing.
@@ -2380,7 +2269,7 @@ What each part of a page is made from. How a rule came to be as it is, with what
 
 ### tei book
 **Does** joins the text's pages into one TEI document. A paragraph, quotation or list the page turn cut is whole, with the page mark where the page turned; the Contents nests the divisions; the printed List of Illustrations, Authorities Quoted and alphabet key stand on their own leaves; every page, note, picture, plate and text has an id and each reference names the one it points at (`harness/targets.py`, the reading view's own resolver); each entity named has its record, each native word its lexicon entry, and the editor's ratified notices and supplements stand at the back, what they attach to pointing at them.
-**Reads** `tei/`, `edition/toc.json`, `edition/runs.json`, `edition/loi.json`, `edition/authorities.json`, `edition/alphabet.json`, `edition/entities/`, `edition/lexicon/`, `edition/annotations/`, the rulings, `gt/fig/`, `gt/zones/`.
+**Reads** `tei/`, `edition/toc.json`, `edition/runs.json`, `edition/loi.json`, `edition/authorities.json`, `edition/alphabet.json`, `edition/entities/`, `edition/annotations/`, the rulings, `gt/fig/`, `gt/zones/`.
 **Writes** `tei/book.xml`, or `--out`. Derived, so there is no `--commit`.
 **Exit** 1 where the result is not conformant TEI, which writes nothing, or the text has no header. What was left as the pages have it is listed under `left` and fails nothing.
 **Note** the site serves the same document as `/STEM.xml`, made on request.
@@ -2523,6 +2412,22 @@ OUT            the directory to write the site into
 ```
 --root --json --toon
 ```
+
+### edition ipa [FORM...]
+**Does** imputes IPA for a keyed native form, by rule. Feeds the pronunciation line and the speaker on a lexicon card in `edition serve`.
+**Reads** `gt/ocr/` (with `--all`). **Writes** — **Exit** 0.
+```
+FORM...        a keyed form, NFD or not; several are several rows
+--all          every native form in gt/ocr/ instead of the named ones [off]
+--partial      only the forms that did not fully resolve [off]
+--root --json --toon --pager
+```
+**Emits** `scope` (`forms`, `complete`, `partial`) and `forms` (one row per form: `form`, `ipa`, `state`, `unresolved`, `hedged`, `grades`).
+**Note** **nothing here is evidence, and the firewall is not what is at stake.** The table reads no scan and proposes no glyph — it is applied to a form a human already keyed and ratified. What is at stake is the other failure mode: a pronunciation that reads as authoritative because it is spelled in IPA. So the card labels it imputed, and `state` goes `partial` the moment a character falls through, with `ipa` empty: a letter with no row is never carried across, which for a Cyrillic form of the 1900 *Materials* would print a Russian spelling as IPA.
+**Note** rows are graded. `myth` is Bogoras's own account of his notation in the front matter to *Chukchee Mythology* (1910); `key` is the printed key at Part 1 p. 10, which supplies the unmarked ASCII sorts that account does not reach (`c` is English *sh*, `j` is French *jour*, `x` is *Bach*) and the seventh member of the palatalization series. A row whose source gives two values (`g̣` is ɣ ~ ɡ) emits the first and names itself in `hedged` rather than the choice being made by which value looked better.
+**Note** **five sorts have no row on purpose** — `š`, `ë`, `ṛ`, `ḷ` and plain `g`. Each has a *gloss* in the p. 10 key and no IPA value, and turning "like *a* in *make*" into a symbol is a judgement rather than a lookup. They fall through, are named in `unresolved`, and `--partial` is the worklist. Likewise U+0027, which is both the spirant and the pause mark and which `keying_spec.md` says outright not to propose: it is refused rather than read in one direction for the sake of a complete-looking answer.
+**Note** stress is dropped. U+02CA follows the stressed vowel where IPA's `ˈ` precedes the stressed *syllable*, so placing it needs syllabification and any rule for that is a guess. It still does work on the way out: `au` is one diphthong and `aˊu` is two vowels, because longest match sees the mark between them.
+**Note** nearly every native form resolves completely (1,520 of 1,559 on 2026-12-26). What does not is the bare `g` above, a European name inside a Tier-1 span (`Nordenskiöld`, `Lütke`), a form carrying `ṛ`/`ḷ`/`š`, or one carrying a curly apostrophe — which the Tier-1 ASCII policy forbids and which is a ground-truth defect rather than a gap here.
 
 ### edition informants
 **Does** the informant ledger — who each item was taken down from, where and when, one record per printed «Записано отъ …» line — as a census by narrator, and the store's gate.

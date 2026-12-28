@@ -5,10 +5,10 @@ import shutil
 
 import pytest
 
-from harness import annotations, editorial, entities, lexicon, rulings
+from harness import annotations, editorial, entities, rulings
 from harness.cli import main
 from harness.tests.test_entities import entry
-from harness.tests.test_names import MATERIALS, REF, nfd, small
+from harness.tests.test_names import REF, nfd, small
 
 LINES = ("They came to Uweˊlen, where keˊlet and keˊlɪt", "met the reinder.")
 
@@ -66,25 +66,6 @@ def test_an_entity_is_renamed_by_key(root):
     assert run(root, "entity", "rename", "place:x", "place:uelen",
                "--canonical", "{Uwe'len}", "--commit") == 0
     assert entities.load(root)["place:uelen"]["canonical"] == nfd("Uweˊlen")
-
-
-def test_a_lexicon_note_is_named_by_key(root, capsys):
-    from harness import lexicon
-    assert run(root, "lexicon", "new", "ke'let", "--see", "Uwe'len", "--commit") == 0
-    rec = lexicon.load(root)[nfd("keˊlet")]
-    assert rec["see"] in (nfd("Uweˊlen"), [nfd("Uweˊlen")])
-    assert run(root, "lexicon", "show", "ke'let") == 0
-    assert run(root, "lexicon", "ratify", "{ke'let}", "--commit") == 0
-    capsys.readouterr()
-    assert run(root, "lexicon", "new", "keˊlet") == 2
-    assert "{ke'let}" in capsys.readouterr().err
-
-
-def test_a_lexicon_link_names_the_other_books_form_by_its_key(capsys):
-    argv = ["lexicon", "link", "Ta'n.n_1en"]
-    assert run(MATERIALS, *argv, "Ta'n*n~i_n") == 0
-    assert nfd("Taˊn˙ñɪn") in nfd(capsys.readouterr().out)
-    assert run(MATERIALS, *argv, nfd("Taˊn˙ñɪn")) == 2
 
 
 @needs_dolt
@@ -178,13 +159,6 @@ def test_an_annotation_and_a_note_are_written_by_key(root):
         assert "# notice:x — Of {ke'let}\n" in p.read_text()
     assert annotations.load(root)["notice:x"]["title"] == nfd("Of keˊlet")
 
-    assert run(root, "lexicon", "new", "{ke'let}", "--see", "{Uwe'len}", "--commit") == 0
-    p = lexicon.path_for("keˊlet", root)
-    assert p.read_text().startswith("# {ke'let}\n") and "- see: {Uwe'len}\n" in p.read_text()
-    assert run(root, "lexicon", "ratify", "{ke'let}", "--commit") == 0
-    assert p.read_text().startswith("# {ke'let}\n")
-    assert lexicon.load(root)[nfd("keˊlet")]["see"] == nfd("Uweˊlen")
-
 
 def test_the_web_view_writes_keys(root):
     from harness import edition_ui
@@ -196,7 +170,7 @@ def test_the_web_view_writes_keys(root):
     assert "— {Uwe'len}\n" in p.read_text() and "proposed" not in p.read_text()
 
 
-@pytest.mark.parametrize("group", ["entity", "annotation", "lexicon"])
+@pytest.mark.parametrize("group", ["entity", "annotation"])
 @pytest.mark.parametrize("said, why", [
     ("{Uwe'lon}", "{Uwe'lon} names no word"),
     ("Uweˊlen", "{Uwe'len}"),
@@ -206,15 +180,11 @@ def test_a_check_names_the_line_of_what_is_wrong(root, capsys, group, said, why)
     entry(root, "being:kele", aliases=[("X", False)])
     if group == "entity":
         p = root / "edition/entities/being/kele.md"
-    elif group == "annotation":
+    else:
         p = root / "edition/annotations/notice/x.md"
         p.parent.mkdir(parents=True)
         p.write_text("# notice:x — T\n\n- status: proposed\n- attaches: page:1-048\n\n"
                      "## summary\n\nA.\n")
-    else:
-        p = lexicon.path_for("keˊlet", root)
-        p.parent.mkdir(parents=True)
-        p.write_text("# {ke'let}\n\n- status: proposed\n\n## editor's note\n\nA.\n")
     n = len(p.read_text().split("\n"))
     p.write_text(p.read_text() + f"Of {nfd(said)}.\n", encoding="utf-8")
     run(root, group, "check", "--json")

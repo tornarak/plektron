@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from harness import annotations, detectors, entities, layout, lexicon, names, text
+from harness import annotations, detectors, entities, layout, names, text
 from harness.tests.conftest import write_png, write_project
 from harness.tests.test_entities import entry
 from harness.tests.test_generate import lines_at, stores
@@ -111,7 +111,7 @@ def test_the_text_is_built_without_reading_a_key(root, monkeypatch):
     def no(*a, **k):
         raise AssertionError("the text read a key")
     for mod, fn in ((entities, "load"), (entities, "cards"), (entities, "parse"),
-                    (annotations, "load"), (lexicon, "load"), (names, "read"),
+                    (annotations, "load"), (names, "read"),
                     (names, "_vocabulary"), (detectors, "_lexicon")):
         monkeypatch.setattr(mod, fn, no)
     b = text.book(root)

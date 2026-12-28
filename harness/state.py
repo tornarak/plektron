@@ -184,8 +184,7 @@ def foreign_terms_nearby(ref: str, root: Path = Path("."),
             seen.add(key)
             # The gloss where the page linked one, plus the frame the gloss list supplies
             # for all its entries ("white mixed with brown" does not say what is). As
-            # unlicensed to copy from as the term. This record drops whether either was
-            # supplied; `harness lexicon glosses` is the export that keeps it.
+            # unlicensed to copy from as the term.
             gloss, scope = glosses.get(term, ("", ""))
             out.append({"term": term, "lang": lang, "gloss": gloss,
                         "scope": scope, "ref": nref})

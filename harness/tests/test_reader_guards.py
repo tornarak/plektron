@@ -67,7 +67,6 @@ def blocked(guard, tool, **ti):
     "uv run harness reading set --fix 1-031",
     "uv run harness reading check 1-031",
     "uv run harness corpus normalize jesup/bogoras-chukchi/review/1-031/proposal.json",
-    "uv run harness lexicon misses",
     "uv run harness reading counts marks",
     "uv run harness reading counts suffixes digraphs --json",
     "uv run harness reading check --pool 1-031",
@@ -486,7 +485,7 @@ def test_every_agent_hook_is_anchored_at_the_project_root():
 
 
 def test_only_the_materials_reader_asks_for_counterparts():
-    cmd = "uv run harness lexicon counterpart 1-031 кама́к --root jesup/bogoras-materials"
+    cmd = "uv run harness reading counterpart 1-031 кама́к --root jesup/bogoras-materials"
     allowed(MAT_GUARD, "Bash", command=cmd)
     blocked(GT_GUARD, "Bash", command=cmd)
 

@@ -51,7 +51,6 @@ from . import (
     _find,
     _geo,
     _leaf,
-    _lexicon,
     _lines,
     _reading,
     _ruling,
@@ -79,7 +78,7 @@ from ._common import (
 )
 
 #: In the order of the process (`STEPS`).
-GROUPS = (_scans, _leaf, _lines, _zones, _reading, _text, _ruling, _entity, _lexicon, _annotation, _geo, _tei, _translation, _edition, _site, _corpus, _find, _views, _train, _agents, _verbs)
+GROUPS = (_scans, _leaf, _lines, _zones, _reading, _text, _ruling, _entity, _annotation, _geo, _tei, _translation, _edition, _site, _corpus, _find, _views, _train, _agents, _verbs)
 
 
 def build_parser() -> click.Group:

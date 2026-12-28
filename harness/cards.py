@@ -30,7 +30,7 @@ _HYPHENS = {"close": "no hyphen", "keep": "with its hyphen"}
 #: What each box is called.
 BOXES = {"lang": "language", "word": "a spelling or form of", "tags": "tags",
          "same_as": "the same word in another book", "gloss": "the book's words for it",
-         "description": "what it is", "corrected": "should be", "entity": "entry",
+         "description": "what it is", "remark": "a longer note, for its card", "corrected": "should be", "entity": "entry",
          "part": "not native", "says": "the note", "number": "figure", "pattern": "pattern"}
 #: What a dictionary row holds where the book says nothing of its word.
 SILENT = "the book does not say what it means"
@@ -262,7 +262,7 @@ def _word(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> N
     out["boxes"] = [*_boxes("language", lang or {}, ("lang",)),
                     *_boxes("dictionary", means or {},
                             ("word", "tags", *(("same_as",) if len(db.books(root)) > 1 else ()),
-                             "gloss", "description"))]
+                             "gloss", "description", "remark"))]
     for b in out["boxes"]:
         if b["col"] == "same_as":
             b["value"] = Q.named_there(b["value"], root)

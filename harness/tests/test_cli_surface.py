@@ -277,7 +277,7 @@ def test_write_enable_is_commit_everywhere(parser_surface):
 SINGLE_REF_OK = {
     ("leaf", "look"):
         "BOX is one rectangle of one leaf; a second ref would need its own",
-    ("lexicon", "counterpart"):
+    ("reading", "counterpart"):
         "the ref says whose record the counterparts shown are appended to, and "
         "a reader holds one page; the forms after it are the plural",
     ("zones", "answer"):

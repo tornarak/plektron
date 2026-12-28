@@ -42,7 +42,7 @@ def test_the_walk_actually_finds_the_known_classes():
     """An import failure or a wrong module filter would leave the test below an empty
     list."""
     found = {n for n, _ in _project_exceptions()}
-    for expected in ("harness.entities.Malformed", "harness.lexicon.Malformed",
+    for expected in ("harness.entities.Malformed",
                      "harness.dispatch.Unready", "harness.generate.Unready",
                      "harness.zones_config.ConfigError",
                      "harness.marks.MarksConfigError",

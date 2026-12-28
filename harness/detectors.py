@@ -814,7 +814,7 @@ def suggest_lexicon(root: Path = Path("."), common: int | None = None,
     **`common=N`** drops the dictionary and the words ruled the book's own, which hide every name
     spelled like a word (`Wolf`, `Bering`), and reports everything the corpus prints less
     its N commonest forms and less what the entity store holds: a worklist, not a
-    finding. `harness/VERBS.md` (`lexicon misses`) has the reasoning. Its rules:
+    finding. Its rules:
 
     - The cut lands on a frequency boundary: every form as frequent as the Nth goes.
     - Ranking is over reportable tokens only (`the` and `of` never are).

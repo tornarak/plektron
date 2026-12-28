@@ -310,11 +310,10 @@ def reading(form: str, root: Path, t: Table, oidx: dict,
     """What the edition shows beside `form`: `{status, spelling, pages, others,
     hedged}`, or None where there is nothing honest to show.
 
-    - `confirmed`: the editor linked the form (`links`, the lexicon's
-      `counterpart:`, `#ed`). It wins over everything below, which is a rule's:
-      `та́ньга` is *Taˊn˙ñɪt*, which no table derives.
-    - `linked`: the dictionary says the two are one word (`said`, its `same_as`), which a
-      model wrote.
+    - `confirmed`: the dictionary says the two are one word (`links`, its `same_as`) in a
+      row the editor has approved. It wins over everything below, as `та́ньга` is
+      *Taˊn˙ñɪt*, which no table derives.
+    - `linked`: the same of a row nobody has approved (`said`), which a model wrote.
     - `exact`: the other text prints this word, spelled as the table derives it.
       `spelling` is its form there (the one on most pages); the link is the
       rule's, not the editor's.
@@ -351,7 +350,7 @@ SHOWN = "counterparts.jsonl"
 
 
 def record_shown(ref: str, root: Path, rows: list[dict]) -> Path:
-    """Append what `lexicon counterpart` showed for page `ref`."""
+    """Append what `reading counterpart` showed for page `ref`."""
     from .paths import review_dir
     p = review_dir(ref, root) / SHOWN
     p.parent.mkdir(parents=True, exist_ok=True)

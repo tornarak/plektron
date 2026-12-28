@@ -893,14 +893,14 @@ class _Set:
 
 def _attested(root: Path) -> frozenset[str]:
     """The forms `gt/ocr/` has a card for that no page gives a language to."""
-    from . import lexicon, lookup
+    from . import lookup
     from .marks import MarksConfigError
     from .rulings import not_native
     try:
         keyed = lookup.attested(lookup.index(root))
     except MarksConfigError:
         return frozenset()
-    return frozenset(lexicon.norm_form(f["form"]) for f in keyed) - not_native(root)
+    return frozenset(lookup.norm_form(f["form"]) for f in keyed) - not_native(root)
 
 
 def _words(text, root: Path, rows: dict) -> dict[str, _Set]:
@@ -951,26 +951,23 @@ def _words(text, root: Path, rows: dict) -> dict[str, _Set]:
 
 def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[dict]):
     """`<div type="lexicon">`: an entry for every native form the text sets, and for every
-    word one of them is a spelling or a plural of or a note points at. None where the text
-    sets none. **Every span is pointed at its entry on the way.**
+    word one of them is a spelling or a plural of. None where the text sets none. **Every span is pointed at its entry on the way.**
 
     What the site's card says, off the same reading (`word_cards`): the dictionary's rows
-    `#llm`, the sound `#mz`, an editor's note `#ed` once ratified. The same word in another
+    `#llm`, the sound `#mz`, a longer note `#ed` once its row is approved. The same word in another
     book is that book's to say."""
-    from . import addresses, ipa, lexicon, word_cards
+    from . import addresses, ipa, word_cards
     from .rulings import LANG_RANK, dictionary, headword, languages, tei_lang
-    rows, notes, ruled = dictionary(root), lexicon.load(root), languages(root)
+    rows, ruled = dictionary(root), languages(root)
     words = _words(text, root, rows)
     if not words:
         return None
     todo = sorted(words)
     while todo:
         form = todo.pop()
-        see = notes[form]["see"] if form in notes else ""
-        for more in (headword(rows, form), see):
-            if more and more not in words:
-                words[more] = _Set()
-                todo.append(more)
+        if (more := headword(rows, form)) not in words:
+            words[more] = _Set()
+            todo.append(more)
         if not words[form].langs and form in ruled:
             lang, status = ruled[form]
             words[form].langs[tei_lang(lang)] = LANG_RANK[status]
@@ -984,7 +981,7 @@ def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[di
         return xr
 
     def entry(form: str):
-        said, note = word_cards.reading(rows, form, words.keys()), notes.get(form)
+        said = word_cards.reading(rows, form, words.keys())
         el = _make("entry", id=targets.word_id(form))
         head = _make("form")
         for lang, resp in sorted(words[form].langs.items()) or [("und", "#mz")]:
@@ -1014,16 +1011,12 @@ def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[di
             xr.append(_make("ref", (store.get(ident) or {}).get("canonical") or form,
                             target=f"#{targets.entity_id(ident)}"))
             el.append(xr)
-        if note:
-            resp = "#ed" if note["status"] == "ratified" else "#llm"
-            if note["see"]:
-                el.append(pointer("see", resp, note["see"]))
-            if note["note"]:
-                # Bare, a scan is this book's where the word stands on it.
-                on = words[form].leaves
-                el.append(_note(note["note"], store, held, own,
-                                lambda ref: targets.leaf_id(ref) in on,
-                                type="editor", resp=resp))
+        if note := said["remark"]:
+            # Bare, a scan is this book's where the word stands on it.
+            on = words[form].leaves
+            el.append(_note(note["text"], store, held, own,
+                            lambda ref: targets.leaf_id(ref) in on,
+                            type="editor", resp="#ed" if note["approved"] else "#llm"))
         el.tail = "\n"
         return el
 

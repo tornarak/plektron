@@ -284,10 +284,10 @@ entry).
 ### 8. Entries
 
 **By hand** `entity new`, then the gloss in any editor, `entity alias` and `entity locate`;
-`lexicon new` for a note on a word, `annotation new` for one over a passage. **With agents**
+`annotation new` for a note over a passage. **With agents**
 `/curate-entities`, the same commands. Either way an entry is `proposed` until the editor
-ratifies it (`entity ratify`, or its card in the reading view). `entity check`,
-`lexicon check` and `annotation check` are the gates; `geo verify` reports a shape that does
+ratifies it (`entity ratify`, or its card in the reading view). `entity check`
+and `annotation check` are the gates; `geo verify` reports a shape that does
 not fit its entry.
 
 **Annotation** — a store the generator consults, not a pass over finished
@@ -297,10 +297,7 @@ claim links to its disambiguation card, and a hit no alias may license stays a
 candidate comment until a `rulings/entity_link` row answers it — an entry,
 linked at the row's rank, or `none`.
 
-**The store is the unit of work, not the page.** `harness lexicon misses
---common` ranks the tokens no English lexicon accounts for across every OCR'd
-page — a candidate list drawn from ground truth alone, and the reason the
-entity store suppresses `lexicon_miss` and nothing else. `entity new` scaffolds at `proposed`, `entity occurrences` finds the rest
+**The store is the unit of work, not the page.** `entity new` scaffolds at `proposed`, `entity occurrences` finds the rest
 of a form once one instance is understood, `entity alias` and `entity locate`
 fill the record, and `entity check` gates the lot. `#mz` links are re-derived
 from `edition/entities/` on every `tei generate`, so an alias written today
@@ -311,7 +308,6 @@ human ratifies it.
 
 **What a form means** is its row in `rulings/dictionary`, at `#llm`: the word
 agent's (`.claude/agents/word-agent.md`), with its language.
-`edition/lexicon/` holds the forms an editor has noted.
 
 What is not built is the **published indices** — the toponym gazetteer, the
 species list, the D-PLACE linkage — which are derivable from the stores plus

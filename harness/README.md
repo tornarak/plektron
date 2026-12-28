@@ -32,7 +32,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `ruling patch --commit` |
 | `rulings/` | the rulings database, the workspace's (`rulings_db.py`): the judgements `tei generate` joins, one table per kind, keyed by what each judges. No branch holds it: Dolt tracks it, in the git remote under a ref of its own (`ruling push`) | every `ruling` write, `ruling create --commit`, `ruling pull --commit`, `translation note --commit` |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity ratify --commit`, `edition serve` |
-| `edition/lexicon/` `edition/annotations/` | the editor's note on a form (`lexicon.py`), and the editor's own voice (`annotations.py`) | `lexicon new --commit`, `annotation new --commit`, `edition serve` |
+| `edition/annotations/` | the editor's own voice (`annotations.py`) | `annotation new --commit`, `edition serve` |
 | `edition/translations/` | a non-English text's English at `#llm` | the translator agent |
 | `edition/` | the book's apparatus, amended and so no part of `gt/`: `edition/toc.json` `edition/loi.json` `edition/authorities.json` `edition/alphabet.json` `edition/runs.json` `edition/chapter_images.json`, and for a text of recorded folklore `edition/informants.json` | by hand |
 | `config/` | what a pass is tuned by — `config/zones.json` `config/marks.json`, validated at load | by hand |
@@ -80,7 +80,7 @@ report is measurement and always exits 0, because nothing there is ratified.
 ## Modules
 
 **`cli/`** — the two-tier command tree, **click**, one module per group: `_tei _lines
-_reading _leaf _zones _lexicon _ruling _entity _annotation _geo _edition _site _find _corpus
+_reading _leaf _zones _ruling _entity _annotation _geo _edition _site _find _corpus
 _scans _text _views _train _agents _translation _verbs`, each exposing `register(cli)` and
 one `run_*` handler per action, which returns the exit code. `__init__.py` holds
 `main`, `build_parser` (separate so the surface test can walk the tree without
@@ -456,18 +456,6 @@ behind a legible stem, both functions of the form alone, so `tei_html` can write
 one into a render cached on the page's bytes. The scripts and the crawler read
 addresses off the page and never build one from an id.
 
-**`lexicon.py`** — the edition lexicon, `lexicon/<stem>-<hash8>.md`, on `entities.py`'s
-pattern and **deliberately thin**: an entry holds an editor's note and nothing
-else, because the pronunciation, the attesting pages and the printed glosses are
-all derived on every load and a copy of one would go stale while still reading as
-an entry. The identity is the **exact surface form**, NFD, carrying no language —
-a form only becomes `ckt` when a `rulings/language` row says so, and an id
-holding one would leave every unruled form unaddressable. A file is named by its form's address
-(`addresses.lexicon_name`), not by the form's `handle_key`: that key yields pairs
-differing only in case, one file apiece on a case-insensitive filesystem, and keys
-containing a colon. The address
-is lowercase and hashed, so `new` derives the name and `check` refuses any other.
-
 **`annotations.py`** — the editor's own voice, `edition/annotations/`: a `notice`
 renders above what it attaches to, a `supplement` below, and the class *is* the
 placement (`ANNOTATION_CLASSES`). Attachment — to pages, ToC sections or entities —
@@ -578,8 +566,8 @@ element's **position** among same-kind elements in document order, not a tally o
 ids minted — so ids are sparse, every one is verifiable by counting the tree alone,
 and adding a referrer to one element never renumbers another. Kinds are exactly
 what something can point at (`ids.KINDS`); a kind no referrer can name would be
-dead surface in the gate. `page_glossary`/`glossary` read the term↔gloss pairs off
-`@target` alone and count, never guess, a term with none. Note the trap the ordinal
+dead surface in the gate. `page_glossary` reads the term↔gloss pairs off
+`@target` alone and counts, never guesses, a term with none. Note the trap the ordinal
 creates: it is not the printed item number, since `1-100`'s item 4 holds two terms.
 
 **`seam.py`** — reading a seam back. A gap carries one fact — is an element open
@@ -614,7 +602,7 @@ default `schema=False` and only the CLI turns it on.
 
 **`detectors.py`** — two jobs, deliberately: (a) speculative triage, `detect_all`,
 whose output is a flag meaning "worth a look"; (b) the corpus-frequency mining behind
-`lexicon`'s five modes. Plus `unlicensed_marks` over the text's `mark_license`, which is **not**
+`reading counts` and `ruling open --kind spelling`. Plus `unlicensed_marks` over the text's `mark_license`, which is **not**
 triage — it answers "impossible", is reported as an error, and is the one check here
 that can block a write.
 

@@ -2109,6 +2109,14 @@ languages of 58 agreed. The faults were a spelling not tied to its word, which i
 `lexicon pending` now shows the words spelt like each form, and a list of Koryak star names
 read as Chukchee because the sentence did not say whose they were.
 
+## A long note on a word is a cell of its dictionary row (2026-12-28)
+
+The editor's notes on words were a store of their own, a file for each form, with its own
+status, its own links to another book's word and five commands. It came to hold six files: five
+notes on dog-driving calls and one link, та́ньга = *Taˊn˙ñɪt*, which the dictionary had by
+then as well. The notes are the `remark` of the dictionary's rows, read and approved as any row
+is, and the link is a `same_as` the editor has approved.
+
 ## Which languages are native is each book's to say (2026-12-27)
 
 **A book's manifest lists its native languages, `native_langs`, beside those it is written

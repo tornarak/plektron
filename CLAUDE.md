@@ -96,7 +96,7 @@ only where a transcribed page recorded one, and propagates via the seam ledger
 # Where things stand
 
 Layout of a text, `jesup/bogoras-chukchi/` (`project.json` marks one). The
-workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
+workspace `jesup/` holds `edition/{entities,geo,entity-images.json}` and
 `models/` by the same relative paths, read through `layout.shared`:
 
     scans/  the 832 rasters, 300 dpi, bitonal but for the 236 with a photograph. Derived; not in git. The farms over it (w-figs/, w-ocr/, w-figs-blotted/,
@@ -129,9 +129,6 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             entities/  the encyclopedia, one file per entity under its class
               (person/, place/ …). An identity is `class:slug`, which is what
               every `@ref` holds; `entity check` gates it.
-            lexicon/  one file per Tier-1 form an editor has noted; the identity
-              is the form, the rest of the card is derived. `lexicon check`
-              gates it.
             annotations/  the editor's own voice — notice/ renders above what it
               attaches to, supplement/ below; each attaches to pages, ToC
               sections or entities. `annotation check` gates it.
@@ -184,7 +181,7 @@ modules are open.
 directory: `--root`, else the one the cwd is in.
 
 **Two tiers: a group, then an action** — `scans`, `leaf`, `lines`, `zones`, `reading`, `text`,
-`tei`, `views`, `train`, `lexicon`, `ruling`, `entity`, `annotation`, `geo`, `edition`,
+`tei`, `views`, `train`, `ruling`, `entity`, `annotation`, `geo`, `edition`,
 `site`, `find`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
 action what it does.
 
@@ -234,7 +231,7 @@ every byte of this file on every page.
 | `docs/pipeline.md` | the pipeline stage by stage |
 | `docs/text.md` | the one text of a book: steps, authority, migration |
 | `docs/apparatus.md` | the figure track and its editor, the List of Illustrations, Authorities Quoted and informant stores |
-| `docs/edition.md` | the entity, lexicon and annotation stores, the rule that links a form, `#mz`, and the reading view |
+| `docs/edition.md` | the entity and annotation stores, a word's card, the rule that links a form, `#mz`, and the reading view |
 | `.claude/skills/curate-entities/` | writing an entry: whether it is earned, its class, its alias modes, its gloss |
 | `docs/rasters.md` | the source rasters, the derived trees and the `tools/` scripts |
 | `docs/multitext.md` | what a second text added: manifest fields, resolution, the text-layer import, language tags |

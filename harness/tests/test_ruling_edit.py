@@ -53,7 +53,8 @@ def test_each_question_shows_the_places_that_decide_it(book):
     q, = [c for c in got if c["form"] == nfd("Uweˊlen")]
     assert (q["ref"], q["row"]) == ("1-021", "Uwe'len")
     assert any(nfd("Uweˊlen") in p["parts"] for p in q["places"])
-    assert [b["col"] for b in q["boxes"]] == ["lang", "word", "tags", "gloss", "description"]
+    assert [b["col"] for b in q["boxes"]] == ["lang", "word", "tags", "gloss", "description",
+                                             "remark"]
 
 
 def test_a_languages_buttons_are_boxes_to_tick(book):
@@ -101,6 +102,21 @@ def test_a_plural_is_saved_as_its_words(book):
                  headers={"X-Requested-With": "fetch"}).json()
     assert got["refused"] == []
     assert rows(book, "dictionary")[nfd("keˊlet")]["tags"] == "plural"
+
+
+def test_a_words_longer_note_is_shown_and_written_on_its_card(book):
+    from harness.tests.test_rulings_db import SPIRITS, add
+    assert add(book, SPIRITS, "| form | gloss | remark | note |\n"
+                              "| Ke'let | a spirit | Said of a dog. | |") == 0
+    box = lambda: next(b["value"] for b in C.card(C.Book(book), "word", {
+        "table": "dictionary", "row": "Ke'let", "said": [],
+        "stands": next(iter(rows(book, "dictionary").values()))})["boxes"] if b["col"] == "remark")
+    assert box() == "Said of a dog."
+    got = client(book).post("/ruling/save", json={
+        "kind": "word", "table": "dictionary", "row": "Ke'let",
+        "answers": [{"table": "dictionary", "row": "Ke'let", "set": {"remark": "Of two dogs."}}]},
+        headers={"X-Requested-With": "fetch"}).json()
+    assert got["refused"] == [] and box() == "Of two dogs."
 
 
 def test_a_word_a_line_end_broke_is_given_as_the_text_joins_it(tmp_path):

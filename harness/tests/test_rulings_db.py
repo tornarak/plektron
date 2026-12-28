@@ -203,6 +203,24 @@ def test_a_database_without_the_column_is_read_and_gets_it_with_the_first_tag(bo
     assert run(book, "create", "--commit") == 0
 
 
+def test_a_word_takes_a_longer_note_and_the_database_a_column_for_it(book):
+    """Shown on the word's card, below what it means; its own forms go by key, and only
+    the editor's yes to the row approves it."""
+    from harness.rulings import dictionary, gloss_line
+    d = db.home(book)
+    db._sql(d, "alter table dictionary drop column remark; call dolt_commit('-Am', 'as it was');")
+    assert add(book, SPIRITS, TAGGED + "| ke'let | | | spirits | | |") == 0
+    said = "Said of a dog. " * 40 + "The drivers' {Uwe'len} is the same word."
+    assert run(book, "change", batch(book, "| form | remark | note |\n" f"| ke'let | {said} | |"),
+               "--by", A, "--commit") == 0
+    m = dictionary(book)[nfd("keˊlet")]
+    assert (m.gloss, m.approved) == ("spirits", False)
+    assert m.remark == nfd("Said of a dog. " * 40 + "The drivers' Uweˊlen is the same word.")
+    assert "dog" not in gloss_line(dictionary(book), m)
+    assert db.ratify(book, "dictionary", ["ke'let"])["committed"]
+    assert dictionary(book)[nfd("keˊlet")].approved
+
+
 def test_the_same_answer_is_one_row_and_a_different_one_is_refused(book, capsys):
     assert add(book, UWELEN) == 0
     assert add(book, UWELEN, by="model:b") == 0
@@ -921,6 +939,16 @@ def test_a_row_is_named_in_either_unicode_form(book):
     assert run(book, "withdraw", "language", unicodedata.normalize("NFC", form),
                "--by", "ed", "--commit") == 0
     assert db.read(book, "language") == []
+
+
+def test_the_editors_link_to_the_other_book_is_told_from_a_models(pair):
+    from harness.web import stores as web
+    _book, other = pair
+    assert add(other, THERE + "| ke'let | | | chukchi:ke'let | | | |") == 0
+    kele = {nfd("keˊlet"): nfd("keˊlet")}
+    assert web.linked(other, "chukchi") == ({}, kele)
+    assert run(other, "answer", "dictionary", "ke'let", "--commit") == 0
+    assert web.linked(other, "chukchi") == (kele, {})
 
 
 THERE = "| form | word | tags | same_as | gloss | description | note |\n"

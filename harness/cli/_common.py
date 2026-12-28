@@ -182,7 +182,7 @@ STEPS = (
     ("5. Reading", ("reading",)),
     ("6. The text", ("text",)),
     ("7. Rulings", ("ruling",)),
-    ("8. Entries", ("entity", "lexicon", "annotation", "geo")),
+    ("8. Entries", ("entity", "annotation", "geo")),
     ("9. The page", ("tei",)),
     ("10. English", ("translation",)),
     ("11. The edition", ("edition", "site")),
@@ -596,7 +596,6 @@ RENAMED_FLAGS = {
     ("lexicon", "--marks"): "reading counts marks",
     ("lexicon", "--suffixes"): "reading counts suffixes",
     ("lexicon", "--digraphs"): "reading counts digraphs",
-    ("lexicon", "--glosses"): "ruling open --kind word",
     ("corpus", "--path"): "corpus normalize REF|PATH [REF|PATH ...]  (or --all)",
     # Covers `entity new` as well as `entity locate`.
     ("entity", "--area"): "entity locate ID --geo KIND:SLUG  (--geo takes a "
@@ -695,6 +694,16 @@ RENAMED_ACTIONS = {
     ("ocr", "drift"): "reading check --text",
     ("ocr", "diff"): "reading witness",
     ("ocr", "edit"): "lines add",
+    # A word's longer note is in the dictionary since 2026-12-28, and the group is gone.
+    ("lexicon", "new"): "ruling answer dictionary FORM --set remark=TEXT",
+    ("lexicon", "ratify"): "ruling answer dictionary FORM",
+    ("lexicon", "show"): "ruling list dictionary",
+    ("lexicon", "check"): "ruling check",
+    ("lexicon", "link"): "ruling answer dictionary FORM --set same_as=BOOK:FORM",
+    ("lexicon", "counterpart"): "reading counterpart",
+    ("lexicon", "ipa"): "edition ipa",
+    ("lexicon", "misses"): "ruling open --kind spelling",
+    ("lexicon", "glosses"): "ruling open --kind word",
     ("lexicon", "lookup"): "reading lookup",
     ("lexicon", "conflicts"): "reading check --text",
     ("lexicon", "native"): "reading counts native",

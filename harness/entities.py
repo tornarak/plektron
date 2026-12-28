@@ -64,7 +64,7 @@ UNWRITTEN = "(unwritten)"
 APPARATUS_WORDS = re.compile(
     r"\b(?:gt|mz|tei|config)/|\bedition/|\bharness\b|\.json\b|\bcollator\b"
     r"|\b(?:this|the) store\b|\bauto: "
-    r"|`(?:entity|geo|tei|lexicon|corpus) [a-z]"
+    r"|`(?:entity|geo|tei|ruling|corpus) [a-z]"
     r"|`(?:within|area|geo|frame|link|part-of|authority|auto):?")
 
 #: How a paragraph says a decision is outstanding, which is what may keep it.

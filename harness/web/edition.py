@@ -31,7 +31,6 @@ from .. import (
     ipa,
     langs,
     layout,
-    lexicon,
     lookup,
     pictures,
     speech,
@@ -2015,7 +2014,7 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
     def lex(t: dict) -> str:
         if not langs.is_tier1(t["lang"], native):
             return ""
-        form = lexicon.norm_form(t["form"])
+        form = lookup.norm_form(t["form"])
         return form if held.get(addresses.form_hash(form)) == form else ""
 
     aliases = [
@@ -2420,20 +2419,20 @@ def _forms(root: Path) -> list[dict]:
     """The lexicon's population: every form `gt/ocr/` attests, in one list.
 
     The forms and their counts come from adjudicated ground truth, the language and
-    attesting pages from `tei/` where a `rulings/language` row rules one, the note from
-    `edition/lexicon/` where an editor has written one. Most forms have no entry, and are
-    listed all the same.
+    attesting pages from `tei/` where a `rulings/language` row rules one, the longer note,
+    which few have, from the dictionary.
     """
     attested = stores.attestations(root)
-    store = stores.lexicon_store(root)
+    rows = stores.dictionary(root)
     prose = stores.not_native(root)
     out = []
     for f in _attested_forms(stores.native(root)):
-        form = lexicon.norm_form(f["form"])
+        form = lookup.norm_form(f["form"])
         if form in prose and form not in attested:
             continue                  # ruled prose, German, Russian: not native
         langs = sorted({lang for _ref, lang in attested.get(form, [])})
-        rec = store.get(form)
+        row = rows.get(form)
+        noted = bool(row and row.remark)
         out.append({
             "form": form,
             "key": f["key"] or "",
@@ -2442,8 +2441,8 @@ def _forms(root: Path) -> list[dict]:
             # as two languages; `langs` shows the disagreement.
             "lang": langs[0] if len(langs) == 1 else "",
             "langs": langs,
-            "note": bool(rec and rec["note"]),
-            "status": rec["status"] if rec else "",
+            "note": noted,
+            "proposed": noted and not row.approved,
         })
     # By the key where there is one, else by the form; at a tie the keyless sort last.
     out.sort(key=lambda r: ((r["key"] or r["form"]).lower(), not r["key"],
@@ -2506,10 +2505,9 @@ def lexicon_card(request: Request, name: str):
     """One form's card, at `addresses.lexicon(form)`: `lexicon/kuluci-<hash8>`."""
     root = _root(request)
     native = stores.native(root)
-    store = stores.lexicon_store(root)
     form = _form_at(request, name)
 
-    rec = store.get(form)
+    said = _reading(root, form)
     attested = stores.attestations(root).get(form, [])
     # Named `assigned`, not `langs`, which is the module used below.
     assigned = sorted({la for _r, la in attested})
@@ -2521,12 +2519,10 @@ def lexicon_card(request: Request, name: str):
         "pages": sorted({r for r, _la in attested}),
         "lines": _printed_lines(native, form),
         "ipa": _ipa_ctx(form) if form else None,
-        "rec": rec,
-        "note": (ui.gloss_html(rec["note"], stores.load(root), _base(request))
-                 if rec else ""),
-        "seen_by": sorted(f for f, r in store.items() if r["see"] == form),
+        "note": (ui.gloss_html(said["remark"]["text"], stores.load(root), _base(request))
+                 if said["remark"] else ""),
         "names": _named(root, form, _base(request)),
-        **_reading(root, form),
+        **said,
     }
     if _partial(request):
         return templates.TemplateResponse(request, "edition/_lexicon.html", ctx)
@@ -2574,7 +2570,7 @@ def _native_form(native: dict, form: str) -> dict | None:
     """This form's record in `gt/ocr/`, by its normalised spelling. `None` where
     the keyed corpus does not attest it."""
     return next((f for f in _attested_forms(native)
-                 if lexicon.norm_form(f["form"]) == form), None)
+                 if lookup.norm_form(f["form"]) == form), None)
 
 
 def _printed_lines(native: dict, form: str) -> list[dict]:
