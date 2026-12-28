@@ -480,7 +480,7 @@ def test_a_figure_save_paints_the_page_and_says_what_was_read_before(tmp_path):
     scans(tmp_path, "1-048")
     mz = tmp_path / "mz" / "ocr" / "chukchi-1-048.xml"
     mz.parent.mkdir(parents=True)
-    mz.write_text("x")
+    mz.write_text('<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#"/>')
     figs = [_fig(G, 400, 900, 2200, 2500)]
     res = _save(tmp_path, figs=figs)
     assert res["read_off_old"] == "mz/ocr" and res["figs_saved"] == 1

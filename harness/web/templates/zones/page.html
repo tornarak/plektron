@@ -61,6 +61,36 @@ dropped: {{ st.proposal_dropped | join(', ') }}{% endif %}</span>
 </div></div>
 
 <div id='panel'>
+{% if asks.book or asks.page %}
+{# What the page is asked, first: each is a place, and a click goes to it. #}
+<div class='asked'>
+{% for q in asks.book %}
+<h4>about the whole book</h4>
+<div class='ask' data-y0="{{ q.at[0][0] }}" data-y1="{{ q.at[0][1] }}">{{ q.ask }}
+<em>on {{ q.pages }} page{{ '' if q.pages == 1 else 's' }}</em></div>
+<form class='settle' data-name="{{ q.name }}">
+<select name='label' aria-label='what it is'>
+{% for t in types %}<option value="{{ t.label }}">{{ t.name }}</option>
+{% endfor %}<option value=''>part of the zone above it</option></select>
+<textarea name='rule' rows='4' required
+  placeholder='the rule, in words, for whoever zones a later page'></textarea>
+<button>show what it changes</button>
+<div class='wording'></div>
+<button type='button' class='write' hidden>settle it</button>
+</form>
+{% endfor %}
+{% if asks.page %}
+<h4>asked on this page</h4>
+{% for q in asks.page %}
+<div class='ask' data-y0="{{ q.y0 }}" data-y1="{{ q.y1 }}"><b>{{ q.ask }}</b> {{ q.said }}
+{%- if q.other %} <em>or</em> {{ q.other }}{% endif %}</div>
+{% endfor %}
+{% if asks.page | selectattr('ask', 'equalto', 'note') | list %}
+<button id='notesdone'>the notes are dealt with</button>
+{% endif %}
+{% endif %}
+</div>
+{% endif %}
 {% if st.llm_edits or st.llm_notes or st.llm_stale or st.llm_errors %}
 {# The verdict's whole content, on every store and not only the llm view, which cannot show
    a stale or failing verdict. #}
@@ -90,6 +120,14 @@ the review, so these edits are not applied anywhere</span></div>{% endif %}
 rather than guessed'>ends</em>{% endif %}
 <kbd>{{ t.key }}</kbd></div>
 {% endfor %}
+<h4>lines ({{ cfg.actions.toggle_lines }})</h4>
+<div class='key'><span>add a line with no number</span><kbd>drag a box</kbd></div>
+<div class='key'><span>give one a new box</span><kbd>click it, drag</kbd></div>
+<div class='key'><span>split it at the pointer</span><kbd>{{ cfg.actions.split_zone }}</kbd></div>
+<div class='key'><span>select more</span><kbd>shift, click or drag</kbd></div>
+<div class='key'><span>read them before, after another</span><kbd>point, {{ cfg.actions.line_before }} {{ cfg.actions.line_after }}</kbd></div>
+<div class='key'><span>say it is no type</span><kbd>{{ cfg.actions.ink_exempt }}</kbd></div>
+<div class='key'><span>take back a fix</span><kbd>{{ cfg.actions.delete }}</kbd></div>
 <h4>actions</h4>
 {% for a in actions %}
 <div class='key'><span>{{ a.label }}</span><kbd>{{ a.key }}</kbd></div>
@@ -138,4 +176,5 @@ whole.</div>
 <script>const CFG={{ cfg | tojson }};const ST={{ st | tojson }};</script>
 <script src="/static/js/boxes.js"></script>
 <script src="/static/js/zones.js"></script>
+<script src="/static/js/zone-lines.js"></script>
 {% endblock %}

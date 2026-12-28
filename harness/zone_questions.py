@@ -150,7 +150,7 @@ def overlay(v: dict | None, zones: list[dict], lines: list[dict], root: Path) ->
 def settled(ref: str, root: Path, zones: list[dict]) -> set[int]:
     """Which of the page's zones, from 0, an answer to a question has made what they are."""
     from . import zones_review as zr
-    v, said = zr.load(ref, root), answers(root)
+    v, said = zr.legible(ref, root), answers(root)
     if not said or not entries(v):
         return set()
     lines = zr.baseline(ref, root, v.get("reviewed"))["lines"]
@@ -184,7 +184,7 @@ def listed(root: Path = Path("."), cfg: dict | None = None) -> list[dict]:
 def _places(ref: str, root: Path, cfg: dict, name: str, standing) -> list[dict]:
     """This question's spans on the page, each with the label it has now (`is`)."""
     from . import zones_review as zr
-    v = zr.load(ref, root)
+    v = zr.legible(ref, root)
     now = standing(ref, root, cfg)
     if not now.get("zones"):
         return []
@@ -315,7 +315,7 @@ def block(root: Path, since: float) -> str:
 def on_page(ref: str, root: Path = Path(".")) -> list[tuple[int, int]]:
     """The stretches of the page some question is about, open or answered."""
     from . import zones_review as zr
-    v = zr.load(norm_ref(ref), root)
+    v = zr.legible(norm_ref(ref), root)
     if not entries(v):
         return []
     base = zr.baseline(ref, root, v.get("reviewed"))

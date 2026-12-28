@@ -786,6 +786,14 @@ of the segmenter name `gt/zones/` and must go on doing so.
 **`zone_answers.py`** — the editor's word on single zones of an agent's page
 (`review/PP-NNN/zones_answers.json`), kept by place and laid over whatever review comes after.
 
+**`zones_hand.py`** — what `zones edit` does beside drawing zones: the page's lines as the
+line track draws them (`line_state`) and each put right (`line_edit`, through `corrections`
+and `line_order`, as the editor's), the page's questions (`asks`) and the editor's word on
+one thing (`answer`, `settle`), the pages to open on where none is named (`to_do`). A line
+edit carries a digest of the lines it was made on, so one made on a page that has changed
+since is refused. **Saving a page makes an agent's line fixes the editor's** (`finish` before
+the save, `take` after). The script is `harness/web/static/js/zone-lines.js`.
+
 **`zone_questions.py`** — a question about how the whole book is zoned, asked once: its places
 are in the reviews that name it, the editor's answer in `gt/zones/_questions.json`, laid over
 each as it is read, and an agent's word that two are one in `llm/zones/_questions.json`.

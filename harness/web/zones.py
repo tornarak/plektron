@@ -12,6 +12,7 @@ from pydantic import BaseModel
 
 from .. import zones as zn
 from .. import zones_config as zc
+from .. import zones_hand as hand
 from .. import zones_ui as ui
 from ..refs import norm_ref
 from . import Editor, register, templates
@@ -102,12 +103,49 @@ class Save(BaseModel):
     exempt: list[str] = []
     nudge: int = 0
     ink_exempt: list[dict] = []
+    #: The store the page was shown from: saving off `llm` takes its line edits too.
+    shown: str = ""
     # --- the figure track, sent only when it was edited ----------------------
     figs: list[dict] | None = None
     fig_ids: str = ""
     # `{rule_id: the ruling}`, per `figures.load_rule_exempt`. That store also loads a
     # bare list; nothing sends one.
     fig_exempt: dict[str, str] = {}
+
+
+class Line(BaseModel):
+    """One line put right (`zones_hand.line_edit`); each op reads its own fields."""
+
+    ref: str
+    op: str
+    key: str
+    shown: str = ""
+    line: int | None = None
+    lines: list[int] = []
+    at: int | None = None
+    side: str = ""
+    anchor: int | None = None
+    x0: int | None = None
+    y0: int | None = None
+    x1: int | None = None
+    y1: int | None = None
+    x: int | None = None
+    y: int | None = None
+    note: str = ""
+
+
+class Answer(BaseModel):
+    ref: str
+    zones: list[dict] = []
+    line: int | None = None
+    notes: bool = False
+
+
+class Settle(BaseModel):
+    name: str
+    label: str = ""
+    rule: str = ""
+    commit: bool = False
 
 
 class Predict(BaseModel):
@@ -131,6 +169,25 @@ def save(request: Request, body: Save):
     print(f"saved {res['path']}: {res['zones']} zones "
           f"[{res['labels'] or 'none'}] {res['split']}{note}")
     return res
+
+
+@router.post("/line")
+@fetched
+def line(request: Request, body: Line):
+    return hand.line_edit(_ref(body.ref), body.model_dump(exclude_unset=True),
+                          _root(request), _cfg(request))
+
+
+@router.post("/answer")
+@fetched
+def answer(request: Request, body: Answer):
+    return hand.answer(_ref(body.ref), body.model_dump(), _root(request))
+
+
+@router.post("/settle")
+@fetched
+def settle(request: Request, body: Settle):
+    return hand.settle(body.model_dump(), _root(request))
 
 
 @router.post("/predict")

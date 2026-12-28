@@ -1379,12 +1379,15 @@ opinion of which pages are held out.
 ```
 
 ### zones edit [REF ...]
-**Does** the segmentation editor on 127.0.0.1, arrow keys walking the corpus. `/` and `?` cycle the store shown (`gt`, `mz`, `paras`); a machine page opens as an unsaved proposal.
-**Reads** both stores, `config/zones.json`, `scans/`.
-**Writes** `gt/zones/` on save — no `--commit`, the save click is the human act.
-**Exit** 2 if nothing supplies a start page. This is the one argument check the parser cannot express.
-**Note** **several refs *are* an itinerary**: the session opens at the first and walks the list, which is the same work-list an `.lst` supplies, spelled for the two-page case that would otherwise want a scratch file. One ref is a page to start at, not the only page reachable. `--all` walks the book.
-**Note** `split_zone` (`h`) splits the zone at the line under the cursor, midway between it and the line above; body text below the cut becomes a paragraph start, any other type keeps its label, and the new zone is left selected. A page with no lines yet is cut at the pointer. `merge_down` (`j`) undoes it.
+**Does** a page's zones and its numbered lines by hand, on 127.0.0.1, with the questions it is asked. **With no page named** it opens on the pages something is asked about (`zones doubts`, a whole-book question included), or, with none, on those nobody has finished. `/` and `?` cycle the store shown (`gt`, `mz`, `llm`, `paras`); a machine page opens as an unsaved proposal.
+**Reads** the zone and line stores, `review/PP-NNN/zones.json`, `config/zones.json`, `scans/`.
+**Writes** `gt/zones/` on save; `gt/lines/` as each line is put right; the answers `zones answer` and `zones settle` write. No `--commit`: the key is the human act.
+**Exit** 0; 2 on a page that is not there.
+**Note** **saving a page makes all of it the editor's**: its zones, and what an agent did to its lines, so long as it was saved off the agents' view (`llm`). Saved off the machine's own (`mz`), a review not taken in yet is left behind.
+**Note** **one thing at a time**: `answer` (`y`) makes the selected zone theirs, or whatever they have changed on the page, and leaves the rest an agent's; on the line track, the selected line. A question about the whole book is answered in the panel, which shows the rule it will write and how many places it changes before it writes.
+**Note** **the line track** (`w`): drag a box round a line with no number to add it; click a line, then drag, to give it a new box; `h` parts one at the bare paper nearest the pointer; click a line, or shift-click and shift-drag several, point at another, and `[` or `]` reads them before or after it; `i` says a mark is no type; `x` takes back the last fix under the pointer. Each is saved as it is made, as `lines add`, `box`, `split`, `move` and `omit` would. Splitting a line of a read page divides its words too, so it stays with `lines split`.
+**Note** **several refs *are* an itinerary**: the session opens at the first and walks the list, which is the same work-list an `.lst` supplies. One ref is a page to start at, not the only page reachable. `--all` walks the book.
+**Note** on the zone track `split_zone` (`h`) splits the zone at the line under the cursor, midway between it and the line above; body text below the cut becomes a paragraph start, any other type keeps its label, and the new zone is left selected. A page with no lines yet is cut at the pointer. `merge_down` (`j`) undoes it.
 ```
 --all            every scan, in order
 --itinerary LST  walk this work-list; name no ref to resume at its first unkeyed page

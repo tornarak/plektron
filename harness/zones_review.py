@@ -162,6 +162,21 @@ def load(ref: str, root: Path = Path(".")) -> dict | None:
         raise ValueError(f"{_rel(p, root)} is not JSON: {e}") from None
 
 
+def legible(ref: str, root: Path = Path(".")) -> dict:
+    """What can be read of the page's verdict, for a screen or a list that must open whatever
+    an agent wrote: `{}` of a file that is no object, its `notes` only those with words.
+    `issues` is what says a verdict is written wrong."""
+    try:
+        v = load(ref, root)
+    except ValueError:
+        return {}
+    if not isinstance(v, dict):
+        return {}
+    notes = v.get("notes")
+    return {**v, "notes": [n for n in notes if isinstance(n, dict)
+                           and isinstance(n.get("text"), str)] if isinstance(notes, list) else []}
+
+
 def _cy(r: dict) -> float:
     return float(r["vpos"]) + float(r["height"]) / 2
 

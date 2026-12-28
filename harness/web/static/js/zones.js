@@ -26,6 +26,9 @@ let S = {
   // `figTrack` switches what the pointer does, never what is drawn: both layers render,
   // the one not being edited dimmed.
   figTrack: false,
+  // ---- the line track (`zone-lines.js`), whose every fix is saved as it is made
+  lineTrack: false, lineSel: [], lineDrag: null, lineKey: ST.line_state.key,
+  rows: ST.line_state.rows, unlined: ST.line_state.unlined, omits: ST.line_state.omits,
 };
 let zoom = parseFloat(localStorage.getItem('zonesZoom') || '0') || 0;
 
@@ -146,7 +149,7 @@ function render() {
   //
   // The ink bands are deliberately **not** dimmed with the zones: on the figure track an
   // unaccounted band is often the undeclared picture you are about to draw (`1-191`).
-  const zoneDim = S.figTrack ? (FIGV.dim_zones ?? 0.14) : 1;
+  const zoneDim = S.figTrack || S.lineTrack ? (FIGV.dim_zones ?? 0.14) : 1;
   // the live column guide, so the measure a click will use is never a surprise
   const w = win();
   parts.push(`<rect x="${w.x0}" y="${C.y0}" width="${w.x1 - w.x0}"
@@ -226,9 +229,10 @@ function render() {
   // Always drawn, dimmed when the pointer is not on this track. Free rectangles: x comes
   // from the box, never from `win()`.
   parts.push(boxLayer(S.figTrack, S.figTrack ? 1 : (FIGV.dim_figs ?? 0.45)));
+  if (!S.figTrack) parts.push(lineLayer());
 
   const pv = preview();
-  if (pv && !S.figTrack) {
+  if (pv && !S.figTrack && !S.lineTrack) {
     const c = S.cur && T[S.cur] ? T[S.cur].color : 'var(--accent)';
     parts.push(`<rect x="${w.x0}" y="${pv[0]}" width="${w.x1 - w.x0}"
        height="${pv[1] - pv[0]}" fill="${c}" fill-opacity=".22" stroke="${c}"
@@ -243,7 +247,7 @@ function render() {
   // The cursor guide, only while the pointer is on the page. **A crosshair on the figure
   // track, a single rule on the zone track**, where a zone takes only a y; it is also what
   // says which track is live.
-  if (S.inside && S.hoverY !== null) {
+  if (S.inside && S.hoverY !== null && !S.lineTrack) {
     const c = S.figTrack && S.figCur && FT[S.figCur]
             ? FT[S.figCur].color : 'var(--accent)';
     parts.push(`<line x1="0" y1="${S.hoverY}" x2="${P.w}" y2="${S.hoverY}"
@@ -263,10 +267,10 @@ function bar() {
   // The track pill, and the swatch, which reads off whichever track is live.
   const tp = document.getElementById('track');
   const figT = S.figTrack ? FT[S.figCur] : null;
-  tp.textContent = S.figTrack ? 'FIGURES' : 'zones';
-  tp.className = 'pill' + (S.figTrack ? ' on' : '');
-  tp.title = `${CFG.actions.toggle_track || (FIG_ACTIONS.toggle_track || 'b')}`
-           + ' switches track';
+  tp.textContent = S.figTrack ? 'FIGURES' : S.lineTrack ? 'LINES' : 'zones';
+  tp.className = 'pill' + (S.figTrack || S.lineTrack ? ' on' : '');
+  tp.title = `${FIG_ACTIONS.toggle_track || 'b'}: figures and back · `
+           + `${CFG.actions.toggle_lines}: lines and back`;
   if (S.figTrack) tp.style.background = figT ? figT.color : '';
   else tp.style.background = '';
 
@@ -305,6 +309,12 @@ function bar() {
                                  && el.dataset.label === S.figCur));
     return;
   }
+  if (S.lineTrack) {
+    document.getElementById('count').textContent = `${S.rows.length} lines`
+      + (S.unlined.length ? ` · ${S.unlined.length} in none` : '');
+    lineStatus(tgt);
+    return;
+  }
   const i = target();
   // The boundary case first, because there a click *overrides* selecting.
   if (S.nearEdge !== null && S.pending === null) {
@@ -326,7 +336,7 @@ function bar() {
 // The chips of the track you are not on go quiet: their keys are not live.
 function trackChips() {
   document.querySelectorAll('.tk').forEach(el => {
-    const mine = (el.dataset.track === 'fig') === S.figTrack;
+    const mine = !S.lineTrack && (el.dataset.track === 'fig') === S.figTrack;
     el.style.opacity = mine ? '1' : String(FIGV.dim_figs ?? 0.45);
   });
 }
@@ -534,6 +544,7 @@ ov.addEventListener('mousemove', e => {
     render();
     return;
   }
+  if (S.lineTrack) { lineMove(e); if (!S.lineDrag) edgeScroll(e.clientY); render(); return; }
   S.hoverY = yAt(e);
   S.inside = true;
   S.hover = hit(S.hoverY);
@@ -578,6 +589,7 @@ ov.addEventListener('mouseleave', e => {
 ov.addEventListener('contextmenu', e => {
   e.preventDefault();
   if (S.figTrack) { S.figPending = null; S.figSel = -1; render(); return; }
+  if (S.lineTrack) { S.lineDrag = null; S.lineSel = []; render(); return; }
   S.pending = null;
   S.sel = -1;
   render();
@@ -587,6 +599,7 @@ ov.addEventListener('mousedown', e => {
     boxDown(e);
     return;
   }
+  if (S.lineTrack) { lineDown(e); return; }
   // Shift makes a drag an edge adjustment. A plain one must never be, since chain mode puts
   // the cursor on an existing edge constantly.
   if (!e.shiftKey) return;
@@ -597,6 +610,7 @@ ov.addEventListener('mousedown', e => {
 });
 window.addEventListener('mouseup', () => {
   edgeStop();
+  if (S.lineDrag) { lineUp(); return; }
   if (boxUp()) return;
   if (S.drag) { S.drag = null; render(); }
 });
@@ -605,7 +619,7 @@ ov.addEventListener('click', e => {
     boxClick(e);
     return;
   }
-  if (e.shiftKey) return;
+  if (S.lineTrack || e.shiftKey) return;
   const y = yAt(e);
   // Mid-placement, a click always finishes the zone; only an idle one selects.
   if (S.pending === null) {
@@ -680,7 +694,7 @@ async function save() {
   if (!confirmLeafClear()) { say('not ruled', 'bad'); return; }
   const body = {
     ref: ST.ref, split: S.split, exempt: S.exempt, nudge: S.nudge,
-    ink_exempt: S.inkEx,
+    ink_exempt: S.inkEx, shown: ST.shown,
     zones: S.zones.map(z => ({label: z.label, y0: z.y0, y1: z.y1,
                               column: z.column, x0: z.x0, x1: z.x1})),
   };
@@ -699,6 +713,8 @@ async function save() {
   // The bands as re-measured against what was just written.
   S.ink = (res.uncovered || []).map(b => ({...b}));
   S.dirty = false;
+  takeLines(res.line_state);
+  document.querySelectorAll('.asked').forEach(el => el.remove());   // the page is theirs
   S.issues = res.errors.map(e => ({...e, kind: 'e', exempted: false}))
              .concat(res.warnings.map(w => ({...w, kind: 'w'})));
   // What is on screen is ground truth from here, and the topbar and `confirmAdoption` have
@@ -775,7 +791,9 @@ async function nav(ref) {
 
 // The track travels in the URL, not `localStorage`, so it lasts for this walk and a fresh
 // session opens on the zone track. The server does not read it.
-function trackParam() { return S.figTrack ? '&track=fig' : ''; }
+function trackParam() {
+  return S.figTrack ? '&track=fig' : S.lineTrack ? '&track=lines' : '';
+}
 
 // Switching store is a navigation, never a client-side toggle: the store rule is the
 // server's. It saves first when dirty, as `nav` does. **Choosing the pinned store again
@@ -791,6 +809,7 @@ async function navStore(name) {
 // ---- keys
 window.addEventListener('keydown', async e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest && e.target.closest('form')) return;    // words being typed
   const k = e.key;
   // **The kind picker, armed by `leaf_kind`, eats the next key, ahead of everything**: its
   // letters collide with the zone type keys on purpose (`p` is a plate here and a
@@ -806,7 +825,7 @@ window.addEventListener('keydown', async e => {
   }
   // A type key retypes the **selected** zone, and only otherwise sets what the next one
   // will be. Shift does the same to the merely hovered zone.
-  const retype = (e.shiftKey && S.hover >= 0) ? S.hover
+  const retype = S.lineTrack ? -1 : (e.shiftKey && S.hover >= 0) ? S.hover
                : (!e.shiftKey && S.sel >= 0 && KEY[k]) ? S.sel : -1;
   if (retype >= 0 && KEY[k.toLowerCase()]) {
     S.zones[retype].label = KEY[k.toLowerCase()];
@@ -819,7 +838,7 @@ window.addEventListener('keydown', async e => {
     else { S.figCur = FKEY[k]; S.figPending = null; }
     render(); e.preventDefault(); return;
   }
-  if (!S.figTrack && KEY[k]) {
+  if (!S.figTrack && !S.lineTrack && KEY[k]) {
     S.cur = KEY[k]; S.issues = []; render(); e.preventDefault(); return;
   }
   // A named key carries its shift as a prefix, looked up before the bare name: plain
@@ -828,9 +847,22 @@ window.addEventListener('keydown', async e => {
           || ACT[k] || ACT[k.toLowerCase()];
   if (!a) return;
   e.preventDefault();
+  if (S.lineTrack && await lineAct(a)) return;
   switch (a) {
+    case 'toggle_lines':
+      S.lineTrack = !S.lineTrack; S.figTrack = false;
+      S.pending = null; S.sel = -1; S.figPending = null; S.figSel = -1; S.lineSel = [];
+      if (S.lineTrack && ST.line_state.locked) say(ST.line_state.locked, 'bad');
+      else say(S.lineTrack ? 'line track — drag a box round a line that has no number'
+                           : 'zone track — click a top, then a bottom', 'ok');
+      break;
+    case 'answer':
+      if (S.figTrack) { say('a figure is answered in harness leaf edit', 'bad'); break; }
+      await answerZones(); return;
+    case 'line_before': case 'line_after':
+      say(`that is the line track's: ${CFG.actions.toggle_lines} goes to it`, 'bad'); break;
     case 'toggle_track': {
-      S.figTrack = !S.figTrack;
+      S.figTrack = !S.figTrack; S.lineTrack = false; S.lineSel = [];
       // Each track drops whatever it had half-placed, or it would fire on a click meant
       // for the other.
       S.pending = null; S.sel = -1; S.figPending = null; S.figSel = -1;
@@ -1085,5 +1117,6 @@ if (new URLSearchParams(location.search).get('track') === 'fig') {
   S.figTrack = true;
   S.figCur = 'GraphicZone';
 }
-render();
-requestAnimationFrame(centreColumn);
+if (new URLSearchParams(location.search).get('track') === 'lines') S.lineTrack = true;
+// `zone-lines.js`, which draws the lines, is loaded after this.
+window.addEventListener('DOMContentLoaded', () => { render(); requestAnimationFrame(centreColumn); });

@@ -109,9 +109,11 @@ def register(cli):
                         "by default: it is only wanted when something inside a "
                         "zone is in question, and it costs a second raster decode")
 
-    p = action(g, "edit", run_edit, section="The store", pageable=False, help="open the segmentation editor on 127.0.0.1 and keep "
-            "serving — the session steps through pages with the arrow keys and "
-            "saves into gt/zones/, so the ref is where to start, not the only "
+    p = action(g, "edit", run_edit, section="The store", pageable=False, help="a page's zones and its numbered lines by hand, in the "
+            "browser, with the questions it is asked: with no page named, the pages "
+            "something is asked about, or, with none, those nobody has finished. The "
+            "session steps through pages with the arrow keys and saving a page makes it "
+            "yours whole, in gt/zones/, so the ref is where to start, not the only "
             "page reachable. `/` and `?` cycle the store shown (gt, mz, "
             "paras); a machine page opens as an unsaved proposal and promoting it "
             "takes an edit or an explicit save")
@@ -346,10 +348,21 @@ def run_check(a) -> int:
 
 
 def run_edit(a) -> int:
+    from ..paths import scan_for
     zmod, _ = _mod()
-    refs = page_refs(a)
+    refs = page_refs(a) if a.ref or a.all or a.itinerary else []
+    if gone := [r for r in refs if not scan_for(r, a.root).exists()]:
+        raise ValueError(f"no scan of {', '.join(gone)}")
     # Refs *are* an itinerary, the same work-list an `.lst` supplies.
-    itin = refs or _itin(a, zmod)
+    itin, name = refs or _itin(a, zmod), a.itinerary or ""
+    if not itin and not a.all:
+        from ..zones_hand import to_do
+        with progress("finding what is left") as tick:
+            itin, name = to_do(a.root, tick)
+        if not itin:
+            print("nothing is asked and every page is yours: name a page to open it")
+            return 0
+        print(f"{len(itin)} pages: {name}")
     if getattr(a, "all", False):
         from ..paths import all_scans
         itin = all_scans(a.root)
@@ -371,7 +384,7 @@ def run_edit(a) -> int:
     from ..web import serve as web
 
     session = {"start": start, "itinerary": itin,
-               "itinerary_name": a.itinerary or ""}
+               "itinerary_name": name}
     joined = web.handoff("zones", session, open_at=f"/?ref={start}", port=a.port,
                          root=a.root)
     if joined:
@@ -390,7 +403,7 @@ def run_edit(a) -> int:
             done = sum(1 for r in ptrack(itin, tick)
                        if zmod.keyed(r, a.root, splits))
         banner.append(
-            f"itinerary {a.itinerary or ''}: {len(itin)} pages, {done} keyed")
+            f"{name or 'itinerary'}: {len(itin)} pages, {done} keyed")
     banner.append(f"store -> {zmod.zone_dir(a.root)}")
     web.serve("zones", a.root, Sessions(root=a.root, by_editor={"zones": session}),
               banner=banner, open_at=f"/?ref={start}",

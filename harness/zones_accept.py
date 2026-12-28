@@ -253,7 +253,7 @@ def asked(ref: str, root: Path = Path("."), cfg: dict | None = None) -> list[dic
     for d in differ(ref, root, now):
         if not settled(d["y0"], d["y1"]):
             ask("read twice", f"{d['what']}: {d['first']}", d["second"], d["y0"], d["y1"])
-    v = zr.load(ref, root) or {}
+    v = zr.legible(ref, root)
     seen = {r["index"]: box_of(r) for r in zr.baseline(ref, root, v.get("reviewed"))["lines"]
             } if theirs and v.get("notes") else {}
     for n in v.get("notes") or ():
@@ -289,7 +289,7 @@ def answer(ref: str, root: Path = Path("."), zone: int | None = None, line: int 
     ref, cfg = norm_ref(ref), zc.load_config(root)
     said = zone_answers.load(ref, root)
     if notes:
-        new = {**said, "notes": [n["text"] for n in (zr.load(ref, root) or {}).get("notes") or ()]}
+        new = {**said, "notes": [n["text"] for n in zr.legible(ref, root).get("notes") or ()]}
         if commit:
             zone_answers.keep(ref, new, root)
         return {"ref": ref, "notes": len(new["notes"]), "now": "dealt with", "commit": commit}

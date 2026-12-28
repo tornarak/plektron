@@ -209,22 +209,6 @@ def opening_store(ref: str, root: Path, llm_usable: bool) -> str:
     return "llm" if llm_usable else "mz"
 
 
-def _line_extents(ref: str, root: Path) -> list[list[int]]:
-    """Each text line's `[top, bottom]` down the page, for the split key to cut
-    between. `gt/ocr/` where the page has it, else `mz/ocr/`, else none.
-
-    Blending two stores is harmless only here: a cut snaps to these under a human's
-    hand, and they are never text and never saved."""
-    from .lines import alto_for_lines, page_lines
-    for store in ("gt/ocr", "mz/ocr"):
-        p = alto_for_lines(ref, root, store)
-        if p.exists():
-            return sorted([int(r["vpos"]), int(r["vpos"]) + int(r["height"])]
-                          for r in page_lines(p, root, ref=ref)
-                          if r.get("vpos") is not None and r.get("height") is not None)
-    return []
-
-
 def page_state(ref: str, root: Path, cfg: dict, nudge: int = 0,
                itinerary: list[str] | None = None,
                store: str | None = None, pin: str | None = None) -> dict:
@@ -311,6 +295,8 @@ def page_state(ref: str, root: Path, cfg: dict, nudge: int = 0,
                           "column": _resolve_column(z, windows, tol),
                           "x0": z["x0"], "x1": z["x1"]})
     w, h = zn.raster_size(ref, root)
+    from . import zones_hand
+    lines = zones_hand.line_state(ref, root, shown, cfg)
     return {
         "ref": ref,
         "page": {"w": w, "h": h},
@@ -319,7 +305,9 @@ def page_state(ref: str, root: Path, cfg: dict, nudge: int = 0,
         "content": m["content"],
         "anchor": {"measured": m["measured"], "source": m["source"], "nudge": nudge},
         "zones": zones,
-        "lines": _line_extents(ref, root),
+        # Each line's top and bottom, which the split key cuts between, and the line track.
+        "lines": [[r["y0"], r["y1"]] for r in lines["rows"]],
+        "line_state": lines,
         "keyed": keyed,
         # Which store was asked for, which one answered, and what each holds. The HUD
         # draws all three: an unmarked proposal would look like work already done.
@@ -400,6 +388,8 @@ def save_payload(payload: dict, root: Path, cfg: dict) -> dict:
     # read as "cleared". `set_exempt` and `set_ink_exempt` pop the page's entry and
     # rewrite their JSON with no `.prev` and no journal.
     exempt = (payload["exempt"] or []) if "exempt" in payload else None
+    from . import zones_hand
+    theirs = zones_hand.finish(ref, root, payload.get("shown", ""), cfg)
     res = zn.save_zones(ref, out, root, split=payload.get("split"),
                         exempt=exempt)
     if "ink_exempt" in payload:
@@ -413,6 +403,8 @@ def save_payload(payload: dict, root: Path, cfg: dict) -> dict:
     res["paras_zones"] = (len(zn.split_at_paragraphs(
         zn.read_zones(ref, root), ref, root, cfg))
         if zn.has_zones(ref, root) else "—")
+    zones_hand.take(ref, root, theirs)
+    res["line_state"] = zones_hand.line_state(ref, root, "gt", cfg)
     res.update(_save_figs(payload, ref, root, cfg))
     return res
 
@@ -507,6 +499,10 @@ def page_context(ref: str, root: Path, cfg: dict, nudge: int = 0,
               "delete": "delete zone under cursor",
               "merge_down": "absorb the zone below (keeps this label)",
               "split_zone": "split the zone at the line under the cursor",
+              "toggle_lines": "switch to the line track (and back)",
+              "line_before": "read the selected line before this one",
+              "line_after": "read the selected line after this one",
+              "answer": "make this zone yours, the page still an agent's",
               "sel_up": "select the zone above", "sel_down": "select the zone below",
               "anchor_left": "nudge column left 4 px",
               "anchor_right": "nudge column right 4 px",
@@ -564,7 +560,8 @@ def page_context(ref: str, root: Path, cfg: dict, nudge: int = 0,
                        "help": STORE_HELP[name]})
 
     st["base"] = base
-    return {"st": st, "cfg": cfg, "types": types, "fig_types": fig_types,
+    from .zones_hand import asks
+    return {"st": st, "asks": asks(ref, root, cfg), "cfg": cfg, "types": types, "fig_types": fig_types,
             "stores": stores, "itinerary_name": itinerary_name,
             "actions": [{"label": pretty.get(k, k), "key": v}
                         for k, v in acts.items()],
