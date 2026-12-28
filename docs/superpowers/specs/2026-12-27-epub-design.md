@@ -1,0 +1,60 @@
+# The whole edition in one TEI file, and an EPUB made from it
+
+Approved by the editor, 2026-12-27 (bead `plektron-4o0`; the PDF, `plektron-5w3`, follows).
+
+**Why.** A reader should be able to take the whole edition away and read it offline: the
+book, and what the edition says about it. The joined TEI (`tei book`) is what every export
+is made from, so what it lacks every export lacks.
+
+## 1. What `tei book` gains
+
+- **The lexicon**: `<back><div type="lexicon">`, one `<entry>` for each native form the text
+  sets that has a card on the site, and for each word those are spellings or plurals of. It
+  says the form, its language, the imputed IPA, the gloss and description, what it is of
+  which word, the entity it names, and the editor's note. The word in the text points at its
+  entry (`@corresp`).
+- **Notices and supplements**: `<div type="annotations">`, each ratified one once, whole:
+  summary, full text, links, picture. What it attaches to (a division, a page, an entity's
+  record) points at it (`@ana`). Not set inside the chapters: one supplement attaches to
+  six places, and Bogoras's text stays his.
+- **Ranks** as the stores have them: a dictionary row `#llm`, IPA `#mz`, a ratified note or
+  annotation `#ed`, an unratified lexicon note `#llm`. An unratified annotation is left out,
+  since on the site it attaches to nothing.
+
+## 2. The EPUB: `harness edition epub`
+
+- **Made from the joined TEI alone**, with the picture files it names. It asks no store.
+- **One file a chapter**, the nested Contents, the printed page numbers as the page list.
+- **Footnotes** pop up where the reader app can, and link back where it cannot.
+- **Entity names look like the text around them** and open the entity's entry: its gloss,
+  its other spellings, the pages that name it. **A native word** opens its lexicon entry.
+  Where a word has both, the entity wins. Words in a heading link nowhere.
+- **A notice stands above, a supplement below**, the narrowest division of the chapter it
+  attaches to, once a chapter: title, summary, and a link to the whole at the back. Films
+  and music are web links.
+- **A place index**, alphabetical, spellings and pages, in place of the atlas.
+- **Charis SIL embedded** (OFL, whole, not subset). It lacks Greek and `□`, eight characters
+  in the book, which fall to the reader's own font.
+- **Under 50 MB**: pictures as JPEG, longest side 1200 px, quality 75 (about 35 MB on a
+  sample of 50; 74 MB as they stand).
+- **EPUBCheck is the gate**: a file it finds an error in is not written, and neither is one
+  where it is not installed.
+- **On the site**, a download link beside the TEI's.
+
+*The Chukchee* first. A text is offered as an EPUB when its `project.json` says so, and the
+*Materials* does not until its English is finished.
+
+## Approaches
+
+- **Chosen: complete the TEI, build the EPUB from it.** One file holds the edition, and the
+  PDF starts from the same place.
+- Not: read the stores directly. The TEI stays incomplete and the PDF does the work again.
+- Not: pack the static site into an EPUB. Its pages lean on scripts, popovers and the
+  network, and it links about 7,450 names to pages of their own.
+
+## My calls, for the editor to correct
+
+- The `#llm` tag stays on each lexicon reading, as on the site.
+- What a word means in the *Materials* is not in *The Chukchee*'s file: the file is one book.
+- The cover is the picture the text's manifest names for the site.
+- Two builds of one commit are byte-identical: the file's date is the commit's.
