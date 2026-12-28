@@ -2282,7 +2282,7 @@ English (`by`), who edited it (`edited`, blank for nobody) and who read the edit
 ### translation review ROUND
 **Does** a coordinator's reading of an English editor's round. Bare, writes out the next batch nobody has read over, `scratch/translation/ROUND-BATCH.read.md`, the old wording above the new. With `--answers`, takes in what the coordinator says of a batch's blocks: `@right`, `@was` to put the old wording back, or the words set right; `## the rest` is every block not named. A block nobody names stays unread.
 **Reads** the round, `edition/translations/`. **Writes** `scratch/translation/`; `edition/translations/`, with `--commit`. **Exit** 0; 1 while a block is refused or unnamed.
-**Note** nobody is handed what they edited themselves, and the guards keep it from a dispatched agent.
+**Note** nobody is handed what they edited themselves; a coordinator on the model the agents ran on gives its name a suffix (`model:NAME/reads`). The guards keep the verb from a dispatched agent.
 ```
 --by WHO              who is reading, `model:NAME`; required
 --answers BATCH FILE  what they say of a batch's blocks [none]

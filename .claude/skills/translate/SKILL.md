@@ -71,7 +71,8 @@ that take one word, and `## the rest` for those you name nowhere:
 
     uv run harness translation review ROUND --by model:YOU --answers BATCH FILE --commit --root ROOT
 
-`@was` puts the old wording back. Nobody is handed what they edited themselves. Read the
+`@was` puts the old wording back. Nobody is handed what they edited
+themselves: on the model the editors ran on, read as `model:NAME/reads`. Read the
 dictionary rows the agents proposed as well: `ruling list dictionary --unread`.
 
 **If an editor's changes keep going wrong the same way**, stop the round, and mend the
