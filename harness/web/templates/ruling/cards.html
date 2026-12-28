@@ -6,7 +6,7 @@
 {%- endmacro %}
 
 {% for c in cards %}
-<div class="ln card" id="q-{{ c.kind }}-{{ c.n }}" tabindex=-1 data-kind="{{ c.kind }}" data-n="{{ c.n }}" data-table="{{ c.table }}" data-row="{{ c.row }}" data-ref="{{ c.ref }}" data-at="{{ c.at if c.at is number else -1 }}" data-name="{{ c.form or c.ref }}" data-note="{{ c.note }}" data-forms='{{ c.forms | tojson }}'{% if c.said %} data-doubted{% endif %} data-read="{{ reading }}/page/{{ c.ref }}{% if c.at is number %}#l-{{ c.ref }}-{{ c.at }}{% endif %}">
+<div class="ln card" id="q-{{ c.kind }}-{{ c.n }}" tabindex=-1 data-kind="{{ c.kind }}" data-n="{{ c.n }}" data-table="{{ c.table }}" data-row="{{ c.row }}" data-ref="{{ c.ref }}" data-at="{{ c.at if c.at is number else -1 }}" data-name="{{ c.form or c.ref }}" data-note="{{ c.note }}" data-forms='{{ c.forms | tojson }}' data-broken='{{ c.broken | default({}) | tojson }}'{% if c.said %} data-doubted{% endif %} data-read="{{ reading }}/page/{{ c.ref }}{% if c.at is number %}#l-{{ c.ref }}-{{ c.at }}{% endif %}">
 <div class=tags>{% if c.ref %}<a href="{{ reading }}/page/{{ c.ref }}{% if c.at is number %}#l-{{ c.ref }}-{{ c.at }}{% endif %}" target=_blank>{{ c.ref }}{% if c.at is number %} line {{ c.at }}{% endif %}</a>{% endif %}<b class=whose></b></div>
 {% for s in c.said %}<div class=doubted>{{ s.by }}{% if s.answer %} would say <b>{{ s.called or s.answer }}</b>{% else %} cannot say{% endif %}: {{ s.why }}</div>{% endfor %}
 {% if c.stands %}<div class=stands>stands now: {% for k, v in c.stands.cells %}{{ k }} <b>{{ v }}</b>{{ ', ' if not loop.last }}{% else %}ruled so{% endfor %}

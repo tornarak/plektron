@@ -239,6 +239,126 @@ async function watch() {
   w.textContent = Object.values(left).some(Boolean) ? '' : 'Nothing is open.';
 }
 
+// --- taking the book's words off an excerpt
+
+// Over an excerpt: what is selected in it, or else the quoted words under the pointer, with
+// the offer above them to put them in the box for the book's words.
+const MARKS = [['“', '”'], ['„', '“'], ['«', '»'], ['"', '"']];
+const offer = document.createElement('div');
+offer.id = 'offer'; offer.hidden = true; offer.setAttribute('role', 'toolbar');
+offer.setAttribute('aria-label', 'the book\'s words for it');
+document.body.append(offer);
+const lit = window.Highlight && CSS.highlights ? new Highlight() : null;
+if (lit) CSS.highlights.set('offered', lit);
+let offered = null, going = 0;
+
+const glossOf = c => c && boxes(c).find(b => b.dataset.col === 'gloss');
+const excerptOf = n => {
+  const x = (n instanceof Element ? n : n && n.parentElement)?.closest('.places li > span, .where li > span');
+  return x && glossOf(x.closest('.card')) ? x : null;
+};
+// The words as the book has them: no mark of a line's end, a word broken there whole, the
+// screen's own remarks (`<i>`) left out, and the quote marks round a single piece dropped.
+function wordsOf(range, c) {
+  const f = range.cloneContents();
+  for (const i of f.querySelectorAll('i')) i.remove();
+  let t = f.textContent;
+  for (const [cut, whole] of Object.entries(JSON.parse(c.dataset.broken || '{}'))) t = t.replaceAll(cut, whole);
+  t = t.replace(/(\S-) \/ (?=\S)/g, '$1').replace(/\s+\/\s+/g, ' ').replace(/^\s*\/\s|\s\/\s*$/g, '').replace(/\s+/g, ' ').trim();
+  for (const [a, b] of MARKS) {
+    const inner = t.slice(1, -1);
+    if (t.length > 2 && t[0] === a && t.at(-1) === b && !inner.includes(a) && !inner.includes(b)) return inner.trim();
+  }
+  return t;
+}
+function selected() {
+  const s = getSelection();
+  if (!s.rangeCount || s.isCollapsed) return null;
+  const range = s.getRangeAt(0), x = excerptOf(range.startContainer);
+  return x && x === excerptOf(range.endContainer) ? {range, x} : null;
+}
+// The quoted words of excerpt `x` that the pointer is on.
+function quotedAt(x, e) {
+  let node, offset;
+  if (document.caretPositionFromPoint) ({offsetNode: node, offset} = document.caretPositionFromPoint(e.clientX, e.clientY) || {});
+  else { const r = document.caretRangeFromPoint(e.clientX, e.clientY); node = r?.startContainer; offset = r?.startOffset; }
+  if (!node || node.nodeType !== Node.TEXT_NODE || !x.contains(node)) return null;
+  const texts = [], walk = document.createTreeWalker(x, NodeFilter.SHOW_TEXT);
+  let n = 0, on = -1;
+  while (walk.nextNode()) {
+    const t = walk.currentNode;
+    if (t === node) on = n + offset;
+    texts.push([t, n]); n += t.length;
+  }
+  const all = texts.map(([t]) => t.data).join('');
+  const spot = k => { const [t, from] = texts.findLast(([, from]) => from <= k); return [t, k - from]; };
+  for (const [a, b] of MARKS) {
+    for (let i = all.indexOf(a); i >= 0 && i <= on;) {
+      const j = all.indexOf(b, i + 1);
+      if (j < 0) break;
+      if (on <= j + 1 && j > i + 1) {
+        const range = document.createRange();
+        range.setStart(...spot(i + 1)); range.setEnd(...spot(j));
+        // Beside the end of a line is not on it.
+        return [...range.getClientRects()].some(r => under(r, e)) ? {range, x} : null;
+      }
+      i = all.indexOf(a, j + 1);
+    }
+  }
+  return null;
+}
+const under = (r, e) => e.clientX >= r.left - 8 && e.clientX <= r.right + 8 && e.clientY >= r.top - 3 && e.clientY <= r.bottom + 3;
+
+function withdraw() { clearTimeout(going); going = 0; offered = null; offer.hidden = true; lit?.clear(); }
+// Time to get from the words to the offer.
+function leave() { if (offered && !going) going = setTimeout(withdraw, 350); }
+function propose(got, e, chosen) {
+  clearTimeout(going); going = 0;
+  const c = got.x.closest('.card'), text = wordsOf(got.range, c);
+  if (!text) { withdraw(); return; }
+  if (offered && offered.text === text && offered.c === c && offered.chosen === chosen) return;
+  const has = glossOf(c).value.trim();
+  offered = {c, text, chosen}; offer.replaceChildren();
+  const button = (label, value) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; b.title = value; b.addEventListener('click', () => put(c, value)); offer.append(b);
+  };
+  if (has === text) button('these are the book\'s words for it', text);
+  else if (!has) button('use as the book\'s words for it', text);
+  else { button('replace the book\'s words for it', text); button('add to them', `${has} … ${text}`); }
+  lit?.clear(); if (!chosen) lit?.add(got.range);
+  const rects = [...got.range.getClientRects()].filter(r => r.width);
+  const r = rects.find(r => e && under(r, e)) || rects[0];
+  if (!r) { withdraw(); return; }
+  offer.hidden = false;
+  const h = offer.offsetHeight, w = offer.offsetWidth;
+  offer.style.left = `${Math.max(6, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 6))}px`;
+  offer.style.top = `${r.top - h - 2 > 0 ? r.top - h - 2 : r.bottom + 2}px`;
+}
+function put(c, value) {
+  const t = glossOf(c);
+  t.value = value; grow(t);
+  getSelection().removeAllRanges(); withdraw();
+  goto(c); t.focus(); t.setSelectionRange(value.length, value.length); draw();
+}
+// The press must not take the selection away before the click reads it.
+offer.addEventListener('mousedown', e => e.preventDefault());
+offer.addEventListener('mouseenter', () => { clearTimeout(going); going = 0; });
+offer.addEventListener('mouseleave', () => { if (!selected()) leave(); });
+let dragging = false;
+document.addEventListener('mousedown', e => { if (!offer.contains(e.target)) { dragging = true; withdraw(); } });
+document.addEventListener('mouseup', e => {
+  dragging = false;
+  if (!offer.contains(e.target)) setTimeout(() => { const s = selected(); if (s) propose(s, e, true); else if (offered?.chosen) withdraw(); });
+});
+document.addEventListener('mousemove', e => {
+  if (dragging || offer.contains(e.target) || selected()) return;
+  const x = excerptOf(e.target), got = x && quotedAt(x, e);
+  if (got) propose(got, e, false); else leave();
+});
+addEventListener('scroll', withdraw, {passive: true});
+addEventListener('resize', withdraw);
+
 // --- mouse and keys
 
 document.addEventListener('focusin', e => {
@@ -276,6 +396,7 @@ addEventListener('keydown', e => {
     if (e.code === 'KeyO' && at) { stop(); window.open(at.dataset.read, '_blank'); }
     return;
   }
+  if (e.key === 'Escape' && offered) { stop(); getSelection().removeAllRanges(); withdraw(); return; }
   if (e.shiftKey) return;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { stop(); move(e.key === 'ArrowDown' ? 1 : -1); return; }
   if (e.key !== 'Enter' || el.closest('button, a, summary')) return;

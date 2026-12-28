@@ -70,6 +70,16 @@ def test_a_languages_buttons_are_boxes_to_tick(book):
     assert 'data-fill="none" data-alone' in drawn
 
 
+def test_a_word_a_line_end_broke_is_given_as_the_text_joins_it(tmp_path):
+    """What is taken off an excerpt is the book's words, not the line's: `ruling.js`."""
+    from harness.evidence import Book
+    from harness.tests.test_generate import lines_at, stores
+    (tmp_path / "project.json").write_text('{"stem": "chukchi", "native_langs": ["ckt"]}')
+    stores(tmp_path, "1-021", [("MainZone-P", lines_at(
+        ["both hind-legs in white stock-", "ings”). The other stockings are"]))])
+    assert Book(tmp_path).broken("1-021") == {"stock- / ings": "stockings"}
+
+
 def test_what_is_doubted_comes_first_and_is_asked_once(book):
     assert run(book, "add", batch(book, UWELEN), "--by", A, "--commit") == 0
     assert run(book, "add", batch(book, DOUBT), "--by", "model:b", "--commit") == 0

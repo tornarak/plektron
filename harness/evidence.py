@@ -76,6 +76,19 @@ class Book:
             out.append(f"{prev} ends: {_joined(self._body(prev)[-2:])}")
         return [*out, f"{page} opens: {_joined(self._body(page)[:2])}"]
 
+    def broken(self, ref: str) -> dict[str, str]:
+        """`{"stock- / ings": "stockings"}`: each word a line end breaks on the page, as
+        `round` shows it, with what the text has settled it is."""
+        from .detectors import EDGE_PUNCT
+        from .text import book
+        out = {}
+        for w in (w for b in book(self.root).page(ref)["blocks"] for w in b["words"]):
+            if w.get("join") and len(w["at"]) > 1:
+                first, *_, last = (said for _, _, said in w["at"])
+                out[f"{first.lstrip(EDGE_PUNCT)} / {last.rstrip(EDGE_PUNCT)}"] = \
+                    w["text"].strip(EDGE_PUNCT)
+        return out
+
     def halves(self, word: str) -> list[str]:
         """How the books print the two halves of a hyphened word away from a line end."""
         from .hyphens import parts, printed

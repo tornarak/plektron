@@ -1833,6 +1833,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Reads** the database, the book's text, `scans/`. **Writes** the database, as each question is answered: what `ruling answer` writes. **Exit** 0.
 **Note** **the doubts show at once**, and each list fills as the book is gone through for it; what is on the screen stays where it is.
 **Note** **by key**: up and down move from question to question; `alt` with the letter a button shows gives that answer and goes on; Enter saves what is typed in a question's boxes and goes on; `alt-l` dismisses; `ctrl-s` saves everything typed; `alt-o` opens the page in the reading screen, at the line. Letters are typed as in `reading edit`.
+**Note** **the book's words come off an excerpt**: over quoted words, or words selected in one, an offer stands above them to put them in the box for the book's words, in place of what is there or added to it. They go in as the text has them, a word broken at a line's end whole.
 **Note** **a word may be of several languages**: tick each. "none" and "undetermined" stand alone. A language with no box is typed by its code (`ckt ru`).
 **Note** **dismissing a doubt takes it away and leaves the row as it is.** A question nobody doubts only goes off the screen: it is still open the next time.
 **Note** an answer that is refused stays on its question with the reason. A word's language and its meaning are two rows and one question, so one can be saved and the other refused.

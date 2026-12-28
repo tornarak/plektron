@@ -217,7 +217,7 @@ def _word(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> N
                    "what language is it in, and what does it mean?" if not lang else
                    "what does it mean?" if out["said"] or not means else "a second look")
     if asked:
-        said = {}
+        said, broken = {}, {}
         for o in asked["occurrences"]:
             ref = ref_of_line(o["line"])
             at = next((r["index"] for r in book.lines(ref) if r.get("line_id") == o["line"]),
@@ -226,8 +226,12 @@ def _word(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> N
                           "" if o["spelling"] == form else o["spelling"])
             if here not in out["places"]:            # twice on one line
                 out["places"].append(here)
+            if "- / " in o["text"] and ref not in broken:
+                broken[ref] = book.broken(ref)
             said |= dict.fromkeys(o["said"].items(), ref)
         out["facts"] += [f"{ref}, its reader: {f} {v}" for (f, v), ref in said.items()]
+        out["broken"] = {k: v for words in broken.values() for k, v in words.items()
+                         if any(k in o["text"] for o in asked["occurrences"])}
         out["ref"], out["line"] = ref_of_line(asked["occurrences"][0]["line"]), \
             asked["occurrences"][0]["line"]
     else:
