@@ -372,6 +372,9 @@ What the join does (`harness/tei_book.py`):
   that ran over is one note.
 - **Each entity named has a record** in `<standOff>`, with what it rests on: what a place
   is within, what a contested word may mean.
+- **The printed lists stand on their own leaves**, set out of their stores: each illustration
+  pointing at its picture and its page, each work of Authorities Quoted as the page prints
+  it and pointing at its entry, which has its title in full, and page 10's alphabet key.
 - **Each native word points at its lexicon entry** in `<back>` (`@corresp`): what the site's
   card says of it, each part at its own rank (`harness/word_cards.py`).
 - **The editor's notices and supplements stand in `<back>`**, each once and whole; the

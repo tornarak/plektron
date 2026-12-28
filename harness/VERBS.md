@@ -370,8 +370,8 @@ Structure no kind name carries — a table, verse — is a patch in `tei/patches
 ```
 
 ### tei book
-**Does** joins the text's pages into one TEI document. A paragraph, quotation or list the page turn cut is whole, with the page mark where the page turned; the Contents nests the divisions; every page, note, picture, plate and text has an id and each reference names the one it points at (`harness/targets.py`, the reading view's own resolver); each entity named has its record, each native word its lexicon entry, and the editor's ratified notices and supplements stand at the back, what they attach to pointing at them.
-**Reads** `tei/`, `edition/toc.json`, `edition/runs.json`, `edition/loi.json`, `edition/entities/`, `edition/lexicon/`, `edition/annotations/`, the rulings, `gt/fig/`, `gt/zones/`.
+**Does** joins the text's pages into one TEI document. A paragraph, quotation or list the page turn cut is whole, with the page mark where the page turned; the Contents nests the divisions; the printed List of Illustrations, Authorities Quoted and alphabet key stand on their own leaves; every page, note, picture, plate and text has an id and each reference names the one it points at (`harness/targets.py`, the reading view's own resolver); each entity named has its record, each native word its lexicon entry, and the editor's ratified notices and supplements stand at the back, what they attach to pointing at them.
+**Reads** `tei/`, `edition/toc.json`, `edition/runs.json`, `edition/loi.json`, `edition/authorities.json`, `edition/alphabet.json`, `edition/entities/`, `edition/lexicon/`, `edition/annotations/`, the rulings, `gt/fig/`, `gt/zones/`.
 **Writes** `tei/book.xml`, or `--out`. Derived, so there is no `--commit`.
 **Exit** 1 where the result is not conformant TEI, which writes nothing, or the text has no header. What was left as the pages have it is listed under `left` and fails nothing.
 **Note** the site serves the same document as `/STEM.xml`, made on request.

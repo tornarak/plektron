@@ -17,6 +17,7 @@ every run. The *Materials*' English is not in it.
     leaf       a scan, its blocks and its footnotes, ids and targets written
     join       the leaves' blocks in one stream, every page turn closed
     divide     the stream under the Contents' divisions
+    lists      the printed lists, out of their stores
     records    the entities the text names
     lexicon    the native words it sets
     annotated  the editor's notices and supplements
@@ -675,7 +676,30 @@ def _say(into, text: str) -> None:
         into.text = (into.text or "") + text
 
 
-def _record(rec: dict, store: dict, held: set[str], own: str):
+def _work(rec: dict, works: dict[str, dict]) -> list:
+    """What the bibliography says of the work a `source` entry is: its author, its title in
+    full and in English, what it is in, where and when, and the copies found, each of those
+    at its own rank."""
+    work = works.get(rec.get("authority") or "")
+    if work is None:
+        return []
+    lang = work.get("lang") or ""
+    out = [_make("author", work.get("author") or ""),
+           _make("title", work.get("title") or "", type="full", lang=lang),
+           _make("title", work.get("title_en") or "", type="translation", lang="en"),
+           *(_make("title", work.get(f) or "", type="in") for f in ("container", "in")),
+           _make("pubPlace", work.get("place") or ""),
+           _make("date", str(work.get("year_printed") or work.get("year") or ""))]
+    out = [el for el in out if el.text]
+    for f, label in (("doi", "DOI"), ("url", "copy")):
+        if got := work.get(f):
+            note = _make("note", type="see", resp=got["provenance"])
+            note.append(_make("ref", label, target=got["url"]))
+            out.append(note)
+    return out
+
+
+def _record(rec: dict, store: dict, held: set[str], own: str, works: dict[str, dict]):
     """One entity's record: its name, the forms this book has for it, what the edition
     says of it, where it is, what it belongs to and who else describes it."""
     _, tag, naming = _RECORDS.get(rec["class"], _PLAIN)
@@ -690,6 +714,7 @@ def _record(rec: dict, store: dict, held: set[str], own: str):
     for form, lang in sorted(forms):
         if form != rec["canonical"]:
             el.append(_make(naming, form, type="form", lang=lang))
+    el.extend(_work(rec, works))
     for g in rec["geo"]:
         if g["kind"] == "point" and tag == "place":
             loc = _make("location")
@@ -764,6 +789,7 @@ def records(named: dict[str, str], root: Path, store: dict,
     if not held:
         return None, held
     cards, own = entities.cards(root), stem(root)
+    works = {w["key"]: w for w in apparatus.bibliography(root)}
     out = _make("standOff")
     for cls in entities.ENTITY_CLASSES:
         mine = sorted(i for i in held if i.split(":")[0] == cls)
@@ -772,7 +798,7 @@ def records(named: dict[str, str], root: Path, store: dict,
         box = _make(_RECORDS.get(cls, _PLAIN)[0], type=cls)
         for i in mine:
             box.append(_word(words[i], store, held, own, cards.get(i) or {})
-                       if i in words else _record(store[i], store, held, own))
+                       if i in words else _record(store[i], store, held, own, works))
             box[-1].tail = "\n"
         box.tail = "\n"
         out.append(box)
@@ -793,7 +819,7 @@ def _reads(el) -> str:
             if isinstance(kid.tag, str) and _name(kid) != "sic":
                 yield from walk(kid)
             yield kid.tail or ""
-    return unicodedata.normalize("NFD", " ".join("".join(walk(el)).split()))
+    return _nfd(" ".join("".join(walk(el)).split()))
 
 
 @dataclass
@@ -1082,6 +1108,166 @@ def _contents(toc: list[dict], title: str, lang: str, ids: set[str]):
     return div
 
 
+#: The printed lists set out of their stores, and the `@type` of each one's division.
+LISTS = {"loi": "illustrations", "authorities": "authorities", "alphabet": "alphabet"}
+
+
+def _illustration(e: dict, to: targets.Targets, ids: set[str], problems: list[dict]):
+    """One entry of the List of Illustrations: each number pointing at its picture and the
+    page at its leaf, where the edition knows which. A native form in it was read off the
+    scan by a model and checked by no one."""
+    plate = e["kind"] == "plate"
+    numbers = [str(e["number"])] if plate else [str(n) for n in e["numbers"]]
+    item = _make("item", n=" ".join(numbers))
+    label = _make("label", "Plate " if plate else "Figs. " if len(numbers) > 1 else "Fig. ")
+    on_plates = {h["ref"] for h in to.by_plate.values() if h.get("ref")}
+    for i, n in enumerate(numbers):
+        hits = [h for h in to.by_number.get(n) or [] if h["ref"] not in on_plates]
+        aim = (targets.plate_id(n) if plate else
+               targets.figure_id(f"{hits[0]['ref']}/{hits[0]['keys'][0]}")
+               if len(hits) == 1 else "")
+        if aim not in ids:
+            why = f"{len(hits)} pictures have this number" if len(hits) > 1 else (
+                "no picture is known to be it")
+            problems.append({"page": e["ref"], "what": f"{'Plate' if plate else 'Fig.'} {n} "
+                             "in the List of Illustrations", "why": why})
+            aim = ""
+        _say(label, ", " if i else "")
+        label.append(_make("ref", n, target=f"#{aim}" if aim else ""))
+    _say(label, ".")
+    item.append(label)
+    rest = f" {_nfd(e['caption'])}"
+    for form in map(_nfd, e.get("tier1_spans") or ()):
+        before, found, rest = rest.partition(form)
+        _say(item, before)
+        if found:
+            item.append(_make("foreign", form, resp="#llm"))
+    _say(item, rest)
+    folio = e.get("folio") or e.get("opposite_folio")
+    if folio:
+        leaf, why = to.folio(folio)
+        if not leaf:
+            problems.append({"page": e["ref"], "what": f"page {folio} in the List of "
+                             "Illustrations", "why": why})
+        _say(item, ", opp. p. " if plate else ", p. ")
+        item.append(_make("ref", str(folio),
+                          target=f"#{targets.leaf_id(leaf)}" if leaf else ""))
+    return item
+
+
+def _authority(e: dict, entry: str):
+    """One work of Authorities Quoted, as the page prints it, once a language."""
+    item = _make("item", id=targets.authority_id(e["key"]),
+                 corresp=f"#{targets.entity_id(entry)}" if entry else "")
+    for b in e["printed"]:
+        item.append(_make("bibl", _nfd(b["text"]), type=b["kind"], lang=b["lang"]))
+    return item
+
+
+def _alphabet(run: dict, root: Path) -> tuple[list, list, list]:
+    """`(what stands before the table, its rows with the leaf of each, what stands after)`:
+    the key this book prints. The store has another volume's beside it, and what a sort is
+    worth is the edition's to say."""
+    from . import alphabet
+    doc = alphabet.load(root)
+    ours = {k["id"]: k for k in doc["keys"] if not k.get("external")}
+    lead = [_make("p", _nfd(k["opening"])) for k in ours.values() if k.get("opening")]
+    rows, seen = [], set()
+    for e in doc["sorts"]:
+        for g in e["glosses"]:
+            group = (e["sort"], *(g.get("shared_with") or ()))
+            if g["key"] not in ours or (frozenset(group), g["text"]) in seen:
+                continue
+            seen.add((frozenset(group), g["text"]))
+            row = _make("row")
+            row.append(_make("cell", _nfd(", ".join(group)), role="label"))
+            row.append(_make("cell", _nfd(g["text"])))
+            rows.append((e["ref"], row))
+    tail = [_make("p", _nfd(r["text"])) for r in doc["rules"] if r["key"] in ours]
+    return lead, rows, tail
+
+
+def _nfd(s: str) -> str:
+    return unicodedata.normalize("NFD", s)
+
+
+def printed_lists(text, root: Path, to: targets.Targets, store: dict,
+                  problems: list[dict]) -> dict[str, str]:
+    """The List of Illustrations, Authorities Quoted and the alphabet key, each a division
+    set where its first leaf stands. **Its leaves' page marks move into it**, each before
+    what is printed there first: no page of the text holds them.
+
+    Returns the works the list names, as `records` takes them."""
+    named: dict[str, str] = {}
+    entry_of = {r["authority"]: i for i, r in store.items() if r.get("authority")}
+    ids = set(text.xpath("//@xml:id"))
+    for run in apparatus.load_runs(root):
+        kind = run.get("kind")
+        held = apparatus.store_for(run, root) if kind in LISTS else {"entries": []}
+        if not held["entries"]:
+            continue
+        source, refs = held["source"], [norm_ref(r) for r in run["refs"]]
+        lead, tail = [], []
+        if kind == "alphabet":
+            lead, rows, tail = _alphabet(run, root)
+        else:
+            rows = []
+            for e in held["entries"]:
+                if not e.get("ref") or norm_ref(e["ref"]) not in refs:
+                    continue                 # a work the list does not print
+                if kind == "loi":
+                    rows.append((e["ref"], _illustration(e, to, ids, problems)))
+                else:
+                    entry = entry_of.get(e["key"], "")
+                    named |= {entry: ""} if entry else {}
+                    rows.append((e["ref"], _authority(e, entry)))
+            if source.get("closing_note"):
+                tail = [_make("p", _nfd(source["closing_note"]))]
+        marks = {p.get(_ID): p for p in text.iter(_T + "pb")}
+        folios = source.get("printed_folios") or []
+        folios = dict(zip(refs, folios, strict=True)) if len(folios) == len(refs) else {}
+        div = _make("div", type=LISTS[kind], id=run.get("toc_id") or run["id"])
+        div.append(_make("head", run.get("title") or LISTS[kind].capitalize()))
+        first = marks.get(targets.leaf_id(refs[0]))
+        if first is None:
+            text.find(_T + "front").append(div)
+        else:
+            at = first
+            while _name(at.getparent()) not in ("front", "body"):
+                at = at.getparent()
+            while at.getnext() is not None and at.getnext().get("type") in LISTS.values():
+                at = at.getnext()
+            at.addnext(div)
+        box = _make("table" if kind == "alphabet" else "list", type=LISTS[kind]
+                    if kind != "alphabet" else "")
+        waiting = list(refs)
+        for ref, row in rows:
+            while waiting and waiting[0] <= norm_ref(ref):
+                if (pb := marks.get(targets.leaf_id(waiting.pop(0)))) is not None:
+                    _move_mark(pb, box, folios)
+            row.tail = "\n"
+            box.append(row)
+        for ref in waiting:
+            if (pb := marks.get(targets.leaf_id(ref))) is not None:
+                _move_mark(pb, box, folios)
+        if lead and _name(box[0]) == "pb":
+            lead.insert(0, box[0])
+        div.extend([*lead, box, *tail])
+        for kid in div:
+            kid.tail = "\n"
+        div.tail = "\n"
+    return named
+
+
+def _move_mark(pb, into, folios: dict[str, str]) -> None:
+    remove(pb)
+    folio = folios.get(pb.get(_ID).removeprefix("leaf-"))
+    if folio and not pb.get("n"):
+        pb.set("n", folio)
+    pb.tail = "\n"
+    into.append(pb)
+
+
 def _notes_home(text, notes: list, level: int) -> None:
     """Each footnote at the end of the division a text is read in that holds its mark,
     else that holds its page."""
@@ -1199,6 +1385,7 @@ def build(root: Path, tick: Callable | None = None) -> Book:
     text.append(body)
     _notes_home(text, notes, level)
     _commentary(text, level, problems)
+    cited = printed_lists(text, root, pages.to, store, problems)
     run = next((r for r in apparatus.load_runs(root) if r.get("kind") == "toc"), None)
     if run is not None and toc:
         listed = _contents(toc, run.get("title") or "Contents", lang,
@@ -1212,7 +1399,7 @@ def build(root: Path, tick: Callable | None = None) -> Book:
     for el in text.xpath("//*[@ref]"):
         for i in el.get("ref").split():
             named.setdefault(i, " ".join("".join(el.itertext()).split()))
-    named = _annotated(notes_on) | named
+    named = _annotated(notes_on) | cited | named
     stand, held = records(named, root, store, problems)
     if stand is not None:
         doc.append(stand)
@@ -1233,7 +1420,9 @@ def build(root: Path, tick: Callable | None = None) -> Book:
         "resolved": count("//t:text//t:ref[@target]"),
         "records": count("//t:standOff/*/*"),
         "words": count("//t:back//t:entry"),
-        "annotations": len(notes_on)})
+        "annotations": len(notes_on),
+        "listed": sum(count(f"//t:text/t:front/t:div[@type='{t}']/*/*[not(self::t:pb)]")
+                      for t in LISTS.values())})
 
 
 def remove(el) -> None:

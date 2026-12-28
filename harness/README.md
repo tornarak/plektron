@@ -817,8 +817,8 @@ figure. `Targets` holds a text's lookups; `of` fills them off the stores and
 `tei_book` a `@target`, so the two cannot part.
 
 **`tei_book.py`** — the pages joined into one TEI document (`tei book`; the site's
-`/STEM.xml`): page turns closed, the Contents' divisions, ids and targets, entity records, the lexicon,
-the editor's annotations.
+`/STEM.xml`): page turns closed, the Contents' divisions, ids and targets, the printed lists,
+entity records, the lexicon, the editor's annotations.
 It decides nothing: where two pages do not meet it leaves them and says so in
 `Book.problems`. Never read back.
 

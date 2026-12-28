@@ -69,6 +69,11 @@ def annotation_id(ident: str) -> str:
     return entity_id(ident)
 
 
+def authority_id(key: str) -> str:
+    """A work's entry in the printed Authorities Quoted, by the store's key for it."""
+    return f"authority-{key}"
+
+
 def word_id(form: str) -> str:
     """A native form's lexicon entry, by its card's own address. The prefix, since an XML
     id may not begin with a digit and a form of unread letters is its hash alone."""

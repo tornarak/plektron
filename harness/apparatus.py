@@ -139,6 +139,12 @@ def _authorities(root: Path) -> list[dict]:
     return store_for(run, root)["entries"] if run else []
 
 
+def bibliography(root: Path = Path(".")) -> list[dict]:
+    """Every work the text's bibliography records, the ones its printed list leaves out
+    among them. Empty where the text keeps none."""
+    return _authorities(Path(root))
+
+
 def sigla(root: Path = Path(".")) -> list[dict]:
     """The printed resolution table: `(name, volume, short title)` → work.
 
