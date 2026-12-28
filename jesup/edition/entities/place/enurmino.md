@@ -20,9 +20,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Энурмынъ | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Энурмынъ | ru | yes | | | |
+| {chukchi-materials:E_1nu'rmynq} | ckt | yes | | model:sonnet-5-6 | model:opus-5-6 |
 
 ## gloss
 

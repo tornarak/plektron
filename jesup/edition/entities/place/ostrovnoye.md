@@ -22,13 +22,14 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Анюйская ярмарка | ru | yes | |
-| Анюйская крѣпость | ru | yes | |
-| Торговая крѣпость | ru | yes | |
-| Торговая Крѣпость | ru | yes | |
-| Островномъ | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Анюйская ярмарка | ru | yes | | | |
+| Анюйская крѣпость | ru | yes | | | |
+| Торговая крѣпость | ru | yes | | | |
+| Торговая Крѣпость | ru | yes | | | |
+| Островномъ | ru | yes | | | |
+| {chukchi-materials:vi_1l_0i_1w_0ku'jhun} | ckt | yes | Chukchee name of the Anui fort, “trading fort” | model:sonnet-5-6 | model:opus-5-6 |
 
 ## gloss
 

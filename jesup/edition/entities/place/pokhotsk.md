@@ -20,9 +20,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Походскій | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Походскій | ru | yes | | | |
+| {chukchi-materials:Pok_1o's)k_1an} | ckt | yes | | model:sonnet-5-6 | model:opus-5-6 |
 
 ## gloss
 

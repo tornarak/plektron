@@ -17,6 +17,12 @@
 |---|---|---|---|
 | Coregonus albula | la | yes | |
 
+## aliases: chukchi-materials
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {chukchi-materials:c_1el_1a'nkan} | ckt | yes | | model:sonnet-5-6 | model:opus-5-6 |
+
 ## gloss
 
 (unwritten)

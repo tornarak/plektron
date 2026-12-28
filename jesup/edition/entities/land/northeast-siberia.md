@@ -12,11 +12,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| northeastern Siberia | | yes | |
-| north-eastern Siberia | | yes | |
-| northeastern Asia | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| northeastern Siberia | | yes | | | |
+| north-eastern Siberia | | yes | | | |
+| northeastern Asia | | yes | | | |
+| Northeast-Siberian | | yes | adjective | model:sonnet-5-6 | model:opus-5-6 |
 
 ## aliases: chukchi-materials
 

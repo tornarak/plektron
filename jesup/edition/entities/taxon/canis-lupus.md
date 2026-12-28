@@ -20,9 +20,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| волкъ | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| волкъ | ru | once | | | |
+| {chukchi-materials:ryg_1na'l_0g_1yn} | kpy | yes | “wolf”; a word the Chukchee take for Russian | model:sonnet-5-6 | model:opus-5-6 |
 
 ## gloss
 

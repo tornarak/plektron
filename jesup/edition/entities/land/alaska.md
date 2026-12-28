@@ -13,10 +13,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Alaska | en | yes | |
-| {Ki_'i_mi_n} | ckt | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Alaska | en | yes | | | |
+| {Ki_'i_mi_n} | ckt | yes | | | |
+| Alaskan | | yes | adjective | model:sonnet-5-6 | model:opus-5-6 |
 
 ## aliases: chukchi-materials
 

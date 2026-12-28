@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Parapolsky Dol | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Parapolsky Dol | | yes | | | |
+| Parapolsky | | yes | first half of Parapolsky Dol, broken off at a line end | model:sonnet-5-6 | model:opus-5-6 |
 
 ## gloss
 
