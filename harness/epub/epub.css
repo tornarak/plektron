@@ -1,6 +1,7 @@
-/* No colour of its own: a link takes the text's, since a browser's blue cannot be read on a
-   dark theme. A cross-reference is underlined; a name or a native word, a link too, looks
-   like the text around it. */
+/* A link's colour says what it leads to, as on the site's light theme (`edition.css`), whose
+   values these are: a test holds the two together. A place in the book is underlined and
+   takes the text's colour, as there. No dark set: a reading app that darkens the page
+   recolours its links. */
 
 @font-face { font-family: "Charis SIL"; src: url("fonts/charissil-regular.ttf"); }
 @font-face { font-family: "Charis SIL"; font-weight: bold;
@@ -21,7 +22,15 @@ h1 + p, h2 + p, h3 + p, h4 + p, section > p:first-child, blockquote > p:first-ch
 li > p, aside p, td p, .entry p, .title p, .colophon p { text-indent: 0; }
 blockquote { margin: 1em 1.5em; }
 
-a { color: inherit; text-decoration: none; }
+a { color: #076b28; text-decoration: none; }
+a.person, a.people { color: #076b28; }
+a.place, a.land { color: #a04200; }
+a.water, a.river { color: #0853a0; }
+a.animal, a.taxon { color: #506400; }
+a.being, a.event, a.sky, a.institution, a.source { color: #8f2496; }
+a.disambig { color: #463b28; }
+a.word { color: #b8104e; }
+a.xref { color: inherit; }
 a.xref, a.ext, .made a, a.made { text-decoration: underline; }
 a.back { text-decoration: none; }
 sup { line-height: 0; font-size: .75em; }
@@ -61,6 +70,10 @@ aside .whole { margin-top: .4em; }
 .entry { margin: 1em 0; }
 .entry h2 { font-size: 1.1em; margin: 1.2em 0 .2em; }
 .entry p { margin: .15em 0; }
+.entry figure { margin: .6em 0; text-align: left; }
+.entry img { max-height: 40vh; }
+.entry .portrait img { max-width: 60%; }
+.entry figcaption { font-size: .8em; }
 .also, .pages, .see, .at, .within, .part-of, .lang, .ipa { font-size: .92em; }
 .rank { font-size: .75em; border: 1px solid; border-radius: .3em; padding: 0 .3em; }
 

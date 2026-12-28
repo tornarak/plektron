@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import copy
 import json
+import shutil
 import unicodedata
 from collections import Counter
 from pathlib import Path
@@ -630,6 +631,72 @@ def test_an_annotations_links_and_picture_come_with_it(annotated):
     assert div.find("t:figure/t:graphic", NS).get("url").endswith(
         "/annotation/supplement/two/image-1920.jpg")
     assert _said(div.find("t:figure", NS)) == "A house."
+
+
+# ------------------------------------------------------- what an entry shows on the site
+
+
+def _shown(root: Path, ident: str) -> dict[str, tuple]:
+    """`{picture or map: (its rank, its address, what is said under it)}`."""
+    rec, = _whole(root).doc.xpath(f"//t:standOff//*[@xml:id='{ident}']", namespaces=NS)
+    return {n.get("type"): (n.get("resp"), n.find(".//t:graphic", NS).get("url"),
+                            _said(n.find("t:figure", NS)))
+            for n in rec.findall("t:note", NS) if n.get("type") in ("picture", "map")}
+
+
+def _fields(root: Path, ident: str, fields: str) -> None:
+    cls, slug = ident.split(":")
+    p = root / "edition" / "entities" / cls / f"{slug}.md"
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        "- status: ratified\n", f"- status: ratified\n{fields}", 1), encoding="utf-8")
+
+
+def test_an_entry_shows_the_picture_its_card_does_at_its_rank_with_its_credit(annotated):
+    from harness.tests.test_pictures import _ledger, _row
+    _ledger(annotated, {"Q1": "A.jpg"}, {"A.jpg": _row(licence="CC BY 4.0", artist="Jane Doe",
+                                                      licence_url="https://cc.example/by")})
+    _fields(annotated, "person:owner", "- link: wikidata:Q1\n")
+    rank, url, said = _shown(annotated, "person.owner")["picture"]
+    assert (rank, url) == (
+        "#mz", "https://commons.wikimedia.org/wiki/Special:FilePath/A.jpg?width=1920")
+    assert said == "Jane Doe · CC BY 4.0 · Wikimedia Commons, via Wikidata"
+
+
+def test_a_picture_an_editor_chose_is_the_editors(annotated):
+    _fields(annotated, "person:owner", "- image: file:edition/images/a.jpg\n"
+            "- image-source: https://a.example/p\n- image-caption: The owner.\n")
+    rank, url, said = _shown(annotated, "person.owner")["picture"]
+    assert (rank, said) == ("#ed", "The owner.")
+    assert url.endswith("/entity/person/owner/image-1920.jpg")
+
+
+def test_a_place_the_atlas_draws_has_its_map_and_one_it_does_not_has_none(annotated):
+    _entity(annotated, "place:camp", "The Camp")
+    _fields(annotated, "place:camp", "- geo: 64.5 177.5\n")
+    _page(annotated, '<p><rs ref="place:camp" resp="#mz">x</rs> '
+                     '<rs ref="person:owner" resp="#mz">y</rs></p>')
+    rank, url, said = _shown(annotated, "place.camp")["map"]
+    assert (rank, said) == ("#mz", "The Camp, on the map")
+    assert url.endswith("/map/place/camp.png")
+    assert _shown(annotated, "person.owner") == {}
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="the atlas is composed under Node")
+def test_the_maps_the_book_names_are_the_ones_the_atlas_draws():
+    from harness import entities
+    from harness.web import stores
+    root = REPO / "jesup" / "bogoras-chukchi"
+    store = entities.load(root)
+    assert {i for i in store if tei_book.on_the_map(i, store, root)} == set(
+        stores.map_svgs(root))
+
+
+def test_what_a_work_is_in_is_said_by_its_title_and_never_by_its_key():
+    works = {"a": {"title": "Of colours", "in": "vega1882"}, "vega1882": {"title": "Vega"},
+             "b": {"title": "Of ice", "in": "nowhere"}}
+    said = lambda key: [el.text for el in tei_book._work({"authority": key}, works)]
+    assert said("a") == ["Of colours", "Vega"]
+    assert said("b") == ["Of ice"]
 
 
 def test_a_pointer_at_nothing_is_taken_off_and_said():

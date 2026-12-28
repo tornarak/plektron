@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import io
 import json
+import re
 import zipfile
 from pathlib import Path
 
@@ -95,7 +96,7 @@ def test_the_contents_nest_and_the_page_list_has_every_printed_number(picture):
     toc, = _all(nav, "//h:nav[@epub:type='toc']")
     # The chapter by the Contents' name for it, where its own heading has another.
     assert [_said(a) for a in _all(toc, "./h:ol/h:li/h:a")][:4] == [
-        "Title page", "Contents", "I. Of names", "Notices"]
+        "Title page", "Contents", "I. Of names", "Notices and supplements"]
     assert [a.get("href") for a in _all(toc, "./h:ol/h:li[3]/h:ol/h:li/h:a")] == [
         "ch-i.xhtml#chI.1"]
     assert [_said(a) for a in _all(nav, "//h:nav[@epub:type='page-list']//h:a")] == ["16", "17"]
@@ -159,6 +160,95 @@ def test_an_annotations_picture_is_found_where_the_workspace_keeps_it(annotated)
     assert find("https://x.example/a/annotation/notice/one/image-1920.jpg") == (
         annotated / "edition" / "images" / "a.jpg")
     assert find("https://x.example/a/annotation/notice/two/image-1920.jpg") is None
+
+
+def test_an_entrys_picture_is_the_copy_kept_of_it_or_the_workspaces_own(annotated):  # noqa: F811
+    from harness import pictures
+    from harness.tests.test_pictures import _ledger, _row
+    from harness.tests.test_tei_book import _entity, _fields
+    _ledger(annotated, {"Q1": "A.jpg"}, {"A.jpg": _row(sha1="ab12")})
+    _entity(annotated, "place:b", "B")
+    _fields(annotated, "place:b", "- image: file:edition/images/b.jpg\n"
+            "- image-source: https://a.example/p\n- image-caption: B.\n")
+    find = make.pictures(annotated)
+    assert find("https://x.example/a/entity/place/b/image-1920.jpg") == (
+        annotated / "edition" / "images" / "b.jpg")
+    with pytest.raises(ValueError, match="entity_images.py --keep"):
+        find(pictures.full_url("A.jpg"))
+    kept = annotated / "cache" / "commons" / "ab12"
+    kept.parent.mkdir(parents=True)
+    kept.write_bytes(b"jpeg")
+    assert find(pictures.full_url("A.jpg")) == kept
+
+
+def test_a_map_is_painted_and_where_it_cannot_be_the_reason_is_given(
+        annotated, monkeypatch):  # noqa: F811
+    from harness.web import mapshots, stores
+    monkeypatch.setattr(stores, "mapshots", lambda _root: {"place:b": b"png"})
+    find = make.pictures(annotated)
+    assert find("https://x.example/a/map/place/b.png") == b"png"
+    assert find("https://x.example/a/map/place/c.png") is None
+
+    def missing(_root):
+        raise mapshots.Unavailable("no Node")
+    monkeypatch.setattr(stores, "mapshots", missing)
+    with pytest.raises(ValueError, match="no Node"):
+        make.pictures(annotated)("https://x.example/a/map/place/b.png")
+
+
+def test_an_entrys_picture_is_kept_smaller_than_the_books():
+    part = lambda kind, url: package.Part(f"{kind}.xhtml", "", etree.fromstring(
+        f'<div xmlns="{TEI_NS}"><graphic url="{url}"/></div>'), kind)
+    buf = io.BytesIO()
+    Image.new("L", (2000, 1000)).save(buf, "PNG")
+    got = package._pictures([part("chapter", "https://x.example/fig/1-045/001.png"),
+                             part("entities", "https://x.example/map/place/b.png")],
+                            lambda url: buf.getvalue())
+    assert [Image.open(io.BytesIO(d)).width for d in got.values()] == [1200, 640]
+
+
+def test_a_long_foreign_title_makes_a_short_file_name_and_keeps_two_apart():
+    from harness.epub.xhtml import picture_name
+    from harness.pictures import full_url
+    one, two = (picture_name(full_url("Рисунок_с_видом_на_Зашиверск_" + end))
+                for end in ("XVIII_века.jpg", "XVII_века.jpg"))
+    assert one != two and max(map(len, (one, two))) < 100
+    assert re.fullmatch(r"[a-z0-9._/-]+", one)
+
+
+def test_the_book_is_joined_again_when_a_picture_or_a_shape_changes(annotated):  # noqa: F811
+    from harness.tests.test_pictures import _ledger, _row
+    from harness.web import stores
+    was = stores._joined_key(annotated)
+    _ledger(annotated, {}, {"A.jpg": _row()})
+    now = stores._joined_key(annotated)
+    shape = annotated / "edition" / "geo" / "x.json"
+    shape.parent.mkdir(parents=True, exist_ok=True)
+    shape.write_text("{}")
+    assert len({was, now, stores._joined_key(annotated)}) == 3
+
+
+def test_what_shows_through_a_picture_is_white():
+    buf = io.BytesIO()
+    Image.new("RGBA", (10, 10), (0, 0, 0, 0)).save(buf, "PNG")
+    with Image.open(io.BytesIO(package.jpeg(buf.getvalue()))) as im:
+        assert min(im.convert("L").getdata()) > 250
+
+
+def test_a_link_has_the_sites_colour_for_what_it_leads_to():
+    """`epub.css` restates the site's light theme, having no variables to share."""
+    from harness.entities import ENTITY_CLASSES
+    from harness.web import STATIC
+    site = (STATIC / "css" / "edition.css").read_text(encoding="utf-8")
+    light = site[:site.index("prefers-color-scheme")]
+    token = lambda name: re.search(rf"--{name}:\s*(#\w+)", light)[1]
+    ours = (Path(package.__file__).parent / "epub.css").read_text(encoding="utf-8")
+    colour = lambda sel: re.search(
+        rf"(?:^|, ?|\n){re.escape(sel)}(?=[ ,{{])[^{{]*{{ color: (#\w+)", ours)[1]
+    for cls in (*ENTITY_CLASSES, "disambig"):
+        rule = re.search(rf'\[data-ref\^="{cls}:"\][^{{]*{{ --link:var\(--(\w+)\)', site)
+        assert colour(f"a.{cls}") == token(rule[1]), cls
+    assert (colour("a"), colour("a.word")) == (token("accent"), token("lex"))
 
 
 # ------------------------------------------------------------------------------ the gate

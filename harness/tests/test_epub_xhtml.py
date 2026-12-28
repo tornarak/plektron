@@ -74,7 +74,7 @@ def test_a_name_is_a_quiet_link_and_a_word_inside_it_is_not_a_second():
                  '<foreign xml:lang="ckt" corresp="#word-x">Y</foreign></rs></p>')
     a, = _all(page, "//h:p//h:a")
     assert (a.get("class"), a.get("href")) == (
-        "ent", "entities-person.xhtml#person.pavlutsky")
+        "ent person", "entities-person.xhtml#person.pavlutsky")
     span, = a
     assert (span.get("lang"), span.get("{http://www.w3.org/XML/1998/namespace}lang"),
             span.text) == ("ckt", "ckt", "Y")
@@ -106,15 +106,23 @@ def test_a_word_or_a_name_in_a_heading_links_nowhere():
 
 def test_a_scan_an_essay_names_is_shown_by_its_printed_page():
     essay = ('<div type="annotations" xml:id="annotations"><head>Notices</head>'
+             '<div type="notice" xml:id="notice.a"><head>A</head>'
              '<p>So (<ref target="#leaf-1-044">1-044</ref>), and '
              '<ref target="#leaf-1-045">1-045</ref>; <ref target="#leaf-1-044">here</ref>'
-             "</p></div>")
+             "</p></div></div>")
     pages = _pages(_doc(_chapter('<pb xml:id="leaf-1-045" type="blank"/><p>x</p>'),
                         annotations=essay))
-    p, = _all(pages["annotations.xhtml"], "//h:p")
+    p, = _all(pages["notice.a.xhtml"], "//h:p")
     assert _said(p) == "So (p. 16), and after p. 16; here"
     assert [a.get("href") for a in p] == [
         "ch-i.xhtml#leaf-1-044", "ch-i.xhtml#leaf-1-045", "ch-i.xhtml#leaf-1-044"]
+
+
+@pytest.mark.parametrize("extra", ['<div type="glossary" xml:id="g"><p>x</p></div>',
+                                   '<div type="annotations"><p>loose</p></div>'])
+def test_back_matter_nothing_here_sets_is_refused(extra):
+    with pytest.raises(xhtml.Unknown):
+        xhtml.split(_doc(_chapter("<p>x</p>"), annotations=extra))
 
 
 def test_a_reference_into_another_chapter_names_its_file():

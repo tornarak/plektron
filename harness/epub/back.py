@@ -16,7 +16,7 @@ from lxml import etree
 
 from .. import addresses
 from ..ns import TEI_NS, XML_ID, XML_LANG
-from .xhtml import Part, name_of, plain
+from .xhtml import Part, Unknown, name_of, plain
 
 _T = f"{{{TEI_NS}}}"
 
@@ -48,7 +48,7 @@ def place_annotations(part: Part, doc) -> None:
     """Set each notice and supplement that attaches somewhere in `part` into it, once: a
     notice above and a supplement below the narrowest division it attaches to, or, where it
     attaches to pages alone, the whole part."""
-    if part.kind == "annotations":
+    if part.kind in ("notice", "supplement"):
         return
     whole = {f"#{d.get(XML_ID)}": d for d in doc.iter(_T + "div")
              if d.get("type") in ("notice", "supplement")}
@@ -171,7 +171,12 @@ def entity_parts(doc, said: dict[str, list[str]], names: dict[str, str]) -> list
     title = {f"#{d.get(XML_ID)}": (d.get("type"), plain(d.find(_T + "head")))
              for d in doc.iter(_T + "div") if d.get("type") in ("notice", "supplement")}
     out = []
-    boxes = {b.get("type"): b for b in doc.iterfind(f"{_T}standOff/*")}
+    boxes: dict[str, etree._Element] = {}
+    for box in doc.iterfind(f"{_T}standOff/*"):
+        if not box.get("type") or box.get("type") in boxes:
+            raise Unknown(f"a second <standOff> list, or one with no type: "
+                          f"{box.get('type') or name_of(box)}", box)
+        boxes[box.get("type")] = box
     for cls in [*CLASSES, *(c for c in boxes if c not in CLASSES)]:
         if (box := boxes.get(cls)) is None:
             continue

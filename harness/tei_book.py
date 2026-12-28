@@ -34,7 +34,18 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import annotations, apparatus, chapters, entities, figrefs, figures, targets
+from . import (
+    addresses,
+    annotations,
+    apparatus,
+    chapters,
+    entities,
+    figrefs,
+    figures,
+    geo,
+    pictures,
+    targets,
+)
 from .layout import lang as prose_lang
 from .layout import site_base, stem
 from .ns import TEI_NS
@@ -684,10 +695,12 @@ def _work(rec: dict, works: dict[str, dict]) -> list:
     if work is None:
         return []
     lang = work.get("lang") or ""
+    # `in` is the key of the work this one is part of, which no reader knows it by.
+    within = (works.get(work.get("in") or "") or {}).get("title")
     out = [_make("author", work.get("author") or ""),
            _make("title", work.get("title") or "", type="full", lang=lang),
            _make("title", work.get("title_en") or "", type="translation", lang="en"),
-           *(_make("title", work.get(f) or "", type="in") for f in ("container", "in")),
+           *(_make("title", said or "", type="in") for said in (work.get("container"), within)),
            _make("pubPlace", work.get("place") or ""),
            _make("date", str(work.get("year_printed") or work.get("year") or ""))]
     out = [el for el in out if el.text]
@@ -699,12 +712,53 @@ def _work(rec: dict, works: dict[str, dict]) -> list:
     return out
 
 
-def _record(rec: dict, store: dict, held: set[str], own: str, works: dict[str, dict]):
+def on_the_map(ident: str, store: dict, root: Path) -> bool:
+    """Does the atlas draw this entry? What `geomap.js`'s `compose` answers, asked without
+    running it: it draws whatever has an extent (`edition_ui.atlas_data`'s `own`)."""
+    return bool(geo.extent_of(ident, store, root) or store[ident]["frame"])
+
+
+def _shows(kind: str, rank: str, url: str, *credit):
+    fig, says = _make("figure"), _make("p")
+    fig.append(_make("graphic", url=url))
+    for bit in credit:
+        _say(says, bit) if isinstance(bit, str) else says.append(bit)
+    fig.append(says)
+    out = _make("note", type=kind, resp=rank)
+    out.append(fig)
+    return out
+
+
+def _shown(rec: dict, store: dict, root: Path, ledger: dict, site: str, rank: str) -> list:
+    """What the entry's card shows: its picture, with what is owed for it, and its map. A
+    picture reached through Wikidata is a rule's pick; one the entry names is as sure as
+    the entry (`rank`)."""
+    from .edition_ui import ENTITY_IMAGE_WIDTHS
+    out, link = [], lambda said, to: _make("ref", said, target=to)
+    if (pic := pictures.resolve(rec, ledger)) and pic.get("local"):
+        out.append(_shows("picture", rank, f"{site}/{addresses.entity(rec['id'])}/image-"
+                          f"{max(ENTITY_IMAGE_WIDTHS)}.jpg", link(pic["caption"], pic["page"])))
+    elif pic:
+        ruled = pic["source"] != "wikidata:P18"
+        out.append(_shows(
+            "picture", rank if ruled else "#mz", pic["full"],
+            f"{pic['artist'] or 'unknown author'} · ",
+            link(pic["licence"], pic["licence_url"]) if pic["licence_url"] else pic["licence"],
+            " · ", link("Wikimedia Commons", pic["page"]), "" if ruled else ", via Wikidata"))
+    if on_the_map(rec["id"], store, root):
+        out.append(_shows("map", "#mz", f"{site}/{addresses.map_preview(rec['id'])}",
+                          f"{rec['canonical']}, on the map"))
+    return out
+
+
+def _record(rec: dict, store: dict, held: set[str], own: str, works: dict[str, dict],
+            shown: Callable[[dict, str], list]):
     """One entity's record: its name, the forms this book has for it, what the edition
-    says of it, where it is, what it belongs to and who else describes it."""
+    says of it, where it is, what it belongs to, who else describes it, and what its card
+    shows."""
     _, tag, naming = _RECORDS.get(rec["class"], _PLAIN)
-    el = _make(tag, id=targets.entity_id(rec["id"]),
-               resp="#ed" if rec["status"] == "ratified" else "#llm")
+    rank = "#ed" if rec["status"] == "ratified" else "#llm"
+    el = _make(tag, id=targets.entity_id(rec["id"]), resp=rank)
     if tag in ("org", "place"):
         el.set("type", rec["class"])
     forms = {(a["form"], a["lang"]) for a in rec["aliases"] if a["text"] == own}
@@ -735,6 +789,7 @@ def _record(rec: dict, store: dict, held: set[str], own: str, works: dict[str, d
             note = _make("note", type="see")
             note.append(_make("ref", kind, target=fmt.format(rest).replace(" ", "_")))
             el.append(note)
+    el.extend(shown(rec, rank))
     if tag == "place":
         # TEI fixes the order inside a place: its names, its location, then notes.
         el[:] = sorted(el, key=lambda k: {"placeName": 0, "location": 1}.get(_name(k), 2))
@@ -757,7 +812,7 @@ def _word(card: dict, store: dict, held: set[str], own: str, authored: dict):
     return el
 
 
-def records(named: dict[str, str], root: Path, store: dict,
+def records(named: dict[str, str], root: Path, store: dict, site: str,
             problems: list[dict]) -> tuple:
     """`(<standOff>, the entries it holds)`: a record for everything `named` (`{id: the words it is said in}`),
     and for what those records rest on (what a place is within, what a word may mean).
@@ -790,6 +845,8 @@ def records(named: dict[str, str], root: Path, store: dict,
         return None, held
     cards, own = entities.cards(root), stem(root)
     works = {w["key"]: w for w in apparatus.bibliography(root)}
+    ledger = pictures.load(root)
+    shown = lambda rec, rank: _shown(rec, store, root, ledger, site, rank)
     out = _make("standOff")
     for cls in entities.ENTITY_CLASSES:
         mine = sorted(i for i in held if i.split(":")[0] == cls)
@@ -798,7 +855,7 @@ def records(named: dict[str, str], root: Path, store: dict,
         box = _make(_RECORDS.get(cls, _PLAIN)[0], type=cls)
         for i in mine:
             box.append(_word(words[i], store, held, own, cards.get(i) or {})
-                       if i in words else _record(store[i], store, held, own, works))
+                       if i in words else _record(store[i], store, held, own, works, shown))
             box[-1].tail = "\n"
         box.tail = "\n"
         out.append(box)
@@ -1400,7 +1457,7 @@ def build(root: Path, tick: Callable | None = None) -> Book:
         for i in el.get("ref").split():
             named.setdefault(i, " ".join("".join(el.itertext()).split()))
     named = _annotated(notes_on) | cited | named
-    stand, held = records(named, root, store, problems)
+    stand, held = records(named, root, store, pages.site, problems)
     if stand is not None:
         doc.append(stand)
     words = lexicon_div(text, root, store, held, problems)

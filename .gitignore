@@ -54,6 +54,10 @@ train/
 # The rulings database, which `harness ruling push` keeps in the remote, and beads' locks.
 # `.beads/issues.jsonl` is the tracked copy.
 /jesup/rulings/
+
+# Copies of Wikimedia Commons' pictures, which an EPUB is made with
+# (`tools/entity_images.py --keep`).
+/jesup/cache/
 *.gate.lock*
 
 # bv (beads viewer) local config and caches

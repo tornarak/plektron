@@ -29,21 +29,25 @@ _T = f"{{{TEI_NS}}}"
 _HERE = Path(__file__).parent
 FONTS = ("Regular", "Bold", "Italic", "BoldItalic")
 
-#: A picture's longest side, and its JPEG quality: what keeps the book under 50 MB.
-SIDE, QUALITY = 1200, 75
+#: A picture's longest side, an entry's picture's, and the JPEG quality: what keeps the
+#: book under 50 MB.
+SIDE, ENTRY_SIDE, QUALITY = 1200, 640, 75
 
 _TYPES = {".xhtml": "application/xhtml+xml", ".css": "text/css", ".jpg": "image/jpeg",
           ".ttf": "font/ttf", ".txt": "text/plain"}
 
 
-def jpeg(path: Path, turn: int = 0) -> bytes:
+def jpeg(source: Path | bytes, turn: int = 0, side: int = SIDE) -> bytes:
     """A picture as the EPUB carries it, turned `turn` degrees clockwise."""
     from PIL import Image
-    with Image.open(path) as im:
+    with Image.open(io.BytesIO(source) if isinstance(source, bytes) else source) as im:
+        if "A" in im.getbands() or "transparency" in im.info:
+            im = im.convert("RGBA")       # JPEG has no transparency: what shows through
+            im = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im)   # is white
         im = im.convert("L" if im.mode in ("1", "L") else "RGB")
         if turn:                          # `rotate` runs anticlockwise; `turn` does not
             im = im.rotate(-turn, expand=True)
-        im.thumbnail((SIDE, SIDE), Image.Resampling.LANCZOS)
+        im.thumbnail((side, side), Image.Resampling.LANCZOS)
         buf = io.BytesIO()
         im.save(buf, "JPEG", quality=QUALITY, optimize=True)
     return buf.getvalue()
@@ -100,7 +104,7 @@ def about(doc) -> dict:
     }
 
 
-def _namedpage(book: dict, address: str) -> Part:
+def _title_page(book: dict, address: str) -> Part:
     say = lambda cls, text: [_make("p", text, rend=cls)] if text else []
     online = _make("p", rend="address")
     online.append(_make("ref", address, target=address))
@@ -175,6 +179,11 @@ def _nested(contents, places: xhtml.Places) -> dict[str, tuple[str, str]]:
             if (ref := item.find(_T + "ref")) is not None and ref.get("target")}
 
 
+#: The entry of the contents that files of a kind stand under.
+_GROUPS = {"notice": "Notices and supplements", "supplement": "Notices and supplements",
+           "entities": "Encyclopedia", "lexicon": "Lexicon"}
+
+
 def _nav(parts: list[Part], places: xhtml.Places, title: str, cover: bool) -> bytes:
     """The contents, as the book's own nests; the printed page numbers; where things are."""
     under = _nested(next((p for p in parts if p.kind == "contents"), None), places)
@@ -182,18 +191,11 @@ def _nav(parts: list[Part], places: xhtml.Places, title: str, cover: bool) -> by
     for part in parts:
         named, nested = under.get(part.el.get(XML_ID) or "", (part.title, ""))
         link = f'<a href="{part.name}">{escape(named)}</a>'
-        if part.kind == "annotations":
-            nested = "".join(
-                f'<li><a href="{part.name}#{d.get(XML_ID)}">'
-                f"{escape(' '.join(plain(d.find(_T + 'head')).split()))}</a></li>"
-                for d in part.el.iterchildren(_T + "div"))
-        if part.kind in ("entities", "lexicon"):      # one entry, its files under it
-            if part.kind not in group:
-                group[part.kind] = len(rows)
-                rows.append([f'<a href="{part.name}">'
-                             f'{"Encyclopedia" if part.kind == "entities" else "Lexicon"}</a>',
-                             ""])
-            rows[group[part.kind]][1] += f"<li>{link}</li>"
+        if under_one := _GROUPS.get(part.kind):       # one entry, its files under it
+            if under_one not in group:
+                group[under_one] = len(rows)
+                rows.append([f'<a href="{part.name}">{under_one}</a>', ""])
+            rows[group[under_one]][1] += f"<li>{link}</li>"
         else:
             rows.append([link, nested])
     toc = "".join(f"<li>{a}{f'<ol>{sub}</ol>' if sub else ''}</li>" for a, sub in rows)
@@ -277,26 +279,31 @@ _CONTAINER = b"""<?xml version="1.0" encoding="utf-8"?>
 # ---------------------------------------------------------------------------- the file
 
 
-def _pictures(parts: list[Part], find: Callable[[str], Path | None]) -> dict[str, bytes]:
+def _pictures(parts: list[Part],
+              find: Callable[[str], Path | bytes | None]) -> dict[str, bytes]:
     """Every picture the parts show, by its name in the EPUB. One that is not there is
     refused by its address: a clone has no crops, and a broken picture says nothing."""
-    paths: dict[str, Path] = {}
+    found: dict[str, tuple[Path | bytes, int]] = {}
     urls: dict[str, str] = {}
     for part in parts:
         for g in part.el.iter(_T + "graphic"):
             url = g.get("url")
-            name, path = xhtml.picture_name(url), find(url)
-            if path is None or not path.is_file():
-                raise ValueError(f"no picture file for {url}"
-                                 + (f": {path} is not there" if path else ""))
+            name = xhtml.picture_name(url)
             if urls.setdefault(name, url) != url:
                 raise ValueError(f"{url} and {urls[name]} would be one file, {name}")
-            paths[name] = path
+            if name in found:
+                continue
+            got = find(url)
+            if got is None or (isinstance(got, Path) and not got.is_file()):
+                raise ValueError(f"no picture file for {url}"
+                                 + (f": {got} is not there" if got else ""))
+            found[name] = got, ENTRY_SIDE if part.kind == "entities" else SIDE
     with ThreadPoolExecutor(min(8, os.cpu_count() or 1)) as pool:
-        return dict(zip(paths, pool.map(jpeg, paths.values()), strict=True))
+        return dict(zip(found, pool.map(lambda at: jpeg(at[0], side=at[1]), found.values()),
+                        strict=True))
 
 
-def build(doc, pictures: Callable[[str], Path | None], address: str, modified: str,
+def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, modified: str,
           cover: bytes | None = None) -> bytes:
     """The EPUB of a joined book, as bytes. `pictures` gives the file a `<graphic>`'s address
     names; `address` is where the text is published, which its identifier is made of;
@@ -308,7 +315,7 @@ def build(doc, pictures: Callable[[str], Path | None], address: str, modified: s
         back.place_annotations(part, doc)
     said, names = back.mentions(doc), xhtml.leaf_names(doc)
     index = back.place_index(doc, said, names)
-    parts = [_namedpage(book, address), *parts, *back.entity_parts(doc, said, names),
+    parts = [_title_page(book, address), *parts, *back.entity_parts(doc, said, names),
              *back.lexicon_parts(doc, said, names), *([index] if index else []),
              _colophon(book, address, modified)]
     places = xhtml.Places(parts, doc)

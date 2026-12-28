@@ -3337,6 +3337,10 @@ overwritten after the fetch is served new, under the old attribution, until
 the tool re-runs and reports `~`. A hotlink cannot pin a version. That is the
 price of carrying no bytes, and it is stated rather than gated.
 
+**An EPUB cannot hotlink, so it is made with copies**: `--keep` fetches each picture an
+entry shows, 500 px wide, into the workspace's `cache/commons/`, named by the ledger's sha1
+and ignored by git. A file whose sha1 has moved in the ledger is fetched again.
+
 The report also counts in-scope entries that have a Wikipedia article but no
 P18. That number is what would justify a second source: the article's page
 image. That is MediaWiki's heuristic pick and can land on a map or a logo, so

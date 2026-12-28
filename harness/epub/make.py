@@ -38,20 +38,35 @@ def address(root: Path) -> str:
     return tei_book.origin(root) + layout.site_base(root)
 
 
-def pictures(root: Path) -> Callable[[str], Path | None]:
-    """The file behind a `<graphic>`'s address: `…/fig/REF/KEY.png`, a crop, the editor's
-    over the machine's; `…/annotation/CLASS/SLUG/image-N.jpg`, an annotation's own."""
-    from .. import annotations, figures
-    from ..pictures import FILE_PREFIX
-    notes = annotations.load(root)
+def pictures(root: Path) -> Callable[[str], Path | bytes | None]:
+    """What is behind a `<graphic>`'s address: `…/fig/REF/KEY.png`, a crop, the editor's
+    over the machine's; `…/map/CLASS/SLUG.png`, a map, painted here;
+    `…/CLASS/SLUG/image-N.jpg`, an annotation's own picture or an entry's; and Commons'
+    address of a file, the copy kept of it."""
+    from .. import annotations, entities, figures
+    from .. import pictures as pics
+    from ..web import mapshots, stores
+    own = annotations.load(root) | entities.load(root)
+    commons = {pics.full_url(f): pics.kept(row, root)
+               for f, row in pics.load(root)["files"].items()}
 
-    def find(url: str) -> Path | None:
+    def find(url: str) -> Path | bytes | None:
+        if url in commons:
+            if not commons[url].is_file():
+                raise ValueError(f"no copy is kept of {url}: `uv run python "
+                                 "tools/entity_images.py --keep` fetches them")
+            return commons[url]
         *_, kind, a, b = [""] * 3 + urlsplit(url).path.split("/")
         if kind == "fig":
             return figures.crop_source(a, Path(b).stem, root)[0]
-        rec = notes.get(f"{kind}:{a}")
-        return (layout.shared(root, rec["image"][len(FILE_PREFIX):])
-                if rec and rec["image"] else None)
+        if kind == "map":
+            try:
+                return stores.mapshots(root).get(f"{a}:{Path(b).stem}")
+            except mapshots.Unavailable as e:
+                raise ValueError(str(e)) from None
+        rec = own.get(f"{kind}:{a}")
+        return (layout.shared(root, rec["image"][len(pics.FILE_PREFIX):])
+                if rec and pics.is_file(rec["image"]) else None)
     return find
 
 

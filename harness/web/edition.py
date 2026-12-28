@@ -567,18 +567,14 @@ def chapter_cover(request: Request, name: str):
     return _cover(root, int(width), ids[0])
 
 
-#: The widths an entity's own file is served at: the card's, and the lightbox's.
-ENTITY_IMAGE_WIDTHS = (330, 1920)
-
-
 def _picture(root: Path, rec: dict, base: str = ui.BASE) -> dict | None:
     """`pictures.resolve`, with a repository file's two URLs filled in: the card
     serves it (`entity_image`), where a Commons picture is hotlinked."""
     pic = pictures.resolve(rec, stores.picture_ledger(root))
     if pic and pic.get("local"):
         at = f"{base}/{addresses.entity(rec['id'])}/image"
-        pic = {**pic, "thumb": f"{at}-{ENTITY_IMAGE_WIDTHS[0]}.jpg",
-               "full": f"{at}-{ENTITY_IMAGE_WIDTHS[-1]}.jpg"}
+        pic = {**pic, "thumb": f"{at}-{ui.ENTITY_IMAGE_WIDTHS[0]}.jpg",
+               "full": f"{at}-{ui.ENTITY_IMAGE_WIDTHS[-1]}.jpg"}
     return pic
 
 
@@ -589,7 +585,7 @@ def entity_image(request: Request, cls: str, slug: str, width: int):
     here: the path comes from the entry, never from the request."""
     root = _root(request)
     rec = stores.load(root).get(f"{cls}:{slug}")
-    if width not in ENTITY_IMAGE_WIDTHS or rec is None \
+    if width not in ui.ENTITY_IMAGE_WIDTHS or rec is None \
             or not pictures.is_file(rec["image"]):
         raise HTTPException(404, f"{cls}:{slug} keeps no picture of its own at {width}")
     return _kept_picture(root, rec, width, "entity check")

@@ -131,8 +131,51 @@ def test_a_supplement_at_a_chapters_foot_stands_above_the_footnotes():
 
 def test_a_block_is_title_summary_and_a_link_to_the_whole():
     block, = _all(_set(_doc("<p>a</p>", ' ana="#notice.souls"'))["ch-i.xhtml"], "//h:aside")
-    assert [_said(k) for k in block] == ["Souls", "In short, souls.", "The whole notice"]
-    assert [a.get("href") for a in _all(block, ".//h:a")] == ["annotations.xhtml#notice.souls"]
+    assert [_said(k) for k in block] == ["Souls", "In short, souls.", "Read more"]
+    assert [a.get("href") for a in _all(block, ".//h:a")] == ["notice.souls.xhtml#notice.souls"]
+
+
+def test_each_annotation_is_a_page_of_its_own():
+    pages = _set(_doc("<p>a</p>"))
+    assert "annotations.xhtml" not in pages
+    page = pages["supplement.war.xhtml"]
+    assert _said(_all(page, "//h:h1")[0]) == "War"
+    assert "At length." in _said(page) and "Souls" not in _said(page)
+
+
+def _pictured() -> dict[str, etree._Element]:
+    doc = _doc('<p><rs ref="place:markovo">M</rs></p>')
+    place, = doc.xpath("//*[@xml:id='place.markovo']")
+    for kind, url, said in (
+            ("picture", "https://x.example/entity/place/markovo/image-1920.jpg", "Jane · CC0"),
+            ("map", "https://x.example/map/place/markovo.png", "Markovo, on the map")):
+        place.append(etree.fromstring(
+            f'<note xmlns="{TEI_NS}" type="{kind}" resp="#mz"><figure><graphic url="{url}"/>'
+            f"<p>{said}</p></figure></note>"))
+    return _set(doc)
+
+
+def test_an_entry_shows_its_picture_with_its_credit_and_its_map():
+    entry = _by_id(_pictured()["entities-place.xhtml"], "place.markovo")
+    photo, chart = _all(entry, ".//h:figure")
+    assert [(f.get("class"), _all(f, "h:img")[0].get("src"), _all(f, "h:img")[0].get("alt"),
+             _said(f)) for f in (photo, chart)] == [
+        ("portrait", "img/place-markovo-image-1920.jpg", "Markovo", "Jane · CC0"),
+        ("map", "img/map-place-markovo.jpg", "Markovo, on the map", "")]
+
+
+def test_a_name_and_a_word_are_coloured_by_what_they_are():
+    page = _set(_doc('<p><rs ref="place:markovo">M</rs> <foreign corresp="#word-anqa-1">x'
+                     "</foreign></p>"))["ch-i.xhtml"]
+    assert [a.get("class") for a in _all(page, "//h:p/h:a")] == ["ent place", "word"]
+
+
+def test_two_boxes_of_one_class_are_refused():
+    doc = _doc("<p>a</p>")
+    stand = doc.find(T + "standOff")
+    stand.append(etree.fromstring(f'<listPlace xmlns="{TEI_NS}" type="place"/>'))
+    with pytest.raises(xhtml.Unknown, match="place"):
+        back.entity_parts(doc, {}, {})
 
 
 # ------------------------------------------------------------------------- where it is said
@@ -254,7 +297,9 @@ def test_the_whole_book_is_set_and_every_link_lands(name):
     held = {i for c in ids.values() for i in c}
     want = {e.get(XML_ID) for e in doc.iter(T + "entry", T + "person", T + "org", T + "place")}
     assert want <= held
-    words = lambda el: {w.strip(".,[]()") for w in " ".join(el.itertext()).split()}
+    # A map's caption is its picture's `alt`.
+    words = lambda el: {w.strip(".,[]()") for w in " ".join(
+        [*el.itertext(), *el.xpath(".//@alt")]).split()}
     for box in doc.find("t:standOff", NS):
         for geo in list(box.iter(T + "geo")):
             geo.text = ""

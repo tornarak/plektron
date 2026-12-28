@@ -11,6 +11,7 @@ A rule takes the page being set and the element, and answers with markup.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
@@ -86,7 +87,16 @@ def split(doc) -> list[Part]:
     if loose and parts:
         parts[-1].el.extend(loose)
     if back is not None:
-        parts += [_part(el) for el in back if el.get("type") == "annotations"]
+        for box in _kids(back):
+            if box.get("type") == "annotations":      # each notice and supplement a page
+                head, *notes = _kids(box)
+                if stray := [k for k in notes if name_of(k) != "div"]:
+                    raise Unknown(f"<{name_of(stray[0])}> outside every annotation", stray[0])
+                if name_of(head) != "head":
+                    raise Unknown(f"<{name_of(head)}> where the annotations' heading is", head)
+                parts += map(_part, notes)
+            elif box.get("type") != "lexicon":        # `back.lexicon_parts` cuts that
+                raise Unknown(f"no rule for back matter of the type {box.get('type')}", box)
     names = [p.name for p in parts]
     if twice := {n for n in names if names.count(n) > 1}:
         raise ValueError(f"two parts of the book would be {', '.join(sorted(twice))}")
@@ -152,6 +162,8 @@ class Places:
         self.names = leaf_names(doc)
         self.marks: dict[str, list[str]] = {}
         self._file: dict[str, str] = {}
+        #: What a link to an entry is classed: by the kind of thing, or as a word.
+        self.classes: dict[str, str] = {}
         for part in parts:
             for ref in part.el.iter(_T + "ref"):
                 note = (ref.get("target") or "")[1:]
@@ -164,6 +176,10 @@ class Places:
             for el in part.el.iter(etree.Element):
                 if el.get(XML_ID):
                     self._file[el.get(XML_ID)] = part.name
+            for el in _kids(part.el) if part.kind in ("entities", "lexicon") else ():
+                if ident := el.get(XML_ID):
+                    self.classes[ident] = ("word" if part.kind == "lexicon"
+                                           else f"ent {ident.partition('.')[0]}")
 
     def __contains__(self, target: str) -> bool:
         return target.removeprefix("#") in self._file
@@ -253,8 +269,13 @@ class Page:
         return f'<a{attrs(el, cls)}{more} href="{href}">{body}</a>'
 
     def level(self, el) -> int:
-        """The rank of a heading standing in `el`: how many headed divisions hold it."""
-        n = sum(1 for d in el.iterancestors(_T + "div") if d.find(_T + "head") is not None)
+        """The rank of a heading standing in `el`: how many headed divisions of this page
+        hold it."""
+        n = 0
+        for d in el.iterancestors(_T + "div"):
+            n += d.find(_T + "head") is not None
+            if d is self.part.el:
+                break
         return min(max(n, 1), 6)
 
     def letter(self, body: Callable[[str], str]) -> str:
@@ -333,7 +354,7 @@ def _named(page: Page, el) -> str:
     ref = el.get("ref")
     if not ref or page.flat or page.in_head or _holds_a_link(el):
         return page.inline(el)
-    return page.link(el, f"#{targets.entity_id(ref)}", "ent")
+    return page.link(el, f"#{targets.entity_id(ref)}", f"ent {ref.partition(':')[0]}")
 
 
 def _foreign(page: Page, el) -> str:
@@ -360,7 +381,8 @@ def _ref(page: Page, el) -> str:
     if el.get("type") == "note":
         return page.link(el, target, "noteref",
                          more=' epub:type="noteref" role="doc-noteref"')
-    return page.link(el, target, "xref" if target.startswith("#") else "ext")
+    entry = page.places.classes.get(target.removeprefix("#"))
+    return page.link(el, target, entry or ("xref" if target.startswith("#") else "ext"))
 
 
 def _hi(page: Page, el) -> str:
@@ -478,9 +500,12 @@ def _gap(page: Page, el) -> str:
 
 def picture_name(url: str) -> str:
     """The file a `<graphic>` is in the EPUB, by the last of its address:
-    `…/fig/1-049/002.png` → `img/fig-1-049-002.jpg`."""
-    stem = urlsplit(url).path.rpartition(".")[0]
-    return "img/" + re.sub(r"[^a-z0-9_-]", "-", "-".join(stem.split("/")[-3:]).lower()) + ".jpg"
+    `…/fig/1-049/002.png` → `img/fig-1-049-002.jpg`. A long one, as an escaped Cyrillic
+    title is, is cut and told apart by a hash: a filesystem takes 255 bytes of name."""
+    stem = "-".join(urlsplit(url).path.rpartition(".")[0].split("/")[-3:]).lower()
+    if len(stem) > 80:
+        stem = f"{stem[:60]}-{hashlib.sha256(url.encode()).hexdigest()[:12]}"
+    return "img/" + re.sub(r"[^a-z0-9_-]", "-", stem) + ".jpg"
 
 
 def _figure(page: Page, el) -> str:
@@ -608,7 +633,7 @@ def _annotation(page: Page, el) -> str:
     title, its summary, and the way to the whole. Boxed, so it is not taken for the book."""
     kind = el.get("type")
     title, *summary = _kids(el)
-    whole = page.link(etree.Element("x"), el.get("target"), "made", f"The whole {kind}")
+    whole = page.link(etree.Element("x"), el.get("target"), "made", "Read more")
     return (f'<aside class="{kind}"><p class="title">{page.inline(title)}</p>'
             f'{"".join(page.set(k) for k in summary)}<p class="whole">{whole}</p></aside>')
 
@@ -647,7 +672,7 @@ def _record(page: Page, el) -> str:
         lines.append(f'<p class="also">{made("Also ")}{_joined(page, names[1:])}</p>')
     if work := _work(page, el):
         lines.append(f'<p class="work">{work}</p>')
-    see = []
+    see, shown = [], []
     for k in _kids(el):
         kind = k.get("type")
         if k in names or (name_of(el) == "bibl" and name_of(k) in _OF_A_WORK):
@@ -666,11 +691,26 @@ def _record(page: Page, el) -> str:
             lines.append(_said(page, k, _LINES[kind]))
         elif kind == "gloss":
             lines.append(f'<div class="gloss">{page.inline(k)}</div>')
+        elif kind in ("picture", "map"):
+            shown.append(_shown(page, k, plain(names[0])))
         else:
             raise Unknown(f"no rule for a <note> of the type {kind}", k)
     if see:
         lines.append(f'<p class="see">{made("Elsewhere: ")}{", ".join(see)}</p>')
+    lines[1:1] = shown                    # under the name, beside what is said of it
     return f'<section{attrs(el, "entry")}>{"".join(lines)}</section>'
+
+
+def _shown(page: Page, note, name: str) -> str:
+    """An entry's picture with its credit, or its map, which its name says all of."""
+    fig, = _kids(note)
+    graphic, says = _kids(fig)
+    chart = note.get("type") == "map"
+    alt = " ".join((plain(says) if chart else name).split())
+    credit = "" if chart else f"<figcaption>{page.inline(says)}</figcaption>"
+    return (f'<figure class="{"map" if chart else "portrait"}">'
+            f'<img src="{escape(picture_name(graphic.get("url")))}" alt="{escape(alt)}"/>'
+            f"{credit}</figure>")
 
 
 def _work(page: Page, el) -> str:

@@ -827,7 +827,7 @@ It decides nothing: where two pages do not meet it leaves them and says so in
 `xhtml.py` cuts it into parts and sets each as XHTML, `back.py` makes the entries, the
 lexicon and the place index, and `package.py` the contents, the file and EPUBCheck's
 verdict. **Those three are given the document and import no store** (`test_epub.py`);
-`make.py` alone knows the text's folder, and finds the pictures, the cover and the date.
+`make.py` alone knows the text's folder, and finds the pictures, the maps, the cover and the date.
 
 **`word_cards.py`** — what a native word's card says, off the dictionary's rows: the site's
 card and `tei_book`'s lexicon entry are one reading.

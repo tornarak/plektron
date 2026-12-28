@@ -930,6 +930,8 @@ def _new(body: dict, root: Path) -> dict:
 
 #: The widths an annotation's picture is served at: the block's, and the lightbox's.
 ANNOTATION_IMAGE_WIDTHS = (800, 1920)
+#: The widths an entity's own file is served at: the card's, and the lightbox's.
+ENTITY_IMAGE_WIDTHS = (330, 1920)
 
 
 def annotation_picture(rec: dict, base: str = BASE) -> dict | None:

@@ -1,10 +1,10 @@
 """An entity's picture: which one, from where, and under what licence.
 
-**The bytes are Wikimedia's and stay there.** The card hotlinks a Commons thumbnail; the
-repository holds `edition/entity-images.json`, the ledger of which file each picture is
-and what the reader must be told about it: author, licence, the file's own page. It is
-derived but tracked, since its source is outside the repo; `tools/entity_images.py`
-writes it.
+**The bytes are Wikimedia's and stay there.** The card hotlinks a Commons thumbnail, and an
+EPUB, which cannot, is made with copies no repository holds (`kept`). The repository holds
+`edition/entity-images.json`, the ledger of which file each picture is and what the reader
+must be told about it: author, licence, the file's own page. It is derived but tracked,
+since its source is outside the repo; `tools/entity_images.py` writes it.
 
 **Two ranks, and the card says which.** A picture reached through the entry's own `link:
 wikidata:Q…` is Wikidata's P18 for that item: `#mz` and no better, since nobody here
@@ -28,6 +28,10 @@ from urllib.parse import quote
 from .layout import shared
 
 LEDGER = "edition/entity-images.json"
+#: The copies of Commons' files an EPUB is made with. Derived and ignored:
+#: `tools/entity_images.py --keep` fetches them, and nothing else here goes out for one.
+KEPT = "cache/commons"
+KEPT_WIDTH = 500
 
 #: The classes that get a picture, applied at render from the entry's current class.
 #: Never `being:`: a spirit or a disease is filed under an editorial reading (`iteˊyun` at
@@ -158,8 +162,18 @@ def resolve(rec: dict, ledger: dict) -> dict | None:
     row = ledger["files"].get(f)
     if not row:
         return None
-    full = f"{_FILEPATH}{quote(unicodedata.normalize('NFC', f))}?width={LIGHTBOX}"
-    return {**row, "file": f, "source": source, "full": full}
+    return {**row, "file": f, "source": source, "full": full_url(f)}
+
+
+def full_url(f: str, width: int = LIGHTBOX) -> str:
+    """Where Commons serves the file `f` at `width`, or at its own if that is less."""
+    return f"{_FILEPATH}{quote(unicodedata.normalize('NFC', f))}?width={width}"
+
+
+def kept(row: dict, root: Path = Path(".")) -> Path:
+    """Where the copy of a ledger row's file is that an EPUB holds, which a reader opens
+    with no network. By the file's sha1, so one changed on Commons is asked for again."""
+    return shared(root, KEPT) / row["sha1"]
 
 
 def audit(store: dict, ledger: dict) -> tuple[list[str], list[dict]]:

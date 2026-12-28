@@ -40,7 +40,7 @@ is made from, so what it lacks every export lacks.
 - **A place index**, alphabetical, spellings and pages, in place of the atlas.
 - **Charis SIL embedded** (OFL, whole, not subset). It lacks Greek and `□`, eight characters
   in the book, which fall to the reader's own font.
-- **Under 50 MB**: pictures as JPEG, longest side 1200 px, quality 75 (about 35 MB on a
+- **Under 50 MB**: pictures as JPEG, longest side 1200 px (an entry's, 640), quality 75 (about 35 MB on a
   sample of 50; 74 MB as they stand).
 - **EPUBCheck is the gate**: a file it finds an error in is not written, and neither is one
   where it is not installed.
@@ -67,6 +67,11 @@ is made from, so what it lacks every export lacks.
   commit's. The rulings are in no commit, so a ruling changes the file and not its date.
 - Your essays cite scans (`2-003`), which a reader of the EPUB cannot look up. They link, and
   show the printed page instead.
-- The pictures on the site's entity cards stay on the site.
+- An entry shows the picture its card does on the site, with its credit, and the map drawn
+  for its link preview; the TEI names both (the editor's ruling, 2026-12-27, over my call to
+  leave them out). Commons' pictures are fetched once into a folder git ignores.
+- Each notice and supplement is a page of its own, and a block leads to it with "Read more"
+  (the editor's, 2026-12-27).
+- Links take the site's light colours by what they lead to (the editor's, 2026-12-27).
 - Page 10's printed alphabet key goes in with the two lists. It was missing in the same way,
   and it is what says how every native form is read.

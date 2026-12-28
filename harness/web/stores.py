@@ -558,7 +558,7 @@ def _joined_key(root: Path) -> bytes:
         _keyed(root, ANNDIR, _annotation_files(root)),
         _ruled(root, "figure_number", "reference_here"),
         stamp([Path(root) / CORPUS_HEADER, *_runs_files(root), *_fig_files(root),
-               *_split_files(root)])])
+               *_split_files(root), *_ledger_files(root), *_geo_files(root)])])
 
 
 @lru_cache(maxsize=4)
@@ -578,10 +578,12 @@ def tei_book(root: Path) -> bytes:
 
 @listing
 def _picture_files(root: Path) -> list[Path]:
-    """Every picture an EPUB may hold: the crops, the editor's own over them, and what the
-    text and its workspace keep from outside the book."""
+    """Every picture an EPUB may hold but the maps: the crops, the editor's own over them,
+    what the text and its workspace keep from outside the book, and the copies of
+    Commons'."""
     at = [Path(root) / figures.CROPDIR, Path(root) / figures.FIG_IMG,
-          Path(root) / "edition" / "images", shared(root, "edition/images")]
+          Path(root) / "edition" / "images", shared(root, "edition/images"),
+          shared(root, pictures.KEPT)]
     return sorted({p for d in at for p in d.glob("*")})
 
 
