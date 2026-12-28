@@ -174,7 +174,7 @@ def register(cli):
     g = group(cli, "reading", "turning a page's scan into its lines of text: deal the "
               "pages out, look, look up, write, check, accept",
               sections=("Handing out", "Looking", "Looking up", "Writing", "Checking",
-                        "Accepting"), section="The passes")
+                        "Accepting"))
 
     def adder(section):
         return lambda name, **kw: action(

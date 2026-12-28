@@ -39,8 +39,7 @@ def register(cli):
     g = group(cli, "ruling", "the rulings database: every judgement about the book, "
               "each row saying who made it and who has read it over, and every question "
               "the text leaves open for one",
-              sections=("The pass", "The editor's answers", "The database"),
-              section="The passes")
+              sections=("The pass", "The editor's answers", "The database"))
     commit = lambda p, what: opt(p, "--commit", is_flag=True, help=f"{what}; report otherwise")
     by = lambda p: opt(p, "--by", required=True, metavar="WHO",
                        help="whose rows these are: `model:NAME`, or `ed` for the editor's own, "

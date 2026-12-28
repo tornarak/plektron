@@ -15,8 +15,7 @@ from ._common import action, add_all, add_jobs, arg, group, out
 def register(cli):
     g = group(cli, "views", "the derived trees git does not carry — the "
               "scan farms and the segmenter's blotted rasters: what state "
-              "each is in, and one command to rebuild them",
-              section="Whole-corpus")
+              "each is in, and one command to rebuild them")
 
     p = action(g, "check", run_check,
                help="one row per named derived tree: whether it exists, "

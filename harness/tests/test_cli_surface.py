@@ -553,3 +553,21 @@ def test_the_progress_paragraph_names_every_pooled_action():
         "these actions take --jobs and the VERBS.md progress paragraph does not "
         f"name them, so it does not say whether they spawn threads or "
         f"processes: {sorted(missing)}")
+
+
+def test_the_help_the_reference_and_the_pipeline_go_step_by_step_in_one_order():
+    """A command is looked for where its step is, in whichever of the three is open."""
+    from harness.cli._common import STEPS
+    groups = [g for _, gs in STEPS for g in gs]
+    assert list(build_parser().commands) == groups
+    text = VERBS_MD.read_text(encoding="utf-8")
+    assert re.findall(r"(?m)^## ([a-z]+)$", text) == groups
+    for step, gs in STEPS:
+        assert f"| {step} | {', '.join(f'`{g}`' for g in gs)} |" in text
+    pipeline = (VERBS_MD.parent.parent / "docs/pipeline.md").read_text(encoding="utf-8")
+    stages = re.findall(r"(?m)^### (\d+)\. (.+)$", pipeline)
+    assert [int(n) for n, _ in stages] == list(range(1, 12))
+    assert [int(s.split(".")[0]) for s, _ in STEPS[:-1]] == list(range(1, 12))
+    for n, _ in stages:                      # each opens with what to run
+        body = pipeline.split(f"\n### {n}. ")[1].split("\n### ")[0]
+        assert re.search(r"\*\*(By hand|By rule|With agents|The machine first)", body[:260]), n

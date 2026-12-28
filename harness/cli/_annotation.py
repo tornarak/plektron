@@ -36,8 +36,7 @@ def register(cli):
               "the editor's own voice over the book — a `notice` above what it "
               "attaches to, a `supplement` below — each attached to pages, ToC "
               "sections or entities. The class is the placement, and `status` "
-              "gates whether an annotation attaches to anything at all",
-              section="Apparatus and reports")
+              "gates whether an annotation attaches to anything at all")
 
     p = action(g, "new", run_new,
                help="scaffold an annotation at status: proposed. Nothing mints "

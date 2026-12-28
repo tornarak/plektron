@@ -15,7 +15,7 @@ from ._common import action, arg, group, opt, out, page_refs, refs_arg
 def register(cli):
     g = group(cli, "translation", "the English translation of a non-English "
               "text: the translator's input, what is left to translate, and the "
-              "gate on edition/translations/", section="The passes")
+              "gate on edition/translations/")
 
     p = action(g, "units", run_units,
                help="the translator's input: each translatable block of a page's "

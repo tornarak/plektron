@@ -10,7 +10,7 @@ from ._common import action, arg, group, opt, out, page_refs, refs_arg
 
 def register(cli):
     g = group(cli, "text", "the one text of a book, built from its lines: read it, "
-              "and check it against them", section="The passes")
+              "and check it against them")
     p = action(g, "show", run_show,
                help="the page's text as built: a row per block, words joined and "
                "corrections applied. Writes nothing")

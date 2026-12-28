@@ -6,7 +6,11 @@ in the skills. Under the table is the design reasoning behind the stages that ar
 text whose PDFs carry their own OCR layer enters at stage 3's result by `harness lines import`
 instead; that, and everything else a second text added, is `docs/multitext.md`'s.
 
-Each stage reads what the stages above it made; 5, 6 and 7 are the one loop. "Look again"
+Each stage reads what the stages above it made; 5, 6 and 7 are the one loop. The commands of
+each are its own groups, in the same order in `harness --help` and `harness/VERBS.md`, and
+each stage below opens with what to run: **by hand**, for a person with no model, and **with
+agents**, for a session that sends them out. Either can take any page from the other, and a
+person's word stands over an agent's. "Look again"
 says what a change to that stage's result puts in doubt.
 
 | stage | needs | makes | takes for granted | the editor | look again |
@@ -16,17 +20,21 @@ says what a change to that stage's result puts in doubt.
 | 3. Lines | painted rasters | line boxes with fixed ids; a rough reading | lines run straight across; the recognizer knows no notation | nothing | **every decision on that page**: they are keyed by line |
 | 4. Zones | painted rasters, lines | labelled bands | seven labels are enough; the page looks like *The Chukchee*'s, the only book the model has seen | corrects them, or lets them stand unreviewed | paragraphs, notes, block decisions |
 | 5. Reading | 2 to 4, the scan, a second witness if there is one | each line as printed, and beside it what only the page can tell: a misprint, a spelling that is meant, what the page says of a word | the notation is written down, every letter with a key | answers the lines two readers left in doubt; any new letter | every decision that saw the line |
-| 6. The text | 5, and every decision in 7 that bears on how it reads | one text a book, and its keys | notes are at the foot under raised marks; the page number is in the running title | hyphens nothing settles; misprints | 7 to 9 where a word changed |
-| 7. Decisions | 6, the scan | rows: languages, meanings, entities, bands, page joins | native forms can be told by their notation; the languages are on our list | ratifies, or leaves proposed | 6 for its page and the pages beside it; for a word decided everywhere, each page that has it |
-| 8. The page | 6 and 7 | the TEI, by rule | nothing new: it only joins | nothing | 9 |
-| 9. English | 8, if the book is not in English | the translation, block by block | the block is the unit | reads it, or leaves it marked as a model's | the reading view |
+| 6. The text | 5, and every decision in 7 that bears on how it reads | one text a book, and its keys | notes are at the foot under raised marks; the page number is in the running title | hyphens nothing settles; misprints | 7 to 10 where a word changed |
+| 7. Rulings | 6, the scan | rows: languages, meanings, which entity a name is, bands, page joins | native forms can be told by their notation; the languages are on our list | ratifies, or leaves proposed | 6 for its page and the pages beside it; for a word decided everywhere, each page that has it |
+| 8. Entries | 6 and 7 | an entry for each person, place, people, creature and work the book names; a note on a word; a notice over a passage | a spelling means one thing wherever it stands, unless its entry says otherwise | ratifies each | 7 where a name now has two owners; 9 on every page that has it |
+| 9. The page | 6, 7 and 8 | the TEI, by rule | nothing new: it only joins | nothing | 10 and 11 |
+| 10. English | 9, if the book is not in English | the translation, block by block | the block is the unit | reads it, or leaves it marked as a model's | 11 |
+| 11. The edition | 8, 9 and 10 | the reading view, the book in one file, the public site | nothing new: it only shows | reads it | nothing |
 
 **5, 6 and 7 go round.** The words of an accepted page are what the next reader looks up,
 and what is settled about a word is shown to them. A page join, a hyphen, a misprint, a run-over note, a band or a
 language can change how the text reads, and the text is what the next decision is made on.
 The text is built by rule, so going round costs a rebuild and no reading.
 
-Training a model is beside the stages, not one of them. The reading view shows 8 and 9.
+Training a model is beside the stages, not one of them (`harness train`, the `/train-…`
+skills). So are the commands that serve any stage: `corpus state`, which says how far each
+page has got and what to run next, `find`, `views`, `agents` and `verbs`.
 
 **Between stages:** some pages are opened beside the scan, by the stage's own rules in
 `/take-on-a-volume`. **For a new book, "takes for granted" is the checklist**: each entry is
@@ -37,16 +45,29 @@ book's `volume.md`. A stage whose assumption fails is changed, not worked around
 
 ### 1. Cut the scans
 
-`docs/rasters.md`.
+**By rule, the same either way**: `scans extract --commit`, then `scans check`, and look at a
+few pages from each part. Nothing in it is a judgement. `docs/rasters.md`.
 
 ### 2. Leaves
 
-`/read-leaves` with agents, `harness leaf edit` by hand, or both on the one book. Agents' boxes
+**By hand** `leaf edit`: the whole book as a contact sheet, each leaf's kind a key, its
+pictures and captions drawn on it. **With agents** `/read-leaves`: `leaf queue`, `leaf accept`,
+`leaf twice`; `leaf doubts` is what is left, and `leaf answer` or the same screen settles it.
+
+Either may do the whole book, or part of it. Agents' boxes
 and captions stand unreviewed; a leaf leaves the text when two of them, or the editor, say it
 is not text (`docs/decisions.md`, "A leaf leaves the text on two witnesses, and no question
 holds a page").
 
 ### 3. Lines
+
+**The machine first**: `lines predict`, with `zones predict` beside it. Then its lines and its
+zones are put right together, since the fault that needs a line cut is seen while zoning.
+**By hand** in `zones edit`, on its line track (`w`): add one it missed, give one a new box,
+split one run across two columns, put them in the order they are read, or say a mark is no
+type. **With agents** the zone reviewers do it in the same look (`/review-zones`). One line at a
+time, at any stage: `lines add`, `split`, `move`, `box`, `omit`, `--by ed` or `--by model:NAME`.
+On a page of checked text, only the editor's go in. `lines gaps` lists print in no line.
 
 **Lines + recognition, one pass** — `harness lines predict` → `mz/ocr/`. `blla`
 finds baselines off `scans/w-figs-blotted/`, the same raster `zones predict`
@@ -141,6 +162,13 @@ check --ink` reaches from the other side.
 
 ### 4. Zones
 
+**By hand** `zones edit`: with no page named it opens on what is asked, or, with nothing asked,
+on the pages nobody has finished; saving a page makes all of it the editor's. **With agents**
+`/review-zones`: `zones queue`, `zones accept`, `zones twice`; `zones doubts` is what is left.
+A doubt is answered on the page, or by `zones answer`, which makes that one thing the editor's
+and leaves the rest an agent's; a question that came up all over the book is answered once
+(`zones settle`), and its rule is written where the next reviewer reads it.
+
 **Zoning** — this project's own segmenter (`harness zones predict` →
 `mz/zones/`), corrected in the editor into `gt/zones/`, or by review agents, lines and
 all, into `llm/zones/` (`zones accept`, `/review-zones`). **These
@@ -150,7 +178,10 @@ they replaced had none and existed only to impose a reading order.
 
 ### 5. Reading
 
-`/rebuild-groundtruth`, or the text's own reader; the contract is the reading agent's.
+**By hand** `reading edit PP-NNN`, every line beside its cut of the scan, from the recognizer's
+draft or from any later state of it; a page finished there is checked text, in `gt/ocr/`.
+**With agents** `/rebuild-groundtruth`, or the text's own reader; the contract is the reading
+agent's:
 
 1. A reader types each line as printed (`reading set`), mistakes included, and notes beside it
    what only the page can tell. `reading check` asks about a new form a letter or a mark away
@@ -162,21 +193,23 @@ they replaced had none and existed only to impose a reading order.
 5. What is left is the editor's: `reading edit` puts each question beside its cut of the scan,
    and `reading doubts` lists them plainly. A line answered becomes `#ed`, and no other.
 
-Nobody need go through a page. **By hand** the whole step is the same screen, `reading edit
-PP-NNN`: every line of the page beside its cut of the scan, from the recognizer's draft or from
-any later state of it; a page finished there is checked text, in `gt/ocr/`. The reasoning is
+Nobody need go through a page. The reasoning is
 `docs/superpowers/specs/2026-12-27-reading-and-rulings-design.md`.
 
 ### 6. The text
 
-`docs/text.md`.
+**By rule, the same either way**: it is built from the lines each time it is read. `text show`
+is a page of it, `text grep` searches every book's, `text check` is its gate. `docs/text.md`.
 
-### 7. Decisions
+### 7. Rulings
+
+**By hand** `ruling edit`: every open question of the pages named, one after another.
+**With agents** `/rule-pages`: `ruling queue`, `ruling review`, `ruling twice`, over the lists
+`ruling open` makes; `ruling doubts` is what is left, and `ruling answer` or the same screen
+settles it.
 
 What a page's reader settles lands with the page. What the text alone settles is two agents'
-work off automatic lists, the layout agent's and the word agent's, every row read over by a
-coordinator (`/rule-pages`). What they doubt, and anything else still open, the editor answers in
-the rulings screen (`ruling edit`), which is also the whole step by hand.
+work, the layout agent's and the word agent's, every row read over by a coordinator.
 
 **Rulings and structure patches** — what no rule decides, answered once in a
 store keyed by what it judges and joined by `tei generate` on every run
@@ -248,6 +281,15 @@ that is a name, a figure reference scoped to the wrong plate, an English OCR
 slip — is found only by a worklist built for it (`docs/decisions.md`, the same
 entry).
 
+### 8. Entries
+
+**By hand** `entity new`, then the gloss in any editor, `entity alias` and `entity locate`;
+`lexicon new` for a note on a word, `annotation new` for one over a passage. **With agents**
+`/curate-entities`, the same commands. Either way an entry is `proposed` until the editor
+ratifies it (`entity ratify`, or its card in the reading view). `entity check`,
+`lexicon check` and `annotation check` are the gates; `geo verify` reports a shape that does
+not fit its entry.
+
 **Annotation** — a store the generator consults, not a pass over finished
 TEI. `edition/entities/` holds one markdown record per entity; `tei generate`
 links the unambiguous forms by rule at `#mz`, a form several ratified entries
@@ -276,7 +318,10 @@ species list, the D-PLACE linkage — which are derivable from the stores plus
 the generated TEI and want an ordering nothing has yet chosen. `docs/edition.md`
 owns the store and the rule; `bd list -l entities` is what is left.
 
-### 8. The page
+### 9. The page
+
+**By rule, the same either way**: `tei generate`, then `tei validate`. Nobody edits a page:
+what is wrong with one is put right in the stage that said it, and the page is built again.
 
 **Generation** — `harness tei generate` → `tei/`, by rule and no model.
 Paragraph boundaries come from the keyed `MainZone-P`/`MainZone-Continued`
@@ -340,7 +385,11 @@ them apart; language is a judgement no inventory-mark detector can make. Where
 no ruling answers one, the page carries a comment naming the question, rebuilt
 with the page, and the set of those comments is stage 7's worklist.
 
-### 9. English
+### 10. English
+
+**With agents** `/translate-materials`. **By hand** there is no screen yet: a draft is a file,
+`review/PP-NNN/translation.json`, written off `translation units` and installed by
+`translation put`. `translation note` puts the editor's own note in it.
 
 **Translation** — the 1900 *Materials* only, Russian into English.
 `translation units` cuts a page's TEI into blocks keyed by digest, the
@@ -348,7 +397,10 @@ with the page, and the set of those comments is stage 7's worklist.
 `translation put` gates the draft and installs it in `edition/translations/` at `#llm`, and `translation pending` is the worklist (`/translate-materials`).
 `docs/multitext.md`, "The English translation", owns it.
 
-### Beside the stages
+### 11. The edition
+
+**By rule, the same either way**: `edition serve` to read it, `tei book` for the one file,
+`site build` for the public site.
 
 **Compilation** — `harness tei book` joins a text's pages into one TEI document,
 `tei/book.xml` (derived, ignored), and the site serves the same as `/STEM.xml`. The

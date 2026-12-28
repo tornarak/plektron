@@ -17,7 +17,7 @@ from ._common import action, arg, group, opt, out, page_refs, refs_arg, verdict
 
 def register(cli):
     g = group(cli, "leaf", "what is on each leaf, before anything is read: its kind, its "
-              "pictures and its captions, off the scan by a model", section="The passes",
+              "pictures and its captions, off the scan by a model",
               sections=("The pass", "Into the text", "The editor's", "The segmenter"))
 
     p = action(g, "queue", run_queue, section="The pass",

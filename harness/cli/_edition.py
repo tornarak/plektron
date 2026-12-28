@@ -28,9 +28,7 @@ def register(cli):
     g = group(cli, "edition",
               "the reading view: the edition's TEI in two columns with a stack of "
               "entity, note and scan cards beside it, plus the encyclopedia and "
-              "its audit queue",
-              # Not "The passes": a view over everything at once, not a pass over pages.
-              section="Whole-corpus")
+              "its audit queue")
 
     p = action(g, "serve", run_serve, pageable=False,
                help="open the reading view in a browser: every page `tei "

@@ -29,8 +29,7 @@ def register(cli):
     g = group(cli, "lexicon", "the edition lexicon — one entry per Tier-1 form "
               "an editor has written a note about — plus the frequency reports "
               "over the native corpus and the term<->gloss dictionary from "
-              "tei/",
-              section="Apparatus and reports")
+              "tei/")
     add = lambda name, fn, **kw: action(g, name, lambda a: _emit(a, fn), **kw)
 
     p = action(g, "misses", run_misses,

@@ -67,6 +67,7 @@ from . import (
 )
 from ._common import (
     CONTEXT,
+    STEPS,
     _actions,
     _Group,
     check_renamed,
@@ -77,9 +78,8 @@ from ._common import (
     walk_surface,
 )
 
-GROUPS = (_tei, _text, _leaf, _lines, _zones, _reading, _lexicon, _ruling, _entity,
-          _annotation, _geo, _edition, _site, _find, _corpus, _scans, _views, _train, _agents,
-          _translation, _verbs)
+#: In the order of the process (`STEPS`).
+GROUPS = (_scans, _leaf, _lines, _zones, _reading, _text, _ruling, _entity, _lexicon, _annotation, _geo, _tei, _translation, _edition, _site, _corpus, _find, _views, _train, _agents, _verbs)
 
 
 def build_parser() -> click.Group:
@@ -99,8 +99,7 @@ def build_parser() -> click.Group:
                       params=globals_params(),
                       constraints=[exclusive("json", "toon")],
                       invoke_without_command=True, no_args_is_help=False)
-    # The three sections are the ones this repo's own docs draw.
-    for title in ("The passes", "Apparatus and reports", "Whole-corpus"):
+    for title, _ in STEPS:
         cli.add_section(cloup.Section(title))
     for mod in GROUPS:
         mod.register(cli)

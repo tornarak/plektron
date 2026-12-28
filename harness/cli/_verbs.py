@@ -11,8 +11,7 @@ from ._common import action, arg, group, out
 
 def register(cli):
     g = group(cli, "verbs", "the CLI's own reference, one entry at a time — "
-              "what an action does, reads, writes, and what its exit code means",
-              section="Apparatus and reports")
+              "what an action does, reads, writes, and what its exit code means")
 
     p = action(g, "show", run_show,
                help="one action's entry from VERBS.md (`verbs show reading zoom`), a "

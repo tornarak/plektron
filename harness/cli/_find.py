@@ -21,8 +21,7 @@ from ._common import action, arg, group, opt, out
 def register(cli):
     g = group(cli, "find", "apparatus lookups — ToC entries by heading "
               "or by folio, and the works in edition/authorities.json a "
-              "citation might name",
-              section="Apparatus and reports")
+              "citation might name")
 
     p = action(g, "toc", run_toc,
                help="ToC entries whose title matches a heading you've read "

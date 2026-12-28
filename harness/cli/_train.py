@@ -28,8 +28,7 @@ from ._zones import DECODE_HELP, DEVICE_HELP, MODEL_HELP
 def register(cli):
     g = group(cli, "train", "train, score and install this project's models — "
               "the zone segmenter, the figure segmenter and the text "
-              "recognizer, one track each",
-              section="Whole-corpus")
+              "recognizer, one track each")
 
     p = action(g, "mark", run_mark, pageable=False, help="put each named page in the "
                "track's `train` or `eval` list. What a leaf is, plate or blank or text, "

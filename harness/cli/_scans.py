@@ -28,8 +28,7 @@ def register(cli):
               "the source rasters: the geometry the PDFs declare, what "
               "`scans/` actually holds, and the swap that installs a re-cut "
               "tree together with every coordinate keyed to it",
-              sections=("Building the tree", "What the rasters are"),
-              section="Whole-corpus")
+              sections=("Building the tree", "What the rasters are"))
 
     p = action(g, "extract", run_extract, section="Building the tree",
                help="read the PDFs' own embedded layers and derive each page's "

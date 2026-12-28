@@ -16,8 +16,7 @@ def register(cli):
     g = group(cli, "geo",
               "the compiled shape store in edition/geo/ — watersheds, language "
               "areas and the coastline the atlas draws — and the geometry "
-              "checked against the hierarchy a human authored",
-              section="Apparatus and reports")
+              "checked against the hierarchy a human authored")
 
     action(g, "list", run_list,
            help="every shape in the store, with the entity that claims it — and "

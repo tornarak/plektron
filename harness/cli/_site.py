@@ -15,8 +15,7 @@ from ._common import JOBS_HELP_CRAWL, action, add_jobs, arg, group, opt, out
 def register(cli):
     g = group(cli, "site",
               "the public site: every text a `project.json` declares published, "
-              "under the landing page",
-              section="Whole-corpus")
+              "under the landing page")
 
     p = action(g, "build", run_build,
                help="write the public site to OUT: `index.html`, the landing page, "

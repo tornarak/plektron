@@ -43,8 +43,7 @@ from ._common import (
 def register(cli):
     g = group(cli, "agents", "cache telemetry over a dispatched batch — "
               "whether the siblings shared a prefix, and what the fan-out "
-              "actually paid for it",
-              section="Apparatus and reports")
+              "actually paid for it")
 
     p = action(g, "usage", run_usage,
                help="per-agent cache reads and writes for the most recent "

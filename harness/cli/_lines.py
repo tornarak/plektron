@@ -81,7 +81,7 @@ def _store_dir(a) -> str:
 def register(cli):
     g = group(cli, "lines", "the printed lines of a page: find them and make a rough "
               "reading, look at them, and repair what was missed or misjoined",
-              sections=("Finding", "Looking", "Repairing"), section="The passes")
+              sections=("Finding", "Looking", "Repairing"))
 
     def adder(section):
         return lambda name, **kw: action(

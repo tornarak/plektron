@@ -172,8 +172,26 @@ def _namespace(ctx, group_name: str, action_name: str, kw: dict, anywhere: bool 
     return a
 
 
+#: The process, and the groups of each step of it (`docs/pipeline.md`): the order of
+#: `harness --help` and of `VERBS.md`.
+STEPS = (
+    ("1. Scans", ("scans",)),
+    ("2. Leaves", ("leaf",)),
+    ("3. Lines", ("lines",)),
+    ("4. Zones", ("zones",)),
+    ("5. Reading", ("reading",)),
+    ("6. The text", ("text",)),
+    ("7. Rulings", ("ruling",)),
+    ("8. Entries", ("entity", "lexicon", "annotation", "geo")),
+    ("9. The page", ("tei",)),
+    ("10. English", ("translation",)),
+    ("11. The edition", ("edition", "site")),
+    ("At any step", ("corpus", "find", "views", "train", "agents", "verbs")),
+)
+
+
 def group(cli: cloup.Group, name: str, help: str,
-          sections: tuple[str, ...] = (), section: str | None = None) -> cloup.Group:
+          sections: tuple[str, ...] = ()) -> cloup.Group:
     """One tier-1 group. A bare `harness zones` refuses, as a bare `harness` does.
 
     `sections` names the headings a group's actions are listed under, in order. **Only
@@ -184,7 +202,7 @@ def group(cli: cloup.Group, name: str, help: str,
                     params=globals_params(), callback=lambda **_: None)
     for title in sections:
         g.add_section(cloup.Section(title))
-    cli.add_command(g, section=_section(cli, section))
+    cli.add_command(g, section=_section(cli, next(t for t, gs in STEPS if name in gs)))
     return g
 
 

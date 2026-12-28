@@ -71,8 +71,7 @@ def register(cli):
               "clicks per zone, x taken from config/zones.json and "
               "never from the pointer — plus the segmenter trained on it",
               sections=("The segmenter", "The review pass", "Into the text",
-                        "The editor's", "The store"),
-              section="The passes")
+                        "The editor's", "The store"))
 
     def store_flag(p):
         return opt(p, "--store", type=click.Choice(("gt", "mz")), default=None,

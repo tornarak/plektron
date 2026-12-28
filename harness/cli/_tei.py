@@ -38,8 +38,7 @@ def register(cli):
     g = group(cli, "tei", "the edition's TEI: built by rule from the stores "
               "and their rulings, the gates on it, structural ids, and the "
               "seam state",
-              sections=("The edition", "Structure", "Seam state"),
-              section="The passes")
+              sections=("The edition", "Structure", "Seam state"))
 
 
     p = action(g, "generate", run_generate, section="The edition",

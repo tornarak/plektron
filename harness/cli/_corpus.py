@@ -28,8 +28,7 @@ from ._common import (
 
 def register(cli):
     g = group(cli, "corpus", "whole-corpus gates — encoding and spacing "
-              "conformance, and the figure-track reconciliation",
-              section="Whole-corpus")
+              "conformance, and the figure-track reconciliation")
 
     p = action(g, "normalize", run_normalize,
                help="NFD conformance, §2.9 spacing, and the lookalike "

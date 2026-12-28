@@ -53,8 +53,7 @@ def register(cli):
               "the encyclopedia: one markdown file per entity, keyed "
               "`class:slug`. The referent of every @ref in the corpus and the "
               "source of the alias vocabulary the TEI generator applies by "
-              "rule",
-              section="Apparatus and reports")
+              "rule")
 
     p = action(g, "new", run_new,
                help="scaffold an entry at `status: proposed`. Nothing mints an "
