@@ -1,7 +1,7 @@
 {
  "ref": "3-095",
  "proposal": "review/3-095/proposal.json",
- "saved_at": "2026-08-21T05:26:37-0400",
+ "saved_at": "2026-12-28T00:33:51-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -68,8 +68,9 @@
    "edited": false
   },
   "16": {
-   "text": "(äᵋttw-eˊrmečɪn), and is the owner of the boat. He constructs the skin boat",
-   "edited": false
+   "text": "(äᵋttw-eˊrmĕčɪn), and is the owner of the boat. He constructs the skin boat",
+   "edited": true,
+   "note": "as printed"
   },
   "17": {
    "text": "through the efforts of his own small family, that living in his house. For",

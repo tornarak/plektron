@@ -6,6 +6,7 @@ import json
 import unicodedata
 
 import pytest
+from conftest import JESUP_KEYING
 
 from harness import judgements as jd
 from harness.cli import main
@@ -23,10 +24,8 @@ def nfd(s):
 @pytest.fixture
 def root(tmp_path):
     (tmp_path / "config").mkdir(exist_ok=True)
-    for name in ("marks.json", "keying.json"):
-        src = next(p for p in (CHUKCHEE / "config" / name, CHUKCHEE.parent / "config" / name)
-                   if p.exists())
-        (tmp_path / "config" / name).write_text(src.read_text(encoding="utf-8"))
+    for src in (CHUKCHEE / "config/marks.json", JESUP_KEYING):
+        (tmp_path / "config" / src.name).write_text(src.read_text(encoding="utf-8"))
     write(tmp_path, {})
     return tmp_path
 

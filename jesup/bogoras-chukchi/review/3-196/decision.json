@@ -1,7 +1,7 @@
 {
  "ref": "3-196",
  "proposal": "review/3-196/proposal.json",
- "saved_at": "2026-08-22T19:36:54-0400",
+ "saved_at": "2026-12-28T00:31:52-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -64,8 +64,9 @@
    "edited": false
   },
   "15": {
-   "text": "shore, three years afterwards, Kɪlaˊtɪ, a Chukchee in the village of Valkaˊʟ̣ên,",
-   "edited": false
+   "text": "shore, three years afterwards, Kɪlaˊtɪ, a Chukchee in the village of Valkaˊʟên,",
+   "edited": true,
+   "note": "as printed"
   },
   "16": {
    "text": "gave me some interesting details about his return to the Anadyr. Father",

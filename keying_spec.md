@@ -134,7 +134,9 @@ text's own `config/keying.json`, with its attestation in `_why`, and widens the
 licence for that text alone; the workspace's list, and every other text's, is
 unchanged. The 1900 *Materials* license the breve on Cyrillic `у` (`ў`, a sort of
 that book's notation): *Attested:* `1-178` Кутјэ́ўт, `1-161` Кáўно. *The
-Chukchee* still refuses it, where a `ў` could only be a misread `ŭ`.
+Chukchee* still refuses it, where a `ў` could only be a misread `ŭ`. It licenses the
+breve on `e`, for one printer's error keyed as set (§2.14): *Attested:* `3-095` L16
+`eˊrmĕčɪn`.
 
 ### 2.7 Pre-reform Russian sorts (SETTLED)
 
@@ -261,7 +263,7 @@ from it is keyed as set and never retitled or demoted; `edition/toc.json` record
 the book's omissions under `editorial`. *Attested:* `2-046` `System of Winds`,
 absent from the contents at `1-009`.
 
-### 2.14 The printer's errors — key them, with one exception (SETTLED, editor ruling)
+### 2.14 The printer's errors — key them (SETTLED, editor ruling)
 
 **A printer's error is keyed as printed; `gt/ocr` never repairs the book.** It is
 a letter or a word, never a mark of punctuation — a stray mark is a blot, keyed
@@ -277,27 +279,9 @@ identity out of damage. Note the wear, class `artifact`. In English prose an
 ambiguous `f`/`t` is settled by the sense — `the wolt` has one reading — and
 wear concentrates at line ends. *Attested:* `2-154` L16 `of`.
 
-**The one exception is a contextually Tier-1 form — a gloss, a native proper
-name, a vocabulary entry — carrying what the notation does not contain at all.**
-Exactly three shapes:
-
-- a mark outside the §2.1 set (an acute over a vowel, `a` + U+0301);
-- a §2.1 mark on a base §2.6 does not license (`e` + U+0306);
-- a plainly polysyllabic form with no stress mark anywhere (§5.5).
-
-The notation is a closed set, so a form inside it that merely surprises is
-evidence, and a form outside it is a compositor's slip with no reading to
-preserve. Tier-1 glyphs are not only training data: `reading check --pool` and
-`concordance.md` measure every later reader against the store, so keying the
-slip would enter it into the evidence. **A reader keys what is set and puts the
-provision it falls outside in `note`; the correction is the adjudicator's**, a
-human act ranked `#ed`, licensed by occurrences already in `gt/ocr` and nothing
-else. Nothing catches the first shape mechanically — `unlicensed_marks` inspects
-only marks that have a licence entry — so the reader's flag is the detector. The
-second shape is the one it does catch, for that same reason: the mark carries a
-licence and the base is not on it, so `corpus normalize` reports the line before
-any reader's flag has to.
-*Attested:* `1-099` L13 `Kuvár` → `Kuvaˊr`; `3-095` L16 `eˊrmĕčɪn` → `eˊrmečɪn`.
+**A native form is no exception**: it is keyed as set, like any other printer's
+error. *Attested:* `1-099` L13 `Kuvár`; `2-073` L10 `Kuwar`; `3-095` L16
+`eˊrmĕčɪn`.
 
 ### 2.15 The lexicon key — how a ratified form is addressed (SETTLED, derived)
 
@@ -401,14 +385,15 @@ prior is applied at the raster is the reader's contract (R-items); this section
 says only what the count says.
 
 1. **Dot below `g`.** **Word-final `-gɪn`/`-gɪt` — the last letters of the
-   word — is dotted, a closed count with no bare instance**: key `-g̣ɪn`/`-g̣ɪt`
-   whether or not the dot is visible, and do not note that you could not see
-   it. In every other position the dot is a large majority and not a constant:
-   a bare `g` there is a reading to make, never a default. `detectors.SUFFIX_MARK_DROPS`
+   word — is dotted; a bare one is a printer's error** (`3-006` L20
+   `yaraˊ-tɵˊmgɪt`): key `-g̣ɪn`/`-g̣ɪt` whether or not the dot is visible, and do
+   not note that you could not see it. In every other position the dot is a large
+   majority and not a constant: a bare `g` there is a reading to make, never a
+   default. `detectors.SUFFIX_MARK_DROPS`
    flags a bare token ending `-gɪ`/`-gɪn`/`-gɪt` in `reading check`, report-only.
    Recompute: `harness text grep --print 'g̣ɪ[nt]' --root jesup/bogoras-chukchi` against `'gɪ[nt]'`
    (under NFD the second matches only the undotted form); `harness reading counts marks`
-   for the overall share. *Attested:* `3-006` L19 `yaraˊ-tɵˊmg̣ɪt`.
+   for the overall share.
 2. **`ɪ` over `i`.** Tier-1 `ɪ` outnumbers plain `i`, and `-ɪn`/`-ɪt` are the
    commonest suffixes; plain `-in` is rare and chiefly in proper nouns and loans.
    A suffixal dotted `i` is the reading that needs a reason. Recompute:

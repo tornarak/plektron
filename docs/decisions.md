@@ -1752,7 +1752,14 @@ glyph identity the print does not carry. **Narrowed 2026-12-27**: the editor may
 correct a native word, whole, where the book shows its own slip. *Materials*
 1-273 prints `Пэрру́нэр` where the same page, 1-275 and *The Chukchee* have the
 bird as `Пэрру́пэр`. A model's row on a native word is still refused. The refusal
-reaches only the forms the detector finds, the floor's limit. A patch is written against the print,
+reaches only the forms the detector finds, the floor's limit. **The store's own
+exception went with it** (2026-12-28): since 2026-08-06 `keying_spec.md` §2.14 had
+let `gt/ocr/` itself be put right where a native form broke the notation, so that a
+slip would not enter the lexicon. Twelve words had been, seven of them recorded
+nowhere but in a page's review, and some were ordinary misspellings the exception
+never covered. They are keyed as printed again, ten with a `misprint` row and two
+(`Tatk-Omruˊwg̣ê`, 3-042) as a spelling the book has elsewhere. The row does what
+the exception was for, and the line image keeps its true text. A patch is written against the print,
 so the two compose.
 
 **Two lines printed the wrong way round are ruled, not re-keyed** (2026-12-25).

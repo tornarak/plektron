@@ -111,10 +111,11 @@ def write_zone_config(root: Path, cfg: dict | None = None) -> Path:
 
 
 def jesup_rules():
-    """The Jesup rules as `keying.Rules`, for a test of a pure function that is
-    handed rules rather than a root."""
+    """The Jesup workspace's rules, no text's laid over them, as `keying.Rules`: for a
+    test of a pure function that is handed rules rather than a root."""
     from harness import keying
-    return keying.rules(Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchi")
+    return keying.workspace_rules(
+        Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchi")
 
 
 #: Whole-corpus `lookup.index` builds over `PROJECT` this session. The guard in

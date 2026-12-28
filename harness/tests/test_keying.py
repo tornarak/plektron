@@ -129,9 +129,12 @@ def test_a_file_the_workspace_shares_is_judged_by_the_workspace(tmp_path):
 JESUP = Path(__file__).resolve().parents[2] / "jesup"
 
 
-def test_the_chukchee_holds_the_workspace_rules_alone():
+def test_the_chukchee_adds_one_letter_to_the_workspace_rules():
+    """The breve on `e`, a printer's error keyed as set (3-095). A second is a question
+    for the editor."""
     a = keying.rules(JESUP / "bogoras-chukchi")
-    assert set(a.origin.values()) == {"workspace"}
+    assert {p for p, t in a.origin.items() if t != "workspace"} == {
+        ("mark_license", BREVE, "e")}
     assert a.detectors == keying.DETECTORS - {"footnote_paren_opener"}
     assert a.tier2_scripts == {"Cyrl"}
     assert not a.prose_alphabet
