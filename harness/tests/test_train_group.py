@@ -101,6 +101,8 @@ def test_a_track_outside_the_pool_is_a_usage_error():
 @pytest.mark.parametrize("argv", [
     ["train", "assemble", "zones", "--batch", "8"],
     ["train", "assemble", "fig", "--batch", "8"],
+    ["train", "assemble", "zones", "--right-lines", "0"],
+    ["train", "assemble", "fig", "--right-lines", "0"],
     ["train", "score", "fig", "--model", "x.safetensors"],
     ["train", "score", "fig", "--decode", "raw"],
     ["train", "score", "fig", "--jobs", "2"],

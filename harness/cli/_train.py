@@ -75,6 +75,10 @@ def register(cli):
     opt(p, "--batch", type=int, default=None, metavar="N",
         help=f"ocr only: lines per forward pass in the reported command "
              f"[{T.BATCH}]. The first thing to lower if the run runs out of VRAM")
+    opt(p, "--right-lines", type=click.IntRange(min=0), default=None, metavar="N",
+        help="ocr only: train on every line the machine's draft in mz/ocr/ got "
+             "wrong and on N of those it got right, not on every line [every "
+             "line]. The held-out pages stay whole")
 
     p = action(g, "install", run_install, pageable=False,
                help="score a checkpoint, **refuse a permuted class map**, then "
@@ -213,7 +217,8 @@ def run_remark_eval(a) -> int:
 
 
 def run_assemble(a) -> int:
-    _track_only(a, {"batch": ("--batch", "ocr")})
+    _track_only(a, {"batch": ("--batch", "ocr"),
+                    "right_lines": ("--right-lines", "ocr")})
     a = _fill(a, batch=T.BATCH)
     if a.track == "zones":
         from ._zones import run_assemble as delegate

@@ -99,6 +99,21 @@ be what makes the store trainable.
 says `creole` teaches the model to drop an acute, and acutes are what this book
 is read for.
 
+## Training on what the draft got wrong
+
+`train assemble ocr --right-lines N` lays out every training line whose `mz/ocr/`
+reading is not the text, and N of those it read right. On 2026-12-28 CATMuS had
+19,099 of the 26,974 training lines right to the character, so `--right-lines 4000`
+is about 12,000 lines and an epoch under half as long.
+
+- **Keep some right lines.** A model shown only mistakes is never shown that plain
+  English was fine. 4,000 is a guess and has not been measured.
+- **Held-out pages stay whole**, so its score compares with a full run's and the
+  stock model's.
+- **Read `drafted_by`**: the mistakes are that model's. After `lines predict` has run
+  with another recognizer they are different lines.
+- **`assemble` clears `train/text-rec/data/`, so never run it during a run.**
+
 ## Two silent shrinks, and both have to be checked by hand
 
 Neither fails. Both train on less than you think, which looks exactly like a

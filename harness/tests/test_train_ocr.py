@@ -181,6 +181,88 @@ def test_a_correction_is_counted_apart_and_does_not_train(root):
     assert rep["train_lines"] == before
 
 
+# ------------------------- training on what the machine's draft got wrong
+
+
+def _texts(root: Path, ref: str) -> list[str]:
+    """What `ketos compile` would be given for a page."""
+    from lxml import etree
+    tree = etree.parse(str(root / R.DATADIR / f"chukchi-{ref}.xml"))
+    return [s.get("CONTENT") for s in tree.iter("{*}String")]
+
+
+@pytest.fixture
+def drafted(tmp_path: Path) -> Path:
+    """Two training pages and a held-out one, each with one line of three misread."""
+    from harness.figures import set_split
+    for ref, split in (("1-021", "train"), ("1-031", "train"), ("2-014", "eval")):
+        write_page(tmp_path, ref, ["plain", "Čeˊñe", "also plain"])
+        write_page(tmp_path, ref, ["plain", "Če'ñe", "also plain"], store=R.MZDIR)
+        set_split(ref, split, tmp_path, R.SPLIT_STORE)
+    return tmp_path
+
+
+def test_only_misread_lines_train_when_no_right_ones_are_asked_for(drafted):
+    rep = R.assemble(drafted, right_lines=0)
+    assert _texts(drafted, "1-021") == _texts(drafted, "1-031") == ["Čeˊñe"]
+    assert rep["train_lines"] == 2 and rep["right_left_out"] == 4
+
+
+def test_the_held_out_pages_stay_whole(drafted):
+    """Or the score covers the hard lines alone, and compares with no other model's."""
+    rep = R.assemble(drafted, right_lines=0)
+    assert _texts(drafted, "2-014") == ["plain", "Čeˊñe", "also plain"]
+    assert rep["eval_lines"] == 3
+
+
+def test_a_share_of_the_right_lines_is_the_same_on_every_run(drafted):
+    def laid():
+        rep = R.assemble(drafted, right_lines=2)
+        assert rep["train_lines"] == 4 and rep["right_left_out"] == 2
+        return _texts(drafted, "1-021"), _texts(drafted, "1-031")
+    assert laid() == laid()
+
+
+def test_laying_out_part_of_a_page_leaves_the_ground_truth_alone(drafted):
+    """The work directory otherwise holds links into `gt/ocr/`."""
+    store = R.alto_for("1-021", drafted, R.GTDIR)
+    before = store.read_bytes()
+    R.assemble(drafted)
+    R.assemble(drafted, right_lines=0)
+    assert store.read_bytes() == before
+    assert not (drafted / R.DATADIR / "chukchi-1-021.xml").is_symlink()
+
+
+def test_a_line_end_read_as_a_not_sign_was_misread(drafted):
+    """`lines._line_text` folds CATMuS's `¬` into the hyphen; here it is the mistake."""
+    write_page(drafted, "1-021", ["plain", "bro-"])
+    write_page(drafted, "1-021", ["plain", "bro¬"], store=R.MZDIR)
+    R.assemble(drafted, right_lines=0)
+    assert _texts(drafted, "1-021") == ["bro-"]
+
+
+def test_a_page_with_no_draft_trains_whole_and_one_with_no_mistake_not_at_all(drafted):
+    """Nothing says an undrafted line was read right. A page of none is not listed."""
+    R.alto_for("1-021", drafted, R.MZDIR).unlink()
+    write_page(drafted, "1-031", ["plain", "Čeˊñe", "also plain"], store=R.MZDIR)
+    rep = R.assemble(drafted, right_lines=0)
+    assert rep["train_lines"] == 3 and rep["train_pages"] == 1
+    listed = (drafted / R.DATADIR / "train.lst").read_text().split()
+    assert listed == [f"{R.DATADIR}/chukchi-1-021.xml"]
+
+
+def test_the_report_names_the_model_whose_mistakes_were_chosen(drafted):
+    """A later sweep by another recognizer changes which lines these are."""
+    p = R.alto_for("1-021", drafted, R.MZDIR)
+    step = ("harness: 1; kind: model; step: harness lines predict; label: recognition; "
+            "version: kraken 7.0.3; model: models/some.mlmodel; sha256: abc; device: cpu")
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        "</Description>",
+        f'<Processing ID="OCR_1"><processingStepSettings>{step}</processingStepSettings>'
+        "</Processing></Description>"), encoding="utf-8")
+    assert R.assemble(drafted, right_lines=0)["drafted_by"] == "models/some.mlmodel"
+
+
 # ------------------------------------------------- the reported commands
 
 

@@ -2879,7 +2879,7 @@ TRACK         which model. One of: zones, fig, ocr
 **Does** lays out a track's `train/zones-seg/data/`, `train/fig-seg/data/` or `train/text-rec/data/` from its split marks and **reports** the `ketos` invocation. Runs nothing.
 **Reads** *zones* — `gt/zones/`, `scans/w-figs-blotted/`, the split lists.
 **Reads** *fig* — `gt/fig/`, its split lists, `scans/`.
-**Reads** *ocr* — `gt/ocr/`, the split lists, `scans/w-figs-blotted/`, `gt/lines/`.
+**Reads** *ocr* — `gt/ocr/`, the split lists, `scans/w-figs-blotted/`, `gt/lines/`; with `--right-lines`, `mz/ocr/`.
 **Writes** *zones* — `train/zones-seg/data/` — the page links, the folded ALTOs and `train.lst`/`eval.lst` — and makes the empty `train/zones-seg/model/` the reported command writes its checkpoints into. Pure scratch, clobbered freely, because the split a model trained on travels in that model's own manifest.
 **Writes** *fig* — `train/fig-seg/data/` — symlinks, synthesized ALTOs for the negatives, and `train.lst`/`eval.lst` — and makes `train/fig-seg/model/`, where the run's checkpoints go. Pure scratch; clobbered on every run.
 **Writes** *ocr* — `train/text-rec/data/` (pure scratch, cleared on every run) and `train/text-rec/model/`, the latter empty so the reported `-o` runs as printed — kraken creates the output directory it is given but not its parents.
@@ -2895,6 +2895,7 @@ TRACK         which model. One of: zones, fig, ocr
 **Note** *ocr* — paths in the lists are **relative to the repo root and unresolved**. Resolving follows the symlink back into `gt/ocr/` and compiles the store instead of the work directory, which is `train assemble zones`'s recorded lesson and applies verbatim.
 **Note** *ocr* — **the baseline `test` is reported with the run rather than left to be remembered.** Command 5 scores `models/catmus-print-fondue-large.mlmodel` over the same eval manifest by the same command as command 4 scores the fine-tune. A CER for a new model is not a result on its own; it is a result against what the corpus is read with today, taken the same way.
 **Note** *ocr* — flags verified against `ketos --help` **and** kraken 7.0.3's own source, not against a tutorial. `-s`/`-d`/`--workers` are group-level, and on `ketos train` `-s` means `--spec`; `-u NFD` is said out loud because ketos normalizes nothing unless told and **`NFKC`/`NFKD` would destroy `ᵋ` U+1D4B and `˙` U+02D9**; `--resize union` keeps the base codec and appends the inventory where `new` would refit the output layer to this corpus alone, and kraken's installed `vgsl.py` trainer implements only `fail`/`union`/`new` — the help advertises `add` and `both` and `recognition.py`'s own mismatch error suggests `add`, and both crash, the trap `train assemble zones` already records for `segtrain`. `-e` takes a manifest naming a dataset, never a dataset, hence `data/eval.mft`.
+**Note** *ocr* — **`--right-lines` compares the text with `mz/ocr/` to the character**, `¬` for a line-end hyphen counting as a mistake. A line with no draft is kept, since nothing says it was read right; the N are the same on every run; `right_left_out` counts the rest and `drafted_by` names the model whose mistakes these are. The held-out pages stay whole, or the score would compare with no other run's. A page laid out in part is a copy, never a link into `gt/ocr/`.
 **Note** *ocr* — the loop, its measured state and the judgement in it are `.claude/skills/train-ocr/`. There is no `train install ocr` yet — `ocr` is absent from that action's pool; it waits on a first run, there being no checkpoint to score and no evidence about what an install ought to refuse.
 ```
 TRACK      which model. One of: zones, fig, ocr
@@ -2902,6 +2903,8 @@ TRACK      which model. One of: zones, fig, ocr
            in which the class-map permutation cannot arise [off]
 --batch N  *ocr only* — lines per forward pass in the reported command [8] — the first
            thing to lower if the run runs out of VRAM
+--right-lines N  *ocr only* — train on every line the draft in mz/ocr/ got wrong and on N
+           of those it got right [every line]
 --root --json --toon --pager
 ```
 

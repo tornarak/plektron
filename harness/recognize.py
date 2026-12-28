@@ -658,9 +658,71 @@ TEST_CMD = (
 )
 
 
+#: Fixed, so two runs of `assemble --right-lines N` lay out one training set.
+SAMPLE_SEED = 42
+
+
+def _raw_lines(p: Path) -> dict[str, str]:
+    """A page's text by line id, NFD and otherwise as the file has it.
+
+    Not `lines._line_text`, which folds CATMuS's `¬` into the printed hyphen: here that is
+    a mistake to train out.
+    """
+    import unicodedata
+
+    from lxml import etree
+    return {tl.get("ID"): unicodedata.normalize("NFD", " ".join(
+                s.get("CONTENT") or "" for s in tl.iter("{*}String"))).strip()
+            for tl in etree.parse(str(p)).iter("{*}TextLine")}
+
+
+def _right_lines_dropped(refs: list[str], keep: int,
+                         root: Path) -> tuple[dict[str, set[str]], str]:
+    """The lines `mz/ocr/` already had right, less `keep` of them: `{ref: ids}`.
+
+    With it, the models that read those drafts. A line with no draft is not in it: nothing
+    says it was read right.
+    """
+    import random
+
+    right: list[tuple[str, str]] = []
+    models: set[str] = set()
+    for ref in refs:
+        mz = alto_for(ref, root, MZDIR)
+        if not mz.exists():
+            continue
+        models |= {s.model for s in provenance.read_producers(mz)
+                   if s.label == REC_LABEL and s.model}
+        draft = _raw_lines(mz)
+        right += [(ref, i) for i, text in _raw_lines(alto_for(ref, root, GTDIR)).items()
+                  if text and draft.get(i) == text]
+    kept = set(random.Random(SAMPLE_SEED).sample(right, min(keep, len(right))))
+    dropped: dict[str, set[str]] = {}
+    for ref, i in right:
+        if (ref, i) not in kept:
+            dropped.setdefault(ref, set()).add(i)
+    return dropped, " ".join(sorted(models))
+
+
+def _write_without(src: Path, dst: Path, ids: set[str]) -> None:
+    """A copy of an ALTO page less the named lines."""
+    from lxml import etree
+    tree = etree.parse(str(src))
+    for tl in list(tree.iter("{*}TextLine")):
+        if tl.get("ID") in ids:
+            tl.getparent().remove(tl)
+    dst.unlink(missing_ok=True)         # never through a link into the store
+    tree.write(str(dst), encoding="UTF-8", xml_declaration=True)
+
+
 def assemble(root: Path = Path("."), scratch: bool = False,
-             batch: int = 8, tick=None) -> dict:
+             batch: int = 8, right_lines: int | None = None, tick=None) -> dict:
     """Lay out `train/text-rec/data/` for `ketos`, and report the invocations.
+
+    **`right_lines` trains on what the draft got wrong**: every line whose `mz/ocr/`
+    reading is not the text, and that many of the rest, so that plain English is still
+    seen. `None` trains on every line. The held-out pages are whole either way, or the
+    score would cover the hard lines alone and compare with nothing.
 
     ketos resolves a line's image through the ALTO's own
     `sourceImageInformation/fileName`, relative to the XML, so each page's ground truth
@@ -699,8 +761,16 @@ def assemble(root: Path = Path("."), scratch: bool = False,
     missing: list[str] = []
     unmarked: list[str] = []
     corrections = 0
+    refs = ocr_refs(root, GTDIR)
+    dropped: dict[str, set[str]] = {}
+    drafted_by = ""
+    if right_lines is not None:
+        dropped, drafted_by = _right_lines_dropped(
+            [r for r in refs if splits.get(r) == "train"
+             and (blot_dir(root) / f"{stem_for(r, root)}.png").exists()],
+            right_lines, root)
 
-    for ref in ptrack(ocr_refs(root, GTDIR), tick):
+    for ref in ptrack(refs, tick):
         split = splits.get(ref)
         # A page nobody has marked is left out of both lists and named, never defaulted
         # into train: that would change the training set between a `remark-eval` and a run.
@@ -711,28 +781,35 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         if not blot.exists():
             missing.append(ref)
             continue
-        name = f"{stem_for(ref, root)}"
-        img = work / f"{name}.png"
-        if not img.exists():
-            img.symlink_to(blot.resolve())
-        xml = work / f"{name}.xml"
-        if not xml.exists():
-            xml.symlink_to(alto_for(ref, root, GTDIR).resolve())
-        listed[split].append(f"{DATADIR}/{name}.xml")
         # Counted from the store, to compare with what `ketos compile` reports. Empty
         # lines are excluded because `--skip-empty-lines` is kraken's default.
         #
         # **`src: "corr"` lines are counted apart and do not train**: added since and not
         # read yet, they are not in the ALTO `ketos compile` reads.
+        out = dropped.get(ref, set())
+        used = 0
         for rec in page_lines(alto_for(ref, root, GTDIR), root, ref):
             if rec.get("src") == "corr":
                 corrections += 1
                 continue
             text = (rec.get("text") or "").strip()
-            if not text:
+            if not text or rec["line_id"] in out:
                 continue
-            lines[split] += 1
+            used += 1
             chars[split] += len(text)
+        lines[split] += used
+        if out and not used:
+            continue                    # every line of it was read right
+        name = f"{stem_for(ref, root)}"
+        img = work / f"{name}.png"
+        if not img.exists():
+            img.symlink_to(blot.resolve())
+        xml = work / f"{name}.xml"
+        if out:
+            _write_without(alto_for(ref, root, GTDIR), xml, out)
+        elif not xml.exists():
+            xml.symlink_to(alto_for(ref, root, GTDIR).resolve())
+        listed[split].append(f"{DATADIR}/{name}.xml")
 
     for split, names in listed.items():
         (work / f"{split}.lst").write_text(
@@ -768,6 +845,8 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         "train_lines": lines["train"], "eval_lines": lines["eval"],
         "train_chars": chars["train"], "eval_chars": chars["eval"],
         "corrections_excluded": corrections,
+        "right_left_out": sum(map(len, dropped.values())),
+        "drafted_by": drafted_by,
         "unmarked": " ".join(unmarked),
         "missing_blot": " ".join(missing),
         "base": base,
