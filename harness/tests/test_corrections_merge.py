@@ -1,4 +1,4 @@
-"""A page's lines are the store's plus `gt/lines/`'s, and `page_lines` decides it.
+"""A page's lines are the store's plus added lines, and `page_lines` decides it.
 
 `index` is identity and is never reassigned: a correction takes a number after the ALTO's
 last, so a `proposal.json` or `decision.json` already keyed against the page still names
@@ -13,9 +13,9 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from conftest import add_lines
 from PIL import Image
 
-from harness import corrections as corr
 from harness.lines import page_lines
 
 ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
@@ -68,8 +68,7 @@ def page(tmp_path: Path):
 def corrected(page):
     tmp_path, alto = page
     # Above every ALTO line: first in reading order, last in index.
-    corr.save_lines("1-048", [{"x0": 900, "y0": 300, "x1": 990, "y1": 340}],
-                    tmp_path)
+    add_lines(tmp_path, "1-048", [{"x0": 900, "y0": 300, "x1": 990, "y1": 340}])
     return tmp_path, alto
 
 
@@ -99,10 +98,9 @@ def test_several_corrections_take_consecutive_indices(page):
     """`accept` joins on `range(len(recs))`, so it refuses a page whose indices have
     holes."""
     tmp_path, alto = page
-    corr.save_lines("1-048", [{"x0": 900, "y0": 300, "x1": 990, "y1": 340},
+    add_lines(tmp_path, "1-048", [{"x0": 900, "y0": 300, "x1": 990, "y1": 340},
                               {"x0": 100, "y0": 320, "x1": 500, "y1": 360},
-                              {"x0": 100, "y0": 1450, "x1": 900, "y1": 1500}],
-                    tmp_path)
+                              {"x0": 100, "y0": 1450, "x1": 900, "y1": 1500}])
     recs = page_lines(alto, tmp_path)
     assert sorted(r["index"] for r in recs) == list(range(len(recs)))
     assert sorted(r["index"] for r in recs if r["src"] == "corr") == [4, 5, 6]
@@ -145,8 +143,7 @@ def test_geometry_is_scaled_into_the_altos_space(page):
     """The fragment is raster-space and the ALTO need not be."""
     tmp_path, _ = page
     half = _ocr_alto(tmp_path, "1-048", 4, 600, 800)   # raster is 1200x1600
-    corr.save_lines("1-048", [{"x0": 900, "y0": 300, "x1": 990, "y1": 340}],
-                    tmp_path)
+    add_lines(tmp_path, "1-048", [{"x0": 900, "y0": 300, "x1": 990, "y1": 340}])
     added = next(r for r in page_lines(half, tmp_path) if r["src"] == "corr")
     assert (added["hpos"], added["vpos"]) == (450, 150)
     assert (added["width"], added["height"]) == (45, 20)

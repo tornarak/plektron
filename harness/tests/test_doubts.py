@@ -213,21 +213,22 @@ def test_the_list_is_over_pages_nobody_has_checked_whole(root, capsys):
 
 def test_a_line_boxed_on_a_finished_page_goes_in_where_it_is_read(root):
     """It has no text until it is answered; then every key moves with its line."""
-    from harness import corrections as corr
+    from harness import fixes
+    from harness.tests.conftest import add_lines
     (root / "gt/ocr").mkdir(parents=True)
     accept(REF, root, commit=True)
     (root / "llm/ocr/chukchi-1-060.xml").rename(root / "gt/ocr/chukchi-1-060.xml")
     answer(REF, 0, root, note="first", commit=True)
     # Above every line of the page, and below them all.
     boxes = [{"x0": 100, "y0": y, "x1": 900, "y1": y + 40} for y in (160, 800)]
-    corr.save_lines(REF, boxes, root)
+    add_lines(root, REF, boxes)
     assert answer(REF, 3, root, text="17", commit=True)["line"] == 0
     assert text(root) == {0: "17", 1: nfd(TEXT[0]), 2: TEXT[1], 3: "a doubtful line", 4: ""}
     assert {i: v["text"] for i, v in load_decisions(REF, root).items()} == {
         0: "17", 1: nfd(TEXT[0])}
     proposal = json.loads((root / "review" / REF / "proposal.json").read_text())
     assert proposal["lines"]["1"]["text"] == TEXT[0]
-    assert [r["y0"] for r in corr.load_lines(REF, root)] == [800]
+    assert [r["box"][1] for r in fixes.load(REF, root)] == [800]
 
 
 def test_the_screen_shows_the_two_readings_and_the_native_words(root):

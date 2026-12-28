@@ -20,6 +20,7 @@ from pathlib import Path
 from . import judgements, keying
 from .accept import _lay
 from .doubts import _nfd, answer, asked, dismiss, rule
+from .fixes import freeze
 from .proposal_check import _said, _value
 from .readings import GT_RANK, GT_STORE, text_source
 from .refs import DISCARD_ZONES, norm_ref
@@ -196,6 +197,7 @@ def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = Fal
     was = page(ref, root)
     ref, root, lines = was["ref"], Path(root), {x["index"]: x for x in was["lines"]}
     texts = _read(ref, edits, lines, root)
+    freeze(ref, root)
     # Not stripped: `form => ` is one meant as printed for no reason given.
     said = {int(e["index"]): {k: e.get(k) or "" for k in ("note", *RULED)}
             for e in edits if not e.get("dismiss")}

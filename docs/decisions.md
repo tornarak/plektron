@@ -154,7 +154,8 @@ And it was used **once**, on three pages, in its entire life: the orchestration
 doc that should have invoked it never mentioned it, so the route depended on a
 human remembering this file.
 
-What replaces it is a store and an editor. `gt/lines/` holds boxes a human drew
+What replaced it is a store and an editor (since 2026-12-27 the store holds every kind of
+line fix, an agent's too: `harness/fixes.py`). `gt/lines/` holds boxes a human drew
 over ink the segmenter left unboxed, in raster coordinates, folded into every
 page's lines by `lines.page_lines` — so a correction is reachable whichever store
 answers for the page. `harness lines add` is where one is given its box, or rules

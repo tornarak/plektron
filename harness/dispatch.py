@@ -608,6 +608,10 @@ def claim(root: Path = Path("."), track: Track = READING) -> dict | None:
         return None
     ref, note = taken
     try:
+        # Its answers are about to hang on the lines' numbers.
+        if track.name == READING.name:
+            from .fixes import freeze
+            freeze(ref, root)
         block = track.build(ref, root, note or None)
         block["page_block"] = _project_line(root) + block["page_block"]
         return block

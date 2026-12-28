@@ -266,7 +266,8 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
             rec_model: str | Path = DEFAULT_REC_MODEL,
             device: str = "auto", batch_size: int = REC_BATCH,
             line_workers: int = REC_LINE_WORKERS) -> dict:
-    """Segment lines, recognize them, and write ALTO into `mz/ocr/`.
+    """Segment lines, recognize them, and write ALTO into `mz/ocr/`: `kept` says why not, or
+    what is odd about it (`fixes.settle`), and `unfit` how many fixes no longer fit.
 
     A loaded model may be passed in, but then its sha must come with it: an empty
     `sha256` in the file would read as recorded and say nothing.
@@ -353,6 +354,11 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
     from lxml import etree
     tree = etree.fromstring(xml.encode("utf-8"))
     flatten_page(tree, ref)
+    from .fixes import settle, unfit
+    goes, said = settle(tree, ref, root)
+    if not goes:
+        return {"ref": ref, "path": str(alto_for(ref, root, MZDIR)), "lines": len(lines),
+                "chars": 0, "unfit": 0, "kept": said}
     xml = etree.tostring(tree, xml_declaration=True, encoding="UTF-8",
                          pretty_print=True).decode("utf-8")
 
@@ -364,7 +370,8 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
     tmp.replace(dest)
 
     chars = sum(len(t) for t in text)
-    return {"ref": ref, "path": str(dest), "lines": len(lines), "chars": chars}
+    return {"ref": ref, "path": str(dest), "lines": len(lines), "chars": chars,
+            "unfit": len(unfit(ref, root)), "kept": said}
 
 
 #: The one refusal of `predict_skip` that is a page not done, so the command fails on it.
@@ -715,15 +722,14 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         # Counted from the store, to compare with what `ketos compile` reports. Empty
         # lines are excluded because `--skip-empty-lines` is kraken's default.
         #
-        # **`src: "corr"` lines are counted apart and do not train**: until its text
-        # is laid into `gt/ocr/`, `page_lines` appends it at read time and it is
-        # *not* in the ALTO `ketos compile` reads.
+        # **`src: "corr"` lines are counted apart and do not train**: added since and not
+        # read yet, they are not in the ALTO `ketos compile` reads.
         for rec in page_lines(alto_for(ref, root, GTDIR), root, ref):
-            text = (rec.get("text") or "").strip()
-            if not text:
-                continue
             if rec.get("src") == "corr":
                 corrections += 1
+                continue
+            text = (rec.get("text") or "").strip()
+            if not text:
                 continue
             lines[split] += 1
             chars[split] += len(text)
@@ -795,7 +801,7 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         rep["note"] += (f" {len(unmarked)} keyed pages carry no split mark and "
                         "are in neither list — run `train remark-eval ocr --commit`.")
     if corrections:
-        rep["note"] += (f" {corrections} ratified lines live in gt/lines/ rather "
-                        "than in the ALTO and cannot be compiled from it; they "
-                        "are excluded and counted, not silently folded in.")
+        rep["note"] += (f" {corrections} lines were added to these pages and are "
+                        "not read yet, so not in the ALTO: they are excluded and "
+                        "counted, not silently folded in.")
     return rep

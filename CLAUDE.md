@@ -114,7 +114,7 @@ workspace `jesup/` holds `edition/{entities,geo,lexicon,entity-images.json}` and
             layers built from the tracked master. Derived; ignored. **No view over
             any pair**: every read names `gt/` or `mz/`, and the `ocr/` and
             `zones/` symlink views that once blended them are gone.
-    llm/{ocr,zones,fig}/  unreviewed: accepted readings, zones and figures,
+    llm/{ocr,zones,fig,lines}/  unreviewed: accepted readings, zones, figures, line fixes,
             and in lists in `llm/zones/` the leaves out of the text on agents'
             word alone. Never ground truth. Tracked.
     tei/    the edition's pages: `tei generate`'s join of gt/ and every ruling

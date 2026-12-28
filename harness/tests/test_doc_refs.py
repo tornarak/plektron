@@ -106,6 +106,8 @@ EXPECTED_ABSENT = {
     "gt/zones/_columns.json",
     "gt/zones/_order.json",
     "gt/lines/chukchi-1-097.xml",
+    # Agents' line fixes: no page of either book has one yet.
+    "llm/lines", "llm/lines/PAGE.json", "gt/lines/PAGE.json",
     # Retired ("The rulings are a database, and Dolt tracks it").
     "rulings/languages",
     "config/marks_exempt.json", "edition/figure_numbers.json", "edition/editorial",

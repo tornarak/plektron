@@ -7,9 +7,9 @@ the page names it by that number. Correcting its *text* is `harness reading`'s.
 (`DEFAULT_STORE_NAME`). A closed set and never a free path, which is how a check ends up
 compared against its own input.
 
-Writes name `gt/ocr/` explicitly, under `--commit`: the repairs to a finished page's
-lines (`split`, `move`, `box`). A line the segmenter dropped is given a box with `add`,
-into `gt/lines/`: geometry only, folded over whichever store answers for the page.
+The repairs (`add`, `split`, `move`, `box`, `omit`) write under `--commit`, in the name
+`--by` gives: into the text's own file on a page in the text, else as a row over the
+machine's lines (`fixes`).
 """
 from __future__ import annotations
 
@@ -187,6 +187,15 @@ def register(cli):
     add_jobs(p)
 
     add = adder("Repairing")
+    # Before the text the row is `gt/lines/`'s or `llm/lines/`'s, and in it the text's own.
+    commit = lambda p: opt(p, "--commit", is_flag=True,
+                           help="write it, and the review files it moves; report otherwise")
+    whose = lambda p: opt(p, "--by", required=True, metavar="WHO",
+                          help="whose fix it is: `model:NAME`, or `ed` for the editor's own. "
+                               "An agent's never touches what the editor has checked")
+    back = lambda p, what: opt(p, "--withdraw", is_flag=True,
+                               help=f"take back the last {what} of LINE, on a page in no "
+                                    "text yet")
     p = _store(refs_arg(add("gaps", help="bands of ink on the raster that no TextLine "
               "covers — the dropped-line detector. The segmentation this corpus "
               "was built from drops whole printed lines and nothing else "
@@ -198,37 +207,37 @@ def register(cli):
                    "sweep, at a raster read per page"))
     add_jobs(p)
 
-    p = add("split", help="part one gt/ocr/ line the segmenter ran across a gutter: "
-            "the left part keeps the line's identity, its box cut at --at and its "
-            "text cut before --before; the right part becomes a line of its own "
-            "straight after it. Nothing is retyped, and the cut must fall on bare "
-            "paper. Report by default")
+    p = add("split", help="part one line the segmenter ran across a gutter: "
+            "the left part keeps the line's identity, its box cut at --at; the right "
+            "part becomes a line of its own. In the text its words divide at --before, "
+            "and nothing is retyped; before that both parts start empty. The cut must "
+            "fall on bare paper. Report by default")
     arg(p, "ref", metavar="PP-NNN")
     arg(p, "index", type=int, metavar="LINE")
-    opt(p, "--at", type=int, required=True, metavar="X",
+    opt(p, "--at", type=int, metavar="X",
         help="the x of the cut, in the gutter, in the line's own coordinates")
-    opt(p, "--before", required=True, metavar="TEXT",
-        help="where the text divides: the right part starts here. Must occur "
-             "once in the line, and not at its start")
-    opt(p, "--commit", is_flag=True,
-        help="write gt/ocr/ and the review files; report otherwise")
+    opt(p, "--before", metavar="TEXT",
+        help="on a page in the text, where its words divide: the right part starts here. "
+             "Must occur once in the line, and not at its start")
+    back(p, "split")
+    whose(p)
+    commit(p)
 
-    p = add("move", help="set one gt/ocr/ line straight before or after another: "
-            "a gt/ page is read in the order its file holds, so this is how its "
-            "order is corrected. The review files' keys move with their lines. "
-            "Report by default")
+    p = add("move", help="set one line straight before or after another, where the page is "
+            "read in another order than its lines were found in. In the text the review "
+            "files' keys move with their lines. Report by default")
     arg(p, "ref", metavar="PP-NNN")
     arg(p, "index", type=int, metavar="LINE")
     opt(p, "--before", type=int, metavar="LINE",
         help="the line it goes straight before")
     opt(p, "--after", type=int, metavar="LINE",
         help="the line it goes straight after")
-    opt(p, "--note", required=True, metavar="TEXT",
-        help="why the page reads it there; kept on the line in decision.json")
-    opt(p, "--commit", is_flag=True,
-        help="write gt/ocr/ and the review files; report otherwise")
+    opt(p, "--note", metavar="TEXT", help="why the page reads it there")
+    back(p, "move")
+    whose(p)
+    commit(p)
 
-    p = add("box", help="move edges of one gt/ocr/ line's box onto its ink: each "
+    p = add("box", help="move edges of one line's box onto its ink: each "
             "of --x0 --x1 --y0 --y1 given replaces that edge, the rest stay. "
             "Refused where the box's centre would change zone or an edge would "
             "cut a letter. Report by default")
@@ -238,12 +247,13 @@ def register(cli):
                        ("y1", "bottom")):
         opt(p, f"--{edge}", type=int, metavar="PX",
             help=f"the box's {what} edge, in raster coordinates [kept]")
-    opt(p, "--note", required=True, metavar="TEXT",
-        help="what the box missed; kept on the line in decision.json")
-    opt(p, "--commit", is_flag=True, help="write gt/ocr/; report otherwise")
+    opt(p, "--note", metavar="TEXT", help="what the box missed")
+    back(p, "box")
+    whose(p)
+    commit(p)
 
-    p = add("add", help="give a printed line the segmenter missed a box of its own, in "
-            "gt/lines/, off the box `gaps` prints. Every store then holds the line, empty: "
+    p = add("add", help="give a printed line the segmenter missed a box of its own, "
+            "off the box `gaps` prints. Every store then holds the line, empty: "
             "its text is read like any other's. Refused outside every zone (the zoning is "
             "what is short) and over a line that is there. "
             "Report by default")
@@ -253,10 +263,11 @@ def register(cli):
         opt(p, f"--{edge}", type=int, required=True, metavar="PX",
             help=f"the line's {what} edge, in raster coordinates")
     opt(p, "--withdraw", is_flag=True, help="take back the added line whose box this is, if it is not keyed yet")
-    opt(p, "--commit", is_flag=True, help="write gt/lines/; report otherwise")
+    whose(p)
+    commit(p)
 
     p = add("omit", help="say why a patch of ink has no line of its own, in "
-            "gt/lines/_ink_exempt.json, so `gaps` stops asking: not type, already keyed "
+            "_ink_exempt.json beside the fixes, so `gaps` stops asking: not type, already keyed "
             "in another line, or a column deliberately left out — the Chukchi column of a "
             "parallel text — where `tei generate` sets a gap. That last is refused while "
             "a keyed line stands in the column. Report by default")
@@ -267,14 +278,15 @@ def register(cli):
             help=f"the patch's {what} edge, in raster coordinates")
     opt(p, "--kind", type=click.Choice(("column", "ink", "keyed")), required=True,
         help="`column` type left untranscribed, `ink` no type at all, `keyed` type that "
-             "the line --by already holds")
-    opt(p, "--by", type=int, default=None, metavar="LINE",
+             "the line --in already holds")
+    opt(p, "--in", "in_line", type=int, default=None, metavar="LINE",
         help="with --kind keyed, the line that holds it")
     opt(p, "--note", required=True, metavar="TEXT",
         help="what stands there and who ruled it out")
     opt(p, "--withdraw", is_flag=True, help="remove the ruling whose box this is")
     opt(p, "--commit", is_flag=True,
-        help="write gt/lines/_ink_exempt.json; report otherwise")
+        help="write _ink_exempt.json; report otherwise")
+    whose(p)
 
 
 def run_import(a) -> int:
@@ -351,7 +363,7 @@ def run_list(a) -> int:
         if not a.full:
             # Dropped from every record, never some: a ragged key set collapses the table
             # to the verbose nested form (see emit.py).
-            drop = ("baseline", "points")
+            drop = ("baseline", "points", *(() if any(r["fixed"] for r in recs) else ("fixed",)))
             recs = [{k: v for k, v in rec.items() if k not in drop} for rec in recs]
         return recs
 
@@ -480,7 +492,7 @@ def run_predict(a) -> int:
 
 
 def run_gaps(a) -> int:
-    from ..corrections import load_lines
+    from .. import fixes
     from ..parallel import pmap
     refs = _store_refs(a)
     with progress("measuring ink") as tick:
@@ -493,20 +505,25 @@ def run_gaps(a) -> int:
     from ..lines import _band_zone
     from ..readings import zone_source
     from ..zones import read_zones
-    rows = []
+    rows, gone = [], []
     with progress("reading corrections") as tick:
         for r in ptrack(refs, tick):
             zs = read_zones(r, a.root, store=zone_source(r, a.root)[0])
-            for c in load_lines(r, a.root):
-                box = {"hpos": c["x0"], "vpos": c["y0"],
-                       "width": c["x1"] - c["x0"], "height": c["y1"] - c["y0"]}
-                rows.append({"ref": r, "zone": _band_zone(box, zs) or "-",
+            for c in fixes.load(r, a.root):
+                x0, y0, x1, y1 = c["box" if c["op"] == "add" else "line"]
+                box = {"hpos": x0, "vpos": y0, "width": x1 - x0, "height": y1 - y0}
+                rows.append({"ref": r, "op": c["op"], "zone": _band_zone(box, zs) or "-",
                              "vpos": box["vpos"], "hpos": box["hpos"],
-                             "width": box["width"], "height": box["height"],
-                             "keyed": c["text"] or ""})
+                             "width": box["width"], "height": box["height"], "by": c["by"]})
+            gone += [{"ref": r, "op": c["op"], "by": c["by"],
+                      "box": " ".join(str(v) for v in c.get("line") or c["box"]),
+                      "note": c.get("note", "")} for c in fixes.unfit(r, a.root)]
     if rows:
         out(a, {"pages_corrected": len({x["ref"] for x in rows}),
                 "corrections": len(rows), "corrected": rows}, "pages_corrected")
+    # Fixes to lines the machine has since found otherwise: on the page they are nowhere.
+    if gone:
+        out(a, {"unfit": gone}, "unfit")
     # A `covered` ruling names a line index, so the store can falsify it; "not type" rests on
     # the paper alone and cannot be checked here. Reported, never gated: `gaps` is
     # measurement (VERBS.md, Conventions).
@@ -519,10 +536,22 @@ def run_gaps(a) -> int:
     return 0
 
 
+def _taken_back(a, op: str) -> bool:
+    if not a.withdraw:
+        return False
+    from ..corrections import withdraw_fix
+    out(a, withdraw_fix(a.ref, op, a.index, a.root, a.commit, a.by))
+    return True
+
+
 def run_split(a) -> int:
     from ..corrections import split_line
+    if _taken_back(a, "split"):
+        return 0
+    if a.at is None:
+        raise click.UsageError("--at says where the line is cut")
     try:
-        rep = split_line(norm_ref(a.ref), a.index, a.at, a.before, a.root, a.commit)
+        rep = split_line(norm_ref(a.ref), a.index, a.at, a.before, a.root, a.commit, a.by)
     except ValueError as e:
         raise click.UsageError(str(e)) from e
     out(a, rep)
@@ -531,11 +560,14 @@ def run_split(a) -> int:
 
 def run_move(a) -> int:
     from ..line_order import move_line
+    if _taken_back(a, "move"):
+        return 0
     if (a.before is None) == (a.after is None):
         raise click.UsageError("name exactly one of --before and --after")
     side, anchor = ("before", a.before) if a.before is not None else ("after", a.after)
     try:
-        rep = move_line(norm_ref(a.ref), a.index, side, anchor, a.note, a.root, a.commit)
+        rep = move_line(norm_ref(a.ref), a.index, side, anchor, a.note, a.root, a.commit,
+                        a.by)
     except ValueError as e:
         raise click.UsageError(str(e)) from e
     out(a, rep)
@@ -544,11 +576,13 @@ def run_move(a) -> int:
 
 def run_box(a) -> int:
     from ..corrections import box_line
+    if _taken_back(a, "box"):
+        return 0
     edges = {"x0": a.x0, "x1": a.x1, "y0": a.y0, "y1": a.y1}
     if all(v is None for v in edges.values()):
         raise click.UsageError("name at least one of --x0 --x1 --y0 --y1")
     try:
-        rep = box_line(norm_ref(a.ref), a.index, edges, a.note, a.root, a.commit)
+        rep = box_line(norm_ref(a.ref), a.index, edges, a.note, a.root, a.commit, a.by)
     except ValueError as e:
         raise click.UsageError(str(e)) from e
     out(a, rep)
@@ -580,12 +614,13 @@ def _edges(a) -> dict[str, int]:
 
 def run_add(a) -> int:
     from ..corrections import add_line
-    out(a, add_line(norm_ref(a.ref), _edges(a), a.root, a.commit, withdraw=a.withdraw))
+    out(a, add_line(norm_ref(a.ref), _edges(a), a.root, a.commit, withdraw=a.withdraw,
+                    by=a.by))
     return 0
 
 
 def run_omit(a) -> int:
     from ..corrections import omit_ink
     out(a, omit_ink(norm_ref(a.ref), _edges(a), a.kind, a.note, a.root, a.commit,
-                    by=a.by, withdraw=a.withdraw))
+                    line=a.in_line, withdraw=a.withdraw, by=a.by))
     return 0

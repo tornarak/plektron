@@ -1130,10 +1130,10 @@ def _segmenter_missed_issues(data: dict) -> list[dict]:
     """`segmenter_missed` carrying anything at all. A defect, unconditionally.
 
     **The field is illegal.** The line store is the source of truth for what lines exist:
-    `mz/ocr/` patched by the human corrections in `gt/lines/`. Nothing downstream of it, a
+    `mz/ocr/` with its fixes (`fixes`). Nothing downstream of it, a
     proposal included, may propose a line into existence. A reader who finds text with no
-    box keys nothing and says so in its report; a human draws the box in `harness ocr
-    edit`, and the page is read again.
+    box keys nothing and says so in its report; `harness lines add` gives
+    it a box, and the page is read again.
 
     An **empty** block is inert and does not fire; `fix` strips it.
     """

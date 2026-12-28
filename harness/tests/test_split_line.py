@@ -7,7 +7,8 @@ from pathlib import Path
 import pytest
 from conftest import A4_300, write_scan
 
-from harness.corrections import load_lines, split_line
+from harness.corrections import split_line
+from harness.fixes import load
 from harness.lines import page_lines
 
 REF = "1-100"
@@ -46,7 +47,7 @@ def test_a_dry_run_reports_the_halves_and_writes_nothing(tmp_path):
     before = p.read_bytes()
     rep = split_line(REF, 1, 1380, "9. Č", tmp_path)       # a typed, precomposed Č
     assert rep["left"].endswith("black”).") and rep["right"].startswith("9. ")
-    assert p.read_bytes() == before and load_lines(REF, tmp_path) == []
+    assert p.read_bytes() == before and load(REF, tmp_path) == []
 
 
 def test_a_cut_through_ink_is_refused_and_says_where_the_paper_is_bare(tmp_path):
@@ -71,7 +72,7 @@ def test_a_committed_split_keeps_the_left_identity_and_adds_the_right(tmp_path):
     assert left["index"] == 1 and left["width"] == 1380 - 585
     assert left["text"].endswith("black”).")
     assert right["index"] == 2 and right["text"][:3] == "9. "
-    assert right["hpos"] == 1380 and load_lines(REF, tmp_path) == []
+    assert right["hpos"] == 1380 and load(REF, tmp_path) == []
     dec = json.loads((tmp_path / "review" / REF / "decision.json").read_text())
     assert dec["lines"]["1"]["text"].endswith("black”).")
     note = dec["lines"]["1"]["note"]

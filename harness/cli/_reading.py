@@ -1276,6 +1276,9 @@ def _check_text(a) -> int:
 
 
 def run_set(a) -> int:
+    if a.ref and not a.path:
+        from ..fixes import freeze
+        freeze(norm_ref(a.ref), a.root)
     if a.fix:
         if a.line is not None or a.value is not None or a.values or a.old is not None:
             raise click.UsageError("--fix goes over the whole proposal, on its own")

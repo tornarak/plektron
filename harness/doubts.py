@@ -128,7 +128,7 @@ def _place(ref: str, rec: dict, text: str, root: Path, path: Path) -> int:
     read, and return its index there. Every key moves with its line."""
     from lxml import etree
 
-    from . import corrections as corr
+    from . import fixes
     from .line_order import lay_out, rekey, write_tree
     from .lines import page_lines
     recs = page_lines(path, root, ref=ref)
@@ -139,9 +139,8 @@ def _place(ref: str, rec: dict, text: str, root: Path, path: Path) -> int:
     write_tree(tree, path)
     # Boxes nobody has answered for stay staged, after the file's own lines.
     rekey(ref, root, old, new + [i for i in old if i not in new], commit=True)
-    rest = [{k: b[k] for k in ("id", "x0", "y0", "x1", "y1", "text")}
-            for b in corr.load_lines(ref, root) if b["id"] != rec["line_id"]]
-    corr.save_lines(ref, rest, root, withdraw=not rest)
+    row = next(r for r in fixes.load(ref, root) if r.get("id") == rec["line_id"])
+    fixes.change(ref, root, row["by"], drop=row)
     return new.index(rec["line_id"])
 
 

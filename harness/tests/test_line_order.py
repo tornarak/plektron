@@ -155,9 +155,9 @@ def test_move_refuses(page, kw, match):
 
 
 def test_move_refuses_a_page_with_corrections_still_staged(page):
-    from conftest import write_scan
+    from conftest import add_lines, write_scan
     root, *_ = page
     write_scan(root, REF)
-    corr.save_lines(REF, [{"x0": 900, "y0": 300, "x1": 990, "y1": 340}], root)
+    add_lines(root, REF, [{"x0": 900, "y0": 300, "x1": 990, "y1": 340}])
     with pytest.raises(ValueError, match="not yet laid into"):
         move_line(REF, 3, "before", 2, "why", root)

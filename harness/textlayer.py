@@ -427,13 +427,18 @@ def import_page(ref: str, root: Path = Path("."), force: bool = False,
     tree = alto(ref, root, row_px, size,
                 producer(pdf, index, "master", overlap, root, folds=rules.folds,
                          align=fit, word_folds=rules.word_folds_record))
+    from .fixes import settle, unfit
+    goes, said = settle(tree, ref, root)
+    rep = {"ref": ref, "path": str(dest), "lines": len(row_px),
+           "chars": sum(len(r["text"]) for r in row_px), "align": fit, "kept": said}
+    if not goes:
+        return {**rep, "unfit": 0}
     mz_dir(root).mkdir(parents=True, exist_ok=True)
     tmp = tmp_for(dest)
     tmp.write_bytes(etree.tostring(tree, xml_declaration=True, encoding="UTF-8",
                                    pretty_print=True))
     tmp.replace(dest)
-    return {"ref": ref, "path": str(dest), "lines": len(row_px),
-            "chars": sum(len(r["text"]) for r in row_px), "align": fit}
+    return {**rep, "unfit": len(unfit(ref, root))}
 
 
 def _aligned(ref: str, root: Path, row_px: list[dict],

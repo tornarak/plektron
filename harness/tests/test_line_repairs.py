@@ -11,6 +11,7 @@ import pytest
 from PIL import Image
 
 from harness import corrections as corr
+from harness import fixes
 from harness.lines import alto_for_lines, page_lines
 
 ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
@@ -53,13 +54,13 @@ def zones(root: Path) -> None:
 
 
 def boxes(root):
-    return [(c["x0"], c["y0"], c["x1"], c["y1"]) for c in corr.load_lines("1-048", root)]
+    return [tuple(r["box"]) for r in fixes.load("1-048", root)]
 
 
 def test_a_page_with_no_zoning_is_refused(root):
     with pytest.raises(ValueError, match="zones edit"):
         corr.add_line("1-048", IN_ZONE, root, commit=True)
-    assert not corr.lines_path("1-048", root).exists()
+    assert not fixes.fixes_path("1-048", root).exists()
 
 
 def test_a_box_in_no_zone_is_refused_and_names_the_zone_editor(root):
@@ -96,10 +97,11 @@ def test_an_added_line_can_be_taken_back_until_it_is_keyed(root):
     corr.add_line("1-048", IN_ZONE, root, commit=True)
     corr.add_line("1-048", IN_ZONE, root, commit=True, withdraw=True)
     assert boxes(root) == []
-    corr.save_lines("1-048", [{**IN_ZONE, "text": "keyed"}], root)
-    with pytest.raises(ValueError, match="keyed"):
+    corr.add_line("1-048", IN_ZONE, root, commit=True)
+    from harness.doubts import answer
+    answer("1-048", 1, root, text="keyed", commit=True)
+    with pytest.raises(ValueError, match="no added line"):
         corr.add_line("1-048", IN_ZONE, root, commit=True, withdraw=True)
-    assert boxes(root)
 
 
 def test_withdrawing_a_line_nobody_added_is_refused(root):
@@ -108,24 +110,24 @@ def test_withdrawing_a_line_nobody_added_is_refused(root):
         corr.add_line("1-048", IN_ZONE, root, commit=True, withdraw=True)
 
 
-@pytest.mark.parametrize("kind, by, held", [
+@pytest.mark.parametrize("kind, line, held", [
     ("ink", None, {}),
     ("keyed", 0, {"covered_by": 0}),
     ("column", None, {"untranscribed": True}),
 ])
-def test_each_reason_is_recorded_as_its_own(root, kind, by, held):
-    corr.omit_ink("1-048", OUT_OF_ZONE, kind, "why", root, commit=True, by=by)
+def test_each_reason_is_recorded_as_its_own(root, kind, line, held):
+    corr.omit_ink("1-048", OUT_OF_ZONE, kind, "why", root, commit=True, line=line)
     [r] = corr.load_ink_exempt(root)["1-048"]
     assert r == {**OUT_OF_ZONE, "note": "why", **held}
 
 
 def test_keyed_names_a_line_the_page_has(root):
-    with pytest.raises(ValueError, match="--by"):
+    with pytest.raises(ValueError, match="--in"):
         corr.omit_ink("1-048", OUT_OF_ZONE, "keyed", "why", root, commit=True)
     with pytest.raises(ValueError, match="no line 9"):
-        corr.omit_ink("1-048", OUT_OF_ZONE, "keyed", "why", root, commit=True, by=9)
-    with pytest.raises(ValueError, match="--by"):
-        corr.omit_ink("1-048", OUT_OF_ZONE, "ink", "why", root, commit=True, by=0)
+        corr.omit_ink("1-048", OUT_OF_ZONE, "keyed", "why", root, commit=True, line=9)
+    with pytest.raises(ValueError, match="--in"):
+        corr.omit_ink("1-048", OUT_OF_ZONE, "ink", "why", root, commit=True, line=0)
 
 
 def test_a_reason_can_be_withdrawn_and_its_neighbour_stays(root):

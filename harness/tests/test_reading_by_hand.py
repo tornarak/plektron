@@ -96,22 +96,19 @@ def test_a_checked_page_is_corrected_a_line_at_a_time(root):
 
 @pytest.fixture
 def mixed(root):
-    """The recognizer found the page's second line first: its file order is not the order
-    it is read in, as where a folio stands left of a running head."""
-    from lxml import etree
-    path = root / "mz/ocr" / f"chukchi-{REF}.xml"
-    tree = etree.parse(str(path))
-    first = next(tree.iter("{*}TextLine"))
-    first.getnext().addnext(first)
-    tree.write(str(path), encoding="UTF-8", xml_declaration=True)
+    """The page with its second line set first since its numbers were fixed."""
+    from harness.fixes import freeze
+    from harness.line_order import move_line
+    freeze(REF, root)
+    move_line(REF, 1, "before", 0, "read first", root, commit=True)
     return root
 
 
 def test_a_finished_page_is_stored_as_it_is_read_and_its_answers_stay_on_their_lines(mixed):
     before = hand.page(REF, mixed)["lines"]
     assert [x["index"] for x in before] == [1, 0, 2]
-    hand.save(REF, [edit(1, "the first", "machine 0", note="a stain"),
-                    edit(0, "the second", "machine 1")], mixed)
+    hand.save(REF, [edit(1, "the first", "machine 1", note="a stain"),
+                    edit(0, "the second", "machine 0")], mixed)
     rep = hand.save(REF, [], mixed, finish=True)
     assert rep["moved"]
     after = hand.page(REF, mixed)["lines"]
@@ -124,7 +121,7 @@ def test_a_finished_page_is_stored_as_it_is_read_and_its_answers_stay_on_their_l
 @pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
 def test_a_waiting_misprint_follows_its_line_when_finishing_moves_it(mixed):
     db.create(mixed)
-    hand.save(REF, [edit(1, "teh first", "machine 0", misprint="teh => the")], mixed)
+    hand.save(REF, [edit(1, "teh first", "machine 1", misprint="teh => the")], mixed)
     line_id = hand.page(REF, mixed)["lines"][0]["line_id"]
     assert hand.save(REF, [], mixed, finish=True)["refused"] == []
     assert [r["line"] for r in db.read(mixed, "misprint")] == [line_id]

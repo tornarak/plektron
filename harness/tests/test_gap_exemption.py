@@ -155,11 +155,11 @@ def test_a_region_matching_nothing_leaves_the_band_alone(page):
 def test_a_corrected_band_goes_quiet(in_zone):
     """A human drew a box over it. `line_gaps` must pass the root to `page_lines`, or the
     fold looks for `gt/lines/` in the wrong place and never sees the box."""
-    from harness import corrections as corr
+    from conftest import add_lines
     tmp_path, _alto, band = in_zone
-    corr.save_lines("1-048", [{"x0": band["hpos"], "y0": band["vpos"],
-                               "x1": band["hpos"] + band["width"],
-                               "y1": band["vpos"] + band["height"]}], tmp_path)
+    add_lines(tmp_path, "1-048", [{"x0": band["hpos"], "y0": band["vpos"],
+                                   "x1": band["hpos"] + band["width"],
+                                   "y1": band["vpos"] + band["height"]}])
     assert line_gaps("1-048", tmp_path, "gt/ocr") == []
 
 

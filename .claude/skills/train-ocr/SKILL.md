@@ -111,10 +111,9 @@ model that underperforms.
   count `ketos compile` prints against `assemble`'s `train_lines`/`eval_lines`.**
   They should differ by nothing: `assemble` already excludes the empty lines
   that `--skip-empty-lines` would drop.
-- **22 ratified lines are not in the ALTO.** A `gt/lines/` correction is a box a
-  human drew over ink the segmenter left unboxed; `lines.page_lines` appends it
-  at read time, so every other consumer in the harness sees it and
-  `ketos compile -f alto` cannot. `assemble` counts them apart as
+- **A line added to a checked page and not read yet is not in the ALTO.**
+  `lines.page_lines` appends it at read time, so every other consumer in the
+  harness sees it and `ketos compile -f alto` cannot. `reading answer` puts it in. `assemble` counts them apart as
   `corrections_excluded` rather than folding them into a total — this is the one
   place in the harness where taking the merged view would overstate the set, by
   exactly the lines somebody went out of their way to add.
