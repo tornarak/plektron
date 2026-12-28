@@ -52,7 +52,7 @@ numbers are its.
 |---|---|---|---|
 | 2 | what each leaf is; pictures, captions | `/read-leaves`, or by hand `leaf edit` | OCR and zoning read a raster with the pictures painted out |
 | 2 | the painted raster | `views build w-figs-blotted` | everything after reads it |
-| 3, 4 | lines and bands | `ocr predict`, `zones predict` | a zone reviewer works against both |
+| 3, 4 | lines and bands | `lines predict`, `zones predict` | a zone reviewer works against both |
 | 4 | zones | `/review-zones` | zone labels are the page's paragraphs |
 | 5 | the text | `/rebuild-groundtruth`, or the text's own reader | a line's zone tells the reader what it is |
 | 8 | the page | `tei generate`, `tei validate` | by rule, from every store |

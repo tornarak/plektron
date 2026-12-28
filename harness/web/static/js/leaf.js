@@ -178,7 +178,7 @@ async function go(url, whole) {
       .concat(res.asked || []).filter(f => !seen.has(JSON.stringify(f)));
     if (S.saved && S.saved.stale)
       sessionStorage.setItem('leafSaid', `${ST.ref} was read with other pictures painted out `
-        + `(${S.saved.stale}): harness ocr predict ${ST.ref} --force`);
+        + `(${S.saved.stale}): harness lines predict ${ST.ref} --force`);
     S.leaving = true;
     location = bad.length && whole ? `${B}/page/${ST.ref}?found` : url;
     if (location.pathname === new URL(url, location).pathname) location.reload();

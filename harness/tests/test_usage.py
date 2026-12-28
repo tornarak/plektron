@@ -213,7 +213,7 @@ def test_a_refused_call_is_not_counted_as_a_command(tmp_path):
     p.write_text("\n".join([
         _tool_line(0, 500, "Bash", {"command": "ls review/"}, rid="a"),
         _result_line("Error: PreToolUse:Bash hook error: [guard.sh]: Blocked: no"),
-        _tool_line(500, 138, "Bash", {"command": "ocr lines 1-057"}, rid="b"),
+        _tool_line(500, 138, "Bash", {"command": "lines list 1-057"}, rid="b"),
     ]) + "\n")
     assert transcript(p)[1]["class"] == "refused"
 
@@ -232,7 +232,7 @@ def test_a_gate_exiting_nonzero_is_failed_and_not_refused(tmp_path):
 def test_a_command_that_worked_is_an_ordinary_command(tmp_path):
     p = tmp_path / "abcdef01.output"
     p.write_text("\n".join([
-        _tool_line(0, 500, "Bash", {"command": "reading gaps 1-057"}, rid="a"),
+        _tool_line(0, 500, "Bash", {"command": "lines gaps 1-057"}, rid="a"),
         _result_line({"stdout": "[0]:", "stderr": "", "interrupted": False}),
         _tool_line(500, 90, "Bash", {"command": "x"}, rid="b"),
     ]) + "\n")

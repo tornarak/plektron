@@ -2,7 +2,7 @@
 
 `lines.page_lines` reads a `gt/` page in file order and never re-sorts it; only `mz/` is
 ordered by geometry (`lines.reading_order`). Order is changed by writing the file:
-`reading move` moves one line, `reading split` sets a new line beside its source, and
+`lines move` moves one line, `lines split` sets a new line beside its source, and
 `reading answer` sets one boxed since where it is read.
 
 **A line's `index` is its place in that order**, and `index` keys every
@@ -225,7 +225,7 @@ def move_line(ref: str, index: int, side: str, anchor: int, note: str,
     For what no geometry reads, such as a value centred against a brace of three
     alternatives. It is a reading of the page, so a human's act with a required `note`,
     kept on the moved line in `decision.json` beside any note it had. Indices are the
-    page's as `ocr lines --store gt` shows them, before the move. Every key moves
+    page's as `lines list --store gt` shows them, before the move. Every key moves
     with its line (`rekey`). Report by default; `commit` writes.
     """
     ref = norm_ref(ref)

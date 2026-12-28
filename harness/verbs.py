@@ -12,8 +12,8 @@ from .layout import repo_root
 
 DOC = Path("harness/VERBS.md")
 
-#: `### group action`, and **both words are required**: a bare `### ocr` would parse as an
-#: action and answer `lookup("ocr")` in place of the group. Must match the same headings
+#: `### group action`, and **both words are required**: a bare `### lines` would parse as an
+#: action and answer `lookup("lines")` in place of the group. Must match the same headings
 #: as `test_cli_surface`'s `_HEADING`, or the two disagree in silence;
 #: `test_verbs_and_codepoints.py` holds them together.
 HEAD = re.compile(r"^### (?P<name>[\w-]+ [\w-]+)", re.MULTILINE)
@@ -50,7 +50,7 @@ def conventions(root: Path | None = None) -> str:
 def lookup(query: str, root: Path | None = None) -> dict:
     """One action, or a whole group, or the list of what there is.
 
-    `""` lists every action name and nothing else. `"ocr"` returns that group's entries
+    `""` lists every action name and nothing else. `"lines"` returns that group's entries
     plus Conventions, the rules that hold across every action. `"reading zoom"` returns one
     entry. An unknown name raises, naming the near misses.
     """

@@ -1,7 +1,7 @@
 """`harness leaf` — what is on each leaf, before anything is read (`harness/leaves.py`).
 
 Its kind, its pictures and its captions, off the scan, by `leaf-reader` agents. Runs
-first: `ocr predict` and `zones predict` read a raster with these boxes painted out.
+first: `lines predict` and `zones predict` read a raster with these boxes painted out.
 """
 from __future__ import annotations
 
@@ -325,7 +325,7 @@ def run_accept(a) -> int:
     return verdict(a, 0, f"{len(ready)} leaves " + ("accepted" if a.commit else
                    "ready; --commit writes them") + (
                    f". {stale} were read with other pictures painted out: read them again "
-                   "(`ocr predict PP-NNN --force`)" if stale else ""))
+                   "(`lines predict PP-NNN --force`)" if stale else ""))
 
 
 def run_twice(a) -> int:

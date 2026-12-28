@@ -33,7 +33,7 @@ allow() {
 readable() {
   case "$1" in *..*) return 1 ;; esac
   case "$1" in
-    # The page images: the composite `reading numbered` writes, the zooms, the scan.
+    # The page images: the composite `lines numbered` writes, the zooms, the scan.
     */review/*|*/scans/*) return 0 ;;
     # The types' declarations and the book's design notes.
     */config/zones.json|*/docs/multitext.md|docs/multitext.md) return 0 ;;
@@ -92,7 +92,7 @@ if [ -n "$BAD" ]; then
   exit 2
 fi
 
-if printf '%s' "$COMMAND" | grep -qE '^uv run harness (zones (claim|bands|verdict)|ocr lines|reading (numbered|zoom)|verbs show)( |$)'; then
+if printf '%s' "$COMMAND" | grep -qE '^uv run harness (zones (claim|bands|verdict)|lines (list|numbered)|reading zoom|verbs show)( |$)'; then
   case "$COMMAND" in
     *--all*)
       echo "Blocked: no --all form of anything; you review the pages 'zones claim' gives you, one at a time." >&2
@@ -104,5 +104,5 @@ if printf '%s' "$COMMAND" | grep -qE '^uv run harness (zones (claim|bands|verdic
   allow "zones reviewer running a verb from its closed surface"
 fi
 
-echo "Blocked: your Bash surface is exactly: uv run harness {zones claim|bands|verdict, ocr lines, reading numbered|zoom, verbs show}, one plain command, no --all, no --commit. Everything else (queue, reconcile, propose, edit, git, python) is not yours. If a tool you need is missing, say so in your report." >&2
+echo "Blocked: your Bash surface is exactly: uv run harness {zones claim|bands|verdict, lines list|numbered, reading zoom, verbs show}, one plain command, no --all, no --commit. Everything else (queue, reconcile, propose, edit, git, python) is not yours. If a tool you need is missing, say so in your report." >&2
 exit 2

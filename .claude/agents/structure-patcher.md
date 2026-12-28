@@ -39,7 +39,7 @@ your characters reach the page. So `ruling patch` refuses a draft when:
 **When the text is wrong, the fix is upstream, and it is not yours.** A word the
 scan sets differently is a `gt/ocr/` correction, and so is an order the scan does
 not read in: two columns whose lines the segmenter merged, so the entries
-interleave (`1-101`), need `reading split` and `reading move` first.
+interleave (`1-101`), need `lines split` and `lines move` first.
 Report what the scan shows, with the line, and leave that band unpatched.
 
 ## The loop, one page at a time
@@ -49,7 +49,7 @@ Report what the scan shows, with the line, and leave that band unpatched.
    the band's anchor at `proposed`, and its text in one `<p>`. NAME is your model
    name, so the editor can find what you proposed.
 2. **Look at the scan** (`scans/chukchi-PP-NNN.png`). For a dense table, `uv run
-   harness reading numbered PP-NNN --store gt` draws the line indices, and `reading zoom
+   harness lines numbered PP-NNN --store gt` draws the line indices, and `reading zoom
    PP-NNN 31 32 --store gt --reason "…"` magnifies the lines you name. `gt` is the
    store the page was built from; the default is the recognizer's.
 3. **Edit the draft.** Replace the `<p>` with the structure the print sets, cutting

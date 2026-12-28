@@ -144,7 +144,7 @@ def load_proposal(ref: str, root: Path = Path(".")) -> dict[int, dict]:
         # writes it.
         raise ValueError(
             f"no proposal for {ref} at {p}. A proposal is *your reading of the "
-            f"raster*, authored line by line — start with `harness ocr lines "
+            f"raster*, authored line by line — start with `harness lines list "
             f"{ref} --store mz` and the crops, per the rebuild-groundtruth "
             "skill. It is never seeded from the recognizer: that would collapse "
             "the two witnesses the span diff compares, and CATMuS reads 0% of the "

@@ -738,7 +738,7 @@ def _conflicts(batch: dict, prior: dict, contrasts: list[dict]) -> list[dict]:
         for form, refs in sorted(store_forms.items()):
             for ref in sorted(refs):
                 # `native_corpus` yields no line indices, so the cell stays empty;
-                # `harness ocr lines REF` is where that side is looked up.
+                # `harness lines list REF` is where that side is looked up.
                 rows.append({"form": nfc(form), "source": "store", "ref": ref,
                              "lines": "", "count": 0})
         for r in rows:

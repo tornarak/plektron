@@ -176,7 +176,7 @@
 # mtimes it was true for. Deleting it costs one re-check; committing it would put a
 # claim about a page's ink in history with nothing to hold it accountable.
 /*/gt/zones/_ink_cache.json
-# `harness ocr blot PP-NNN`: each page with every line box and figure zone
+# `harness lines blot PP-NNN`: each page with every line box and figure zone
 # painted out, so whatever is left is uncovered by construction. Derived from
 # `scans/` and the ALTO stores, regenerable, and one PNG per page across 832 pages
 # — nothing here belongs in history.
@@ -215,7 +215,7 @@
 # which is why moving it out of `gt/` cost it nothing.
 /*/scans/fig-crops/
 # What the models emitted, one raw ALTO per page: `harness zones predict` writes the
-# first, `harness ocr predict` the second. Derived in the strong sense — regenerable
+# first, `harness lines predict` the second. Derived in the strong sense — regenerable
 # from the checkpoints in `models/` and the rasters, all of which are kept — and
 # neither is a record of anybody's judgement, which is the property that decides
 # this. A prediction a human has been through stops living here: it is corrected in

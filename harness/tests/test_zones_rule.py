@@ -560,7 +560,7 @@ def _alto(rows: list[tuple[int, int, int, int, str]], step: str) -> bytes:
     return etree.tostring(a, xml_declaration=True, encoding="UTF-8")
 
 
-def _store(tmp_path, ref="1-002", split="train", step="harness ocr import",
+def _store(tmp_path, ref="1-002", split="train", step="harness lines import",
            rule=True):
     cfg = chukchi_zone_config()
     if rule:
@@ -618,7 +618,7 @@ def test_an_unmarked_page_is_skipped(tmp_path):
 
 
 def test_rows_a_recognizer_wrote_are_not_a_text_layer(tmp_path):
-    root = _store(tmp_path, step="harness ocr predict")
+    root = _store(tmp_path, step="harness lines predict")
     rows, _ = zones_rule.propose_many(["1-002"], root)
     assert "not the text layer" in rows[0]["skipped"]
 

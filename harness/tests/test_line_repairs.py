@@ -1,4 +1,4 @@
-"""`reading add` and `reading omit`: a printed line given a box, and ink said to need none.
+"""`lines add` and `lines omit`: a printed line given a box, and ink said to need none.
 
 A box in no zone is refused: ink that no region covers is a defect in the zoning, so the
 refusal names `zones edit`.

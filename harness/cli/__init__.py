@@ -3,7 +3,7 @@
 **Two tiers: a group, then an action.** The group names what the command
 touches, the action names what it does to it:
 
-    harness ocr predict 1-048
+    harness lines predict 1-048
 
 `harness --help` lists the groups and `harness <group> --help` a group's actions.
 The full reference — what each action reads, what it writes, and what its exit
@@ -52,7 +52,7 @@ from . import (
     _geo,
     _leaf,
     _lexicon,
-    _ocr,
+    _lines,
     _reading,
     _ruling,
     _scans,
@@ -77,7 +77,7 @@ from ._common import (
     walk_surface,
 )
 
-GROUPS = (_tei, _text, _ocr, _reading, _leaf, _zones, _lexicon, _ruling, _entity,
+GROUPS = (_tei, _text, _leaf, _lines, _zones, _reading, _lexicon, _ruling, _entity,
           _annotation, _geo, _edition, _site, _find, _corpus, _scans, _views, _train, _agents,
           _translation, _verbs)
 

@@ -16,7 +16,7 @@ and never a key.
 indices, so an agent sent at it has nothing to key against and will either stall or
 invent a numbering — and so does a page whose prediction found no baseline, since
 `predict` writes the file either way; `queue` refuses both, and the second wants
-`reading add`, not another `predict`. `harness ocr predict` also wants the GPU, and five agents racing
+`lines add`, not another `predict`. `harness lines predict` also wants the GPU, and five agents racing
 for it is slower than one loop. Survey the batch across four stores first —
 `gt/zones/`, `gt/fig/`, `gt/ocr/`, `mz/ocr/` — because each answers a different
 question about the dispatch:
@@ -46,7 +46,7 @@ free; a `queue` refusal after the fact is not.
   reading and the two witnesses the span diff exists to compare have collapsed into
   one. Substitute the next page with zones and no gt, and say in the report that you
   did and why.
-- **`gt/fig/`** — decides whether the agent's `reading gaps` result means anything, and
+- **`gt/fig/`** — decides whether the agent's `lines gaps` result means anything, and
   the *figure track is complete at 252 pages*, so absence is information rather than
   a gap in the segmentation: no figure ALTO means the page has no figures, so every
   band `gaps` reports is a genuine candidate. Where one exists the figures are
@@ -60,7 +60,7 @@ free; a `queue` refusal after the fact is not.
 five refs pays all of that five times: measured, 25 s for a standalone page against
 ~17 s each when they go through one process. Name them:
 
-    uv run harness ocr predict 2-031 2-032 2-033 2-035 2-036
+    uv run harness lines predict 2-031 2-032 2-033 2-035 2-036
 
 Several refs route through the sweep for exactly this reason, and they carry the
 single-page override with them — a page a human ruled *not a text page* is still
@@ -603,7 +603,7 @@ was restating the ref four times over to say things derivable from it.
 
     What the survey found:
       - `mz/ocr/{stem}.xml` exists — {lines} lines over {zones} zones.
-        `harness ocr predict` has been run for you, in the parent.
+        `harness lines predict` has been run for you, in the parent.
       - `gt/ocr/{stem}.xml` does not exist.{note}
       - So this is a **restoration**, and every ALTO verb you run carries
         `--store mz`.

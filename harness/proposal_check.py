@@ -722,7 +722,7 @@ def shift_lines(path: Path, first: int, last: int, into: int, by: int,
 
     **The shape it repairs.** A text layer can set a block of rows a whole line off its
     print (`1-432`, `1-342`): one box of the run lies on blank paper or a rule, and one
-    printed line has no box until `reading add` gives it one, which appends it after
+    printed line has no box until `lines add` gives it one, which appends it after
     the page's last index. `by=1` is a run set a line high: each entry moves down a box,
     the last into the drawn one, and the first is left empty. `by=-1` is a run set a line
     low: each moves up, the first into the drawn one, the last left empty.
@@ -749,7 +749,7 @@ def shift_lines(path: Path, first: int, last: int, into: int, by: int,
         missing = [k for k in [*run, str(into)] if k not in known]
         if missing:
             raise ValueError(f"no line {', '.join(missing)} on the page — give the "
-                             "missing line its box with `reading add` first; its index is the "
+                             "missing line its box with `lines add` first; its index is the "
                              "one it is given there")
     # The map, old index -> new. The end that leaves the run goes into the drawn
     # box; the other end is vacated.
@@ -1144,7 +1144,7 @@ def _segmenter_missed_issues(data: dict) -> list[dict]:
                        "upstream source of truth and a proposal may not propose "
                        "a line into existence. Printed matter with no box is "
                        "upstream human action: report it to the human, key "
-                       "nothing, and let it be given a box with `harness reading add` "
+                       "nothing, and let it be given a box with `harness lines add` "
                        "before the page is read against it.",
                   detail=f"block holds {len(block)}")]
 
@@ -1252,7 +1252,7 @@ def _running_head_issues(data: dict, ref: str, root: Path) -> list[dict]:
     The reader keys the head from the text-layer copies, which space the comma (`reading zoom`
     refuses every line in a folio zone). All 29 heads of the 1900 *Materials* keyed spaced
     print tight on the scan (counted 2026-12-08), so it is a defect; the head is legible on
-    `reading numbered`.
+    `lines numbered`.
 
     Only lines whose zone, derived by containment, is a folio zone are asked:
     a comma after a roman numeral is ordinary in running text.

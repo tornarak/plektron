@@ -134,7 +134,7 @@ def test_the_zone_comes_from_containment(corrected):
 
 
 def test_a_correction_stranded_by_rezoning_resolves_to_no_zone(corrected):
-    """`reading gaps` reports a line in no zone."""
+    """`lines gaps` reports a line in no zone."""
     tmp_path, alto = corrected
     _zones(tmp_path, "1-048", 1200, 1400)
     added = next(r for r in page_lines(alto, tmp_path) if r["src"] == "corr")

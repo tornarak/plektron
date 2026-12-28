@@ -30,7 +30,6 @@ from ..render import progress
 from ._common import (
     action,
     add_jobs,
-    arg,
     group,
     one_page_only,
     opt,
@@ -146,7 +145,7 @@ def register(cli):
     opt(p, "--device", default="auto", help=DEVICE_HELP)
 
     p = action(g, "propose", run_propose, section="The segmenter", help="derive zones by rule off the text layer's rows "
-            "(mz/ocr/, as `ocr import` wrote it) into mz/zones/ — the machine "
+            "(mz/ocr/, as `lines import` wrote it) into mz/zones/ — the machine "
             "store, never gt/. A rule, not a model: its file says `kind: rule` "
             "and carries every threshold it used. Only a text whose "
             "config/zones.json holds a `text_rule` block can be proposed")
@@ -158,24 +157,6 @@ def register(cli):
     opt(p, "--force", is_flag=True,
                    help="replace a page's existing mz/zones/ file, whichever "
                         "producer wrote it")
-
-    p = action(g, "discard", run_discard, section="The segmenter",
-               help="relabel a saved gt/zones/ page's Chukchi body bands as "
-               "DiscardZone: a MainZone-P or -Continued band whose text-layer rows "
-               "all sit above the page's first full-width stream rule, measured as "
-               "`zones propose` measures it. Headings and every other band are left "
-               "as saved. Only a text declaring DiscardZone is relabelled")
-    refs_arg(p, all_="every page marked train or eval",
-             extra=". A page with no stream rule, or none to relabel, is reported "
-                   "and left")
-    opt(p, "--commit", is_flag=True,
-                   help="save the relabelled pages to gt/zones/ (with .prev and a "
-                        "journal line); report only otherwise")
-    opt(p, "--parallel", is_flag=True,
-                   help="also take a parallel-column block on the rule as stream: "
-                        "for pages whose two columns are both Chukchi, named from "
-                        "the ToC, since a Chukchi-beside-Russian block (the oath, "
-                        "no. 47) has the same shape")
 
     p = action(g, "bands", run_bands, section="The review pass",
                help="one page's mz/zones/ file as the review pass edits it: its "
@@ -251,23 +232,6 @@ def register(cli):
     refs_arg(p)
     opt(p, "--commit", is_flag=True,
                    help="actually remove; preview otherwise")
-
-    p = action(g, "mark", run_mark, section="The store", help="put each named page in the "
-            "segmenter's `train` or `eval` list. What a leaf is, plate or blank or text, "
-            "is `leaf answer --kind`'s to say")
-    from ..zones import TEXT_SPLITS
-    arg(p, "split", type=click.Choice(TEXT_SPLITS), metavar="SPLIT")
-    # No `--all`: it would put every page in one list.
-    refs_arg(p)
-    opt(p, "--commit", is_flag=True,
-                   help="actually write the marks; preview otherwise")
-
-    p = action(g, "diff", run_diff, section="The store", help="what differs between gt/zones/ and mz/zones/ — paired "
-            "by vertical overlap, reported as only_in_gt (a missed region), "
-            "only_in_mz (an invented one), label (paired but named differently) "
-            "or edge (same region, cut elsewhere, beyond min_zone_h_px). "
-            "Measurement — exit 0")
-    refs_arg(p, all_="every page present in both stores")
 
     p = action(g, "paragraphs", run_paragraphs, section="The store", help="audit the paragraph-boundary rule, both "
             "directions. `false_negative` = a boundary gt asserts that the rule "
@@ -438,29 +402,6 @@ def run_propose(a) -> int:
     out(a, rows, name="pages")
     if unzoned:
         out(a, unzoned, name="unzoned", heading=True)
-    return 0
-
-
-def run_discard(a) -> int:
-    from .. import zones_rule
-    from ..zones_config import ConfigError
-
-    zmod, _ = _mod()
-    refs = page_refs(a)
-    if not refs:
-        splits = zmod.load_splits(a.root)
-        refs = sorted((r for r, s in splits.items() if s in zmod.TEXT_SPLITS),
-                      key=zmod.parse_ref)
-    try:
-        with progress("measuring") as tick:
-            rows = zones_rule.discard_many(refs, a.root, commit=a.commit, tick=tick,
-                                           parallel=a.parallel)
-    except ConfigError as e:
-        raise click.UsageError(str(e)) from None
-    out(a, [r for r in rows if r["relabelled"]], name="relabelled")
-    left = [r for r in rows if not r["relabelled"]]
-    if left:
-        out(a, left, name="left", heading=True)
     return 0
 
 
@@ -750,43 +691,6 @@ def run_delete(a) -> int:
         rows = [(r, zmod.delete_zones(r, a.root, commit=a.commit))
                 for r in ptrack(page_refs(a), tick)]
     out_per_ref(a, rows)
-    return 0
-
-
-def run_mark(a) -> int:
-    zmod, _ = _mod()
-    rows = zmod.mark(page_refs(a), a.split, a.root, commit=a.commit)
-    out(a, rows, name="marks")
-    return 0
-
-
-def run_diff(a) -> int:
-    from collections import Counter
-    zmod, load_config = _mod()
-    cfg = load_config(a.root)
-    # An aggregate: refs scope it and do not multiply it.
-    scope = page_refs(a) or sorted(
-        set(zmod.zone_refs(a.root)) & set(zmod.zone_refs(a.root, zmod.MZDIR)),
-        key=zmod.parse_ref)
-    with progress("diffing zones") as tick:
-        rows = [r for ref_ in ptrack(scope, tick)
-                for r in zmod.zone_diff(ref_, a.root, cfg)]
-    out(a, {"pages": len(scope), "differences": len(rows),
-            "pages_differing": len({r["ref"] for r in rows}),
-            "by_kind": " ".join(f"{k}:{v}" for k, v in
-                                sorted(Counter(r["kind"] for r in rows).items()))})
-    if rows:
-        out(a, rows, "differences")
-    # Per-page departure: not *what* differs but **how far the human went beyond the
-    # model**, the scale `_independent` reads.
-    #
-    # **Its scope is the keyed store, not the intersection the rows above use**, or `no
-    # prediction`, the strongest independence claim in the table, could never appear. The
-    # two sections' page counts rightly differ by the pages nothing predicted.
-    with progress("measuring departure") as tick:
-        dep = zmod.departures(page_refs(a) or zmod.zone_refs(a.root), a.root,
-                              tick=tick)
-    out(a, dep, "departure")
     return 0
 
 

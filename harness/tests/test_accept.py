@@ -14,7 +14,7 @@ ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
 
 
 def _mz_page(root: Path, ref: str = "1-060", texts=("machine one", "machine two")):
-    """An `ocr predict`-shaped page: geometry, labels, one String per line."""
+    """A `lines predict`-shaped page: geometry, labels, one String per line."""
     p = root / "mz" / "ocr" / f"chukchi-{ref}.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
     lines = "".join(

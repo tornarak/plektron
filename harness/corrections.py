@@ -4,7 +4,7 @@ Two ink checks run over these pages and ask **different questions**:
 
 - `zones check --ink`: is this ink inside any zone? Ink outside every zone is a defect
   in the zoning.
-- `reading gaps`: is this ink inside any line? Ink no `TextLine` covers is a dropped line,
+- `lines gaps`: is this ink inside any line? Ink no `TextLine` covers is a dropped line,
   invisible to every text-level check because the text that is there is correct.
 
 **So each has its own exemption file, never merged**: in one file, a band marked "scanner
@@ -15,9 +15,9 @@ editor shows the other's layer.
 not; a zone-layer ruling settles only what is outside every zone. A line ruling is not
 confined to zones because the two checks do not see the same ink: `zones.uncovered_ink`
 masks coverage by row and `lines.line_gaps` by box, so a band *beside* a zone (`1-034`)
-is reported only by the second, and `reading omit` is the only place to rule on it.
+is reported only by the second, and `lines omit` is the only place to rule on it.
 
-But `reading add` refuses a *correction* (a drawn line) outside every zone, naming
+But `lines add` refuses a *correction* (a drawn line) outside every zone, naming
 `zones edit`: a line inside no region would mean a region is missing.
 
 The mechanism both layers share lives here, and `zones.py` calls it for its own
@@ -40,7 +40,7 @@ INK_EXEMPT_JSON = "_ink_exempt.json"
 
 
 # Provenance travelling with the data, as `zones.ID_PREFIX` does. A line whose id starts
-# with this was given its box by hand: `reading add` over ink the segmenter left unboxed,
+# with this was given its box by hand: `lines add` over ink the segmenter left unboxed,
 # or split off by `split_line`.
 CORR_ID_PREFIX = "corr_"
 
@@ -257,12 +257,12 @@ def add_line(ref: str, edges: dict[str, int], root: Path = Path("."),
     if not zone:
         raise ValueError(f"{ref}: {box} lies in no zone, so it is the zoning that is short: "
                          f"draw the zone in `harness zones edit {ref}`, or say the ink is "
-                         "no type with `harness reading omit --kind ink`")
+                         "no type with `harness lines omit --kind ink`")
     over = [r["index"] for r in _raster_lines(ref, root)
             if _centre_in(box, r) or _centre_in(r, box)]
     if over:
         raise ValueError(f"{ref}: {box} lies over line {', '.join(map(str, over))}, which "
-                         "is there already; `harness reading box` moves its edges")
+                         "is there already; `harness lines box` moves its edges")
     if commit:
         save_lines(ref, [*have, box], root)
     return {**rep, "zone": zone}
@@ -282,7 +282,7 @@ def split_line(ref: str, index: int, at: int, before: str, root: Path = Path("."
     `1-100`'s colour list is the case: two columns, four rows boxed across both. **The
     left part keeps the line's identity** (`index`, `@ID`), its box cut at x `at` and its
     text cut before `before`; **the right part becomes a line of its own**, under a
-    `corr_` id, straight after the left, from where `reading move` can take it.
+    `corr_` id, straight after the left, from where `lines move` can take it.
 
     **Nothing is retyped**: the text is divided at a substring that must occur once in
     the line and not at its start. **The cut must fall on bare paper**: no ink in the
@@ -595,7 +595,7 @@ def clean_regions(ref: str, regions: list[dict] | None) -> list[dict]:
     **Three dispositions.** Bare, a ruling says *not type*: a smudge, a gutter blob,
     offset from the facing page. `covered_by: N` says *type, and already keyed*: ink of
     line N that N's box cut off, for a box a human leaves as it is (one that plainly
-    misses its ink can be corrected with `reading box`). `untranscribed` says *type, and
+    misses its ink can be corrected with `lines box`). `untranscribed` says *type, and
     deliberately not keyed*, and needs `x0`/`x1`.
     """
     clean = []

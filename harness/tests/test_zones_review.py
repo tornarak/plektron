@@ -43,7 +43,7 @@ def _page(tmp_path, ref=REF, fused=True, tall=False):
     rows += [(FX_X0, y, FX_M, 50, "продолженіе"), (FX_X0, y + 62, FX_M, 50, "конецъ")]
     p = tmp_path / "mz" / "ocr" / f"chukchi-{ref}.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_bytes(_alto(rows, "harness ocr import"))
+    p.write_bytes(_alto(rows, "harness lines import"))
     # Ink under each line, clipped to the column, so the window is measured off
     # the page rather than falling back (a fallback is a flag of its own).
     write_scan(tmp_path, ref, ink=tuple((FX_X0 + 5, y + 10, FX_X0 + FX_M - 5, y + 40)

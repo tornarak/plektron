@@ -87,9 +87,9 @@ Every image call is logged with its reason.
 ## The pass
 
     uv run harness reading claim                              your page, and its survey
-    uv run harness reading gaps PP-NNN --store mz             ink no line covers
-    uv run harness ocr lines PP-NNN --store mz                the line indices and zones
-    uv run harness reading numbered PP-NNN --store mz         then the ladder, below
+    uv run harness lines gaps PP-NNN --store mz             ink no line covers
+    uv run harness lines list PP-NNN --store mz             the line indices and zones
+    uv run harness lines numbered PP-NNN --store mz         then the ladder, below
     uv run harness reading lookup --for PP-NNN QUERY …        every native word and name, once
     (Write review/PP-NNN/proposal.json, once)
     uv run harness reading set --fix PP-NNN                   until it prints nothing
@@ -97,7 +97,7 @@ Every image call is logged with its reason.
     uv run harness corpus normalize --commit review/PP-NNN/proposal.json
     uv run harness corpus normalize review/PP-NNN/proposal.json     exit 0
 
-The machine's text in `ocr lines` gives you the lines and a second look at the English. It
+The machine's text in `lines list` gives you the lines and a second look at the English. It
 reads **none** of the special letters (R6), so it never seeds your reading: read the line,
 then compare. This document holds the reading checklist and `keying_spec.md` whole, at the
 end; do not open either from disk. `uv run harness verbs show reading zoom` prints any
@@ -118,7 +118,7 @@ seeing any page and this document does not say; most pages add nothing.
   like any other line; in `RunningTitleZone` it is almost always the folio.
 - **Every index is an entry.** `text` is empty only where the box holds nothing to key: a
   speck, a lone leader dot. Indices are not in reading order; join by the `index` column of
-  `ocr lines`, never by counting, and never by a number printed in the text.
+  `lines list`, never by counting, and never by a number printed in the text.
 - **The page number** is in one of two places. An ordinary page has it in
   `RunningTitleZone`, plain digits, no space inside. A chapter's first page has no running
   title and sets it bracketed near the foot, `[11]`, in `QuireMarksZone`, which may also
@@ -129,7 +129,7 @@ seeing any page and this document does not say; most pages add nothing.
 
 ## The image ladder
 
-1. **`reading numbered`**, then Read `review/PP-NNN/numbered.png`: the whole page, each line
+1. **`lines numbered`**, then Read `review/PP-NNN/numbered.png`: the whole page, each line
    with its index. Look at it once for the heads, notes and figures. On ordinary English
    prose it is the only image you need.
 2. **`reading sheets PP-NNN --store mz 4-6,27-31`**, for the lines that left in doubt, with a
@@ -260,7 +260,7 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
 
 ## Before reading
 
-- [ ] `reading gaps PP-NNN` run; each `exempted` band read **with its `reason`** —
+- [ ] `lines gaps PP-NNN` run; each `exempted` band read **with its `reason`** —
       `not_type` taken as settled, `covered` taken as "line `covered_by` is
       printed wider than its box, key all of it" — and the rest ruled
       line-or-not and **reported, never repaired**

@@ -81,8 +81,8 @@ def baseline(ref: str, root: Path = Path(".")) -> dict:
     ocr = alto_for_lines(ref, root, OCR_STORE)
     if not ocr.exists():
         raise Missing(f"{ref}: no {OCR_STORE}/ file, so no line can be placed in a "
-                      "band. `harness ocr predict` writes one off the scan, or "
-                      "`ocr import` from a PDF's text layer")
+                      "band. `harness lines predict` writes one off the scan, or "
+                      "`lines import` from a PDF's text layer")
     zones = zmod.read_zones(ref, root, store=zmod.MZDIR)
     # A line with no box cannot be in a band.
     lines = [r for r in page_lines(ocr, root, ref=ref)

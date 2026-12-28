@@ -267,7 +267,7 @@ def test_no_module_holds_a_notation_table_as_a_constant():
 
 
 def test_a_fold_leaves_the_alto_provenance_that_records_it(tmp_path):
-    """`ocr import` writes the folds it applied into the ALTO `<Description>`, which
+    """`lines import` writes the folds it applied into the ALTO `<Description>`, which
     must neither report nor be rewritten."""
     from harness.normalize import convert, scan
     t = _ws(tmp_path, {"folds": {"қ": "ӄ"}, "_why": {"folds.қ": "the editor, 2026-11-07"}})

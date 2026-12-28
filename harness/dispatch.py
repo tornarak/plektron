@@ -212,10 +212,10 @@ def _refuse_unreadable(s: dict, r: str, root: Path) -> None:
         raise Unready(
             f"{r}: nothing in mz/ocr/ — an agent sent at it has no line indices to "
             f"key against and will stall or invent a numbering. "
-            f"Run `uv run harness ocr predict {r}` first, in the parent: it wants the "
+            f"Run `uv run harness lines predict {r}` first, in the parent: it wants the "
             "GPU, and several agents racing for it is slower than one loop. A text read "
-            f"off its PDF's own text layer wants `ocr import {r}` instead.")
-    # **A file is not a prediction.** `ocr predict` writes the ALTO whether or not the
+            f"off its PDF's own text layer wants `lines import {r}` instead.")
+    # **A file is not a prediction.** `lines predict` writes the ALTO whether or not the
     # segmenter found a baseline (`2-100`). Counted through `page_lines`, so lines a human
     # adopted in `gt/lines/` count.
     if not s["lines"]:
@@ -223,7 +223,7 @@ def _refuse_unreadable(s: dict, r: str, root: Path) -> None:
             f"{r}: mz/ocr/{stem_for(r, root)}.xml holds no lines — the segmenter found no "
             "baseline on this page, so a reader has nothing to key against. "
             f"Re-predicting gives the same answer; give each its box with `uv run "
-            f"harness reading add {r}`, then queue it.")
+            f"harness lines add {r}`, then queue it.")
 
 
 def build(ref: str, root: Path = Path("."), note: str | None = None) -> dict:

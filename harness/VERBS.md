@@ -21,7 +21,7 @@ folio is not derivable from the scan index.
 rather than a shell loop. The actions that take one ref do so because the rest of
 the command names something on that page: `reading context` (the payload is one page's
 whole contract), `reading set` and `shift`, `ruling answer misprint` and
-`transpose`, `reading split`, `move`, `box`, `add` and `omit`, `leaf look`, `translation note`.
+`transpose`, `lines split`, `move`, `box`, `add` and `omit`, `leaf look`, `translation note`.
 A flag that names something only one page has — `--out`, `zones check --lines`,
 `reading set --path` — refuses a second ref rather than picking one.
 
@@ -31,7 +31,7 @@ for. An action emitting two tables emits two pooled tables; a list-valued field
 becomes its own ref-keyed table, since a nested list degrades the whole outer
 table to the verbose form. `tei validate` is the exception and prints one
 rendered report per ref, `# REF` separated, because prose does not pool. The
-aggregating actions — `reading corrections`, `reading check --pool`, `zones diff`, `zones
+aggregating actions — `reading corrections`, `reading check --pool`, `train diff zones`, `zones
 paragraphs`, `corpus normalize` — take refs as a *scope* and return one report
 however many were named. **Exit is the worst across refs**, and every ref is
 parsed before any work is done, so a typo in the fifth cannot leave four pages
@@ -42,8 +42,8 @@ corpus-wide form, the flag says so and its help names *what it enumerates* —
 "every page" is four different sets here. Naming nothing is a usage error.
 `--all`, refs and `--itinerary` are three ways of naming a work-list and exactly
 one may be used. Some plural actions deliberately have no `--all`;
-`test_cli_surface.py`'s `NO_ALL_OK` lists them, each with why. **`--all` does not clobber prior work without `--force`** — `ocr
-predict` and `zones predict` skip what a store already holds, `ocr blot` a page
+`test_cli_surface.py`'s `NO_ALL_OK` lists them, each with why. **`--all` does not clobber prior work without `--force`** — `lines
+predict` and `zones predict` skip what a store already holds, `lines blot` a page
 whose blot is newer than its ALTO. `views build w-figs-blotted` repaints unconditionally: skip
 policy there waits on the dependency graph, which is a sprint of its own.
 
@@ -83,7 +83,7 @@ PNG `tEXt` chunk — the same settings string an ALTO's `processingStepSettings`
 carries, written by `provenance.png_meta` and read back by `provenance.read_producers`,
 so `corpus provenance` counts a raster store exactly as it counts `tei/`. The
 record names the master it was cut from **and its digest**, and the store it was
-painted from: `ocr blot` paints from `gt/lines/` *or `mz/ocr/`*, and a composite
+painted from: `lines blot` paints from `gt/lines/` *or `mz/ocr/`*, and a composite
 of `#gt` and `#mz` lines that does not say which is a picture a human is asked to
 ratify against with no way to tell what it asserts. Not repeated per verb below.
 Link farms carry nothing of their own and need nothing — a symlink resolves to a
@@ -91,7 +91,7 @@ master that is already stamped.
 
 **Exit codes.** `0` clean · `1` a documented gate failed · `2` usage error or a
 caught exception. Measurement never gates: `zones check --store mz`, `train
-score`, `zones diff`, `zones paragraphs`, everything under `find`, and every
+score`, `train diff zones`, `zones paragraphs`, everything under `find`, and every
 `lexicon` action that only reports always exit 0.
 
 **A closed set is written `{a,b,c}`, and the gate reads it.** One spelling, on
@@ -107,11 +107,8 @@ canonical form is not a style rule — it is what makes the values checkable at 
 stores. A closed set of two, **never a free path** — a free path is how a check
 ends up compared against its own input, which is the whole reason the set is
 closed. It appears in `zones` (default `gt`: the checks gate on ground truth) and
-in `ocr` (default `mz`: every verb there is used while the page has only a
-machine reading). There used to be
-a third value the flag could not spell — omitted, an `ocr` verb read the `ocr/`
-view, gt-where-present-else-mz — and it is gone with the view: a blend of ranks
-was the default in front of the one layer whose subject is rank. `--force`
+in `lines` and `reading` (default `mz`: they are used while the page has only a
+machine reading). `--force`
 overwrites existing output. `--out` redirects a
 write. `--commit` writes. An action name reused across groups means the same
 kind of act.
@@ -155,8 +152,8 @@ sweep that is a second on a workstation is not a second on a laptop. So the
 question the rule asks is not "is this slow" but "does the corpus decide the
 size", and `test_cli_surface.test_every_corpus_wide_action_reports_progress`
 holds it against the parser, so a new `--all` action cannot arrive silent.
-Several verbs without `--all` report too — `ocr crops`, `reading sheets`, `reading zoom`,
-`reading numbered`, `train score zones`, `train install zones` — which is never a defect; the
+Several verbs without `--all` report too — `lines crops`, `reading sheets`, `reading zoom`,
+`lines numbered`, `train score zones`, `train install zones` — which is never a defect; the
 rule is a floor. The exceptions are `leaf edit`, `reading edit` and `ruling edit`, which open at once
 and read no page before it is reached, and `agents usage` and `agents transcript`, whose
 `--all` enumerates this project's sessions in `/tmp`, reaped between runs: a bar
@@ -165,9 +162,9 @@ not a property of the verb.
 
 **Where `--jobs` appears the sweep is pooled, and it means two different things.**
 Threads on the raster sweeps — `zones check`, `zones paragraphs`, `zones opens`,
-`reading gaps`, `ocr blot`, `views build`, `scans info`, `scans census`,
+`lines gaps`, `lines blot`, `views build`, `scans info`, `scans census`,
 `scans check` — where the per-page cost is a PNG decode and the
-inflate releases the GIL. **Processes** on the model sweeps — `ocr predict`,
+inflate releases the GIL. **Processes** on the model sweeps — `lines predict`,
 `train score`, `train install` — and on `scans extract`, `edition build` and
 `site build`, where the work is single-core CPU-bound inside scipy, shapely, mupdf
 or the renderer's own Python; the model sweeps cap on free VRAM as well as cores,
@@ -434,102 +431,26 @@ PATTERN                a Python regular expression
 --root --json --toon --pager
 ```
 
-## ocr
+## lines
 
-The ALTO stores and the correction loop. Every read names a store — `mz/ocr/`
-unless `--store gt` says otherwise, since every verb here is used while the page
-has only a machine reading — **plus the `gt/lines/` overlay**: a page's lines are
-the store's plus the boxes a human drew over ink the segmenter left unboxed. A
-line's `zone` is derived by containment against `gt/zones/` on every read; the
-ALTO carries no label. `split`, `move`, `box` and `answer` amend a `gt/ocr/` page, all under `--commit`; `edit` writes the overlay,
-and geometry only.
+The printed lines of a page: found (`predict` off the scan, `import` out of a PDF's own
+text layer), looked at, and repaired where one was missed or misjoined. A line is a box, a
+number and a rough reading, and every later answer about the page names it by that number.
+Correcting its text is `reading`'s.
 
-There was a read view, `ocr/`, resolving per page to the human file where there
-was one, and omitting `--store` read through it. It is gone: a reader that took
-no store was handed a blend of ranks, in the one layer whose subject is rank, and
-on a finished corpus `reading check`'s draft comparison had quietly become a
-proposal compared with the text made from it.
+Every read names a store — `mz/ocr/` unless `--store gt` says otherwise, since these are
+used while the page has only a machine reading — **plus the `gt/lines/` overlay**: a page's
+lines are the store's plus the boxes drawn over ink the segmenter left unboxed. A line's
+`zone` is derived by containment in the page's zones on every read; the ALTO carries no
+label. What writes `gt/` takes `--commit`.
 
-### ocr pages
-**Does** every ref with a page in the store read.
-**Reads** the `--store` store.
-**Writes** —
-**Exit** always 0.
-**Note** `mz` by default: what the recognizer has read, which is the reading pass's worklist. `--store gt` is what a human has been through.
-**Note** `--show-store` turns the bare list into `{ref, gt, mz}`. `--store` still picks the rows; the flag adds the columns.
-```
---store {gt,mz}  which store to read [mz]
---show-store     a row per ref — which of the two stores hold it [off]
---root --json --toon --pager
-```
-
-### ocr lines [REF ...]
-**Does** per-line id, geometry and text, in reading order, empties kept. `index` is an identity, not a position.
-**Reads** the `--store` store, `gt/lines/_ink_exempt.json`.
-**Writes** —
-**Exit** always 0.
-**Note** **`annexed` is the count of ruled bands a human has said this line's box is short of** — a `covered_by` ruling naming this index, non-zero meaning the line is *printed wider than its box*, so key the whole of what the paper prints there. `PAD_X` is sized to carry it: every crop runs past the box far enough to show a strangled folio whole, which is why there is no flag to ask for that and no aim to guess. It is on the line because that is where it is needed: the ruling lives on the band and reads off `reading gaps`, but a reader keys from this table and crops from `sheets`/`zoom`, so the one view that mattered was the one that stayed silent. `1-073` line 1 is 11 px wide and holds `5` where the page prints `51`; its reader recovered the second digit from the under-30px strangulation heuristic alone, while the human ruling saying the same thing sat unread.
-```
---store {gt,mz}  which store to read [mz]
---all       every page the store read holds
---full      include baseline and polygon points [off]
---root --json --toon --pager
-```
-
-### ocr text [REF ...]
-**Does** the page as plain text, one keyed line per line, in reading order with the empties dropped.
-**Reads** the `--store` store, `gt/lines/_ink_exempt.json`.
-**Writes** —
-**Exit** always 0.
-**Note** **not a table.** Bare newline-separated lines, `tei ledger --untranscribed`'s shape and for its reason: the payload is a pipe target and structure is in the way of one. `--json` gives `{ref, lines}` records instead. Several refs print under a `# PP-NNN` heading each; **one ref prints the page and nothing else**, which is the form anything downstream is likeliest to be reading.
-**Note** **the empties are dropped here and kept by `ocr lines`.** An empty record is a *box with nothing keyed in it* — a fact about the segmentation, and the corrector's table is where it belongs. In a dump it is a blank line carrying no information.
-**Note** the apparatus lines stay in — a running head, a folio, a signature line is part of what the store holds for that page. `reading context`'s `ocr_lines` is the body-only reading, and it drops them for a reason that does not apply here: that list is the set of `@facs` targets, and this is not.
-```
---store {gt,mz}  which store to read [mz]
---all       every page the store read holds
---root --json --toon --pager
-```
-
-### ocr crops REF [REF ...]
-**Does** one PNG per line.
-**Reads** the `--store` store, `scans/`.
-**Writes** `review/PP-NNN/crops/` (derived), or `--out`.
-**Exit** always 0; exit 2 for `--out` with more than one ref, since one destination cannot hold two pages' images without the second overwriting the first.
-**Note** **a line with a `covered_by` ruling is cropped wide**: across the print space, over the ruled span as well as its box, since the ruling says the box does not hold all the line's ink. `reading edit` cuts its crops the same way. Cut from the box alone, `1-363`'s footnote 1 showed the editor three of its nine words. A crop is recut when `gt/lines/_ink_exempt.json` is newer than it.
-**Note** **no `--all`, deliberately.** Crops are expensive in time and disk and are written per page by a pass that is working on that page; a corpus form would be a great many bytes nobody asked for. `zones delete` and `reading sheets` carry the same declared absence, and `test_cli_surface.py` holds each by name.
-```
---store {gt,mz}  which store to read [mz]
---out PATH  write elsewhere; also suppresses the page.png link [review/PP-NNN/crops]
---root --json --toon --pager
-```
-
-### ocr blot [REF ...]
-**Does** the page with every line box and figure zone painted out, so what remains is uncovered by construction. The visual counterpart to `gaps`. `scans/w-figs-blotted/` is the other recipe: pictures alone, painted white, for the segmenter.
-**Reads** the `--store` store, `scans/`, `gt/fig/`; both `_ink_exempt.json` layers under `--exemptions`.
-**Writes** `scans/w-blotted/` (derived), or `--out`.
-**Exit** always 0; exit 2 for `--out` with more than one ref.
-**Note** `--all` skips a page whose blot is already newer than its ALTO, and `--force` repaints it; naming a page always repaints it, since naming it is the request. **The mtime test is honest here in a way `views build w-figs-blotted`'s could not be**: this paints boxes read out of the ALTO, so an ALTO newer than the blot is exactly the change that matters — where a figure ALTO corrected after a `views build w-figs-blotted` leaves a raster whose staleness nothing can see, which is why that verb has no such test at all.
-**Note** **`--exemptions` is on by default, because the standard this measures against is a blank leaf.** Accounting for the page's ink is what the recognition stage is *for* — zoning is the first pass at it, this is the last — so a finished page has nothing left that is not a line, a figure or a ruling, and all three are painted. It was off for most of this verb's life on the argument that a bare page answers independently of anybody's judgement, which is true and is why `--no-exemptions` remains; but it argued for the wrong default, since a view whose success condition is "blank except for some things" cannot be read at a glance, and reading it at a glance was the whole point of a picture over a threshold. **Near-blank, not blank**: scanner speckle and the odd printed rule survive, the eye discounts both and a threshold cannot, which is why nothing here scores the leftovers. Ruled bands paint **full width**, which is exactly the reach a ruling has in the check this illustrates — it is a `y` band with no `x` extent, matched on the band's midpoint alone.
-```
---store {gt,mz}  which store to read [mz]
---all       every page the store read holds
---force     repaint pages whose blot is newer than their ALTO [off — only --all skips]
---out PATH  output directory [scans/w-blotted/ — corpus-level, unlike the other image actions]
---exemptions  also paint the bands a human ruled, both layers, so a finished
-              page blots near-blank [on]
---no-exemptions  the bare page: lines and figures only, so what remains is
-              uncovered by construction and no ruling can hide ink here
---jobs N    worker threads; 1 runs serially and builds no pool [cores, capped]
---root --json --toon --pager
-```
-
-### ocr predict [REF ...]
+### lines predict [REF ...]
 **Does** a raster to text in one pass — baseline segmentation, then recognition — written as **bare lines**: one unlabelled block holding every line in geometric order, `blla`'s own regions discarded and nothing put in their place. `--all` sweeps every page that physically exists and is resumable: the worklist is read off `mz/ocr/`'s own provenance, and a page whose file already records **this recognizer** by sha is skipped without `--force`.
 **Reads** `scans/w-figs-blotted/`, the two models, the split marks. A page with no blot is refused. **No zone store**: it reads none and needs none.
 **Writes** `mz/ocr/` (derived). **Never `gt/ocr/`.** One `<String CONTENT>` per `TextLine`, the shape `gt/ocr/` has, since a page's text is laid into this store's skeleton.
 **Exit** 1 when a page had no blot or could not be read, listed under `failures` with the error and the rest still read; 0 otherwise. A page already read, or ruled no text page, is not a failure.
-**Note** the input is the blotted raster, as `zones predict`'s is, so artwork raises no baselines. Nothing is lost to it: the blot fills the *declared* figure box and not a pixel more — the pad was rejected precisely because body text sits hard against an inset figure on pages like `1-283` — so the type survives and only the pictures go. Captions go too and should: they live on their own block in `gt/fig/`. Every line `blla` finds is kept, because a hole in a page is invisible and junk is not; a line the zoning does not cover is `reading gaps`' question, asked of the ink by containment.
-**Note** **the zones used to be baked in.** This pass wrote the keyed zones as labelled ALTO regions, so a line "arrived knowing" whether it sat in a running title or a footnote; that skeleton was then copied, labels included, into `gt/ocr/`. That was a stored copy of a fact whose home is `gt/zones/`, stale on the first re-cut — every consumer had already gone back to geometry for that reason, and `generate` says so in its own words. `harness ocr lines` still surfaces `zone`, derived by containment on every read; `tools/flatten_ocr.py` took the blocks out of every page written before the rule, and the page shape is one function, `recognize.flatten_page`, applied by this verb and by that script.
+**Note** the input is the blotted raster, as `zones predict`'s is, so artwork raises no baselines. Nothing is lost to it: the blot fills the *declared* figure box and not a pixel more — the pad was rejected precisely because body text sits hard against an inset figure on pages like `1-283` — so the type survives and only the pictures go. Captions go too and should: they live on their own block in `gt/fig/`. Every line `blla` finds is kept, because a hole in a page is invisible and junk is not; a line the zoning does not cover is `lines gaps`' question, asked of the ink by containment.
+**Note** **the zones used to be baked in.** This pass wrote the keyed zones as labelled ALTO regions, so a line "arrived knowing" whether it sat in a running title or a footnote; that skeleton was then copied, labels included, into `gt/ocr/`. That was a stored copy of a fact whose home is `gt/zones/`, stale on the first re-cut — every consumer had already gone back to geometry for that reason, and `generate` says so in its own words. `harness lines list` still surfaces `zone`, derived by containment on every read; `tools/flatten_ocr.py` took the blocks out of every page written before the rule, and the page shape is one function, `recognize.flatten_page`, applied by this verb and by that script.
 **Note** **`--all`'s skip is by sha, not by file.** "A file exists" made a store written by two different recognizers look finished; under this rule such a store *is* the non-empty worklist, and `--force` is what re-reads a page that is already current. The recognizer is found by its step label, since the flatten appended a rule step after it on every pre-rule page.
 **Note** document order is geometric, and `proposal.json`/`decision.json` are keyed on it (`index`). A page **re-predicted** after the bare-lines rule may therefore renumber against an adjudication made before it — nothing in the store is affected, and a re-predict of an adjudicated page always carried this hazard; it is named here rather than guarded.
 **Note** stock CATMuS reads ~91% of the ASCII and **0% of the transcription inventory**. This store is a witness to line geometry and to English, and to nothing else.
@@ -549,8 +470,8 @@ proposal compared with the text made from it.
 --root --json --toon --pager
 ```
 
-### ocr import [REF ...]
-**Does** carries the master PDF's own OCR text layer into `mz/ocr/`, for a text whose PDFs carry a usable one, in `ocr predict`'s page shape: one bare block, lines in geometric order, one `<String CONTENT>` per `TextLine`. The layer's fragments are rebuilt into **rows by rule** — fragments whose vertical centres lie within `textlayer.ROW_OVERLAP` of each other's height and whose extents do not overlap are one row — and boxes are the layer's points, less the master's placement origin, times `dpi / 72`. A rotated page is refused. `--all` skips a page ruled exempt; a named ref is imported regardless.
+### lines import [REF ...]
+**Does** carries the master PDF's own OCR text layer into `mz/ocr/`, for a text whose PDFs carry a usable one, in `lines predict`'s page shape: one bare block, lines in geometric order, one `<String CONTENT>` per `TextLine`. The layer's fragments are rebuilt into **rows by rule** — fragments whose vertical centres lie within `textlayer.ROW_OVERLAP` of each other's height and whose extents do not overlap are one row — and boxes are the layer's points, less the master's placement origin, times `dpi / 72`. A rotated page is refused. `--all` skips a page ruled exempt; a named ref is imported regardless.
 **Reads** `pdfs/` (the part's PDF, page = scan index), the master's placement on that page, `project.json`'s `dpi`, and `scans/` for the alignment.
 **Writes** `mz/ocr/` (derived). **Never `gt/ocr/`.** A page already in the store, from either verb, is kept unless `--force`.
 **Exit** 1 when a page was refused (no master, a rotated page, no PDF for its part), listed under `refused` and the rest still imported; 0 otherwise. A page already in the store is a skip.
@@ -563,26 +484,178 @@ proposal compared with the text made from it.
 --root --json --toon --pager
 ```
 
-### ocr pair [REF ...]
-**Does** pairs each master page with its page in a witness copy by the two text layers' words (`witness.PAGE_MIN`, `MARGIN`, `WINDOW`), never by index: copy B of the 1900 *Materials* is cropped differently and scanned two pages twice. A page whose best two candidates lie within `MARGIN` is **named under `ambiguous`, never chosen**, and is settled by the editor in the witness's `map` in `project.json` (`{"1-058": 60}`); a ruled page is taken as given and scored for the record. A page with too few words to pair on is `empty`.
-**Reads** `pdfs/` (the master), the witness's PDF, `project.json`'s `witnesses`.
-**Writes** `data/witness-b.json` (named for the witness's own id) under `--commit`, with the method and the witness PDF's sha256; `--commit` wants `--all`, since the receipt is the whole pairing.
-**Exit** 0 — measurement; an ambiguous or unmatched page is reported, not a failure. 2 for an undeclared witness or a ruling past the PDF's end.
+### lines list [REF ...]
+**Does** per-line id, geometry and text, in reading order, empties kept. `index` is an identity, not a position.
+**Reads** the `--store` store, `gt/lines/_ink_exempt.json`.
+**Writes** —
+**Exit** always 0.
+**Note** **`annexed` is the count of ruled bands a human has said this line's box is short of** — a `covered_by` ruling naming this index, non-zero meaning the line is *printed wider than its box*, so key the whole of what the paper prints there. `PAD_X` is sized to carry it: every crop runs past the box far enough to show a strangled folio whole, which is why there is no flag to ask for that and no aim to guess. It is on the line because that is where it is needed: the ruling lives on the band and reads off `lines gaps`, but a reader keys from this table and crops from `sheets`/`zoom`, so the one view that mattered was the one that stayed silent. `1-073` line 1 is 11 px wide and holds `5` where the page prints `51`; its reader recovered the second digit from the under-30px strangulation heuristic alone, while the human ruling saying the same thing sat unread.
 ```
---witness ID   the witness's id in project.json (required)
---all          every scan of the text
---commit       write data/witness-b.json [off]
+--store {gt,mz}  which store to read [mz]
+--all       every page the store read holds
+--full      include baseline and polygon points [off]
 --root --json --toon --pager
 ```
+
+### lines text [REF ...]
+**Does** the page as plain text, one keyed line per line, in reading order with the empties dropped.
+**Reads** the `--store` store, `gt/lines/_ink_exempt.json`.
+**Writes** —
+**Exit** always 0.
+**Note** **not a table.** Bare newline-separated lines, `tei ledger --untranscribed`'s shape and for its reason: the payload is a pipe target and structure is in the way of one. `--json` gives `{ref, lines}` records instead. Several refs print under a `# PP-NNN` heading each; **one ref prints the page and nothing else**, which is the form anything downstream is likeliest to be reading.
+**Note** **the empties are dropped here and kept by `lines list`.** An empty record is a *box with nothing keyed in it* — a fact about the segmentation, and the corrector's table is where it belongs. In a dump it is a blank line carrying no information.
+**Note** the apparatus lines stay in — a running head, a folio, a signature line is part of what the store holds for that page. `reading context`'s `ocr_lines` is the body-only reading, and it drops them for a reason that does not apply here: that list is the set of `@facs` targets, and this is not.
+```
+--store {gt,mz}  which store to read [mz]
+--all       every page the store read holds
+--root --json --toon --pager
+```
+
+### lines numbered REF [REF ...]
+**Does** the whole page with each line's ALTO `index` drawn in an added left gutter. The reading pass's first image, and its only one on a page that raises no doubt.
+**Reads** the `--store` store, `scans/`.
+**Writes** `review/PP-NNN/numbered.png` (derived), or `--out`.
+**Exit** always 0; exit 2 for `--out` with more than one ref.
+**Note** no `--all`, for `crops`' reason. The label is the **index**, the identity `sheets`, `zoom`, `proposal.json` and `accept` all join on — so the numbers are legitimately not consecutive down the page, and that is the tell `harness/README.md`'s caller invariants describe rather than a fault here. A page composite is delivered to a reader at about 0.64× whatever is sent, whatever its size, which is why `--font` is large and why this rung cannot answer a question about one mark: escalate to `sheets` on the doubted lines, then `zoom`.
+```
+--store {gt,mz}  which store to read [mz]
+--gutter N    px added left of the page for the labels [160]
+--font N      label px in the written image [64]
+--out PATH    write elsewhere [review/PP-NNN/numbered.png]
+--zones {gt,mz}  also bracket that store's zones in a right-hand gutter, each
+              labelled with its number and its type's editor key [off]
+--root --json --toon --pager
+```
+
+### lines crops REF [REF ...]
+**Does** one PNG per line.
+**Reads** the `--store` store, `scans/`.
+**Writes** `review/PP-NNN/crops/` (derived), or `--out`.
+**Exit** always 0; exit 2 for `--out` with more than one ref, since one destination cannot hold two pages' images without the second overwriting the first.
+**Note** **a line with a `covered_by` ruling is cropped wide**: across the print space, over the ruled span as well as its box, since the ruling says the box does not hold all the line's ink. `reading edit` cuts its crops the same way. Cut from the box alone, `1-363`'s footnote 1 showed the editor three of its nine words. A crop is recut when `gt/lines/_ink_exempt.json` is newer than it.
+**Note** **no `--all`, deliberately.** Crops are expensive in time and disk and are written per page by a pass that is working on that page; a corpus form would be a great many bytes nobody asked for. `zones delete` and `reading sheets` carry the same declared absence, and `test_cli_surface.py` holds each by name.
+```
+--store {gt,mz}  which store to read [mz]
+--out PATH  write elsewhere; also suppresses the page.png link [review/PP-NNN/crops]
+--root --json --toon --pager
+```
+
+### lines blot [REF ...]
+**Does** the page with every line box and figure zone painted out, so what remains is uncovered by construction. The visual counterpart to `gaps`. `scans/w-figs-blotted/` is the other recipe: pictures alone, painted white, for the segmenter.
+**Reads** the `--store` store, `scans/`, `gt/fig/`; both `_ink_exempt.json` layers under `--exemptions`.
+**Writes** `scans/w-blotted/` (derived), or `--out`.
+**Exit** always 0; exit 2 for `--out` with more than one ref.
+**Note** `--all` skips a page whose blot is already newer than its ALTO, and `--force` repaints it; naming a page always repaints it, since naming it is the request. **The mtime test is honest here in a way `views build w-figs-blotted`'s could not be**: this paints boxes read out of the ALTO, so an ALTO newer than the blot is exactly the change that matters — where a figure ALTO corrected after a `views build w-figs-blotted` leaves a raster whose staleness nothing can see, which is why that verb has no such test at all.
+**Note** **`--exemptions` is on by default, because the standard this measures against is a blank leaf.** Accounting for the page's ink is what the recognition stage is *for* — zoning is the first pass at it, this is the last — so a finished page has nothing left that is not a line, a figure or a ruling, and all three are painted. It was off for most of this verb's life on the argument that a bare page answers independently of anybody's judgement, which is true and is why `--no-exemptions` remains; but it argued for the wrong default, since a view whose success condition is "blank except for some things" cannot be read at a glance, and reading it at a glance was the whole point of a picture over a threshold. **Near-blank, not blank**: scanner speckle and the odd printed rule survive, the eye discounts both and a threshold cannot, which is why nothing here scores the leftovers. Ruled bands paint **full width**, which is exactly the reach a ruling has in the check this illustrates — it is a `y` band with no `x` extent, matched on the band's midpoint alone.
+```
+--store {gt,mz}  which store to read [mz]
+--all       every page the store read holds
+--force     repaint pages whose blot is newer than their ALTO [off — only --all skips]
+--out PATH  output directory [scans/w-blotted/ — corpus-level, unlike the other image actions]
+--exemptions  also paint the bands a human ruled, both layers, so a finished
+              page blots near-blank [on]
+--no-exemptions  the bare page: lines and figures only, so what remains is
+              uncovered by construction and no ruling can hide ink here
+--jobs N    worker threads; 1 runs serially and builds no pool [cores, capped]
+--root --json --toon --pager
+```
+
+### lines gaps [REF ...]
+**Does** bands of ink no TextLine covers — the dropped-line detector. A band is a place to look, not a verdict.
+**Reads** the `--store` store, `scans/`, `gt/fig/`, `gt/zones/`, and both `_ink_exempt.json` layers.
+**Writes** —
+**Exit** always 0.
+**Note** `--all` is the corpus dropped-line sweep, at a raster read per page, over the `--store` store — `mz/ocr/` by default, which is where the lines are while the loop runs. This verb neither gates nor publishes a rate; `reading publish` gates on the bands that look like print.
+**Note** each band reports the `zone` containing it, or empty for none, resolved by overlap against `gt/zones/` (or `llm/zones/`, where the text publishes them). A page with no zoning yields no containment and every band reads out-of-zone — the honest degradation, not a gate; it is `lines add` that requires zoning, not this.
+**Note** **authority runs downstream only, and `layer` names whichever ruled.** Zoning is the first stage of accounting for the page's ink and recognition is the last — `lines blot` over a finished page should leave a blank leaf — so `gt/lines/_ink_exempt.json` settles any band, in a zone or not, while `gt/zones/_ink_exempt.json` settles only what is already outside every zone. The upstream direction stays shut: one file used to serve both, so a band ruled "scanner smudge" while zoning — a claim about what the *zoning* need not cover — also stopped this check from ever reporting that strip again, and a folio dropped inside a `RunningTitleZone` is what that hid. Routing *both* directions by zone was the opposite error and left bands no editor could reach, since the two checks do not see the same ink: `zones.uncovered_ink` masks coverage by row, this masks by box, so a band beside a zone rather than below it is visible only here. `1-034`'s two were ruled in `lines add` and sat inert with nothing saying so.
+**Note** **Flagged, never suppressed** — an exempted band still reports, carrying `exempted`, its `note` and its `layer`, because dropping it would make this the one place a wrong call could hide. Earlier this verb read no ruling at all, and an OCR-side reader re-adjudicated from the raster a band a human had already settled.
+**Note** a **corrected** band is the one thing that does drop out, since the box now covers the ink — so a `pages_corrected` table reports each correction with its zone, position, size and whether anything is keyed in it. Without it a page that has been worked and a page nobody has opened both report nothing, and silence is what this detector exists to break. **The row carries geometry because a count sends the reader hunting**: it reported `corrections: 1` and nothing more, so `1-039`'s reader knew a box existed but not where, and spent half its zooms crossing the page for a line the store could have named — reading the renderer's own index label as printed ink on the way. `keyed: ""` is a box waiting to be read; the zone usually says what it is, and a narrow correction in `RunningTitleZone` is a folio.
+**Note** **a ruling carries which of two dispositions settled the band, in `reason`.** Without `covered_by` it is `not_type` — the ink is not printing. With it the reason is `covered` and `covered_by` names the line whose box strangled the ink, so the band is not a dropped line because it is not a *separate* line: a clipped folio is the standing case, its box being an identity and an anchor rather than a measurement. One disposition used to carry both claims, and the note people wrote said the opposite of the heading it was filed under — `1-051` still reads "half of undersized folio line" under a ruling meaning "not type". A box that plainly misses its ink can be corrected instead, with `lines box`.
+**Note** **`covered_faults` is the half `not_type` could never have.** A ruling that ink is not printing rests on the paper alone and nothing here can weigh it; a ruling that ink is covered by line N names something the store can be asked about, so it is checked — `no_line` where the index is not in the store, `empty_line` where it is there and keys nothing, which means the reading really is missing and the exemption is hiding what it claims to account for. Reported after the bands, never gated, because measurement never gates. What it cannot check is whether N's text is the *right* text; that is a reading, and the strangulation rule in the reader contract covers it.
+```
+--store {gt,mz}  which store to read [mz]
+--all       every page the store read holds
+--jobs N    worker threads; 1 runs serially and builds no pool [cores, capped]
+--root --json --toon --pager
+```
+
+### lines add PP-NNN
+**Does** gives a printed line the segmenter missed a box of its own, off the box `lines gaps` prints. Every store then holds the line, empty, and its text is read like any other's.
+**Reads** `gt/zones/`, `gt/ocr/` or `mz/ocr/`, `gt/lines/`. **Writes** `gt/lines/`, with `--commit`. **Exit** 0; 2 on a box it refuses.
+**Note** **a box in no zone is refused, and the refusal names `zones edit`.** Ink no region covers is a defect in the zoning; a line recorded inside no region would leave the region missing. It also keeps the two ink checks disjoint. A box over a line that is there is refused too: `box` moves that one's edges.
+```
+--x0 PX      the line's left edge, in raster coordinates
+--x1 PX      the line's right edge
+--y0 PX      the line's top edge
+--y1 PX      the line's bottom edge
+--withdraw   take back the added line whose box this is, if it is not keyed yet
+--commit     write gt/lines/; report otherwise
+--root --json --toon --pager
+```
+
+### lines omit PP-NNN
+**Does** says why a patch of ink has no line of its own, in `gt/lines/_ink_exempt.json`, so `gaps` stops asking. `--kind ink` is no type at all, a printed rule or a smudge; `--kind keyed --by LINE` is type that line already holds, its box having cut it off; `--kind column` is a column of type on one page deliberately not transcribed: a row in `gt/lines/_ink_exempt.json` with `untranscribed` and the column's `x0`/`x1`, the store's third disposition beside `not_type` and `covered`. `tei generate` sets a `<gap reason="not transcribed" unit="column">` where it stands, and `lines gaps` reports the column's bands with `reason: untranscribed`.
+**Reads** `gt/ocr/`, `gt/lines/_ink_exempt.json`. **Writes** `gt/lines/_ink_exempt.json`, with `--commit`. **Exit** 0; 2 on a ruling it refuses.
+**Note** **why a column and not a zone**: a zone is a full-width band, so a `DiscardZone` cannot hold one column of a parallel text. `1-203`'s oath sets its Chukchi beside the Russian and the edition keys only the Russian (the editor, 2026-12-23). The ruling is scoped to its column on both axes, so a line dropped from the keyed column beside it still reports. **Refused while a line with text lies wholly inside the column**: the two records would contradict each other. An empty line there stands, as a `DiscardZone`'s are written empty, and so does one whose box runs on across the gutter, as `1-204`'s margin-numbered lines do to keep their `<lb n>`; `lines box` narrows the rest to their own column.
+```
+--x0 PX      the patch's left edge, in raster coordinates
+--x1 PX      the patch's right edge
+--y0 PX      the patch's top edge
+--y1 PX      the patch's bottom edge
+--kind {column,ink,keyed}  type left untranscribed, no type, or type line --by holds
+--by LINE    with --kind keyed, the line that holds it
+--note TEXT  what stands there and who ruled it out
+--withdraw   remove the ruling whose box this is
+--commit     write gt/lines/_ink_exempt.json; report otherwise
+--root --json --toon --pager
+```
+
+### lines split PP-NNN LINE
+**Does** parts one `gt/ocr/` line the segmenter ran across a gutter. The left part keeps the line's identity — its index and `@ID` — with its box cut at `--at` and its text cut before `--before`; the right part becomes a line of `gt/ocr/` straight after it, under a `corr_` id of its own. The adjudicated record follows: the line's text in `review/PP-NNN/decision.json` becomes the left part and the new line's the right, each with a note naming the other half by its id, after whatever note the line already had, ; every key after the line moves down one, as `lines move`'s do.
+**Reads** `gt/ocr/`, the decision, `scans/`. **Writes** `gt/ocr/` and the review files, with `--commit`. **Exit** 0; 2 on a cut it refuses.
+**Note** **nothing is retyped and the cut must fall on bare paper.** The text divides at a substring that occurs once in the line and not at its start, normalized to NFD as the store is, so no glyph is read afresh; and the strip either side of `--at` across the line's height must hold no ink on the scan, or the cut would part a letter. A refused cut reports the line's widest bare runs, so the next aim is a measurement. `1-100`'s colour list is why it exists: four rows boxed as single lines from margin to margin, two entries in each string, which no reading order can set apart until they are two lines. The right part is set straight after the left; a page that reads the left column to its foot first then takes `lines move`.
+```
+--at X         the x of the cut, in the gutter, in the line's own coordinates
+--before TEXT  where the text divides: the right part starts here
+--commit       write gt/ocr/ and the review files; report otherwise
+--root --json --toon --pager
+```
+
+### lines move PP-NNN LINE
+**Does** sets one `gt/ocr/` line straight before or after another. A checked page is read in the order its file holds (`harness/line_order.py`), so this is how that order is corrected; the keys of `review/PP-NNN/decision.json`, `proposal.json` and `gt/lines/_ink_exempt.json`'s `covered_by` move with their lines, and `--note` is kept on the moved line's decision. LINE and the anchor are indices as `lines list --store gt` shows them, before the move.
+**Reads** `gt/ocr/`, `gt/lines/`, the review files. **Writes** `gt/ocr/` and the review files, with `--commit`. **Exit** 0; 2 on a move it refuses — no `gt/` page, a line or anchor the page lacks, a line moved against itself, no note, exactly one of `--before`/`--after` not given, or a box in `gt/lines/` whose line has no answer yet.
+**Note** **the brace is why it exists**: a value centred against a brace of three alternatives is level with the middle one, so geometry reads it between them — `3-171`'s price, `1-359`'s name against two Russian ones, `1-045`'s second line of a braced average. Which line goes where is a reading of the page, and the note is its record.
+```
+--before LINE  the line it goes straight before  } exactly one
+--after LINE   the line it goes straight after   }
+--note TEXT    why the page reads it there; kept on the line in decision.json
+--commit       write gt/ocr/ and the review files; report otherwise
+--root --json --toon --pager
+```
+
+### lines box PP-NNN LINE
+**Does** moves edges of one `gt/ocr/` line's box onto its ink: each of `--x0 --x1 --y0 --y1` given replaces that edge, the rest stay. The box, baseline, polygon and the line's one `String` move together; the text is untouched.
+**Reads** `gt/ocr/`, `gt/zones/`, `scans/`, the decision. **Writes** `gt/ocr/`, and the note on the line's row in `review/PP-NNN/decision.json` where it has one, with `--commit`. **Exit** 0; 2 on a box it refuses.
+**Note** **a line's identity is its `@ID` and its place in the file**, and this changes neither. What a new box can break is refused: a centre that moves into another zone, since a line's zone is the band holding its vertical centre and that is the keying's to change (`zones edit`); an edge that falls on ink, the strip 4 px either side of it across the box, since it would cut a letter; and a line holding other than one `String`. `1-172`'s `25.`, boxed 50 px above its digits, is why it exists. A box a human leaves as it is takes a `covered_by` ruling instead (`lines add`).
+```
+--x0 PX      the box's left edge, in raster coordinates [kept]
+--x1 PX      the box's right edge [kept]
+--y0 PX      the box's top edge [kept]
+--y1 PX      the box's bottom edge [kept]
+--note TEXT  what the box missed; kept on the line in decision.json
+--commit     write gt/ocr/; report otherwise
+--root --json --toon --pager
+```
+
+---
 
 ## reading
 
 A page's scan becoming its lines of text, in the order the work goes: the batch is dealt
-out, a reader looks and looks words up, writes its proposal and checks it, the line boxes
-are repaired where ink was missed, and the reading is accepted. A store is read as `ocr`
-reads one: `mz/ocr/` unless `--store gt` says otherwise, plus the `gt/lines/` overlay.
-`accept` writes a page into `llm/ocr/`; `split`, `move`, `box` and `answer` amend one that
-is there, all under `--commit`.
+out, a reader looks and looks words up, writes its proposal and checks it, and the reading
+is accepted. A store is read as `lines` reads one: `mz/ocr/` unless `--store gt` says otherwise, plus the `gt/lines/` overlay.
+`accept` writes a page into `llm/ocr/` and `answer` amends one that is there, both under
+`--commit`.
 
 ### reading queue [REF ...]
 **Does** validates a batch of pages, writes it to the claim queue, and prints the **one prompt every reader of the batch gets** — the block between `<!-- claim:begin -->` and `<!-- claim:end -->` in the text's reading track's `dispatch.md`, the one under `.claude/skills/` whose `<!-- reader: NAME -->` line names the manifest's `reader`. That prompt names no page and carries no substitution: each reader takes its own ref with `reading claim`. All three dispatch verbs (`queue`, `claim`, `reconcile`) take the track from the manifest's `reader`, so a text's batch is never dealt against another pass's contract.
@@ -595,7 +668,7 @@ is there, all under `--commit`.
 
 **Never assemble either text by hand.** It was done twice in one session and the second time five clauses reached the agent that existed nowhere in `dispatch.md`, so the doc described a prompt nobody sent and the run measured something unwritten. Same fault as writing a glyph into a note instead of citing its codepoint.
 
-Every page is checked before any is queued, and its block is rendered and thrown away — a page whose survey raises fails here, where the fix is still a command. Six refusals, five of them `dispatch.md`'s survey made mechanical rather than eyeballed: a ref named twice (one page, two readers, who overwrite each other); no `gt/zones/` entry (not a keyed text page); ruled a leaf kind (a human ruled it not a text page, and said which); **`gt/ocr/` already present** — the sharp one, since a reader sent at a keyed page reads the human text through every ALTO verb and its proposal stops being an independent witness, and a named range contains such a page sooner or later (`2-031`–`2-035` contained `2-034`); nothing in `mz/ocr/`, naming `ocr predict`; and an `mz/ocr/` file holding no lines, naming `reading add` — `predict` writes the file whether or not the segmenter found a baseline, and `2-100` reached a reader that way.
+Every page is checked before any is queued, and its block is rendered and thrown away — a page whose survey raises fails here, where the fix is still a command. Six refusals, five of them `dispatch.md`'s survey made mechanical rather than eyeballed: a ref named twice (one page, two readers, who overwrite each other); no `gt/zones/` entry (not a keyed text page); ruled a leaf kind (a human ruled it not a text page, and said which); **`gt/ocr/` already present** — the sharp one, since a reader sent at a keyed page reads the human text through every ALTO verb and its proposal stops being an independent witness, and a named range contains such a page sooner or later (`2-031`–`2-035` contained `2-034`); nothing in `mz/ocr/`, naming `lines predict`; and an `mz/ocr/` file holding no lines, naming `lines add` — `predict` writes the file whether or not the segmenter found a baseline, and `2-100` reached a reader that way.
 ```
 --note TEXT  a sentence appended to the branch paragraph of every page block in
              this batch; per-page notes want separate queue calls
@@ -668,22 +741,6 @@ Exit 0: a measurement. Emits `summary` (unread, occurrences, distinct, already_s
 --root --json --toon --pager
 ```
 
-### reading numbered REF [REF ...]
-**Does** the whole page with each line's ALTO `index` drawn in an added left gutter. The reading pass's first image, and its only one on a page that raises no doubt.
-**Reads** the `--store` store, `scans/`.
-**Writes** `review/PP-NNN/numbered.png` (derived), or `--out`.
-**Exit** always 0; exit 2 for `--out` with more than one ref.
-**Note** no `--all`, for `crops`' reason. The label is the **index**, the identity `sheets`, `zoom`, `proposal.json` and `accept` all join on — so the numbers are legitimately not consecutive down the page, and that is the tell `harness/README.md`'s caller invariants describe rather than a fault here. A page composite is delivered to a reader at about 0.64× whatever is sent, whatever its size, which is why `--font` is large and why this rung cannot answer a question about one mark: escalate to `sheets` on the doubted lines, then `zoom`.
-```
---store {gt,mz}  which store to read [mz]
---gutter N    px added left of the page for the labels [160]
---font N      label px in the written image [64]
---out PATH    write elsewhere [review/PP-NNN/numbered.png]
---zones {gt,mz}  also bracket that store's zones in a right-hand gutter, each
-              labelled with its number and its type's editor key [off]
---root --json --toon --pager
-```
-
 ### reading sheets PP-NNN [LINES ...]
 **Does** labelled contact sheets, index in the margin, nothing downscaled. Emits the sheet/lines map, not the line table.
 **Reads** the `--store` store, `scans/`.
@@ -706,7 +763,7 @@ Exit 0: a measurement. Emits `summary` (unread, occurrences, distinct, already_s
 **Writes** `review/PP-NNN/zoom/` (derived), or `--out`.
 **Exit** always 0; exit 2 for a second ref, for `--out` with more than one ref, for `--zoom` other than 2 or 4, for a missing `--reason`, for any place naming a line in an apparatus zone, and for any place naming a line in a `DiscardZone`, which is not transcribed.
 
-**A line in `FOLIO_ZONES` may not be zoomed at all.** The running title, the folio and a signature mark are plain type in a labelled zone, and nothing a crop says about them was not already legible on `reading numbered` — every other zoom on a page is a question about a letterform and this one never is. It has still been the pass's steadiest drain: four pages across two batches spent **42,620 tokens** hunting a folio at the ceiling (`1-051` 13,140 · `1-045` 11,261 · `1-054` 10,505 · `1-047` 7,714), one of them because a crop cut the number in half. The brief has told readers not to since the second batch and they kept doing it, which is the difference between a rule and a suggestion. **Zone-scoped, not line-scoped**: which of the three zones a page's folio landed in is exactly what a reader cannot know in advance, so a rule keyed to "line 1" would miss the pages where it is not. One apparatus place refuses the whole call rather than dropping it silently — the call is one image, so a partly-served request returns a crop nobody asked for. It does **not** claim to prevent a misread folio: `1-063` keyed `141` for a folio reading `41` without zooming at all.
+**A line in `FOLIO_ZONES` may not be zoomed at all.** The running title, the folio and a signature mark are plain type in a labelled zone, and nothing a crop says about them was not already legible on `lines numbered` — every other zoom on a page is a question about a letterform and this one never is. It has still been the pass's steadiest drain: four pages across two batches spent **42,620 tokens** hunting a folio at the ceiling (`1-051` 13,140 · `1-045` 11,261 · `1-054` 10,505 · `1-047` 7,714), one of them because a crop cut the number in half. The brief has told readers not to since the second batch and they kept doing it, which is the difference between a rule and a suggestion. **Zone-scoped, not line-scoped**: which of the three zones a page's folio landed in is exactly what a reader cannot know in advance, so a rule keyed to "line 1" would miss the pages where it is not. One apparatus place refuses the whole call rather than dropping it silently — the call is one image, so a partly-served request returns a crop nobody asked for. It does **not** claim to prevent a misread folio: `1-063` keyed `141` for a folio reading `41` without zooming at all.
 **Note** no `--all`. **The places are the argument**: `reading zoom 1-048 11@70 13@40 23@60` is one ref then the places on it, comma- or space-separated. It was `--only`, and a flag invited the plural positional beside it, where the same indices name unrelated lines on the next page — a line index is an *identity*, not a position. A second token spelled like a canonical ref is refused rather than read as a line range.
 
 **`--zoom` offers two steps, not a range, and the first call on a page reports what each one costs there.** It reported on *every* call until the arithmetic moved into the claim block: at 600–2,000 tokens of stderr apiece that was, measured over eight readings, the largest avoidable line item after the fixed contract. What still prints per call is what is about that call — a span narrower than one crop, and the ceiling warning at 4×. A ceiling alone left 1 and 3 legal and readers used them as places to hesitate; measured over one six-page batch, **236 crops were taken and not one was at the default 2×** — every call overrode it, 226 to 4× and 10 to 3×. Two of those pages were never finished: their readers spent 80 turns at two turns a crop (issue, then read the image) and had none left to write with. So the middle rungs are gone, and what replaces the prose is arithmetic from the page's own median line: at 2× one crop returns ~38% of a line and four fit a sheet; at 4×, ~19% and two. A whole line is 3 strips at 2× and 7 across two sheets at 4×.
@@ -844,7 +901,7 @@ KINDS...     which counts, several being several tables: native, marks, suffixes
 **Reads** the proposal, the decision beside it, the page's lines (`mz/ocr/` and `gt/lines/`).
 **Writes** the proposal and the decision, in place — each keeping one `.prev` and journalling the map to its `.jsonl`.
 **Exit** 0; 2 when `--into` lies inside the run, names no line on the page, or already holds text, or the run is not at least two lines — every check before either file is written.
-**Note** **the shape.** One box of the run lies on blank paper or a rule, and one printed line has no box: `reading gaps` reports it as a full-width band in the text column. Give it that box with `reading add` first; it is appended after the page's last index, and that index is `--into`. `1-432` and `1-342` had it; a sweep of the 100 unread pages on 2026-12-01 found three more (`1-361`, `1-363`, `1-423`). A block set only *half* a line high is not this shape and needs no shift: each box still straddles its own line, so its text is already its own, and the half-line left beside it is ruled covered by that box (`1-387`'s footnotes).
+**Note** **the shape.** One box of the run lies on blank paper or a rule, and one printed line has no box: `lines gaps` reports it as a full-width band in the text column. Give it that box with `lines add` first; it is appended after the page's last index, and that index is `--into`. `1-432` and `1-342` had it; a sweep of the 100 unread pages on 2026-12-01 found three more (`1-361`, `1-363`, `1-423`). A block set only *half* a line high is not this shape and needs no shift: each box still straddles its own line, so its text is already its own, and the half-line left beside it is ruled covered by that box (`1-387`'s footnotes).
 **Note** **why not `set`.** A text written through `set` is a new reading, so it drops `as_typed` — rightly — and a field-by-field move leaves every `note` and `class` on the line its text left. `1-342` was moved that way and lost one record and stranded five notes; this moves entries, so nothing is re-read and nothing stays behind. The vacated box carries no class or note: what it is, and why, is said with `set`.
 **Note** **the decision moves because an answer belongs to its text.** Left in place, the editor's answer about a line is laid onto its neighbour, which is a mispairing no gate catches — the texts are both real.
 ```
@@ -913,7 +970,7 @@ KINDS...     which counts, several being several tables: native, marks, suffixes
 
 `conflict[]{fold,form,source,ref,lines,count,in_batch}` finds one word spelled two ways. Fold collapses every contrast axis then casefolds; a bucket whose **casefolded** spellings differ is a hit. That suppresses `äˊmmê`/`Äˊmmê` while catching `Iᵋplɪˊlɪ`/`ɪᵋplɪˊlɪ`, because `casefold("I")` is `"i"` but `casefold("ɪ")` is `"ɪ"` — U+026A has no case mapping. Scoped to folds the batch touches: the store carries standing `i`/`ɪ` inconsistencies of its own and re-reporting them every run would bury the batch's news. `in_batch` separates the batch disagreeing with itself from the batch disagreeing with ground truth.
 
-**One row per (fold, form, page), carrying `lines`** — so two rows sharing a fold *are* the conflict, and each says where to go. The row used to be one per fold with the spellings packed into `batch_forms`/`store_forms` and no line numbers at all, which told an adjudicator a word was keyed two ways and left them to grep for it. `source` is `batch` or `store`; a `store` row has no `lines`, because the prior is `(ref, token)` off the ALTO and carries no line — look it up with `harness ocr lines`, and none is invented. `reading check` still raises **one issue per fold**, since a word keyed two ways is one fault however many places it surfaces.
+**One row per (fold, form, page), carrying `lines`** — so two rows sharing a fold *are* the conflict, and each says where to go. The row used to be one per fold with the spellings packed into `batch_forms`/`store_forms` and no line numbers at all, which told an adjudicator a word was keyed two ways and left them to grep for it. `source` is `batch` or `store`; a `store` row has no `lines`, because the prior is `(ref, token)` off the ALTO and carries no line — look it up with `harness lines list`, and none is invented. `reading check` still raises **one issue per fold**, since a word keyed two ways is one fault however many places it surfaces.
 
 **No exemption applies here.** A conflict in a proposal is a *reader's* disagreement and `proposal.json` is the record of what they wrote — never rewritten after adjudication, because `edited` is computed against it. Silencing one would delete the measurement. `rulings/as_printed` rules on what the book prints: `reading check` without `--pool` does not ask about a form ruled there.
 
@@ -965,6 +1022,18 @@ A row ruled on every line it stands on, or for the whole book, is **kept and fla
 --root --json --toon --pager
 ```
 
+### reading pair [REF ...]
+**Does** pairs each master page with its page in a witness copy by the two text layers' words (`witness.PAGE_MIN`, `MARGIN`, `WINDOW`), never by index: copy B of the 1900 *Materials* is cropped differently and scanned two pages twice. A page whose best two candidates lie within `MARGIN` is **named under `ambiguous`, never chosen**, and is settled by the editor in the witness's `map` in `project.json` (`{"1-058": 60}`); a ruled page is taken as given and scored for the record. A page with too few words to pair on is `empty`.
+**Reads** `pdfs/` (the master), the witness's PDF, `project.json`'s `witnesses`.
+**Writes** `data/witness-b.json` (named for the witness's own id) under `--commit`, with the method and the witness PDF's sha256; `--commit` wants `--all`, since the receipt is the whole pairing.
+**Exit** 0 — measurement; an ambiguous or unmatched page is reported, not a failure. 2 for an undeclared witness or a ruling past the PDF's end.
+```
+--witness ID   the witness's id in project.json (required)
+--all          every scan of the text
+--commit       write data/witness-b.json [off]
+--root --json --toon --pager
+```
+
 ### reading witness [REF ...]
 **Does** sets the master's lines (`mz/ocr/`) beside the paired witness page's, aligned by text (`witness.align`, a monotone alignment at `LINE_MIN`), each marked `same`, `spacing` (equal but for spaces — the layers disagree on space before punctuation far more than on a letter), `differ` or `alone`, with `native`: the tokens either copy reads as Tier-1 under the text's keying rules. `b_only` are witness lines with no master match.
 **Reads** `mz/ocr/`, `data/witness-b.json`, the witness's PDF, `config/keying.json`.
@@ -985,93 +1054,6 @@ A row ruled on every line it stands on, or for the whole book, is **kept and fla
 **Without `--witness`** it is a span-level diff of each proposal against a second witness, grouped by substitution class.
 Reads the `--store` store, `review/PP-NNN/proposal.json`.
 Exit 1 if any ref's source resolves to the ground truth that proposal produced — a comparison whose two witnesses are one file refuses rather than reporting a clean 40/40. Checked over every ref before the first table prints, so the refusal cannot arrive after pages of reassuring output.
-
-### reading gaps [REF ...]
-**Does** bands of ink no TextLine covers — the dropped-line detector. A band is a place to look, not a verdict.
-**Reads** the `--store` store, `scans/`, `gt/fig/`, `gt/zones/`, and both `_ink_exempt.json` layers.
-**Writes** —
-**Exit** always 0.
-**Note** `--all` is the corpus dropped-line sweep, at a raster read per page, over the `--store` store — `mz/ocr/` by default, which is where the lines are while the loop runs. This verb neither gates nor publishes a rate; `reading publish` gates on the bands that look like print.
-**Note** each band reports the `zone` containing it, or empty for none, resolved by overlap against `gt/zones/` (or `llm/zones/`, where the text publishes them). A page with no zoning yields no containment and every band reads out-of-zone — the honest degradation, not a gate; it is `reading add` that requires zoning, not this.
-**Note** **authority runs downstream only, and `layer` names whichever ruled.** Zoning is the first stage of accounting for the page's ink and recognition is the last — `ocr blot` over a finished page should leave a blank leaf — so `gt/lines/_ink_exempt.json` settles any band, in a zone or not, while `gt/zones/_ink_exempt.json` settles only what is already outside every zone. The upstream direction stays shut: one file used to serve both, so a band ruled "scanner smudge" while zoning — a claim about what the *zoning* need not cover — also stopped this check from ever reporting that strip again, and a folio dropped inside a `RunningTitleZone` is what that hid. Routing *both* directions by zone was the opposite error and left bands no editor could reach, since the two checks do not see the same ink: `zones.uncovered_ink` masks coverage by row, this masks by box, so a band beside a zone rather than below it is visible only here. `1-034`'s two were ruled in `reading add` and sat inert with nothing saying so.
-**Note** **Flagged, never suppressed** — an exempted band still reports, carrying `exempted`, its `note` and its `layer`, because dropping it would make this the one place a wrong call could hide. Earlier this verb read no ruling at all, and an OCR-side reader re-adjudicated from the raster a band a human had already settled.
-**Note** a **corrected** band is the one thing that does drop out, since the box now covers the ink — so a `pages_corrected` table reports each correction with its zone, position, size and whether anything is keyed in it. Without it a page that has been worked and a page nobody has opened both report nothing, and silence is what this detector exists to break. **The row carries geometry because a count sends the reader hunting**: it reported `corrections: 1` and nothing more, so `1-039`'s reader knew a box existed but not where, and spent half its zooms crossing the page for a line the store could have named — reading the renderer's own index label as printed ink on the way. `keyed: ""` is a box waiting to be read; the zone usually says what it is, and a narrow correction in `RunningTitleZone` is a folio.
-**Note** **a ruling carries which of two dispositions settled the band, in `reason`.** Without `covered_by` it is `not_type` — the ink is not printing. With it the reason is `covered` and `covered_by` names the line whose box strangled the ink, so the band is not a dropped line because it is not a *separate* line: a clipped folio is the standing case, its box being an identity and an anchor rather than a measurement. One disposition used to carry both claims, and the note people wrote said the opposite of the heading it was filed under — `1-051` still reads "half of undersized folio line" under a ruling meaning "not type". A box that plainly misses its ink can be corrected instead, with `reading box`.
-**Note** **`covered_faults` is the half `not_type` could never have.** A ruling that ink is not printing rests on the paper alone and nothing here can weigh it; a ruling that ink is covered by line N names something the store can be asked about, so it is checked — `no_line` where the index is not in the store, `empty_line` where it is there and keys nothing, which means the reading really is missing and the exemption is hiding what it claims to account for. Reported after the bands, never gated, because measurement never gates. What it cannot check is whether N's text is the *right* text; that is a reading, and the strangulation rule in the reader contract covers it.
-```
---store {gt,mz}  which store to read [mz]
---all       every page the store read holds
---jobs N    worker threads; 1 runs serially and builds no pool [cores, capped]
---root --json --toon --pager
-```
-
-### reading split PP-NNN LINE
-**Does** parts one `gt/ocr/` line the segmenter ran across a gutter. The left part keeps the line's identity — its index and `@ID` — with its box cut at `--at` and its text cut before `--before`; the right part becomes a line of `gt/ocr/` straight after it, under a `corr_` id of its own. The adjudicated record follows: the line's text in `review/PP-NNN/decision.json` becomes the left part and the new line's the right, each with a note naming the other half by its id, after whatever note the line already had, ; every key after the line moves down one, as `reading move`'s do.
-**Reads** `gt/ocr/`, the decision, `scans/`. **Writes** `gt/ocr/` and the review files, with `--commit`. **Exit** 0; 2 on a cut it refuses.
-**Note** **nothing is retyped and the cut must fall on bare paper.** The text divides at a substring that occurs once in the line and not at its start, normalized to NFD as the store is, so no glyph is read afresh; and the strip either side of `--at` across the line's height must hold no ink on the scan, or the cut would part a letter. A refused cut reports the line's widest bare runs, so the next aim is a measurement. `1-100`'s colour list is why it exists: four rows boxed as single lines from margin to margin, two entries in each string, which no reading order can set apart until they are two lines. The right part is set straight after the left; a page that reads the left column to its foot first then takes `reading move`.
-```
---at X         the x of the cut, in the gutter, in the line's own coordinates
---before TEXT  where the text divides: the right part starts here
---commit       write gt/ocr/ and the review files; report otherwise
---root --json --toon --pager
-```
-
-### reading move PP-NNN LINE
-**Does** sets one `gt/ocr/` line straight before or after another. A checked page is read in the order its file holds (`harness/line_order.py`), so this is how that order is corrected; the keys of `review/PP-NNN/decision.json`, `proposal.json` and `gt/lines/_ink_exempt.json`'s `covered_by` move with their lines, and `--note` is kept on the moved line's decision. LINE and the anchor are indices as `ocr lines --store gt` shows them, before the move.
-**Reads** `gt/ocr/`, `gt/lines/`, the review files. **Writes** `gt/ocr/` and the review files, with `--commit`. **Exit** 0; 2 on a move it refuses — no `gt/` page, a line or anchor the page lacks, a line moved against itself, no note, exactly one of `--before`/`--after` not given, or a box in `gt/lines/` whose line has no answer yet.
-**Note** **the brace is why it exists**: a value centred against a brace of three alternatives is level with the middle one, so geometry reads it between them — `3-171`'s price, `1-359`'s name against two Russian ones, `1-045`'s second line of a braced average. Which line goes where is a reading of the page, and the note is its record.
-```
---before LINE  the line it goes straight before  } exactly one
---after LINE   the line it goes straight after   }
---note TEXT    why the page reads it there; kept on the line in decision.json
---commit       write gt/ocr/ and the review files; report otherwise
---root --json --toon --pager
-```
-
-### reading box PP-NNN LINE
-**Does** moves edges of one `gt/ocr/` line's box onto its ink: each of `--x0 --x1 --y0 --y1` given replaces that edge, the rest stay. The box, baseline, polygon and the line's one `String` move together; the text is untouched.
-**Reads** `gt/ocr/`, `gt/zones/`, `scans/`, the decision. **Writes** `gt/ocr/`, and the note on the line's row in `review/PP-NNN/decision.json` where it has one, with `--commit`. **Exit** 0; 2 on a box it refuses.
-**Note** **a line's identity is its `@ID` and its place in the file**, and this changes neither. What a new box can break is refused: a centre that moves into another zone, since a line's zone is the band holding its vertical centre and that is the keying's to change (`zones edit`); an edge that falls on ink, the strip 4 px either side of it across the box, since it would cut a letter; and a line holding other than one `String`. `1-172`'s `25.`, boxed 50 px above its digits, is why it exists. A box a human leaves as it is takes a `covered_by` ruling instead (`reading add`).
-```
---x0 PX      the box's left edge, in raster coordinates [kept]
---x1 PX      the box's right edge [kept]
---y0 PX      the box's top edge [kept]
---y1 PX      the box's bottom edge [kept]
---note TEXT  what the box missed; kept on the line in decision.json
---commit     write gt/ocr/; report otherwise
---root --json --toon --pager
-```
-
-### reading add PP-NNN
-**Does** gives a printed line the segmenter missed a box of its own, off the box `reading gaps` prints. Every store then holds the line, empty, and its text is read like any other's.
-**Reads** `gt/zones/`, `gt/ocr/` or `mz/ocr/`, `gt/lines/`. **Writes** `gt/lines/`, with `--commit`. **Exit** 0; 2 on a box it refuses.
-**Note** **a box in no zone is refused, and the refusal names `zones edit`.** Ink no region covers is a defect in the zoning; a line recorded inside no region would leave the region missing. It also keeps the two ink checks disjoint. A box over a line that is there is refused too: `box` moves that one's edges.
-```
---x0 PX      the line's left edge, in raster coordinates
---x1 PX      the line's right edge
---y0 PX      the line's top edge
---y1 PX      the line's bottom edge
---withdraw   take back the added line whose box this is, if it is not keyed yet
---commit     write gt/lines/; report otherwise
---root --json --toon --pager
-```
-
-### reading omit PP-NNN
-**Does** says why a patch of ink has no line of its own, in `gt/lines/_ink_exempt.json`, so `gaps` stops asking. `--kind ink` is no type at all, a printed rule or a smudge; `--kind keyed --by LINE` is type that line already holds, its box having cut it off; `--kind column` is a column of type on one page deliberately not transcribed: a row in `gt/lines/_ink_exempt.json` with `untranscribed` and the column's `x0`/`x1`, the store's third disposition beside `not_type` and `covered`. `tei generate` sets a `<gap reason="not transcribed" unit="column">` where it stands, and `reading gaps` reports the column's bands with `reason: untranscribed`.
-**Reads** `gt/ocr/`, `gt/lines/_ink_exempt.json`. **Writes** `gt/lines/_ink_exempt.json`, with `--commit`. **Exit** 0; 2 on a ruling it refuses.
-**Note** **why a column and not a zone**: a zone is a full-width band, so a `DiscardZone` cannot hold one column of a parallel text. `1-203`'s oath sets its Chukchi beside the Russian and the edition keys only the Russian (the editor, 2026-12-23). The ruling is scoped to its column on both axes, so a line dropped from the keyed column beside it still reports. **Refused while a line with text lies wholly inside the column**: the two records would contradict each other. An empty line there stands, as a `DiscardZone`'s are written empty, and so does one whose box runs on across the gutter, as `1-204`'s margin-numbered lines do to keep their `<lb n>`; `reading box` narrows the rest to their own column.
-```
---x0 PX      the patch's left edge, in raster coordinates
---x1 PX      the patch's right edge
---y0 PX      the patch's top edge
---y1 PX      the patch's bottom edge
---kind {column,ink,keyed}  type left untranscribed, no type, or type line --by holds
---by LINE    with --kind keyed, the line that holds it
---note TEXT  what stands there and who ruled it out
---withdraw   remove the ruling whose box this is
---commit     write gt/lines/_ink_exempt.json; report otherwise
---root --json --toon --pager
-```
 
 ### reading twice
 **Does** the pages drawn to be read twice, by a second reader told nothing of the first (`harness/twice.py`): how far each has got, the lines its two readings differ on and how many of those are `open`, and over them all what the editor's answers found wrong in the first readings, `lines_wrong_per_1000` with its 95% interval (`between`).
@@ -1097,7 +1079,7 @@ Exit 1 if any ref's source resolves to the ground truth that proposal produced �
 ```
 
 ### reading answer PP-NNN LINE
-**Does** records the editor's answer about one line. Bare, the line is right as it stands; `--text` gives what it reads. The answer is kept on its line and written into the page's text, and that line alone is then the editor's: `#ed` on the page (`<lb resp>`), its native words `#gt` and counted as confirmed. It is also how a line of a finished page is corrected, and how a line boxed on one (`reading add`) gets its text: it goes in where it is read, and the keys of the page's review files move with their lines. `--misprint` and `--meant` answer a misprint instead, in the rulings; `--dismiss` takes one away, the reader's or your own, and says nothing of the word.
+**Does** records the editor's answer about one line. Bare, the line is right as it stands; `--text` gives what it reads. The answer is kept on its line and written into the page's text, and that line alone is then the editor's: `#ed` on the page (`<lb resp>`), its native words `#gt` and counted as confirmed. It is also how a line of a finished page is corrected, and how a line boxed on one (`lines add`) gets its text: it goes in where it is read, and the keys of the page's review files move with their lines. `--misprint` and `--meant` answer a misprint instead, in the rulings; `--dismiss` takes one away, the reader's or your own, and says nothing of the word.
 **Reads** `gt/ocr/` or `llm/ocr/`, whichever holds the page; `gt/lines/`; `config/handle.json`, `config/keying.json`.
 **Writes** under `--commit`: that page file and `review/PP-NNN/decision.json`, which keeps one `.prev`; or a row of `rulings/misprint` or `rulings/as_printed`, by `ed`, taking back the row that says the opposite. `--dismiss` writes no row: it takes out the word's `misprint` row, or an `as_printed` one of the editor's, and the reader's `misprint` in `proposal.json`, which would bring it back; that file's journal keeps it.
 **Exit** 0; 2 for a page in no text yet, a line it does not have, a mark the notation does not allow, a misprint that does not stand once on its line, or none there to dismiss.
@@ -1122,7 +1104,7 @@ LINE                             the line's index
 **Note** **nobody's leave is needed, and no question may be open.** A page is refused, by line, while `reading check` has a defect its reader has not answered. The advisories hold nothing.
 **Note** **what the reader judged beside the lines becomes rulings** (`judgements.rulings`), by `--by`: a `misprint`, an `as_printed`, `swapped` lines, a word `broken` with no hyphen, and a `language` other than the one the word is ruled to be, which holds on that line alone. An `as_printed` a second reader agreed with is marked read over, so it counts; the name is `--by`'s with `/blind` after it. A place already ruled keeps its ruling. One the text no longer fits is listed, and the rest go in.
 **Note** **four things wait instead**: a misprint in a native word and a word two readers read differently, for the editor (`reading doubts`); an `as_printed` that only keeps the mark a line ends on, which answers the check and is no odd spelling; and what the page says of a word (`language`, `meaning`, `breakdown`), for whoever rules the word.
-**Note** **a page whose scan shows print no line holds is refused** (`lines.missing_print`), and so is one with no scan. A line missing from the machine's text is missing from the reading made of it, so nothing that compares the two can tell. The refusal gives each band's place; in `reading add` the line gets its box, or `reading omit` says what the mark is. With every sixth line of the checked pages left out, it saw 99.6% of them on *The Chukchee* and 98.9% on the *Materials*. On the machine's own lines it holds 22 of 717 pages, 20 of them truly short of print, and 21 of 451, most for text whose box sits off its line (2026-12-26).
+**Note** **a page whose scan shows print no line holds is refused** (`lines.missing_print`), and so is one with no scan. A line missing from the machine's text is missing from the reading made of it, so nothing that compares the two can tell. The refusal gives each band's place; in `lines add` the line gets its box, or `lines omit` says what the mark is. With every sixth line of the checked pages left out, it saw 99.6% of them on *The Chukchee* and 98.9% on the *Materials*. On the machine's own lines it holds 22 of 717 pages, 20 of them truly short of print, and 21 of 451, most for text whose box sits off its line (2026-12-26).
 **Note** **the page's working images go with it** (`paths.DERIVED`), but for the strips of a word still waiting for a second reader. `reading calls --redraw` brings one back.
 **Note** a page `gt/ocr/` holds is refused: it is built from checked text.
 ```
@@ -1136,7 +1118,7 @@ LINE                             the line's index
 ### reading edit [REF ...]
 **Does** the reading screen, on 127.0.0.1 (`harness/hand.py`, `harness/web/review.py`): each line beside its cut of the scan, with a box for what it reads and whatever is still asked about it (`reading doubts`). With nothing named, or `--all`, every open question of the book, page by page, to show whole or by kind; several pages, the questions on those. **One page opens whole**, whoever read it or nobody: on its text; else on a reading nobody has accepted; else on the recognizer's draft. A question leads to its page and the page back, and any page of the book opens from either. `--issues` lists lines of your choosing instead, on any page.
 **Reads** `gt/ocr/`, else `llm/ocr/`, else `review/PP-NNN/proposal.json` over `mz/ocr/`; `review/PP-NNN/decision.json`, `rulings/misprint`, `rulings/as_printed`, `scans/`. **Writes** as each line is saved: for a page in the text, what `reading answer` writes; for one that is not, `decision.json` alone, until it is finished. **Finish page** writes `gt/ocr/` and takes the page out of `llm/ocr/`.
-**Exit** 2 for a page with no lines (`ocr predict` finds them), or a listed line that is not there.
+**Exit** 2 for a page with no lines (`lines predict` finds them), or a listed line that is not there.
 **Note** **under each question, how the rest of the book spells the forms it is between** (`search.standing`): how often each stands as a whole word off this line, on how many pages, and the first few places with what is round them, checked pages first; a place already ruled a misprint says so. They stand open for a native word or a doubtful letter and folded for the rest, and follow a correction typed in the box. The book is gathered once, when the screen opens, so an answer given since does not show there. These, and what each native word is against the corpus, come in after the lines: at once out of `mz/text.json` and `mz/native.json`, and in a few seconds where the text has changed since those were kept.
 **Note** **Done** saves what is typed and stops the server; it stays where a line could not be saved.
 **Note** **by key**: up and down move from line to line; Enter takes the line as it reads and goes on; `alt-j` and `alt-k` give the first and the second of the two answers offered; `ctrl-s` saves what is typed; `alt-o` goes to the whole page and back; `alt-l` dismisses a misprint; Escape takes away a misprint box opened by mistake. Choosing an answer saves it. **Enter never answers a misprint**, except from the box its correction is typed in: the keys stay on the line until one of the two is chosen.
@@ -1180,7 +1162,7 @@ Opcodes come from difflib over **NFD** text, so a dropped combining mark ranks a
 
 ## leaf
 
-What is on each leaf, before anything is read: its kind, its pictures and its captions, off the scan by `leaf-reader` agents (`harness/leaves.py`). It runs **first**, since `ocr predict` and `zones predict` read a raster with these boxes painted out. Dispatch is `.claude/skills/read-leaves/`.
+What is on each leaf, before anything is read: its kind, its pictures and its captions, off the scan by `leaf-reader` agents (`harness/leaves.py`). It runs **first**, since `lines predict` and `zones predict` read a raster with these boxes painted out. Dispatch is `.claude/skills/read-leaves/`.
 
 ### leaf queue [REF ...]
 **Does** validates a batch of leaves, gives each that nobody has read the picture boxes its PDF places (`mz/fig/`, a rule's; a leaf that has a file there keeps it), writes the batch to `review/_leaf_queue.txt`, and prints **the one prompt every reader of the batch gets**, the `claim:begin`/`claim:end` block of `.claude/skills/read-leaves/dispatch.md`.
@@ -1254,7 +1236,7 @@ What is on each leaf, before anything is read: its kind, its pictures and its ca
 **Exit** 1 when a verdict fails its gate, or a leaf is one the editor saved; 0 otherwise. Under `--all` the rest go in; with refs named, one refused leaf writes nothing.
 **Note** **a leaf leaves the text only on two witnesses**: a second reader told nothing of the first also says it isn't text, or, for a blank, the scan has no ink on it (`leaves.no_ink`). Until then, and where the two disagree, it is text; `why` says which.
 **Note** **an open question holds nothing.** `leaf doubts` lists them.
-**Note** `read off the old picture` names the stores holding lines or zones read while other pictures were painted out: `ocr predict PP-NNN --force` reads them again.
+**Note** `read off the old picture` names the stores holding lines or zones read while other pictures were painted out: `lines predict PP-NNN --force` reads them again.
 ```
 --all     every leaf read and not saved by the editor
 --commit  write them; report otherwise [off]
@@ -1309,7 +1291,7 @@ What is on each leaf, before anything is read: its kind, its pictures and its ca
 **Exit** 1 when the book has no scans; otherwise 0, on ctrl-c.
 **Note** one ref opens that leaf and the whole book is walked from it; several are the book for this session.
 **Note** a leaf nobody has read is taken by *done* alone: one box would otherwise stand on a leaf nobody had looked over.
-**Note** a leaf that changed after its page was opened refuses the save. A leaf already read with other pictures painted out is named, for `ocr predict --force`.
+**Note** a leaf that changed after its page was opened refuses the save. A leaf already read with other pictures painted out is named, for `lines predict --force`.
 ```
 --all            every leaf of the book, which is also what no ref means
 --port N         this editor's door onto the shared server [8733]
@@ -1400,32 +1382,18 @@ opinion of which pages are held out.
 ```
 
 ### zones propose [REF ...]
-**Does** derives a page's zones by rule off its text layer's rows (`mz/ocr/`, as `ocr import` wrote it) and the scan, for a text calibrated for it. The rule and its measurements are `docs/multitext.md`, "Zoning by rule".
+**Does** derives a page's zones by rule off its text layer's rows (`mz/ocr/`, as `lines import` wrote it) and the scan, for a text calibrated for it. The rule and its measurements are `docs/multitext.md`, "Zoning by rule".
 **Reads** `mz/ocr/`, `scans/`, `config/zones.json` (its `text_rule` block), the split marks.
 **Writes** `mz/zones/` (derived) under `--commit` — never `gt/`. The file says `kind: rule`, and its inputs carry the rows' digest and every threshold used.
 **Exit** always 0: a measurement. 2 when the text's config has no `text_rule` block.
 **Emits** `pages` (ref, zones, labels, unzoned, numbers, offset, gutter, flags, skipped) and `unzoned` (ref, index, text, reason): a speck, or a line too wide to be one line. `numbers` counts the margin line numbers taken off lines, `offset` is the row column's left edge less the ink window's, and `gutter` is each parallel-column band as `width@offset-from-centre×lines`. `flags` are the page-level reasons a band may be wrong, hints in the reviewer's page block: `unzoned` (a too-wide line, not a speck), `parallel`, `continued` (a `MainZone-Continued` below the first body band and not under a full-width rule), `fallback` (the ink window fell back), `uncovered` (ink no zone covers that looks like a printed line, at least `missing_min_h` tall, holding no printed rule and clear of the leaf's edge: most often a line the text layer has no row for). The file records them too, empty where none fired.
-**Note** **a ruled leaf is skipped even when named**, unlike `predict`: a leaf holds no zone file in either store (`zones check`'s `exempt-holds-zones`), and a rule has no "I mean this page" to excuse. So is a page marked neither train nor eval, and a page whose `mz/ocr/` a recognizer wrote rather than `ocr import` — the rule reads a text layer's rows and nothing else.
+**Note** **a ruled leaf is skipped even when named**, unlike `predict`: a leaf holds no zone file in either store (`zones check`'s `exempt-holds-zones`), and a rule has no "I mean this page" to excuse. So is a page marked neither train nor eval, and a page whose `mz/ocr/` a recognizer wrote rather than `lines import` — the rule reads a text layer's rows and nothing else.
 **Note** **`predict` and `propose` share `mz/zones/`.** Each keeps the other's file unless `--force`, and the skip names the producer it found.
 **Note** **two column measures.** Zones span the ink-anchored window `check` holds them to, `ink_pad_left` left of the ink and the part's `window` wide; the indent, centring, margin numbers and the gutter search are read against the rows' own column and the part's `measure`. The rows sit on the ink (median +1 px over 450 pages), so `offset` is the pad, and gates nothing.
 ```
 --all      every page marked train or eval
 --commit   write mz/zones/ [off]
 --force    replace a page's existing mz/zones/ file, whichever producer wrote it [off]
---root --json --toon --pager
-```
-
-### zones discard [REF ...]
-**Does** relabels a saved `gt/zones/` page's Chukchi stream as `DiscardZone`, the type a text declares for printed matter the edition does not transcribe. The bands are `zones_rule.chukchi_bands`, the same walk `propose` makes in `mz/zones/`: up from each full-width stream rule, past at most one Other band (the «Записано…» line), then the run of `MainZone-P`/`-Continued`/`-Quote` bands until a band that is none of them. Every other band is left as saved.
-**Reads** `gt/zones/`, `mz/ocr/`, `scans/`, `config/zones.json`, the split marks.
-**Writes** `gt/zones/` under `--commit`, through `save_zones`: `.prev` and a journal line, as any save.
-**Exit** always 0. 2 when the text's config has no `text_rule` block.
-**Emits** `relabelled` (ref, stream_y, relabelled, skipped) — `stream_y` each rule's y, `relabelled` each band as `N:old-label`, N counted from 1 in reading order — and `left`, the pages with nothing to relabel and why (`no stream rule`, a leaf, no `gt/zones/` file, a text declaring no `DiscardZone`).
-**Note** **a judgement the walk cannot make is left, never guessed.** A parallel-column block on the rule is Other, so the walk stops there; an attribution line saved as `MainZone-P` is taken for Chukchi. Name the pages to commit, and settle the rest in `zones edit`.
-```
---all      every page marked train or eval
---commit   save the relabelled pages to gt/zones/ [off]
---parallel also take a parallel-column block on the rule as stream: a saved Other band most of whose height lies in a block the rule found by its gutter. For pages whose two columns are both Chukchi, named from the ToC — the oath's block (no. 47) sets Russian beside the Chukchi in the same shape [off]
 --root --json --toon --pager
 ```
 
@@ -1524,37 +1492,12 @@ opinion of which pages are held out.
 --root --json --toon --pager
 ```
 
-### zones mark SPLIT REF [REF ...]
-**Does** puts each named page in the segmenter's `train` or `eval` list. What a leaf *is* — text, a plate, blank — is `leaf answer --kind`'s.
-**Reads** `gt/zones/` split lists. **Writes** them under `--commit`.
-**Exit** always 0.
-**Emits** `marks` — `ref`, `was` (the mark it held, or empty), `now`, `dropped` (always 0 here).
-**Note** a split may name a page nobody has keyed yet. Saving the page later keeps the mark it holds, so a held-out set drawn before keying stays held out.
-```
-SPLIT     one of: train, eval
---commit  actually write the marks [off — previews]
---root --json --toon --pager
-```
-
-### zones diff [REF ...]
-**Does** what differs between the two stores, paired by vertical overlap: `only_in_gt`, `only_in_mz`, `label`, `edge`. Prints a summary, then the rows, then a per-page **`departure`** table — a different question from the rows: not *what* differs but **how far the human went beyond the model**, on the scale `--remark-eval` selects held-out pages by (`identical` < `geometry only` < `a label differs` < `zone count differs` < `no prediction`, plus `exempt`, which is off the scale).
-**Reads** both stores, `config/zones.json`, the split lists.
-**Writes** —
-**Exit** always 0 — measurement.
-**Note** an aggregate: refs scope the summary rather than multiplying it, and the rows already carry `ref`.
-**Note** **the `departure` section is scoped to `gt/zones/`, not to the intersection the rows above use**, so its page count is higher by exactly the pages nothing predicted. That is deliberate: `no prediction` is the strongest independence claim in the table, and a report visiting only pages that *have* a prediction can never emit it — a column advertising coverage it does not have.
-**Note** **two thresholds meet in this output and they are not the same number.** `edge` fires above `min_zone_h_px` (30 px) and asks *is this a different segmentation*; `NUDGE_PX` (20 px) asks *did the human go beyond straightening edges*. So a page can report zero differences and still count independent — `1-052` does, at 22 px. Not a contradiction, but the looser question currently has the tighter bar, and moving either constant moves the eval set.
-```
---all     every page present in both stores
---root --json --toon --pager
-```
-
 ### zones paragraphs [REF ...]
 **Does** audits the paragraph-boundary rule both ways. `false_negative` is a recall figure; `false_positive` is a **worklist, not a precision figure**, since gt cannot arbitrate a rule that corrects it.
 **Reads** `gt/zones/`, `scans/w-figs-blotted/`, `config/zones.json`, `gt/zones/_para_exempt.json`.
 **Writes** —
 **Exit** always 0 — measurement.
-**Note** an aggregate, like `zones diff`.
+**Note** an aggregate, like `train diff zones`.
 **Note** **this is the check's only home, and the worklist is meant to empty.** It used to run inside `tei generate` as well, cutting keyed bands and later commenting on them; both put a raster measurement into a file that is downstream of `gt/zones/` and `gt/ocr/`. Every finding it makes is answered *here* — a real one by splitting the band in `zones edit`, which fixes the generated page and the segmenter's training data at once, and the rest by a ruling in `gt/zones/_para_exempt.json`. A ruled start still appears, `kind: ruled` with its note, and is counted by `ruled` rather than `false_positives`: "not a paragraph opening" is not "nothing here", and the six ruled so far run 87-1262 px of indent on 279-1085 px ink runs against a ~1740 px measure, which is a population worth being able to see.
 ```
 --all            every keyed page
@@ -1866,7 +1809,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Reads** `tei/patches/`, `review/PP-NNN/patches/`, and every store `tei generate` reads.
 **Writes** drafts in `review/PP-NNN/patches/` (ignored), with `--by` — a bare skeleton the band has moved under is drafted again, an edited draft is left and reported `stale`; `tei/patches/<first>.xml`, with `--commit`.
 **Exit** 1 when a draft's check fails, or a patch in `tei/patches/` does not load; 0 otherwise.
-**Note** **a patch says where the band's text breaks, never what it says.** `patch.splice` lays the generator's own marked-up text — Tier-1 forms, entity links, figure references, a run-in head — into the patch's elements and keeps none of the patch's characters. It refuses where the patch's text, whitespace aside, is not the band's in order (a word is `gt/ocr/`'s to correct, and so is an order: `reading move`), and where something the generator marked would be cut in two by a cell. Note markers are wrapped afterwards, in whatever cell they fall.
+**Note** **a patch says where the band's text breaks, never what it says.** `patch.splice` lays the generator's own marked-up text — Tier-1 forms, entity links, figure references, a run-in head — into the patch's elements and keeps none of the patch's characters. It refuses where the patch's text, whitespace aside, is not the band's in order (a word is `gt/ocr/`'s to correct, and so is an order: `lines move`), and where something the generator marked would be cut in two by a cell. Note markers are wrapped afterwards, in whatever cell they fall.
 **Note** **what a patch may hold**: at its top `table`, `list`, `lg`, `sp` or `closer`, with `p` or `quote` beside them and at least one of the five, since a band that is only paragraphs is a `rulings/band` row; inside, `row cell head item label l speaker trailer signed dateline p quote seg`, with only `@n @type @rend @role @rows @cols`, and `@xml:id @corresp` on a `seg` alone. Those two are an interlinear text's alignment (`<lg type="interlinear">`, `3-135`): a gloss `<seg corresp="#w4">` points at the source word `<seg xml:id="w4">` it is printed under. The ids are the patch's own, plain names each used once and each pointed at. The splice prefixes them with the patch's file, and the generator mints the page's positional `seg-PP-NNN-k` on the finished page (`ids`), pointers with them. The text stays in printed order. No `@resp` or `@source`: the generator writes each top-level element at the patch's rank (`#llm` proposed, `#gt` ratified) naming its file, and `tei validate` re-derives both. A model's draft enters at `proposed`; a human ratifies by changing the word in the file.
 ```
 --by WHO  write a skeleton draft for each band holding neither a spliced patch nor a draft, as `ed` or `model:NAME` — a refused patch's file is copied for revision [none]
@@ -2502,7 +2445,7 @@ reason the gates do: no single store can answer them.
 **Reads** `project.json`'s rulings, and the presence of paths — `scans/`, `gt/zones/` + `mz/zones/` + the split lists, `gt/ocr/` + `mz/ocr/`, `gt/fig/`, `llm/`, `review/PP-NNN/`, `tei/`; what a leaf's verdict calls it, for a page not yet zoned — and, for a text that keeps translations, the page's TEI and `edition/translations/`. Otherwise never a file's contents, which is what makes it ~0.4 s over 832 pages and also why it cannot say whether a page's zoning is any *good*: that is `zones check`, and it costs a raster.
 **Writes** —
 **Exit** always 0. A census is measurement, not a gate.
-**Note** **`next` is the command the page waits on**, with `(editor)` after it where only a human's act moves the page: `leaf queue`, `leaf accept`, `ocr predict`, `zones predict`, `zones queue`, `zones publish` or `zones edit (editor)`, `reading queue`, `reading accept`, `tei generate`; blank for a finished page. The text's `*_publish` rulings decide which of a pair it is. Read off which files exist, so it names the step and never says the step will pass. `--tally` counts them. `zones`, `ocr` and `fig` say `llm` for work that stands unreviewed, and the human rungs such a page goes without are not in `skipped`.
+**Note** **`next` is the command the page waits on**, with `(editor)` after it where only a human's act moves the page: `leaf queue`, `leaf accept`, `lines predict`, `zones predict`, `zones queue`, `zones publish` or `zones edit (editor)`, `reading queue`, `reading accept`, `tei generate`; blank for a finished page. The text's `*_publish` rulings decide which of a pair it is. Read off which files exist, so it names the step and never says the step will pass. `--tally` counts them. `zones`, `ocr` and `fig` say `llm` for work that stands unreviewed, and the human rungs such a page goes without are not in `skipped`.
 **Note** **the English is a track off the ladder, as `zoned-exempt` is.** A text that keeps translations (the 1900 *Materials*) has a second track after `generated`: `english` is `done`, `partial`, `none` or `stale` (a unit's source changed under its English, which outranks the rest), or `unreadable` for a file that is not JSON, which `translation check` fails, with `en_missing` and `en_stale` the unit counts `translation pending` sums; blank for a text that keeps none, or a page with nothing to translate. `--tally` adds the pages in each state. It is the one column that reads contents — a unit is a digest of the text — and costs ~1.2 s over the *Materials*.
 **Note** **`--all` enumerates `scans/`, not any store.** A page no store holds is the most interesting row this verb has, and enumerating a store would hide exactly those — which is also why `absent` is a stage rather than an omission.
 **Note** **`generated` is the top rung**: a page in `tei/` that is `current`. `built` says how the page stands to its own files: `current`; `stale`, its text, zones or figure boxes written since; `orphan`, its text or zones gone. The last two drop to the rung their files reach, and `next` names the step. A changed ruling is not seen here, since it moves pages this cannot name without building them: `tei generate --all` rewrites whatever moved. It is the only rung one command fills corpus-wide, so a count below it at `ocr-gt` is a to-do rather than a finding.
@@ -2643,10 +2586,12 @@ FARM...       which trees, space-separated: w-figs-blotted, w-figs, w-ocr,
 The three models this project trains, one **track** each: the zone segmenter
 (`zones`), the figure segmenter (`fig`) and the text recognizer (`ocr`). Four
 acts apiece — mint the held-out split, lay out the training set, install a
-checkpoint, score one — which is what makes this a group rather than three.
+checkpoint, score one — which is what makes this a group rather than three. For the
+zones, `mark` also moves a page between the lists by hand, and `diff` sets the model's
+bands beside yours page by page.
 
 Everything about the *stores* stays behind: `zones predict`, `leaf predict` and
-`ocr predict` write `mz/` and are inference; `leaf queue` places a PDF's pictures by rule; `views
+`lines predict` write `mz/` and are inference; `leaf queue` places a PDF's pictures by rule; `views
 build` paints rasters; `check`/`edit`/`delete` are each store's own.
 
 **TRACK is a positional with a per-action pool**, `views build FARM`'s shape and
@@ -2657,7 +2602,7 @@ which is not the same statement as the act not existing. `ocr` is absent from
 `install` and `score` because the recognizer has never been trained and neither
 action exists for it yet.
 
-**No `--all`.** Relinking every farm is one coherent act, which is why `views`
+**No `--all` on what trains or installs.** Relinking every farm is one coherent act, which is why `views`
 has one; assembling three unrelated training sets is not, and "everything" on the
 most expensive verbs in the harness would be a trap.
 
@@ -2678,6 +2623,33 @@ pretending to answer; `corpus provenance` is the census over those records.
 returns; a run holds the GPU for hours and belongs in the operator's own
 terminal. The loops are `.claude/skills/train-zones/`, `train-figures/` and
 `train-ocr/`.
+
+### train mark TRACK SPLIT REF [REF ...]
+**Does** puts each named page in the segmenter's `train` or `eval` list. What a leaf *is* — text, a plate, blank — is `leaf answer --kind`'s.
+**Reads** `gt/zones/` split lists. **Writes** them under `--commit`.
+**Exit** always 0.
+**Emits** `marks` — `ref`, `was` (the mark it held, or empty), `now`, `dropped` (always 0 here).
+**Note** a split may name a page nobody has keyed yet. Saving the page later keeps the mark it holds, so a held-out set drawn before keying stays held out.
+```
+TRACK     which model. One of: zones
+SPLIT     one of: train, eval
+--commit  actually write the marks [off — previews]
+--root --json --toon --pager
+```
+
+### train diff TRACK [REF ...]
+**Does** what differs between the two stores, paired by vertical overlap: `only_in_gt`, `only_in_mz`, `label`, `edge`. Prints a summary, then the rows, then a per-page **`departure`** table — a different question from the rows: not *what* differs but **how far the human went beyond the model**, on the scale `--remark-eval` selects held-out pages by (`identical` < `geometry only` < `a label differs` < `zone count differs` < `no prediction`, plus `exempt`, which is off the scale).
+**Reads** both stores, `config/zones.json`, the split lists.
+**Writes** —
+**Exit** always 0 — measurement.
+**Note** an aggregate: refs scope the summary rather than multiplying it, and the rows already carry `ref`.
+**Note** **the `departure` section is scoped to `gt/zones/`, not to the intersection the rows above use**, so its page count is higher by exactly the pages nothing predicted. That is deliberate: `no prediction` is the strongest independence claim in the table, and a report visiting only pages that *have* a prediction can never emit it — a column advertising coverage it does not have.
+**Note** **two thresholds meet in this output and they are not the same number.** `edge` fires above `min_zone_h_px` (30 px) and asks *is this a different segmentation*; `NUDGE_PX` (20 px) asks *did the human go beyond straightening edges*. So a page can report zero differences and still count independent — `1-052` does, at 22 px. Not a contradiction, but the looser question currently has the tighter bar, and moving either constant moves the eval set.
+```
+TRACK     which model. One of: zones
+--all     every page present in both stores
+--root --json --toon --pager
+```
 
 ### train remark-eval TRACK
 **Does** mints or extends a track's train/eval split — stratified per part, independent pages first, spread rather than taken off the front. **Additive**: a mark a human already made is never moved.
@@ -2714,10 +2686,10 @@ TRACK         which model. One of: zones, fig, ocr
 **Exit** *fig* — always 0.
 **Exit** *ocr* — 0 clean, 1 if any page's blot is missing.
 **Note** *fig* — **the raster is the raw `scans/` page, never the blot.** `train assemble zones` links `scans/w-figs-blotted/` so the zone segmenter cannot learn figure-shaped body zones; here the blot paints this model's *target* white, so training on it would ask the model to find something that has been erased. It is also why these are two models rather than one with four classes: they read different rasters.
-**Note** *fig* — **a negative page's ALTO is synthesized here and stored nowhere.** `gt/fig/` never holds an empty file — absence is how it records "no figures", and `views build w-figs-blotted`, `reading gaps` and the reader dispatch all read an existing file as "this page has figures". Verified against kraken 7.0.3 rather than assumed: an empty-region ALTO parses to a `baselines` container with no regions and `BaselineSet.add` accepts it as a page with none, which is what teaches the model that most pages are empty.
+**Note** *fig* — **a negative page's ALTO is synthesized here and stored nowhere.** `gt/fig/` never holds an empty file — absence is how it records "no figures", and `views build w-figs-blotted`, `lines gaps` and the reader dispatch all read an existing file as "this page has figures". Verified against kraken 7.0.3 rather than assumed: an empty-region ALTO parses to a `baselines` container with no regions and `BaselineSet.add` accepts it as a page with none, which is what teaches the model that most pages are empty.
 **Note** *fig* — the list entries are **relative and unresolved**. Resolving follows the symlink back to `gt/fig/` and silently trains on the store instead of the work dir — `train assemble zones` records that lesson and it applies verbatim.
 **Note** *fig* — the command is **reported, not run**. Training holds the GPU for hours and belongs in your own terminal.
-**Note** *ocr* — **the raster is the blot, the exact mirror of `train assemble fig`.** That track links the raw `scans/` because the blot paints *its* target white; this one links `scans/w-figs-blotted/` because that is what `ocr predict` reads. One rule, opposite conclusions: a model is trained on the raster it will be asked to read. A line polygon abutting an inset figure — `1-283` is the standing case — is dewarped with that figure's ink in it on the raw page and with white in it on the blot. A page with no blot is refused rather than substituted.
+**Note** *ocr* — **the raster is the blot, the exact mirror of `train assemble fig`.** That track links the raw `scans/` because the blot paints *its* target white; this one links `scans/w-figs-blotted/` because that is what `lines predict` reads. One rule, opposite conclusions: a model is trained on the raster it will be asked to read. A line polygon abutting an inset figure — `1-283` is the standing case — is dewarped with that figure's ink in it on the raw page and with white in it on the blot. A page with no blot is refused rather than substituted.
 **Note** *ocr* — **two silent shrinks, and neither fails.** kraken's `_validate_manifests` reads `-F`/`-t`/`-e` line by line, keeps what `os.path.isfile` accepts and **logs the rest as a warning**, so a `.lst` written with the wrong relative prefix compiles a smaller dataset and exits 0 — compare the line count `ketos compile` prints against `train_lines`/`eval_lines` here, which already exclude the empty lines `--skip-empty-lines` would drop. And a `gt/lines/` correction is a box a human drew over ink the segmenter left unboxed: `lines.page_lines` appends it at read time, so every other consumer in the harness sees it and `ketos compile -f alto` cannot. Reported apart as `corrections_excluded` rather than folded into a total — the one place in the harness where the merged view would overstate a set, by exactly the lines somebody went out of their way to add.
 **Note** *ocr* — paths in the lists are **relative to the repo root and unresolved**. Resolving follows the symlink back into `gt/ocr/` and compiles the store instead of the work directory, which is `train assemble zones`'s recorded lesson and applies verbatim.
 **Note** *ocr* — **the baseline `test` is reported with the run rather than left to be remembered.** Command 5 scores `models/catmus-print-fondue-large.mlmodel` over the same eval manifest by the same command as command 4 scores the fine-tune. A CER for a new model is not a result on its own; it is a result against what the corpus is read with today, taken the same way.
@@ -2765,8 +2737,8 @@ CHECKPOINT   the .safetensors a run wrote — `best_<score>.safetensors` in the
 **Exit** *zones* — always 0 — measurement. Exit 2 if the frozen split lists are gone: without them the training pages cannot be told from the rest, and a comparison whose witnesses may be one witness must refuse.
 **Exit** *fig* — always 0. Measurement never gates.
 **Note** *zones* — **read the `independence` row before the recall figure above it.** A held-out set half of which is the model's own segmentation with the edges pulled straight measures how well the model agrees with itself, and the number cannot say so. `_independent` has been the rule `remark-eval` selects on since the set was drawn and nothing reported it afterwards; as of 2026-08-04 the frozen eval set is **64 independent of 138** (77 `geometry only`, 4 `identical`), i.e. the quota was filled past the independent pool. `no_prediction` reads 0 without `--model`, since the scored set is then the intersection of the two stores; with `--model` every keyed page is a candidate and the column is live.
-**Note** *zones* — **`--model` is minutes, and a bare run is seconds.** Reading `mz/zones/` is ~0.1 s over the corpus; segmenting a checkpoint in memory is **~7 min under `dp`, ~11 min under `raw`** (measured warm against the installed model over 717 pages: 0.58 and 0.96 s a page), because that is what measuring a model *before* it is trusted costs. It draws a bar, and it ran silently until 2026-08-22, which is indistinguishable from a hung process. **Do not carry `ocr predict`'s ~14 s/page over to this verb** — that sweep traces baselines and this model is region-only, and the mistake was made here first, putting "~2.8 h" in this file for an eleven-minute run.
-**Note** *zones* — **`--jobs` here means processes, and the pool is worth it because the sweep is CPU-bound with the card idle.** Measured with `/usr/bin/time -v`: 123% of one CPU over a 90 s run on a 16-core machine, GPU utilization indistinguishable from the desktop's own idle. Four workers do 206 pages where one does 73 in the same 100 s — **2.8×**, the same figure `ocr predict` measured for four processes. Each worker holds ~1.4 GB on the card, and the parent holds none: the cache key is the checkpoint's file hash, so nothing here loads a model unless it is going to segment with it.
+**Note** *zones* — **`--model` is minutes, and a bare run is seconds.** Reading `mz/zones/` is ~0.1 s over the corpus; segmenting a checkpoint in memory is **~7 min under `dp`, ~11 min under `raw`** (measured warm against the installed model over 717 pages: 0.58 and 0.96 s a page), because that is what measuring a model *before* it is trusted costs. It draws a bar, and it ran silently until 2026-08-22, which is indistinguishable from a hung process. **Do not carry `lines predict`'s ~14 s/page over to this verb** — that sweep traces baselines and this model is region-only, and the mistake was made here first, putting "~2.8 h" in this file for an eleven-minute run.
+**Note** *zones* — **`--jobs` here means processes, and the pool is worth it because the sweep is CPU-bound with the card idle.** Measured with `/usr/bin/time -v`: 123% of one CPU over a 90 s run on a 16-core machine, GPU utilization indistinguishable from the desktop's own idle. Four workers do 206 pages where one does 73 in the same 100 s — **2.8×**, the same figure `lines predict` measured for four processes. Each worker holds ~1.4 GB on the card, and the parent holds none: the cache key is the checkpoint's file hash, so nothing here loads a model unless it is going to segment with it.
 **Note** *zones* — the predictions are **cached under `mz/zones/_pred_cache/`**, keyed on the checkpoint's sha256, the decoder, and (for `dp`) the config digest — so a re-run, or the `install` that follows, replays in about five seconds instead of segmenting again. `predictions_cached` in the report says how many pages came back that way. A stale entry is a miss, never a stale hit: each is stamped with its blot's mtime and size.
 **Note** *fig* — **matched by area overlap, not by y.** `train score zones` pairs on vertical overlap because zones are bands; pairing figures that way would call two side-by-side pictures one match.
 **Note** *fig* — **pictures and captions are scored apart.** They differ by an order of magnitude in area, so one blended figure recall would be carried by whichever class is commoner and would hide a model that finds every picture and no caption.

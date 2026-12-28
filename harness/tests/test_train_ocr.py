@@ -2,7 +2,7 @@
 mistake would be invisible.
 
 - The split unit is the page, not the line: lines off one leaf share its ink and wear.
-- The raster is the blot, because that is what `ocr predict` reads.
+- The raster is the blot, because that is what `lines predict` reads.
 - An unmarked page is in neither list, or the training set would grow between a
   `remark-eval` and a run.
 - A `gt/lines/` correction is not in the ALTO, so `ketos compile` cannot see it.

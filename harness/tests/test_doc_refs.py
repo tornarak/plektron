@@ -154,7 +154,7 @@ EXPECTED_ABSENT = {
     "b1937-md/_order_exempt.md",
     "b1937-md/en/b1937-NNN.en.md",
     "b1937-md/translation-conventions.md",
-    # Derived raster farms: `ocr blot`'s output and the line editor's copy.
+    # Derived raster farms: `lines blot`'s output and the line editor's copy.
     "scans/w-blotted",
     # Named relative to the web root; the file is under `harness/web/`.
     "static/js/edition.js",

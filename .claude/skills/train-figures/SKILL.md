@@ -32,7 +32,7 @@ wanted: on *The Chukchee* it matches 357 of 414 keyed pictures, 357 of its 371 b
 right (some keyed boxes may have begun as proposals, so read that as an upper bound).
 This track is kept for **a book that comes as undifferentiated scans**, one flat image a
 page, where the pictures have to be found before the rest can be made bitonal, and so
-before `zones predict` or `ocr predict` has the raster it was trained on. Do not delete
+before `zones predict` or `lines predict` has the raster it was trained on. Do not delete
 it as unused, and do not train it for a book `leaf queue` can serve.
 
 **Not trained.** The store is complete and the training set is laid out — that is

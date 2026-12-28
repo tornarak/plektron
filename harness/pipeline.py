@@ -94,7 +94,7 @@ def _next(ref: str, root: Path, row: dict, has: dict) -> str:
     if row["zones"] in ("", "mz") and not (saved(ref, root) or accepted(ref, root)):
         return "leaf accept" if leaf_path(ref, root).exists() else "leaf queue"
     if not has["ocr-mz"] and row["ocr"] not in ("gt", "llm"):
-        return "ocr predict"
+        return "lines predict"
     if row["zones"] == "":
         return "zones predict"
     if row["zones"] == "mz":

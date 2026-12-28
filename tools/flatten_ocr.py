@@ -4,13 +4,13 @@
     uv run --script tools/flatten_ocr.py            # report, write nothing
     uv run --script tools/flatten_ocr.py --commit   # write
 
-`ocr predict` used to bake the keyed zones into the page it wrote — one labelled
+`lines predict` used to bake the keyed zones into the page it wrote — one labelled
 `TextBlock` per zone, the zone's rectangle on it, the label reachable through
 `TAGREFS` — and `restore` copied that skeleton into `gt/ocr/`. So both stores held
 a copy of `gt/zones/`'s content, in a store that is not its home, in a form that
 went stale on the first re-cut. Every consumer had already gone back to geometry
 for exactly that reason; `lines.page_lines` now derives a line's zone by
-containment for every record, and `ocr predict` writes bare lines.
+containment for every record, and `lines predict` writes bare lines.
 
 This is the one-shot that brings the pages written before that rule into the same
 shape, so `gt/ocr/` holds one shape and not two. The shape itself is
@@ -49,7 +49,7 @@ agreed and 16 disagreed, on `1-097` (14 lines, a band re-labelled `Continued` �
 `P` since prediction) and `2-085` (2 lines, unzoned at prediction and under a
 running-title band added since) — the staleness this removed, and the record of
 what the labels said before they went. It stays runnable and idempotent, so a
-page that somehow arrives labelled can be brought into shape; a page `ocr predict`
+page that somehow arrives labelled can be brought into shape; a page `lines predict`
 writes never needs it.
 """
 from __future__ import annotations

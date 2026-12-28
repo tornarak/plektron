@@ -18,7 +18,7 @@ ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
 
 
 def _alto(root: Path, store: str, ref: str, texts=("one", "two")) -> Path:
-    """A minimal `ocr predict`-shaped page: geometry, one `String` per line."""
+    """A minimal `lines predict`-shaped page: geometry, one `String` per line."""
     p = root / store / f"chukchi-{ref}.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
     lines = "".join(
@@ -56,7 +56,7 @@ def _run(capsys, *argv) -> tuple[int, str, str]:
 def test_one_ref_emits_what_it_always_did(tmp_path, capsys):
     """No `ref` column and no pooling: the documented single-page shape."""
     _alto(tmp_path, "gt/ocr", "1-048")
-    code, out, _err = _run(capsys, "ocr", "lines", "1-048", "--store", "gt",
+    code, out, _err = _run(capsys, "lines", "list", "1-048", "--store", "gt",
                      "--root", str(tmp_path))
     assert code == 0
     header = out.splitlines()[0]
@@ -67,7 +67,7 @@ def test_one_ref_emits_what_it_always_did(tmp_path, capsys):
 def test_several_refs_pool_with_ref_first(tmp_path, capsys):
     for ref in ("1-048", "1-049"):
         _alto(tmp_path, "gt/ocr", ref)
-    code, out, _err = _run(capsys, "ocr", "lines", "1-048", "1-049", "--store", "gt",
+    code, out, _err = _run(capsys, "lines", "list", "1-048", "1-049", "--store", "gt",
                      "--root", str(tmp_path))
     assert code == 0
     header = out.splitlines()[0]
@@ -79,7 +79,7 @@ def test_several_refs_pool_with_ref_first(tmp_path, capsys):
 def test_all_pools_even_when_it_matches_one_page(tmp_path, capsys):
     """The shape follows what was asked for, not what the store happens to hold."""
     _alto(tmp_path, "gt/ocr", "1-048")
-    code, out, _err = _run(capsys, "ocr", "lines", "--all", "--store", "gt",
+    code, out, _err = _run(capsys, "lines", "list", "--all", "--store", "gt",
                      "--root", str(tmp_path))
     assert code == 0
     assert out.splitlines()[0].startswith("[2]{ref,")
@@ -169,7 +169,7 @@ def test_proposal_check_pools_across_refs(tmp_path, capsys):
 def test_a_bad_ref_refuses_before_anything_is_emitted(tmp_path, capsys):
     """A refusal arriving after pages of output is the least likely to be read."""
     _alto(tmp_path, "gt/ocr", "1-048")
-    code, out, _err = _run(capsys, "ocr", "lines", "1-048", "48", "--store", "gt",
+    code, out, _err = _run(capsys, "lines", "list", "1-048", "48", "--store", "gt",
                      "--root", str(tmp_path))
     assert code == 2
     assert out == ""
@@ -177,13 +177,13 @@ def test_a_bad_ref_refuses_before_anything_is_emitted(tmp_path, capsys):
 
 def test_refs_and_all_together_are_a_usage_error(tmp_path, capsys):
     _alto(tmp_path, "gt/ocr", "1-048")
-    code, _out, err = _run(capsys, "ocr", "lines", "1-048", "--all", "--store", "gt",
+    code, _out, err = _run(capsys, "lines", "list", "1-048", "--all", "--store", "gt",
                    "--root", str(tmp_path))
     assert code == 2
 
 
 def test_naming_nothing_is_a_usage_error_that_says_all(tmp_path, capsys):
-    code, _out, err = _run(capsys, "ocr", "lines", "--store", "gt", "--root", str(tmp_path))
+    code, _out, err = _run(capsys, "lines", "list", "--store", "gt", "--root", str(tmp_path))
     assert code == 2
     assert "--all" in err
 

@@ -47,7 +47,7 @@ def test_a_page_nobody_read_opens_on_the_draft_and_nothing_on_it_is_anyones(root
 
 
 def test_a_page_with_no_lines_says_how_to_get_them(tmp_path):
-    with pytest.raises(ValueError, match="ocr predict 1-061"):
+    with pytest.raises(ValueError, match="lines predict 1-061"):
         hand.page("1-061", tmp_path)
 
 
@@ -432,7 +432,7 @@ def test_the_command_says_a_page_has_no_lines_before_it_serves(tmp_path, capsys,
         {"n": 1, "pdf": "a"}]}), encoding="utf-8")
     monkeypatch.setattr("harness.web.serve.serve", lambda *a, **k: pytest.fail("served"))
     assert main(["reading", "edit", "1-061", "--root", str(tmp_path)]) == 2
-    assert "ocr predict" in capsys.readouterr().err
+    assert "lines predict" in capsys.readouterr().err
 
 
 def test_an_answered_line_is_still_the_editors_on_the_page_by_hand(tmp_path):

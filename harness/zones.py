@@ -664,7 +664,7 @@ def departures(refs: list[str], root: Path = Path("."),
     `shift_px` is null where `page_departure` returned its sentinel, there being no
     per-edge correspondence to measure.
 
-    **`zones diff` prints two thresholds that are not the same number.** `zone_diff`'s
+    **`train diff zones` prints two thresholds that are not the same number.** `zone_diff`'s
     `edge` fires above `min_zone_h_px` (30) and asks whether this is a different
     segmentation; `NUDGE_PX` (20) asks whether the human went beyond straightening
     edges. So a page can report no differences and still count independent (`1-052`, at
@@ -1005,7 +1005,7 @@ ZONE_EXEMPT_ABOUT = (
     "so, and each is scoped to its own band: exempting a whole page's ink check "
     "would hide the next dropped zone on it. A matched band still reports, "
     "flagged `exempted` and carrying its note. This is the *zone* layer; ink "
-    "inside a zone that no line covers is `reading gaps`'s question and lives in "
+    "inside a zone that no line covers is `lines gaps`'s question and lives in "
     "gt/lines/_ink_exempt.json. Keyed PP-NNN.")
 
 

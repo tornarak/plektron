@@ -124,7 +124,7 @@ def page_line(ref: str, line: int, root: Path) -> dict:
 
 
 def _place(ref: str, rec: dict, text: str, root: Path, path: Path) -> int:
-    """Set a line boxed since (`reading add`) into the finished page's file, where it is
+    """Set a line boxed since (`lines add`) into the finished page's file, where it is
     read, and return its index there. Every key moves with its line."""
     from lxml import etree
 

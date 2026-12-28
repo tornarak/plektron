@@ -49,8 +49,8 @@ through it.
 
 ## The text layer
 
-`harness ocr import` carries the master PDF's own OCR layer into `mz/ocr/`, in
-`ocr predict`'s page shape, so the ladder runs on unchanged from `ocr-mz`. The
+`harness lines import` carries the master PDF's own OCR layer into `mz/ocr/`, in
+`lines predict`'s page shape, so the ladder runs on unchanged from `ocr-mz`. The
 layer's fragments are rebuilt into rows by rule (`textlayer.ROW_OVERLAP`); boxes
 are the layer's points less the master's placement origin, times `dpi / 72`.
 
@@ -71,7 +71,7 @@ up to ~100 px off the ink by a page's foot, by an amount that differs page to
 page, runs both ways, and can differ between the body and its footnotes: the
 digitizer's OCR placed its words with a drift of its own. A zone's edge drawn
 from a drifted box cut off the ink of the line it held (`1-440`), and a page's
-source note looked like a line with no row (`1-243`). `ocr import` moves each
+source note looked like a line with no row (`1-243`). `lines import` moves each
 box vertically onto the ink (`textlayer.align`: a line fitted down the page
 through each full row's baseline-to-ink offset, then a shift per block of rows),
 recording the fit; `VERBS.md` has the method. Over the 451 text pages, rows
@@ -188,7 +188,7 @@ test on `ckt-Cyrl` is False and every gate on a Tier-1 span would fall silent on
 ## Witness B, and the reading flow
 
 Copy B (`pdfs/witness/`) is a second reading of the same print by the same
-engine on another scan. `ocr pair` maps each copy-A page to its copy-B page by
+engine on another scan. `reading pair` maps each copy-A page to its copy-B page by
 the text alone, never by index; a page that matches two (copy B scanned pp. 2–3
 twice, so 1-058 and 1-059 do) is named and settled by the editor in the witness's
 `map` in `project.json`, never chosen. `reading witness` then sets the two copies'
@@ -362,14 +362,14 @@ editions here, so each citation can land where it points (`harness/intertext.py`
 ## Zoning by rule, off the text layer
 
 The editor's call (2026-11-07): the 1900 book is set formulaically enough that
-its zones can be derived from `mz/ocr/` (the text layer's rows, `ocr import`)
+its zones can be derived from `mz/ocr/` (the text layer's rows, `lines import`)
 and the scan, so no segmenter is trained on it and none is keyed from scratch.
 **`harness zones propose`** is that derivation (`harness/zones_rule.py`). It is
 a **rule**, so its output goes to `mz/zones/`, `#mz`, with `kind: rule` and
 every threshold it used in its provenance, and it reaches `gt/zones/` only
 through `zones edit`, where the editor ratifies or corrects each page. The
 thresholds are this book's, in its `config/zones.json` `text_rule` block, each
-beside what it was measured on: `ocr lines` over all 451 text pages, the rule's
+beside what it was measured on: `lines list` over all 451 text pages, the rule's
 own report, and six pages read band by band (`1-021`, `1-022`, `1-100`,
 `1-177`, `1-200`, `1-205`).
 
@@ -433,7 +433,7 @@ What the rows show (600 dpi), and what the rule does with it:
   text's Russian notes and opens the next sets the notes there too (`1-100`).
   So `chukchi_bands` walks up from each rule: past at most one Other band (the
   «Записано…» line; a second would be a parallel block's heading, `1-172`),
-  then the run of body bands until one that is not. `zones discard` brought the
+  then the run of body bands until one that is not. A one-off command, since removed, brought the
   same walk to the saved `gt/zones/`, 107 pages (2026-11-16); the
   parallel-column pages (`1-173`–`181`, `1-202`–`211`), whose Chukchi is one
   Other band, were left alone.
@@ -718,7 +718,7 @@ folds to one `ð`. The 1900 text's, each with its capital: `қ`→`ӄ`, `ң`→`
 `ә`→`э`, the palochka `ӏ`→`l`, `ď`→`ð`, `ę`→`є` and Latin `ä`→Cyrillic `ӓ`. Each fold is
 an identity, so only the editor's ruling may add one. It takes the longest key
 first, and it never chains or lands on a lookalike trap. It is applied wherever text enters
-a store: `ocr import` (and its producer records the folds), `reading witness` for
+a store: `lines import` (and its producer records the folds), `reading witness` for
 both copies, and `corpus normalize`, which reports an unwritten fold as blocking
 and writes it under `--commit`. Normalize never folds `config/`, whose rulings
 name the codepoints they fold.

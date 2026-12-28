@@ -228,7 +228,7 @@ def test_the_trap_does_not_fire_on_a_valid_new_command(parser_surface):
     assert check_renamed(["zones", "check", "--ink"], s) is None
     assert check_renamed(["zones", "check", "--lines", "1-048"], s) is None
     assert check_renamed(["zones", "check", "--store", "mz"], s) is None
-    assert check_renamed(["ocr", "lines", "--store", "mz"], s) is None
+    assert check_renamed(["lines", "list", "--store", "mz"], s) is None
     # ...while the old forms still route.
     assert check_renamed(["zones", "--ink"], s) == "zones check --ink"
     assert check_renamed(["zones", "1-048", "--serve"], s) == "zones edit [REF]"
@@ -236,16 +236,23 @@ def test_the_trap_does_not_fire_on_a_valid_new_command(parser_surface):
 
 
 def test_a_flag_retired_under_a_live_action_is_still_caught(parser_surface):
-    """`--from` is retired across the `ocr` group while its actions live. The message
-    names the action that was typed."""
+    """`--from` is retired in the `zones` group while its actions live."""
     from harness.cli._common import check_renamed
     s = parser_surface
-    assert check_renamed(["ocr", "lines", "1-048", "--from", "gt/ocr"], s) == \
-        "ocr lines --store gt|mz"
-    assert check_renamed(["ocr", "text", "1-048", "--from", "mz/ocr"], s) == \
-        "ocr text --store gt|mz"
-    # No action named: the placeholder degrades rather than crashing.
-    assert "<action>" in check_renamed(["ocr", "--from", "gt/ocr"], s)
+    assert check_renamed(["zones", "check", "1-048", "--from", "gt/zones"], s) == \
+        "zones check --store gt|mz"
+
+
+def test_a_name_moved_twice_goes_to_where_it_is_now(parser_surface):
+    """The line commands were `ocr`'s, then partly `reading`'s, then `lines`'s own. No hint
+    may name a command that is itself retired."""
+    from harness.cli._common import RENAMED_ACTIONS, RENAMED_FLAGS, RENAMED_VERBS, check_renamed
+    s = parser_surface
+    assert check_renamed(["ocr", "gaps", "1-048"], s) == "lines gaps"
+    assert check_renamed(["reading", "gaps", "1-048"], s) == "lines gaps"
+    assert check_renamed(["ocr", "lines", "1-048"], s) == "lines list"
+    for new in (*RENAMED_ACTIONS.values(), *RENAMED_FLAGS.values(), *RENAMED_VERBS.values()):
+        assert tuple(new.split()[:2]) in s, new
 
 
 def test_write_enable_is_commit_everywhere(parser_surface):
@@ -270,21 +277,21 @@ SINGLE_REF_OK = {
     ("reading", "set"):
         "LINE/--field/--value name one entry of one proposal, and a line index is "
         "an identity belonging to exactly one page",
-    ("reading", "split"):
+    ("lines", "split"):
         "LINE/--at/--before name one cut in one line of one page; a second ref "
         "would need its own line, x and text, which is a second call",
-    ("reading", "move"):
+    ("lines", "move"):
         "LINE and --before/--after name two lines of one page, and a line index "
         "is an identity belonging to exactly one page",
-    ("reading", "box"):
+    ("lines", "box"):
         "LINE and its edges are one box on one page; a second ref would need its "
         "own line and its own measurements, which is a second call",
     ("translation", "note"):
         "--unit and --after name one unit and a phrase of one page's English; "
         "another page's is a second call",
-    ("reading", "add"):
+    ("lines", "add"):
         "the edges are one line measured on one page, which `omit`'s are too",
-    ("reading", "omit"):
+    ("lines", "omit"):
         "the edges are one patch measured on one page; another page's patch is "
         "its own measurement, which is a second call",
     ("reading", "shift"):
@@ -298,11 +305,11 @@ NO_ALL_OK = {
         "until then, so there is no corpus of them",
     ("leaf", "reconcile"):
         "reports on the refs of one batch, as `zones reconcile` does",
-    ("ocr", "crops"):
+    ("lines", "crops"):
         "expensive in time and disk, and written per page by a pass working on "
         "that page; a corpus form is a great many bytes nobody asked for",
     ("reading", "sheets"): "the same as crops",
-    ("reading", "numbered"):
+    ("lines", "numbered"):
         "the same as crops — one composite per page, written by the pass reading "
         "that page. 832 of them is a gigabyte nobody asked for",
     ("reading", "zoom"): "magnifies selected lines *of* a page",
@@ -313,7 +320,7 @@ NO_ALL_OK = {
     ("zones", "delete"):
         "un-keying the whole ground-truth store must not be one flag away from a "
         "command someone types: it deletes authored work",
-    ("zones", "mark"):
+    ("train", "mark"):
         "one kind for the whole book is not a ruling anyone means, and a leaf "
         "kind clears every keyed page it names — `zones delete`'s reason",
     ("leaf", "answer"): "the editor's word on leaves they have looked at",

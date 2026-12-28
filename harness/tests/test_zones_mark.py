@@ -1,4 +1,4 @@
-"""`harness zones mark`: many rulings at once, each the editor's own act."""
+"""`harness train mark zones`: many rulings at once, each the editor's own act."""
 from __future__ import annotations
 
 from conftest import write_project, write_scan

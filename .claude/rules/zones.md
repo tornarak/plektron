@@ -74,7 +74,7 @@ diffed both ways and is byte-identical, `_ink_cache.json` included.
     zones check --all --ink   103.0 s -> 11.2 s     4 cores: 15.9 s
     views build w-figs-blotted          114.4 s ->  6.2 s
     zones paragraphs --all     87.9 s -> 10.9 s
-    reading gaps --all              4.2 s ->  0.7 s
+    lines gaps --all              4.2 s ->  0.7 s
 
 **Two of those three gains were not the pool**, and that is the lesson worth
 carrying: profiling first found `unlicensed_marks` asking a one-entry dict about
@@ -107,11 +107,11 @@ field nor the model; `recognize._fabric_placement` translates. And
 the default flipped between them — left unset, the slow polygon path silently
 returns.
 
-**Recognition is not where `ocr predict` spends its time, and the measurement is
+**Recognition is not where `lines predict` spends its time, and the measurement is
 worth keeping because it inverts the obvious fix.** A page is ~17 s:
 `blla.segment` is ~15 s of it and recognition ~1.5 s.
 
-**This paragraph is about `ocr predict` and its numbers do not transfer to the
+**This paragraph is about `lines predict` and its numbers do not transfer to the
 zone track.** The 15 s is baseline vectorization — the profile below says so — and
 `gt/zones/` carries no `TextLine`, so the zone model is region-only and never runs
 that code at all. Measured warm against the installed model over 717 pages,
@@ -123,12 +123,12 @@ into `VERBS.md` for an eleven-minute sweep.
 assumed.** `/usr/bin/time -v` over a 90 s run of `train score zones --model --decode raw`:
 user 102.6 s, sys 8.6 s, **123% of one CPU** on a 16-core machine, with GPU
 utilization indistinguishable from the desktop's own 8–14% idle. One core
-saturated, fifteen idle, the card asleep — `ocr predict`'s shape exactly, and the
+saturated, fifteen idle, the card asleep — `lines predict`'s shape exactly, and the
 reason its `--jobs` means **processes**. So the two facts point opposite ways and
 both are true: the sweep is far shorter than this file used to imply, *and* it is
 single-core CPU-bound, so a process pool is the right instrument if the eleven
 minutes are ever worth attacking. Do not re-derive either number from the
-`ocr predict` paragraph above.
+`lines predict` paragraph above.
 
 **They were attacked, and the pool pays the same 2.8× it pays there.** `zones
 score --model --decode raw`, 100 s each side: **73 pages serial, 206 with four
@@ -146,7 +146,7 @@ GPU work — profiled, it is scipy `correlate1d` (6.1 s), shapely `intersection`
 utilization is: a brief forward pass, then a quarter of a minute of CPU. So
 `batch_size` buys almost nothing — 17.4 s/page at 1 against 16.8 at 32.
 
-**The GPU was never the constraint, so this sweep wants cores.** `ocr predict`
+**The GPU was never the constraint, so this sweep wants cores.** `lines predict`
 takes `--jobs`, and there it means **processes** rather than threads, as it does in
 `scans extract` and the scoring pass above. Measured over 8 pages: 14.16 s/page serial,
 7.89 with 4 threads, 5.14 with 4 processes — threads plateau at 4 and 8 is no

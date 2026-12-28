@@ -1,9 +1,8 @@
 """`harness reading` — the step that turns a page's scan into its lines of text.
 
 In the order the work goes: a batch is dealt out (`queue`, `claim`), a reader looks at its
-page and looks words up, writes and checks its proposal, the line boxes are repaired where
-ink was missed, and the reading is accepted. The ALTO stores themselves, and the machine
-reading that comes before this, are `harness ocr`'s.
+page and looks words up, writes and checks its proposal, and the reading is accepted. The
+lines themselves, their boxes and the machine's rough reading, are `harness lines`'.
 
 **A proposal is written without `--commit`**: it is a working file of a live pass, kept
 with a `.prev` and a journal. What touches `gt/` takes the flag.
@@ -32,8 +31,6 @@ from ..judgements import PAIRS
 from ..layout import repo_root, stem_for
 from ..lines import (
     LINE_SHEET_H,
-    NUMBER_FONT,
-    NUMBER_GUTTER,
     ZOOM,
     ZOOM_CLIENT_W,
     ZOOM_MAX,
@@ -41,14 +38,11 @@ from ..lines import (
     ZOOM_SHEET_H,
     ZOOM_STEPS,
     alto_for_lines,
-    line_gaps,
     page_lines,
     parse_selection,
     parse_spans,
     write_line_sheets,
     write_line_zoom,
-    write_numbered_page,
-    zone_brackets,
     zoom_window,
 )
 from ..lookup import index, search
@@ -57,7 +51,6 @@ from ..marks import marks as marks_report
 from ..parallel import ptrack
 from ..paths import (
     clean,
-    numbered_path,
     proposal_path,
     sheets_dir,
     zoom_dir,
@@ -84,7 +77,6 @@ from ._common import (
     REF_HELP,
     action,
     add_all,
-    add_jobs,
     arg,
     exclusive,
     group,
@@ -98,7 +90,7 @@ from ._common import (
     verdict,
     with_key,
 )
-from ._ocr import OUT_HELP, _page_link, _store, _store_dir, _store_refs
+from ._lines import OUT_HELP, _page_link, _store, _store_dir
 
 CANON_REF = re.compile(r"^\d+-\d{3}$")
 
@@ -180,9 +172,9 @@ def ref_and_spec(a) -> tuple[list[str], str | None]:
 
 def register(cli):
     g = group(cli, "reading", "turning a page's scan into its lines of text: deal the "
-              "pages out, look, look up, write, check, repair the line boxes, accept",
+              "pages out, look, look up, write, check, accept",
               sections=("Handing out", "Looking", "Looking up", "Writing", "Checking",
-                        "Repairing lines", "Accepting"), section="The passes")
+                        "Accepting"), section="The passes")
 
     def adder(section):
         return lambda name, **kw: action(
@@ -248,25 +240,6 @@ def register(cli):
     # Singular: the payload is one page's whole contract.
     arg(p, "ref", metavar="PP-NNN")
 
-
-    p = _store(refs_arg(add("numbered", help="the whole page with each line's index "
-              "drawn in a left gutter, into review/PP-NNN/numbered.png — the "
-              "reading pass's first image, and its only one on a page that raises "
-              "no doubt. A third of what the page's contact sheets cost to read")))
-    opt(p, "--gutter", type=int, default=NUMBER_GUTTER,
-                   help=f"px added left of the page for the labels (default "
-                        f"{NUMBER_GUTTER}) — added, not overlaid, so a label never "
-                        "covers the marginal material a crop's padding recovers")
-    opt(p, "--font", "font_size", type=int, default=NUMBER_FONT,
-                   help=f"label px in the written image (default {NUMBER_FONT}); a "
-                        "full page is delivered at roughly 0.64x whatever is sent, "
-                        "so this is about 1.5x the size you want to read")
-    opt(p, "--out", type=click.Path(path_type=Path), default=None,
-                   help="output file (default review/PP-NNN/numbered.png)")
-    opt(p, "--zones", type=click.Choice(("gt", "mz")), default=None,
-        help="also bracket each zone of this store in a right-hand gutter, "
-             "labelled with its number and its type's editor key, as `zones "
-             "bands` numbers them. --store still names the line store")
 
     # A contact sheet shows whole lines, so `run_sheets` refuses `@LO-HI` rather than
     # ignoring it.
@@ -459,7 +432,7 @@ def register(cli):
                        "with its text, when the text layer set that block a whole "
                        "line off its print: one box of the run lies on blank paper "
                        "and one printed line had none until it was added with "
-                       "`reading add`. The decision, if there is one, moves the same way"
+                       "`lines add`. The decision, if there is one, moves the same way"
                        "\n\nFIRST, LAST: the run's first and last line index."))
     arg(p, "first", metavar="FIRST", type=int)
     arg(p, "last", metavar="LAST", type=int)
@@ -530,6 +503,16 @@ def register(cli):
     opt(p, "--spans", is_flag=True,
         help="without --witness, every difference singly, not grouped by kind")
 
+    p = add("pair", help="pair each master page with its page in a witness copy, "
+            "by the two text layers' words, never by index. A page matching two "
+            "equally is named, never chosen: rule it in the witness's `map` in "
+            "project.json")
+    refs_arg(p, all_="every scan of the text")
+    opt(p, "--witness", "wid", metavar="ID", required=True,
+        help="the witness's id in project.json")
+    opt(p, "--commit", is_flag=True,
+        help="write the pairing to data/witness-ID.json — bare form only reports")
+
     p = add("blind", help="the words a reader kept (`as_printed`) or doubts, for "
             "a second reader who is told nothing. Cuts each word nobody has read over out of "
             "its line, prints where each stands and, on stderr, the prompt for one "
@@ -540,98 +523,6 @@ def register(cli):
     opt(p, "--value", default=None, help="what the picture shows at PLACE, the words either "
         "side with it")
     opt(p, "--by", default=None, metavar="model:NAME", help="who read it. Goes with --value")
-
-    # Repairing lines
-    add = adder("Repairing lines")
-
-    p = _store(refs_arg(add("gaps", help="bands of ink on the raster that no TextLine "
-              "covers — the dropped-line detector. The segmentation this corpus "
-              "was built from drops whole printed lines and nothing else "
-              "notices, because the text that IS there is correct. Measured off "
-              "the page, so the geometry a repair needs comes with the report. "
-              "Expect running heads and folios among the hits: a band is a place "
-              "to look, not a verdict"),
-              all_="every page the store read holds — the corpus dropped-line "
-                   "sweep, at a raster read per page"))
-    add_jobs(p)
-
-    p = add("split", help="part one gt/ocr/ line the segmenter ran across a gutter: "
-            "the left part keeps the line's identity, its box cut at --at and its "
-            "text cut before --before; the right part becomes a line of its own "
-            "straight after it. Nothing is retyped, and the cut must fall on bare "
-            "paper. Report by default")
-    arg(p, "ref", metavar="PP-NNN")
-    arg(p, "index", type=int, metavar="LINE")
-    opt(p, "--at", type=int, required=True, metavar="X",
-        help="the x of the cut, in the gutter, in the line's own coordinates")
-    opt(p, "--before", required=True, metavar="TEXT",
-        help="where the text divides: the right part starts here. Must occur "
-             "once in the line, and not at its start")
-    opt(p, "--commit", is_flag=True,
-        help="write gt/ocr/ and the review files; report otherwise")
-
-    p = add("move", help="set one gt/ocr/ line straight before or after another: "
-            "a gt/ page is read in the order its file holds, so this is how its "
-            "order is corrected. The review files' keys move with their lines. "
-            "Report by default")
-    arg(p, "ref", metavar="PP-NNN")
-    arg(p, "index", type=int, metavar="LINE")
-    opt(p, "--before", type=int, metavar="LINE",
-        help="the line it goes straight before")
-    opt(p, "--after", type=int, metavar="LINE",
-        help="the line it goes straight after")
-    opt(p, "--note", required=True, metavar="TEXT",
-        help="why the page reads it there; kept on the line in decision.json")
-    opt(p, "--commit", is_flag=True,
-        help="write gt/ocr/ and the review files; report otherwise")
-
-    p = add("box", help="move edges of one gt/ocr/ line's box onto its ink: each "
-            "of --x0 --x1 --y0 --y1 given replaces that edge, the rest stay. "
-            "Refused where the box's centre would change zone or an edge would "
-            "cut a letter. Report by default")
-    arg(p, "ref", metavar="PP-NNN")
-    arg(p, "index", type=int, metavar="LINE")
-    for edge, what in (("x0", "left"), ("x1", "right"), ("y0", "top"),
-                       ("y1", "bottom")):
-        opt(p, f"--{edge}", type=int, metavar="PX",
-            help=f"the box's {what} edge, in raster coordinates [kept]")
-    opt(p, "--note", required=True, metavar="TEXT",
-        help="what the box missed; kept on the line in decision.json")
-    opt(p, "--commit", is_flag=True, help="write gt/ocr/; report otherwise")
-
-    p = add("add", help="give a printed line the segmenter missed a box of its own, in "
-            "gt/lines/, off the box `gaps` prints. Every store then holds the line, empty: "
-            "its text is read like any other's. Refused outside every zone (the zoning is "
-            "what is short) and over a line that is there. "
-            "Report by default")
-    arg(p, "ref", metavar="PP-NNN")
-    for edge, what in (("x0", "left"), ("x1", "right"), ("y0", "top"),
-                       ("y1", "bottom")):
-        opt(p, f"--{edge}", type=int, required=True, metavar="PX",
-            help=f"the line's {what} edge, in raster coordinates")
-    opt(p, "--withdraw", is_flag=True, help="take back the added line whose box this is, if it is not keyed yet")
-    opt(p, "--commit", is_flag=True, help="write gt/lines/; report otherwise")
-
-    p = add("omit", help="say why a patch of ink has no line of its own, in "
-            "gt/lines/_ink_exempt.json, so `gaps` stops asking: not type, already keyed "
-            "in another line, or a column deliberately left out — the Chukchi column of a "
-            "parallel text — where `tei generate` sets a gap. That last is refused while "
-            "a keyed line stands in the column. Report by default")
-    arg(p, "ref", metavar="PP-NNN")
-    for edge, what in (("x0", "left"), ("x1", "right"), ("y0", "top"),
-                       ("y1", "bottom")):
-        opt(p, f"--{edge}", type=int, required=True, metavar="PX",
-            help=f"the patch's {what} edge, in raster coordinates")
-    opt(p, "--kind", type=click.Choice(("column", "ink", "keyed")), required=True,
-        help="`column` type left untranscribed, `ink` no type at all, `keyed` type that "
-             "the line --by already holds")
-    opt(p, "--by", type=int, default=None, metavar="LINE",
-        help="with --kind keyed, the line that holds it")
-    opt(p, "--note", required=True, metavar="TEXT",
-        help="what stands there and who ruled it out")
-    opt(p, "--withdraw", is_flag=True, help="remove the ruling whose box this is")
-    opt(p, "--commit", is_flag=True,
-        help="write gt/lines/_ink_exempt.json; report otherwise")
 
     # Accepting
     add = adder("Accepting")
@@ -718,85 +609,6 @@ def register(cli):
                    help="drop changes seen fewer than N times [1]")
 
 
-def run_gaps(a) -> int:
-    from ..corrections import load_lines
-    from ..parallel import pmap
-    refs = _store_refs(a)
-    with progress("measuring ink") as tick:
-        done = pmap(lambda r: line_gaps(r, a.root, _store_dir(a)), refs, a.jobs,
-                    tick)
-    out_per_ref(a, list(zip(refs, done, strict=True)))
-    # A corrected band is covered by its box and drops out of the table, so the corrections
-    # are listed apart: otherwise a worked page looks like one nobody has opened. Each with
-    # its zone and box, since a bare count sends a reader hunting for it by zoom.
-    from ..lines import _band_zone
-    from ..readings import zone_source
-    from ..zones import read_zones
-    rows = []
-    with progress("reading corrections") as tick:
-        for r in ptrack(refs, tick):
-            zs = read_zones(r, a.root, store=zone_source(r, a.root)[0])
-            for c in load_lines(r, a.root):
-                box = {"hpos": c["x0"], "vpos": c["y0"],
-                       "width": c["x1"] - c["x0"], "height": c["y1"] - c["y0"]}
-                rows.append({"ref": r, "zone": _band_zone(box, zs) or "-",
-                             "vpos": box["vpos"], "hpos": box["hpos"],
-                             "width": box["width"], "height": box["height"],
-                             "keyed": c["text"] or ""})
-    if rows:
-        out(a, {"pages_corrected": len({x["ref"] for x in rows}),
-                "corrections": len(rows), "corrected": rows}, "pages_corrected")
-    # A `covered` ruling names a line index, so the store can falsify it; "not type" rests on
-    # the paper alone and cannot be checked here. Reported, never gated: `gaps` is
-    # measurement (VERBS.md, Conventions).
-    from ..lines import covered_faults
-    with progress("checking covered rulings") as tick:
-        faults = [f for r in ptrack(refs, tick)
-                  for f in covered_faults(r, a.root, _store_dir(a))]
-    if faults:
-        out(a, {"covered_faults": faults}, "covered_faults")
-    return 0
-
-
-def run_split(a) -> int:
-    from ..corrections import split_line
-    from ..refs import norm_ref
-    try:
-        rep = split_line(norm_ref(a.ref), a.index, a.at, a.before, a.root, a.commit)
-    except ValueError as e:
-        raise click.UsageError(str(e)) from e
-    out(a, rep)
-    return 0
-
-
-def run_move(a) -> int:
-    from ..line_order import move_line
-    from ..refs import norm_ref
-    if (a.before is None) == (a.after is None):
-        raise click.UsageError("name exactly one of --before and --after")
-    side, anchor = ("before", a.before) if a.before is not None else ("after", a.after)
-    try:
-        rep = move_line(norm_ref(a.ref), a.index, side, anchor, a.note, a.root, a.commit)
-    except ValueError as e:
-        raise click.UsageError(str(e)) from e
-    out(a, rep)
-    return 0
-
-
-def run_box(a) -> int:
-    from ..corrections import box_line
-    from ..refs import norm_ref
-    edges = {"x0": a.x0, "x1": a.x1, "y0": a.y0, "y1": a.y1}
-    if all(v is None for v in edges.values()):
-        raise click.UsageError("name at least one of --x0 --x1 --y0 --y1")
-    try:
-        rep = box_line(norm_ref(a.ref), a.index, edges, a.note, a.root, a.commit)
-    except ValueError as e:
-        raise click.UsageError(str(e)) from e
-    out(a, rep)
-    return 0
-
-
 def run_claim(a) -> int:
     """One ref off the queue, rendered. Exit 1 when there is nothing left.
 
@@ -834,25 +646,6 @@ def run_reconcile(a) -> int:
            "None of them was claimed, so no reader ever took them: the queue "
            "outran the readers, or they were never sent."), err=True)
     return 1
-
-
-def run_numbered(a) -> int:
-    refs = page_refs(a)
-    one_page_only(a, {"out": "--out"}, refs)
-    rows = []
-    with progress("numbering") as tick:
-        for r in ptrack(refs, tick):
-            _page_link(a, r)
-            drawn: list = []
-            rows.append(write_numbered_page(
-                r, a.out or numbered_path(r, a.root), a.root, _store_dir(a),
-                gutter=a.gutter, font_size=a.font_size,
-                zones=zone_brackets(r, a.root, a.zones) if a.zones else None,
-                zone_store=a.zones or "", drawn=drawn))
-            log_call(r, "numbered", a.root, images=1, store=_store_dir(a),
-                     zones=a.zones, gutter=a.gutter, font_size=a.font_size, boxes=drawn)
-    out(a, rows)
-    return 0
 
 
 def run_sheets(a) -> int:
@@ -929,10 +722,10 @@ def _refuse_apparatus(ref: str, spec: str | None, a) -> None:
         f"line{'s' if len(hit) > 1 else ''} {which} of {ref} "
         f"{'are' if len(hit) > 1 else 'is'} apparatus — the running title, the "
         "folio, or a signature mark — and zooming it is refused. It is plain "
-        "type in a labelled zone, so `reading numbered` shows it whole and a contact "
+        "type in a labelled zone, so `lines numbered` shows it whole and a contact "
         "sheet shows it larger; no crop of it has ever settled anything a "
         "composite did not. Read it off the rung you are already on, and if the "
-        "printed number runs wider than its box, `reading gaps` says so and you key "
+        "printed number runs wider than its box, `lines gaps` says so and you key "
         "what is printed. Re-run naming only the lines you have a letterform "
         "question about.")
 
@@ -1541,6 +1334,34 @@ def run_counts(a) -> int:
     return 0
 
 
+def run_pair(a) -> int:
+    """Measurement unless --commit; a named or unmatched page is not a failure."""
+    from ..witness import WitnessError, pair, write
+
+    try:
+        with progress("pairing") as tick:
+            res = pair(a.root, a.wid, page_refs(a) or None, tick)
+    except WitnessError as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 2
+    out(a, {"paired": len(res["map"]), "ruled": len(res["ruled"]),
+            "ambiguous": len(res["ambiguous"]), "unmatched": len(res["unmatched"]),
+            "empty": len(res["empty"]),
+            "low": min(res["score"].values(), default=None)})
+    if res["ambiguous"]:
+        out(a, [{"ref": r, "candidates": " ".join(f"{c['page']}@{c['score']}" for c in cs)}
+                for r, cs in res["ambiguous"].items()], "ambiguous")
+    if res["unmatched"]:
+        out(a, [{"ref": r} for r in res["unmatched"]], "unmatched")
+    if a.commit:
+        if page_refs(a):
+            print("ERROR: --commit writes the whole pairing; run it with --all",
+                  file=sys.stderr)
+            return 2
+        out(a, {"wrote": str(write(a.root, a.wid, res))})
+    return 0
+
+
 def run_witness(a) -> int:
     if a.wid is None:
         if a.differ:
@@ -1651,18 +1472,3 @@ def run_calls(a) -> int:
     return 0
 
 
-def _edges(a) -> dict[str, int]:
-    return {"x0": a.x0, "x1": a.x1, "y0": a.y0, "y1": a.y1}
-
-
-def run_add(a) -> int:
-    from ..corrections import add_line
-    out(a, add_line(norm_ref(a.ref), _edges(a), a.root, a.commit, withdraw=a.withdraw))
-    return 0
-
-
-def run_omit(a) -> int:
-    from ..corrections import omit_ink
-    out(a, omit_ink(norm_ref(a.ref), _edges(a), a.kind, a.note, a.root, a.commit,
-                    by=a.by, withdraw=a.withdraw))
-    return 0

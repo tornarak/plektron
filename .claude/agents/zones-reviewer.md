@@ -35,7 +35,7 @@ exits 1 (the queue is out): say so and stop, never pick a page yourself.
    indices whose vertical centre it holds, the lines **no band** holds, any
    **uncovered** ink, and the declared types. **The types' descriptions are the rules**,
    with your prompt's conventions over them. Read both whole the first time.
-2. **`uv run harness reading numbered REF --zones mz --root ROOT`**, then Read
+2. **`uv run harness lines numbered REF --zones mz --root ROOT`**, then Read
    `review/REF/numbered.png`. Line indices are in the left gutter; each band is a
    bracket in the right gutter with its number and its type's key.
 3. **Go down the page and judge every band yourself, from the image:**

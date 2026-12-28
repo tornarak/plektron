@@ -64,7 +64,7 @@ def page(ref: str, root: Path = Path(".")) -> dict:
     final = there and rank == GT_RANK
     alto = path if there else alto_for_lines(ref, root, DRAFT)
     if not alto.exists():
-        raise ValueError(f"{ref} has no lines to read yet: `harness ocr predict {ref}` "
+        raise ValueError(f"{ref} has no lines to read yet: `harness lines predict {ref}` "
                          "finds them")
     said, out = load_decisions(ref, root), []
     asks: dict[int, list[dict]] = {}
@@ -158,7 +158,7 @@ def _read(ref: str, edits: list[dict], lines: dict[int, dict], root: Path) -> di
             text = _nfd(_value(re.sub(r"\s*\n\s*", " ", given), "text", root)[0])
         if not text.strip():
             raise ValueError(f"{ref}:{i} is empty. Nothing was written. A mark that is not "
-                             f"print is ruled out with `harness reading omit {ref}`")
+                             f"print is ruled out with `harness lines omit {ref}`")
         if bad := unlicensed_marks(text, rules):
             raise ValueError(f"{ref}:{i}: unlicensed mark: " + "; ".join(
                 f"{h['mark']} on {h['base']} in {h['context']!r}" for h in bad)

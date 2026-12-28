@@ -1,4 +1,4 @@
-"""`reading omit`: a column of type deliberately not transcribed, the third
+"""`lines omit`: a column of type deliberately not transcribed, the third
 disposition of `gt/lines/_ink_exempt.json`, and the `<gap>` it sets.
 
 `1-203`'s oath is printed in two columns, the Chukchi beside its Russian, and only

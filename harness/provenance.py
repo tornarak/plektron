@@ -255,7 +255,7 @@ def digest(path: str | Path) -> str:
 def read_producers(path: str | Path) -> list[Producer]:
     """Every machine-readable producer in one file, in wire order.
 
-    A page carries more than one where more than one act made it: `ocr predict` segments
+    A page carries more than one where more than one act made it: `lines predict` segments
     and then recognizes, with a different model in each. Free-text blocks are absent from
     this list (see the module docstring), and so is everything in an unreadable file.
 
@@ -288,7 +288,7 @@ def read_producers(path: str | Path) -> list[Producer]:
 def read_producer(path: str | Path) -> Producer | None:
     """The **last** producer in the file, or `None`.
 
-    Acts are written in the order they happened, so on an `ocr predict` page this is the
+    Acts are written in the order they happened, so on a `lines predict` page this is the
     recognizer, not the segmenter. Ask `read_producers` where both matter.
     """
     got = read_producers(path)

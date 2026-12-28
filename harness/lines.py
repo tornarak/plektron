@@ -881,7 +881,7 @@ def annexed_bands(ref: str, root: Path = Path(".")) -> dict[int, list[dict]]:
     """Per line index, the ruled bands a human has said that line's box is short of.
 
     A `covered_by` ruling is an instruction to look wider at that line, so it must reach
-    whoever reads the line and not only `reading gaps`: `1-073`'s line 1 has an 11 px box
+    whoever reads the line and not only `lines gaps`: `1-073`'s line 1 has an 11 px box
     holding `5` where the page prints `51`.
     """
     ref = norm_ref(ref)
@@ -973,7 +973,7 @@ def line_gaps(ref: str, root: Path, store: str,
     p0, p1 = min(p0, col0), max(p1, col1)
 
     import numpy as np
-    # **Boxes, exactly as `ocr blot` paints them**, never whole rows: `1-037`'s folio sits
+    # **Boxes, exactly as `lines blot` paints them**, never whole rows: `1-037`'s folio sits
     # in the running title's rows and outside its box, so a row mask would hide it.
     covered = np.zeros((h, w), dtype=bool)
     pad = px(root, COVER_PAD)
@@ -1175,7 +1175,7 @@ def write_blot(ref: str, out_dir: Path, root: Path,
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{stem_for(ref, root)}.png"
     img.save(path, pnginfo=provenance.png_meta(_raster_producer(
-        "harness ocr blot" + ("" if exemptions else " --no-exemptions"),
+        "harness lines blot" + ("" if exemptions else " --no-exemptions"),
         "line, zone and ruling coverage painted out",
         raster_path(ref, root, scans),
         {"ref": ref, "store": store, "lines": n_lines, "zones": n_zones,
@@ -1327,7 +1327,7 @@ def _numbered_producer(ref: str, root: Path, store: str, scans: str,
     The early exit is a page whose ALTO has no drawable line. `--zones` is in the step,
     since it changes what the image shows.
     """
-    step = "harness reading numbered" + (f" --zones {zone_store}" if zone_store else "")
+    step = "harness lines numbered" + (f" --zones {zone_store}" if zone_store else "")
     inputs = {"ref": ref, "store": store, "lines": lines, "bands": bands,
               "in_figures": dropped}
     if zone_store:
@@ -1858,7 +1858,7 @@ def write_line_crops(ref: str, out_dir: Path, root: Path,
         path = out_dir / f"{rec['y_rank']:03d}-{rec['index']:03d}-{rec['line_id']}.png"
         if not (path.exists() and path.stat().st_mtime >= src):
             crop.save(path, pnginfo=provenance.png_meta(_raster_producer(
-                "harness ocr crops", "one line's box cut from the page", raster,
+                "harness lines crops", "one line's box cut from the page", raster,
                 {"ref": ref, "store": store, "index": rec["index"],
                  "y_rank": rec["y_rank"], "line_id": rec["line_id"]}, sha=sha)))
         out.append({**rec, "crop": str(path)})

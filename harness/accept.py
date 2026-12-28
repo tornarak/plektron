@@ -164,7 +164,7 @@ def _lay(ref: str, root: Path, store: str, commit: bool, to: str = LLM_STORE,
         raise ValueError(
             f"{ref}: readings {orphans[:12]} name no line — the page holds {len(recs)} "
             f"(indices {min(held, default=0)}–{max(held, default=0)}). Print the machine "
-            "missed gets a box with `harness reading add`; otherwise drop the key")
+            "missed gets a box with `harness lines add`; otherwise drop the key")
 
     # Nobody has looked for a line the segmenter missed, and the draft and the reading
     # lack it together.
@@ -172,8 +172,8 @@ def _lay(ref: str, root: Path, store: str, commit: bool, to: str = LLM_STORE,
         at = ", ".join(f"y {b['vpos']} ({b['width']}x{b['height']} px)" for b in lost[:6])
         raise ValueError(
             f"{ref}: print no line holds, at {at}{', …' if len(lost) > 6 else ''}. A line may "
-            f"be missing from the text: give it a box with `harness reading add {ref}`, or "
-            "say what the mark is with `reading omit`")
+            f"be missing from the text: give it a box with `harness lines add {ref}`, or "
+            "say what the mark is with `lines omit`")
 
     rules = keying.rules(root)
     if bad := [f"line {i}: {h['mark']} on {h['base']} (licensed on {h['licensed_on']}) in "

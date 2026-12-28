@@ -183,8 +183,8 @@ modules are open.
 `harness/` is a console script; every path resolves against the text's
 directory: `--root`, else the one the cwd is in.
 
-**Two tiers: a group, then an action** — `tei`, `text`, `ocr`, `reading`, `leaf`, `zones`,
-`scans`, `views`, `train`, `lexicon`, `ruling`, `entity`, `annotation`, `geo`, `edition`,
+**Two tiers: a group, then an action** — `scans`, `leaf`, `lines`, `zones`, `reading`, `text`,
+`tei`, `views`, `train`, `lexicon`, `ruling`, `entity`, `annotation`, `geo`, `edition`,
 `site`, `find`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
 action what it does.
 
@@ -269,7 +269,7 @@ do not settle, and `ruling answer page_join` rules one in `rulings/page_join`.
 
 # Current pipeline
 
-A new or half-done book: `/take-on-a-volume`. `leaf queue` first; `zones predict` → editor → `gt/zones/`; `ocr predict` → `mz/ocr/`;
+A new or half-done book: `/take-on-a-volume`. `leaf queue` first; `zones predict` → editor → `gt/zones/`; `lines predict` → `mz/ocr/`;
 both → `/rebuild-groundtruth` → `gt/ocr/` (bare lines — a line's zone is derived by containment on every read,
 never stored in the ALTO) → **`tei generate` → `tei/`** (by rule: the keyed
 zone labels are the paragraph boundaries, every ruling store joined, gated by `tei

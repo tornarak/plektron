@@ -260,7 +260,7 @@ def test_next_walks_a_text_that_publishes_and_nothing_reads_as_skipped(tmp_path)
                  "mz/zones/chukchi-1-151.xml", "review/1-151/zones.json",
                  "llm/zones/chukchi-1-151.xml", "review/1-151/proposal.json",
                  "llm/ocr/chukchi-1-151.xml", "tei/chukchi-1-151.xml") == [
-        "leaf accept", "ocr predict", "zones predict", "zones queue", "zones publish",
+        "leaf accept", "lines predict", "zones predict", "zones queue", "zones publish",
         "reading queue", "reading accept", "tei generate", ""]
     row = page_state("1-151", tmp_path)
     assert (row["fig"], row["zones"], row["ocr"]) == ("llm", "llm", "llm")
@@ -273,7 +273,7 @@ def test_no_open_question_holds_a_leaf(tmp_path):
     _leaf(tmp_path, kind="blank")
     assert page_state("1-151", tmp_path)["next"] == "leaf accept"
     touch(tmp_path, "llm/fig/_none.lst").write_text("chukchi-1-151.xml\n", encoding="utf-8")
-    assert page_state("1-151", tmp_path)["next"] == "ocr predict"
+    assert page_state("1-151", tmp_path)["next"] == "lines predict"
 
 
 def test_unreviewed_work_without_its_ruling_is_not_reported_as_standing(tmp_path):

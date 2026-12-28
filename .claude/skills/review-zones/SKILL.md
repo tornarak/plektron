@@ -20,10 +20,10 @@ marked".
 
 With `--root <text>` on each. The first two lines are the scan route, for any book. A
 text whose PDF carries a good text layer and whose config has a `text_rule` block (the
-1900 *Materials*) uses `ocr import` and `zones propose --all --commit` instead.
+1900 *Materials*) uses `lines import` and `zones propose --all --commit` instead.
 
     uv run harness zones predict --all          bands off the scan
-    uv run harness ocr predict --all            numbered lines off the scan
+    uv run harness lines predict --all            numbered lines off the scan
     uv run harness zones queue --all            validates, writes the queue, prints
                                                 THE prompt
     …spawn ceil(n/8) zones-reviewer agents with that prompt, unedited and

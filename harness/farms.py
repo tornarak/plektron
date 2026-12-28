@@ -188,7 +188,7 @@ def _w_figs_wanted(root: Path) -> dict[str, Path]:
 def _w_ocr_wanted(root: Path) -> tuple[dict[str, Path], dict[str, Path]]:
     """The pages a human has been through, raster and ALTO, one dict per sweep.
 
-    Membership is `gt/ocr/`, despite the name: once `ocr predict` has run over the
+    Membership is `gt/ocr/`, despite the name: once `lines predict` has run over the
     corpus every page has OCR, which would select nothing.
     """
     from .refs import parse_ref

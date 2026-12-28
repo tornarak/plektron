@@ -7,7 +7,7 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
 
 ## Before reading
 
-- [ ] `reading gaps PP-NNN` run; each `exempted` band read **with its `reason`** —
+- [ ] `lines gaps PP-NNN` run; each `exempted` band read **with its `reason`** —
       `not_type` taken as settled, `covered` taken as "line `covered_by` is
       printed wider than its box, key all of it" — and the rest ruled
       line-or-not and **reported, never repaired**

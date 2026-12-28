@@ -91,11 +91,11 @@ def test_reading_an_alto_file_back(tmp_path):
 
 
 def test_two_producers_are_kept_and_the_last_one_wins(tmp_path):
-    """`ocr predict` segments and then recognizes, with two models. The recognizer is
+    """`lines predict` segments and then recognizes, with two models. The recognizer is
     last, and shaped the text."""
-    seg = P.Producer(step="harness ocr predict", label="baseline segmentation",
+    seg = P.Producer(step="harness lines predict", label="baseline segmentation",
                      kind="model", version="kraken 7.0.3", model="seg", sha256="a")
-    rec = P.Producer(step="harness ocr predict", label="recognition",
+    rec = P.Producer(step="harness lines predict", label="recognition",
                      kind="model", version="kraken 7.0.3", model="rec", sha256="b")
     root = etree.Element(f"{{{ALTO_NS}}}alto")
     desc = etree.SubElement(root, f"{{{ALTO_NS}}}Description")
@@ -177,7 +177,7 @@ def _png(path, meta=None):
 
 def test_a_png_carries_the_same_settings_string_the_alto_does(tmp_path):
     """A raster copied out of the tree has to say on its own what made it."""
-    p = P.Producer(step="harness ocr blot", label="painted", kind="rule",
+    p = P.Producer(step="harness lines blot", label="painted", kind="rule",
                    version="1", inputs={"ref": "1-048", "store": "ocr"})
     got = P.read_producers(_png(tmp_path / "a.png", P.png_meta(p)))
     assert got == [p]
@@ -204,7 +204,7 @@ def test_the_census_covers_the_painted_farms_and_the_review_images(tmp_path):
 
 
 def test_a_farm_row_counts_across_every_ref_rather_than_one_row_each(tmp_path):
-    p = P.Producer(step="harness ocr crops", label="cut", kind="rule",
+    p = P.Producer(step="harness lines crops", label="cut", kind="rule",
                    version="1", inputs={"ref": "1-048"})
     for ref in ("1-048", "1-049"):
         d = tmp_path / "review" / ref / "crops"

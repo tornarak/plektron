@@ -21,7 +21,7 @@ figure box and not a pixel more, since body text sits hard against an inset figu
 (`1-283`). Captions go with the pictures; they live in `gt/fig/`.
 
 **Every line `blla` finds is kept.** Junk in a draft is visible to the human reading it; a
-dropped line is a hole that no detector sees. `reading gaps` and `zones check --ink` ask which
+dropped line is a hole that no detector sees. `lines gaps` and `zones check --ink` ask which
 lines and bands disagree.
 
 ## What work remains is read off `mz/ocr/`, not off an input
@@ -330,13 +330,13 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
     kv = provenance.kraken_version()
     steps = [
         provenance.kraken_step(provenance.Producer(
-            step="harness ocr predict", label="baseline segmentation",
+            step="harness lines predict", label="baseline segmentation",
             kind="model", version=kv, model=str(seg_model), sha256=seg_sha,
             device=dev,
             inputs={"raster": f"{Z.BLOTDIR}/{stem_for(ref, root)}.png"}),
             ident="harness-ocr-predict-lines"),
         provenance.kraken_step(provenance.Producer(
-            step="harness ocr predict", label=REC_LABEL,
+            step="harness lines predict", label=REC_LABEL,
             kind="model", version=kv, model=str(rec_model), sha256=rec_sha,
             device=dev), ident="harness-ocr-predict-text"),
     ]
@@ -389,7 +389,7 @@ def predict_skip(ref: str, root: Path = Path("."), force: bool = False,
     # must not replace it in silence.
     from .textlayer import imported
     if not force and imported(ref, root):
-        return "imported from the PDF's text layer (`ocr import`)"
+        return "imported from the PDF's text layer (`lines import`)"
     if not (Z.blot_dir(root) / f"{stem_for(ref, root)}.png").exists():
         return NO_BLOT
     if not force and recognized_by(ref, rec_sha, root):
@@ -457,7 +457,7 @@ _WORKER: dict = {}
 
 
 # kraken raises this once per recognition call. It is a property of the pinned
-# `models/blla.mlmodel`, not of any page (`VERBS.md`, `ocr predict`). Filtered in the pool's
+# `models/blla.mlmodel`, not of any page (`VERBS.md`, `lines predict`). Filtered in the pool's
 # workers alone: a child's stderr goes straight to the terminal and breaks the progress
 # bar, where rich catches the serial path's (`.claude/rules/zones.md`). Defined in `zones`,
 # which filters it too and may not import this module.
@@ -766,7 +766,7 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         "missing_blot": " ".join(missing),
         "base": base,
         "base_why": why,
-        "raster": "scans/w-figs-blotted/ — what `ocr predict` reads",
+        "raster": "scans/w-figs-blotted/ — what `lines predict` reads",
         "note": ("flags verified against `ketos --help` and kraken 7.0.3's own "
                  "source, not against a tutorial: -s/-d/--workers are "
                  "group-level, --resize implements only fail/union/new, and -e "

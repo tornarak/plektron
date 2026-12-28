@@ -305,7 +305,7 @@ def _wrapped(items: list[str]) -> str:
 # **On stderr**, so `harness … > file` holds exactly the payload.
 #
 # Drawn only once the work has run this many seconds, never by item count, which cannot
-# tell a 4-page raster sweep (~1 s) from a 40-page `ocr lines` (~5 ms).
+# tell a 4-page raster sweep (~1 s) from a 40-page `lines list` (~5 ms).
 PROGRESS_AFTER = 0.5
 
 

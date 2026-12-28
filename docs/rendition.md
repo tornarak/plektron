@@ -41,7 +41,7 @@ checked with PyMuPDF:
 - Letterspacing leaves no trace in the layer: 0 of 103,902 lowercase words of four
   or more letters are wider than 1.45× their line's median, and the running head
   of `1-022`, set spaced, comes out plain.
-- `ocr import` keeps only each span's text and origin
+- `lines import` keeps only each span's text and origin
   (`harness/textlayer.py`), so it would drop font data anyway.
 
 **A sample read off the scans.** Ten pages a book, read by a model and not
@@ -173,7 +173,7 @@ they stood then; the function names are what to look for):
 | `normalize` footnote check (`normalize.py:571`) | joins with `" "` | read lines |
 | captions (`figures.py:3112`, `:3130`) | one `String` per *printed line* | group by `TextLine` before joining |
 | `recognize.assemble` (`recognize.py:871`) | counts characters through the space join | follows `_line_text` |
-| `ocr predict` (`recognize.py:458–471`), `ocr import` (`textlayer.py:410`) | one `String` | unchanged: no machine source knows a face |
+| `lines predict` (`recognize.py:458–471`), `lines import` (`textlayer.py:410`) | one `String` | unchanged: no machine source knows a face |
 | `corpus mets`, the ketos lists | copy the file | unchanged |
 
 The order keeps the corpus valid at each step:

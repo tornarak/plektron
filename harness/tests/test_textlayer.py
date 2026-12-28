@@ -1,4 +1,4 @@
-"""`ocr import`: a PDF's own text layer, carried into `mz/ocr/` in master pixels.
+"""`lines import`: a PDF's own text layer, carried into `mz/ocr/` in master pixels.
 
 The fixtures build real PDFs, a master image at a known placement with text fragments
 over it: what is tested is the arithmetic between points and master pixels, and the

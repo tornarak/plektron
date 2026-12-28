@@ -1,6 +1,6 @@
-"""A band a human ruled carries that ruling into `reading gaps`, from its own layer.
+"""A band a human ruled carries that ruling into `lines gaps`, from its own layer.
 
-`zones check --ink` finds ink inside no zone, a defect in the zoning; `reading gaps` finds
+`zones check --ink` finds ink inside no zone, a defect in the zoning; `lines gaps` finds
 ink inside no line, a dropped line. Each has an exemption file, and authority runs
 downstream only: a line ruling settles any band, a zone ruling only a band outside every
 zone. The line layer has to reach everything because the checks do not see the same ink:

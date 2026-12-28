@@ -3,7 +3,7 @@
 The process, stage by stage, as it should be; what is not built yet is in
 `docs/superpowers/specs/2026-12-26-process-and-rulings-design.md`. The per-pass rules live
 in the skills. Under the table is the design reasoning behind the stages that are built. A
-text whose PDFs carry their own OCR layer enters at stage 3's result by `harness ocr import`
+text whose PDFs carry their own OCR layer enters at stage 3's result by `harness lines import`
 instead; that, and everything else a second text added, is `docs/multitext.md`'s.
 
 Each stage reads what the stages above it made; 5, 6 and 7 are the one loop. "Look again"
@@ -48,13 +48,13 @@ holds a page").
 
 ### 3. Lines
 
-**Lines + recognition, one pass** — `harness ocr predict` → `mz/ocr/`. `blla`
+**Lines + recognition, one pass** — `harness lines predict` → `mz/ocr/`. `blla`
 finds baselines off `scans/w-figs-blotted/`, the same raster `zones predict`
 reads, so artwork raises no baselines; **its regions are discarded and nothing
 replaces them.** The page is written as bare lines — one unlabelled block,
 lines in geometric order — and a line's `zone` is derived by containment
 against `gt/zones/` on every read (`lines.page_lines`), which is how it
-surfaces in `harness ocr lines` and reaches the generated page. A stored
+surfaces in `harness lines list` and reaches the generated page. A stored
 label goes stale on the first re-cut (`docs/decisions.md`, "The views were a
 second name for one store"). Document order is geometric in this store, the
 machine's guess at reading order; a `gt/ocr/` page's order is its reading
@@ -93,7 +93,7 @@ go in anyway, since `accept` refuses a page with a line unread.
 
 So `refs.APPARATUS_ZONES` — running title, quire marks, and the old
 vocabulary's numbering zone — leave the **generated page, not the store**. The
-filter sits at the consumer rather than at `ocr predict` because those zones
+filter sits at the consumer rather than at `lines predict` because those zones
 **carry the printed folio**, and the folio is where page numbering enters the
 project; dropping it at write time would take the OCR's only record of it and
 cost a re-run of the page. An *unlabelled* block is kept, since a store may

@@ -29,7 +29,7 @@ With `--root <text>` on each:
     uv run harness leaf twice --commit          home again; what two readers call a plate
                                                 leaves the text here
 
-Nothing waits for the second readers but the leaves they were sent: go on to `ocr predict`,
+Nothing waits for the second readers but the leaves they were sent: go on to `lines predict`,
 `zones predict` and `/review-zones`.
 
 **Then bring the editor what is left**, together and with your own reading of each:

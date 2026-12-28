@@ -80,7 +80,7 @@ which is the direction nobody goes looking. `remark-eval` marks whole pages and
 
 **It trains on `scans/w-figs-blotted/`, the exact mirror of `train-figures`.**
 That track links the raw scan because the blot paints its target white; this one
-links the blot because the blot is what `ocr predict` reads. Same rule, opposite
+links the blot because the blot is what `lines predict` reads. Same rule, opposite
 conclusions: a model is trained on the raster it will be asked to read. A line
 polygon that runs up against an inset figure — `1-283` is the standing case — is
 dewarped with that figure's ink in it on the raw page and with white in it on
@@ -190,7 +190,7 @@ since a recognizer's codec maps codepoints rather than named channels.
 
 Until then: copy the checkpoint into `models/text-rec/` by hand, **copy
 `train/text-rec/data/*.lst` beside it** (or nothing can say later which pages
-the model saw), and point `ocr predict --rec-model` at it. `train/` is pure
+the model saw), and point `lines predict --rec-model` at it. `train/` is pure
 scratch and `assemble` clears it on every run.
 
 ## Do not

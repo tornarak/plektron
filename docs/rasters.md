@@ -77,14 +77,14 @@ docstring. None of it is part of a loop. Live: `build_geo.py`, `gazetteer.py`,
 `migrate_*`, `flatten_ocr.py`, `order_ocr.py`, `qualify_refs.py`,
 `ratify_per_text.py`, `rekey_handles.py` and `toc_provenance.py`.
 
-**`flatten_ocr.py`** took the zone labels out of every OCR ALTO. `ocr predict`
+**`flatten_ocr.py`** took the zone labels out of every OCR ALTO. `lines predict`
 used to bake the keyed zones in as labelled blocks and `restore` (since gone) copied that
 skeleton into `gt/ocr/`, so both stores held a copy of `gt/zones/`'s content that
 went stale on the first re-cut. The script rewrote all 1,434 pages to one
 unlabelled block each — line ids, boxes and text digested before and after and
 refused on any drift, since `index` is document order and every adjudication is
 keyed on it — and appended a rule step to each. The page shape it applies is
-`recognize.flatten_page`, which `ocr predict` applies to its own output, so the
+`recognize.flatten_page`, which `lines predict` applies to its own output, so the
 stores hold one shape. `harness/tests/test_flatten_ocr.py` holds it.
 
 **`extract_scans.py` is gone, and the cut is `harness scans` now.** It declared
@@ -156,7 +156,7 @@ the same way a per-page normalize names its page rather than sweeping the corpus
                                  the laid-out set; the checkpoints go to model/
 
 **One more tree under `scans/` is deliberately *not* a farm**, and saying so is the
-point: `scans/w-blotted/` (`ocr blot`, pink and blue for a human to read) is built on
+point: `scans/w-blotted/` (`lines blot`, pink and blue for a human to read) is built on
 demand and is legitimately absent until someone asks, so registering it would
 make `views check` report a fault for a cache nobody has needed yet — and `absent`
 in that table means "should be here and is not". It went with the old raster tree
@@ -168,7 +168,7 @@ Three things this settled, each of which had been true and unnoticed:
 - **Two of them had no builder at all.** `scans/w-figs/` and `scans/w-ocr/` were
   made by hand, and this file said so. A hand-made farm drifts, and had: `w-ocr`
   was missing `1-060` the day it was restored. **`w-ocr`'s membership is `gt/ocr/`**,
-  not every page with OCR: after a corpus `ocr predict` every page has some, and the
+  not every page with OCR: after a corpus `lines predict` every page has some, and the
   selection would become all 832.
 - **Nothing relinks a farm automatically** after a page's text or zones are written, so
   `views check` reporting `stale` is the normal way to find that out.
@@ -180,12 +180,11 @@ Three things this settled, each of which had been true and unnoticed:
 
 **An absent derived tree refuses; an absent store does not.** This is the fresh-clone
 rule and the line matters. `Path.glob()` on a missing directory returns empty
-silently, so `harness ocr pages` on a clone used to print an empty table and exit 0.
+silently, so a page list on a clone used to print an empty table and exit 0.
 Now `paths._refs_under` asks the registry: a **farm** that was never built raises,
 naming the command that builds it; a **store** that holds nothing stays a silent
 empty, because "nothing has been predicted" is a true statement about the corpus and
-the ordinary state of a clone. `harness ocr pages --store mz` on a clone still
-answers `[0]`, exit 0. The two halves are pinned together over one function in
+the ordinary state of a clone. The two halves are pinned together over one function in
 `test_farms.py`, since read alone either looks like an inconsistency worth tidying.
 
 **`views check` says how deep it looked, and that is the `verified` column.** For
