@@ -32,7 +32,8 @@ FILES = Path("scratch/translation")
 AGENTS = {"translator": "translate", "english-editor": "edit"}
 #: Short tales share a batch up to this many letters of the source.
 SHARED = 12_000
-#: A tale longer than this is split, and only where the print numbers its parts.
+#: A tale longer than this is split, and only where the print numbers its parts; a text of
+#: twice this with no parts, an introduction, between paragraphs.
 LONG = 30_000
 #: How many blocks on either side of one that is asked for are given with it, for the sense.
 AROUND = 3
@@ -243,6 +244,22 @@ def _split(t: Tale) -> list[list[tuple[str, int, dict]]]:
             out[-1] += part
         else:
             out.append(list(part))
+    return [x for piece in out for x in (_paragraphs(piece) if size(piece) > 2 * LONG
+                                         else [piece])]
+
+
+def _paragraphs(blocks: list[tuple[str, int, dict]]) -> list[list[tuple[str, int, dict]]]:
+    """An introduction, which numbers no parts and is more than an agent holds: cut where a
+    paragraph begins, never where one runs on over a page."""
+    out: list[list] = [[]]
+    size = 0
+    for b in blocks:
+        first = next((c for c in b[2]["text"] if c.isalpha()), "")
+        if size >= LONG * 3 // 4 and b[2]["kind"] == "p" and first.isupper():
+            out.append([])
+            size = 0
+        out[-1].append(b)
+        size += len(b[2]["text"])
     return out
 
 
@@ -353,7 +370,7 @@ def write_given(root: Path, id_: str, b: dict, at: Path = Path()) -> dict:
     if source:
         files["source"] = source_of(id_, b["id"])
         write_atomic(at / files["source"], source)
-    return {**{k: str(v) for k, v in files.items()},
+    return {**{k: str((at / v).resolve()) for k, v in files.items()},
             "tales": len(b["tales"]), "blocks": len(b["asks"])}
 
 

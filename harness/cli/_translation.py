@@ -44,7 +44,7 @@ def register(cli):
                help="cut the open work on these pages into batches for a new round, each one "
                "or more whole tales, and print the prompt to send to each agent. A tale "
                "longer than an agent reads at once is split where the print numbers its "
-               "parts, and nowhere else. The English editor gets a tale once all of it is "
+               "parts, and nowhere else; an introduction with none, between paragraphs. The English editor gets a tale once all of it is "
                "translated. A tale another round has out is left to it, and any number of "
                "rounds may run at once. Report by default"
                "\n\nROUND: a name for the round, new to this book.")

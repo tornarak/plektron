@@ -2244,7 +2244,7 @@ English (`by`), who edited it (`edited`, blank for nobody) and who read the edit
 ```
 
 ### translation queue ROUND [PP-NNN ...]
-**Does** cuts the open work on these pages into batches for a new round and prints the prompt each agent is sent. A batch is whole tales, a text of the Contents with its footnotes and its title: short ones share one, and a tale over 30,000 letters is split where the print numbers its parts and nowhere else. The translator's batches are the tales with a block or a title still to do; the English editor's, those all in English with a block nobody has edited, a name not marked or a doubt open. A tale another round has out is left to it, and any number of rounds run at once.
+**Does** cuts the open work on these pages into batches for a new round and prints the prompt each agent is sent. A batch is whole tales, a text of the Contents with its footnotes and its title: short ones share one, and a tale over 30,000 letters is split where the print numbers its parts and nowhere else; an introduction, twice that long with no parts, between paragraphs. The translator's batches are the tales with a block or a title still to do; the English editor's, those all in English with a block nobody has edited, a name not marked or a doubt open. A tale another round has out is left to it, and any number of rounds run at once.
 **Reads** `tei/`, `edition/translations/`, `edition/toc.json`, the other rounds. **Writes** `review/_rounds/english/ROUND/`, with `--commit`. **Exit** 0; 1 where the round is there already.
 ```
 --all          the whole book

@@ -66,7 +66,7 @@ def test_short_tales_share_a_batch_and_a_long_one_is_split_at_a_printed_part(boo
     # The chapter's title goes with the first tale in it.
     assert b["asks"][5:] == ["title ch", "1-062.2", "1-062.4", "title n2"]
     monkeypatch.setattr(R, "SHARED", 1)
-    monkeypatch.setattr(R, "LONG", 1)
+    monkeypatch.setattr(R, "LONG", max(cut(book)["batches"][0]["letters"] // 2 + 1, 1))
     assert len(cut(book)["batches"]) == 2            # no part is numbered: a tale stays whole
     p = book / "tei" / "chukchi-1-061.xml"
     p.write_text(p.read_text().replace(
@@ -185,3 +185,11 @@ def test_a_word_of_the_prose_is_known_in_any_ending(book):
     with pytest.raises(ValueError, match="native"):
         english_words.say(book, FORM, "force", BY)
     assert translation.check(book, REF)["errors"] == []
+
+
+def test_an_introduction_is_cut_between_paragraphs(monkeypatch):
+    monkeypatch.setattr(R, "LONG", 20)
+    says = lambda text, kind="p": ("1-021", 1, {"text": text, "kind": kind})
+    blocks = [says("Один абзацъ."), says("и дальше онъ."), says("Второй абзацъ его."),
+              says("Примѣчаніе.", "footnote"), says("Третій.")]
+    assert [len(x) for x in R._split(R.Tale("i", "", "", blocks))] == [2, 2, 1]

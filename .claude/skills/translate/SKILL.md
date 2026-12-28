@@ -33,7 +33,8 @@ You read what the second one changed.
     uv run harness translation queue ROUND --all --agent translator --by model:NAME --commit --root ROOT
 
 A batch is whole tales, short ones together, a long one split only where the print numbers
-its parts. NAME is the model the agent's frontmatter runs on. It prints one prompt: send it
+its parts. NAME is the model the agents run on: the id `opus` in their
+frontmatter means today, not the one it meant when the last round went out. It prints one prompt: send it
 unedited to as many agents as there are batches, about ten at a time, all in one message,
 `subagent_type` the agent's own name. An agent type made after this session started is not
 there yet: ask the user to restart rather than send another agent told to read the contract.
