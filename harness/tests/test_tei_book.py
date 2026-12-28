@@ -618,6 +618,13 @@ def test_a_scan_named_bare_in_an_annotation_is_a_reference_to_its_leaf(annotated
     assert [(r.get("target"), r.text) for r in refs] == [("#leaf-1-021", "1-021")]
 
 
+def test_a_range_of_pages_in_an_annotation_is_not_a_scan(annotated):
+    _annotate(annotated, "notice:one", "toc:chI",
+              summary="Marett, pp. 1-021, p.1-021. In camp. 1-021 says so.")
+    ref, = _whole(annotated).doc.xpath("//t:div[@type='summary']//t:ref", namespaces=NS)
+    assert ref.tail == " says so."
+
+
 def test_an_annotations_links_and_picture_come_with_it(annotated):
     _annotate(annotated, "supplement:two", "page:1-021", summary="See [[film]].",
               links="| film | https://a.example/b?c=1&d=2 | A *Film* | an hour |",

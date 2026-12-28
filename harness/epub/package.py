@@ -29,8 +29,9 @@ _T = f"{{{TEI_NS}}}"
 _HERE = Path(__file__).parent
 FONTS = ("Regular", "Bold", "Italic", "BoldItalic")
 
-#: A picture's longest side, an entry's picture's, and the JPEG quality: what keeps the
-#: book under 50 MB.
+#: The megabytes the book is meant to stay under. More is said, and refuses nothing.
+MEANT = 50
+#: A picture's longest side, an entry's picture's, and the JPEG quality: what keeps it so.
 SIDE, ENTRY_SIDE, QUALITY = 1200, 640, 75
 
 _TYPES = {".xhtml": "application/xhtml+xml", ".css": "text/css", ".jpg": "image/jpeg",

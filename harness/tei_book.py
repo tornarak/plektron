@@ -628,7 +628,9 @@ def _blocks(html: str, held: set[str], own: str, bare: Callable[[str], bool] = _
     (`1-044`) is one only where `bare` says so**: a store the workspace shares does not say
     which book it means."""
     from lxml import html as LH
-    cited = re.compile(rf"(?<![\w-])({re.escape(own)}-)?(\d-\d{{3}})(?![\w-])")
+    # After "p." or "pp." the same figures are a range of pages.
+    cited = re.compile(r"(?<![\w-])(?<!\bp\.)(?<!\bpp\.)(?<!\bp\.\s)(?<!\bpp\.\s)"
+                       rf"({re.escape(own)}-)?(\d-\d{{3}})(?![\w-])")
 
     def words(into, text: str | None) -> None:
         at = 0
@@ -956,7 +958,7 @@ def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[di
     `#llm`, the sound `#mz`, an editor's note `#ed` once ratified. The same word in another
     book is that book's to say."""
     from . import addresses, ipa, lexicon, word_cards
-    from .rulings import dictionary, headword, languages, tei_lang
+    from .rulings import LANG_RANK, dictionary, headword, languages, tei_lang
     rows, notes, ruled = dictionary(root), lexicon.load(root), languages(root)
     words = _words(text, root, rows)
     if not words:
@@ -971,7 +973,7 @@ def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[di
                 todo.append(more)
         if not words[form].langs and form in ruled:
             lang, status = ruled[form]
-            words[form].langs[tei_lang(lang)] = "#gt" if status == "ratified" else "#llm"
+            words[form].langs[tei_lang(lang)] = LANG_RANK[status]
     index, own = entities.alias_index(store), stem(root)
 
     def pointer(kind: str, resp: str, form: str, means: str = ""):

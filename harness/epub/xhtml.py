@@ -43,6 +43,17 @@ class Unknown(ValueError):
         super().__init__(f"{what}, at {at}" if at else what)
 
 
+class Known(dict):
+    """What the book holds of one kind, which refuses by name what it does not hold."""
+
+    def __init__(self, what: str, held=()):
+        super().__init__(held)
+        self.what = what
+
+    def __missing__(self, key):
+        raise Unknown(f"no {self.what} in the book is {key}")
+
+
 @dataclass
 class Part:
     """One file of the EPUB. `el` is still TEI."""
@@ -138,7 +149,7 @@ def leaf_names(doc) -> dict[str, str]:
                          for k in fig.iterchildren(_T + "figure")
                          if (k.get(XML_ID) or "").startswith("fig-")), "")
             plates.setdefault(leaf, []).append(fig.get("n"))
-    out, last = {}, ""
+    out, last = Known("leaf"), ""
     for pb in doc.iter(_T + "pb"):
         leaf = (pb.get(XML_ID) or "").removeprefix("leaf-")
         last = pb.get("n") or last
@@ -205,6 +216,8 @@ class Page:
         self.part, self.places = part, places
         #: Inside a link, or a misprint's printed reading: nothing in it links.
         self.flat = False
+        #: The marks of lettered notes met inside a link, which stand after it.
+        self.after: list[str] | None = None
         #: Inside a heading, where a name and a word link nowhere.
         self.in_head = False
         #: Blocks found inside a paragraph, which HTML cannot hold: set after it.
@@ -213,7 +226,8 @@ class Page:
         self.lettered: list[str] = []
         #: `{segment id: the one read in its place}`.
         self.swaps: dict[str, object] = {}
-        ids = {el.get(XML_ID): el for el in part.el.iter(_T + "seg") if el.get(XML_ID)}
+        ids = Known("line", ((el.get(XML_ID), el) for el in part.el.iter(_T + "seg")
+                             if el.get(XML_ID)))
         for t in part.el.iter(_T + "transpose"):
             pair = [ids[p.get("target")[1:]] for p in _kids(t)]
             if len(pair) == 2:
@@ -263,10 +277,12 @@ class Page:
         return ""
 
     def link(self, el, target: str, cls: str, body: str = "", more: str = "") -> str:
-        """`el` as a link, its own words in it unless `body` is given."""
-        body = body or self.within(el, flat=True)
+        """`el` as a link, its own words in it unless `body` is given, and after it the
+        marks of any misprint in them."""
+        after: list[str] = []
+        body = body or self.within(el, flat=True, after=after)
         href = escape(self.places.href(target, self.part.name))
-        return f'<a{attrs(el, cls)}{more} href="{href}">{body}</a>'
+        return f'<a{attrs(el, cls)}{more} href="{href}">{body}</a>{"".join(after)}'
 
     def level(self, el) -> int:
         """The rank of a heading standing in `el`: how many headed divisions of this page
@@ -280,16 +296,23 @@ class Page:
 
     def letter(self, body: Callable[[str], str]) -> str:
         """A lettered note of the edition's at the page's foot, and the mark for it. The
-        book numbers its own, and one of these must never be taken for Bogoras's."""
+        book numbers its own, and one of these must never be taken for Bogoras's. Inside a
+        link the mark waits for its end; what a misprint prints has no notes."""
+        if self.flat and self.after is None:
+            return ""
         i, n = len(self.lettered), ""
         while i >= 0:
             i, n = i // 26 - 1, chr(97 + i % 26) + n
         self.lettered.append(
             f'<aside epub:type="footnote" role="doc-footnote" class="note" id="misprint-{n}">'
             f'<p><span class="made">{n}. </span>{body(n)} '
-            f'{back([f"misprint-mark-{n}"])}</p></aside>')
-        return (f'<sup class="made"><a epub:type="noteref" role="doc-noteref" '
+            f'{back([f"#misprint-mark-{n}"])}</p></aside>')
+        mark = (f'<sup class="made"><a epub:type="noteref" role="doc-noteref" '
                 f'id="misprint-mark-{n}" href="#misprint-{n}">{n}</a></sup>')
+        if self.after is None:
+            return mark
+        self.after.append(mark)
+        return ""
 
 
 _WORDS = re.compile(r"\S")
@@ -305,13 +328,13 @@ def attrs(el, cls: str = "") -> str:
     return out
 
 
-def back(marks: list[str]) -> str:
+def back(hrefs: list[str]) -> str:
     """The ways back from a note, one for each of its marks."""
-    many = len(marks) > 1
+    many = len(hrefs) > 1
     return " ".join(
-        f'<a class="made back" epub:type="backlink" role="doc-backlink" href="#{m}" '
-        f'aria-label="Back to the text{f", mark {i} of {len(marks)}" if many else ""}">↑</a>'
-        for i, m in enumerate(marks, 1))
+        f'<a class="made back" epub:type="backlink" role="doc-backlink" href="{escape(h)}" '
+        f'aria-label="Back to the text{f", mark {i} of {len(hrefs)}" if many else ""}">↑</a>'
+        for i, h in enumerate(hrefs, 1))
 
 
 def render(part: Part, places: Places) -> etree._Element:
@@ -365,9 +388,10 @@ def _foreign(page: Page, el) -> str:
 
 
 def names_a_scan(ref) -> bool:
-    """Is this reference's text the scan it points at, which no reader can look up?"""
-    return ((ref.get("target") or "").startswith("#leaf-")
-            and bool(_SCAN.fullmatch("".join(ref.itertext()).strip())))
+    """Is this reference's text the scan it points at, which no reader can look up? A
+    range of pages, `1-103`, may be written as one, and points elsewhere."""
+    said = "".join(ref.itertext()).strip()
+    return bool(_SCAN.fullmatch(said)) and ref.get("target") == f"#leaf-{said}"
 
 
 def _ref(page: Page, el) -> str:
@@ -399,11 +423,9 @@ def _hi(page: Page, el) -> str:
 def _choice(page: Page, el) -> str:
     """A misprint: the correction in the text, and what the page prints in a note."""
     sic, corr = el.find(_T + "sic"), el.find(_T + "corr")
-    if sic is None or corr is None:
-        raise Unknown("a <choice> that is not a misprint", el)
-    if page.flat:
-        return page.inline(corr)
-    printed = page.within(sic, flat=True)
+    if sic is None or corr is None or len(list(_kids(el))) != 2:
+        raise Unknown("a <choice> that is not a misprint and its correction", el)
+    printed = page.within(sic, flat=True, after=None)
     return page.inline(corr) + page.letter(
         lambda _: f'<span class="made">Printed: </span><span class="sic">{printed}</span>')
 
@@ -476,7 +498,8 @@ def _note(page: Page, el) -> str:
         return page.holding("p", el, attrs(el, "commentary"))
     if el.get("place") != "bottom":
         raise Unknown(f"no rule for a <note> of the type {el.get('type')}", el)
-    marks = page.places.marks.get(el.get(XML_ID) or "", [])
+    marks = [page.places.href(f"#{m}", page.part.name)
+             for m in page.places.marks.get(el.get(XML_ID) or "", [])]
     leaf = page.places.names.get((el.get("corresp") or "").removeprefix("#leaf-"), "")
     n = ", ".join(x for x in (called(leaf) if leaf else "",
                               f"note {el.get('n')}" if el.get("n") else "") if x)
@@ -524,7 +547,7 @@ def _figure(page: Page, el) -> str:
             inner.append(page.set(k))
     page.held = was
     cap = f"<figcaption>{' '.join(said)}</figcaption>" * bool(said)
-    body = [cap, *inner] if inner else [*images, cap]
+    body = [*images, cap, *inner]
     return page.block(f"<figure{attrs(el, el.get('type') or '')}>{''.join(body)}</figure>")
 
 
@@ -723,7 +746,8 @@ def _work(page: Page, el) -> str:
     parts = [say("author"), " ".join(filter(None, (title, say("title.translation", "[", "]")))),
              say("title.in", made("In ") + "<cite>", "</cite>"),
              ", ".join(filter(None, (say("pubPlace"), say("date"))))]
-    return " ".join(p if p.rstrip("</cite>").endswith(".") else f"{p}." for p in parts if p)
+    return " ".join(p if re.sub(r"<[^>]*>", "", p).endswith(".") else f"{p}."
+                    for p in parts if p)
 
 
 #: A line of an entry, by its note's or its reference's type: what is said before it.

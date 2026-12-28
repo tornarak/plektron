@@ -170,6 +170,33 @@ def test_a_name_and_a_word_are_coloured_by_what_they_are():
     assert [a.get("class") for a in _all(page, "//h:p/h:a")] == ["ent place", "word"]
 
 
+@pytest.mark.parametrize("break_it, name", [
+    (lambda doc: doc.xpath("//*[@xml:id='chI']")[0].set("ana", "#notice.gone"), "notice.gone"),
+    (lambda doc: doc.xpath("//*[@xml:id='person.pavlutsky']")[0].set("ana", "#notice.gone"),
+     "notice.gone"),
+    (lambda doc: doc.xpath("//t:note[@place]", namespaces=NS)[0].set("corresp", "#leaf-9-999"),
+     "9-999")])
+def test_a_pointer_at_nothing_is_refused_by_name(break_it, name):
+    doc = _doc(f"<p>a{MARK}</p>{FOOT}")
+    break_it(doc)
+    with pytest.raises(xhtml.Unknown, match=name):
+        _set(doc)
+
+
+@pytest.mark.parametrize("lang", ["ru", None])
+@pytest.mark.parametrize("title, said", [("Acta Soc.etc", "Acta Soc.etc."),
+                                         ("Acta Soc.", "Acta Soc.")])
+def test_a_works_title_ends_in_one_full_stop(title, said, lang):
+    doc = _doc('<p><rs ref="source:sauer">S</rs></p>')
+    el, = doc.xpath("//t:title[@type='full']", namespaces=NS)
+    el.getparent().remove(el.getnext())
+    el.text = title
+    if lang is None:
+        del el.attrib[XML_LANG]
+    work, = _all(_set(doc)["entities-source.xhtml"], "//h:p[@class='work']")
+    assert said in _said(work) and ".." not in _said(work)
+
+
 def test_two_boxes_of_one_class_are_refused():
     doc = _doc("<p>a</p>")
     stand = doc.find(T + "standOff")

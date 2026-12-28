@@ -159,17 +159,24 @@ def run_epub(a) -> int:
     from pathlib import Path
 
     from ..atomic import write_atomic
+    from ..epub import package
     from ..epub.make import make
     from ..layout import stem
     path = Path(a.out) if a.out else a.root / "tei" / f"{stem(a.root)}.epub"
     try:
         with progress("making") as tick:
-            data, counts = make(a.root, tick)
+            data, counts, left = make(a.root, tick)
     except ValueError as e:
         print(e, file=sys.stderr)
         return 1
     write_atomic(path, data)
     out(a, {"file": str(path), **counts}, name="epub")
+    if left:
+        out(a, left, name="left", heading=True)
+    if counts["megabytes"] > package.MEANT:
+        print(f"{counts['megabytes']} MB, and it is meant to stay under {package.MEANT}: "
+              "`SIDE`, `ENTRY_SIDE` and `QUALITY` in harness/epub/package.py set the "
+              "pictures' size", file=sys.stderr)
     return 0
 
 

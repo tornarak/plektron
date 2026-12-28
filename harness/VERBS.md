@@ -2292,6 +2292,7 @@ OUT            the directory to write the site into
 **Reads** what `tei book` reads, `scans/fig-crops/`, `edition/fig-img/`, `edition/images/` (the text's and the workspace's), `edition/entity-images.json`, `edition/geo/`, the workspace's `cache/commons/` (`tools/entity_images.py --keep` fills it), `project.json` and the cover it names.
 **Writes** `tei/STEM.epub`, or `--out`. Derived, so there is no `--commit`.
 **Exit** 1 where nothing is written: the text's `project.json` does not say `epub`, EPUBCheck finds an error or is not installed (`$EPUBCHECK`, its jar, or `epubcheck` on the path), a picture is not there, the maps cannot be painted (Node, a Chromium), an element has no rule, or the joined book is not TEI. The reason is on stderr.
+**Note** `left` lists what the join left unsettled, as `tei book` does, and refuses nothing; nor does a file over the 50 MB it is meant to stay under, which stderr says.
 **Note** two builds of the same stores at one commit are the same bytes. The date in the file is the last commit's, and a ruling is in no commit.
 ```
 --out FILE   where to write it [tei/STEM.epub]

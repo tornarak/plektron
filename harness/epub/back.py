@@ -16,7 +16,7 @@ from lxml import etree
 
 from .. import addresses
 from ..ns import TEI_NS, XML_ID, XML_LANG
-from .xhtml import Part, Unknown, name_of, plain
+from .xhtml import Known, Part, Unknown, name_of, plain
 
 _T = f"{{{TEI_NS}}}"
 
@@ -50,8 +50,8 @@ def place_annotations(part: Part, doc) -> None:
     attaches to pages alone, the whole part."""
     if part.kind in ("notice", "supplement"):
         return
-    whole = {f"#{d.get(XML_ID)}": d for d in doc.iter(_T + "div")
-             if d.get("type") in ("notice", "supplement")}
+    whole = Known("annotation", ((f"#{d.get(XML_ID)}", d) for d in doc.iter(_T + "div")
+                                 if d.get("type") in ("notice", "supplement")))
     spots: dict[str, list] = {}
     for el in part.el.iter(_T + "div", _T + "pb"):
         for ident in (el.get("ana") or "").split():
@@ -168,8 +168,9 @@ def _named(el) -> str:
 def entity_parts(doc, said: dict[str, list[str]], names: dict[str, str]) -> list[Part]:
     """The encyclopedia, a file a class, each filed by name. An entry says the pages that
     name it and the annotations about it."""
-    title = {f"#{d.get(XML_ID)}": (d.get("type"), plain(d.find(_T + "head")))
-             for d in doc.iter(_T + "div") if d.get("type") in ("notice", "supplement")}
+    title = Known("annotation", (
+        (f"#{d.get(XML_ID)}", (d.get("type"), plain(d.find(_T + "head"))))
+        for d in doc.iter(_T + "div") if d.get("type") in ("notice", "supplement")))
     out = []
     boxes: dict[str, etree._Element] = {}
     for box in doc.iterfind(f"{_T}standOff/*"):

@@ -588,18 +588,31 @@ def _picture_files(root: Path) -> list[Path]:
 
 
 @lru_cache(maxsize=2)
-def _epub(root: str, key: bytes, _pictures: bytes, _when: str) -> bytes:
-    from ..epub.make import make
-    return make(Path(root), book=_joined(root, key))[0]
+def _epub(root: str, key: bytes, _pictures: bytes, _when: str) -> bytes | str:
+    """The file, or why it is refused, which is as slow to find out. A tool that is not
+    installed is raised, and so looked for again."""
+    from ..epub.make import Unequipped, make
+    try:
+        return make(Path(root), book=_joined(root, key))[0]
+    except Unequipped:
+        raise
+    except ValueError as e:
+        return str(e)
 
 
 def epub(root: Path) -> bytes:
     """The text's EPUB (`harness/epub/make.py`), as `tei_book` is: made when first asked
-    for, and again when the book, a picture or the last commit has moved. A ValueError with
-    the reason where it is refused."""
+    for, and again when the book, a picture, the cover or the last commit has moved. A
+    ValueError with the reason where it is refused."""
     from ..epub.make import modified
-    return _epub(str(root), _joined_key(root),
-                 stamp([Path(root) / PROJECT_JSON, *_picture_files(root)]), modified(root))
+    from .edition import cover_source
+    cover = cover_source(root)
+    got = _epub(str(root), _joined_key(root), stamp(
+        [Path(root) / PROJECT_JSON, *([cover] if cover else []), *_picture_files(root),
+         *_maps.CODE]), modified(root))
+    if isinstance(got, str):
+        raise ValueError(got)
+    return got
 
 
 def targets(root: Path):

@@ -309,6 +309,17 @@ def test_the_command_writes_the_file(offered, passes, tmp_path_factory):
     assert _cli(offered, "--out", str(out)) == 0 and out.exists()
 
 
+def test_the_command_lists_what_the_book_left_and_says_when_it_is_too_big(
+        offered, passes, monkeypatch, capsys):
+    from harness.tests.test_tei_book import _annotate
+    _annotate(offered, "notice:one", "toc:chX")
+    monkeypatch.setattr(package, "MEANT", 0)
+    assert _cli(offered) == 0
+    said = capsys.readouterr()
+    assert "notice:one on toc:chX" in said.out
+    assert "MB" in said.err and "meant" in said.err
+
+
 def test_a_text_that_does_not_offer_one_is_refused(listed, passes, capsys):  # noqa: F811
     assert _cli(listed) == 1
     assert "project.json" in capsys.readouterr().err
@@ -402,6 +413,50 @@ def test_a_word_ruled_since_is_in_the_next_download(offered, passes):
     p.write_text(f"# {OWNER}\n\n- status: ratified\n\n## editor's note\n\nNoted since.\n",
                  encoding="utf-8")
     assert "Noted since." in get("lexicon-1.xhtml")
+
+
+def test_a_refused_epub_is_made_once_and_again_when_a_store_moves(offered, passes, monkeypatch):
+    from harness.epub import make as M
+    from harness.tests.test_tei_book import _annotate
+    asked = []
+
+    def refuse(*a, **kw):
+        asked.append(1)
+        raise ValueError("no rule for <x>")
+    monkeypatch.setattr(package, "build", refuse)
+    site = _site(offered)
+    for _ in range(2):
+        got = site.get("/edition/chukchi.epub")
+        assert got.status_code == 500 and "no rule for" in got.text
+    assert len(asked) == 1
+    _annotate(offered, "notice:one", "toc:chI", summary="Said since.")
+    site.get("/edition/chukchi.epub")
+    assert len(asked) == 2
+
+    # What the machine lacks is no store's, and is looked for again.
+    def lacks(*a, **kw):
+        asked.append(1)
+        raise M.Unequipped("no Node")
+    monkeypatch.setattr(package, "build", lacks)
+    _annotate(offered, "notice:one", "toc:chI", summary="Said again.")
+    site.get("/edition/chukchi.epub")
+    site.get("/edition/chukchi.epub")
+    assert len(asked) == 4
+
+
+def test_another_cover_is_in_the_next_download(offered, passes):
+    p = offered / "project.json"
+    p.write_text(json.dumps(json.loads(p.read_text()) | {
+        "image": {"file": "art/c.png", "caption": "x", "source": "https://a.example/c"}}))
+    from harness.layout import _project
+    _project.cache_clear()
+    (offered / "art").mkdir()
+    site, sizes = _site(offered), []
+    for side in (10, 20):
+        Image.new("L", (side, side)).save(offered / "art" / "c.png")
+        with zipfile.ZipFile(io.BytesIO(site.get("/edition/chukchi.epub").content)) as z:
+            sizes.append(Image.open(io.BytesIO(z.read("epub/img/cover.jpg"))).width)
+    assert sizes == [10, 20]
 
 
 def test_a_static_build_writes_the_epub_as_a_file(offered, passes, tmp_path_factory):

@@ -22,6 +22,11 @@ NO_CHECKER = ("EPUBCheck is not installed, and no EPUB is written unchecked: set
               "jar needs Java")
 
 
+class Unequipped(ValueError):
+    """The machine lacks a tool the EPUB is made with. No store's doing, so installing the
+    tool is all that changes it."""
+
+
 def modified(root: Path) -> str:
     """The last commit's date, which is the file's. A ruling is in no commit, so one made
     since changes the file and not its date."""
@@ -63,7 +68,7 @@ def pictures(root: Path) -> Callable[[str], Path | bytes | None]:
             try:
                 return stores.mapshots(root).get(f"{a}:{Path(b).stem}")
             except mapshots.Unavailable as e:
-                raise ValueError(str(e)) from None
+                raise Unequipped(str(e)) from None
         rec = own.get(f"{kind}:{a}")
         return (layout.shared(root, rec["image"][len(pics.FILE_PREFIX):])
                 if rec and pics.is_file(rec["image"]) else None)
@@ -82,14 +87,14 @@ def cover(root: Path) -> bytes | None:
 
 
 def make(root: Path, tick: Callable | None = None,
-         book: tei_book.Book | None = None) -> tuple[bytes, dict]:
-    """`(the EPUB, what is in it)`, of `book` where the caller has joined it already. A
-    ValueError with the reason where it is refused."""
+         book: tei_book.Book | None = None) -> tuple[bytes, dict, list[dict]]:
+    """`(the EPUB, what is in it, what the join left unsettled)`, of `book` where the caller
+    has joined it already. A ValueError with the reason where it is refused."""
     root = Path(root)
     if not layout.epub(root):
         raise ValueError("this text offers no EPUB: its project.json does not say `epub`")
     if package.checker() is None:
-        raise ValueError(NO_CHECKER)
+        raise Unequipped(NO_CHECKER)
     book = book or tei_book.build(root, tick)
     if why := tei_book.errors(book, root):
         raise ValueError(f"the joined book is not conformant TEI: {why[0]}")
@@ -98,5 +103,5 @@ def make(root: Path, tick: Callable | None = None,
     if faults := package.check(data):
         raise ValueError("EPUBCheck refuses it:\n" + "\n".join(faults[:20]) + (
             f"\nand {len(faults) - 20} more" if len(faults) > 20 else ""))
-    return data, {"megabytes": round(len(data) / 1e6, 1), "leaves": book.counts["leaves"],
-                  "left": len(book.problems)}
+    return (data, {"megabytes": round(len(data) / 1e6, 1), "leaves": book.counts["leaves"]},
+            book.problems)

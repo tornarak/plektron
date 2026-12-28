@@ -196,6 +196,44 @@ def test_a_misprint_shows_the_correction_and_a_lettered_note_gives_the_print():
     assert "Printed: wrod" in _said(aside)
 
 
+def test_a_misprint_inside_a_reference_has_its_mark_after_the_link():
+    page = _page('<p>see <ref target="#leaf-1-044">p. <choice><sic>61</sic><corr>16</corr>'
+                 "</choice></ref>, he says</p>")
+    p, = _all(page, "//h:section/h:p")
+    assert _said(p) == "see p. 16a, he says"
+    assert [a.get("href") for a in _all(p, ".//h:a")] == ["#leaf-1-044", "#misprint-a"]
+    assert not _all(page, "//h:a//h:a")
+    assert "Printed: 61" in _said(_all(page, "//h:aside[@id='misprint-a']")[0])
+
+
+def test_a_choice_of_more_than_a_misprint_and_its_correction_is_refused():
+    with pytest.raises(xhtml.Unknown, match="choice"):
+        _page("<p><choice><sic>a</sic><corr>b</corr><corr>c</corr></choice></p>")
+
+
+@pytest.mark.parametrize("inner, name", [
+    ('<p><ref target="#leaf-9-999">9-999</ref></p>', "9-999"),
+    ('<p><seg xml:id="a">x</seg></p><transpose><ptr target="#a"/><ptr target="#gone"/>'
+     "</transpose>", "gone")])
+def test_a_pointer_at_nothing_is_refused_by_name(inner, name):
+    with pytest.raises(xhtml.Unknown, match=name):
+        _page(inner)
+
+
+def test_the_way_back_from_a_note_is_to_the_file_its_mark_is_in():
+    pages = _pages(_doc(
+        _chapter('<p>said<ref type="note" n="1" target="#note-1">¹</ref></p>')
+        + '<div xml:id="chII" n="II" type="chapter"><pb n="17" xml:id="leaf-1-045"/><head>II. '
+          'Next</head><note place="bottom" n="1" xml:id="note-1" corresp="#leaf-1-044">So.'
+          "</note></div>"))
+    assert _all(pages["ch-ii.xhtml"], "//h:aside//h:a/@href") == ["ch-i.xhtml#mark-note-1"]
+
+
+def test_a_range_of_pages_is_not_taken_for_a_scan():
+    p, = _all(_page('<p><ref target="#leaf-1-044">1-103</ref></p>'), "//h:p")
+    assert _said(p) == "1-103"
+
+
 # ------------------------------------------------------------------------ the blocks
 
 
@@ -205,6 +243,13 @@ def test_a_run_in_heading_stays_in_its_paragraph():
     p, = _all(page, "//h:p")
     assert _said(p) == "NAMES. — The name." and p[0].get("class") == "runin"
     assert [_said(h) for h in _all(page, "//h:h2")] == ["II."]
+
+
+def test_a_plate_that_is_a_picture_and_holds_pictures_shows_them_all():
+    page = _page('<figure type="plate" n="I" xml:id="plate-I"><head>Plate I</head>'
+                 '<graphic url="https://x.example/a/fig/1-044/001.png"/><figure>'
+                 '<graphic url="https://x.example/a/fig/1-044/002.png"/></figure></figure>')
+    assert _all(page, "//h:img/@src") == ["img/fig-1-044-001.jpg", "img/fig-1-044-002.jpg"]
 
 
 def test_a_picture_in_a_paragraph_stands_below_it():
