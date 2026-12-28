@@ -94,7 +94,7 @@ The model's own mistakes are rare symbols, a character lost or added at a line's
 numbers, and page headers, and there a reader is better.
 
 **Score a reader and a model against corrected text only.** Before the corrections the same
-count gave the readers 48 and the model 179, since the text had begun as the readers' reading
+count gave the readers 48 and the model 184, since the text had begun as the readers' reading
 and every slip nobody had caught was charged to the model.
 
 Run over all 717 pages it differed from the text on 393 lines of 30,051. About 105 of the
