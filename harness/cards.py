@@ -28,7 +28,8 @@ _TURNS = {"continues": "runs straight on", "resumes": "runs on, at a new paragra
           "fresh": "nothing runs on"}
 _HYPHENS = {"close": "no hyphen", "keep": "with its hyphen"}
 #: What each box is called.
-BOXES = {"lang": "language", "word": "a spelling or form of", "tags": "tags", "gloss": "the book's words for it",
+BOXES = {"lang": "language", "word": "a spelling or form of", "tags": "tags",
+         "same_as": "the same word in another book", "gloss": "the book's words for it",
          "description": "what it is", "corrected": "should be", "entity": "entry",
          "part": "not native", "says": "the note", "number": "figure", "pattern": "pattern"}
 #: What a dictionary row holds where the book says nothing of its word.
@@ -255,9 +256,16 @@ def _word(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> N
     spelt = asked["spellings"] if asked and "spellings" in asked else [form]
     out["called"] = book.called(*spelt)
     out["phrases"] = book.phrases(*spelt)
-    out["fills"] = {"lang": _fills(root), "tags": _tags(root)}
+    out["fills"] = {"lang": _fills(root), "tags": _tags(root), "same_as": [
+        {"value": Q.named_there(x["same_as"], root), "alone": True,
+         "label": f"{x['form']} {x['means']}"} for x in Q.elsewhere(root, form)]}
     out["boxes"] = [*_boxes("language", lang or {}, ("lang",)),
-                    *_boxes("dictionary", means or {}, ("word", "tags", "gloss", "description"))]
+                    *_boxes("dictionary", means or {},
+                            ("word", "tags", *(("same_as",) if len(db.books(root)) > 1 else ()),
+                             "gloss", "description"))]
+    for b in out["boxes"]:
+        if b["col"] == "same_as":
+            b["value"] = Q.named_there(b["value"], root)
     out["name"] = db.row_name(root, "language", {"form": form})
     for b in out["boxes"]:
         b["row"] = out["name"]

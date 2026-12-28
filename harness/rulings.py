@@ -633,6 +633,15 @@ def tei_lang(lang: str) -> str:
     return SEVERAL if len(lang.split()) > 1 else lang
 
 
+class There(NamedTuple):
+    """The same word in another book: its stem, what it is called, the form, and in short
+    what it means there, blank where that book does not say."""
+    book: str
+    title: str
+    form: str
+    means: str
+
+
 class Meaning(NamedTuple):
     """What a form means, a row of `rulings/dictionary`. `word` names the form this one is a
     spelling of (`Kukuˊlpɪn` for `Kukuˊlpin`), whose own `word` is blank. `gloss` is the
@@ -646,12 +655,44 @@ class Meaning(NamedTuple):
     description: str
     #: What it is of its word, or, with no `word`, by itself: `plural` (`harness/tags.py`).
     tags: str = ""
+    #: The same word in another book, and what that one says of it.
+    there: There | None = None
 
 
 def dictionary(root: Path = Path(".")) -> dict[str, Meaning]:
-    """`{form: Meaning}` from `rulings/dictionary`."""
-    return {r["form"]: Meaning(r["form"], r["word"], r["gloss"], r["description"], r["tags"])
-            for r in stored(root, "dictionary")}
+    """`{form: Meaning}` from `rulings/dictionary`, each `same_as` followed."""
+    from . import rulings_db as db
+    rows, books = stored(root, "dictionary"), {}
+    for stem in {r["same_as"].partition(":")[0] for r in rows if r["same_as"]}:
+        books[stem] = (book_title(db.root_of(root, stem)),
+                       {r["form"]: _row(r) for r in db.of_book(root, stem, "dictionary")})
+
+    def there(same_as: str) -> There | None:
+        stem, _, form = same_as.partition(":")
+        if not same_as:
+            return None
+        title, theirs = books[stem]
+        m = meaning(theirs, form)
+        return There(stem, title, form, "" if m is None else
+                     gloss_line(theirs, m) if m.tags else in_short(m))
+    return {r["form"]: _row(r)._replace(there=there(r["same_as"])) for r in rows}
+
+
+def _row(r: dict) -> Meaning:
+    return Meaning(r["form"], r["word"], r["gloss"], r["description"], r["tags"])
+
+
+def book_title(root: Path) -> str:
+    """What a book is called in a line about another: its header's short title, or its title."""
+    from lxml import etree
+
+    from .layout import stem
+    p = Path(root) / "tei" / "corpus-header.xml"
+    if not p.is_file():
+        return stem(root)
+    doc, at = etree.parse(str(p)), "string((//*[local-name()='titleStmt']/*[@type='{}'])[1])"
+    return " ".join((doc.xpath(at.format("short")) or doc.xpath(at.format("main"))
+                     or stem(root)).split())
 
 
 def headword(rows: dict[str, Meaning], form: str) -> str:
@@ -666,13 +707,14 @@ def meaning(rows: dict[str, Meaning], form: str) -> Meaning | None:
     word's meaning**: a tagged form with no cells of its own takes those of another spelling
     of it (`KEˊLET`, `keˊlet`), and is its own row where there is none (`gloss_line`)."""
     r = rows.get(form)
-    if r is None or r.gloss or r.description:
+    if r is None or r.gloss or r.description or (r.there and not r.word):
         return r
     if r.tags:
         return next((x for x in rows.values() if r.word and (x.word, x.tags) == (r.word, r.tags)
                      and (x.gloss or x.description)), r)
     head = rows.get(r.word)
-    return head if head is not None and (head.gloss or head.description or head.tags) else None
+    return head if head is not None and (head.gloss or head.description or head.tags
+                                         or head.there) else None
 
 
 def in_quotes(gloss: str) -> str:
@@ -681,7 +723,10 @@ def in_quotes(gloss: str) -> str:
 
 
 def _said(row: Meaning) -> str:
-    return " — ".join(p for p in (in_quotes(row.gloss), row.description) if p)
+    """The row's own cells, then the same word in another book with what it means there."""
+    t = row.there
+    also = "" if t is None else f"{t.form} in {t.title}" + (f" ({t.means})" if t.means else "")
+    return " — ".join(p for p in (in_quotes(row.gloss), row.description, also) if p)
 
 
 #: The English a description opens with where the gloss is Russian.
@@ -690,10 +735,13 @@ _ENGLISH = re.compile(r'"[^"]+"(?:, "[^"]+")*')
 
 def in_short(row: Meaning) -> str:
     """What a word means, for a bracket after its name: the gloss, in English where the
-    description opens with that, else the head of the description. Its card has the rest.
+    description opens with that or another book has the word, else the head of the
+    description. Its card has the rest.
     Empty for one that only says whose word it is."""
     if english := _ENGLISH.match(row.description):
         return english.group()
+    if row.there and row.there.means:
+        return row.there.means
     if row.gloss:
         return in_quotes(row.gloss)
     return "" if row.description.startswith("a word of ") else re.split(
@@ -872,6 +920,7 @@ def words_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
         w = out.setdefault(head, {
             "form": head, "lang": r["lang"] if r else "", "note": r["note"] if r else "",
             "tags": m.tags if m else "",
+            "same_as": f"{m.there.book}:{m.there.form}" if m and m.there else "",
             "gloss": m.gloss if m else "", "description": m.description if m else "",
             "spellings": [], "occurrences": []})
         w["spellings"].append(form)
@@ -889,7 +938,8 @@ def _news(said: dict[str, str] | None, lang: str, held: Meaning) -> bool:
         return True
     if held.tags and not (held.gloss or held.description):    # "spirits", of a word "spirit"
         return False
-    have = set(re.findall(r"\w+", _norm(f"{held.gloss} {held.description}")))
+    there = held.there.means if held.there else ""
+    have = set(re.findall(r"\w+", _norm(f"{held.gloss} {held.description} {there}")))
     return any(w not in have for f in ("meaning", "breakdown")
                for w in re.findall(r"\w+", _norm(said.get(f, ""))))
 

@@ -676,6 +676,24 @@ def _dictionary(root: str, _key: bytes) -> dict:
     return own
 
 
+def elsewhere(root: Path, form: str) -> list[dict]:
+    """The same word in the workspace's other books: `{title, form, href, means}`, `href`
+    blank where that book has no card for it."""
+    from ..layout import site_base, stem
+    from ..rulings import _said, book_title, in_short
+    mine, out = dictionary(root).get(form), []
+    if mine and mine.there:
+        out.append((next(r for r in _dictionary_roots(root)[1:] if stem(r) == mine.there.book),
+                    mine.there.form, mine.there.means))
+    for r in _dictionary_roots(root)[1:]:
+        out += [(r, f, _said(m._replace(there=None)) or in_short(m))
+                for f, m in dictionary(r).items()
+                if m.there and (m.there.book, m.there.form) == (stem(root), form)]
+    return [{"title": book_title(r), "form": f, "means": means,
+             "href": f"{site_base(r)}/{addresses.lexicon(f)}" if f in _known(r) else ""}
+            for r, f, means in out]
+
+
 def glosses(root: Path) -> dict[str, str]:
     """`{form: one line}` for every form the dictionary says anything of, a spelling with
     no cells of its own by its word's (`rulings.meaning`): what a page's link shows on
@@ -807,7 +825,7 @@ def _counterparts(root: Path):
     if counterpart.table(root) is None or not (root / "edition" / "translations").is_dir():
         return None
     return _counterparts_once(str(root), counterpart.table(root).path.stat().st_mtime_ns,
-                              _lexicon_key(root))
+                              _meanings_key(root))
 
 
 
@@ -824,6 +842,8 @@ def _counterparts_once(root: str, _table: int, _links: bytes):
     oidx = counterpart.other_index(r, t)
     links = {f: rec["counterpart"] for f, rec in lex.load(r).items() if rec["counterpart"]}
     other = t.other_root(r)
+    said = {f: m.there.form for f, m in dictionary(r).items()
+            if m.there and m.there.book == layout.stem(other)}
     cards = _known(other)
     base = layout.site_base(other)
 
@@ -831,7 +851,7 @@ def _counterparts_once(root: str, _table: int, _links: bytes):
     def reading(form: str, lang: str) -> dict | None:
         if langs.base(lang) != t.lang:
             return None
-        out = counterpart.reading(form, r, t, oidx, links)
+        out = counterpart.reading(form, r, t, oidx, links, said)
         if out and out["status"] != "imputed" and out["spelling"] in cards:
             out = {**out, "href": f"{base}/{addresses.lexicon(out['spelling'])}"}
         return out

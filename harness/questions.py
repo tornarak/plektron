@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterator
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from functools import lru_cache
 from pathlib import Path
 from typing import NamedTuple
 
@@ -193,11 +194,51 @@ def short(kind: str, r: dict, root: Path) -> dict:
         return {k: v for k, v in r.items() if k not in ("refs", "milestone")}
     return {"row": r["row"], "form": r["form"], "ref": r["ref"], "count": r["count"],
             "wants": "language" if not r["lang"] else
-                     "meaning" if not (r["tags"] or r["gloss"] or r["description"]) else
+                     "meaning" if not (r["tags"] or r["same_as"] or r["gloss"] or r["description"]) else
                      "a second look",
-            "lang": r["lang"], "tags": r["tags"], "gloss": keyed(r["gloss"], root),
-            "spellings": " ".join(key_of(f, root) or f for f in r["spellings"][1:])}
+            "lang": r["lang"], "tags": r["tags"], "same_as": named_there(r["same_as"], root),
+            "gloss": keyed(r["gloss"], root), "spellings": " ".join(key_of(f, root) or f for f in r["spellings"][1:])}
 
+
+
+def named_there(same_as: str, root: Path) -> str:
+    """`chukchi:kɪˊtkaw` as a batch names it, `chukchi:kI'tkaw`."""
+    from .names import key_of
+    from .rulings_db import root_of
+    stem, _, form = same_as.partition(":")
+    return f"{stem}:{key_of(form, root_of(root, stem)) or form}" if same_as else ""
+
+
+@lru_cache(maxsize=2)
+def _printed_there(root: Path, _text: str) -> dict:
+    """The other book's words, as the match reads them, once for each state of its text."""
+    from .counterpart import other_index, table
+    return other_index(root, table(root))
+
+
+def elsewhere(root: Path, form: str) -> list[dict]:
+    """The words another book prints that may be this one, by the correspondence table
+    (`counterpart.match`): `{same_as, form, how, means, line}`, each its lemma there. A
+    question, never a link: `part` shares one piece of a compound, `near` may be chance."""
+    from . import counterpart
+    from .layout import stem
+    from .rulings import dictionary, gloss_line, headword, meaning
+    from .text import glance
+    if (t := counterpart.table(root)) is None or " " in form:
+        return []
+    other = t.other_root(root)
+    said, name = dictionary(other), stem(other)
+    m, out = counterpart.match(form, root, t, _printed_there(root, glance(other))), {}
+    for x in m["matches"]:
+        head = x["form"] if x["form"] in said and said[x["form"]].tags else headword(said, x["form"])
+        if head in said:
+            row = meaning(said, head)
+            out.setdefault(head, {"same_as": f"{name}:{head}", "form": head,
+                                  "how": "part" if x["part"] and (
+                                      m["status"] == "exact" or x["form"].count("-") != form.count("-"))
+                                  else m["status"],
+                                  "means": gloss_line(said, row) if row else "", "line": x["line"]})
+    return list(out.values())
 
 
 def _pages_of(said: dict) -> str:
@@ -207,8 +248,8 @@ def _pages_of(said: dict) -> str:
 def full(kind: str, rows: list[dict], root: Path) -> list[dict]:
     """The questions as an agent is handed them: every form named by its key, and each word
     with every line it stands on, what the whole book sets beside it in quotation marks
-    (`called`) or beside a phrase it is in (`phrases`), and the dictionary words spelt much
-    like it."""
+    (`called`) or beside a phrase it is in (`phrases`), the dictionary words spelt much
+    like it, and those of another book that may be the same (`elsewhere`)."""
     if kind != "word":
         return [short(kind, r, root) for r in rows]
     from .evidence import Book
@@ -220,8 +261,8 @@ def full(kind: str, rows: list[dict], root: Path) -> list[dict]:
         return key_of(f, root) or ""
     return [{
         "key": key(r["form"]), "form": r["form"], "lang": r["lang"],
-        "note": keyed(r["note"], root), "tags": r["tags"], "gloss": keyed(r["gloss"], root),
-        "description": keyed(r["description"], root),
+        "note": keyed(r["note"], root), "tags": r["tags"], "same_as": named_there(r["same_as"], root),
+        "gloss": keyed(r["gloss"], root), "description": keyed(r["description"], root),
         "spellings": [f"{f} {{{key(f)}}}" for f in r["spellings"]],
         "occurrences": [
             {**o, "text": keyed(o["text"], root), "spelling": key(o["spelling"]),
@@ -233,4 +274,7 @@ def full(kind: str, rows: list[dict], root: Path) -> list[dict]:
                      "gloss": keyed(x["text"], root), "pages": _pages_of(x)}
                     for x in book.phrases(*r["spellings"])],
         "alike": [{"key": key(n["form"]), **n} for n in near.get(r["form"], [])],
+        "elsewhere": [{"same_as": named_there(n["same_as"], root), **{
+            c: n[c] for c in ("form", "how", "means", "line")}}
+            for n in elsewhere(root, r["form"])],
     } for r in rows]

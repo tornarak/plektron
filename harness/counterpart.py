@@ -305,24 +305,27 @@ def impute(form: str, t: Table) -> dict:
 
 
 def reading(form: str, root: Path, t: Table, oidx: dict,
-            links: dict[str, str] | None = None) -> dict | None:
+            links: dict[str, str] | None = None,
+            said: dict[str, str] | None = None) -> dict | None:
     """What the edition shows beside `form`: `{status, spelling, pages, others,
     hedged}`, or None where there is nothing honest to show.
 
     - `confirmed`: the editor linked the form (`links`, the lexicon's
       `counterpart:`, `#ed`). It wins over everything below, which is a rule's:
       `та́ньга` is *Taˊn˙ñɪt*, which no table derives.
+    - `linked`: the dictionary says the two are one word (`said`, its `same_as`), which a
+      model wrote.
     - `exact`: the other text prints this word, spelled as the table derives it.
       `spelling` is its form there (the one on most pages); the link is the
       rule's, not the editor's.
     - `near`: the nearest form it prints, which differs: **uncertain**.
     - `imputed`: it prints none, and `spelling` is the table's (`impute`).
       None where that spelling is incomplete."""
-    linked = (links or {}).get(_nfd(form).split("’")[0])
-    if linked:
-        rec = oidx["forms"].get(linked) or {}
-        return {"status": "confirmed", "spelling": linked,
-                "pages": len(rec.get("refs") or ()), "others": [], "hedged": []}
+    for status, given in (("confirmed", links), ("linked", said)):
+        if linked := (given or {}).get(_nfd(form).split("’")[0]):
+            rec = oidx["forms"].get(linked) or {}
+            return {"status": status, "spelling": linked,
+                    "pages": len(rec.get("refs") or ()), "others": [], "hedged": []}
     m = match(form, root, t, oidx)
     if m["matches"]:
         # A name is a name there too: `Кэ́lє` is *Keˊlᴇ*, though *keˊlᴇ* is on more pages.

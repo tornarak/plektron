@@ -73,13 +73,15 @@ Which language each native form is in, wherever this book prints it. `lang` is a
 `und` where the book names no language for it; `mul` for a word used across the region's
 languages and owned by none; `none` for a form that is not foreign at all. `note` quotes
 what decided it."""),
-    "dictionary": Table(("form",), ("word", "tags", "gloss", "description"), """\
+    "dictionary": Table(("form",), ("word", "tags", "same_as", "gloss", "description"), """\
 # Dictionary: what each form means
 
 `word` is blank, or names the form this one is of, whose own `word` is blank: a spelling of
 it, or where `tags` says so its `plural`, its `genitive` (`harness/tags.py`), which the page
 then says for itself, with what the word means. `tags` stands alone where the book has no
 such word. `gloss` of a tagged form is only what it means beyond that.
+`same_as` names the same word in another book of the workspace, `chukchi:kɪˊtkaw`, whose
+meaning there is then shown here and this one's there; its own cells hold what this book says.
 `gloss` is what the page prints for the form, in the book's own words; `description` says
 what the form is, in the row-writer's. A spelling with neither has its word's."""),
     "language_here": Table(("line", "form"), ("lang",), """\
@@ -237,7 +239,7 @@ _BEFORE = {"ratified": "ed", "proposed": "model:claude-opus-5-5"}
 _CHANGED = "review in place of status: who has read each row over"
 #: Columns added since, a table's each: `(table, column, the one it follows)`. A database
 #: without one is read as saying nothing there, and gets it with the first row that does.
-_ADDED = (("dictionary", "tags", "word"),)
+_ADDED = (("dictionary", "tags", "word"), ("dictionary", "same_as", "tags"))
 
 
 def _bring_up(d: Path) -> None:
@@ -324,7 +326,7 @@ def home(root: Path) -> Path:
     return _top(root) / DIR
 
 
-def _books(root: Path) -> dict[str, Path]:
+def books(root: Path) -> dict[str, Path]:
     """`{stem: root}` for every text the database covers."""
     top = _top(root)
     if not (top / layout.WORKSPACE_JSON).is_file():
@@ -682,6 +684,16 @@ def stored(root: Path, table: str) -> list[dict]:
     return _copy(root).of(table, layout.stem(root))
 
 
+def root_of(root: Path, stem: str) -> Path:
+    """Where the workspace's book of this stem is; KeyError where it has none."""
+    return books(root)[stem]
+
+
+def of_book(root: Path, stem: str, table: str) -> list[dict]:
+    """Another book's rows of one table, by its stem."""
+    return _copy(root).of(table, stem)
+
+
 def digest(root: Path, table: str) -> bytes:
     """What a cache of anything read from `table` is keyed on."""
     rows, known = stored(root, table), _copy(root).digests
@@ -739,9 +751,9 @@ def query(root: Path, sql: str) -> list[dict]:
         if _token(to) != before:
             raise DbError("a query only reads: that one would have written, and nothing has "
                           "been changed")
-    books = _books(root)
+    roots = books(root)
     cols = list(dict.fromkeys(c for r in got for c in r))        # dolt leaves a null out
-    return [{c: (key_of(v, books.get(r.get("book", ""), root)) or v)
+    return [{c: (key_of(v, roots.get(r.get("book", ""), root)) or v)
              if (v := r.get(c, "")) and c in _FORMS else v for c in cols} for r in got]
 
 
@@ -866,6 +878,8 @@ def name_forms(root: Path, table: str, r: dict) -> None:
                      else form(root, r["form"]))
     if table == "dictionary" and r.get("word"):
         r["word"] = form(root, r["word"])
+    if table == "dictionary" and r.get("same_as"):
+        r["same_as"] = same_word(root, r["same_as"])
     elif table == "hyphen":
         r["word"] = text(r["word"])
     elif table == "misprint":
@@ -877,6 +891,20 @@ def name_forms(root: Path, table: str, r: dict) -> None:
         for c in ("after", "says", "note"):
             if r.get(c):
                 r[c] = text(" ".join(r[c].split()), allowed=english)
+
+
+def same_word(root: Path, name: str) -> str:
+    """`chukchi:kI'tkaw` as `chukchi:kɪˊtkaw`, or why it names no word of another book."""
+    from .names import form
+    stem, _, key_ = _unbraced(name).partition(":")
+    there = books(root).get(stem.strip())
+    if there is None or stem.strip() == layout.stem(root) or not key_:
+        raise ValueError(f"same_as {name!r}: another book's word is named by the book and its "
+                         f"key, one of {', '.join(f'{s}:…' for s in books(root) if s != layout.stem(root)) or 'none here'}")
+    try:
+        return f"{stem.strip()}:{form(there, key_.strip())}"
+    except ValueError as e:
+        raise ValueError(f"same_as {name!r}: {e}") from None
 
 
 def _unit(root: Path, r: dict) -> str:
@@ -959,10 +987,12 @@ def _bad_row(table: str, r: dict) -> str:
     return ""
 
 
-def _bad_words(rows: dict[tuple, dict], touched: set[tuple],
-               ruled: set[str] | None = None) -> dict[tuple, str]:
+def _bad_words(rows: dict[tuple, dict], touched: set[tuple], ruled: set[str] | None = None,
+               elsewhere: dict[str, dict] | None = None,
+               called: frozenset[str] | set[str] = frozenset()) -> dict[tuple, str]:
     """What is wrong with the dictionary once `touched` is in it. `ruled` is every form with
-    a language, not asked about where it is None."""
+    a language, not asked about where it is None; `elsewhere` every row of the other books,
+    by `same_as`'s name for it; `called` this book's forms that another book names so."""
     out = {}
     named = {r["word"] for r in rows.values() if r["word"]}
     for k in touched & set(rows):
@@ -970,7 +1000,7 @@ def _bad_words(rows: dict[tuple, dict], touched: set[tuple],
         head = rows.get((r["word"],))
         if ruled is not None and r["form"] not in ruled:
             out[k] = "no language is ruled for it in this book: rule that first"
-        elif not (r["word"] or r["tags"] or r["gloss"] or r["description"] or r["note"]
+        elif not (r["word"] or r["tags"] or r["same_as"] or r["gloss"] or r["description"] or r["note"]
                   or r["form"] in named):
             out[k] = ("the row says nothing: give a word, a tag, a gloss or a description, or, "
                       "where the book says nothing of the word, a note of what it does say")
@@ -984,7 +1014,30 @@ def _bad_words(rows: dict[tuple, dict], touched: set[tuple],
                       f"{', with its tags' if head['tags'] else ''}")
         elif r["word"] and r["form"] in named:
             out[k] = "other forms name it as their word, so it cannot be a spelling"
+        elif r["word"] and not r["tags"] and r["same_as"]:
+            out[k] = f"a spelling is the same word as its word is: give {r['word']} the same_as"
+        elif r["word"] and not r["tags"] and r["form"] in called:
+            out[k] = "another book names it as the same word, so it cannot be a spelling"
+        elif r["same_as"] and elsewhere is not None:
+            there = elsewhere.get(r["same_as"])
+            if there is None:
+                out[k] = f"{r['same_as']} has no row in that book's dictionary"
+            elif there["word"] and not there["tags"]:
+                out[k] = f"{r['same_as']} is there a spelling of {there['word']}: name that"
+            elif there["same_as"]:
+                out[k] = f"{r['same_as']} is the same word as {there['same_as']}: name that"
+            elif r["form"] in called:
+                out[k] = "another book names it as the same word already"
     return out
+
+
+def _elsewhere(c: Copy, book: str) -> tuple[dict[str, dict], set[str]]:
+    """Every dictionary row of the other books by the name `same_as` has for it, and this
+    book's forms that one of them names."""
+    others = {f"{b}:{r['form']}": r for (t, b), rs in c.rows.items()
+              if t == "dictionary" and b != book for r in rs}
+    return others, {s.removeprefix(f"{book}:") for r in others.values()
+                    if (s := r["same_as"]).startswith(f"{book}:")}
 
 
 def _unrepeated(given: list[dict], stored: dict[tuple, dict]) -> list[dict]:
@@ -1084,7 +1137,7 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                 from .entities import alias_index, alias_langs, load
                 ruled |= set(alias_langs(alias_index(load(root))))
             for k, why in sorted(_bad_words(after["dictionary"], set(touched["dictionary"]),
-                                            ruled).items()):
+                                            ruled, *_elsewhere(c, book)).items()):
                 r = after["dictionary"][k]
                 errors.append(f"dictionary {row_name(root, 'dictionary', r)}: {why}")
         if any(r["entity"] != "none" for r in rows.get("entity_link", ())):
@@ -1352,6 +1405,9 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
                        "withdraw it too, or change its word"
                        for r in c.of(table, layout.stem(root))
                        if r["word"] in gone and r["form"] not in gone]
+            errors += [f"dictionary {row_name(root, table, r)} is the same word as another "
+                       "book's: change that row's same_as first" for r in rows
+                       if r["form"] in _elsewhere(c, layout.stem(root))[1]]
         gone = {key(table, r) for r in rows}
         if rows and (why := clash(table, [r for r in c.of(table, layout.stem(root))
                                           if key(table, r) not in gone])):

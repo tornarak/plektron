@@ -1469,7 +1469,7 @@ def ruled(root, table: str, *rows: str, by: str = "model:a", status: str = "",
     """One table of a fixture's rulings, whole: each row its key and answer cells. A model's
     row, `proposed`, has been read over by a coordinator. Held to what the database would
     take, which the fixture has none of (`conftest.RULED`). A dictionary row may leave out
-    its `tags`."""
+    its `tags`, and leaves out its `same_as`."""
     from conftest import RULED
 
     from harness import rulings, rulings_db
@@ -1479,7 +1479,11 @@ def ruled(root, table: str, *rows: str, by: str = "model:a", status: str = "",
     tail = [by, {"ratified": "ed", "proposed": "model:c"}.get(status, status), note]
     def cells(row: str) -> list[str]:
         out = row.split("|")
-        return [*out[:2], "", *out[2:]] if table == "dictionary" and len(out) == 4 else out
+        if table != "dictionary":
+            return out
+        if len(out) == 4:
+            out.insert(2, "")
+        return [*out[:3], "", *out[3:]] if len(out) == 5 else out
     got = [dict(zip(cols, [nfd(c.strip()) for c in [*cells(r), *tail]], strict=True))
            for r in rows]
     for r in got:

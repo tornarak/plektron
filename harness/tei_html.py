@@ -1275,6 +1275,9 @@ class Renderer:
         if r["status"] == "confirmed":
             label, title = sp, (f"The Chukchee prints this word as {r['spelling']} "
                                 f"({pages}). Linked by the editor.")
+        elif r["status"] == "linked":
+            label, title = sp, (f"The Chukchee prints this word as {r['spelling']} "
+                                f"({pages}). Linked by a model, checked by no one.")
         elif r["status"] == "exact":
             label, title = sp, (f"The Chukchee prints this word as {r['spelling']} "
                                 f"({pages}). Matched by rule, not yet confirmed.")

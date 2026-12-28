@@ -57,6 +57,8 @@ def _expanded(root: Path, table: str, given: dict[str, str], r: dict,
         if table == "dictionary" and c == "word":
             own = unicodedata.normalize("NFD", v)
             out[c] = own if not v or (typed and key_of(own, root)) else form(root, v)
+        elif table == "dictionary" and c == "same_as":
+            out[c] = db.same_word(root, v) if v else ""
         elif c not in ("lang", "pattern", "entity", "seen"):
             e = expand(v, root, allowed=v if typed else " ".join(str(x) for x in r.values()))
             if e.refused:

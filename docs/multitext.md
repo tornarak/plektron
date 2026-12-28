@@ -312,6 +312,10 @@ another notation". `see:` points between entries without claiming they are one
 word, and widening it would make one field mean two things on the card. The
 *Chukchee* card derives the inverse, as it does for `see:`.
 
+**A model links in the dictionary** (the editor, 2026-12-27): a *Materials* row's `same_as`
+names *The Chukchee*'s word, judged by what the two mean, and brings its meaning; the English
+sets it *linked*, at `#llm`, behind the editor's own link and ahead of the rule.
+
 **The English shows every form's counterpart, by rule** (the editor,
 2026-12-23). After a Chukchi form's first occurrence on a page, the English
 sets its spelling in *The Chukchee*'s notation (`counterpart.reading`),

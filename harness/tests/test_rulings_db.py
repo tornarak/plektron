@@ -886,3 +886,58 @@ def test_a_row_is_named_in_either_unicode_form(book):
     assert run(book, "withdraw", "language", unicodedata.normalize("NFC", form),
                "--by", "ed", "--commit") == 0
     assert db.read(book, "language") == []
+
+
+THERE = "| form | word | tags | same_as | gloss | description | note |\n"
+
+
+@pytest.fixture
+def pair(book):
+    """Two books that print the same page. The first says *keˊlet* are spirits."""
+    other = book.parent / "two"
+    shutil.copytree(book, other)
+    (other / "project.json").write_text('{"stem": "second", "native_langs": ["ckt"]}')
+    for p in (other / "gt").rglob("chukchi-*"):
+        p.rename(p.with_name(p.name.replace("chukchi", "second")))
+    assert add(book, SPIRITS, THERE + "| ke'let | | | | spirits | | |") == 0
+    assert add(other, SPIRITS) == 0
+    return book, other
+
+
+def test_a_word_of_another_book_is_the_same_word_and_each_says_so(pair):
+    from harness.rulings import dictionary, gloss_line, in_short, meaning
+    from harness.web import stores as web
+    book, other = pair
+    assert add(other, THERE + "| ke'let | | | chukchi:ke'let | | | |") == 0
+    assert rows(other, "dictionary")[nfd("keˊlet")]["same_as"] == "chukchi:" + nfd("keˊlet")
+    held = dictionary(other)
+    m = meaning(held, nfd("keˊlet"))
+    assert (gloss_line(held, m), in_short(m)) == (nfd("keˊlet in chukchi (“spirits”)"), "“spirits”")
+    assert run(other, "change", batch(other, THERE + "| ke'let | | | chukchi:ke'let | spirits, went | | |"),
+               "--by", A, "--commit") == 0
+    held = dictionary(other)
+    assert gloss_line(held, held[nfd("keˊlet")]) == nfd("“spirits, went” — keˊlet in chukchi (“spirits”)")
+    there, = web.elsewhere(other, nfd("keˊlet"))
+    back, = web.elsewhere(book, nfd("keˊlet"))
+    assert (there["form"], there["means"]) == (nfd("keˊlet"), "“spirits”")
+    assert (back["title"], back["form"], back["means"]) == ("second", nfd("keˊlet"), "“spirits, went”")
+
+
+def test_what_cannot_be_the_same_word_is_refused(pair, capsys):
+    book, other = pair
+    def refused(root, row: str, why: str, verb: str = "add") -> None:
+        capsys.readouterr()
+        assert run(root, verb, batch(root, THERE + row), "--by", A, "--commit") == 1
+        assert why in capsys.readouterr().out
+    refused(other, "| ke'let | | | ke'let | | | |", "named by the book")
+    refused(other, "| ke'let | | | second:ke'let | | | |", "named by the book")
+    refused(other, "| ke'let | | | chukchi:Ke'let | | | |", "has no row in that book")
+    assert add(book, THERE + "| Ke'let | ke'let | | | | | |") == 0
+    refused(other, "| ke'let | | | chukchi:Ke'let | | | |", "there a spelling of")
+    assert add(other, THERE + "| ke'let | | | chukchi:ke'let | | | |") == 0
+    refused(other, "| Ke'let | ke'let | | chukchi:ke'let | | | |", "a spelling is the same word")
+    refused(book, "| ke'let | | | second:ke'let | spirits | | |", "is the same word as", "change")
+    assert run(book, "withdraw", "dictionary", "Ke'let", "--by", A, "--commit") == 0
+    capsys.readouterr()
+    assert run(book, "withdraw", "dictionary", "ke'let", "--by", A, "--commit") == 1
+    assert "the same word as another" in capsys.readouterr().out

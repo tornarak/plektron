@@ -37,7 +37,9 @@ under `word`, and sometimes `hyphen`. Each entry under `word` is a **word**, wit
 - `occurrences`: `page`, `line` (an `@ID`), `chapter`, `spelling`, `text` (the line with
   two either side, ` / ` between them, every native form in it as `{key}`), and **`said`:
   what the page's reader, with the scan open, noted the page as saying of it there**;
-- `alike`, the dictionary words spelt much like it.
+- `alike`, the dictionary words spelt much like it;
+- `elsewhere`, where another book by the same author prints a word that may be this one: its
+  `same_as`, `how` near it is, what it `means` there and a line of it.
 
 So a word needs one of three things: **a language and a meaning**, where `lang` is blank;
 **a meaning**, where `lang` is there and the rest is blank; or **a second look**, where
@@ -260,6 +262,19 @@ are blank, but where the book gives it a meaning beyond that: `ireˊlɪt`, `#plu
   `dative` `allative` `ablative` `locative` `instrumental` `comitative` `essive`
   `vocative` `dual` `plural`.
 
+**A word another book has is filed under that book's** (the editor, 2026-12-27): `Кы́ткаw`
+has `chukchi:kI'tkaw` for its `same_as`, and the page says what it means there, "ransom". Ask
+of each of its `elsewhere`; `exact` is likely the word, `near` may be chance, `part` is a
+compound that shares a piece and is never the same word.
+
+- It is one word where the two books' meanings can be one word's. A second meaning is no
+  bar, and is then given here: `вере́тірђын` is "voluntary death", there “single fight”.
+- **`gloss` keeps this book's own words, and `description` only what the other book's
+  meaning does not say.** A Russian gloss then needs no English of yours, unless it says
+  something else than the other book does, or the other book says nothing.
+- A plural goes to the other book's plural where it has one. A spelling (`word`, no tag) has
+  no `same_as`: its word does.
+
 **A capitalised form with a sense of its own says it**, tied to its word all the same:
 `Eˊñeñ`, of the word `eˊñeñ`, is `God (of Christianity)`. Otherwise give the variant's row
 only `word`; its gloss is the headword's, and the headword's row carries the gloss. Where you name a word, put the evidence in the
@@ -326,11 +341,11 @@ its tables; leave out a table you have no row for:
     |---|---|---|
     | c^au'c^u | ckt | "the Chukchee word" |
 
-    | form | word | tags | gloss | description | note |
-    |---|---|---|---|---|---|
-    | c^au'c^u |  |  | rich in reindeer |  |  |
-    | Kuku'lpi_n | Kuku'lpin |  |  |  |  |
-    | ke'let | ke'le_ | #plural |  |  |  |
+    | form | word | tags | same_as | gloss | description | note |
+    |---|---|---|---|---|---|---|
+    | c^au'c^u |  |  |  | rich in reindeer |  |  |
+    | Kuku'lpi_n | Kuku'lpin |  |  |  |  |  |
+    | ke'let | ke'le_ | #plural |  |  |  |  |
 
     | line | form | lang | note |
     |---|---|---|---|

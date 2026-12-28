@@ -148,6 +148,11 @@ def of(book: Book, table: str, r: dict) -> list[str]:
         said += [_at(h) for h in book.standing(r["form"])]
         if r.get("word"):
             said += [f"{r['word']}, {_at(h)}" for h in book.standing(r["word"], 1)]
+        if r.get("same_as"):
+            from .rulings_db import root_of
+            stem, _, form = r["same_as"].partition(":")
+            said.insert(0, f"{r['same_as']}, " + next((_at(h) for h in Book(
+                root_of(book.root, stem)).standing(form, 1)), "which its book does not print"))
         return list(dict.fromkeys(said))[:most]
     if table == "hyphen":
         return [_at(h) for h in book.standing(r["word"])] + book.halves(r["word"])
