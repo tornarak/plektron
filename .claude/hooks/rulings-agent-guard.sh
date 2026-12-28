@@ -1,16 +1,20 @@
 #!/bin/bash
-# PreToolUse guard for the two agents that write rulings off the text: `layout` and `word`,
-# named by the first argument. Frontmatter hook, so nothing here constrains any other session.
+# PreToolUse guard for the agents that write rulings off the text: `layout`, `word` and
+# `entry`, named by the first argument. Frontmatter hook, so nothing here constrains any other session.
 #
 #   1. THE BASH SURFACE IS AN ALLOWLIST, its own batch and what reads the text.
 #      One plain command.
 #   2. ONE WRITE TARGET: the batch files, scratch/rulings/*.md. The database is entered
-#      only through `ruling add`, which checks the batch and takes it whole or not at all.
-#   3. --commit ONLY ON `ruling add`. A row already there is another's answer: `ruling
+#      only through `ruling add`, and the entries through `entity add`, which check the
+#      batch and take it whole or not at all.
+#   3. --commit ONLY ON THAT ONE COMMAND. A row already there is another's answer: `ruling
 #      change` is the word agent's to try and the session's to write.
 #   4. A MODEL NAMES ITSELF. The database reads `--by ed` as the editor's yes.
 #   5. THE TEXT IS READ THROUGH ITS VERBS, with the errata in, and the scan only as the
 #      pictures `reading zoom` cuts, which are the layout agent's alone.
+#
+#   6. THE ENTRY AGENT KEEPS TO THE WORKSPACE IT CLAIMED IN: its first `ruling claim` says
+#      which, and another copy's entries would answer its questions for it.
 #
 # What this hook CANNOT check: which pages are this agent's, or that a row is right.
 
@@ -30,15 +34,28 @@ case "$WHO" in
           SAID='text show|grep, reading zoom, ruling claim|add|about|list, verbs show' ;;
   word)   VERBS='(text (show|grep)|reading lookup|entity (list|show)|ruling (claim|add|change|query|about|list)|verbs show)'
           SAID='text show|grep, reading lookup, entity list|show, ruling claim|add|change|query|about|list, verbs show' ;;
-  *) echo "Blocked: this guard is called as 'rulings-agent-guard.sh layout' or '… word'." >&2; exit 2 ;;
+  entry)  VERBS='(text (show|grep)|reading lookup|find authority|entity (list|show|add)|ruling (claim|query|about|list)|verbs show)'
+          SAID='text show|grep, reading lookup, find authority, entity list|show|add, ruling claim|query|about|list, verbs show' ;;
+  *) echo "Blocked: this guard is called as 'rulings-agent-guard.sh layout', '… word' or '… entry'." >&2; exit 2 ;;
 esac
+ADDS='ruling add'; [ "$WHO" = entry ] && ADDS='entity add'
+
+# The workspace an entry agent claimed its batch in, by whoever is asking.
+WS="${TMPDIR:-/tmp}/plektron-entry-agent-$(printf '%s' "$INPUT" | jq -r '.agent_id // .session_id // "nobody"' | tr -cd 'A-Za-z0-9_-')"
+workspace() { (cd "${CLAUDE_PROJECT_DIR:-.}" && realpath -m -- "$1/..") ; }
 
 case "$TOOL" in
   Read)
     P=$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // empty')
     case "$P" in *..*) ;;
       */scratch/rulings/*.md|scratch/rulings/*.md) allow "rulings agent reading its batch" ;;
-      */edition/entities/*.md) [ "$WHO" = word ] && allow "word agent reading an entity" ;;
+      */edition/entities/*.md)
+        [ "$WHO" = word ] && allow "word agent reading an entity"
+        if [ "$WHO" = entry ] && [ -s "$WS" ]; then
+          case "$(cd "${CLAUDE_PROJECT_DIR:-.}" && realpath -m -- "$P")" in
+            "$(cat "$WS")"/edition/entities/*) allow "entry agent reading an entity" ;;
+          esac
+        fi ;;
       */review/*.png) [ "$WHO" = layout ] && allow "layout agent looking at a zoom" ;;
     esac
     echo "Blocked: you read your batch files in scratch/rulings/, and the text through 'uv run harness text show PP-NNN --root …', which has the corrections in. If something you genuinely need is outside that, say so in your report." >&2
@@ -50,7 +67,7 @@ case "$TOOL" in
       *..*) ;;
       "$CLAUDE_PROJECT_DIR"/scratch/rulings/*.md|scratch/rulings/*.md) allow "rulings agent writing its batch" ;;
     esac
-    echo "Blocked: you write your batch, scratch/rulings/ROUND-$WHO-KK.md, and nothing else. It goes into the database with 'uv run harness ruling add', which checks it first. An error in the text or the zones goes in your report." >&2
+    echo "Blocked: you write your batch, scratch/rulings/ROUND-$WHO-KK.md, and nothing else. It goes in with 'uv run harness $ADDS', which checks it first. An error in the text or the zones goes in your report." >&2
     exit 2 ;;
 esac
 
@@ -90,9 +107,25 @@ if printf '%s' "$COMMAND" | grep -qE "^uv run harness $VERBS( |\$)"; then
   fi
   case "$COMMAND" in
     *--commit*)
-      printf '%s' "$COMMAND" | grep -qE '^uv run harness ruling add ' \
-        || { echo "Blocked: --commit is yours only on 'ruling add'. A change to a row that is there goes in ROUND-$WHO-KK-change.md, tried without --commit; whoever sent you writes it." >&2; exit 2; } ;;
+      printf '%s' "$COMMAND" | grep -qE "^uv run harness $ADDS " \
+        || { echo "Blocked: --commit is yours only on '$ADDS'. A change to a row that is there goes in ROUND-$WHO-KK-change.md, tried without --commit; whoever sent you writes it." >&2; exit 2; } ;;
   esac
+  if [ "$WHO" = entry ] && ! printf '%s' "$COMMAND" | grep -qE '^uv run harness verbs '; then
+    ROOTS=$(printf '%s' "$COMMAND" | grep -oE -- '--root[= ]+[^ ]+' | sed -E 's/^--root[= ]+//')
+    if [ "$(printf '%s\n' "$ROOTS" | grep -c .)" != 1 ] || printf '%s' "$ROOTS" | grep -q "[\"'\\\\]"; then
+      echo "Blocked: name your book once in every command, --root ROOT, as your prompt spells it." >&2
+      exit 2
+    fi
+    HERE=$(workspace "$ROOTS")
+    if [ ! -s "$WS" ]; then
+      printf '%s' "$COMMAND" | grep -qE '^uv run harness ruling claim ' \
+        || { echo "Blocked: take your batch first, with the 'ruling claim' in your prompt." >&2; exit 2; }
+      printf '%s\n' "$HERE" > "$WS"
+    elif [ "$HERE" != "$(cat "$WS")" ]; then
+      echo "Blocked: your batch is of the book under $(cat "$WS"), and what you read and write is there." >&2
+      exit 2
+    fi
+  fi
   allow "rulings agent running a verb from its closed surface"
 fi
 

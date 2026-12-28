@@ -8,6 +8,7 @@ import pytest
 from conftest import write_project
 
 from harness import entities as E
+from harness.entity_file import EntryFile, approve_text
 
 REPO = Path(__file__).resolve().parent.parent.parent
 PROJECT = REPO / "jesup" / "bogoras-chukchi"
@@ -254,8 +255,9 @@ def test_a_collision_counts_the_row_that_links_by_rule(tmp_path):
 def test_approving_reads_the_head_and_leaves_the_gloss_alone(tmp_path):
     root = write_project(tmp_path / "repo")
     text = ("# place:markova — Markova\n\n- by: ed\n- review:mz\n\n## aliases\n\n"
+            "| form | lang | auto | note |\n|---|---|---|---|\n\n"
             "## gloss\n\n- by: ed\n- review: mz\nis how a draft says it.\n")
-    assert E.approve_text(text, root) == text.replace(
+    assert approve_text(text, root) == text.replace(
         "- by: ed\n- review:mz\n", "- by: ed\n- review: ed\n", 1)
 
 
@@ -304,7 +306,7 @@ def test_a_spelling_is_approved_only_where_its_entry_is():
 
 def test_approving_from_one_book_leaves_anothers_spellings_as_they_stood(tmp_path):
     root = write_project(tmp_path / "repo")
-    rec = E.parse(E.approve_text(TWO_TEXTS, root))
+    rec = E.parse(approve_text(TWO_TEXTS, root))
     assert (rec["by"], rec["review"]) == ("model:a", "ed")
     assert {t["form"]: (t["by"], t["review"]) for t in rec["aliases"]} == {
         "Kolyma": ("model:a", "ed"), "Kalyma": ("ed", "ed"), "Колыма": ("model:a", "mz")}
@@ -324,7 +326,7 @@ def test_a_models_spelling_on_an_approved_entry_says_so(tmp_path):
     assert "| Markovo | | yes | | model:a | mz |" in p.read_text(encoding="utf-8")
     idx = E.alias_index(E.load(tmp_path))
     assert {f: E.rank_of(c) for f, c in idx.items()} == {"Markova": "#mz", "Markovo": "#llm"}
-    assert E.approve_text(p.read_text(encoding="utf-8"), tmp_path).count("| model:a | ed |") == 1
+    assert approve_text(p.read_text(encoding="utf-8"), tmp_path).count("| model:a | ed |") == 1
 
 
 def test_a_cards_account_is_approved_once_and_by_its_head(tmp_path):
@@ -338,9 +340,9 @@ def test_a_cards_account_is_approved_once_and_by_its_head(tmp_path):
             "- members: person:twin-a person:twin-b\n\n"
             "## forms\n\n| form | lang |\n|---|---|\n| Twin | |\n\n## gloss\n\n"
             "- by: ed\n- review: mz\nis how a draft says it.\n")
-    assert E.approve_text(text, tmp_path) == text.replace(
+    assert approve_text(text, tmp_path) == text.replace(
         "- by: ed\n- review: mz\n", "- by: ed\n- review: ed\n", 1)
-    assert E.approve_text(E.approve_text(text, tmp_path), tmp_path) == E.approve_text(text, tmp_path)
+    assert approve_text(approve_text(text, tmp_path), tmp_path) == approve_text(text, tmp_path)
     entry(tmp_path, "person:twin-a")
     entry(tmp_path, "person:twin-b")
     card = tmp_path / "edition" / "entities" / "disambig" / "twin.md"
@@ -527,61 +529,36 @@ def test_the_once_count_is_the_callers_and_spans_the_whole_page():
     assert len(first) == 1 and second == []
 
 
-# --------------------------------------------------- setting a field in place
+# ------------------------------------------------- an entry's file, changed in parts
 
-def test_a_field_that_exists_is_replaced_where_it_stands():
-    from harness.cli._entity import _set_field
-
-    text = ("# place:x — X\n\n- by: ed\n- review: ed\n"
-            "- within: place:y\n- geo: 1.0 2.0\n- link: wikidata:Q1\n\n"
-            "## gloss\n\nx\n")
-    got = _set_field(text, "geo", "3.0 4.0")
-    assert "- geo: 3.0 4.0\n- link:" in got
-    assert got.count("- geo:") == 1
+def test_a_file_is_written_back_as_it_stood():
+    assert EntryFile.read(TWO_TEXTS).text() == TWO_TEXTS
 
 
-def test_a_field_that_is_missing_is_inserted_where_the_scaffold_puts_it():
-    from harness.cli._entity import FIELD_ORDER, _set_field
+def test_a_field_is_set_where_it_stood_or_in_its_place():
+    e = EntryFile.read(TWO_TEXTS.replace("- review: mz\n", "- review: mz\n- geo: 1.0 2.0\n"
+                                         "- link: wikidata:Q1\n", 1))
+    e.set("geo", "watershed:anadyr", "marine:chaun-bay")
+    e.set("within", "land:chukotka")
+    assert [k for k, _ in e.fields] == ["by", "review", "within", "geo", "geo", "link"]
+    assert E.geo_shapes(E.parse(e.text())) == ["watershed:anadyr", "marine:chaun-bay"]
+    e.set("geo")
+    assert "geo" not in dict(e.fields)
 
-    text = ("# place:x — X\n\n- by: ed\n- review: ed\n"
-            "- link: wikidata:Q1\n\n## gloss\n\nx\n")
-    got = _set_field(text, "geo", "watershed:anadyr")
-    fields = [line[2:].split(":")[0] for line in got.splitlines()
-              if line.startswith("- ")]
-    assert fields == ["by", "review", "geo", "link"]
-    assert fields == sorted(fields, key=FIELD_ORDER.index)
 
-
-def test_a_field_is_never_written_into_the_gloss():
+def test_a_line_of_the_description_is_no_field():
     """`- foo: bar` below a `##` is prose."""
-    from harness.cli._entity import _set_field
-
-    text = ("# place:x — X\n\n- by: ed\n- review: ed\n- since: 1-021\n\n"
-            "## gloss\n\n- authority: this is prose\n")
-    got = _set_field(text, "authority", "k")
-    head, _, gloss = got.partition("## gloss")
-    assert "- authority: k" in head
-    assert "- authority: this is prose" in gloss
+    e = EntryFile.read(TWO_TEXTS.replace("(unwritten)", "- authority: this is prose"))
+    e.set("authority", "k")
+    head, _, gloss = e.text().partition("## gloss")
+    assert "- authority: k\n" in head and "- authority: this is prose" in gloss
 
 
-def test_a_set_field_round_trips_through_the_parser(tmp_path):
-    """`locate` re-parses before it writes, so a bad value never reaches the file."""
-    from harness.cli._entity import _set_field, _set_lines
-
-    p = entry(tmp_path, "place:x", extra="- within: place:y\n")
-    base = p.read_text(encoding="utf-8")
-    assert E.geo_points(E.parse(_set_field(base, "geo", "66.0 -170.0"))) \
-        == [(66.0, -170.0)]
-
-    # `_set_field` replaces a single line; a union of members needs `_set_lines`.
-    got = _set_lines(base, "geo", ["watershed:anadyr", "marine:chaun-bay"])
-    assert E.geo_shapes(E.parse(got)) == ["watershed:anadyr", "marine:chaun-bay"]
-    assert E.geo_shapes(E.parse(_set_lines(got, "geo", ["marine:chaun-bay"]))) \
-        == ["marine:chaun-bay"], "it replaces the run rather than appending"
-
-    # A member that is neither two degrees nor a `kind:slug`.
-    with pytest.raises(E.Malformed, match="three things"):
-        E.parse(_set_field(base, "geo", "somewhere near the river"))
+def test_reading_an_entry_marks_only_what_the_reader_did_not_write():
+    e = EntryFile.read(TWO_TEXTS)
+    e.read_by("model:b", "chukchi", lambda by, review: review == "mz" and by != "model:b")
+    assert {t["form"]: (t["by"], t["review"]) for t in E.parse(e.text())["aliases"]} == {
+        "Kolyma": ("model:a", "model:b"), "Kalyma": ("ed", "ed"), "Колыма": ("model:a", "mz")}
 
 
 # ---------------------------------------------------------------- renaming

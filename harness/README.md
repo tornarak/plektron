@@ -389,6 +389,9 @@ naming the question, which a ruling answers. The provenance stamp is
 `<appInfo><application>` (`provenance.tei_appinfo`), an element rather than a
 comment so that XPath, the schema and `tei validate` can see it.
 
+**`entity_file.py`** — one entry's file in parts, and the only writer of one: `EntryFile` is read,
+changed and written back with the rest as it stood. What a file means stays `entities.parse`'s.
+
 **`entities.py`** — the encyclopedia store, and the one matcher over it. Parses
 `edition/entities/<class>/<slug>.md` on the caption store's old pattern (heading-sliced, NFD on
 read, absence is `{}`); an identity is `class:slug` and lives twice, as the
@@ -1269,7 +1272,8 @@ row's rank, or `none`, left bare. Keyed as an override is, by line `@ID`
 and form; `validate` re-derives a link at `#llm` or `#gt` from its row.
 
 **The rulings step** is `questions.py`, what the text leaves open (`ruling open`), with
-`unlisted.py`, the names no entry covers;
+`unlisted.py`, the names no entry covers, and `entity_batch.py`, what an entry agent is handed of
+them and files;
 `rounds.py`, those questions cut into batches, claimed, and read over row by row;
 `evidence.py`, the places in the book a row rests on; `answers.py`, the editor's answer in any
 table; `rulings_twice.py`, the share ruled again; and `cards.py`, a question as the rulings

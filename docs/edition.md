@@ -185,8 +185,7 @@ other. That cost two things a class is for.
   strait is exactly that, and has nowhere else to go.
 
 **Which class a thing earns, its alias modes and its gloss are
-`.claude/skills/curate-entities/`'s** — the entry contract, loaded by whoever
-writes one. One consequence of its per-class rule is recorded here because it is
+`.claude/agents/entry-agent.md`'s** — the entry contract, whoever writes one. One consequence of its per-class rule is recorded here because it is
 the view's: an entry per class (`river:anadyr`, `place:anadyr`) is what ended the
 shadowing in the reading view, where the town and the river had shared the head
 token `anadyr` and only one of them could be reached.
@@ -248,8 +247,8 @@ forbids that around a common noun: "a `<name>` around a common noun invents a wh
 entity that is not there". `taxon:` has no name-type and links through `<rs>`, which
 asserts only that this string refers to that entity. That is why the folk groups
 (*eagle*, *seaweed*, [[taxon:pisces]], [[taxon:lichenes]]) live here and not there;
-where on the tree they hang, and when a rank earns an entry at all, is the
-curate-entities skill's.
+where on the tree they hang is the entry agent's contract, and when a rank earns an
+entry at all is the curate-entities skill's.
 
 ### `sky:` — stars, constellations, the Milky Way
 
@@ -746,7 +745,7 @@ what a citation is.** `Wrangell, p. 338` is the book. `In conversation with
 Wrangell` (1-036) is the man.
 
 A `person:` entry is earned by the book narrating the man, not by citing him
-(the curate-entities skill's rule), so an author the book only ever quotes has
+(the entry agent's rule), so an author the book only ever quotes has
 no person entry, and the bare surname is then one entry's alone and links by
 the ordinary rule.
 
@@ -992,7 +991,7 @@ run-in depths in small caps and italics.
 
 | act | who | how |
 |---|---|---|
-| propose an entry | a model, or the coordinator | `entity new --by model:NAME` |
+| propose an entry | the entry agent, or whoever else | `entity add --by model:NAME`, `entity new` |
 | approve one | a human | `entity approve --commit`, or the browser |
 | amend an existing entry | a human | by hand, or the browser |
 | name a form in any of these | whoever writes | its key, `{key}`, which is what the file keeps; a page shows the form |
@@ -1013,7 +1012,7 @@ Until the mentions block existed, a gloss was the only thing on the card that
 said anything, so the glosses grew to carry the explaining — which is how an
 apparatus store starts editorializing. The card now lists where the entity
 occurs, with the prose either side, out of the corpus itself, and what a gloss
-is for once that is true is the curate-entities skill's §3.
+is for once that is true is the entry agent's to know (`.claude/agents/entry-agent.md`).
 
 ### Mentions on the card
 

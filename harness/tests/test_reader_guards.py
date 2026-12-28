@@ -620,6 +620,55 @@ def test_a_rulings_agent_writes_its_batch_and_nothing_else():
             blocked(who, "Read", file_path=p)
 
 
+ENTRY = (RULINGS_GUARD, "entry")
+
+
+@pytest.fixture
+def entry_agent(tmp_path, monkeypatch):
+    """An entry agent with its batch, whose guard remembers where in a folder of the test's."""
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
+    allowed(ENTRY, "Bash", command=f"uv run harness ruling claim e1 entry {ROOT}")
+
+
+@pytest.mark.parametrize("cmd", [
+    f"uv run harness entity list --class place {ROOT}",
+    f"uv run harness entity show place:uelen {ROOT}",
+    f"uv run harness entity add scratch/rulings/e1-entry-01.md --by model:x --round e1 --commit {ROOT}",
+    f"uv run harness text grep Kolyma {ROOT}",
+    f"uv run harness find authority Wrangell {ROOT}",
+    "uv run harness text show 1-038 --root jesup/bogoras-materials",       # the same workspace
+    "uv run harness verbs show entity add",
+])
+def test_an_entry_agent_s_surface_runs_without_a_prompt(entry_agent, cmd):
+    allowed(ENTRY, "Bash", command=cmd)
+
+
+@pytest.mark.parametrize("cmd", [
+    f"uv run harness ruling add scratch/rulings/e1-entry-01.md --by model:x --commit {ROOT}",
+    f"uv run harness entity new place:x --name X --by model:x --commit {ROOT}",
+    f"uv run harness entity approve place:uelen --commit {ROOT}",
+    f"uv run harness entity add scratch/rulings/e1-entry-01.md --by ed --commit {ROOT}",
+    "uv run harness entity show place:uelen --root /tmp/other/jesup/bogoras-chukchi",
+    f"uv run harness entity show place:uelen {ROOT} --root /tmp/other/jesup/bogoras-chukchi",
+    "uv run harness entity show place:uelen --root 'jesup/bogoras-chukchi'",
+    "uv run harness entity show place:uelen",
+])
+def test_an_entry_agent_files_its_batch_in_its_own_book(entry_agent, cmd):
+    blocked(ENTRY, "Bash", command=cmd)
+
+
+def test_an_entry_agent_reads_the_entries_beside_its_own_book(entry_agent):
+    allowed(ENTRY, "Read", file_path=str(REPO / "jesup/edition/entities/place/uelen.md"))
+    blocked(ENTRY, "Read", file_path="/tmp/other/jesup/edition/entities/place/uelen.md")
+    blocked(ENTRY, "Write", file_path=str(REPO / "jesup/edition/entities/place/uelen.md"))
+
+
+def test_an_entry_agent_takes_its_batch_first(tmp_path, monkeypatch):
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
+    blocked(ENTRY, "Bash", command=f"uv run harness entity show place:uelen {ROOT}")
+    blocked(ENTRY, "Read", file_path=str(REPO / "jesup/edition/entities/place/uelen.md"))
+
+
 def test_only_the_layout_agent_looks_at_a_zoom():
     zoom = "jesup/bogoras-chukchi/review/3-109/zoom/l49.png"
     allowed(LAYOUT, "Read", file_path=zoom)

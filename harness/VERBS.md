@@ -1654,22 +1654,23 @@ first one's database.
 ```
 
 ### ruling queue ROUND [REF ...]
-**Does** cuts the open questions of these pages into batches for a new round of agents, and prints on stderr the prompt to send to each, one text for every agent of a kind. A `layout` batch is a run of about 20 pages, never parted at a turn that is asked about; a `word` batch is at most 20 words with every line each stands on, the hyphens shared out among them; both are kept short enough to be printed whole.
+**Does** cuts the open questions of these pages into batches for a new round of agents, and prints on stderr the prompt to send to each, one text for every agent of a kind. A `layout` batch is a run of about 20 pages, never parted at a turn that is asked about; a `word` batch is at most 20 words with every line each stands on, the hyphens shared out among them; an `entry` batch is at most 20 names, those that may be one thing kept together, each with every line it stands on, and lines whose name several entries have. All are kept short enough to be printed whole, but for a name with very many lines.
 **Reads** what `ruling open` reads. **Writes** with `--commit`: `review/_rounds/ROUND/`, ignored, and the round in the database. **Exit** 0; 1 where the round is queued already.
 **Note** **the batches are kept as they were cut**, so an agent may start at any time and has the questions it was meant to have. A question that another round has waiting or out is left to it, and counted on stderr. Any number of rounds may run at once.
 ```
 --what TEXT  what the round is sent to do (required)
+--agent {layout,word,entry}  which agents the round is for; may be given twice. `entry` goes after `word`, since it starts from what a word is said to mean, and is told on stderr how many have no meaning yet [layout and word]
 --by WHO     whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
 --all        every page with a text, and every leaf with a caption
 --commit     open the round and queue it; report otherwise
 --root --json --toon --pager
 ```
 
-### ruling claim ROUND {layout|word}
+### ruling claim ROUND {layout|word|entry}
 **Does** takes the round's next batch, for the agent that runs it, and prints it whole: the file its rows are written in, the command that puts them in the database, and its questions, by kind. Every native form is named by its key.
 **Reads** and **Writes** `review/_rounds/ROUND/`. **Exit** 0; 1 where every batch is taken.
 ```
-AGENT  layout, word
+AGENT  layout, word, entry
 --root --json --toon --pager
 ```
 
@@ -1685,13 +1686,13 @@ AGENT  layout, word
 ```
 
 ### ruling review [ROUND]
-**Does** a coordinator's reading of what a round wrote, row by row. Without `--answers`, hands over the next rows nobody has read, each with what it says and `at`, the places in the book it rests on: where its quote stands, and up to three places the form does. The doubtful come first, `look` saying why: a language left undetermined, a form tied to another as its spelling, a `ckt` ruling on a form with a letter rare among forms ruled Chukchee or beside another people's name, a quote more than three rows share. Questions, not verdicts.
+**Does** a coordinator's reading of what a round wrote, row by row. Without `--answers`, hands over the next rows nobody has read, each with what it says and `at`, the places in the book it rests on: where its quote stands, and up to three places the form does. The doubtful come first, `look` saying why: a language left undetermined, a form tied to another as its spelling, a `ckt` ruling on a form with a letter rare among forms ruled Chukchee or beside another people's name, a quote more than three rows share. Questions, not verdicts. The entries and spellings the round filed (`entity add`) come first, as `entry` and `spelling` rows: an entry with its spellings, and up to eight of the `lines` they stand on.
 With `--answers`, takes in the coordinator's file, all of it or none:
 - `table | row | says`: `right`, or `drop` to take the row out;
-- a row that should say something else, in a table of its own kind (`ruling add` has the headers): it replaces the one there, and is read;
+- a row that should say something else, in a table of its own kind (`ruling add` has the headers): it replaces the one there, and is read; for an entry or a spelling, one of `entity add`'s tables with the columns that change;
 - `about | named | answer | note`, a doubt: the row is left for the editor, and is read.
 
-**Reads** the database, the book's text. **Writes** the database, with `--commit`. **Exit** 0; 1 where an answer is refused, and then none is taken in; 2 for `--by ed`, whose yes is `ruling answer`.
+**Reads** the database, `edition/entities/`, the book's text. **Writes** the database and the entries, with `--commit`. **Exit** 0; 1 where an answer is refused, and then none is taken in: `drop` of an entry something points to, or of an approved one, is; 2 for `--by ed`, whose yes is `ruling answer`.
 **Note** **a row nobody names stays unread**: nothing marks a round, or a table, at once. Nothing waits for it either, since an unread row is on the page meanwhile at `#llm`, and reading it over raises no rank. Nobody is handed, or may pass, a row they wrote; a coordinator on the model the agents ran on gives its name a suffix (`model:NAME/reads`). Never run by a dispatched agent.
 ```
 --by WHO        who is reading, `model:NAME`. Nobody is handed a row they wrote (required)
@@ -1978,11 +1979,12 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 **Does** every entry — id, who wrote it and who has read it, canonical name, alias and auto-alias counts. Unapproved first: the list is read as a worklist more often than as a census.
 **Reads** `edition/entities/`. **Writes** — **Exit** 0.
 ```
+--class {person,people,place,land,water,river,animal,being,event,sky,taxon,institution,source,disambig}  only the entries of this class [all]
 --root --json --toon --pager
 ```
 
 ### entity show ID...
-**Does** whole records, aliases included; the gloss is left to the file.
+**Does** whole records, aliases and gloss included, a native form in the gloss by its key.
 **Reads** `edition/entities/`. **Writes** — **Exit** 0.
 ```
 --root --json --toon --pager
@@ -2013,6 +2015,18 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 **Note** `clash` is a name an unapproved entry claims beside another. An approved claim stands and the other gives way; two unapproved ones link nothing.
 **Note** `position` is what nothing puts on the map: whatever sits in a part of the tree the atlas draws and has no `geo:` or `frame:`, and any place, land, water or river outside one. `wants` says what would settle it: something framed by its members, or a people inside its parent's extent, needs no coordinate of its own.
 **Note** `printed_name` is a spelling the book's bibliography gives a work and its entry has not: `Maydell, I` and `Maydell I` both, since the book sets both. A bare surname is not one, as it names the man as readily; `citations.py` links it on its page number. `also_names` says who else has the form, and `entity alias` adds it.
+
+### entity add FILE...
+**Does** files an agent's batch, whole or not at all: its new entries, its spellings of new and old ones, and the rulings beside them (`ruling add`'s tables), any of which may name an entry of the batch. The file's own two tables are `entry | name | within | part_of | authority | description` and `entry | spelling | auto | note`; a column may be left out. A spelling goes in this book's table, its `lang` what the form is ruled to be. Then says which spellings another entry has too, which is a question and no error.
+**Reads** the batch, `edition/entities/`, the book's text, the round's queue. **Writes** with `--commit`: `edition/entities/`, the rulings database, and in the round's folder what was made. No page: `tei generate` links them. **Exit** 0; 1 where anything is refused, and then nothing is written.
+**Note** refused: an entry that is there already, one with no spelling, a spelling the book prints on no line of its own, whatever `entity check` would find wrong afterwards, and with `--round`, a spelling at `yes` or `once` whose lines the batch did not show.
+**Note** any number may run at once: they queue at the lock the rulings database has.
+```
+--by WHO     whose entries these are: `model:NAME`, or `ed` (required)
+--round ID   the round this batch belongs to, which `ruling queue` opened [none]
+--commit     write it; report otherwise
+--root --json --toon --pager
+```
 
 ### entity approve ID...
 **Does** the editor's yes: `review: ed` on the entry and on every spelling this text sees, **and every page that licenses a link on is built again**. Another text's spellings keep the marks they had. **The human act**: what a rule links by these spellings goes from `#llm` to `#mz`.

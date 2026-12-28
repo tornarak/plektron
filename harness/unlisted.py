@@ -41,6 +41,7 @@ _PARTS = re.compile(r"[,;:!?)\]”»’][.,¹²³⁴-⁹⁰]*$")
 #: The classes whose names never stand without their capital.
 _PROPER = {c for c, kind in entities.ENTITY_CLASSES.items()
            if kind in ("anthroponym", "toponym", "hydronym")}
+_SUP = "¹²³⁰⁴⁵⁶⁷⁸⁹"
 _BRACKET = re.compile(r"[(\[“„«]")
 #: What makes a Russian word speech and no name (`обыскалъ-ли`), and a cry in any (`Га-га-га`).
 _SPEECH = re.compile(r".*-(?:же|ли|ка|то|бы|таки)|(\w{1,3})(?:-\1\w{0,2})+", re.I)
@@ -135,7 +136,8 @@ def _names(b: Block, hits: list[tuple[int, int]], w: _Words) -> Iterator[tuple[s
             run = []
         if named:
             run.append(t)
-            if not _PARTS.search(t.printed) and not (t.printed.endswith(".") and len(t.core) > 3):
+            if not _PARTS.search(t.printed) and not (
+                    t.printed.rstrip(_SUP).endswith(".") and len(t.core) > 3):
                 continue
             after = None
         else:

@@ -32,6 +32,7 @@ from ._common import (
     with_key,
 )
 
+AGENTS = ("layout", "word", "entry")
 _TABLES = click.Choice(tuple(db.TABLES))
 
 
@@ -65,6 +66,9 @@ def register(cli):
     arg(p, "round_", metavar="ROUND")
     refs_arg(p, all_="every page with a text, and every leaf with a caption")
     opt(p, "--what", required=True, metavar="TEXT", help="what the round is sent to do")
+    opt(p, "--agent", "agents", type=click.Choice(AGENTS), multiple=True,
+        help="which agents the round is for; may be given twice. `entry` goes after `word`, "
+        "since it starts from what a word is said to mean [layout and word]")
     by(p)
     commit(p, "open the round and queue it")
 
@@ -72,7 +76,7 @@ def register(cli):
                help="an agent's: take the round's next batch and print it whole, its questions "
                "and where their answers go. Exit 1 when every batch is taken")
     arg(p, "round_", metavar="ROUND")
-    arg(p, "agent", type=click.Choice(("layout", "word")))
+    arg(p, "agent", type=click.Choice(AGENTS))
 
     p = action(g, "reconcile", run_reconcile, section="The pass",
                help="what came back of a round: each batch waiting, out with an agent or back, "
@@ -90,7 +94,8 @@ def register(cli):
     p = action(g, "review", run_review, section="The pass",
                help="a coordinator's reading of what a round wrote. Bare, hands over the next "
                "rows nobody has read, the doubtful first, each with the places it rests on; "
-               "with --answers, takes in what the coordinator says of them. Each row is "
+               "with --answers, takes in what the coordinator says of them. An entry comes with its "
+               "spellings, and a spelling of an older entry by itself. Each row is "
                "answered by name: `right` or `drop` in a table of `table | row | says`, a row "
                "of its own table where it should say something else, a row of `doubt` where it "
                "is the editor's to say. A row nobody names stays unread. Never run by a "
@@ -377,11 +382,16 @@ def run_queue(a) -> int:
         if (folder(a.root, a.round_) / "queue.json").exists():
             raise NoRound(f"round {a.round_} is queued already: name another")
         with progress("asking") as tick:
-            got = cut(a.root, a.round_, page_refs(a) or Q.pages(a.root), a.by, tick)
+            agents = tuple(a.agents) or AGENTS[:2]
+            refs = page_refs(a) or Q.pages(a.root)
+            got = cut(a.root, a.round_, refs, a.by, tick, agents=agents)
         out(a, [{"batch": b["id"], "questions": sum(map(len, b["asks"].values())),
-                 **{k: len(b["asks"].get(k, ())) for k in
-                    ("band", "page_join", "note_runover", "compound", "word", "hyphen")}}
+                 **{k: len(b["asks"].get(k, ())) for k, v in Q.KINDS.items()
+                    if v.agent in agents}}
                 for b in got["batches"]], "batches")
+        if "entry" in agents and (n := len(Q.ask(a.root, refs, ("word",))["word"])):
+            print(f"{n} word(s) of these pages have no meaning yet: the word agents go first",
+                  file=sys.stderr)
         if got["elsewhere"]:
             print(f"{got['elsewhere']} question(s) another round has out", file=sys.stderr)
         if not a.commit or not got["batches"]:
@@ -439,7 +449,7 @@ def run_claim(a) -> int:
         return 1
     root = Path(a.root).resolve()
     out(a, {"batch": b["id"], "round": b["round"], "write": b["file"],
-            "then": f"uv run harness ruling add {b['file']} --by {b['by']} --round {b['round']} "
+            "then": f"uv run harness {'entity' if a.agent == 'entry' else 'ruling'} add {b['file']} --by {b['by']} --round {b['round']} "
                     f"--commit --root {root}"}, "batch")
     for kind, rows in b["questions"].items():
         out(a, rows, kind, heading=True)
@@ -463,7 +473,7 @@ def run_reconcile(a) -> int:
     except R.NoRound as e:
         raise click.ClickException(str(e)) from None
     out(a, rows, "batches")
-    n = len(R.unread(a.root, a.round_))
+    n = R.to_read(a.root, a.round_, "", size=0)["unread"]
     waits = [r["batch"] for r in rows if r["state"] != "back"]
     if gone:
         print(f"offered again: {', '.join(gone)}", file=sys.stderr)
@@ -477,14 +487,11 @@ def run_reconcile(a) -> int:
 def run_review(a) -> int:
     from .. import rounds as R
     if a.answers:
-        path = [Path(a.answers)]
-        rows, errors = db.parse(a.root, path, reading=True)
-        says = db.verdicts(path)
-        if not (rows or says or errors):
+        got = R.answered(a.root, a.by, Path(a.answers), a.round_ or "", a.commit)
+        if got is None:
             raise click.UsageError(f"{a.answers} answers nothing: tables of "
                                    f"{' | '.join(db.VERDICTS)}, or of the rows changed")
-        got = db.read_over(a.root, a.by, rows, says, a.round_ or "", a.commit and not errors)
-        return _reported(a, {**got, "errors": errors + got["errors"]})
+        return _reported(a, got)
     if a.commit:
         raise click.UsageError("--commit writes --answers; there are none")
     m = re.fullmatch(r"([1-9]\d*)/([1-9]\d*)", a.share)

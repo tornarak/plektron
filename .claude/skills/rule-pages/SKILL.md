@@ -69,6 +69,8 @@ It says how many errors get past you, and stops nothing.
 
 ## What is left
 
+- **The names no entry covers**, and a name that could mean several: `/curate-entities`, now
+  that the words are ruled.
 - **`ruling doubts` is the editor's list.** Bring it to them, or they open `ruling edit`,
   which puts it first and then what no agent has answered.
 - **A doubt that wants a table, list, verse or dialogue**: `structure-patcher` first, then

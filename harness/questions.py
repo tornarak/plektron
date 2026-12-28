@@ -32,9 +32,10 @@ KINDS = {
     "hyphen": Kind("hyphen", "word", "whether the hyphen a line end left belongs to its word"),
     "spelling": Kind("as_printed", "", "whether a word no dictionary has is what the book "
                                        "prints"),
-    "which_entry": Kind("entity_link", "", "which entry a name means on its line, where no "
-                                           "rule can say"),
-    "no_entry": Kind("entity_link", "", "what entry a name should have, or that it needs none"),
+    "which_entry": Kind("entity_link", "entry", "which entry a name means on its line, where "
+                                                "no rule can say"),
+    "no_entry": Kind("entity_link", "entry", "what entry a name should have, or that it needs "
+                                             "none"),
 }
 #: Which kinds one reading of the pages answers.
 _TOGETHER = {"built": ("band", "page_join", "note_runover", "which_entry"),
@@ -265,6 +266,9 @@ def full(kind: str, rows: list[dict], root: Path) -> list[dict]:
     with every line it stands on, what the whole book sets beside it in quotation marks
     (`called`) or beside a phrase it is in (`phrases`), the dictionary words spelt much
     like it, and those of another book that may be the same (`elsewhere`)."""
+    if kind in ("no_entry", "which_entry"):
+        from .entity_batch import handed
+        return handed(root, kind, rows)
     if kind != "word":
         return [short(kind, r, root) for r in rows]
     from .evidence import Book

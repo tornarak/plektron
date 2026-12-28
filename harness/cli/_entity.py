@@ -13,15 +13,11 @@ from pathlib import Path
 import click
 
 from ..entities import (
-    _HDR,
-    _SECTION,
     ALIASES,
     DISAMBIG,
     ENTDIR,
     ENTITY_CLASSES,
     Malformed,
-    add_row,
-    approve_text,
     approved,
     cards,
     check,
@@ -32,9 +28,11 @@ from ..entities import (
     split_id,
     written_by,
 )
+from ..entity_file import EntryFile, approve_text
 from ..geo import index as geo_index
 from ..lacks import KINDS as LACKS
 from ..layout import page_files, ref_of, stem
+from ..names import keyed
 from ..parallel import ptrack
 from ..render import progress
 from ._common import (
@@ -146,6 +144,21 @@ def register(cli):
     opt(p, "--commit", is_flag=True,
         help="write it. Without this the row is reported and not added")
 
+    p = action(g, "add", run_add,
+               help="an agent's batch, whole or not at all: new entries, spellings of new and "
+               "old ones, and the rulings that go with them, a name that needs no entry or the "
+               "entry one means on its line. An entry that is there already is refused, and so "
+               "is a spelling the book does not print or, of a round, one set to link by rule "
+               "whose lines were not in the batch. Any number may run at once. Report by "
+               "default\n\nFILE: tables of `entry | name | within | part_of | authority | "
+               "description`, of `entry | spelling | auto | note`, and of `ruling about`'s "
+               "columns.")
+    arg(p, "batches", nargs=-1, required=True, metavar="FILE...")
+    by(p)
+    opt(p, "--round", "round_", default="", metavar="ID",
+        help="the round this batch belongs to, which `ruling queue` opened [none]")
+    opt(p, "--commit", is_flag=True, help="write it; report otherwise")
+
     p = action(g, "open", run_open,
                help="what the entries themselves lack, counted by kind: the editor's "
                "approval, a second reader, a name two claim, a description, a position, the "
@@ -197,9 +210,11 @@ def register(cli):
            "errors are still reported: an ambiguous form is the normal state and "
            "the generator surfaces it as a question")
 
-    action(g, "list", run_list,
-           help="every entry: id, who wrote it and who has read it, canonical name "
-           "and alias count. Unapproved entries first")
+    p = action(g, "list", run_list,
+               help="every entry: id, who wrote it and who has read it, canonical name "
+               "and alias count. Unapproved entries first")
+    opt(p, "--class", "cls", type=click.Choice(tuple(ENTITY_CLASSES)),
+        help="only the entries of this class [all]")
 
     p = action(g, "show", run_show,
                help="whole records, aliases and gloss included"
@@ -275,27 +290,6 @@ def _resolve(a, store: dict) -> list[str]:
     return ids
 
 
-TEMPLATE = """# {ident} — {canonical}
-
-- by: {by}
-- review: {review}
-{extra}
-## aliases
-
-| form | lang | auto | note |
-|---|---|---|---|
-
-## aliases: {text}
-
-| form | lang | auto | note |
-|---|---|---|---|{rows}
-
-## gloss
-
-(unwritten)
-"""
-
-
 def run_new(a) -> int:
     ident = str(a.ident)
     split_id(ident)
@@ -304,23 +298,18 @@ def run_new(a) -> int:
         out(a, {"id": ident, "path": str(p), "wrote": False,
                 "means": "already exists"})
         return 1
-    # An empty cell is `| |` and never `|  |`: two spaces are §2.9 sentence spacing to
-    # `corpus normalize`, which then fails the file.
-    cell = f" {(a.lang or '').strip()} ".replace("  ", " ")
-    # No `--alias`, no row: `parse` refuses a row with no form.
-    rows = "".join(f"\n| {prose(a, t, '--alias')} |{cell}| no | |"
-                   for t in a.aliases)
-    # In `FIELD_ORDER`; `geo` takes one line per member.
-    extra = "".join(f"- {k}: {v}\n" for k, v in
-                    [("within", a.within), ("part-of", a.part_of)]
-                    + [("geo", g) for g in a.geos]
-                    + [("authority", a.authority)] if v)
-    # The rows go in this text's table: a form is proposed for the book it was met in, and
-    # moving it to `## aliases` says it means the same in every other.
-    made, read = written_by(a.by)
-    text = TEMPLATE.format(ident=ident, canonical=prose(a, a.canonical, "--canonical"),
-                           by=made, review=read, extra=extra, rows=rows, text=stem(a.root))
-    text = _keyed(a, text)
+    marks = written_by(a.by)
+    e = EntryFile(ident, _keyed(a, prose(a, a.canonical, "--canonical")),
+                  [("by", marks[0]), ("review", marks[1])], {ALIASES: []})
+    for key, values in (("within", [a.within]), ("part-of", [a.part_of]), ("geo", a.geos),
+                        ("authority", [a.authority])):
+        e.set(key, *(v or "" for v in values))
+    # In this text's table: a form is proposed for the book it was met in, and moving it to
+    # `## aliases` says it means the same in every other.
+    e.rows(stem(a.root))
+    for t in a.aliases:
+        e.add(_keyed(a, prose(a, t, "--alias")), stem(a.root), marks, (a.lang or "").strip())
+    text = e.text()
     # Parsed before it is written, so a bad option fails here and not at the next `check`.
     from ..entities import parse
     parse(text, where=str(p), root=a.root)
@@ -341,67 +330,6 @@ def run_new(a) -> int:
     return 0
 
 
-#: The order an entry's fields are written in, by `entity new` and by a later insertion.
-FIELD_ORDER = ("by", "review", "within", "part-of", "geo", "area", "frame", "link",
-               "authority")
-
-
-def _set_field(text: str, key: str, value: str) -> str:
-    """`- key: value` replaced in place, or inserted in `FIELD_ORDER`.
-
-    In place, so a diff shows the change and not a reordering.
-    """
-    # **Scoped to the field block**, the text above the first `##`, as `entities.parse`
-    # is: a `- authority: …` inside a gloss is prose.
-    sect = _SECTION.search(text)
-    head_end = sect.start() if sect else len(text)
-    head, rest = text[:head_end], text[head_end:]
-
-    pat = re.compile(rf"^-\s+{re.escape(key)}:.*$", re.M)
-    if pat.search(head):
-        return pat.sub(lambda _m: f"- {key}: {value}", head, count=1) + rest
-
-    rank = FIELD_ORDER.index(key) if key in FIELD_ORDER else len(FIELD_ORDER)
-    # `[a-z][a-z-]*`, matching `entities._FIELD`, so `part-of:` is seen.
-    fields = list(re.finditer(r"^-\s+([a-z][a-z-]*):.*$", head, re.M))
-    if not fields:
-        raise ValueError("the entry has no field block to add to")
-    for m in fields:
-        k = m.group(1)
-        r = FIELD_ORDER.index(k) if k in FIELD_ORDER else len(FIELD_ORDER)
-        if r > rank:
-            return head[:m.start()] + f"- {key}: {value}\n" + head[m.start():] + rest
-    at = fields[-1].end() + 1
-    return head[:at] + f"- {key}: {value}\n" + head[at:] + rest
-
-
-def _set_lines(text: str, key: str, values) -> str:
-    """`- key: …` — the whole run of them replaced by one line per value.
-
-    `_set_field`'s sibling for a repeatable field, not a loop over it: that function
-    replaces *one* line and would leave the rest of a union standing. Replaced where the
-    run starts, and scoped to the text above the first `##`. No values removes the field.
-    """
-    values = list(values)
-    sect = _SECTION.search(text)
-    head_end = sect.start() if sect else len(text)
-    head, rest = text[:head_end], text[head_end:]
-
-    pat = re.compile(rf"^-\s+{re.escape(key)}:.*(?:\n-\s+{re.escape(key)}:.*)*$",
-                     re.M)
-    block = "\n".join(f"- {key}: {v}" for v in values)
-    m = pat.search(head)
-    if m:
-        if not values:
-            return head[:m.start()] + head[m.end() + 1:] + rest
-        return head[:m.start()] + block + head[m.end():] + rest
-    if not values:
-        return text
-    # Absent: insert the whole block at the key's `FIELD_ORDER` slot.
-    return _set_field(head, key, values[0]).replace(
-        f"- {key}: {values[0]}", block, 1) + rest
-
-
 def run_locate(a) -> int:
     store = _store(a)
     ident = str(a.ident)
@@ -412,22 +340,22 @@ def run_locate(a) -> int:
         return 1
 
     p = Path(rec["path"])
-    text = p.read_text(encoding="utf-8")
-    rows = []
+    e, rows = EntryFile.read(p.read_text(encoding="utf-8")), []
     if a.geos:
         # **Replaces the whole member list**, so "was" shows every member going away.
         members = [" ".join(str(v).split()) for v in a.geos]
         rows.append({"id": ident, "field": "geo",
                      "was": ", ".join(spell_geo(rec)) or "—",
                      "now": ", ".join(members), "wrote": bool(a.commit)})
-        text = _set_lines(text, "geo", members)
+        e.set("geo", *members)
     if a.frame:
         value = " ".join(str(a.frame).split())
         rows.append({"id": ident, "field": "frame",
                      "was": " ".join(f"{v:g}" for v in rec["frame"])
                      if rec["frame"] else "—",
                      "now": value, "wrote": bool(a.commit)})
-        text = _set_field(text, "frame", value)
+        e.set("frame", value)
+    text = e.text()
 
     # Parsed before it is written, as in `run_new`.
     from ..entities import geo_refs, geo_shapes, parse
@@ -479,7 +407,7 @@ def run_list(a) -> int:
                  "canonical": r["canonical"],
                  "aliases": len(r["aliases"]),
                  "auto": sum(1 for t in r["aliases"] if t["auto"])}
-                for r in ptrack(store.values(), tick)]
+                for r in ptrack(store.values(), tick) if a.cls in (None, r["class"])]
     # Unapproved first: the list is read as a worklist.
     rows.sort(key=lambda r: (approved(r), r["id"]))
     out(a, rows)
@@ -492,8 +420,8 @@ def run_show(a) -> int:
     for i in ids:
         r = store[i]
         out(a, {k: v for k, v in r.items()
-                if k not in ("aliases", "gloss", "dir_class", "stem")},
-            name=i, heading=True)
+                if k not in ("aliases", "gloss", "dir_class", "stem")}
+            | {"gloss": keyed(r["gloss"], a.root)}, name=i, heading=True)
         out(a, with_key(r["aliases"], a.root), name=f"{i} aliases", heading=True)
     return 0
 
@@ -545,13 +473,10 @@ def run_alias(a) -> int:
         raise ValueError(f"{ident}: already lists {form!r}. `parse` refuses a "
                          f"form twice, so this would break the file it wrote")
 
-    table = ALIASES if a.shared else f"{ALIASES}: {stem(a.root)}"
-    text = _with_table(text, table)
-    start, end = _alias_rows(text, table)
-    marks = written_by(a.by)
-    cells = [_keyed(a, form), lang, a.auto, _keyed(a, note),
-             *(("", "") if marks == (rec["by"], rec["review"]) else marks)]
-    text = text[:start] + add_row(text[start:end], cells) + text[end:]
+    e = EntryFile.read(text)
+    e.add(_keyed(a, form), "" if a.shared else stem(a.root), written_by(a.by), lang, a.auto,
+          _keyed(a, note))
+    text = e.text()
 
     from ..entities import alias_index, auto_forms, for_text, parse
     after_rec = for_text(parse(text, where=str(p), root=a.root), a.root)
@@ -574,33 +499,6 @@ def run_alias(a) -> int:
         # Named without a verb, so the heading reads true in both modes.
         out(a, [{"ref": r} for r in stale], "pages this changes", heading=True)
     return 0
-
-
-def _alias_rows(text: str, table: str = ALIASES) -> tuple[int, int]:
-    """Where the named alias table's rows start and end in `text`."""
-    marks = list(_SECTION.finditer(text))
-    for i, m in enumerate(marks):
-        if m.group(1) != table:
-            continue
-        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
-        return m.end(), end
-    raise ValueError(f"the entry has no `## {table}` section")
-
-
-def _with_table(text: str, table: str) -> str:
-    """`text` holding `## {table}`: a text's table is opened after the last alias table,
-    where the file had none for that text."""
-    marks = list(_SECTION.finditer(text))
-    if any(m.group(1) == table for m in marks):
-        return text
-    if table == ALIASES:
-        raise ValueError(f"the entry has no `## {ALIASES}` section")
-    tables = [i for i, m in enumerate(marks) if m.group(1).split(":")[0] == ALIASES]
-    at = (marks[tables[-1] + 1].start() if tables and tables[-1] + 1 < len(marks)
-          else len(text))
-    block = (f"## {table}\n\n"
-             "| form | lang | auto | note |\n|---|---|---|---|\n\n")
-    return text[:at] + block + text[at:]
 
 
 def run_rename(a) -> int:
@@ -632,12 +530,12 @@ def run_rename(a) -> int:
     rec = store[old]
     src = Path(rec["path"])
     dst = path_for(new, a.root)
-    text = src.read_text(encoding="utf-8")
+    e = EntryFile.read(src.read_text(encoding="utf-8"))
 
     canonical = prose(a, a.canonical, "--canonical") or rec["canonical"]
-    head = _HDR.search(text)
-    title = _keyed(a, canonical) if a.canonical else head[3]
-    text = f"{text[:head.start()]}# {new} — {title}{text[head.end(3):]}"
+    e.ident = new
+    if a.canonical:
+        e.name = _keyed(a, canonical)
 
     # The old name is filed as an alias: `detectors.entity_forms` reads canonicals into the
     # proper-noun dictionary, and without it every page printing the name would report a
@@ -646,11 +544,9 @@ def run_rename(a) -> int:
     filed = ""
     if canonical != rec["canonical"]:
         if rec["canonical"] not in {t["form"] for t in rec["aliases"]}:
-            start, end = _alias_rows(text)
-            rows = text[start:end].rstrip("\n")
-            text = (text[:start] + rows + f"\n| {_keyed(a, rec['canonical'])} | | no | "
-                    f"the book's spelling |\n\n" + text[end:])
+            e.add(_keyed(a, rec["canonical"]), "", e.marks, note="the book's spelling")
             filed = rec["canonical"]
+    text = e.text()
 
     # Every other file that names the old identity: `within:`, `part-of:`, `geo:` and
     # `[[…]]`, all gated by `entity check`.
@@ -733,6 +629,17 @@ def run_rename(a) -> int:
                                for r in stale],
             "pages holding the old ref", heading=True)
     return 0
+
+
+def run_add(a) -> int:
+    from ..entity_batch import file
+    rep = file(a.root, [Path(b) for b in a.batches], a.by, a.round_, a.commit)
+    out(a, {k: v for k, v in rep.items() if not isinstance(v, list)}, "batch")
+    if rep["also"]:
+        out(a, rep["also"], "another entry has this spelling too", heading=True)
+    if rep["errors"]:
+        out(a, [{"error": e} for e in rep["errors"]], "errors", heading=True)
+    return 1 if rep["errors"] else 0
 
 
 def run_open(a) -> int:

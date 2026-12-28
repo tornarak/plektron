@@ -776,12 +776,13 @@ def walk_choices(parser) -> dict[tuple[str, str], dict[str, tuple[str, ...]]]:
     """`{(group, action): {param name: (choice, ...)}}` for every closed set.
 
     For the gate on the values `harness/VERBS.md` lists. Options and arguments in one map,
-    keyed by `p.name` rather than by spelling.
+    keyed by an option's flag, `-` as `_`, and an argument's name.
     """
     out = {}
     for key, cmd in _actions(parser).items():
         # Stringified: a `Choice` may be built over ints, and the reference is text.
-        got = {p.name: tuple(str(c) for c in p.type.choices) for p in cmd.params
+        got = {(max(p.opts, key=len).lstrip("-").replace("-", "_") if isinstance(p, click.Option)
+                else p.name): tuple(str(c) for c in p.type.choices) for p in cmd.params
                if isinstance(p.type, click.Choice)}
         if got:
             out[key] = got

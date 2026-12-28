@@ -14,6 +14,7 @@ from pathlib import Path
 
 from . import questions as Q
 from .dispatch import take
+from .names import expand
 
 DIR = Path("review/_rounds")
 #: Where an agent writes its rows, from the repo's root.
@@ -61,6 +62,15 @@ def elsewhere(root: Path, but: str = "") -> dict[tuple[str, str], str]:
             for kind, rows in b["asks"].items() for row in rows}
 
 
+def _row(root: Path, kind: str, q: dict) -> str:
+    """The name a question goes by, off the question as it is handed out."""
+    if kind in ("no_entry", "which_entry"):
+        from .rulings_db import row_name
+        return row_name(root, "entity_link", {"line": q.get("line", ""), "form": expand(
+            q["name"], root).text})
+    return q["row"] if "row" in q else q["key"] or q["form"]
+
+
 def _size(rows: list[dict]) -> int:
     return len(json.dumps(rows, ensure_ascii=False))
 
@@ -106,24 +116,45 @@ def _pages(root: Path, asked: dict[str, list[dict]]) -> list[dict[str, list[dict
     return out
 
 
+def _entries(root: Path, asked: dict[str, list[dict]]) -> list[dict[str, list[dict]]]:
+    """The entry agent's batches: names, those that may be one thing kept in one batch, and
+    the lines whose name several entries have."""
+    from .entity_batch import tied, together
+    names = Q.full("no_entry", rows := tied(root, asked["no_entry"]), root)
+    by = {r["row"]: q for r, q in zip(rows, names, strict=True)}
+    lines = Q.full("which_entry", asked["which_entry"], root)
+    groups = [("no_entry", [by[r["row"]] for r in g]) for g in together(rows)]
+    for form in dict.fromkeys(q["name"] for q in lines):
+        groups.append(("which_entry", [q for q in lines if q["name"] == form]))
+    out: list[dict[str, list[dict]]] = []
+    for kind, group in groups:
+        for i in range(0, len(group), WORDS):
+            part = group[i:i + WORDS]
+            if not out or sum(map(len, out[-1].values())) + len(part) > WORDS \
+                    or _size([out[-1], part]) > CHARS:
+                out.append({})
+            out[-1].setdefault(kind, []).extend(part)
+    return out
+
+
 def cut(root: Path, id_: str, refs: list[str], by: str, tick=None,
-        only: set[str] | None = None) -> dict:
-    """The round's batches as they would be dealt out, writing nothing. `only` is the words
-    to ask about, and nothing else then is."""
-    asked = Q.ask(root, refs, tuple(k for k, v in Q.KINDS.items() if v.agent)
+        only: set[str] | None = None, agents: tuple[str, ...] = ("layout", "word")) -> dict:
+    """The round's batches as they would be dealt out to `agents`, writing nothing. `only` is
+    the words to ask about, and nothing else then is."""
+    asked = Q.ask(root, refs, tuple(k for k, v in Q.KINDS.items() if v.agent in agents)
                   if only is None else ("word",), tick)
     if only is not None:
-        asked = {**dict.fromkeys(Q.KINDS, []),
-                 "word": [r for r in asked["word"] if r["form"] in only]}
+        asked["word"] = [r for r in asked["word"] if r["form"] in only]
+    asked = {**dict.fromkeys(Q.KINDS, []), **asked}
     taken = elsewhere(root, id_)
     skipped = {k: [r for r in rows if (k, r["row"]) in taken] for k, rows in asked.items()}
     asked = {k: [r for r in rows if (k, r["row"]) not in taken] for k, rows in asked.items()}
     batches = []
-    for agent, deal in (("layout", _pages), ("word", _words)):
+    for agent, deal in (("layout", _pages), ("word", _words), ("entry", _entries)):
         for n, given in enumerate(deal(root, asked), 1):
             batches.append({
                 "id": f"{agent}-{n:02}", "agent": agent, "questions": given,
-                "asks": {k: [r["row"] if "row" in r else r["key"] or r["form"] for r in rows]
+                "asks": {k: [_row(root, k, r) for r in rows]
                          for k, rows in given.items()}})
     return {"round": id_, "by": by, "refs": refs, "batches": batches,
             "elsewhere": sum(map(len, skipped.values()))}
@@ -154,14 +185,38 @@ def claim(root: Path, id_: str, agent: str) -> dict | None:
     return None
 
 
-def came_back(root: Path, id_: str, paths: list[Path]) -> None:
-    """Note that a batch's rows are in, by the file they came in."""
-    at = folder(root, id_)
-    if (at / "queue.json").exists():
-        named = {str(file_of(id_, b["id"]).name): b["id"] for b in load(root, id_)["batches"]}
-        for p in paths:
-            if b := named.get(Path(p).name):
-                (at / "back" / b).touch()
+def batch_of(root: Path, id_: str, paths: list[Path]) -> dict | None:
+    """The batch of a round that a file answers, by the file's name."""
+    if (folder(root, id_) / "queue.json").exists():
+        names = {Path(p).name for p in paths}
+        for b in load(root, id_)["batches"]:
+            if file_of(id_, b["id"]).name in names:
+                return b
+    return None
+
+
+def came_back(root: Path, id_: str, paths: list[Path], made: dict | None = None) -> None:
+    """Note that a batch's rows are in, by the file they came in, and what it `made` in the
+    entry store, which keeps no rounds of its own."""
+    for p in paths:
+        if b := batch_of(root, id_, [p]):
+            at = folder(root, id_) / "back" / b["id"]
+            had = json.loads(at.read_text() or "{}") if at.exists() else {}
+            for k, v in (made or {}).items():
+                had[k] = [*had.get(k, ()), *map(list, v)] if k == "spellings" else [
+                    *had.get(k, ()), *v]
+            at.write_text(json.dumps(had, ensure_ascii=False) + "\n" if had else "",
+                          encoding="utf-8")
+
+
+def filed(root: Path, id_: str) -> dict[str, list]:
+    """What a round's batches made in the entry store: `entries`, and `spellings`, each an
+    entry and a form."""
+    out: dict[str, list] = {"entries": [], "spellings": []}
+    for p in sorted((folder(root, id_) / "back").glob("*")):
+        for k, v in json.loads(p.read_text(encoding="utf-8") or "{}").items():
+            out[k] += v
+    return out
 
 
 def release(root: Path, id_: str) -> list[str]:
@@ -249,8 +304,13 @@ def to_read(root: Path, id_: str, by: str, share: tuple[int, int] = (1, 1),
     why = _doubtful(root, [(t, r) for t, _, r in my])
     my.sort(key=lambda x: (x[0] != db.DOUBT and (x[0], x[2].get("form")) not in why))
     book = Book(root) if my else None
-    out = []
-    for t, name, r in my[:size]:
+    # An entry is no row of the database, and is read with the lines it stands on.
+    from . import entity_batch
+    theirs = entity_batch.unread(root, id_)
+    ours = [x for x in theirs if x[2]["by"] != by and
+            zlib.crc32(f"{x[0]} {x[1]} {x[2].get('form', '')}".encode()) % n == k - 1]
+    out = entity_batch.to_read(root, ours[:size])
+    for t, name, r in my[:size - len(out)]:
         out.append({
             "table": t, "row": name,
             **{c: keyed(r[c], root) for c in (*db.TABLES[t].key, *db.TABLES[t].answer)
@@ -258,8 +318,32 @@ def to_read(root: Path, id_: str, by: str, share: tuple[int, int] = (1, 1),
             "note": keyed(r["note"], root), "by": r["by"],
             "look": why.get((t, r.get("form", "")), ""),
             "at": [keyed(s, root) for s in _places(root, book, t, r, of)]})
-    return {"unread": len(left), "yours": len(my), "written_by_you": len(named) - len(mine),
+    return {"unread": len(left) + len(theirs), "yours": len(my) + len(ours),
+            "written_by_you": len(named) - len(mine)
+            + sum(x[2]["by"] == by for x in theirs),
             "rows": out}
+
+
+def answered(root: Path, by: str, path: Path, round_: str = "",
+             commit: bool = False) -> dict | None:
+    """What a coordinator's file says of rows, entries and spellings, taken in all of it or
+    none; None where it says nothing."""
+    from . import entity_batch
+    from . import rulings_db as db
+    rows, errors = db.parse(root, [path], reading=True, but="entry")
+    says = [v for v in db.verdicts([path]) if v["table"] not in ("entry", "spelling")]
+    if not (rows or says or errors or entity_batch.Batch(root, [path], reading=True)):
+        return None
+    with db._alone(root):
+        for now in (False, True):               # every part tried before any is written
+            if now and (errors or not commit):
+                break
+            both = [f(now) for f in (
+                lambda now: entity_batch.read_over(root, by, [path], now),
+                lambda now: db.read_over(root, by, rows, says, round_, now))]
+            errors += [e for got in both for e in got["errors"]]
+    return {**{k: sum(got[k] for got in both) for k in ("right", "changed", "dropped")},
+            "errors": errors, "committed": bool(commit and not errors)}
 
 
 def _places(root: Path, book, table: str, r: dict, of) -> list[str]:

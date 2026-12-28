@@ -285,7 +285,9 @@ entry).
 
 **By hand** `entity new`, then the gloss in any editor, `entity alias` and `entity locate`;
 `annotation new` for a note over a passage. **With agents**
-`/curate-entities`, the same commands. Either way a model's entry links at `#llm` until the editor
+`/curate-entities`: `ruling queue --agent entry` deals out the names no entry covers and the
+lines whose name could mean several, `entity add` files what an agent makes of them, and
+`ruling review` hands it all to a coordinator. Either way a model's entry links at `#llm` until the editor
 approves it (`entity approve`, or its card in the reading view), and `entity open` counts what
 the entries still lack. `entity check`
 and `annotation check` are the gates; `geo verify` reports a shape that does

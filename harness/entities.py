@@ -378,59 +378,6 @@ def written_by(by: str) -> tuple[str, str]:
     return _marks(by, "ed" if by == "ed" else UNREAD, "")
 
 
-def approve_text(text: str, root: Path) -> str:
-    """An entry's file, or a card's, approved from this text: the entry, and each spelling
-    this text sees. Another text's spelling that stood at the entry's own marks is given
-    them in its row, since what a reader here affirms is what is shown here.
-
-    **Keyed off the lines the parser reads**, as `annotations.set_status` is: a pattern
-    over the whole file could rewrite a line of the gloss."""
-    marks = list(_SECTION.finditer(text))
-    head = text[:marks[0].start()] if marks else text
-    field = {f[1]: f for f in _FIELD.finditer(head) if f[1] in ("by", "review")}
-    was = {k: m[2] for k, m in field.items()}
-    out = head
-    if (m := field.get("review")) and m[2] != "ed":
-        out = f"{head[:m.start()]}- review: ed{head[m.end(2):]}"
-    for i, m in enumerate(marks):
-        part = text[m.start():marks[i + 1].start() if i + 1 < len(marks) else len(text)]
-        t = _TEXT_TABLE.match(m[1])
-        if m[1] == ALIASES or (t and t[1] == stem(root)):
-            part = _marked(part, lambda by, review: (by, "ed" if review else ""))
-        elif t and was.get("review") != "ed":
-            part = _marked(part, lambda by, review: (by or was["by"], review or was["review"]))
-        out += part
-    return out
-
-
-def add_row(table: str, cells: list[str]) -> str:
-    """An alias table with a row under its last, `cells` in `ALIAS_COLUMNS`' order."""
-    body = table.rstrip("\n")
-    return _marked(f"{body}\n| {' | '.join(cells)} |\n\n", lambda by, review: (by, review), True)
-
-
-def _marked(table: str, new: Callable[[str, str], tuple[str, str]],
-            again: bool = False) -> str:
-    """An alias table with each row's `by` and `review` as `new` has them, the columns
-    there only if a row needs them. Unchanged if they are the same, but for `again`."""
-    lines = table.split("\n")
-    rows = [(i, (_cells(line[1:-1]) + [""] * 6)[:6]) for i, line in enumerate(lines)
-            if _ROW.fullmatch(line)]
-    if not rows:
-        return table
-    (top, _), (rule, _), *body = rows
-    cells = [(i, [*c[:4], *new(c[4], c[5])]) for i, c in body]
-    if not again and [c for _, c in cells] == [c for _, c in body]:
-        return table
-    wide = 6 if any(c[4] or c[5] for _, c in cells) else 4
-    lines[top] = f"| {' | '.join(ALIAS_COLUMNS[:wide])} |"
-    lines[rule] = "|" + "---|" * wide
-    for i, c in cells:
-        # An empty cell is `| |`: two spaces are sentence spacing to `corpus normalize`.
-        lines[i] = f"| {' | '.join(c[:wide])} |".replace("|  |", "| |").replace("|  |", "| |")
-    return "\n".join(lines)
-
-
 def written(root: Path = Path(".")) -> Iterator[str]:
     """Each heading's and each table's names as the files spell them, a name in braces
     left out unless it is `{=…}`. **Reads no key**, since the book's text is built from
@@ -833,6 +780,27 @@ def alias_index(store: dict[str, dict]) -> dict[str, list[dict]]:
                  "approved": approved(t) and (bool(t["word"]) or approved(rec)),
                  "word": t.get("word", ""), "lead": rec.get("lead", "")})
     return idx
+
+
+def pointing(ident: str, root: Path) -> list[str]:
+    """What names an entry by its id, each said in a few words: other entries, word cards,
+    notes, and rulings of any book. While there is any, the entry cannot go."""
+    from . import annotations
+    from .rulings import stored
+    out = [f"{i} (`{f}`)" for i, r in sorted(load(root).items()) if i != ident for f, held in (
+        ("within", ident == r["within"]), ("part-of", ident == r["part_of"]),
+        ("geo", ident in geo_refs(r)),
+        ("description", ident in WIKILINK.findall(" ".join(
+            [r["gloss"], *(t["note"] for t in r["aliases"])])))) if held]
+    out += [f"the card {i}" for i, c in cards(root).items()
+            if ident in c["members"] or ident in WIKILINK.findall(c["gloss"])]
+    for book in workspace_texts(root):
+        out += [f"the {n} {i}" for i, r in annotations.load(book).items()
+                for n in [i.partition(":")[0]]
+                if f"[[{ident}]]" in str(r) or ident in str(r["attaches"])]
+        out += [f"a ruling on {r['line'] or 'the whole book'} ({stem(book)})"
+                for r in stored(book, "entity_link") if r["entity"] == ident]
+    return out
 
 
 def standing(claims: list[dict]) -> list[dict]:
@@ -1539,8 +1507,10 @@ def occurrences(ids, refs, store: dict, root: Path = Path("."),
 
 
 @names.one_look()
-def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
-    """The store gate. Errors are defects; rows are what a reader should see.
+def check(root: Path = Path("."), tick: Callable | None = None,
+          would: dict[Path, str | None] | None = None) -> dict:
+    """The store gate. Errors are defects; rows are what a reader should see. `would` is the
+    store as a change to these files would leave it, `None` a file gone.
 
     It cannot check whether an entry is *true*: that is what `review` and a human are for.
     """
@@ -1550,8 +1520,10 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
     native = frozenset().union(*map(native_langs, workspace_texts(root)))
     d = ent_dir(root)
     if d.is_dir():
-        for p in ptrack(sorted(d.glob("*/*.md")), tick):
-            text = p.read_text(encoding="utf-8")
+        would = would or {}
+        files = {*d.glob("*/*.md"), *would} - {p for p, text in would.items() if text is None}
+        for p in ptrack(sorted(files), tick):
+            text = would.get(p) or p.read_text(encoding="utf-8")
             errors += names.loose(text, root, ENTDIR, str(p))
             doubtful += names.doubtful(text, root, ENTDIR, str(p))
             if p.parent.name == DISAMBIG:

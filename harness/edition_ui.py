@@ -24,13 +24,12 @@ from io import BytesIO
 from pathlib import Path
 
 from . import addresses, geo
-from .cli._entity import TEMPLATE
 from .entities import (
+    ALIASES,
     DISAMBIG,
     ENTDIR,
     GEO_CLASSES,
     WIKILINK,
-    approve_text,
     approved,
     cards,
     check,
@@ -41,6 +40,7 @@ from .entities import (
     split_id,
     tree_parent,
 )
+from .entity_file import EntryFile, approve_text
 from .layout import bare_own_citations, stem, stem_for
 from .names import stored
 
@@ -887,19 +887,13 @@ def _new(body: dict, root: Path) -> dict:
     p = path_for(ident, root)
     if p.exists():
         return {"error": f"{ident} already exists"}
-    rows = "".join(
-        f"\n| {t.strip()} | | no | |" for t in (body.get("aliases") or []) if t.strip()
-    )
-    text = TEMPLATE.format(
-        ident=ident,
-        canonical=body.get("canonical") or ident,
-        extra="",
-        rows=rows,
-        text=stem(root),
-        by="ed",
-        review="ed",
-    )
-    text = stored(text, root, ENTDIR)
+    key = lambda s: stored(s, root, ENTDIR)
+    e = EntryFile(ident, key(body.get("canonical") or ident), [("by", "ed"), ("review", "ed")],
+                  {ALIASES: []})
+    e.rows(stem(root))
+    for t in filter(None, map(str.strip, body.get("aliases") or [])):
+        e.add(key(t), stem(root), ("ed", "ed"))
+    text = e.text()
 
     def write():
         p.parent.mkdir(parents=True, exist_ok=True)

@@ -226,13 +226,14 @@ every byte of this file on every page.
 | `harness/README.md` | the package: modules, stores, caller invariants |
 | `concordance.md` | the evidence behind the spec: aligned pairs, flags, attestation |
 | `docs/segmentation.md` | the second segmentation attempt: the design and why each piece is shaped as it is |
-| `.claude/skills/rule-pages/` | the two agents that rule off the text; their rows read over |
+| `.claude/skills/rule-pages/` | the layout and word agents; their rows read over |
 | `.claude/skills/take-on-a-volume/` | a volume, scans to pages: order, what to look at, when to stop |
 | `docs/pipeline.md` | the pipeline stage by stage |
 | `docs/text.md` | the one text of a book: steps, authority, migration |
 | `docs/apparatus.md` | the figure track and its editor, the List of Illustrations, Authorities Quoted and informant stores |
 | `docs/edition.md` | the entity and annotation stores, a word's card, the rule that links a form, `#mz`, and the reading view |
-| `.claude/skills/curate-entities/` | writing an entry: whether it is earned, its class, its alias modes, its gloss |
+| `.claude/agents/entry-agent.md` | writing an entry, whole: whether it is earned, its class, its spellings, its gloss |
+| `.claude/skills/curate-entities/` | sending entry agents and reading them over; an entry by hand |
 | `docs/rasters.md` | the source rasters, the derived trees and the `tools/` scripts |
 | `docs/multitext.md` | what a second text added: manifest fields, resolution, the text-layer import, language tags |
 | `docs/rendition.md` | typeface inside a line (italic, small caps, letterspacing): the design, waiting on the editor |

@@ -14,3 +14,9 @@ Rule one batch of this book's native words, as your instructions say. The book's
 
     uv run harness ruling claim {round} word --root {root}
 <!-- /CLAIM:word -->
+
+<!-- CLAIM:entry -->
+Say which entry each name in one batch of this book belongs to, as your instructions say. The book's root is `{root}`, the round `{round}`, and you write as `{by}`. Take your batch once, first of all:
+
+    uv run harness ruling claim {round} entry --root {root}
+<!-- /CLAIM:entry -->

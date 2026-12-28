@@ -9,7 +9,8 @@ import pytest
 from conftest import write_project
 
 from harness import cli
-from harness.entities import alias_index, approve_text, auto_forms, load, rank_of
+from harness.entities import alias_index, auto_forms, load, rank_of
+from harness.entity_file import approve_text
 from harness.layout import (
     ProjectError,
     bare_own_citations,

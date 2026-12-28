@@ -31,7 +31,7 @@ import subprocess
 import tempfile
 import threading
 import unicodedata
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -823,18 +823,18 @@ def verdicts(paths: list[Path]) -> list[dict]:
             if cols == VERDICTS for cells in body]
 
 
-def parse(root: Path, paths: list[Path],
-          reading: bool = False) -> tuple[dict[str, list[dict]], list[str]]:
+def parse(root: Path, paths: list[Path], reading: bool = False,
+          but: str = "") -> tuple[dict[str, list[dict]], list[str]]:
     """Agents' batch files as rows by table, every key made the form it names, and why each
     row that could not be is refused. A row holds only the columns its table had. A
-    coordinator's file, `reading`, has its `verdicts` beside them."""
+    coordinator's file, `reading`, has its `verdicts` beside them. A table whose first column
+    is `but` is somebody else's (`entity_batch`)."""
     from .text import held
     with held():
-        return _parse(root, paths, reading)
+        return _parse(root, paths, reading, but)
 
 
-def _parse(root: Path, paths: list[Path],
-           reading: bool = False) -> tuple[dict[str, list[dict]], list[str]]:
+def _parse(root: Path, paths: list[Path], reading: bool, but: str) -> tuple[dict[str, list[dict]], list[str]]:
     from .names import expand
     from .rulings import _book_text, unprinted, unquoted
     book = _book_text(root)
@@ -842,7 +842,7 @@ def _parse(root: Path, paths: list[Path],
     errors: list[str] = []
     for p in map(Path, paths):
         for cols, body in _tables(p.read_text(encoding="utf-8")):
-            if reading and cols == VERDICTS:
+            if (reading and cols == VERDICTS) or (but and cols[0] == but):
                 continue
             try:
                 table = _which(cols)
@@ -1078,8 +1078,8 @@ def _unrepeated(given: list[dict], stored: dict[tuple, dict]) -> list[dict]:
 
 def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
           change: bool = False, commit: bool = True, put: bool = False,
-          read: bool = False) -> dict:
-    """Put a batch in, whole or not at all.
+          read: bool = False, known: Iterable[str] = ()) -> dict:
+    """Put a batch in, whole or not at all. `known` is the entries that go in with it.
 
     A row for a spot nobody has ruled goes in. The same answer again is no news. A
     different one is refused, unless this is a `change`, which must find a row there and
@@ -1164,7 +1164,7 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                 errors.append(f"dictionary {row_name(root, 'dictionary', r)}: {why}")
         if any(r["entity"] != "none" for r in rows.get("entity_link", ())):
             from .entities import load
-            known = load(root)
+            known = {*known, *load(root)}
             errors += [f"entity_link {row_name(root, 'entity_link', r)}: no entry {r['entity']}"
                        for r in rows["entity_link"] if r["entity"] not in ("none", *known)]
         errors += [f"{t}: {why}" for t in asked
