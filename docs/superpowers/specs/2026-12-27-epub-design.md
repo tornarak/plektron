@@ -9,7 +9,8 @@ is made from, so what it lacks every export lacks.
 ## 1. What `tei book` gains
 
 - **The lexicon**: `<back><div type="lexicon">`, one `<entry>` for each native form the text
-  sets that has a card on the site, and for each word those are spellings or plurals of. It
+  sets that has a card on the site, for each word those are spellings or plurals of, and for
+  each phrase the dictionary explains, which the entries of its words point at. It
   says the form, its language, the imputed IPA, the gloss and description, what it is of
   which word, the entity it names, and the editor's note. The word in the text points at its
   entry (`@corresp`).
@@ -40,7 +41,8 @@ is made from, so what it lacks every export lacks.
   sample of 50; 74 MB as they stand).
 - **EPUBCheck is the gate**: a file it finds an error in is not written, and neither is one
   where it is not installed.
-- **On the site**, a download link beside the TEI's.
+- **On the site**, a download link beside the TEI's. So the machine that builds the site
+  needs Java and EPUBCheck; without them the build says so and exits 1.
 
 *The Chukchee* first. A text is offered as an EPUB when its `project.json` says so, and the
 *Materials* does not until its English is finished.
