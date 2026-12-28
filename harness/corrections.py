@@ -227,6 +227,16 @@ def _inked(ref: str, root: Path, strips: dict[str, tuple[int, int, int, int]]):
             yield name, mask
 
 
+def cut_fault(mask, box: tuple, at: int, root: Path) -> str:
+    """Why a line in `box` may not be cut at x `at`, or `""`: the scan's `mask` holds ink
+    there, across the line."""
+    c, (_, y0, _, y1) = px(root, SPLIT_CLEAR_PX), box
+    if not mask[max(0, y0):y1, max(0, at - c):at + c + 1].any():
+        return ""
+    return (f"there is ink at x {at} across the line — a cut there parts a letter. The widest "
+            f"bare runs in the line are at x {_widest_bare(mask, box)}")
+
+
 def _widest_bare(mask, box) -> str:
     """Where the paper is bare across a line: the widest runs of inkless columns."""
     x0, y0, x1, y1 = box
@@ -297,11 +307,10 @@ def split_line(ref: str, index: int, at: int, before: str | None = None,
         raise ValueError(f"{ref} is in no text yet, so there are no words to divide: both "
                          "parts start empty. Leave --before out")
     _same_space(ref, root)
-    c = px(root, SPLIT_CLEAR_PX)
-    for _, mask in _inked(ref, root, {"at": (at - c, y0, at + c + 1, y1)}):
-        raise ValueError(f"{ref} line {index}: there is ink at x {at} across the "
-                         f"line — a cut there parts a letter. The widest bare runs "
-                         f"in the line are at x {_widest_bare(mask, (x0, y0, x1, y1))}")
+    from .lines import ink_mask
+    from .paths import scan_for
+    if why := cut_fault(ink_mask(scan_for(ref, root)), (x0, y0, x1, y1), at, root):
+        raise ValueError(f"{ref} line {index}: {why}")
 
     cid = f"{CORR_ID_PREFIX}{ref}-{y0}-{at}"
     row = {"op": "split", "line": [x0, y0, x1, y1], "at": at, "id": cid}

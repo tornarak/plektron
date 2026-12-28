@@ -1355,17 +1355,22 @@ judgements about *pages*, and there is no such thing as the machine store's
 opinion of which pages are held out.
 
 ### zones check [REF ...]
-**Does** the gate. Named pages in full; `--all` sweeps every keyed page.
-**Reads** the `--store` store, `config/zones.json`, the `gt/` sidecars, and `scans/` when ink runs.
+**Does** the gate: on the editor's zones where they have saved the page, else on the agent's review of it (`review/PP-NNN/zones.json`). Named pages in full; `--all` sweeps both. A review must name the machine's file, its digests and its band count; each op must name a band or line the page has, carry only its own fields and a non-empty `why`; no two may conflict; a cut must fall on bare paper and a new line on ink no line holds; and the bands it yields must pass the zone errors a saved page is held to (`zones.zone_list_errors`).
+**Reads** `gt/zones/`, or `review/PP-NNN/zones.json`, `mz/zones/`, `mz/ocr/` and the page's fixes; or the `--store` store; `config/zones.json`, the `gt/` sidecars, and `scans/` when ink runs.
 **Writes** `gt/zones/_ink_cache.json` (derived) when it reads a raster.
-**Exit** 1 if any named page has errors and `--store gt`; **always 0 under `--store mz`**, which is measurement.
+**Exit** 1 if any page has errors, or a named one has neither the editor's zones nor a review; **always 0 under `--store mz`**, which is measurement.
+**Emits** for reviews: `reviews` (ref, zone_edits, line_edits, notes, errors, labels — the applied labels in order), and where any `errors`, `inherited`, `open`, `unlined`, then the `verdict` row.
+**Note** **a review's ops apply in a fixed order, each to the original numbering**: relabel, merge (into the band above, taking its label), split (at a line, the upper part keeping its label, the cut midway between the line and the one before it), absorb (a line in no band, into the band above or below), add (a new band over loose lines or uncovered ink, by the `y0`/`y1` `zones bands` printed), then the line edits (`harness/line_review.py`). Relabel and split on one band is legal; refused are two relabels of a band, a relabel of a merged band, a merge of band 1, two splits at a line or one at a band's first line, a split of a line in no band, and an absorb of a line a band holds.
+**Note** **`open`** is printed text the applied bands still leave out: a line in no band, or ink nothing accounts for. It fails nothing here, since a reviewer may have no answer to a blot, and it holds the page from `zones publish`. **`unlined`** is print in a band and in no line.
+**Note** **`inherited`** are zone errors the machine's own file already carries. An edit did not introduce them, so they fail nothing; they are the rule's to fix. **A stale review** — the machine's zones or lines are not the ones it was made of — is refused before anything else, since its band numbers name bands it never read.
+**Note** **what a review's digests cover** (2026-11-15): `bands_sha256`, each band's label, y-range and lines and the lines no band holds; `lines_sha256`, where each numbered line stands. Neither covers the zones' x. A line fix made since is no staleness: the review is judged over the page as it saw it (`fixes.states`).
 **Note** **on a text with a `text_rule` block, ink measured not to be a line is a `mark`, not a warning** (2026-11-15). `zones_rule.mark_reason` sets a band aside when it touches the leaf's top or bottom edge, is shorter than `missing_min_h`, or holds a printed rule; the band stays in `uncovered` with `mark` naming why, the ink cache counts it as `marks`, and the editor draws it faint. It is never `exempted`, which stays a human's ruling in `_ink_exempt.json`. Over the Materials' 169 keyed pages with uncovered ink, 188 of 189 bands were blots, dividers or scan edges.
 **Note** **named pages always ink-check, however many.** `--ink` is a sweep economy — ~0.20 s a page against ~1 ms for the file-level checks — and naming two pages must not quietly buy a weaker check than naming one, since this is the only check that can see a *missing* zone. Pooled, `errors`/`warnings`/`uncovered` become counts in the row and each gets its own ref-keyed table; one ref prints the report exactly as it always did.
 **Note** **`exempt-holds-zones` is the error behind `exempt => no zones`.** A ruled leaf has no text column, so ruling one clears its `gt/zones/` ALTO and any `mz/zones/` prediction, and the kind in the split lists is the whole record that a human looked. A page still carrying a file predates that rule or arrived by hand; re-saving the ruling in the editor clears it. The `mz/` arm is the one with teeth — a segmenter asked about a leaf finds a column anyway, and 32 predictions that outlived a ruling held 98 zones against 1 in ground truth, several of them paragraphs on blank paper.
 **Note** **`--all` sweeps `settled_refs`, not the store census.** A ruled leaf holds no file and is still a page somebody has been through, so a sweep built on the files alone would drop all 115 of them and report less work as more done. `keyed` on the row means settled, which a ruling answers as fully as keying does.
 ```
---store {gt,mz}  which store [gt]
---all            every page a human has settled: keyed zones or a ruled leaf
+--store {gt,mz}  that store alone, and no review [the editor's zones, else the review]
+--all            every page a human has settled, keyed zones or a ruled leaf, and every other with a review
 --itinerary LST  scope the sweep to a work-list [whole store]
 --ink            SWEEP ONLY: read every raster for ink no zone accounts for [off; always on for named pages]
 --lines          SINGLE PAGE ONLY: every zone's lines of type [off; costs a second raster decode]
@@ -1421,30 +1426,13 @@ opinion of which pages are held out.
 ```
 
 ### zones bands REF [REF ...]
-**Does** one page's `mz/zones/` file as the review pass edits it: the file, its bands' digest (`bands_sha256`, what a verdict names), producer and flags; each band numbered from 1 in `read_zones` order with the line indices whose vertical centre it holds (`lines.line_band`, the rule every reader of a zone label uses); the lines no band holds; and the declared types with their editor keys and descriptions.
-**Reads** `mz/zones/`, `mz/ocr/`, `config/zones.json`.
+**Does** one page's `mz/zones/` file as the review pass edits it: the file, its digests (`bands_sha256` and `lines_sha256`, what a verdict names), producer and flags; each band numbered from 1 in `read_zones` order with the line indices whose vertical centre it holds (`lines.line_band`, the rule every reader of a zone label uses); the lines no band holds; the print no line holds; and the declared types with their editor keys and descriptions.
+**Reads** `mz/zones/`, `mz/ocr/`, the page's fixes, `scans/`, `config/zones.json`.
 **Writes** —
 **Exit** 0: a measurement. 2 for a page with no `mz/zones/` or no `mz/ocr/` file.
-**Emits** `files`, `bands` (ref, band, label, y0, y1, lines), `unbanded` (ref, index, y0, y1, text) where any, `uncovered` (ref, y0, y1) where any — ink no band, figure or line accounts for, blots and printed rules set aside where the text has a `text_rule` block to measure them by — and `types` (label, key, name, description).
+**Emits** `files`, `bands` (ref, band, label, y0, y1, lines), `unbanded` (ref, index, y0, y1, text) where any, `uncovered` (ref, y0, y1) where any — ink no band, figure or line accounts for, blots and printed rules set aside where the text has a `text_rule` block to measure them by — `unlined` (ref, x0, y0, x1, y1) where any — print in a band and in no line (`lines.missing_print`) — and `types` (label, key, name, description).
 **Note** **read off the file, never re-derived**, so it describes exactly the file a verdict names by digest. A hand-edited file is what it prints.
 ```
---root --json --toon --pager
-```
-
-### zones verdict [REF ...]
-**Does** the gate on `review/PP-NNN/zones.json`, the review agent's edits against the machine's file. The verdict must name the file, its bands' current digest (`bands_sha256`) and its band count; each op (`relabel`, `merge`, `split`, `absorb`, `add`) must name a band or line the file has (`add`, the rows of loose text), carry only its own fields and a non-empty `why`; no two ops may conflict; and the bands it yields must pass the zone errors `check` raises (`zones.zone_list_errors`).
-**Reads** `review/PP-NNN/zones.json`, `mz/zones/`, `mz/ocr/`, `scans/`, `config/zones.json`.
-**Writes** —
-**Exit** 0 when every named verdict passes; 1 when any fails or is missing.
-**Emits** `pages` (ref, edits, notes, errors, labels — the applied labels in order), `errors` (ref, rule, detail) where any, `inherited` where any, `open` where any, and the `verdict` row.
-**Note** **ops apply in a fixed order, each to the original numbering**: relabel, merge (into the band above, taking its label), split (at a line, the upper part keeping its label, the cut midway between the line and the one before it), absorb (a line in no band, into the band above or below), add (a new band over loose lines or uncovered ink, by the `y0`/`y1` `zones bands` printed). Relabel and split on one band is legal; refused are two relabels of a band, a relabel of a merged band, a merge of band 1, two splits at a line or one at a band's first line, a split of a line in no band, and an absorb of a line a band holds.
-**Note** **`open`** is printed text the applied bands still leave out: a line in no band, or ink nothing accounts for. It fails nothing here, since a reviewer may have no answer to a blot, and it holds the page from `zones publish`.
-**Note** **`inherited`** are zone errors the machine's own file already carries. An edit did not introduce them, so they fail nothing; they are the rule's to fix. **A stale verdict** — the bands' digest moved — is refused before anything else, since its band numbers name bands it never read.
-**Note** **the digest is of the bands, not the file** (2026-11-15): each band's label, y-range and lines, and the lines no band holds, which is all an edit's meaning depends on. The whole-file digest also covered the zones' x, so correcting the column window staled 448 verdicts with every band unchanged. **`--restamp`** migrates a verdict that names the old whole-file `sha256`, and only where that is the rule file's current digest, so the verdict was checked against exactly these bands; any other is left stale. A report by default; `--commit` writes.
-```
---all      every page holding a review/PP-NNN/zones.json
---restamp  migrate whole-file-digest verdicts to the bands digest, on their witness [off]
---commit   with --restamp, write the verdicts [off]
 --root --json --toon --pager
 ```
 
@@ -1476,7 +1464,7 @@ opinion of which pages are held out.
 **Reads** `review/_zones_claims/`, `review/PP-NNN/zones.json`.
 **Writes** —
 **Exit** 0 when every named ref has a verdict; 1 naming those that do not.
-**Note** presence only: whether a verdict is sound is `zones verdict`'s question.
+**Note** presence only: whether a verdict is sound is `zones check`'s question.
 ```
 --root --json --toon --pager
 ```

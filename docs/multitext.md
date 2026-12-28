@@ -481,7 +481,7 @@ An agent's edit is `#llm`, so it cannot live in `mz/`, which the next `propose
 --force` regenerates: it lives in `review/PP-NNN/zones.json`, tracked, as edits
 against the rule's numbered bands (relabel, merge, split at a line, absorb an
 unzoned line), each with its reason, and naming the rule file's digest so it goes
-stale visibly. `zones verdict` gates it; `zones edit` shows it applied in the
+stale visibly. `zones check` gates it; `zones edit` shows it applied in the
 `llm` view, and a human save is still what writes `gt/zones/`. The rule records
 `flags`, its page-level reasons a band may be wrong (`unzoned`, `parallel`,
 `continued`, `fallback`, `uncovered`), as hints in the reviewer's page block.

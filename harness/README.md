@@ -907,6 +907,10 @@ layer's rows and the scan, for a text whose config carries a `text_rule` block.
 an unmarked page and rows a recognizer wrote, and stamps `kind: rule` with every
 threshold it read, and the page's `flags`. The rule itself is `docs/multitext.md`'s.
 
+**`line_review.py`** — the line edits of a zone review (`add-line`, `split-line`,
+`move-line`, `omit`): each checked against the scan and made the row the same act by hand
+leaves (`fixes`). Writes nothing.
+
 **`zones_review.py`** — the zone review pass: `review/PP-NNN/zones.json`, an
 agent's edits against a page's `mz/zones/` file (`#llm`). `baseline` reads the file
 numbered, never re-derived; `apply` is pure, and every op names an original band

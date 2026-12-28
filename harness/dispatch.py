@@ -449,7 +449,7 @@ def _reading(doc: Path, agent: Path) -> Track:
 
 READING = _reading(DOC, AGENT)
 # `claim` writes nothing, so the verdict's presence means the agent came back.
-# Whether what it came back with is sound is `zones verdict`'s question.
+# Whether what it came back with is sound is `zones check`'s question.
 ZONING = Track("zoning", ZONE_DOC, ZONE_AGENT, ZONE_QUEUE, ZONE_CLAIMS,
                zoning_build, _verdict, done="reviewed", missing="CLAIMED, no verdict",
                prompt=zoning_prompt)

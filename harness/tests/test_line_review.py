@@ -1,0 +1,162 @@
+"""One review of a page covers its lines as well as its zones (`line_review`)."""
+from __future__ import annotations
+
+import json
+
+import pytest
+from conftest import chukchi_zone_config, write_png, write_zone_config, write_zones
+from test_line_fixes import BOXES, REF, SIZE, machine
+
+from harness import corrections as corr
+from harness import fixes
+from harness import zones_review as Z
+from harness.paths import verdict_path
+
+#: The fixture's page, and a printed line at y 500 the machine missed.
+MISSED = {"x0": 100, "y0": 505, "x1": 1100, "y1": 535}
+
+
+@pytest.fixture
+def root(tmp_path):
+    cfg = chukchi_zone_config()
+    cfg["columns"]["parts"]["1"]["measure"] = 1100
+    write_zone_config(tmp_path, cfg)
+    ink = [(110, 210, 1090, 230), (110, 310, 490, 330), (710, 310, 1090, 330),
+           (110, 410, 1090, 430), (110, 510, 1090, 530)]
+    write_png(tmp_path / "scans" / f"chukchi-{REF}.png", SIZE, "L", ink)
+    write_zones(tmp_path, REF, [("MainZone-P", 100, 1000)], x0=50, x1=1150)
+    zones = tmp_path / "gt/zones" / f"chukchi-{REF}.xml"
+    (tmp_path / "mz/zones").mkdir(parents=True)
+    zones.rename(tmp_path / "mz/zones" / zones.name)
+    machine(tmp_path, BOXES)
+    return tmp_path
+
+
+def review(root, *edits, **over):
+    b = Z.baseline(REF, root)
+    v = {"ref": REF, "bands": len(b["bands"]), "notes": [],
+         "reviewed": {k: b[k] for k in ("file", "bands_sha256", "lines_sha256")},
+         "edits": [{"why": "w", **e} for e in edits], **over}
+    p = verdict_path(REF, root)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(v), encoding="utf-8")
+    return Z.issues(REF, root)
+
+
+def said(rec) -> str:
+    return " | ".join(e["detail"] for e in rec["errors"])
+
+
+def at(rec):
+    return [(r["hpos"], r["vpos"]) for r in rec["lines"]]
+
+
+def test_print_in_a_zone_and_in_no_line_is_shown_until_it_is_answered_for(root):
+    rec = review(root)
+    assert rec["errors"] == [] and [u["y0"] // 10 for u in rec["unlined"]] == [51]
+    assert review(root, {"op": "add-line", **MISSED})["unlined"] == []
+    assert review(root, {"op": "omit", **MISSED})["unlined"] == []
+
+
+def test_a_missed_line_a_joined_one_and_an_order_in_one_review(root):
+    rec = review(root, {"op": "add-line", **MISSED},
+                 {"op": "split-line", "line": 1, "at": 600},
+                 {"op": "move-line", "line": "1b", "after": 2})
+    assert rec["errors"] == []
+    assert at(rec) == [(100, 200), (100, 300), (100, 400), (600, 300), (100, 505)]
+    assert not (root / "llm").exists()               # nothing is written by judging it
+
+
+def test_a_line_in_three_parts(root):
+    ink = [(110, 310, 390, 330), (510, 310, 690, 330), (810, 310, 1090, 330)]
+    write_png(root / "scans" / f"chukchi-{REF}.png", SIZE, "L", ink)
+    rec = review(root, {"op": "split-line", "line": 1, "at": 750},
+                 {"op": "split-line", "line": 1, "at": 450},
+                 {"op": "move-line", "line": "1c", "before": "1b"})
+    assert rec["errors"] == []
+    assert [x for x, y in at(rec) if y == 300] == [100, 750, 450]
+
+
+def test_a_new_paragraph_may_open_on_a_line_the_review_adds(root):
+    rec = review(root, {"op": "add-line", **MISSED},
+                 {"op": "split", "y0": 505, "label": "MainZone-P"})
+    assert rec["errors"] == []
+    assert [(z["y0"], z["y1"]) for z in rec["zones"]] == [(100, 472), (472, 1000)]
+    assert "no line this verdict adds" in said(review(
+        root, {"op": "split", "y0": 505, "label": "MainZone-P"}))
+
+
+@pytest.mark.parametrize("edit, why", [
+    ({"op": "split-line", "line": 1, "at": 300}, "parts a letter"),
+    ({"op": "split-line", "line": 1, "at": 2000}, "not inside the line"),
+    ({"op": "split-line", "line": 9, "at": 600}, "not a line of the page"),
+    ({"op": "add-line", "x0": 100, "y0": 300, "x1": 1100, "y1": 340}, "there already"),
+    ({"op": "add-line", "x0": 100, "y0": 700, "x1": 1100, "y1": 740}, "no ink"),
+    ({"op": "add-line", "x0": 100, "y0": 700, "x1": 9100, "y1": 740}, "not a box"),
+    ({"op": "omit", "x0": 100, "y0": 300, "x1": 1100, "y1": 340}, "there already"),
+    ({"op": "move-line", "line": 1, "before": 1}, "before or after itself"),
+    ({"op": "move-line", "line": 1}, "one of `before` and `after`"),
+    ({"op": "split-line", "line": 1}, "'at' is missing"),
+])
+def test_a_line_edit_the_page_cannot_hold_is_refused(root, edit, why):
+    assert why in said(review(root, edit))
+
+
+def test_a_review_is_of_the_page_as_it_was_seen(root):
+    edit = {"op": "split-line", "line": 1, "at": 600}
+    assert review(root, edit)["errors"] == []
+    # A line put right since, by hand or by taking this review in, moves no number it names.
+    corr.add_line(REF, {"x0": 100, "x1": 1100, "y0": 120, "y1": 160}, root, commit=True)
+    corr.split_line(REF, 2, 600, root=root, commit=True, by="model:a")
+    fixes.freeze(REF, root)
+    rec = Z.issues(REF, root)
+    assert rec["errors"] == [] and Z.fresh(REF, root)
+    assert [r["index"] for r in rec["base"]["lines"]] == [0, 1, 2]
+    # Lines found again are another page, though each zone holds as many.
+    machine(root, [(100, 200, 1100, 240), (100, 330, 1100, 370), (100, 400, 1100, 440)])
+    assert "review the page again" in said(Z.issues(REF, root)) and not Z.fresh(REF, root)
+
+
+def test_a_line_the_editor_put_right_stays_as_they_left_it(root):
+    corr.box_line(REF, 1, {"x1": 1120}, "short", root, commit=True)
+    assert "the editor's" in said(review(root, {"op": "split-line", "line": 1, "at": 600}))
+
+
+def test_a_review_that_does_not_name_its_lines_may_not_change_them(root):
+    b = Z.baseline(REF, root)
+    old = {k: b[k] for k in ("file", "bands_sha256")}
+    assert review(root, reviewed=old)["errors"] == []
+    assert "lines_sha256" in said(review(root, {"op": "omit", **MISSED}, reviewed=old))
+
+
+def test_a_page_that_is_read_keeps_its_lines(root):
+    (root / "llm/ocr").mkdir(parents=True)
+    (root / "llm/ocr" / f"chukchi-{REF}.xml").write_bytes(
+        (root / "mz/ocr" / f"chukchi-{REF}.xml").read_bytes())
+    assert "say in a note" in said(review(root, {"op": "omit", **MISSED}))
+
+
+def test_check_judges_the_review_until_the_editor_saves_the_page(root, capsys):
+    from harness import zones
+    from harness.cli import main
+    argv = ["zones", "check", REF, "--root", str(root)]
+    assert main(argv) == 1                           # nobody has reviewed it
+    review(root, {"op": "omit", **MISSED})
+    capsys.readouterr()
+    assert main(argv) == 0
+    assert "line_edits" in capsys.readouterr().out
+    assert main(["zones", "check", "--all", "--root", str(root)]) == 0
+    assert "1 reviews sound" in capsys.readouterr().out
+    review(root, {"op": "split-line", "line": 1, "at": 300})
+    assert main(argv) == 1
+    zones.save_zones(REF, zones.read_zones(REF, root, store=zones.MZDIR), root)
+    capsys.readouterr()
+    assert main(argv) == 0                           # theirs is what counts now
+    assert "line_edits" not in capsys.readouterr().out
+
+
+def test_bands_shows_the_print_no_line_holds(root, capsys):
+    from harness.cli import main
+    assert main(["zones", "bands", REF, "--root", str(root)]) == 0
+    said = capsys.readouterr().out
+    assert "unlined" in said and "lines_sha256" in said

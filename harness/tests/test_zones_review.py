@@ -126,17 +126,8 @@ def test_moving_a_band_edge_stales_a_verdict(root):
     assert rules(root) == ["stale"] and not zones_review.fresh(REF, root)
 
 
-def test_a_whole_file_digest_is_stale_until_restamped_on_its_witness(root):
-    base = zones_review.baseline(REF, root)
-    _verdict(root, [], reviewed={"file": base["file"], "sha256": base["sha256"]})
-    assert rules(root) == ["stale"]
-    assert zones_review.restamp(REF, root) == "restamped"      # a report
-    assert rules(root) == ["stale"]
-    assert zones_review.restamp(REF, root, commit=True) == "restamped"
-    assert rules(root) == [] and zones_review.restamp(REF, root) == "already"
-    # A digest the file no longer has is no witness to these bands.
-    _verdict(root, [], reviewed={"file": base["file"], "sha256": "0" * 64})
-    assert zones_review.restamp(REF, root, commit=True) == "stale"
+def test_a_verdict_that_names_no_bands_digest_is_stale(root):
+    _verdict(root, [], reviewed={"file": zones_review.baseline(REF, root)["file"]})
     assert rules(root) == ["stale"]
 
 

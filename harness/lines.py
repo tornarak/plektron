@@ -498,7 +498,7 @@ def _fold_added(out: list[dict], root: Path, ref: str, page) -> None:
 
 
 def page_lines(alto_path: Path, root: Path | None = None,
-               ref: str | None = None) -> list[dict]:
+               ref: str | None = None, rows: list[dict] | None = None) -> list[dict]:
     """One flat record per line, **reading order**, empties included.
 
     **A page of the text is read in file order and never re-sorted**: its order is stored as
@@ -517,6 +517,9 @@ def page_lines(alto_path: Path, root: Path | None = None,
     against its `.xml.tmp`, whose stem parses as no ref, so pass `ref` on both sides of
     such a comparison or on neither. A `gt/ocr` or `mz/ocr` path derives `<root>/gt` or
     `<root>/mz` as the root, so pass `root` too.
+
+    `rows` is an `mz/` page as it stood with those fixes and before anybody read it, which
+    is what a zone review was made of (`fixes.states`).
 
     `line_id` is the ALTO `@ID`, or `line-<n>` where the file omits it.
 
@@ -542,7 +545,7 @@ def page_lines(alto_path: Path, root: Path | None = None,
         _fold_added(out, at, found, page)
         out = _ranked(stored_order(out))
     else:
-        held = _text_tree(found, at)
+        held = _text_tree(found, at) if rows is None else None
         # The machine's page of one in the text lacks the lines given a box in the file.
         beside = [] if held is None else [
             r for r in _alto_records(held) if r["line_id"].startswith(fixes.CORR_ID_PREFIX)]
@@ -552,8 +555,11 @@ def page_lines(alto_path: Path, root: Path | None = None,
             return reading_order(recs + [dict(r, src="corr", in_figdesc=None, in_graphic=None,
                                               figdesc_straddle=None)
                                          for r in beside if r["line_id"] not in there])
-        out = fixes.lay(out, found, at, fixes.page_size(page), order)[0]
-        if held is not None:
+        out = fixes.lay(out, found, at, fixes.page_size(page), order, rows)[0]
+        if rows is not None:
+            for i, r in enumerate(out):
+                r["index"] = i
+        elif held is not None:
             renumber(out, held, found, at)
         else:
             fixes.number(out, found, at)
@@ -903,7 +909,7 @@ def covered_faults(ref: str, root: Path, store: str) -> list[dict]:
 
 
 def line_gaps(ref: str, root: Path, store: str,
-              scans: str = "scans") -> list[dict]:
+              scans: str = "scans", recs: list[dict] | None = None) -> list[dict]:
     """Bands of ink on the page that no `TextLine` covers — dropped lines.
 
     The segmenter drops whole printed lines (docs/decisions.md, "Dropped lines"), and no
@@ -914,7 +920,7 @@ def line_gaps(ref: str, root: Path, store: str,
 
     **A band a human already ruled carries that ruling**, so no model re-adjudicates it,
     and is **flagged, never suppressed**: dropping it would hide a wrong ruling, and the
-    next dropped line there with it.
+    next dropped line there with it. `recs` stand in for the page's lines.
     """
     from PIL import Image
     ref = norm_ref(ref)
@@ -926,7 +932,7 @@ def line_gaps(ref: str, root: Path, store: str,
 
     # `root` and `ref` both, or the corrections are not found and a line somebody drew
     # reports as missing (see `page_lines`).
-    recs = page_lines(alto, root, ref=ref)
+    recs = page_lines(alto, root, ref=ref) if recs is None else recs
     # The measured column, which `zones.uncovered_ink` also bounds itself by, so the two
     # detectors look at one strip of paper. Never the extent of the segmenter's own boxes:
     # that is circular for a detector of boxes the segmenter failed to make. `img` is
@@ -1026,23 +1032,25 @@ PRINT_WIDE = 150            # px at 300 dpi, whatever the height
 PRINT_EDGE = 36             # px at 300 dpi
 
 
-def missing_print(ref: str, root: Path, store: str) -> list[dict]:
+def missing_print(ref: str, root: Path, store: str,
+                  recs: list[dict] | None = None) -> list[dict]:
     """The bands of `line_gaps` that look like print and that nobody has ruled on.
 
     The judgement a run nobody is watching needs: a line missing from the machine's text
     is missing from the reading made of it too, so the two agree. A page with no line at
-    all has every band of its print here."""
+    all has every band of its print here. `recs` stand in for the page's lines."""
     from PIL import Image
 
     # A page with no scan raises here: with nothing to look at, `[]` would say that
     # nothing is missing.
     with Image.open(raster_path(ref, root)) as img:
         h = img.height
-    tall = [r["height"] for r in page_lines(alto_for_lines(ref, root, store), root, ref=ref)
+    recs = page_lines(alto_for_lines(ref, root, store), root, ref=ref) if recs is None else recs
+    tall = [r["height"] for r in recs
             if r.get("height") and (r["text"] or "").strip()]
     least = PRINT_HEIGHT * statistics.median(tall) if tall else 0
     edge = px(root, PRINT_EDGE)
-    return [b for b in line_gaps(ref, root, store)
+    return [b for b in line_gaps(ref, root, store, recs=recs)
             if not b["exempted"] and b["where"] == "column"
             and b["vpos"] > edge and b["vpos"] + b["height"] < h - edge
             and (b["width"] >= px(root, PRINT_WIDE)

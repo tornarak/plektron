@@ -211,12 +211,25 @@ def laid_page(recs: list[dict], page, size: list[int]) -> _Page:
     return _Page(recs, page_size(page), size)
 
 
-def lay(recs: list[dict], ref: str, root: Path, size: tuple[float, float], order
+def states(ref: str, root: Path) -> list[list[dict]]:
+    """The page's rows as they stand, and as they stood before the last of either store, the
+    last two, and so on back to none. Rows are only added at the end, so a review of the page
+    was made over one of these."""
+    rows = load(ref, root)
+    ed = [r for r in rows if r["by"] == ED]
+    agents = rows[len(ed):]
+    return [ed[:i] + agents[:j] for i, j in sorted(
+        ((i, j) for i in range(len(ed) + 1) for j in range(len(agents) + 1)),
+        key=lambda n: -sum(n))]
+
+
+def lay(recs: list[dict], ref: str, root: Path, size: tuple[float, float], order,
+        rows: list[dict] | None = None
         ) -> tuple[list[dict], list[dict], list[tuple[dict, str]]]:
     """The machine's records with the page's rows on them, in `order`'s order and then the
     rows' own: `(records, the rows that fit nothing, each other row and the line it hit)`.
-    `size` is the file's own page size."""
-    rows = load(ref, root)
+    `size` is the file's own page size; `rows` stand in for the page's own."""
+    rows = load(ref, root) if rows is None else rows
     if not rows:
         return order(recs), [], []
     page = _Page(recs, size, rows[0]["page"])

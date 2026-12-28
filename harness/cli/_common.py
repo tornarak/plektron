@@ -665,6 +665,7 @@ RENAMED_ACTIONS = {
     ("reading", "box"): "lines box",
     ("reading", "add"): "lines add",
     ("reading", "omit"): "lines omit",
+    ("zones", "verdict"): "zones check",
     ("zones", "mark"): "train mark zones",
     ("zones", "diff"): "train diff zones",
     ("ocr", "corrections"): "reading corrections",
