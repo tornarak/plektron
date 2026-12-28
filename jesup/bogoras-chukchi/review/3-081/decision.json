@@ -1,7 +1,7 @@
 {
  "ref": "3-081",
  "proposal": "review/3-081/proposal.json",
- "saved_at": "2026-08-21T04:54:43-0400",
+ "saved_at": "2026-12-28T03:50:21-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -72,8 +72,9 @@
    "edited": false
   },
   "17": {
-   "text": "let us go there.’ They came to the tent. Aiˊg̣ɪnto refused to enter, and told the children to stay",
-   "edited": false
+   "text": "let us go there.’ They came to the tent. Aiˊg̣into refused to enter, and told the children to stay",
+   "edited": true,
+   "note": "as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "18": {
    "text": "outside. ‘Maybe the old woman will look at us awry.’ Only the young herdsman has entered.",

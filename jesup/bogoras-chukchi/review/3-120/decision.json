@@ -1,7 +1,7 @@
 {
  "ref": "3-120",
  "proposal": "review/3-120/proposal.json",
- "saved_at": "2026-08-21T06:29:06-0400",
+ "saved_at": "2026-12-28T03:50:21-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -152,8 +152,9 @@
    "edited": true
   },
   "37": {
-   "text": "leeward,” eig̣ɪˊs˙qɪlɪt) against the easterners (“those coming windward,” aivaˊʟaᵋt).¹",
-   "edited": false
+   "text": "leeward,” eig̣ɪˊsqɪlɪt) against the easterners (“those coming windward,” aivaˊʟaᵋt).¹",
+   "edited": true,
+   "note": "as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "38": {
    "text": "Usually under the first name are understood the Chukchee, and under the",

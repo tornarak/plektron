@@ -1,7 +1,7 @@
 {
  "ref": "2-134",
  "proposal": "review/2-134/proposal.json",
- "saved_at": "2026-08-03T23:42:22-0400",
+ "saved_at": "2026-12-28T03:50:20-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -156,8 +156,9 @@
    "edited": false
   },
   "38": {
-   "text": "form all the ceremonials connected with reindeer-breeding life; at least, to the",
-   "edited": false
+   "text": "form all the ceremonials connected with reindeer-breeding life: at least, to the",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "39": {
    "text": "same extent as do their neighbors of Maritime Chukchee origin.",

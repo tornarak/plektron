@@ -1,7 +1,7 @@
 {
  "ref": "1-204",
  "proposal": "review/1-204/proposal.json",
- "saved_at": "2026-08-06T20:15:18-0400",
+ "saved_at": "2026-12-28T03:50:19-0500",
  "lines": {
   "0": {
    "text": "162",
@@ -180,8 +180,9 @@
    "edited": false
   },
   "44": {
-   "text": "⁴ Bogoras, Chukchee Material Life. Plate XII, Fig. 1.",
-   "edited": false
+   "text": "⁴ Bogoras, Chukchee Material Life, Plate XII, Fig. 1.",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "45": {
    "text": "⁵ In the Pacific Ocean, near the Equator.",

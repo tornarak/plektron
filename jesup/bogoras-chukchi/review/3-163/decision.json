@@ -1,7 +1,7 @@
 {
  "ref": "3-163",
  "proposal": "review/3-163/proposal.json",
- "saved_at": "2026-08-22T18:48:46-0400",
+ "saved_at": "2026-12-28T03:50:20-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -158,8 +158,9 @@
    "edited": false
   },
   "38": {
-   "text": "Government freight, the total expenses being 1,381,607 rubles; revenue for",
-   "edited": false
+   "text": "Government freight, the total expenses being 1,381,607 rubles: revenue for",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "39": {
    "text": "the whole time, 29,152 rubles. For this reason it was abandoned in 1764.”³",

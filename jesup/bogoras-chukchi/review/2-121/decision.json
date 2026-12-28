@@ -1,7 +1,7 @@
 {
  "ref": "2-121",
  "proposal": "review/2-121/proposal.json",
- "saved_at": "2026-08-18T04:16:57-0400",
+ "saved_at": "2026-12-28T03:50:20-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -160,8 +160,9 @@
    "edited": false
   },
   "39": {
-   "text": "gulls; at least, the heads of sea-gulls figure in the boat-charms of the Mari-",
-   "edited": false
+   "text": "gulls: at least, the heads of sea-gulls figure in the boat-charms of the Mari-",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "40": {
    "text": "time Chukchee. A similar net figures in the fall ceremonial of the Eskimo",

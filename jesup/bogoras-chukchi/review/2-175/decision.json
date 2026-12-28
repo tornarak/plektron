@@ -1,7 +1,7 @@
 {
  "ref": "2-175",
  "proposal": "review/2-175/proposal.json",
- "saved_at": "2026-08-28T18:56:18-0400",
+ "saved_at": "2026-12-28T03:46:37-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -180,12 +180,14 @@
    "edited": false
   },
   "43": {
-   "text": "³ Krasheninnikoff, II. p. 158.",
-   "edited": false
+   "text": "² Compare pp 326, 327.",
+   "edited": true,
+   "note": "the two notes stand side by side; each box now holds its own note (the editor, 2026-12-28)"
   },
   "44": {
-   "text": "² Compare pp 326, 327.",
-   "edited": false
+   "text": "³ Krasheninnikoff, II. p. 158.",
+   "edited": true,
+   "note": "the two notes stand side by side; each box now holds its own note (the editor, 2026-12-28)"
   }
  }
 }

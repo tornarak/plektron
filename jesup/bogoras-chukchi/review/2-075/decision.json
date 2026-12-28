@@ -1,7 +1,7 @@
 {
  "ref": "2-075",
  "proposal": "review/2-075/proposal.json",
- "saved_at": "2026-08-18T01:50:29-0400",
+ "saved_at": "2026-12-28T03:50:19-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -120,8 +120,9 @@
    "edited": false
   },
   "29": {
-   "text": "belonging to it have died. — it may suddenly be cast out from the commu-",
-   "edited": false
+   "text": "belonging to it have died, — it may suddenly be cast out from the commu-",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "30": {
    "text": "nity of fire. In this case the man who pronounces the protecting incantation¹",

@@ -1,7 +1,7 @@
 {
  "ref": "3-077",
  "proposal": "review/3-077/proposal.json",
- "saved_at": "2026-08-21T03:55:15-0400",
+ "saved_at": "2026-12-28T03:50:19-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -125,8 +125,9 @@
    "edited": false
   },
   "30": {
-   "text": "warm themselves, make noise. — that’s what we like. The guests are gone,",
-   "edited": false
+   "text": "warm themselves, make noise, — that’s what we like. The guests are gone,",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "31": {
    "text": "and we cry again. We cannot eat. We grieve.”",

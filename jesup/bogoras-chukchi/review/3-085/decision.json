@@ -1,7 +1,7 @@
 {
  "ref": "3-085",
  "proposal": "review/3-085/proposal.json",
- "saved_at": "2026-08-21T04:56:51-0400",
+ "saved_at": "2026-12-28T03:50:20-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -20,8 +20,9 @@
    "edited": false
   },
   "4": {
-   "text": "up to be a lazy man. And a little after that he said again, ‘Let me give you a beating.’ Then",
-   "edited": false
+   "text": "up to be a lazy man.’ And a little after that he said again, ‘Let me give you a beating.’ Then",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "5": {
    "text": "he began beating me with the end of the lasso, and always on the head. At last, one autumn,",

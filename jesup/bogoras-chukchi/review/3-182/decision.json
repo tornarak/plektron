@@ -1,7 +1,7 @@
 {
  "ref": "3-182",
  "proposal": "review/3-182/proposal.json",
- "saved_at": "2026-08-22T19:28:16-0400",
+ "saved_at": "2026-12-28T03:46:36-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -72,36 +72,44 @@
    "edited": false
   },
   "17": {
-   "text": "Asses and mules ooo Corn gathered ooo",
-   "edited": false
+   "text": "Asses and mules 000 Corn gathered 000",
+   "edited": true,
+   "note": "zeros, not the letter o: the same sorts as 28,000 on 3-198 (the editor, 2026-12-28)"
   },
   "18": {
-   "text": "Camels and buffaloes ooo",
-   "edited": false
+   "text": "Camels and buffaloes 000",
+   "edited": true,
+   "note": "zeros, not the letter o: the same sorts as 28,000 on 3-198 (the editor, 2026-12-28)"
   },
   "19": {
-   "text": "Tanneries ooo",
-   "edited": false
+   "text": "Tanneries 000",
+   "edited": true,
+   "note": "zeros, not the letter o: the same sorts as 28,000 on 3-198 (the editor, 2026-12-28)"
   },
   "20": {
-   "text": "Catholics ooo",
-   "edited": false
+   "text": "Catholics 000",
+   "edited": true,
+   "note": "zeros, not the letter o: the same sorts as 28,000 on 3-198 (the editor, 2026-12-28)"
   },
   "21": {
-   "text": "Tallow-boileries ooo",
-   "edited": false
+   "text": "Tallow-boileries 000",
+   "edited": true,
+   "note": "zeros, not the letter o: the same sorts as 28,000 on 3-198 (the editor, 2026-12-28)"
   },
   "22": {
-   "text": "Protestants ooo Pay to a working-man per day ooo",
-   "edited": false
+   "text": "Protestants 000 Pay to a working-man per day 000",
+   "edited": true,
+   "note": "zeros, not the letter o: the same sorts as 28,000 on 3-198 (the editor, 2026-12-28)"
   },
   "23": {
-   "text": "Corn sowed ooo Pay to a working-woman per day ooo",
-   "edited": false
+   "text": "Corn sowed 000 Pay to a working-woman per day 000",
+   "edited": true,
+   "note": "zeros, not the letter o: the same sorts as 28,000 on 3-198 (the editor, 2026-12-28)"
   },
   "24": {
-   "text": "and so on for scores of pages. If any of these ooo are not sent in time to",
-   "edited": false
+   "text": "and so on for scores of pages. If any of these 000 are not sent in time to",
+   "edited": true,
+   "note": "zeros, not the letter o: the same sorts as 28,000 on 3-198 (the editor, 2026-12-28)"
   },
   "25": {
    "text": "Yakutsk, there comes from there an angry reproval, with a threat of punishment",

@@ -1,7 +1,7 @@
 {
  "ref": "3-095",
  "proposal": "review/3-095/proposal.json",
- "saved_at": "2026-12-28T00:33:51-0500",
+ "saved_at": "2026-12-28T03:50:19-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -85,8 +85,9 @@
    "edited": false
   },
   "20": {
-   "text": "frame, — a rather difficult task on those treeless shores. — or, if he is unable",
-   "edited": false
+   "text": "frame, — a rather difficult task on those treeless shores, — or, if he is unable",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "21": {
    "text": "to find driftwood of the required quality, he may buy a ready-made frame,",

@@ -1,7 +1,7 @@
 {
  "ref": "3-047",
  "proposal": "review/3-047/proposal.json",
- "saved_at": "2026-08-21T02:26:55-0400",
+ "saved_at": "2026-12-28T03:50:20-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -152,8 +152,9 @@
    "edited": false
   },
   "37": {
-   "text": "least here” — “No, I am too tired!” But his toes are already upon her",
-   "edited": false
+   "text": "least here?” — “No, I am too tired!” But his toes are already upon her",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "38": {
    "text": "heels. He too is light of foot.",

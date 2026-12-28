@@ -1,7 +1,7 @@
 {
  "ref": "3-128",
  "proposal": "review/3-128/proposal.json",
- "saved_at": "2026-08-21T07:13:15-0400",
+ "saved_at": "2026-12-28T03:50:20-0500",
  "lines": {
   "0": {
    "text": "XXII. — LAW.",
@@ -68,8 +68,9 @@
    "edited": false
   },
   "16": {
-   "text": "description of the council corresponded to actual life; at least, in the modern",
-   "edited": false
+   "text": "description of the council corresponded to actual life: at least, in the modern",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "17": {
    "text": "life of the Chukchee tribe, I do not know of anything similar to such councils",

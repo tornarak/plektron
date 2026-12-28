@@ -1,7 +1,7 @@
 {
  "ref": "2-064",
  "proposal": "review/2-064/proposal.json",
- "saved_at": "2026-08-18T01:36:45-0400",
+ "saved_at": "2026-12-28T03:50:20-0500",
  "lines": {
   "0": {
    "text": "XIII. — CHARMS AND SACRED OBJECTS.",
@@ -70,8 +70,9 @@
    "edited": false
   },
   "16": {
-   "text": "the pursuits of material life; therefore those of the reindeer-breeders differ",
-   "edited": false
+   "text": "the pursuits of material life: therefore those of the reindeer-breeders differ",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "17": {
    "text": "from those of the maritime people. In this respect the difference between",

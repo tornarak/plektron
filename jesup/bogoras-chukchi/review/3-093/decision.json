@@ -1,7 +1,7 @@
 {
  "ref": "3-093",
  "proposal": "review/3-093/proposal.json",
- "saved_at": "2026-08-21T05:15:31-0400",
+ "saved_at": "2026-12-28T03:50:21-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -16,8 +16,9 @@
    "edited": false
   },
   "3": {
-   "text": "were weeping. Such was Tatk-omruˊwg̣ê, the violent, the richest reindeer-breeder on the whole",
-   "edited": false
+   "text": "were weeping. Such was Tatk-Omruˊwg̣ê, the violent, the richest reindeer-breeder on the whole",
+   "edited": true,
+   "note": "as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "4": {
    "text": "tundra. The Luck-giving Being (Kɪntaˊ-vaˊɪrg̣ɪn¹), in later time, however, made him poor.”²",

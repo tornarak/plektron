@@ -1,7 +1,7 @@
 {
  "ref": "3-108",
  "proposal": "review/3-108/proposal.json",
- "saved_at": "2026-08-21T06:03:51-0400",
+ "saved_at": "2026-12-28T03:50:21-0500",
  "lines": {
   "0": {
    "text": "642",
@@ -132,8 +132,9 @@
    "edited": false
   },
   "32": {
-   "text": "also sprang the maritime term for the front house, aˊrmačɪ-raˊn (“the house",
-   "edited": false
+   "text": "also sprang the maritime term for the front house, aˊrmačɪ-ran (“the house",
+   "edited": true,
+   "note": "as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "33": {
    "text": "of the strongest”). Among the Reindeer Chukchee, wealth in reindeer does",

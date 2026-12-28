@@ -1,7 +1,7 @@
 {
  "ref": "1-196",
  "proposal": "review/1-196/proposal.json",
- "saved_at": "2026-08-06T19:58:45-0400",
+ "saved_at": "2026-12-28T03:50:21-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -16,8 +16,9 @@
    "edited": false
   },
   "3": {
-   "text": "end was often tipped with a long piece of bone (Fig. 70, e) as a protection",
-   "edited": false
+   "text": "end was often tipped with a long piece of bone (Fig. 70, c) as a protection",
+   "edited": true,
+   "note": "as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "4": {
    "text": "against the impact of the string. Small wooden supports (Fig. 69, a) were",

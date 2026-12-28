@@ -1,7 +1,7 @@
 {
  "ref": "3-032",
  "proposal": "review/3-032/proposal.json",
- "saved_at": "2026-08-20T11:48:35-0400",
+ "saved_at": "2026-12-28T03:50:19-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -108,8 +108,9 @@
    "edited": false
   },
   "26": {
-   "text": "that is a useful protection against a bear met unexpectedly in the dark. You know it yourself. —",
-   "edited": false
+   "text": "that is a useful protection against a bear met unexpectedly in the dark. You know it yourself, —",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "27": {
    "text": "everybody has a dog, many of the people have dogs. When we travelled with you, nobody was",

@@ -1,7 +1,7 @@
 {
  "ref": "2-236",
  "proposal": "review/2-236/proposal.json",
- "saved_at": "2026-08-19T14:21:54-0400",
+ "saved_at": "2026-12-28T03:50:20-0500",
  "lines": {
   "0": {
    "text": "506",
@@ -36,8 +36,9 @@
    "edited": false
   },
   "8": {
-   "text": "sorrowful for my child; it is gone away to a far-off place. Therefore let me",
-   "edited": false
+   "text": "sorrowful for my child: it is gone away to a far-off place. Therefore let me",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "9": {
    "text": "use that dog for my assistant.” He makes a motion with his left hand, as",

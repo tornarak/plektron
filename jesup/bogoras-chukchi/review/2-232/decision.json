@@ -1,7 +1,7 @@
 {
  "ref": "2-232",
  "proposal": "review/2-232/proposal.json",
- "saved_at": "2026-12-23T13:47:15-0500",
+ "saved_at": "2026-12-28T03:50:21-0500",
  "lines": {
   "0": {
    "text": "502",
@@ -89,8 +89,9 @@
    "edited": false
   },
   "21": {
-   "text": "come to us. It is quite unknown!” — “You say so! But where may he be?",
-   "edited": false
+   "text": "come to us. It is quite unknown!” — “You say so! But where may he be?”",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "22": {
    "text": "He comes home and finds the patient, who is now dead. He says,",
@@ -105,8 +106,9 @@
    "edited": false
   },
   "25": {
-   "text": "people of Darkness.” He comes to the Darkness. “You have come” —",
-   "edited": false
+   "text": "people of Darkness.” He comes to the Darkness. “You have come?” —",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "26": {
    "text": "“Yes! Oh, oh! There he is!” Here at last he is found by the seeker.",

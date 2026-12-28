@@ -1,7 +1,7 @@
 {
  "ref": "1-101",
  "proposal": "review/1-101/proposal.json",
- "saved_at": "2026-08-06T11:19:57-0400",
+ "saved_at": "2026-12-28T03:50:19-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -32,7 +32,7 @@
   },
   "4": {
    "text": "16. Keˊmg̣ekem (“both hind-legs in white stock-",
-   "edited": false,
+   "edited": true,
    "note": "split at x 1344: the right column's text is line 6"
   },
   "15": {
@@ -98,7 +98,7 @@
   },
   "11": {
    "text": "21. Meiˊñɪ-qeˊñu (“very much qeˊñu,” i. e., more",
-   "edited": false,
+   "edited": true,
    "note": "split at x 1344: the right column's text is line 18"
   },
   "22": {
@@ -135,8 +135,9 @@
    "edited": false
   },
   "29": {
-   "text": "the purpose of increasing its agility through the force of the word. — Mush-",
-   "edited": false
+   "text": "the purpose of increasing its agility through the force of the word, — Mush-",
+   "edited": true,
+   "note": "punctuation as the scan prints it; the retrained recognizer read it, checked on the scan (2026-12-28)"
   },
   "30": {
    "text": "room-Eater (Poˊñolɪn), etc.",
