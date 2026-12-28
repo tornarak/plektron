@@ -44,7 +44,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from . import keying
-from .detectors import apostrophe_flags, footnote_report, unlicensed_marks
+from .detectors import apostrophe_flags, footnote_report, unlicensed_marks, whole
 from .keying import Rules
 from .layout import workspace_root
 from .parallel import ptrack
@@ -257,7 +257,7 @@ def _unruled(text: str, p: Path, root: Path) -> str:
     from .rulings import meant
     for form in meant(root, ref_of_line(p.stem) or ref_of_line(p.parent.name)):
         if not form.isascii():
-            text = re.sub(rf"(?<!\w){re.escape(form)}(?!\w)", lambda m: " " * len(m[0]), text)
+            text = whole(form).sub(lambda m: " " * len(m[0]), text)
     return text
 
 

@@ -24,6 +24,7 @@ from .detectors import (
     _base_lexicon,
     _ruled_english,
     opens_sentence,
+    whole,
 )
 
 #: What a dictionary row's description may call a word that an entry could stand for.
@@ -47,6 +48,7 @@ _BRACKET = re.compile(r"[(\[“„«]")
 _SPEECH = re.compile(r".*-(?:же|ли|ка|то|бы|таки)|(\w{1,3})(?:-\1\w{0,2})+", re.I)
 #: A mark that opens speech or a remark, whose first word has a capital of its own.
 _OPENS = re.compile(r"[(\[;:“„«,—–-]\s*$")
+_CYRILLIC = re.compile(r"[Ѐ-ӿ]")
 _NUMBER = re.compile(r"[\dIVXLCDM]+[a-z]?|№")
 _INITIAL = re.compile(r"[^\W\d_]\.")
 _GENUS, _SPECIES = re.compile(r"[A-ZÆŒ][a-zæœë]+"), re.compile(
@@ -126,18 +128,19 @@ def _names(b: Block, hits: list[tuple[int, int]], w: _Words) -> Iterator[tuple[s
     """The names one block prints outside `hits`: `(name, where, sure, why)`. One that is
     not `sure` stands only where any word would have a capital."""
     run: list[_Token] = []
-    for t in [*_tokens(b.text), _Token(len(b.text), len(b.text), "", "")]:
+    tokens = [*_tokens(b.text), _Token(len(b.text), len(b.text), "", "")]
+    for t, then in zip(tokens, [*tokens[1:], None], strict=True):
         covered = any(t.at < z and a < t.end for a, z in hits)
         capital = len(t.core) > 1 and t.core[0].isupper() and t.core[1:] != t.core[1:].upper()
         named = (capital or _initial(t)) and not covered and not _SPEECH.fullmatch(t.core) \
             and not {t.core, *t.core.split("’")[:1]} & w.native       # `Кука́lђон’а`, declined
-        if named and run and _BRACKET.match(t.printed):
+        if named and run and (_BRACKET.match(t.printed)
+                              or _russian(t.core) != _russian(run[-1].core)):
             yield from _name(b, run, "", None, w)
             run = []
         if named:
             run.append(t)
-            if not _PARTS.search(t.printed) and not (
-                    t.printed.rstrip(_SUP).endswith(".") and len(t.core) > 3):
+            if not _ends(t, then, w):
                 continue
             after = None
         else:
@@ -146,11 +149,24 @@ def _names(b: Block, hits: list[tuple[int, int]], w: _Words) -> Iterator[tuple[s
         run = []
 
 
+def _russian(word: str) -> bool:
+    return bool(_CYRILLIC.search(word))
+
+
+def _ends(t: _Token, then: _Token, w: _Words) -> bool:
+    """Is what comes after this capital no part of its name? A full stop ends one, but not a
+    short word's, which may be an abbreviation, unless an ordinary word is next."""
+    p = t.printed
+    return bool(_PARTS.search(p)) or p[-1] in _SUP or (p.endswith(".") and (
+        len(t.core) > 3 or (len(t.core) > 1 and not _initial(then) and w.ordinary(then.core))))
+
+
 def _name(b: Block, name: list[_Token], follows: str, after: _Token | None, w: _Words
           ) -> Iterator[tuple[str, int, bool, str]]:
     """What a run of capitals names, if anything, given the word after it."""
     def heads(t: _Token) -> bool:
-        return opens_sentence(b.text, t.at) or bool(_OPENS.search(b.text[:t.at]))
+        before = re.sub(rf"[{_SUP}]+\s*$", "", b.text[:t.at])        # `America.⁵ The`, `¹ Even`
+        return opens_sentence(before, len(before)) or bool(_OPENS.search(before))
     if after and len(name) == 1 and _SPECIES.fullmatch(follows) and (
             _initial(name[0]) or (name[0].printed.lstrip("([") == name[0].core
                                   and _GENUS.fullmatch(name[0].core)
@@ -284,5 +300,5 @@ def unlisted(root: Path, refs: list[str] | None = None) -> list[dict]:
 
 
 def _phrase(form: str, blocks: list[Block]) -> list[tuple[Block, int]]:
-    rx = re.compile(rf"(?<!\w){re.escape(form)}(?!\w)")
+    rx = whole(form)
     return [(b, m.start()) for b in blocks for m in rx.finditer(b.text)]

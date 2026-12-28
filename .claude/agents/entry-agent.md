@@ -112,13 +112,16 @@ Leave out what is a spelling of something else that only mentions it.
 | `auto` | when |
 |---|---|
 | `yes` | the book uses it for this and nothing else. Every name on one line only, every Latin name |
-| `once` | an ordinary word with one meaning that stands all over the book, such as *reindeer*: it links once a page |
+| `once` | one meaning, and it stands all over the book, a hundred lines or so: *reindeer*, *Koryak*. It links once a page |
 | `no` | it means this on some lines and something else on others. Nothing links by it, and each line is asked about |
 
 - **`yes` links every line you were shown, now**, so read them all first. If one of them means
   something else, it is `no`.
-- **A name whose lines you were not shown takes only `no`**, and is best left out: it will be
-  asked about in its turn. So is one with `more` than 0.
+- **Give the name as it is, not as it was asked**: *Herbert Spencer*, where the question was
+  "Even Herbert Spencer". Give its other names too, those the lines beside it tell you: the
+  native one, the full one. Where your batch did not show the lines of such a spelling,
+  `entity add` prints them when you try the file. Read them, and mend the mode if one means
+  something else. One with too many to print, or with `more` than 0, takes only `no`.
 - **Where one name covers several entries, it goes on the one that holds them all**, if there
   is one: *reindeer-fly*, either of two flies, is a spelling of `taxon:diptera`. Where none
   does, give it to each of them; a reader then sees all of them.
@@ -159,8 +162,8 @@ decided it, in a few words.
 
 # The file
 
-The one your batch names, `scratch/rulings/ROUND-entry-KK.md`: up to five tables, a
-blank line between them. Leave out a table, or a column of the first two, that you have nothing for.
+The one your batch names, `scratch/rulings/ROUND-entry-KK.md` **in this repository, never
+under ROOT**: up to four tables, a blank line between them. Leave out a table, or a column of the first two, that you have nothing for.
 
     | entry | name | within | part_of | authority | description |
     |---|---|---|---|---|---|
@@ -197,6 +200,8 @@ It goes in whole or not at all, and the links are on the pages the next time the
 
 - **"There already"**: another agent wrote that entry meanwhile. Read it. If it is the same
   thing, take your entry out of the file and keep your spellings.
+- **"Much like an entry that is there"**: another agent may have written the same thing by
+  another spelling. `entity show` it. If it is the same, use it, and take yours out.
 - **"Another entry has this spelling too"** is no error, but look: is it one thing with two
   entries, or two things? If one, use the entry that was there.
 

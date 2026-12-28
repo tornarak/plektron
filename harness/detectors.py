@@ -174,6 +174,12 @@ _SENTENCE_END = ".!?"
 _OPENERS = "\u00ab\u201e\u201c"
 
 
+def whole(form: str, flags: int = 0) -> re.Pattern:
+    """The form standing by itself in the text. A note's mark after it is no part of it,
+    though `\\w` has `⁴` for a letter."""
+    return re.compile(rf"(?<!\w){re.escape(form)}(?![^\W{''.join(SUPERSCRIPT_DIGITS)}])", flags)
+
+
 def opens_sentence(text: str, at: int) -> bool:
     """Is the token at offset `at` the first word of its sentence?
 

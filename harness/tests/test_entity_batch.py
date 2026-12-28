@@ -108,6 +108,14 @@ def test_names_the_dictionary_ties_go_to_one_agent():
         ["Gambell", "Mount Gambell"], ["Olak", "Ulak", "Uwelen"]]
 
 
+def test_names_spelled_nearly_alike_go_to_one_agent():
+    """Two agents at once gave Dezhnev an entry each, from *Deshneff* and *Semen Deshnev*."""
+    row = {"spellings": "", "entries": "", "ties": [], "means": ""}
+    got = B.together([{**row, "form": f} for f in ("Deshneff", "Pantelikha", "Semen Deshnev")])
+    assert sorted(sorted(r["form"] for r in g) for g in got) == [
+        ["Deshneff", "Semen Deshnev"], ["Pantelikha"]]
+
+
 # ------------------------------------------------------------- what it files
 
 def test_a_batch_goes_in_whole(book):
@@ -129,7 +137,7 @@ def test_a_batch_goes_in_whole(book):
     ((NEW,), "no spelling"),
     ((SPELL,), "no such entry"),
     ((NEW.replace("person:stadukhin", "place:markova"),), "there already"),
-    ((NEW, SPELL.replace("| Pantelikha", "| Pantelikhin")), "were not in your batch"),
+    ((NEW, SPELL.replace("| Pantelikha", "| fair")), "read its lines"),
     ((NEW, SPELL.replace("Pantelikha | yes", "Pantelikhin | no")), "on no line"),
     ((NEW, SPELL.replace("| yes |", "| always |", 1)), "`yes`, `once` or `no`"),
     ((NEW.replace("[[place:markova]]", "[[place:nowhere]]"), SPELL), "place:nowhere"),
@@ -146,6 +154,29 @@ def test_a_batch_that_cannot_stand_files_nothing(book, capsys, tables, why):
     assert why in capsys.readouterr().out
     assert {p: p.read_text() for p in E.ent_dir(book).rglob("*.md")} == was
     assert db.read(book, "entity_link") == []
+
+
+def test_a_spelling_the_batch_did_not_show_is_shown_and_then_taken(book, capsys):
+    """The name asked about is not always the one the book uses: a try prints the lines."""
+    queue(book)
+    assert run(book, "claim", "e1", "entry") == 0
+    f = batch(book, NEW, SPELL.replace("| Pantelikha", "| fair"), name="e1-entry-01.md")
+    add = ["entity", "add", f, "--by", A, "--round", "e1", "--root", str(book), "--json"]
+    capsys.readouterr()
+    assert main(add) == 0
+    assert "at the fair of Pantelikha" in capsys.readouterr().out
+    assert main([*add, "--commit"]) == 0
+    assert "fair" in [t["form"] for t in E.load(book)["place:markova"]["aliases"]]
+
+
+def test_an_entry_made_meanwhile_for_a_name_much_alike_is_named(book, tmp_path, capsys):
+    queue(book)
+    assert run(book, "claim", "e1", "entry") == 0
+    entry(tmp_path, "person:staduchin", canonical="Staduchin", aliases=[("Staduchin", True)])
+    f = batch(book, NEW, SPELL, name="e1-entry-01.md")
+    capsys.readouterr()
+    assert ent(book, "add", f, "--by", A, "--round", "e1") == 0
+    assert "person:staduchin" in capsys.readouterr().out
 
 
 def test_nothing_is_written_without_being_told_to(book):

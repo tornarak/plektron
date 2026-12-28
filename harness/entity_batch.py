@@ -9,6 +9,7 @@ of agents may file at once.
 """
 from __future__ import annotations
 
+import json
 import re
 import textwrap
 import unicodedata
@@ -33,6 +34,8 @@ _NEAR = ((4, 2), (12, 1))
 #: And no more than this many lines, so that a batch is read whole. A name with more is not
 #: one an agent may set to link by rule.
 LINES = 150
+#: How much of two words is the same, from which they may be one name.
+_ALIKE = 0.88
 _AUTO = {scope: said for said, scope in E.AUTO_VALUES.items()}
 _LATIN = re.compile(r"[A-ZÆŒ][a-zæœë.]+ [a-zæœëäöü]+")
 
@@ -161,7 +164,7 @@ _FOLD = str.maketrans({
 def fold(word: str) -> str:
     """A word's letters alone, one script for all of them, for likeness and nothing else."""
     s = unicodedata.normalize("NFD", word.casefold()).translate(_FOLD)
-    return re.sub(r"[^a-z]", "", s)
+    return re.sub(r"ff$", "v", re.sub(r"[^a-z]", "", s))       # `Deshneff`, `Deshnev`
 
 
 class _Near:
@@ -192,21 +195,27 @@ class _Near:
 
 def together(rows: list[dict]) -> list[list[dict]]:
     """The questions in the groups one agent should see whole: names the dictionary ties, by
-    one saying what the other is or by one meaning, and names that share a word few have."""
+    one saying what the other is or by one meaning, and names that share a word few have, or
+    have one spelled nearly alike."""
     from .unlisted import _key
-    said = defaultdict(list)
+    said, alike = defaultdict(list), defaultdict(list)
     for n, r in enumerate(rows):
         for f in _names(r):
             said["name", f].append(n)
             for w in f.split():
                 if len(w) > 3 and w[0].isupper():
                     said["word", _key(w)].append(n)
+                    alike[fold(w)].append(n)
         for i in r.get("entries", "").split():
             said["entry", i].append(n)
         for g in r.get("ties", ()):
             said["name", g].append(n)
         if g := r.get("means", ""):
             said["means", g.casefold()].append(n)
+    for k in [k for k in alike if len(k) > 4]:
+        for x in get_close_matches(k, alike, 4, _ALIKE):
+            if x[0] == k[0] and len(alike[x]) + len(alike[k]) <= 5:
+                said["alike", f"{k} {x}"] = alike[k] + alike[x]
     top = list(range(len(rows)))
 
     def find(n: int) -> int:
@@ -242,7 +251,7 @@ class Batch:
     """What a batch file asks of the store, tried on it before anything is written.
 
     `shown` is the forms whose every line the writer has seen, or None where nobody says: an
-    agent's spelling may link by rule only if it is one of them."""
+    agent's spelling may link by rule only if it is one of them. `unread` is those that are not."""
 
     def __init__(self, root: Path, paths: list[Path], reading: bool = False,
                  shown: set[str] | None = None):
@@ -255,6 +264,7 @@ class Batch:
         self.files: dict[Path, EntryFile | None] = {}
         self.made: list[str] = []
         self.added: list[tuple[str, str]] = []
+        self.unread: list[str] = []
 
     def _table(self, name: str, cols: tuple[str, ...], body: list[list[str]]) -> None:
         if cols == db.VERDICTS:
@@ -381,9 +391,7 @@ class Batch:
             self.errors.append(f"{what}: listed there already")
             return
         if auto != "no" and self.shown is not None and form not in self.shown:
-            self.errors.append(f"{what}: its lines were not in your batch, so no rule may link "
-                               "it yet: leave the row out, and it is asked about in its turn")
-            return
+            self.unread.append(form)
         note = self._key(self._form(r.get("note", ""), what))
         if had:
             if self._theirs(e, had[1])[1] == "ed":
@@ -454,6 +462,17 @@ class Batch:
                 for i, f in self.added
                 if (others := {c["id"] for c in idx.get(f, ())} - {i})]
 
+    def alike(self, given: dict | None) -> list[dict]:
+        """For each entry made here, those there already that are much like it by name and
+        that its writer was not told of: another may have written one of them meanwhile."""
+        told = json.dumps(given["questions"], ensure_ascii=False) if given else ""
+        near, forms = _Near(E.load(self.root)), defaultdict(list)
+        for i, f in self.added:
+            forms[i].append(f)
+        return [{"entry": i, "like": " ".join(like)} for i in self.made
+                if (like := [x for x in near.to([self._file(i).name, *forms[i]])
+                             if x not in self.made and f"{x} " not in told])]
+
     def write(self) -> dict[Path, str | None]:
         """The files as they were, for `undo`."""
         was = {p: p.read_text(encoding="utf-8") if p.exists() else None for p in self.files}
@@ -484,16 +503,28 @@ def _filled(text: str) -> str:
 def file(root: Path, paths: list[Path], by: str, round_: str = "", commit: bool = False) -> dict:
     """An agent's batch, whole or not at all: its entries and spellings into the store, the
     rest of it into the rulings database."""
-    from .rounds import batch_of, came_back
+    from .rounds import batch_of, came_back, folder
     given = batch_of(root, round_, paths) if round_ else None
+    kept = given and folder(root, round_) / "shown" / given["id"]
     shown = None if given is None else {
-        expand(n, root).text for q in given["questions"].get("no_entry", ())
-        if not q["more"] for n in (q["name"], *q["spellings"])}
+        *(json.loads(kept.read_text(encoding="utf-8")) if kept.exists() else ()),
+        *(expand(n, root).text for q in given["questions"].get("no_entry", ())
+          if not q["more"] for n in (q["name"], *q["spellings"]))}
     rows, errors = db.parse(root, paths, but="entry")
     with db._alone(root):
         b = Batch(root, paths, shown=shown)
         b.put(by)
         errors += b.errors
+        read = _lines_to_read(root, b.unread)
+        errors += [f"{keyed(f, root)}: {len(ls)} lines are too many to read: `no`, or leave it "
+                   "out" for f, ls in read.items() if len(ls) > LINES]
+        if commit:
+            errors += [f"{keyed(f, root)}: your batch did not show it. Run this without --commit "
+                       "and read its lines, then file it" for f in read]
+        elif read:
+            kept.parent.mkdir(exist_ok=True)
+            kept.write_text(json.dumps(sorted({*shown, *read}), ensure_ascii=False) + "\n",
+                            encoding="utf-8")
         rep = {"new": 0, "same": 0}
         if rows:
             rep = db.write(root, rows, by, round_, commit=False, known=b.made)
@@ -511,7 +542,19 @@ def file(root: Path, paths: list[Path], by: str, round_: str = "", commit: bool 
                 raise
     return {"entries": len(b.made), "spellings": len(b.added), "rulings": rep["new"],
             "there_already": rep["same"], "committed": bool(done), "also": b.also(),
-            "errors": errors}
+            "alike": b.alike(given), "errors": errors,
+            "read": [{"spelling": keyed(f, root), **x} for f, ls in read.items()
+                     if len(ls) <= LINES for x in ls]}
+
+
+def _lines_to_read(root: Path, forms: list[str]) -> dict[str, list[dict]]:
+    """`{spelling: every line it stands on}`, for a writer who was not handed them."""
+    if not forms:
+        return {}
+    from .evidence import Book
+    book, at = Book(root), lines_of(root, forms)
+    return {f: [{"page": ref, "line": line, "text": keyed(book.round(line), root)}
+                for ref, line in at[f]] for f in dict.fromkeys(forms) if at[f]}
 
 
 def by_hand(root: Path, form: str, given: dict[str, str]) -> list[str]:

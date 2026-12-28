@@ -2314,3 +2314,13 @@ seconds for 73, at the price of exact matching.
 **Extents include the children always.** Stopping at the first source found framed the Chukchee
 Peninsula on its own point, with Uelen, inside it, off its map; no number showed it, and the
 first map did.
+
+**What the first entry agents ran into.** Nine batches, 2026-12-28, on a copy: 30 entries the
+editor had approved, taken out and written again, and 80 open names. Of the 30, 26 came back
+as the same thing in the same class. *Deshneff* and *Semen Deshnev* went to two agents at once,
+who each made an entry for the man: names spelled nearly alike are now dealt to one agent, and
+`entity add` names an entry much like a new one. Most batches had a spelling refused that the
+agent had just read on its own line, since the question was of another (*Even Herbert Spencer*):
+`entity add` now prints the lines of such a spelling, and takes it once they have been shown.
+And the finder ran names on past a note's mark, a full stop and a change of script. The same
+hard names, dealt again, came back with one Dezhnev and 33 spellings to 10 entries.

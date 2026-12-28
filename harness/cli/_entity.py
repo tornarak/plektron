@@ -549,6 +549,11 @@ def run_add(a) -> int:
     out(a, {k: v for k, v in rep.items() if not isinstance(v, list)}, "batch")
     if rep["also"]:
         out(a, rep["also"], "another entry has this spelling too", heading=True)
+    if rep["alike"]:
+        out(a, rep["alike"], "much like an entry that is there: one thing, or two?", heading=True)
+    if rep["read"]:
+        out(a, rep["read"], "your batch did not show these: read every line, then file it",
+            heading=True)
     if rep["errors"]:
         out(a, [{"error": e} for e in rep["errors"]], "errors", heading=True)
     return 1 if rep["errors"] else 0

@@ -86,7 +86,12 @@ def test_a_latin_name_is_asked_whole(tmp_path):
 @pytest.mark.parametrize("line, name", [
     ("They went to St. Petersburg in spring.", "St. Petersburg"),
     ("The bay is called Baron Korff’s Bay.", "Baron Korff’s Bay"),
+    ("The camp Karbaschan⁴ Small is small.", "Karbaschan"),            # a note's mark ends it
+    ("They stood by Korff Bay. He saw what he saw.", "Korff Bay"),      # and a sentence
+    ("¹ Even Stadukhin, who came, was even there.", "Stadukhin"),   # a note's head is one too
     ("It was seen by J. Ross there.", "J. Ross"),
+    ("They met Mr. W. F. Dody there.", "Mr. W. F. Dody"),
+    ("They came to a cape.¹ This Kobelev saw, and this he told.", "Kobelev"),
     ("They live at Kolymsk (“Never mind,” in the tale).²", "Kolymsk"),
 ])
 def test_a_name_is_as_the_book_prints_it(tmp_path, line, name):
@@ -174,3 +179,14 @@ def test_only_the_pages_named_are_asked(tmp_path):
     told(tmp_path, "He met Stadukhin at the fair.")
     told(tmp_path, "He met Trifonov at the fair.", ref="1-022")
     assert set(names(tmp_path, ["1-022"])) == {"Trifonov"}
+
+
+def test_a_name_is_in_one_script(tmp_path):
+    """A table prints a place's two names side by side."""
+    told(tmp_path, "They call it Shoudon Лаудонъ there.")
+    assert set(names(tmp_path)) == {"Shoudon", "Лаудонъ"}
+
+
+def test_a_notes_mark_does_not_hide_the_name_it_follows(tmp_path):
+    told(tmp_path, "He went to Stadukhin⁴) there.")
+    assert rulings.stands(tmp_path, "", "Stadukhin") and not rulings.stands(tmp_path, "", "Stadukh")

@@ -328,10 +328,11 @@ def meant(root: Path, ref: str = "") -> frozenset[str]:
 def stands(root: Path, line: str, form: str) -> bool:
     """Does the line, or the caption, still hold the form? With no line: does the book
     print it anywhere, as a word or a part a hyphen marks off?"""
+    from .detectors import whole
     from .text import book
     b, ref = book(root), ref_of_line(line)
     if not line:
-        word = re.compile(rf"(?<!\w){re.escape(form)}(?!\w)", re.I if form.isascii() else 0)
+        word = whole(form, re.I if form.isascii() else 0)
         return any(map(word.search, b.everything))
     if line.startswith("fig:"):
         cap = b.captions(ref).get(line.rpartition("/")[2])
