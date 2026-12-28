@@ -277,6 +277,10 @@ def holds_unit(el) -> bool:
         _local(d) in PATCH_UNITS for d in el.iterdescendants())
 
 
+def tokens(text: str) -> list[str]:
+    return _TOKEN.findall(unicodedata.normalize("NFD", text))
+
+
 def native_forms(text: str, rules, listed: set[str]) -> list[str]:
     """The native forms in `text`: tokens that bear an inventory glyph as
     notation, and tokens the page's reader listed as native (which catches the

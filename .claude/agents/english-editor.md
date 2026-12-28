@@ -61,9 +61,10 @@ Then report: the batch, how many blocks you changed, and anything the coordinato
   reads well, leave it alone.
 - **What happens, who does it, and in what order.** You add no explanation, no motive and no
   link the text does not make, and you drop nothing.
-- **Every `{key}`**, a native form, letter for letter; **every mark** `{{printed|English}}`,
-  whose English you may reword with the sentence while the printed half stays; **every
-  footnote number** `¹`. The tool refuses a block that loses one.
+- **Every `{key}`**, a native form, letter for letter, and every word an `@native` line
+  names; **every mark** `{{printed|English}}`, whose English you may reword with the sentence
+  while the printed half stays; **every footnote number** `¹`. The tool refuses a block that
+  loses one.
 - **Notes** `⟦Tr. …⟧` are for the reader. Mend their English, drop one that says nothing a
   reader needs, and add none.
 - **A block cut off by the page** begins or ends in the middle of a sentence. Leave it so,

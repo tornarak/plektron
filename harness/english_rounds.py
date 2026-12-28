@@ -404,8 +404,11 @@ def _rendered(root: Path, b: dict) -> tuple[str, str]:
             names = E.unmarked(u, got["en"]) if got else u["mentions"]
             if names and h in asks:
                 facts.append("@names " + " | ".join(keyed(p, root) for p in names))
-            if u["native"] and not editing and h in asks:
-                facts.append("@native " + " ".join(keyed(f, root) for f in u["native"]))
+            # An editor sees a form by its key; one with no mark of the notation has none to show.
+            native = [f for f in u["native"] if not editing
+                      or keyed(f, root) == f and f in T.tokens((got or {}).get("en", ""))]
+            if native and h in asks:
+                facts.append("@native " + " ".join(keyed(f, root) for f in native))
             note = (got or {}).get("note") or {}
             if editing and note.get("class") == "doubt":
                 facts.append("@doubt " + keyed(note["text"], root))

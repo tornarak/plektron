@@ -142,6 +142,20 @@ def test_the_english_editor_gets_the_english_and_the_source_apart(book, edited):
     assert nfd("диво") in (book / edited["source"]).read_text()
 
 
+def test_the_editor_is_told_a_native_word_that_has_no_mark(book):
+    """`ваlкоl` bears nothing of the notation, and was taken for a slip (1-310)."""
+    p = book / "tei" / "chukchi-1-062.xml"
+    p.write_text(p.read_text().replace(nfd("Въ пологу"), nfd("Въ ваlкоl")), encoding="utf-8")
+    d = book / "review" / "1-062"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "proposal.json").write_text(json.dumps({"lines": {"1": {"native": "ваlкоl"}}}))
+    u = translation.units(book, "1-062")[1]
+    E.put(book, "1-062", [E.Change(u["src"], en="In the ваlкоl² he sits.")], BY, "translate",
+          commit=True)
+    b = cut(book)["batches"][0] | {"agent": "english-editor", "asks": ["1-062.2"]}
+    assert "@native ваlкоl\n" in R._rendered(book, b)[0]
+
+
 def test_the_coordinator_reads_the_old_wording_beside_the_new(book, edited):
     b = edited["batch"]
     text = ("## 1-061.1\nOh wonder¹!\n\n## 1-062.2\nHe is sitting in the sleeping-room².\n"
