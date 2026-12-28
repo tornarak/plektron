@@ -241,7 +241,7 @@ def _figures_with_geometry(ref: str, root: Path,
     from .figures import crop_keys, figure_boxes, unnumbered, zone_suffix
     none = {k for u in unnumbered(root) if norm_ref(u.get("ref", "")) == ref
             for k in u.get("keys") or []}
-    return [{"n": f["n"], "caption": f["caption"], "y": f["y"],
+    return [{"n": f["n"], "caption": f["printed"], "y": f["y"],
              "zone": f"fig:{zone_suffix(f['caption_zone'])}" if f["caption_zone"] else "",
              "unnumbered": bool(none & set(crop_keys(f))), "resp": f["resp"]}
             for f in figure_boxes(ref, root, all_readings)]
@@ -249,13 +249,21 @@ def _figures_with_geometry(ref: str, root: Path,
 
 def _caption(f: dict, by_line: dict, native: frozenset[str], lang_of,
              phrases: dict[str, tuple[str, str]], phrases_at: re.Pattern | None,
-             consulted: rulings.Consulted | None) -> str:
-    """One caption's text with its native forms marked, as the prose marks them. A phrase
-    is counted as met and not marked: TEI takes no `<phr>` in a `<figDesc>`."""
+             errata: dict, ref: str, consulted: rulings.Consulted | None) -> str:
+    """One caption's text with its native forms and its misprints marked, as the prose
+    marks them. A phrase is counted as met and not marked: TEI takes no `<phr>` in a
+    `<figDesc>`."""
     if consulted is not None:
         _phrase_spans(f["caption"], phrases_at, phrases, consulted.forms)
-    return _emit(f["caption"], _tier1_spans([(f["zone"], f["caption"])], by_line, [0],
-                                            native, lang_of, f["resp"]), "")
+    rows = [(f["zone"], f["caption"])]
+    spans = _tier1_spans(rows, by_line, [0], native, lang_of, f["resp"])
+    line = f"fig:{ref}/{f['zone'].removeprefix('fig:')}"
+    fixes, done, refused = _errata_spans(rows, [0], {f["zone"]: {"line_id": line}},
+                                         errata, spans, lang_of)
+    if consulted is not None:
+        consulted.errata |= done
+        consulted.errata_refused.update(refused)
+    return _emit(f["caption"], fixes + spans, "")
 
 
 def captions_marked(ref: str, root: Path = Path("."),
@@ -270,9 +278,10 @@ def captions_marked(ref: str, root: Path = Path("."),
     lang_of = _lang_resolver(
         ref, root, [], alias_index(load(root) if store is None else store), consulted)
     phrases = rulings.phrases(root)
-    return {z: _caption({"zone": f"fig:{z}", "caption": c["text"], "resp": c["rank"]},
+    errata = {k: v for k, v in rulings.errata(root).items() if k[0] == ref}
+    return {z: _caption({"zone": f"fig:{z}", "caption": c["printed"], "resp": c["rank"]},
                         by_line, layout.native_langs(root), lang_of,
-                        phrases, phrase_matcher(phrases), consulted)
+                        phrases, phrase_matcher(phrases), errata, ref, consulted)
             for z, c in book(root).captions(ref).items()}
 
 
@@ -1703,7 +1712,8 @@ def build(ref: str, root: Path = Path("."),
                 attr += f' resp="{f["resp"]}"'
             if f["caption"]:
                 said = _caption(f, by_line, native, lang_of, phrase_rows, phrases_at,
-                                consulted)
+                                page_errata, ref, consulted)
+                rep["errata"] += said.count("<choice>")
                 out.append(f'      <figure{attr}>\n'
                            f'        <figDesc>{said}</figDesc>\n'
                            f'      </figure>')

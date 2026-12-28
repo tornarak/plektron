@@ -65,7 +65,9 @@ def _gathered(root: Path) -> list[dict]:
     for ref in _captioned(root) | set(b.refs):
         for zone, c in b.captions(ref).items():
             out.append(_passage([(ref, f"fig:{zone}", c["rank"],
-                                  [_nfd(w["text"]) for w in c["words"]])]))
+                                  [_nfd(w["text"]) for w in c["words"]])],
+                                {str(n): _nfd(w["sic"]) for n, w in enumerate(c["words"])
+                                 if "sic" in w}))
     return sorted(out, key=lambda p: p["at"][0][0])
 
 

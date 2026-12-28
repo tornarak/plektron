@@ -107,10 +107,10 @@ native name takes `none` only."""),
     "misprint": Table(("line", "printed"), ("corrected",), """\
 # The source's own errors, corrected
 
-`printed` must stand once on its line. The page keeps the print in `<sic>` and sets the
-correction beside it in `<corr>` at the row's rank; the reading view shows the correction
-with a lettered note giving the printed reading. Only the editor corrects a native word,
-and only whole. A recognizer's misread is not a misprint:
+`printed` must stand once on its line, or in its caption (`fig:2-030/002`). The page keeps
+the print in `<sic>` and sets the correction beside it in `<corr>` at the row's rank; the
+reading view shows the correction with a lettered note giving the printed reading. Only the
+editor corrects a native word, and only whole. A recognizer's misread is not a misprint:
 it is a `gt/ocr/` correction."""),
     "line_swap": Table(("first", "second"), ("seen",), """\
 # Lines the print sets the wrong way round
@@ -917,14 +917,18 @@ def _unit(root: Path, r: dict) -> str:
 
 
 def misprint_lines(root: Path, ref: str, printed: str) -> list[dict]:
-    """The page's lines that print a string, each with how often. **Read as the edition
-    sets them** (`generate.page_blocks`), which is what a misprint is matched against: a
+    """The page's lines and captions that print a string, each with how often. **Read as
+    the edition sets them** (`generate.page_blocks`), which is what a misprint is matched against: a
     word broken across a line end is whole on the line it starts on, and the line after no
     longer holds its second half («спу-» / «скающемся», 1-031)."""
     from .generate import page_blocks
+    from .text import book
     ids = {r["index"]: r.get("line_id") or "" for r in _page(root, ref)}
     recs = [{"line": ids.get(i, ""), "index": i, "text": unicodedata.normalize("NFD", t)}
-            for _, rows in page_blocks(ref, root)[0] for i, t in rows]
+            for _, rows in (page_blocks(ref, root)[0] if ids else ()) for i, t in rows]
+    recs += [{"line": f"fig:{ref}/{z}", "index": f"fig:{z}",
+              "text": unicodedata.normalize("NFD", c["printed"])}
+             for z, c in book(root).captions(ref).items()]
     return [r | {"times": r["text"].count(printed)} for r in recs if printed in r["text"]]
 
 
@@ -943,8 +947,8 @@ def misplaced(root: Path, table: str, r: dict) -> str:
         ref = ref_of_line(line)
         if not ref:
             return f"line {line!r} does not say its page"
-        if line.startswith("fig:") and table != "as_printed":
-            return f"{line}: a caption takes a row of as_printed alone"
+        if line.startswith("fig:") and table not in ("as_printed", "misprint"):
+            return f"{line}: a caption takes a row of as_printed or misprint alone"
         if not line.startswith("fig:") and line not in {
                 x.get("line_id") for x in _page(root, ref)}:
             return f"{ref} has no line {line}"

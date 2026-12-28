@@ -200,3 +200,73 @@ def test_a_word_broken_across_a_line_is_ruled_on_the_line_it_starts_on(tmp_path)
     assert place(tmp_path, "misprint", "1-021/rying") == f"{ids[0]}/rying"
     with pytest.raises(DbError, match="on no line"):
         place(tmp_path, "misprint", "1-021/lantern")
+
+
+# --- a caption's ------------------------------------------------------------------------
+
+def _captioned(tmp_path: Path, ref: str, text: str) -> str:
+    """A leaf with one captioned picture; the caption's name as a row's `line`."""
+    from conftest import write_captions
+
+    from harness.tests.test_figure_pairing import _fig_alto
+    _fig_alto(tmp_path, ref, [(f"mz_{ref}_001", "GraphicZone", 100, 100, 500, 500),
+                              (f"mz_{ref}_002", "GraphicZone-FigDesc", 100, 620, 500, 40)])
+    write_captions(tmp_path, {f"{ref}|002": text})
+    return f"fig:{ref}/002"
+
+
+def test_a_misprint_in_a_caption_is_set_beside_its_correction(tmp_path):
+    """Fig. 213's `em-g̣îˊthilɪ`, a letter the alphabet does not have (*The Chukchee*,
+    2-030). The caption reads corrected, keeps the print, and its row is live."""
+    from harness.context import tier1_terms
+    from harness.rulings_db import misplaced, misprint_lines
+    from harness.search import passages
+    from harness.tei_html import render
+    from harness.text import Book
+    from harness.validate import validate
+    _page(tmp_path)
+    at = _captioned(tmp_path, "1-021", "Fig. 1. Teh bird Perruˊner.")
+    for printed, corrected in (("Teh", "The"), ("Perruˊner", "Perruˊper")):
+        row = {"line": at, "printed": printed, "corrected": corrected}
+        assert misplaced(tmp_path, "misprint", row) == ""
+        assert [x["line"] for x in misprint_lines(tmp_path, "1-021", printed)] == [at]
+    ruled(tmp_path, "misprint", f"{at} | Teh | The", f"{at} | Perruˊner | Perruˊper", by="ed")
+    ruled(tmp_path, "language", "Perruˊper | ckt", "Perruˊner | ckt")
+    cap, = Book(tmp_path).captions("1-021").values()
+    assert (cap["text"], cap["printed"]) == ("Fig. 1. The bird Perruˊper.",
+                                             "Fig. 1. Teh bird Perruˊner.")
+    assert "Perruˊner" in [t["text"] for t in tier1_terms("1-021", tmp_path, keys=False)]
+    found, = (p for p in passages(tmp_path) if "Perruˊper." in p["words"])
+    assert sorted(found["sic"].values()) == ["Perruˊner.", "Teh"]
+    doc, rep = gen.build("1-021", tmp_path)
+    assert '<choice><sic>Teh</sic><corr resp="#gt">The</corr></choice> bird' in doc
+    assert ('</foreign></sic><corr resp="#gt"><foreign xml:lang="ckt" resp="#llm">Perruˊper'
+            '</foreign></corr></choice>.</figDesc>') in doc
+    assert rep["errata"] == 2
+    assert not [d for d in rulings.dead(tmp_path, ["1-021"])["dead"] if d["kind"] == "misprint"]
+    page = tmp_path / "tei" / "chukchi-1-021.xml"
+    page.parent.mkdir(exist_ok=True)
+    page.write_text(doc, encoding="utf-8")
+    ctx = {"page_ref": "1-021", "root": str(tmp_path)}
+    assert not [e for e in validate(page, ctx).errors
+                if "ERRATA" in e or "PROVENANCE" in e or "conformant" in e]
+    assert [n["n"] for n in render(page, flags=False)["notes"]] == ["a", "b"]
+
+
+def test_a_plates_misprint_is_said_under_its_caption(tmp_path):
+    """A plate has no page, so no foot for the note to stand at."""
+    from harness.web.stores import captions_html
+    _page(tmp_path)
+    at = _captioned(tmp_path, "1-049", "Fig. 1. Teh sled.")
+    ruled(tmp_path, "misprint", f"{at} | Teh | The", by="ed")
+    said, = captions_html("1-049", tmp_path, "/edition").values()
+    assert "The</span>" in said and 'Printed: <span class="sic">Teh</span>' in said
+    assert not [d for d in rulings.dead(tmp_path, ["1-021"])["dead"] if d["kind"] == "misprint"]
+
+
+def test_a_string_twice_in_a_caption_is_refused(tmp_path):
+    from harness.rulings_db import misplaced
+    _page(tmp_path)
+    at = _captioned(tmp_path, "1-021", "Fig. 1. Teh sled and Teh dog.")
+    row = {"line": at, "printed": "Teh", "corrected": "The"}
+    assert "2 times" in misplaced(tmp_path, "misprint", row)

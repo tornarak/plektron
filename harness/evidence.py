@@ -54,7 +54,7 @@ class Book:
         """A line and the ones either side of it, ` / ` where the print breaks."""
         if line.startswith("fig:"):
             from .text import book
-            got = book(self.root).captions(ref_of_line(line)).get(line.removeprefix("fig:"))
+            got = book(self.root).captions(ref_of_line(line)).get(line.rpartition("/")[2])
             return got["text"] if got else ""
         rows = self.lines(ref_of_line(line))
         at = next((i for i, r in enumerate(rows) if r.get("line_id") == line), None)

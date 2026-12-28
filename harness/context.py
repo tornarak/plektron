@@ -268,8 +268,8 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     # **A caption's forms follow the page's**, `line` naming the caption (`fig:` and its
     # zone) where a page's own names a line. The glyphs are `gt/fig/`'s.
     for zone, cap in text.captions(ref).items():
-        for w in cap["words"]:
-            tok = w["text"].strip(EDGE_PUNCT)
+        for w in cap["printed"].split():
+            tok = w.strip(EDGE_PUNCT)
             if tok and not tier2(tok, rules) and bears_inventory(tok, rules):
                 out.append({"index": len(out) + 1, "line": f"fig:{zone}", "text": cut(tok)})
     return _with_keys(out, root) if keys else out

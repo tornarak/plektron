@@ -1738,13 +1738,16 @@ class Renderer:
 
 def caption(tei: str, ref: str, root: Path, base: str = BASE,
             known: set[str] | None = None, glosses: dict[str, str] | None = None) -> str:
-    """A plate's caption (`generate.captions_marked`) to HTML, as a page's own is."""
+    """A plate's caption (`generate.captions_marked`) to HTML, as a page's own is, with
+    its errata's notes after it: a plate has no foot for them to stand at."""
     from .marks import stem
     r = Renderer(ref, base=base)
     r.known, r.glosses, r.in_figdesc = known, glosses or {}, True
     r.stem = lambda t: stem(t, root)
     r.native = native_langs(root)
-    return r.inline(etree.fromstring(f'<figDesc xmlns="{TEI_NS}">{tei}</figDesc>'))
+    html = r.inline(etree.fromstring(f'<figDesc xmlns="{TEI_NS}">{tei}</figDesc>'))
+    return html + "".join(f'<br><small id="note-{e["n"]}"><sup>{e["n"]}</sup> {e["html"]}'
+                          "</small>" for e in r.errata)
 
 
 def render(path: Path, titles: dict[str, dict] | None = None,

@@ -1031,7 +1031,8 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
             form = unicodedata.normalize("NFD", t["text"])
             rec = by_idx.get(t["line"])
             lid = rec.get("line_id") if rec else t["line"]
-            if now := fixed.get((lid, form)):
+            on = lid if rec else f"fig:{ref}/{lid.removeprefix('fig:')}"
+            if now := fixed.get((on, form)):
                 if tier2(now, sounds) or not bears_inventory(now, sounds):
                     continue
                 form = now

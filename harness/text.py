@@ -427,9 +427,10 @@ class Book:
             _, line, printed = key
             hits = []
             for b in blocks:
-                if b["kind"] == "caption":
-                    continue
-                ws = [w for w in b["words"] if w["at"] and w["at"][0][0] == line]
+                # A caption is one line to a row, whatever lines it is printed on.
+                ws = ([w for w in b["words"] if w["at"] and w["at"][0][0] == line]
+                      if b["kind"] != "caption" else
+                      b["words"] if line == f"fig:{ref}/{b['zone']}" else [])
                 text, spans = "", []
                 for w in ws:
                     text += " " if text else ""
@@ -574,16 +575,18 @@ class Book:
                       if v["verdict"].startswith("ruled-")}
 
     def captions(self, ref: str) -> dict[str, dict]:
-        """`{zone suffix: its caption block}`, broken words settled, and `text` the
-        words in a row. For any leaf `gt/fig/` holds one on, a plate among them, which
-        has no page of the text."""
+        """`{zone suffix: its caption block}`, broken words settled and misprints corrected;
+        `text` the words in a row, `printed` the same as the print has them. For any leaf
+        `gt/fig/` holds one on, a plate among them, which has no page of the text."""
         ref = norm_ref(ref)
-        out = {}
-        for b in self._captions(ref):
+        blocks = self._captions(ref)
+        for b in blocks:
             for w in b["words"]:
                 self._decide(w, ref)
-            out[b["zone"]] = b | {"text": " ".join(w["text"] for w in b["words"])}
-        return out
+            b["printed"] = " ".join(w["text"] for w in b["words"])
+        self._correct(ref, blocks)
+        return {b["zone"]: b | {"text": " ".join(w["text"] for w in b["words"])}
+                for b in blocks}
 
     def passages(self, ref: str) -> list[str]:
         """The leaf's checked words, corrected and whole, a string for each block and
