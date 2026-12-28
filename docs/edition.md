@@ -31,269 +31,73 @@ The corollary is the useful one: **a file belongs here if removing it would
 change what a reader sees.** An amended ToC entry does; a suppressed detector
 finding does not.
 
-
-**A citation in the shared store names its book.** Entities live in the workspace, so a page cited in a gloss or an alias note is `chukchi-1-044`, the text's stem and then the ref, and `entity check` refuses a bare one and a stem no text declares. The reader of that text sees `1-044`, since to them it is this book; a reader of another sees it whole. A text's own stores (`annotations/`, the apparatus) stay bare.
-
-## Why an entity store at all
-
-`@ref` was refused outright until this milestone — `validate` errored on
-`@ref`, `@key` and `@nymRef` on any `<name>`, because there was nothing to
-resolve them against and **a pointer to nothing is worse than no pointer: it
-reads as resolved**. The deferral was recorded as an open question, along with
-the shape the answer would have to take.
-
-So the store came first and the lifting followed. `edition/entities/` is the referent,
-`validate` checks every pointer into it on every run, and the refusal survives
-in narrowed form: `@key` and `@nymRef` are still errors, because identity gets
-one spelling here or "is this name linked" becomes a question with three places
-to look.
-
 ## An identity is `class:slug`
 
-Always, and the class is half the name rather than a prefix on it.
-`person:jochelson` is the man; `source:jochelson-yukaghir` is the book he wrote;
-the same string names both, on the same page, and the book cites him by surname
-alone. A scheme without the class resolves one to the other silently.
+Always, and the class is half the name: `person:jochelson` is the man,
+`source:jochelson-yukaghir` the book he wrote, and the book cites him by surname alone. It is
+what every `@ref` holds; `@key` and `@nymRef` are errors, so identity has one spelling, and
+`tei validate` refuses a pointer to no entry.
 
-**The slug is an opaque label, never a spelling.** `being:kaleli-tairgin` drops
-the `ɪ` and `ˊ` of Kalêˊlɪ-taˊɪrg̣ɪn on purpose, and nothing may read it back as
-the form. Unlike a lexicon entry, whose identity *is* its form and whose address
-is therefore a hash of it, an entity has many aliases and no one spelling to
-encode; the slug stays put while the canonical name in the heading is corrected
-under it.
+**The slug is an opaque label, never a spelling**, and nothing may read it back as a form:
+`being:kaleli-tairgin` drops the `ɪ` and `ˊ` of Kalêˊlɪ-taˊɪrg̣ɪn on purpose.
 
-The class lives twice, deliberately. On disk it is the directory —
-`edition/entities/person/jochelson.md`, because a colon in a filename is a portability
-trap. Inside the file it is the first half of the `#` heading. `entity check`
-compares them, and the reason is the ground-truth loss: **a file's role must not
-live only in its directory name**, or nothing can tell what a file is once the
-directory is gone.
+The class lives twice, as the directory on disk (`edition/entities/person/jochelson.md`) and
+as the first half of the file's heading, and `entity check` compares them: **a file's role
+must not live only in its directory name**. In TEI it is a private-URI prefix, one
+`<prefixDef>` per class in the corpus header, which `harness tei header` holds to
+`entities.ENTITY_CLASSES`.
 
-**An identity is not an address.** The reading view serves `person:jochelson` at
-`/edition/entity/person/jochelson`, and `/edition/entity/person` is that class's own page, the
-encyclopedia's tree for it. The colon is legal in a URL and fatal nearly
-everywhere an address ends up: NTFS reserves it, EPUB 3.3 forbids it in a file
-name, and a relative `href="person:x"` is read as the URI scheme `person`. So
-every address is lowercase `[a-z0-9._/-]` and is written by `harness/addresses.py`
-alone. Templates call it, and the scripts read the result off the page or out of
-`atlas.json` (each entity's `path`, each shape's file) rather than building one
-from an id. `data-ref` still carries the identity, because the link colours key
-on its `class:` prefix.
+**An identity is not an address.** The view serves `person:jochelson` at
+`/edition/entity/person/jochelson`, and `/edition/entity/person` is that class's page: a colon
+is unusable in a file name on NTFS and in an EPUB, and a relative `href="person:x"` is read as
+a URI scheme. Every address is lowercase `[a-z0-9._/-]` and is written by
+`harness/addresses.py` alone; templates call it, and scripts read it off the page or out of
+`atlas.json`. `data-ref` still carries the identity, whose class colours the link.
 
-In TEI the class is a private-URI prefix, one `<prefixDef>` per class in the
-corpus header's `<encodingDesc>`, so `ref="place:markovo"` resolves to the file
-on disk by machinery TEI already defines. `harness tei header` checks that the
-declared set is exactly `entities.ENTITY_CLASSES` — the same two-files-one-fact
-gate the provenance ranks get, for the same reason.
-
-### Renaming one, and why the entries carry modern titles
-
-An identity is what every `@ref` holds, and every page in `tei/` is the
-generator's, so moving one costs a regeneration of the pages that hold it and no
-edit to any of them.
+### Renaming one
 
 `entity rename OLD NEW --canonical NAME`, or the address in the form on an entry's card,
 moves the file and re-points all that names it: the other entries, the word cards, the notes
 and rulings of every book.
 
 - **It builds the pages naming the old identity again, and edits none.**
-- **`--canonical` files the old name as a spelling.** `detectors.entity_forms` splits canonicals into
-  the corpus's proper-noun dictionary, so without it the book's own spelling would be
-  reported as a transcription candidate on every page that prints it.
+- **`--canonical` files the old name as a spelling**, so that the book's own spelling stays in
+  the proper-noun dictionary (below).
 - **The class may change.** The generator writes a page's `<name @type>` from the entry, so
   the pages follow. What the entry was inside is kept as `within:` or `part-of:`, whichever
   its new class has.
 
-**The titles that moved were the ones the repo could already witness.** The
-brief was "what gets the most results today", which is a judgement, so the pass
-was scoped to entries where a second witness was already committed: a
-`wikipedia:` link whose article is titled differently, or a `geo:` member naming a
-shape whose slug carries both names — `watershed:maliy-anyuy-or-dry` is
-the geo store's own adjudication of the same question, made when it was built.
-**Modern name first, book name second**, uniformly: seven slugs ran the other
-way and were renamed, since a convention that holds four times in five is not
-one, and the half a reader wants is not the half the book already gives them.
-Twelve entries moved on that evidence and one, `people:inupiat`, took the title
-alone because a slug cannot hold `ñ`.
-
-Everything else stayed at first, including cases where the modern name is not in
-doubt — `Gilyak`/Nivkh, `Lamut`/Even, `Kamchadal`/Itelmen, `Tungus`/Evenki. The
-stated reason was that nothing in the repo attested those, so the witness would
-have been a model's recall, which is the one thing this store does not accept
-for an identity.
-
-**That reason stopped being true, and it is worth being exact about when.** The
-moment those peoples were filed against their `langarea:` shapes, the
-repo did attest the mapping: `edition/geo/` names its own shape *Even (Lamut)*, and
-`langarea:itel1242` is West Itelmen. The four moved on the editor's word, with
-the shape store agreeing. `Indighirka`/Indigirka still has no witness and still
-has not moved — a river's spelling is not settled by a langarea.
-
-`person:bogoras` is the deliberate refusal. Wikipedia files him as *Vladimir
-Bogoraz*; the book prints *Waldemar Bogoras* on its own title page and the
-English literature cites him that way. The witness and the brief disagree, so
-the entry did not move.
-
-**The miss list is identical before and after** — 361 tokens either side. That
-is the check that matters: the dictionary gained the modern spellings and lost
-none of the book's, which is precisely what the alias rule is for.
+**A title is the modern name first and the book's second**, where a second witness gives the
+modern one: a linked article, a shape in `edition/geo/`, or the editor. `person:bogoras` keeps
+the name on the book's own title page.
 
 ### The classes
 
-`ENTITY_CLASSES` maps each class to the `<name @type>` it corresponds to, or to
-`None`:
+Each class corresponds to a `<name @type>`, or to none (`entities.ENTITY_CLASSES`):
 
     person → anthroponym    people → ethnonym     place → toponym
     land   → toponym        water  → hydronym     river → hydronym
     animal → zoonym         being  → mythonym     event → event
     sky, taxon, institution, source → (none)
 
-The vocabulary is its own rather than `NAME_TYPES` verbatim, because a class is
-written into every `@ref` in the corpus and wants to be `person:`, not
-`anthroponym:`. The mapping is what holds the two together, and `validate` uses
-it to refuse a `<name type="toponym" ref="event:…">`.
+`place:` is a terrestrial **point**, `land:` a **region**, `river:` a watercourse and its
+**basin**, `water:` a body of standing or open **water**. They stand one to one against the
+kinds of shape they are drawn from, so the atlas and the prose colour them alike, and `geo
+verify` can say what is impossible: a point contains nothing, and open water holds no
+settlement and no basin (`geo.NESTING`; an island in a strait is allowed).
 
-### The four geographical classes
+**Which class a thing earns, its spellings' modes and its description are
+`.claude/agents/entry-agent.md`'s**, whoever writes the entry. A language has no class: every
+language Bogoras names is its people's, and its name is theirs.
 
-`place:` a terrestrial **point** — a village, a camp, a cape, a single peak.
-`land:` a terrestrial **region** — a peninsula, a range, an upland, an island, a
-district. `river:` a watercourse and the **basin** it drains. `water:` a body of
-standing or open **water** — a sea, a bay, a strait, a lake.
-
-It used to be two, `place:` and `water:`, and each held two unlike things: a
-village and a peninsula under one, the Anadyr river and the Bering Sea under the
-other. That cost two things a class is for.
-
-- **The atlas could not colour what it drew.** `geomap.css` had been colouring by
-  *shape kind* — `region`, `watershed`, `marine` — precisely because the entity
-  class could not tell them apart, and the prose beside it drew all four in one
-  blue. The classes now stand 1:1 against the shape kinds they are drawn from, so
-  the two views agree without either copying the other's table.
-- **`within:` could not be checked at all.** "X is inside Y" says nothing
-  testable while every parent might be a region; with the split, two
-  impossibilities fall straight out — a *point* contains nothing, and open
-  *water* holds no settlement and no drainage basin. That is `geo.NESTING`, run
-  by `geo verify`, and it needs no geometry, so it speaks about every pair in the
-  store rather than the dozen both of whose members somebody drew. It found one:
-  Kamenskoye filed under Penzhina Bay, the village standing on the river above
-  it. It deliberately does **not** flag `land:` inside `water:` — an island in a
-  strait is exactly that, and has nowhere else to go.
-
-**Which class a thing earns, its alias modes and its gloss are
-`.claude/agents/entry-agent.md`'s** — the entry contract, whoever writes one. One consequence of its per-class rule is recorded here because it is
-the view's: an entry per class (`river:anadyr`, `place:anadyr`) is what ended the
-shadowing in the reading view, where the town and the river had shared the head
-token `anadyr` and only one of them could be reached.
-
-**Both toponym classes carry `type="toponym"` and both hydronym classes
-`type="hydronym"`**, which is not tidiness. What a page asserts is its `@type` —
-a reader saw a place-name — and whether that name denotes a point or a region is
-the store's business and was never recorded on the page. That equality is what
-lets `entity rename` move an entry between `place:` and `land:` while still
-refusing `place:` → `water:`; the 54 entries were migrated through the verb, with
-their `within:` chains, wikilinks and the pages' `@ref`s carried along, rather than
-by a pass over the files.
-
-**The four with no name-type are why `<rs>` exists here.** `NAME_TYPES` is
-scoped to what a reader of a page can see and record; it excludes `taxon`
-outright and has no member for an institution or a work. Those are exactly
-the entities an alias table finds reliably, and linking them says "this string
-refers to that entity", not "the page marked a proper noun".
-
-### A geographic rule link is a `<name>`; every other one is an `<rs>`
-
-`entities.link_tags` is the one place the tag is chosen, and `generate._entity_spans` the
-one place a rule link is written.
-
-**The cut is what the element asserts, not confidence in the alias.** `<rs>` says
-only that this string refers to that entity, which is all a rule can say about *the
-Expedition* or *the Reindeer people*: those are common-noun aliases, and a `<name>`
-around a common noun invents an entity the book does not have. The four
-`GEO_CLASSES`' aliases are named things by construction — a settlement, a range, a
-bay, a river — so the stronger claim holds for exactly them, and `validate` errors
-on `#mz` at a `<name>` in any other class. A *human* may still mark a `<name>`
-anywhere the page shows a proper noun; the refusal is about the rank.
-
-**It does not make one witness of two.** The worry that stalled this — that a
-generated `@type` would leave `validate`'s type-against-class check comparing the
-store with itself — mistakes what the two witnesses are. That check adjudicates a
-*reader's* `@type` against the store; a rule link is not a second reading but the
-store's own ruling applied, re-derived on every run like every other `#mz` claim.
-And the ambiguous case cannot arise: a rule links only a form one entity claims,
-so nothing chooses between `river:anadyr` and `water:anadyr-bay` — the alias table
-did, and `entity check`'s collision gate is what holds it to that.
-
-**Enclosing a span the page already marked `<name>` stays an `<rs>`**, whatever the
-class. Not to dodge a nesting the schema permits: the inner element is the page's
-own witness that a proper noun stands here, read by a human at `#llm` or above, and
-a `#mz` `<name>` around it would state that same thing a second time out of the
-store, where the two could then differ. A `<foreign>` or a `<term>` asserts no such
-thing, so those take the typed `<name>` like bare prose.
-
-What it buys the reader is a toponym index that sees the links: `ids.py` filters on
-`<name>`, so 1,710 geographic references that were invisible to it now are not.
-
-### `taxon:` — no name-type, so `<rs>`
-
-`animal:`'s name-type is `zoonym`, which `validate.py` defines as *an individual
-animal's name* — the reindeer a herder calls by name, 1-101 being a whole paragraph
-on the practice — so a link to it emits `<name type="zoonym">`, and `validate.py`
-forbids that around a common noun: "a `<name>` around a common noun invents a whole
-entity that is not there". `taxon:` has no name-type and links through `<rs>`, which
-asserts only that this string refers to that entity. That is why the folk groups
-(*eagle*, *seaweed*, [[taxon:pisces]], [[taxon:lichenes]]) live here and not there;
-where on the tree they hang is the entry agent's contract, and when a rank earns an
-entry at all is the curate-entities skill's.
-
-### `sky:` — stars, constellations, the Milky Way
-
-Bogoras names some fourteen, each with a Chukchee name beside the classical one,
-and narrates several as persons. `being:` would be the obvious home if the class
-did not then assert `mythonym` on every `<name @ref>` pointing at it — which is
-wrong wherever the page means the star, and "Orion" in a sentence about when to
-expect the frost is an asterism and nothing else. Only the sentence says which,
-so the class says *where the thing is* and declines to say what a page meant by
-it. That is what `<rs>` is for, and what the classes with no name-type have in
-common.
-
-Not a `GEO_CLASS`. A `within:` chain is about the earth and the atlas draws
-nothing here.
-
-### There is no `language:`, and retiring it is the largest single saving
-
-There was one, with ten entries, and it earned nothing three separate ways.
-
-**Geographically inert.** Nine of the ten held one `geo:` member and it was the
-very `langarea:` polygon their `people:` counterpart already claimed — chukchi,
-koryak, evenki, even, itelmen, yakut, yukaghir and yupik twice over. `geo.py`
-had grown explicit handling for that co-claiming, machinery built to *tolerate*
-a redundancy rather than to express anything with it. The tenth, `language:aleut`,
-was a polygon's only claimant purely because no `people:aleut` had been written.
-
-**Unread by the code that matters.** `harness/langs.py` is the language table —
-it binds `xml:lang`, `entity check`'s alias-language refusal and the lexicon
-index — and it names its witnesses as a `people:` entry, a `langarea:` shape or
-an authority's `lang`. The class was not among them, and nothing imported it.
-The lexicon is the language's encyclopedia here in the way that counts: `/lexicon`
-serves every attested form and derives each one's language from its ruling,
-resolved through `langs.py`. Nine of the ten glosses were `(unwritten)`.
-
-**And it was the single largest source of entity candidates.** The
-`people:chukchi` / `language:chukchi` split made "Chukchee" ambiguous *by
-construction*, generating **423 of 1363 entity candidates — 31% of them**, 1.5
-judgements a page, every one asking a reader to choose between two entries that
-drew the identical map and one of which had nothing on its card.
-
-The distinction was the edition's and not the book's: **every language Bogoras
-names is its people's**, coextensive with the ethnicity, and an edition that
-splits them invents a question the source does not pose. So the class is gone,
-each `X language` alias moved onto the people it names, and `people:aleut` and
-`people:russians` written. `people:aleut` carries
-`langarea:aleu1260`, which would otherwise have gone unclaimed.
-
-What genuinely goes with it: a sentence meaning the language and not the people
-now links to the people. That is the cost, it is small, and the alternative was
-paying 423 questions for it.
+**What a link asserts is its element** (`entities.link_tags`). `<rs>` says only that this
+string refers to that entry; `<name>` says a proper noun stands here. A rule writes a `<name>`
+for the four geographic classes alone, whose spellings are named things by construction;
+everywhere else its link is an `<rs>`, since *the Reindeer people* or *seaweed* is a common
+noun. A human may mark a `<name>` anywhere, and a link around a `<name>` the page already has
+is an `<rs>`. The classes with no name-type always link through `<rs>`: `taxon:` because an
+animal's kind is not an animal's name, `sky:` because only the sentence says whether *Orion*
+is the stars or the person of a tale.
 
 ## The file
 
@@ -317,670 +121,168 @@ paying 423 questions for it.
 
     Free markdown, authored English, CC BY.
 
-Parsed on the caption store's precedent: heading-sliced, **NFD on read**,
-absence is `{}`. NFD matters more here than tidiness — an alias the store holds
-precomposed silently fails to match a page that holds it decomposed, and a
-silent miss is the failure class the project is organised against.
-
-**There is no `since:`.** This store carried one — the page
-whose reading prompted the entry — required on the argument that an apparatus
-store which cannot be traced back to a page is unauditable. `edition/toc.json` is
-still the standing case for that, and the argument was right. Its answer got
-better: the card now derives *every* page the entry is attested on, from the
-corpus, on every load.
-
-**A `since:` is satisfied by typing a plausible ref; a derived attestation list
-is not.** So the field was the weaker of the two witnesses, and the cost of
-keeping it was real — it kept out entries the book plainly contains whose
-attesting page happens not to be transcribed yet, which is how the
-sprachraum and unclaimed-watershed seeding stalled. `entity occurrences --all`
-is where an unwitnessed entry shows up now, as a row reading 0 and 0, and that
-row cannot be answered by writing a number in a file.
+It is read NFD: a spelling held precomposed would silently match no page. There is no field
+for the page an entry came from: the card derives every page it is on, and `entity occurrences
+--all` shows an entry nothing prints as a row of 0 and 0.
 
 - **`by:` and `review:`** say who wrote it and who has read it ("Who writes what").
-  Only a human's yes is `ed`.
-- **`within:` is where a thing is**, and the atlas is one reader of it. It must
-  resolve and the chain must be acyclic — a cycle would hang a tree walk rather
-  than fail it. `entities.children` and `entities.relatives` walk it and read no
-  geometry; they lived in `geo.py` while the tree was the geography's alone,
-  which made a caller wanting `people:maritime-chukchi` under `people:chukchi`
-  import the atlas to get it. `geo` re-exports both, since it is still the
-  heaviest caller and the map's own reasoning is written there.
-- **`part-of:` is what a thing belongs to**, and nothing drawing a map reads it.
-  Same gates as `within:` — it must resolve, its chain must be acyclic, and
-  `entity rename` re-points it — plus two of its own: an entry may not be part
-  of itself, and a `part-of:` naming a `place:`/`land:`/`water:`/`river:` from a
-  non-geographic class is reported, that being a `within:` typed into the wrong
-  field.
-- **The two were one field, and the Naukans made the conflation visible.** They
-  are a Yupik people who lived in a single village, so `within: people:yupik`
-  inherited the whole Central-plus-Pacific Yupik language area for one
-  settlement — an extent two orders of magnitude too large, drawn with the
-  confidence of a measurement — while `within: place:naukan` bought the extent
-  by dropping the fact that they are Yupik at all. Neither answer was wrong
-  about its own half, which is the tell that the question was two questions.
-  Now the village supplies the box and `part-of:` keeps the ethnicity.
+- **`within:` is where a thing is**, for the four geographic classes; **`part-of:` is what a
+  thing belongs to**, for the rest. Each must resolve and its chain must have no loop. The
+  Naukans are `part-of: people:yupik` and take their place from their village, which the
+  Yupik language area would have drawn a hundred times too large. `entities.tree_parent` is
+  the parent a tree shows: `within:`, else, for a `people:`, `part-of:`.
+- **`geo:` is where it is on the map**, repeatable, the union of its members: a point `LAT
+  LON`, a shape in `edition/geo/`, or another entry whose extent it takes ("The atlas"). A
+  point on the card opens on OpenStreetMap and Google Maps (`edition_ui.MAP_SERVICES`), so
+  that it can be checked.
+- **`frame:` is where the map looks**, four degrees, west south east north; east may exceed
+  180. It overrides the frame that would have been derived and nothing else: every member is
+  drawn, and a parent still sizes itself on the real geometry (`extent_of`). An entry with
+  only a frame counts as located, since the atlas can draw it.
+- **`authority:`** is the entry in `edition/authorities.json` this is the work of.
+- **`link:`** holds an identifier, never a URL (`wikipedia:Chukchi_people`), repeatable;
+  `edition_ui.LINK_KINDS` has the addresses. `text:NAME` names a sibling text of the workspace
+  as this source's edition, and `text:NAME/TOC-ID` a tale in it (`docs/multitext.md`,
+  "Citations between texts").
+- **`image:`** is an editor's choice of picture: `commons:<file title>`; `none`; or
+  `file:<path>`, one the workspace keeps under `edition/images/`, which takes `image-source:`,
+  the record's URL, and `image-caption:`, the credit, both required. Without it an entry takes
+  its Wikidata item's. Only the classes in `pictures.IMAGE_CLASSES` have one ("Pictures").
 
-  It is the same defect as the `geo:`/`area:` rule below, inverted — and both
-  are now settled the same way, by counting the questions. There, two fields
-  said one thing and the second could only drift, so they became one field;
-  here, one field said two things and no reader could tell which it meant, so it
-  became two.
-
-  **`entities.tree_parent` states the fallback once** — `within:` if there is
-  one, else `part-of:`, and the second half scoped to `people:` — because five
-  callers must agree exactly: `children`, `geo.extent_of`, `geo.unlocated`, the
-  atlas tree and the encyclopedia's class listing. Every one of them read
-  `rec["within"]` directly before the split and every one of them orphaned the
-  four ethnic subgroups the moment the field moved. The scope is the honesty: a
-  subgroup lives inside its ethnicity's area by what the word means, so the
-  parent's box bounds it truthfully, whereas a `source:` that is part of a
-  larger work is not *somewhere* because of it — letting that edge into the tree
-  would put a bibliography on the map.
-- **`geo:` is the atlas's**, below, and it is **repeatable**: the field is the
-  union of its members, each of them a point, a shape in `edition/geo/`, or another
-  entity whose extent this one takes. Every member must resolve, and a shape
-  *kind* may never be an entity class — which is the invariant that lets one
-  field hold all three. It was two fields, `geo:` for a point and `area:` for a
-  shape, with a rule refusing a record that carried both; the rule was right
-  about two fields and the answer was one.
-
-  A point member's card row **opens on OpenStreetMap and on Google Maps**
-  (`edition_ui.MAP_SERVICES`, addresses there and coordinates in the store, as
-  `LINK_KINDS` does for `link:`). OSM leads because it is the witness these
-  coordinates were derived against — the place glosses say so — and the link
-  drops a marker rather than centring a view, at z10: these are vanished
-  settlements fixed from a 1900s gazetteer against charts, and opening at street
-  level would dress a ±1 km reading as a doorstep. The point is checkability. A
-  coordinate is the most falsifiable thing in the store — it lands on the right
-  headland or it does not — and until the row was clickable, checking one meant
-  copying twelve digits into another tab, which is to say nobody did.
-- **`frame:` is where the map looks**, which is a different question from where
-  the thing is: four degrees, west south east north — longitude first, unlike
-  `geo:`, because it is a box, and east may exceed 180 in the atlas's continuous
-  window. It overrides whichever frame would otherwise have been *derived* and
-  nothing else, so `extent_of` still measures the real geometry and every member
-  is still drawn. The entries that carry one are all a default getting it wrong:
-  `land:northeast-siberia`, a container with no shape, whose viewBox was
-  otherwise the union of everything beneath it; `land:chukchi-peninsula`, which
-  frames on Chukotka by default and had thirty-four villages in a corner;
-  `land:russian-far-east`, whose derived box reached 103°E on the strength of
-  the Amur and stopped at 72.9°N, short of the Arctic the book is about, and
-  which this edition simply declares as Baikal eastward; `water:bering-strait`;
-  and `land:chukotka`, whose derived box *was* right and is frozen so it stays
-  so. It reaches no child's map ("Context is selected"). `docs/decisions.md` has
-  why no frame worked at all until the projection changed with it.
-
-  **A frame counts as a location and `extent_of` still ignores it**, which is
-  not a contradiction: they answer different questions. `extent_of` says how big
-  a thing is, and a *parent* sizes itself on that, so unioning a viewport into
-  an ancestor's box would inflate it with padding chosen for another map.
-  `geo.located` says whether the atlas can draw this at all, and a frame answers
-  that by itself — it *is* the viewBox. Until they were separated, the Russian
-  Far East and the Bering Strait counted as unlocated and as framed-by-their-
-  members, when their frames had been written by hand precisely because neither
-  was true.
-- **`authority:`** may cross-link `edition/authorities.json`. Resolving a `<bibl>`
-  to that key is still deferred; `BIBL_IDENTITY_ATTRS` is untouched.
-- **`link:`** holds an *identifier*, never a URL — `wikipedia:Chukchi_people`,
-  not the address. `edition_ui.LINK_KINDS` maps the prefix to the address and to
-  the site's mark, so a site that moves its paths costs one line there rather
-  than an edit to every record. Repeatable. One kind is internal: `text:NAME`
-  names a sibling text of the workspace as this source's edition
-  (`source:bogoras-1900` → `text:bogoras-materials`), and `text:NAME/TOC-ID` a
-  tale in it, by that text's ToC id. Each is the editor's word, two witnesses
-  behind each tale (`docs/multitext.md`, "Citations between texts").
-- **`image:`** is an editor's choice of picture: `commons:<file title>` — the
-  title, no `File:`, never a URL — or `none`. It overrides the picture the entry
-  would otherwise take from its item's Wikidata P18, and `none` refuses one.
-  Only on the classes `pictures.IMAGE_CLASSES` names; `entity check` errors
-  elsewhere. "Pictures" below has the rest. **Or `file:<path>`, a picture the
-  repository keeps** under the workspace (`edition/images/`), for one Commons
-  does not hold — an AMNH photograph, as the *Materials*' title image is. It
-  takes `image-source:`, the record's URL, and `image-caption:`, the credit the
-  card prints, both required; the card serves the file and links the source.
-- No `canonical:` field — the heading carries it, so there is one place for it.
+**A citation names its book.** The entries live in the workspace, so a page cited in a
+description or a note is `chukchi-1-044`, the text's stem and then the ref; `entity check`
+refuses a bare one and a stem no text declares. A reader of that text sees `1-044`.
 
 ### An alias says what language it is a name in
 
-The column is `lang`, from the vocabulary in `harness/langs.py`: shortest
-BCP-47, so `ru` and never `rus`, `ckt` where no two-letter code exists. It is
-the same string a page writes in `xml:lang` and the same one
-`edition/authorities.json` already carries, and that is the whole reason the
-spelling is not free — a fourth spelling of one code is how two stores stop
-agreeing without anyone finding out.
+The column is `lang`, from `harness/langs.py`: shortest BCP-47, the string a page writes in
+`xml:lang`. **Blank means unstated**, and is not an error (`entity check` counts
+`aliases_untagged`); a code outside the vocabulary is. The column records the fact and nothing
+infers from it, but for one thing: a row in `ru` declines ("A Russian row", below).
 
-**It was already there, in prose.** Seven entries wrote `lang:ckt` and
-`lang:rus` into the *note* column: an entity's Russian and Chukchi names are
-exactly what a reader of an ethnography wants, the authors knew it, and the only
-place to put the fact was a free-text field nothing could read or check. Thirteen
-rows moved into the column. `people:chukchi` is the one worth looking at — it
-now says in a column that Чукча is Russian and oraˊwêʟ̣at is the autonym.
+### What a description may be written in
 
-- **Blank means unstated**, and most of the store is blank — the book's own
-  English, where saying so adds nothing. Requiring the column would have made an
-  editorial pass out of a schema change. The vernacular rows a taxon pass adds
-  are the one place `en` is worth stating outright, because there the column is
-  what separates the book's word from the binomial beside it.
-- **A code outside the vocabulary is an error.** That is a typo, not a gap, and
-  the two want opposite treatment.
-- `entity check` reports `aliases_untagged`. A worklist, never a gate: "every
-  foreign name is in the table and tagged" is a standing editorial job, and a
-  gate on it would be answered by deleting the alias.
-
-**And it buys nothing mechanical, deliberately.** It does *not* narrow
-`detectors.entity_forms`: an alias suppresses `lexicon_miss` whatever language
-it is in, exactly as before. So the case sprint C left open — an unmarked
-romanized native form, which no mechanical test separates from an English proper
-noun — is still suppressed and still open. `Tjutzchi` is now declared Latin and
-still absent from the miss list. The field records the fact; nothing infers from
-it, and a reader who assumed tagging one had changed the detector would be wrong.
-
-### The entity link wins over the lexicon link, and it had to
-
-`tei generate` encloses a Tier-1 handle in `<rs>` rather than reaching into it,
-and `tei_html` renders a Tier-1 handle as a link into the lexicon. Both are
-right and together they emitted **an anchor inside an anchor**, which HTML has
-no such thing as: the parser closes the outer one, so the *entity* link was
-discarded by the browser and every linked native toponym read as a lexicon
-entry. Nothing in the markup said so — it validated, it rendered, and only a
-reader clicking `Uweˊlen` and landing on a word rather than a village would find
-it.
-
-So a Tier-1 handle inside a referring element renders as a `<span>`, keeping its
-class and `data-key` — still styled as Tier-1, still previewable, still counted
-in the page's form census. Outside one it is a link as before.
-
-**The lexicon entry moves to the card**, which is the better place for it
-anyway: an alias whose `lang` is Tier-1 is a lexicon headword, and the alias row
-is the one spot that says "this entity is called that, in Chukchi". A reader on
-a linked toponym wants the place; a reader who wants the word is one click away
-and now has a row that says which word.
-
-**One entry names another in double brackets**: `[[people:chukchi]]`, in a gloss
-or in an alias note. A bare `class:slug` in prose was unclickable and, worse,
-indistinguishable from prose that merely mentions the shape of an identity — the
-brackets say "this is a reference", and `entity check` then **refuses one that
-resolves to nothing**, on the same argument as a dangling `within:`.
-
-### What else a gloss may be written in
-
-`*em*`, `**strong**`, `` `code` ``, `- ` bullet lists and `[text](url)`.
-**Every one of them is there because a record already used it**, which is the
-only argument any of them needs: `edition/entities/people/eskimo.md` was written with a
-list and an external link before either rendered, so its card showed a paragraph
-of literal `- ` lines and a bare `[…](…)`. An author writing markdown in a
-markdown file is not a mistake to be trained out.
-
-No markdown library. **Escape first, then a closed set of rules** — that
-ordering is the whole safety argument, and it is why a store value cannot reach
-the page as markup and why each rule adds exactly the element it names. Two
-details follow from it and are easy to get wrong:
-
-- **The scheme allowlist.** `escape()` fixes the *text* of an attribute and says
-  nothing about what it means, so `javascript:` in an `href` walks straight past
-  it. Only `http` and `https` become anchors; anything else renders as the
-  literal `[text](url)` the author wrote — visible, and therefore fixed, where a
-  silently dropped link is neither.
-- **`**strong**` is tried before `*em*`**, or the em rule eats the leading
-  asterisk of each pair and leaves a stray one either side.
-
-A block is a list when its *first* line is a bullet, not per line: deciding per
-line would open a `<ul>` around a paragraph that happened to wrap onto a dash,
-and would split every bullet the records hard-wrap. A continuation line joins
-the item above it, as markdown reads a wrapped bullet.
-
-`inline_html` — an alias note, a caption — takes the same inline rules and no
-block ones, since a `<p>` or a `<ul>` inside a table cell would be wrong.
+`*em*`, `**strong**`, `` `code` ``, `- ` lists, `[text](url)`, and `[[class:slug]]` for
+another entry, which `entity check` refuses where it resolves to nothing. No markdown library: **escape first, then a closed set of rules**, so no value in the
+store can reach the page as markup. Only `http` and `https` become links; anything else shows
+as it was typed. A block is a list where its first line is a bullet, and a continuation line
+joins the item above it. An alias note and a caption take the inline rules and no block ones.
 
 ## When a rule may link a form, and when it must ask
 
-`entities.auto_forms` decides, from the store alone, and both conditions are
-mechanical. **What the editor approved stands before what nobody has**: where both claim a
-form, the approved claim alone is asked, so nothing unapproved changes an approved name's
-link (`entities.standing`), and `entity check` lists the other as giving way.
+`entities.auto_forms` decides, from the store alone. **What the editor approved stands before
+what nobody has**: where both claim a form, the approved claim alone is asked
+(`entities.standing`), and `entity check` lists the other as giving way.
 
-1. **Exactly one entity claims the form.** Two claims make it ambiguous *by
-   construction*, whatever either file says. `people:eskimo`, `people:inupiat`
-   and `people:yupik` all claim "Eskimo" and all three are right; only the
-   sentence decides, and no author can see the others' claims. This is why
-   the rule reads the whole store and not the entry.
-2. **That claim is not `auto: no`** — the author's declaration that the form
-   means this entity wherever it appears. Bare "Jesup" does not qualify even
-   though one entity claims it, because the man it is named after is in the book.
+1. **Exactly one entity claims the form.** Two claims make it ambiguous by construction,
+   whatever either file says, which is why the rule reads the whole store and not the entry.
+2. **That claim is not `auto: no`**, its author's word that the form means other things too.
 
-The link is `#mz` where the entity and the spelling are approved, `#llm` where either is
-not: it is on the page at once, and says nobody has approved it. A row of
-`rulings/entity_link` on the line outranks an `#llm` one.
+The link is `#mz` where the entity and the spelling are approved, `#llm` where either is not.
+A row of `rulings/entity_link` on the line outranks an `#llm` one.
 
-What fails is still surfaced — as an `<!-- entity candidate -->` comment in the generated
-page and a row in `reading context`, and `ruling open --kind which_entry` lists them — and
-a row of `rulings/entity_link` against its line answers it, naming the entry or `none`,
-which links at the row's rank. What is refused is the *silent* link. **Failing the
-first is not a question any more: it is a link to the form's disambiguation**,
-below.
+What fails the second is a question: an `<!-- entity candidate -->` comment in the page, a row
+in `reading context`, and `ruling open --kind which_entry`. A `rulings/entity_link` row
+answers it, naming the entry or `none`, and links at the row's rank. What fails the first
+links to a card, below.
+
+**`auto` has three values.** `yes` links every occurrence, `no` none, asking on each, and
+`once` the first on a page, the rest left bare: for a name that is never in doubt and stands on
+every page. Two entities both claiming a form at `yes` or `once` is `entity check`'s error.
 
 ### A contested form links to its disambiguation
 
-Two claims make a form ambiguous by construction, and one statement is still true of
-it whichever the sentence means: *one of these*. `entities.disambiguations` makes
-that a referent — `disambig:eskimo`, a card listing every entry claiming the form,
-each with the opening of its gloss — and the rule links it, **once a page per
-spelling** (the editor, 2026-12-24: 1-031's "taˊn˙ñɪtan (pl. taˊn˙ñɪt)" links
-both), at `#mz`, re-derived by `validate` like any other rule link: the span is
-still one of the contested spellings, every claimant is still approved, and the
-page links that spelling to the card once. Two unapproved claims make no card, and stay a
-question.
+One statement is true of a form several approved entries claim, whichever the sentence means:
+*one of these*. `entities.disambiguations` makes that a referent, `disambig:eskimo`, a card of
+every entry claiming the form, and the rule links it **once a page per spelling**, at `#mz`.
+Two unapproved claims make no card and stay a question. The card is derived from the claims.
+**A sense the store has no entry for is one the card leaves out**, so a contested form is
+curated against every line it stands on.
 
-**It was a question asked per page about the store.** As a candidate, the collision
-put the same choice in front of a reader up to 191 times (`Eskimo`), each answered
-separately, each answer a link somebody would later want to correct; measured
-2026-12-17 the generator asked 513 such questions over 37 forms. Linked to the
-card, it asked 3.
+**A word whose meanings want explaining has a card file**, `edition/entities/disambig/SLUG.md`
+(`parse_card`): `- by:`, `- review:`, `- title:` (one of its forms), `- members:` (the entries
+it can mean, the usual sense first), `## forms`, a `| form | lang |` table, and `## gloss`, the
+account. Its forms are one word, so a plural, a stress set elsewhere and one word in two
+notations share it. `entities.card_claims` lends each form to each member as the store is
+read, so no entry's file names any of it.
 
-**Derived, never authored**, so it cannot drift from the claims: the class is in
-`ENTITY_CLASSES` so that `disambig:…` parses as an identity, and `entity check`
-refuses a file under `disambig/`. Its limit is the alias table's. **A sense the
-store has not minted is a sense the card leaves out** — bare *Anadyr* was claimed
-by the river alone, while the book uses it for a district, a bay, an estuary, a spit
-and (as *Anadyrsk*) a fortress — so a contested form is curated against its
-concordance, not its alias note (`/curate-entities`).
+**Written once means refused twice.** `entity check` refuses a card's form on an entry's own
+table, a form on two cards, a member that is no entry, and a case variant of a card's form on
+an entry the card does not list. A spelling only one entry has stays that entry's. A card's
+claims stand at the card's own approval, and one nobody has approved shows its pill.
 
-**A card file is the word, stated once** (the editor, 2026-12-24, replacing
-the ruling of 2026-12-23 that a card file holds an account and never its
-members). An alphabetical list is no account of a word: it set the Americans
-first under *taˊn˙ñɪt*, which named the Koryak and the rest by extension. And
-a word with eleven spellings, claimed by four entries, was eleven alias rows on
-each of them, each row's note restating the account. So a file under
-`edition/entities/disambig/`, `parse_card`'s, holds `- by:`, `- review:`, `- title:`
-(one of its forms, to head the card), `- members:` (the entries the word can
-mean, the usual sense first), `## forms` (a `| form | lang |` table, the
-word's spellings) and `## gloss`, the account. `entities.card_claims` lends
-each form to each member as `load` reads the store, so every rule that reads a
-claim reads these as it reads an alias row, and an entry's page links back to
-the cards that list it by reading the card files. The entry's file names none
-of it.
+The encyclopedia lists the cards after the classes, each with whether it has an account.
 
-**Written once means refused twice.** `entity check` refuses a card form on an
-entry's own alias table, a form on two cards, a casefold variant of a card's
-form on the table of an entry the card does not list (the bird's own `raven`
-is allowed beside the Raven card's `Raven`, because the bird is a member), and
-a member the store does not hold. A spelling only one entry ever names stays
-that entry's alias: *Lɪˊê-taˊn˙ñɪt* is the Koryak's, not the word's, and the
-Materials' «айваны» link to the Eskimo outright. **A card's claim stands at
-the card's approval**, not each member's: the member list is what the editor
-read, and a link to "one of these" rests on that. An unapproved card's account renders
-with its pill until the editor approves it.
+### How a form is matched
 
-**The cards are listed**, after the classes on the encyclopedia and on a page of
-their own, the `disambig` class's: a row a card, its title, forms and members in reading
-order, and whether it has an account, the rows with none being the editor's
-worklist. Still derived, so it cannot drift; and the site build reaches every
-card through it, linked from a page or not.
+`entities.match` is the one matcher: `tei generate` links with it, `reading context` reports
+with it, and `tei validate` re-derives `#mz` against it. It is whole-word, NFD, longest-first,
+and takes a printed line break for a space.
 
-**Forms that are one word share one card** (the editor, 2026-12-23). A card
-is keyed by the form's address, so a plural, a stress set elsewhere, the cases
-of a Russian noun and one word in two notations each had a card of their own:
-*Aiˊwan* and *Aiwaˊnat*, *taˊn˙ñɪt* and *taˊn˙ñɪtan*, and seven for the
-Materials' «таньги». The forms a card file lists are one word, and its card is
-`disambig:SLUG` for the file's slug, so `disambig:tannit` is the Chukchee
-spellings, the Materials' Russian cases and the English's "Tangi" at once. A
-card file is also what accepts a clash: two spellings on one address with
-different claimants stay an error until one card lists both.
-
-**A citation still comes first.** `Boas, p. 569` resolves to the work
-(`citations.py`) and does not spend the card's link; the bare `Boas` after it gets
-the card.
-
-### The compositor's hyphen is not the word's, and the position says which
-
-The book's text (`docs/text.md`) rejoins a word the printer broke, and keeps the
-hyphen where nothing settles it, so a page can hold `Chuk-chee` — a spelling the
-store does not have. `match` still finds the entity, through a dehyphenated lookup,
-and for a long time it refused to link one on the ground that **nothing can tell
-that hyphen from the word's own**.
-
-Nothing had looked at *where the hyphen was*. The compositor's is the last thing
-before the measure ran out; the word's own is anywhere else in the line. The
-ALTO had that all along and the generator was throwing it away — asserting an
-ambiguity rather than an evidence problem, which is the failure this project
-names most often and is least good at seeing in itself.
-
-Measured over the 325 generated pages the claim was not merely weak, it was
-empty: **54 candidates, and not one sat anywhere but a line end** — `Rus-sians`,
-`Kam-chatka`, `Chukchee Penin-sula`, `Asiatic Es-kimo`, `Ameri-can Eskimo`.
-Every one was a reader's question with a single mechanical answer, put 54 times.
-Clearing it wrote 31 links by rule and left 4 candidates, which are the forms
-that were ambiguous for their own reasons all along (`Rein-deer people`,
-`Rus-sianized natives`) and now ask about that instead of about the hyphen.
-
-`entities._explained_by_break` is the one definition, because **six call sites
-read this field** and the rule has to hold across all of them or the placer and
-the re-deriver disagree. It is deliberately caller-dependent in one direction
-only: it reads the page as the generator joins a block, printed line breaks
-intact, and a caller that has flattened them gets `False` — the conservative
-answer, and the one every hit got before the test existed. `occurrences` was
-exactly that caller, collapsing the body to a single line before matching, and
-so reported as an open hyphen question the same word the generator had linked.
-Two rules agreeing on a page neither could see is what the single definition is
-for.
-
-**The genuinely undecidable case never reaches it.** A word carrying its own
-hyphen that also broke there — `Sredne-` / `Kolymsk` — comes back from the join
-spelled exactly as the store spells it, so the exact form matches and the
-dehyphenated lookup is never consulted. What stays a question is a hyphen the
-store lacks sitting *mid-line*, where the measure does not account for it: either
-the page really sets it, or the lines are out of reading order and the join never
-saw the break, which is a defect in `gt/zones/`. The comment says both.
-
-This is scoped to entity forms in English prose and does not reach Tier-1 (see
-"A form broken across a printed line is one handle"): there the
-hyphens are the notation's own throughout, position separates nothing, and the
-firewall forbids a rule to originate the reading regardless.
-
-**The hyphen itself is now closed where the corpus can account for it**, which
-narrows what this section is about rather than replacing it. `Chuk-chee` reaches
-`match` spelled `Chukchee` and matches exactly, so the dehyphenated lookup and
-`_explained_by_break` are consulted only for what the counts could not settle —
-and for the mid-line hyphen, which was always the real question here. The rule and
-its measurement are `harness/VERBS.md`'s `tei generate` and `docs/decisions.md`,
-"The hyphen the corpus could account for all along"; the short of it is that the
-same move works twice. Both times the record already held the witness — first the
-position of the hyphen, then the spelling the book sets away from a line end — and
-both times it had been written off as something nothing could tell apart.
-
-### `auto: once`, and the third state the column needed
-
-The column has three values, not two: `yes` links every occurrence, `no` links
-none and asks on each, and **`once` links the first occurrence on a page and
-leaves the rest bare and silent.**
-
-The two-state column made the store say things its authors did not mean.
-`Chukchee` is not doubtful — it means one people wherever the book sets it —
-but the book sets it some five thousand times, and a link on every instance is
-a page the reader cannot see the prose through. The only way to keep the text
-readable was `auto: no`, which says the form *needs a reader*; the generator
-believed it and asked, 423 times over the generated pages, a third of every
-entity candidate, every one of them re-putting a question nobody had. Seven
-ethnonyms accounted for 730 of 1363 candidates on that footing alone.
-
-The reader's convention answers it, and answers it *mechanically*, which is
-what lets the link stay `#mz`: **first mention on the page carries it.** The
-page is the unit because the page is what a reader has in front of them, and
-because it is the unit `tei generate` already works in.
-
-`auto` stays the boolean "a rule may link this at all", true for `yes` and
-`once` alike, and the scope is a second key on the parsed row. Eight call sites
-test `claim["auto"]` for truthiness and a tri-valued string in that key would
-make `"no"` true in all eight at once, silently — which is the class of defect
-this store is organised against.
-
-**`once` contests a form exactly as `yes` does.** Two entities both claiming one
-form is `entity check`'s error whichever of the two they say: `once` narrows how
-many links a page gets, never which entity the form means.
-
-**One function counts it.** `tei generate` places these links through
-`entities.rule_links`, and `tei validate` re-derives the ones a page has. The links a page
-*lacks* are not counted a second time: the check builds the page again and compares
-(`refresh.behind`). A matcher of its own, until 2026-12-28, missed names cut by a line end
-and called 235 pages out of date that had just been built.
-
-`tei validate` checks the *count* and not the position: what the gate catches is
-the failure that is otherwise silent, two `#mz` links on one form.
-
-### The one thing that resolves an ambiguity, because the printer wrote it down
-
-`Wrangell` is a man and a book, and the store says so: `person:wrangell` and
-`source:wrangell-1840` both claim the form, so condition 1 fails and the
-generator asks. It asked 250 times over the corpus (`Nelson` was the commonest
-question, before a read of all 65 hits found three lines about the man against
-sixty about the book and collapsed the person into the source), and most of
-those questions have the same answer — **a page locator attached to a name is
-what a citation is.** `Wrangell, p. 338` is the book. `In conversation with
-Wrangell` (1-036) is the man.
-
-A `person:` entry is earned by the book narrating the man, not by citing him
-(the entry agent's rule), so an author the book only ever quotes has
-no person entry, and the bare surname is then one entry's alone and links by
-the ordinary rule.
-
-So `harness/citations.py` resolves that case and nothing else. Two human-keyed
-tables have to agree: `Authorities Quoted`'s printed sigla resolve
-`(name, volume, short title)` to one work — that list *is* a resolution table —
-and the `authority:` field on a `source:` entry says which work it is. Where
-either lookup returns other than exactly one answer, the citation stays unlinked
-and the question stands.
-
-**It chooses among the store's claims and never adds one.** The work must
-already be an entity claiming the printed form, so the alias table stays the gate
-on what a string may name and the citation form only says which claimant the
-sentence means. Every siglum in the store is claimed by its own `source:` entry,
-so the requirement costs nothing today and keeps the licence narrow.
-
-What separates a citation from a sentence is what may stand in the gap: citation
-punctuation, a possessive (`Boas’s Central Eskimo, p. 569`), `op. cit.`, and the
-volume or short title the store itself records; the pattern is the book's `cited` rows. **Not a full stop** — that is the
-whole of `Nelson. Fig. 22` — and not a lower-case word, which is what refuses
-`Boas and Kroeber; for instance, compare Fig. 199`.
-
-### The siglum is a name, so it belongs in the alias table
-
-`Maydell 1893` is a string printed nowhere in the volume. Every footnote citing
-that work sets `Maydell, I`, and the entry was titled and aliased in a currency
-the book does not use — so a reader holding a footnote had nothing in the
-encyclopedia to match, and the generator, matching on the bare surname alone, put
-the mark on half the siglum: `<rs>Maydell</rs> I, p. 331.`
-
-A work's entry therefore carries the printed siglum as alias rows, split by volume because a
-footnote cites one at a time, and two to a volume, comma and no comma: `Maydell I, p. 331.`
-and `Maydell, I, pp. 627-680.` sit in the same apparatus. `entity open --kind printed_name`
-lists those the bibliography gives and an entry lacks. `Boas, Central Eskimo` is claimed by
-one entry, so it links by the ordinary rule and the mark covers the siglum whole.
-
-**A bare surname is a form like the others, on the same condition.** Where a `person:`
-claims it too — `person:maydell`, `person:wrangell` — the *alias table* cannot decide, an
-alias being a context-free string match, and the row stays `auto: no`. `Wrangell, p. 338`
-still names the book and nothing else, which is what `citations.py` links on. Where the book
-only ever *quotes* the man there is no person entry (the rule above), and the surname can be
-the work's at `auto: yes`.
-
-**A siglum titles its entry where it says which work.** `Maydell, I` does; `Steller` names
-the man as readily as the book and costs the heading the year that told them apart, so
-`source:steller-1774 — Steller 1774` stands.
-
-Measured over the 274 generated pages: **130 `#mz` links to a `source:` entry, 66
-of them the alias table's and 64 the citation rule's** — every one of the 64 a
-bare surname, `Nelson` alone 26 of them. Six citations refuse, and each is a
-worklist line for the *store* rather than the sentence: `Hough, Armor` four times
-against the store's `Armour`, a `Boas, Indianische Sagen` in no authority entry,
-and a `Bogoras, American Anthropologist` whose siglum the list does not carry.
-
-Matching is whole-word, NFD, longest-first, **cased up the ladder**, and
-**whitespace-flexible across printed line breaks**: `1-021` sets "the Jesup
-North / Pacific Expedition" across two lines, and a matcher that stopped at a
-line end would miss exactly the multi-word aliases reliable enough to link.
-
-### The case ladder, applied to the store instead of to a handle
-
-A row is reached by its own case and by every case above it and by no case
-below — the rule `lookup._resolve_cased` climbs for a lexicon handle, turned
-around, and sharing its definition (`lookup.case_variants`) rather than agreeing
-with it by hand. `sables` reaches `Sables` at the head of a sentence and `SABLES`
-in a run-in heading; `Chukchee` reaches `CHUKCHEE` and never `chukchee`, because
-the corpus capitalizes a proper name for a reason.
-
-Strict case cost **122 links across 119 pages**, every one of them a form the
-store already held, and the store had begun to pay for it in vocabulary: rows
-like `Brown bears` and `Black bears` beside their lower-case twins, recording
-where a sentence happened to start as though it were something about the bear.
-That is the compositor's line breaks entering the encyclopedia, and it does not
-converge — every page a reader keys can start a sentence with any word in the
-book.
-
-Two things the ladder does not do. **It never descends**, so no lower-case page
-is reached from a capitalized row: doing so would edit an approved identity by a
-keystroke nobody reviewed. And **a shape it cannot rank gets only itself** —
-`Brown Bear` is neither the capitalization of `brown bear` nor its uppercase, so
-`_case_rank` returns `None` and `taxon:ursus-arctos` can still say that the
-`Brown Bear` at 1-184 is the river Keiˊñu-weˊem and not the animal.
-
-**Sentence-initial is ambiguous, and the exact spelling does not resolve it.** A
-`being:raven` claiming `Raven` and `taxon:corvus-corax`'s `raven` both reach the
-`Raven` that opens a sentence, and the capital there is the compositor's: it
-says nothing about which word was meant. Preferring the row spelled at that case
-would be adjudicating at exactly the position where the evidence runs out. Both
-claims ride, the hit has two claimants — this store's word for ambiguous — and it
-arrives as a candidate. Mid-sentence the question never arises, because only one
-of the two spellings is on the page.
-
-`entity check`'s collision census climbs the ladder for the same reason, so a
-store whose two rows meet only one rung up is not reported coherent right until
-the page where it is not — and two `auto` claims meeting at a variant are the
-same error they are at a form. It reports **once, at the rung where the claimants
-first meet**: a variant re-spelling a collision the store already has is not a
-second collision, and 34 of those would bury the few the ladder makes. Where two
-rows of *one* entity meet, that is one claimant and no collision at all; the
-store's own spelling is ordered first so its `auto` and `scope` are the ones that
-hold.
-
-**One matcher, three callers.** `entities.match` is what `tei generate` links
-with, what `reading context` reports to the reviewer, and what `validate` re-derives
-`#mz` against. Three implementations would be three witnesses that are one, and
-they would drift in the direction that hides the drift. `generate.page_blocks`
-exists for the same reason: the generator and the context field must join the
-page's lines into blocks *identically*, or the table and the file disagree about
-which questions are still open.
-
-## `#mz`, and why it is admissible
-
-The mechanical rank's one surface in the TEI, admitted on exactly the terms
-`#gt` was and nothing
-more. It says: a human approved the entry and its spelling; a rule applied
-it here. No model chose it, so `#llm` is false; no human read this page, so `#ed`
-is false. The responsible act happened one artifact upstream.
-
-**It is not taken on trust, and that is its whole licence.** Every `#mz` link is
-re-derived on every validation run — entry present, still approved, alias
-intact, still uncontested, element text still matching; and for a link the
-citation rule made, that the page still prints a locator after the name, that
-the sigla still resolve it to one work, and that the entry still says it is that
-work. Weaken the entry, delete
-the alias, or let a second entity claim the form, and every link resting on it
-fails. `harness/tests/test_entity_links.py` pins each of those failure modes,
-because a rank that quietly stopped being checked would look exactly like one
-that was.
-
-It is confined to what a store can be asked: a rule link's `@ref`, a printed
-cross-reference's `<ref>`, a heading's `<milestone>` (below), and the language an
-approved alias states. The `<seg>` holding a Tier-1 form's glyphs claiming `#mz`
-is refused in both validation modes: a rule may say what a string refers to and
-may never originate a reading of a glyph.
-
-### A surname's link takes in the name and title printed before it
-
-The alias is the surname, and the book sets the man's name in front of it:
-`W. H. Dall`, `Mr. Alexander Axelrod`, `Dr. Franz Boas`. A row per full name
-would be one near-duplicate of the surname row for every spelling the book
-uses, so `entities.match` widens the surname's hit leftward instead, over two
-things only. **The given names and initials the entry itself gives**, in its
-order — a person's heading, a source's `author` in `edition/authorities.json` —
-so `L. Schrenck` reaches Leopold von Schrenck and `D. J. Melikoff` does not
-reach an entry spelled D. I. Melikoff: an initial the entry lacks is the entry's
-to correct, and a rule matching it anyway would be deciding the two are one man.
-**Then a title** from `config/titles.txt`, directly in front: `Major
-Pavlutsky`, `Lieut. Nordquist`. `Messrs.` is not on the list, since it
-introduces several men. A contested surname widens by any claimant's name, so
-a card's link takes in a given name any member bears.
-
-The widening stays on the surname's line, never reaches back over the hit
-before it, and never into a Tier-1 handle. An occurrence ruling is keyed by the
-surname and covers the surname alone. Because the widening is in `match`, the
-generator that places a link and `validate` that re-derives one read one rule.
-
-### A Russian row reaches every case of its word
-
-A row in `ru` holds a name's base form once, and `russian.variants` names every
-spelling it reaches. That means its stem with each ending of its declension,
-singular and plural, from a closed table of the pre-reform endings, in every
-capitalization. The 1900 *Materials* decline every name they print: «Колыма» [the
-Kolyma] stands as «Колымы», «Колымѣ», «Колымой». A row per case would record a
-sentence's grammar as though it were something about the river, which is the
-`Brown bears` failure in another language.
-
-**This row descends the case ladder, and the ladder's rule does not.** Russian sets
-an ethnonym and an adjective made from a name in lower case («чукчи» [Chukchee],
-«колымскій» [of the Kolyma]). A ladder that never descended would leave the
-commonest Russian mention unreachable from any row. The cost is the one the ladder
-was built to refuse: a name that is also an ordinary word. On 2026-12-24 the
-*Materials* held 110 hits on «Парень», which is a Koryak village on `place:paren`
-and also «парень» [lad] in the tales, and 32 on `river:krasnaya`'s «Красная», which
-is also «красный» [red]. A hit is still licensed only as a row's `auto` says, so
-such a row is `auto: no` and linked by hand.
-
-**What the endings cannot explain is a row of its own**: the fleeting vowel
-(«чукочъ» beside «чукча») and a stem that changes. The table over-generates, and
-that is harmless: «Колымъ» is no word, and a spelling no page prints is never
-matched. The matcher and `entity check`'s collision census read one definition,
-`entities.form_variants`, so a collision between two cards' cases is listed like
-any other.
-
-### A Tier-1 alias is linked by enclosing the handle, never by reaching into it
-
-The generator used to drop every alias hit that touched a Tier-1 handle,
-reasoning that a rule resolving an identity for a string whose glyphs it may not
-name is the firewall's failure shape. The reasoning is right about *reaching
-inside* a handle and wrong about *enclosing* one — and the store had already
-made the judgement anyway: `place:anadyr` carries `Veᵋñ` as an alias, written by
-a human with the corpus in view.
+- **Cased, up the ladder and never down** (`lookup.case_variants`): `sables` reaches `Sables`
+  and `SABLES`, `Chukchee` reaches `CHUKCHEE` and never `chukchee`. So the row holds the
+  lowest case the book sets. `Brown Bear` is no rung of `brown bear`, and can be its own row.
+  Where a capital opening a sentence is reached from two entries' rows, both claim it.
+  `entity check`'s census of collisions climbs the same ladder, and reports each once.
+- **A Russian row reaches every case of its word** (`russian.variants`): its stem with each
+  ending of its declension, in every capitalization, down the ladder too, since Russian sets an
+  ethnonym small. A name that is also an ordinary word («Парень», the village and "lad") is
+  therefore `auto: no`. A fleeting vowel or a stem that changes is a row of its own.
+- **A hyphen at a line's end is the compositor's**, and does not keep a link away
+  (`entities._explained_by_break`). One the store lacks in the middle of a line is a question:
+  either the page sets it, or its lines are out of order (`gt/zones/`).
+- **A surname takes in the name and title printed before it**: the given names and initials
+  the entry itself gives, in its order (a person's heading, a source's `author` in
+  `edition/authorities.json`), then a title from `config/titles.txt`. `L. Schrenck` reaches
+  Leopold von Schrenck; an initial the entry lacks is not matched. It stays on the surname's
+  line and never enters a native form. A ruling on the line is keyed by the surname alone.
+- **A native spelling links by enclosing the form**, never by reaching into it: where the
+  two coincide, or the spelling holds the whole form with plain words round it (`Kuluˊči Bay`).
+  One that covers part of a form is a question.
 
 ```xml
 <name type="toponym" ref="place:anadyr" resp="#mz"><foreign xml:lang="ckt" resp="#mz"><seg resp="#gt">Veᵋñ</seg></foreign></name>
 ```
 
-Each `@resp` is a claim about its own element. The outer says which entity this
-string names; the `<foreign>` says what language it is in, at its ruling's rank;
-the `<seg>` holds the glyphs, `#gt` against `gt/ocr/`. The rule that `#mz` never
-carries a glyph is honoured **literally**: no element carrying it has text of its
-own. Every nesting validates against `data/tei_all.rng`.
+  Each `@resp` is about its own element, so no element at `#mz` has text of its own. A language
+  ruling of `none` drops the `<foreign>` and leaves the link. On the page the link is the
+  entry's, and the word's own card is one press away, from the spelling on the entry's card.
 
-**Only exact coincidence fires.** A hit whose span is byte-identical to a
-handle's is wrapped; one that merely overlaps is dropped, as before. Coincidence
-is the one relation that needs no opinion about where the form ends — an overlap
-would mean the store and the detector disagree about the extent of the token, and
-picking a side there is the inference this refuses.
+### A printed locator settles a man from his book
 
-The outer tag is `link_tags`' choice, as in bare prose: a `<foreign>` asserts no
-proper noun, so a geographic entry's link around one is a typed `<name>` and any
-other an `<rs>`.
+`Wrangell` is a man and a book, and two entries claim the name. **A page locator attached to a
+name is what a citation is**: `Wrangell, p. 338` is the book (`harness/citations.py`). Two
+hand-keyed tables have to agree, the printed names in `Authorities Quoted` and the `authority:`
+of a `source:` entry, and either giving other than one answer leaves the question standing. It
+chooses among the entries that claim the form and never adds one. What may stand between name
+and locator is citation punctuation, a possessive, `op. cit.`, and the volume or short title
+the store records; never a full stop, nor a word in lower case.
 
-A language ruling of `none`, saying the form was never foreign, drops the
-`<foreign>` and **leaves the link standing**. That a word names Anadyr does not
-depend on what language it is in.
+A citation comes before the card, and does not spend the card's one link.
 
-### The third thing it carries: a heading
+**The printed short name is a spelling of the work**: `Maydell, I` and `Maydell I`, a row for
+each volume with the comma and without. `entity open --kind printed_name` lists those the
+bibliography gives and an entry lacks. A bare surname is the work's at `auto: yes` where the
+book only quotes the man, who then has no entry of his own.
 
-`<milestone resp="#mz">` says the book opens a ToC heading here, and it was
-admitted on the same terms and against the same test. The store is
-`edition/toc.json`, which is **book-internal apparatus** — the firewall exempts that
-outright, because it is evidence rather than a model's reading — and the join is
-the ToC's printed `page_start` against the folio the *page* prints, never the
-seam ledger's predicted one. It re-derives on every run from those two printed
-facts, so a milestone that ends up on a page whose `<pb n>` says otherwise fails
-rather than going stale, and a human who places one the rule would not make drops
-the `@resp` rather than borrowing it.
+## `#mz`, and why it is admissible
 
-**The heading has no words in the page file, and that is deliberate.** A page file
-is div-less — a chapter spans a hundred of them and a `<div>` cannot be opened on
-one and closed on another — so `<milestone>` is TEI's answer here and it holds an
-id. The title lives in the ToC, once, and the reading view resolves it, which is
-why `stores.render`'s cache names `edition/toc.json` among its inputs alongside the
-page. Where the compositor ran the head into its paragraph instead of setting it
-on its own line, the words *are* on the page, the generator marks that much as
-`<label>`, and the milestone renders as a bare anchor beside it. Which of the two
-happened is in the markup rather than inferred from the level; the level governs
-only how each sets, which is `edition.css`'s and not the page's. The four are the
-book's own: a numbered centred chapter, an unnumbered centred section, and two
-run-in depths in small caps and italics.
+It says that a human approved the entry and its spelling and a rule applied it here. **It is
+not taken on trust, and that is its whole licence**: every such link is re-derived on every
+validation run, and fails once the entry is gone or unapproved, the spelling withdrawn, a
+second entity claims the form, or the text no longer matches; a citation's, once its locator is
+gone or its name no longer resolves to one work. `harness/tests/test_entity_links.py` pins each.
+
+It is confined to what a store can be asked: a rule link's `@ref`, a printed cross-reference's
+`<ref>`, a heading's `<milestone>`, the language a ruling states. A `<seg>` holding a native
+form's glyphs may never claim it: a rule may say what a string refers to, and never originate a
+reading.
+
+**A heading** is `<milestone resp="#mz">`: the ToC's printed `page_start` against the folio the
+page itself prints. It holds an id and no words, since a page file has no divisions; the title
+is in `edition/toc.json`, and the view resolves it. Where the compositor ran the head into its
+paragraph the words are on the page, marked `<label>`, and the milestone is a bare anchor
+beside it.
 
 ## Who writes what
 
@@ -1002,94 +304,24 @@ The coordinator reads proposals **against each other**: two proposals meeting
 the same man on two pages mint two slugs for him. Merge before approving, never
 after — an approved id is one other pages' `@ref` may already point at.
 
-### The mentions took the explaining off the gloss
-
-Until the mentions block existed, a gloss was the only thing on the card that
-said anything, so the glosses grew to carry the explaining — which is how an
-apparatus store starts editorializing. The card now lists where the entity
-occurs, with the prose either side, out of the corpus itself, and what a gloss
-is for once that is true is the entry agent's to know (`.claude/agents/entry-agent.md`).
-
 ### Mentions on the card
 
-Every occurrence across the pages the view is serving, linked and unlinked apart:
-a linked one already carries an `@ref`, an unlinked one is an alias hit nobody has
-resolved and so is the work outstanding. `entities.occurrences` is the one
-implementation — `entity occurrences` passes every page in `tei/`, and the
-reading view passes the list it is actually serving (`stores.text_leaves`).
-
-**The corpus is the caller's**, so a mentions row never names a page the view
-would 404. The sweep is over everything, cached on both stores' stamps — the
-pages and the alias table, either of which can change the answer — and the
-narrowing is a filter at the route.
-
-**The source is `tei/`**, which `tei_html.page_source` resolves, handing back the
-rank with the path rather than leaving it to be read off the directory. The page
-is not a second witness against itself: it is `generate.page_blocks`' output written down, so a
-mention row and the page's own `<rs>` are one derivation. It is also what makes
-this affordable — 3,746 rows over 105 entities and 274 pages in under a second,
-where re-sweeping the ALTO through `page_blocks` costs twenty.
-
-**One row per page, not per occurrence**, with the counts on it. "Where does
-this appear" is a page question, and the per-occurrence list answered it badly:
-`place:markovo` is linked four times on 1-045 alone, so the first eight rows
-were four pages with the same word in them and said less than a count would have
-in a quarter of the space. The snippet prefers an *unlinked* hit, because a
-linked one's text is the form itself and a row reading "Markova: Markova" has
-said nothing.
-
-**An empty list names how many pages it looked at.** A bare zero cannot be told
-from "never mentioned", and today it means one of two other things: the page
-was never generated in this clone, or the alias was added after it was. The cap is eight pages,
-with the page count and the occurrence count beside it — a silent truncation reads
-as coverage. `entity occurrences` prints the rest.
+Every page the entry is on, one row a page with the counts, those linked apart from those
+nobody has resolved: `entities.occurrences`, over the pages the view is serving
+(`stores.text_leaves`), so no row names a page the view would refuse. `entity occurrences`
+prints them all; the card shows eight, with the totals beside them, and prefers a line with an
+unlinked one. An empty list says how many pages it looked at.
 
 ### The store is also the corpus's proper-noun dictionary
 
-A word list under `config/` used to hold the book's proper nouns — authors,
-ethnicities, toponyms — so that `lexicon_miss` reported transcription candidates
-rather than vocabulary. **Twenty of its lines were already an entity's canonical
-or an alias**: one fact in two hand-maintained files, each able to go stale
-against the other, which is the defect this project is organised against showing
-up inside the apparatus that guards against it.
+`detectors.entity_forms` reads every entry's name and spellings into the dictionary, split as
+`lexicon_miss` splits a word, so a name in the store is no transcription candidate. It asks for
+no approval: it writes nothing, and an entry deleted has its tokens missed again on the next
+run. A native spelling is inert there, since `lexicon_miss` tests only plain letters, so an
+entry cannot blind the one detector that could catch an unmarked romanized form.
 
-So the proper nouns moved. 98 whitelist lines and 9 taxonomic ones became entity
-files, and `detectors.entity_forms` reads the store's canonicals and alias
-forms back into the dictionary, split the way `lexicon_miss` splits them so
-`Sredne-Kolymsk` contributes both halves. The trim cost nothing measurable — the
-miss list is 361 tokens before and after — and it bought the thing a list of bare
-words cannot have: every name now says which page first attested it, and variant
-spellings that were two unrelated lines (`Krasheninnikoff`, `Krasheninnikov`) are
-two aliases on one man.
-
-**Eleven names did not move, and at the time that was the field working.** No
-adjudicated page attested Almquist, Kotzebue or Sarychev, so `--since` had no
-witness to name and the entry could not honestly exist. They stayed in the
-whitelist under a heading that says why — and that heading is now the record of
-why `since:` went: the eleven are authors of works the book cites, listed in
-Authorities Quoted, and `edition/authorities.json` had adjudicated every one of
-them. The gate was refusing entries on the strength of a field, not of the
-evidence.
-
-Two properties keep this from being a hole in the firewall. `lexicon_miss` tests
-only ASCII components of length > 3, so a Tier-1 form in an alias table is inert
-there **by construction** — which is what lets an entity carry a native alias
-without the alias table becoming a way to blind the one detector that could
-catch an unmarked romanized form. And `ruling open --kind spelling` detects against the
-dictionary and the ruled words alone and then re-tests each hit against the store.
-
-**What that arrangement cannot find is a name English already spells.** A
-dictionary accounts for `Wolf`, `Frost`, `Bering` and a man called `Ten`
-regardless of what they are on the page. The blind spot is a property of asking a
-dictionary, so a name is looked for by asking a different question
-(`detectors.suggest_lexicon`, `common`).
-
-Status is deliberately not consulted. `auto_forms` demands `ratified` because a
-machine link into the edition is at stake; suppression writes nothing and only
-removes a triage flag, so the higher bar would be that reason cargo-culted
-without the stake. What makes it safe is the other half — the dictionary is
-re-derived from the store on every load, so deleting an entry starts its token
-missing again on the same run.
+What a dictionary cannot find is a name English already spells, `Wolf` or `Frost`:
+`detectors.suggest_lexicon` looks for those by asking another question.
 
 ### A figure's parts keep their own widths
 
@@ -3000,295 +2232,89 @@ at.
 
 ## The atlas
 
-`within:` was always going to carry it, which is why `entity check` refused a
-dangling parent and a cycle long before anything read the store that way. What
-this section adds is the shapes, the authored link to them, and the view.
+`/atlas` draws the entries that are somewhere on the earth, each inside what holds it.
 
 ### The store: `edition/geo/`, compiled and tracked
 
-Three sources, none of them in the repository: 24 watershed delineations and a
-53 MB world language atlas in `scratch/` (gitignored, one of them a symlink into
-a download directory), and Natural Earth for the coastline. `tools/build_geo.py`
-compiles them to `edition/geo/`, which **is** tracked — a clone can neither rebuild
-this nor be told why the atlas is empty. The same split `scans/` has: a `tools/`
-script builds from what only one machine holds, the harness reads what is
-committed. `shapely` is a build-time dependency declared inline (PEP 723);
-`edition serve` reads plain JSON and imports nothing new for it.
+Its sources are outside the repository: 24 watershed delineations, a world language atlas
+(Asher 2007) and Natural Earth's coastline. `tools/build_geo.py` compiles them, and what it
+compiles is tracked, since a clone could not. `edition/geo/SOURCES.md` is written by hand and
+is a **precondition of the build**. Asher is CC BY 4.0, so its citation stands in the corpus
+header's rights statement as well. The basins come from Global Watersheds over MERIT-Hydro,
+**CC BY-NC 4.0 or ODbL 1.0**, and which of the two this edition takes is a human's decision,
+open in `SOURCES.md`.
+
+Each river network keeps its top two Strahler orders, simplified at 0.01°; base layers are
+simplified ten times harder. **The antimeridian is settled in the build**: each shape is
+clipped against a box either side of 180°, the western part shifted by +360 and the two
+joined, so everything after it lives in one continuous window, `[60, 420)`, where more than 180
+is west of the meridian. **The build never closes a shape up**: Asher's Chukchi area stops at
+180°, with East Cape outside it, and is drawn so.
 
 ### Locating an entity: `tools/gazetteer.py`
 
-`edition/geo/` answers "what shape is this drawn as". It does not answer "where is
-this village", and an entry with no `geo:` and no `frame:` is one nothing has
-answered for. The gazetteer cannot help — Natural
-Earth's 10m layers hold eight features in this window and every one is already
-claimed — so the remaining work is identification, and identification off a name
-is exactly where a confident guess is cheapest to make. Natural Earth's
-`King I.` is King Island, **Tasmania**.
+- **`propose` reports and writes nothing.** It asks Wikidata and GeoNames for the entry's name
+  and spellings, in both scripts, and tests each candidate: is it in the window, inside the
+  shape of the nearest `within:` that has one, described as the entry's class is (GeoNames'
+  feature code, or a word of Wikidata's description, which ranks and never drops), and, for
+  an entry already located, how many kilometres from its own point.
+- **`fill` derives `geo:` from an authored `link: wikidata:Q…` and nothing else.** The human's
+  act is choosing the identity. Over a located entry it is an audit: `+` would write, `~` would
+  replace, `=` compared only.
+- **`--pairs`** prints the candidates the entry's own coordinate bears out, within `--near`
+  kilometres and of its class, as `identify.py set --from` takes them. An entry with no point
+  has no second witness, and is worked by a human from the report.
 
-So the pass is two steps and they are deliberately not one verb.
-
-- **`propose` reports and writes nothing.** It searches Wikidata on the entry's
-  own canonical and aliases — both scripts, because the Russian alias is very
-  often the only modern identification the store holds, `Хатырка` finding what
-  `Vatɪˊrkan` never will — and then tests every candidate coordinate against
-  the shapes already committed.
-- **`fill` derives `geo:` from an authored `link: wikidata:Q…` and from nothing
-  else.** The human's act is choosing the identity; the coordinate follows from
-  it mechanically, is re-derivable, and carries its provenance in the entry
-  beside it. That is the same argument `#gt` and `#mz` rest on in the TEI — a
-  fact re-derived from its store on every run fails rather than goes stale.
-
-**Two mechanical disambiguators, and the second is new.** Geometry first: is the
-candidate in the edition's window, is it inside the shape of the entity's
-nearest `within:` ancestor that has one, and which store shapes contain it at
-all. That alone reduces eleven King Islands to one. But it cannot separate
-Khatyrka the village from Khatyrka the river, which are in the same place — and
-that is precisely the shape this edition is full of, the Anadyr and the Gishiga
-and the Kolyuchin all naming a river, a settlement and a bay at once. **The
-four-class split is what settles those**: `CLASS_WORDS` scores a candidate's
-description against the entity's own class, so `river:vatirkan` ranks the one
-described as a river first and `place:ilpi` ranks the settlement first. A miss
-ranks a candidate lower and never drops it — a description is free text written
-by a stranger.
-
-**A third check, and the only one that applies to an entity already located:**
-the kilometres between the entry's own `geo:` and the candidate's. Thirty-odd
-points in this store were read off Operational Navigation Charts by hand and had
-never been checked against anything — the chart and Wikidata share no ancestor,
-so agreement is a real corroboration. `place:anadyr` and `place:chaplino` both
-come in at **0.5 km**, and `place:kolyuchin` at 0.4. Reported in kilometres and
-not degrees, unlike every other distance here: those measure a point against a
-polygon in the polygon's units, this measures two points, and a degree of
-longitude at 65°N is 47 km against a degree of latitude's 111. It is a finding
-for a `place:` only — a `land:` or `water:` point is a nominal centre, and the
-Chukchi Peninsula reads 45.2 km out while saying nothing about either source.
-So `fill` over a located entry is an audit rather than a no-op, and its rows are
-marked `+` would write, `~` would replace, `=` compared only.
-
-**`--pairs` states the acceptance rule instead of leaving it to whoever reads
-the report.** It prints the candidates the entry's own coordinate corroborates —
-within `--near` kilometres, and reading as the entry's class — spelled as the
-`ID=Q… # why` lines `identify.py set --from` takes. Two witnesses, neither of
-them the name that was searched. It lists nothing for an *unlocated* entry, and
-that is the point rather than a gap: an entry with no point of its own has no
-second witness by construction, so its one plausible candidate is worked from
-the report by a human and never from a worklist. The rule is still only as good
-as `class_match`, which over a Wikidata description is a grep over free text: it
-offered `place:st-michael` the village's **power station**, 0.1 km away and
-carrying "in Nome Borough, Alaska" in its description, and only a human opening
-the item caught it.
-
-It is a `tools/` script rather than a harness verb because Wikidata is live:
-the harness is offline and deterministic over what is committed, which is the
-same split `build_geo.py` sits on.
+Names are folded by two rules, the 1918 spelling reform and the generic term (`Bukhta
+Tkachen` for `Tkachen Bay`, a stripped name of at least four letters). Bogoras's romanization
+against a modern one (`Gishiga`, `Gizhiginskaya`) is not folded: a human adds the modern name
+as a spelling. A small run asks Wikidata's prefix search too and a sweep only SPARQL's exact
+match, and the report says which ran. It is a script and no command because Wikidata is live
+and the harness reads only what is committed.
 
 ### Identifying an entity: `tools/identify.py`
 
-The gazetteer's sibling, for the classes with no geometry to check against. It
-asks the other half of the question — *which item is this* rather than *where is
-it* — for `taxon:`, `person:`, `people:`, `institution:`, `source:`, `being:` and
-`event:`, and it is the same two-verb split for the same reason: `propose`
-reports, a human adopts, `set` writes the `link: wikidata:Q…` and derives the
-`link: wikipedia:…` beside it from that QID's `enwiki` sitelink. The article
-title is never searched for separately, because a second identification is
-exactly a thing that can disagree with the first.
+The same for `taxon:`, `person:`, `people:`, `institution:`, `source:`, `being:` and `event:`,
+which have no geometry to check. `propose` reports, a human adopts, `set` writes `link:
+wikidata:Q…` and derives `link: wikipedia:…` from that item; `fill` reads the item off an
+article a human linked already.
 
-**Every class carries a type gate, because a name match is not an
-identification.** A bare label query for `Parry` returns six painters and a
-cricketer. So the query says what the answer has to *be* — `person:` an instance
-of human, `people:` an ethnic group or a people, `institution:` an organisation,
-`source:` a written work — and `taxon:` is not matched on a label at all but on
-`P225`, the scientific name, a field whose only purpose is to hold exactly that
-binomial. That is why the taxa answered almost entirely by rule where the people
-did not: 82 of 109 came back with one candidate each, obsolete binomials
-included, since Wikidata holds a synonym item for `Agaricus muscarius` and
-`Strix nyctea` and returns nothing where it does not.
-
-**The canonical is asked first and alone; the aliases only answer for an entry it
-left blank.** They were peers to begin with, and that was the same defect in
-miniature: an entry's canonical is the entity's name and its aliases are what the
-*page prints*, which for a `person:` is very often a bare surname. Asked
-together, `Franz Boas` and `Boas` came back as one list with a Danish zoologist
-in it. Fourteen of the first sweep's twenty-one ambiguous `person:` rows were
-that and nothing else. Rows reached through an alias print `[alias]`, and rows
-reached through the prefix-search fallback print `[search]`, because each
-corroborates less than an exact hit on the canonical.
-
-**A gate can say the answer is a written work; it cannot say the question was
-worth asking.** `source:` is the case that proved it. A source entry's canonical
-is the *siglum* — `Krause, I`, `Sauer 1802` — and its aliases are other spellings
-of the siglum; none of them names anything in the world, and the first sweep duly
-matched `Kyber, I` to a post-quantum key-encapsulation scheme and `Sauer` to a
-2004 video game, both of which cleared the written-work gate. The title is not in
-the entity file at all: it is in `edition/authorities.json`, behind the entry's
-`authority:` key, and that is where the terms now come from. The yield fell to
-almost nothing, which is the honest answer — most of this bibliography is a
-19th-century monograph nobody has made an item for.
-
-**`fill` is the third verb and makes no identification at all.** Where an entry
-already carries a `link: wikipedia:…` a human chose, the QID behind that article
-is not a second opinion about which item is meant — it is the same
-identification, read off the sitelink backwards. The `being:` entries are why it
-exists: `taˊɪrg̣ɪn` is filed at *Addison's disease* and `Kalêˊlɪ-taˊɪrg̣ɪn` at
-*Vitiligo*, editorial readings no query would have made, and the QIDs follow
-from them mechanically.
-
-`animal:` is not searched — a reindeer its herder called by name is not in
-Wikidata and never will be — and the four geographical classes are not either,
-those being the gazetteer's, with a second witness this file cannot offer.
-
-**Two gazetteers, because neither has what the other has.** Wikidata is live,
-rich and uneven — it knows Khatyrka is both a village and a river, and it has
-never heard of Пусторецк. GeoNames is a flat file, offline, and carries the small
-Siberian features the book is full of: inside this window alone **2,636 bays,
-2,764 capes, 60,831 streams and 2,102 *abandoned* populated places**, against
-Natural Earth's eleven features total. It also ships alternate names, so the
-Russian an editor keyed off the page is a key into it.
-
-Its feature code makes the class check **typed** rather than textual. `BAY` under
-a `water:` is agreement from a controlled vocabulary the source maintains; a
-Wikidata description containing the word "bay" is a grep over a sentence somebody
-wrote. Same field in the report, and the row prints the code so the difference is
-visible.
-
-Two folds get the stores to meet, and both are rules rather than guesses. The
-**1918 orthographic reform** (`ѣ`→`е`, terminal `ъ` dropped, `і`→`и`), because
-Bogoras prints pre-reform and every gazetteer is post-reform — that is what turns
-`Пусторѣцкъ` into `Пусторецк`. And **stripping the generic term**, because the
-gazetteer puts it on one side of the name and the editor on the other:
-`Tkachen Bay` against `Bukhta Tkachen`, `Kresta Bay` against `Zaliv Kresta`. The
-stripped form is a *secondary* key with a four-character floor — `Big River`
-reduces to `big` and `Red River` to `red`, and a key that matches half of Siberia
-costs a human every hit it returns.
-
-**What is deliberately not folded** is transliteration variance: `Gishiga`
-against `Gizhiginskaya`, `Nishne-Kolymsk` against `Nizhnekolymsk`, `Cape
-Olutorsky` against `Mys Olyutorskiy` — Bogoras's German-influenced romanization
-against BGN/PCGN. It accounts for most of the 22 entries the sweep still misses,
-and it is exactly where a fuzzy rule would start returning plausible wrong
-matches. The cheap fix is a human adding the modern name as an alias, after
-which the sweep finds it for free.
-
-**Two Wikidata lookups, and the report says which ran.** The per-name search API does
-prefix matching, which is how `Kolyuchin` reaches Kolyuchin Island — but it is a
-round trip per name, and asked three hundred times it takes an immediate `429`
-with no `Retry-After`, so the retry falls back to its own backoff and each entry
-costs forty seconds. That is not a throttle to tune around; it is the wrong
-shape of request. One SPARQL query with a `VALUES` block asks every name at
-once, against labels *and* aliases in any language: **73 entries in 3.1 seconds,
-42 of them with candidates.** The trade is exact matching — `Тилечики` will not
-reach Тиличики where a prefix search would — so a small run does both and a
-sweep does SPARQL alone, and the header states which, because an entry with no
-candidates means something different under each.
-
-`edition/geo/SOURCES.md` is authored by hand and is a **precondition of the build**,
-not a by-product. Asher 2007 is CC BY 4.0, so its citation goes in the corpus
-`teiHeader`'s rights statement as well — this file ships with the repository and
-the reading view does not.
-
-**One source's licence is heavier than its content and is not settled.** The
-basins come from Global Watersheds (mghydro.com) over MERIT-Hydro, which is
-dual-licensed **CC BY-NC 4.0 or ODbL 1.0**: the first forbids commercial use by
-anyone who clones this, and the second is share-alike on the *database*, which
-`edition/geo/watershed/` is. Which branch this edition takes, and whether those
-files must therefore carry ODbL rather than the corpus's CC BY, is a human's
-decision recorded as open in `SOURCES.md`. Nothing is blocked meanwhile — the
-server is loopback and a repository is not a distribution — but a rights
-statement quietly saying "CC BY" over those files would be a claim with nothing
-behind it.
-
-The compilation is roughly 10:1 (9.8 MB of watersheds to ~1 MB): the top two
-Strahler orders of each river network, simplified at 0.01°, rounded to 3
-decimals, and the properties every feature repeated hoisted to the collection.
-Base layers are simplified an order harder — a coastline is context, always seen
-at whole-region scale, and carrying it at subject resolution put 70 KB of
-Eurasia into a card showing a 2,800 km² basin.
+**Every class carries a type gate**, since a name match is no identification: a `person:` must
+be a human, a `people:` a people, an `institution:` an organisation, a `source:` a written
+work, and a `taxon:` is matched on its scientific name (`P225`) and never a label. The entry's
+name is asked first and alone; a row reached by a spelling prints `[alias]`, one by the prefix
+search `[search]`. A `source:` is asked for by its title in `edition/authorities.json`.
+`animal:` is not searched: a herder's reindeer is in no database.
 
 ### Pictures: `tools/entity_images.py`
 
-A card for a `taxon:`, `person:`, `people:`, `place:`, `land:`, `water:` or
-`river:` entry shows a picture, **hotlinked from Wikimedia Commons** unless the
-entry names a file of the edition's own. Of Commons' pictures the repository holds
-no bytes. It holds `edition/entity-images.json`, the
-ledger of what the offline card cannot fetch: which file, its thumbnail
-address and size, its sha1, and what the reader is owed — author, licence and
-the file's page. Derived but tracked, beside `edition/geo/`, for `geo/`'s
-reason: the source is outside the repo. The scope, the licence pattern, the
-lookup and the gate are `harness/pictures.py`'s, and the tool imports them.
+A `taxon:`, `person:`, `people:`, `place:`, `land:`, `water:` or `river:` entry shows a
+picture, **hotlinked from Wikimedia Commons** unless it names a file of the edition's own.
+`edition/entity-images.json` is the ledger of what the offline card cannot fetch: the file, its
+thumbnail's address and size, its sha1, and its author, licence and page. The scope, the
+licences and the gate are `harness/pictures.py`'s.
 
-**Which picture is a rule, and the card says so.** It is Wikidata's P18 for
-the item the entry's own `link: wikidata:` names — no search, so the
-identification is whatever a human already made. A preferred claim beats a
-normal one, a deprecated one is never taken, and among equals the first wins
-and the report says `of N`. Nobody has looked at the result, so it is `#mz`,
-and the figcaption reads "via Wikidata". An editor who has looked writes
-`image: commons:…` (an editor's pick, captioned without the mark),
-`image: file:…` (a picture kept in `edition/images/` and served from there) or
-`image: none`.
+**Which picture is a rule, and the card says so**: the P18 of the Wikidata item the entry
+links, a preferred claim before a normal one, the first among equals. It is `#mz`, captioned
+"via Wikidata". An editor's own choice is the entry's `image:` ("The file").
 
-**The ledger is keyed by QID and by file title, never by entity.** `entity
-rename` and a class move therefore touch nothing here, and the class is read at
-render, so an entry moved out of scope drops its picture by itself. Titles are
-stored NFD, since `edition/*.json` is under `corpus normalize`; they go to the
-API as NFC, and the answer is mapped back through the API's own `normalized`
-and `redirects` lists.
+**The ledger is keyed by item and file title, never by entity**, so a rename touches nothing in
+it. Titles are stored NFD and asked for as NFC.
 
-**Five licence families and no others**: public domain, CC0, CC BY and
-CC BY-SA at any version or port, and "Copyrighted free use", which grants any
-use. Everything on Commons is free, so this is narrower than Commons on
-purpose. A caption naming the author and linking the licence is known to
-satisfy these five; it is not known to satisfy GFDL's full
-text or a bespoke attribution template. A refused file is reported and left
-off, together with its P18. `entity check` re-applies the pattern to every row,
-**but that is one witness, not two**: the tool refused by the same pattern, so
-the check catches a hand-edited row or a narrowed pattern and nothing else.
+**Five licence families and no others**: public domain, CC0, CC BY, CC BY-SA, and "Copyrighted
+free use", which a caption naming the author and linking the licence is known to satisfy. A
+refused file is reported and left off. `entity check` tests every row by the same pattern, so
+it catches a row edited by hand and nothing more.
 
-**A failed lookup keeps the row it had.** This is the gazetteer's lesson
-again: an outage read as "no picture" deletes a true row on the strength of a
-timeout. Rows are `+` new, `~` changed (file, sha1 or licence moved), `-`
-dropped, `=` unchanged and `!` failed. `retrieved` moves only with its row, so
-a re-run over an unchanged Commons leaves the file unchanged.
+**A failed lookup keeps the row it had**: `+` new, `~` changed, `-` dropped, `=` unchanged, `!`
+failed. What no check here can see is a file changed on Commons since the last run.
 
-**What no check here can see** is Commons changing under the hotlink. A file
-overwritten after the fetch is served new, under the old attribution, until
-the tool re-runs and reports `~`. A hotlink cannot pin a version. That is the
-price of carrying no bytes, and it is stated rather than gated.
-
-**An EPUB cannot hotlink, so it is made with copies**: `--keep` fetches each picture an
-entry shows, 500 px wide, into the workspace's `cache/commons/`, named by the ledger's sha1
-and ignored by git. A file whose sha1 has moved in the ledger is fetched again.
-
-The report also counts in-scope entries that have a Wikipedia article but no
-P18. That number is what would justify a second source: the article's page
-image. That is MediaWiki's heuristic pick and can land on a map or a logo, so
-it is a weaker witness than P18. It waits on the number.
-
-### The antimeridian is a build problem before it is a rendering problem
-
-Chukotka spans 180°, where a ring stepping 179.9 → −179.9 is a self-crossing
-horror in any planar library. Two shapes of the hazard: a regional shape *cut*
-at the meridian into two halves (RFC 7946 says to do that), and a global base
-layer whose Eurasia polygon runs from −10° to 190°, which a naive "add 360 to the
-negatives" pass tears in half.
-
-One recipe for both — clip in **native** coordinates against two boxes either
-side of the meridian, shift the western result by +360, union. A cut shape's
-halves meet at exactly 180 and the union welds them; a global polygon is clipped
-before anything is shifted, so nothing tears. Everything downstream lives in one
-continuous window (`[60, 420)`, so >180 is west of the meridian) and containment,
-extents and culling are all ordinary planar arithmetic.
-
-**What it will not do is close a shape up.** Asher's Chukchi polygon has ten
-vertices on 180° and no counterpart west of it: East Cape and Uelen, Chukchi-
-speaking by every account including this book's, are outside it. The build
-reports that on every run and draws it as it is. Extending a speaker area past
-where its publisher drew it would be inventing evidence in the one place a reader
-would never check.
+**An EPUB cannot hotlink**, so `--keep` fetches each picture an entry shows, 500 px wide, into
+the workspace's `cache/commons/`, which git ignores.
 
 ### One location field, and its three kinds of member
 
-`geo:` is **repeatable**, and the field is the union of its members. A member is
-one of three things, told apart by its own spelling and by nothing else:
+`geo:` is repeatable, and the field is the union of its members, told apart by spelling:
 
 | written | is | resolved by |
 |---|---|---|
@@ -3296,233 +2322,53 @@ one of three things, told apart by its own spelling and by nothing else:
 | `langarea:chuk1273` | a shape in `edition/geo/` | `geo.shape` |
 | `place:naukan` | another entity, whose extent this one takes | `geo.extent_of` |
 
-**Human-authored, and that is the point** — identifying a toponym Bogoras wrote
-in 1904 with a polygon a modern delineation service returned is an assertion
-about the world, and a rule that matched them by name would be the confident
-guess this project is arranged against. `watershed:main` and the English word
-are one keystroke apart in that file listing.
+**A human writes it**: that a name Bogoras wrote in 1904 is a polygon a modern service returned
+is an assertion about the world. A shape's kind is never an entity class, which is what makes
+the third kind readable. `entity check` gates that a member resolves; everything geometric is
+`geo verify`'s, and reports. Two entries may point at one shape. An entry that reaches a shape
+through another's `geo:` does not claim it, so `unclaimed` stays honest.
 
-**It is decidable because a shape kind is held disjoint from `ENTITY_CLASSES`**
-— `langarea:`, never any live entity class. That invariant is older than this field and
-used to be enforced *negatively*: an `area:` naming an entity class was refused
-outright, because it looked like a reference and resolved to nothing. It is read
-positively now — it *is* one — which is the same fact doing more work.
-`geo bounds` has told the two apart by prefix alone since it was written, with
-no flag and no wrong guess available to it.
+**Three relations, three fields**: `within:` is what terrestrial thing holds this one,
+`part-of:` what it belongs to, a `geo:` member whose extent it takes. A people that lives in one
+village is not `within:` the village.
 
-`entity check` gates exactly this: that a member resolves, as a shape in
-`edition/geo/` or as an entity in the store. That is a fact about names, like
-`within:` resolving. Everything geometric is `geo verify`'s and **reports**.
+`entity locate` writes `geo:` and `frame:`. A bound is either drawn by a source, or the entry
+has a point and its description says so. What this edition infers is said in the entry and not
+in `edition/geo/`: `people:chukchi` is Asher's area with `base:chukotka-east-of-meridian`, land
+that asserts nothing about speech, and joining them is the entry's word.
 
-### There were two location fields, and the second could only drift
+### What `geo verify` can witness
 
-`geo:` held a point and `area:` held a shape, and `parse` carried a rule
-refusing a record that had both: `extent_of` read the shape and would never look
-at a point beside it, so the point was unreachable by construction and could
-only be a second, weaker statement of the same fact that nothing kept in step.
-Every word of that was true — of *two* fields. **A rule against a store
-contradicting itself is a rule that should not have been needed**, and the
-answer was one field.
-
-The `area:` half brought a whole apparatus with it, because a single-valued
-field that sometimes had to hold two shapes needed one: a comma split, a
-canonical sort so a union could not exist under two spellings, a synthesized
-index row corresponding to nothing the build wrote, and a `dict` subclass whose
-`.get()` resolved a composite while iteration refused to admit it existed. None
-of it survives. `index()["shapes"]` is a plain dict of what the build wrote;
-`geo.shape` takes one id; several shapes are several lines.
-
-What is kept is the *reporting*. `geo list` still has a `composites` block,
-because "these two polygons are one speaker area" — `langarea:chuk1273` with
-`base:chukotka-east-of-meridian`, the Alaskan Yupik pair — is a human's
-assertion about `edition/entities/` and earns a row. It claims nothing and resolves to
-nothing; its key is sorted so two entities that named the same pair in either
-order land together, which is all that is left of the canonical spelling.
-
-**A claim is one hop.** An entity reaching a shape only through another entity's
-`geo:` does not claim it, or `unclaimed` would go quiet about shapes nobody has
-actually pointed at.
-
-### Transclusion, and the `within:` it replaced
-
-`geo: place:naukan` is the member kind the store could not express, and its
-absence had been paid for in the wrong field. `people:naukans` was filed
-`within: place:naukan` — a people inside a village — for one reason: `within:`
-was the only field that would fetch a box. It worked, and it cost the thing it
-was borrowed for. A people hanging from a village hung there in the *tree* too,
-so its extent never rolled up to its ethnicity, and the map of the Yupik
-excluded two Yupik peoples.
-
-So `within:` is now **reserved for the four geographical classes at both ends**
-and `entity check` gates it. It answers one question again — what terrestrial
-thing contains this one — which `geo.NESTING` can check and the atlas can walk.
-What a thing *belongs to* is `part-of:`; whose extent it *takes* is a `geo:`
-member; where it *is* is `within:`. Three relations, three fields, and the store
-had three relations all along.
-
-### Item 7: the land east of the meridian is land, and the claim is a human's
-
-Asher's Chukchi polygon stops at 180° and this edition does not move it. What it
-adds is `base:chukotka-east-of-meridian` — Natural Earth land, cut by a declared
-topological rule (`edition/geo/SOURCES.md` has the rule and why a longitude box
-cannot express it), asserting **nothing whatever about speech**.
-
-The join is then one human act, in the entity file, where a reader can see whose
-it is:
-
-    harness entity locate people:chukchi \
-        --geo langarea:chuk1273 --geo base:chukotka-east-of-meridian --commit
-
-That separation is the design. Sourced geometry in the store; the inference in
-an entity, under a `status:`, with a name on it. A shape kind that meant "this
-edition inferred it" would have put the inference back in `edition/geo/`, where
-every consumer treats a row as a thing a source drew.
-
-### The witness inside the river chain
-
-A basin delineated from a tributary's outlet is contained in its trunk's *by
-construction*, so `within:` on a `river:` entity can be checked against the
-geometry — the Wolverine inside the Small Anui inside the Kolyma. It is a real
-second witness, and it is the reason the river hierarchy was worth authoring in
-the store rather than inferring from the shapes.
-
-Three things keep it honest.
-
-**It names the pair, never a culprit.** A disagreement says one of two authored
-facts is wrong and the geometry cannot say which.
-
-**It respects the source's declaration of precision.** The delineator reverts to
-a coarse DEM above 50,000 km² and says so in the file it returns. Every
-containment pair in the store today has such a member, and a true tributary
-measured against a coarse parent lands at 0.70–0.87 rather than 1.00 — the Small
-Anui visibly pokes outside the Kolyma outline on its own map. Reading that as
-"disagrees" would make the check a machine for rejecting true rows on the
-strength of a limitation the source announced in advance.
-
-**The floor sits in a measured gap, not near either side.** Relations the book
-and the map both support land at 0.68–0.82; a river paired with a basin it has
-nothing to do with lands at 0.00–0.11. Kanchalan and Tumanskaya came back at 11%
-and 0% against the Anadyr, which is how they ended up as its siblings rather than
-its tributaries.
-
-**There was a third check and it is gone.** A `geo:` point was measured against
-its own shape and reported with a distance, not as a defect: a river's natural
-point is its **mouth**, which sits on the very boundary the basin was delineated
-from, and `river:anadyr` was 0.59° out at the estuary. That tolerance was the
-width of the thing being measured rather than slack. `geo:` is a union of members
-now, so a point beside a shape is one more member and no second answer to check.
-
-A shape two entities claim is legal — a people and a subgroup inside it may
-both point at one Asher polygon, and forcing a choice would be this edition
-deciding something the source does not. Nothing in the store shares one today:
-every case was a `language:` entry duplicating its people's claim, and that
-class is retired.
+A basin delineated from a tributary's outlet lies in its trunk's by construction, so `within:`
+on a `river:` can be checked against the shapes. **It names the pair, never a culprit.** Above
+50,000 km² the delineator uses a coarser model of the land and says so in its file, so a true
+tributary may measure 0.70 inside its parent: the floor stands between the relations the book
+bears out (0.68–0.82) and those with nothing to do with each other (0.00–0.11).
 
 ### The map: one SVG, no tiles, ever
 
-The edition is meant to be self-contained, so there is no map library and no tile
-fetch. (The one outside fetch in the reading view is an entity card's picture,
-for the reason "Pictures" gives.) One `<svg>`, shapes as `<path>`, projected and
-composed in the page by `geomap.js`. It suits the material: the polygons *are*
-the content and there is no imagery to want.
+The shapes are the content, so there is no map library and no tile fetch: one `<svg>`, composed
+in the page by `geomap.js`, equidistant cylindrical with a standard parallel for each map, so
+that a declared frame is what gets drawn. A `viewBox` takes its frame's aspect, the longer side
+1000 units. The outline of an entry whose `geo:` names a watershed is dark red, since a divide
+is not a river.
 
-**Equidistant cylindrical, standard parallel per map**, so a latitude/longitude
-box is a rectangle and a declared frame is what gets drawn. `docs/decisions.md`
-has what it replaced and what it costs.
-
-**A drainage divide is not drawn in the colour of the rivers inside it.** The
-subject's outline goes dark red when its `geo:` names a watershed. The predicate
-is the *shape's* type, `watershed:anadyr` saying where the polygon came from, and
-not the entity's class: only the type says why the boundary must not be blue. The
-members are left in the accent: they are the nearest descendants that have a
-shape, chosen without reference to what drew them.
-
-A `viewBox` takes its frame's aspect, the longer side 1000 units, and the element
-carries no width or height. Normalizing the frame is what lets one decimal place
-be enough at every zoom.
+**An entry with no shape is framed by its members, and the map says so**: no source holds a
+boundary for Chukotka, and a frame is a viewport and no claim. **A node draws what lies beneath
+it**, back to front: land, siblings, members, the parent's outline, the subject, its rivers;
+its members are the nearest descendants that have a shape. Its extent always includes them,
+even where it has a point of its own. An entry with nothing to draw says so, and
+`edition/geo/index.json` records as `absent`, with the reason, what is known to have none.
 
 ### The tree
 
-`/atlas` is the forest of `entities.tree_parent` — `within:`, or for a people with
-none, `part-of:` — each node's map beside it, **scoped to located
-subtrees**: a root is an entity with no such parent that has somewhere to put on a
-map, itself or below it. Without that scope every person and source in the store
-is an atlas root, and the atlas becomes a second encyclopedia index with a map
-stapled to it — the same names, grouped by nothing, beside a panel that has
-nothing to draw for most of them. The two views answer different questions: the
-index is the whole store by class, this is the located part by containment.
-
-**It is grouped by class, because two relations were sharing one level.**
-The geographical classes nest — a tributary inside its trunk, a village inside its
-basin — and that containment forest is what the atlas was built to walk. A people
-hangs from none of them: it has an extent, and at most a larger people above it. So
-once every
-ethnicity carried its sprachraum, the peoples landed flat at the top beside the
-one `place` root — and, while a `language:` class still held a second entry per
-people, **in pairs drawing the same polygon**, which read as a duplicate when
-the two sat adjacent with nothing saying why. That class is retired; the
-flattening was never its fault and is still here. The class heading is what says
-these are overlays rather than another rung of the tree.
-
-The encyclopedia index nests too, by `entities.kin_parent`: `part-of:` first, then
-`within:`. Inside a class an entry sits under its parent — the Maritime and
-Reindeer Chukchi under the Chukchi — and **only where the parent is in the same
-class**. Following it across classes would put `river:anadyr` under
-`land:chukotka` and leave the *river* branch a list of orphans; such a child
-stays at the top of its own class, and its card is where the cross-class chain
-is legible. So the index nests within a class and the atlas nests across them,
-which is the one place the two trees are allowed to differ.
-
-**A shapeless node is framed by its members, and the map says so.** No source
-holds a polygon for Chukotka or the Russian Far East, and none should: they are
-tree structure, not shapes. So a node with no shape of its own gets the padded union of
-the extents beneath it and is captioned as framed by its members rather than by
-an authored boundary. A frame is a viewport, not a claim — which is why computing
-one is legal where inferring a *boundary* for Chukotka would not be.
-
-**A node draws what lies beneath it**, back to front: land, siblings, members,
-the parent's outline, the subject, its rivers. The members are the nearest
-descendants that *have* a shape, descending through those that do not — one
-level down is right for the Kolyma, whose children are basins, and wrong at the
-top of the tree, whose children are structure: the Russian Far East's are
-Chukotka and Kamchatka, which no source draws, so a one-level rule left its map
-showing an arbitrary half of the country.
-
-The extent union always includes the children, even where the node has an extent
-of its own. Stopping at the first source found was a bug invisible in every number and
-obvious on the first map: a parent with a `geo:` point framed on that point
-alone, and Uelen — inside the Chukchee Peninsula by the store's own `within:` —
-fell outside its own parent's map.
-
-An entity with no shape, no point and no located descendant says so rather than
-rendering an empty frame. Chuvan, Kerek, Siberian Yupik and Tundra Yukaghir are
-the live instances: `index.json` carries them as `absent` rows with the reason,
-because an entity pointing at nothing and an entity nobody has got to yet look
-identical from outside, and only one of them is finished.
-
-### Providing a coordinate or a boundary
-
-`geo verify`'s `unclaimed` is what the atlas holds that no entity points at. The other end,
-the entities nothing puts on the map, is `entity open --kind position`.
-Its `wants` column separates an entity that needs a coordinate from one already
-framed by its members: asking for a boundary for Chukotka is the one thing this
-atlas refuses to invent.
-
-`harness entity locate ID` answers a row of it, setting `geo:` or `frame:`.
-`--geo` repeats and **replaces rather than appends** — a flag that only added
-could never take a member off. It re-parses the file before writing, as
-`entity new` does, and refuses a member naming a shape `edition/geo/` does not hold
-or an entity the store does not. That is the whole of the
-workflow, and it ends the hand-edit: item 11 alone was four of them.
-
-**Where a bound comes from is still a provenance question**, and there are only
-two answers so far. Either a source draws it — the three Natural Earth 1:10m
-gazetteer features are that case — or nothing in hand does, and the entity gets
-a point and says so in its gloss, as `water:bering-strait` does. Tracing a shape
-by hand over a georeferenced plate of the book's own maps is the third answer
-and is **not built**; it is deferred with the rest of the land-painting work.
+`/atlas` is the forest of `entities.tree_parent`, **scoped to located subtrees**: a root is an
+entry with no such parent that has somewhere to put on a map, itself or below it. It is grouped
+by class, since the peoples overlay the land and are no rung of it. The encyclopedia's index
+nests by `entities.kin_parent`, `part-of:` first and then `within:`, and **only inside a
+class**, so the rivers stay together; the atlas nests across classes.
 
 ### What is still open
 
-The watershed delineation **service is not named** in the files it returned and is
-the one provenance row weaker than its content.
+The service that delineated the watersheds is not named in the files it returned. Tracing a
+shape by hand over the book's own maps is not built.

@@ -2213,3 +2213,104 @@ the question has two answers, and `none` is one.
 subsets, and a gate that fails markup the project rightly writes teaches a reader to ignore
 it. The header's first conformance run found `version="stock"` where TEI takes a number, in a
 file several people had read.
+
+## What the entries' rules were settled on
+
+The reasoning behind the entry store and its links, moved here from its reference on
+2026-12-28. The counts are *The Chukchee*'s, as they stood when each rule was settled.
+
+**The store came before the pointer.** `tei validate` refused `@ref` outright until there was
+something for it to resolve to: a pointer to nothing reads as resolved.
+
+**There is no field for the page an entry came from.** `since:` was required, so that every
+entry could be traced to a page. A plausible ref satisfied it, and it kept out eleven authors
+the bibliography had already settled, because no page then transcribed named them. The card's
+derived list of pages is the better witness.
+
+**`place:` and `water:` were two classes for four things.** A village and a peninsula stood
+under one, the Anadyr and the Bering Sea under the other, so the atlas could not colour what it
+drew, and nothing testable could be said of `within:`. Split in four, the first run of the
+nesting check found Kamenskoye filed under the bay it stands above.
+
+**`language:` was a class and earned nothing.** Nine of its ten entries drew the map their
+people already drew, no code read them, and nine descriptions were empty. It made "Chukchee"
+ambiguous by construction: 423 of 1,363 open questions, 31%. A sentence that means the language
+now links to the people, which is the cost.
+
+**`within:` was one field for two questions.** `within: people:yupik` drew the whole Yupik
+language area for the Naukans' one village, and `within: place:naukan` lost that they are
+Yupik. Hence `part-of:`. `geo:` and `area:` were the opposite case, two fields for one
+question, and are one.
+
+**The titles that moved were those the repository could witness**: a linked article titled
+otherwise, or a shape whose name carries both. Seven entries that put the book's name first were
+turned round, so that the convention holds. *Gilyak*, *Lamut*, *Kamchadal* and *Tungus* waited
+until the language areas said the same, and moved on the editor's word. A model's recall is no
+witness for an identity.
+
+**The entry's link wins over the word's.** A linked native name was once an anchor inside an
+anchor, which HTML has none of: the browser dropped the outer, so every linked native
+place-name opened the word and not the place, and nothing said so.
+
+**A shared name was a question asked per page about the store.** `Eskimo` was put to a reader
+191 times; 513 such questions over 37 names (2026-12-17). Linked to a card, 3 were left. A card
+file states the word, its spellings, members and account (the editor, 2026-12-24, over their
+ruling of the day before that it hold no members): an alphabetical list set the Americans first
+under *taˊn˙ñɪt*, which named the Koryak, and eleven spellings on four entries were 44 rows
+restating one account. Forms that are one word share a card (2026-12-23): the *Materials*'
+«таньги» had had seven.
+
+**A hyphen's place says whose it is.** 54 names stood open because a hyphen in them might have
+been the word's own; all 54 were at a line's end. Nothing had looked at where the hyphen was.
+
+**`once` is for a name nobody doubts.** The store had only `yes` and `no`, `Chukchee` stands
+some five thousand times, and the one way to keep a page readable was `no`, which says the name
+needs a reader. Seven names of peoples were 730 of 1,363 open questions on that footing.
+
+**A locator tells the book from the man.** `Wrangell` asked 250 times over the corpus. 65 lines
+of `Nelson` were read: three about the man, about sixty about the book, so the man has no
+entry. Of 130 links to works on 274 pages, 64 are this rule's; it refuses six citations, each
+the store's to put right (`Hough, Armor` against its `Armour`).
+
+**Matching climbs the case ladder.** Matching strict case cost 122 links on 119 pages, and the
+store had begun to hold rows recording where a sentence happened to start (`Brown bears` beside
+`brown bears`). Preferring the row spelled at the very case of a word that opens a sentence
+would decide where the evidence runs out, so both entries claim it.
+
+**A Russian row goes down the ladder too**, and pays the price the ladder was built to refuse:
+on 2026-12-24 the *Materials* had 110 lines with «Парень», a village and "lad", and 32 with
+«Красная», a river and "red". Both rows ask on each line.
+
+**A native name links by being enclosed.** The generator dropped every link that touched a
+native form, on the ground that a rule may not name its letters. That is true of reaching
+inside one. Enclosing it asserts nothing of the letters, and a human had already written the
+form into the entry.
+
+**The book's proper nouns were a word list, and are the entries.** Twenty of the list's lines
+were already an entry's name, one fact in two hand-kept files. 107 lines became entries, and the
+list of missed words is 361 long before and after.
+
+**A location was two fields.** `geo:` held a point and `area:` a shape, with a rule refusing an
+entry that had both, since the point would never be read. A rule against a store contradicting
+itself should not have been needed. The one field also took the third member kind, another
+entry's extent, whose absence had been paid for in `within:`: a people filed inside its village
+to borrow the village's box hung there in the tree too, and the map of the Yupik left two
+Yupik peoples out.
+
+**Identifying off a name is where a confident guess is cheapest.** Natural Earth's `King I.` is
+in Tasmania. A label query for `Parry` gives six painters and a cricketer; asked with the
+surnames the page prints, `Franz Boas` came back with a Danish zoologist, and 14 of the first 21
+doubtful persons were that alone; and `Kyber, I`, a footnote's short name, matched an encryption
+scheme that passes for a written work. Hence the type gates, the entry's own name asked first,
+and a work asked for by its title. 82 of 109 taxa came back with one candidate, by scientific
+name. Two hand-read chart positions checked against Wikidata were 0.5 km off and one 0.4, which
+is what made distance a witness; a description offered the power station of St. Michael for the
+village.
+
+**One question for every name, not a question for each.** Three hundred searches one by one were
+refused after the first few, and cost forty seconds an entry; one query with every name took 3.1
+seconds for 73, at the price of exact matching.
+
+**Extents include the children always.** Stopping at the first source found framed the Chukchee
+Peninsula on its own point, with Uelen, inside it, off its map; no number showed it, and the
+first map did.

@@ -283,40 +283,33 @@ entry).
 
 ### 8. Entries
 
-**By hand** `ruling edit --kind no_entry` shows each name no entry covers with the lines it
-stands on, to be given an entry there and then, and `--kind which_entry` the lines whose name
-could mean several; an entry is changed, moved or deleted in the form on its card
-(`edition serve`). `annotation new` for a note over a passage. **With agents**
-`/curate-entities`: `ruling queue --agent entry` deals out the names no entry covers and the
-lines whose name could mean several, `entity add` files what an agent makes of them, and
-`ruling review` hands it all to a coordinator. Either way a model's entry links at `#llm` until the editor
-approves it (`entity approve`, or its card in the reading view), and `entity open` counts what
-the entries still lack. `entity check`
-and `annotation check` are the gates; `geo verify` reports a shape that does
-not fit its entry.
+**It starts from the words**: what the dictionary says a name is decides which entry it has.
 
-**Annotation** — a store the generator consults, not a pass over finished
-TEI. `edition/entities/` holds one markdown record per entity; `tei generate`
-links the unambiguous forms by rule at `#mz` (`#llm` where the entry is unapproved), a form several approved entries
-claim links to its disambiguation card, and a hit no alias may license stays a
-candidate comment until a `rulings/entity_link` row answers it — an entry,
-linked at the row's rank, or `none`.
+**By hand**
 
-**The store is the unit of work, not the page.** `entity new` scaffolds one, `entity occurrences` finds the rest
-of a form once one instance is understood, `entity alias` and `entity locate`
-fill the record, and `entity check` gates the lot. `#mz` links are re-derived
-from `edition/entities/` on every `tei generate`, so an alias written today
-reaches every page, retroactively and without re-reading one. It also sets the
-failure mode — a careless alias propagates just as widely, which is what
-`auto: no` is for, and why an approved spelling stands before one nobody has approved.
+- `ruling edit --kind no_entry` shows each name no entry covers with every line it stands on,
+  to be given one that is there, a new one, or none; `--kind which_entry` the lines whose name
+  could mean several.
+- An entry is changed, moved, approved or deleted in the form on its card (`edition serve`).
+- `annotation new` is a note over a passage.
 
-**What a form means** is its row in `rulings/dictionary`, at `#llm`: the word
-agent's (`.claude/agents/word-agent.md`), with its language.
+**With agents** `/curate-entities`: `ruling queue --agent entry` deals out the same questions,
+`entity add` files what an agent makes of its batch, all of it or nothing, and `ruling review`
+hands every entry, spelling and answer to a coordinator.
 
-What is not built is the **published indices** — the toponym gazetteer, the
-species list, the D-PLACE linkage — which are derivable from the stores plus
-the generated TEI and want an ordering nothing has yet chosen. `docs/edition.md`
-owns the store and the rule; `bd list -l entities` is what is left.
+**Either way** a model's entry links at once, at `#llm`, until the editor approves it (`entity
+approve`, or its card). `tei generate` puts the links on the page: by rule where a spelling
+means one entry, to a card where several approved entries have it, and by a ruling where only
+the line says (`docs/edition.md`, "When a rule may link a form, and when it must ask"). So a
+spelling added today reaches every page without one being read again, and a careless one
+propagates just as widely.
+
+**Then** `entity check` and `annotation check` are the gates; `entity open` counts what the
+entries lack: approval, a second reader, a description, a position. A position is `entity
+locate`'s, off `tools/gazetteer.py`; a picture `tools/entity_images.py`'s.
+
+**Not built**: the published indices, of places and of species, and the link to D-PLACE (`bd
+list -l entities`).
 
 ### 9. The page
 

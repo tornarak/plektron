@@ -1884,101 +1884,68 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 
 ## entity
 
-The encyclopedia: one markdown file per entity at `edition/entities/<class>/<slug>.md`,
-identified as `class:slug`. It is the referent of every `@ref` in the corpus and
-the source of the alias vocabulary `tei generate` applies by rule.
-
-**An alias may declare its language**, from the vocabulary in `harness/langs.py`
-— `ckt`, `ru`, `la`, shortest BCP-47, the same string a page writes in
-`xml:lang`. It is optional and blank means *unstated*, which `check` counts as
-`aliases_untagged` and never gates on; a code outside the vocabulary is an error,
-because that is a typo rather than a gap. The column records the fact and nothing
-infers from it — in particular an alias suppresses `lexicon_miss` whatever its
-language, exactly as before.
-
-**`check` also lists `apparatus_mentions`**: a gloss or an alias note naming a
-path, a verb or a field, which a reader would be shown. A worklist that never
-gates. A paragraph opening `**Open:` is an outstanding question for an editor and
-is not listed; `grep '\*\*Open:'` over the store is the list of those.
-
-**An identity is always class-prefixed.** `person:jochelson` is the man and
-`source:jochelson-yukaghir` is the book he wrote; the same string names both on
-the same page, and a scheme without the class could not hold them apart. The
-class lives twice — as the directory and as the first half of the heading — and
-`check` compares them, because a file whose role lives only in its directory
-name is the shape that cost this project 18 pages.
-
-Human-authored and tracked, so `--commit` gates every action that writes.
+The encyclopedia: one markdown file for each entry, `edition/entities/<class>/<slug>.md`,
+identified as `class:slug`, which is what every `@ref` holds. Its spellings are what `tei
+generate` links by. The file, the classes and the rule for a link are `docs/edition.md`'s; what
+earns an entry is `.claude/agents/entry-agent.md`'s. Every action that writes waits for
+`--commit`.
 
 ### entity alias ID FORM
-**Does** add one alias row to an entry that exists. The form is written into the file as its key. Parses the file before writing, so a bad `--lang` or a duplicate form fails as a message.
-**Reads** `edition/entities/`, `tei/` when the new form is rule-linkable, and the text of every book a key names. **Writes** the entry, and under `--commit` every page holding the form unlinked, regenerated. **Exit** 0, or 2 on a refusal.
+**Does** adds one spelling to an entry that is there, written into the file as its key, and builds again every page whose text has it, listing those that changed: a second entry's claim can turn a name's link into the card that lists both.
+**Reads** `edition/entities/`, `tei/`, and the text of every book a key names. **Writes** the entry, and under `--commit` those pages. **Exit** 0, or 2 on a refusal: a form listed twice, a bad `--lang`.
 ```
 --by WHO  who writes it: `ed` for the editor, or `model:NAME`. Required
---lang CODE  the language the form is a name in, from `harness/langs.py`. Omitted means unstated, which most of the store says and which is a different claim from a wrong code
---auto {yes,once,no}  how widely a rule may link the form: `yes` every occurrence, `once` the first on each page and the rest bare, `no` never and a reader is asked on every hit [no]. The pages it is on are built again
---note TEXT  the note cell, shown to a reader — what else the form means, or what kind of spelling it is. Attestation is the card's
+--lang CODE  the language the form is a name in, from `harness/langs.py` [unstated]
+--auto {yes,once,no}  how widely a rule may link the form: `yes` every occurrence, `once` the first on each page and the rest bare, `no` never and a reader is asked on every hit [no]
+--note TEXT  the note cell, shown to a reader: what else the form means, or what kind of spelling it is
 --shared  put the row in `## aliases`, which every text reads, rather than this text's `## aliases: STEM` [off]
 --commit  write it; without this the row is reported and not added
 --root --json --toon --pager
 ```
-**Note** **this verb exists for the form's fidelity and for nothing else.** A `link:` or a `within:` is a line of ASCII that a text editor sets as well as a flag would. An alias is a *native form*, and typing one is where this store gets hurt: an `i` for an `ɪ` is the corpus's largest correction family, an apostrophe for `ˊ` is one keystroke, and neither is visible in the file afterwards.
-**Note** FORM and `--note` are prose under the rule for names (Conventions): `{Kulu'c^i}` for a form in a book's notation, a plain word as itself. A word the book spells two ways is two keys, so each can be an alias.
-**Note** a duplicate form is refused with a message rather than left to `parse`, which refuses a form listed twice and would otherwise break the file this had just written.
-**Note** **`entity new` writes no placeholder row**: with no `--alias` the table is header-only, and the first alias lands directly under it. A row with no form is refused by `parse`, note or not — `entity new` used to write `| | | no | |` so the table had a body, `parse` skipped it as too short to be a row, and 36 stood in the store claiming nothing.
-**Note** **a new form runs `entity approve`'s page pass**: every page whose text has the form is built again and those that changed are listed. A form no rule may link can still change one, a second claimant turning a name's link into the card that lists both. A model's spelling links at `#llm`, and never where an approved entry has it.
-**Note** **a row is reached by every case above its own and by none below**, so the case to key is the *lowest* the book sets — `sables` reaches the `Sables` that opens a sentence and the `SABLES` of a run-in heading, and a second row for either is not a second form but the compositor's line break entering the store. A row keyed capitalized claims only the capitalized page, which is what a proper name wants. `lookup.case_variants` holds the ladder, shared with the lexicon handles; a shape it cannot rank (`Brown Bear`) is reached only as itself. Where the exact spelling is another entity's row, the two **collide** rather than one winning — sentence-initial case is the compositor's and settles nothing, so the hit goes to a reader as a candidate and `entity check` reports the pair.
-**Note** `licensed` says whether a rule may now link the form: exactly one entity's claim on it stands, and that is not `auto: no` (`entities.auto_forms`).
-
-**Note** **a row goes in this text's table unless `--shared` says otherwise**, since what a form means is a fact about a book. A form two texts share is one row, in `## aliases` (`docs/edition.md`, "An entry says who wrote it and who has read it").
+**Note** FORM and `--note` are prose under the rule for names (Conventions): `{Kulu'c^i}` for a form in a book's notation, a plain word as itself.
+**Note** **give the lowest case the book sets**: a row is reached by every case above its own and by none below (`docs/edition.md`, "How a form is matched").
+**Note** `licensed` says whether a rule may now link the form: one entry's claim on it stands, and that is not `auto: no`.
 
 ### entity new ID
-**Does** scaffold an entry, its `by` whoever writes it: the editor's own is approved, a model's is read by nobody yet. Parses the result before writing, so a bad `--within` fails as a message rather than as a file.
-**Reads** — **Writes** `edition/entities/<class>/<slug>.md` under `--commit`. **Exit** 0, or 1 if the entry already exists.
-**Note** **there is no `--since`.** Both stores carried one — the page whose reading prompted the entry — required on the argument that an apparatus store which cannot be traced back to a page is unauditable. That argument was right and its answer got better: the card derives *every* page the entry is attested on, from the corpus, on every load. **A `since:` is satisfied by typing a plausible ref and a derived attestation list is not**, so the field was the weaker witness while keeping out entries the book plainly contains whose attesting page is not transcribed yet. `entity occurrences --all` is where an unwitnessed entry shows now, as a row reading 0 and 0.
+**Does** makes an entry, its `by` whoever writes it: the editor's own is approved, a model's is read by nobody yet. Its description is left `(unwritten)`.
+**Reads** `edition/entities/`. **Writes** `edition/entities/<class>/<slug>.md` under `--commit`. **Exit** 0, or 1 if the entry is there already.
 ```
 --by WHO  who writes it: `ed` for the editor, or `model:NAME`. Required
---canonical NAME  the display name, written into the heading. Not an alias unless you also pass it as one. Required
---alias FORM  a form that means this entity, added at `auto: no`. Repeatable. Raising one to `auto: once` or `auto: yes` is a separate act, in the file or the browser, because it licenses a link nobody will be asked about. A form in a book's notation is `{key}`; one no book prints, `{=…}`
---lang CODE  the language every `--alias` on this run is a name in. Left off, they are filed with the language unstated
---within ID  the entity that contains this one, `class:slug`. The atlas's whole structure, and the only thing that puts a location somewhere rather than merely on a map
---part-of ID  what this entity *belongs to*, where `--within` says where it *is*. A subgroup of a people, a work inside a larger work. Nothing drawing a map reads it; a `people:` with no geography of its own falls back along it for a bound, which is the one place the two meet
---geo MEMBER  where this entity is: a point `LAT LON`, a shape in `edition/geo/` `kind:slug`, or another entity `class:slug` whose extent it takes. Repeatable, and the field is the union of its members. Identifying a name Bogoras wrote in 1904 with a polygon a modern service returned is a human's act, which is why a shape is typed rather than matched by name — `watershed:main` and the English word are one keystroke apart. `geo list` names every shape
---authority KEY  the entry in `edition/authorities.json` this entity is the work of, e.g. `steller1774`. What puts the printed title on the card without the entry restating it
+--canonical NAME  the display name, written into the heading. Not a spelling unless you also pass it as one. Required
+--alias FORM  a form that means this entity, added at `auto: no`. Repeatable. A form in a book's notation is `{key}`; one no book prints, `{=…}`
+--lang CODE  the language every `--alias` on this run is a name in [unstated]
+--within ID  the place, land, river or water this one is inside, `class:slug`
+--part-of ID  what this entity belongs to: a people of a people, a work of a larger work
+--geo MEMBER  where this entity is: a point `LAT LON`, a shape in `edition/geo/` `kind:slug` (`geo list` names them), or another entity `class:slug` whose extent it takes. Repeatable
+--authority KEY  the entry in `edition/authorities.json` this entity is the work of, e.g. `steller1774`
 --commit  write it; without this the file is reported and not created
 --root --json --toon --pager
 ```
 
 ### entity locate ID
-**Does** set or replace an existing entry's `geo:` members, its `frame:` box, or both. **The act that puts a name on the map**, and it is a human's: a coordinate for a toponym Bogoras wrote in 1904, or the judgement that two sourced polygons are one speaker area, is an assertion about the world no rule may make. Re-parses the file before writing, as `entity new` does, and refuses a member naming a shape `edition/geo/` does not hold or an entity the store does not.
+**Does** sets or replaces an entry's `geo:` members, its `frame:`, or both. **A human's act**: that a name Bogoras wrote in 1904 is this point or that polygon is an assertion about the world. What there is to locate is `entity open --kind position`.
 **Reads** `edition/entities/`, `edition/geo/index.json`. **Writes** the named file under `--commit`. **Exit** 0, or 1 if the entity does not exist.
 ```
---geo MEMBER  a point `LAT LON` — two WGS84 decimal degrees, latitude then longitude, negative longitudes west as the store's sources write them, the shift into the atlas's continuous window being the reader's; or a shape in `edition/geo/` `kind:slug`; or another entity `class:slug`, whose extent this one takes. Repeatable, and it **replaces rather than appends**: every `--geo` on one run is the complete new member list
---frame "W S E N"  four WGS84 decimal degrees, west south east north, saying where the map should look. Longitude first, unlike a `--geo` point, because it is a box; east may exceed 180
+--geo MEMBER  a point `LAT LON`, two decimal degrees, west negative; or a shape in `edition/geo/` `kind:slug`; or another entity `class:slug`, whose extent this one takes. Repeatable, and it **replaces rather than appends**: every `--geo` on one run is the complete new list
+--frame "W S E N"  where the map should look, four decimal degrees, longitude first; east may exceed 180. `geo bounds` measures one
 --commit  write it; without this the change is reported and not made
 --root --json --toon --pager
 ```
-**Note** at least one of `--geo`/`--frame` is required, and together is the normal case rather than a conflict. What is refused is the invocation that names an entity and changes nothing.
-**Note** **`--geo` replaces the whole member list.** A flag that only appended would have no way to take a member off, so the run states the field entire and the reported `was` column joins every member it is displacing.
-**Note** **`--area` is gone**, and `geo:` absorbed it. The two were one question with two spellings — a shape where the other held a point — and `parse` carried a rule forbidding a record to answer it twice. A composite `area:` is now simply several `--geo` members, and needs no canonical sorted spelling because there is no union to name.
-**Note** **`--frame` is where the map looks; `--geo` is where the thing is.** It overrides whichever frame would otherwise have been derived and nothing else — `extent_of` is untouched, so an ancestor still sizes itself on the real geometry, and every member is still drawn. Two cases earn one, and both are defaults being wrong rather than missing: a container with no shape takes the union of everything beneath it, so `place:russian-far-east` reached 103°E and 41.7°N on the strength of the Lena and the Amur; a shape frames on its *parent*, which is what makes a shape mean something, but `place:chukchi-peninsula` is dense with villages and Chukotka's box packs them into a corner. A declared frame descends: the children of a framed entity frame on it, or the field would fix one page and leave every page under it drawn to the box just declared wrong.
-**Note** singular ID, because the flags name one entity's fields — the same reason `reading set` is singular. A new action rather than a flag on `entity new`, because creating an entry and amending one are different acts and `new` exits 1 on an entry that already exists.
-**Note** the worklist it answers is `entity open --kind position`.
+**Note** at least one of the two is required. `was` shows the members a run displaces.
+**Note** **`--geo` is where the thing is, `--frame` where the map looks**: a frame overrides the one that would be derived for this entry's map and nothing else.
 
 ### entity check
-**Does** the store gate: every file parses, every native word is a key that names one word (Conventions), every class is known, every heading agrees with its directory and its filename, every `within:` resolves, is acyclic and has one of the four geographical classes at **both** ends, every `geo:` member resolves — as a shape in `edition/geo/` or as an entity — and no `geo:` chain cycles, no form is rule-linked (`auto: yes` or `auto: once`) for two entities at once, and every alias's `lang` is in the vocabulary, as is every lexicon link's (`[form](#lang-ckt)`, Tier-1 codes only — whether the form is attested is `annotation check`'s, this store being shared across texts). Also checks the picture ledger: an `image:` line only on a class `pictures.IMAGE_CLASSES` names, every P18 pointing at a file row, every file row complete and under a licence the card can attribute. Collisions that are not errors are reported anyway — an ambiguous form is the normal state, and the generator surfaces it as a question rather than resolving it — and so are pictures awaiting a fetch and ledger rows nothing reaches.
-**Reads** `edition/entities/`, its `disambig/` card files, `edition/geo/index.json`, `edition/entity-images.json`, and the text of every book. **Writes** — **Exit** 0 clean, 1 on any defect.
-**Note** **a card file is a word, stated once** (a file under `edition/entities/disambig/`, named by its slug): `- members:` the entries it can mean, the usual first; `## forms`, a `| form | lang |` table of its spellings; `## gloss`, the account. Each member claims each form at the card's status (`entities.card_claims`), and the card is `disambig:SLUG`. Refused: a card form on an entry's own alias table, a form on two cards, a casefold variant of a card's form on a non-member's table, a member the store does not hold, fewer than two members, no forms, a `title:` that is none of the forms, a section other than those two, a link that resolves to nothing. Two contested spellings sharing a card's address with different claimants are an error until one card file lists both (`docs/edition.md`, "A contested form links to its disambiguation").
-**Note** **the collision census climbs the case ladder**, because `match` does: `raven` and `Raven` on two entities meet at the `Raven` a sentence opens with, and a census keyed on the spellings an editor typed calls such a store coherent right up to the page it is not. Two `auto` claims meeting one rung up are the same error they are at a form. Reported **once, at the rung where the claimants first meet** — a variant that merely re-spells a collision the store already holds is not a second one, and `rows` names the spellings that met where the variant is not itself a row. Two rows of *one* entity meeting is one claimant and no collision.
-**Note** a `geo:` member **resolving** is gated here and everything *geometric* is `geo verify`'s. Resolution is a fact about names, like `within:`; whether a child's shape actually falls inside its parent's is a fact about two delineations, and a gate there would reject true rows on the strength of a coarseness the source declared in advance.
-**Note** **the three edge kinds are walked separately** — `within:`, `part-of:` and `geo:` — so a cycle message names the field a reader has to go and edit. A cycle that *crosses* two of them is deliberately not gated: `extent_of`'s path guard makes it terminate rather than hang, and an error naming no single line is one nobody can act on.
-**Note** **`within:` is geography's alone.** It answers what terrestrial thing contains this one, which `geo verify`'s nesting check can test and the atlas walks. What a thing belongs to is `part-of:`; whose extent it takes is a `geo:` member. Two peoples were filed inside a village to borrow a box, which cost them their place in their own ethnicity's extent.
+**Does** the store's gate. An error: a file that does not parse; a native word that is no key, or names no word (Conventions); an unknown class or language; a heading that disagrees with its directory or file name; a `within:`, `part-of:` or `geo:` that resolves to nothing or runs in a circle, or a `within:` between classes that are not geographic; a form linked by rule for two entities at once; a `[[link]]` to nothing; a row of the picture ledger that is incomplete or under a licence the card cannot attribute. It reports without failing: forms several entries claim, spellings with no language, pictures not yet fetched, and descriptions that name a file or command a reader would be shown (`apparatus_mentions`).
+**Reads** `edition/entities/`, its `disambig/` card files, `edition/geo/index.json`, `edition/entity-images.json`, and the text of every book. **Writes** — **Exit** 0 clean, 1 on any error.
 ```
 --root --json --toon --pager
 ```
+**Note** **a card file** (`edition/entities/disambig/`) is refused where one of its forms stands on an entry's own table or on a second card, a member is no entry, it has fewer than two members or no forms, or its `title:` is none of the forms (`docs/edition.md`, "A contested form links to its disambiguation").
+**Note** collisions are looked for up the case ladder, as `match` climbs it, and each is reported once, where its claimants first meet; `rows` names the spellings that met.
+**Note** whether a child's shape lies inside its parent's is `geo verify`'s, and never fails.
 
 ### entity list
-**Does** every entry — id, who wrote it and who has read it, canonical name, alias and auto-alias counts. Unapproved first: the list is read as a worklist more often than as a census.
+**Does** every entry: id, who wrote it and who has read it, name, and how many spellings it has and how many a rule may link. Unapproved first.
 **Reads** `edition/entities/`. **Writes** — **Exit** 0.
 ```
 --class {person,people,place,land,water,river,animal,being,event,sky,taxon,institution,source,disambig}  only the entries of this class [all]
@@ -1986,7 +1953,7 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 ```
 
 ### entity show ID...
-**Does** whole records, aliases and gloss included, a native form in the gloss by its key.
+**Does** whole records, spellings and description included, a native form by its key.
 **Reads** `edition/entities/`. **Writes** — **Exit** 0.
 ```
 --root --json --toon --pager
@@ -2028,21 +1995,18 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 ```
 
 ### entity approve ID...
-**Does** the editor's yes: `review: ed` on the entry and on every spelling this text sees, **and every page that licenses a link on is built again**. Another text's spellings keep the marks they had. **The human act**: what a rule links by these spellings goes from `#llm` to `#mz`.
-**Reads** `edition/entities/`, `tei/`. **Writes** the named files and every page that gained a link, under `--commit`. **Exit** 0.
+**Does** the editor's yes: `review: ed` on the entry and on every spelling this text sees, so that what a rule links by them goes from `#llm` to `#mz`. Another text's spellings keep the marks they had. Every page whose text has a name of the entry is built again, and those that changed are listed; without `--commit` they are built in memory and compared.
+**Reads** `edition/entities/`, `tei/`. **Writes** the named files and the pages that changed, under `--commit`. **Exit** 0.
 ```
 --commit
 --root --json --toon --pager
 ```
-**Note** the page pass is why this is one act and not two. `tei generate` links every auto form the store held *when it ran*, so an entry approved afterwards would leave plain text on every page built before, invisibly, because `tei validate` re-derives the links a page *has*. Both directions are checked: validate reports the gap as a worklist line, and this closes it.
-**Note** **every page whose text has a name of the entry is built again, linked there or not**, and those that changed are listed under `pages this changes`; without `--commit` they are built in memory and compared. A link another entry held becomes a card listing both, so looking for unlinked names alone would leave it. A page that cannot be rebuilt (no `gt/ocr/`) is listed and fails nothing: approving an entry is not the act that should fail because a derived file will not build.
-**Note** without `--commit` the page rows are a preview of what approving would apply, computed against the store as it would be.
-**Note** **a card's id approves its account** (`disambig:tannit`). An account licenses no rule, so no page follows, and a card with no file is refused before anything is written. The card's button in the browser is the same act.
+**Note** a page that cannot be built again, having no text, is listed and fails nothing.
+**Note** a card's id approves its account (`disambig:tannit`).
 
 ### entity occurrences [ID...]
-**Does** where an entity appears, by two routes: the `@ref` links already in `tei/`, and the alias hits nobody has linked. The second is the interesting half — a large unlinked count on an approved entity means pages generated before the entry was approved, and `tei generate` will link them on the next run. Measurement; never gates.
+**Does** where an entity appears in `tei/`: the links there are, and the names nobody has linked.
 **Reads** `edition/entities/`, `tei/`. **Writes** — **Exit** 0.
-**Note** **`tei/`, every page.** `entities.occurrences` takes its page list from its caller; this action and the reading view pass the same one.
 ```
 --all
 --root --json --toon --pager
@@ -2052,48 +2016,15 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 
 ## annotation
 
-The editor's own voice over the book: one markdown file per annotation at
-`edition/annotations/<class>/<slug>.md`, identified as `class:slug`. Everything
-else `edition/` serves is the book or a handle on the book; this is the one store
-where the editor speaks as the editor.
-
-**Two classes, and the class is the placement.** A `notice` renders *above* what
-it attaches to — retrospective context, or a correction, put in front of the
-reader before they meet the text. A `supplement` renders *below* — further
-material, mostly on the web, offered after the reader is done. Nothing authored
-says which: `annotations.ANNOTATION_CLASSES` maps the class to the placement
-once, so no file and no template can disagree with the directory a file sits in.
-
-**Attachment is declared on the annotation, never on the target.** One file
-carries the whole join, so adding a notice touches no page, no entity and no
-`toc.json` entry, and the authored order of `attaches:` survives to become the
-"attached to" list a reader sees. A target is namespaced — `page:PP-NNN`,
-`toc:ID`, `entity:class:slug` — because every resolver, the gate and `coverage`
-all want one ordered list of targets rather than three fields merged back into
-one at parse time.
-
-**`status:` gates attachment, not the annotation's own page.** A `proposed`
-annotation is served at its own URL, with its status pill, and attaches to
-nothing. The asymmetry is the point: an entity card is reached by a click, but a
-notice is the editor's voice inserted at the top of the artifact *unasked*, and
-rendering an unratified one there would be the edition asserting something no
-human signed. Reviewing it before ratifying is what the standalone page is for.
-
-**The prose points into the links table by alias.** A `## links` row carries
-`alias | url | title | note`, and `[[melodiya-1974]]` in the summary or the long
-text resolves to it. An alias never holds a colon and `entities.WIKILINK`
-requires one, so `[[people:mongoloids]]` is an entity and `[[melodiya-1974]]` is
-a link, decidable by shape and never by guess. The table is the record and the
-prose refers to it, which is the entity store's own arrangement applied to URLs.
-
-**An annotation may carry one picture**, a file the repository keeps, above its
-summary: `- image: file:edition/images/<file>`, `- image-source:` (the record's URL)
-and `- image-caption:` (the credit), all three or none.
-
-Human-authored and tracked, so `--commit` gates the three actions that write.
+The editor's own voice over the book, one markdown file each at
+`edition/annotations/<class>/<slug>.md`. A `notice` renders above what it attaches to, a
+`supplement` below. What it attaches to is said on the annotation: `page:PP-NNN`, `toc:ID`,
+`entity:class:slug`. Until it is ratified it is served at its own address, with its status, and
+attaches to nothing. The file's format is `docs/edition.md`, "The editor's annotations". The
+three actions that write wait for `--commit`.
 
 ### annotation new ID
-**Does** scaffold an annotation at `status: proposed`. Nothing mints one ratified, and until it is ratified it attaches to nothing. Parses the result before writing where any target was given, so a bad `--attach` fails as a message rather than as a file the next `check` has to explain.
+**Does** makes an annotation at `status: proposed`, both its sections `(unwritten)`.
 **Reads** — **Writes** `edition/annotations/<class>/<slug>.md` under `--commit`. **Exit** 0, or 1 if it already exists.
 ```
 --title NAME  the display title, written into the heading. Required
@@ -2101,29 +2032,25 @@ Human-authored and tracked, so `--commit` gates the three actions that write.
 --commit  write it; without this the file is reported and not created
 --root --json --toon --pager
 ```
-**Note** the scaffold writes `(unwritten)` into both prose sections, as `entity new` does. It attaches to nothing until a target is given, and `check` refuses that state — which is the worklist row, not a defect in the scaffold.
 
 ### annotation attach ID TARGET
-**Does** add one target to an annotation that exists, or drop one with `--remove`. Re-parses the file before writing.
+**Does** adds one target to an annotation that is there, or drops one with `--remove`. One at a time, since a list replaced whole would lose fourteen to a typo; `was` and `now` show both lists.
 **Reads** `edition/annotations/`. **Writes** the named file under `--commit`. **Exit** 0, or 2 if the annotation does not exist, or if `--remove` names a target that is not attached.
 ```
 --remove  drop the target instead of adding it
 --commit  write it; without this the change is reported and not made
 --root --json --toon --pager
 ```
-**Note** **one target per call, and this is the one place this group is deliberately more verbose than `entity locate`.** That verb's `--geo` replaces the whole member list, over two or three members. An annotation carries ten or fifteen attachments, and a flag that replaced the list would let a single typo drop fourteen of them with nothing but git to witness it. The `was`/`now` columns print both lists whole.
-**Note** singular ID and singular TARGET, because the call names one edit to one file — `reading set`'s reason. Neither positional is a page ref, so the plural-ref rule does not reach them.
 
 ### annotation check
-**Does** the store gate: every file parses, every native word is a key that names one word (Conventions), every heading agrees with its directory and its filename, no two files claim one identity, no `.md` sits outside a class directory, every `attaches:` resolves — an id in `edition/toc.json` for `toc:`, an entry the entity store holds for `entity:` — every annotation attaches to at least one thing, every `## summary` is present and non-empty, every `image:` is a kept file with its source and caption, every `## links` row can render as a markdown link, and every `[[wikilink]]` resolves. A lexicon link, `[form](#lang-ckt)`, must name a Tier-1 code and a form `gt/ocr/` attests.
-**Reads** `edition/annotations/`, `edition/entities/`, `edition/toc.json`, the text of every book, and `gt/ocr/` when some prose links a form. **Writes** — **Exit** 0 clean, 1 on any defect.
+**Does** the store's gate. An error: a file that does not parse; a native word that is no key, or names no word (Conventions); a heading that disagrees with its directory or file name; an annotation that attaches to nothing, or to a section or entry there is not; no `## summary`; an `image:` without its file, source and caption; a row of `## links` that cannot be a link; a `[[link]]` that resolves to nothing; a word link, `[form](#lang-ckt)`, whose language is not native or whose form the book does not print.
+**Reads** `edition/annotations/`, `edition/entities/`, `edition/toc.json`, the text of every book. **Writes** — **Exit** 0 clean, 1 on any error.
 ```
 --root --json --toon --pager
 ```
-**Note** **a `page:` target is gated for shape and never for existence.** `norm_ref` refuses a bare integer and folds `1-55` and `1-055` into one attachment, so a ref cannot name two leaves or none. Whether the leaf *exists* is not asked here: there is no leaf universe a clone can read — `scans/` is derived and ignored — and the per-part maxima are a fact `seam.next_ref` declines to write down twice, on the ground that a number in two places is a number that will drift. `annotation coverage` reports an unknown ref, where the folio index is being read anyway.
-**Note** **a section attachment that reaches no page is not a defect.** It is the unwitnessed-folio problem, `coverage` measures it, and failing here would make an editor delete a correct attachment to quiet a gate.
-**Note** **`[[notice:…]]` is refused with its alternative named.** An annotation reference looks exactly like an entity reference, and `edition_ui._entity_link` knows one store — it would render as a dangling entity link in the reader's prose, silently. The message says to write a markdown link to `/edition/annotation/<class>/<slug>` instead. Teaching that function a second store is a change of its own: its whole safety argument is that its rule set is closed.
-**Note** a `## links` row nothing in the prose references is reported and never gated. A shelf is allowed to hold more than the summary discusses.
+**Note** a `page:` is tested for its shape alone, since a clone has no list of leaves; `annotation coverage` reports one that is no leaf. A section that reaches no page is no error, and is measured there too.
+**Note** `[[notice:…]]` is refused: one annotation refers to another by a plain link to `/edition/annotation/<class>/<slug>`.
+**Note** a `## links` row nothing refers to is reported and is no error.
 
 ### annotation list
 **Does** every annotation with its class, placement, status, title, and how many things it attaches to.
@@ -2141,85 +2068,66 @@ Human-authored and tracked, so `--commit` gates the three actions that write.
 ```
 
 ### annotation ratify ID
-**Does** `proposed` -> `ratified`, and **this is the act that makes an annotation attach to anything**. It means the text has been read against what it will appear over.
+**Does** `proposed` to `ratified`, **which is what makes an annotation attach to anything**: its text has been read against what it will stand over.
 **Reads** `edition/annotations/`. **Writes** the named files under `--commit`. **Exit** 0.
 ```
 --commit  write the change
 --root --json --toon --pager
 ```
-**Note** through `annotations.set_status` and never a substring replace. `_FIELD` accepts `- status:proposed` with no space and fields are read only above the first `##`, so a literal search can land inside the long text — rewriting that prose, leaving the status alone, and reporting a ratification that did not happen. `lexicon ratify` carries the same note because the bug was found there first.
 
 ### annotation coverage
-**Does** which leaves each annotation actually reaches, and by what route: `pages` are the leaves a `page:` target names directly, `via_section` the leaves a `toc:` target reaches through a witnessed folio. Reports; never gates.
-**Reads** `edition/annotations/`, `edition/toc.json`, the named universe store, and the folio index — `tei/`, the apparatus stores, and running titles over the OCR store. **Writes** — **Exit** 0.
+**Does** which leaves each annotation reaches: `pages`, those a `page:` names, and `via_section`, those a `toc:` reaches through the folio the page prints.
+**Reads** `edition/annotations/`, `edition/toc.json`, the named universe store, and the folio index. **Writes** — **Exit** 0.
 ```
 --id ID  one annotation, `class:slug`. Repeatable; omitted means every one in the store
---refs  list the refs each annotation reaches instead of counting them, so a row is a worklist rather than a notification
+--refs  list the refs each annotation reaches instead of counting them
 --universe STORE  the store whose refs are the denominator [mz/ocr]
 --root --json --toon --pager
 ```
-**Note** **`unwitnessed` is a bound and not a miss.** Placing a leaf in a section runs `ref -> folio -> toc ids`, and without a witnessed folio a leaf cannot be shown to fall inside the attached section *or* outside it. So the set a section attachment misses is not computable at all — only its size is. A column read as "pages this annotation misses" would be a confident guess wearing a count. It is `0` for an annotation carrying no `toc:` target, because the question does not arise there.
-**Note** **nothing interpolates a section's page range.** `page_start` is monotonic and scan refs are monotonic within a part, so a range between two ToC entries looks derivable; `state.toc_containing` refuses an unknown folio on purpose, and a notice appearing on a page nothing placed would be indistinguishable from one appearing on a page that was.
-**Note** the denominator is named rather than implied, because every count here is against one store's refs and a number whose denominator is unstated describes nothing.
+**Note** **`unwitnessed` is a bound and not a miss**: a leaf with no known folio cannot be shown to lie inside the section or outside it. Nothing fills in the range between two sections.
 
 ---
 
 ## geo
 
-The compiled shape store at `edition/geo/` — watersheds, language areas and the
-coastline the atlas draws — and the geometry checked against the hierarchy a
-human authored.
-
-**The store is built by `tools/build_geo.py`, not by this group.** Its sources
-live outside the repository (`scratch/`, which is gitignored, and a symlink into
-a download directory), so the compiled store is **tracked** and nothing here
-writes. That is the split `scans/` has: a `tools/` script builds from what only
-one machine holds, the harness reads what is committed. `edition/geo/SOURCES.md`
-is the provenance record and carries the one licence condition — Asher 2007 is
-CC BY 4.0, so its citation is in the corpus `teiHeader` as well.
-
-**A shape id is `kind:slug` and a kind is never an entity class.** `langarea:`,
-not any live entity class: an entity file carries `within: place:chukotka` two lines from
-`geo: langarea:chuk1273`, and a reader who cannot tell the two apart by looking
-is one keystroke from a `geo:` that borrows an entity's extent by mistake.
-`entities.parse` refuses a kind that collides.
+The shapes at `edition/geo/`, watersheds, language areas and coastline, and what they witness
+of the hierarchy a human wrote. **`tools/build_geo.py` builds the store**, from sources outside
+the repository, so it is tracked and nothing here writes; `edition/geo/SOURCES.md` has the
+provenance and the licences. A shape is `kind:slug`, and a kind is never an entity class.
 
 ### geo bounds ID...
-**Does** the bounding box of each named region and their union — **the measurement a `frame:` is written from**. Takes entity ids and shape ids in one list. An entity's box is `geo.extent_of`: the union of its own shapes and points, the entities its `geo:` names and everything beneath it, which is what the atlas frames on; a shape's is the polygon's own. The union row carries `span_lon`/`span_lat` and a `frame` field spelled exactly as `entity locate --frame` takes it.
+**Does** the box round each named entry or shape and round them all: **the measurement a `frame:` is written from**, spelled in `frame` as `entity locate --frame` takes it. An entry's box is what the atlas frames on: its own shapes and points, the entries its `geo:` names, and everything beneath it.
 **Reads** `edition/geo/`, `edition/entities/`. **Writes** — **Exit** 0.
 ```
 --margin DEG  degrees added on all four sides of the union
 --root --json --toon --pager
 ```
-**Note** the two vocabularies are told apart **by their prefix, with no flag**, and that is decidable only because a shape kind may never be an entity class — the rule `entities.parse` enforces so that a member spelt `kind:slug` cannot quietly read as an entity reference. The invariant pays for itself here.
-**Note** `--margin` is **content, not breathing room**: `geomap.js` already pads a drawn map on every side, so this answers the different question of how much more of the world to show. Degrees rather than a percentage, because a percentage of a box 60° wide and 20° tall is two distances and the caller would have to know which.
-**Note** longitudes are the store's shifted window — the same one `--frame` and `frame:` read — so the printed string pastes straight through.
-**Note** an id with no extent is a **row reading null, not a silence**, and it does not enter the union. `place:cape-prince-of-wales` is named by the book and located by nothing, and it is the east edge of `place:northeast-siberia`'s frame: that edge was estimated by hand, and a tool that dropped the row would have made the estimate look like a measurement. An unknown id says which vocabulary it was looked for in.
+**Note** `--margin` is how much more of the world to show; the drawn map has its own padding.
+**Note** an id with no extent is a row reading null, and does not enter the union.
 
 ### geo list
-**Does** every shape in the store — id, kind, name, point count, area, source, and the entity that claims it. **Also the absences**: four speaker areas this edition sought in Asher 2007 have no polygon there — Siberian Yupik, Chuvan, Kerek and Tundra Yukaghir, two of them (`ypk`, `xcv`) Tier-1 codes — and they are rows here rather than silences, because an entity pointing at nothing and an entity nobody has got to yet look identical from outside.
+**Does** every shape: id, kind, name, point count, area, source, and the entries that claim it; the entries that claim several (`composites`); and `absent`, what was looked for and has no shape, with where it was sought.
 **Reads** `edition/geo/`, `edition/entities/`. **Writes** — **Exit** 0.
 ```
 --root --json --toon --pager
 ```
-**Emits** `scope` (`shapes`, `claimed`, the longitude `window`, `absent`, `composites`), `shapes`, `composites`, and `absent`.
-**Note** **a composite (several `geo:` shapes on one entry) counts as a claim on each of its members.** A union is a fact about `edition/entities/` and this census is a fact about `edition/geo/`, so the unions are listed after the store's own rows and never among them — nothing mints a shape by naming one.
-**Note** **the `absent` block holds two kinds of absence and says which.** It began as "a Tier-1 code Asher 2007 draws no polygon for"; it now also holds a feature no gazetteer in hand carries at all — Bering Strait, which is in neither Natural Earth layer at 10m. A row therefore carries `sought` and `source`, what was looked for and where, so the second is not read as the first.
-**Note** longitudes are normalized into `[60, 420)`, so anything above 180 is west of the antimeridian and Chukotka runs continuously rather than tearing from +179 to −179. It is what lets every planar operation downstream treat a meridian-spanning shape as an ordinary one.
+**Note** longitudes run in `[60, 420)`, so more than 180 is west of the antimeridian.
 
 ### geo verify
-**Does** the geometry against the authored hierarchy, and the hierarchy against itself. Five reports, none of which gates.
+**Does** the shapes against the hierarchy, and the hierarchy against itself. Reports, and never fails.
 **Reads** `edition/geo/`, `edition/entities/`. **Writes** — **Exit** 0.
 ```
 --root --json --toon --pager
 ```
-**Emits** `scope`, `nesting`, `meridian`, `containment` (one row per child/parent pair that both carry a shape), `shared`, `unclaimed`.
-**Note** `meridian` **is the one finding here that is about the drawing rather than the world.** A publisher cutting a shape at 180 leaves two halves and `build_geo.prepare` welds them — when they meet. Natural Earth's 10m Wrangel Island left its halves 0.011° apart and its Bering Sea flush but unmerged, so the store held two rings where the world has one thing, and `geomap.js` draws one stroked path per ring: a line down the middle of the shape, on every map that drew it. Nothing measured it; a reader found it by looking at the atlas. A ring that *crosses* 180 is welded and is the healthy case; a shape with more than one outer ring **ending at** the meridian is cut into pieces. One such ring is not reported — `langarea:chuk1273` stops where Asher drew it, with nothing to weld to — and composites are not walked, since `people:chukchi` abuts two shapes at 180 by a decision `SOURCES.md` records.
-**Note** `nesting` **needs no geometry**, which is why it comes first: it speaks about every `within:` in the store, where `containment` can only speak about the pairs both of whose members somebody drew. A row is a `within:` whose two classes cannot both be true — a child under a `place:`, which is a point and contains nothing, or a settlement or drainage basin under a `water:`, which is open water. `land:` under `water:` is **not** a row: an island in a strait is exactly that and has nowhere else to be filed. `geo.NESTING` carries the table and the argument.
-**Note** `unclaimed` is what the store has that no entity points at. Its inverse, an entity nothing puts on the map, is `entity open --kind position`.
-**Note** **containment names the pair, never a culprit.** A basin delineated from a tributary's outlet is contained in its trunk's by construction, so this is a real second witness on the river chain — but a disagreement says one of two authored facts is wrong and the geometry cannot say which.
-**Note** **the reading respects the source's own declaration of precision.** The delineator reverts to a coarse DEM above 50,000 km² and says so in the file; a coarse parent's boundary wanders by tens of kilometres, and a true tributary measured against one lands at 0.70–0.87 rather than 1.00. Measured on the real shapes: relations the book and the map both support land at 0.68–0.82, and a river paired with a basin it has nothing to do with lands at 0.00–0.11 — so the floor sits in the gap, and `coarse` names the member that put it there.
-**Note** a shape two entities claim is legal and reported — a people and a subgroup inside it may both point at one Asher polygon, and forcing a choice would be this edition deciding something the source does not. Nothing in the store shares one today: every case was a `language:` entry duplicating its people's claim, and that class is retired.
+**Emits** `scope`, and:
+
+| report | a row is |
+|---|---|
+| `nesting` | a `within:` whose two classes cannot both be right: anything inside a point, a settlement or a basin inside open water. It needs no shapes, so it speaks of every entry |
+| `meridian` | a shape its publisher cut at 180° whose halves the build did not join, which would draw a line down its middle |
+| `containment` | a child and a parent that both have a shape, and how much of the child lies inside. It names the pair and never a culprit; `coarse` says which of them its source drew coarsely, where 0.7 is a true tributary's |
+| `shared` | a shape several entries claim, which is allowed |
+| `unclaimed` | a shape no entry points at. An entry nothing puts on the map is `entity open --kind position`'s |
 
 ---
 
