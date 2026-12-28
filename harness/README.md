@@ -280,6 +280,10 @@ codes and their names. Which are native is each book's, by its manifest
 alias vocabulary derive from the table. A leaf, so `layout` can check a manifest's `lang`
 against it; `entity check` refuses an alias in a language it lacks.
 
+**`tags.py`** — what a native form is of the word it is filed under, in one list for every
+book: `plural`, `genitive`, `diminutive`. A dictionary row's `tags`; `rulings.gloss_line`
+writes "plural of X (what X means)" from it. A leaf.
+
 **`counterpart.py`** — a native form's counterpart in another text by the same
 author, by rule: `config/counterpart.json` maps the *Materials*' sequences to *The
 Chukchee*'s, matched against the other text's ratified index as `exact`, `near` or

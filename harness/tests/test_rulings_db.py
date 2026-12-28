@@ -161,6 +161,47 @@ def test_a_word_with_no_meaning_yet_may_stand_for_its_spellings(book, capsys):
     assert "itself a spelling" in capsys.readouterr().out
 
 
+TAGGED = "| form | word | tags | gloss | description | note |\n"
+
+
+def test_a_form_is_tagged_with_what_it_is_of_its_word(book, capsys):
+    head = "| form | word | gloss | description | note |\n"
+    assert add(book, SPIRITS, head + "| Ke'let | | a spirit | | |") == 0
+    assert add(book, TAGGED + "| ke'let | Ke'let | #plural #Genitive | | | |") == 0
+    r = rows(book, "dictionary")[nfd("keˊlet")]
+    assert (r["word"], r["tags"], r["gloss"]) == (nfd("Keˊlet"), "genitive plural", "")
+    capsys.readouterr()
+    for tags, why in (("#plurel", "no tag plurel"), ("#dual #plural", "not both")):
+        assert run(book, "change", batch(book, TAGGED + f"| ke'let | Ke'let | {tags} | | | |"),
+                   "--by", A, "--commit") == 1
+        assert why in capsys.readouterr().out
+
+
+def test_a_tag_alone_is_an_answer_and_is_not_asked_again(book):
+    """A reader's "spirits" is no news of a form the table has as the plural of a spirit."""
+    from harness.rulings import _news, dictionary, meaning, words_pending
+    assert add(book, SPIRITS, TAGGED + "| ke'let | | plural | | | |") == 0
+    assert nfd("keˊlet") not in {r["form"] for r in words_pending(book, ["1-021"])}
+    held = dictionary(book)
+    assert not _news({"meaning": "spirits"}, "ckt", meaning(held, nfd("keˊlet")))
+
+
+def test_a_database_without_the_column_is_read_and_gets_it_with_the_first_tag(book):
+    d = db.home(book)
+    db._sql(d, "alter table dictionary drop column tags; call dolt_commit('-Am', 'as it was');")
+    head = "| form | word | gloss | description | note |\n"
+    has = lambda: "tags" in db._has(d)["dictionary"]
+    assert add(book, SPIRITS, head + "| Ke'let | | a spirit | | |") == 0
+    assert run(book, "change", batch(book, head + "| Ke'let | | spirit | | |"), "--by", A,
+               "--commit") == 0
+    assert db.review(book, "model:c", "dictionary", ["Ke'let"])["committed"]
+    assert db.ratify(book, "dictionary", ["Ke'let"])["committed"]
+    assert rows(book, "dictionary")[nfd("Keˊlet")]["tags"] == "" and not has()
+    assert add(book, TAGGED + "| ke'let | Ke'let | plural | | | |") == 0
+    assert has() and rows(book, "dictionary")[nfd("keˊlet")]["tags"] == "plural"
+    assert run(book, "create", "--commit") == 0
+
+
 def test_the_same_answer_is_one_row_and_a_different_one_is_refused(book, capsys):
     assert add(book, UWELEN) == 0
     assert add(book, UWELEN, by="model:b") == 0

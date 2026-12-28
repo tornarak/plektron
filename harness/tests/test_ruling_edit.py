@@ -53,7 +53,7 @@ def test_each_question_shows_the_places_that_decide_it(book):
     q, = [c for c in got if c["form"] == nfd("Uweˊlen")]
     assert (q["ref"], q["row"]) == ("1-021", "Uwe'len")
     assert any(nfd("Uweˊlen") in p["parts"] for p in q["places"])
-    assert [b["col"] for b in q["boxes"]] == ["lang", "word", "gloss", "description"]
+    assert [b["col"] for b in q["boxes"]] == ["lang", "word", "tags", "gloss", "description"]
 
 
 def test_a_languages_buttons_are_boxes_to_tick(book):
@@ -62,12 +62,45 @@ def test_a_languages_buttons_are_boxes_to_tick(book):
         "line": "mz_1-021_l1", "form": nfd("Uweˊlen"), "lang": "ckt", "by": A, "review": "mz"}}
     for q in (sitting(book, "word").cards("word", 0, 1)[0],
               C.card(C.Book(book), "word", here)):
-        fills = {f["value"]: f["alone"] for f in q["fills"]}
+        fills = {f["value"]: f["alone"] for f in q["fills"]["lang"]}
         assert not fills["ckt"] and not fills["ypk"] and fills["none"] and fills["und"]
     c, _ = screen(book)
     drawn = c.get("/ruling/cards/word").text
-    assert 'role=checkbox aria-checked=false data-fill="ckt"' in drawn
+    assert 'role=checkbox aria-checked=false data-col="lang" data-fill="ckt"' in drawn
+    assert 'data-col="tags" data-fill="plural">#plural' in drawn
     assert 'data-fill="none" data-alone' in drawn
+
+
+def test_every_meaning_the_book_prints_beside_a_word_is_found():
+    from harness.evidence import called
+    def of(text: str) -> dict:
+        ws = text.split()
+        got = called([{"words": ws, "at": [["1-001", 1, "gt", len(ws)]], "sic": {}}],
+                     frozenset({"keˊlet", "yaˊnřa", "kuˊrg̣u", "lɪˊn˙yo", "Kele"}))
+        return {f: [x["text"] for x in xs] for f, xs in got.items()}
+    assert of("spirits called keˊlet (“spirits,” “masters”) or not") == {
+        "keˊlet": ["spirits,", "masters"]}
+    assert of("called “separate spirits” (yaˊnřa) or “separate voices” (keˊlet), so") == {
+        "yaˊnřa": ["separate spirits"], "keˊlet": ["separate voices"]}
+    assert of("is kuˊrg̣u lɪˊn˙yo (“subject to shunning”).") == {
+        "kuˊrg̣u lɪˊn˙yo": ["subject to shunning"]}        # the phrase's, and neither word's
+    for speech in ("said to Kele: “Go away!” and left", "says Kele, “go away! I am",
+                   "came to Kele. “Go away” and left", "says Kele, — “go away!” and left"):
+        assert of(speech) == {}, speech
+    assert of("“Kele keˊlet?” (“You came?”) he") == {"Kele keˊlet": ["You came?"]}
+
+
+def test_a_plural_is_saved_as_its_words(book):
+    from harness.tests.test_rulings_db import SPIRITS, add
+    assert add(book, SPIRITS, "| form | word | gloss | description | note |\n"
+                              "| Ke'let | | a spirit | | |") == 0
+    c = client(book)
+    got = c.post("/ruling/save", json={"kind": "word", "table": "language", "row": "ke'let",
+                                       "answers": [{"table": "dictionary", "row": "ke'let", "set": {
+                                           "word": nfd("Keˊlet"), "tags": "#plural"}}]},
+                 headers={"X-Requested-With": "fetch"}).json()
+    assert got["refused"] == []
+    assert rows(book, "dictionary")[nfd("keˊlet")]["tags"] == "plural"
 
 
 def test_a_word_a_line_end_broke_is_given_as_the_text_joins_it(tmp_path):

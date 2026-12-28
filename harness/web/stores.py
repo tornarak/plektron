@@ -687,7 +687,7 @@ def glosses(root: Path) -> dict[str, str]:
 def _glosses(root: str, _key: bytes) -> dict[str, str]:
     from ..rulings import gloss_line, meaning
     rows = dictionary(Path(root))
-    return {f: gloss_line(m) for f in rows if (m := meaning(rows, f))}
+    return {f: gloss_line(rows, m) for f in rows if (m := meaning(rows, f))}
 
 
 class AddressCollision(ValueError):

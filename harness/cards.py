@@ -28,7 +28,7 @@ _TURNS = {"continues": "runs straight on", "resumes": "runs on, at a new paragra
           "fresh": "nothing runs on"}
 _HYPHENS = {"close": "no hyphen", "keep": "with its hyphen"}
 #: What each box is called.
-BOXES = {"lang": "language", "word": "a spelling of", "gloss": "the book's words for it",
+BOXES = {"lang": "language", "word": "a spelling or form of", "tags": "tags", "gloss": "the book's words for it",
          "description": "what it is", "corrected": "should be", "entity": "entry",
          "part": "not native", "says": "the note", "number": "figure", "pattern": "pattern"}
 #: What a dictionary row holds where the book says nothing of its word.
@@ -191,6 +191,18 @@ def _fills(root: Path) -> list[dict]:
             for c in (*sorted(native_langs(root)), *alone)]
 
 
+#: What a form is most often of its word, whatever the book.
+_COMMON = ("diminutive", "possessive", "singular", "plural")
+
+
+def _tags(root: Path) -> list[dict]:
+    """The tags to tick: the common ones and those the book's dictionary has a use for. Any
+    other is typed (`harness/tags.py`)."""
+    from .tags import TAGS
+    used = {*_COMMON, *(t for r in db.stored(root, "dictionary") for t in r["tags"].split())}
+    return [{"value": t, "label": f"#{t}", "alone": False} for t in TAGS if t in used]
+
+
 def _split(text: str, form: str) -> list[str]:
     """A passage with the form in it, every other piece the form."""
     return re.split(f"({re.escape(form)})", text) if form else [text]
@@ -240,9 +252,12 @@ def _word(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> N
         out["at"] = out["places"][0]["line"] if out["places"] else ""
     # Asked on some pages, its places are those pages' alone.
     out["forms"] = [form] if asked or len(out["places"]) == MOST else []
-    out["fills"] = _fills(root)
+    spelt = asked["spellings"] if asked and "spellings" in asked else [form]
+    out["called"] = book.called(*spelt)
+    out["phrases"] = book.phrases(*spelt)
+    out["fills"] = {"lang": _fills(root), "tags": _tags(root)}
     out["boxes"] = [*_boxes("language", lang or {}, ("lang",)),
-                    *_boxes("dictionary", means or {}, ("word", "gloss", "description"))]
+                    *_boxes("dictionary", means or {}, ("word", "tags", "gloss", "description"))]
     out["name"] = db.row_name(root, "language", {"form": form})
     for b in out["boxes"]:
         b["row"] = out["name"]
@@ -264,7 +279,7 @@ def _here(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> N
         out["strips"] = [f"{line}/{line}"]
     out["boxes"] = _boxes(table, out_row(row), tuple(c for c in settable(table) if c != "note"))
     if table == "language_here":
-        out["fills"] = _fills(book.root)
+        out["fills"] = {"lang": _fills(book.root)}
     if table == "misprint" and row.get("corrected"):
         out["forms"].append(row["corrected"])
 

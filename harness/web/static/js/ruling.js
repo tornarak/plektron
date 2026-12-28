@@ -23,11 +23,13 @@ function trouble(c, m) {
   if (m) say('not saved: see the question', 'bad');
 }
 
-const codes = t => t.value.split(/\s+/).filter(Boolean);
-// Tick a language, or untick it: a word may be of several. What stands alone clears the rest,
-// and any other clears it. A code typed that has no button stays, after those that have.
+const codes = t => t.value.replaceAll('#', '').split(/\s+/).filter(Boolean);
+const boxOf = (c, col) => boxes(c).find(b => b.dataset.col === col);
+// Tick a language or a tag, or untick it: a word may have several. What stands alone clears
+// the rest, and any other clears it. What is typed that has no button stays, after those that
+// have.
 function tick(c, f) {
-  const t = boxes(c).find(b => b.dataset.col === 'lang'), v = f.dataset.fill, fs = all('[data-fill]', c);
+  const col = f.dataset.col, t = boxOf(c, col), v = f.dataset.fill, fs = all(`[data-fill][data-col=${col}]`, c);
   const alone = fs.filter(x => 'alone' in x.dataset).map(x => x.dataset.fill), had = codes(t);
   const now = had.includes(v) ? had.filter(x => x !== v)
     : 'alone' in f.dataset ? [v] : [...had.filter(x => !alone.includes(x)), v];
@@ -40,8 +42,7 @@ function draw() {
   for (const c of all('.card')) {
     c.classList.toggle('at', c === at);
     for (const b of boxes(c)) b.classList.toggle('edited', b.value !== b.dataset.text);
-    const lang = boxes(c).find(b => b.dataset.col === 'lang');
-    for (const f of all('[data-fill]', c)) f.setAttribute('aria-checked', codes(lang).includes(f.dataset.fill));
+    for (const f of all('[data-fill]', c)) f.setAttribute('aria-checked', codes(boxOf(c, f.dataset.col)).includes(f.dataset.fill));
   }
   let sum = 0;
   for (const s of lists) {
@@ -252,7 +253,7 @@ const lit = window.Highlight && CSS.highlights ? new Highlight() : null;
 if (lit) CSS.highlights.set('offered', lit);
 let offered = null, going = 0;
 
-const glossOf = c => c && boxes(c).find(b => b.dataset.col === 'gloss');
+const glossOf = c => c && boxOf(c, 'gloss');
 const excerptOf = n => {
   const x = (n instanceof Element ? n : n && n.parentElement)?.closest('.places li > span, .where li > span');
   return x && glossOf(x.closest('.card')) ? x : null;
@@ -314,7 +315,7 @@ function withdraw() { clearTimeout(going); going = 0; offered = null; offer.hidd
 function leave() { if (offered && !going) going = setTimeout(withdraw, 350); }
 function propose(got, e, chosen) {
   clearTimeout(going); going = 0;
-  const c = got.x.closest('.card'), text = wordsOf(got.range, c);
+  const c = got.x.closest('.card'), text = got.text || wordsOf(got.range, c);
   if (!text) { withdraw(); return; }
   if (offered && offered.text === text && offered.c === c && offered.chosen === chosen) return;
   const has = glossOf(c).value.trim();
@@ -377,6 +378,11 @@ document.addEventListener('click', e => {
   if ('answer' in b.dataset) press(c, b);
   if ('dismiss' in b.dataset) dismiss(c);
   if ('fill' in b.dataset) tick(c, b);
+  if ('call' in b.dataset) {
+    const has = glossOf(c).value.trim(), text = b.dataset.call;
+    if (!has || has === text) put(c, text);
+    else { const range = document.createRange(); range.selectNodeContents(b); propose({range, x: b, text}, null, false); }
+  }
   if (b.dataset.act === 'note') { c.querySelector('.more').hidden = false; note(c).focus(); }
 });
 for (const b of all('#show button')) b.addEventListener('click', () => {

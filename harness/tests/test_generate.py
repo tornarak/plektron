@@ -1468,7 +1468,8 @@ def ruled(root, table: str, *rows: str, by: str = "model:a", status: str = "",
           note: str = "") -> None:
     """One table of a fixture's rulings, whole: each row its key and answer cells. A model's
     row, `proposed`, has been read over by a coordinator. Held to what the database would
-    take, which the fixture has none of (`conftest.RULED`)."""
+    take, which the fixture has none of (`conftest.RULED`). A dictionary row may leave out
+    its `tags`."""
     from conftest import RULED
 
     from harness import rulings, rulings_db
@@ -1476,7 +1477,10 @@ def ruled(root, table: str, *rows: str, by: str = "model:a", status: str = "",
     cols = rulings_db.columns(table)
     status = status or ("ratified" if by == "ed" else "proposed")
     tail = [by, {"ratified": "ed", "proposed": "model:c"}.get(status, status), note]
-    got = [dict(zip(cols, [nfd(c.strip()) for c in [*r.split("|"), *tail]], strict=True))
+    def cells(row: str) -> list[str]:
+        out = row.split("|")
+        return [*out[:2], "", *out[2:]] if table == "dictionary" and len(out) == 4 else out
+    got = [dict(zip(cols, [nfd(c.strip()) for c in [*cells(r), *tail]], strict=True))
            for r in rows]
     for r in got:
         rulings.check_row(table, table, r)

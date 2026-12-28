@@ -17,8 +17,12 @@
 {# What the language table says the form means (`_reading`): the book's words in quotes,
    then the note on them. Tagged `#llm` whatever its row's rank, since nobody proofreads
    them. #}
-{% if reading %}
-<div class='gloss reading'>{% if reading.gloss %}“{{ reading.gloss }}”{% endif %}
+{% if reading or tags %}
+<div class='gloss reading'>{% if tags %}{{ tags }}{% if word %} of {% if word_carded %}<a class='tier1 lex'
+data-key='{{ word }}' href='{{ base }}/{{ addr.lexicon(word) }}'>{{ word }}</a>{% else %}<span
+class='tier1'>{{ word }}</span>{% endif %}{% if word_means %} ({{ word_means }}){% endif %}{% endif %}
+{%- if reading.gloss or reading.note %}: {% endif %}{% endif %}
+{%- if reading.gloss %}“{{ reading.gloss }}”{% endif %}
 {%- if reading.gloss and reading.note %} — {% endif %}{{ reading.note }}
 <span class='resp' title="a model's reading of the page, checked by no one">#llm</span></div>
 {% endif %}
@@ -27,12 +31,17 @@
 <div class='meta'>names {% for n in names %}<a class='rs ent' data-ref='{{ n.id }}'
 href='{{ n.url }}'>{{ n.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</div>
 {% endif %}
-{% if word %}
+{% if word and not tags %}
 <div class='meta'>another spelling of <a class='tier1 lex' data-key='{{ word }}'
 href='{{ base }}/{{ addr.lexicon(word) }}'>{{ word }}</a></div>
 {% endif %}
 {% if spellings %}
 <div class='meta'>also spelled {% for f in spellings %}<a class='tier1 lex'
+data-key='{{ f }}' href='{{ base }}/{{ addr.lexicon(f) }}'>{{ f }}</a>
+{%- if not loop.last %}, {% endif %}{% endfor %}</div>
+{% endif %}
+{% if forms %}
+<div class='meta'>{% for t, f in forms %}{{ t }} <a class='tier1 lex'
 data-key='{{ f }}' href='{{ base }}/{{ addr.lexicon(f) }}'>{{ f }}</a>
 {%- if not loop.last %}, {% endif %}{% endfor %}</div>
 {% endif %}

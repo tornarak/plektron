@@ -1858,6 +1858,24 @@ def test_the_language_tables_reading_reaches_the_card_as_a_models(server):
     assert "“bay”" in spelt and "another spelling of" in spelt
 
 
+def test_a_plural_says_of_which_word_and_what_that_means(server):
+    """`#plural` in the table, "plural of X (what X means)" to a reader: no click needed."""
+    from harness.web import stores
+    base, root = server
+    _gt(root, "1-042", ["south of Kuluˊči Bay lies the", "Kuluˊčɪt and Kuluˊčet shore"])
+    ruled(root, "language", *(f"{f} | ckt" for f in ("Kuluˊči", "Kuluˊčɪt", "Kuluˊčet")))
+    ruled(root, "dictionary", "Kuluˊči | | bay |", "Kuluˊčɪt | Kuluˊči | plural | |",
+          "Kuluˊčet | | #plural | the bays |")
+    of = lambda f: unicodedata.normalize("NFC", get(base + "/partial" + lex(f)))
+    many, one = of("Kuluˊčɪt"), of("Kuluˊči")
+    assert "plural of" in many and "(“bay”)" in many and "another spelling" not in many
+    assert "plural <a" in one and "also spelled" not in one
+    assert "plural: “the bays”" in " ".join(of("Kuluˊčet").split())
+    hover = {unicodedata.normalize("NFC", f): unicodedata.normalize("NFC", s)
+             for f, s in stores.glosses(root).items()}
+    assert hover["Kuluˊčɪt"] == "plural of Kuluˊči (“bay”)"
+
+
 def test_a_noted_form_this_book_never_prints_has_the_other_books_meaning(tmp_path):
     """The notes are the workspace's, so `Toy` has a card in every book of it."""
     from harness.web import edition, stores

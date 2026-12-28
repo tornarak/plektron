@@ -2765,7 +2765,11 @@ dictionary would (the editor, 2026-12-27), from what the page says
 round the form: whose self-name, which month, a man's name, a root. Meanings the book gives
 in different places are summed up there, not strung together in `gloss`. Where the gloss
 suffices it is blank, except that a Russian gloss always takes its English there,
-the editor reading no Russian. A form is **glossed** when either is filled. The dog-driving
+the editor reading no Russian. A form is **glossed** when either is filled. **A plural, a genitive and the like is filed under
+its word with a tag** (`tags`, from `harness/tags.py`; the editor, 2026-12-27), and the page
+says the rest, "plural of êˊtɪn (“owner”)", what the word means with it, so that nobody has to go
+and look. Its own cells then hold only a meaning beyond that. A tag is about the native form
+and the book must show it: neither an ending nor the case of a Russian gloss does. The dog-driving
 calls of 1-147 (`Ho`, `Tax`), English words elsewhere, have a meaning here and their
 language only in `rulings/language_here`.
 

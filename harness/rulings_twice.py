@@ -26,7 +26,7 @@ from .readings import drawn_at
 #: Each word ruled twice: its two rulings. Tracked, since the first is written over when the
 #: editor answers.
 STORE = "data/rulings_twice.json"
-_SAID = ("lang", "word", "gloss", "description")
+_SAID = ("lang", "word", "tags", "gloss", "description")
 
 
 def load(root: Path) -> dict[str, dict]:
@@ -87,7 +87,7 @@ def differ(first: dict, second: dict) -> list[str]:
     """In what two rulings of one word are two answers. How each describes it is not one."""
     def words(s: str) -> str:
         return " ".join(re.findall(r"\w+", s.casefold()))
-    out = [c for c in ("lang", "word") if {*first[c].split()} != {*second[c].split()}]
+    out = [c for c in ("lang", "word", "tags") if {*first[c].split()} != {*second[c].split()}]
     a, b = words(first["gloss"]), words(second["gloss"])
     if bool(a) != bool(b) or (a not in b and b not in a):
         out.append("gloss")

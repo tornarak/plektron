@@ -73,10 +73,13 @@ Which language each native form is in, wherever this book prints it. `lang` is a
 `und` where the book names no language for it; `mul` for a word used across the region's
 languages and owned by none; `none` for a form that is not foreign at all. `note` quotes
 what decided it."""),
-    "dictionary": Table(("form",), ("word", "gloss", "description"), """\
+    "dictionary": Table(("form",), ("word", "tags", "gloss", "description"), """\
 # Dictionary: what each form means
 
-`word` is blank, or names the form this one is a spelling of, whose own `word` is blank.
+`word` is blank, or names the form this one is of, whose own `word` is blank: a spelling of
+it, or where `tags` says so its `plural`, its `genitive` (`harness/tags.py`), which the page
+then says for itself, with what the word means. `tags` stands alone where the book has no
+such word. `gloss` of a tagged form is only what it means beyond that.
 `gloss` is what the page prints for the form, in the book's own words; `description` says
 what the form is, in the row-writer's. A spelling with neither has its word's."""),
     "language_here": Table(("line", "form"), ("lang",), """\
@@ -232,6 +235,9 @@ _REVIEWS = f"review in ('{UNREAD}','ed') or review like 'model:_%'"
 #: coordinator had read every round. Its commit is where `log` changes from one to the other.
 _BEFORE = {"ratified": "ed", "proposed": "model:claude-opus-5-5"}
 _CHANGED = "review in place of status: who has read each row over"
+#: Columns added since, a table's each: `(table, column, the one it follows)`. A database
+#: without one is read as saying nothing there, and gets it with the first row that does.
+_ADDED = (("dictionary", "tags", "word"),)
 
 
 def _bring_up(d: Path) -> None:
@@ -252,6 +258,23 @@ def _bring_up(d: Path) -> None:
                 for c in ("checked_by", "rows_read", "rows_changed")]
         _sql(d, "\n".join([*sql, f"call dolt_commit('-Am', {_q(_CHANGED)});"]))
     _sql(d, "drop table if exists `written`;")      # what each file last held, while there were
+    has = _has(d)
+    for t, c, after in _ADDED:
+        if t in has and c not in has[t]:
+            _sql(d, f"alter table `{t}` add column `{c}` varchar(255) not null default '' "
+                    f"after `{after}`; call dolt_commit('-Am', {_q(f'{t}: a column for {c}')});")
+
+
+def _has(d: Path) -> dict[str, set[str]]:
+    """Each table's columns, as the database has them."""
+    out: dict[str, set[str]] = {}
+    for r in _sql(d, _COLUMNS):
+        out.setdefault(r["t"], set()).add(r["c"])
+    return out
+
+
+_COLUMNS = ("select table_name as t, column_name as c from information_schema.columns "
+            "where table_schema = database();")
 
 
 def _schema() -> str:
@@ -260,7 +283,9 @@ def _schema() -> str:
         cols = ["book varchar(60) not null"]
         cols += [f"`{c}` varchar(255) not null" for c in t.key]
         for c in t.answer:
-            cols.append("word varchar(255)" if c == "word" else f"`{c}` text not null")
+            cols.append("word varchar(255)" if c == "word" else
+                        f"`{c}` varchar(255) not null default ''"
+                        if (name, c) in {a[:2] for a in _ADDED} else f"`{c}` text not null")
         cols += ["`by` varchar(80) not null",
                  f"review varchar(80) not null default '{UNREAD}'", "note text not null",
                  f"primary key (book, {', '.join(t.key)})",
@@ -531,7 +556,7 @@ class Copy:
     token: bytes
     rows: dict[tuple[str, str], list[dict]]              # by table and book, in order
     rounds: list[dict]
-    #: The tables this database was made before.
+    #: The tables this database was made before, and the columns, `dictionary.tags`.
     lacks: frozenset[str] = frozenset()
     digests: dict[tuple[str, str], bytes] = field(default_factory=dict)
 
@@ -560,19 +585,25 @@ def token(root: Path) -> bytes | None:
 def _take(d: Path) -> Copy:
     """The whole database as it stands. The caller holds it (`_alone`)."""
     token = _token(d) or b""
+    late: set[tuple[str, str]] = set()
+
     def ask(tables: list[str]) -> list[list[dict]]:
         return _answers(d, "\n".join(
-            [*(f"select {', '.join(f'`{c}`' for c in ('book', *columns(t)))} from `{t}`;"
-               for t in tables), "select * from `round` order by id;"]))
+            [*(f"select {', '.join(f'`{c}`' for c in ('book', *columns(t)) if (t, c) not in late)}"
+               f" from `{t}`;" for t in tables), "select * from `round` order by id;"]))
     asked = list(TABLES)
     try:
         try:
             got = ask(asked)
         except DbError:
-            # One made before there were doubts has none, and gets the table with its first.
-            if DOUBT in {n for r in _sql(d, "show tables;") for n in r.values()}:
+            # One made before there were doubts has none, and gets the table with its first;
+            # so with a column.
+            has = _has(d)
+            late |= {(t, c) for t, c, _ in _ADDED if c not in has.get(t, {c})}
+            if DOUBT not in has:
+                asked.remove(DOUBT)
+            elif not late:
                 raise
-            asked.remove(DOUBT)
             got = ask(asked)
     except DbError as e:
         raise DbError(f"{e}: `harness ruling create --commit` brings an older database up to "
@@ -585,7 +616,7 @@ def _take(d: Path) -> Copy:
     for (table, _), part in rows.items():
         part.sort(key=lambda r, t=table: _order(t, r))
     return Copy(token, rows, [{c: r.get(c, "") for c in _ROUND} for r in got[-1]],
-                frozenset(TABLES) - {*asked})
+                frozenset(TABLES) - {*asked} | {f"{t}.{c}" for t, c in late})
 
 
 def _fresh(d: Path) -> Copy:
@@ -939,16 +970,18 @@ def _bad_words(rows: dict[tuple, dict], touched: set[tuple],
         head = rows.get((r["word"],))
         if ruled is not None and r["form"] not in ruled:
             out[k] = "no language is ruled for it in this book: rule that first"
-        elif not (r["word"] or r["gloss"] or r["description"] or r["note"]
+        elif not (r["word"] or r["tags"] or r["gloss"] or r["description"] or r["note"]
                   or r["form"] in named):
-            out[k] = ("the row says nothing: give a word, a gloss or a description, or, where "
-                      "the book says nothing of the word, a note of what it does say")
+            out[k] = ("the row says nothing: give a word, a tag, a gloss or a description, or, "
+                      "where the book says nothing of the word, a note of what it does say")
         elif r["word"] == r["form"]:
             out[k] = "its word is itself: leave word blank"
         elif r["word"] and head is None:
             out[k] = f"its word {r['word']} has no row here: add it in the same batch"
         elif head and head["word"]:
-            out[k] = f"its word {r['word']} is itself a spelling of {head['word']}: name that"
+            out[k] = (f"its word {r['word']} is itself a spelling of {head['word']}"
+                      f"{', its ' + head['tags'] if head['tags'] else ''}: name that"
+                      f"{', with its tags' if head['tags'] else ''}")
         elif r["word"] and r["form"] in named:
             out[k] = "other forms name it as their word, so it cannot be a spelling"
     return out
@@ -1064,12 +1097,17 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
         if by == "ed":
             sql += _settled(c, root, {(t, row_name(root, t, after[t][k]))
                                       for t in asked for k in touched[t]})
+        more: set[str] = set()                      # columns the database is to get first
         for t in asked:
             new = [after[t][k] for k, there in touched[t].items() if not there]
             old = [after[t][k] for k, there in touched[t].items() if there]
             rep["new"] += len(new)
             rep["changed"] += len(old)
-            sql += _insert(t, new) + [_update(t, r) for r in old]
+            late = _late(c, t, [*new, *old])
+            more |= {x for x in c.lacks if x.startswith(f"{t}.")} - {f"{t}.{x}" for x in late}
+            sql += _insert(t, new, late) + [_update(t, r, late) for r in old]
+        if commit and sql and not errors and more:
+            _bring_up(d)
         if commit and sql and not errors and c.lacks & {*asked}:
             _sql(d, _schema())
         if new_forms := [k[0] for k, there in touched.get("language", {}).items() if not there]:
@@ -1165,9 +1203,15 @@ def named(root: Path, table: str, rows: list[dict]) -> list[dict]:
     return [{"row": row_name(root, table, r), **r} for r in rows]
 
 
-def _insert(table: str, rows: list[dict]) -> list[str]:
+def _late(c: Copy, table: str, rows: list[dict]) -> frozenset[str]:
+    """The columns this database lacks and none of these rows has a use for: not written."""
+    return frozenset(x for t, x, _ in _ADDED if t == table and f"{t}.{x}" in c.lacks
+                     and not any(r.get(x) for r in rows))
+
+
+def _insert(table: str, rows: list[dict], late: frozenset[str] = frozenset()) -> list[str]:
     """The words before their spellings, which the database checks point at a row."""
-    cols, out = ("book", *columns(table)), []
+    cols, out = tuple(x for x in ("book", *columns(table)) if x not in late), []
     for some in ([r for r in rows if not r.get("word")], [r for r in rows if r.get("word")]):
         for i in range(0, len(some), 500):
             vals = ",\n".join("(" + ", ".join(_q(_cell(c, r[c])) for c in cols) + ")"
@@ -1185,9 +1229,9 @@ def _where(table: str, r: dict) -> str:
     return " and ".join(f"`{c}` = {_q(r[c])}" for c in ("book", *TABLES[table].key))
 
 
-def _update(table: str, r: dict) -> str:
+def _update(table: str, r: dict, late: frozenset[str] = frozenset()) -> str:
     sets = ", ".join(f"`{c}` = {_q(_cell(c, r[c]))}"
-                     for c in (*TABLES[table].answer, *_SHARED))
+                     for c in (*TABLES[table].answer, *_SHARED) if c not in late)
     return f"update `{table}` set {sets} where {_where(table, r)};"
 
 
@@ -1223,7 +1267,7 @@ def ratify(root: Path, table: str, names: list[str], commit: bool = True) -> dic
         rows = [{**r, "review": "ed"} for r in rows if r["review"] != "ed"]
         done = bool(commit and (rows or doubts) and not errors)
         if done:
-            _sql(d, _commit([*doubts, *(_update(table, r) for r in rows)],
+            _sql(d, _commit([*doubts, *(_update(table, r, _late(c, table, rows)) for r in rows)],
                             f"ratify {layout.stem(root)} {table} {len(rows)}", "ed"))
             _reread(d)
     return {"ratified": len(rows), "errors": errors, "committed": done}
@@ -1233,11 +1277,12 @@ def review(root: Path, by: str, table: str, names: list[str], commit: bool = Tru
     """Mark the rows named as read over by `by`, a coordinator (`read_over`). One the editor
     has ratified stays theirs."""
     with _alone(root) as d:
-        rows, errors = _named(_fresh(d), root, table, names)
+        c = _fresh(d)
+        rows, errors = _named(c, root, table, names)
         rows = [{**r, "review": by} for r in rows if r["review"] not in ("ed", by)]
         done = bool(commit and rows and not errors)
         if done:
-            _sql(d, _commit([_update(table, r) for r in rows],
+            _sql(d, _commit([_update(table, r, _late(c, table, rows)) for r in rows],
                             f"review {layout.stem(root)} {table} {len(rows)}", by))
             _reread(d)
     return {"reviewed": len(rows), "errors": errors, "committed": done}

@@ -193,30 +193,44 @@ def short(kind: str, r: dict, root: Path) -> dict:
         return {k: v for k, v in r.items() if k not in ("refs", "milestone")}
     return {"row": r["row"], "form": r["form"], "ref": r["ref"], "count": r["count"],
             "wants": "language" if not r["lang"] else
-                     "meaning" if not (r["gloss"] or r["description"]) else "a second look",
-            "lang": r["lang"], "gloss": keyed(r["gloss"], root),
+                     "meaning" if not (r["tags"] or r["gloss"] or r["description"]) else
+                     "a second look",
+            "lang": r["lang"], "tags": r["tags"], "gloss": keyed(r["gloss"], root),
             "spellings": " ".join(key_of(f, root) or f for f in r["spellings"][1:])}
 
 
 
+def _pages_of(said: dict) -> str:
+    return " ".join(dict.fromkeys(p for p, _ in said["at"]))
+
+
 def full(kind: str, rows: list[dict], root: Path) -> list[dict]:
     """The questions as an agent is handed them: every form named by its key, and each word
-    with every line it stands on and the dictionary words spelt much like it."""
+    with every line it stands on, what the whole book sets beside it in quotation marks
+    (`called`) or beside a phrase it is in (`phrases`), and the dictionary words spelt much
+    like it."""
     if kind != "word":
         return [short(kind, r, root) for r in rows]
+    from .evidence import Book
     from .names import key_of, keyed
     from .rulings import alike
+    book = Book(root)
     near = alike(root, [r["form"] for r in rows])
     def key(f: str) -> str:
         return key_of(f, root) or ""
     return [{
         "key": key(r["form"]), "form": r["form"], "lang": r["lang"],
-        "note": keyed(r["note"], root), "gloss": keyed(r["gloss"], root),
+        "note": keyed(r["note"], root), "tags": r["tags"], "gloss": keyed(r["gloss"], root),
         "description": keyed(r["description"], root),
         "spellings": [f"{f} {{{key(f)}}}" for f in r["spellings"]],
         "occurrences": [
             {**o, "text": keyed(o["text"], root), "spelling": key(o["spelling"]),
              "said": "; ".join(f"{f}: {keyed(v, root)}" for f, v in o["said"].items())}
             for o in r["occurrences"]],
+        "called": [{"gloss": keyed(x["text"], root), "pages": _pages_of(x)}
+                   for x in book.called(*r["spellings"])],
+        "phrases": [{"key": " ".join(map(key, x["form"].split())),
+                     "gloss": keyed(x["text"], root), "pages": _pages_of(x)}
+                    for x in book.phrases(*r["spellings"])],
         "alike": [{"key": key(n["form"]), **n} for n in near.get(r["form"], [])],
     } for r in rows]

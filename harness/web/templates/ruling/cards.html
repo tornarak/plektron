@@ -14,6 +14,9 @@
 <ul class="places{{ ' set' if c.lines }}">
 {% for p in c.places %}<li>{% if p.ref %}<a href="{{ reading }}/page/{{ p.ref }}{% if p.line is number %}#l-{{ p.ref }}-{{ p.line }}{% endif %}" target=_blank>{{ p.ref }}</a> {% endif %}<span>{% for t in p.parts %}{% if loop.index0 % 2 %}<b>{{ t }}</b>{% else %}{{ t }}{% endif %}{% endfor %}{% if p.label %} <i>spelled {{ p.label }}</i>{% endif %}</span></li>
 {% endfor %}</ul>
+{% macro calls(said) %}{% for x in said %}<button type=button data-call="{{ x.text }}">“{{ x.text }}”</button> {% for ref, line in x.at[:3] %}<a href="{{ reading }}/page/{{ ref }}{% if line is number %}#l-{{ ref }}-{{ line }}{% endif %}" target=_blank>{{ ref }}</a>{{ ' ' if not loop.last }}{% endfor %}{{ ' · ' if not loop.last }}{% endfor %}{% endmacro %}
+{% if c.called %}<div class=called>the book calls it: {{ calls(c.called) }}</div>{% endif %}
+{% for x in c.phrases or () %}<div class=called>the phrase <b>{{ x.form }}</b> is “{{ x.text }}” <a href="{{ reading }}/page/{{ x.at[0][0] }}" target=_blank>{{ x.at[0][0] }}</a></div>{% endfor %}
 {% for s in c.strips %}<img class=crop loading=lazy src="{{ base }}/strip/{{ s }}" alt="scan">
 {% endfor %}
 {% for f in c.facts %}<div class=fact>{{ f }}</div>{% endfor %}
@@ -25,8 +28,8 @@
 </div>
 {% if c.boxes %}<div class=boxes>
 {% for b in c.boxes %}<label><span>{{ b.label }}</span>
-<textarea rows=1 class="box{{ ' short' if b.col in ('lang', 'part', 'number') }}" spellcheck=false autocomplete=off data-table="{{ b.table }}" data-row="{{ b.row or c.row }}" data-col="{{ b.col }}" data-text="{{ b.value }}"></textarea>
-{% if b.col == 'lang' and c.fills %}<span class=fills>{% for f in c.fills %}<button type=button role=checkbox aria-checked=false data-fill="{{ f.value }}"{% if f.alone %} data-alone{% endif %}>{{ f.label }}</button>
+<textarea rows=1 class="box{{ ' short' if b.col in ('lang', 'tags', 'part', 'number') }}" spellcheck=false autocomplete=off data-table="{{ b.table }}" data-row="{{ b.row or c.row }}" data-col="{{ b.col }}" data-text="{{ b.value }}"></textarea>
+{% if c.fills and c.fills[b.col] %}<span class=fills>{% for f in c.fills[b.col] %}<button type=button role=checkbox aria-checked=false data-col="{{ b.col }}" data-fill="{{ f.value }}"{% if f.alone %} data-alone{% endif %}>{{ f.label }}</button>
 {% endfor %}</span>{% endif %}</label>
 {% endfor %}</div>{% endif %}
 <div class=trouble role=alert hidden></div>

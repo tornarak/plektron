@@ -45,6 +45,7 @@ from typing import NamedTuple
 from .langs import LANGS
 from .reference_patterns import Patterns, compiled, incomplete, why_not
 from .refs import norm_ref, ref_of_line
+from .tags import tidy
 
 #: The workspace's directory the database is in.
 DIR = "rulings"
@@ -518,6 +519,11 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
             raise no(f"line {r[c]!r} does not say its page")
     if "lang" in r:
         r["lang"] = _lang_row(where, r["form"], r["lang"])
+    elif table == "dictionary":
+        try:
+            r["tags"] = tidy(r["tags"])
+        except ValueError as e:
+            raise no(str(e)) from e
     elif table == "compound":
         try:
             native_part(r["form"], r["part"])
@@ -638,11 +644,13 @@ class Meaning(NamedTuple):
     word: str
     gloss: str
     description: str
+    #: What it is of its word, or, with no `word`, by itself: `plural` (`harness/tags.py`).
+    tags: str = ""
 
 
 def dictionary(root: Path = Path(".")) -> dict[str, Meaning]:
     """`{form: Meaning}` from `rulings/dictionary`."""
-    return {r["form"]: Meaning(r["form"], r["word"], r["gloss"], r["description"])
+    return {r["form"]: Meaning(r["form"], r["word"], r["gloss"], r["description"], r["tags"])
             for r in stored(root, "dictionary")}
 
 
@@ -654,19 +662,37 @@ def headword(rows: dict[str, Meaning], form: str) -> str:
 
 def meaning(rows: dict[str, Meaning], form: str) -> Meaning | None:
     """The row whose cells say what `form` means: its own, what the page printed for this
-    spelling, else its word's; None where neither says anything."""
+    spelling, else its word's; None where neither says anything. **A plural is not its
+    word's meaning**: a tagged form with no cells of its own takes those of another spelling
+    of it (`KEˊLET`, `keˊlet`), and is its own row where there is none (`gloss_line`)."""
     r = rows.get(form)
-    for c in (r, rows.get(r.word) if r and r.word else None):
-        if c is not None and (c.gloss or c.description):
-            return c
-    return None
+    if r is None or r.gloss or r.description:
+        return r
+    if r.tags:
+        return next((x for x in rows.values() if r.word and (x.word, x.tags) == (r.word, r.tags)
+                     and (x.gloss or x.description)), r)
+    head = rows.get(r.word)
+    return head if head is not None and (head.gloss or head.description or head.tags) else None
 
 
-def gloss_line(row: Meaning) -> str:
-    """What a form means, in one line, for a reader: the book's words in curly
-    quotes, then the description. Both are `#llm`; the line is a reading."""
+def _said(row: Meaning) -> str:
     return " — ".join(p for p in (f"“{row.gloss}”" if row.gloss else "",
                                   row.description) if p)
+
+
+def gloss_line(rows: dict[str, Meaning], row: Meaning) -> str:
+    """What a form means, in one line, for a reader: the book's words in curly quotes, then
+    the description. A tagged form says first what it is of which word, **and what that word
+    means**, so that nobody has to go and look: "plural of êˊtɪn (“owner”)". Both are `#llm`;
+    the line is a reading."""
+    own = _said(row)
+    if not row.tags:
+        return own
+    head = rows.get(row.word)
+    of = f"{row.tags} of {row.word}" if row.word else row.tags
+    if head is not None and (means := _said(head)):
+        of += f" ({means})"
+    return f"{of}: {own}" if own else of
 
 
 def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
@@ -793,8 +819,7 @@ def words_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
     rows = {r["form"]: r for r in stored(root, "language")}
     here = {(r["line"], r["form"]): r for r in stored(root, "language_here")}
     aliases = alias_langs(alias_index(load(root)))
-    held = {r["form"]: Meaning(r["form"], r["word"], r["gloss"], r["description"])
-            for r in stored(root, "dictionary")}
+    held = dictionary(root)
     # Somebody has looked, and the book says nothing of these.
     silent = {r["form"]: held[r["form"]] for r in stored(root, "dictionary")
               if r["note"] and not r["word"]}
@@ -826,6 +851,7 @@ def words_pending(root: Path, refs: list[str], tick=None) -> list[dict]:
         m = meaning(held, head) if r else None
         w = out.setdefault(head, {
             "form": head, "lang": r["lang"] if r else "", "note": r["note"] if r else "",
+            "tags": m.tags if m else "",
             "gloss": m.gloss if m else "", "description": m.description if m else "",
             "spellings": [], "occurrences": []})
         w["spellings"].append(form)
@@ -841,6 +867,8 @@ def _news(said: dict[str, str] | None, lang: str, held: Meaning) -> bool:
         return False
     if set(said.get("language", "").split()) - set(lang.split()):
         return True
+    if held.tags and not (held.gloss or held.description):    # "spirits", of a word "spirit"
+        return False
     have = set(re.findall(r"\w+", _norm(f"{held.gloss} {held.description}")))
     return any(w not in have for f in ("meaning", "breakdown")
                for w in re.findall(r"\w+", _norm(said.get(f, ""))))

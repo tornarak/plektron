@@ -61,7 +61,11 @@ the page where the word is first used. Read any page you need, as the edition se
 Pages are refs (`1-038`), without the book's name. To find where the book says something,
 search its finished text: `text grep "PATTERN" --root …`, a native word in it by its `{key}`.
 
-Your batch has a word's lines on the pages of the round. Where it stands elsewhere in the
+Your batch has a word's lines on the pages of the round, and under `called` every meaning the
+whole book sets beside it in quotation marks, with the pages: **none of them is left out** of
+what your row says, unless it is of another word. `phrases` has the translated phrases it
+stands in, each wanting a row of its own. A meaning given without quotation marks is on
+neither list. Where it stands elsewhere in the
 book, by its key:
 
     uv run harness reading lookup "{Uwe'len}" --context 2 --root jesup/bogoras-chukchi
@@ -200,7 +204,7 @@ is what a reader meeting the bare form needs and the gloss alone does not give:
   `a dog-driving call`, `the fifth month of the Chukchee year`;
 - what a literal gloss means: `eñeˊñɪlɪn`, `having eˊñeñ`, is `shaman`;
 - whose word it is, or which form of it: `the female pronunciation of
-  Ñauʟoˊo-tɵˊmg̣ɪn`, `a root, the same as liñ`, `the plural of yuk`;
+  Ñauʟoˊo-tɵˊmg̣ɪn`, `a root, the same as liñ`; a plural or a case is a tag, below;
 - what the gloss leaves to its context: `Imlɪˊrɪlɪn` — `[month] of the waters`
   needs `the fifth month of the Chukchee year`; `Keliˊlhu`, with no gloss, is `a
   man-eating beast of legend`.
@@ -231,10 +235,29 @@ words that mean the same:
   table holds it.
 
 Two forms the page says only *mean* the same (`Leˊutti` and `Naˊs˙kut`, both
-"Heads") are two words: each gets its own gloss, never a `word`. A different
-grammatical form of a native word (a plural, a case) is a word of its own unless
-the page treats the two as one. **The headword names an existing row whose own
-`word` is blank**: pick the spelling the book uses most, or the one it glosses.
+"Heads") are two words: each gets its own gloss, never a `word`. **The headword names an
+existing row whose own `word` is blank**: pick the spelling the book uses most, or the one it glosses.
+
+**A plural, a case, a possessive or a diminutive is filed under its word with a tag** (the
+editor, 2026-12-27): `keˊlet` has `keˊlᴇ` for its `word` and `#plural` for its `tags`, and
+the page says "plural of keˊlᴇ" and what keˊlᴇ means by itself. `gloss` and `description`
+are blank, but where the book gives it a meaning beyond that: `ireˊlɪt`, `#plural` of
+`ireˊlɪn` "host of the race", is `“racers” or “masters of the race”`.
+
+- **The book must show it**: it says so, or translates the one form as one and the other as
+  many. An ending never does by itself (`Čaˊan` is a river, `čaˊat` a lasso).
+- **The tag is the native form's, never its translation's.** A Russian gloss stands in
+  whatever case its sentence wants (`та́н̀ӈыт`, «таньгами»): that is no tag, and no
+  remark in `description` either.
+- The word is the plainer form. Where the book explains only the plural, that is the word, and
+  the other is its `#singular`. Where the book has no such word, `word` is blank and the tag
+  stands alone.
+- A second spelling of a plural is filed as the first is, under the same word with the same tag.
+- Several may stand together (`#genitive #plural`). They are: `diminutive` `augmentative`
+  `possessive` `nominative` `absolutive` `ergative` `accusative` `genitive` `partitive`
+  `dative` `allative` `ablative` `locative` `instrumental` `comitative` `essive`
+  `vocative` `singular` `dual` `plural`.
+
 **A capitalised form with a sense of its own says it**, tied to its word all the same:
 `Eˊñeñ`, of the word `eˊñeñ`, is `God (of Christianity)`. Otherwise give the variant's row
 only `word`; its gloss is the headword's, and the headword's row carries the gloss. Where you name a word, put the evidence in the
@@ -301,10 +324,11 @@ its tables; leave out a table you have no row for:
     |---|---|---|
     | c^au'c^u | ckt | "the Chukchee word" |
 
-    | form | word | gloss | description | note |
-    |---|---|---|---|---|
-    | c^au'c^u |  | rich in reindeer |  |  |
-    | Kuku'lpi_n | Kuku'lpin |  |  |  |
+    | form | word | tags | gloss | description | note |
+    |---|---|---|---|---|---|
+    | c^au'c^u |  |  | rich in reindeer |  |  |
+    | Kuku'lpi_n | Kuku'lpin |  |  |  |  |
+    | ke'let | ke'le_ | #plural |  |  |  |
 
     | line | form | lang | note |
     |---|---|---|---|
