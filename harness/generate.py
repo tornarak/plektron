@@ -735,8 +735,7 @@ def _require(ref: str, root: Path) -> None:
         raise Unready(
             f"{ref}: no gt/zones/ — the paragraph boundaries are the human zone "
             f"labels, and a prediction is not one. Key the page in `harness zones edit`, "
-            f"or `harness zones publish` its reviewed bands where the text's "
-            f"`zones_publish` allows it")
+            f"or `harness zones accept` an agent's review of it")
 
 
 def _bands(ref: str, root: Path) -> list[dict]:

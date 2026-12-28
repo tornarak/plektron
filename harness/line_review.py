@@ -36,10 +36,10 @@ def _box(e: dict, size: tuple[int, int]) -> list[int] | None:
     return got if 0 <= x0 < x1 <= size[0] and 0 <= y0 < y1 <= size[1] else None
 
 
-def rows(ref: str, edits: list[tuple[int, dict]], lines: list[dict], root: Path, ink
-         ) -> tuple[list[dict], list[dict], list[str]]:
+def rows(ref: str, edits: list[tuple[int, dict]], lines: list[dict], root: Path, ink,
+         free: frozenset[int] = frozenset()) -> tuple[list[dict], list[dict], list[str]]:
     """`(fixes, omissions, errors)` for the line edits, each `(its place in the verdict, the
-    edit)`. `lines` are the page's as the reviewer saw them and `ink` its scan's mask."""
+    edit)`. `lines` are the page's as the reviewer saw them, `free` those in no band, and `ink` its scan's mask."""
     ref = norm_ref(ref)
     size = (ink.shape[1], ink.shape[0])
     recs = {int(r["index"]): r for r in lines}
@@ -88,8 +88,11 @@ def rows(ref: str, edits: list[tuple[int, dict]], lines: list[dict], root: Path,
         if (b := _box(e, size)) is None:
             err(k, e, f"not a box on the {size[0]}x{size[1]} page")
             continue
+        # A smudge the machine took for a line may be omitted whole, but no line of a band.
         if over := [n for n, have in box.items()
-                    if fixes.inside(b, have) or fixes.inside(have, b)]:
+                    if (fixes.inside(b, have) or fixes.inside(have, b)) and not (
+                        e["op"] == "omit" and n.isdigit() and int(n) in free
+                        and fixes.covers(b, have))]:
             err(k, e, f"line {', '.join(over)} is there already")
         elif not ink[b[1]:b[3], b[0]:b[2]].any():
             err(k, e, "there is no ink in that box")

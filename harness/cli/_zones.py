@@ -30,6 +30,7 @@ from ..render import progress
 from ._common import (
     action,
     add_jobs,
+    arg,
     group,
     one_page_only,
     opt,
@@ -69,7 +70,8 @@ def register(cli):
               "gt/zones/ — a vertical partition of the text column, two "
               "clicks per zone, x taken from config/zones.json and "
               "never from the pointer — plus the segmenter trained on it",
-              sections=("The store", "The segmenter", "The review pass"),
+              sections=("The segmenter", "The review pass", "Into the text",
+                        "The editor's", "The store"),
               section="The passes")
 
     def store_flag(p):
@@ -189,24 +191,47 @@ def register(cli):
                "produced nothing")
     refs_arg(p)
 
-    p = action(g, "publish", run_publish, section="The review pass",
-               help="lay a page's reviewed bands into llm/zones/, for the page to be "
-               "read and built on at #llm — only under the text's `zones_publish` "
-               "ruling, never into gt/zones/, never with text outside every band, and "
-               "never once the checked sample says stop. Report by default. Exit 1 "
-               "when a page is held or the sample says stop")
-    refs_arg(p, all_="every page with an mz/zones/ file and no human's; a held page is "
-                     "listed and the rest are written")
-    opt(p, "--commit", is_flag=True, help="write llm/zones/; report otherwise")
+    p = action(g, "accept", run_accept, section="Into the text",
+               help="take each page as its reviewer left it, unreviewed by you: zones into "
+               "llm/zones/, line fixes into llm/lines/. Held: a page whose leaf is not "
+               "settled, whose review has an error, or with print outside every zone "
+               "(`doubts` lists them); a question holds nothing. The report draws each page a "
+               "review changed, for the coordinator to look at first. Report by default. "
+               "Exit 1 when a page is held")
+    refs_arg(p, all_="every page reviewed and not saved by the editor; a held one is listed "
+                     "and the rest go in")
+    opt(p, "--by", metavar="MODEL", default="", help="whose reviews they are, `model:NAME`; "
+        "with --commit")
+    opt(p, "--commit", is_flag=True, help="write them; report otherwise")
 
-    p = action(g, "triage", run_triage, section="The review pass",
-               help="the pages a human still owes a `zones_publish` text — held, noted "
-               "by the reviewer, and the random sample of the rest — and what the "
-               "sampled pages keyed so far say about the ones nobody opens. Exit 1 on "
-               "`stop`")
-    refs_arg(p, all_="every page with an mz/zones/ file and no human's")
-    opt(p, "--refs", is_flag=True,
-        help="the waiting refs alone, one a line, to hand to `zones edit`")
+    p = action(g, "twice", run_twice, section="Into the text",
+               help="a random share of the pages (`read_twice` in the manifest), reviewed "
+               "again by an agent who sees nothing of the first review, which says how often "
+               "one is wrong. It stops nothing. --commit lays out a copy of the book without "
+               "the first reviews and prints the reviewers' prompt; again, it brings them home")
+    opt(p, "--commit", is_flag=True, help="lay the copy out, or bring it home")
+
+    p = action(g, "doubts", run_doubts, section="The editor's",
+               help="what is still asked about these pages: why one is held, print in no "
+               "line, where two reviews part, a reviewer's note")
+    refs_arg(p, all_="every page reviewed and not saved")
+    add_jobs(p)
+
+    p = action(g, "answer", run_answer, section="The editor's",
+               help="the editor's word on one zone (--zone) or line (--line), the rest of the "
+               "page left an agent's. With neither it lists the page's zones with their "
+               "numbers; with nothing else said, the thing is right as it stands. A line is "
+               "put right with `lines add`, `split`, `move`, `box` and `omit`, `--by ed`. "
+               "Report by default")
+    arg(p, "ref", metavar="PP-NNN")
+    opt(p, "--zone", type=int, metavar="N", help="its number, or 0 for one nobody drew")
+    opt(p, "--line", type=int, metavar="N", help="the line is right as it stands")
+    opt(p, "--label", metavar="TYPE", help="what the zone is")
+    opt(p, "--y0", type=int, metavar="PX", help="its top edge")
+    opt(p, "--y1", type=int, metavar="PX", help="its bottom edge")
+    opt(p, "--gone", is_flag=True, help="it is part of the zone above it")
+    opt(p, "--notes", is_flag=True, help="the reviewer's notes are dealt with")
+    opt(p, "--commit", is_flag=True, help="write it; report otherwise")
 
     p = action(g, "delete", run_delete, section="The store", help="un-key a page — remove its file from gt/zones/ and "
             "every mark that referred to it (split, rule and ink exemptions). The "
@@ -469,7 +494,8 @@ def _reviews(a, refs: list[str]) -> list[str]:
                       "labels": " ".join(z["label"] for z in got) if got else ""})
         for k in ("errors", "inherited", "unlined"):
             tables[k] += [{"ref": rec["ref"], **e} for e in rec[k]]
-        tables["open"] += [{"ref": rec["ref"], "outside every band": o} for o in rec["open"]]
+        tables["open"] += [{"ref": rec["ref"], "outside every band": zr.where(o)}
+                           for o in rec["open"]]
     out(a, pages, name="reviews")
     for k, rows in tables.items():
         if rows:
@@ -538,67 +564,89 @@ def run_claim(a) -> int:
     return 0
 
 
-def run_publish(a) -> int:
+def run_accept(a) -> int:
+    from .. import zones_accept as Z
     from ..zones_config import load_config
-    from ..zones_publish import candidates, estimate, publish
     from ._common import verdict
 
-    try:
-        est = estimate(a.root)
-    except ValueError as e:
-        raise click.UsageError(str(e)) from None
-    out(a, est, "sample")
-    if est["state"] == "stop":
-        return verdict(a, 1, "the checked sample is worse than `max_error` allows: "
-                             "nothing is published until the zones are better")
-    refs, cfg = page_refs(a) or candidates(a.root), load_config(a.root)
-    rows, held, ready = [], [], []
+    refs, cfg = page_refs(a) or Z.candidates(a.root), load_config(a.root)
+    if a.commit and not a.by:
+        raise click.UsageError("--commit whose reviews? --by model:NAME")
+    rows, held = [], []
     with progress("checking") as tick:
         for r in ptrack(refs, tick):
             try:
-                rows.append(publish(r, a.root, cfg))
-                ready.append(r)
+                rows.append(Z.accept(r, a.root, cfg=cfg))
             except (ValueError, OSError) as e:
                 held.append({"ref": r, "why": str(e)})
+                continue
+            if not a.commit:
+                changed = rows[-1]["zone_edits"] or rows[-1]["line_edits"]
+                rows[-1]["look"] = str(Z.picture(r, a.root)) if changed else ""
     if a.commit and (not held or a.all):
-        with progress("publishing") as tick:
-            for r in ptrack(ready, tick):
-                publish(r, a.root, cfg, commit=True)
+        with progress("accepting") as tick:
+            for row in ptrack(rows, tick):
+                Z.accept(row["ref"], a.root, a.by, cfg, commit=True)
     if rows:
         out(a, rows, "pages")
     if held:
         out(a, held, "held", heading=True)
-        return verdict(a, 1, f"{len(held)} of {len(refs)} page(s) held")
-    return verdict(a, 0, f"{len(rows)} page(s) "
-                         + ("published" if a.commit else "ready; --commit writes them"))
+        return verdict(a, 1, f"{len(held)} of {len(refs)} pages held")
+    return verdict(a, 0, f"{len(rows)} pages " + ("accepted" if a.commit else
+                   "ready; look at each changed one, then --commit --by model:NAME"))
 
 
-def run_triage(a) -> int:
-    from collections import Counter
-
-    from ..zones_publish import CLASSES, candidates, estimate, triage
-    from ._common import verdict
-
+def run_twice(a) -> int:
+    from .. import zones_twice as T
+    from ..dispatch import ZONING, Unready, queue_refs
+    held = ({r["ref"]: r for r in T.take(a.root)} if a.commit else
+            {r: {"state": "being reviewed", "why": ""} for r in T.laid(a.root)})
+    rows = [{"ref": r, "state": "reviewed twice" if T.second_path(r, a.root).exists()
+             else held.get(r, {}).get("state", "to be reviewed"),
+             "why": held.get(r, {}).get("why", "")} for r in T.drawn(a.root)]
+    out(a, T.measure(a.root))
+    out(a, rows, "pages", heading=True)
+    todo = [r["ref"] for r in rows if r["state"] == "to be reviewed"]
+    if not a.commit or not todo or any(r["state"] == "being reviewed" for r in rows):
+        return 0
+    copy = T.lay(todo, a.root)
     try:
-        est = estimate(a.root)
-    except ValueError as e:
-        raise click.UsageError(str(e)) from None
-    with progress("judging") as tick:
-        rows = triage(page_refs(a) or candidates(a.root), a.root, tick)
-    waiting = [r for r in rows if r["class"] != "plain"]
-    if a.refs:
-        for r in waiting:
-            print(r["ref"])
-        return 1 if est["state"] == "stop" else 0
-    n = Counter(r["class"] for r in rows)
-    out(a, {"pages": len(rows), **{c: n[c] for c in CLASSES}, "waiting": len(waiting)})
-    out(a, est, "sample")
-    if waiting:
-        out(a, waiting, "waiting", heading=True)
-    if est["state"] == "stop":
-        return verdict(a, 1, "the sample's error rate is over `max_error`")
-    return verdict(a, 0, "the sample is within `max_error`" if est["state"] == "pass"
-                   else "too few sampled pages are keyed to say")
+        prompt = queue_refs(todo, copy, track=ZONING)["prompt"]
+    except Unready as e:
+        raise click.ClickException(str(e)) from None
+    click.echo(prompt)
+    click.echo(f"\n{len(todo)} pages laid out in {copy}. Send the prompt above, unedited, to "
+               f"{-(-len(todo) // 8)} reviewers, and run this again when they are done.",
+               err=True)
+    return 0
+
+
+def run_doubts(a) -> int:
+    from ..parallel import pmap
+    from ..zones_accept import asked, candidates
+    from ..zones_config import load_config
+    refs, cfg = page_refs(a) or candidates(a.root), load_config(a.root)
+    with progress("reading the pages") as tick:
+        rows = [q for qs in pmap(lambda r: asked(r, a.root, cfg), refs, a.jobs, tick)
+                for q in qs]
+    out(a, rows, name="asked", heading=True)
+    return 0
+
+
+def run_answer(a) -> int:
+    from ..zones_accept import answer, items
+    if sum((a.zone is not None, a.line is not None, a.notes)) > 1:
+        raise click.UsageError("say one thing: --zone, --line or --notes")
+    if a.zone is None and (a.label or a.y0 is not None or a.y1 is not None or a.gone):
+        raise click.UsageError("--label, --y0, --y1 and --gone say what --zone is")
+    if a.zone is None and a.line is None and not a.notes:
+        if a.commit:
+            raise click.UsageError("--commit what? Say --zone, --line or --notes")
+        out(a, items(a.ref, a.root), "zones")
+        return 0
+    out(a, [answer(a.ref, a.root, a.zone, a.line, a.label, a.y0, a.y1, a.gone, a.notes,
+                   a.commit)], "answer")
+    return 0
 
 
 def run_reconcile(a) -> int:

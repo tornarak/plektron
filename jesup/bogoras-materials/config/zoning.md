@@ -24,7 +24,8 @@ the ruling holds.
   произношеніи»), Chukchi and Russian (no. 47, the oath), and Radloff's 1861
   phrases against Bogoras's correction (no. 48). The text layer reads each row
   across both columns, so as prose the block would interleave two texts line by
-  line. Splitting a row at the gutter is the OCR stage's work, not the zone's.
+  line. Where one of the columns is read (no. 47's Russian), each row is split at
+  the gutter (`split-line`).
 - **Verse set off from the prose is `MainZone-Quote`** (2026-11-15): a song or
   couplet printed as its own block of lines (`1-362`, lines 1–4).
 - **An attribution line is `MainZone-Other`** (2026-11-15), whatever its indent:
@@ -66,9 +67,8 @@ What the rule does, so you do not undo it:
   full-width rule above it. `fallback`: the column window could not be measured.
   `uncovered`: ink no band covers that looks like a printed line, listed by its
   y range in `zones bands`. Look at it on the composite. A line the text layer
-  has no row for cannot be named by any edit, so it is a **note** (its y range,
-  what it is, which band it belongs with); a band whose lines sit a line off
-  their ink is a note too. Never an edit.
+  has no row for wants one (`add-line`); a band whose lines sit a line off
+  their ink is a note, never an edit.
 - **A gap of 80 px or more ends a band**, and the next one is `MainZone-Continued`
   when its first line is flush. On a Section I page the Chukchi runs first and its
   Russian translation after it, under a full-width rule, each continuing from the

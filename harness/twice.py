@@ -32,6 +32,7 @@ SECOND = "second.json"
 PAGES = "pages.json"
 #: What of a drawn page's `review/` directory is no part of its reading.
 _BEFORE = ("leaf.json", "leaf_second.json", "leaf_answers.json", "zones.json",
+           "zones_second.json", "zones_answers.json",
            "lines.json")
 
 

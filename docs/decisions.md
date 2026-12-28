@@ -1924,6 +1924,10 @@ Publishing goes on while the sample is undecided, because the pages say what the
 
 ## Unreviewed zones publish, marked (2026-12-26)
 
+**Since 2026-12-27 it is every text's, with no setting**, as leaves and readings are:
+`zones accept` takes a reviewed page in, `zones twice` measures a random share by a second
+reviewer instead of the editor, and the rate stops nothing.
+
 **The ruling.** Under a text's `zones_publish` a page may stand on zones no human keyed:
 the machine's bands, corrected by a model against the scan, in `llm/zones/` and marked
 `resp="#llm"` on `<text>`. The editor's words were that models could discern the zones,

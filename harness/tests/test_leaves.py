@@ -13,7 +13,7 @@ from test_accept import _mz_page
 from harness import figures as F
 from harness import leaves as L
 from harness import readings as R
-from harness import zones, zones_publish
+from harness import zones, zones_accept
 from harness.generate import build
 from harness.layout import _project
 from harness.paths import leaf_path, review_dir, scan_for
@@ -276,7 +276,7 @@ def test_zones_wait_for_the_leaf_and_for_no_question(root):
     assert "not accepted" in L.unready(REF, root)
     _mz_page(root, REF)
     write_zone_config(root)
-    assert any("leaf accept" in h for h in zones_publish.check(REF, root)["held"])
+    assert any("leaf accept" in h for h in zones_accept.check(REF, root)["held"])
     L.accept(REF, root, commit=True)
     assert L.unready(REF, root) == ""
 

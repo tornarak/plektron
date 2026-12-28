@@ -95,6 +95,7 @@ EXPECTED_ABSENT = {
     # An agent's own batch, in git-ignored scratch.
     "scratch/pages",
     "scratch/leaves",
+    "scratch/zones",
     "scratch/rulings/ROUND-layout-KK.md",
     "scratch/rulings/ROUND-word-KK.md",
     "scratch/rulings/ROUND-word-KK-change.md",

@@ -111,14 +111,15 @@ exits 1 (the queue is out): say so and stop, never pick a page yourself.
        refused with where the paper is bare.
      - `move-line` — line N is read straight `before` or `after` another. Two columns read one
        after the other want this once their lines are split.
-     - `omit` — ink that is no type: a smudge, a printed rule. `why` says which.
+     - `omit` — ink that is no type: a smudge, a printed rule. `why` says which. A smudge the
+       machine gave a number is omitted too, by a box round it, where no band holds it.
 
   A band may be relabelled and split. It may not be relabelled and merged, since a merge
   takes the label above.
 - **`why` says which convention or type's description the band contradicts**, citing what
   you saw (`line 17 is indented ~70 px: a paragraph start, MainZone-P`).
 - **A note is a doubt you could not settle by looking**, and it costs a human's time: a
-  page with one may go to them, and a page without may be published unseen. So note what
+  page with one goes to them, and a page without may be read as you left it. So note what
   is truly open, and nothing else. `line` is optional.
 
 ## The bar

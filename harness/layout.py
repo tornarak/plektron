@@ -125,19 +125,9 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
                 and not isinstance(v, bool) and v > 0 for k, v in wmap.items())):
             _refuse(p, f"witness {w['id']!r}: `map` is {{\"PP-NNN\": witness page}}; "
                        f"got {wmap!r}")
-    for field, unit in (("zones_publish", "unquestioned pages"),):
-        pub = rec.get(field)
-        if pub is not None and not (
-                isinstance(pub, dict) and set(pub) == {"ruling", "sample", "max_error"}
-                and isinstance(pub["ruling"], str) and pub["ruling"].strip()
-                and all(isinstance(pub[k], (int, float))
-                        and not isinstance(pub[k], bool)
-                        and 0 < pub[k] < 1 for k in ("sample", "max_error"))):
-            _refuse(p, f"`{field}` is the editor's ruling that this text may "
-                       "publish unreviewed at #llm: {\"ruling\": in words, "
-                       f"\"sample\": the share of {unit} a human checks, "
-                       "\"max_error\": the error rate that stops it}, both between "
-                       f"0 and 1, or absent; got {pub!r}")
+    if "zones_publish" in rec:
+        _refuse(p, "`zones_publish` is retired: agents' zones go in with `harness zones "
+                   "accept`, and the share reviewed twice is `read_twice`")
     again = rec.get("read_twice", DEFAULT_READ_TWICE)
     if isinstance(again, bool) or not isinstance(again, (int, float)) or not 0 <= again <= 1:
         _refuse(p, "`read_twice` is the share of the pages a model reads that a second reader "
@@ -250,13 +240,6 @@ def reader(root: Path) -> str:
 def read_twice(root: Path) -> float:
     """The share of this text's model-read pages that a second reader reads too."""
     return project(root).get("read_twice", DEFAULT_READ_TWICE)
-
-
-def zones_publish(root: Path) -> dict | None:
-    """The editor's ruling that this text's zones may stand on a model's review of the
-    machine's bands, at `#llm`: `{ruling, sample, max_error}`, or None. See the module
-    `zones_publish`."""
-    return project(root).get("zones_publish")
 
 
 def dpi(root: Path) -> int:

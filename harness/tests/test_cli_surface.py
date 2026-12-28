@@ -269,6 +269,8 @@ SINGLE_REF_OK = {
     ("lexicon", "counterpart"):
         "the ref says whose record the counterparts shown are appended to, and "
         "a reader holds one page; the forms after it are the plural",
+    ("zones", "answer"):
+        "--zone and --line are numbers on one page, and the answer is about that one",
     ("reading", "answer"):
         "LINE names one line of one page, and the answer is about that line",
     ("reading", "context"):

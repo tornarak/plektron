@@ -102,6 +102,16 @@ def test_a_line_edit_the_page_cannot_hold_is_refused(root, edit, why):
     assert why in said(review(root, edit))
 
 
+def test_a_smudge_the_machine_numbered_is_omitted_where_no_zone_holds_it(root):
+    write_zones(root, REF, [("MainZone-P", 100, 380)], x0=50, x1=1150)
+    name = f"chukchi-{REF}.xml"
+    (root / "gt/zones" / name).rename(root / "mz/zones" / name)
+    omit = {"op": "omit", "x0": 90, "y0": 395, "x1": 1110, "y1": 445}
+    assert [o["line"] for o in review(root)["open"]][:1] == [2]
+    assert [o["line"] for o in review(root, omit)["open"]] == [None]    # the print below it
+    assert "there already" in said(review(root, {**omit, "x1": 500}))    # not the whole of it
+
+
 def test_a_review_is_of_the_page_as_it_was_seen(root):
     edit = {"op": "split-line", "line": 1, "at": 600}
     assert review(root, edit)["errors"] == []

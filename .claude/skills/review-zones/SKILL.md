@@ -11,10 +11,10 @@ between texts is `config/zoning.md`, the workspace's and then the text's, which
 `zones queue` lays into the prompt. Do not restate either here.
 
 A machine finds a page's zones (`mz/zones/`) and its lines (`mz/ocr/`); a reviewer writes `review/PP-NNN/zones.json`
-(`#llm`), edits against it; then either the editor saves the page in `zones edit`
-(`gt/zones/`), or, under the text's `zones_publish` ruling, `zones publish` lays it in
-`llm/zones/` and the page says so. Why: `docs/decisions.md`, "Unreviewed zones publish,
-marked".
+(`#llm`), edits against it; `zones accept` takes it into the text unreviewed, zones into
+`llm/zones/` and line fixes into `llm/lines/`, and the page says so. The editor's own word,
+on a page (`zones edit`) or on one thing in it (`zones answer`), stands over it. Why:
+`docs/decisions.md`, "Unreviewed zones publish, marked".
 
 ## The loop
 
@@ -31,14 +31,22 @@ text whose PDF carries a good text layer and whose config has a `text_rule` bloc
     uv run harness zones reconcile PP-NNN ...   what came back
     uv run harness zones check --all            the gate, every verdict
 
-Then, for a text with the `zones_publish` ruling:
+    uv run harness zones accept --all           draws each page a review changed
+    …look at every page it names (`review/PP-NNN/reviewed.png`); put a wrong
+      review right in its file, or queue the page again…
+    uv run harness zones accept --all --commit --by model:NAME
+    uv run harness zones opens --all --commit   the seams' ink witness
+    uv run harness zones twice --commit         a random share, to second reviewers;
+                                                again when they are done
+    uv run harness zones doubts --all           what is left for the editor
 
-    uv run harness zones publish --all --commit         what may; the rest are held
-    uv run harness zones opens --all --commit           the seams' ink witness
-    uv run harness zones edit $(uv run harness zones triage --all --refs)
-                                                        the editor's share, not yours
+**You look at every page a review changed before it goes in**: the picture is the page as the
+review would have it, its zones and numbers drawn on. `--by` is the model that reviewed.
 
-and for any other, `zones edit PP-NNN ...` over every reviewed page.
+A page is held only for a leaf not settled, an error in its review, or print outside every
+zone; the rest of a batch goes in. Bring the editor `zones doubts`, each with what the scan
+shows and what you would do; they answer with `zones answer` or `lines … --by ed`. An answer
+is one zone's or line's: the page stays the agents' until the editor saves it whole.
 
 `queue` refuses a ruled leaf, a page keyed in `gt/zones/`, a page with no machine file,
 and a page already holding a fresh verdict. Under `--all` a refused page is left out and

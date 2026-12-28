@@ -27,7 +27,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `gt/zones/` | the **current** segmentation: the types the text's `config/zones.json` declares, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json` | `zones edit` |
 | `mz/zones/` | the machine's bands: configured-width ones, `dp_` ids off the segmenter or `rule_` off a text layer. Under `--decode raw`, kraken's own free polygons and ids. Derived, ignored | `zones predict`, `zones propose` |
 | `mz/fig/` | figure boxes as a model emitted them. Derived, ignored | `leaf predict` |
-| `llm/ocr/` `llm/zones/` `llm/fig/` | unreviewed, and never ground truth (`readings.py`): text and figures once their reading is accepted, zones under the manifest's `zones_publish` ruling. `llm/zones/`'s lists are the leaves out of the text on agents' word alone. Tracked | `reading accept`, `zones publish`, `leaf accept` |
+| `llm/ocr/` `llm/zones/` `llm/fig/` | unreviewed, and never ground truth (`readings.py`): text and figures once their reading is accepted, zones and line fixes once their review is. `llm/zones/`'s lists are the leaves out of the text on agents' word alone. Tracked | `reading accept`, `zones accept`, `leaf accept` |
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `ruling patch --commit` |
 | `rulings/` | the rulings database, the workspace's (`rulings_db.py`): the judgements `tei generate` joins, one table per kind, keyed by what each judges. No branch holds it: Dolt tracks it, in the git remote under a ref of its own (`ruling push`) | every `ruling` write, `ruling create --commit`, `ruling pull --commit`, `translation note --commit` |
@@ -778,10 +778,16 @@ leaf is marked done. Its routes are `harness/web/leaf.py`; the boxes are `harnes
 **`leaves_twice.py`** — the leaves a second reader sees (`leaf twice`), in `twice`'s manner:
 which they are, the copy they are read in, and what the random ones say of the rest.
 
-**`zones_publish.py`** — unreviewed zones: the machine's bands with the review agent's
-verdict applied, laid in `llm/zones/`; what holds a page back, which pages a human
-still owes it, and the sampled error rate. The zone editor, the trainer and every
-measurement of the segmenter name `gt/zones/` and must go on doing so.
+**`zones_accept.py`** — an agent's zones and lines into the text (`accept`): what holds a
+page back, what is asked of the editor (`asked`), their `answer`, and `compare`, two makings
+of a page by what they make of its text. The zone editor, the trainer and every measurement
+of the segmenter name `gt/zones/` and must go on doing so.
+
+**`zone_answers.py`** — the editor's word on single zones of an agent's page
+(`review/PP-NNN/zones_answers.json`), kept by place and laid over whatever review comes after.
+
+**`zones_twice.py`** — pages zoned twice (`zones twice`), in `twice`'s manner. The second
+review comes home as zones and lines in their places, not as edits: its numbers are its copy's.
 
 **`review.py`** — span diffing, the answers' file (`save_decisions`: temp-then-rename, a
 `.prev`, and an append-only `.jsonl` journal), a line as the reading screen draws it
@@ -918,7 +924,7 @@ or line, so no edit's meaning depends on another's; `issues` is the gate `zones
 verdict` runs, through `zones.zone_list_errors`, the same zone errors a save is
 checked by, and `loose` lists the text its bands leave out. Nothing here writes a
 zone file: the editor's `llm` view shows the edits applied, a human save is what
-reaches `gt/zones/`, and `zones_publish` is what writes `llm/zones/`. `dispatch.ZONING` is
+reaches `gt/zones/`, and `zones_accept` is what writes `llm/zones/`. `dispatch.ZONING` is
 its track.
 
 **`exempt => no zones`, and three predicates keep that honest.** Ruling a leaf a

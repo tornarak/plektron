@@ -37,7 +37,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import fixes, line_review, provenance
+from . import fixes, line_review, provenance, zone_answers
 from . import zones as zmod
 from . import zones_config as zc
 from .lines import alto_for_lines, line_band, page_lines
@@ -259,25 +259,32 @@ def apply(zones: list[dict], lines: list[dict], edits: list[dict]) -> list[dict]
 
 def loose(ref: str, zones: list[dict], lines: list[dict], root: Path = Path("."),
           cfg: dict | None = None, windows: list[dict] | None = None,
-          ink=None) -> list[dict]:
+          ink=None, omits: list[dict] = ()) -> list[dict]:
     """Printed text no band holds: lines whose centre is in none, and ink that no band,
-    figure or line accounts for. `{line, y0, y1}`, `line` None for bare ink."""
+    figure or line accounts for, less what a ruling or `omits` says of its ink. `{line, y0,
+    y1}`, `line` None for bare ink."""
+    from .corrections import page_rulings
     from .lines import ink_mask
     from .zones_rule import missing_lines
     cfg = cfg or zc.load_config(root)
     ink = ink_mask(zmod.scan_for(ref, root)) if ink is None else ink
     windows = windows or zmod.page_windows(ref, root, cfg, ink)
+    said = [[o.get("x0", 0), o["y0"], o.get("x1", ink.shape[1]), o["y1"]]
+            for o in (*page_rulings(ref, root), *omits)]
+
+    def settled(b) -> bool:
+        return any(fixes.covers(o, b) for o in said)
     out = [{"line": int(r["index"]), "y0": int(r["vpos"]),
             "y1": int(r["vpos"]) + int(r["height"])}
            for r in lines if line_band(r, zones) is None and (r.get("text") or "").strip()
-           and not r.get("in_figdesc") and not r.get("in_graphic")]
+           and not r.get("in_figdesc") and not r.get("in_graphic") and not settled(fixes.box_of(r))]
     # A text with measured mark sizes sets blots and rules aside; elsewhere every band
     # of ink counts, and a blot costs a human one look.
     bare = (missing_lines(ref, zones, root, cfg, windows, ink) if "text_rule" in cfg
-            else [{"y0": int(b["vpos"]), "y1": int(b["vpos"]) + int(b["height"])}
+            else [dict(zip(("x0", "y0", "x1", "y1"), map(int, fixes.box_of(b)), strict=True))
                   for b in zmod.uncovered_ink(ref, zones, root, cfg, windows, ink)])
     out += [{"line": None, "y0": b["y0"], "y1": b["y1"]} for b in bare
-            if not any(o["y0"] < b["y1"] and b["y0"] < o["y1"] for o in out)]
+            if not settled((b["x0"], b["y0"], b["x1"], b["y1"])) and not any(o["y0"] < b["y1"] and b["y0"] < o["y1"] for o in out)]
     return sorted(out, key=lambda o: o["y0"])
 
 
@@ -454,7 +461,7 @@ def _edit_errors(v: dict, base: dict, cfg: dict, added: list[dict]) -> list[dict
     return errors
 
 
-def _geometry(ref: str, root: Path, cfg: dict,
+def geometry(ref: str, root: Path, cfg: dict,
               ink) -> tuple[int, list | None, list, int]:
     measure = zc.window_width(zc.part_spec(cfg, ref))
     over = zc.override_windows(cfg, ref)
@@ -464,15 +471,22 @@ def _geometry(ref: str, root: Path, cfg: dict,
     return measure, over, windows, page_h
 
 
-def issues(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
+def where(o: dict) -> str:
+    """One of `loose`'s, in words."""
+    return (f"line {o['line']}" if o["line"] is not None else "ink") + f" at {o['y0']}-{o['y1']}"
+
+
+def issues(ref: str, root: Path = Path("."), cfg: dict | None = None,
+           answers: bool = True) -> dict:
     """The gate on one page's verdict: `errors` empty is a verdict that may be shown.
 
     `inherited` are zone errors the rule's own file already carries, which an edit
     did not introduce and the verdict is not failed for; `zones` is the applied
     result, `None` wherever an error stopped it being computed. `lines` are the page's lines
     with the verdict's fixes on them, `rows` those fixes and `omits` the ink it calls no type.
-    `open` is text the applied bands still leave out, which fails nothing here and holds the
-    page from `zones publish`; `unlined` is print in a band and in no line.
+    `open` is text the applied bands still leave out (`loose`), which fails nothing here and
+    holds the page from `zones accept`; `unlined` is print in a band and in no line. What the
+    editor has answered of single zones is in it (`zone_answers`), unless `answers` is off.
     """
     ref = norm_ref(ref)
     cfg = cfg or zc.load_config(root)
@@ -507,7 +521,9 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
              if e["op"] == "add-line" and all(isinstance(e.get(y), int) for y in ("y0", "y1"))]
     rec["errors"] = _edit_errors(v, base, cfg, added)
     if not rec["errors"] and said:
-        rows, rec["omits"], wrong = line_review.rows(ref, said, base["lines"], root, ink)
+        rows, rec["omits"], wrong = line_review.rows(
+            ref, said, base["lines"], root, ink, frozenset(
+                r["index"] for r in base["lines"] if line_band(r, base["bands"]) is None))
         rec["errors"] = [{"rule": "line", "detail": w} for w in wrong]
         size = list(zmod.raster_size(ref, root))
         rec["rows"] = [{**r, "by": "model", "page": size} for r in rows]
@@ -517,9 +533,15 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
     got = apply(base["zones"], [*base["lines"], *added],
                 [{**e, "line": tops[e["y0"]]} if e["op"] == "split" and "y0" in e else e
                  for e in edits if e["op"] not in line_review.FIELDS])
-    rec["lines"] = base["lines"] if not rec["rows"] else page_lines(
-        alto_for_lines(ref, root, OCR_STORE), root, ref=ref, rows=[*base["rows"], *rec["rows"]])
-    geo = _geometry(ref, root, cfg, ink)
+    # Over the page as it is now, or, without the editor's answers, as the review saw it.
+    have = fixes.load(ref, root) if answers else base["rows"]
+    known = [fixes.said(r) for r in have]
+    fixed = have + [r for r in rec["rows"] if fixes.said(r) not in known]
+    rec["lines"] = base["lines"] if fixed == base["rows"] else page_lines(
+        alto_for_lines(ref, root, OCR_STORE), root, ref=ref, rows=fixed)
+    if answers and (said_by_editor := zone_answers.load(ref, root)["zones"]):
+        got = zone_answers.overlay(got, said_by_editor, rec["lines"])
+    geo = geometry(ref, root, cfg, ink)
     before = {(e["rule"], e["detail"]) for e in zmod.zone_list_errors(base["zones"], cfg, *geo)}
     for e in zmod.zone_list_errors(got, cfg, *geo):
         if (e["rule"], e["detail"]) in before:
@@ -527,9 +549,7 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
         else:
             rec["errors"].append({"rule": f"applied {e['rule']}", "detail": e["detail"]})
     rec["zones"] = got
-    rec["open"] = [(f"line {o['line']}" if o["line"] is not None else "ink")
-                   + f" at {o['y0']}-{o['y1']}"
-                   for o in loose(ref, got, rec["lines"], root, cfg, geo[2], ink)]
+    rec["open"] = loose(ref, got, rec["lines"], root, cfg, geo[2], ink, rec["omits"])
     rec["unlined"] = unlined(ref, got, rec["lines"], root, rec["omits"])
     return rec
 

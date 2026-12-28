@@ -161,7 +161,7 @@ whose appearance depends on when the machine last cleared its temp directory is
 not a property of the verb.
 
 **Where `--jobs` appears the sweep is pooled, and it means two different things.**
-Threads on the raster sweeps — `zones check`, `zones paragraphs`, `zones opens`,
+Threads on the raster sweeps — `zones check`, `zones doubts`, `zones paragraphs`, `zones opens`,
 `lines gaps`, `lines blot`, `views build`, `scans info`, `scans census`,
 `scans check` — where the per-page cost is a PNG decode and the
 inflate releases the GIL. **Processes** on the model sweeps — `lines predict`,
@@ -1361,7 +1361,7 @@ opinion of which pages are held out.
 **Exit** 1 if any page has errors, or a named one has neither the editor's zones nor a review; **always 0 under `--store mz`**, which is measurement.
 **Emits** for reviews: `reviews` (ref, zone_edits, line_edits, notes, errors, labels — the applied labels in order), and where any `errors`, `inherited`, `open`, `unlined`, then the `verdict` row.
 **Note** **a review's ops apply in a fixed order, each to the original numbering**: relabel, merge (into the band above, taking its label), split (at a line, the upper part keeping its label, the cut midway between the line and the one before it), absorb (a line in no band, into the band above or below), add (a new band over loose lines or uncovered ink, by the `y0`/`y1` `zones bands` printed), then the line edits (`harness/line_review.py`). Relabel and split on one band is legal; refused are two relabels of a band, a relabel of a merged band, a merge of band 1, two splits at a line or one at a band's first line, a split of a line in no band, and an absorb of a line a band holds.
-**Note** **`open`** is printed text the applied bands still leave out: a line in no band, or ink nothing accounts for. It fails nothing here, since a reviewer may have no answer to a blot, and it holds the page from `zones publish`. **`unlined`** is print in a band and in no line.
+**Note** **`open`** is printed text the applied bands still leave out: a line in no band, or ink nothing accounts for. It fails nothing here, since a reviewer may have no answer to a blot, and it holds the page from `zones accept`. **`unlined`** is print in a band and in no line.
 **Note** **`inherited`** are zone errors the machine's own file already carries. An edit did not introduce them, so they fail nothing; they are the rule's to fix. **A stale review** — the machine's zones or lines are not the ones it was made of — is refused before anything else, since its band numbers name bands it never read.
 **Note** **what a review's digests cover** (2026-11-15): `bands_sha256`, each band's label, y-range and lines and the lines no band holds; `lines_sha256`, where each numbered line stands. Neither covers the zones' x. A line fix made since is no staleness: the review is judged over the page as it saw it (`fixes.states`).
 **Note** **on a text with a `text_rule` block, ink measured not to be a line is a `mark`, not a warning** (2026-11-15). `zones_rule.mark_reason` sets a band aside when it touches the leaf's top or bottom edge, is shorter than `missing_min_h`, or holds a printed rule; the band stays in `uncovered` with `mark` naming why, the ink cache counts it as `marks`, and the editor draws it faint. It is never `exempted`, which stays a human's ruling in `_ink_exempt.json`. Over the Materials' 169 keyed pages with uncovered ink, 188 of 189 bands were blots, dividers or scan edges.
@@ -1469,26 +1469,56 @@ opinion of which pages are held out.
 --root --json --toon --pager
 ```
 
-### zones publish [REF ...]
-**Does** lays a page's bands, the review agent's verdict applied, into `llm/zones/`, for the page to be read and built on at `#llm` (`harness/zones_publish.py`). **Held** instead: a page with no verdict, a failing or stale one, a zone error, or any text outside every band; a page whose leaf is neither accepted nor saved; one a human keyed in `gt/zones/`; a ruled leaf.
-**Reads** `project.json`'s `zones_publish`, `review/PP-NNN/zones.json`, `mz/zones/`, `mz/ocr/`, `gt/fig/`, `scans/`, `config/zones.json`. **Writes** `llm/zones/` under `--commit`. Never `gt/zones/`, which the segmenter trains on.
-**Exit** 1 when the checked sample says `stop`, and nothing is written; 1 when any page is held; 2 for a text without the ruling; 0 otherwise. Under `--all` a held page is listed and the rest are written; with refs named, one held page writes nothing.
-**Note** a human's save in `zones edit` outranks the published file and leaves it standing, since the pair is what `zones triage` scores. Run `zones opens --commit` on what was published: the page's seam reads it.
+### zones accept [REF ...]
+**Does** takes each page as its reviewer left it, at `#llm`: its zones into `llm/zones/`, the editor's single answers in their place, and its line fixes into `llm/lines/`. **Held** instead: a page whose leaf is neither accepted nor saved, whose review is missing, stale or has an error, or with print outside every zone; one the editor saved; a ruled leaf. A question holds nothing.
+**Reads** `review/PP-NNN/zones.json` and `zones_answers.json`, `mz/zones/`, `mz/ocr/`, `gt/lines/`, `llm/lines/`, `llm/fig/`, `gt/fig/`, `scans/`, `config/zones.json`. **Writes** under `--commit`, `llm/zones/`, `llm/lines/`; without it, `review/PP-NNN/reviewed.png` for each page a review changed. Never `gt/zones/`, which the segmenter trains on.
+**Exit** 1 when any page is held; 2 for `--commit` without `--by`; 0 otherwise. Under `--all` the rest go in; with refs named, one held page writes nothing.
+**Note** **the coordinator looks at every page in `look` before `--commit`**: it is the page as the review would have it, zones and numbers drawn on.
+**Note** the same review taken again changes nothing. A page somebody has started to read takes no new line: its numbers are fixed.
 ```
---all     every page with an mz/zones/ file and no human's
---commit  write llm/zones/; report otherwise
+--all       every page reviewed and not saved by the editor
+--by MODEL  whose reviews they are, model:NAME; with --commit
+--commit    write them; report otherwise [off]
 --root --json --toon --pager
 ```
 
-### zones triage [REF ...]
-**Does** sorts each page of a `zones_publish` text no human has keyed into `held` (may not publish, and why), `noted` (the reviewer left a doubt), `sample` (the random draw) or `plain` (published unseen), and says what the sampled pages keyed so far show about the plain ones: `pass`, `stop` or `undecided`, on a 95% interval against the ruling's `max_error`.
-**Reads** `project.json`, `review/PP-NNN/zones.json`, `mz/zones/`, `mz/ocr/`, `llm/zones/`, `gt/zones/`, `scans/`, `config/zones.json`. **Writes** —
-**Exit** 1 on `stop`; 2 for a text without the ruling; 0 otherwise, `undecided` included.
-**Note** `harness zones edit $(harness zones triage --all --refs)` is the human's whole share. The editor opens each on the model's bands, so an error passed over counts as right and the rate is a floor.
-**Note** a page is wrong where any line's label or paragraph differs. A paragraph cut into two `Continued` bands is the paragraph it was, and counts as right.
+### zones twice
+**Does** sends a random share of the accepted pages to a second reviewer, who works in a copy of the book holding neither the first review nor what the editor made of the page. `--commit` lays the copy out and prints the reviewers' prompt; run again, it brings the reviews home and removes the copy. The first review stays the page's: where the two part is a question (`zones doubts`).
+**Reads** `read_twice` in `project.json` (0.05 unless the book says otherwise), `llm/zones/`, `review/PP-NNN/`. **Writes** under `--commit`, `review/PP-NNN/zones_second.json` and the copy, `scratch/zones/`.
+**Emits** `drawn`, `reviewed_twice`, `differ`, `open` and `wrong`, `between` being the 95% interval on a first review the editor changed; then every page drawn and how it stands.
+**Exit** always 0: a measurement, and it stops nothing.
+**Note** the two are compared by place and by what they make of the text. A paragraph cut into two `Continued` bands is the paragraph it was, and no difference.
+**Note** **the rate is a floor**: a mistake both reviewers make is never seen.
 ```
---all   every page with an mz/zones/ file and no human's
---refs  the waiting refs alone, one a line, to hand to `zones edit`
+--commit  lay the copy out, or bring it home [off]
+--root --json --toon --pager
+```
+
+### zones doubts [REF ...]
+**Does** what is still asked of the editor about each page: `held` (why `zones accept` will not take it), `print in no line`, `read twice` (what two reviewers made otherwise: a line, a zone, or the order), `note` (the reviewer's).
+**Reads** as `zones accept`, and `review/PP-NNN/zones_second.json`. **Writes** —
+**Exit** always 0.
+**Note** nothing is asked of a page the editor saved, nor where they have answered: an answer about a zone settles a note on a line of it.
+```
+--all     every page reviewed and not saved
+--jobs N  worker threads; 1 runs serially and builds no pool [cores, capped]
+--root --json --toon --pager
+```
+
+### zones answer REF
+**Does** the editor's word on one thing, the rest of the page left an agent's: `--zone`, one zone by its number, relabelled, moved or `--gone`; `--line`, a line is right as it stands. **With neither it lists the page's zones with their numbers. With `--zone` and nothing else it is right as it stands.** A line is put right with `lines add`, `split`, `move`, `box` and `omit`, `--by ed`; a smudge the machine numbered, or print outside every zone that is none, is an `omit`.
+**Reads** as `zones accept`. **Writes** under `--commit`, `review/PP-NNN/zones_answers.json` and the page's `llm/zones/` file, or `gt/zones/` where the editor saved the page; a line into `gt/lines/`.
+**Exit** 1 when the page has no such zone or line, or the answer leaves an overlap or an unknown label; 0 otherwise.
+**Note** **a human's act and nobody else's**, and it outlives another review of the page. The page is no part of the segmenter's training set until it is saved whole.
+```
+--zone N      its number, or 0 for one nobody drew
+--line N      the line is right as it stands
+--label TYPE  what the zone is
+--y0 PX       its top edge
+--y1 PX       its bottom edge
+--gone        it is part of the zone above it
+--notes       the reviewer's notes are dealt with
+--commit      write it; report otherwise [off]
 --root --json --toon --pager
 ```
 
@@ -1519,7 +1549,7 @@ opinion of which pages are held out.
 
 ### zones opens [REF ...]
 **Does** measures how each page's first prose line sits — `indented`, `flush to the measure`, or `no witness` where the first flow band is `MainZone-Other` — and sets it beside what the keyed label of the same band asserts (`P` indented, `Continued` flush). Reports the tallies, and a row for every disagreement and every weld (a first line over 1.5× the page's median height, which can hide an indent).
-**Reads** the page's zones (`gt/zones/`, or `llm/zones/` under `zones_publish`), `gt/fig/`, `scans/w-figs-blotted/`, `config/zones.json`.
+**Reads** the page's zones (`gt/zones/`, else `llm/zones/`), `gt/fig/`, `scans/w-figs-blotted/`, `config/zones.json`.
 **Writes** with `--commit`, `data/opens.json` — tracked: each page's value, indent, weld flag and the digest of the `gt/zones` file it was measured against, under a producer recording the method's parameters. `--all` rewrites the page table; named refs are merged into it.
 **Exit** always 0 — measurement.
 **Note** the seam's ink witness, independent of the label by construction: one reads ink, the other is a human's keying, and neither is derived from the other. On published zones a model set the label off the same indent, so the seam's basis reads `one witness`. A disagreement is either a keying slip or a misreading, and this cannot say which. Lines come from `zones paragraphs`' detector; a leading ink cluster at most 4 px wide and 70 px clear of the next is dropped as a speck.
@@ -2456,7 +2486,7 @@ reason the gates do: no single store can answer them.
 **Reads** `project.json`'s rulings, and the presence of paths — `scans/`, `gt/zones/` + `mz/zones/` + the split lists, `gt/ocr/` + `mz/ocr/`, `gt/fig/`, `llm/`, `review/PP-NNN/`, `tei/`; what a leaf's verdict calls it, for a page not yet zoned — and, for a text that keeps translations, the page's TEI and `edition/translations/`. Otherwise never a file's contents, which is what makes it ~0.4 s over 832 pages and also why it cannot say whether a page's zoning is any *good*: that is `zones check`, and it costs a raster.
 **Writes** —
 **Exit** always 0. A census is measurement, not a gate.
-**Note** **`next` is the command the page waits on**, with `(editor)` after it where only a human's act moves the page: `leaf queue`, `leaf accept`, `lines predict`, `zones predict`, `zones queue`, `zones publish` or `zones edit (editor)`, `reading queue`, `reading accept`, `tei generate`; blank for a finished page. The text's `*_publish` rulings decide which of a pair it is. Read off which files exist, so it names the step and never says the step will pass. `--tally` counts them. `zones`, `ocr` and `fig` say `llm` for work that stands unreviewed, and the human rungs such a page goes without are not in `skipped`.
+**Note** **`next` is the command the page waits on**, with `(editor)` after it where only a human's act moves the page: `leaf queue`, `leaf accept`, `lines predict`, `zones predict`, `zones queue`, `zones accept`, `reading queue`, `reading accept`, `tei generate`; blank for a finished page. Read off which files exist, so it names the step and never says the step will pass. `--tally` counts them. `zones`, `ocr` and `fig` say `llm` for work that stands unreviewed, and the human rungs such a page goes without are not in `skipped`.
 **Note** **the English is a track off the ladder, as `zoned-exempt` is.** A text that keeps translations (the 1900 *Materials*) has a second track after `generated`: `english` is `done`, `partial`, `none` or `stale` (a unit's source changed under its English, which outranks the rest), or `unreadable` for a file that is not JSON, which `translation check` fails, with `en_missing` and `en_stale` the unit counts `translation pending` sums; blank for a text that keeps none, or a page with nothing to translate. `--tally` adds the pages in each state. It is the one column that reads contents — a unit is a digest of the text — and costs ~1.2 s over the *Materials*.
 **Note** **`--all` enumerates `scans/`, not any store.** A page no store holds is the most interesting row this verb has, and enumerating a store would hide exactly those — which is also why `absent` is a stage rather than an omission.
 **Note** **`generated` is the top rung**: a page in `tei/` that is `current`. `built` says how the page stands to its own files: `current`; `stale`, its text, zones or figure boxes written since; `orphan`, its text or zones gone. The last two drop to the rung their files reach, and `next` names the step. A changed ruling is not seen here, since it moves pages this cannot name without building them: `tei generate --all` rewrites whatever moved. It is the only rung one command fills corpus-wide, so a count below it at `ocr-gt` is a to-do rather than a finding.

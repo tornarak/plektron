@@ -142,8 +142,8 @@ check --ink` reaches from the other side.
 ### 4. Zones
 
 **Zoning** — this project's own segmenter (`harness zones predict` →
-`mz/zones/`), corrected in the editor into `gt/zones/`, or by review agents into
-`llm/zones/` where the text's `zones_publish` allows it (`/review-zones`). **These
+`mz/zones/`), corrected in the editor into `gt/zones/`, or by review agents, lines and
+all, into `llm/zones/` (`zones accept`, `/review-zones`). **These
 regions carry semantic value**, which is the difference from the old pipeline: a
 small set of declared types, a vertical partition of a measured column. The LADaS regions
 they replaced had none and existed only to impose a reading order.

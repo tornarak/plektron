@@ -11,8 +11,8 @@ editor's rows are `gt/lines/<page>.json` and an agent's `llm/lines/<page>.json`:
 
 **A row names a line by its place on the page, never by number or id**: lines found again
 use the same numbers for other lines. A row whose line is no longer there is not applied,
-and `unfit` lists it. The editor's rows go on first, so where the two part an agent's finds
-its line gone. Boxes are in raster pixels.
+and `unfit` lists it. The editor's rows go on first, and an agent's does not touch a line one
+of them made or changed. Boxes are in raster pixels.
 
 **Numbers.** Until somebody starts to read a page its lines are numbered down the page.
 Then answers hang on them, so `freeze` writes the order down in `review/PP-NNN/lines.json`,
@@ -59,6 +59,11 @@ def load(ref: str, root: Path) -> list[dict]:
         out += [{**r, "by": ED if by == ED else r["by"], "page": doc["page"]}
                 for r in doc.get("fixes", ())]
     return out
+
+
+def said(row: dict) -> dict:
+    """What a row says, whoever says it."""
+    return {k: v for k, v in row.items() if k not in ("by", "page")}
 
 
 def write(ref: str, rows: list[dict], root: Path, by: str) -> Path:
@@ -109,6 +114,11 @@ def inside(a, b) -> bool:
     """Whether `a`'s centre lies in `b`."""
     x, y = (a[0] + a[2]) / 2, (a[1] + a[3]) / 2
     return b[0] <= x <= b[2] and b[1] <= y <= b[3]
+
+
+def covers(a, b) -> bool:
+    """Whether `a` has `b`'s centre and most of its width."""
+    return inside(b, a) and min(a[2], b[2]) - max(a[0], b[0]) >= 0.8 * (b[2] - b[0])
 
 
 def box_of(rec: dict, sx: float = 1.0, sy: float = 1.0) -> tuple | None:
@@ -182,7 +192,9 @@ class _Page:
             self.new(row["id"], row["box"], by)
             self.hit.append((row, row["id"]))
             return True
-        if (rec := self.at(row["line"])) is None:
+        # What the editor has put right, an agent's row no longer changes.
+        rec = self.at(row["line"])
+        if rec is None or (by != ED and rec.get("fixed") == ED):
             return False
         if row["op"] == "box":
             self.set(rec, row["to"], by)

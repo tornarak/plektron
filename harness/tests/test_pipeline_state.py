@@ -211,14 +211,12 @@ def test_a_text_that_keeps_no_english_has_no_column_to_fill(tmp_path):
 
 # --------------------------------------------------- what the page waits on
 
-def _rule(root: Path, *names: str) -> None:
+def _rule(root: Path) -> None:
     import json
 
     from harness.layout import _project
     (root / "project.json").write_text(json.dumps(
-        {"stem": "chukchi", "parts": [{"n": 1, "pdf": "a"}]}
-        | {n: {"ruling": "in words", "sample": 0.1, "max_error": 0.1} for n in names}),
-        encoding="utf-8")
+        {"stem": "chukchi", "parts": [{"n": 1, "pdf": "a"}]}), encoding="utf-8")
     _project.cache_clear()
 
 
@@ -248,19 +246,19 @@ def test_next_walks_a_text_a_human_checks(tmp_path):
     assert _walk(tmp_path, "review/1-151/zones.json", "gt/zones/chukchi-1-151.xml",
                  "review/1-151/proposal.json", "review/1-151/decision.json",
                  "llm/ocr/chukchi-1-151.xml", "tei/chukchi-1-151.xml") == [
-        "zones queue", "zones edit (editor)",
+        "zones queue", "zones accept",
         "reading queue", "reading accept", "reading accept", "tei generate", ""]
 
 
-def test_next_walks_a_text_that_publishes_and_nothing_reads_as_skipped(tmp_path):
-    _rule(tmp_path, "zones_publish")
+def test_next_walks_a_text_agents_do_and_nothing_reads_as_skipped(tmp_path):
+    _rule(tmp_path)
     scanned(tmp_path)
     _leaf(tmp_path, pictures=[{"keep": "P1"}])
     assert _walk(tmp_path, "llm/fig/chukchi-1-151.xml", "mz/ocr/chukchi-1-151.xml",
                  "mz/zones/chukchi-1-151.xml", "review/1-151/zones.json",
                  "llm/zones/chukchi-1-151.xml", "review/1-151/proposal.json",
                  "llm/ocr/chukchi-1-151.xml", "tei/chukchi-1-151.xml") == [
-        "leaf accept", "lines predict", "zones predict", "zones queue", "zones publish",
+        "leaf accept", "lines predict", "zones predict", "zones queue", "zones accept",
         "reading queue", "reading accept", "tei generate", ""]
     row = page_state("1-151", tmp_path)
     assert (row["fig"], row["zones"], row["ocr"]) == ("llm", "llm", "llm")
@@ -274,10 +272,3 @@ def test_no_open_question_holds_a_leaf(tmp_path):
     assert page_state("1-151", tmp_path)["next"] == "leaf accept"
     touch(tmp_path, "llm/fig/_none.lst").write_text("chukchi-1-151.xml\n", encoding="utf-8")
     assert page_state("1-151", tmp_path)["next"] == "lines predict"
-
-
-def test_unreviewed_work_without_its_ruling_is_not_reported_as_standing(tmp_path):
-    _rule(tmp_path)
-    scanned(tmp_path)
-    touch(tmp_path, "llm/zones/chukchi-1-151.xml")
-    assert page_state("1-151", tmp_path)["zones"] == ""

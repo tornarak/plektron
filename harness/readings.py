@@ -2,12 +2,12 @@
 
 A page's text is `gt/ocr/`'s where a human has checked it and **`llm/ocr/`**'s, at `#llm`,
 where it stands on a model's reading (`accept`). Zones and figure boxes have the same pair
-of stores, under the text's `zones_publish`.
+of stores.
 
 **A store of its own, never a flag on `gt/ocr/`**: every frequency table, training split
 and attestation count names `gt/ocr/`, and would cite a reading in there as ground truth.
 
-`draw` and `judge` are the random sample those two rulings are held to.
+`draw` picks the random share of each that is done twice.
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import hashlib
 import math
 from pathlib import Path
 
-from .layout import stem_for, zones_publish
+from .layout import stem_for
 from .paths import all_refs
 from .refs import norm_ref
 
@@ -61,11 +61,10 @@ def text_refs(root: Path = Path(".")) -> list[str]:
 
 def zone_source(ref: str, root: Path = Path(".")) -> tuple[str, str]:
     """`(store, rank)` of the zones this page is built from: `text_source`'s rule, for
-    `gt/zones/` and `llm/zones/` under `zones_publish`. A leaf a human ruled out of the
+    `gt/zones/` and `llm/zones/`. A leaf a human ruled out of the
     text is in neither, whatever file is left behind it."""
     root, name = Path(root), f"{stem_for(norm_ref(ref), root)}.xml"
-    if (not (root / GT_ZONES / name).exists() and zones_publish(root)
-            and (root / LLM_ZONES / name).exists()):
+    if not (root / GT_ZONES / name).exists() and (root / LLM_ZONES / name).exists():
         from .zones import is_exempt
         if not is_exempt(ref, root):
             return LLM_ZONES, LLM_RANK
@@ -74,11 +73,8 @@ def zone_source(ref: str, root: Path = Path(".")) -> tuple[str, str]:
 
 def zone_refs(root: Path = Path(".")) -> list[str]:
     """Every page `zone_source` finds zones for, whichever store holds them."""
-    refs = set(all_refs(root, GT_ZONES))
-    if zones_publish(root):
-        refs |= {r for r in all_refs(root, LLM_ZONES)
-                 if zone_source(r, root)[0] == LLM_ZONES}
-    return sorted(refs)
+    return sorted({*all_refs(root, GT_ZONES), *(
+        r for r in all_refs(root, LLM_ZONES) if zone_source(r, root)[0] == LLM_ZONES)})
 
 
 def fig_source(ref: str, root: Path = Path(".")) -> tuple[str, str]:
@@ -135,15 +131,3 @@ def wilson(k: int, n: int) -> tuple[float, float]:
     lo = 0.0 if k == 0 else (mid - half) / (1 + z2 / n)
     hi = 1.0 if k == n else (mid + half) / (1 + z2 / n)
     return lo, hi
-
-
-def judge(k: int, n: int, drawn: int, limit: float) -> dict:
-    """`k` wrong of `n` ruled on, against the ruling's `max_error`.
-
-    `stop` where even the interval's low end is over it, `pass` where its high end is
-    within it, and `undecided` between: 40 clean lines are consistent with a 9% error
-    rate, so a clean sample is not by itself a `pass`."""
-    lo, hi = wilson(k, n)
-    state = "stop" if lo > limit else "pass" if hi <= limit else "undecided"
-    return {"state": state, "drawn": drawn, "ruled": n, "wrong": k,
-            "low": round(lo, 4), "high": round(hi, 4), "max_error": limit}

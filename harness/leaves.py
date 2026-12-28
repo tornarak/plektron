@@ -623,7 +623,7 @@ def _lay(ref: str, root: Path, rec: dict, blocks: list[dict]) -> bool:
 
 
 def unready(ref: str, root: Path = Path(".")) -> str:
-    """Why this page may not be zoned yet, or `""`. Asked by `zones publish`: a page nobody
+    """Why this page may not be zoned yet, or `""`. Asked by `zones accept`: a page nobody
     has looked at for pictures was read with them still in it. An open question is no
     reason."""
     ref = norm_ref(ref)

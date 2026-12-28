@@ -86,7 +86,6 @@ EDITORS = {s: f"{s} (editor)" for s in ("zones edit",)}
 def _next(ref: str, root: Path, row: dict, has: dict) -> str:
     """The first step this page's files do not show done; `""` where it is finished."""
     from .figures import accepted, saved
-    from .layout import zones_publish
     if not row["scan"]:
         return "scans extract"
     if row["built"] == "current":
@@ -100,7 +99,7 @@ def _next(ref: str, root: Path, row: dict, has: dict) -> str:
     if row["zones"] == "mz":
         if not verdict_path(ref, root).exists():
             return "zones queue"
-        return "zones publish" if zones_publish(root) else EDITORS["zones edit"]
+        return "zones accept"
     if row["ocr"] in ("gt", "llm"):
         return "tei generate"
     return "reading accept" if row["proposal"] else "reading queue"

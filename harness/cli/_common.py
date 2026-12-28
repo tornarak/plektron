@@ -666,6 +666,8 @@ RENAMED_ACTIONS = {
     ("reading", "add"): "lines add",
     ("reading", "omit"): "lines omit",
     ("zones", "verdict"): "zones check",
+    ("zones", "publish"): "zones accept",
+    ("zones", "triage"): "zones doubts  (what the pages reviewed twice say: `zones twice`)",
     ("zones", "mark"): "train mark zones",
     ("zones", "diff"): "train diff zones",
     ("ocr", "corrections"): "reading corrections",
