@@ -2700,8 +2700,8 @@ for its reason — a selector spelled as a flag is what that group already decid
 against, `--only` meaning "line indices" throughout `ocr`. A one-value pool
 (`train remap zones`) is honest: it says the act exists and applies to one track,
 which is not the same statement as the act not existing. `ocr` is absent from
-`install` and `score` because the recognizer has never been trained and neither
-action exists for it yet.
+`install` and `score` because neither action exists for it: the recognizer is scored by the
+`ketos test` that `assemble` reports, and installed by hand (`.claude/skills/train-ocr/`).
 
 **No `--all` on what trains or installs.** Relinking every farm is one coherent act, which is why `views`
 has one; assembling three unrelated training sets is not, and "everything" on the
@@ -2796,7 +2796,7 @@ TRACK         which model. One of: zones, fig, ocr
 **Note** *ocr* — **the baseline `test` is reported with the run rather than left to be remembered.** Command 5 scores `models/catmus-print-fondue-large.mlmodel` over the same eval manifest by the same command as command 4 scores the fine-tune. A CER for a new model is not a result on its own; it is a result against what the corpus is read with today, taken the same way.
 **Note** *ocr* — flags verified against `ketos --help` **and** kraken 7.0.3's own source, not against a tutorial. `-s`/`-d`/`--workers` are group-level, and on `ketos train` `-s` means `--spec`; `-u NFD` is said out loud because ketos normalizes nothing unless told and **`NFKC`/`NFKD` would destroy `ᵋ` U+1D4B and `˙` U+02D9**; `--resize union` keeps the base codec and appends the inventory where `new` would refit the output layer to this corpus alone, and kraken's installed `vgsl.py` trainer implements only `fail`/`union`/`new` — the help advertises `add` and `both` and `recognition.py`'s own mismatch error suggests `add`, and both crash, the trap `train assemble zones` already records for `segtrain`. `-e` takes a manifest naming a dataset, never a dataset, hence `data/eval.mft`.
 **Note** *ocr* — **`--right-lines` compares the text with `mz/ocr/` to the character**, `¬` for a line-end hyphen counting as a mistake. A line with no draft is kept, since nothing says it was read right; the N are the same on every run; `right_left_out` counts the rest and `drafted_by` names the model whose mistakes these are. The held-out pages stay whole, or the score would compare with no other run's. A page laid out in part is a copy, never a link into `gt/ocr/`.
-**Note** *ocr* — the loop, its measured state and the judgement in it are `.claude/skills/train-ocr/`. There is no `train install ocr` yet — `ocr` is absent from that action's pool; it waits on a first run, there being no checkpoint to score and no evidence about what an install ought to refuse.
+**Note** *ocr* — the loop, its measured state and the judgement in it are `.claude/skills/train-ocr/`. There is no `train install ocr` — `ocr` is absent from that action's pool; the skill gives the steps by hand.
 ```
 TRACK      which model. One of: zones, fig, ocr
 --scratch  train from random init: no -i, kraken's default spec — the one configuration
