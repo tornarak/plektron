@@ -11,7 +11,8 @@ says how to send that agent, and what only the editor or you do.
 
     uv run harness ruling open --all --kind no_entry --kind which_entry --root ROOT
 
-lists what there is to do. **The words come first** (`/rule-pages`): an entry starts from what
+lists the names there are, **not work to be finished**: most earn no entry, no page waits for
+one, and nobody need go through them all. **The words come first** (`/rule-pages`): an entry starts from what
 the dictionary says a name is.
 
 ## Dispatch
@@ -21,7 +22,7 @@ the dictionary says a name is.
 shows how the names would be dealt; with `--commit` it keeps the batches and prints the prompt.
 Name pages instead of `--all` for a part of the book. Send as many agents as there are
 batches, each the prompt unedited. A new book has hundreds of names: send the first few
-batches, read what they wrote, then the rest. If the agent type is not available, the session
+batches, read what they wrote, and ask the editor whether they want more. If the agent type is not available, the session
 is older than its file: ask the editor to restart it.
 
 `ruling reconcile ROUND` says which batches are back, and `--release` offers a lost one again.
@@ -37,12 +38,14 @@ itself. Ask of each:
 - **Is it there already**, under another name or class? `look` names an entry that has the
   same spelling; `entity list --class CLASS` shows the rest. Two entries for one thing
   is the commonest fault, and the costliest: each takes half the book's links.
+- **Does it pertain to the book's region and subject?** Drop an India or a Washington, which
+  a reader knows and the book adds nothing to, however often it is printed.
 - **Does every line mean it?** A spelling at `yes` links all of them. `text grep` the name
   where `lines` is more than you were shown.
 - **Is the class right**, and what it is `within` or `part_of`?
 - **Does the description say something the passages do not**, and nothing the book does not
   bear out?
-- **A `none`**: is it truly no person, place or thing?
+- **A `none`**: does the word on that line truly mean none of the entries?
 
 Then, in `scratch/rulings/ROUND-review-NN.md`:
 
@@ -50,7 +53,7 @@ Then, in `scratch/rulings/ROUND-review-NN.md`:
     |---|---|---|
     | entry | place:gambell | right |
     | spelling | river:kolyma/Колыма | right |
-    | entity_link | /Tolstoukhov | drop |
+    | entity_link | mz_1-040_l12/bear | drop |
 
 An entry `right` takes its spellings with it. **What should say something else** is a row in a
 table of its own, with only the columns that change: `| entry | description |`, or

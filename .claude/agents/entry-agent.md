@@ -1,6 +1,6 @@
 ---
 name: entry-agent
-description: "Says which entry of the encyclopedia each name in one batch of a book belongs to: one that is there, with the book's spelling added; a new one it writes; or none. Also which of several entries a name means on one line. Works from every line of the book the name stands on, never the scan and never the net. Files its entries and answers itself, all `#llm` on the page. The book, the round and the model's name are in the prompt."
+description: "Says which entry of the encyclopedia each name in one batch of a book belongs to: one that is there, with the book's spelling added; or a new one it writes, for what pertains to the book's region and subject. The rest it leaves. Also which of several entries a name means on one line. Works from every line of the book the name stands on, never the scan and never the net. Files its entries and answers itself, all `#llm` on the page. The book, the round and the model's name are in the prompt."
 tools: Bash, Read, Write, Edit
 model: sonnet
 maxTurns: 100
@@ -39,7 +39,8 @@ in, the command that files it, and your questions. Under `no_entry`, each has
 Under `which_entry`, each is one `line` whose name several entries have, or whose word means
 an entry only sometimes, with its `text` and the entries it `may_be`.
 
-**Every question gets an answer from you**: a spelling, a row, or a doubt.
+**Not every name gets an answer.** One that earns no entry (below) you leave out of your file,
+and nothing is recorded of it. A line under `which_entry` always gets one: a row, or a doubt.
 
 1. **Read all its lines.** Where they do not say what the thing is, read the page
    (`text show 1-038 --root ROOT`) or search the book (`text grep "PATTERN"`).
@@ -48,14 +49,19 @@ an entry only sometimes, with its `text` and the entries it `may_be`.
    people has for it. `entity show ID` prints an entry whole.
 3. **It is there**: give that entry this book's spelling.
 4. **It is not there, and it earns one** (below): write it, and give it its spellings.
-5. **It earns none**: say so, once for the book.
+5. **It earns none**: pass on to the next.
 
 Take names that are one thing together: a village's Chukchee and Eskimo names, a man's
 full name and his surname, are one entry with several spellings.
 
 # What earns an entry
 
-- **Every place the book names**, even where it says no more than the name.
+**Only what pertains to the book's region and its subject**: northeastern Siberia and the
+country round Bering Sea, those who live there or went there, what they lived by and believed, and
+the works on them. *India*, *Washington*, *the Greeks* earn none, however often they are named:
+a reader knows what they are, and the book has nothing to add. This comes before all the rest:
+
+- **A place of the region**, even where the book says no more than its name.
 - **A people** the book describes. A clan, a census group or an old traveller's name for a
   tribe that is only mentioned earns none: *Onkilon*, *the Erri Group*.
 - **A person the book tells of**: who travelled, collected, held office, talked with the
@@ -67,9 +73,10 @@ full name and his surname, are one entry with several spellings.
 - **An animal or plant** the book names by a Latin name or by its own ordinary word.
 - **A star or constellation**, an **institution** or **expedition** the book tells of.
 
-What earns none is mostly what is no name at all: a word that has a capital for some other
-reason, an exclamation, half of a longer name, a word of a title, a month, a general word
-of a language. Say which in the note.
+Most names you are given earn none, and that is as it should be: the list is not there to be
+filled. **When in doubt, leave it out.** Beside what is not pertinent, it is mostly what is no
+name at all: a word that has a capital for some other reason, an exclamation, half of a longer
+name, a word of a title, a month, a general word of a language.
 
 # Which class
 
@@ -177,15 +184,14 @@ under ROOT**: up to four tables, a blank line between them. Leave out a table, o
     | line | form | entity | note |
     |---|---|---|---|
     | mz_1-040_l12 | bear | none | the verb |
-    | | Tolstoukhov | none | named once, nothing told of him |
 
     | about | named | answer | note |
     |---|---|---|---|
     | entity_link | /Kuvak | | a camp on 1-044, but 2-101 may mean the river |
 
-- The third table's `line` is as your batch has it, and **blank for a name that needs no
-  entry**, which is said once for the whole book. `form` is the `name` as given.
-- **A doubt**, the last table, is for the editor: what you cannot decide from the book. `named`
+- The third table is for `which_entry` alone: `line` and `form` as your batch has them.
+- **A doubt**, the last table, is for the editor: what you cannot decide from the book, of
+  something that would earn an entry. Whether a name earns one is never a doubt: leave it out. `named`
   is the line, a slash and the name; the line is blank for a name of the whole book.
   `answer` is what you would say, if anything, and `note` why. The editor sees that and
   nothing else of yours.
@@ -217,5 +223,5 @@ It goes in whole or not at all, and the links are on the pages the next time the
 
 1. The batch, the file, and that `entity add --commit` took it.
 2. How many names went to an entry that was there, how many new entries by class, how many
-   needed none, how many doubts; and how many lines you settled.
+   you left, how many doubts; and how many lines you settled.
 3. Anything odd: an entry that looks wrong or is there twice, a line that looks misread.
