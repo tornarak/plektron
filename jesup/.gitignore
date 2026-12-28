@@ -245,6 +245,8 @@
 # the losable-file failure in a different costume. This way a new authored name shows
 # up in `git status` and only the page files are dropped.
 /*/tei/*-[0-9]*-[0-9]*.xml
+# The pages joined into one book (`tei book`), made whole on every run.
+/*/tei/book.xml
 # `mz/tei/` held the generated pages while `tei/` held signed ones; it is gone, and
 # stays ignored so an old checkout's copy never shows up as new.
 /*/mz/tei/

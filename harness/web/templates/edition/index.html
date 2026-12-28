@@ -63,6 +63,7 @@
     data-lightbox='{{ cover.full }}' data-full='{{ cover.full }}'
     data-caption='{{ cover.caption }}'><img src='{{ cover.src }}'
     alt='{{ cover.caption }}'></a><figcaption>{{ cover.caption }}</figcaption></figure>{% endif %}
+  {% if tei %}<p class='download'><a href='{{ tei }}' download>Download the text as TEI XML</a></p>{% endif %}
 </div>
 {{ tr.disclaimer(translators) }}
 {% if refs %}

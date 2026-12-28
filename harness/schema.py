@@ -13,8 +13,8 @@ first against the grammar cut to the elements it holds (`cut`), which takes mill
 and only what that refuses goes to the whole grammar, compiled once per process.
 
 **A page file is a complete TEI document and validates standalone.** `tei/corpus-header.xml`
-is a bare `<teiHeader>` and is wrapped in a minimal `<TEI>` in memory, never on disk: a
-container there would settle the assembly scheme by accident.
+is a bare `<teiHeader>` and is wrapped in a minimal `<TEI>` in memory, never on disk: the
+document it heads is the joined book (`tei_book`).
 
 **An `index=` handle fails here.** The generator writes one on every Tier-1 form no
 language ruling answers, and it is not a TEI attribute, so such a page fails the schema

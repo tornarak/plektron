@@ -2271,7 +2271,8 @@ now is deleted, since leaving it would keep serving what the manifest took back.
 The book cross-references constantly — `(Plate XXVII, Fig. 3)`, `(see Plate
 XXIII, Fig. 2; also Fig. 177)`, `Fig. 87 represents a knife used for` — and every
 one of those names a picture the figure store already holds. `harness/figrefs.py`
-finds them and `web/edition.figref_rows` says which. A resolved reference
+finds them and `harness/targets.py` says which, for the reading view
+(`web/edition.figref_rows`) and the joined TEI (`tei book`) alike. A resolved reference
 becomes `a.fig`, which is the List of Illustrations' own class, so it opens a
 stack card through `openFigure` and the behaviour is not written twice.
 
@@ -2301,6 +2302,12 @@ A reference found only in the renderer would exist only in served HTML, where
 a dead link but a *working* one — a number scoped to the wrong plate opens a real
 leaf whose caption reads correctly under the wrong picture. The only witness
 would be a reader who clicked.
+
+**A reference the print has wrong is a misprint, and its link follows the correction**: the
+`<corr>` carries a mark of its own, derived from the text as corrected, and the printed one
+in `<sic>` points nowhere. **One whose words are right and mean something else** is a row of
+`rulings/reference_here`: `1-358`'s Fig. 525 is Boas's, so the page marks nothing there, and
+the *Materials*' `№ 82, note 4` is a footnote on `1-276`, where its commentary has none.
 
 **What is in the page is the scan; what is not is the resolution.** Which
 numerals the page prints as a reference is a fact about a string that no store

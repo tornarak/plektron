@@ -104,7 +104,7 @@ def _errors(tmp_path: Path, doc: str) -> list[str]:
     errs = validate(out, {"page_ref": "1-021", "root": str(tmp_path),
                           "figures_on_page": [], "ocr_lines": [],
                           "toc_window": []}).errors
-    return [e for e in errs if "corr" in e or "ERRATA" in e]
+    return [e for e in errs if "corr" in e or "ERRATA" in e or "<ref" in e]
 
 
 def test_a_corrections_rank_re_derives_from_its_row(tmp_path):
@@ -116,6 +116,58 @@ def test_a_corrections_rank_re_derives_from_its_row(tmp_path):
     assert any("does not re-derive" in e for e in _errors(tmp_path, forged))
     loose = doc.replace("<sic>teh lamp</sic>", "")
     assert any("one <sic> and one <corr>" in e for e in _errors(tmp_path, loose))
+
+
+# --- a reference the print has wrong, and one that means something else ----------------
+
+CITES = [("MainZone-P", lines_at(["The dwelling is drawn (Plate V, Fig. 2),",
+                                  "and compare Fig. 525, in another book."]))]
+
+
+def _refs(doc: str) -> list[tuple]:
+    from lxml import etree
+    return [(r.getparent().tag.split("}")[1], r.get("n"), r.get("cRef"))
+            for r in etree.fromstring(doc.encode()).iter("{*}ref")]
+
+
+def test_a_corrected_reference_is_marked_in_the_correction_too(tmp_path):
+    from harness.tei_html import render
+    ids = _page(tmp_path, CITES)
+    _rule(tmp_path, ids[0], printed="Fig. 2", corrected="Fig. 1")
+    doc, _ = gen.build("1-021", tmp_path)
+    assert _refs(doc) == [("p", "V", None), ("sic", "2", "Plate V"),
+                          ("corr", "1", "Plate V"), ("p", "525", None)]
+    assert not _errors(tmp_path, doc)
+    # One that is not what the corrected text says no longer derives.
+    forged = doc.replace('n="1" cRef', 'n="7" cRef')
+    assert any("disagrees with the rule" in e for e in _errors(tmp_path, forged))
+    # The reader follows the correction, and the printed reading is no link.
+    p = tmp_path / "tei" / "chukchi-1-021.xml"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(doc, encoding="utf-8")
+    got = render(p, flags=False)
+    assert [h["number"] for h in got["figrefs"]] == ["V", "1", "525"]
+
+
+def test_a_reference_ruled_another_works_is_not_marked(tmp_path):
+    _page(tmp_path, CITES)
+    ruled(tmp_path, "reference_here", "1-021 | Fig. 525 | none", note="another book's")
+    doc, _ = gen.build("1-021", tmp_path)
+    assert [n for _, n, _ in _refs(doc)] == ["V", "2"]
+    assert not _errors(tmp_path, doc)
+    assert not rulings.dead(tmp_path, ["1-021"])["dead"]
+
+
+def test_a_ruling_on_a_reference_the_page_has_not_is_dead(tmp_path):
+    _page(tmp_path, CITES)
+    ruled(tmp_path, "reference_here", "1-021 | Fig. 9 | none", note="x")
+    got = rulings.dead(tmp_path, ["1-021"])
+    assert [r["key"] for r in got["dead"]] == ["1-021 Fig. 9"] and not got["ok"]
+
+
+def test_what_a_reference_means_is_a_note_or_none(tmp_path):
+    with pytest.raises(rulings.Malformed, match="note-PP-NNN-N"):
+        ruled(tmp_path, "reference_here", "1-021 | Fig. 9 | fig-1-100", note="x")
 
 
 # --- the reading view -----------------------------------------------------------------

@@ -36,7 +36,7 @@ from __future__ import annotations
 import bisect
 import re
 import unicodedata
-from collections.abc import Callable
+from collections.abc import Callable, Set
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -123,6 +123,8 @@ class Stores:
     errata: dict[tuple[str, str, str], rulings.Erratum]
     transpositions: dict[tuple[str, str, str], rulings.Transposition]
     occurrences: dict[tuple[str, str, str], rulings.Occurrence]
+    #: `rulings.references_here` — what one page's odd reference means.
+    references_here: dict[tuple[str, str], str]
 
 
 def stores(root: Path = Path(".")) -> Stores:
@@ -144,7 +146,8 @@ def stores(root: Path = Path(".")) -> Stores:
                   blocks=rulings.blocks(root), patches=rulings.patches(root),
                   errata=rulings.errata(root),
                   transpositions=rulings.transpositions(root),
-                  occurrences=rulings.occurrences(root))
+                  occurrences=rulings.occurrences(root),
+                  references_here=rulings.references_here(root))
 
 #: Zone labels that become body prose, and what each becomes. Any other label is
 #: handled by name in `build`, which reports one it has no rule for.
@@ -1068,8 +1071,10 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     return tier1, links, candidates
 
 
-def _figref_spans(full: str, names: set[str], pats: Patterns) -> list[tuple]:
-    """The block's cross-references, marked where a rule may mark them.
+def _figref_spans(full: str, names: Set[str], pats: Patterns,
+                  read: Callable[[str], str] = lambda _: "") -> list[tuple]:
+    """The block's cross-references, marked where a rule may mark them. `read` is told
+    each one (`figrefs.label`) and gives what `rulings/reference_here` says it means.
 
     Stamped `#mz`; `validate` re-derives every one from the page's own text.
 
@@ -1081,6 +1086,8 @@ def _figref_spans(full: str, names: set[str], pats: Patterns) -> list[tuple]:
     out = []
     for span in figrefs.scan(full, pats):
         if figrefs.foreign_citation(full[:span["start"]], names, pats):
+            continue
+        if read(figrefs.label(span)) == "none":       # another work's, by a ruling
             continue
         out.append((span["start"], span["end"],
                     f'<ref{figrefs.mark(span)} resp="#mz">', "</ref>"))
@@ -1150,12 +1157,14 @@ def _line_marks(lines: list[int], offsets: list[int], margins: dict, checked: fr
 
 def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                   by_index: dict[int, dict], page_errata: dict, others: list,
-                  lang_of) -> tuple[list, set, dict]:
+                  lang_of, references=lambda _: []) -> tuple[list, set, dict]:
     """The `<choice>` each `rulings/misprint` row sets over its printed string:
     `(spans, applied keys, {key: why refused})`.
 
     **The print stays, in `<sic>`, and keeps every span the rule set inside it.** The
-    correction is the row's, at its rank. Refused where the string touches a Tier-1
+    correction is the row's, at its rank, and a cross-reference it sets right is marked in
+    it too (`references`, asked of the block as corrected): a link follows the correction.
+    Refused where the string touches a Tier-1
     form, unless the editor corrects that one word whole (`rulings.corrects_native`); where
     it does not stand exactly once on its line; or where a span the rule set crosses its
     edge, since `_emit` would silently drop one.
@@ -1163,6 +1172,7 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
     A corrected native word is marked with its language and no `<seg>`: that is the claim
     that `gt/ocr/` holds these glyphs, and it holds the print's."""
     spans, applied, refused = [], set(), {}
+    full = "\n".join(t for _, t in rows)
     for (idx, text), at in zip(rows, offsets, strict=True):
         line = by_index[idx].get("line_id")
         for key, e in page_errata.items():
@@ -1193,7 +1203,11 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                                 "the rule set")
                 continue
             applied.add(key)
-            corr = escape(e.corrected)
+            to = s + len(e.corrected)
+            corr = _emit(e.corrected, [
+                (a - s, b - s, *tags)
+                for a, b, *tags in references(full[:s] + e.corrected + full[end:])
+                if s <= a and b <= to], "")
             if tier1:
                 lang = lang_of(e.corrected, idx)
                 if lang is None:
@@ -1478,11 +1492,19 @@ def build(ref: str, root: Path = Path("."),
         # and one holding a link or a word holds it inside (`_emit`).
         phr = _phrase_spans(full, phrases_at, phrase_rows,
                             consulted.forms if consulted is not None else None)
-        rest = (heads or []) + spans + links + phr + _figref_spans(full, cited, pats)
+        def read(label: str) -> str:
+            if consulted is not None:
+                consulted.references.add((ref, label))
+            return sh.references_here.get((ref, label), "")
+
+        def references(text: str) -> list[tuple]:
+            return _figref_spans(text, cited, pats, read)
+
+        rest = (heads or []) + spans + links + phr + references(full)
         # First in the list, so a correction over exactly a link contains it (`_emit`
         # keeps list order among spans of one extent).
         fixes, done, refused = _errata_spans(rows, offsets, by_index,
-                                             page_errata, rest, lang_of)
+                                             page_errata, rest, lang_of, references)
         rep["errata"] += len(done)
         if consulted is not None:
             consulted.errata |= done

@@ -1,0 +1,406 @@
+"""The joined book (`harness/tei_book.py`): one TEI document made of a text's pages.
+
+The unit tests drive the join on pages made up here. The live tests build both books, and
+hold their references to the answers the reading view gives.
+"""
+from __future__ import annotations
+
+import copy
+from collections import Counter
+from pathlib import Path
+
+import pytest
+from lxml import etree
+
+from harness import schema, tei_book
+from harness.ns import TEI_NS
+
+REPO = Path(__file__).resolve().parents[2]
+BOOKS = ("bogoras-chukchi", "bogoras-materials")
+XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+NS = {"t": TEI_NS}
+
+
+def _el(xml: str):
+    return etree.fromstring(f'<body xmlns="{TEI_NS}">{xml}</body>')
+
+
+def _leaf(ref: str, xml: str, cut: str = "") -> tei_book.Leaf:
+    return tei_book.Leaf(ref, list(_el(f'<pb xml:id="leaf-{ref}"/>{xml}')), cut)
+
+
+def _joined(*leaves):
+    problems: list[dict] = []
+    out = tei_book.join(list(leaves), problems)
+    body = _el("")
+    body.extend(out)
+    return body, problems
+
+
+def _said(el) -> str:
+    return " ".join("".join(el.itertext()).split())
+
+
+# ------------------------------------------------------------------- the page turn
+
+
+def test_a_paragraph_the_page_turn_cut_is_one_with_the_page_mark_inside():
+    body, problems = _joined(_leaf("1-031", '<p part="I">He came</p>'),
+                             _leaf("1-032", '<p part="F">home.</p><p>Next.</p>'))
+    ps = body.findall("t:p", NS)
+    assert [_said(p) for p in ps] == ["He came home.", "Next."]
+    assert ps[0].find("t:pb", NS).get(XML_ID) == "leaf-1-032"
+    assert ps[0].get("part") is None and problems == []
+
+
+def test_a_paragraph_over_three_pages_is_one():
+    body, _ = _joined(_leaf("1-031", '<p part="I">a</p>'),
+                      _leaf("1-032", '<p part="M">b</p>'),
+                      _leaf("1-033", '<p part="F">c</p>'))
+    assert [_said(p) for p in body.findall("t:p", NS)] == ["a b c"]
+
+
+def test_what_stands_between_the_halves_goes_in_where_it_stands():
+    """A plate's leaf bound into a sentence, and the untranscribed stream above it."""
+    body, _ = _joined(
+        _leaf("1-031", '<p part="I">a</p>'),
+        _leaf("1-032", '<figure xml:id="plate-I"/>'),
+        _leaf("1-033", '<gap reason="not transcribed"/><p part="F">b</p>'))
+    p = body.find("t:p", NS)
+    assert [etree.QName(k).localname for k in p] == ["pb", "figure", "pb", "gap"]
+    assert _said(p) == "a b"
+
+
+def test_a_word_whose_end_was_all_that_ran_over_holds_the_page_mark():
+    """The paragraph ends with the word, so nothing on the next page goes on with it."""
+    body, problems = _joined(
+        _leaf("1-071", "<p>they will show.</p>"),
+        _leaf("1-072", '<gap reason="not transcribed"/><p>Next.</p>', cut="ow."))
+    first, second = body.findall("t:p", NS)
+    pb = first.find("t:pb", NS)
+    assert pb.get("break") == "no" and pb.tail == "ow." and problems == []
+    assert _said(first) == "they will show." and _said(second) == "Next."
+    assert len(body.findall(".//t:pb", NS)) == 2
+
+
+def test_a_word_the_page_turn_cut_holds_the_page_mark_where_it_was_cut():
+    body, problems = _joined(_leaf("1-075", '<p part="I">they went seaward</p>'),
+                             _leaf("1-076", '<p part="F">and back.</p>', cut="ward"))
+    pb = body.find("t:p/t:pb", NS)
+    assert pb.get("break") == "no"
+    assert pb.getprevious() is None and pb.getparent().text == "they went sea"
+    assert pb.tail.startswith("ward")
+    assert _said(body.find("t:p", NS)) == "they went seaward and back."
+    assert problems == []
+
+
+def test_a_cut_word_inside_a_name_is_found_there():
+    body, _ = _joined(
+        _leaf("1-203", '<p part="I">at <name>St. Petersburg.</name></p>'),
+        _leaf("1-204", '<p part="F">Then</p>', cut="burg."))
+    assert body.find("t:p/t:name/t:pb", NS).tail == "burg."
+
+
+def test_a_cut_word_may_run_over_into_the_text_after_its_element():
+    body, problems = _joined(
+        _leaf("1-156", '<p part="I">his <foreign>Torganra</foreign>.</p>'),
+        _leaf("1-157", '<p part="F">Then</p>', cut="ganra."))
+    pb = body.find("t:p/t:foreign/t:pb", NS)
+    assert pb.getparent().text == "Tor" and pb.tail == "ganra"
+    assert _said(body.find("t:p", NS)) == "his Torganra. Then" and problems == []
+
+
+def test_a_cut_word_that_is_not_there_is_reported_and_the_mark_stands_after():
+    body, problems = _joined(_leaf("1-075", '<p part="I">they went</p>'),
+                             _leaf("1-076", '<p part="F">back.</p>', cut="ward"))
+    assert body.find("t:p/t:pb", NS).get("break") is None
+    assert [p["page"] for p in problems] == ["1-076"]
+
+
+def test_a_quotation_is_joined_and_so_is_its_paragraph():
+    body, _ = _joined(
+        _leaf("1-031", '<quote next="#quote-1-032-1"><p>x</p><p part="I">a</p></quote>'),
+        _leaf("1-032", '<quote xml:id="quote-1-032-1"><p part="F">b</p><p>y</p></quote>'))
+    q = body.findall("t:quote", NS)
+    assert len(q) == 1 and q[0].get("next") is None
+    assert [_said(p) for p in q[0]] == ["x", "a b", "y"]
+
+
+def test_a_quotation_that_resumes_at_a_new_paragraph_keeps_its_paragraphs_apart():
+    body, _ = _joined(
+        _leaf("1-031", '<quote next="#quote-1-032-1"><p>x</p></quote>'),
+        _leaf("1-032", '<quote xml:id="quote-1-032-1"><p>y</p></quote>'))
+    q, = body.findall("t:quote", NS)
+    assert [etree.QName(k).localname for k in q] == ["p", "pb", "p"]
+
+
+def test_a_lists_item_runs_on_only_where_it_is_linked():
+    body, _ = _joined(
+        _leaf("1-046", '<list next="#list-1-047-1"><item>a</item>'
+                       '<item next="#item-1-047-1">b</item></list>'),
+        _leaf("1-047", '<list xml:id="list-1-047-1"><item xml:id="item-1-047-1">c</item>'
+                       '<item>d</item></list>'))
+    items = body.findall("t:list/t:item", NS)
+    assert [_said(i) for i in items] == ["a", "b c", "d"]
+
+
+def test_halves_that_do_not_meet_are_reported_and_never_joined():
+    body, problems = _joined(_leaf("1-031", '<p part="I">a</p>'),
+                             _leaf("1-032", '<p>b</p>'))
+    assert len(body.findall("t:p", NS)) == 2
+    assert len(problems) == 1
+
+
+def test_an_attribution_travels_to_the_end_of_its_text():
+    body, _ = _joined(
+        _leaf("1-058", '<p rend="attribution">Told by A.</p><p part="I">a</p>'),
+        _leaf("1-059", '<p part="F">b</p><p>c</p>'
+                       '<milestone unit="section" n="n2"/><p>d</p>'))
+    kinds = [_said(e) or etree.QName(e).localname for e in body]
+    assert kinds == ["pb", "a b", "c", "Told by A.", "milestone", "d"]
+
+
+def test_an_attribution_the_book_sets_in_place_stays():
+    body, _ = _joined(_leaf(
+        "1-058", '<p rend="attribution in-place">Told by A.</p><p>c</p>'))
+    assert [_said(e) for e in body.findall("t:p", NS)] == ["Told by A.", "c"]
+
+
+# ------------------------------------------------------------------- the divisions
+
+TOC = [{"id": "front.intro", "level": 0, "title": "Introductory", "page_start": 1},
+       {"id": "chI", "level": 1, "chapter": "I", "number": "I", "title": "Names"},
+       {"id": "chI.1", "level": 2, "chapter": "I", "title": "The Name"},
+       {"id": "chII", "level": 1, "chapter": "II", "number": "II", "title": "Trade"}]
+
+
+def _divided(xml: str, toc=TOC, level: int = 1):
+    return tei_book.divide(list(_el(xml)), toc, level)
+
+
+def _divided_from(xml: str, opens: dict):
+    return tei_book.divide(list(_el(xml)), TOC, 1, "en", opens)
+
+
+def test_the_contents_nests_the_divisions():
+    front, body = _divided(
+        '<pb/><p>before</p><milestone unit="chapter" n="chI"/>'
+        '<milestone unit="section" n="chI.1"/><p>a</p>'
+        '<milestone unit="chapter" n="chII"/><p>b</p>')
+    assert _said(front) == "before"
+    assert [(d.get(XML_ID), d.get("type")) for d in body] == [
+        ("chI", "chapter"), ("chII", "chapter")]
+    inner = body[0].find("t:div", NS)
+    assert inner.get(XML_ID) == "chI.1" and inner.get("type") == "section"
+    assert _said(inner.find("t:p", NS)) == "a"
+
+
+def test_front_matter_begins_where_the_editor_or_the_contents_says():
+    front, _ = _divided_from('<pb xml:id="leaf-1-015"/><p>a</p><closer>S.</closer>'
+                             '<pb xml:id="leaf-1-021"/><p><label type="heading">INTRO'
+                             '.</label></p><p>b</p>'
+                             '<milestone unit="chapter" n="chI"/><p>c</p>',
+                             {"leaf-1-015": {"id": "foreword", "title": "Foreword"},
+                              "leaf-1-021": TOC[0]})
+    assert [(d.get(XML_ID), _said(d.find("t:head", NS))) for d in front] == [
+        ("foreword", "Foreword"), ("front.intro", "INTRO.")]
+
+
+def test_a_text_that_opens_no_heading_is_all_body():
+    front, body = _divided("<p>a</p>")
+    assert not len(front) and _said(body) == "a"
+
+
+def test_a_page_mark_just_before_a_heading_goes_in_with_it():
+    _, body = _divided('<milestone unit="chapter" n="chI"/><p>a</p>'
+                       '<pb xml:id="leaf-1-055"/><milestone unit="chapter" n="chII"/>'
+                       '<p>b</p>')
+    assert body[1].find("t:pb", NS) is not None
+    assert body[0].find("t:pb", NS) is None
+
+
+def test_a_leaf_that_is_no_text_page_is_not_drawn_into_the_heading_after_it():
+    front, body = _divided('<pb type="blank"/><pb/><milestone unit="chapter" n="chI"/>'
+                           '<p>a</p>')
+    assert len(front.findall("t:pb", NS)) == 1 and len(body[0].findall("t:pb", NS)) == 1
+
+
+def test_a_division_no_page_opens_is_made_for_what_it_holds():
+    """The *Materials*' Sections: in the Contents, over texts that have a heading."""
+    toc = [{"id": "secI", "level": 1, "number": "I", "title": "Texts"},
+           {"id": "n1", "level": 2, "number": "1", "title": "Tale"}]
+    _, body = _divided('<milestone unit="section" n="n1"/><p>a</p>', toc, 2)
+    assert body[0].get(XML_ID) == "secI" and _said(body[0].find("t:head", NS)) == "I. Texts"
+    assert body[0].find("t:div", NS).get(XML_ID) == "n1"
+
+
+def test_a_heading_the_page_does_not_print_is_supplied_from_the_contents():
+    _, body = _divided('<milestone unit="chapter" n="chII"/><p>b</p>')
+    head = body[0].find("t:head", NS)
+    assert _said(head) == "II. Trade" and head.get("resp") == "#mz"
+
+
+def test_a_heading_run_into_its_paragraph_stays_in_it_and_is_not_said_twice():
+    _, body = _divided('<milestone unit="chapter" n="chI"/><milestone unit="section" '
+                       'n="chI.1"/><p><label>THE NAME.</label> — It is</p>')
+    div = body[0].find("t:div", NS)
+    assert div.find("t:head", NS) is None
+    assert div.find("t:p/t:label", NS) is not None
+
+
+def test_a_heading_on_a_line_of_its_own_is_the_head():
+    _, body = _divided('<milestone unit="chapter" n="chII"/>'
+                       '<p><label>TRADE.</label><ref type="note" n="1">¹</ref></p><p>b</p>')
+    heads = body[0].findall("t:head", NS)
+    assert [_said(h) for h in heads] == ["TRADE.¹"]
+    assert [_said(p) for p in body[0].findall("t:p", NS)] == ["b"]
+
+
+def test_a_texts_number_and_title_lines_are_its_heads():
+    toc = [{"id": "n1", "level": 1, "number": "1", "title": "Tale"}]
+    _, body = _divided('<milestone unit="section" n="n1"/><p>1.</p>'
+                       '<p><label type="heading">Lead</label></p><gap/>'
+                       '<p><label>Tale.</label></p><p>a</p>', toc)
+    assert [_said(h) for h in body[0].findall("t:head", NS)] == ["1.", "Lead", "Tale."]
+
+
+# ------------------------------------------------------------------ the live books
+
+
+@pytest.fixture(scope="module", params=BOOKS)
+def built(request):
+    root = REPO / "jesup" / request.param
+    if not any((root / "tei").glob("*-1-*.xml")):
+        pytest.skip("no pages generated here")
+    return root, tei_book.build(root)
+
+
+def test_the_book_is_tei_and_every_pointer_in_it_lands(built):
+    root, got = built
+    assert schema.check(got.doc, root) == []
+    ids = Counter(got.doc.xpath("//@xml:id"))
+    assert [i for i, n in ids.items() if n > 1] == []
+    aims = {t[1:] for t in got.doc.xpath("//@target | //@corresp | //@next")
+            for t in t.split() if t.startswith("#")}
+    assert aims - set(ids) == set()
+
+
+def test_no_word_of_any_page_is_lost_or_said_twice(built):
+    """Counted, since an attribution moves and the notes stand at their chapter's end."""
+    from harness import tei_html
+    from harness.layout import page_files
+    root, got = built
+    pages: Counter = Counter()
+    for p in page_files(root / "tei", ".xml", root):
+        body = etree.parse(str(p)).find(f".//{{{TEI_NS}}}body")
+        etree.strip_tags(body, etree.Comment)
+        pages.update("".join(tei_book.spaced(body)).split())
+    text = copy.deepcopy(got.doc.find(f"{{{TEI_NS}}}text"))
+    for el in text.xpath("//t:head[@type='supplied'] | //t:div[@type='contents']",
+                         namespaces=NS):
+        tei_book.remove(el)
+    # What a leaf with no page of its own shows: a plate's pictures and their captions.
+    bare = set(tei_html.exempt(root))
+    for el in text.xpath("//t:figure[@xml:id]", namespaces=NS):
+        ref = el.get(XML_ID).removeprefix("fig-").rsplit("-", 1)[0]
+        if (el.get("type") == "plate" or ref in bare) and el.getparent() is not None:
+            tei_book.remove(el)
+    joined = Counter("".join(tei_book.spaced(text)).split())
+    assert not pages - joined, (pages - joined).most_common(12)
+    assert not joined - pages, (joined - pages).most_common(12)
+
+
+def test_every_word_a_page_turn_cut_is_marked_where_it_was_cut(built):
+    from harness import tei_html
+    from harness.text import book, held
+    root, got = built
+    with held():
+        cut = {r for r in tei_html.readable(root) if book(root).page(r)["turns"]}
+    marked = {p.get(XML_ID).removeprefix("leaf-")
+              for p in got.doc.xpath("//t:pb[@break='no']", namespaces=NS)}
+    # A turn between halves that do not meet is left as the pages have it.
+    apart = {p["page"] for p in got.problems}
+    assert cut and cut - apart == marked
+
+
+def test_the_book_and_the_reading_view_point_a_picture_reference_at_the_same_place(built):
+    from harness import targets, tei_html
+    from harness.web import edition, stores
+    root, got = built
+    if not stores.loi_run(root):
+        pytest.skip("this text prints no List of Illustrations")
+    want: Counter = Counter()
+    for r in edition.figref_census(root, tei_html.readable(root))["rows"]:
+        if r["state"] == "link":
+            kind, _, number = r["prints"].partition(" ")
+            want[targets.plate_id(number) if kind == "Plate" and "," not in number
+                 else targets.figure_id(r["points_at"].split()[0])] += 1
+    have = Counter(t[1:] for t in got.doc.xpath(
+        "//t:text//t:ref[@type='figure' or @type='plate']/@target", namespaces=NS))
+    assert have == want
+
+
+def test_every_entity_named_in_the_text_has_its_record(built):
+    _, got = built
+    named = {i for r in got.doc.xpath("//t:text//@ref", namespaces=NS) for i in r.split()}
+    from harness.targets import entity_id
+    records = set(got.doc.xpath("//t:standOff//@xml:id", namespaces=NS))
+    assert {entity_id(i) for i in named} <= records
+
+
+# ------------------------------------------------------------ the command, the site
+
+
+@pytest.fixture
+def small(tmp_path: Path) -> Path:
+    """A text of one page, with a header."""
+    from harness.tests.test_corpus_header import header
+    header(tmp_path)
+    (tmp_path / "gt" / "ocr").mkdir(parents=True)
+    (tmp_path / "gt" / "ocr" / "chukchi-1-021.xml").write_text(
+        '<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#"><Layout>'
+        '<Page WIDTH="2824" HEIGHT="3897"><PrintSpace/></Page></Layout></alto>')
+    (tmp_path / "tei" / "chukchi-1-021.xml").write_text(
+        f'<TEI xmlns="{TEI_NS}"><teiHeader><fileDesc/></teiHeader><text xml:lang="en">'
+        '<body><pb n="1"/><!-- a flag --><p>Said.</p></body></text></TEI>')
+    return tmp_path
+
+
+def _cli(root: Path) -> int:
+    from harness.cli import main
+    return main(["tei", "book", "--root", str(root)])
+
+
+def test_the_command_writes_the_file(small):
+    assert _cli(small) == 0
+    doc = etree.parse(str(small / tei_book.FILE))
+    assert _said(doc.find(".//t:text", NS)) == "Said."
+    assert not list(doc.iter(etree.Comment))
+
+
+def test_a_book_that_is_not_tei_is_not_written(small, monkeypatch, capsys):
+    monkeypatch.setattr(tei_book, "errors", lambda *a: ["no such element"])
+    assert _cli(small) == 1 and "no such element" in capsys.readouterr().out
+    assert not (small / tei_book.FILE).exists()
+
+
+def test_a_text_with_no_header_has_no_book(small):
+    (small / "tei" / "corpus-header.xml").unlink()
+    assert _cli(small) == 1
+
+
+def test_the_site_offers_the_book_and_serves_it(small):
+    from harness.tests.test_edition_runs import _app
+    site = _app(small)
+    assert "/edition/chukchi.xml" in site.get("/edition/").text
+    got = site.get("/edition/chukchi.xml")
+    assert got.status_code == 200 and got.headers["content-type"] == "application/xml"
+    assert b"Said." in got.content
+    assert site.get("/edition/koryak.xml").status_code == 404
+
+
+def test_a_static_build_writes_the_book_as_a_file(small, tmp_path_factory):
+    from harness.web.build import build
+    out = tmp_path_factory.mktemp("site") / "out"
+    build(small, out, base="/b", jobs=1)
+    assert b"Said." in (out / "chukchi.xml").read_bytes()

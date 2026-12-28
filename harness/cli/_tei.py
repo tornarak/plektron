@@ -21,7 +21,7 @@ from ..parallel import ptrack
 from ..render import mode, progress, report, rule
 from ..state import build_ledger, entry_state, ledger_rows
 from ..text import held
-from ..validate import check_corpus_header, validate
+from ..validate import CORPUS_HEADER, check_corpus_header, validate
 from ._common import (
     action,
     group,
@@ -101,6 +101,16 @@ def register(cli):
                "without this they can drift apart silently, because a page is a "
                "fragment and never resolves @resp locally. Exit 1 on FAIL")
     _schema_opt(p)
+
+
+    p = action(g, "book", run_book, section="The edition",
+               help="join the text's pages into one TEI document, tei/book.xml: a "
+               "paragraph the page turn cut is whole, the Contents nests the "
+               "divisions, every note, page, picture and text has an id and each "
+               "reference names the one it points at, and each entity named has its "
+               "record. Lists what it left as the pages have it, which does not fail "
+               "it. Refuses to write a file that is not conformant TEI, and exits 1")
+    opt(p, "--out", metavar="FILE", help="where to write it [tei/book.xml]")
 
 
 def _schema_opt(p) -> None:
@@ -227,6 +237,26 @@ def run_validate(a) -> int:
 
 def run_header(a) -> int:
     return _render_gate(a, check_corpus_header(a.root, schema=a.schema))
+
+
+def run_book(a) -> int:
+    from .. import tei_book
+    from ..atomic import write_atomic
+    if not (a.root / CORPUS_HEADER).exists():
+        print(f"no {CORPUS_HEADER}: a book's TEI opens with its header", file=sys.stderr)
+        return 1
+    with progress("joining") as tick:
+        book = tei_book.build(a.root, tick)
+        errors = tei_book.errors(book, a.root)
+    path = Path(a.out) if a.out else a.root / tei_book.FILE
+    if not errors:
+        write_atomic(path, tei_book.serialize(book))
+    out(a, {"file": "" if errors else str(path), **book.counts}, name="book")
+    if book.problems:
+        out(a, book.problems, name="left", heading=True)
+    if errors:
+        out(a, [{"error": e} for e in errors], name="errors", heading=True)
+    return 1 if errors else 0
 
 
 def run_state(a) -> int:

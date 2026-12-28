@@ -297,6 +297,6 @@ new line, not reading one already open, so **review is line-based**.
 
 **Entities**, the **lexicon**, and the reading view are `docs/edition.md`'s.
 
-**Assembly is still unsettled**; the corpus teiHeader is not, and is
-`tei/corpus-header.xml`.
+**One file per book**: `tei book` joins the pages under `tei/corpus-header.xml`
+(`docs/pipeline.md`).
 

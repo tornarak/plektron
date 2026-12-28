@@ -189,8 +189,19 @@ known."""),
 
 For a leaf the printer set his own way, where the rule that pairs a picture with its caption
 goes wrong. `box` is a picture's zone in `gt/fig/`; a figure in several boxes has a row for
-each. `number` is the figure's, or `none` for artwork the book numbers nowhere. A number here
-replaces whatever the rule gave it. `note` says what the rule saw."""),
+each. `number` is the figure's, or `none` for artwork the book numbers nowhere; several,
+space-separated, for one box drawn round several figures. A plate's figures are numbered on
+their own plate, whether or not the print says which is which. A number here replaces
+whatever the rule gave it. `note` says what the rule saw."""),
+    "reference_here": Table(("page", "cites"), ("means",), """\
+# What one page's reference means
+
+For a reference whose words alone point at the wrong thing or at nothing. `cites` is the
+reference as `tei book` lists it: `Fig. 525`, `Plate II, Fig. 3`, `№ 82, note 4`; the row is
+for every one of them on the page. `means` is the footnote a note reference names
+(`note-1-276-4`: note 4 on scan 1-276), or `none` where it is to another work, and the page
+then marks no reference there. `note` says how that is known. A number the print has wrong is
+no row here: it is a `misprint`, and the link follows the correction."""),
     "editorial_note": Table(("page", "src", "after"), ("says",), """\
 # The editor's notes in the English
 
@@ -1150,7 +1161,8 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
             errors += [f"entity_link {row_name(root, 'entity_link', r)}: no entry {r['entity']}"
                        for r in rows["entity_link"] if r["entity"] not in ("none", *known)]
         errors += [f"{t}: {why}" for t in asked
-                   if touched[t] and (why := clash(t, list(after[t].values())))]
+                   if touched[t] and (why := clash(t, list(after[t].values()),
+                                                   _plates(root, t)))]
         if by == "ed":
             sql += _settled(c, root, {(t, row_name(root, t, after[t][k]))
                                       for t in asked for k in touched[t]})
@@ -1178,6 +1190,14 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
             _reread(d)
             rep["committed"] = True
     return rep
+
+
+def _plates(root: Path, table: str) -> frozenset[str]:
+    """The leaves ruled plates, for the one table that asks: a plate numbers its own."""
+    if table != "figure_number":
+        return frozenset()
+    from .figures import plate_leaves
+    return plate_leaves(root)
 
 
 def _unlisted(table: str, row: dict, root: Path) -> str:
@@ -1414,7 +1434,8 @@ def withdraw(root: Path, table: str, names: list[str], by: str, commit: bool = T
                        if r["form"] in _elsewhere(c, layout.stem(root))[1]]
         gone = {key(table, r) for r in rows}
         if rows and (why := clash(table, [r for r in c.of(table, layout.stem(root))
-                                          if key(table, r) not in gone])):
+                                          if key(table, r) not in gone],
+                                  _plates(root, table))):
             errors.append(f"{table}: {why}")
         rows.sort(key=lambda r: not r.get("word"))              # spellings before their word
         done = bool(commit and rows and not errors)

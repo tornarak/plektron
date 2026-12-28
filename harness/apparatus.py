@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import authorities, figrefs
+from . import authorities, figrefs, targets
 from .layout import page_files, ref_of, stem, stem_for
 from .paths import all_scans
 from .refs import norm_ref, parse_ref
@@ -365,15 +365,14 @@ def locate(root: Path = Path("."), *, ref: str | None = None,
         folio = start
 
     idx = folio_index(root) if index is None else index
-    hits = idx.get(folio) or []
-    if not hits:
+    top = targets.at_folio(idx, folio)
+    if not top:
         near = sorted(
             ({"folio": f, **_place(ws[0]["ref"], root, ws[0]["witness"], among)}
              for f, ws in idx.items() if abs(f - folio) <= span),
             key=lambda r: (abs(r["folio"] - folio), r["folio"]))
         return {"nearest": near, "folio": folio}
 
-    top = [w for w in hits if w["witness"] == hits[0]["witness"]]
     if len(top) > 1:
         return {"candidates": [_place(w["ref"], root, w["witness"], among)
                                for w in top],

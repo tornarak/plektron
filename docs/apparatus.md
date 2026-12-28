@@ -161,6 +161,12 @@ what the rule saw.
   left another standing as a picture with no caption and no number. Each box has
   its row, and the figure folds into one.
 
+**A plate numbers its figures from 1, so a row on a plate's leaf numbers them there** and
+never the book's series. Five plates need it: V and VIII print one caption and no number
+under two pictures; XIII prints `Fig 2.` without its stop; XVIII and XXI give several
+figures one caption, `Figs. 2, 3.` and `Figs. 2-4.`, the last in a single box, whose row
+says `2 3 4`.
+
 **A figure the book numbers nowhere is an answer too**, and a row
 whose number is `none` records it on the same terms, checked against `gt/fig/`. `3-006`'s and `3-007`'s kinship charts are the two: set in
 type, titled inside the box, called "the following table" by the prose. Listed,

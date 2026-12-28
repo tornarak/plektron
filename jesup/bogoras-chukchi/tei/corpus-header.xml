@@ -6,13 +6,12 @@
   publication and source to this one, and declares no respStmt at all. This is
   where those deferrals resolve, and it is the only place the four provenance
   ranks are declared. `@resp` in a page file is a pointer with nothing to resolve
-  against until this document is spliced in by the assembly step.
+  against until `harness tei book` joins the pages under this header.
 
   Not itself a valid TEI document — a bare <teiHeader> in the TEI namespace, for
   the same reason the page files are fragments. `teiCorpus` requires at least one
-  `TEI` child, so there is no conformant standalone container for a header alone,
-  and pretending otherwise would mean inventing an assembly scheme that has not
-  been settled. See CLAUDE.md, "Open".
+  `TEI` child, so there is no conformant standalone container for a header alone.
+  The joined book is the document it heads.
 
   Bibliographic detail here is read off the rasters, not recalled. The witnesses
   and their disagreements are recorded in the notes below; nothing is adjudicated
@@ -66,13 +65,13 @@
         span it did not itself ratify — a model's ruling enters its store at
         proposed and renders #llm, and nothing else.
 
-        #ed carries no personal name yet. Left open deliberately rather than
-        filled with a plausible one; it wants the editor's own decision.
+        #ed is credited to the press and not to a person, by the editor's own
+        decision.
       -->
       <respStmt xml:id="ed">
         <resp>a human's own act — keyed, confirmed against the page, or promoted
           from a model's proposal, by a human editor</resp>
-        <name type="role">human editor</name>
+        <orgName>Plectrum Press</orgName>
       </respStmt>
       <respStmt xml:id="gt">
         <resp>machine-read, human-ratified — transcluded whole out of adjudicated

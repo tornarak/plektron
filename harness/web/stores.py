@@ -33,6 +33,7 @@ from ..layout import page_files, shared, stem_for
 from ..ns import TEI_NS
 from ..refs import norm_ref
 from ..state import load_toc
+from ..validate import CORPUS_HEADER
 from . import mapshots as _maps
 from .cache import MAXSIZE, file_digest, listing, stamp
 
@@ -459,7 +460,8 @@ def _by_number(root: str, _key: bytes) -> dict:
 def by_number(root: Path) -> dict:
     """Printed figure number -> the zones carrying it. The List of Illustrations
     links through this."""
-    return _by_number(str(root), stamp(_fig_files(root)) + _ruled(root, "figure_number"))
+    return _by_number(str(root), stamp(_fig_files(root) + _split_files(root))
+                      + _ruled(root, "figure_number"))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -522,12 +524,9 @@ def authority_names(root: Path) -> frozenset:
 
 @lru_cache(maxsize=MAXSIZE)
 def _printed_numbers(root: str, run_id: str, _key: bytes) -> tuple:
-    ents = run_store(Path(root), loi_run(Path(root)))["entries"]
-    plates = frozenset(str(e["number"]) for e in ents
-                       if e.get("kind") == "plate" and e.get("number"))
-    figs = frozenset(str(n) for e in ents if e.get("kind") == "figure"
-                     for n in e.get("numbers") or ())
-    return (plates, figs)
+    from .. import targets
+    return targets.printed_numbers(
+        run_store(Path(root), loi_run(Path(root)))["entries"])
 
 
 def printed_numbers(root: Path) -> tuple[frozenset, frozenset]:
@@ -542,6 +541,42 @@ def printed_numbers(root: Path) -> tuple[frozenset, frozenset]:
     src = run.get("source")
     return _printed_numbers(str(root), run.get("id") or "",
                             stamp([Path(root) / src] if src else []))
+
+
+@lru_cache(maxsize=4)
+def _tei_book(root: str, _key: bytes) -> bytes:
+    from .. import tei_book
+    book = tei_book.build(Path(root))
+    if why := tei_book.errors(book, Path(root)):
+        raise ValueError(f"the joined book is not conformant TEI: {why[0]}")
+    return tei_book.serialize(book).encode()
+
+
+def tei_book(root: Path) -> bytes:
+    """The whole book as one TEI file (`harness/tei_book.py`), made when first asked for
+    and again when a store it is made of has moved."""
+    return _tei_book(str(root), b"".join([
+        _entity_key(root), _ruled(root, "figure_number", "reference_here"),
+        stamp([Path(root) / CORPUS_HEADER, *_runs_files(root), *_fig_files(root),
+               *_gt_ocr_files(root), *_split_files(root)])]))
+
+
+def targets(root: Path):
+    """The text's resolver (`targets.Targets`), off this module's caches."""
+    from .. import targets as T
+    from ..rulings import reference_patterns, references_here
+    loi = loi_run(root)
+    plates, figs = printed_numbers(root)
+    return T.Targets(
+        names=authority_names(root), pats=reference_patterns(root),
+        by_plate=by_plate(root, loi), by_number=by_number(root),
+        numbered=figures.plate_numbers(root), here=references_here(root),
+        plates=plates, figures=figs,
+        plate_captions=T.plate_captions(run_store(root, loi)["entries"]) if loi else {},
+        figures_on=lambda leaf: figure_boxes(leaf, root),
+        captions_on=lambda leaf: captions_on(leaf, root),
+        toc=lambda: load_toc(root), level=chapters.level(root),
+        folios=lambda: folio_index(root))
 
 
 def text_leaves(root: Path) -> list[str]:
@@ -896,7 +931,7 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
     key = stamp([Path(root) / "edition" / "toc.json",
                  translation.path_for(Path(root), ref_in(Path(path).stem)),
                  Path(root) / counterpart.CONFIG]
-                ) + _entity_key(Path(root)) + _meanings_key(Path(root)) + _ruled(root, "editorial_note")
+                ) + _entity_key(Path(root)) + _meanings_key(Path(root)) + _ruled(root, "editorial_note", "reference_here")
     page = file_digest(Path(path))
     if page is None:
         # A missing file is never cached: the answer would outlive the build that makes

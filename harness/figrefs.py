@@ -18,7 +18,7 @@ it does not come back with exactly one answer the reference stays plain text.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Mapping, Set
 
 from .figures import zone_suffix
 from .reference_patterns import Patterns
@@ -139,6 +139,18 @@ def mark(span: dict) -> str:
     return out
 
 
+def label(span: dict) -> str:
+    """A reference said in one way whatever the print's: how a row of
+    `rulings/reference_here` names it, and how a list of them does."""
+    kind, n = span["kind"], span["number"]
+    if kind == "figure":
+        return (f"Plate {span['plate']}, " if span.get("plate") else "") + f"Fig. {n}"
+    if kind == "commentary":
+        return f"№ {span['text']}, note {n}"
+    return {"plate": "Plate ", "page": "p. ", "chapter": "Chapter ",
+            "text": "№ "}.get(kind, f"{kind} ") + n
+
+
 def unmark(kind: str | None, n: str | None, cref: str | None) -> dict | None:
     """One marked reference read back as a scan span, or `None` if it is not one.
 
@@ -180,7 +192,7 @@ def authority_names(authorities: Iterable[dict]) -> set[str]:
     return out
 
 
-def outside_the_book(span: dict, plates: set[str], figures: set[str]) -> str:
+def outside_the_book(span: dict, plates: Set[str], figures: Set[str]) -> str:
     """Why this reference cannot be to a picture in this book, on the numbers alone.
 
     A second witness to `foreign_citation`, which leaks where the words before a numeral
@@ -204,7 +216,7 @@ def outside_the_book(span: dict, plates: set[str], figures: set[str]) -> str:
         f"this book prints no Fig. {n}"
 
 
-def foreign_citation(before: str, names: set[str], pats: Patterns) -> str:
+def foreign_citation(before: str, names: Set[str], pats: Patterns) -> str:
     """The authority whose plate this is, if the reference is not to this book.
 
     `Sauer, Plate XIV, p. 321` is Sauer's plate, and this book has a Plate XIV too: only
@@ -241,7 +253,8 @@ def foreign_citation(before: str, names: set[str], pats: Patterns) -> str:
 
 
 def resolve(span: dict, by_number: dict, by_plate: dict,
-            figures_on: Callable, captions_on: Callable) -> dict:
+            figures_on: Callable, captions_on: Callable,
+            numbered: Mapping[tuple[str, str], list[str]] | None = None) -> dict:
     """Where one scanned reference points: `{pairs, why, caption}`.
 
     `pairs` is a list of `ref/key`, the handle a stack card is built from. Empty means
@@ -252,7 +265,8 @@ def resolve(span: dict, by_number: dict, by_plate: dict,
     - **a plate**: every picture on its leaf.
     - **a plate's figure**: the leaf from `by_plate`, then the picture on it whose own
       caption prints that number. Never count into a list: a plate missing a numbered
-      caption must resolve to nothing, not to its neighbour.
+      caption must resolve to nothing, not to its neighbour. `numbered`
+      (`figures.plate_numbers`) is the editor's word on such a plate, and comes first.
     - **a text figure**: `by_number`, only where it holds exactly one *after the plate
       leaves come out*, since a number on a plate is never cited without the plate.
       `Fig. 1` resolves only through `rulings/figure_number`: the map on `1-037`
@@ -271,6 +285,11 @@ def resolve(span: dict, by_number: dict, by_plate: dict,
         if not hit:
             return {"pairs": [], "why": f"Plate {span['plate']} is not located",
                     "caption": ""}
+        if keys := (numbered or {}).get((hit["ref"], span["number"])):
+            of = next((f for f in figures_on(hit["ref"]) or ()
+                       if keys[0] in map(zone_suffix, f["zone_ids"])), {})
+            return {"pairs": [f"{hit['ref']}/{k}" for k in keys], "why": "",
+                    "caption": of.get("caption") or ""}
         found = [f for f in figures_on(hit["ref"]) or ()
                  if str(f.get("n")) == span["number"]]
         if len(found) != 1:
