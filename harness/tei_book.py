@@ -1442,7 +1442,7 @@ def spaced(el) -> Iterator[str]:
     parting what it stands between."""
     inline = {"pb", "ref", "rs", "name", "foreign", "seg", "hi", "label", "unclear",
               "sic", "corr", "choice", "gloss", "term", "bibl", "title", "supplied",
-              "date", "num", "q", "persName", "placeName", "orig", "reg", "emph"}
+              "date", "num", "q", "persName", "placeName", "orig", "reg", "emph", "phr"}
     gap = "" if _name(el) in inline else " "
     yield gap + (el.text or "")
     for kid in el:

@@ -1,0 +1,616 @@
+"""The joined book's TEI as an EPUB's pages: cut into parts, then each part set as XHTML.
+
+**An element with no rule here is refused by name** (`Unknown`), and so is a link to an id
+no part holds: text is never dropped in silence and no link is written that does not land.
+
+What the page is made of follows the reading view's (`tei_html.Renderer`), without its
+scripts. What this module writes of its own (a note's number, a way back, a scan's printed
+page) is marked `class="made"`; every other word is the TEI's.
+
+A rule takes the page being set and the element, and answers with markup.
+"""
+from __future__ import annotations
+
+import re
+from collections.abc import Callable, Iterator
+from dataclasses import dataclass
+from html import escape
+from urllib.parse import urlsplit
+
+from lxml import etree
+
+from .. import targets
+from ..ns import TEI_NS, XML_ID, XML_LANG
+
+_T = f"{{{TEI_NS}}}"
+XHTML = "http://www.w3.org/1999/xhtml"
+OPS = "http://www.idpf.org/2007/ops"
+CSS = "epub.css"
+
+#: The text of a reference an editor's essay makes by scan: `2-003`.
+_SCAN = re.compile(r"\d-\d{3}")
+_ROLES = {"chapter": ' epub:type="chapter" role="doc-chapter"',
+          "introduction": ' epub:type="introduction" role="doc-introduction"'}
+
+
+class Unknown(ValueError):
+    """Something the converter has no rule for, and where it stands."""
+
+    def __init__(self, what: str, el=None):
+        at = next((a.get(XML_ID) for a in [el, *el.iterancestors()] if a.get(XML_ID)),
+                  "") if el is not None else ""
+        super().__init__(f"{what}, at {at}" if at else what)
+
+
+@dataclass
+class Part:
+    """One file of the EPUB. `el` is still TEI."""
+
+    name: str
+    title: str
+    el: etree._Element
+    kind: str
+
+
+def name_of(el) -> str:
+    return etree.QName(el).localname if isinstance(el.tag, str) else ""
+
+
+def _kids(el) -> Iterator:
+    return (k for k in el if isinstance(k.tag, str))
+
+
+# ------------------------------------------------------------------------- the parts
+
+
+def split(doc) -> list[Part]:
+    """A part for each division of the front and the body, and the back's annotations.
+    Changes `doc`: a leaf's mark loose between two divisions goes to the head of the
+    second, since a reference may point at it."""
+    text = doc.find(f"{_T}text")
+    front, body, back = (text.find(_T + n) for n in ("front", "body", "back"))
+    parts, loose = [], []
+    for home in (front, body):
+        for el in list(_kids(home)) if home is not None else []:
+            if name_of(el) == "pb":
+                loose.append(el)
+            elif name_of(el) == "div":
+                for at, pb in enumerate(loose):
+                    pb.tail = None
+                    el.insert(at, pb)
+                loose = []
+                parts.append(_part(el))
+            else:
+                raise Unknown(f"<{name_of(el)}> outside every division of the "
+                              f"{name_of(home)}", el)
+    if loose and parts:
+        parts[-1].el.extend(loose)
+    if back is not None:
+        parts += [_part(el) for el in back if el.get("type") == "annotations"]
+    names = [p.name for p in parts]
+    if twice := {n for n in names if names.count(n) > 1}:
+        raise ValueError(f"two parts of the book would be {', '.join(sorted(twice))}")
+    return parts
+
+
+def file_name(ident: str) -> str:
+    """`front.alphabet` → `front.alphabet.xhtml`: lowercase, for `addresses.SAFE`."""
+    return re.sub(r"[^a-z0-9._-]", "-", ident.lower()) + ".xhtml"
+
+
+def _part(div) -> Part:
+    kind, head = div.get("type") or "", div.find(_T + "head")
+    ident = (f"ch-{div.get('n')}" if kind == "chapter" and div.get("n")
+             else div.get(XML_ID) or kind)
+    title = " ".join(plain(head).split()) if head is not None else kind.capitalize()
+    return Part(file_name(ident), title, div, kind)
+
+
+def plain(el) -> str:
+    """An element's words with no note marks, and of a misprint the correction."""
+    def walk(e) -> Iterator[str]:
+        yield e.text or ""
+        for k in e:
+            if name_of(k) and name_of(k) not in ("sic", "note", "figure") and not (
+                    name_of(k) == "ref" and k.get("type") == "note"):
+                yield from walk(k)
+            yield k.tail or ""
+    return "".join(walk(el))
+
+
+def leaf_names(doc) -> dict[str, str]:
+    """`{leaf: what a reader calls it}`: the number it prints, `16`; for one that prints
+    none its plate, `plate XV`; else `after p. 38`, or `front matter` before any number."""
+    plates: dict[str, list[str]] = {}
+    for fig in doc.iter(_T + "figure"):
+        if fig.get("type") == "plate" and fig.get("n"):
+            leaf = next((k.get(XML_ID)[4:].rpartition("-")[0]
+                         for k in fig.iterchildren(_T + "figure")
+                         if (k.get(XML_ID) or "").startswith("fig-")), "")
+            plates.setdefault(leaf, []).append(fig.get("n"))
+    out, last = {}, ""
+    for pb in doc.iter(_T + "pb"):
+        leaf = (pb.get(XML_ID) or "").removeprefix("leaf-")
+        last = pb.get("n") or last
+        out[leaf] = (pb.get("n")
+                     or (f"plate {', '.join(plates[leaf])}" if leaf in plates else "")
+                     or (f"after p. {last}" if last else "front matter"))
+    return out
+
+
+def called(name: str) -> str:
+    """A leaf's name in a sentence: `p. 16`, `plate XV`."""
+    return name if " " in name else f"p. {name}"
+
+
+class Places:
+    """Which file holds each id, made once every part is cut. **Gives each footnote mark an
+    id**, so that its note can link back."""
+
+    def __init__(self, parts: list[Part], doc):
+        self.lang = doc.find(f"{_T}text").get(XML_LANG) or "en"
+        self.names = leaf_names(doc)
+        self.marks: dict[str, list[str]] = {}
+        self._file: dict[str, str] = {}
+        for part in parts:
+            for ref in part.el.iter(_T + "ref"):
+                note = (ref.get("target") or "")[1:]
+                if (ref.get("type") == "note" and note
+                        and next(ref.iterancestors(_T + "sic"), None) is None):
+                    marks = self.marks.setdefault(note, [])
+                    mark = f"mark-{note}" + (f".{len(marks) + 1}" if marks else "")
+                    ref.set(XML_ID, mark)
+                    marks.append(mark)
+            for el in part.el.iter(etree.Element):
+                if el.get(XML_ID):
+                    self._file[el.get(XML_ID)] = part.name
+
+    def __contains__(self, target: str) -> bool:
+        return target.removeprefix("#") in self._file
+
+    def href(self, target: str, here: str) -> str:
+        """`#chXII.3` from the file `here`: `ch-xii.xhtml#chXII.3`. A web address as it is."""
+        if not target.startswith("#"):
+            return target
+        ident = target[1:]
+        if ident not in self._file:
+            raise Unknown(f"nothing in the book is {ident}, which {here} points at")
+        file = self._file[ident]
+        return target if file == here else f"{file}{target}"
+
+
+# ----------------------------------------------------------------------- one page set
+
+
+class Page:
+    """A part being set: where it is, and what waits for a place of its own."""
+
+    def __init__(self, part: Part, places: Places):
+        self.part, self.places = part, places
+        #: Inside a link, or a misprint's printed reading: nothing in it links.
+        self.flat = False
+        #: Inside a heading, where a name and a word link nowhere.
+        self.in_head = False
+        #: Blocks found inside a paragraph, which HTML cannot hold: set after it.
+        self.held: list[str] | None = None
+        #: The lettered notes: misprints, and lines the print transposes.
+        self.lettered: list[str] = []
+        #: `{segment id: the one read in its place}`.
+        self.swaps: dict[str, object] = {}
+        ids = {el.get(XML_ID): el for el in part.el.iter(_T + "seg") if el.get(XML_ID)}
+        for t in part.el.iter(_T + "transpose"):
+            pair = [ids[p.get("target")[1:]] for p in _kids(t)]
+            if len(pair) == 2:
+                a, b = pair
+                self.swaps |= {a.get(XML_ID): b, b.get(XML_ID): a}
+
+    def set(self, el) -> str:
+        rule = RULES.get(name_of(el))
+        if rule is None:
+            raise Unknown(f"no rule for <{name_of(el)}>", el)
+        return rule(self, el)
+
+    def inline(self, el) -> str:
+        """An element's words and what its children are set as. A comment is a question to
+        whoever works on the page, and is not the reader's."""
+        out = [escape(el.text or "", quote=False)]
+        for k in el:
+            if isinstance(k.tag, str):
+                out.append(self.set(k))
+            out.append(escape(k.tail or "", quote=False))
+        return "".join(out)
+
+    def within(self, el, **state) -> str:
+        """`inline`, with this page's state changed for as long as it takes."""
+        was = {k: getattr(self, k) for k in state}
+        for k, v in state.items():
+            setattr(self, k, v)
+        try:
+            return self.inline(el)
+        finally:
+            for k, v in was.items():
+                setattr(self, k, v)
+
+    def holding(self, tag: str, el, attrs: str) -> str:
+        """A `<p>` or heading, and after it the blocks that stood inside it."""
+        held: list[str] = []
+        body = self.within(el, held=held, in_head=self.in_head or tag != "p")
+        if tag == "p" and held and not _WORDS.search(re.sub(r"<[^>]*>", "", body)):
+            return body + "".join(held)
+        return f"<{tag}{attrs}>{body}</{tag}>" + "".join(held)
+
+    def block(self, html: str) -> str:
+        """A block, here or, inside a paragraph, after it."""
+        if self.held is None:
+            return html
+        self.held.append(html)
+        return ""
+
+    def link(self, el, target: str, cls: str, body: str = "", more: str = "") -> str:
+        """`el` as a link, its own words in it unless `body` is given."""
+        body = body or self.within(el, flat=True)
+        href = escape(self.places.href(target, self.part.name))
+        return f'<a{attrs(el, cls)}{more} href="{href}">{body}</a>'
+
+    def level(self, el) -> int:
+        """The rank of a heading standing in `el`: how many headed divisions hold it."""
+        n = sum(1 for d in el.iterancestors(_T + "div") if d.find(_T + "head") is not None)
+        return min(max(n, 1), 6)
+
+    def letter(self, body: Callable[[str], str]) -> str:
+        """A lettered note of the edition's at the page's foot, and the mark for it. The
+        book numbers its own, and one of these must never be taken for Bogoras's."""
+        i, n = len(self.lettered), ""
+        while i >= 0:
+            i, n = i // 26 - 1, chr(97 + i % 26) + n
+        self.lettered.append(
+            f'<aside epub:type="footnote" role="doc-footnote" class="note" id="misprint-{n}">'
+            f'<p><span class="made">{n}. </span>{body(n)} '
+            f'{back([f"misprint-mark-{n}"])}</p></aside>')
+        return (f'<sup class="made"><a epub:type="noteref" role="doc-noteref" '
+                f'id="misprint-mark-{n}" href="#misprint-{n}">{n}</a></sup>')
+
+
+_WORDS = re.compile(r"\S")
+
+
+def attrs(el, cls: str = "") -> str:
+    """An element's `id`, class and language."""
+    out = f' id="{escape(el.get(XML_ID))}"' if el.get(XML_ID) else ""
+    if cls := " ".join(cls.split()):
+        out += f' class="{cls}"'
+    if lang := el.get(XML_LANG):
+        out += f' lang="{escape(lang)}" xml:lang="{escape(lang)}"'
+    return out
+
+
+def back(marks: list[str]) -> str:
+    """The ways back from a note, one for each of its marks."""
+    many = len(marks) > 1
+    return " ".join(
+        f'<a class="made back" epub:type="backlink" role="doc-backlink" href="#{m}" '
+        f'aria-label="Back to the text{f", mark {i} of {len(marks)}" if many else ""}">↑</a>'
+        for i, m in enumerate(marks, 1))
+
+
+def render(part: Part, places: Places) -> etree._Element:
+    """The part as an XHTML document."""
+    page = Page(part, places)
+    body = page.set(part.el)
+    foot = f'<section class="misprints">{"".join(page.lettered)}</section>' * bool(
+        page.lettered)
+    return etree.fromstring(
+        f'<html xmlns="{XHTML}" xmlns:epub="{OPS}" lang="{places.lang}" '
+        f'xml:lang="{places.lang}"><head><title>{escape(part.title)}</title>'
+        f'<link rel="stylesheet" type="text/css" href="{CSS}"/></head>'
+        f"<body>{body}{foot}</body></html>")
+
+
+# -------------------------------------------------------------------- inside a line
+
+
+def _through(page: Page, el) -> str:
+    return page.inline(el)
+
+
+def _nothing(page: Page, el) -> str:
+    return ""
+
+
+def _span(cls: str) -> Callable:
+    return lambda page, el: f"<span{attrs(el, cls)}>{page.inline(el)}</span>"
+
+
+def _holds_a_link(el) -> bool:
+    """Is there a mark or a reference in `el`, which a link round it would cost?"""
+    return any(k is not el and (name_of(k) == "choice" or k.get("target"))
+               for k in el.iter(_T + "ref", _T + "choice"))
+
+
+def _named(page: Page, el) -> str:
+    """A name. **The entity wins over the word inside it, and gives way to a footnote's
+    mark**: no link stands inside a link."""
+    ref = el.get("ref")
+    if not ref or page.flat or page.in_head or _holds_a_link(el):
+        return page.inline(el)
+    return page.link(el, f"#{targets.entity_id(ref)}", "ent")
+
+
+def _foreign(page: Page, el) -> str:
+    word = el.get("corresp")
+    if not word or page.flat or page.in_head or _holds_a_link(el):
+        return f"<span{attrs(el)}>{page.inline(el)}</span>"
+    return page.link(el, word, "word")
+
+
+def names_a_scan(ref) -> bool:
+    """Is this reference's text the scan it points at, which no reader can look up?"""
+    return ((ref.get("target") or "").startswith("#leaf-")
+            and bool(_SCAN.fullmatch("".join(ref.itertext()).strip())))
+
+
+def _ref(page: Page, el) -> str:
+    target = el.get("target")
+    if names_a_scan(el):
+        name = called(page.places.names[target.removeprefix("#leaf-")])
+        shown = f'<span class="made">{escape(name)}</span>'
+        return shown if page.flat else page.link(el, target, "xref", shown)
+    if not target or page.flat:
+        return page.inline(el)
+    if el.get("type") == "note":
+        return page.link(el, target, "noteref",
+                         more=' epub:type="noteref" role="doc-noteref"')
+    return page.link(el, target, "xref" if target.startswith("#") else "ext")
+
+
+def _hi(page: Page, el) -> str:
+    """A face the print sets, which is not emphasis."""
+    body, rend = page.inline(el), set((el.get("rend") or "italic").split())
+    for faces, tag in (({"smallcaps", "sc"}, 'span class="sc"'),
+                       ({"spaced", "sp"}, 'span class="spaced"'),
+                       ({"bold", "b"}, "b"), ({"italic", "i"}, "i")):
+        if rend & faces:
+            body = f"<{tag}>{body}</{tag.split()[0]}>"
+    return body
+
+
+def _choice(page: Page, el) -> str:
+    """A misprint: the correction in the text, and what the page prints in a note."""
+    sic, corr = el.find(_T + "sic"), el.find(_T + "corr")
+    if sic is None or corr is None:
+        raise Unknown("a <choice> that is not a misprint", el)
+    if page.flat:
+        return page.inline(corr)
+    printed = page.within(sic, flat=True)
+    return page.inline(corr) + page.letter(
+        lambda _: f'<span class="made">Printed: </span><span class="sic">{printed}</span>')
+
+
+def _seg(page: Page, el) -> str:
+    """A line the print sets the other way round with the next, in the reading order."""
+    other = page.swaps.get(el.get(XML_ID) or "")
+    if other is None:
+        return page.inline(el)
+    first = next(s for s in page.part.el.iter(_T + "seg") if s is el or s is other) is el
+    if not first:
+        return page.inline(other)
+
+    def opening(seg) -> str:
+        return escape(" ".join(plain(seg).split()[:3]))
+    return page.inline(other) + page.letter(
+        lambda _: '<span class="made">The print sets these two lines the other way round: '
+                  f"“{opening(el)} …” above “{opening(other)} …”</span>")
+
+
+def _pb(page: Page, el) -> str:
+    """A leaf's mark. One with a printed number is a page break to the reader app; the
+    rest are only places a reference points at."""
+    if n := el.get("n"):
+        return (f'<span epub:type="pagebreak" role="doc-pagebreak"{attrs(el)} '
+                f'aria-label="{escape(n)}"></span>')
+    return f"<span{attrs(el)}></span>"
+
+
+def _label(page: Page, el) -> str:
+    """A heading the compositor ran into its paragraph, or an entry's own label."""
+    cls = "runin" if name_of(el.getparent()) == "p" else "label"
+    return f'<span class="{cls}">{page.within(el, in_head=True)}</span>'
+
+
+# --------------------------------------------------------------------------- blocks
+
+
+def _div(page: Page, el) -> str:
+    role = _ROLES.get(page.part.kind, "") if el is page.part.el else ""
+    return f"<section{role}{attrs(el, el.get('type') or '')}>{page.inline(el)}</section>"
+
+
+def _head(page: Page, el) -> str:
+    return page.holding(f"h{page.level(el)}", el, attrs(el))
+
+
+def _only_label(p):
+    """The label a paragraph is nothing but, pages' marks aside."""
+    label = p.find(_T + "label")
+    rest = [k for k in _kids(p) if k is not label and name_of(k) != "pb"]
+    words = (p.text or "") + "".join(k.tail or "" for k in p)
+    return label if label is not None and not rest and not words.strip() else None
+
+
+def _p(page: Page, el) -> str:
+    if (label := _only_label(el)) is not None:
+        tag = f"h{min(page.level(el) + 1, 6)}"
+        marks = "".join(page.set(k) for k in _kids(el) if k is not label)
+        return marks + page.holding(tag, label, attrs(el, f"block {label.get('type') or ''}"))
+    return page.holding("p", el, attrs(el, el.get("rend") or ""))
+
+
+def _note(page: Page, el) -> str:
+    """The book's own notes: a footnote, at its chapter's end, or one of the *Materials*'
+    commentary, where the book sets it."""
+    if el.get("type") == "commentary":
+        return page.holding("p", el, attrs(el, "commentary"))
+    if el.get("place") != "bottom":
+        raise Unknown(f"no rule for a <note> of the type {el.get('type')}", el)
+    marks = page.places.marks.get(el.get(XML_ID) or "", [])
+    leaf = page.places.names.get((el.get("corresp") or "").removeprefix("#leaf-"), "")
+    n = ", ".join(x for x in (called(leaf) if leaf else "",
+                              f"note {el.get('n')}" if el.get("n") else "") if x)
+    # A reader app may show a "footnote" only when its mark is tapped, so one with no
+    # mark is not called one.
+    role = ' epub:type="footnote" role="doc-footnote"' * bool(marks)
+    held: list[str] = []
+    body = page.within(el, held=held)
+    return (f'<aside{role}{attrs(el, "note")}><p><span class="made n">{escape(n)}.</span> '
+            f'{body} {back(marks)}</p>{"".join(held)}</aside>')
+
+
+def _gap(page: Page, el) -> str:
+    """What the edition does not transcribe, said so where it stands."""
+    n, unit = el.get("quantity") or "", el.get("unit") or "line"
+    lines = f"{n} printed {unit}{'' if n == '1' else 's'}" if n else "Printed text"
+    tag = "p" if page.held is None else "span"
+    return (f'<{tag} class="gap made">[{escape(lines)} '
+            f'{escape(el.get("reason") or "omitted")} here]</{tag}>')
+
+
+def picture_name(url: str) -> str:
+    """The file a `<graphic>` is in the EPUB, by the last of its address:
+    `…/fig/1-049/002.png` → `img/fig-1-049-002.jpg`."""
+    stem = urlsplit(url).path.rpartition(".")[0]
+    return "img/" + re.sub(r"[^a-z0-9_-]", "-", "-".join(stem.split("/")[-3:]).lower()) + ".jpg"
+
+
+def _figure(page: Page, el) -> str:
+    """A picture and its caption, or a plate and its pictures."""
+    images, said, inner = [], [], []
+    was, page.held = page.held, None
+    caption = " ".join(" ".join(plain(k) for k in _kids(el)
+                                if name_of(k) in ("head", "figDesc", "p")).split())
+    for k in _kids(el):
+        if name_of(k) == "graphic":
+            images.append(f'<img{attrs(k)} src="{escape(picture_name(k.get("url")))}" '
+                          f'alt="{escape(caption or "A picture with no caption")}"/>')
+        elif name_of(k) in ("head", "figDesc", "p"):
+            said.append(page.within(k, held=[]))
+        else:
+            inner.append(page.set(k))
+    page.held = was
+    cap = f"<figcaption>{' '.join(said)}</figcaption>" * bool(said)
+    body = [cap, *inner] if inner else [*images, cap]
+    return page.block(f"<figure{attrs(el, el.get('type') or '')}>{''.join(body)}</figure>")
+
+
+def _list(page: Page, el) -> str:
+    """A list. A leaf's mark between two items goes into the second."""
+    was, page.held = page.held, None
+    before, items, lead = "", [], ""
+    for k in _kids(el):
+        name = name_of(k)
+        if name == "head":
+            before += f'<p class="list-head">{page.within(k, in_head=True)}</p>'
+        elif name in ("item", "label"):
+            more = ""
+            if name == "item" and el.get("type") == "authorities" and k.get("corresp"):
+                more = " " + page.link(etree.Element("x"), k.get("corresp"), "made",
+                                       "Full title, and where it is cited")
+            cls = "label" if name == "label" else ""
+            items.append([attrs(k, cls), lead + page.inline(k) + more])
+            lead = ""
+        else:
+            lead += page.set(k)
+    if lead and items:
+        items[-1][1] += lead
+    page.held = was
+    rows = "".join(f"<li{a}>{body}</li>" for a, body in items)
+    return page.block(f"{before}<ul{attrs(el, 'list ' + (el.get('type') or ''))}>{rows}</ul>")
+
+
+def _table(page: Page, el) -> str:
+    """A table under its printed heading. The label rows it opens with are its head."""
+    was, page.held = page.held, None
+    caption, rows, after, lead = "", [], "", ""
+    for k in _kids(el):
+        name = name_of(k)
+        if name == "head":
+            caption += page.inline(k)
+        elif name == "row":
+            rows.append((k.get("role") == "label", _row(page, k, lead)))
+            lead = ""
+        elif name == "pb":
+            lead += page.set(k)
+        else:
+            after += page.set(k)
+    page.held = was
+    n = next((i for i, (label, _) in enumerate(rows) if not label), len(rows))
+    head, body = ("".join(h for _, h in r) for r in (rows[:n], rows[n:]))
+    return page.block(
+        f'<div class="table"><table{attrs(el)}>'
+        + f"<caption>{caption}</caption>" * bool(caption)
+        + f"<thead>{head}</thead>" * bool(head) + f"<tbody>{body}</tbody>" * bool(body)
+        + f"</table></div>{lead}{after}")
+
+
+def _row(page: Page, el, lead: str = "") -> str:
+    heads, out = el.get("role") == "label", ""
+    for k in _kids(el):
+        if name_of(k) == "pb":
+            lead += page.set(k)
+            continue
+        if name_of(k) != "cell":
+            raise Unknown(f"no rule for <{name_of(k)}> in a row", k)
+        tag = "th" if heads or k.get("role") == "label" else "td"
+        span = "".join(f' {a}="{k.get(b)}"' for a, b in (("colspan", "cols"),
+                                                         ("rowspan", "rows"))
+                       if (k.get(b) or "").isdigit())
+        scope = f' scope="{"col" if heads else "row"}"' * (tag == "th")
+        out += f"<{tag}{attrs(k, k.get('rend') or '')}{span}{scope}>{lead}{page.inline(k)}</{tag}>"
+        lead = ""
+    return f"<tr>{out}</tr>"
+
+
+def _box(tag: str, cls: str = "") -> Callable:
+    """A block that holds blocks."""
+    return lambda page, el: page.block(
+        f"<{tag}{attrs(el, f'{cls} {el.get('type') or ''}')}>"
+        f"{page.within(el, held=None)}</{tag}>")
+
+
+def _line(cls: str) -> Callable:
+    """A block that holds a line of text."""
+    return lambda page, el: page.holding("p", el, attrs(el, cls))
+
+
+def _sp(page: Page, el) -> str:
+    """A speech: the speaker run in, as the print sets the name at the head of the line."""
+    held: list[str] = []
+    said = " ".join(page.within(k, held=held) if name_of(k) == "p" else page.set(k)
+                    for k in _kids(el))
+    return f'<p{attrs(el, "sp")}>{said}</p>{"".join(held)}'
+
+
+def _bibl(page: Page, el) -> str:
+    """A work in the printed list, a paragraph a language; elsewhere, words in a line."""
+    if name_of(el.getparent()) == "item" and el.get("type"):
+        return page.holding("p", el, attrs(el, f"bibl {el.get('type')}"))
+    return page.inline(el)
+
+
+#: Element name to its rule: the whole of what this converter knows.
+RULES: dict[str, Callable[[Page, etree._Element], str]] = {
+    **dict.fromkeys(("phr", "sic", "corr", "term", "measure", "measureGrp", "title",
+                     "author", "date"), _through),
+    **dict.fromkeys(("rs", "name"), _named),
+    "foreign": _foreign, "ref": _ref, "hi": _hi, "choice": _choice, "seg": _seg,
+    "pb": _pb, "label": _label, "bibl": _bibl, "gap": _gap,
+    "lb": lambda page, el: "<br/>",
+    "emph": lambda page, el: f"<em>{page.inline(el)}</em>",
+    "code": lambda page, el: f"<code>{page.inline(el)}</code>",
+    "unclear": _span("unclear"), "supplied": _span("supplied"), "speaker": _span("speaker"),
+    "listTranspose": _nothing,
+    "div": _div, "head": _head, "p": _p, "note": _note, "figure": _figure,
+    "list": _list, "table": _table, "sp": _sp,
+    "quote": _box("blockquote"), "ab": _box("div", "ab"), "closer": _box("div", "closer"),
+    "lg": _box("div", "lg"), "l": _line("l"), "trailer": _line("trailer"),
+    "signed": _line("signed"), "dateline": _line("dateline"),
+}
