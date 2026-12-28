@@ -24,6 +24,12 @@ word for word; Sections II and III are told more freely.
 - **Write his syntax as English.** Section I keeps the Chukchi's word order, its chains of
   participles and its clauses with no verb. Order the words as English does, and supply the
   verb or the object English needs. The Russian behind the reader's toggle keeps the shape.
+- **His run-on clauses may stay** (the editor, 2026-12-28): short clauses strung on commas are
+  how the tales are told. Break one only where a reader would lose the thread.
+- **The words are *The Chukchee*'s** where it has one for the thing, and a folk-tale's where
+  it has none: an "incantation" is said, an "evil charm" is sent, and "an old witch" sends it;
+  "world", "vent-hole", "sleeping-room", "white fox", "thong-seal". `text grep` over that book
+  shows what it calls a thing. Everything else may be smoothed.
 - **American spelling**, as *The Chukchee* has it: neighbor, armor, color.
 - **One tense to a passage.** The Russian slips between past and present from clause to
   clause. English tells a scene in one, the past unless the whole of it is told as happening.

@@ -47,8 +47,8 @@ Then report: the batch, how many blocks you changed, and anything the coordinato
 - **Tense** that wanders within a scene.
 - **"He", "it" and "they"** a reader cannot place. Name the person where English would.
 - **Stiff, clumsy or repeated words**, and words nobody says. Read the sentence aloud.
-- **Punctuation**: dashes and commas that follow the original, a string of short clauses that
-  wants a full stop or an "and".
+- **Punctuation** that follows the original's rules and not English ones, its dashes above all.
+  Short clauses run on with commas are a teller's way, and may stay.
 - **Paragraphs**: a break where the telling turns, none where it does not. Only in a `p`, and
   only after the end of a sentence.
 - **One word for one thing** through the whole tale: the dictionary's, listed at its head,
