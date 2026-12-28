@@ -54,7 +54,8 @@ class Editor:
 
 
 # Filled by `register`:
-#   8731 review · 8732 zones · 8733 leaf · 8734 edition · 8735 ruling
+#   8731 review · 8732 zones · 8733 leaf · 8734 edition · 8735 ruling ·
+#   8736 english
 EDITORS: dict[str, Editor] = {}
 
 
@@ -72,7 +73,7 @@ def load_editors() -> dict[str, Editor]:
 
     Imported here rather than at module scope because each editor module imports this one.
     """
-    from . import edition, leaf, review, ruling, zones  # noqa: F401 — registration
+    from . import edition, leaf, review, ruling, translation, zones  # noqa: F401 — registration
 
     return EDITORS
 

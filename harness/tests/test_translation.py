@@ -180,7 +180,7 @@ def test_a_corrected_source_orphans_its_english(tmp_path):
 def test_the_render_sets_english_first_and_the_source_behind_it(tmp_path):
     page = text(tmp_path)
     store(tmp_path, english(translation.units(tmp_path, "1-061")))
-    doc = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))
+    doc = tei_html.render(page, flags=False, translations=translation.lookup(tmp_path, "1-061"))
     html = doc["html"]
     # The page's first paragraph keeps its `opens-` class on both halves.
     assert re.search(r'<div class="tr"><p class="opens-\w+ en" lang="en">English\.', html)
@@ -237,7 +237,7 @@ def test_a_paragraphed_block_renders_as_paragraphs_behind_one_source(tmp_path):
     units[0]["en"] = "What a wonder!\n\nYour heart’s life.¹"
     store(tmp_path, units)
     assert translation.check(tmp_path, "1-061")["errors"] == []
-    html = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))["html"]
+    html = tei_html.render(page, flags=False, translations=translation.lookup(tmp_path, "1-061"))["html"]
     block = html.split('<div class="tr">')[1].split("</div>")[0]
     assert re.match(r'<p class="opens-\w+ en" lang="en">What a wonder!</p>'
                     r'<p class="en" lang="en">Your heart’s life\.<a ', block)
@@ -377,7 +377,7 @@ def test_a_table_cell_is_a_unit_of_its_own(tmp_path):
         ("cell", nfd("Въ женскомъ произношеніи.")), ("item", nfd("Другое слово."))]
     store(tmp_path, [{"src": cells[0]["src"], "kind": "cell",
                       "en": "In women's pronunciation."}])
-    html = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"))["html"]
+    html = tei_html.render(page, flags=False, translations=translation.lookup(tmp_path, "1-061"))["html"]
     assert '<th><span class="tr"><span class="en" lang="en">In women' in html
     assert '<span class="src" lang="ru">' + nfd("Въ женскомъ") in html
 

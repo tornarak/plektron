@@ -338,8 +338,9 @@ weigh against the first. `zones paragraphs` asks that of the zones, before the p
 
 **With agents** `/translate`: `translator` agents put whole tales into English, `english-editor`
 agents then edit each as an English text, and a coordinator reads every edited tale beside its
-old wording. **By hand** `translation mark`, `word` and `note`, for a name, a recurring word and
-the editor's own note.
+old wording. **By hand** `translation edit`: every block beside its scan and its source, to
+translate, reword, mark or say is right; `translation mark`, `word` and `note` do one such thing
+from the command line.
 
 `translation open` is the worklist, by kind: what has no English, what its source has since left
 behind, a name not marked, a doubt. A block is keyed by its source's letters, and each says who

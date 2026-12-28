@@ -154,7 +154,7 @@ size", and `test_cli_surface.test_every_corpus_wide_action_reports_progress`
 holds it against the parser, so a new `--all` action cannot arrive silent.
 Several verbs without `--all` report too — `lines crops`, `reading sheets`, `reading zoom`,
 `lines numbered`, `train score zones`, `train install zones` — which is never a defect; the
-rule is a floor. The exceptions are `leaf edit`, `reading edit` and `ruling edit`, which open at once
+rule is a floor. The exceptions are `leaf edit`, `reading edit`, `ruling edit` and `translation edit`, which open at once
 and read no page before it is reached, and `agents usage` and `agents transcript`, whose
 `--all` enumerates this project's sessions in `/tmp`, reaped between runs: a bar
 whose appearance depends on when the machine last cleared its temp directory is
@@ -238,7 +238,7 @@ A flag whose scope is narrower than its action says so in its entry here:
 `zones check --ink` is a sweep flag, `--lines` a single-page one.
 
 **The browser tools share one server.** `reading edit`, `zones edit`, `leaf edit` and
-`edition serve` are one process on five ports, 8731 to 8735, so `--port` names an editor's
+`edition serve` are one process on six ports, 8731 to 8736, so `--port` names an editor's
 door onto it. A second invocation for the same text joins the
 running server, prints `(joined the running server)` and opens a tab; for another
 text it exits 2 naming both roots. **A leftover process holds every port, not just
@@ -2287,6 +2287,18 @@ English (`by`), who edited it (`edited`, blank for nobody) and who read the edit
 --by WHO              who is reading, `model:NAME`; required
 --answers BATCH FILE  what they say of a batch's blocks [none]
 --commit              write the answers; report otherwise
+--root --json --toon --pager
+```
+
+### translation edit [PP-NNN ...]
+**Does** the editor's screen, on 127.0.0.1: block after block with its strip of the scan, its source, the dictionary's words for what is in it, and its English in a box. Pages named come whole and in order; bare, every block with something open, those that ask something before those that wait to be read. `ctrl-enter` saves what is typed, as the editor's, or says the block is read over and right, and goes on. English selected in the box is offered each name of the source not yet marked, or a note to hang on it. The reading view's `edit` beside a block opens its page here.
+**Reads** `tei/`, `edition/translations/`, `gt/ocr/`, `scans/`, the dictionary. **Writes** `edition/translations/`; table `editorial_note`, for a note. **Exit** 0.
+```
+--all          every page, as with none named
+--kind {missing,changed,name,doubt,source,unedited,unread,yours}  this list alone [every one]
+--port N       this page's door onto the shared server [8736]
+--font NAME    font of the boxes, before the standing fallbacks
+--font-size PX size of their text
 --root --json --toon --pager
 ```
 

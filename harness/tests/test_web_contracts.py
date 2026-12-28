@@ -18,6 +18,7 @@ from harness.web import edition as E
 from harness.web import leaf as LF
 from harness.web import review as R
 from harness.web import ruling as RL
+from harness.web import translation as TR
 from harness.web import zones as Z
 
 ZONE = {"label": "MainZone-P", "y0": 100, "y1": 200,
@@ -70,6 +71,11 @@ CASES = [
          {"table": "language", "row": "ke'let", "set": {"lang": "ckt", "note": "x"}}],
       "dismiss": [{"table": "language", "row": "ke'let"}]},
      ("kind", "table", "row", "answers", "dismiss")),
+    # static/js/translation.js `send()` and `noted()`.
+    ("english /save", TR.Save, {"ref": "1-394", "src": "a1", "en": "Hm.", "settled": True},
+     ("ref", "src", "en", "settled")),
+    ("english /note", TR.Note, {"ref": "1-394", "src": "a1", "after": "Hm", "text": "x"},
+     ("ref", "src", "after", "text")),
     # static/js/entry.js.
     ("edition /ratify", E.Ratify, {"id": "place:markova"}, ("id",)),
     ("edition /entity/save", E.EntrySave,

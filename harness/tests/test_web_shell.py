@@ -354,7 +354,7 @@ def test_an_unrouted_path_still_404s_normally(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("editor, port, path", [
     ("review", 8731, "/page/1-101"), ("review", 8731, "/questions"),
-    ("ruling", 8735, "/questions")])
+    ("ruling", 8735, "/questions"), ("english", 8736, "/blocks")])
 def test_a_screen_that_joins_a_server_opens_its_own_page(tmp_path, monkeypatch, editor, port,
                                                          path):
     """The address printed and opened is the one the running server answered with."""

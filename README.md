@@ -141,6 +141,7 @@ ask your agent about the relevant config files.
 | `zones edit`         | `scanned`, `zoned-mz` -> `zoned-gt` | segmentation editor                        | 8732 |
 | `reading edit`       | any, from `ocr-mz` -> `ocr-gt`      | what is asked of a reading; a page by hand | 8731 |
 | `ruling edit`        | `ocr-gt`                            | what the text leaves to rule on, by hand   | 8735 |
+| `translation edit`   | `generated`                         | a book's English, by hand                  | 8736 |
 | `edition serve`      | reads `generated`                   | the reading view                           | 8734 |
 
 They share one server, one door apiece; `--port` moves a door.

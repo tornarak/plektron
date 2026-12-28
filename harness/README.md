@@ -1045,7 +1045,7 @@ request bodies. Four things in it are load-bearing:
     so the bodies came across unchanged. One `async def` doing any of that stalls
     the event loop for every editor at once.
   * **`serve()` binds the ports of the editors in `EDITORS`**, and
-    `uvicorn.Server.serve(sockets=[…])` takes them all — so 8731–8735 are five
+    `uvicorn.Server.serve(sockets=[…])` takes them all — so 8731–8736 are six
     doors into one app rather than four servers. That is what lets them share a
     template tree, a store cache and a `Sessions`, and what lets a second
     invocation hand its work to the process already running. Derived from the

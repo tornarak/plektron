@@ -1229,12 +1229,14 @@ class Renderer:
         src = source_text(el)
         en = self.translations.get(key(el)) if src else None
         lang = _lang_attr(_text_lang(el))
+        # What the editor's own view opens the block by (`static/js/entry.js`).
+        here = f' data-en="{self.ref}/{key(el)}"' if src and self.flags else ""
         if not en:
             if not src or not _prose_outside_foreign(el):
                 # Nothing to translate: a bare number line, a title that is all
                 # native form. `translation.units` skips the same blocks.
                 return wrap("p", "", "", html) if block else html
-            return wrap(tag, "untranslated", lang, html)
+            return wrap(tag, "untranslated", lang + here, html)
         outer = "div" if block else "span"
         self.translated_n += 1
         # A blank line in a block's English is a paragraph of the English's own
@@ -1256,7 +1258,7 @@ class Renderer:
             for i, p in enumerate(paras)
             for words in [self._english_noted(p, forms) + (errata if i == last else "")])
         english, html = _visible_backrefs(english, html)
-        return (f'<{outer} class="tr">' + english
+        return (f'<{outer} class="tr"{here}>' + english
                 + wrap(tag, "src", lang, html) + f"</{outer}>")
 
     def _native_forms(self, el) -> dict[str, str]:

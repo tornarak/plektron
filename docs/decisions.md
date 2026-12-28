@@ -2332,3 +2332,27 @@ agent had just read on its own line, since the question was of another (*Even He
 `entity add` now prints the lines of such a spelling, and takes it once they have been shown.
 And the finder ran names on past a note's mark, a full stop and a change of script. The same
 hard names, dealt again, came back with one Dezhnev and 33 spellings to 10 entries.
+
+## The English is edited as English, and a tale at a time
+
+**A second reading against the source was the wrong second pass** (the editor, 2026-12-28). It
+was designed as a check of the translation, and the editor's answer was that "the chance of the
+english being nonsense is infinitesimal": what the English wanted was an editor of English. The
+first pass had followed the Russian's word order, itself the Chukchi's in Section I, so that a
+tale opened "Two with a cousin feed (it), former (of old) food-seekers". So the
+`english-editor` works from the English, and the coordinator reads the edit for what it does to
+the story and not for its fidelity.
+
+**Two passes had grown modes to be gated by.** Paragraphing the finished English and marking its
+links were each sent out as a whole agent's round, and `check` and `put` each took a revision to
+compare words with (`--breaks-only`, `--marks-only`). A mark is now placed by the tool round
+words already there, which cannot reword anything, and the two modes are gone. 980 names had
+piled up unmarked on 143 pages meanwhile, since marking one meant filing the page again.
+
+**The contract held one book's facts**: its spelling, how it cites lines, the word for a people.
+They are `config/translating.md`'s, and a recurring word's English is a dictionary row, which a
+separate word list would have been a second home for.
+
+**The context a translator was given could be the wrong page's.** `translation units` took a
+block's neighbour from the reading order, which lists a run of pages once: 183 of 451. Tales are
+walked over every page.

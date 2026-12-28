@@ -1,5 +1,5 @@
 """`harness translation` — a book's English, for a text whose prose is not English: what is
-left to do on it, the agents' rounds, and the gate.
+left to do on it, the agents' rounds, the editor's screen, and the gate.
 
 The group's domain is `edition/translations/` (`harness/translation.py`), which only
 `harness/english.py` writes. A round of agents is `harness/english_rounds.py`'s.
@@ -14,7 +14,8 @@ import click
 from .. import translation
 from ..parallel import ptrack
 from ..render import progress
-from ._common import action, arg, group, opt, out, page_refs, refs_arg
+from ..review import DEFAULT_FONT, DEFAULT_FONT_SIZE
+from ._common import REF_HELP, action, add_all, arg, group, opt, out, page_refs, refs_arg, sit_down
 
 AGENTS = ("translator", "english-editor")
 KINDS = ("title", "missing", "changed", "name", "doubt", "source", "unedited", "unread", "yours")
@@ -23,7 +24,8 @@ DISPATCH = Path(".claude/skills/translate/dispatch.md")
 
 def register(cli):
     g = group(cli, "translation", "a book's English, where its prose is another language: "
-              "what is left to do, and the rounds of agents who translate and edit it",
+              "what is left to do, the rounds of agents who translate and edit it, and the "
+              "editor's own screen",
               sections=("The pass", "By hand", "The gate"))
     commit = lambda p, what: opt(p, "--commit", is_flag=True, help=f"{what}; report otherwise")
     by = lambda p, what: opt(p, "--by", required=True, metavar="WHO", help=what)
@@ -91,6 +93,21 @@ def register(cli):
     opt(p, "--answers", nargs=2, default=None, metavar="BATCH FILE",
         help="what they say of a batch's blocks [none]")
     commit(p, "write the answers")
+
+    p = action(g, "edit", run_edit, section="By hand",
+               help="the editor's screen, on 127.0.0.1: block after block, those with an open "
+               "question first, each with its strip of the scan, its source and its English. "
+               "Translate one, reword it, part it in paragraphs, mark its names, settle a "
+               "doubt, hang a note on it, or say it is read over"
+               f"\n\nPP-NNN: {REF_HELP}. Several may be given.")
+    arg(p, "ref", metavar="PP-NNN", nargs=-1, required=False)
+    add_all(p, "every page, as with none named")
+    opt(p, "--kind", type=click.Choice(KINDS[1:]), default=None, help="this list alone [every one]")
+    opt(p, "--port", type=int, default=8736, help="this page's door onto the shared server")
+    opt(p, "--font", default=None, metavar="NAME", help=f"font of the boxes, before the "
+        f"standing fallbacks [{DEFAULT_FONT}]")
+    opt(p, "--font-size", type=int, default=None, metavar="PX",
+        help=f"size of their text [{DEFAULT_FONT_SIZE}]")
 
     p = action(g, "mark", run_mark, section="By hand",
                help="say which English words stand for a name of the source, so that they "
@@ -273,6 +290,13 @@ def run_review(a) -> int:
         return 0
     out(a, got)
     return 0
+
+
+def run_edit(a) -> int:
+    refs = page_refs(a) if a.ref else []
+    return sit_down("english", a, {"refs": refs, "kinds": [a.kind] if a.kind else [],
+                                   "font": a.font, "font_size": a.font_size},
+                    "/blocks", f"the English of {', '.join(refs)}" if refs else "the English")
 
 
 def _of(a) -> tuple[str, dict]:

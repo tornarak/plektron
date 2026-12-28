@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}English{% endblock %}
+
+{% block styles %}
+<style>:root{--f:{{ font | safe }};--fs:{{ font_size }}px;--bl:1}</style>
+<link rel="stylesheet" href="{{ static }}/css/review.css">
+<link rel="stylesheet" href="{{ static }}/css/ruling.css">
+<link rel="stylesheet" href="{{ static }}/css/translation.css">
+{% endblock %}
+
+{% block body %}
+<h1>{{ 'The English of ' ~ refs | join(', ') if refs else 'What is left to do on the English' }}</h1>
+<div id=show role=toolbar>
+<button type=button data-show="">all <span class=n>…</span></button>
+{% for k, called in kinds.items() %}
+<button type=button data-show="{{ k }}">{{ called }} <span class=n>…</span></button>
+{% endfor %}</div>
+<p id=wait class=sum role=status>looking through the pages…</p>
+<div id=cards></div><div id=reach class=more-to-come></div>
+{% set actions %}{% endset %}
+{% set keys %}<kbd>ctrl-enter</kbd> save the block, or say it is right, and go on ·
+<kbd>alt-↑</kbd> <kbd>alt-↓</kbd> move · <kbd>alt-l</kbd> what was noted is settled ·
+<kbd>ctrl-s</kbd> save what is typed · select English to mark a name or hang a note on it ·
+a blank line parts paragraphs · <kbd>ctrl-space</kbd> letters by key{% endset %}
+{% include "review/_pal.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script>const KEYS={{ kbd_keys | tojson }},REF_BASE={{ base | tojson }},REFS={{ refs | join(' ') | tojson }},SHOW={{ show | tojson }};</script>
+<script src="{{ static }}/js/review-kbd.js"></script>
+<script src="{{ static }}/js/translation.js"></script>
+{% endblock %}

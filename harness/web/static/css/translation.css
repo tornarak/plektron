@@ -1,0 +1,24 @@
+/* The English by hand, `harness translation edit`, over review.css and ruling.css: the scan and
+   the source at the left, the English at the right. */
+body{max-width:1500px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.2rem;margin-top:.4rem}
+.ours{position:sticky;top:.6rem;align-self:start}
+.scan{max-height:24rem;overflow:auto;border:1px solid #999;background:#fff}
+.scan img{display:block;width:100%;height:auto}
+.scan:has(img.gone){display:none}
+.source{font:17px/1.5 var(--f);color:#222;white-space:pre-line;margin-top:.5rem}
+.known{font:14px/1.5 system-ui,sans-serif;color:#222;margin:.5rem 0;padding-left:1.1rem}
+.ours textarea.box{text-align:left;overflow:auto}
+.who{color:#222}
+.forms,.names{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0;font:14px system-ui,sans-serif}
+.forms button{font:16px var(--f);color:#111;background:#fff;border:1px solid #777;border-radius:4px;padding:.05rem .45rem;cursor:pointer}
+.forms button.lost{border:2px solid #b00;font-weight:600}
+.names b{background:#ffe08a;color:#111;padding:0 .25em;font-family:var(--f)}
+.names .q{color:#111}
+.doubted button,.noting button,.acts button{font:600 14px system-ui,sans-serif;color:#111;background:#fff;border:1px solid #555;border-radius:4px;padding:.2rem .55rem;cursor:pointer}
+.was{font-family:var(--f);white-space:pre-line}
+.noting{font:14px system-ui,sans-serif;margin:.4rem 0}
+.noting textarea{text-align:left;font-size:16px;min-height:0}
+.card:not(.at) kbd{display:none}
+@media(max-width:60rem){.pair{grid-template-columns:1fr}.ours{position:static}}
+@media(prefers-color-scheme:dark){.source,.known,.who,.names .q{color:#eee}.names b{background:#6b5200;color:#fff}.forms button,.doubted button,.noting button,.acts button{color:#f2f2f2;background:#111;border-color:#999}.forms button.lost{border-color:#ff8f8f}.scan{filter:invert(1) hue-rotate(180deg)}}

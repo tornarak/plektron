@@ -248,7 +248,9 @@ def _changed(root: Path, ref: str, units: dict[str, dict], stored: list[dict],
     why: list[str] = []
     allowed = "\n".join(filter(None, ((x or {}).get(k) for x in (old, had) for k in ("en",))))
     if c.en is not None:
-        e = expand(_nfd(c.en).strip(), root, allowed=allowed, markers=True)
+        # The editor types a form with its own letters.
+        e = expand(_nfd(c.en).strip(), root, markers=True,
+                   allowed=_nfd(c.en) if role == "hand" else allowed)
         why += e.refused
         new["en"] = e.text
     for printed, words in c.marks:
@@ -302,3 +304,36 @@ def _lost(root: Path, ref: str, src: str, old: dict | None, new: dict, u: dict) 
     return why
 
 
+# --- on the scan ------------------------------------------------------------------------
+
+def _letters(s: str) -> str:
+    return "".join(c for c in _nfd(s).lower() if c.isalpha())
+
+
+#: How many letters are enough to tell a place on a page by.
+_TELLS = 12
+
+
+def lines_of(root: Path, ref: str, unit: dict) -> tuple[str, str] | None:
+    """The first and last printed line of a block, by their ids; None where the page's lines
+    do not show it. Told by the letters alone: the text has a word whole that the print breaks
+    over two lines, and a note without its number."""
+    from .lines import page_lines
+    from .readings import text_source
+    rows = page_lines(text_source(ref, root)[0], root, ref=ref)
+    on = [i for i, r in enumerate(rows) for _ in _letters(r["text"])]
+    page, want = "".join(_letters(r["text"]) for r in rows), _letters(unit["printed"])
+    if not want:
+        return None
+    a = page.find(want)
+    b = a + len(want)
+    if a < 0:
+        # A letter differs somewhere: its opening and its close, or the nearest to them there are.
+        some = range(0, len(want) - _TELLS + 1)
+        first = next(((p, i) for i in some if (p := page.find(want[i:i + _TELLS])) >= 0), None)
+        if first is None:
+            return None
+        a = max(0, first[0] - first[1])
+        b = next((p + _TELLS for i in reversed(some)
+                  if (p := page.find(want[i:i + _TELLS], first[0])) >= 0), a + _TELLS)
+    return rows[on[a]]["line_id"], rows[on[min(b, len(on)) - 1]]["line_id"]

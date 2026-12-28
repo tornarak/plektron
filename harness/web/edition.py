@@ -52,7 +52,7 @@ from ..entities import (
     disambiguations,
     split_id,
 )
-from ..refs import parse_ref
+from ..refs import norm_ref, parse_ref
 from ..state import MILESTONE_UNITS, load_toc, toc_containing
 from ..validate import CORPUS_HEADER
 from . import Editor, mapshots, register, stores, templates
@@ -2797,6 +2797,14 @@ def lexicon_speech(request: Request, name: str):
     except speech.Unspeakable as e:
         return Response(str(e), status_code=400, media_type="text/plain")
     return Response(wav, media_type="audio/wav")
+
+
+@router.get("/edit-english/{ref}/{src}")
+def edit_english(request: Request, ref: str, src: str):
+    """A block's English on the editor's screen, which this process serves on another port."""
+    from . import EDITORS
+    at = (getattr(request.app.state, "ports", None) or {}).get("english", EDITORS["english"].port)
+    return RedirectResponse(f"http://127.0.0.1:{at}/english/blocks?refs={norm_ref(ref)}#{src}")
 
 
 class Ratify(BaseModel):

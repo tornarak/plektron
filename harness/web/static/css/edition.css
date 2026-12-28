@@ -776,6 +776,10 @@ button.speak:disabled { opacity:.4; cursor:not-allowed }
             font-family:var(--ui);font-size:.8rem;margin-bottom:1rem}
 #primary > .neighbours:last-child{margin:1.5rem 0 0}
 .ratify-row{margin-top:.5rem}
+/* Beside a block of English, in the editor's own view. */
+.edit-en{font:600 .72rem var(--ui);margin-inline-start:.5em;opacity:0}
+[data-en]:hover>.edit-en,.edit-en:focus-visible{opacity:1}
+@media(hover:none){.edit-en{opacity:1}}
 /* An entry's form, in the place of its card. */
 .entry-form,.entry-form fieldset{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin:0;min-width:0;font-family:var(--ui);font-size:.85rem}
 .entry-form label{display:grid;gap:.15rem}

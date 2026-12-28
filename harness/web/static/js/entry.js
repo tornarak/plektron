@@ -1,5 +1,5 @@
-/* An entry's card, worked on: approved, or changed in the form that takes its place. Never
-   in a static build. Wrapped, so this file declares nothing at the top level: classic
+/* An entry's card, worked on: approved, or changed in the form that takes its place; and the
+   way from a block of English to the screen it is edited on. Never in a static build. Wrapped, so this file declares nothing at the top level: classic
    scripts share one global scope, and a `const` two files declare stops the second. */
 (() => {
 const B = STATE.base;
@@ -82,6 +82,14 @@ async function send(f, what, body, done) {
     if (gone && tools) tools.click();                       // its pin names what is no more
     again(j.pages, gone && own(f.dataset.id) ? (j.href || `${B}/entities`) : '');
   } catch (e) { all.forEach((x, i) => { x.disabled = was[i]; }); wrong(f, e.message); }
+}
+
+// A text put into English: each block opens on the screen its English is done on.
+for (const x of document.querySelectorAll('[data-en]')) {
+  const a = document.createElement('a');
+  a.className = 'edit-en'; a.href = `${B}/edit-english/${x.dataset.en}`; a.target = '_blank';
+  a.textContent = 'edit'; a.title = 'edit this block\'s English';
+  x.append(a);
 }
 
 // Delegated, so it works on a card the stack injected as well as on a page of its own.

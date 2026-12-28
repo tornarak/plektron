@@ -1,0 +1,25 @@
+{#- Blocks as the screen asks for them (`translation.js`). A box's `data-text` is the English
+    as it is filed. -#}
+{% for c in cards %}{% set g = c.got %}
+<div class="ln card" id="b-{{ c.at }}" tabindex=-1 data-at="{{ c.at }}" data-ref="{{ c.ref }}" data-src="{{ c.src }}" data-names='{{ c.mentions | tojson }}'{% if not g %} data-none{% endif %}>
+<div class=tags><a href="{{ reading }}/page/{{ c.ref }}" target=_blank>{{ c.at }}</a> {{ c.kind }}
+<span class=who>{% if g %}by {{ g.by }}{% if g.edited %}, edited by {{ 'you' if g.edited == 'ed' else g.edited }}{% else %}, not edited{% endif %}{% if g.review == 'ed' %}, read over by you{% elif g.review != 'mz' %}, read over by {{ g.review }}{% endif %}{% elif c.before %}its source was corrected: this is the English of the old one{% else %}no English yet{% endif %}</span> <b class=whose></b></div>
+{% if g and g.note %}<div class=doubted data-note>{{ 'unsure' if g.note.class == 'doubt' else 'the source looks wrong' }}: {{ g.note.text }}
+<button type=button data-act=settle>settled <kbd>alt-l</kbd></button></div>{% endif %}
+{% if g and g.was %}<div class=doubted>You had worded it: <span class=was>{{ g.was }}</span> <button type=button data-act=was>take yours</button></div>{% endif %}
+<div class=pair>
+<div class=theirs>
+<div class=scan><img loading=lazy src="{{ base }}/strip/{{ c.at }}" alt="scan of the block"></div>
+<div class=source lang=ru>{{ c.source }}</div>
+{% if c.words %}<ul class=known>{% for w in c.words %}<li>{{ w.word }}: {{ w.as }}</li>{% endfor %}</ul>{% endif %}
+</div>
+<div class=ours>
+<textarea class=box spellcheck=true lang=en data-text="{{ c.en }}" aria-label="the English of {{ c.at }}"></textarea>
+<div class=forms>{% for f in c.native | unique %}<button type=button data-ins="{{ f }}">{{ f }}</button>{% endfor %}</div>
+<div class=names></div>
+{% for n in c.notes %}<div class=fact>your note{% if n.after %} on “{{ n.after }}”{% endif %}: {{ n.text }}</div>{% endfor %}
+<div class=noting hidden><label>note on “<span class=on></span>” <textarea rows=1 class=hnote></textarea></label> <button type=button data-act=noted>add it</button> <button type=button data-act=unnoted>X</button></div>
+<div class=trouble role=alert hidden></div>
+<div class=acts><button type=button data-act=save>right as it is <kbd>ctrl-enter</kbd></button></div>
+</div></div></div>
+{% endfor %}
