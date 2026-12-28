@@ -320,70 +320,26 @@ owns the store and the rule; `bd list -l entities` is what is left.
 
 ### 9. The page
 
-**By rule, the same either way**: `tei generate`, then `tei validate`. Nobody edits a page:
-what is wrong with one is put right in the stage that said it, and the page is built again.
+**By rule, the same either way**: `tei generate`. It builds each page from the text, the
+zones and the rulings, says which lines changed, and checks what it built; each finding
+names the step it is put right in. `tei validate` checks pages without building them.
+Nobody edits a page: what is wrong with one is put right in the step that said it, and the
+page is built again.
 
-**Generation** — `harness tei generate` → `tei/`, by rule and no model.
-Paragraph boundaries come from the keyed `MainZone-P`/`MainZone-Continued`
-labels and from nothing else, and **the stage reads no raster at all** — its
-output is a pure function of the tracked stores, so a fresh clone reproduces it.
-`zones.paragraph_starts` measures first-line indents off the scan and once cut a
-keyed band it read as holding two, which let a speck of dirt in `1-160`'s gutter
-add 20 paragraphs the keying never had; commenting instead of cutting failed the
-same way, since every finding it makes is answered by editing `gt/zones/`. It is
-a gate on the zone store now (`harness zones paragraphs`, ruled in
-`gt/zones/_para_exempt.json`); `<pb n>` from
-the running title's folio; apparatus zones and caption lines dropped;
-`MarginTextZone-Notes` split at its printed markers and each note anchored at
-the matching marker in the prose; figures emitted as `<figure n><figDesc>`
-where their boxes sit; every ratified `tier1_terms` hit wrapped in `<foreign>`
-under its ruled language, or left a handle (`@index`) where none is ruled; and
-every store of stage 7 joined. The
-generator builds a page only where `gt/ocr/` holds it, or `llm/ocr/` where the text
-publishes its readings unreviewed.
+**The page is a function of the tracked stores and reads no raster**, so a clone builds the
+same bytes. What each part of a page is made from is a table in `harness/VERBS.md`, `tei
+generate`; how the rules came to be as they are is `docs/decisions.md`, "What the page's
+rules were measured on".
 
-**No adjudicated fact is derived twice.** Reading where paragraphs begin off the
-raster, on pages whose `gt/zones/` records exactly that, keyed by a human, is a
-second derivation that can disagree with the first; nothing downstream can tell
-which is right, and the disagreement is invisible because both look like prose.
+**What the printer marked is a rule; what a reader must decide is not.** A paragraph begins
+where a zone's label says, a note where its raised figure stands, a heading where the
+Contents and the page agree. What no rule can say — whether a block is a heading or a
+table, what language a word is — is a ruling's, and until there is one the page carries a
+comment naming the question (`ruling open`).
 
-**A `Continued` band joins the paragraph above it.** Obvious from the label and
-wrong here for a long time: both labels mapped to `p` and each band emitted its
-own block, so a paragraph the printer ran across a band boundary came out broken
-mid-sentence. The store had said so all along, which is this stage's whole
-premise, applied to itself.
-
-Most `Continued` bands are the *first* body band on their page — a paragraph
-running over from the page before — and those still open a `<p>` here, because
-there is nothing above them on this page to join. Rejoining across the page
-boundary is the seam's (`@part`).
-
-**What the printer marked is a rule; what a reader must decide is not**, and
-the footnotes are where that line moved. Splitting the apparatus at its
-superscripts and anchoring each note at the same character in the body are both
-character identity — the compositor set both marks and the recognizer read
-both — so the generator does them, and the reading view gets one clickable
-marker instead of a single `<note>` carrying three notes' text. A marker printed
-twice is two references to one note. A note whose head carries no marker is the one
-it asks about: the recognizer dropped the marker, or the text runs over from the
-page before (`rulings/note_runover`).
-
-**Figures are placed by geometry, and the placement is final.** The box's
-position is real evidence and puts the figure on the right part of the right
-page; where the prose says "(Fig. 87, a)" is a *link*, written by `figrefs` and
-resolved when the page is served, so neither fact has to be traded for the
-other and no figure carries a comment asking to be moved. A figure whose box
-falls inside a paragraph comes out at the *head* of it rather than splitting
-it — which would undo what `MainZone-Continued` records. Note that
-`context._figures_on_page` withholds geometry from the *model* on purpose and
-this stage keeps it: a rule may use what a model may not, because a rule cannot
-be persuaded by what it sees.
-
-**What it will not do is the other half.** Headings, tables, verse and captions
-all land in `MainZone-Other`, whose `rank: null` says the store declines to tell
-them apart; language is a judgement no inventory-mark detector can make. Where
-no ruling answers one, the page carries a comment naming the question, rebuilt
-with the page, and the set of those comments is stage 7's worklist.
+**No adjudicated fact is derived twice.** Reading where paragraphs begin off the scan, on
+pages whose zones record exactly that, would be a second answer nothing downstream could
+weigh against the first. `zones paragraphs` asks that of the zones, before the page.
 
 ### 10. English
 

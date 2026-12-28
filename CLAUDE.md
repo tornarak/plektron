@@ -272,8 +272,8 @@ do not settle, and `ruling answer page_join` rules one in `rulings/page_join`.
 A new or half-done book: `/take-on-a-volume`. `leaf queue` first; `zones predict` → editor → `gt/zones/`; `lines predict` → `mz/ocr/`;
 both → `/rebuild-groundtruth` → `gt/ocr/` (bare lines — a line's zone is derived by containment on every read,
 never stored in the ALTO) → **`tei generate` → `tei/`** (by rule: the keyed
-zone labels are the paragraph boundaries, every ruling store joined, gated by `tei
-validate`) → `harness edition serve`, the reading view.
+zone labels are the paragraph boundaries, every ruling store joined; it lists the lines
+that changed and checks what it built) → `harness edition serve`, the reading view.
 
 # Rulings
 

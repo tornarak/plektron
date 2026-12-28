@@ -55,7 +55,7 @@ numbers are its.
 | 3, 4 | lines and bands | `lines predict`, `zones predict` | a zone reviewer works against both |
 | 4 | zones | `/review-zones` | zone labels are the page's paragraphs |
 | 5 | the text | `/rebuild-groundtruth`, or the text's own reader | a line's zone tells the reader what it is |
-| 9 | the page | `tei generate`, `tei validate` | by rule, from every store |
+| 9 | the page | `tei generate` | by rule, from every store; it lists what changed and checks what it built |
 | 7 | words, bands, page turns; tables | `/rule-pages`, `ruling patch` | they judge what the text says |
 | 8 | the people, places and things it names | `/curate-entities` | an entry links every page that prints its name |
 

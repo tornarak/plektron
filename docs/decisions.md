@@ -2124,3 +2124,66 @@ would pass.
 
 The table of codes stays shared: a code means one language everywhere. The entity store is
 shared too, so its check takes a language native in any text of the workspace.
+
+## What the page's rules were measured on
+
+The reasoning behind `tei generate`'s rules, moved here from its reference on 2026-12-28.
+The counts are *The Chukchee*'s, as they stood when each rule was settled.
+
+**A heading is three printed witnesses agreeing.** The Contents says which folio opens it,
+the page prints its folio, and a block begins with its words, set off by the compositor's
+own mark. 126 of the 128 headings due on a generated page joined, with no ambiguous case:
+scoping to the folio is what removes the three titles the book prints twice (`Names`, `Anui
+Fair`, `Taboos`). It is the folio the page prints and never the one predicted for it. A page
+whose folio zones hold text and no arabic folio says so, which is a finding about that page.
+
+**A head may run into the next on a bare period, and only then.** 2-129 prints `CEREMONIALS
+OF ASIATIC ESKIMO. Ceremonial of Kaˊcak. — Among`, two heads in one breath. A period ends
+every sentence in the book, so it sets a head off only where another heading due on that
+folio follows at once and the chain closes on a real mark: `Wars. They were frequent.` stays
+a sentence. Where the join takes a whole `MainZone-Other` block, 14 of them, the block's
+question has its answer and both go.
+
+**A run-in head is a `<label>` with no `@rend`.** The generator reads no raster, so naming
+small caps would be asserting the print off the heading's level. The label says which words
+are the head, and how each level sets is the stylesheet's.
+
+**A `Continued` band joins the paragraph above it.** Both labels once made a `<p>` each, so
+a paragraph the printer ran across two bands came out broken mid-sentence, 15 times over 274
+pages. The other 213 such bands open their page and still open a `<p>`; joining those is the
+page turn's business.
+
+**The page reads no raster.** `zones.paragraph_starts` once cut a keyed band it read as two
+paragraphs, and a speck of dirt in 1-160's gutter added 20 the keying never had. Leaving a
+comment instead failed the same way: every such finding is answered in the zones, so it came
+back on every run, and a clone with no `scans/` built other pages from the same stores. The
+check is `zones paragraphs`, and the one measurement a page carries, `opens:`, is a stored
+receipt naming the zones it was taken on.
+
+**A note begins at its marker, and a line head is not the only place there is one.** Cutting
+at line heads alone lost three notes the compositor ran on behind another, on 2-018, 2-038
+and 2-056, and nothing said so: the second note's words stayed in the first, and the check
+compared marks with notes where both sides lacked the same one. A marker inside a line needs
+a second witness, since a raised figure can be a picture's sub-part: space on both sides, and
+a number exactly one more than the note then open. 241 of 250 notes placed by the marker
+alone; the rest say why not.
+
+**A reference to a page has to prove itself, where one to a plate need not.** 268 page
+locators are printed and about a quarter are this book's; `p. 24` carries nothing to say
+whose it is, and 155 of the 268 passed the guard that keeps another author's plate out. So
+the construction is matched, a cue (`See`, `Compare`, `cf.`) opening its clause and reaching
+the locator with nothing between: 71 marked, and what is richer stays plain, some of it this
+book's (`See Fig. 110, p. 190`). `docs/edition.md` has the rest.
+
+**The *Materials*' `№` is a text's unless it follows a volume.** `т. X, № 3` and `Tome III,
+№10` are journal issues, and a number past three digits is a document's.
+
+**A word's language is not inferred from its shape.** What marks a word as native is
+a floor over the notation's letters and fires on a German surname with a diaeresis as on a
+Chukchee form, so an unruled one goes on the page with no language, which fails the check:
+the question has two answers, and `none` is one.
+
+**The check asks conformance of `tei_all` and not `tei_lite`.** The smaller schemas are
+subsets, and a gate that fails markup the project rightly writes teaches a reader to ignore
+it. The header's first conformance run found `version="stock"` where TEI takes a number, in a
+file several people had read.
