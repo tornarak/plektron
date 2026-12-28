@@ -87,6 +87,15 @@ def test_plain_russian_is_its_own_name():
     assert anywhere(MATERIALS, "медвѣдь") == nfd("медвѣдь")
 
 
+def test_a_run_is_named_as_a_listing_shows_it():
+    """`keyed` leaves plain Russian letters as printed; so may the name copied from it."""
+    form = nfd("Ӄо́l ѵм коlа́тје̂")
+    shown = keyed(form, MATERIALS)
+    assert "ѵм" in shown
+    assert anywhere(MATERIALS, shown) == form
+    assert anywhere(MATERIALS, key_of(form, MATERIALS)) == form
+
+
 @pytest.mark.parametrize("word, plain", [
     ("Nordenskiöld", True), ("Чукотскій", True), ("don’t", True), ("“a” — b…", True),
     ("Kuluˊči", False), ("Kuvár", False), ("кэlílђу", False), ("Eŋi", False)])

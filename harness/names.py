@@ -246,16 +246,21 @@ def _broken(root: Path) -> dict[str, str]:
 
 def _runs(b) -> list[tuple[str, list[str]]]:
     """The book's words in order, a list for each block and caption, with its page."""
-    from .paths import all_refs
     if "runs" not in b.__dict__:
-        out = [(ref, [_nfd(w["text"]) for w in block["words"]])
-               for ref in b.refs for block in b.page(ref)["blocks"]
-               if block["kind"] != "caption"]
-        leaves = {*b.refs, *all_refs(b.root, "gt/fig"), *all_refs(b.root, "llm/fig")}
-        out += [(ref, [_nfd(w["text"]) for w in cap["words"]])
-                for ref in sorted(leaves) for cap in b.captions(ref).values()]
-        b.__dict__["runs"] = out
+        b.__dict__["runs"] = [
+            *((ref, [_nfd(w["text"]) for w in block["words"]])
+              for ref in b.refs for block in b.page(ref)["blocks"]
+              if block["kind"] != "caption"),
+            *caption_runs(b)]
     return b.__dict__["runs"]
+
+
+def caption_runs(b) -> list[tuple[str, list[str]]]:
+    """Each caption's words with its leaf, a plate's among them."""
+    from .paths import all_refs
+    leaves = {*b.refs, *all_refs(b.root, "gt/fig"), *all_refs(b.root, "llm/fig")}
+    return [(ref, [_nfd(w["text"]) for w in cap["words"]])
+            for ref in sorted(leaves) for cap in b.captions(ref).values()]
 
 
 def _whole_name(word: str, root: Path) -> str:
@@ -265,6 +270,14 @@ def _whole_name(word: str, root: Path) -> str:
         return word
     k = key_of(core, root) if core else ""
     return word.replace(core, k, 1) if k else word
+
+
+def _spelled(name: str, root: Path) -> list[str]:
+    """A name's words. In a run, one left in plain Russian letters, as `keyed` shows it, is
+    put as `_whole_name` spells the book's."""
+    words = name.split(" ")
+    return words if len(words) == 1 else [
+        w if w.isascii() else _whole_name(w, root) for w in words]
 
 
 def _match(words: list[str], at: int, name: list[str], root: Path) -> set[str]:
@@ -343,7 +356,7 @@ def on_line(root: Path, ref: str, line: str, name: str, printed: bool = False) -
         raise Unnamed(f"{ref} has no line {line}")
     texts = [_nfd(w["sic"] if printed and w.get("sic") else w["text"]) for _, w in words]
     here = [i for i, (lid, _) in enumerate(words) if lid == line]
-    parts = name.split(" ")
+    parts = _spelled(name, root)
     if len(parts) == 1:
         forms = {f for i in here for f in _pieces(texts[i], root)
                  if name in _names(f, root)}
@@ -376,9 +389,9 @@ def anywhere(root: Path, name: str) -> str:
 def _fits(root: Path, name: str) -> set[str]:
     """Every form of the book the name fits, a word or a run of them."""
     from .text import book
-    first, *more = parts = name.split(" ")
-    if not more:
+    if " " not in name:
         return _vocabulary(root).get(name, set())
+    first, *_ = parts = _spelled(name, root)
     return {f for ws, i in _openings(book(root)).get(first, ())
             for f in _match(ws, i, parts, root)}
 

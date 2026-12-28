@@ -2767,8 +2767,8 @@ in different places are summed up there, not strung together in `gloss`. Where t
 suffices it is blank, except that a Russian gloss always takes its English there,
 the editor reading no Russian. A form is **glossed** when either is filled. **A plural, a genitive and the like is filed under
 its word with a tag** (`tags`, from `harness/tags.py`; the editor, 2026-12-27), and the page
-says the rest, "plural of êˊtɪn (“owner”)", what the word means with it, so that nobody has to go
-and look. Its own cells then hold only a meaning beyond that. A tag is about the native form
+says the rest, "plural of êˊtɪn (“owner”)", the word's meaning in short with it (`rulings.in_short`), so that
+nobody has to go and look. Its own cells then hold only a meaning beyond that. A tag is about the native form
 and the book must show it: neither an ending nor the case of a Russian gloss does. The dog-driving
 calls of 1-147 (`Ho`, `Tax`), English words elsewhere, have a meaning here and their
 language only in `rulings/language_here`.
@@ -2788,11 +2788,10 @@ page says of it. **A gloss of several words together is always the whole phrase'
 for its place in it or never stand alone, and so no piece of the translation is a gloss
 of one word, however plainly the two line up. No token is a phrase, so the row rules no word's language;
 `generate` sets `<phr resp>` round the words wherever a block prints them in that
-order, across a line too, with each word's own `<foreign>` inside, and the rank
+order, a caption as well, across a line too, with each word's own `<foreign>` inside, and the rank
 re-derives from the row as an erratum's does. `<phr>` carries no `xml:lang`: the
-words carry theirs. The words' rows still hold the phrase as "a word of …" in
-their descriptions, from before phrases had rows; moving those onto phrase rows is
-the proofreaders'. `ruling open --kind word` asks about an unglossed phrase row,
+words carry theirs. A word the book uses only inside a phrase says so, "a word of {the phrase}", and nothing
+else. `ruling open --kind word` asks about an unglossed phrase row,
 found by its words in order over the page's lines, on the line it opens.
 
 **The reading view shows what the dictionary says, as a model's reading.** A form's

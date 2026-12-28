@@ -13,11 +13,13 @@ import re
 from pathlib import Path
 
 import pytest
+from conftest import write_captions
 
 from harness import generate as gen
 from harness import rulings
 from harness.lines import page_lines
 from harness.tests.test_entities import entry
+from harness.tests.test_figure_pairing import _fig_alto
 from harness.tests.test_generate import lines_at, ruled, stores
 from harness.tests.test_lexicon_tokens import nfd
 
@@ -179,6 +181,18 @@ def test_a_phrase_row_is_set_round_its_words_across_a_line(tmp_path):
     assert doc.count("<phr ") == 1
     assert rulings.phrases(tmp_path) == {nfd("Qoˊrên vaˊɪrg̣ɪn"): ("ckt", "proposed")}
     assert not [e for e in _errors(tmp_path, doc) if "phr" in e]
+
+
+def test_a_phrase_in_a_caption_is_set_and_its_row_is_live(tmp_path):
+    from harness.generate import captions_marked
+    _page(tmp_path)
+    _fig_alto(tmp_path, "1-049", [("mz_1-049_002", "GraphicZone-FigDesc", 100, 620, 500, 40)])
+    write_captions(tmp_path, {"1-049|002": nfd("Fig. 1. The Qoˊrên\nvaˊɪrg̣ɪn, carved.")})
+    ruled(tmp_path, "language", "Qoˊrên vaˊɪrg̣ɪn | ckt")
+    said, = captions_marked("1-049", tmp_path).values()
+    assert re.search(r'The <phr resp="#llm"><foreign .*</foreign></phr>, carved', said, re.S)
+    assert nfd("Qoˊrên vaˊɪrg̣ɪn") not in json.dumps(
+        rulings.dead(tmp_path, ["1-021"]), ensure_ascii=False)
 
 
 def test_a_gt_phrase_the_table_no_longer_ratifies_fails(tmp_path):

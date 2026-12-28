@@ -233,6 +233,32 @@ def test_a_corrected_misprint_is_the_books_words_too(tmp_path):
     assert unprinted("village on Cape Bezhnev", book)
 
 
+def test_a_caption_and_a_word_the_book_joins_are_its_words_too(tmp_path):
+    """What a phrase under a figure means is printed nowhere else, and a listing shows a
+    word cut at a line end whole though the print leaves its hyphen out."""
+    from harness.rulings import _book_text, unprinted, unquoted
+    _page(tmp_path, ["he said zorb", "quax to them"])
+    ruled(tmp_path, "hyphen", "zorbquax | join", by="ed")
+    _fig_alto(tmp_path, "1-049", [("mz_1-049_002", "GraphicZone-FigDesc", 100, 620, 500, 40)])
+    write_captions(tmp_path, {"1-049|002": nfd("Fig. 1. The cold\nsea-wind (nɪkeˊen).")})
+    book = _book_text(tmp_path)
+    assert not unprinted("said zorbquax to", book)
+    assert not unprinted("cold sea-wind", book)
+    assert not unquoted(nfd('"cold sea-wind (nɪkeˊen)"'), nfd("nɪkeˊen"), book)
+    assert unprinted("warm sea-wind", book)
+
+
+def test_a_quote_reads_on_over_a_page_turn(tmp_path):
+    """A listing shows a sentence whole, though a running head and the notes stand in it."""
+    from harness.rulings import _book_text, unprinted
+    stores(tmp_path, "1-047", [("MainZone-P", lines_at(["the god is now cal-"])),
+                               ("MarginTextZone-Notes", lines_at(["1 See p. 9."], 900))])
+    stores(tmp_path, REF, [("MainZone-Continued", lines_at(["led a master."]))])
+    ruled(tmp_path, "page_join", f"{REF} | continues | ", by="ed", note="mid-word")
+    ruled(tmp_path, "hyphen", "cal-led | close", by="ed")
+    assert not unprinted("now called a master", _book_text(tmp_path))
+
+
 def test_a_misprint_answered_does_not_cut_the_book_into_words_again(tmp_path, monkeypatch):
     """Answered one after another on the screen, each would wait for the whole book."""
     from harness import text

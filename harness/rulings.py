@@ -675,9 +675,29 @@ def meaning(rows: dict[str, Meaning], form: str) -> Meaning | None:
     return head if head is not None and (head.gloss or head.description or head.tags) else None
 
 
+def in_quotes(gloss: str) -> str:
+    """The book's words in curly quotes, unless they carry the page's own."""
+    return gloss if not gloss or "“" in gloss else f"“{gloss}”"
+
+
 def _said(row: Meaning) -> str:
-    return " — ".join(p for p in (f"“{row.gloss}”" if row.gloss else "",
-                                  row.description) if p)
+    return " — ".join(p for p in (in_quotes(row.gloss), row.description) if p)
+
+
+#: The English a description opens with where the gloss is Russian.
+_ENGLISH = re.compile(r'"[^"]+"(?:, "[^"]+")*')
+
+
+def in_short(row: Meaning) -> str:
+    """What a word means, for a bracket after its name: the gloss, in English where the
+    description opens with that, else the head of the description. Its card has the rest.
+    Empty for one that only says whose word it is."""
+    if english := _ENGLISH.match(row.description):
+        return english.group()
+    if row.gloss:
+        return in_quotes(row.gloss)
+    return "" if row.description.startswith("a word of ") else re.split(
+        "[;:]", row.description)[0]
 
 
 def gloss_line(rows: dict[str, Meaning], row: Meaning) -> str:
@@ -690,7 +710,7 @@ def gloss_line(rows: dict[str, Meaning], row: Meaning) -> str:
         return own
     head = rows.get(row.word)
     of = f"{row.tags} of {row.word}" if row.word else row.tags
-    if head is not None and (means := _said(head)):
+    if head is not None and (means := in_short(head)):
         of += f" ({means})"
     return f"{of}: {own}" if own else of
 
@@ -987,21 +1007,29 @@ _QUOTE = re.compile(r'"([^"]+)"')
 _ELLIPSIS = re.compile(r"\s*(?:\.\.\.|…)\s*")
 
 
-def _book_text(root: Path) -> tuple[str, str, str]:
-    """The book's text, every page, as one string three times: lines joined by a
-    space; with a line-end hyphen closed; and with it kept and the space dropped
+def _book_text(root: Path) -> tuple[str, ...]:
+    """The book's text, every page, as one string four times: lines joined by a
+    space; with a line-end hyphen closed; with it kept and the space dropped
     (`entrance-` / `room`) — so a quote is found whichever way the reader rejoined a
-    broken word. A page with misprints stands twice, as printed and as corrected. Normalized by `_norm`, casefolding included: a quote begun
+    broken word; and as the book is read, its broken words settled and its captions in.
+    A page with misprints stands twice, as printed and as corrected. Normalized by `_norm`, casefolding included: a quote begun
     mid-sentence with its first word's case changed is not a misquotation.
 
     Kept while the pages and the misprints stand: a sitting saves one meaning after another."""
     from . import rulings_db
-    from .text import _files
+    from .names import caption_runs
+    from .text import _files, book
     root = Path(root).resolve()
+    read = book(root)
+    if "normed" not in read.__dict__:
+        # `streams` reads through a page turn, past the notes and the running head.
+        words = [w["text"] for run in read.streams() for *_, b in run for w in b["words"]]
+        caps = [w for _, ws in caption_runs(read) for w in ws]
+        read.__dict__["normed"] = _norm(" ".join([*words, *caps]))
     seen = _files(root), rulings_db.digest(root, "misprint")
     if (had := _BOOK_TEXT.get(root)) is None or had[0] != seen:
         had = _BOOK_TEXT[root] = seen, _gather_text(root)
-    return had[1]
+    return *had[1], read.__dict__["normed"]
 
 
 #: What `_book_text` gave last for a book, and what it was gathered from.

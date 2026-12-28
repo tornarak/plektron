@@ -1876,6 +1876,21 @@ def test_a_plural_says_of_which_word_and_what_that_means(server):
     assert hover["Kuluˊčɪt"] == "plural of Kuluˊči (“bay”)"
 
 
+@pytest.mark.parametrize("gloss, description, says", [
+    ("master", "the principal man of a camp", "“master”"),
+    ("“spirits” … monster", "on the Pacific side", "“spirits” … monster"),
+    ("бурый медвѣдь", '"brown bear"; in the tales a woman\'s suitor', '"brown bear"'),
+    ("духъ", '"spirit", "ghost"; it kills', '"spirit", "ghost"'),
+    ("", "a man’s name: the hero of a tale", "a man’s name"),
+    ("", "a word of taˊn˙ñɪn vaˊɪrg̣ɪn", "")])
+def test_what_a_plurals_word_means_is_said_shortly(gloss, description, says):
+    """Its own card has the rest."""
+    from harness.rulings import Meaning, gloss_line
+    rows = {"a": Meaning("a", "", gloss, description), "b": Meaning("b", "a", "", "", "plural")}
+    assert gloss_line(rows, rows["b"]) == "plural of a" + (f" ({says})" if says else "")
+    assert description.partition(";")[0] in gloss_line(rows, rows["a"])
+
+
 def test_a_noted_form_this_book_never_prints_has_the_other_books_meaning(tmp_path):
     """The notes are the workspace's, so `Toy` has a card in every book of it."""
     from harness.web import edition, stores
@@ -1886,7 +1901,7 @@ def test_a_noted_form_this_book_never_prints_has_the_other_books_meaning(tmp_pat
     ruled(tmp_path / "two", "dictionary", "Toy | | Stop! | a call", "Mra | | right |")
     one = tmp_path / "one"
     note(one, "Toy")
-    assert edition._reading(one, "Toy")["reading"] == {"gloss": "Stop!", "note": "a call"}
+    assert edition._reading(one, "Toy")["reading"] == {"gloss": "“Stop!”", "note": "a call"}
     assert stores.glosses(one) == {"Toy": "“Stop!” — a call"}
 
 
