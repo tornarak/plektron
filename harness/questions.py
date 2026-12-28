@@ -32,10 +32,14 @@ KINDS = {
     "hyphen": Kind("hyphen", "word", "whether the hyphen a line end left belongs to its word"),
     "spelling": Kind("as_printed", "", "whether a word no dictionary has is what the book "
                                        "prints"),
+    "which_entry": Kind("entity_link", "", "which entry a name means on its line, where no "
+                                           "rule can say"),
+    "no_entry": Kind("entity_link", "", "what entry a name should have, or that it needs none"),
 }
 #: Which kinds one reading of the pages answers.
-_TOGETHER = {"built": ("band", "page_join", "note_runover"), "compound": ("compound",),
-             "word": ("word",), "hyphen": ("hyphen",), "spelling": ("spelling",)}
+_TOGETHER = {"built": ("band", "page_join", "note_runover", "which_entry"),
+             "compound": ("compound",), "word": ("word",), "hyphen": ("hyphen",),
+             "spelling": ("spelling",), "no_entry": ("no_entry",)}
 #: Fewer pages than this are asked in this process: starting another costs more.
 _APART = 40
 
@@ -102,21 +106,25 @@ def _asked(job: tuple) -> dict[str, list[dict]]:
         if what == "built":
             return _built(root, refs, kinds)
         return {what: {"compound": _compounds, "word": _words, "hyphen": _hyphens,
-                       "spelling": _spellings}[what](root, refs)}
+                       "spelling": _spellings, "no_entry": _no_entry}[what](root, refs)}
 
 
 def _built(root: Path, refs: list[str], kinds: tuple[str, ...]) -> dict[str, list[dict]]:
     """What the generator leaves open when it builds the pages."""
     from .readings import text_refs, zone_refs
-    from .rulings import bands_pending
+    from .rulings import pending
+    from .rulings_db import row_name
     # A plate has captions and no page to build.
     have = {*text_refs(root)} & {*zone_refs(root)}
     refs = [r for r in refs if r in have]
     out: dict[str, list[dict]] = {}
-    if {"band", "note_runover"} & set(kinds):
-        bands, notes = bands_pending(root, refs)
+    if {"band", "note_runover", "which_entry"} & set(kinds):
+        bands, notes, names = pending(root, refs)
         out["band"] = [{"row": f"{b['first']}/{b['last']}", **b} for b in bands]
         out["note_runover"] = [{"row": n["line"], **n} for n in notes]
+        # One row answers a form however often its line prints it.
+        out["which_entry"] = list({(r := row_name(root, "entity_link", n)): {"row": r, **n}
+                                   for n in names}.values())
     if "page_join" in kinds:
         out["page_join"] = turns(root, refs)
     return {k: v for k, v in out.items() if k in kinds}
@@ -177,6 +185,13 @@ def _spellings(root: Path, refs: list[str]) -> list[dict]:
     from .rulings_db import row_name
     return [{"row": row_name(root, "as_printed", {"line": "", "form": r["token"]}), "ref": r["first_seen"], **r}
             for r in suggest_lexicon(root, refs=refs)["tokens"]]
+
+
+def _no_entry(root: Path, refs: list[str]) -> list[dict]:
+    from .rulings_db import row_name
+    from .unlisted import unlisted
+    return [{"row": row_name(root, "entity_link", {"line": "", "form": r["form"]}), **r}
+            for r in unlisted(root, refs)]
 
 
 def pages(root: Path) -> list[str]:

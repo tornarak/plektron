@@ -222,7 +222,13 @@ def occurrences(root: Path = Path(".")) -> dict[tuple[str, str, str], Occurrence
     starts on one line and runs onto the next is keyed by the line it starts on."""
     return {(ref_of_line(r["line"]), r["line"], occurrence_form(r["form"])):
             Occurrence(r["entity"], status_of(r), r["by"], r["note"])
-            for r in stored(root, "entity_link")}
+            for r in stored(root, "entity_link") if r["line"]}
+
+
+def no_entry(root: Path = Path(".")) -> frozenset[str]:
+    """The names ruled to need no entry, for the whole book: `rulings/entity_link`'s rows
+    with no line."""
+    return frozenset(r["form"] for r in stored(root, "entity_link") if not r["line"])
 
 
 #: What a `MainZone-Other` band may be ruled: the shapes a rule can write without
@@ -504,6 +510,8 @@ def stored(root: Path, table: str) -> list[dict[str, str]]:
     return rulings_db.stored(root, table)
 
 
+#: The tables whose row with no line is for the whole book.
+BOOKWIDE = ("as_printed", "entity_link")
 #: Who may have made a stored row; `unrecorded` is for those older than the database.
 MADE_BY = re.compile(r"ed|(?:model:)?unrecorded|model:[^\s:|]+")
 
@@ -519,7 +527,7 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
     if r["by"] == "ed" and r["review"] != "ed":
         raise no("a ruling by `ed` is a human's act, so reviewed by `ed`")
     for c in ("line", "first", "second", "last"):
-        if c in r and not ref_of_line(r[c]) and (r[c] or table != "as_printed"):
+        if c in r and not ref_of_line(r[c]) and (r[c] or table not in BOOKWIDE):
             raise no(f"line {r[c]!r} does not say its page")
     if "lang" in r:
         r["lang"] = _lang_row(where, r["form"], r["lang"])
@@ -538,6 +546,9 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
             raise no("the form is required")
         if r["entity"] != "none" and not _ENTITY_ID.fullmatch(r["entity"]):
             raise no(f"entity {r['entity']!r} — an entry, `class:slug`, or `none`")
+        if not r["line"] and r["entity"] != "none":
+            raise no("with no line it says that the name needs no entry, `none`: a name an "
+                     "entry has everywhere is an entry's spelling, in its file")
     elif table == "reference_pattern":
         if why := why_not(r["kind"], r["name"], r["pattern"]):
             raise no(why)
@@ -1342,6 +1353,9 @@ class Consulted:
     #: `{(ref, line, printed): why}` — an erratum whose line the generator
     #: reached and could not set: the string stands twice, or a span crosses it.
     errata_refused: dict[tuple[str, str, str], str] = field(default_factory=dict)
+    #: The names the generator could not say the entry of, each where a row of
+    #: `rulings/entity_link` would be keyed: `{ref, line, form, entries, why}`.
+    names: list[dict] = field(default_factory=list)
     #: `{(ref, line, form)}` — the occurrence rulings the generator applied.
     occurrences: set[tuple[str, str, str]] = field(default_factory=set)
     #: `{(ref, line, form): why}` — a ruling the generator reached and could not
@@ -1387,13 +1401,14 @@ def _consult(root: Path, refs: list[str], tick=None) -> tuple[Consulted, list[di
     return used, unbuilt
 
 
-def bands_pending(root: Path, refs: list[str], tick=None) -> tuple[list[dict], list[dict]]:
+def pending(root: Path, refs: list[str], tick=None) -> tuple[list[dict], list[dict], list[dict]]:
     """The `MainZone-Other` bands no ruling answers, each with the `first`, `last` and
     `seen` a `rulings/band` row is written against, and `small`, whether it is set in the
-    type the book sets an extract in; and the notes with no marker. The generator's own
-    lists: a band it resolved by the ToC, or by a ruling, is not here."""
+    type the book sets an extract in; the notes with no marker; and the names whose entry no
+    rule can say. The generator's own lists: a band it resolved by the ToC, or by a ruling,
+    is not here."""
     used, _ = _consult(root, refs, tick)
-    return [{**b, "small": _small(root, b)} for b in used.asked], used.unmarked
+    return [{**b, "small": _small(root, b)} for b in used.asked], used.unmarked, used.names
 
 
 #: The zones the book's body type is measured in.
@@ -1450,7 +1465,7 @@ def dead(root: Path, refs: list[str], tick=None) -> dict:
 
 def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict]) -> dict:
     """`dead`, from a build of `refs` that has already been made."""
-    from .entities import load
+    from .entities import alias_index, load, match
     from .generate import captions_marked
     from .paths import all_refs
     from .text import held
@@ -1537,6 +1552,16 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
                          "cost": DEAD_COSTS["entity_link"],
                          "why": used.occurrences_refused.get(
                              key, "no unlinked hit of this form starts on this line")})
+    nowhere = no_entry(root)
+    idx = alias_index(store) if nowhere else {}
+    for form in sorted(nowhere):
+        now = [i for h in match(form, idx) if (h["start"], h["end"]) == (0, len(form))
+               for i in h["ids"]]
+        if now or not stands(root, "", form):
+            rows.append({"kind": "entity_link", "key": f"/{form}",
+                         "cost": DEAD_COSTS["entity_link"],
+                         "why": f"{' and '.join(now)} has the name now" if now else
+                                "the book does not print this name"})
     ruled_transpositions = transpositions(root)
     for key in ruled_transpositions:
         if key not in used.transpositions:
@@ -1572,7 +1597,7 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
               "language_here": len(languages_here(root)),
               "band": len(ruled_blocks), "page_join": len(ruled_seams),
               "patch": len(ruled_patches), "misprint": len(ruled_errata),
-              "entity_link": len(ruled_occurrences),
+              "entity_link": len(ruled_occurrences) + len(nowhere),
               "line_swap": len(ruled_transpositions), "as_printed": len(odd),
               "figure_number": len(stored(root, "figure_number")),
               "reference_here": len(ruled_references)}

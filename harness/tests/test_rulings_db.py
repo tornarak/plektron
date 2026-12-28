@@ -652,6 +652,18 @@ def test_a_spelling_is_ruled_for_the_whole_book_where_the_book_prints_it(book):
     stores(book, "1-020", [("MainZone-P", lines_at(["in the middle", "of it"]))])
     assert [d["kind"] for d in rulings.dead(book, ["1-020"])["dead"]] == ["as_printed"]
 
+
+def test_a_name_is_ruled_to_need_no_entry_where_the_book_prints_it(book):
+    stores(book, "1-020", [("MainZone-P", lines_at(["he met J.", "Stadukhin there"]))])
+    table = "| line | form | entity | note |\n|  | {} | {} | |"
+    assert add(book, table.format("J. Popov", "none")) == 1
+    assert add(book, table.format("J. Stadukhin", "person:stadukhin")) == 1
+    assert add(book, table.format("J. Stadukhin", "none")) == 0
+    assert (one(book, "entity_link")["line"], one(book, "entity_link")["entity"]) == ("", "none")
+    assert run(book, "answer", "entity_link", "/J. Stadukhin", "--commit") == 0
+    assert one(book, "entity_link")["review"] == "ed"
+
+
 def test_a_figure_number_needs_a_box_that_is_there(book, monkeypatch):
     from harness import figures
     monkeypatch.setattr(figures, "figure_boxes", lambda *_: [{"keys": ["001"]}])

@@ -140,7 +140,7 @@ def _at(h: dict) -> str:
 
 def of(book: Book, table: str, r: dict) -> list[str]:
     """The places a row of `table` rests on, each with its page."""
-    if table in ("language", "dictionary", "compound", "as_printed") and not r.get("line"):
+    if table in ("language", "dictionary", "compound", "as_printed", "entity_link") and not r.get("line"):
         said = [f"the book calls it: {s}" for s in [_calls(book.called(r["form"]))]
                 if s and table == "dictionary"]
         most = MOST + 1 + len(said)

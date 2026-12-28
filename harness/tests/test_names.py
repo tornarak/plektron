@@ -96,6 +96,12 @@ def test_a_run_is_named_as_a_listing_shows_it():
     assert anywhere(MATERIALS, key_of(form, MATERIALS)) == form
 
 
+def test_a_latin_run_in_a_russian_book_is_named_as_it_is_listed():
+    for form in ("Natural History", nfd("Uria Brünnichi"), "Nom. Sing"):
+        assert anywhere(MATERIALS, keyed(form, MATERIALS)) == form
+        assert anywhere(MATERIALS, key_of(form, MATERIALS)) == form
+
+
 @pytest.mark.parametrize("word, plain", [
     ("Nordenskiöld", True), ("Чукотскій", True), ("don’t", True), ("“a” — b…", True),
     ("Kuluˊči", False), ("Kuvár", False), ("кэlílђу", False), ("Eŋi", False)])

@@ -273,11 +273,22 @@ def _whole_name(word: str, root: Path) -> str:
 
 
 def _spelled(name: str, root: Path) -> list[str]:
-    """A name's words. In a run, one left in plain Russian letters, as `keyed` shows it, is
-    put as `_whole_name` spells the book's."""
+    """A name's words. In a run, one left in plain Russian letters, as `keyed` shows it, or
+    a Latin one spelled letter by letter, is put as `_whole_name` spells the book's."""
     words = name.split(" ")
     return words if len(words) == 1 else [
-        w if w.isascii() else _whole_name(w, root) for w in words]
+        _latin(w, root) if w.isascii() else _whole_name(w, root) for w in words]
+
+
+def _latin(key: str, root: Path) -> str:
+    """The Latin word a key spells in a book of another script (`S_0b_0`), else the key."""
+    if "_" not in key:
+        return key
+    try:
+        form = form_from_key(key.strip(_PUNCT), handle_table(root))
+    except ValueError:
+        return key
+    return key.replace(key.strip(_PUNCT), form, 1) if form.isascii() else key
 
 
 def _match(words: list[str], at: int, name: list[str], root: Path) -> set[str]:
@@ -292,7 +303,8 @@ def _match(words: list[str], at: int, name: list[str], root: Path) -> set[str]:
         return set()
     ends = {last.rstrip(_PUNCT), last.rstrip(EDGE_PUNCT)} | (
         {last[:b] for a, b in _segments(last, root)[:1] if a == 0})
-    return {" ".join([first, *middle, e]) for e in ends if name[-1] in _names(e, root)}
+    return {" ".join([first, *middle, e]) for e in ends
+            if name[-1] in _names(e, root) | {_whole_name(e, root)}}
 
 
 def _openings(b) -> dict[str, list[tuple[list[str], int]]]:

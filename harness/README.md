@@ -1268,7 +1268,8 @@ several claimants, a form inside a longer native name): an entry, linked at the
 row's rank, or `none`, left bare. Keyed as an override is, by line `@ID`
 and form; `validate` re-derives a link at `#llm` or `#gt` from its row.
 
-**The rulings step** is `questions.py`, what the text leaves open (`ruling open`);
+**The rulings step** is `questions.py`, what the text leaves open (`ruling open`), with
+`unlisted.py`, the names no entry covers;
 `rounds.py`, those questions cut into batches, claimed, and read over row by row;
 `evidence.py`, the places in the book a row rests on; `answers.py`, the editor's answer in any
 table; `rulings_twice.py`, the share ruled again; and `cards.py`, a question as the rulings

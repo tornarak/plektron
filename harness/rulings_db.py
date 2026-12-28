@@ -40,7 +40,7 @@ from typing import NamedTuple
 
 from . import layout
 from .refs import ref_of_line
-from .rulings import DIR, UNREAD, Malformed, check_row, clash, seen_now, stands
+from .rulings import BOOKWIDE, DIR, UNREAD, Malformed, check_row, clash, seen_now, stands
 
 #: Who may make a row; one from before the database may be `unrecorded` (`rulings.MADE_BY`).
 MAKER = re.compile(r"ed|model:[^\s:|]+")
@@ -106,7 +106,8 @@ Where no rule may say: the alias is `auto: no`, several entries claim it, or the
 inside a longer native name. `form` is as the page sets it, on the line it starts on.
 `entity` is the entry the occurrence names, or `none`. An entry links at the row's rank
 (`#llm` proposed, `#gt` ratified); `none` leaves the word bare. A form inside a longer
-native name takes `none` only."""),
+native name takes `none` only. With `line` blank the row is for the whole book, and says of a
+name no entry has that it needs none."""),
     "misprint": Table(("line", "printed"), ("corrected",), """\
 # The source's own errors, corrected
 
@@ -888,7 +889,7 @@ def name_forms(root: Path, table: str, r: dict) -> None:
             raise ValueError("; ".join(e.refused))
         return e.text
     page = ref_of_line(r["line"]) if "line" in r else ""
-    if "line" in r and not page and (r["line"] or table != "as_printed"):
+    if "line" in r and not page and (r["line"] or table not in BOOKWIDE):
         raise ValueError(f"line {r['line']!r} does not say its page")
     if "form" in r:
         r["form"] = (on_line(root, page, r["line"], r["form"]) if page
@@ -969,7 +970,8 @@ def misplaced(root: Path, table: str, r: dict) -> str:
         if not line.startswith("fig:") and line not in {
                 x.get("line_id") for x in _page(root, ref)}:
             return f"{ref} has no line {line}"
-    if table == "as_printed" and not stands(root, r["line"], r["form"]):
+    if (table == "as_printed" or (table == "entity_link" and not r["line"])) \
+            and not stands(root, r["line"], r["form"]):
         return f"{r['line'] or 'the book'} does not print {r['form']}"
     if table == "figure_number":
         from .figures import crop_keys, figure_boxes

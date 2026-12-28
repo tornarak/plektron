@@ -1091,6 +1091,18 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     return tier1, links, candidates
 
 
+def _asks(hit: dict) -> str:
+    """Why a rule may not say which entry a candidate names, or `""` where it only waits for
+    the entry to be approved."""
+    if hit.get("straddles"):
+        return "inside a longer name"
+    if hit["hyphenated"]:
+        return "printed with a hyphen"
+    if len(hit["ids"]) > 1:
+        return "several entries have it"
+    return "" if hit["auto"] else "it means other things too"
+
+
 def _figref_spans(full: str, names: Set[str], pats: Patterns,
                   read: Callable[[str], str] = lambda _: "") -> list[tuple]:
     """The block's cross-references, marked where a rule may mark them. `read` is told
@@ -1498,6 +1510,13 @@ def build(ref: str, root: Path = Path("."),
         for c in cands:
             i = bisect.bisect_right(offsets, c["start"]) - 1
             c["line"] = by_index[rows[i][0]].get("line_id") or f"#{rows[i][0]}"
+            if consulted is not None and (why := _asks(c)):
+                start = c.get("core", (c["start"],))[0]
+                i = bisect.bisect_right(offsets, start) - 1
+                consulted.names.append({
+                    "ref": ref, "line": by_index[rows[i][0]].get("line_id") or "",
+                    "form": rulings.occurrence_form(full[start:c["end"]]),
+                    "entries": " ".join(c["ids"]), "why": why})
         rep["occurrences_ruled"] += sum(1 for v in verdicts.values() if v is None)
         if consulted is not None:
             consulted.occurrences |= {k for k, v in verdicts.items() if v is None}

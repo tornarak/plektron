@@ -44,7 +44,7 @@ def _file(tmp_path: Path, a: dict, body: str, *, status="proposed",
 
 def _asked(tmp_path: Path) -> dict:
     stores(tmp_path, "1-021", BLOCKS)
-    (got,), _ = rulings.bands_pending(tmp_path, ["1-021"])
+    (got,), *_ = rulings.pending(tmp_path, ["1-021"])
     return got
 
 
@@ -286,7 +286,7 @@ def test_an_interlinear_gloss_points_at_its_word_and_the_page_mints_the_ids(tmp_
     blocks = [("MainZone-P", lines_at(["The charm runs thus."])),
               ("MainZone-Other", lines_at(GLOSSED, 200 + LINE_H))]
     stores(tmp_path, "1-021", blocks)
-    (a,), _ = rulings.bands_pending(tmp_path, ["1-021"])
+    (a,), *_ = rulings.pending(tmp_path, ["1-021"])
     _file(tmp_path, a, INTERLINEAR)
     doc, rep = gen.build("1-021", tmp_path)
     assert rep["patches"] == 1

@@ -24,7 +24,7 @@ BLOCKS = [("MainZone-P", lines_at(["The tale runs thus."])),
 
 def _asked(tmp_path: Path) -> dict:
     stores(tmp_path, "1-021", BLOCKS)
-    (got,), _ = rulings.bands_pending(tmp_path, ["1-021"])
+    (got,), *_ = rulings.pending(tmp_path, ["1-021"])
     return got
 
 
@@ -52,13 +52,13 @@ def test_a_band_in_small_type_is_told_by_how_close_its_lines_stand(tmp_path, ste
     alto.write_text(re.sub(r'VPOS="(\d+)"(?=[^>]*>\s*<String)', lambda m: (
         f'{m[0]} BASELINE="100 {int(m[1]) + 30} 900 {int(m[1]) + 30}"'),
         alto.read_text(encoding="utf-8")), encoding="utf-8")
-    (got,), notes = rulings.bands_pending(tmp_path, ["1-021"])
+    (got,), notes, _ = rulings.pending(tmp_path, ["1-021"])
     assert got["small"] == small and notes == []
 
 
 def test_a_band_of_one_line_has_no_step_to_measure(tmp_path):
     stores(tmp_path, "1-021", [("MainZone-Other", lines_at([QUOTE]))])
-    (got,), _ = rulings.bands_pending(tmp_path, ["1-021"])
+    (got,), *_ = rulings.pending(tmp_path, ["1-021"])
     assert got["small"] == ""
 
 
@@ -66,10 +66,10 @@ def test_a_note_with_no_marker_is_listed_until_it_is_ruled(tmp_path):
     stores(tmp_path, "1-021", [
         ("MainZone-P", lines_at(["Body text.¹"])),
         ("MarginTextZone-Notes", lines_at(["ran on from before.", "¹ A real one."], 245))])
-    _, notes = rulings.bands_pending(tmp_path, ["1-021"])
+    _, notes, _ = rulings.pending(tmp_path, ["1-021"])
     assert notes == [{"ref": "1-021", "line": "mz_1-021_l2_1", "text": "ran on from before."}]
     ruled(tmp_path, "note_runover", "mz_1-021_l2_1 | ")
-    assert rulings.bands_pending(tmp_path, ["1-021"])[1] == []
+    assert rulings.pending(tmp_path, ["1-021"])[1] == []
 
 
 @pytest.mark.parametrize("kind,status,shape", [
@@ -87,7 +87,7 @@ def test_a_ruled_band_takes_its_shape_at_its_rank(tmp_path, kind, status, shape)
     doc, rep = gen.build("1-021", tmp_path)
     assert shape in doc and "unresolved zone" not in doc
     assert rep["blocks_ruled"] == 1 and rep["unresolved"] == 0
-    assert rulings.bands_pending(tmp_path, ["1-021"])[0] == []
+    assert rulings.pending(tmp_path, ["1-021"])[0] == []
 
 
 def test_a_recut_band_finds_no_ruling_and_asks_again(tmp_path):
@@ -223,7 +223,7 @@ OPENS_ON_OTHER = [("MainZone-Other", lines_at(["went home at last.”"])),
 def _opening(tmp_path: Path) -> dict:
     stores(tmp_path, "1-020", [("MainZone-P", lines_at(["The tale runs thus."]))])
     stores(tmp_path, "1-021", OPENS_ON_OTHER)
-    (got,), _ = rulings.bands_pending(tmp_path, ["1-021"])
+    (got,), *_ = rulings.pending(tmp_path, ["1-021"])
     return got
 
 
