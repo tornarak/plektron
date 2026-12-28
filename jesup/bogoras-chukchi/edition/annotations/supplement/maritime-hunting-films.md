@@ -9,7 +9,9 @@
 | alias | url | title | note |
 |---|---|---|---|
 | book-of-the-sea | https://www.isuma.tv/es/movies/bookofsea | The Book of the Sea (Книга моря) | Aleksei Vakhrushev, 2018; about 85 min; Russian, Chukchi and Yupik, English subtitles; rental on Vimeo On Demand |
+| book-of-the-sea-imdb | https://www.imdb.com/title/tt8714366/ | *The Book of the Sea* on IMDb | the film's catalogue entry |
 | hunters | https://vimeo.com/14152631 | Hunters Since the Beginning of Time | Carlos Casas, 2008; Russian and Chukchi, English subtitles; produced by Fabrica and RTSI |
+| hunters-imdb | https://www.imdb.com/title/tt1520930/ | *Hunters Since the Beginning of Time* on IMDb | the film's catalogue entry |
 
 ## summary
 
