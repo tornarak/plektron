@@ -12,11 +12,14 @@ figure is `figures.resolve_figures`. Where two of them do not meet, nothing is g
 the pages stand as they are and `Book.problems` says so.
 
 **The page file is not touched, and this file is never read back**: it is made whole on
-every run. The editor's own notices and the *Materials*' English are not in it.
+every run. The *Materials*' English is not in it.
 
     leaf       a scan, its blocks and its footnotes, ids and targets written
     join       the leaves' blocks in one stream, every page turn closed
     divide     the stream under the Contents' divisions
+    records    the entities the text names
+    lexicon    the native words it sets
+    annotated  the editor's notices and supplements
     build      the whole document, with the header and the entity records
 """
 from __future__ import annotations
@@ -30,7 +33,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import apparatus, chapters, entities, figrefs, figures, targets
+from . import annotations, apparatus, chapters, entities, figrefs, figures, targets
 from .layout import lang as prose_lang
 from .layout import site_base, stem
 from .ns import TEI_NS
@@ -946,6 +949,90 @@ def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[di
     return div
 
 
+# ---------------------------------------------------------- the editor's annotations
+
+
+def _prose(rec: dict) -> dict[str, str]:
+    """An annotation's authored texts, each link it names spelled out."""
+    from .annotations import expand_links
+    return {part: expand_links(rec[part], rec["links"]) for part in ("summary", "full")}
+
+
+def _annotated(notes: dict[str, dict]) -> dict[str, str]:
+    """`{entity: the words it is said in}`: what the annotations attach to or name, which
+    then has a record though no page names it."""
+    from .edition_ui import WIKILINK
+    out = {}
+    for rec in notes.values():
+        out |= {t["value"]: "" for t in rec["attaches"] if t["kind"] == "entity"}
+        for text in _prose(rec).values():
+            out |= {m[1]: "" for m in WIKILINK.finditer(text)}
+    return out
+
+
+def annotations_div(doc, root: Path, notes: dict[str, dict], store: dict, held: set[str],
+                    site: str, problems: list[dict]):
+    """`<div type="annotations">`: the editor's notices and supplements, each once and
+    whole. What one attaches to points at it (`@ana`): the text is Bogoras's, so nothing is
+    set inside it. None where the text has none."""
+    from html import escape
+
+    from . import addresses
+    from .edition_ui import ANNOTATION_IMAGE_WIDTHS, gloss_html, inline_html
+    if not notes:
+        return None
+    ids, own = {e.get(_ID): e for e in doc.iter(etree.Element) if e.get(_ID)}, stem(root)
+    here = lambda ref: targets.leaf_id(ref) in ids
+    aim = {"page": targets.leaf_id, "entity": targets.entity_id, "toc": str}
+    out = _make("div", type="annotations", id="annotations")
+    out.append(_make("head", "Notices and supplements"))
+    for ident, rec in sorted(notes.items()):
+        name = targets.annotation_id(ident)
+        div = _make("div", type=rec["class"], id=name, resp="#ed")
+        div.append(_make("head", rec["title"]))
+        for part, text in _prose(rec).items():
+            if text.strip():
+                box = _make("div", type=part)
+                box.extend(_blocks(gloss_html(text, store), held, own, here))
+                div.append(box)
+        if rec["links"]:
+            box, rows = _make("div", type="links"), _make("list", type="links")
+            for r in rec["links"]:
+                said = f", {inline_html(r['note'], store)}" if r["note"] else ""
+                item, = _blocks(f'<li><a href="{escape(r["url"])}">'
+                                f'{inline_html(r["title"], store)}</a>{said}</li>',
+                                held, own, here)
+                rows.append(item)
+            box.append(rows)
+            div.append(box)
+        if rec["image"]:
+            fig, says = _make("figure"), _make("p")
+            fig.append(_make("graphic", url=f"{site}/{addresses.annotation(ident)}/image-"
+                                            f"{max(ANNOTATION_IMAGE_WIDTHS)}.jpg"))
+            says.append(_make("ref", rec["image_caption"], target=rec["image_source"]))
+            fig.append(says)
+            div.append(fig)
+        div.tail = "\n"
+        out.append(div)
+        for t in rec["attaches"]:
+            at = ids.get(aim[t["kind"]](t["value"]))
+            if at is None:
+                problems.append({"page": "", "what": f"{ident} on {t['raw']}",
+                                 "why": "the book has no such place, so nothing there "
+                                        "points at it"})
+                continue
+            at.set("ana", " ".join(sorted({*(at.get("ana") or "").split(), f"#{name}"})))
+    return out
+
+
+def _point_words(doc) -> None:
+    """A native word in the edition's own prose, pointed at its entry where there is one."""
+    ids = set(doc.xpath("//t:entry/@xml:id", namespaces={"t": TEI_NS}))
+    for el in doc.iter(_T + "foreign"):
+        if not el.get("corresp") and (word := targets.word_id(_reads(el))) in ids:
+            el.set("corresp", f"#{word}")
+
+
 # ----------------------------------------------------------------------- the book
 
 
@@ -1043,15 +1130,22 @@ def _commentary(text, level: int, problems: list[dict]) -> None:
         note.set(_ID, ident)
 
 
-def _drop_dangling(text, problems: list[dict]) -> None:
-    """A target nothing in the file answers to is taken off, and said."""
-    ids = set(text.xpath("//@xml:id"))
-    for r in text.iter(_T + "ref"):
-        aim = r.get("target") or ""
-        if aim.startswith("#") and aim[1:] not in ids:
-            del r.attrib["target"]
-            problems.append({"page": "", "what": f"{r.get('type')} {r.get('n')}",
-                             "why": f"nothing in the book is {aim[1:]}"})
+def _drop_dangling(doc, problems: list[dict]) -> None:
+    """A pointer nothing in the file answers to is taken off, and said."""
+    ids = set(doc.xpath("//@xml:id"))
+    for r in doc.iter(etree.Element):
+        for at in ("target", "corresp", "ana"):
+            aims = (r.get(at) or "").split()
+            lost = [i for i in aims if i.startswith("#") and i[1:] not in ids]
+            if not lost:
+                continue
+            if left := [i for i in aims if i not in lost]:
+                r.set(at, " ".join(left))
+            else:
+                del r.attrib[at]
+            what = f"{r.get('type') or _name(r)} {r.get('n') or ''}".strip()
+            problems += [{"page": "", "what": what,
+                          "why": f"nothing in the book is {i[1:]}"} for i in lost]
 
 
 def _front_parts(root: Path, toc: list[dict], leaves: list[Leaf]) -> dict[str, dict]:
@@ -1113,19 +1207,23 @@ def build(root: Path, tick: Callable | None = None) -> Book:
         front.insert(0 if at is None else front.index(at) + 1, listed)
     doc = etree.Element(_T + "TEI", nsmap={None: TEI_NS})
     doc.append(_header(root))
+    notes_on = annotations.renderable(annotations.load(root))
     named: dict[str, str] = {}
     for el in text.xpath("//*[@ref]"):
         for i in el.get("ref").split():
             named.setdefault(i, " ".join("".join(el.itertext()).split()))
+    named = _annotated(notes_on) | named
     stand, held = records(named, root, store, problems)
     if stand is not None:
         doc.append(stand)
+    words = lexicon_div(text, root, store, held, problems)
+    doc.append(text)
+    extra = annotations_div(doc, root, notes_on, store, held, pages.site, problems)
     back = _make("back")
-    if (words := lexicon_div(text, root, store, held, problems)) is not None:
-        back.append(words)
+    back.extend(d for d in (extra, words) if d is not None)
     if len(back):
         text.append(back)
-    doc.append(text)
+    _point_words(doc)
     _drop_dangling(doc, problems)
     count = lambda path: int(doc.xpath(f"count({path})", namespaces={"t": TEI_NS}))
     return Book(doc, problems, {
@@ -1134,7 +1232,8 @@ def build(root: Path, tick: Callable | None = None) -> Book:
         "references": count("//t:text//t:ref[not(ancestor::t:sic)]"),
         "resolved": count("//t:text//t:ref[@target]"),
         "records": count("//t:standOff/*/*"),
-        "words": count("//t:back//t:entry")})
+        "words": count("//t:back//t:entry"),
+        "annotations": len(notes_on)})
 
 
 def remove(el) -> None:

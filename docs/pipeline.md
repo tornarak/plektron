@@ -372,8 +372,13 @@ What the join does (`harness/tei_book.py`):
   that ran over is one note.
 - **Each entity named has a record** in `<standOff>`, with what it rests on: what a place
   is within, what a contested word may mean.
+- **Each native word points at its lexicon entry** in `<back>` (`@corresp`): what the site's
+  card says of it, each part at its own rank (`harness/word_cards.py`).
+- **The editor's notices and supplements stand in `<back>`**, each once and whole; the
+  division, page or record one attaches to points at it (`@ana`). Ratified ones only, as on
+  the site. Nothing of the editor's is set inside Bogoras's text.
 
-Not in it: the editor's notices and supplements, the lexicon, and the *Materials*' English.
+Not in it: the *Materials*' English, and what a word means in another book.
 
 ## Final Product
 

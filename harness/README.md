@@ -817,9 +817,13 @@ figure. `Targets` holds a text's lookups; `of` fills them off the stores and
 `tei_book` a `@target`, so the two cannot part.
 
 **`tei_book.py`** — the pages joined into one TEI document (`tei book`; the site's
-`/STEM.xml`): page turns closed, the Contents' divisions, ids and targets, entity records.
+`/STEM.xml`): page turns closed, the Contents' divisions, ids and targets, entity records, the lexicon,
+the editor's annotations.
 It decides nothing: where two pages do not meet it leaves them and says so in
 `Book.problems`. Never read back.
+
+**`word_cards.py`** — what a native word's card says, off the dictionary's rows: the site's
+card and `tei_book`'s lexicon entry are one reading.
 
 **`figrefs.py`** — the cross-references the prose sets at its own pictures:
 `(Plate XXVII, Fig. 3)`, `Fig. 87 represents a knife`. `scan` reads a string and

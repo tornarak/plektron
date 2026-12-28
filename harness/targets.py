@@ -64,6 +64,11 @@ def entity_id(ident: str) -> str:
     return ident.replace(":", ".", 1)
 
 
+def annotation_id(ident: str) -> str:
+    """`notice:animism` → `notice.animism`, as an entity's."""
+    return entity_id(ident)
+
+
 def word_id(form: str) -> str:
     """A native form's lexicon entry, by its card's own address. The prefix, since an XML
     id may not begin with a digit and a form of unread letters is its hash alone."""

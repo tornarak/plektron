@@ -508,15 +508,134 @@ def test_an_unratified_note_is_llm_and_a_ratified_one_ed(native, status, resp):
 
 
 def test_a_word_that_names_an_entry_points_at_its_record(native):
-    d = native / "edition" / "entities" / "person"
-    d.mkdir(parents=True)
-    (d / "owner.md").write_text(
-        "# person:owner — The Owner\n\n- status: ratified\n\n## aliases\n\n"
-        f"| form | lang | auto | note |\n|---|---|---|---|\n| {OWNER} | ckt | yes | |\n\n"
-        "## gloss\n\n(unwritten)\n", encoding="utf-8")
+    _entity(native, "person:owner", "The Owner", OWNER)
     assert _refs(_entry(native, OWNER), "names") == []      # no page names it: no record
     _page(native, f'<p><rs ref="person:owner" resp="#mz">{_ckt(OWNER)}</rs></p>')
     assert _refs(_entry(native, OWNER), "names") == [("#person.owner", "The Owner")]
+
+
+# ------------------------------------------------------------- the editor's annotations
+
+
+def _entity(root: Path, ident: str, title: str, alias: str = "") -> None:
+    cls, slug = ident.split(":")
+    row = f"| {alias} | | yes | |\n" if alias else ""
+    p = root / "edition" / "entities" / cls / f"{slug}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(_nfd(f"# {ident} — {title}\n\n- status: ratified\n\n## aliases\n\n"
+                      f"| form | lang | auto | note |\n|---|---|---|---|\n{row}\n"
+                      "## gloss\n\n(unwritten)\n"), encoding="utf-8")
+
+
+def _annotate(root: Path, ident: str, *attaches: str, status: str = "ratified",
+              summary: str = "In short.", full: str = "", links: str = "",
+              image: str = "") -> None:
+    cls, slug = ident.split(":")
+    p = root / "edition" / "annotations" / cls / f"{slug}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    at = "".join(f"- attaches: {a}\n" for a in attaches)
+    rows = ("## links\n\n| alias | url | title | note |\n|---|---|---|---|\n"
+            f"{links}\n\n") if links else ""
+    p.write_text(f"# {ident} — About it\n\n- status: {status}\n{at}{image}\n{rows}"
+                 f"## summary\n\n{summary}\n\n## full\n\n{full}\n", encoding="utf-8")
+
+
+@pytest.fixture
+def annotated(native: Path) -> Path:
+    """`native` with a chapter, a named person and a notice on the chapter, the page and
+    the person."""
+    (native / "edition").mkdir(exist_ok=True)
+    (native / "edition" / "toc.json").write_text(json.dumps([
+        {"id": "chI", "level": 1, "chapter": "I", "number": "I", "title": "Names",
+         "page_start": 1}]))
+    _entity(native, "person:owner", "The Owner")
+    _page(native, '<milestone unit="chapter" n="chI"/><p>Said of '
+                  '<rs ref="person:owner" resp="#mz">him</rs>.</p>')
+    _annotate(native, "notice:one", "toc:chI", "page:1-021", "entity:person:owner")
+    return native
+
+
+def _whole(root: Path):
+    got = tei_book.build(root)
+    assert schema.check(got.doc, root) == []
+    return got
+
+
+def _ana(doc, ident: str) -> str | None:
+    el, = doc.xpath(f"//*[@xml:id='{ident}']")
+    return el.get("ana")
+
+
+def test_each_target_points_at_the_annotation(annotated):
+    doc = _whole(annotated).doc
+    assert {_ana(doc, i) for i in ("chI", "leaf-1-021", "person.owner")} == {"#notice.one"}
+    div, = doc.xpath("//t:back//t:div[@xml:id='notice.one']", namespaces=NS)
+    assert (div.get("type"), div.get("resp"), _said(div.find("t:head", NS))) == (
+        "notice", "#ed", "About it")
+    assert _said(div.find("t:div[@type='summary']", NS)) == "In short."
+
+
+def test_two_annotations_on_one_page_are_both_in_its_ana(annotated):
+    _annotate(annotated, "supplement:two", "page:1-021")
+    assert _ana(_whole(annotated).doc, "leaf-1-021") == "#notice.one #supplement.two"
+
+
+def test_an_unratified_annotation_is_not_in_the_file(annotated):
+    _annotate(annotated, "notice:one", "toc:chI", status="proposed")
+    got = _whole(annotated)
+    assert not got.doc.xpath("//t:div[@type='notice'] | //@ana", namespaces=NS)
+    assert got.counts["annotations"] == 0
+
+
+def test_an_annotation_on_a_section_the_book_lacks_is_listed(annotated):
+    _annotate(annotated, "notice:one", "toc:chX")
+    got = _whole(annotated)
+    assert "notice:one on toc:chX" in [p["what"] for p in got.problems]
+    assert got.doc.xpath("//t:div[@type='notice']", namespaces=NS)
+
+
+def test_an_entity_only_an_annotation_names_has_its_record(annotated):
+    _entity(annotated, "person:other", "The Other")
+    _annotate(annotated, "notice:one", "toc:chI", full="### On him\n\nSee [[person:other]].")
+    doc = _whole(annotated).doc
+    assert doc.xpath("//t:standOff//*[@xml:id='person.other']", namespaces=NS)
+    full, = doc.xpath("//t:div[@type='full']", namespaces=NS)
+    assert full.find(".//t:ref", NS).get("target") == "#person.other"
+    assert _said(full.find("t:p/t:label", NS)) == "On him"
+
+
+def test_a_scan_named_bare_in_an_annotation_is_a_reference_to_its_leaf(annotated):
+    _annotate(annotated, "notice:one", "toc:chI",
+              summary="So he says (1-021), and not (1-999).")
+    doc = _whole(annotated).doc
+    refs = doc.xpath("//t:div[@type='summary']//t:ref", namespaces=NS)
+    assert [(r.get("target"), r.text) for r in refs] == [("#leaf-1-021", "1-021")]
+
+
+def test_an_annotations_links_and_picture_come_with_it(annotated):
+    _annotate(annotated, "supplement:two", "page:1-021", summary="See [[film]].",
+              links="| film | https://a.example/b?c=1&d=2 | A *Film* | an hour |",
+              image="- image: file:edition/images/a.jpg\n- image-source: https://a.example/p\n"
+                    "- image-caption: A house.\n")
+    div, = _whole(annotated).doc.xpath("//t:div[@xml:id='supplement.two']", namespaces=NS)
+    assert _said(div.find("t:div[@type='summary']", NS)) == "See A Film."
+    item = div.find(".//t:list[@type='links']/t:item", NS)
+    assert item.find("t:ref", NS).get("target") == "https://a.example/b?c=1&d=2"
+    assert _said(item) == "A Film, an hour"
+    assert div.find("t:figure/t:graphic", NS).get("url").endswith(
+        "/annotation/supplement/two/image-1920.jpg")
+    assert _said(div.find("t:figure", NS)) == "A house."
+
+
+def test_a_pointer_at_nothing_is_taken_off_and_said():
+    doc = _el('<p corresp="#a #b" ana="#c"><ref type="page" n="4" target="#d">x</ref>'
+              '<seg xml:id="a"/></p>')
+    problems: list[dict] = []
+    tei_book._drop_dangling(doc, problems)
+    p = doc.find("t:p", NS)
+    assert (p.get("corresp"), p.get("ana"), p.find("t:ref", NS).get("target")) == (
+        "#a", None, None)
+    assert [x["what"] for x in problems] == ["p", "p", "page 4"]
 
 
 # ------------------------------------------------------------ the command, the site
