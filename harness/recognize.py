@@ -650,7 +650,7 @@ TRAIN_CMD = (
     " -f binary -u NFD{load}"
     " {work}/train.arrow -e {work}/eval.mft"
     " -o {out} --augment -B {batch}"
-    " -q early -N 100 --min-epochs 10 --lag 10"
+    " -q early -N 100 --min-epochs 10 --lag 5"
 )
 TEST_CMD = (
     "uv run ketos -d {device} --workers {workers} test"

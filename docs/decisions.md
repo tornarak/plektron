@@ -1275,6 +1275,8 @@ second time from the store — one span, two categories, nothing to say which wa
 read. A `<foreign>` or `<term>` asserts nothing of the kind and takes the typed
 `<name>` like bare prose.
 
+(`relink` went on 2026-12-28; the check asks the builder.)
+
 `entities.link_tags` is the single writer, because `generate` and `relink` both emit
 rule links and a collated page that disagreed with its own regeneration is the drift
 the rank exists to prevent. Two guards in `relink` had known only the tag: the

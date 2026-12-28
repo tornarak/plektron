@@ -561,23 +561,23 @@ def run_alias(a) -> int:
     if a.commit:
         p.write_text(text, encoding="utf-8")
 
-    # **An auto form is a licence, and the pages it licenses are brought up to date here**,
-    # as in `run_ratify`. The trigger is `auto_forms`' own answer, not its conditions
-    # restated, which could drift.
+    # **A form on a ratified entry changes the pages that print it**, licensed or not: a
+    # second claimant turns a name's link into the card listing both. A proposed entry's
+    # links nothing.
     after = {**store, ident: {**rec, **after_rec}}
     licensed = auto_forms(alias_index(after)).get(form) == ident
     out(a, {"id": ident, "form": form, "lang": lang or "—",
             "auto": a.auto, "expanded": form != str(a.form),
             "licensed": licensed, "wrote": bool(a.commit)})
-    if licensed:
-        from ..relink import refresh_pages
+    if after_rec["status"] == "ratified":
+        from ..refresh import refresh_pages
 
         # Re-read after a write, so what is applied is what the file says.
         pass_store = _store(a) if a.commit else after
         stale = refresh_pages(a.root, pass_store, [ident], write=bool(a.commit))
         if stale:
             # Named without a verb, so the heading reads true in both modes.
-            out(a, [{"ref": r} for r in stale], "pages out of date", heading=True)
+            out(a, [{"ref": r} for r in stale], "pages this changes", heading=True)
     return 0
 
 
@@ -704,8 +704,7 @@ def run_rename(a) -> int:
 
     # **After the store has moved, never before**: the generator reads it for its links.
     #
-    # Not through `refresh_pages`, which finds pages holding an *unlinked* mention; a
-    # rename has to reach the linked ones.
+    # Not through `refresh_pages`: the pages holding the old ref are already known.
     regenerated = []
     if a.commit and stale:
         from ..generate import Unready, generate, stores
@@ -829,7 +828,7 @@ def run_sigla(a) -> int:
     if not a.commit:
         return verdict(a, 0, "reported; --commit writes")
     # An added `auto` form is a licence, as in `run_alias`.
-    from ..relink import refresh_pages
+    from ..refresh import refresh_pages
 
     after = _store(a)
     touched = sorted({r["id"] for r in rows if r["auto"]})
@@ -892,15 +891,15 @@ def run_ratify(a) -> int:
 
     # **Ratifying licenses the rule, so the pages it licenses are brought up to date here**:
     # a page built before the ratification holds plain text where a link belongs. They are
-    # regenerated, not relinked (`relink.refresh_pages`), from the store re-read.
-    from ..relink import refresh_pages
+    # rebuilt from the store re-read.
+    from ..refresh import refresh_pages
 
     after = _store(a) if a.commit else {
         **store, **{i: {**store[i], "status": "ratified"} for i in ids}}
     stale = refresh_pages(a.root, after, ids, write=bool(a.commit))
     if stale:
         # Named without a verb, so the heading reads true in both modes.
-        out(a, [{"ref": r} for r in stale], "pages out of date", heading=True)
+        out(a, [{"ref": r} for r in stale], "pages this changes", heading=True)
     return 0
 
 

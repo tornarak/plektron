@@ -1,177 +1,95 @@
-"""The rule-applied links a page lacks, and the verbs that rebuild such a page.
+"""A page behind its stores: how the check finds one, and the verbs that rebuild it.
 
-`validate` checks only the `#mz` links a page has.
+Both ask the builder. There is no second reading of which names a page links.
 """
 from __future__ import annotations
 
+import re
+
+import pytest
 from conftest import write_project
 from test_entities import entry
+from test_generate import lines_at
+from test_generate import stores as write_stores
 
-from harness import entities, relink
+from harness import entities
+from harness import generate as gen
+from harness.refresh import refresh_pages
+from harness.validate import validate
 
-HEAD = "<TEI><text><body>"
-FOOT = "</body></text></TEI>"
-
-
-def store(tmp_path, *, status="ratified", auto=True, form="Markova"):
-    entry(tmp_path, "place:markovo", status=status, canonical="Markovo",
-          aliases=[(form, auto)])
-    return entities.load(tmp_path)
-
-
-def test_a_form_in_plain_prose_is_linked(tmp_path):
-    s = store(tmp_path)
-    got, applied, _ = relink.relink(f"{HEAD}<p>He left Markova in June.</p>{FOOT}", s)
-    assert ('<name type="toponym" ref="place:markovo" resp="#mz">Markova</name>'
-            in got)
-    assert applied == [{"form": "Markova", "id": "place:markovo"}]
+REF = "1-021"
+#: What `generate` reports of a page it wrote.
+WROTE = {"written": True}
 
 
-def test_everything_the_rule_did_not_touch_comes_back_byte_identical(tmp_path):
-    """So it rewrites the source text; a parse tree would re-indent and re-quote it."""
-    s = store(tmp_path)
-    src = (f'{HEAD}\n  <p rend="odd"   n=\'3\'>He left Markova in June.</p>\n'
-           f"  <!-- a note with a > in it, and the word Markova -->\n{FOOT}")
-    got, _a, _sk = relink.relink(src, s)
-    assert got.replace(
-        '<name type="toponym" ref="place:markovo" resp="#mz">', "").replace(
-        "</name>", "") == src
+@pytest.fixture
+def book(tmp_path):
+    """One page that can be built, naming Markova twice, the second time over a line end."""
+    write_stores(tmp_path, REF, [("MainZone-P", lines_at(
+        ["He left Markova in June, and came to Mar-", "kova again with a raven."]))])
+    entry(tmp_path, "place:markovo", canonical="Markovo", status="ratified",
+          aliases=[("Markova", True)])
+    gen.generate(REF, tmp_path)
+    return tmp_path
 
 
-def test_a_comment_is_not_page_text(tmp_path):
-    """A naive `<[^>]*>` ends at the `>` inside the comment and reads the rest as text."""
-    s = store(tmp_path)
-    got, applied, _ = relink.relink(
-        f"{HEAD}<p>x</p><!-- 3 > 2, and Markova is here -->{FOOT}", s)
-    assert applied == []
-    assert "ref=" not in got
+def behind(root) -> list[str]:
+    """What the check says of the page's age, the builder's stores in hand."""
+    rep = validate(gen.gen_path(REF, root), {"page_ref": REF, "root": str(root)},
+                   shared=gen.stores(root))
+    return [w for w in rep.warnings if w.startswith("out of date")]
 
 
-def test_an_already_linked_form_is_left_alone(tmp_path):
-    s = store(tmp_path)
-    src = (f'{HEAD}<p><rs ref="place:markovo" resp="#mz">Markova</rs></p>{FOOT}')
-    got, applied, _ = relink.relink(src, s)
-    assert got == src and applied == []
+def test_a_page_just_built_is_never_out_of_date(book):
+    assert '<name type="toponym" ref="place:markovo"' in gen.gen_path(REF, book).read_text("utf-8")
+    assert behind(book) == []
 
 
-def test_a_tier1_handle_is_enclosed_and_never_pierced(tmp_path):
-    entry(tmp_path, "place:uelen", status="ratified", canonical="Uelen",
-          aliases=[("Uelen", True)])
-    s = entities.load(tmp_path)
-    src = f'{HEAD}<p><foreign index="1">Uelen</foreign></p>{FOOT}'
-    got, applied, _ = relink.relink(src, s)
-    assert ('<name type="toponym" ref="place:uelen" resp="#mz">'
-            '<foreign index="1">Uelen</foreign></name>') in got
-    assert [a["id"] for a in applied] == ["place:uelen"]
-    assert '<foreign index="1">Uelen</foreign>' in got
+def test_a_link_taken_out_is_the_link_named(book):
+    p = gen.gen_path(REF, book)
+    text = p.read_text("utf-8")
+    p.write_text(re.sub(r"<name [^>]*>(Markova)</name>", r"\1", text, count=1), "utf-8")
+    said, = behind(book)
+    assert "1 link(s)" in said and "Markova → place:markovo" in said
+    assert f"harness tei generate {REF}" in said
 
 
-def test_the_innermost_handle_is_enclosed_and_not_its_wrapper(tmp_path):
-    """The shape `tei generate` writes. The reference is an `<rs>` though the class is
-    geographic: the page's own `<name>` already says a proper noun stands here."""
-    entry(tmp_path, "place:uelen", status="ratified", canonical="Uelen",
-          aliases=[("Uelen", True)])
-    s = entities.load(tmp_path)
-    src = (f'{HEAD}<p><term xml:id="t1"><name xml:lang="ckt">Uelen</name>'
-           f'</term></p>{FOOT}')
-    got, _applied, _ = relink.relink(src, s)
-    assert '<term xml:id="t1"><rs ref="place:uelen" resp="#mz">' \
-        '<name xml:lang="ckt">Uelen</name></rs></term>' in got
-    assert got.count("<rs ") == 1
+def test_an_entry_ratified_since_is_named(book):
+    entry(book, "taxon:corvus-corax", canonical="Raven", status="ratified",
+          aliases=[("raven", True)])
+    said, = behind(book)
+    assert "raven → taxon:corvus-corax" in said and "Markova" not in said
 
 
-def test_a_form_already_inside_a_ruled_name_is_not_linked_again(tmp_path):
-    """A geographic rule link is a `<name ref>`, not an `<rs>`."""
-    s = store(tmp_path)
-    src = (f'{HEAD}<p><name type="toponym" ref="place:markovo" resp="#mz">'
-           f"Markova</name></p>{FOOT}")
-    got, applied, _ = relink.relink(src, s)
-    assert got == src and applied == []
+def test_a_page_the_stores_build_differently_says_so_where_no_link_is_missing(book):
+    p = gen.gen_path(REF, book)
+    p.write_text(p.read_text("utf-8").replace("in June", "in July"), "utf-8")
+    said, = behind(book)
+    assert "link(s)" not in said
 
 
-def test_a_once_form_first_linked_as_a_name_is_spent(tmp_path):
-    """The `once` count reads the links a page already has, under both tags."""
-    s = store(tmp_path, auto="once")
-    src = (f'{HEAD}<p><name type="toponym" ref="place:markovo" resp="#mz">'
-           f"Markova</name> and then Markova again.</p>{FOOT}")
-    got, applied, _ = relink.relink(src, s)
-    assert got == src and applied == []
+def test_a_name_already_linked_is_rebuilt_when_a_second_entry_claims_it(book):
+    """The link becomes the card listing both. Looking only for names with no link would
+    leave the page naming one of the two."""
+    entry(book, "river:markova", canonical="Markova", status="ratified",
+          aliases=[("Markova", True)])
+    assert refresh_pages(book, entities.load(book), ["river:markova"]) == [REF]
+    page = gen.gen_path(REF, book).read_text("utf-8")
+    assert 'ref="disambig:markova"' in page and 'ref="place:markovo"' not in page
 
 
-def test_a_bare_name_is_still_a_handle_a_reference_may_enclose(tmp_path):
-    """A `<name>` without a `@ref` marks a proper noun; it is not a link."""
-    entry(tmp_path, "place:uelen", status="ratified", canonical="Uelen",
-          aliases=[("Uelen", True)])
-    s = entities.load(tmp_path)
-    src = f'{HEAD}<p><name xml:lang="ckt">Uelen</name></p>{FOOT}'
-    got, applied, _ = relink.relink(src, s)
-    assert '<rs ref="place:uelen" resp="#mz"><name xml:lang="ckt">Uelen' \
-        "</name></rs>" in got
-    assert [a["id"] for a in applied] == ["place:uelen"]
+def test_a_page_that_names_the_entry_and_does_not_change_is_not_listed(book):
+    assert refresh_pages(book, entities.load(book), ["place:markovo"]) == []
 
 
-def test_a_handle_that_is_only_part_of_its_element_is_refused_with_a_row(tmp_path):
-    """Enclosure needs the element's whole content to be the form; where a longer span
-    ends is `generate._entity_spans`' judgement."""
-    entry(tmp_path, "place:uelen", status="ratified", canonical="Uelen",
-          aliases=[("Uelen", True)])
-    s = entities.load(tmp_path)
-    src = f'{HEAD}<p><foreign index="1">Uelen and beyond</foreign></p>{FOOT}'
-    got, applied, skipped = relink.relink(src, s)
-    assert got == src and applied == []
-    assert [k["form"] for k in skipped] == ["Uelen"]
-    assert "whole content" in skipped[0]["why"]
-
-
-def test_an_unratified_entry_is_not_applied(tmp_path):
-    s = store(tmp_path, status="proposed")
-    got, applied, _ = relink.relink(f"{HEAD}<p>Markova</p>{FOOT}", s)
-    assert applied == [] and "<rs" not in got
-
-
-def test_an_auto_no_alias_is_not_applied(tmp_path):
-    s = store(tmp_path, auto=False)
-    _got, applied, _ = relink.relink(f"{HEAD}<p>Markova</p>{FOOT}", s)
-    assert applied == []
-
-
-def test_a_once_alias_takes_the_first_occurrence_and_leaves_the_rest(tmp_path):
-    s = store(tmp_path, auto="once")
-    got, applied, _ = relink.relink(
-        f"{HEAD}<p>Markova, and again Markova, and Markova.</p>{FOOT}", s)
-    assert got.count(' ref="place:markovo"') == 1 and len(applied) == 1
-
-
-def test_a_once_alias_counts_the_links_the_page_already_has(tmp_path):
-    """Counted over unlinked text alone, the second occurrence would read as the first
-    and be linked too."""
-    s = store(tmp_path, auto="once")
-    src = (f'{HEAD}<p><rs ref="place:markovo" resp="#mz">Markova</rs> and '
-           f"then Markova again.</p>{FOOT}")
-    got, applied, _ = relink.relink(src, s)
-    assert got == src and applied == []
-
-
-def test_a_once_alias_sees_through_the_markup_of_an_existing_link(tmp_path):
-    """The first occurrence may be a Tier-1 handle inside the reference."""
-    s = store(tmp_path, auto="once")
-    src = (f'{HEAD}<p><rs ref="place:markovo" resp="#mz"><name>Markova</name>'
-           f"</rs> and then Markova again.</p>{FOOT}")
-    _got, applied, _ = relink.relink(src, s)
-    assert applied == []
-
-
-def test_nothing_outside_the_body_is_touched(tmp_path):
-    s = store(tmp_path)
-    src = f"<TEI><teiHeader><title>Markova</title></teiHeader>{HEAD}{FOOT}</TEI>"
-    got, applied, _ = relink.relink(src, s)
-    assert got == src and applied == []
-
-
-def test_missing_is_the_worklist_and_writes_nothing(tmp_path):
-    s = store(tmp_path)
-    src = f"{HEAD}<p>Markova</p>{FOOT}"
-    assert [r["form"] for r in relink.missing(src, s)] == ["Markova"]
+def test_a_name_is_found_in_a_correction_and_beside_one(tmp_path):
+    entry(tmp_path, "water:kuluchi", canonical="Kuluchi", status="ratified",
+          aliases=[("Kuluchi Bay", True)])
+    store = entities.load(tmp_path)
+    for body in ("<choice><sic>Kulucin</sic><corr>Kuluchi</corr></choice> Bay",
+                 "<choice><sic>Kuluchi</sic><corr>Kulucin</corr></choice> Bay"):
+        _page(tmp_path, REF, f"<p>At {body}.</p>")
+        assert entities.naming(["water:kuluchi"], [REF], store, tmp_path) == [REF], body
 
 
 def _page(root, ref, body):
@@ -192,7 +110,8 @@ def test_both_ways_of_ratifying_regenerate_the_same_pages(tmp_path, monkeypatch)
 
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None, shared=None: called.append((root.name, ref)))
+                        lambda ref, root=None, shared=None:
+                        called.append((root.name, ref)) or WROTE)
 
     def fresh(root):
         entry(root, "place:markovo", status="proposed", canonical="Markovo",
@@ -205,7 +124,7 @@ def test_both_ways_of_ratifying_regenerate_the_same_pages(tmp_path, monkeypatch)
     _entity.run_ratify(SimpleNamespace(
         root=cli_root, idents=["place:markovo"], all=False, commit=True,
         json=False, toon=False, pager=False))
-    assert page.read_text(encoding="utf-8") == before        # not relinked
+    assert page.read_text(encoding="utf-8") == before        # not edited
 
     web_root = write_project(tmp_path / "web")
     fresh(web_root)
@@ -244,11 +163,9 @@ def test_the_endpoint_names_the_pages_it_regenerated(tmp_path):
     assert "ref=" not in p.read_text(encoding="utf-8")
 
 
-def test_a_page_is_regenerated_and_not_relinked(tmp_path, monkeypatch):
+def test_a_page_is_rebuilt_and_never_edited(tmp_path, monkeypatch):
     """A link added in place would stand beside the generator's comment that the entry
     is still `proposed`; `tei generate` rebuilds both."""
-    from harness import relink as R
-
     entry(tmp_path, "place:markovo", status="ratified", canonical="Markovo",
           aliases=[("Markova", True)])
     d = tmp_path / "tei"
@@ -262,16 +179,14 @@ def test_a_page_is_regenerated_and_not_relinked(tmp_path, monkeypatch):
 
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None, shared=None: called.append(ref))
-    assert R.refresh_pages(tmp_path, entities.load(tmp_path),
+                        lambda ref, root=None, shared=None: called.append(ref) or WROTE)
+    assert refresh_pages(tmp_path, entities.load(tmp_path),
                            ["place:markovo"]) == ["1-035"]
     assert called == ["1-035"]
     assert (d / "chukchi-1-035.xml").read_text(encoding="utf-8") == src
 
 
 def test_refresh_pages_writes_nothing_when_asked_not_to(tmp_path, monkeypatch):
-    from harness import relink as R
-
     entry(tmp_path, "place:markovo", status="ratified", canonical="Markovo",
           aliases=[("Markova", True)])
     d = tmp_path / "tei"
@@ -281,8 +196,8 @@ def test_refresh_pages_writes_nothing_when_asked_not_to(tmp_path, monkeypatch):
         "<p>Markova</p></body></text></TEI>", encoding="utf-8")
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None, shared=None: called.append(ref))
-    assert R.refresh_pages(tmp_path, entities.load(tmp_path),
+                        lambda ref, root=None, shared=None: called.append(ref) or WROTE)
+    assert refresh_pages(tmp_path, entities.load(tmp_path),
                            ["place:markovo"], write=False) == ["1-035"]
     assert called == []
 
@@ -320,7 +235,7 @@ def test_an_auto_alias_on_a_ratified_entry_regenerates_the_pages_it_licenses(
     _page(tmp_path, "1-021", "<p>He left Markovo in June.</p>")
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None, shared=None: called.append(ref))
+                        lambda ref, root=None, shared=None: called.append(ref) or WROTE)
     _alias(tmp_path, "place:markovo", "Markovo", commit=True)
     assert called == ["1-021"]
 
@@ -337,13 +252,11 @@ def test_a_report_only_alias_writes_neither_the_entry_nor_a_page(tmp_path):
 
 def test_an_alias_that_licenses_nothing_runs_no_pass(tmp_path, monkeypatch):
     """The trigger is `auto_forms`' answer, and this entry is only proposed."""
-    from harness import relink as R
-
     entry(tmp_path, "place:markovo", status="proposed", canonical="Markovo",
           aliases=[("Markova", True)])
     _page(tmp_path, "1-021", "<p>He left Markovo in June.</p>")
     called = []
-    monkeypatch.setattr(R, "refresh_pages",
+    monkeypatch.setattr("harness.refresh.refresh_pages",
                         lambda *a, **k: called.append(1) or [])
     _alias(tmp_path, "place:markovo", "Markovo", commit=True)
     assert called == []
@@ -356,7 +269,7 @@ def test_an_auto_alias_regenerates_the_drafts_that_print_it(tmp_path,
     _draft(tmp_path, "1-035", "<p>He left Markovo in June.</p>")
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None, shared=None: called.append(ref))
+                        lambda ref, root=None, shared=None: called.append(ref) or WROTE)
     _alias(tmp_path, "place:markovo", "Markovo", commit=True)
     assert called == ["1-035"]
 
@@ -387,7 +300,7 @@ def test_a_report_only_rename_rebuilds_nothing(tmp_path, monkeypatch):
            '<p><rs ref="place:markovo" resp="#mz">Markova</rs></p>')
     called = []
     monkeypatch.setattr("harness.generate.generate",
-                        lambda ref, root=None, shared=None: called.append(ref))
+                        lambda ref, root=None, shared=None: called.append(ref) or WROTE)
     _entity.run_rename(_args(tmp_path, old="place:markovo",
                              new="place:markovo-1", canonical=""))
     assert called == []
@@ -445,4 +358,4 @@ def test_a_report_only_ratify_lists_the_pages_a_text_tables_forms_reach(tmp_path
         root=root, idents=["place:markovo"], all=False, commit=False,
         json=False, toon=False, pager=False))
     shown = capsys.readouterr().out
-    assert "pages out of date" in shown and "1-021" in shown
+    assert "pages this changes" in shown and "1-021" in shown

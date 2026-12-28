@@ -210,11 +210,8 @@ refers to that entity", not "the page marked a proper noun".
 
 ### A geographic rule link is a `<name>`; every other one is an `<rs>`
 
-`entities.link_tags` is the one place the tag is chosen, because two modules emit
-rule links — `generate._entity_spans`, which writes the page, and `relink`, the
-matcher `tei validate`'s `relink-missing` runs for the links a page lacks — and a
-page disagreeing with the generator about its own markup is the drift `#mz`
-exists to make impossible.
+`entities.link_tags` is the one place the tag is chosen, and `generate._entity_spans` the
+one place a rule link is written.
 
 **The cut is what the element asserts, not confidence in the alias.** `<rs>` says
 only that this string refers to that entity, which is all a rule can say about *the
@@ -639,9 +636,7 @@ different claimants stay an error until one card lists both.
 
 **A citation still comes first.** `Boas, p. 569` resolves to the work
 (`citations.py`) and does not spend the card's link; the bare `Boas` after it gets
-the card. **`relink` does not find disambiguations**: it has no citation rule, so
-it could not tell the cited surname from the bare one, and `relink-missing`
-reports single licensed claims only.
+the card.
 
 ### The compositor's hyphen is not the word's, and the position says which
 
@@ -730,20 +725,11 @@ this store is organised against.
 form is `entity check`'s error whichever of the two they say: `once` narrows how
 many links a page gets, never which entity the form means.
 
-**Three callers count it.** `tei generate` places these links through
-`entities.rule_links`; `tei validate` re-derives the ones a page has, and its
-`relink-missing` check reports the ones an entry ratified since the page was
-built would add, through `relink`. The last two still count the first
-occurrence themselves. Each computing "is this the first occurrence" for itself
-lets them drift, and a disagreement between the placer and the re-deriver
-surfaces as an error on a page nobody edited.
-
-**The count is over the links a page already has, not over the text a pass can
-see.** This is `relink`'s trap specifically: everything else there works on
-unlinked text, because linked text is by definition done, and counting a `once`
-form that way finds the second occurrence with the first one hidden inside an
-`<rs>`, reads it as the first — turning once per page into twice, on exactly
-the pages that check exists to report.
+**One function counts it.** `tei generate` places these links through
+`entities.rule_links`, and `tei validate` re-derives the ones a page has. The links a page
+*lacks* are not counted a second time: the check builds the page again and compares
+(`refresh.behind`). A matcher of its own, until 2026-12-28, missed names cut by a line end
+and called 235 pages out of date that had just been built.
 
 `tei validate` checks the *count* and not the position: what the gate catches is
 the failure that is otherwise silent, two `#mz` links on one form.

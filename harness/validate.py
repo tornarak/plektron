@@ -831,8 +831,7 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
     """Proper nouns, and the entity references over them. The page marks *category*;
     identity resolves here, against `edition/entities/`.
 
-    Returns `(store, names, untyped, refs, ruled)`: the store too, because
-    `relink-missing` needs the same one.
+    Returns `(names, untyped, refs, ruled)`.
     """
     # The caller may supply `store`, unlike `tier1_terms`, which must be re-read from
     # `gt/ocr/`: the store is the reference identity resolves against, nothing the page
@@ -1008,7 +1007,7 @@ def _rule_entities(root, q, ctx, r: Report, store=None):
                     f"{form!r} to {owner}. A rule-applied link that disagrees "
                     f"with the rule is the stale stamp {RULED} exists to prevent")
 
-    return store, names, untyped, refs, ruled
+    return names, untyped, refs, ruled
 
 
 def _matched_disambig(span: str, idx: dict) -> dict | None:
@@ -1379,24 +1378,28 @@ def _rule_provenance_summary(tier1_spans: int, tier1_adopted: int, r: Report) ->
             "chose, not what it says")
 
 
-def _rule_relink_missing(tei_path, store, r: Report) -> None:
-    """The rule links this page lacks, where `entities` re-derives those it *has*.
+def _rule_out_of_date(ctx, shared, r: Report) -> None:
+    """Whether the stores would now build this page differently, naming the links it lacks,
+    where `entities` re-derives those it *has*.
 
-    A worklist line, not an error: the page is not wrong, it is out of date with a store
-    that moved under it. Reads the file's *text* rather than the parsed tree, and takes the
-    `store` the `entities` rule loaded.
+    A warning, not an error: the page is not wrong, it is older than a store that moved
+    under it. Asked only with the builder's stores in hand (`shared`), which the command
+    always has.
     """
-    from .relink import missing
+    if shared is None or not ctx or not ctx.get("page_ref"):
+        return
+    from .refresh import behind
 
-    unlinked = missing(tei_path.read_text(encoding="utf-8"), store)
-    if unlinked:
-        forms = sorted({f"{u['form']} → {u.get('id') or u['why']}"
-                        for u in unlinked})
-        r.worklist.append(
-            f"{len(unlinked)} form(s) a ratified entry now claims sit unlinked "
-            f"here: {'; '.join(forms[:6])}"
-            f"{' …' if len(forms) > 6 else ''}. The page was generated before the "
-            f"store said so; `harness entity ratify` applies them")
+    lacks = behind(ctx["page_ref"], Path(ctx["root"]), shared)
+    if lacks is None:
+        return
+    named = "; ".join(f"{words} → {to}" for words, to, _n in lacks[:6])
+    r.warnings.append(
+        "out of date: "
+        + (f"{sum(n for *_, n in lacks)} link(s) the stores now make are not here: {named}"
+           f"{' …' if len(lacks) > 6 else ''}" if lacks
+           else "the stores now build this page differently")
+        + f". `harness tei generate {ctx['page_ref']}` brings it up to date")
 
 
 def _block_claims(root, q) -> list[tuple[str, str, object]]:
@@ -1885,11 +1888,12 @@ def _rule_tier1_facs(root, q, ctx, r: Report) -> None:
 
 
 def validate(tei_path: Path, ctx: dict | None = None, schema: bool = False,
-             store: dict | None = None) -> Report:
+             store: dict | None = None, shared=None) -> Report:
     """Gate one page's TEI.
 
     `store` is an `entities.load` a caller already holds, so a corpus run does not parse
-    the store twice a page (`_rule_entities` says why sharing it is sound).
+    the store twice a page (`_rule_entities` says why sharing it is sound). `shared` is a
+    `generate.Stores`, which `out-of-date` builds the page from to compare.
 
     `schema` adds the **conformance** check against the committed `data/tei_all.rng`
     (`schema.py`). Off here and on at the CLI, because a page that fails it costs ~12 s
@@ -1921,15 +1925,14 @@ def validate(tei_path: Path, ctx: dict | None = None, schema: bool = False,
         lang-and-glyphs     declared codes, and codepoint hygiene by scope
         provenance-summary  one line for the page's state, so PASS is never bare
         entities            proper nouns and the @ref over them; loads the store
-        relink-missing      the same check from the other side; reuses that store
+        out-of-date         what the stores would now build here and this page lacks
         figrefs             cross-references marked, and printed ones that are not
         metrics             the counters, assigned whole
         schema              conformance, and **last**: see the comment there
 
-    **Three couplings** fix the order: `provenance-summary` consumes the
+    **Two couplings** fix the order: `provenance-summary` consumes the
     `tier1_spans`/`tier1_adopted` counters that **`lang-and-glyphs`** sets (not
-    `provenance`), `relink-missing` reuses the store `entities` loaded, and `metrics`
-    gathers counters from the whole length of the body.
+    `provenance`), and `metrics` gathers counters from the whole length of the body.
     """
     r = Report()
     try:
@@ -1997,10 +2000,10 @@ def validate(tei_path: Path, ctx: dict | None = None, schema: bool = False,
     _rule_provenance_summary(tier1_spans, tier1_adopted, r)
 
     # ── rule: entities ───────────────────────────────────────────────────────
-    store, names, untyped, refs, ruled = _rule_entities(root, q, ctx, r, store)
+    names, untyped, refs, ruled = _rule_entities(root, q, ctx, r, store)
 
-    # ── rule: relink-missing ─────────────────────────────────────────────────
-    _rule_relink_missing(tei_path, store, r)
+    # ── rule: out-of-date ────────────────────────────────────────────────────
+    _rule_out_of_date(ctx, shared, r)
 
     # ── rule: figrefs ────────────────────────────────────────────────────────
     figrefs_marked, figrefs_missing = _figrefs(root, r, ctx)

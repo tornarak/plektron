@@ -508,9 +508,9 @@ def test_every_rule_has_a_test_here():
     rules = re.findall(r"# ── rule: ([a-z0-9-]+) ─", src.read_text("utf-8"))
     mine = Path(__file__).read_text("utf-8")
     # `metrics` assembles what the others returned; `schema` compiles a slow grammar
-    # and has `test_tei_schema.py`; `figrefs`, `entities` and `relink-missing` need a
-    # store on disk and are in `test_entity_links.py` / `test_figref_marks.py`.
-    exempt = {"metrics", "schema", "figrefs", "entities", "relink-missing",
+    # and has `test_tei_schema.py`; `figrefs`, `entities` and `out-of-date` need a
+    # store on disk: `test_figref_marks.py`, `test_entity_links.py`, `test_refresh.py`.
+    exempt = {"metrics", "schema", "figrefs", "entities", "out-of-date",
               "lang-and-glyphs"}
     missing = [r for r in rules
                if r not in exempt and f"_rule_{r.replace('-', '_')}(" not in mine]

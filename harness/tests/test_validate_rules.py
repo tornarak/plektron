@@ -19,7 +19,7 @@ def banners() -> list[str]:
 
 def listed() -> list[str]:
     head = SRC.split("**The rules, in the order they run.**", 1)[1]
-    return LISTED.findall(head.split("**Three couplings**", 1)[0])
+    return LISTED.findall(head.split("**Two couplings**", 1)[0])
 
 
 def test_the_banners_and_the_docstring_agree():

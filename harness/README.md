@@ -395,17 +395,13 @@ entries claim links instead to its derived `disambig:` card (`disambiguations`,
 against it — because three implementations of one rule would be three witnesses
 that are one. **`rule_links` is the same argument one step on**, for the
 positional half `auto: once` added: it reduces a `once` form to the page's first
-occurrence, and `generate`, `validate`, `relink` and `relink.missing` all go
-through it, because a placer and a re-deriver that computed "first" separately
-would disagree as a stale-stamp error on a page nobody edited. The count is over
-the links a page *already has* — `relink` works on unlinked text, where the
-first occurrence is invisible inside its reference and the second reads as first.
+occurrence, and `generate` and `validate` both hold to it, because a placer and a
+re-deriver that disagreed on "first" would raise a stale-stamp error on a page nobody
+edited.
 **`link_tags` is the third of that family**, and the one place a rule link's tag
 is chosen: a geographic class takes `<name>` carrying the type its class maps to,
 every other class takes a bare `<rs>`, and enclosing a span the page already
-marked `<name>` takes `<rs>` whatever the class. `generate` and `relink` both go
-through it, because a page that disagreed with the generator about its own markup
-is the drift `#mz` exists to make impossible; `validate` holds the other end,
+marked `<name>` takes `<rs>` whatever the class. `validate` holds the other end,
 erroring on `#mz` at a `<name>` outside `GEO_CLASSES`. `children`/`relatives`/`roots` walk the tree — which is
 containment in general and not the geography's: they read no coordinate and no
 shape, and they lived in `geo.py` until a caller wanting a people inside a
@@ -432,13 +428,12 @@ list: its links, and the alias hits nobody has linked.
 `harness entity rename` is the only thing that moves an identity, and it
 regenerates every page that names the old one.
 
-**`relink.py`** — the rule-applied entity links a page lacks. `tei generate` links
-the auto forms the store held when it ran, so an entry ratified afterwards leaves
-plain text where a rule would now link, and `validate` re-derives only the links a
-page *has*. `missing` reports them (on `tei validate`'s worklist); `refresh_pages`
-regenerates the pages that mention the entities named, never rewrites one in
-place — `entity alias`, `entity sigla`, `entity ratify` and a ratify in the reading
-view all go through it. `relink` is the text-level matcher `missing` runs.
+**`refresh.py`** — pages behind their stores, both ways of asking put to the builder.
+`behind` builds a page again and names the entity links the one on disk lacks: `tei
+validate`'s `out-of-date` rule, which says how old a page is and never whether it is right,
+the two being one builder's work. `refresh_pages` rebuilds every page whose text has a name
+of the entities given (`entities.naming`) and returns those that changed: `entity alias`,
+`entity sigla`, `entity ratify` and a ratify in the reading view all go through it.
 
 **`pictures.py`** — an entity's picture: Wikidata's P18 through the entry's own
 `link: wikidata:` (`#mz`), or an editor's `image:` line, which overrides it.

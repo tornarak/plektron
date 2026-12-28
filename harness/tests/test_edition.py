@@ -1505,9 +1505,9 @@ def test_ratifying_writes_the_store(server):
     """The click is the human act, so there is no `--commit`."""
     base, root = server
     got = post(base + "/ratify", {"id": "place:markova"})
-    # Ratifying regenerates every page printing the entry's forms unlinked; "none" is an
-    # ordinary outcome, told apart from a failure.
-    assert got["ok"] and got["pages"] == []
+    # Every page printing the entry's forms is rebuilt. This one has no text to rebuild
+    # it from, so it is named and the ratifying stands.
+    assert got["ok"] and got["pages"] == ["1-021"]
     assert "- status: ratified" in (
         root / "edition" / "entities" / "place" / "markova.md").read_text(encoding="utf-8")
 

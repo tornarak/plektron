@@ -892,7 +892,7 @@ def _ratify(ent_id: str, root: Path) -> dict:
     def report() -> dict:
         # The same second half as `harness entity ratify`, so both leave the corpus in one
         # state. It runs after the gate: a store that fails touches no page.
-        from .relink import refresh_pages
+        from .refresh import refresh_pages
 
         return {"pages": refresh_pages(root, load(root), [ent_id])}
 

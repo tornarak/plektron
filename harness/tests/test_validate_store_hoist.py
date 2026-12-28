@@ -106,15 +106,16 @@ class TestValidateTakesASuppliedStore:
         from harness.entities import load
         from harness.validate import validate
 
-        page = _page(repo, "The party reached Mariinsky Post that winter.")
+        page = _page(repo, 'The party reached <rs ref="place:mariinsky-post" resp="#mz">'
+                           "Mariinsky Post</rs> that winter.")
         ctx = {"page_ref": "1-151", "root": str(repo)}
 
         def named(rep):
             return [x for x in [*rep.errors, *rep.warnings, *rep.worklist]
                     if "mariinsky-post" in str(x)]
-        assert named(validate(page, ctx, store=load(repo)))
+        assert not named(validate(page, ctx, store=load(repo)))
         (repo / "edition" / "entities" / "place" / "mariinsky-post.md").unlink()
-        assert not named(validate(page, ctx))
+        assert named(validate(page, ctx))        # the link names nothing now
 
 
 class TestBuildContextTakesOneToo:

@@ -11,8 +11,7 @@ import sys
 from pathlib import Path
 
 from ..context import build_context
-from ..entities import load as load_entities
-from ..generate import Unready, generate
+from ..generate import Unready, generate, stores
 from ..layout import stem_for
 from ..parallel import ptrack
 from ..render import mode, progress, report, rule
@@ -130,7 +129,6 @@ def run_generate(a) -> int:
 
 
 def _generate(a) -> int:
-    from ..generate import stores
     from ..readings import text_refs
     from ..rulings import Consulted, unreached
 
@@ -176,18 +174,19 @@ def run_validate(a) -> int:
     # The one action that does not pool: its payload is a rendered report. Exit is the
     # worst across refs.
     refs = page_refs(a) or _in_tei(a.root)
-    # The entity store, even for a single ref: `build_context` and `validate` each read it
-    # on every page.
-    store = load_entities(a.root)
+    # Read once for the run: `build_context` and `validate` each want the entity store on
+    # every page, and `validate` builds the page again to see whether it is behind.
+    shared = stores(a.root)
     # Validated under the bar, rendered after it: a `print` inside the loop would be
     # redrawn over.
     reps = []
     with progress("validating") as tick, held():
         for r in ptrack(refs, tick):
-            ctx = build_context(r, a.root, store=store)
+            ctx = build_context(r, a.root, store=shared.store)
             page = a.root / "tei" / f"{stem_for(ctx['page_ref'], a.root)}.xml"
             reps.append((r if len(refs) > 1 else None,
-                         validate(page, ctx, store=store, schema=a.schema)))
+                         validate(page, ctx, store=shared.store, schema=a.schema,
+                                  shared=shared)))
     worst = 0
     for name, rep in reps:
         worst = max(worst, _render_gate(a, rep, name))

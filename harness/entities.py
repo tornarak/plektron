@@ -137,7 +137,7 @@ GEO_CLASSES = ("place", "land", "water", "river")
 def link_tags(owner: str, over_name: bool = False, resp: str = "#mz") -> tuple[str, str]:
     """The open and close tag a rule link takes — the entity's class decides.
 
-    **The one place the tag is chosen**: `generate._entity_spans` and `relink` both emit
+    **The one place the tag is chosen**: `generate._entity_spans` emits
     rule links, and a page must not disagree with the generator about its own markup.
 
     **A geographic link is a `<name>` carrying its type; every other link is a bare
@@ -1120,7 +1120,7 @@ def _matcher(forms: tuple[str, ...], ru: tuple[str, ...] = ()) -> tuple[
     rows: the row spelled at the page's case is the one whose `auto` and `scope` hold.
 
     The key is the whole input, so this cannot answer from a stale store. Memoised because
-    `relink` calls `match` hundreds of times a page. `maxsize=4` since a process may hold
+    `match` is called for every block of a page. `maxsize=4` since a process may hold
     more than one index at a time, the full one and a leave-one-out.
     """
     variants: dict[str, list[str]] = {}
@@ -1349,9 +1349,8 @@ def rule_links(hits: list[dict], autos: dict[str, str],
                seen: set[str] | None = None) -> list[dict]:
     """The hits a rule may actually link, `scope: first` reduced to the first one.
 
-    **One predicate for `generate`, `validate`, `relink` and `relink.missing`**: if the
-    placer and the re-deriver disagreed on "first", a page nobody edited would fail as
-    stale.
+    **One predicate for `generate` and `validate`**: if the placer and the re-deriver
+    disagreed on "first", a page nobody edited would fail as stale.
 
     `hits` must be in document order, as `match` returns them. `seen` is the forms already
     linked earlier *on this page*: a caller marking up one block at a time passes a set it
@@ -1433,6 +1432,39 @@ def _unlinked_text(el) -> tuple[str, str]:
 def _by_line(text: str) -> str:
     """Runs of space collapsed within each line, the line breaks kept."""
     return "\n".join(" ".join(ln.split()) for ln in text.splitlines())
+
+
+def naming(ids, refs, store: dict, root: Path = Path(".")) -> list[str]:
+    """Which of these pages have a name of `ids` in their text, linked or not. Read as
+    printed and as corrected, since a link stands on either."""
+    from lxml import etree
+
+    from .tei_html import page_source
+
+    ids = set(ids)
+    wanted = {f: c for f, c in alias_index(store).items() if any(x["id"] in ids for x in c)}
+
+    def text(el, leave: str) -> str:
+        out = [el.text or ""]
+        for kid in el:
+            if isinstance(kid.tag, str) and etree.QName(kid).localname != leave:
+                out.append(text(kid, leave))
+            out.append(kid.tail or "")
+        return "".join(out)
+
+    def has(ref: str) -> bool:
+        path, _rank = page_source(ref, root)
+        if path is None:
+            return False
+        try:
+            body = etree.parse(str(path)).getroot().find(".//{*}body")
+        except (OSError, etree.XMLSyntaxError):
+            return False
+        return body is not None and any(
+            match(_by_line(unicodedata.normalize("NFD", text(body, leave))), wanted)
+            for leave in ("corr", "sic"))
+
+    return [r for r in refs if has(r)] if wanted else []
 
 
 def occurrences(ids, refs, store: dict, root: Path = Path("."),
