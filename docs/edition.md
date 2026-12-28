@@ -2762,7 +2762,9 @@ is the name of one beast of one legend, so "large beast" is no gloss of it.
 `description` is for what `gloss` cannot carry — no gloss, or one that makes no
 sense out of its context — in the row-writer's own words and the fewest, as a
 dictionary would (the editor, 2026-12-27), from what the page says
-round the form: whose self-name, which month, a man's name, a root. Meanings the book gives
+round the form: whose self-name, which month, a man's name, a root. **Of a person's name it says
+only that** (the editor, 2026-12-27), never who bore it: an entity does, where the person has one, and
+two books' one name is one word whoever they mean by it. Meanings the book gives
 in different places are summed up there, not strung together in `gloss`. Where the gloss
 suffices it is blank, except that a Russian gloss takes its English there unless `same_as` gives it,
 the editor reading no Russian. A form is **glossed** when either is filled. **A plural, a genitive and the like is filed under

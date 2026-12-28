@@ -204,6 +204,11 @@ is what a reader meeting the bare form needs and the gloss alone does not give:
 
 - what kind of thing it is: `a woman's name`, `a village of the Maritime Chukchee`,
   `a dog-driving call`, `the fifth month of the Chukchee year`;
+- **a person's name is a name, and that is all** (the editor, 2026-12-27): `a man's name`,
+  `a woman's name`, `a personal name` where the book does not say which. Never who bore it: not
+  the hero of which tale, nor the teller, nor whose father. A person who matters has an entity,
+  and the name leads to it. What the book says of the name itself stays: `a man's name, one
+  of those referring to the return of the deceased from another world`;
 - what a literal gloss means: `eñeˊñɪlɪn`, `having eˊñeñ`, is `shaman`;
 - whose word it is, or which form of it: `the female pronunciation of
   Ñauʟoˊo-tɵˊmg̣ɪn`, `a root, the same as liñ`; a plural or a case is a tag, below;
@@ -267,6 +272,8 @@ has `chukchi:kI'tkaw` for its `same_as`, and the page says what it means there, 
 of each of its `elsewhere`; `exact` is likely the word, `near` may be chance, `part` is a
 compound that shares a piece and is never the same word.
 
+- **A name is one word whoever bears it** (the editor, 2026-12-27): `Кы́мыӄај`, a man of 1789, and
+  `Kɪˊmɪqäi`, a shaman the author met, are one name.
 - It is one word where the two books' meanings can be one word's. A second meaning is no
   bar, and is then given here: `вере́тірђын` is "voluntary death", there “single fight”.
 - **`gloss` keeps this book's own words, and `description` only what the other book's
