@@ -8,7 +8,7 @@
   </Description>
   <Tags>
     <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
-    <OtherTag ID="BT2" LABEL="MainZone-Continued" DESCRIPTION="block type MainZone-Continued"/>
+    <OtherTag ID="BT2" LABEL="MainZone-Other" DESCRIPTION="block type MainZone-Other"/>
     <OtherTag ID="BT3" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
   </Tags>
   <Layout>
@@ -19,12 +19,17 @@
             <Polygon POINTS="709 584 2487 584 2487 674 709 674"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="709" VPOS="699" WIDTH="1778" HEIGHT="758" ID="mz_1-074_002" TAGREFS="BT2">
+        <TextBlock HPOS="709" VPOS="699" WIDTH="1778" HEIGHT="702" ID="mz_1-074_002" TAGREFS="BT2">
           <Shape>
-            <Polygon POINTS="709 699 2487 699 2487 1457 709 1457"/>
+            <Polygon POINTS="709 699 2487 699 2487 1401 709 1401"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="709" VPOS="1477" WIDTH="1778" HEIGHT="914" ID="mz_1-074_003" TAGREFS="BT3">
+        <TextBlock HPOS="709" VPOS="1401" WIDTH="1778" HEIGHT="56" ID="mz_1-074_003" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="709 1401 2487 1401 2487 1457 709 1457"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="709" VPOS="1477" WIDTH="1778" HEIGHT="914" ID="mz_1-074_004" TAGREFS="BT3">
           <Shape>
             <Polygon POINTS="709 1477 2487 1477 2487 2391 709 2391"/>
           </Shape>

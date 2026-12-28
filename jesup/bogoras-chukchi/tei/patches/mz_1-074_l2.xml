@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-074_l2…mz_1-074_l16 on 1-074. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-074` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-074" first="mz_1-074_l2" last="mz_1-074_l16" seen="ab484bc8d6" status="proposed" by="model:claude-opus-5-6" note="Numbered list of the thirteen seasons, one item per printed number; runover lines of 1 and 3 hang-indented inside their item.">
+  <list>
+    <item>1. Emyiˊrɪk (“in the extending [of the days]”). Loosely speaking, it corresponds to the first month
+of the year.</item>
+    <item>2. Ureˊtvik (“in the lengthening”). This corresponds to the second month.</item>
+    <item>3. Niwleˊwkɪ (“during [the days] growing long”). It lasts about six weeks, until the reindeer-dams
+begin to calve.</item>
+    <item>4. Am-g̣roˊkĭ (“in the calving [time]”). This corresponds more or less to our term “spring.”</item>
+    <item>5. Tur-eleˊtvuk (“in the new summer growing”).</item>
+    <item>6. Kɪˊtkɪtɪk (“in the first summer”).</item>
+    <item>7. Aˊnok (“in the second summer”).</item>
+    <item>8. Eˊlek (“in the middle summer”).</item>
+    <item>9. Êh-ɪˊntok (“with the fresh air going out”).</item>
+    <item>10. Ñerg̣eˊrɪk (“with the first light frost”).</item>
+    <item>11. Tur-äᵋleˊtɪk (“with the new snow”).</item>
+    <item>12. G̣ɪthaˊk (“in the fall”).</item>
+    <item>13. Läᵋleˊñkɪ (“in the winter”).</item>
+  </list>
+</patch>
