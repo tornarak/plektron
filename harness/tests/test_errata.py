@@ -194,7 +194,7 @@ def test_the_editor_may_correct_a_native_word_whole(tmp_path):
     from harness.text import Book
     ids = _page(tmp_path, [("MainZone-P", lines_at(["the bird Perruˊner is", "a Perruˊper."]))])
     _rule(tmp_path, ids[0], printed="Perruˊner", corrected="Perruˊper", by="ed")
-    ruled(tmp_path, "language", "Perruˊper | ckt", "Perruˊner | ckt")
+    ruled(tmp_path, "language", "Perruˊper | ckt")
     doc, rep = gen.build("1-021", tmp_path)
     assert ('<choice><sic><foreign xml:lang="ckt" resp="#llm"><seg resp="#gt">Perruˊner</seg>'
             '</foreign></sic><corr resp="#gt"><foreign xml:lang="ckt" resp="#llm">Perruˊper'
@@ -212,6 +212,44 @@ def test_the_editor_may_correct_a_native_word_whole(tmp_path):
                 if "ERRATA" in e or "PROVENANCE" in e or "Perru" in e]
     page.write_text(doc.replace('<corr resp="#gt">', '<corr resp="#llm">'), encoding="utf-8")
     assert any("only the editor may" in e for e in validate(page, ctx).errors)
+
+
+@pytest.mark.parametrize("by, rank", [("model:x", "#llm"), ("ed", "#gt")])
+def test_a_misprint_is_in_the_language_of_its_correction(tmp_path, by, rank):
+    """It is no word, so it has no row of its own; the page's claim re-derives from the
+    correction's, at that row's rank."""
+    from harness.validate import validate
+    ids = _page(tmp_path, [("MainZone-P", lines_at(["the bird Perruˊner is"]))])
+    _rule(tmp_path, ids[0], printed="Perruˊner", corrected="Perruˊper", by="ed")
+    ruled(tmp_path, "language", "Perruˊper | ckt", by=by)
+    doc, _ = gen.build("1-021", tmp_path)
+    assert f'<sic><foreign xml:lang="ckt" resp="{rank}"><seg resp="#gt">Perruˊner<' in doc
+    page = tmp_path / "tei" / "chukchi-1-021.xml"
+    page.parent.mkdir(exist_ok=True)
+    page.write_text(doc, encoding="utf-8")
+    ctx = {"page_ref": "1-021", "root": str(tmp_path)}
+    assert not [e for e in validate(page, ctx).errors if "Perru" in e or "foreign" in e]
+
+
+def test_a_misprint_of_an_ordinary_word_keeps_its_own_ruling(tmp_path):
+    """`Nекрасовъ`, a Latin N in a Russian surname (*Materials*, 1-049): only the misprint
+    looks native, so only it was ever asked about, and it is ruled `none`."""
+    ids = _page(tmp_path, [("MainZone-P", lines_at(["the trader Kuvɪr is"]))])
+    _rule(tmp_path, ids[0], printed="Kuvɪr", corrected="Kuvir", by="ed")
+    ruled(tmp_path, "language", "Kuvɪr | none", by="ed")
+    doc, _ = gen.build("1-021", tmp_path)
+    assert '<choice><sic>Kuvɪr</sic><corr resp="#gt">Kuvir</corr></choice>' in doc
+    assert not [d for d in rulings.dead(tmp_path, ["1-021"])["dead"] if d["kind"] == "language"]
+
+
+def test_a_language_row_for_a_misprint_is_dead(tmp_path):
+    ids = _page(tmp_path, [("MainZone-P", lines_at(["the bird Perruˊner is"]))])
+    ruled(tmp_path, "language", "Perruˊper | ckt", "Perruˊner | kpy")
+    _rule(tmp_path, ids[0], printed="Perruˊner", corrected="Perruˊper", by="ed")
+    doc, _ = gen.build("1-021", tmp_path)
+    assert "kpy" not in doc
+    assert "Perruˊner" in [d["key"] for d in rulings.dead(tmp_path, ["1-021"])["dead"]
+                           if d["kind"] == "language"]
 
 
 @pytest.mark.parametrize("by, printed, corrected", [
@@ -283,7 +321,7 @@ def test_a_misprint_in_a_caption_is_set_beside_its_correction(tmp_path):
         assert misplaced(tmp_path, "misprint", row) == ""
         assert [x["line"] for x in misprint_lines(tmp_path, "1-021", printed)] == [at]
     ruled(tmp_path, "misprint", f"{at} | Teh | The", f"{at} | Perruˊner | Perruˊper", by="ed")
-    ruled(tmp_path, "language", "Perruˊper | ckt", "Perruˊner | ckt")
+    ruled(tmp_path, "language", "Perruˊper | ckt")
     cap, = Book(tmp_path).captions("1-021").values()
     assert (cap["text"], cap["printed"]) == ("Fig. 1. The bird Perruˊper.",
                                              "Fig. 1. Teh bird Perruˊner.")

@@ -278,10 +278,10 @@ def captions_marked(ref: str, root: Path = Path("."),
     by_line: dict = {}
     for t in tier1_terms(ref, root, keys=False):
         by_line.setdefault(t["line"], []).append(t)
-    lang_of = _lang_resolver(
-        ref, root, [], alias_index(load(root) if store is None else store), consulted)
-    phrases = rulings.phrases(root)
     errata = {k: v for k, v in rulings.errata(root).items() if k[0] == ref}
+    lang_of = _lang_resolver(ref, root, [], alias_index(load(root) if store is None else store),
+                             consulted, errata=errata)
+    phrases = rulings.phrases(root)
     return {z: _caption({"zone": f"fig:{z}", "caption": c["printed"], "resp": c["rank"]},
                         by_line, layout.native_langs(root), lang_of,
                         phrases, phrase_matcher(phrases), errata, ref, consulted)
@@ -906,9 +906,14 @@ def _ruled_block(ruled: rulings.BlockRuling, inner: str) -> str:
 
 def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict,
                    consulted: rulings.Consulted | None = None,
-                   text: Book | None = None):
+                   text: Book | None = None, errata: dict | None = None):
     """`(form, line index) → (lang, rank) | None`: the ruling here, then the form's own
     table, then an entity alias's language (`#mz`), else unjudged.
+
+    **A misprint is asked about as its correction** (`errata`, the page's): it is no word,
+    so it has that one's language, and a row of its own is dead. Only where the correction
+    has none is its own row read: `Nекрасовъ`, a Latin N in a Russian surname, looks native
+    and its correction does not.
 
     A ruling on one place is keyed by the line's ALTO `@ID`, which `gt/ocr/` never
     renumbers, so it outlives every edit but one to the line it judged.
@@ -920,14 +925,11 @@ def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict,
     here, forms = text.languages_here, text.languages
     aliases = alias_langs(ents)
 
-    def lang_of(form: str, index: int) -> tuple[str, str] | None:
-        form = unicodedata.normalize("NFD", form)
-        # A caption is its own line id (`fig:` and its zone).
-        key = (index if isinstance(index, str) else line_id.get(index), form)
-        hit = here.get(key) or forms.get(form)
+    def ruled(form: str, at: str | None) -> tuple[str, str] | None:
+        hit = here.get((at, form)) or forms.get(form)
         if consulted is not None:
-            if key in here:
-                consulted.here.add(key)
+            if (at, form) in here:
+                consulted.here.add((at, form))
             if form in forms:
                 consulted.forms.add(form)
         if hit is not None:
@@ -935,6 +937,19 @@ def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict,
         if form in aliases:
             return aliases[form], "#mz"
         return None
+
+    def lang_of(form: str, index: int) -> tuple[str, str] | None:
+        form = unicodedata.normalize("NFD", form)
+        # A caption is its own line id (`fig:` and its zone), and its misprint's names
+        # the leaf too.
+        at = index if isinstance(index, str) else line_id.get(index)
+        row = f"fig:{ref}/{index.removeprefix('fig:')}" if isinstance(index, str) else at
+        e = (errata or {}).get((ref, row, form))
+        if e is not None and rulings.corrects_native(e, form, form):
+            said = ruled(unicodedata.normalize("NFD", e.corrected), at)
+            if said is not None:
+                return said
+        return ruled(form, at)
     return lang_of
 
 
@@ -1430,11 +1445,11 @@ def build(ref: str, root: Path = Path("."),
 
     store, ents, autos = sh.store, sh.ents, sh.autos
     cited, sigla, pats = sh.cited, sh.sigla, sh.references
-    lang_of = _lang_resolver(ref, root, recs, ents, consulted, sh.text)
     phrase_rows, phrases_at = sh.phrases, sh.phrases_at
     by_index = {r["index"]: r for r in recs}
     block_rulings, patch_rulings = sh.blocks, sh.patches
     page_errata = {k: v for k, v in sh.errata.items() if k[0] == ref}
+    lang_of = _lang_resolver(ref, root, recs, ents, consulted, sh.text, page_errata)
     page_transpositions = {k: v for k, v in sh.transpositions.items() if k[0] == ref}
     page_occurrences = {k: v for k, v in sh.occurrences.items() if k[0] == ref}
     pending: list[dict] = []          # candidates, to be commented after the block

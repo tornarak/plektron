@@ -1149,6 +1149,9 @@ def _lang_claim_rank(el, name, span, resp, ctx, r: Report, ratified: bool) -> No
     ratified — for this form, or for this form on this page
     (`rulings.languages`, `rulings.languages_here`). The line of a ruling on one place
     is not checkable from the page, which carries no line ids, so the page is.
+
+    A misprint's language is its correction's (`generate._lang_resolver`), so a claim on a
+    whole `<sic>` is looked up as the `<corr>` beside it.
     """
     lang = el.get(XML_LANG)
     if resp is None:
@@ -1174,6 +1177,11 @@ def _lang_claim_rank(el, name, span, resp, ctx, r: Report, ratified: bool) -> No
     from .refs import ref_of_line
     root_p = Path(ctx["root"])
     form = unicodedata.normalize("NFD", "".join(el.itertext())).strip()
+    sic = next((a for a in el.iterancestors() if etree.QName(a).localname == "sic"), None)
+    if sic is not None and "".join(sic.itertext()).strip() == "".join(el.itertext()).strip():
+        for corr in sic.itersiblings():
+            if isinstance(corr.tag, str) and etree.QName(corr).localname == "corr":
+                form = unicodedata.normalize("NFD", "".join(corr.itertext())).strip()
     if resp == RULED:
         if alias_langs(alias_index(load(root_p))).get(form) != lang:
             r.errors.append(
