@@ -2476,31 +2476,13 @@ def _form_at(request: Request, name: str) -> str:
 
 
 def _reading(root: Path, form: str) -> dict:
-    """What the dictionary says the form means, for its card: the gloss and description
-    (`reading`, its word's where its own row has neither), the word it is a spelling of, or
-    with `tags` the plural or the like of, and what that word means (`word_means`); its
-    other spellings that have a card, the word's tagged forms (`forms`), and the same word in
-    the workspace's other books, whichever of the two names the other (`elsewhere`). All
-    `#llm`."""
-    from ..rulings import headword, in_quotes, in_short, meaning
-    rows = stores.dictionary(root)
-    m, head = meaning(rows, form), headword(rows, form)
-    tags = rows[form].tags if form in rows else ""
-    of = meaning(rows, head) if tags and head != form else None
-    carded = set(stores.lexicon_addresses(root).values())
-    return {
-        "reading": {"gloss": in_quotes(m.gloss), "note": m.description}
-                    if m and (m.gloss or m.description) else None,
-        "word": head if head != form and (tags or head in carded) else "",
-        "word_carded": head in carded, "tags": tags,
-        "word_means": in_short(of) if of else "",
-        "spellings": sorted(f for f in rows if f != form and (tags or f != head) and f in carded
-                            and headword(rows, f) == head and rows[f].tags == tags
-                            and (head != form or rows[f].word)),
-        "forms": sorted((rows[f].tags, f) for f in rows if not tags and f in carded
-                        and rows[f].word == head and rows[f].tags),
-        "elsewhere": stores.elsewhere(root, form),
-    }
+    """What the dictionary says the form means, for its card (`word_cards.reading`), and the
+    same word in the workspace's other books, whichever of the two names the other
+    (`elsewhere`)."""
+    from ..word_cards import reading
+    return {**reading(stores.dictionary(root), form,
+                      set(stores.lexicon_addresses(root).values())),
+            "elsewhere": stores.elsewhere(root, form)}
 
 
 @router.get("/lexicon/{name}")
