@@ -46,11 +46,10 @@ def test_the_farm_registry_reads_its_train_path_from_the_record():
     assert farms.TRAIN_DATA == T.ZONES.datadir
 
 
-def test_the_suffixes_differ_and_that_is_not_an_inconsistency():
-    """Each is what its consumer loads."""
-    assert T.ZONES.default_model.endswith(".safetensors")
-    assert T.FIG.default_model.endswith(".safetensors")
-    assert T.OCR.default_model.endswith(".mlmodel")
+def test_every_track_installs_what_ketos_writes():
+    """`ketos` saves its best checkpoint as `.safetensors`, and both the segmenters'
+    loader and the recognizer's read it."""
+    assert all(t.default_model.endswith(".safetensors") for t in T.TRACKS)
 
 
 def test_the_recognizer_holds_back_less_and_says_why():

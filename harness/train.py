@@ -35,7 +35,7 @@ class Track:
     workdir: str         # train/zones-seg …
     modeldir: str        # models/zones-seg …
     model_name: str      # zones-seg | fig-seg | text-rec
-    default_model: str   # modeldir/model_name.{safetensors,mlmodel}
+    default_model: str   # modeldir/model_name.safetensors
     split_store: str     # gt/zones | gt/fig | gt/ocr
     mz_store: str        # what `score` compares against
     fraction: float      # the default share `remark-eval` moves or mints
