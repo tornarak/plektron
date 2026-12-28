@@ -795,7 +795,7 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         # The stock model over the same held-out pages by the same command: a CER for the
         # fine-tune means nothing without it.
         TEST_CMD.format(device=device, workers=workers, work=DATADIR,
-                        model=DEFAULT_REC_MODEL),
+                        model=shared_rel(root, DEFAULT_REC_MODEL)),
     ]
     if unmarked:
         rep["note"] += (f" {len(unmarked)} keyed pages carry no split mark and "

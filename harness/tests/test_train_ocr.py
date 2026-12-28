@@ -12,7 +12,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from conftest import write_scan
+from conftest import write_project, write_scan
 
 from harness import recognize as R
 from harness import zones as zn
@@ -228,6 +228,21 @@ def test_the_baseline_is_reported_beside_the_finetune(root):
     a, b = (c.replace(R.DEFAULT_REC_MODEL, "M") for c in cmds)
     import re
     assert re.sub(r"-m \S+", "-m M", a) == re.sub(r"-m \S+", "-m M", b)
+
+
+def test_a_workspace_model_is_named_from_the_directory_the_commands_run_in(tmp_path):
+    """The stock model is the workspace's, and the commands run in the text's directory."""
+    (tmp_path / "workspace.json").write_text("{}", encoding="utf-8")
+    base = tmp_path / R.DEFAULT_REC_MODEL
+    base.parent.mkdir(parents=True)
+    base.write_bytes(b"")
+    book = write_project(tmp_path / "book")
+    write_page(book, "1-021", ["one line"])
+    import re
+    named = re.findall(r" -[im] (\S+)", "\n".join(R.assemble(book)["commands"]))
+    stock = [m for m in named if R.DEFAULT_REC_MODEL in m]
+    assert len(stock) == 2                          # what it trains from, and the baseline
+    assert all((book / m).exists() for m in stock), stock
 
 
 def test_scratch_names_itself_rather_than_arriving_by_a_missing_file(root):
