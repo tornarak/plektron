@@ -53,9 +53,10 @@ def plate_id(number: str) -> str:
     return f"plate-{number}"
 
 
-def commentary_id(text: str, n: str) -> str:
-    """A note of the 1900 *Materials*' commentary, under its text's ToC id."""
-    return f"c-{text}-{n}"
+def commentary_id(text: str, n: str, part: str = "") -> str:
+    """A note of the 1900 *Materials*' commentary, under its text's ToC id; and under
+    `part`, `a` or `b`, where the text is several tales with a set of notes each."""
+    return f"c-{text}-{part}-{n}" if part else f"c-{text}-{n}"
 
 
 def entity_id(ident: str) -> str:
@@ -142,7 +143,10 @@ class Targets:
         kind, n = h["kind"], h["number"]
         if kind == "note":
             return note_id(ref, n), ""
-        if means := self.here.get((ref, figrefs.label(h))):
+        means = self.here.get((ref, figrefs.label(h)))
+        # A page marks no `№ 5` ruled `none`, so one it does mark is the text of a note's
+        # reference (`№ 5, note 2`), which the row is not about.
+        if means and (kind, means) != ("text", "none"):
             return ("", "another work's") if means == "none" else (means, "")
         if kind == "page":
             leaf, why = self.folio(n)

@@ -642,9 +642,9 @@ def _figrefs(root, r: Report, ctx: dict | None) -> tuple[int, int]:
         flat, marks = _figref_flat(block)
 
         def wanted(flat: str, spans: list[dict]) -> dict[tuple[int, int], dict]:
-            return {(s["start"], s["end"]): s for s in spans
-                    if figrefs.label(s) not in ruled
-                    and not figrefs.foreign_citation(flat[:s["start"]], cited, pats)}
+            return {(s["start"], s["end"]): s
+                    for s in figrefs.left_out(spans, ruled.__contains__)
+                    if not figrefs.foreign_citation(flat[:s["start"]], cited, pats)}
 
         printed_here = figrefs.scan(flat, pats)
         want = wanted(flat, printed_here)

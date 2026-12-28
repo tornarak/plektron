@@ -410,6 +410,60 @@ def test_an_attribution_stops_before_the_next_texts_preview():
     assert _place_attributions(html) == html
 
 
+def test_a_number_ruled_no_reference_leaves_the_one_that_names_a_note():
+    """`1-201`: `№ 5` is the fifth proverb, and `№ 5, прим. 2` below it is text 5's."""
+    from harness.rulings import reference_patterns
+    pats = reference_patterns(MATERIALS)
+    says = nfd("Въ № 5 стадо. Относительно № 7 смотрѣть № 5, прим. 2.")
+    ruled = {"№ 5": "none", "№ 7": "none"}
+    got = gen._figref_spans(says, frozenset(), pats, lambda label: ruled.get(label, ""))
+    assert [(says[a:b], a > 20) for a, b, *_ in got] == [("5", True), ("2", True)]
+
+
+class _Pages:
+    """A text's pages as `text.Book.page` gives them: `(kind, label, words)` a block."""
+
+    def __init__(self, **pages):
+        self.pages = {k.replace("_", "-")[1:]: v for k, v in pages.items()}
+
+    def page(self, ref):
+        return {"blocks": [{"kind": k, "label": z, "words": [{"text": w} for w in t.split()]}
+                           for k, z, t in self.pages[ref]]}
+
+
+def _runs_onto(monkeypatch, tmp_path, ref, **pages):
+    materials(tmp_path)
+    got = _Pages(**pages)
+    order = sorted(got.pages) + [ref]
+    monkeypatch.setattr(gen, "text_neighbour", lambda at, root, step, splits=None: (
+        order[order.index(at) + step] if order.index(at) + step >= 0 else None))
+    return gen._continued_note(ref, tmp_path, got)
+
+
+def test_a_note_runs_on_only_from_the_block_the_page_before_ends_in(monkeypatch, tmp_path):
+    """`1-201` goes on with a comment that prints no number, under text 44's own heading;
+    note 3 above it is text 43's."""
+    note = ("prose", "MainZone-P", "3 (стр. 6). Восточный вѣтеръ.")
+    head = ("other", "MainZone-Other", "Примѣчанія къ № 44.")
+    assert _runs_onto(monkeypatch, tmp_path, "1-201", p1_200=[note]) == "3"
+    assert _runs_onto(monkeypatch, tmp_path, "1-201", p1_200=[
+        note, head, ("prose", "MainZone-P", "Пословицы мало употребительны")]) is None
+    # What is no part of the running text is looked past.
+    assert _runs_onto(monkeypatch, tmp_path, "1-201", p1_200=[
+        note, ("untranscribed", "DiscardZone", ""),
+        ("note", "MarginTextZone-Notes", "1 Сноска.")]) == "3"
+
+
+def test_a_note_that_fills_a_page_keeps_its_number(monkeypatch, tmp_path):
+    whole = ("prose", "MainZone-Continued", "и такъ далѣе")
+    assert _runs_onto(monkeypatch, tmp_path, "1-086", p1_084=[
+        ("prose", "MainZone-P", "28 (стр. 90). Начало")], p1_085=[whole]) == "28"
+    # A page that goes on and then opens something of its own does not hand it down.
+    assert _runs_onto(monkeypatch, tmp_path, "1-086", p1_084=[
+        ("prose", "MainZone-P", "28 (стр. 90). Начало")],
+        p1_085=[whole, ("prose", "MainZone-P", "Новое")]) is None
+
+
 # --- well-formedness ---------------------------------------------------------------
 
 def test_a_quoted_double_hyphen_cannot_break_the_page(tmp_path):

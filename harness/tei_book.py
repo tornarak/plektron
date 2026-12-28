@@ -829,9 +829,12 @@ def _notes_home(text, notes: list, level: int) -> None:
 
 
 def _commentary(text, level: int, problems: list[dict]) -> None:
-    """An id on each of the book's own end-notes, by the text it is on."""
+    """An id on each of the book's own end-notes, by the text it is on, and by the tale
+    where a text is several: `а) 1 (стр. 1).` opens the first one's notes and `b) 1 …` the
+    second's. The part is counted, since the print's letter may be of either alphabet."""
     unit = MILESTONE_UNITS[level]
     seen: set[str] = set()
+    parts: dict[str, int] = {}
     for note in text.iter(_T + "note"):
         if note.get("type") != "commentary" or note.find(_T + "label") is None:
             continue
@@ -839,7 +842,11 @@ def _commentary(text, level: int, problems: list[dict]) -> None:
                      if d.get("type") == unit), None)
         if home is None or not note.get("n"):
             continue
-        ident = targets.commentary_id(home.get(_ID), note.get("n"))
+        of = home.get(_ID)
+        if re.match(r"\s*\w\) ", "".join(note.find(_T + "label").itertext())):
+            parts[of] = parts.get(of, 0) + 1
+        ident = targets.commentary_id(of, note.get("n"),
+                                      chr(ord("a") - 1 + parts[of]) if of in parts else "")
         if ident in seen:
             problems.append({"page": "", "what": ident,
                              "why": "two notes of one text have this number"})

@@ -2001,6 +2001,27 @@ def test_a_disambiguation_nobody_contests_says_so(tmp_path):
         "/edition/partial/entity/disambig/eskimo").text
 
 
+def test_a_second_set_of_notes_says_which_it_is(tmp_path):
+    """The *Materials*' text 29 is two tales, each with its notes from 1."""
+    def note(n, label):
+        return (f'<ab type="commentary"><note type="commentary" n="{n}">'
+                f'<label>{label}</label> x</note></ab>')
+    got = render(tmp_path, note(1, "a) 1 (стр. 1).") + note(2, "2 (стр. 10).")
+                 + note(1, "b) 1 (стр. 6)."))["html"]
+    assert "a) 1 (line 1)." in got and ">2 (line 10)." in got and "b) 1 (line 6)." in got
+    assert got.count('id="c-1"') == 1
+
+
+def test_two_texts_notes_on_one_leaf_each_keep_their_ids(tmp_path):
+    """A leaf may end one text's notes and hold the next one's: a run drops the
+    neighbour's, so its own must be there."""
+    def notes(n):
+        return (f'<p><label type="notes">Примѣчанія къ № {n}.</label></p>'
+                '<ab type="commentary"><note type="commentary" n="1">'
+                '<label>1 (стр. 1).</label> x</note></ab>')
+    assert render(tmp_path, notes(4) + notes(5))["html"].count('id="c-1"') == 2
+
+
 def test_a_commentary_note_the_turn_cut_is_one_note_again():
     """Note 11 runs from 1-083 onto 1-084, the second half with no label and
     `opens-continued`. English joins English and source joins source; a note never joins

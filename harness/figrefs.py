@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Iterable, Iterator, Mapping, Set
+from itertools import zip_longest
 
 from .figures import zone_suffix
 from .reference_patterns import Patterns
@@ -149,6 +150,15 @@ def label(span: dict) -> str:
         return f"№ {span['text']}, note {n}"
     return {"plate": "Plate ", "page": "p. ", "chapter": "Chapter ",
             "text": "№ "}.get(kind, f"{kind} ") + n
+
+
+def left_out(spans: list[dict], none: Callable[[str], bool]) -> list[dict]:
+    """`spans` without the references a ruling says are none (`none`, asked by `label`).
+
+    A row for `№ 5` is not for the `№ 5` of `№ 5, note 2`, which that names whole."""
+    return [s for s, after in zip_longest(spans, spans[1:], fillvalue={})
+            if (after.get("kind") == "commentary" and after["text"] == s["number"])
+            or not none(label(s))]
 
 
 def unmark(kind: str | None, n: str | None, cref: str | None) -> dict | None:

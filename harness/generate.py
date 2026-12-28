@@ -557,12 +557,15 @@ def _in_commentary(folio: str | None, toc: list[dict]) -> bool:
 _PLAIN_P = re.compile(r"^(\s*)<p>(.*)</p>\s*$", re.S)
 
 
-def _continued_note(ref: str, root: Path, back: int = 3,
+def _continued_note(ref: str, root: Path, text: Book, back: int = 3,
                     splits: dict[str, str] | None = None) -> str | None:
-    """The number of the commentary note running onto `ref`: the last opener the
-    pages before it print, read off their `gt/ocr/` lines in reading order. It
-    looks `back` text pages at most, for a note that fills a page of its own;
-    `None` where none prints one, or the text has no commentary rule."""
+    """The number of the commentary note running onto `ref`: the one the page before
+    ends in. Only its last block runs over, so a note printed above a heading, or above
+    a comment with no number of its own (`1-200`, `1-203`), is not it.
+
+    It looks `back` text pages at most, for a note that fills a page of its own; `None`
+    where the text that runs over is no numbered note's, or the text has no commentary
+    rule."""
     rule = generate_rules(root)["commentary"]
     if not rule:
         return None
@@ -571,10 +574,13 @@ def _continued_note(ref: str, root: Path, back: int = 3,
         at = text_neighbour(at, root, -1, splits)
         if at is None:
             return None
-        recs = page_lines(_inputs(at, root)[0], root, ref=at)
-        for r in reversed(recs):
-            if m := re.match(rule["opener"], r.get("text") or ""):
-                return m["n"]
+        flow = [b for b in text.page(at)["blocks"] if b["kind"] in ("prose", "other")]
+        if not flow:
+            return None
+        if m := re.match(rule["opener"], " ".join(w["text"] for w in flow[-1]["words"])):
+            return m["n"]
+        if len(flow) > 1 or not flow[0]["label"].endswith("-Continued"):
+            return None
     return None
 
 
@@ -585,9 +591,9 @@ def _commentary_tail(body: list[str], before: str, folio: str | None,
     A note is recognised by its opener (`21 (стр. 81).`), and the part a page turn
     carried over has none (`1-084`, from `1-083`'s note 11). Where the page opens
     continued and the Contents put its folio inside a commentary (`_in_commentary`), the
-    block that continues is a note's. Its number is printed with the opener on an
-    earlier page (`_continued_note`); where none prints one, the block stays a
-    paragraph."""
+    block that continues is a note's if the page before ends in one, which prints its
+    number (`_continued_note`); else it stays a paragraph. The Contents alone do not say:
+    texts 47 and 48 share pages with the notes around them."""
     if before != "continued" or not _in_commentary(folio, toc):
         return body
     for i, line in enumerate(body):
@@ -1084,11 +1090,9 @@ def _figref_spans(full: str, names: Set[str], pats: Patterns,
     reference.
     """
     out = []
-    for span in figrefs.scan(full, pats):
-        if figrefs.foreign_citation(full[:span["start"]], names, pats):
-            continue
-        if read(figrefs.label(span)) == "none":       # another work's, by a ruling
-            continue
+    ours = [s for s in figrefs.scan(full, pats)
+            if not figrefs.foreign_citation(full[:s["start"]], names, pats)]
+    for span in figrefs.left_out(ours, lambda label: read(label) == "none"):
         out.append((span["start"], span["end"],
                     f'<ref{figrefs.mark(span)} resp="#mz">', "</ref>"))
     return out
@@ -2119,7 +2123,7 @@ def build(ref: str, root: Path = Path("."),
     if (nxt := text_neighbour(ref, root, 1, sh.splits)) is not None:
         after, _ = seam_verdict(nxt, root, sh.text)
     body = _commentary_tail(body, before, folio, load_toc(root),
-                            lambda: _continued_note(ref, root, splits=sh.splits))
+                            lambda: _continued_note(ref, root, sh.text, splits=sh.splits))
     body = _mark_seams(body, before, after, ref, nxt or "")
     rep["seam_before"], rep["seam_after"] = before, after
     # Counted off the emitted markup, which a tally kept alongside can disagree with.

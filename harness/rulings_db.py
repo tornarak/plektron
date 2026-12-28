@@ -199,8 +199,9 @@ whatever the rule gave it. `note` says what the rule saw."""),
 For a reference whose words alone point at the wrong thing or at nothing. `cites` is the
 reference as `tei book` lists it: `Fig. 525`, `Plate II, Fig. 3`, `№ 82, note 4`; the row is
 for every one of them on the page. `means` is the footnote a note reference names
-(`note-1-276-4`: note 4 on scan 1-276), or `none` where it is to another work, and the page
-then marks no reference there. `note` says how that is known. A number the print has wrong is
+(`note-1-276-4`: note 4 on scan 1-276), or `none` where it is to another work or to an item of
+the text it stands in (`№ 2` for the second of its songs), and the page then marks no
+reference there. `note` says how that is known. A number the print has wrong is
 no row here: it is a `misprint`, and the link follows the correction."""),
     "editorial_note": Table(("page", "src", "after"), ("says",), """\
 # The editor's notes in the English

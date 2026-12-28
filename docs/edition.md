@@ -2308,6 +2308,7 @@ would be a reader who clicked.
 in `<sic>` points nowhere. **One whose words are right and mean something else** is a row of
 `rulings/reference_here`: `1-358`'s Fig. 525 is Boas's, so the page marks nothing there, and
 the *Materials*' `№ 82, note 4` is a footnote on `1-276`, where its commentary has none.
+Its `№ 4` on `1-203` is the fourth of the songs the note is on, and no text.
 
 **What is in the page is the scan; what is not is the resolution.** Which
 numerals the page prints as a reference is a fact about a string that no store

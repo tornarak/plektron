@@ -111,3 +111,8 @@ def test_a_reference_ruled_on_its_page_means_what_the_ruling_says():
     t = _targets(here={("1-283", "№ 4, note 4"): "note-1-276-4"})
     assert t.where(h, "1-283") == ("note-1-276-4", "")
     assert t.where(h, "1-284") == ("c-n4-4", "")
+
+
+def test_a_text_named_with_its_note_is_that_text_whatever_its_number_alone_means():
+    t = _targets(here={("1-201", "№ 4"): "none"})
+    assert t.where(_h("text", "4"), "1-201") == ("n4", "")

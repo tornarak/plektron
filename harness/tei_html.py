@@ -556,6 +556,9 @@ class Renderer:
         #: `{form: one line}` out of `rulings/dictionary` (`rulings.gloss_line`), shown on
         #: a form's or a phrase's hover. The caller's cache names the table.
         self.glosses: dict[str, str] = {}
+        #: The numbers of the commentary notes that have taken their id, since the last
+        #: milestone or «Примѣчанія» heading.
+        self.commented: set[str] = set()
         #: `{reference: the note it means}`, this page's rows of `rulings/reference_here`.
         self.means: dict[str, str] = {}
         #: Inside an erratum's printed reading, whose references are not the text's.
@@ -1100,6 +1103,7 @@ class Renderer:
         if only is not None and only.get("type") == "notes":
             # The commentary's heading (`Примѣчанія къ № 1.`). Its English is the
             # number the print gives, in a fixed frame: no reading of the words.
+            self.commented.clear()
             nums = re.findall(r"\d+", "".join(only.itertext()))
             en = f"Notes to No. {nums[0]}" if len(nums) == 1 else ""
             src = (f'<span class="src"{_lang_attr(_text_lang(el))}>'
@@ -1141,9 +1145,12 @@ class Renderer:
         lang = _lang_attr(_text_lang(el))
         head = ""
         if label is not None:
-            nums = re.findall(r"\d+", "".join(label.itertext()))
-            en = (f"{nums[0]} (line {nums[1]})." if len(nums) == 2
-                  else f"{nums[0]}." if len(nums) == 1 else "")
+            said = "".join(label.itertext())
+            nums = re.findall(r"\d+", said)
+            # A text of several tales letters each one's notes: `b) 1 (стр. 6).`
+            part = m[0] if (m := re.match(r"\w\) ", said)) else ""
+            en = (f"{part}{nums[0]} (line {nums[1]})." if len(nums) == 2
+                  else f"{part}{nums[0]}." if len(nums) == 1 else "")
             printed = self.inline(label)
             head = (f'<span class="c-n" lang="en">{escape(en)}</span>'
                     f'<span class="c-n src"{lang}>{printed}</span> ' if en
@@ -1154,7 +1161,12 @@ class Renderer:
         # label and takes no id: the note's id is its first half's.
         cls = (f" opens-{self.opens}" if self.page_first is not None
                and el.getparent() is self.page_first else "")
-        ident = f' id="c-{escape(el.get("n") or "")}"' if label is not None else ""
+        # A second tale's note 1 takes none either: `#c-1` is the first's.
+        n = el.get("n") or ""
+        ident = ""
+        if label is not None and n not in self.commented:
+            self.commented.add(n)
+            ident = f' id="c-{escape(n)}"'
         return (f'<div class="commentary{cls}"{ident}>'
                 f'{head}{self.translated(el, body)}</div>')
 
@@ -1494,6 +1506,7 @@ class Renderer:
         return f"<h3>{self.patch_unit(el, self.head_inline(el))}</h3>"
 
     def el_milestone(self, el) -> str:
+        self.commented.clear()          # another text, whose notes are numbered from 1
         # A milestone is a boundary and carries no text: the words are in
         # `edition/toc.json` under the id `@n` names.
         #

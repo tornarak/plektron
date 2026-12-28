@@ -264,6 +264,22 @@ def test_a_texts_number_and_title_lines_are_its_heads():
     assert [_said(h) for h in body[0].findall("t:head", NS)] == ["1.", "Lead", "Tale."]
 
 
+def test_two_sets_of_notes_to_one_text_are_told_apart():
+    """The *Materials*' text 29 is two tales, `а)` and `b)`, each with its notes from 1."""
+    def note(n, label):
+        return (f'<ab type="commentary"><note type="commentary" n="{n}">'
+                f'<label>{label}</label> x</note></ab>')
+    text = _el('<div type="section" xml:id="n29">' + note(1, "а) 1 (стр. 1).")
+               + note(2, "2 (стр. 10).") + note(1, "b) 1 (стр. 6).")
+               + note(2, "2 (стр. 6).") + '</div><div type="section" xml:id="n30">'
+               + note(1, "1 (стр. 2).") + "</div>")
+    problems: list[dict] = []
+    tei_book._commentary(text, 2, problems)
+    assert [n.get(XML_ID) for n in text.iter(f"{{{TEI_NS}}}note")] == [
+        "c-n29-a-1", "c-n29-a-2", "c-n29-b-1", "c-n29-b-2", "c-n30-1"]
+    assert problems == []
+
+
 # ------------------------------------------------------------------ the live books
 
 
