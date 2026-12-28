@@ -32,6 +32,11 @@
 !/models/fig-seg/
 /models/fig-seg/*.bak
 /*/models/fig-seg/*.bak
+# The text recognizer, on the same terms.
+!/*/models/text-rec/
+!/models/text-rec/
+/models/text-rec/*.bak
+/*/models/text-rec/*.bak
 
 # `review/PP-NNN/` is one directory per page, holding both the authored files —
 # `proposal.json` (somebody's, or something's, reading) and `decision.json` (an

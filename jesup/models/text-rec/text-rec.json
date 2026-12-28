@@ -1,0 +1,14 @@
+{
+  "text": "chukchi",
+  "name": "text-rec",
+  "model": "models/text-rec/text-rec.safetensors",
+  "installed_from": "train/text-rec/model/run-2/best_0.9991.safetensors",
+  "sha256": "e540e1fb47711005bad68b481d61138924f0c08fda60fe02c18e975470386ebf",
+  "base": "run-1 epoch 3 (645 pages, 26974 lines), itself from models/catmus-print-fondue-large.mlmodel",
+  "trained_on": "645 pages, 11874 lines (train assemble ocr --right-lines 4000)",
+  "kraken": "7.0.3",
+  "score": {
+    "eval": {"pages": 72, "characters": 197780, "errors": 183, "accuracy": 99.91},
+    "eval, stock CATMuS": {"pages": 72, "characters": 197781, "errors": 2053, "accuracy": 98.96}
+  }
+}

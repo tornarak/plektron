@@ -20,16 +20,56 @@ over. A run holds the GPU for hours.
 
 ## Where things stand
 
-**Not trained.** The store is complete — 717 keyed pages, `ocr-mz: 0` — and the
-training set is laid out. That is the whole of the state.
+**Trained and installed**, `models/text-rec/text-rec.safetensors`, on 2026-12-28. Over the
+72 held-out pages, 197,780 characters:
 
-    645 train pages / 26 965 lines / 1 716 430 characters
-     72 eval pages  /  3 073 lines /   197 709 characters
-     22 ratified lines excluded (they live in gt/lines/, not in the ALTO)
+| | wrong characters | right | words right |
+|---|---|---|---|
+| stock CATMuS | 2,053 | 98.96% | 96.02% |
+| installed | 183 | 99.91% | 99.67% |
 
-The eval set is 26 / 26 / 20 pages across the three parts. When the first run
-happens, record its numbers in `docs/pipeline.md`, which owns this track's
-record; this file owns the loop.
+What it was trained for came back. How many of each it got wrong:
+
+| | stock | installed |
+|---|---|---|
+| `ˊ` | 346 | 0 |
+| `”` | 225 | 1 |
+| superscript numbers | 190 | 8 |
+| `ɪ` | 156 | 3 |
+| dot below | 56 | 5 |
+| caron | 49 | 2 |
+| Cyrillic | 32 | 4 |
+| Greek, 5 in all | 5 | 5 |
+
+Two runs made it: three epochs on every training line, from CATMuS (99.87%), then ten from
+that checkpoint on `--right-lines 4000`, the fifth the best. The held-out pages chose the
+epoch too, so the score may flatter it a little.
+
+`lines predict` reads with CATMuS unless `--rec-model` names this one. **Do not run it over
+*The Chukchee***: it would replace the drafts `--right-lines` chooses its lines by.
+
+## When to train, on a new book
+
+**After about 100 checked pages, not at the end.** *The Chukchee* had all 717 read by agents
+and corrected before anything was trained; the training then took about three and a half
+hours, much of it with the GPU held back. Read the first hundred, train, let the model draft
+the rest, and send readers where a draft is doubtful. That 100 is enough is the editor's
+judgement and has not been measured: this model had 645. To measure it, train on 100 of
+these pages from CATMuS and score the same 72.
+
+## What it is good for beside a reader
+
+**A second witness, and it is wrong in other places.** On the 3,025 held-out lines both had
+read, against the corrected text, the readers had 48 characters wrong and the model 179; the
+readers' figure is the kinder, since the text began as their reading and a slip nobody
+caught counts as right. They are better at rare letters and note numbers, the model at
+punctuation.
+
+Run over all 717 pages it differed from the text on 393 lines of 30,051. About 105 of the
+likeliest were looked at on the scan, and the text was wrong in 32 and in a table of zeros
+keyed as `ooo`: commas keyed as full stops before a dash, colons as semicolons, marks left
+out, six letters or accents. Most of the rest were its own: a line's start cut off, a note
+number missed, Greek. A difference is a place to look, never a correction.
 
 ## Why this track exists at all
 
@@ -107,7 +147,7 @@ reading is not the text, and N of those it read right. On 2026-12-28 CATMuS had
 is about 12,000 lines and an epoch under half as long.
 
 - **Keep some right lines.** A model shown only mistakes is never shown that plain
-  English was fine. 4,000 is a guess and has not been measured.
+  English was fine. 4,000 worked, and no other number has been tried.
 - **Held-out pages stay whole**, so its score compares with a full run's and the
   stock model's.
 - **Read `drafted_by`**: the mistakes are that model's. After `lines predict` has run
@@ -124,8 +164,8 @@ model that underperforms.
   `os.path.isfile` accepts and logs the rest. A `.lst` written with the wrong
   relative prefix compiles a smaller dataset and exits 0. **Compare the line
   count `ketos compile` prints against `assemble`'s `train_lines`/`eval_lines`.**
-  They should differ by nothing: `assemble` already excludes the empty lines
-  that `--skip-empty-lines` would drop.
+  It may be higher by the lines with no text, which `compile` counts and training
+  skips (21 on 2026-12-28), and never lower.
 - **A line added to a checked page and not read yet is not in the ALTO.**
   `lines.page_lines` appends it at read time, so every other consumer in the
   harness sees it and `ketos compile -f alto` cannot. `reading answer` puts it in. `assemble` counts them apart as
@@ -172,6 +212,24 @@ environment. Re-verify after any upgrade; the CLI was reorganized across the
   loads it through its non-`.ckpt` branch, which takes safetensors and
   `.mlmodel` alike.
 
+## Before a long run, and if it is stopped
+
+- **Check the GPU's power limit**: `nvidia-smi --query-gpu=enforced.power.limit --format=csv`.
+  On the `balanced` profile this laptop holds it to 30 W of 90, at 99% busy and a cool 54°C, so
+  nothing looks wrong. An epoch of 11,874 lines took 5½ minutes at 90 W and 16 at 30.
+  `performance` in `/sys/firmware/acpi/platform_profile` lifts it, but TLP puts its own setting
+  back when the charger so much as flickers: set `PLATFORM_PROFILE_ON_AC` in `/etc/tlp.conf`
+  and run `tlp start`, and put it back afterwards. Both want `sudo`, so they are the editor's.
+- **Turn off sleep.** A segmenter run stopped part way as the machine slept and woke.
+- **More `--workers` do not help** where the GPU is already busy; nor does unused video memory
+  mean it is idle.
+- **A run stopped by hand leaves checkpoints and no `best_*.safetensors`**, so commands 4 and
+  after find nothing. `uv run ketos convert -o NAME.safetensors checkpoint_NN-….ckpt` makes one,
+  from the best-scored `checkpoint_NN` and not from `checkpoint_abort`.
+- **To go on from a checkpoint**, convert it and name it after `-i` in command 3. `assemble`
+  names the installed model there, or CATMuS where none is.
+- **`-N` does nothing under `-q early`**: the run ends after `--lag` epochs with no better score.
+
 ## Reading the result
 
 **The baseline is reported with the run and is not optional.** `assemble` emits
@@ -195,17 +253,16 @@ better recognizer makes `/rebuild-groundtruth` cheaper; it does not shorten it.
 
 ## `train install ocr` does not exist yet
 
-The sibling tracks install through a verb that scores a checkpoint, refuses it,
-and writes a manifest recording the split, a corpus digest and the score. This
-track has no equivalent, and it waits on the first run: nothing has been trained,
-so there is no checkpoint to score and no evidence about what an install ought to
-refuse. The segmenters' own refusal — a permuted class map — cannot arise here,
-since a recognizer's codec maps codepoints rather than named channels.
+The sibling tracks install through a verb that scores a checkpoint, may refuse it, and writes a
+manifest. Here it is by hand, into `models/text-rec/`:
 
-Until then: copy the checkpoint into `models/text-rec/` by hand, **copy
-`train/text-rec/data/*.lst` beside it** (or nothing can say later which pages
-the model saw), and point `lines predict --rec-model` at it. `train/` is pure
-scratch and `assemble` clears it on every run.
+- the checkpoint, as `text-rec.safetensors`;
+- `train/text-rec/data/train.lst` and `eval.lst`, as `text-rec.train.lst` and
+  `text-rec.eval.lst`, or nothing can say later which pages the model saw. `assemble` clears
+  them on its next run;
+- `text-rec.json`: where it came from, its sha256, what it trained on, its score and CATMuS's.
+
+All four are tracked. `train assemble ocr` then goes on from it.
 
 ## Do not
 
