@@ -377,7 +377,7 @@ def write_given(root: Path, id_: str, b: dict, at: Path = Path()) -> dict:
 def _rendered(root: Path, b: dict) -> tuple[str, str]:
     editing, asks = b["agent"] == "english-editor", set(b["asks"])
     known = english_words.rows(root)
-    out, source = [], []
+    out, source, plains = [], [], T.plains(root)
     for t in b["tales"]:
         by_page: dict[str, tuple[list[dict], list[dict]]] = {}
         units = {}
@@ -405,10 +405,16 @@ def _rendered(root: Path, b: dict) -> tuple[str, str]:
             if names and h in asks:
                 facts.append("@names " + " | ".join(keyed(p, root) for p in names))
             # An editor sees a form by its key; one with no mark of the notation has none to show.
-            native = [f for f in u["native"] if not editing
-                      or keyed(f, root) == f and f in T.tokens((got or {}).get("en", ""))]
+            native = [f for f in u["native"] if not T.in_plain_letters(f, root) and (
+                      not editing
+                      or keyed(f, root) == f and f in T.tokens((got or {}).get("en", "")))]
             if native and h in asks:
                 facts.append("@native " + " ".join(keyed(f, root) for f in native))
+            plain = {f: p for f in u["native"] if (p := plains.get(f))
+                     and (not editing or f in (got or {}).get("en", ""))}
+            if plain and h in asks:
+                facts.append("@plain " + " ".join(f"{keyed(f, root)}={keyed(p, root)}"
+                                                  for f, p in plain.items()))
             note = (got or {}).get("note") or {}
             if editing and note.get("class") == "doubt":
                 facts.append("@doubt " + keyed(note["text"], root))

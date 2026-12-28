@@ -67,7 +67,7 @@ def _is_source(el) -> bool:
 #: outside one; `’` does not, being this book's stem boundary (`marks.stem`).
 #: Raised note markers stand outside a word too (1-221's `өккама́к’а¹)`), or the stem rule
 #: could not see the ending.
-_TOKEN = re.compile(r"[^\s«»„“”‘\"()\[\],.;:!?—–…⁰¹²³⁴⁵⁶⁷⁸⁹]+")
+_TOKEN = re.compile(r"[^\s«»„“”‘‚\"()\[\],.;:!?—–…⁰¹²³⁴⁵⁶⁷⁸⁹]+")
 _CYRILLIC = re.compile(r"[Ѐ-ԯ]")
 
 #: A paragraph break of the English's own, inside one unit's `en`.
@@ -311,6 +311,60 @@ def listed_native(root: Path, ref: str) -> set[str]:
     return out
 
 
+#: The endings of a Russian possessive made on a name (`Эмэмку́това`), which a declension
+#: table does not hold.
+_POSSESSIVE = ("ово", "ова", "овъ", "ову", "овой", "евъ", "ево", "ева", "еву", "евой")
+
+
+def plain(form: str, root: Path) -> str:
+    """The printed form a Russian case was put on (`Мээ́мђына` is `Мээ́мђын`), `""` where
+    there is none: one the dictionary makes the same word, that differs by a Russian
+    ending alone. The English may give a name so, and nothing is spelled that no page
+    prints."""
+    return plains(root).get(form, "")
+
+
+def plains(root: Path) -> dict[str, str]:
+    """`plain` of every form that has one, for a caller with many to ask of."""
+    from .rulings_db import digest
+    return _plain(Path(root).resolve(), digest(root, "dictionary"))
+
+
+@lru_cache(maxsize=8)
+def _plain(root: Path, _key) -> dict[str, str]:
+    from .rulings import dictionary
+    from .russian import variants
+
+    words: dict[str, set[str]] = {}
+    for f, m in dictionary(root).items():
+        words.setdefault(m.word or f, {m.word or f}).add(f)
+    out: dict[str, str] = {}
+    for word, forms in words.items():
+        # A name stands plain on a consonant, its hard sign or `й`; any other only where
+        # the dictionary heads the word with it.
+        bases = [word, *sorted(f for f in forms if f != word and f[-1] in "ъ\u0306")]
+        for base in sorted(bases, key=len):
+            if base in out:
+                continue
+            stem_ = re.sub("(ъ|и\u0306)$", "", base)
+            cases = {v for v in variants(base) if v.startswith(stem_)}
+            cases |= {stem_ + e for e in _POSSESSIVE}
+            for f in forms - {base, *out}:
+                if f in cases and f != base + "ъ":
+                    out[f] = base
+    return out
+
+
+def in_plain_letters(form: str, root: Path) -> bool:
+    """Is a listed form (`Утэль`, a dog's name) in ordinary letters alone, and nowhere
+    ruled native? English may put it in Latin letters: nothing of the notation is lost.
+    A Latin letter among Cyrillic ones (`ваlкоl`) is the notation."""
+    from .names import ordinary
+    from .rulings import languages
+    mixed = _CYRILLIC.search(form) and re.search("[A-Za-z]", form)
+    return not mixed and ordinary(form, root) and form not in languages(root)
+
+
 def _has_prose(text: str, native: list[str]) -> bool:
     """Is there a letter left once the native forms are taken out?"""
     rest = text
@@ -504,9 +558,9 @@ def check(root: Path, ref: str, data: dict | None = None) -> dict:
     `data` is a file's content not yet installed (`english.put`), judged in its place."""
     from .detectors import bears_inventory
     from .keying import rules as keying_rules
-    from .marks import stem
+    from .marks import stemmer
 
-    rules = keying_rules(root)
+    rules, plain_of, stem = keying_rules(root), plains(root), stemmer(root)
     row = {"ref": ref, "errors": [], "units": 0, "translated": 0,
            "missing": 0, "stale": 0, "russian": 0, "russian_words": []}
     want = units(root, ref)
@@ -536,7 +590,7 @@ def check(root: Path, ref: str, data: dict | None = None) -> dict:
     # an erratum corrects among them.
     page_printed = {t for u in want for t in _TOKEN.findall(
         unicodedata.normalize("NFD", u["text"] + "\n" + u["printed"]))}
-    page_printed |= {stem(t, root) for t in page_printed}
+    page_printed |= {stem(t) for t in page_printed}
     other = None                         # The Chukchee's forms, read once if needed
     have = {}
     for i, u in enumerate(doc.get("units") or []):
@@ -584,8 +638,10 @@ def check(root: Path, ref: str, data: dict | None = None) -> dict:
         row["errors"] += _mark_errors(src, u.get("mentions", []), body, tnotes)
         en = unmark(body)
         for form in u["native"]:
-            s = stem(form, root)
-            if s not in en:
+            if in_plain_letters(form, root):
+                continue
+            s = stem(form)
+            if s not in en and plain_of.get(s, s) not in en:
                 row["errors"].append(
                     f"unit {src}: the native form {s!r} is not in the English "
                     "verbatim — copy it exactly as the source prints it")
@@ -594,10 +650,11 @@ def check(root: Path, ref: str, data: dict | None = None) -> dict:
         # printed word, or as the stem a printed `’` marks off (`marks.stem`), and in no
         # other way.
         printed = set(_TOKEN.findall(unicodedata.normalize("NFD", u["text"])))
-        printed |= {stem(t, root) for t in printed}
+        printed |= {stem(t) for t in printed}
+        printed |= {plain_of[t] for t in printed & plain_of.keys()}
         # A native form the reader listed is native, marked by the notation or
         # not (`терк-арм` is all Russian letters): the list says so, not the glyphs.
-        listed = {p for f in u["native"] for s in (f, stem(f, root))
+        listed = {p for f in u["native"] for s in (f, stem(f))
                   for p in (s, *s.split("-")) if p}
         for tok in _TOKEN.findall(en):
             # An English possessive, either apostrophe, is not part of the word.

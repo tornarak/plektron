@@ -106,10 +106,13 @@ def _card(root: Path, at: str, known: dict) -> dict:
     stored = translation.load(root, ref).get("units") or []
     got = next((x for x in stored if x["src"] == u["src"]), None)
     was = None if got else english.before(stored, translation.units(root, ref), u["src"])
+    en = (got or was or {"en": ""})["en"]
+    # As the English wants them: the source's own case ending is not copied.
+    cut = [stem(f, root) for f in u["native"] if not translation.in_plain_letters(f, root)]
     return {"at": at, "ref": ref, "src": u["src"], "kind": u["kind"], "source": u["text"],
-            # As the English wants them: the source's own case ending is not copied.
-            "native": [stem(f, root) for f in u["native"]], "mentions": u["mentions"], "got": got,
-            "en": (got or was or {"en": ""})["en"], "before": was,
+            "native": [f if f in en else translation.plain(f, root) or f for f in cut],
+            "mentions": u["mentions"], "got": got,
+            "en": en, "before": was,
             "words": english_words.of_text(root, [u["text"]], known),
             "notes": [n for n in editorial.load(root, ref) if n.src == u["src"]]}
 

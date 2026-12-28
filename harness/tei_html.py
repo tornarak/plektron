@@ -572,6 +572,8 @@ class Renderer:
         #: The text's `marks.stem`, which a lexicon link is keyed by; the identity
         #: where `render` was given no root to read the text's config from.
         self.stem = lambda t: t
+        #: The form without its Russian case, for the English (`translation.plain`).
+        self.plain = lambda t: ""
         #: The forms the lexicon has a card for (`stores.lexicon_addresses`); a
         #: Tier-1 span outside it renders unlinked. None links every span.
         self.known: set[str] | None = None
@@ -1276,8 +1278,9 @@ class Renderer:
             if nested:
                 continue
             s = self.stem(unicodedata.normalize("NFD", "".join(f.itertext())).strip())
-            if s:
-                out.setdefault(s, f.get(XML_LANG))
+            for form in (s, self.plain(s)):
+                if form:
+                    out.setdefault(form, f.get(XML_LANG))
         return dict(sorted(out.items(), key=lambda x: -len(x[0])))
 
     def _counterpart(self, form: str, lang: str) -> str:
@@ -1823,7 +1826,9 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     if text_root is not None:
         from .marks import stem
         from .rulings import references_here
+        from .translation import plain
         r.stem = lambda t: stem(t, text_root)
+        r.plain = lambda t: plain(t, text_root)
         r.native = native_langs(text_root)
         r.means = {label: means for (page, label), means
                    in references_here(text_root).items() if page == ref}

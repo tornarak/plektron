@@ -539,3 +539,64 @@ def test_a_form_ruled_not_native_need_not_reach_the_english(tmp_path):
     assert translation.units(tmp_path, "1-061")[1]["native"] == [FORM]
     ruled(tmp_path, "language", f"{FORM} | none", by="ed")
     assert translation.units(tmp_path, "1-061")[1]["native"] == []
+
+
+def test_a_listed_word_with_no_mark_of_the_notation_may_be_put_in_latin_letters(tmp_path):
+    """`Утэль`, a dog's name in plain Russian letters: nothing of the notation is lost
+    in "Utel". One the language store rules native is a form like any other."""
+    from harness.tests.test_generate import ruled
+    word = nfd("Утэль")
+    text(tmp_path, PAGE.replace(nfd("сердечную"), f"<foreign>{word}</foreign>"))
+    p = tmp_path / "review" / "1-061" / "proposal.json"
+    p.write_text(json.dumps({"lines": {"3": {"text": "", "native": f"{FORM} {word}"}}}),
+                 encoding="utf-8")
+    units = translation.units(tmp_path, "1-061")
+    assert word in units[0]["native"]
+    store(tmp_path, [{"src": u["src"], "kind": u["kind"], "en": "Utel. " + " ".join(
+        f for f in u["native"] if f != word)} for u in units])
+    assert translation.check(tmp_path, "1-061")["errors"] == []
+    ruled(tmp_path, "language", f"{word} | ckt", by="ed")
+    assert any("verbatim" in e for e in translation.check(tmp_path, "1-061")["errors"])
+
+
+def test_a_low_quotation_mark_is_no_part_of_a_native_form(tmp_path):
+    """`‚Мээ́мђын calls you.‘`, a speech inside a speech."""
+    text(tmp_path, PAGE.replace(f"{FORM}</foreign>", f"‚{FORM}‘</foreign>"))
+    assert translation.units(tmp_path, "1-061")[1]["native"] == [FORM]
+
+
+#: A native name in two Russian cases, `Мээ́мђын` and `Мээ́мђына`.
+NAME, DECLINED = nfd("Мээ́мђын"), nfd("Мээ́мђына")
+
+
+def declined(tmp_path: Path) -> Path:
+    """The page with the declined name in its paragraph, and the two made one word."""
+    from harness.tests.test_generate import ruled
+    page = text(tmp_path, PAGE.replace(
+        nfd("сердечную"), f'<foreign xml:lang="ckt">{DECLINED}</foreign>'))
+    ruled(tmp_path, "dictionary", f"{NAME} | | | a male name", f"{DECLINED} | {NAME} | |", by="ed")
+    (tmp_path / "review" / "1-061" / "proposal.json").write_text(
+        json.dumps({"lines": {"1": {"native": f"{FORM} {DECLINED}"}}}), encoding="utf-8")
+    return page
+
+
+def test_a_name_in_a_russian_case_has_a_plain_form(tmp_path):
+    declined(tmp_path)
+    assert translation.plain(DECLINED, tmp_path) == NAME
+    assert translation.plain(NAME, tmp_path) == ""                       # it is the plain one
+    assert translation.plain(FORM, tmp_path) == ""                       # no word of the kind
+
+
+def test_the_english_may_give_a_declined_name_plain_and_the_page_sets_it(tmp_path):
+    page = declined(tmp_path)
+    units = english(translation.units(tmp_path, "1-061"))
+    assert translation.units(tmp_path, "1-061")[0]["native"] == [DECLINED]
+    units[0]["en"] = f"{NAME}’s wonder!"
+    store(tmp_path, units)
+    assert translation.check(tmp_path, "1-061")["errors"] == []
+    en = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"),
+                         text_root=tmp_path)["html"].split('lang="en">', 1)[1]
+    assert re.search(rf'lang="ckt"[^>]*>{NAME}</span>’s', en)
+    units[0]["en"] = "A wonder!"
+    store(tmp_path, units)
+    assert any("verbatim" in e for e in translation.check(tmp_path, "1-061")["errors"])

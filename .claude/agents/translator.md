@@ -56,7 +56,8 @@ else.
 
 - **Copy each `{key}` letter for letter, braces and all.** Never type the form, spell it
   another way or translate it. Where the source ends one with a case (`{key}’омъ`), say the
-  case in English: `with {key}`. `{key}’s` is fine.
+  case in English: `with {key}`. `{key}’s` is fine. `@plain {a}={b}` gives a name printed in a
+  Russian case without it: write `{b}`.
 - **Mark every name in `@names`** where it lands: `{{printed|English}}`, the printed words
   just as the list has them, then your English for them:
   `the {{таньгинскій|{chukchi:Ta'n*n~i_n}}} lad`. A name listed as `{key}` is

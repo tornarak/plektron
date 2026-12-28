@@ -210,3 +210,26 @@ def test_an_introduction_is_cut_between_paragraphs(monkeypatch):
     blocks = [says("Один абзацъ."), says("и дальше онъ."), says("Второй абзацъ его."),
               says("Примѣчаніе.", "footnote"), says("Третій.")]
     assert [len(x) for x in R._split(R.Tale("i", "", "", blocks))] == [2, 2, 1]
+
+
+def test_a_name_in_a_russian_case_is_given_without_it(book):
+    """To the translator always, to the editor where the English still has the case."""
+    from harness.tests.test_generate import ruled
+    name, declined = nfd("Мээ́мђын"), nfd("Мээ́мђына")
+    p = book / "tei" / "chukchi-1-062.xml"
+    p.write_text(p.read_text().replace(nfd("Въ пологу"), nfd("Въ ") + declined), encoding="utf-8")
+    d = book / "review" / "1-062"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "proposal.json").write_text(json.dumps({"lines": {"1": {"native": declined}}}))
+    ruled(book, "dictionary", f"{name} | | | a male name", f"{declined} | {name} | |", by="ed")
+    said = f"@plain {keyed(declined, book)}={keyed(name, book)}\n"
+    b = cut(book)["batches"][0]
+    assert said in R._rendered(book, b)[0]
+    u = translation.units(book, "1-062")[1]
+    (book / "edition" / "translations").mkdir(parents=True, exist_ok=True)
+    for en, told in ((f"In {declined}’s² he sits.", True), (f"In {name}’s² he sits.", False)):
+        (book / "edition" / "translations" / "chukchi-1-062.json").write_text(json.dumps(
+            {"ref": "1-062", "resp": "#llm", "units": [
+                {"src": u["src"], "kind": u["kind"], "en": en, "by": BY}]}), encoding="utf-8")
+        given = R._rendered(book, b | {"agent": "english-editor", "asks": ["1-062.2"]})[0]
+        assert (said in given) is told
