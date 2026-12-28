@@ -41,6 +41,16 @@ def test_a_page_shows_each_block_with_its_source_and_its_english(screen, done): 
     assert "data-src=" not in screen.get("/english/cards", params={"kind": "doubt"}).text
 
 
+def test_a_form_is_offered_without_the_case_ending_the_english_drops(workspace):  # noqa: F811
+    from harness import translation
+    from harness.tests.test_translation import PAGE, text
+    from harness.web.translation import _card
+    text(workspace, PAGE.replace(FORM, f"{FORM}\u2019а"))
+    at = next(i for i, u in enumerate(translation.units(workspace, REF), 1) if u["native"])
+    assert f"{FORM}\u2019а" in translation.units(workspace, REF)[at - 1]["native"]
+    assert FORM in _card(workspace, f"{REF}.{at}", {})["native"]
+
+
 def test_what_is_saved_is_the_editors_and_what_is_right_is_only_read(screen, done):  # noqa: F811
     a, form, _ = srcs(done)
     assert save(screen, a, en="Hm¹.") == {"errors": [], "en": "Hm¹."}

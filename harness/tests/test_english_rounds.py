@@ -196,6 +196,9 @@ def test_a_word_of_the_prose_is_known_in_any_ending(book):
     assert english_words.say(book, nfd("полога"), "the tent", BY)["state"] == "there already"
     known = {"таньга": {"word": "таньга", "as": "x"}}
     assert all(english_words.find(book, known, w) for w in ("таньга", "таньги", "таньгамъ"))
+    # A cry of one vowel is not every word that is nothing but an ending.
+    cry = {"ы": {"word": "ы", "as": "x"}}
+    assert [w for w in ("ы", "и", "я", "меня") if english_words.find(book, cry, w)] == ["ы"]
     with pytest.raises(ValueError, match="native"):
         english_words.say(book, FORM, "force", BY)
     assert translation.check(book, REF)["errors"] == []

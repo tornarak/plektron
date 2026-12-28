@@ -101,12 +101,14 @@ def _at(request: Request, name: str) -> str:
 
 def _card(root: Path, at: str, known: dict) -> dict:
     from .. import editorial
+    from ..marks import stem
     ref, u = english.of_handle(root, at)
     stored = translation.load(root, ref).get("units") or []
     got = next((x for x in stored if x["src"] == u["src"]), None)
     was = None if got else english.before(stored, translation.units(root, ref), u["src"])
     return {"at": at, "ref": ref, "src": u["src"], "kind": u["kind"], "source": u["text"],
-            "native": u["native"], "mentions": u["mentions"], "got": got,
+            # As the English wants them: the source's own case ending is not copied.
+            "native": [stem(f, root) for f in u["native"]], "mentions": u["mentions"], "got": got,
             "en": (got or was or {"en": ""})["en"], "before": was,
             "words": english_words.of_text(root, [u["text"]], known),
             "notes": [n for n in editorial.load(root, ref) if n.src == u["src"]]}

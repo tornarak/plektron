@@ -43,7 +43,9 @@ def _bare(h: str) -> str:
 def find(root: Path, known: dict[str, dict], word: str) -> dict | None:
     """The row of `rows` a word in any ending is of."""
     h = head(root, word)
-    return known.get(h) or next((r for k, r in known.items() if _bare(k) == _bare(h)), None)
+    bare = _bare(h)
+    return known.get(h) or (next((r for k, r in known.items() if _bare(k) == bare), None)
+                            if bare else None)
 
 
 def rows(root: Path) -> dict[str, dict]:
