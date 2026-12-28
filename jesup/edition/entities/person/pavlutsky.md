@@ -14,6 +14,7 @@
 |---|---|---|---|
 | Pavlutsky | | yes | |
 | Pavlutzky | | yes | the -tzky spelling of the same officer |
+| {Ya:ku'nnin} | ckt | no | the Chukchee tales' name for him; with “Young”, his adopted son's |
 
 ## aliases: chukchi-materials
 
