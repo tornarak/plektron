@@ -275,6 +275,17 @@ def test_a_words_entry_lists_its_other_spellings_its_plural_its_phrases_and_page
     assert "Its words: aˊñqᴀ" in phrase
 
 
+@pytest.mark.parametrize("resp, said", [("#llm", "yep Chukchi #llm [a] (imputed)"),
+                                        ("#gt", "yep Chukchi [a] (imputed)")])
+def test_an_unchecked_language_is_tagged_where_nothing_else_in_the_entry_is(resp, said):
+    doc = _doc("<p>a</p>")
+    lexicon, = doc.xpath("//t:div[@type='lexicon']", namespaces=NS)
+    lexicon.append(etree.fromstring(_entry("yep-5", "yep").replace(
+        "<entry", f'<entry xmlns="{TEI_NS}"').replace("#llm", resp)))
+    entry = _by_id(_set(doc)["lexicon-1.xhtml"], "word-yep-5")
+    assert [_said(k) for k in entry] == [said]
+
+
 def test_an_unchecked_reading_carries_its_tag(book):
     page = book["lexicon-1.xhtml"]
     reads = lambda i: _said(_by_id(page, i)[1])

@@ -1226,7 +1226,7 @@ def _authority(e: dict, entry: str):
 def _alphabet(run: dict, root: Path) -> tuple[list, list, list]:
     """`(what stands before the table, its rows with the leaf of each, what stands after)`:
     the key this book prints. The store has another volume's beside it, and what a sort is
-    worth is the edition's to say."""
+    worth is the edition's to say, as is a gloss the page does not print (`unprinted`)."""
     from . import alphabet
     doc = alphabet.load(root)
     ours = {k["id"]: k for k in doc["keys"] if not k.get("external")}
@@ -1235,7 +1235,8 @@ def _alphabet(run: dict, root: Path) -> tuple[list, list, list]:
     for e in doc["sorts"]:
         for g in e["glosses"]:
             group = (e["sort"], *(g.get("shared_with") or ()))
-            if g["key"] not in ours or (frozenset(group), g["text"]) in seen:
+            if (g["key"] not in ours or g.get("unprinted")
+                    or (frozenset(group), g["text"]) in seen):
                 continue
             seen.add((frozenset(group), g["text"]))
             row = _make("row")

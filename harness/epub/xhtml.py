@@ -763,7 +763,8 @@ def _said(page: Page, el, before: str) -> str:
 
 def _entry(page: Page, el) -> str:
     """A native word's entry: the word, then what the dictionary makes of it, with one tag
-    for the whole, since all of it is a model's until an editor rules, then the rest."""
+    for the whole, since all of it is a model's until an editor rules, then the rest. Its
+    language, nearly always a model's too, has a tag only where nothing else shows one."""
     found = lambda name, kind=None: [k for k in el.iter(_T + name) if k.get("type") == kind]
     orth, sound, gram = found("orth"), found("pron"), found("gram")
     said = [langs.name(o.get(XML_LANG)) for o in orth if o.get(XML_LANG) != "und"]
@@ -799,6 +800,9 @@ def _entry(page: Page, el) -> str:
         rank = next((tag(k) for k in els if tag(k)), "")
         lines.append(f'<p class="{kind}">{made(_LINES[kind])}'
                      f'{", ".join(page.inline(k) for k in els)}{rank}</p>')
+    if said and not any(tag(k) for k in el.iterdescendants(etree.Element)
+                        if name_of(k) != "orth"):
+        head[1] += next((tag(o) for o in orth if tag(o)), "")
     return f'<div{attrs(el, "entry")}><p>{" ".join(head)}</p>{"".join(lines)}</div>'
 
 

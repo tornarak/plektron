@@ -754,7 +754,9 @@ def listed(annotated: Path) -> Path:
         "sorts": [{"sort": s, "ref": "1-017", "glosses": [
             {"key": "key", "text": "continental", "shared_with": [o]},
             {"key": "myth", "text": "elsewhere", "shared_with": [o]}]}
-            for s, o in (("a", "e"), ("e", "a"))],
+            for s, o in (("a", "e"), ("e", "a"))] + [
+            {"sort": "ei", "ref": "1-017", "glosses": [
+                {"key": "key", "text": "named under e.", "unprinted": True}]}],
         "rules": [{"key": "key", "text": "A rule."}, {"key": "myth", "text": "Not ours."}],
         "notes": []}))
     run = lambda i, kind, refs, src, **k: {"id": i, "kind": kind, "title": i.capitalize(),
@@ -845,6 +847,7 @@ def test_the_contents_points_at_the_printed_lists(listed):
 
 
 def test_the_alphabet_is_page_tens_and_not_the_other_volumes(listed):
+    """Nor the edition's own account of a letter the page gives no line to."""
     div = _list_div(_whole(listed).doc, "alphabet")
     assert [[_said(c) for c in r] for r in div.findall("t:table/t:row", NS)] == [
         ["a, e", "continental"]]
