@@ -159,8 +159,10 @@ keep its marks round each so they stay apart: `“people,” “folk”`,
 `“file” [literally, “whetting-stone”]`. Across a line break, join the words with a
 space; a word broken at the line end is rejoined as the page means it.
 
-Where the page gives the pieces apart, join them with ` … `: `iron file …
-“metal whetting-stone”`. Each piece is checked against the page on its own.
+Where the page gives the pieces of one gloss apart, join them with ` … `: `iron file …
+“metal whetting-stone”`. Each piece is checked against the page on its own. **Meanings the
+book gives in different places are not strung together**: `gloss` is blank, and
+`description` sums them up, every one of them: `eˊñeñ` is `god; spirit; medicine`.
 
 - **A gloss must mean the form standing alone.** Read the cell as if it were all
   a reader saw beside the form: `Reᵋn` — `food` is the form's meaning;
@@ -188,18 +190,20 @@ Where the page gives the pieces apart, join them with ` … `: `iron file …
 **`description` is only for what `gloss` cannot carry: where there is no gloss, or
 where the gloss makes no sense without its context.** Where the gloss says what the
 form is on its own (`Reᵋn` — `food`, `Uweˊlen`'s English name), leave `description`
-blank. Otherwise it says what the form is, in your words, from what the page says
-round it. Short: a phrase, at most a sentence. It is what a reader meeting the bare
-form needs and the gloss alone does not give:
+blank. Otherwise it names the thing **in the fewest words, as a dictionary would** (the
+editor, 2026-12-27), from what the page says round it. It never retells the passage, nor
+says who told it or where: `iwčuˊwg̣i`, `the long one`, is `shamanic personification of a
+needle`, not `the name the needle gives itself when it appears to a shaman as a spirit`. It
+is what a reader meeting the bare form needs and the gloss alone does not give:
 
-- what kind of thing it is: `a man's name: a Reindeer Chukchee informant on the
-  Middle Anadyr`, `a village of the Maritime Chukchee`, `a dog-driving call`,
-  `the fifth month of the Chukchee year`;
+- what kind of thing it is: `a woman's name`, `a village of the Maritime Chukchee`,
+  `a dog-driving call`, `the fifth month of the Chukchee year`;
+- what a literal gloss means: `eñeˊñɪlɪn`, `having eˊñeñ`, is `shaman`;
 - whose word it is, or which form of it: `the female pronunciation of
   Ñauʟoˊo-tɵˊmg̣ɪn`, `a root, the same as liñ`, `the plural of yuk`;
 - what the gloss leaves to its context: `Imlɪˊrɪlɪn` — `[month] of the waters`
   needs `the fifth month of the Chukchee year`; `Keliˊlhu`, with no gloss, is `a
-  man-eating beast of a Chukchee legend of the Anui Mountains`.
+  man-eating beast of legend`.
 
 Everything in it comes from the page, said plainly; a guess is worse than a blank.
 Do not repeat the gloss, do not summarize what Bogoras goes on to say, and do not
@@ -231,8 +235,9 @@ Two forms the page says only *mean* the same (`Leˊutti` and `Naˊs˙kut`, both
 grammatical form of a native word (a plural, a case) is a word of its own unless
 the page treats the two as one. **The headword names an existing row whose own
 `word` is blank**: pick the spelling the book uses most, or the one it glosses.
-Give the variant's row only `word`; its gloss is the headword's, and the
-headword's row carries the gloss. Where you name a word, put the evidence in the
+**A capitalised form with a sense of its own says it**, tied to its word all the same:
+`Eˊñeñ`, of the word `eˊñeñ`, is `God (of Christianity)`. Otherwise give the variant's row
+only `word`; its gloss is the headword's, and the headword's row carries the gloss. Where you name a word, put the evidence in the
 report.
 
 **A sound word has one treatment**: an interjection, an onomatopoeia, or the

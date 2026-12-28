@@ -2760,8 +2760,10 @@ so they stay apart (`“people,” “folk”`), pieces the page gives apart joi
 It holds a quote only where the quote means the form standing alone: `Keliˊlhu`
 is the name of one beast of one legend, so "large beast" is no gloss of it.
 `description` is for what `gloss` cannot carry — no gloss, or one that makes no
-sense out of its context — in the row-writer's own words, from what the page says
-round the form: whose self-name, which month, a man's name, a root. Where the gloss
+sense out of its context — in the row-writer's own words and the fewest, as a
+dictionary would (the editor, 2026-12-27), from what the page says
+round the form: whose self-name, which month, a man's name, a root. Meanings the book gives
+in different places are summed up there, not strung together in `gloss`. Where the gloss
 suffices it is blank, except that a Russian gloss always takes its English there,
 the editor reading no Russian. A form is **glossed** when either is filled. The dog-driving
 calls of 1-147 (`Ho`, `Tax`), English words elsewhere, have a meaning here and their
