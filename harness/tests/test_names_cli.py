@@ -161,9 +161,12 @@ def test_an_annotation_and_a_note_are_written_by_key(root):
 
 
 def test_the_web_view_writes_keys(root):
-    from harness import edition_ui
-    assert edition_ui._new({"id": "place:uelen", "canonical": "Uweˊlen",
-                            "aliases": ["Uweˊlen"]}, root) == {"ok": True}
+    from harness.entity_edit import save
+    entry(root, "place:uelen")
+    new = {"form": nfd("Uweˊlen"), "lang": "", "auto": "no", "note": ""}
+    assert "error" not in save("place:uelen", {
+        "cls": "place", "slug": "uelen", "name": nfd("Uweˊlen"), "inside": "", "position": "",
+        "description": "", "spellings": [new]}, root)
     p = root / "edition/entities/place/uelen.md"
     assert "— {Uwe'len}\n" in p.read_text() and "| {Uwe'len} | | no | |" in p.read_text()
     assert "- by: ed\n- review: ed\n" in p.read_text(), "the editor's own needs no approval"

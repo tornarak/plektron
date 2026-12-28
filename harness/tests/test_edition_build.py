@@ -68,7 +68,7 @@ def test_a_static_page_offers_no_search_and_no_ratify(tree, tmp_path):
     build(tree, tmp_path / "site")
     card = (tmp_path / "site" / "entity" / "place" / "markova" / "index.html").read_text()
     assert "/search" not in card
-    assert "class='ratify'" not in card
+    assert "data-entry" not in card and "entry.js" not in card
 
 
 def test_a_static_page_speaks_to_a_reader(tree, tmp_path):

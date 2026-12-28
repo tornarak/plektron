@@ -19,6 +19,8 @@
 {% for x in c.phrases or () %}<div class=called>the phrase <b>{{ x.form }}</b> is “{{ x.text }}” <a href="{{ reading }}/page/{{ x.at[0][0] }}" target=_blank>{{ x.at[0][0] }}</a></div>{% endfor %}
 {% for s in c.strips %}<img class=crop loading=lazy src="{{ base }}/strip/{{ s }}" alt="scan">
 {% endfor %}
+{% for e in c.entries or () %}<div class=fact><b>{{ e.name }}</b> <code>{{ e.id }}</code>{% if e.is %}: {{ e.is }}{% endif %}</div>
+{% endfor %}
 {% for f in c.facts %}<div class=fact>{{ f }}</div>{% endfor %}
 <div class=ask><span class=q>{% if c.form %}<b>{{ c.form }}</b>: {% endif %}{{ c.asks }}</span>
 {% set keys = 'jkuimnbyh' %}
@@ -28,7 +30,7 @@
 </div>
 {% if c.boxes %}<div class=boxes>
 {% for b in c.boxes %}<label><span>{{ b.label }}</span>
-<textarea rows=1 class="box{{ ' short' if b.col in ('lang', 'tags', 'part', 'number') }}" spellcheck=false autocomplete=off data-table="{{ b.table }}" data-row="{{ b.row or c.row }}" data-col="{{ b.col }}" data-text="{{ b.value }}"></textarea>
+{% if b.table == 'entry' and b.col in ('entry', 'inside') %}<input list=entries placeholder="{{ 'place:uelen, one that is there or a new one' if b.col == 'entry' }}" class=box{% else %}<textarea rows=1 class="box{{ ' short' if b.col in ('lang', 'tags', 'part', 'number', 'auto') }}"{% endif %} spellcheck=false autocomplete=off data-table="{{ b.table }}" data-row="{{ b.row or c.row }}" data-col="{{ b.col }}" data-text="{{ b.value }}">{% if not (b.table == 'entry' and b.col in ('entry', 'inside')) %}</textarea>{% endif %}
 {% if c.fills and c.fills[b.col] %}<span class=fills>{% for f in c.fills[b.col] %}<button type=button role=checkbox aria-checked=false data-col="{{ b.col }}" data-fill="{{ f.value }}"{% if f.alone %} data-alone{% endif %}>{{ f.label }}</button>
 {% endfor %}</span>{% endif %}</label>
 {% endfor %}</div>{% endif %}

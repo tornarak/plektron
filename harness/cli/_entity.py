@@ -7,7 +7,6 @@ and never gates.
 """
 from __future__ import annotations
 
-import re
 from pathlib import Path
 
 import click
@@ -31,7 +30,7 @@ from ..entities import (
 from ..entity_file import EntryFile, approve_text
 from ..geo import index as geo_index
 from ..lacks import KINDS as LACKS
-from ..layout import page_files, ref_of, stem
+from ..layout import stem
 from ..names import keyed
 from ..parallel import ptrack
 from ..render import progress
@@ -223,14 +222,13 @@ def register(cli):
 
     p = action(g, "rename", run_rename,
                help="move an entity to a new identity, re-pointing every "
-               "`within:` and `[[wikilink]]` in the store. **The identity is "
+               "entry, word card, note and ruling that names it. **The identity is "
                "what every @ref holds**, so this is cheap only while the corpus "
                "holds few of them: every page holding the old @ref is regenerated "
                "from the moved store — a @ref asserts that a string names an "
                "entity, and a rename moves neither side of that, only the "
                "pointer's spelling"
-               "\n\nOLD and NEW are both `class:slug`; the class may change "
-               "only where the `<name @type>` does not",
+               "\n\nOLD and NEW are both `class:slug`; the class may change too",
                constraints=())
     arg(p, "old", metavar="OLD")
     arg(p, "new", metavar="NEW")
@@ -426,17 +424,6 @@ def run_show(a) -> int:
     return 0
 
 
-def _refs_to(ident: str, root: Path) -> list[dict]:
-    """Every page in `tei/` whose `@ref` names this identity, and how often."""
-    out_rows = []
-    d = root / "tei"
-    for p in sorted(page_files(d, ".xml", root)) if d.is_dir() else []:
-        n = p.read_text(encoding="utf-8").count(f'ref="{ident}"')
-        if n:
-            out_rows.append({"ref": ref_of(p.stem, root), "links": n})
-    return out_rows
-
-
 def run_alias(a) -> int:
     """Add one alias row to an entry that exists.
 
@@ -502,131 +489,56 @@ def run_alias(a) -> int:
 
 
 def run_rename(a) -> int:
+    from .. import rulings_db
+    from ..entity_edit import lay, linking, lock, of_store, put_inside, renamed
+    from ..refresh import rebuild
     old, new = str(a.old), str(a.new)
-    store = _store(a)
-    if old not in store:
-        raise ValueError(f"no such entity: {old}")
-    old_cls, _ = split_id(old)
-    new_cls, _ = split_id(new)
-    # **A class change is permitted exactly where the `<name @type>` does not move.** A
-    # page's `@type` records what a reader saw; point or region (`place:`, `land:`) is the
-    # store's fact. Where the type would change (`place:` → `water:`) the ref would
-    # contradict it, and re-reading the page is a human's act.
-    if old_cls != new_cls:
-        want, got = ENTITY_CLASSES[old_cls], ENTITY_CLASSES[new_cls]
-        if want is None or want != got:
-            raise ValueError(
-                f"{old} → {new} changes the class from one <name @type> to "
-                f"another ({want or 'none'} → {got or 'none'}). That is a delete "
-                f"and a create, not a rename: a page's @type records what a "
-                f"reader saw, and the ref would contradict it afterwards")
-    if new in store:
-        raise ValueError(f"{new} already exists at {store[new]['path']}")
-
-    # **The pages are regenerated, never rewritten**: `tei/` is the generator's. It runs
-    # below, once the store has moved, so no page is left with a dangling `@ref`.
-    stale = _refs_to(old, a.root)
-
-    rec = store[old]
-    src = Path(rec["path"])
-    dst = path_for(new, a.root)
-    e = EntryFile.read(src.read_text(encoding="utf-8"))
-
-    canonical = prose(a, a.canonical, "--canonical") or rec["canonical"]
-    e.ident = new
-    if a.canonical:
-        e.name = _keyed(a, canonical)
-
-    # The old name is filed as an alias: `detectors.entity_forms` reads canonicals into the
-    # proper-noun dictionary, and without it every page printing the name would report a
-    # transcription candidate. Skipped where the entry already lists it, since `parse`
-    # refuses a form listed twice.
-    filed = ""
-    if canonical != rec["canonical"]:
-        if rec["canonical"] not in {t["form"] for t in rec["aliases"]}:
+    split_id(new)
+    with lock(a.root):
+        store = _store(a)
+        if old not in store:
+            raise ValueError(f"no such entity: {old}")
+        if new in store:
+            raise ValueError(f"{new} already exists at {store[new]['path']}")
+        rec, src, dst = store[old], path_for(old, a.root), path_for(new, a.root)
+        e = EntryFile.read(src.read_text(encoding="utf-8"))
+        canonical = prose(a, a.canonical, "--canonical") or rec["canonical"]
+        e.ident = new
+        if split_id(old)[0] != split_id(new)[0]:
+            put_inside(e, e.get("within") or e.get("part-of"))
+        if a.canonical:
+            e.name = _keyed(a, canonical)
+        # The old name is filed as an alias: `detectors.entity_forms` reads canonicals into
+        # the proper-noun dictionary, and without it every page printing the name would
+        # report a transcription candidate. Skipped where the entry already lists it, since
+        # `parse` refuses a form listed twice.
+        filed = ""
+        if canonical != rec["canonical"] and rec["canonical"] not in {
+                t["form"] for t in rec["aliases"]}:
             e.add(_keyed(a, rec["canonical"]), "", e.marks, note="the book's spelling")
             filed = rec["canonical"]
-    text = e.text()
-
-    # Every other file that names the old identity: `within:`, `part-of:`, `geo:` and
-    # `[[…]]`, all gated by `entity check`.
-    others = []
-    for other in store.values():
-        if other["id"] == old:
-            continue
-        t0 = Path(other["path"]).read_text(encoding="utf-8")
-        t1 = t0.replace(f"[[{old}]]", f"[[{new}]]")
-        # `[^\S\n]*`, not `\s*`, which would eat the blank line before `## aliases`.
-        # `geo:` is safe without testing the member's kind: a point or a shape id never
-        # equals an identity (`entities._geo_member`).
-        t1 = re.sub(rf"^(-[^\S\n]+(?:within|part-of|geo):[^\S\n]*)"
-                    rf"{re.escape(old)}[^\S\n]*$",
-                    rf"\g<1>{new}", t1, flags=re.M)
-        if t1 != t0:
-            others.append((Path(other["path"]), t1, other["id"]))
-
-    # **The annotation store points at identities too**, by `- attaches:
-    # entity:person:bogoras` and `[[…]]`; `annotation check` gates both.
-    from .. import annotations as _ann
-
-    annotated = []
-    for arec in _ann.load(a.root).values():
-        p = Path(arec["path"])
-        t0 = p.read_text(encoding="utf-8")
-        t1 = t0.replace(f"[[{old}]]", f"[[{new}]]")
-        t1 = re.sub(rf"^(-[^\S\n]+attaches:[^\S\n]*entity:){re.escape(old)}"
-                    rf"[^\S\n]*$", rf"\g<1>{new}", t1, flags=re.M)
-        if t1 != t0:
-            annotated.append((p, t1, arec["id"]))
-
-    from ..entities import parse
-    parse(text, where=str(dst), root=a.root)
-
-    if a.commit:
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        with open(dst, "x", encoding="utf-8") as fh:
-            fh.write(text)
-        src.unlink()
-        for p, t1, _i in others:
-            p.write_text(t1, encoding="utf-8")
-        for p, t1, _i in annotated:
-            p.write_text(t1, encoding="utf-8")
-
-    # **After the store has moved, never before**: the generator reads it for its links.
-    #
-    # Not through `refresh_pages`: the pages holding the old ref are already known.
-    regenerated = []
-    if a.commit and stale:
-        from ..generate import Unready, generate, stores
-
-        shared = stores(a.root)
-        for r in stale:
-            try:
-                generate(r["ref"], a.root, shared)
-            except Unready as e:
-                # A page that cannot be built does not fail the rename: the row says it
-                # is still out of date.
-                regenerated.append({**r, "regenerated": False, "why": str(e)})
-            else:
-                regenerated.append({**r, "regenerated": True, "why": ""})
-
-    out(a, {"old": old, "new": new, "canonical": canonical,
-            "filed_as_alias": filed, "repointed": len(others),
-            "annotations": len(annotated),
-            "stale_refs": sum(r["links"] for r in stale),
-            "regenerated": sum(1 for r in regenerated if r["regenerated"]),
+        others = renamed(old, new, a.root)
+        files = {src: None, dst: e.text().replace(f"[[{old}]]", f"[[{new}]]"), **others}
+        got = check(a.root, would=of_store(files, a.root))
+        if got["errors"]:
+            raise ValueError("; ".join(got["errors"][:3]))
+        stale = linking(old, a.root)
+        # **The pages are rebuilt, never rewritten**, once the store has moved: `tei/` is the
+        # generator's.
+        pages, rulings = [], 0
+        if a.commit:
+            lay(files)
+            rulings = rulings_db.renamed(a.root, old, new)
+            pages = rebuild(a.root, {old, new}, store, _store(a))
+    out(a, {"old": old, "new": new, "canonical": canonical, "filed_as_alias": filed,
+            "repointed": len(others), "rulings": rulings,
+            "stale_refs": sum(r["links"] for r in stale), "regenerated": len(pages),
             "wrote": bool(a.commit),
             "means": "renamed" if a.commit else "would rename — pass --commit"})
     if others:
-        out(a, [{"id": i, "path": str(p)} for p, _t, i in others],
-            "repointed", heading=True)
-    if annotated:
-        out(a, [{"id": i, "path": str(p)} for p, _t, i in annotated],
-            "annotations repointed", heading=True)
-    # The heading reads true in both modes; the rows say whether a page was rebuilt.
+        out(a, [{"path": str(p)} for p in others], "repointed", heading=True)
     if stale:
-        out(a, regenerated or [{**r, "regenerated": False, "why": ""}
-                               for r in stale],
+        out(a, [{"ref": f"{stem(r['book'])}-{r['ref']}", "links": r["links"]} for r in stale],
             "pages holding the old ref", heading=True)
     return 0
 

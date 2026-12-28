@@ -1,0 +1,32 @@
+{# The form that takes the place of an entry's card (`static/js/entry.js`): what
+   `entity_edit.fields` gives and `entity_edit.save` takes back. #}
+{% macro spelling(s) %}
+<li{% if s.was %} data-was='{{ s.was }}'{% endif %}>
+<input data-of='form' value='{{ s.form }}' aria-label='spelling' placeholder='spelling' required spellcheck='false'>
+<input data-of='lang' value='{{ s.lang }}' aria-label='language' placeholder='ckt' size='3' spellcheck='false'>
+<select data-of='auto' aria-label='links'>{% for v, called in [('yes', 'links everywhere'), ('once', 'links once a page'), ('no', 'asks each time')] %}
+<option value='{{ v }}'{% if s.auto == v %} selected{% endif %}>{{ called }}</option>{% endfor %}</select>
+<button type='button' data-entry='unspell' aria-label='take this spelling off' title='take it off'>×</button>
+<input data-of='note' value='{{ s.note }}' aria-label='note' placeholder='note'>
+<label><input type='checkbox' data-of='shared'{% if s.shared %} checked{% endif %}{% if s.was %} disabled{% endif %}> in every book</label></li>
+{% endmacro %}
+<form class='entry-form' data-id='{{ f.id }}' autocomplete='off'>
+<label>name <input name='name' value='{{ f.name }}' required></label>
+<div class='pair'><label>class <select name='cls'>{% for c in classes %}
+<option{% if c == f.cls %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+<label>address <input name='slug' value='{{ f.slug }}' required pattern='[a-z0-9]+(-[a-z0-9]+)*' spellcheck='false'></label></div>
+<label>inside, or part of <input name='inside' value='{{ f.inside }}' list='entry-names' spellcheck='false'></label>
+<label>position, a line each <textarea name='position' rows='{{ [f.position.count('\n') + 1, 6] | min }}' placeholder='66.16 -169.82' spellcheck='false'>{{ f.position }}</textarea></label>
+<fieldset><legend>spellings</legend><ul class='spellings'>{% for s in f.spellings %}{{ spelling(s) }}{% endfor %}</ul>
+<button type='button' data-entry='spelling'>add a spelling</button>
+<template>{{ spelling({'was': '', 'form': '', 'lang': '', 'auto': 'yes', 'note': '', 'shared': false}) }}</template></fieldset>
+<label>description <textarea name='description' rows='{{ [f.description | length // 45 + 3, 18] | min }}'>
+{{ f.description }}</textarea></label>
+<p class='entry-wrong' role='alert' hidden></p>
+<div class='ratify-row'><button type='submit'>save{% if review != 'ed' %}, approved{% endif %}</button>
+<button type='button' data-entry='cancel'>cancel</button>
+<button type='button' data-entry='delete'{% if points %} disabled{% endif %}>delete</button>
+<span class='entry-done' role='status'></span></div>
+{% if points %}<p class='meta'>It can't be deleted while it is named by {{ points[:3] | join('; ') | replace('`', '') }}{% if points | length > 3 %} and {{ points | length - 3 }} more{% endif %}.</p>{% endif %}
+<datalist id='entry-names'>{% for i, n in names %}<option value='{{ i }}'>{{ n }}</option>{% endfor %}</datalist>
+</form>

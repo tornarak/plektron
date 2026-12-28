@@ -36,7 +36,7 @@ def register(cli):
 
     p = action(g, "serve", run_serve, pageable=False,
                help="open the reading view in a browser: every page `tei "
-               "generate` has built into tei/. Ratifying an "
+               "generate` has built into tei/. Changing an "
                "entry here writes `edition/entities/` without `--commit`, as the other "
                "editors write their stores: the click is the human act, the "
                "store is tracked, and git is the witness. Every write is "
@@ -56,7 +56,7 @@ def register(cli):
                "load, and a stub that forwards for every redirect. Rendered by "
                "the same routes `edition serve` mounts, so the site is the "
                "served output and not a second rendering of it. Search and the "
-               "ratify button are left out: a host serves files. OUT is "
+               "entry buttons are left out: a host serves files. OUT is "
                "cleared first. Exit 1 on a link that answers with no page, two "
                "addresses landing on one file, or a store entry nothing links "
                "to")

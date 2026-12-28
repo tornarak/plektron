@@ -766,7 +766,7 @@ def test_every_page_loads_the_one_script_and_no_other_of_the_readers(tmp_path, c
         body = c.get(url).text
         assert body.count("js/edition.js") == 1, url
         scripts = set(re.findall(r"js/(\w+)\.js", body))
-        assert scripts <= {"edition", "ratify"}, (url, scripts)
+        assert scripts <= {"edition", "entry"}, (url, scripts)
 
 
 def _alphabet_run(root: Path) -> None:

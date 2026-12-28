@@ -25,9 +25,7 @@ from pathlib import Path
 
 from . import addresses, geo
 from .entities import (
-    ALIASES,
     DISAMBIG,
-    ENTDIR,
     GEO_CLASSES,
     WIKILINK,
     approved,
@@ -40,9 +38,8 @@ from .entities import (
     split_id,
     tree_parent,
 )
-from .entity_file import EntryFile, approve_text
-from .layout import bare_own_citations, stem, stem_for
-from .names import stored
+from .entity_file import approve_text
+from .layout import bare_own_citations, stem_for
 
 # `scan_for` is re-exported: this module's callers name it here.
 from .paths import scan_for  # noqa: F401
@@ -876,31 +873,6 @@ def _ratify(ident: str, root: Path) -> dict:
         return {"pages": refresh_pages(root, load(root), [ident])}
 
     return _guarded(root, write, report=report)
-
-
-def _new(body: dict, root: Path) -> dict:
-    ident = (body.get("id") or "").strip()
-    try:
-        split_id(ident)
-    except ValueError as e:
-        return {"error": str(e)}
-    p = path_for(ident, root)
-    if p.exists():
-        return {"error": f"{ident} already exists"}
-    key = lambda s: stored(s, root, ENTDIR)
-    e = EntryFile(ident, key(body.get("canonical") or ident), [("by", "ed"), ("review", "ed")],
-                  {ALIASES: []})
-    e.rows(stem(root))
-    for t in filter(None, map(str.strip, body.get("aliases") or [])):
-        e.add(key(t), stem(root), ("ed", "ed"))
-    text = e.text()
-
-    def write():
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(text, encoding="utf-8")
-        return lambda: p.unlink(missing_ok=True)
-
-    return _guarded(root, write)
 
 
 #: The widths an annotation's picture is served at: the block's, and the lightbox's.

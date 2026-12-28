@@ -49,6 +49,35 @@ def behind(ref: str, root: Path, shared: gen.Stores) -> list[tuple[str, str, int
     return [(words, to, n) for (words, to), n in lacks.items()]
 
 
+def rebuild(root: Path, ids: set[str], before: dict, after: dict) -> list[str]:
+    """Rebuild the pages an entry's change reaches: this book's that have a name of `ids`, as
+    it was or as it is, and any book's that link one. Returns those that changed or could
+    not be rebuilt, another book's with its stem."""
+    from .entities import naming
+    from .entity_edit import linking
+    from .layout import stem
+    from .tei_html import readable
+
+    root = Path(root)
+    pages = readable(root)
+    want = dict.fromkeys((root, ref) for store in (before, after)
+                         for ref in naming(ids, pages, store, root))
+    here = root.resolve()
+    want |= dict.fromkeys((root if x["book"].resolve() == here else x["book"], x["ref"])
+                          for i in ids for x in linking(i, root))
+    shared: dict[Path, gen.Stores] = {}
+    out = []
+    for book, ref in want:
+        try:
+            shared.setdefault(book, gen.stores(book))
+            changed = gen.generate(ref, book, shared[book])["written"]
+        except gen.Unready:
+            changed = True
+        if changed:
+            out.append(ref if book == root else f"{stem(book)}-{ref}")
+    return sorted(out)
+
+
 def refresh_pages(root, store: dict, ids, write: bool = True) -> list[str]:
     """Rebuild the pages whose text has a name of `ids`, and return those that changed,
     with any that could not be rebuilt. `write=False` changes nothing and returns the

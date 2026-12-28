@@ -16,7 +16,8 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from .. import review as rv
-from ..cards import LISTS, Sitting
+from ..cards import DOUBT, LISTS, Sitting
+from ..entities import load
 from ..refs import ref_of_line
 from . import EDITORS, Editor, register, templates
 from .errors import fetched
@@ -57,7 +58,9 @@ def questions(request: Request):
     return templates.TemplateResponse(request, "ruling/questions.html", {
         **rv.entry_context(_root(request), s.get("font"), s.get("font_size"), None),
         "base": BASE, "static": "/static", "lists": {k: LISTS[k] for k in got.kinds},
-        "refs": got.refs, "reading": _reading(request)})
+        "refs": got.refs, "entries": sorted((i, r["canonical"]) for i, r in load(
+            _root(request)).items()) if "no_entry" in got.kinds or DOUBT in got.kinds else [],
+        "reading": _reading(request)})
 
 
 @router.get("/counts")
@@ -128,12 +131,15 @@ class Save(BaseModel):
 def save(request: Request, body: Save):
     """Each answer by itself, so a meaning that is refused does not lose the language given
     with it: `took` says which went in, `refused` why the others did not."""
-    from ..answers import answer, dismiss
+    from ..answers import answer, dismiss, doubted
+    from ..entity_batch import by_hand
+    from ..names import expand
     root = _root(request)
     took, refused = [], []
     for i, a in enumerate(body.answers):
         try:
-            got = answer(root, a.table, [a.row], a.set, commit=True, typed=True)["errors"]
+            got = by_hand(root, expand(a.row, root).text, a.set) if a.table == "entry" else \
+                answer(root, a.table, [a.row], a.set, commit=True, typed=True)["errors"]
         except ValueError as e:
             got = [str(e)]
         if got:
@@ -142,6 +148,10 @@ def save(request: Request, body: Save):
             took.append(i)
     for a in body.dismiss:
         refused += dismiss(root, a.table, [a.row], commit=True)["errors"]
+    # A name given its entry is answered, whatever was doubted of its needing one.
+    if not refused and any(a.table == "entry" for a in body.answers) and any(
+            (q["table"], q["row"]) == (body.table, body.row) for q in doubted(root)):
+        refused += dismiss(root, body.table, [body.row], commit=True)["errors"]
     s = _sitting(request)
     if not refused:
         s.answered(body.kind, body.table, body.row)

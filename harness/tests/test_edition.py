@@ -1508,6 +1508,21 @@ def test_ratifying_writes_the_store(server):
         root / "edition" / "entities" / "place" / "markova.md").read_text(encoding="utf-8")
 
 
+def test_an_entry_is_changed_in_the_form_on_its_card(server):
+    base, root = server
+    assert "data-entry='edit'" in get(base + "/entity/place/markova")
+    form = get(base + "/entity-form/place:markova")
+    assert "data-was='Markova'" in form and "<option selected>place</option>" in form
+    said = {"id": "place:markova", "cls": "place", "slug": "markovo", "name": "Markovo",
+            "spellings": [{"was": "Markova", "form": "Markova", "auto": "yes"}]}
+    assert "an entry already" not in (got := post(base + "/entity/save", said)).get("error", "")
+    assert got["href"].endswith("/entity/place/markovo")
+    text = (root / "edition/entities/place/markovo.md").read_text(encoding="utf-8")
+    assert "— Markovo" in text and "- review: ed" in text
+    assert post(base + "/entity/delete", {"id": "place:markovo"})["id"] == ""
+    assert not (root / "edition/entities/place/markovo.md").exists()
+
+
 def test_a_write_that_would_break_the_store_is_rolled_back(server):
     base, root = server
     entry(root, "water:markova", aliases=[("Markova", True)])
@@ -1962,7 +1977,7 @@ def test_a_card_sets_the_editors_account_and_the_senses_in_its_order(tmp_path):
     assert "one sense of" in own and "data-ref='disambig:tannit'" in own
     assert "/entity/disambig/tannit'>Tannit</a>" in own
     assert "the word's card" in own
-    assert "button class='ratify' data-id='disambig:tannit'" in bare
+    assert "button data-entry='approve' data-id='disambig:tannit'" in bare
     r = c.post("/edition/ratify", json={"id": "disambig:tannit"}).json()
     assert r == {"ok": True, "pages": [], "said": "account approved"}
     assert "- by: ed\n- review: ed\n" in card.read_text(encoding="utf-8")

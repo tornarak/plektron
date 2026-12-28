@@ -10,7 +10,10 @@ import pytest
 from starlette.testclient import TestClient
 
 from harness import cards as C
+from harness import entities as E
 from harness import rulings_db as db
+from harness.tests.test_entities import entry
+from harness.tests.test_generate import lines_at, stores
 from harness.tests.test_lexicon_tokens import nfd
 from harness.tests.test_ruling_rounds import DOUBT
 from harness.tests.test_rulings_db import UWELEN, A, batch, made, rows, run
@@ -183,3 +186,78 @@ def test_a_dismissed_doubt_leaves_the_row_and_whose_it_is(book):
     assert db.read(book, "doubt") == []
     r, = db.read(book, "language")
     assert (r["lang"], r["by"], r["review"]) == ("ckt", A, "mz")
+
+
+# --- names and their entries
+
+@pytest.fixture
+def named(tmp_path):
+    """A book with a name its entry does not always own, and a village nobody has entered."""
+    root = made(tmp_path)
+    stores(root, "1-021", [("MainZone-P", lines_at([
+        "In spring he met Stadukhin at the fair of Pantelikha.",
+        "They say Pantelikha is a poor village."]))])
+    entry(tmp_path, "place:markova")
+    entry(tmp_path, "person:basil", canonical="Basil", aliases=[("Stadukhin", False)],
+          gloss="**The** Cossack of [[place:markova]].")
+    return root
+
+
+def answered(root, kind: str, q: dict, table: str, **said) -> dict:
+    c, _ = screen(root)
+    return c.post("/ruling/save", json={
+        "kind": kind, "table": q["table"], "row": q["row"],
+        "answers": [{"table": table, "set": said, "row": q["boxes"][0]["row"]
+                     if table == "entry" else q["row"]}]}).json()
+
+
+def test_which_entry_a_line_means_is_answered_by_a_press(named):
+    q, = sitting(named, "which_entry").cards("which_entry", 0, 9)
+    assert q["form"] == "Stadukhin" and q["ref"] == "1-021"
+    assert [(e["name"], e["is"]) for e in q["entries"]] == [
+        ("Basil (person)", "The Cossack of markova.")]
+    assert [c["set"]["entity"] for c in q["choices"]] == ["person:basil", "none"]
+    assert answered(named, "which_entry", q, "entity_link",
+                    entity="person:basil") == {"took": [0], "refused": [], "open": 0}
+    r, = db.read(named, "entity_link")
+    assert (r["form"], r["entity"], r["by"], r["review"]) == (
+        "Stadukhin", "person:basil", "ed", "ed")
+
+
+def test_a_name_without_an_entry_shows_every_line_and_is_given_a_new_one(named):
+    q, = sitting(named, "no_entry").cards("no_entry", 0, 9)
+    assert q["form"] == "Pantelikha" and len(q["places"]) == 2
+    assert answered(named, "no_entry", q, "entry", entry="place:pantelikha",
+                    description="A village.")["refused"] == []
+    rec = E.load(named)["place:pantelikha"]
+    assert (rec["canonical"], rec["gloss"], rec["by"], rec["review"]) == (
+        "Pantelikha", "A village.", "ed", "ed")
+    t, = rec["aliases"]
+    assert (t["form"], t["auto"], t["by"]) == ("Pantelikha", True, "ed")
+    assert sitting(named, "no_entry").counts("")["counts"].get("no_entry", 0) == 0
+
+
+def test_a_name_joins_an_entry_that_is_there(named):
+    q, = sitting(named, "no_entry").cards("no_entry", 0, 9)
+    got = answered(named, "no_entry", q, "entry", entry="person:basil", name="Basil II")
+    assert "there already" in got["refused"][0] and got["open"] == 1
+    assert answered(named, "no_entry", q, "entry", entry="person:basil",
+                    auto="no")["refused"] == []
+    assert {t["form"]: t["auto"] for t in E.load(named)["person:basil"]["aliases"]} == {
+        "Stadukhin": False, "Pantelikha": False}
+
+
+def test_a_name_that_needs_no_entry_is_not_asked_again(named):
+    q, = sitting(named, "no_entry").cards("no_entry", 0, 9)
+    assert answered(named, "no_entry", q, "entity_link", entity="none")["refused"] == []
+    r, = db.read(named, "entity_link")
+    assert (r["line"], r["form"], r["entity"], r["by"]) == ("", "Pantelikha", "none", "ed")
+    assert sitting(named, "no_entry").cards("no_entry", 0, 9) == []
+    assert "place:pantelikha" not in E.load(named)
+
+
+def test_the_boxes_for_an_entry_are_drawn_with_the_list_of_them(named):
+    c, _ = screen(named)
+    assert '<option value="person:basil">Basil' in c.get("/ruling/questions").text
+    drawn = c.get("/ruling/cards/no_entry").text
+    assert "<input list=entries" in drawn and 'data-col="auto" data-fill="once"' in drawn

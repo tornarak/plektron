@@ -21,7 +21,8 @@ DOUBT = "doubt"
 #: The lists in the order they are put, and what each is called.
 LISTS = {DOUBT: "doubts", "word": "words", "band": "blocks", "page_join": "page turns",
          "note_runover": "notes running over", "compound": "part-native words",
-         "hyphen": "hyphens", "spelling": "odd spellings"}
+         "hyphen": "hyphens", "which_entry": "names that mean several things",
+         "no_entry": "names with no entry", "spelling": "odd spellings"}
 _KINDS = {"p": "paragraph", "quote": "quotation", "paraphrase": "another author, in his words",
           "heading": "heading", "title": "title of the text", "attribution": "who told it"}
 _TURNS = {"continues": "runs straight on", "resumes": "runs on, at a new paragraph or item",
@@ -30,8 +31,12 @@ _HYPHENS = {"close": "no hyphen", "keep": "with its hyphen"}
 #: What each box is called.
 BOXES = {"lang": "language", "word": "a spelling or form of", "tags": "tags",
          "same_as": "the same word in another book", "gloss": "the book's words for it",
-         "description": "what it is", "remark": "a longer note, for its card", "corrected": "should be", "entity": "entry",
+         "description": "what it is", "remark": "a longer note, for its card", "corrected": "should be",
+         "entity": "entry", "entry": "its entry", "auto": "links", "name": "a new one is called",
+         "inside": "inside, or part of",
          "part": "not native", "says": "the note", "number": "figure", "pattern": "pattern"}
+#: How the lines of a new spelling link (`entities.AUTO_VALUES`).
+_LINKS = {"yes": "everywhere", "once": "once a page", "no": "ask on each line"}
 #: What a dictionary row holds where the book says nothing of its word.
 SILENT = "the book does not say what it means"
 
@@ -281,7 +286,7 @@ def _here(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> N
     out |= {"form": form, "ref": ref, "line": line, "forms": [form],
             "places": [_place(ref, book.round(line), form)]}
     out["asks"] = {"language_here": "what language is it in on this line?",
-                   "misprint": "a misprint?", "entity_link": "which entry does it name here?",
+                   "misprint": "a misprint?", "entity_link": "which does it mean here?",
                    "as_printed": "is this what the book prints?"}.get(table, "")
     if not line.startswith("fig:"):
         out["strips"] = [f"{line}/{line}"]
@@ -290,6 +295,60 @@ def _here(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> N
         out["fills"] = {"lang": _fills(book.root)}
     if table == "misprint" and row.get("corrected"):
         out["forms"].append(row["corrected"])
+
+
+def _named(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> None:
+    """Which entry a name means: on one line, or, with no line, the entry it should have,
+    which is the store's to be told and not a ruling's (`entity_batch.by_hand`)."""
+    from . import entities as E
+    from .entity_batch import Likely, _names
+    from .names import keyed
+    root = book.root
+    if row["line"]:
+        _here(book, table, row, asked, out)
+        store = E.load(root)
+        ids = asked["entries"].split() if asked else [
+            c["id"] for c in E.alias_index(store).get(row["form"], ())]
+        out["entries"] = [_entry(store[i]) for i in dict.fromkeys(ids) if i in store]
+        out["choices"] += [
+            *({"label": e["name"], "table": table, "set": {"entity": e["id"]}}
+              for e in out["entries"]),
+            {"label": "none of them", "table": table, "set": {"entity": "none"}}]
+        return
+    form = row["form"]
+    names = _names(asked) if asked else [form]
+    out["places"] = [p for f in names for p in _standing(book, f)]
+    likely = Likely(root)
+    out |= {"form": form, "asks": "what is it?", "forms": [form] if len(out["places"]) >= MOST
+            else [], "ref": out["places"][0]["ref"] if out["places"] else "",
+            "at": out["places"][0]["line"] if out["places"] else "",
+            "entries": [_entry(likely.store[i]) for i in likely.of(
+                names, asked["entries"] if asked else "")]}
+    from .rulings import gloss_line, headword, meaning
+    if head := next((headword(likely.said, f) for f in names if f in likely.said), ""):
+        if m := meaning(likely.said, head):
+            out["facts"].append(f"The dictionary has it as {head}: {gloss_line(likely.said, m)}")
+    out["facts"] += [f"In another book, {x['form']}: {x['means']}"
+                     for x in likely.elsewhere(names)]
+    out["choices"] += [*({"label": e["name"], "table": "entry", "set": {"entry": e["id"]}}
+                         for e in out["entries"]),
+                       {"label": "it needs no entry", "table": table, "set": {"entity": "none"}}]
+    out["boxes"] = _boxes("entry", {"auto": "yes"}, ("entry", "auto", "name", "inside",
+                                                     "description"))
+    for b in out["boxes"]:
+        b["row"] = keyed(form, root)
+    for c in out["choices"]:
+        if c["table"] == "entry":
+            c["row"] = keyed(form, root)
+    out["fills"] = {"auto": [{"value": v, "label": s, "alone": True} for v, s in _LINKS.items()]}
+
+
+def _entry(rec: dict) -> dict:
+    """An entry as a question shows it: its name with its class, and how it opens."""
+    import textwrap
+    gloss = " ".join(re.sub(r"\[\[[a-z]+:([^\]]+)\]\]|\*", r"\1", rec["gloss"]).split())
+    return {"id": rec["id"], "name": f"{rec['canonical']} ({rec['class']})",
+            "is": "" if gloss == "(unwritten)" else textwrap.shorten(gloss, 200, placeholder=" …")}
 
 
 def out_row(row: dict) -> dict:
@@ -404,5 +463,5 @@ def _other(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> 
 
 
 _ABOUT = {"language": _word, "dictionary": _word, "language_here": _here, "misprint": _here,
-          "entity_link": _here, "as_printed": _spelling, "band": _band, "page_join": _turn,
+          "entity_link": _named, "as_printed": _spelling, "band": _band, "page_join": _turn,
           "note_runover": _runover, "compound": _compound, "hyphen": _hyphen}

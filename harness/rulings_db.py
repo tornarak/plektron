@@ -32,7 +32,7 @@ import tempfile
 import threading
 import unicodedata
 from collections.abc import Iterable, Iterator
-from contextlib import contextmanager
+from contextlib import AbstractContextManager, contextmanager
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -41,6 +41,7 @@ from typing import NamedTuple
 from . import layout
 from .refs import ref_of_line
 from .rulings import BOOKWIDE, DIR, UNREAD, Malformed, check_row, clash, seen_now, stands
+from .while_held import WhileHeld
 
 #: Who may make a row; one from before the database may be `unrecorded` (`rulings.MADE_BY`).
 MAKER = re.compile(r"ed|model:[^\s:|]+")
@@ -585,8 +586,8 @@ class Copy:
 
 
 _COPIES: dict[Path, Copy] = {}
-#: The databases whose copy stays as it is until `pinned` exits, else None.
-_PINNED: set[Path] | None = None
+#: The databases whose copy stays as it is until `pinned` exits.
+_PINNED: WhileHeld[set[Path]] = WhileHeld(set)
 
 
 def _token(d: Path) -> bytes | None:
@@ -644,7 +645,7 @@ def _fresh(d: Path) -> Copy:
     c = _COPIES.get(d)
     if c is None or c.token != _token(d):
         c = _take(d)
-        if _PINNED is None or d not in _PINNED:
+        if d not in (_PINNED.kept or ()):
             _COPIES[d] = c
     return c
 
@@ -662,27 +663,21 @@ def _absent(d: Path) -> Copy:
 def _copy(root: Path) -> Copy:
     """The run's copy, taken again when the database has changed. Inside `pinned` it changes only by this process's own writes."""
     d = home(root)
-    if _PINNED is not None and d in _PINNED:
+    if d in (_PINNED.kept or ()):
         return _COPIES[d]
     if (token := _token(d)) is None:
         return _absent(d)
     if (c := _COPIES.get(d)) is None or c.token != token:
         with _alone(root):
             c = _fresh(d)
-    if _PINNED is not None:
-        _PINNED.add(d)
+    if (pin := _PINNED.kept) is not None:
+        pin.add(d)
     return c
 
 
-@contextmanager
-def pinned() -> Iterator[None]:
+def pinned() -> AbstractContextManager[None]:
     """One run, one set of rulings: agents write while a book is built. Re-entrant."""
-    global _PINNED
-    before, _PINNED = _PINNED, set() if _PINNED is None else _PINNED
-    try:
-        yield
-    finally:
-        _PINNED = before
+    return _PINNED()
 
 
 def copies(root: Path) -> dict[Path, Copy]:
@@ -693,8 +688,8 @@ def copies(root: Path) -> dict[Path, Copy]:
 def adopt(given: dict[Path, Copy]) -> None:
     """Read from the copies another process took, for as long as this one is `pinned`."""
     _COPIES.update(given)
-    if _PINNED is not None:
-        _PINNED.update(given)
+    if (pin := _PINNED.kept) is not None:
+        pin.update(given)
 
 
 def stored(root: Path, table: str) -> list[dict]:
@@ -1317,6 +1312,20 @@ def _update(table: str, r: dict, late: frozenset[str] = frozenset()) -> str:
     sets = ", ".join(f"`{c}` = {_q(_cell(c, r[c]))}"
                      for c in (*TABLES[table].answer, *_SHARED) if c not in late)
     return f"update `{table}` set {sets} where {_where(table, r)};"
+
+
+def renamed(root: Path, old: str, new: str) -> int:
+    """Each ruling, of any book, that names an entry by its identity now names it `new`. Whose
+    it is and who has read it stay, since the answer does."""
+    if not _there(home(root)):
+        return 0
+    with _alone(root) as d:
+        n = sum(r["entity"] == old for b in books(root) for r in _fresh(d).of("entity_link", b))
+        if n:
+            _sql(d, _commit([f"update `entity_link` set `entity` = {_q(new)} "
+                             f"where `entity` = {_q(old)};"], f"{old} is {new}", "ed"))
+            _reread(d)
+    return n
 
 
 # --- rows named one by one ---------------------------------------------------------

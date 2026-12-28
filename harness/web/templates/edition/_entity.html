@@ -110,8 +110,9 @@
 <p class='meta' title='on none of the {{ mentions.swept }} page(s) available'>not mentioned</p>
 {% endif %}
 {{ ann.blocks(supplements) }}
-{% if rec.review != 'ed' and not static %}
-<div class='ratify-row'><button class='ratify' data-id='{{ ident }}'
-title='a rule may then link its forms'>ratify</button></div>
+{% if not static %}
+<div class='ratify-row'>{% if rec.review != 'ed' %}<button data-entry='approve' data-id='{{ ident }}'
+title="its links are then the editor's">approve</button> {% endif %}<button data-entry='edit'
+data-id='{{ ident }}'>edit</button></div>
 {% endif %}
 {% endif %}

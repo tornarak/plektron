@@ -63,7 +63,9 @@ the pages when the round is done, and validate them.
 
 ## By hand
 
-`entity new`, `entity alias`, `entity locate`, and the gloss in any editor; `--by` says who.
+The editor has `ruling edit --kind no_entry` (or `which_entry`) for the names left open, and the
+form on an entry's card in the reading view (`edition serve`) to change, move or delete it. You
+have `entity new`, `entity alias`, `entity locate`, and the gloss in any editor; `--by` says who.
 What is the editor's own is approved as it is written. `entity check` exits 0 before you stop,
 and `entity open` lists what the entries still lack.
 

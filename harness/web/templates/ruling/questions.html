@@ -19,6 +19,7 @@
 <section class=list data-kind="{{ k }}" hidden><h2>{{ called }}</h2><div class=lines></div>
 <div class=more-to-come></div></section>
 {% endfor %}
+<datalist id=entries>{% for i, n in entries %}<option value="{{ i }}">{{ n }}</option>{% endfor %}</datalist>
 {% set actions %}{% endset %}
 {% set keys %}<kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> save what is typed, and go on ·
 <kbd>alt-j</kbd> <kbd>alt-k</kbd> … the answer that shows the key ·

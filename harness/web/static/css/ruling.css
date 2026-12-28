@@ -14,6 +14,9 @@
 .doubted b,.stands b{font-family:var(--f);font-size:1.15em}
 .stands .ref{font:14px/1.45 system-ui,sans-serif;color:#333}
 .fact{color:#333;font-size:14px}
+.fact b{color:#111}
+.fact code{font:600 13px ui-monospace,monospace}
+.boxes input.box{font:17px/1.4 var(--f);padding:.2rem .45rem;border:1px solid #777;color:inherit;background:transparent;width:100%;box-sizing:border-box}
 .ask{margin:.5rem 0}
 .boxes{display:grid;gap:.4rem;margin:.5rem 0}
 .boxes label{display:grid;grid-template-columns:11rem 1fr;gap:.2rem .7rem;align-items:center;font:14px system-ui,sans-serif;color:#222}

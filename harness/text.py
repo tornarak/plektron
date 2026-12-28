@@ -65,6 +65,7 @@ from .layout import hyphen_leads, stem_for
 from .lines import page_lines
 from .readings import text_refs, text_source, zone_source
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
+from .while_held import WhileHeld
 from .zones_config import generate_rules
 
 FLOW = ("prose", "quote", "other")
@@ -733,13 +734,13 @@ def glance(root: Path) -> str:
         (_files(root), rulings_db.token(root), _entities_stamp(root))))
 
 
-#: What `held()` vouches for while it is open, else None.
-_HELD: dict[object, Any] | None = None
+#: What `held()` vouches for while it is open.
+_HELD: WhileHeld[dict[object, Any]] = WhileHeld(dict)
 
 
 def _once[T](key: object, compute: Callable[[], T]) -> T:
     """What `compute` gives, asked for once while `held()` is open."""
-    kept = _HELD
+    kept = _HELD.kept
     if kept is None:
         return compute()
     if key not in kept:
@@ -752,13 +753,8 @@ def held() -> Iterator[None]:
     """Nothing `book` reads will change until the block exits: a sweep that writes no
     store, which then looks for a change once a book and not once a page."""
     from .rulings_db import pinned
-    global _HELD
-    before, _HELD = _HELD, {} if _HELD is None else _HELD
-    try:
-        with pinned():
-            yield
-    finally:
-        _HELD = before
+    with _HELD(), pinned():
+        yield
 
 
 def book(root: Path = Path(".")) -> Book:

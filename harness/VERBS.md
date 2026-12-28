@@ -1744,7 +1744,8 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 
 ### ruling edit [REF ...]
 **Does** the rulings screen, on 127.0.0.1 (`harness/cards.py`, `harness/web/ruling.py`): one question after another, each with the places in the book that decide it, its strip of the scan where that helps, how the rest of the book uses the word, what stands and who made it, and what the agents would say and why. The doubts come first (`ruling doubts`), then everything the text leaves open (`ruling open`), to show whole or a list at a time. **It needs no round before it**: with no agent's row in the database it is the whole step by hand.
-**Reads** the database, the book's text, `scans/`. **Writes** the database, as each question is answered: what `ruling answer` writes. **Exit** 0.
+**Reads** the database, `edition/entities/`, the book's text, `scans/`. **Writes** the database, as each question is answered: what `ruling answer` writes; and `edition/entities/`, where a name is given its entry. **Exit** 0.
+**Note** **a name with no entry** is given one that is there, by a press where it is like the name or by its `class:slug`; or a new one, by typing a `class:slug` nothing has, with what it is called, what it is inside and what it is; or none. How its lines link is `everywhere`, `once a page` or `ask on each line`. The entry is the editor's, approved as it is saved; the pages link it when they are next built (`tei generate`).
 **Note** **the doubts show at once**, and each list fills as the book is gone through for it; what is on the screen stays where it is.
 **Note** **by key**: up and down move from question to question; `alt` with the letter a button shows gives that answer and goes on; Enter saves what is typed in a question's boxes and goes on; `alt-l` dismisses; `ctrl-s` saves everything typed; `alt-o` opens the page in the reading screen, at the line. Letters are typed as in `reading edit`.
 **Note** **"the book calls it"** lists every quoted meaning the whole book sets beside the word, each a button that puts it in the box. A meaning without quotation marks is not on it.
@@ -1757,7 +1758,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Note** a table, a list, verse or a dialogue is `ruling patch`'s, and a word misread or a note's lost marker is `reading edit`'s: the question says so.
 ```
 --all            every page, as with none named
---kind {doubt,word,band,page_join,note_runover,compound,hyphen,spelling}  this list alone [every one]
+--kind {doubt,word,band,page_join,note_runover,compound,hyphen,which_entry,no_entry,spelling}  this list alone [every one]
 --port N         this page's door onto the shared server [8735]
 --font NAME      font of the boxes, before the standing fallbacks [Brill]
 --font-size PX   size of their text [24]
@@ -1992,17 +1993,14 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 ```
 
 ### entity rename OLD NEW
-**Does** move an entity to a new identity: the file, its heading, every `within:`, `part-of:`, `geo:` and `[[wikilink]]` in the store that names it, every `attaches:` and `[[wikilink]]` in `edition/annotations/`, and every `@ref` in a **`tei/` page**. With `--canonical`, files the old display name as an alias — `detectors.entity_forms` splits canonicals into the corpus's proper-noun dictionary, so retitling without it would drop the book's own spelling out of the dictionary and start reporting it as a transcription candidate. Skipped where the entry already lists the form, since `parse` refuses a form listed twice.
-**Reads** `edition/entities/`, `tei/`, and `gt/ocr/` + `gt/zones/` for the pages it rebuilds. **Writes** the moved file, every re-pointed entry and annotation, and every page holding the old ref, regenerated, under `--commit`. **Exit** 0, or 2 on a refusal.
+**Does** give an entry another identity, slug, class or both: the file, its heading, every entry, word card and note of any book that names it, and the rulings that do; then builds again the pages holding the old ref. `--canonical` changes the name too, and the old one stays as a spelling, since the book prints it.
+**Reads** `edition/entities/`, `edition/annotations/` of every book, the database, `tei/`. **Writes** the moved file, all that named it and those pages, under `--commit`. **Exit** 0, or 2 on a refusal: an identity already taken, or a store `entity check` would refuse.
 ```
 --canonical NAME  the new display name; the old one is filed as an alias
 --commit  write it; without this every edit is reported and none is made
 --root --json --toon --pager
 ```
-**Note** **the pages are regenerated, never rewritten.** Every page in `tei/` is the generator's, so editing one would only race the next run. An `@ref` asserts "this string names that entity", and a rename changes neither side of it, only the spelling of the pointer — so leaving the pointer behind is what would break the assertion, since the ref would resolve to nothing, which `tei validate` calls worse than no ref at all.
-**Note** **so it runs the generator**, on exactly the pages holding the old ref, once the store has moved. A page that cannot be rebuilt — no `gt/ocr/` — is reported still out of date rather than raised.
-**Note** the class may change **only where the `<name @type>` does not**. What a page asserts is its `@type` — a reader saw a place-name — and whether that name denotes a point (`place:`) or a region (`land:`) is a fact about the store that no page ever recorded, so a move within one type leaves every page true. Across types it is refused: `place:` → `water:` is toponym to hydronym, the ref would contradict the type beside it, and that is a re-reading of the page rather than a rename. In practice the licence is exactly `place:`↔`land:` and `water:`↔`river:`, which is the split the geographical classes were made by; the 54 entries were migrated through this verb, one invocation each.
-**Note** this is cheap only while the corpus holds few `@ref`s. It is the verb that makes an identity decision reversible, which is why the modern-romanization pass could be made at all.
+**Note** a page that cannot be built again, having no text, is reported out of date.
 
 ### entity open
 **Does** what the entries themselves lack, counted by kind, each with the command that supplies it; with `--kind`, those rows. What the *text* leaves open about a name is `ruling open`'s.
@@ -2387,8 +2385,8 @@ was read from are three stores, and the point of the view is that they are in on
 place.
 
 ### edition serve
-**Does** open the reading view on 127.0.0.1 — the edition's TEI in a main column, a stack of entity, note, map and scan cards beside it, plus the encyclopedia, its audit queue, and `/atlas`: the `within:` hierarchy as a navigable tree with each node drawn inside its parent's extent. Shows every page `tei generate` has built into `tei/`; what is still unsettled inside a page is marked span by span, on its `@resp`. Ratifying an entry in the browser writes `edition/entities/` without `--commit`, as the other editors write their stores — the click is the human act, the store is tracked, git is the witness — and every write is rolled back if `entity check` would fail on the result. Blocks until the page or ctrl-c stops it.
-**Reads** `tei/`, `edition/entities/`, `edition/geo/`, `scans/`. **Writes** `edition/entities/` on an explicit click. **Exit** 0.
+**Does** open the reading view on 127.0.0.1 — the edition's TEI in a main column, a stack of entity, note, map and scan cards beside it, plus the encyclopedia, its audit queue, and `/atlas`: the `within:` hierarchy as a navigable tree with each node drawn inside its parent's extent. Shows every page `tei generate` has built into `tei/`; what is still unsettled inside a page is marked span by span, on its `@resp`. An entry's card has `approve`, and `edit`, a form for its name, class, address, spellings, what it is inside, position and description, with `delete` where nothing names it. What is saved there is the editor's and approved, written without `--commit`; nothing is written that `entity check` would refuse, and the pages it changes are built again and listed. Blocks until the page or ctrl-c stops it.
+**Reads** `tei/`, `edition/entities/`, `edition/geo/`, `scans/`. **Writes** `edition/entities/` on an explicit click, what names an entry whose address is changed (`entity rename`), and the pages behind it. **Exit** 0.
 **Note** the atlas is **scoped to located subtrees** — a root is an entity with no `within:` that has somewhere to put on a map, itself or below it — otherwise every person and source in the store is an atlas root. A node with no `geo:` is framed by the union of what lies beneath it, and the map says so: no source draws a boundary for Chukotka, and a frame is a viewport rather than a claim.
 ```
 --port N  this editor's door onto the shared server [8734]
@@ -2397,7 +2395,7 @@ place.
 ```
 
 ### edition build OUT
-**Does** write the reading view to `OUT` as a static site: every page a reader can reach from the index, the `/partial/` fragments the stack and the previews fetch, the scans, crops and speech those load, and for every redirect a stub that forwards with its fragment. Rendered through the routes `edition serve` mounts, so the site is the served output and not a second rendering of it. Search and the ratify button are left out — a host serves files.
+**Does** write the reading view to `OUT` as a static site: every page a reader can reach from the index, the `/partial/` fragments the stack and the previews fetch, the scans, crops and speech those load, and for every redirect a stub that forwards with its fragment. Rendered through the routes `edition serve` mounts, so the site is the served output and not a second rendering of it. Search and what changes an entry are left out — a host serves files.
 **Reads** what `edition serve` reads, `scans/fig-crops/` and `mz/page-img/` for the pictures, and `espeak-ng` on the host for the speech. **Writes** `OUT`, cleared first (derived: no `--commit`, `views build fig-crops`'s precedent), and refuses before deleting anything if `OUT` holds the text, or is not empty and carries no `.edition-build`, the mark a build leaves. **Exit** 0 clean / 1 on any refused row.
 **Note** **it crawls from the index; the stores do not seed it.** What a page links to, and what its scripts build out of `data-` attributes (`build._derived` states each rule), is what gets written. The stores are read afterwards, to name what exists and was **not** reached: an entity, annotation, run or lexicon form nothing links to is an orphan row, which a site seeded from the stores would publish and so hide. Nothing is written for an old address: there are no in-links to forward.
 **Note** the refused rows: **a file name outside lowercase `[a-z0-9._/-]`** (`addresses.SAFE`), page or static file alike; a link that answers with no page (a locator's refusal *is* a page, and is written as one); a query string a host ignores; a binary at an address with no extension; and two addresses landing on one file. Every address is written by `harness/addresses.py`, so one outside the alphabet is a writer that went around it. Lowercase means no two names fold together on any disk, and nothing needs encoding, so a link has one spelling: a build lands on any filesystem, a Windows checkout or an epub container unchanged.

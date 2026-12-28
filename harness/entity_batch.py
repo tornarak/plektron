@@ -44,15 +44,24 @@ def lines_of(root: Path, forms: Iterable[str]) -> dict[str, list[tuple[str, str]
     spelling. Inside a longer name some entry has already is not one."""
     from .unlisted import _blocks
     forms = set(forms)
-    idx = E.alias_index(E.load(root)) | {f: [{
+    # A name can only take a line from another if a word of theirs begins alike, whatever
+    # case it is in: the rest of the store is not worth a pattern of its own.
+    near = {b for f in forms for b in _begins(f)}
+    idx = {f: cs for f, cs in E.alias_index(E.load(root)).items()
+           if not near.isdisjoint(_begins(f))} | {f: [{
         "id": f, "lang": "ru" if _russian(f) else "", "auto": True, "scope": "",
         "approved": True, "word": "", "lead": ""}] for f in forms}
     out: dict[str, dict] = {f: {} for f in forms}
+    made = E.matcher(idx)
     for b in _blocks(root):
-        for h in E.match(b.text, idx):
+        for h in E.match(b.text, idx, made):
             for f in forms.intersection(h["ids"]):
                 out[f][b.ref, b.line(h["start"])] = None
     return {f: list(at) for f, at in out.items()}
+
+
+def _begins(form: str) -> set[str]:
+    return {w[:2].casefold() for w in re.split(r"[ -]+", form) if w}
 
 
 def _russian(form: str) -> bool:
@@ -67,12 +76,10 @@ def handed(root: Path, kind: str, rows: list[dict]) -> list[dict]:
     """The questions as an agent is handed them: each name with every line it stands on, what
     the dictionary says it is, and the entries it may belong to."""
     from .evidence import Book
-    from .questions import elsewhere
-    from .rulings import dictionary, gloss_line, headword, languages, meaning
+    from .rulings import gloss_line, headword, languages, meaning
     book, store = Book(root), E.load(root)
     at = lines_of(root, [f for r in rows for f in _names(r)]) if kind == "no_entry" else {}
-    said, langs, near = dictionary(root), languages(root), _Near(store)
-    theirs = _by_spelling(root) if kind == "no_entry" else {}
+    langs, likely = languages(root), Likely(root) if kind == "no_entry" else None
 
     def shown(line: str, by: int = 2) -> dict:
         from .refs import ref_of_line
@@ -85,23 +92,42 @@ def handed(root: Path, kind: str, rows: list[dict]) -> list[dict]:
                         "text": shown(r["line"])["text"],
                         "may_be": [_glance(store[i], root) for i in r["entries"].split() if i in store]})
             continue
-        names = _names(r)
+        names, said = _names(r), likely.said
         lines = list(dict.fromkeys(ln for f in names for _, ln in at[f]))
         by = next((n for most, n in _NEAR if len(lines) <= most), 0)
         head = next((headword(said, f) for f in names if f in said), "")
-        same = [x for f in names if f in said for x in elsewhere(root, f) if x["how"] == "exact"]
-        ids = [*r["entries"].split(), *(i for x in same for i in theirs.get(x["form"], ())),
-               *near.to(names)]
         out.append({
             "name": keyed(r["form"], root), "spellings": [keyed(f, root) for f in names[1:]],
             "language": next((langs[f][0] for f in names if f in langs), ""),
             "means": keyed(gloss_line(said, m), root)
                      if head and (m := meaning(said, head)) else "",
             "elsewhere": [f"{x['same_as'].partition(':')[0]}: {keyed(x['form'], root)} "
-                          f"{keyed(x['means'], root)}".strip() for x in same],
-            "may_be": [_glance(store[i], root) for i in dict.fromkeys(ids) if i in store],
+                          f"{keyed(x['means'], root)}".strip()
+                          for x in likely.elsewhere(names)],
+            "may_be": [_glance(store[i], root) for i in likely.of(names, r["entries"])],
             "lines": [shown(ln, by) for ln in lines[:LINES]], "more": len(lines[LINES:])})
     return out
+
+
+class Likely:
+    """The entries a name may belong to, for whoever is asked: those the finder saw it in,
+    one that has another book's word for it, and those whose names are much like it."""
+
+    def __init__(self, root: Path):
+        from .rulings import dictionary
+        self.root, self.store = root, E.load(root)
+        self.said, self.near, self.theirs = dictionary(root), _Near(self.store), _by_spelling(root)
+
+    def elsewhere(self, names: list[str]) -> list[dict]:
+        """The words of another book that these are, by one mark for one."""
+        from .questions import elsewhere
+        return [x for f in names if f in self.said for x in elsewhere(self.root, f)
+                if x["how"] == "exact"]
+
+    def of(self, names: list[str], known: str = "") -> list[str]:
+        ids = [*known.split(), *(i for x in self.elsewhere(names) for i in self.theirs.get(
+            x["form"], ())), *self.near.to(names)]
+        return [i for i in dict.fromkeys(ids) if i in self.store]
 
 
 def _by_spelling(root: Path) -> dict[str, list[str]]:
@@ -144,8 +170,11 @@ class _Near:
     def __init__(self, store: dict):
         self.of = defaultdict(set)
         for i, rec in store.items():
+            # A work is named by its author, never by a word of its title.
+            called, _, title = rec["canonical"].partition(",")
             for w in re.split(r"[^\w\u0300-\u036f’'-]+", " ".join(
-                    [rec["canonical"], rec["slug"].replace("-", " "),
+                    [called if i.startswith("source:") else f"{called} {title}",
+                     rec["slug"].replace("-", " "),
                      *(t["form"] for t in rec["aliases"])])):
                 if len(f := fold(w)) >= 4:
                     self.of[f].add(i)
@@ -483,6 +512,41 @@ def file(root: Path, paths: list[Path], by: str, round_: str = "", commit: bool 
     return {"entries": len(b.made), "spellings": len(b.added), "rulings": rep["new"],
             "there_already": rep["same"], "committed": bool(done), "also": b.also(),
             "errors": errors}
+
+
+def by_hand(root: Path, form: str, given: dict[str, str]) -> list[str]:
+    """The editor's answer to a name no entry covers: `entry` the one it belongs to, there
+    already or made now with the `name`, `inside` and `description` given, and how its lines
+    link (`auto`, everywhere where unsaid). Returns why not, or nothing once it is in."""
+    from .entity_edit import lock
+    ident = given.get("entry", "").strip()
+    if not ident:
+        return ["which entry? `class:slug`, one that is there or a new one"]
+    with lock(root):
+        b = Batch(root, [])
+        try:
+            there = E.path_for(ident, root).exists()
+        except ValueError as e:
+            return [str(e)]
+        more = {k: given[k] for k in ("name", "inside", "description") if given.get(k)}
+        if there and more:
+            return [f"{ident} is there already: its {', '.join(more)} is changed on its card"]
+        if not there:
+            inside = "within" if E.split_id(ident)[0] in E.GEO_CLASSES else "part_of"
+            b.entries = [{"entry": ident, "name": key_text(more.get("name") or form, root),
+                          inside: more.get("inside", ""),
+                          "description": key_text(more.get("description", ""), root)}]
+        b.spellings = [{"entry": ident, "spelling": key_text(form, root),
+                        "auto": given.get("auto") or "yes", "note": key_text(given.get("note", ""), root)}]
+        b.put("ed")
+        if not b.errors:
+            b.write()
+        return b.errors
+
+
+def key_text(text: str, root: Path) -> str:
+    """Words the editor typed in their own letters, each rare form as its key."""
+    return stored(text, root, E.ENTDIR)
 
 
 # --- what a coordinator reads -----------------------------------------------------------

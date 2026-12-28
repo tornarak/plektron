@@ -113,5 +113,6 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;
 {% block scripts %}
 <script>const STATE = {{ state | tojson }};</script>
 {% block page_scripts %}{% endblock %}
-<script src="{{ assets }}/js/edition.js"></script>
+{% if not static %}<script src="{{ assets }}/js/entry.js"></script>
+{% endif %}<script src="{{ assets }}/js/edition.js"></script>
 {% endblock %}

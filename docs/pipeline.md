@@ -283,8 +283,10 @@ entry).
 
 ### 8. Entries
 
-**By hand** `entity new`, then the gloss in any editor, `entity alias` and `entity locate`;
-`annotation new` for a note over a passage. **With agents**
+**By hand** `ruling edit --kind no_entry` shows each name no entry covers with the lines it
+stands on, to be given an entry there and then, and `--kind which_entry` the lines whose name
+could mean several; an entry is changed, moved or deleted in the form on its card
+(`edition serve`). `annotation new` for a note over a passage. **With agents**
 `/curate-entities`: `ruling queue --agent entry` deals out the names no entry covers and the
 lines whose name could mean several, `entity add` files what an agent makes of them, and
 `ruling review` hands it all to a coordinator. Either way a model's entry links at `#llm` until the editor

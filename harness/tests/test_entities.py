@@ -639,17 +639,8 @@ def test_a_rename_regenerates_its_pages_and_never_rewrites_one(tmp_path):
 
 
 
-def test_a_rename_may_not_cross_a_name_type(tmp_path):
-    """`place:` → `water:` is toponym to hydronym: the ref would contradict the
-    `@type` beside it on the page."""
-    entry(tmp_path, "place:markova")
-    with pytest.raises(ValueError, match="changes the class"):
-        _rename(tmp_path, "place:markova", "water:markova")
-
-
-def test_a_rename_within_one_name_type_moves_the_class(tmp_path):
-    """`place:` and `land:` are both `toponym`; point or region is the store's to say,
-    and no page asserts it."""
+def test_a_rename_may_move_the_class(tmp_path):
+    """The page's `@type` is built from the entry's class, and changes with it."""
     entry(tmp_path, "place:kamchatka")
     entry(tmp_path, "place:golyghina", extra="- within: place:kamchatka\n")
     (tmp_path / "tei").mkdir()
@@ -662,13 +653,6 @@ def test_a_rename_within_one_name_type_moves_the_class(tmp_path):
     assert "land:kamchatka" in store and "place:kamchatka" not in store
     assert store["place:golyghina"]["within"] == "land:kamchatka"
     assert E.check(tmp_path)["ok"]
-
-
-def test_a_rename_between_two_typeless_classes_is_still_refused(tmp_path):
-    """Neither class has a `@type`, and `None == None` is not "the type does not move"."""
-    entry(tmp_path, "taxon:rangifer")
-    with pytest.raises(ValueError, match="changes the class"):
-        _rename(tmp_path, "taxon:rangifer", "source:rangifer")
 
 
 def test_a_rename_onto_an_existing_id_is_refused(tmp_path):

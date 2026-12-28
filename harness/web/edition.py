@@ -2857,29 +2857,66 @@ class Ratify(BaseModel):
     id: str
 
 
-class NewEntity(BaseModel):
-    """Every field `edition_ui._new` reads must be declared: Pydantic drops what is not,
-    silently."""
-
-    id: str = ""
-    canonical: str = ""
-    aliases: list[str] = []
-    gloss: str = ""
+class Spelling(BaseModel):
+    #: The spelling as it stood in the form, by which its row is found; none for a new one.
+    was: str = ""
     form: str = ""
+    lang: str = ""
+    auto: str = "no"
+    note: str = ""
+    shared: bool = False
+
+
+class EntrySave(BaseModel):
+    """An entry's form (`entity_edit.fields`), and which entry it was opened on."""
+    id: str
+    cls: str
+    slug: str
+    name: str = ""
+    inside: str = ""
+    position: str = ""
+    description: str = ""
+    spellings: list[Spelling] = []
 
 
 @router.post("/ratify")
 @fetched
 def ratify(request: Request, body: Ratify):
     """`_ratify` *returns* `{"error": …}` for a domain refusal; `fetched` is for what
-    **raises** inside it, which `ratify.js` could not parse as an HTML traceback."""
+    **raises** inside it, which `entry.js` could not parse as an HTML traceback."""
     return ui._ratify(body.id, _root(request))
 
 
-@router.post("/entity/new")
+@router.get("/entity-form/{ident}")
+def entity_form(request: Request, ident: str):
+    """The form that takes the place of an entry's card."""
+    from .. import entity_edit as X
+    from ..entities import pointing
+    root = _root(request)
+    if (got := X.fields(ident, root)) is None:
+        raise HTTPException(404, f"no entry {ident}")
+    store = stores.load(root)
+    return templates.TemplateResponse(request, "edition/_entity_form.html", {
+        "f": got, "classes": [c for c in ENTITY_CLASSES if c != "disambig"], "review": store[ident]["review"],
+        "points": pointing(ident, root),
+        "names": sorted((i, r["canonical"]) for i, r in store.items())})
+
+
+@router.post("/entity/save")
 @fetched
-def new_entity(request: Request, body: NewEntity):
-    return ui._new(body.model_dump(), _root(request))
+def entity_save(request: Request, body: EntrySave):
+    from ..entity_edit import save
+    said = body.model_dump()
+    got = save(said.pop("id"), said, _root(request))
+    return got | ({"href": f"{_base(request)}/{addresses.entity(got['id'])}"}
+                  if got.get("id") else {})
+
+
+@router.post("/entity/delete")
+@fetched
+def entity_delete(request: Request, body: Ratify):
+    from ..entity_edit import delete
+    return delete(body.id, _root(request))
 
 
 @router.get("/static/{name}")

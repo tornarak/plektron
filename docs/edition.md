@@ -92,22 +92,17 @@ An identity is what every `@ref` holds, and every page in `tei/` is the
 generator's, so moving one costs a regeneration of the pages that hold it and no
 edit to any of them.
 
-`entity rename OLD NEW --canonical NAME` moves the file, rewrites the heading,
-and re-points every `within:` and `[[wikilink]]` in the store. Three rules in it
-are load-bearing:
+`entity rename OLD NEW --canonical NAME`, or the address in the form on an entry's card,
+moves the file and re-points all that names it: the other entries, the word cards, the notes
+and rulings of every book.
 
-- **It regenerates the pages naming the old identity, and rewrites none.**
-  Every page in `tei/` is the generator's, so an edit would only race the next
-  run; once the store has moved, `tei generate` rebuilds each page that holds the
-  old ref, and a page that cannot be rebuilt is reported still out of date.
-- **The old canonical is filed as an alias.** Not politeness:
-  `detectors.entity_forms` splits canonicals into the corpus's proper-noun
-  dictionary, so a rename that only moved the heading would take the book's own
-  spelling *out* of the dictionary and start reporting it as a transcription
-  candidate on every page that prints it. Skipped where the entry already lists
-  the form, since `parse` refuses a form listed twice.
-- **The class may not change.** That is a delete and a create — the class is
-  half the identity, so every `@ref` would mean a different thing afterwards.
+- **It builds the pages naming the old identity again, and edits none.**
+- **`--canonical` files the old name as a spelling.** `detectors.entity_forms` splits canonicals into
+  the corpus's proper-noun dictionary, so without it the book's own spelling would be
+  reported as a transcription candidate on every page that prints it.
+- **The class may change.** The generator writes a page's `<name @type>` from the entry, so
+  the pages follow. What the entry was inside is kept as `within:` or `part-of:`, whichever
+  its new class has.
 
 **The titles that moved were the ones the repo could already witness.** The
 brief was "what gets the most results today", which is a judgement, so the pass
@@ -992,8 +987,9 @@ run-in depths in small caps and italics.
 | act | who | how |
 |---|---|---|
 | propose an entry | the entry agent, or whoever else | `entity add --by model:NAME`, `entity new` |
+| write one | a human | `ruling edit`, off the names that have none; `entity new` |
 | approve one | a human | `entity approve --commit`, or the browser |
-| amend an existing entry | a human | by hand, or the browser |
+| amend, rename or delete an entry | a human | the form on its card (`edition serve`), or the file by hand |
 | name a form in any of these | whoever writes | its key, `{key}`, which is what the file keeps; a page shows the form |
 | link a form by rule | `tei generate` | `resp="#mz"`, re-derived every run |
 | rule what one occurrence names | a model, or the editor | a row of `rulings/entity_link`: `#llm` while `proposed`, `#gt` once ratified |
@@ -1253,7 +1249,7 @@ a page adds nothing of the reader's own: the head of that file lists the attribu
 it acts on, which is the contract a later edition follows. A page with no stack
 leaves the links that would open a card to their hrefs. The map is the one thing kept
 out, since it is about as large again and most pages have none: `data-atlas` on the
-pane is what imports `map.js`. `ratify.js` is the editor's and stays its own file.
+pane is what imports `map.js`. `entry.js`, which approves and changes an entry, is the editor's and in no static build.
 
 **Two orders, and a division sits in both only where something places it.** The
 scan order is the binding's; the Contents' order is the book's. A division is
@@ -2162,7 +2158,7 @@ for the live server too, so the two cannot drift into two URL schemes:
   file's own extension (`/leaf/1-361.png`, `/leaf/1-361/colour.jpg`,
   `/lexicon/…/speech.wav`), because a host types a file by its name.
 - **`app.state.static` drops what only a server answers**: the search form and
-  the ratify button. Search is a lacuna for now. The map is not among them: it
+  the buttons on an entry's card. Search is a lacuna for now. The map is not among them: it
   is composed in the page, so the build writes `/geo/atlas.json` and every shape
   it names, at the address the file's `files` map records, and no map at all.
 

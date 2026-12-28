@@ -92,6 +92,12 @@ def test_an_entry_much_like_a_name_is_offered(tmp_path):
     assert near.to(["Kolimsk"]) == ["place:kolymsk"] and near.to(["Yakutsk"]) == []
 
 
+def test_a_work_is_like_its_authors_name_and_not_like_its_title():
+    near = B._Near({"source:crantz-1820": {"canonical": "Crantz, History of Greenland",
+                                           "slug": "crantz-1820", "aliases": []}})
+    assert near.to(["Krantz"]) == ["source:crantz-1820"] and near.to(["Greenland"]) == []
+
+
 def test_names_the_dictionary_ties_go_to_one_agent():
     row = {"spellings": "", "entries": "", "ties": [], "means": ""}
     rows_ = [{**row, "form": "Uwelen", "means": "black earth"}, {**row, "form": "Gambell"},

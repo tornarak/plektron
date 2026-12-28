@@ -70,12 +70,14 @@ CASES = [
          {"table": "language", "row": "ke'let", "set": {"lang": "ckt", "note": "x"}}],
       "dismiss": [{"table": "language", "row": "ke'let"}]},
      ("kind", "table", "row", "answers", "dismiss")),
-    # static/js/ratify.js.
+    # static/js/entry.js.
     ("edition /ratify", E.Ratify, {"id": "place:markova"}, ("id",)),
-    # No JS posts this one today; the fields are `edition_ui._new`'s.
-    ("edition /entity/new", E.NewEntity,
-     {"id": "place:x", "canonical": "X", "aliases": ["X"]},
-     ("id", "canonical", "aliases")),
+    ("edition /entity/save", E.EntrySave,
+     {"id": "place:markova", "cls": "place", "slug": "markova", "name": "Markova",
+      "inside": "", "position": "", "description": "", "spellings": [
+          {"was": "Markova", "form": "Markova", "lang": "", "auto": "yes", "note": "",
+           "shared": False}]},
+     ("id", "cls", "slug", "name", "inside", "position", "description", "spellings")),
 ]
 
 

@@ -102,8 +102,7 @@ def apparatus_mentions(store: dict) -> list[dict]:
 #: Four geographical classes: `place:` a terrestrial **point**, `land:` a terrestrial
 #: **region**, `river:` a watercourse and the basin it drains, `water:` a body of standing
 #: or open water. `land:` shares `place:`'s `@type`, and `river:` `water:`'s, since point
-#: or region is the store's fact and never the page's. So `entity rename` may move an
-#: entry within a pair, and refuses `place:` → `water:`, which would contradict the page.
+#: or region is the store's fact and never the page's.
 ENTITY_CLASSES = {
     "person": "anthroponym",
     "people": "ethnonym",
@@ -950,12 +949,15 @@ def _card_forms(table: str, at: str) -> list[dict]:
 
 
 @names.one_look()
-def cards(root: Path = Path(".")) -> dict[str, dict]:
-    """Every authored card, `{id: card}`, from `edition/entities/disambig/`."""
+def cards(root: Path = Path("."), would: dict[Path, str | None] | None = None
+          ) -> dict[str, dict]:
+    """Every authored card, `{id: card}`, from `edition/entities/disambig/`. `would` is
+    `check`'s."""
     d = ent_dir(root) / DISAMBIG
     out: dict[str, dict] = {}
     for p in sorted(d.glob("*.md")) if d.is_dir() else []:
-        card = parse_card(p.read_text(encoding="utf-8"), where=str(p), root=root)
+        card = parse_card((would or {}).get(p) or p.read_text(encoding="utf-8"),
+                          where=str(p), root=root)
         out[card["id"]] = {**card, "path": str(p), "stem": p.stem}
     return out
 
@@ -1230,7 +1232,13 @@ def _widen(text: str, start: int, floor: int, leads: list[str]) -> int:
     return best
 
 
-def match(text: str, idx: dict[str, list[dict]]) -> list[dict]:
+def matcher(idx: dict[str, list[dict]]) -> tuple:
+    """What `match` looks for, made once by whoever has a whole book to look through."""
+    return _matcher(tuple(sorted(idx)), tuple(sorted(f for f, cs in idx.items()
+                                                     if is_russian(cs))))
+
+
+def match(text: str, idx: dict[str, list[dict]], made: tuple = ()) -> list[dict]:
     """Every alias hit in `text`, non-overlapping, longest-first.
 
     Returns `{start, end, text, form, ids, auto, hyphenated, approved}` per hit,
@@ -1253,8 +1261,7 @@ def match(text: str, idx: dict[str, list[dict]]) -> list[dict]:
     text = unicodedata.normalize("NFD", text)
     # `dehyphenated` is only consulted when the spelling reaches no variant, so an alias
     # that carries its own hyphen (`Sredne-Kolymsk`) resolves as itself.
-    pat, variants, dehyphenated = _matcher(
-        tuple(sorted(idx)), tuple(sorted(f for f, cs in idx.items() if is_russian(cs))))
+    pat, variants, dehyphenated = made or matcher(idx)
     if pat is None:
         return []
     out = []
@@ -1665,7 +1672,7 @@ def check(root: Path = Path("."), tick: Callable | None = None,
     # spelling, and a casefold variant on a non-member's table is a sense the card leaves
     # out.
     try:
-        authored = cards(root)
+        authored = cards(root, would)
     except (Malformed, names.Unnamed) as e:
         errors.append(str(e))
         authored = {}

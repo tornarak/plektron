@@ -121,7 +121,10 @@ function noted(c, answers) {
 }
 function press(c, b) {
   const a = {table: b.dataset.table, row: b.dataset.row, set: JSON.parse(b.dataset.set)};
-  const rest = said(c).filter(x => x.table !== a.table || x.row !== a.row);
+  const all_ = said(c), same = x => x.table === a.table && x.row === a.row;
+  // An entry is pressed with how its lines link, which is typed beside it.
+  if (a.table === 'entry') a.set = {...all_.find(same)?.set, ...a.set};
+  const rest = all_.filter(x => !same(x) && (x.table !== 'entry' || a.set.entity !== 'none'));
   for (const x of all('[data-answer]', c)) x.classList.toggle('on', x === b);
   send(c, {answers: noted(c, [...rest, a])});
 }
@@ -206,7 +209,7 @@ function more(s) {
       s.dataset.next = in_.length ? +in_.at(-1).dataset.n + 1 : counts[k];
       steady(() => s.querySelector('.lines').append(...in_));
       for (const c of in_) {
-        for (const t of boxes(c)) { t.value = t.dataset.text; grow(t); }
+        for (const t of boxes(c)) { t.value = t.dataset.text; if (t.matches('textarea')) grow(t); }
         note(c).value = '';
         where(c);
       }
@@ -367,7 +370,7 @@ document.addEventListener('focusin', e => {
   if (c && c !== at) { at = c; draw(); }
 });
 document.addEventListener('input', e => {
-  if (e.target.tagName === 'TEXTAREA') grow(e.target);
+  if (e.target.matches('textarea')) grow(e.target);
   if (e.target.closest('.card')) draw();
 });
 document.addEventListener('click', e => {
@@ -404,6 +407,7 @@ addEventListener('keydown', e => {
   }
   if (e.key === 'Escape' && offered) { stop(); getSelection().removeAllRanges(); withdraw(); return; }
   if (e.shiftKey) return;
+  if (el.matches('input[list]') && /^Arrow/.test(e.key)) return;   // its own list of entries
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { stop(); move(e.key === 'ArrowDown' ? 1 : -1); return; }
   if (e.key !== 'Enter' || el.closest('button, a, summary')) return;
   stop(); enter();

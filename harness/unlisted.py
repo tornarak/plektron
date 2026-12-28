@@ -245,11 +245,12 @@ def unlisted(root: Path, refs: list[str] | None = None) -> list[dict]:
     entries: dict[str, set[str]] = defaultdict(set)
     printed: dict[str, str] = {}            # another book's spelling, as this one prints it
     where: dict[str, list[tuple[Block, int]]] = defaultdict(list)
+    ours, theirs = entities.matcher(idx), entities.matcher(others)
     for b in asked:
         for m in _WORD.finditer(b.text):
             where[_core(m.group())].append((b, m.start()))
-        hits = [(h["start"], h["end"]) for h in entities.match(b.text, idx)]
-        for h in entities.match(b.text, others):
+        hits = [(h["start"], h["end"]) for h in entities.match(b.text, idx, ours)]
+        for h in entities.match(b.text, others, theirs):
             if h["form"][:1].isupper() and h["text"][:1].islower() \
                     and {entities.split_id(i)[0] for i in h["ids"]} <= _PROPER:
                 continue                    # `Сухая`, a river there and "dry" here

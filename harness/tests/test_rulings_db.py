@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from harness import rulings
+from harness import rulings, text
 from harness import rulings_db as db
 from harness.cli import main
 from harness.names import key_of
@@ -1016,3 +1016,29 @@ def test_what_cannot_be_the_same_word_is_refused(pair, capsys):
     capsys.readouterr()
     assert run(book, "withdraw", "dictionary", "ke'let", "--by", A, "--commit") == 1
     assert "the same word as another" in capsys.readouterr().out
+
+
+def test_a_held_text_is_let_go_when_every_thread_has_left_it(book):
+    """Two requests of one screen overlap: the first in is the first out."""
+    assert add(book, UWELEN) == 0
+    first, second = text.held(), text.held()
+    first.__enter__()
+    second.__enter__()
+    assert len(rulings.languages(book)) == 1
+    first.__exit__(None, None, None)
+    elsewhere(book, "x")
+    assert len(rulings.languages(book)) == 1
+    second.__exit__(None, None, None)
+    assert len(rulings.languages(book)) == 2
+
+
+def test_a_rename_is_seen_by_the_run_that_made_it(tmp_path):
+    root = made(tmp_path)
+    line = text.book(root).lines("1-021")[0]["line_id"]
+    assert run(root, "add", batch(root, "| line | form | entity | note |\n"
+                                        f"| {line} | {{Uwe'len}} | none | |"),
+               "--by", A, "--commit") == 0
+    with db.pinned():
+        assert [r["entity"] for r in db.read(root, "entity_link")] == ["none"]
+        assert db.renamed(root, "none", "place:uelen") == 1
+        assert [r["entity"] for r in db.read(root, "entity_link")] == ["place:uelen"]

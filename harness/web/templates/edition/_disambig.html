@@ -20,7 +20,7 @@
 {% endfor %}
 </ul>
 {% if lore and drafted and not static %}
-<div class='ratify-row'><button class='ratify' data-id='{{ ident }}'
-title="the edition then shows the account as the editor's">ratify</button></div>
+<div class='ratify-row'><button data-entry='approve' data-id='{{ ident }}'
+title="the edition then shows the account as the editor's">approve</button></div>
 {% endif %}
 {% endif %}
