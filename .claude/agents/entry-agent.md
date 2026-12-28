@@ -64,11 +64,14 @@ a reader knows what they are, and the book has nothing to add. This comes before
 - **A place of the region**, even where the book says no more than its name.
 - **A people** the book describes. A clan, a census group or an old traveller's name for a
   tribe that is only mentioned earns none: *Onkilon*, *the Erri Group*.
-- **A person the book tells of**: who travelled, collected, held office, talked with the
-  author. **Never one it only cites.** `Wrangell, p. 338` is the book; `in conversation with
-  Wrangell` is the man. One said in passing, with nothing told of them, earns none.
+- **A person** of one of two sorts. A **historical figure of note**, even named once: *Yermak*
+  is as far as that goes. Or someone the book **comes back to**, in several chapters or in
+  another book of the author's: *Kuvar*, *Ainanwat*. The merchant, priest or Cossack of one
+  anecdote earns none, nor does a go-between thanked once. **Never one it only cites**:
+  `Wrangell, p. 338` is the book; `in conversation with Wrangell` is the man.
 - **A character of a tale** earns none, nor does the reindeer or dog a tale names. A spirit
-  or god the people believe in, and that the book describes, does (`being:`).
+  or god with a name of its own, that the people believe in and the book describes, does
+  (`being:`). A sort of *kele* does not: *Disease-Spirits* are just kele.
 - **A work the book cites** (`source:`).
 - **An animal or plant** the book names by a Latin name or by its own ordinary word.
 - **A star or constellation**, an **institution** or **expedition** the book tells of.
