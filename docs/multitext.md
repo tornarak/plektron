@@ -568,8 +568,8 @@ human Save over it would be a stamp and not a check (`docs/decisions.md`,
 page and run that sets English, and the text's index, carry the editor's
 disclaimer (2026-12-01): "This translation was done by Claude Opus 5.5 and
 orchestrated by an individual with no working knowledge of Russian or Chukchi.
-Please consult the original scan if anything looks off!" The model's name is
-filled from the store's own `producer` records, never typed
+Please consult the original scan if anything looks off!" The models' names are
+filled from what each block says of who made it, never typed
 (`translation.disclaimer_models`).
 
 **A unit is a block, keyed by its source text.** Each `<p>`, `<note>` and smaller
@@ -579,8 +579,8 @@ filed under the digest of its letters **as printed** (`translation.key`: the blo
 without nested notes, labels and comments, NFD, spaces and hyphens left out). The
 view finds the English by the same digest. A corrected `gt/ocr/` line, once the page
 is regenerated, changes it, and the English made from the old words stops matching:
-the block shows its Russian, marked untranslated, and `translation pending` lists it
-again. **A translation can fail, but it cannot go stale in front of a reader.** Two
+the block shows its Russian, marked untranslated, and `translation open` lists it,
+with the old English kept beside it for whoever makes the new. **A translation can fail, but it cannot go stale in front of a reader.** Two
 changes leave it up, because neither changes what the page prints: settling a
 line-end hyphen, and an erratum. The text reads the correction; the reader of the
 English is shown the misprint too, in the same lettered note, its marker at the end of
@@ -589,8 +589,8 @@ the paragraph (the editor, 2026-12-26).
 **Native forms are the one thing the gate reads in the English.** Every form in
 a unit's source (an inventory glyph as notation, or the page reader's `native`
 list) must stand in its English verbatim, a form with a Russian ending after `’`
-by its stem. A translator writes none: `units` gives each form as `{key}`, the draft
-keeps it so, and `translation put` sets the form. Respelling one would carry a model's spelling of a Tier-1 form into
+by its stem. An agent writes none: it is given each form as `{key}`, keeps it so, and
+`translation put` sets the form. Respelling one would carry a model's spelling of a Tier-1 form into
 the served edition. A gloss the Russian does not give is the contract's to
 forbid, since no rule can see one.
 
@@ -604,14 +604,11 @@ Bogoras sets a whole tale as one block, and English set that way was hard to
 read. A unit of prose may carry blank lines where the translator breaks it, and
 the view sets each as a paragraph, the first keeping the printed block's indent
 class. The source is untouched, so the digest and the toggle are too. The gate
-holds a break to a block of prose and to the end of a sentence. A pass that
-paragraphs English already made is gated by `translation check --breaks-only
-REV`: the same words as at REV, whitespace aside, so a pass that may only add
-breaks can be held to that without reading the Russian.
+holds a break to a block of prose and to the end of a sentence.
 
 **The English carries the source's links; it is never matched itself** (the
 editor, 2026-12-24). Each `<rs ref>` in a source block is a mention
-(`translation.mentions`), listed in `translation units`, and the English marks
+(`translation.mentions`), listed for whoever translates it, and the English marks
 where each lands: `{{таньгинскій|the Taˊn˙ñɪn lad}}`, the printed words, then
 the English. The view links the English words to the identity and rank the
 source's span holds now (`Renderer._english_links`), so a link is found once, in
@@ -623,8 +620,8 @@ translator's wording happened to hit one: "Tangi" linked, and "the Taˊn˙ñɪn 
 did not. The table now says only how a word is spelled in English. **Keyed by the
 printed words, not by position**, so a mention gained or lost elsewhere moves no
 other marker. The gate fails a mention the English does not mark: an alias added
-after the English was made leaves it behind its source, and the fix is a pass that
-only places markers, gated by `translation check --marks-only REV`. Every other
+after the English was made leaves it behind its source, which is the point of the
+check. `translation mark` places one without touching a word. Every other
 check, and an editor's note's phrase, reads the English with its markers reduced
 to their words (`translation.unmark`, `end_of`).
 
@@ -632,9 +629,34 @@ to their words (`translation.unmark`, `end_of`).
 English and hides its source as `.src` until the reader asks (`Аа`, stored like
 the reader view). A block with no English is never hidden.
 
-The contract is `.claude/agents/translator.md`, dispatch is
-`.claude/skills/translate-materials/`, and the verbs are `translation units`,
-`pending`, `put` and `check`.
+**Two passes, and the second is an edit** (the editor, 2026-12-28). The first
+English followed the Russian's word order, which in Section I is the Chukchi's.
+The `english-editor` works from the English, as an editor of an English book
+would, and opens the source only for a sentence it cannot follow. It is not a
+check of the translation: "the chance of the English being nonsense is
+infinitesimal". A coordinator reads its tale beside the old wording and takes
+back what alters the story. Each block says who did which: `by`, `edited`,
+`review`, a block's own and not a page's, since one is redone without the rest.
+
+**What holds for one book is not in the agents.** They are any text's. How this
+one sounds, spells names and refers is `config/translating.md`, and how a word
+that comes back is put is a row of the dictionary (`harness/english_words.py`),
+handed out with the batches whose Russian has the word, in any ending. Such a row
+is of the text's own prose: no language is ruled for it, and it links nothing.
+The agents never open *The Chukchee*; whoever coordinates puts its word for a
+thing in the row.
+
+**The batch is a tale**, with its title and its footnotes
+(`harness/english_rounds.py`). Cut mid-text, one story goes to two translators,
+who render its terms and its voice two ways. A long one is parted only at a
+numeral the print sets.
+
+`harness/english.py` is the one writer. It judges a block by itself, so one
+refused holds up no other, and nobody but the editor rewords what the editor
+worded: where such a block's source is corrected, the new English shows, and the
+editor's is kept for `translation open --kind yours`. The agents' contracts are
+`.claude/agents/translator.md` and `.claude/agents/english-editor.md`, dispatch
+`.claude/skills/translate/`.
 
 ## Waits on the editor
 

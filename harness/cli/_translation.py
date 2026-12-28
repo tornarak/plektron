@@ -1,213 +1,319 @@
-"""`harness translation` — the edition's English translation of a text whose prose
-is not English: the translator's input, the work still to do, and the gate.
+"""`harness translation` — a book's English, for a text whose prose is not English: what is
+left to do on it, the agents' rounds, and the gate.
 
-The group's domain is `edition/translations/` (`harness/translation.py`). Nothing
-but `put` writes it, from a translator's draft, and `check` is the gate.
+The group's domain is `edition/translations/` (`harness/translation.py`), which only
+`harness/english.py` writes. A round of agents is `harness/english_rounds.py`'s.
 """
 from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import click
 
 from .. import translation
 from ..parallel import ptrack
 from ..render import progress
 from ._common import action, arg, group, opt, out, page_refs, refs_arg
 
+AGENTS = ("translator", "english-editor")
+KINDS = ("title", "missing", "changed", "name", "doubt", "source", "unedited", "unread", "yours")
+DISPATCH = Path(".claude/skills/translate/dispatch.md")
+
 
 def register(cli):
-    g = group(cli, "translation", "the English translation of a non-English "
-              "text: the translator's input, what is left to translate, and the "
-              "gate on edition/translations/")
+    g = group(cli, "translation", "a book's English, where its prose is another language: "
+              "what is left to do, and the rounds of agents who translate and edit it",
+              sections=("The pass", "By hand", "The gate"))
+    commit = lambda p, what: opt(p, "--commit", is_flag=True, help=f"{what}; report otherwise")
+    by = lambda p, what: opt(p, "--by", required=True, metavar="WHO", help=what)
+    block = "BLOCK: PP-NNN.N, as `translation open` names it."
 
-    p = action(g, "units", run_units,
-               help="the translator's input: each translatable block of a page's "
-               "TEI as `src` (the digest the English is filed under), `kind`, "
-               "`text` with the printed line breaks, and `native` — the forms "
-               "that must reach the English verbatim. The page's last unit before "
-               "and first after are its neighbours' (`context`), for the sense of "
-               "a block the page seam cuts")
-    refs_arg(p, all_="every page in tei/")
+    p = action(g, "open", run_open, section="The pass",
+               help="what is left to do on the English, counted by kind: titles and blocks "
+               "with none, blocks whose source was corrected since, names not marked, "
+               "doubts, what looks wrong with the source, English nobody has edited, edits "
+               "nobody has read over, and new English for a block the editor had worded. "
+               "With --kind, each by its block. Always exits 0")
+    refs_arg(p, all_="every page with a text, and the Contents' titles")
+    opt(p, "--kind", type=click.Choice(KINDS), default=None, help="list this kind [counts]")
 
-    p = action(g, "pending", run_pending,
-               help="the pages with units not yet translated or translated from "
-               "text since changed, as runs of consecutive pages — what a batch of "
-               "translators is dispatched over. Measurement: always exit 0, and "
-               "writes nothing")
-    refs_arg(p, all_="every page in tei/")
+    p = action(g, "queue", run_queue, section="The pass",
+               help="cut the open work on these pages into batches for a new round, each one "
+               "or more whole tales, and print the prompt to send to each agent. A tale "
+               "longer than an agent reads at once is split where the print numbers its "
+               "parts, and nowhere else. The English editor gets a tale once all of it is "
+               "translated. A tale another round has out is left to it, and any number of "
+               "rounds may run at once. Report by default"
+               "\n\nROUND: a name for the round, new to this book.")
+    arg(p, "round_", metavar="ROUND")
+    refs_arg(p, all_="the whole book")
+    opt(p, "--agent", type=click.Choice(AGENTS), required=True, help="who the round is for")
+    opt(p, "--tale", "tales", multiple=True, metavar="ID",
+        help="only this text, by its id in edition/toc.json; may be given several times "
+        "[every one on the pages]")
+    by(p, "what the agents run on, `model:NAME`")
+    commit(p, "queue the round")
 
-    p = action(g, "check", run_check,
-               help="the gate on edition/translations/. Exit 1 on any error: a "
-               "file that is not NFD, a resp other than #llm, a producer not "
-               "recorded, an empty unit, a native form in the source missing "
-               "from the English verbatim, or an entity mention of the source "
-               "the English does not mark. Units translated from text since "
-               "changed (`stale`) and units still to do (`missing`) are counted, "
+    p = action(g, "claim", run_claim, section="The pass",
+               help="an agent's: take the round's next batch, write out what there is to read, "
+               "and name the file to write the answer in. Exit 1 when every batch is taken")
+    arg(p, "round_", metavar="ROUND")
+
+    p = action(g, "put", run_put, section="The pass",
+               help="an agent's: take its answer in, block by block. A block that fails the "
+               "gate is refused with its reasons and holds up no other; the same file, set "
+               "right, is put again. Exit 1 while a block is refused or has no answer. "
+               "Report by default"
+               "\n\nBATCH: as `translation claim` named it.")
+    arg(p, "round_", metavar="ROUND")
+    arg(p, "batch", metavar="BATCH")
+    commit(p, "write edition/translations/")
+
+    p = action(g, "reconcile", run_reconcile, section="The pass",
+               help="what came back of a round: each batch waiting, out with an agent or back, "
+               "what of it has no answer, and how many edited blocks nobody has read over. "
+               "Bare, every round. Exit 1 while any of that is left")
+    arg(p, "round_", required=False, metavar="[ROUND]")
+    opt(p, "--release", is_flag=True,
+        help="offer again each batch that was taken and has not come back, once its agent is "
+        "known to be gone")
+    commit(p, "release them")
+
+    p = action(g, "review", run_review, section="The pass",
+               help="a coordinator's reading of an English editor's round. Bare, writes out "
+               "the next batch nobody has read over, the old wording above the new. With "
+               "--answers, takes in what the coordinator says of a batch: `@right`, `@was` "
+               "to put the old wording back, or the words set right, under each block's "
+               "heading. A block nobody names stays unread. Never run by a dispatched agent")
+    arg(p, "round_", metavar="ROUND")
+    by(p, "who is reading, `model:NAME`. Nobody is handed what they edited")
+    opt(p, "--answers", nargs=2, default=None, metavar="BATCH FILE",
+        help="what they say of a batch's blocks [none]")
+    commit(p, "write the answers")
+
+    p = action(g, "mark", run_mark, section="By hand",
+               help="say which English words stand for a name of the source, so that they "
+               "carry its link. The words are left as they are. Report by default"
+               f"\n\n{block}")
+    arg(p, "block", metavar="BLOCK")
+    arg(p, "printed", metavar="PRINTED")
+    arg(p, "words", metavar="WORDS")
+    by(p, "`ed`, or `model:NAME`")
+    commit(p, "write the mark")
+
+    p = action(g, "word", run_word, section="By hand",
+               help="the dictionary's English for a word of the text's own prose, in whatever "
+               "ending it is given; with ENGLISH, propose it where the dictionary has none, "
+               "and give back the row there is where it has one. Exit 1 where there is none "
+               "and none is proposed. Report by default")
+    arg(p, "word", metavar="WORD")
+    arg(p, "english", required=False, default="", metavar="[ENGLISH]")
+    opt(p, "--by", default="", metavar="WHO", help="who proposes it: `ed`, or `model:NAME`")
+    commit(p, "write the row")
+
+    p = action(g, "note", run_note, section="By hand",
+               help="add an editor's note to one block's English, inline after a phrase of it, "
+               "in the rulings database: `ratified` as `ed`, `proposed` as a model. The "
+               "translation file is untouched, so no revision of the English drops the note. "
+               f"Report by default\n\n{block}")
+    arg(p, "block", metavar="BLOCK")
+    opt(p, "--after", default="", metavar="TEXT",
+        help="the English the note follows; it must be in the block's English now "
+             "[the block's end]")
+    opt(p, "--note", "text", required=True, metavar="TEXT", help="the note's words")
+    by(p, "`ed` for the editor's own, or `model:NAME` for a model's draft")
+    commit(p, "write the row")
+
+    p = action(g, "check", run_check, section="The gate",
+               help="the gate on edition/translations/. Exit 1 on any error: a file that is "
+               "not NFD, a resp other than #llm, a block that does not say who made it, an "
+               "empty one, a native form in the source missing from the English verbatim, or "
+               "a name of the source the English does not mark. Blocks translated from text "
+               "since changed (`stale`) and blocks still to do (`missing`) are counted, "
                "never failed")
     refs_arg(p, all_="every page in tei/")
-    opt(p, "--breaks-only", "breaks_only", metavar="REV", default=None,
-        help="the gate on a pass that only paragraphs: every unit's English must "
-        "have the same words as at commit REV, whitespace aside, and no unit may "
-        "be added or dropped")
-    opt(p, "--marks-only", "marks_only", metavar="REV", default=None,
-        help="the gate on a pass that only places entity markers: every unit's "
-        "English must have the same words as at commit REV with its markers "
-        "reduced to their English, and no unit may be added or dropped")
-
-    p = action(g, "put", run_put,
-               help="install a page's draft, review/PP-NNN/translation.json, in "
-               "edition/translations/: each `{key}` in it made the form it names, then "
-               "the gate `translation check` runs. Exit 1, and nothing written for that "
-               "page, on a form typed outright, a name that reaches nothing or any "
-               "error of the gate. The draft is removed once installed. Report by "
-               "default")
-    refs_arg(p)
-    opt(p, "--commit", is_flag=True, help="write edition/translations/; report otherwise")
-    opt(p, "--breaks-only", "breaks_only", metavar="REV", default=None,
-        help="install only if every unit has the same words as at commit REV, "
-        "whitespace aside")
-    opt(p, "--marks-only", "marks_only", metavar="REV", default=None,
-        help="the same, with entity markers reduced to their English on both sides")
-
-    p = action(g, "note", run_note,
-               help="add an editor's note to one unit's English, inline after a "
-               "phrase of it, in the rulings database: `ratified` as `ed`, "
-               "`proposed` as a model. The translation file is untouched, so no "
-               "revision of the English drops the note. Report by default")
-    arg(p, "ref", metavar="PP-NNN")
-    opt(p, "--unit", "src", required=True, metavar="SRC",
-        help="the unit's digest, as `translation units` gives it")
-    opt(p, "--after", default="", metavar="TEXT",
-        help="the English the note follows; it must be in the unit's English now "
-             "[the unit's end]")
-    opt(p, "--note", "text", required=True, metavar="TEXT", help="the note's words")
-    opt(p, "--by", required=True, metavar="WHO",
-        help="`ed` for the editor's own, or `model:NAME` for a model's draft")
-    opt(p, "--commit", is_flag=True,
-        help="write the row; report otherwise")
 
 
 def _pages(a) -> list[str]:
-    from ..paths import all_refs
-    refs = page_refs(a)
-    if refs:
-        return refs
-    return sorted(all_refs(a.root, "tei"))
+    from ..english_rounds import pages
+    return page_refs(a) or pages(a.root)
 
 
-def _checked(a, refs: list[str], what: str, rev: str | None = None,
-             marks_only: bool = False) -> list[dict]:
-    with progress(what) as tick:
-        return [translation.check(
-                    a.root, ref, rev=rev or "",
-                    before=translation.at_revision(a.root, ref, rev) if rev else None,
-                    marks_only=marks_only)
-                for ref in ptrack(refs, tick)]
+def _maker(by: str, ed: bool = True) -> str:
+    from ..rulings_db import MAKER
+    if not MAKER.fullmatch(by) or (by == "ed" and not ed):
+        raise click.UsageError(f"--by {by!r}: " + ("`ed`, or " if ed else "") + "`model:NAME`")
+    return by
 
 
-def _verified(root, rev: str, flag: str = "--breaks-only") -> str:
-    """`rev`, once git has said it names a commit; else a usage error, so a typo
-    is not reported as every unit of every page changed."""
-    import subprocess
-
-    import click
-
-    r = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "--quiet",
-                        f"{rev}^{{commit}}"], capture_output=True, text=True)
-    if r.returncode != 0:
-        raise click.BadParameter(f"{rev!r} names no commit", param_hint=flag)
-    return rev
-
-
-def run_units(a) -> int:
-    from ..web.stores import in_reading_order
-
-    refs = _pages(a)
-    order = in_reading_order(a.root)
-    rows = []
-    with progress("reading") as tick:
-        for ref in ptrack(refs, tick):
-            rows += _units_of(a, ref, order)
-    out(a, rows)
+def run_open(a) -> int:
+    from ..english_rounds import KINDS as WHAT
+    from ..english_rounds import left
+    with progress("looking") as tick:
+        got = left(a.root, _pages(a), tick)
+    if a.kind:
+        out(a, got[a.kind], name=a.kind)
+    else:
+        out(a, [{"kind": k, "open": len(v), "what": WHAT[k]} for k, v in got.items()])
     return 0
 
 
-def _units_of(a, ref: str, order: list[str]) -> list[dict]:
-    """One page's units, between its neighbours' edge units as `context`."""
-    i = order.index(ref) if ref in order else -1
-    prev_ = translation.units(a.root, order[i - 1]) if i > 0 else []
-    next_ = translation.units(a.root, order[i + 1]) if 0 <= i < len(order) - 1 else []
-    rows = []
-    if prev_:
-        rows.append({"ref": order[i - 1], "role": "context", **_row(a.root, prev_[-1])})
-    rows += [{"ref": ref, "role": "translate", **_row(a.root, u)}
-             for u in translation.units(a.root, ref)]
-    if next_:
-        rows.append({"ref": order[i + 1], "role": "context", **_row(a.root, next_[0])})
-    return rows
-
-
-def _row(root, u: dict) -> dict:
-    # `mentions`: the printed words of each entity link the source carries, in
-    # order, ` | ` between them, each to be marked `{{words|English}}`. Forms stand as
-    # `{key}`, which is what the English takes; `native` says which form each is.
-    from ..names import key_of, keyed
-    return {"src": u["src"], "kind": u["kind"], "text": keyed(u["text"], root),
-            "native": ", ".join(f"{f} {{{key_of(f, root)}}}" for f in u["native"]),
-            "mentions": " | ".join(keyed(m, root) for m in u.get("mentions", []))}
-
-
-def run_pending(a) -> int:
-    from ..refs import parse_ref
-
-    rows = [r for r in _checked(a, _pages(a), "measuring")
-            if r["missing"] or r["stale"]]
-    runs, cur = [], []
-    for r in rows:
-        if cur and (parse_ref(r["ref"])[0] != parse_ref(cur[-1]["ref"])[0]
-                    or parse_ref(r["ref"])[1] - parse_ref(cur[-1]["ref"])[1] > 2):
-            runs.append(cur)
-            cur = []
-        cur.append(r)
-    if cur:
-        runs.append(cur)
-    out(a, [{"first": run[0]["ref"], "last": run[-1]["ref"], "pages": len(run),
-             "missing": sum(r["missing"] for r in run),
-             "stale": sum(r["stale"] for r in run),
-             "refs": " ".join(r["ref"] for r in run)} for run in runs])
+def run_queue(a) -> int:
+    from .. import english_rounds as R
+    _maker(a.by, ed=False)
+    try:
+        if (R.folder(a.root, a.round_) / "queue.json").exists():
+            raise R.NoRound(f"round {a.round_} is queued already: name another")
+        with progress("cutting") as tick:
+            got = R.cut(a.root, a.round_, _pages(a), a.agent, a.by, set(a.tales) or None, tick)
+        out(a, [{"batch": b["id"], "tales": " ".join(t["tale"] for t in b["tales"]),
+                 "blocks": len(b["asks"]), "letters": b["letters"]} for b in got["batches"]],
+            name="batches")
+        if got["untranslated"]:
+            click.echo(f"{len(got['untranslated'])} tale(s) not all in English yet: the "
+                       "translators go first", err=True)
+        if got["elsewhere"]:
+            click.echo(f"{got['elsewhere']} tale(s) another round has out", err=True)
+        if a.commit and got["batches"]:
+            R.queue(a.root, got)
+            _prompt(a, len(got["batches"]))
+    except R.NoRound as e:
+        raise click.ClickException(str(e)) from None
     return 0
 
 
-def _pass_rev(a) -> str | None:
-    """The commit a pass that only paragraphs or marks is held to, or None."""
-    import click
-    if a.breaks_only and a.marks_only:
-        raise click.UsageError("--breaks-only and --marks-only are two passes; name one")
-    return (_verified(a.root, a.breaks_only) if a.breaks_only else
-            _verified(a.root, a.marks_only, "--marks-only") if a.marks_only else None)
+def _prompt(a, n: int) -> None:
+    """What to send, on stderr: the same words to every agent of the round."""
+    from ..dispatch import repo_root, template
+    text = template(repo_root(), (f"<!-- CLAIM:{a.agent} -->", f"<!-- /CLAIM:{a.agent} -->"),
+                    DISPATCH).format(root=Path(a.root).resolve(), round=a.round_)
+    click.echo(f"\nTo each of {n} `{a.agent}`(s), unedited:\n\n{text}", err=True)
+
+
+def run_claim(a) -> int:
+    from .. import english_rounds as R
+    from ..layout import repo_root
+    try:
+        got = R.claim(a.root, a.round_, repo_root())
+    except R.NoRound as e:
+        raise click.ClickException(str(e)) from None
+    if got is None:
+        click.echo("every batch of the round is taken", err=True)
+        return 1
+    out(a, {**got, "conventions": " ".join(str(p) for p in conventions(a.root))})
+    print(f"Put it: uv run harness translation put {a.round_} {got['batch']} --root "
+          f"{Path(a.root).resolve()}", file=sys.stderr)
+    return 0
+
+
+def conventions(root: Path) -> list[Path]:
+    """Where the workspace and the text say how it is put into English."""
+    from ..layout import workspace_root
+    at = [r / "config" / "translating.md" for r in (workspace_root(root), Path(root)) if r]
+    return [p.resolve() for p in at if p.exists()]
 
 
 def run_put(a) -> int:
-    rev = _pass_rev(a)
-    with progress("installing") as tick:
-        rows = [translation.put(
-                    a.root, ref, a.commit, rev=rev or "", marks_only=bool(a.marks_only),
-                    before=translation.at_revision(a.root, ref, rev) if rev else None)
-                for ref in ptrack(page_refs(a), tick)]
-    out(a, [{**r, "unprinted": len(r["unprinted"]), "errors": len(r["errors"])}
-            for r in rows], name="pages")
-    if said := [{"ref": r["ref"], "form": f} for r in rows for f in r["unprinted"]]:
-        out(a, said, name="unprinted", heading=True)
-    if bad := [{"ref": r["ref"], "error": e} for r in rows for e in r["errors"]]:
-        out(a, bad, name="errors", heading=True)
-    return 1 if bad else 0
+    from .. import english_rounds as R
+    from ..layout import repo_root
+    p = repo_root() / R.answer(a.round_, a.batch)
+    if not p.exists():
+        raise click.ClickException(f"no {p}: the answer is written there")
+    try:
+        got = R.put(a.root, a.round_, a.batch, p.read_text(encoding="utf-8"), a.commit)
+    except R.NoRound as e:
+        raise click.ClickException(str(e)) from None
+    return _said(a, got)
+
+
+def _said(a, got: dict) -> int:
+    out(a, {"filed" if got["committed"] else "would_file": len(got["filed"]),
+            "refused": len({r["at"] for r in got["refused"]}), "no_answer": len(got["silent"])})
+    if got["refused"]:
+        out(a, got["refused"], name="refused", heading=True)
+    if got["silent"]:
+        out(a, [{"at": h} for h in got["silent"]], name="no_answer", heading=True)
+    return 1 if got["refused"] or got["silent"] else 0
+
+
+def run_reconcile(a) -> int:
+    from .. import english_rounds as R
+    try:
+        rounds = [a.round_] if a.round_ else R.here(a.root)
+        rows = [{"round": r, **row} for r in rounds for row in R.reconcile(a.root, r)]
+        if a.release:
+            if not a.round_:
+                raise click.UsageError("--release: name the round")
+            gone = [r["batch"] for r in rows if r["state"] == "out"]
+            if a.commit:
+                gone = R.release(a.root, a.round_)
+            out(a, [{"batch": b, "offered_again": a.commit} for b in gone])
+            return 0
+    except R.NoRound as e:
+        raise click.ClickException(str(e)) from None
+    out(a, rows)
+    return 1 if any(r["state"] == "out" or r["left"] or r["unread"] for r in rows) else 0
+
+
+def run_review(a) -> int:
+    from .. import english_rounds as R
+    from ..layout import repo_root
+    _maker(a.by, ed=False)
+    try:
+        if a.answers:
+            batch, path = a.answers
+            return _said(a, R.read_over(a.root, a.round_, batch,
+                                        Path(path).read_text(encoding="utf-8"), a.by, a.commit))
+        got = R.to_read(a.root, a.round_, a.by, repo_root())
+    except (R.NoRound, OSError) as e:
+        raise click.ClickException(str(e)) from None
+    if got is None:
+        click.echo("nothing of the round is left for you to read", err=True)
+        return 0
+    out(a, got)
+    return 0
+
+
+def _of(a) -> tuple[str, dict]:
+    from ..english import of_handle
+    try:
+        return of_handle(a.root, a.block)
+    except ValueError as e:
+        raise click.UsageError(str(e)) from None
+
+
+def run_mark(a) -> int:
+    from ..english import Change, put
+    ref, u = _of(a)
+    got = put(a.root, ref, [Change(u["src"], marks=((a.printed.strip("«»"), a.words),))],
+              _maker(a.by), "mark", a.commit)
+    why = got["errors"].get(u["src"], [])
+    out(a, {"block": a.block, "marked": not why, "committed": got["committed"],
+            "why_not": "; ".join(why)})
+    return 1 if why else 0
+
+
+def run_word(a) -> int:
+    from .. import english_words as W
+    if not a.english:
+        got = W.find(a.root, W.rows(a.root), a.word)
+        out(a, got or {"word": a.word, "as": ""})
+        return 0 if got else 1
+    try:
+        got = W.say(a.root, a.word, a.english, _maker(a.by), a.commit)
+    except ValueError as e:
+        raise click.UsageError(str(e)) from None
+    out(a, {**got, "errors": "; ".join(got["errors"]), "committed": bool(
+        a.commit and got["state"] == "proposed" and not got["errors"])})
+    return 1 if got["errors"] else 0
 
 
 def run_note(a) -> int:
-    import click
-
     from .. import editorial
-    from ..refs import norm_ref
+    ref, u = _of(a)
     try:
-        rep = editorial.add(a.root, norm_ref(a.ref), a.src, a.after, a.text, a.by,
-                            a.commit)
+        rep = editorial.add(a.root, ref, u["src"], a.after, a.text, a.by, a.commit)
     except ValueError as e:
         raise click.UsageError(str(e)) from e
     out(a, rep)
@@ -215,8 +321,8 @@ def run_note(a) -> int:
 
 
 def run_check(a) -> int:
-    rev = _pass_rev(a)
-    rows = _checked(a, _pages(a), "checking", rev, marks_only=bool(a.marks_only))
+    with progress("checking") as tick:
+        rows = [translation.check(a.root, ref) for ref in ptrack(_pages(a), tick)]
     errors = [{"ref": r["ref"], "error": e} for r in rows for e in r["errors"]]
     out(a, {"pages": len(rows),
              "translated": sum(r["translated"] for r in rows),

@@ -212,7 +212,7 @@ no row here: it is a `misprint`, and the link follows the correction."""),
 # The editor's notes in the English
 
 Set inline in a translation, where each applies: `src` is the unit's digest
-(`translation units`), `after` the English the note follows, blank for the unit's end.
+(`translation.units`), `after` the English the note follows, blank for the unit's end.
 `says` is the note. The editor's own shows as `Ed.`, a model's as `Ed?` until ratified. If a
 revision of the English loses the phrase the note goes to the unit's end, and `translation
 check` lists it."""),
@@ -1153,6 +1153,9 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                 # An entity's ratified names have its language, and no row here.
                 from .entities import alias_index, alias_langs, load
                 ruled |= set(alias_langs(alias_index(load(root))))
+                # A word of the text's own prose is in its language.
+                from .english_words import own_word
+                ruled |= {k[0] for k in touched["dictionary"] if own_word(root, k[0])}
             for k, why in sorted(_bad_words(after["dictionary"], set(touched["dictionary"]),
                                             ruled, *_elsewhere(c, book)).items()):
                 r = after["dictionary"][k]

@@ -134,8 +134,8 @@ workspace `jesup/` holds `edition/{entities,geo,entity-images.json}` and
               sections or entities. `annotation check` gates it.
             fig-img/, page-img/  the touch-ups. An improvement on the page is
               what `gt/` may not be (`docs/apparatus.md`).
-            translations/  a non-English text's English, at `#llm`, by the
-              translator agent; `translation check` gates it. `docs/multitext.md`.
+            translations/  a non-English text's English, at `#llm`, by two
+              agents; `translation check` gates it. `docs/multitext.md`.
               The editor's notes in it are rulings (`translation note`).
             geo/  the atlas — watersheds, language areas, named features,
               coastline. **Derived but tracked**: its sources are outside
@@ -243,8 +243,9 @@ every byte of this file on every page.
 | `.claude/agents/materials-reader.md` | the 1900 *Materials* reading contract, whole: two text-layer copies, the scan, the Russian; native forms listed for the editor |
 | `.claude/agents/blind-reader.md` | the second reading of a word a reader kept: strips, told nothing (`reading blind`) |
 | `.claude/skills/read-materials-page/` | dispatching and checking a batch of Materials readers |
-| `.claude/agents/translator.md` | the *Materials*' Russian→English contract, whole: units by digest, native forms verbatim, no gloss the source lacks |
-| `.claude/skills/translate-materials/` | dispatching and gating a batch of translators |
+| `.claude/agents/translator.md`, `.claude/agents/english-editor.md` | putting a tale into English; editing that as an English text |
+| `.claude/skills/translate/` | sending both out, and reading the edits |
+| `config/translating.md` | how a book's English sounds and spells |
 | `.claude/agents/leaf-reader.md`, `.claude/skills/read-leaves/` | the first pass: each leaf's kind, pictures, captions; and its dispatch |
 | `.claude/agents/zones-reviewer.md` | the zone review contract, any text: edits against `mz/zones/` off the scan |
 | `.claude/skills/review-zones/` | dispatching zone reviewers and publishing their zones |

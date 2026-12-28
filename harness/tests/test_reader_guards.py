@@ -673,3 +673,62 @@ def test_only_the_layout_agent_looks_at_a_zoom():
     zoom = "jesup/bogoras-chukchi/review/3-109/zoom/l49.png"
     allowed(LAYOUT, "Read", file_path=zoom)
     blocked(WORD, "Read", file_path=zoom)
+
+
+# --- the two agents of a book's English --------------------------------------------------
+
+ENGLISH_GUARD = REPO / ".claude/hooks/english-guard.sh"
+TRANSLATOR, EDITOR = (ENGLISH_GUARD, "translator"), (ENGLISH_GUARD, "english-editor")
+MATERIALS = "--root jesup/bogoras-materials"
+
+
+@pytest.fixture(params=[TRANSLATOR, EDITOR])
+def english_agent(request, tmp_path, monkeypatch):
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
+    allowed(request.param, "Bash", command=f"uv run harness translation claim t1 {MATERIALS}")
+    return request.param
+
+
+@pytest.mark.parametrize("cmd", [
+    f"uv run harness translation put t1 translator-01 --commit {MATERIALS}",
+    f"uv run harness translation word пологъ \"the 'inner' room\" --by model:x --commit {MATERIALS}",
+    f"uv run harness text show 1-226 {MATERIALS}",
+    "uv run harness verbs show translation put"])
+def test_an_english_agent_s_surface_runs_without_a_prompt(english_agent, cmd):
+    allowed(english_agent, "Bash", command=cmd)
+
+
+@pytest.mark.parametrize("cmd", [
+    f"uv run harness translation review t1 --by model:x --commit {MATERIALS}",
+    f"uv run harness translation word пологъ x --by ed --commit {MATERIALS}",
+    f"uv run harness translation queue t2 --all --agent translator --by model:x --commit {MATERIALS}",
+    f"uv run harness translation claim t1 --commit {MATERIALS}",
+    f"uv run harness translation put t1 translator-01 {MATERIALS} | head",
+    f"uv run harness text show 1-226 {MATERIALS}\nrm x",
+    "uv run harness text show 1-031 --root jesup/bogoras-chukchi",
+    "uv run harness text show 1-226",
+    "cat jesup/bogoras-materials/edition/translations/chukchi-materials-1-226.json"])
+def test_an_english_agent_keeps_to_its_batch_and_its_book(english_agent, cmd):
+    blocked(english_agent, "Bash", command=cmd)
+
+
+def test_an_english_agent_reads_what_it_was_handed_and_writes_its_answer(english_agent):
+    at = str(REPO / "scratch/translation/t1-translator-01")
+    for p in (f"{at}.given.md", f"{at}.source.md", f"{at}.md",
+              str(REPO / "jesup/bogoras-materials/config/translating.md")):
+        allowed(english_agent, "Read", file_path=p)
+    allowed(english_agent, "Write", file_path=f"{at}.md")
+    allowed(english_agent, "Edit", file_path="scratch/translation/t1-translator-01.md")
+    for p in (f"{at}.given.md", "scratch/translation/../../CLAUDE.md",
+              "jesup/bogoras-materials/config/translating.md"):
+        blocked(english_agent, "Write", file_path=p)
+    # The English there is: a tale put into English afresh must not see the old.
+    for p in ("jesup/bogoras-materials/edition/translations/chukchi-materials-1-226.json",
+              "jesup/bogoras-chukchi/gt/ocr/chukchi-1-031.xml"):
+        blocked(english_agent, "Read", file_path=p)
+
+
+def test_an_english_agent_takes_its_batch_first(tmp_path, monkeypatch):
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
+    blocked(TRANSLATOR, "Bash", command=f"uv run harness text show 1-226 {MATERIALS}")
+    blocked((ENGLISH_GUARD,), "Bash", command=f"uv run harness translation claim t1 {MATERIALS}")

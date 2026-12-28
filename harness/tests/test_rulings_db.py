@@ -1042,3 +1042,20 @@ def test_a_rename_is_seen_by_the_run_that_made_it(tmp_path):
         assert [r["entity"] for r in db.read(root, "entity_link")] == ["none"]
         assert db.renamed(root, "none", "place:uelen") == 1
         assert [r["entity"] for r in db.read(root, "entity_link")] == ["place:uelen"]
+
+
+def test_a_word_of_the_texts_own_prose_wants_no_language(book):
+    """«пологъ», in a book that is in Russian: how it is put into English is a row like any
+    other, and nothing else of it needs ruling."""
+    from harness import english_words, layout
+    word, a = nfd("пологъ"), "model:a"
+    with pytest.raises(ValueError, match="native"):
+        english_words.say(book, word, "the sleeping-room", a)
+    (book / "project.json").write_text(
+        '{"stem": "chukchi", "lang": "ru", "prose_langs": ["ru", "en"], '
+        '"native_langs": ["ckt"]}')
+    layout._project.cache_clear()
+    got = english_words.say(book, word, "the sleeping-room", a, commit=True)
+    assert got["errors"] == [] and one(book, "dictionary")["review"] == db.UNREAD
+    assert english_words.say(book, nfd("полога"), "a tent", a, commit=True)["as"] == \
+        "the sleeping-room"

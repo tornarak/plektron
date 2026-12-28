@@ -7,8 +7,13 @@ it is expensive and not deterministic; `translation check` gates it.
 
 **A unit is keyed by its source text, not by its place**: by the digest of its letters
 as printed (`key`). A corrected line changes the digest, so the old English stops
-matching, the block shows its source marked untranslated, and `translation pending`
-lists it again. A translation cannot go stale in front of a reader.
+matching, the block shows its source marked untranslated, and `translation open` lists it
+again. A translation cannot go stale in front of a reader.
+
+**Every unit says three things of itself** (`WHO`): who translated it (`by`), who edited
+it as English (`edited`, blank until somebody has) and who read that over (`review`, `mz`
+until somebody has). None of them claims a check against the source, and none raises the
+rank. `harness/english.py` is the one writer.
 
 **Native forms pass through untouched.** Every native form in a unit's source must stand
 verbatim in its translation; respelling one would carry a model's spelling of a Tier-1
@@ -16,9 +21,7 @@ form into the served edition (CLAUDE.md, Firewall). A gloss the source does not 
 the contract's to forbid (`.claude/agents/translator.md`); no rule can see one.
 
 **The English may be paragraphed where the print is not**: a unit of prose (`kind` `p`)
-may carry blank lines (`PARA`), each after the end of a sentence. A pass that only
-paragraphs is checked against the store as it stood before (`check(before=…)`), and only
-the whitespace may differ.
+may carry blank lines (`PARA`), each after the end of a sentence.
 """
 from __future__ import annotations
 
@@ -36,6 +39,14 @@ from .ns import TEI_NS, XML_LANG
 #: The rank a translation carries. The gate refuses any other.
 RESP = "#llm"
 DIR = "edition/translations"
+#: Who made a unit's English, who edited it, who read it over, in the rulings' words
+#: (`rulings_db.MAKER`). A block somebody edited by hand (`ed`) no agent rewords.
+WHO = ("by", "edited", "review")
+#: Read over by nobody.
+UNREAD = "mz"
+#: What a unit's `note` may be: a doubt of the translator's, or something that looks wrong
+#: with the source itself, a misprint or a misreading, for the coordinator.
+NOTES = ("doubt", "source")
 
 #: Elements whose text is not the block's own prose: a nested note is a unit of
 #: its own, and a `<label>` is rendered by rule (a commentary note's `21 (стр.
@@ -74,9 +85,10 @@ TR_NOTE = re.compile(r"⟦Tr\. (.+?)⟧", re.S)
 def _mark_errors(src: str, wanted: list[str], body: str, tnotes: list[str]) -> list[str]:
     """What is wrong with one unit's entity markers against its source's mentions.
 
-    **Every mention placed once, in the source's order, and nothing else marked.**
-    A mention the English has no marker for fails too (the editor, 2026-12-24), as when
-    an alias was added since the English was made; an agent makes it good in place."""
+    **Every mention placed once, and nothing else marked.** English may name two things in
+    another order than the source; two mentions of the same printed words are taken in the
+    source's. A mention the English has no marker for fails too (the editor, 2026-12-24),
+    as when an alias was added since the English was made (`english.mark`)."""
     errs = []
     if any(MARK.search(n) for n in tnotes):
         errs.append(f"unit {src}: an entity marker inside a translator's note — a "
@@ -84,26 +96,20 @@ def _mark_errors(src: str, wanted: list[str], body: str, tnotes: list[str]) -> l
     if re.search(r"\{\{|\}\}", MARK.sub("", body)):
         errs.append(f"unit {src}: a {{{{ or }}}} that is no entity marker — a marker "
                     "is {{printed Russian|English}}, with nothing nested in it")
-    at = 0
+    left = list(wanted)
     for m in MARK.finditer(body):
         if "\n" in m.group(0) or "⟦" in m.group(0):
             errs.append(f"unit {src}: {m.group(0)[:40]!r} — a marker's words stay on "
                         "one line and hold no note")
         printed = unicodedata.normalize("NFD", " ".join(m.group(1).split()))
-        try:
-            hit = wanted.index(printed, at)
-        except ValueError:
+        if printed in left:
+            left.remove(printed)
+        else:
             errs.append(f"unit {src}: {{{{{m.group(1)}|…}}}} marks no mention left "
-                        "in the source, in its order — a marker names the printed "
-                        "words of one of the unit's mentions, each once")
-            continue
-        for skipped in wanted[at:hit]:
-            errs.append(f"unit {src}: the mention «{skipped}» is not marked in the "
-                        "English — place {{" + skipped + "|…}} around its English")
-        at = hit + 1
-    for left in wanted[at:]:
-        errs.append(f"unit {src}: the mention «{left}» is not marked in the English "
-                    "— place {{" + left + "|…}} around its English")
+                        "in the source — a marker names the printed words of one of "
+                        "the unit's mentions, each once")
+    errs += [f"unit {src}: the mention «{p}» is not marked in the English "
+             "— place {{" + p + "|…}} around its English" for p in left]
     return errs
 
 
@@ -419,18 +425,18 @@ def has_store(root: Path) -> bool:
 
 
 def models(root: Path) -> list[str]:
-    """Every model named in the store's producers, sorted: what the disclaimer
-    names, so it can never name a model that did not do the work."""
+    """Every model that translated or edited a unit of the store, sorted: what the
+    disclaimer names, so it can never name a model that did not do the work."""
     d = root / DIR
     seen: set[str] = set()
     for p in sorted(d.glob("*.json")) if d.is_dir() else []:
         try:
-            m = (json.loads(p.read_text(encoding="utf-8")).get("producer") or {}).get("model")
+            units_ = json.loads(p.read_text(encoding="utf-8")).get("units") or []
         except (OSError, json.JSONDecodeError):
             continue
-        if m:
-            seen.add(m)
-    return sorted(seen)
+        seen |= {str(u.get(k) or "") for u in units_ if isinstance(u, dict)
+                 for k in ("by", "edited")}
+    return sorted(m.removeprefix("model:") for m in seen if m.startswith("model:"))
 
 
 def model_name(model: str) -> str:
@@ -443,27 +449,11 @@ def model_name(model: str) -> str:
 
 
 def disclaimer_models(root: Path) -> list[str] | None:
-    """The display names of every model the store's producers record, or None for
+    """The display names of every model the store records, or None for
     a text that keeps no translation store (and so shows no disclaimer)."""
     if not has_store(root):
         return None
     return [model_name(m) for m in models(root)]
-
-
-def at_revision(root: Path, ref: str, rev: str) -> dict[str, str]:
-    """`{src: English}` of the page's file as committed at `rev`, NFD, or {} where
-    the file did not exist there. `rev` is assumed to name a commit (the CLI
-    verifies it once, so a typo is a usage error and not a page of errors)."""
-    import subprocess
-
-    rel = path_for(root, ref).relative_to(root)
-    r = subprocess.run(["git", "-C", str(root), "show", f"{rev}:./{rel.as_posix()}"],
-                       capture_output=True, text=True, encoding="utf-8")
-    if r.returncode != 0:
-        return {}
-    doc = json.loads(r.stdout)
-    return {u["src"]: unicodedata.normalize("NFD", u["en"])
-            for u in doc.get("units") or [] if u.get("src") and isinstance(u.get("en"), str)}
 
 
 def _paragraph_errors(src: str, kind: str, en: str) -> list[str]:
@@ -485,16 +475,29 @@ def _paragraph_errors(src: str, kind: str, en: str) -> list[str]:
     return errs
 
 
-def check(root: Path, ref: str, before: dict[str, str] | None = None,
-          rev: str = "", marks_only: bool = False, data: dict | None = None) -> dict:
+def _who_errors(u: dict) -> list[str]:
+    from .rulings_db import MAKER
+    ok = {"by": lambda v: MAKER.fullmatch(v), "edited": lambda v: not v or MAKER.fullmatch(v),
+          "review": lambda v: v == UNREAD or MAKER.fullmatch(v)}
+    return [f"unit {u['src']}: {k} is {u.get(k)!r} — `ed` or `model:NAME`" + {
+                "by": "", "edited": ", or blank", "review": ", or `mz`"}[k]
+            for k in WHO if not isinstance(u.get(k), str) or not ok[k](u[k])]
+
+
+def _note_errors(u: dict) -> list[str]:
+    n = u.get("note")
+    if n is None or (isinstance(n, dict) and n.get("class") in NOTES
+                     and isinstance(n.get("text"), str) and n["text"].strip()):
+        return []
+    return [f'unit {u["src"]}: a note is {{"class": "doubt" or "source", "text": "…"}}']
+
+
+def check(root: Path, ref: str, data: dict | None = None) -> dict:
     """One page's file against the gate. `{ref, errors, translated, missing,
-    stale}` — errors fail the gate; the counts are measurement.
+    stale}` — errors fail the gate, each opening with the unit it is of; the counts are
+    measurement.
 
-    `before` is the page's English as it stood at `rev` (`at_revision`), for a
-    pass that may only paragraph: then every unit must be one `before` holds, with
-    the same words, and every unit `before` holds must still be there.
-
-    `data` is a file's content not yet installed (`put`), judged in its place."""
+    `data` is a file's content not yet installed (`english.put`), judged in its place."""
     from .detectors import bears_inventory
     from .keying import rules as keying_rules
     from .marks import stem
@@ -507,9 +510,6 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
     p = path_for(root, ref)
     if data is None and not p.exists():
         row["missing"] = len(want)
-        if before:
-            row["errors"].append(f"the file is gone, and it held {len(before)} "
-                                 f"units at {rev}")
         return row
     if data is None:
         raw = p.read_text(encoding="utf-8")
@@ -528,11 +528,6 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
     if doc.get("resp") != RESP:
         row["errors"].append(f"resp is {doc.get('resp')!r}: a translation is "
                              f"{RESP}, and no other rank may be claimed for it")
-    prod = doc.get("producer") or {}
-    for k in ("agent", "model", "date"):
-        if not prod.get(k):
-            row["errors"].append(f"producer.{k} is missing: provenance that cannot "
-                                 "be read back counts as none")
     # Every word the page prints, for what a translator's note may quote: a misprint
     # an erratum corrects among them.
     page_printed = {t for u in want for t in _TOKEN.findall(
@@ -545,6 +540,7 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
             row["errors"].append(f"unit {i} needs src and en")
             continue
         have[u["src"]] = unicodedata.normalize("NFD", u["en"])
+        row["errors"] += _who_errors(u) + _note_errors(u)
     by_src = {u["src"]: u for u in want}
     for src, en in have.items():
         u = by_src.get(src)
@@ -642,28 +638,10 @@ def check(root: Path, ref: str, before: dict[str, str] | None = None,
             if t not in store:
                 row["errors"].append(f"unit {src}: a note's [[{t}]] resolves to "
                                      "nothing in the entity store")
-    if before is not None:
-        # Words compared, whitespace not: `split()` folds every run of it.
-        for src, en in have.items():
-            if src not in before:
-                row["errors"].append(f"unit {src}: not in the English at {rev} — "
-                                     "a pass that only paragraphs adds no unit")
-            elif ((unmark(en) if marks_only else en).split()
-                  != (unmark(before[src]) if marks_only else before[src]).split()):
-                row["errors"].append(f"unit {src}: its English differs from {rev}'s "
-                                     "in more than whitespace"
-                                     + (" and entity markers" if marks_only else ""))
-        for src in before.keys() - have.keys():
-            row["errors"].append(f"unit {src}: in the English at {rev} and gone — "
-                                 "a pass that only paragraphs drops no unit")
     return row
 
 
-def draft_path(root: Path, ref: str) -> Path:
-    return Path(root) / "review" / ref / "translation.json"
-
-
-def _text_of(doc: dict) -> str:
+def text_of(doc: dict) -> str:
     """The file as it is stored: NFD, a unit to a line, so a diff shows units."""
     def line(v) -> str:
         return json.dumps(v, ensure_ascii=False)
@@ -671,66 +649,3 @@ def _text_of(doc: dict) -> str:
     body = ",\n  ".join(line(u) for u in doc["units"])
     return unicodedata.normalize(
         "NFD", "{" + ",\n ".join([*head, f'"units": [\n  {body}\n ]']) + "}\n")
-
-
-def put(root: Path, ref: str, commit: bool = False, before: dict[str, str] | None = None,
-        rev: str = "", marks_only: bool = False) -> dict:
-    """Install the draft `review/PP-NNN/translation.json`, its forms named by key.
-
-    Each unit's `en` and its note's `text` take `{key}` (`names.expand`); a form the stored
-    unit of the same `src` already has may stand, so a correction can start from the stored
-    English; but a draft is the whole page, and one that leaves out a stored unit the page
-    still has is refused. `before`, `rev` and `marks_only` hold a pass that only
-    paragraphs or marks to that, as `check` does. What comes out must pass `check`, or nothing is written. The draft goes once
-    it is installed."""
-    from .atomic import write_atomic
-    from .names import expand
-    draft = draft_path(root, ref)
-    row = {"ref": ref, "units": 0, "named": 0, "unprinted": [], "errors": [],
-           "committed": False}
-    if not draft.exists():
-        raise FileNotFoundError(f"no {draft}: a translator writes the page's draft there")
-    try:
-        doc = json.loads(draft.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as e:
-        return row | {"errors": [f"not JSON: {e}"]}
-    if not isinstance(doc, dict) or not isinstance(doc.get("units"), list) or not all(
-            isinstance(u, dict) and isinstance(u.get("en"), str) for u in doc["units"]):
-        return row | {"errors": ["units must be a list of objects, each with src and en"]}
-    try:
-        stored = {u.get("src"): u for u in load(root, ref).get("units") or []}
-    except json.JSONDecodeError:
-        stored = {}                     # an interrupted write; the draft replaces it
-    row["units"] = len(doc["units"])
-    for u in doc["units"]:
-        was = stored.get(u.get("src")) or {}
-        note, old = u.get("note"), was.get("note")
-        allowed = "\n".join([was.get("en") or "", (old.get("text") or "")
-                             if isinstance(old, dict) else ""])
-        holds = [(u, "en")]
-        if isinstance(note, dict) and isinstance(note.get("text"), str):
-            holds.append((note, "text"))
-        elif note is not None:
-            row["errors"].append(f"unit {u.get('src')}: a note is "
-                                 '{"class": "doubt", "text": "…"}')
-        for where, k in holds:
-            e = expand(where[k], root, allowed=allowed, markers=k == "en")
-            row["errors"] += [f"unit {u.get('src')}: {why}" for why in e.refused]
-            row["named"] += len(e.named)
-            row["unprinted"] += e.unprinted
-            where[k] = e.text
-    here = {u["src"] for u in units(root, ref)}
-    left = [s for s in stored if s in here and s not in {u.get("src") for u in doc["units"]}]
-    if left:
-        row["errors"].append(
-            "the draft leaves out units the stored file holds, and installing it would drop "
-            f"their English: {', '.join(left)} — start from a copy of the stored file")
-    if not row["errors"]:
-        row["errors"] = check(root, ref, before, rev, marks_only, data=doc)["errors"]
-    if commit and not row["errors"]:
-        p = path_for(root, ref)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        write_atomic(p, _text_of(doc))
-        draft.unlink()
-        row["committed"] = True
-    return row

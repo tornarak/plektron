@@ -33,7 +33,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `rulings/` | the rulings database, the workspace's (`rulings_db.py`): the judgements `tei generate` joins, one table per kind, keyed by what each judges. No branch holds it: Dolt tracks it, in the git remote under a ref of its own (`ruling push`) | every `ruling` write, `ruling create --commit`, `ruling pull --commit`, `translation note --commit` |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity approve --commit`, `edition serve` |
 | `edition/annotations/` | the editor's own voice (`annotations.py`) | `annotation new --commit`, `edition serve` |
-| `edition/translations/` | a non-English text's English at `#llm` | the translator agent |
+| `edition/translations/` | a non-English text's English at `#llm` | `english.py` alone, for the two agents and by hand |
 | `edition/` | the book's apparatus, amended and so no part of `gt/`: `edition/toc.json` `edition/loi.json` `edition/authorities.json` `edition/alphabet.json` `edition/runs.json` `edition/chapter_images.json`, and for a text of recorded folklore `edition/informants.json` | by hand |
 | `config/` | what a pass is tuned by — `config/zones.json` `config/marks.json`, validated at load | by hand |
 | `data/` | nothing authored: `data/pdf_images.json`, `data/_migrated.json` and `data/opens.json` are machine receipts, `data/tei_all.rng` the vendored TEI schema | `scans extract --commit`, `zones opens --commit`, and not by hand |
@@ -476,7 +476,10 @@ gates the store.
 letters of its source as printed, so a corrected line unmatches the English rather
 than leaving it stale in front of a reader; a settled hyphen or an erratum does not. Every native form in a unit's
 source must stand verbatim in its English. `translation check` gates it;
-`docs/multitext.md` owns the design.
+`docs/multitext.md` owns the design. `english.py` is its one writer, judging each block by
+itself; `english_rounds.py` cuts a book into tales, hands them to the two agents and to the
+coordinator who reads the edits, and says what is left; `english_words.py` is how a word of the
+text's own prose is put, a row of the dictionary found by any of its endings.
 
 **`editorial.py`** — the editor's notes in that English, the `editorial_note` rulings,
 laid in after a phrase of the unit when the page is drawn, ranked as the rulings

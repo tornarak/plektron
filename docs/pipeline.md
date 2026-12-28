@@ -336,15 +336,16 @@ weigh against the first. `zones paragraphs` asks that of the zones, before the p
 
 ### 10. English
 
-**With agents** `/translate-materials`. **By hand** there is no screen yet: a draft is a file,
-`review/PP-NNN/translation.json`, written off `translation units` and installed by
-`translation put`. `translation note` puts the editor's own note in it.
+**With agents** `/translate`: `translator` agents put whole tales into English, `english-editor`
+agents then edit each as an English text, and a coordinator reads every edited tale beside its
+old wording. **By hand** `translation mark`, `word` and `note`, for a name, a recurring word and
+the editor's own note.
 
-**Translation** — the 1900 *Materials* only, Russian into English.
-`translation units` cuts a page's TEI into blocks keyed by digest, the
-`translator` agent drafts each page with its native forms named by key,
-`translation put` gates the draft and installs it in `edition/translations/` at `#llm`, and `translation pending` is the worklist (`/translate-materials`).
-`docs/multitext.md`, "The English translation", owns it.
+`translation open` is the worklist, by kind: what has no English, what its source has since left
+behind, a name not marked, a doubt. A block is keyed by its source's letters, and each says who
+made it, who edited it and who read that over; all of it is `#llm`. How a book should sound is its
+`config/translating.md`, and the English of a word that comes back through it a row of the
+dictionary. `docs/multitext.md`, "The English translation", owns the design.
 
 ### 11. The edition
 

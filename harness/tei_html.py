@@ -567,10 +567,8 @@ class Renderer:
         #: `_notes_after` to set below it.
         self.held_notes: list[str] = []
         #: The block being set in English: its source's entity links
-        #: (`translation.mentions`), and how many of them its markers have taken,
-        #: which is how `_english_links` carries each one across in order.
+        #: (`translation.mentions`) that no marker of the English has taken yet.
         self.unit_mentions: list[dict] = []
-        self.mention_at = 0
         #: The text's `marks.stem`, which a lexicon link is keyed by; the identity
         #: where `render` was given no root to read the text's config from.
         self.stem = lambda t: t
@@ -1206,7 +1204,7 @@ class Renderer:
     def _take_mentions(self, el) -> None:
         """Set this block's source mentions for `_english_links` to carry across."""
         from .translation import mentions
-        self.unit_mentions, self.mention_at = mentions(el), 0
+        self.unit_mentions = mentions(el)
 
     def translated(self, el, html: str, block: bool = False, cls: str = "") -> str:
         """`html` (the source, rendered) with its English, where the text keeps one.
@@ -1417,11 +1415,10 @@ class Renderer:
             words = m.group(2)
             out.append(words)
             printed = unicodedata.normalize("NFD", " ".join(m.group(1).split()))
-            left = self.unit_mentions[self.mention_at:]
-            hit = next((i for i, x in enumerate(left) if x["printed"] == printed), None)
+            hit = next((x for x in self.unit_mentions if x["printed"] == printed), None)
             if hit is not None:
-                spans.append((start, start + len(words), left[hit]))
-                self.mention_at += hit + 1
+                spans.append((start, start + len(words), hit))
+                self.unit_mentions.remove(hit)
             pos = m.end()
         out.append(en[pos:])
         return "".join(out), spans

@@ -49,6 +49,7 @@ DOCS = [
     "jesup/config/zoning.md",
     ".claude/agents/leaf-reader.md",
     ".claude/agents/materials-reader.md",
+    ".claude/agents/english-editor.md",
     ".claude/agents/translator.md",
     ".claude/agents/layout-agent.md",
     ".claude/agents/word-agent.md",
@@ -60,7 +61,9 @@ DOCS = [
     ".claude/skills/review-zones/SKILL.md",
     ".claude/skills/rule-pages/SKILL.md",
     ".claude/skills/take-on-a-volume/SKILL.md",
-    ".claude/skills/translate-materials/SKILL.md",
+    ".claude/skills/translate/SKILL.md",
+    ".claude/skills/translate/dispatch.md",
+    "jesup/bogoras-materials/config/translating.md",
 ]
 
 # A repo-relative path inside backticks. It must contain a directory separator: a bare
@@ -132,6 +135,10 @@ EXPECTED_ABSENT = {
     "review/_leaf_claims",
     "review/_rounds",
     "scratch/rulings/ROUND-review-NN.md",
+    "scratch/translation",
+    "scratch/translation/ROUND-BATCH.given.md",
+    "scratch/translation/ROUND-BATCH.md",
+    "scratch/translation/ROUND-BATCH.read.md",
     # Written by `ruling twice` once a first word has been ruled twice.
     "data/rulings_twice.json",
     # Written the first time an editor says of a leaf that it is text, or has no picture.

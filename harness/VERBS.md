@@ -1481,7 +1481,7 @@ Exit 1 if any ref's source resolves to the ground truth that proposal produced �
 **Writes** under `--commit`: that page file and `review/PP-NNN/decision.json`, which keeps one `.prev`; or a row of `rulings/misprint` or `rulings/as_printed`, by `ed`, taking back the row that says the opposite. `--dismiss` writes no row: it takes out the word's `misprint` row, or an `as_printed` one of the editor's, and the reader's `misprint` in `proposal.json`, which would bring it back; that file's journal keeps it.
 **Exit** 0; 2 for a page in no text yet, a line it does not have, a mark the notation does not allow, a misprint that does not stand once on its line, or none there to dismiss.
 **Note** **the editor's alone**: no reader may run it. A session runs it with what the editor said.
-**Note** the English of a *Materials* paragraph is filed under its Russian, so a corrected line leaves that paragraph's English to be filed again (`translation pending`).
+**Note** the English of a *Materials* paragraph is filed under its Russian, so a corrected line leaves that paragraph's English to be made again (`translation open --kind changed`).
 **Note** a word the reader kept, which a second reader read otherwise and the answer leaves standing, becomes an `as_printed` row of the editor's, so no check asks about it again.
 ```
 LINE                             the line's index
@@ -2223,66 +2223,116 @@ What each part of a page is made from. How a rule came to be as it is, with what
 
 ## translation
 
-The edition's English translation of a text whose prose is not English (the 1900
-*Materials*): `edition/translations/<stem>-PP-NNN.json`, at `#llm`, authored by the
-`translator` agent and gated here. Nothing in this group writes the store. The
-design is `docs/multitext.md`, "The English translation".
+A book's English, for a text whose prose is another language (the 1900 *Materials*):
+`edition/translations/<stem>-PP-NNN.json`, always `#llm`. Two agents make it, `translator`
+and `english-editor`; the dispatch is `.claude/skills/translate/`, the design
+`docs/multitext.md`, "The English translation".
 
-### translation units PP-NNN [PP-NNN ...]
-**Does** the translator's input. One row per translatable block of each page's TEI (a `<p>`, a `<note>`, read through `tei_html.page_source`, from `tei/`), in page order: `src` is the digest of the block's letters as printed and the key its English is filed under, `kind` is `p`, `quote`, `footnote` or `commentary`, `text` is the source with its printed line breaks, `native` is the forms that must reach the English verbatim, `mentions` the printed words of each entity link the source carries, in order, ` | ` between them, each to be marked in the English (`translation check`). Rows with `role: context` are the last unit of the page before and the first of the page after, in the view's reading order: read for sense across the seam, never translated there.
-**Reads** `tei/`, the keying rules, `review/PP-NNN/proposal.json` for the reader's `native` lists. **Writes** —. **Exit** always 0.
-**Note** **a block is a unit when a letter is left once its native forms are taken out.** A line that is all native form (the Chukchi title above a Section I text) has nothing to translate and renders as printed. A `<label>` is never source: a commentary note's `21 (стр. 81).` is rendered by rule from its numbers, and a heading line the ToC's `title_en` covers. Comments are skipped by hand, `itertext` would read the generator's questions as prose.
+**A block** is one `<p>`, `<note>` or smaller piece a patch sets, with a letter left in it
+once its native forms are taken out. It is filed under the digest of its source's letters, and
+named to a person or an agent by its place on the page, `PP-NNN.N`. Each says who put it into
+English (`by`), who edited it (`edited`, blank for nobody) and who read the edit over
+(`review`: `mz` for nobody, a coordinator, or `ed`).
+
+### translation open [PP-NNN ...]
+**Does** what is left to do on the English, counted by kind, or with `--kind` listed by block. `title`: a title of the Contents with no English (the whole book only). `missing`: a block with none. `changed`: one whose source was corrected since its English was made, which is kept beside it until it is made again. `name`: a name the source links and the English does not mark. `doubt`: what a translator was unsure of. `source`: what an agent thinks is wrong with the source itself. `unedited`: English no editor has had. `unread`: an edit nobody has read over. `yours`: new English for a block the editor had worded.
+**Reads** `tei/`, `edition/translations/`, `edition/toc.json`. **Writes** —. **Exit** always 0.
 ```
---all  every page in tei/
+--all        every page with a text, and the Contents' titles
+--kind {title,missing,changed,name,doubt,source,unedited,unread,yours}  list this kind [counts]
 --root --json --toon --pager
 ```
 
-### translation pending [PP-NNN ...]
-**Does** the pages with units missing from the store or translated from text since changed (`stale`), grouped into runs of consecutive pages, two scans' gap at most — what a batch of translators is dispatched over.
-**Reads** what `translation check` reads. **Writes** — (no queue file: `review/_queue.txt` is `reading queue`'s, and a skill names each agent's refs). **Exit** always 0.
+### translation queue ROUND [PP-NNN ...]
+**Does** cuts the open work on these pages into batches for a new round and prints the prompt each agent is sent. A batch is whole tales, a text of the Contents with its footnotes and its title: short ones share one, and a tale over 30,000 letters is split where the print numbers its parts and nowhere else. The translator's batches are the tales with a block or a title still to do; the English editor's, those all in English with a block nobody has edited, a name not marked or a doubt open. A tale another round has out is left to it, and any number of rounds run at once.
+**Reads** `tei/`, `edition/translations/`, `edition/toc.json`, the other rounds. **Writes** `review/_rounds/english/ROUND/`, with `--commit`. **Exit** 0; 1 where the round is there already.
 ```
---all  every page in tei/
+--all          the whole book
+--agent {translator,english-editor}  who the round is for; required
+--tale ID      only this text, by its id in edition/toc.json; may be given several times [every one on the pages]
+--by WHO       what the agents run on, `model:NAME`; required
+--commit       queue the round; report otherwise
 --root --json --toon --pager
 ```
 
-### translation check [PP-NNN ...]
-**Does** the gate on `edition/translations/`. Errors: a file not NFD, a `ref` not the page's, a `resp` other than `#llm`, a `producer` without `agent`, `model` and `date`, a unit without `src` and `en`, an empty English, and **a native form of the unit's source missing from its English verbatim** (a form carrying `’` by its stem, `marks.stem`, so `Ку́ркыl’s` passes). Counted, never failed: `translated`, `missing` (units with no English yet) and `stale` (English whose `src` no unit has any more).
-**Reads** `edition/translations/`, `tei/`, the keying rules, `review/*/proposal.json`. **Writes** —. **Exit** 0 clean / 1 on any error.
-**Note** **`stale` is measurement because it is the design working.** A unit is keyed by its source's letters as printed, so a settled hyphen or an erratum leaves the English up, and a corrected `gt/ocr/` line, once the page is regenerated, orphans the English made from the old text: the view shows the source, marked untranslated, rather than English for words that are no longer there. Failing on it would make every correction a gate failure.
-**Note** **`russian` counts words in plain Russian spelling left in the English** — Cyrillic with no mark of the notation (`Айванъ`) and not on the unit's native list, which is what says `терк-арм` is Chukchi where its letters cannot, which the contract romanizes or translates (the editor, 2026-12-23). Measurement and never an error: a word Bogoras discusses as a word (`зимушка`) rightly stays as printed. Each is listed under the summary, by ref and unit, since only the word can say which it is.
-**Note** **The English may be paragraphed where the print is not**, by a blank line inside a unit's `en`, and the view sets each as a paragraph. The gate errors on a break outside a block of prose (`kind` `p`), on one that does not follow the end of a sentence, and on one that is not exactly one blank line. **`--breaks-only REV` is the gate on a pass that only paragraphs**: every unit's English must have REV's words, compared with all whitespace folded, and no unit may be added or dropped. REV is read with `git show`; one that names no commit is a usage error, since a typo would otherwise report every unit of every page as changed.
-**Note** **an entity link passes from the source into the English, and is never found there again** (the editor, 2026-12-24). Each `<rs ref>` the source block carries is a mention (`translation units` lists them), and the English marks where each lands, `{{таньгинскій|the Taˊn˙ñɪn lad}}`: the printed words, then the English that renders them. The view links those English words to the identity and rank the source's span holds now; the alias rule does not run over English. Errors: a mention the English does not mark, a marker naming no mention left in the source's order, a marker spanning a line or holding a note, a stray `{{` or `}}`, and a marker inside a translator's note. An unmarked mention fails because the English is then behind its source's links, which an alias added since the English was made brings about; placing the marker is a light pass in place. Every other check reads the English with its markers reduced to their words, and so does an editor's note's phrase, which is never set inside a marker. **`--marks-only REV` is the gate on that pass**: `--breaks-only`'s comparison with every marker reduced to its English on both sides.
+### translation claim ROUND
+**Does** an agent's: takes the round's next batch and writes out what there is to read, `scratch/translation/ROUND-BATCH.given.md`: each block under its heading, native forms by key, the names to mark, the dictionary's English for the words that occur in it (whatever their ending), the old English of a block whose source changed. The English editor is given the English, and the source in a file apart. Names the file to answer in, and the book's `config/translating.md`.
+**Reads** the round, `tei/`, `edition/translations/`, the dictionary. **Writes** the claim and `scratch/translation/`. **Exit** 0; 1 when every batch is taken.
 ```
---all              every page in tei/
---breaks-only REV  the English must have the same words as at commit REV, whitespace aside [off]
---marks-only REV   the same, with entity markers reduced to their English on both sides [off]
---root --json --toon --pager
-```
-**Note** **inline notes** (the editor, 2026-12-23: locality over the foot). A translator's note is `⟦Tr. …⟧` inside a unit's `en`, after what it is about, and the gate holds it: one line, no stray `⟦ ⟧`, a Cyrillic word only as this page prints it, and a form in the notation only as this page or *The Chukchee* prints it (that book's ratified forms), so a note cites a form and never writes one. The native-form and Cyrillic checks read the English without its notes. **A note's links are explicit**, an entity description's markup and code (`[[class:slug]]`, `*em*`, `edition_ui.inline_html`): the alias rule does not run inside a note, and a `[[…]]` the entity store does not hold is an error, in a translator's note and an editor's alike. An editor's note is never in this file: `translation note` writes it to the `editorial_note` rulings, and this lists one whose phrase the English has lost (`unplaced`) or whose unit is gone (`orphaned`) — reported, since the note still shows, at the unit's end.
-
-### translation put PP-NNN [PP-NNN ...]
-**Does** installs a page's draft, `review/PP-NNN/translation.json`, in `edition/translations/`. Each unit's `en` and `note.text` names a form by its key (Conventions), which is made the form; the result is then held to what `translation check` checks. The draft is removed once installed.
-**Reads** the draft, what `translation check` reads, every text of the workspace. **Writes** `edition/translations/`, with `--commit`. **Exit** 0; 1 on any error, and that page is not written; 2 where a page has no draft.
-**Note** a form the stored unit of the same `src` already holds may stand as typed, so a correction can start from a copy of the stored file. A draft is the whole page: one that leaves out a stored unit the page still has is an error.
-```
---commit           write edition/translations/; report otherwise
---breaks-only REV  install only if every unit has the same words as at commit REV, whitespace aside [off]
---marks-only REV   the same, with entity markers reduced to their English on both sides [off]
 --root --json --toon --pager
 ```
 
-### translation note PP-NNN
-**Does** adds an editor's note to one unit's English, inline after a phrase of it: an `editorial_note` row in the rulings database, `ratified` as `ed` and `proposed` as a model; one a place, and a second is refused (`ruling change` replaces it). The view sets it below the paragraph its phrase is in, quoting the phrase, as **Ed.**, or, a model's draft, marked as awaiting the editor; the translation file is never touched, so no revision of the English drops it. A translator's note is set below its paragraph the same way (the editor, 2026-12-24: inline was too distracting).
-**Reads** `edition/translations/`, the rulings database. **Writes** the database, table `editorial_note`, with `--commit`. **Exit** 0; 2 where the unit has no English, the phrase is not in it, or `--by` is neither `ed` nor `model:NAME`.
+### translation put ROUND BATCH
+**Does** an agent's: takes its answer in, `scratch/translation/ROUND-BATCH.md`, block by block. Under `## PP-NNN.N` stands the block's English, then any of `@same` (read, and left), `@mark PRINTED = the [ENGLISH] words`, `@doubt …`, `@source …`, `@settled`. A key becomes its form. Each block is held by itself to what `translation check` checks: one refused holds up no other, and the same file, set right, is put again. A translator may not touch English another made, nor an agent what the editor worded.
+**Reads** the answer, the round, what `translation check` reads. **Writes** `edition/translations/`, and a title's English in `edition/toc.json`, with `--commit`; the first wording of each block the round changed, beside the round. **Exit** 0; 1 while a block is refused or has no answer.
+```
+--commit  write edition/translations/; report otherwise
+--root --json --toon --pager
+```
+
+### translation reconcile [ROUND]
+**Does** what came back of a round: each batch waiting, out with an agent or back, how many of its blocks have no answer, and how many edited ones nobody has read over. Bare, every round.
+**Reads** the rounds, `edition/translations/`. **Writes** —; the claims, with `--release --commit`. **Exit** 0; 1 while any of that is left.
+```
+--release  offer again each batch that was taken and has not come back, once its agent is known to be gone
+--commit   release them; report otherwise
+--root --json --toon --pager
+```
+
+### translation review ROUND
+**Does** a coordinator's reading of an English editor's round. Bare, writes out the next batch nobody has read over, `scratch/translation/ROUND-BATCH.read.md`, the old wording above the new. With `--answers`, takes in what the coordinator says of a batch's blocks: `@right`, `@was` to put the old wording back, or the words set right; `## the rest` is every block not named. A block nobody names stays unread.
+**Reads** the round, `edition/translations/`. **Writes** `scratch/translation/`; `edition/translations/`, with `--commit`. **Exit** 0; 1 while a block is refused or unnamed.
+**Note** nobody is handed what they edited themselves, and the guards keep it from a dispatched agent.
+```
+--by WHO              who is reading, `model:NAME`; required
+--answers BATCH FILE  what they say of a batch's blocks [none]
+--commit              write the answers; report otherwise
+--root --json --toon --pager
+```
+
+### translation mark BLOCK PRINTED WORDS
+**Does** says which English words stand for a name of the source, so that they carry its link: `{{PRINTED|WORDS}}` round words already there. Where they stand in the block more than once, `the [WORDS] here` says which. Nothing else of the English changes.
+**Reads** `tei/`, `edition/translations/`. **Writes** `edition/translations/`, with `--commit`. **Exit** 0; 1 where the words are not in the English, or stand there twice, or the source has no such name unmarked.
+```
+--by WHO  `ed`, or `model:NAME`; required
+--commit  write the mark; report otherwise
+--root --json --toon --pager
+```
+
+### translation word WORD [ENGLISH]
+**Does** the dictionary's English for a word of the text's own prose, in whatever ending it is given. With ENGLISH, proposes it where there is none, and gives back the row there is where there is one. Such a row wants no language ruled for it, and links nothing on the page.
+**Reads** the dictionary. **Writes** the database, table `dictionary`, with `--commit`. **Exit** 0; 1 where there is none and none is proposed; 2 for a native form, which is `ruling add`'s.
+```
+--by WHO  who proposes it: `ed`, or `model:NAME`
+--commit  write the row; report otherwise
+--root --json --toon --pager
+```
+
+### translation note BLOCK
+**Does** adds an editor's note to one block's English, inline after a phrase of it: an `editorial_note` row in the rulings database, `ratified` as `ed` and `proposed` as a model; one a place, and a second is refused (`ruling change` replaces it). The view sets it below the paragraph its phrase is in, quoting the phrase, as **Ed.**, or, a model's draft, marked as awaiting the editor; the translation file is never touched, so no revision of the English drops it. A translator's note is set below its paragraph the same way (the editor, 2026-12-24: inline was too distracting).
+**Reads** `edition/translations/`, the rulings database. **Writes** the database, table `editorial_note`, with `--commit`. **Exit** 0; 2 where the block has no English, the phrase is not in it, or `--by` is neither `ed` nor `model:NAME`.
 **Note** **`ed` writes `ratified`, a model `proposed`**, as the rulings' tables do; ratifying is `ruling answer`. Not an annotation: those link a page to something outside it, a source or the state of a question. This is the editor's reading of the story, set where it applies.
 ```
---unit SRC   the unit's digest, as `translation units` gives it
---after TEXT the English the note follows; it must be in the unit's English now [the unit's end]
+--after TEXT the English the note follows; it must be in the block's English now [the block's end]
 --note TEXT  the note's words
 --by WHO     `ed`, or `model:NAME`
 --commit     write the row; report otherwise
 --root --json --toon --pager
 ```
+
+### translation check [PP-NNN ...]
+**Does** the gate on `edition/translations/`. Errors: a file not NFD, a `ref` not the page's, a `resp` other than `#llm`, a block that does not say who made it, an empty one, and **a native form of the source missing from its English verbatim** (a form carrying `’` by its stem, `marks.stem`, so `Ку́ркыl’s` passes). Counted, never failed: `translated`, `missing` (blocks with no English yet) and `stale` (English whose source no block has any more).
+**Reads** `edition/translations/`, `tei/`, the keying rules, `review/*/proposal.json`. **Writes** —. **Exit** 0 clean / 1 on any error.
+**Note** **`stale` is measurement because it is the design working.** A block is keyed by its source's letters as printed, so a settled hyphen or an erratum leaves the English up, and a corrected `gt/ocr/` line, once the page is regenerated, orphans the English made from the old text: the view shows the source, marked untranslated, rather than English for words that are no longer there. Failing on it would make every correction a gate failure.
+**Note** **`russian` counts words in plain Russian spelling left in the English** — Cyrillic with no mark of the notation (`Айванъ`) and not on the block's native list, which is what says `терк-арм` is Chukchi where its letters cannot, which the contract romanizes or translates (the editor, 2026-12-23). Measurement and never an error: a word Bogoras discusses as a word (`зимушка`) rightly stays as printed. Each is listed under the summary, by ref and block, since only the word can say which it is.
+**Note** **The English may be paragraphed where the print is not**, by a blank line in it, and the view sets each as a paragraph. The gate errors on a break outside a block of prose (`kind` `p`), on one that does not follow the end of a sentence, and on one that is not exactly one blank line.
+**Note** **an entity link passes from the source into the English, and is never found there again** (the editor, 2026-12-24). Each `<rs ref>` the source block carries is a mention, and the English marks where each lands, `{{таньгинскій|the Taˊn˙ñɪn lad}}`: the printed words, then the English that renders them, in whatever order the English has them. The view links those English words to the identity and rank the source's span holds now; the alias rule does not run over English. Errors: a mention the English does not mark, a mark naming none the source has, one spanning a line or holding a note, a stray `{{` or `}}`, and one inside a translator's note. An unmarked mention fails because the English is then behind its source's links, which an entry added since the English was made brings about: `translation mark` places one, an English editor's round many. Every other check reads the English with its marks reduced to their words, and so does an editor's note's phrase, which is never set inside a mark.
+**Note** **inline notes** (the editor, 2026-12-23: locality over the foot). A translator's note is `⟦Tr. …⟧` inside the English, after what it is about, and the gate holds it: one line, no stray `⟦ ⟧`, a Cyrillic word only as this page prints it, and a form in the notation only as this page or *The Chukchee* prints it (that book's ratified forms), so a note cites a form and never writes one. The native-form and Cyrillic checks read the English without its notes. **A note's links are explicit**, an entity description's markup and code (`[[class:slug]]`, `*em*`, `edition_ui.inline_html`): the alias rule does not run inside a note, and a `[[…]]` the entity store does not hold is an error, in a translator's note and an editor's alike. An editor's note is never in this file: `translation note` writes it to the `editorial_note` rulings, and this lists one whose phrase the English has lost (`unplaced`) or whose block is gone (`orphaned`) — reported, since the note still shows, at the block's end.
+```
+--all  every page in tei/
+--root --json --toon --pager
+```
+
 
 ---
 
@@ -2418,7 +2468,7 @@ reason the gates do: no single store can answer them.
 **Writes** —
 **Exit** always 0. A census is measurement, not a gate.
 **Note** **`next` is the command the page waits on**, with `(editor)` after it where only a human's act moves the page: `leaf queue`, `leaf accept`, `lines predict`, `zones predict`, `zones queue`, `zones accept`, `reading queue`, `reading accept`, `tei generate`; blank for a finished page. Read off which files exist, so it names the step and never says the step will pass. `--tally` counts them. `zones`, `ocr` and `fig` say `llm` for work that stands unreviewed, and the human rungs such a page goes without are not in `skipped`.
-**Note** **the English is a track off the ladder, as `zoned-exempt` is.** A text that keeps translations (the 1900 *Materials*) has a second track after `generated`: `english` is `done`, `partial`, `none` or `stale` (a unit's source changed under its English, which outranks the rest), or `unreadable` for a file that is not JSON, which `translation check` fails, with `en_missing` and `en_stale` the unit counts `translation pending` sums; blank for a text that keeps none, or a page with nothing to translate. `--tally` adds the pages in each state. It is the one column that reads contents — a unit is a digest of the text — and costs ~1.2 s over the *Materials*.
+**Note** **the English is a track off the ladder, as `zoned-exempt` is.** A text that keeps translations (the 1900 *Materials*) has a second track after `generated`: `english` is `done`, `partial`, `none` or `stale` (a unit's source changed under its English, which outranks the rest), or `unreadable` for a file that is not JSON, which `translation check` fails, with `en_missing` and `en_stale` the unit counts `translation open` sums; blank for a text that keeps none, or a page with nothing to translate. `--tally` adds the pages in each state. It is the one column that reads contents — a unit is a digest of the text — and costs ~1.2 s over the *Materials*.
 **Note** **`--all` enumerates `scans/`, not any store.** A page no store holds is the most interesting row this verb has, and enumerating a store would hide exactly those — which is also why `absent` is a stage rather than an omission.
 **Note** **where the rulings have changed since the last full build it says so on stderr**, naming the tables, and that `tei generate --all` brings the pages up to date. It cannot name the pages: which ones a ruling reaches is known only by building them. `built` below is a page's own files alone.
 **Note** **`generated` is the top rung**: a page in `tei/` that is `current`. `built` says how the page stands to its own files: `current`; `stale`, its text, zones or figure boxes written since; `orphan`, its text or zones gone. The last two drop to the rung their files reach, and `next` names the step. A changed ruling is not seen here, since it moves pages this cannot name without building them: `tei generate --all` rewrites whatever moved. It is the only rung one command fills corpus-wide, so a count below it at `ocr-gt` is a to-do rather than a finding.

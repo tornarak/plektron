@@ -1,0 +1,53 @@
+# Putting the 1900 «Матеріалы» into English
+
+The editor's rulings and this book's habits. The translator and the English editor both work
+from it. How a recurring word is put into English is a row of the dictionary, and comes with
+each batch.
+
+## What it is
+
+Kolyma Chukchi tales, spells, songs and accounts, in Bogoras's own Russian, with his notes.
+The spelling is the one before 1918 (ѣ, і, ъ, -аго). Section I's Russian follows the Chukchi
+word for word; Sections II and III are told more freely.
+
+## How it should sound
+
+- **A teller's voice, not a report's.** Plain, terse, one thing after another, a little
+  strange. A light old-fashioned tilt is right; thee and thou, mock-medieval words and
+  ornament the Russian has not are wrong.
+- **Keep his images and idioms**: "the dawn-people", a body part standing for a faculty, a
+  way of speaking the Chukchi has and English has not. They are what the tale says.
+- **Write his syntax as English.** Section I keeps the Chukchi's word order, its chains of
+  participles and its clauses with no verb. Order the words as English does, and supply the
+  verb or the object English needs. The Russian behind the reader's toggle keeps the shape.
+- **American spelling**, as *The Chukchee* has it: neighbor, armor, color.
+- **One tense to a passage.** The Russian slips between past and present from clause to
+  clause. English tells a scene in one, the past unless the whole of it is told as happening.
+- **Bogoras's round brackets** hold words he supplied. Drop the brackets where English simply
+  needs the word (`they tie (him)`: "they tie him"); keep them where he explains something
+  (`(of the spell)`, `(since a man had died)`).
+
+## Words and names
+
+- **Any Cyrillic word with no mark of the notation is Russian**, and never copied into the
+  English in Cyrillic: `Айванъ`, `Кукульпына`, `Тяпкинецъ`. An ordinary word is translated. A
+  name is romanized by the table below, its Russian ending made English grammar: `Айвана` is
+  "Aivan's" or "of Aivan". A Russian name takes its usual English form (`Семенъ`, Semyon).
+- **The table**: а *a*, б *b*, в *v*, г *g*, д *d*, е *e* (*ye* at the start of a word and
+  after a vowel, `ъ` or `ь`), ё *yo*, ж *zh*, з *z*, и і й *i*, к *k*, л *l*, м *m*, н *n*,
+  о *o*, п *p*, р *r*, с *s*, т *t*, у *u*, ф ѳ *f*, х *kh*, ц *ts*, ч *ch*, ш *sh*,
+  щ *shch*, ы *y*, э *e*, ю *yu*, я *ya*, ѣ as е, ѵ *i*; `ъ` and `ь` dropped.
+- **The Taˊn˙ñɪt** (the editor, 2026-12-23), the strangers of these tales: every Russian
+  spelling of «таньга» is set as *The Chukchee* prints the people,
+  `{chukchi:Ta'n*n~i_n}` for one of them or as an adjective, `{chukchi:Ta'n*n~i_t}` for the
+  people or more than one. Never "Tang" or "Tangi". A form printed in the notation
+  (`та́ньга`) is copied as printed.
+- **Peoples and places** take their usual English names: Chukchi, Lamut, Kolyma, Anadyr.
+- **A word Bogoras discusses as a word** (a note on the local term «зимушка») stays as
+  printed.
+
+## References and marks
+
+- «стр.» is "line" where it points into a text of this book (`(стр. 4)`, `№ 9, стр. 24`:
+  he numbers his texts by line), and "p." in a citation of another work.
+- «…» around speech or a title is “…”.

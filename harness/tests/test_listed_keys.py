@@ -81,19 +81,21 @@ def test_the_other_books_form_carries_its_book(capsys, monkeypatch, tmp_path):
         == rows[0]["counterpart"]
 
 
-def test_a_translators_unit_names_its_native_forms(capsys):
-    rows = [r for r in _rows(_json(capsys, MATERIALS, "translation", "units", "1-126"), "src")
-            if r["native"]]
-    assert rows
-    from harness import translation
-    plain = {u["src"]: u for u in translation.units(MATERIALS, "1-126")}
-    for r in rows:
-        if r["role"] == "translate":
-            e = expand(r["text"], MATERIALS)
-            assert e.refused == []
-            assert e.text == nfd(plain[r["src"]]["text"])
-            for f in plain[r["src"]]["native"]:
-                assert f"{f} {{" in r["native"]
+def test_a_translators_batch_names_its_native_forms():
+    """What an agent is handed of a real page comes back the text it was cut from."""
+    from harness import english_rounds, translation
+    from harness.english import handle
+    units = translation.units(MATERIALS, "1-126")
+    assert any(u["native"] for u in units)
+    src = {handle("1-126", n): u["src"] for n, u in enumerate(units, 1)}
+    given, _ = english_rounds._rendered(MATERIALS, {
+        "agent": "translator", "asks": list(src), "src": src,
+        "tales": [{"tale": "x", "title": "", "title_en": "", "titles": {}, "blocks": list(src)}]})
+    for u, block in zip(units, given.split("\n## ")[1:], strict=True):
+        body = block.split("\n\n", 1)[1].strip("\n")
+        e = expand(body, MATERIALS)
+        assert e.refused == [] and e.text == nfd(u["text"]).strip("\n")
+        assert not any(f in body for f in u["native"] if not f.isascii() and "\u0301" in f)
 
 
 def test_a_word_a_line_end_broke_is_listed_as_its_row_names_it(tmp_path, capsys):

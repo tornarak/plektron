@@ -7,13 +7,12 @@ from __future__ import annotations
 
 import json
 import re
-import subprocess
 import unicodedata
 from pathlib import Path
 
 import pytest
 
-from harness import layout, tei_html, translation
+from harness import tei_html, translation
 from harness.tests.test_lexicon_tokens import nfd
 
 FORM = nfd("тэткэ́јуӈ")
@@ -46,11 +45,12 @@ def text(tmp_path: Path, page: str = PAGE) -> Path:
     return p
 
 
+#: Who made a block of English, and that nobody has edited it or read it over.
+MADE = {"by": "model:claude-opus-5-5", "edited": "", "review": "mz"}
+
+
 def store(tmp_path: Path, units: list[dict], **over) -> Path:
-    doc = {"ref": "1-061", "resp": "#llm",
-           "producer": {"agent": "translator", "model": "claude-opus-5-5",
-                        "date": "2026-12-01"},
-           "units": units} | over
+    doc = {"ref": "1-061", "resp": "#llm", "units": [MADE | u for u in units]} | over
     p = tmp_path / "edition" / "translations" / "chukchi-1-061.json"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(unicodedata.normalize("NFD", json.dumps(doc, ensure_ascii=False)),
@@ -146,6 +146,19 @@ def test_no_rank_above_llm_may_be_claimed(tmp_path):
     assert any("resp is '#ed'" in e for e in translation.check(tmp_path, "1-061")["errors"])
 
 
+@pytest.mark.parametrize("wrong, said", [
+    ({"by": ""}, "by"), ({"by": "claude-opus-5-5"}, "by"), ({"edited": "me"}, "edited"),
+    ({"review": ""}, "review")])
+def test_every_block_says_who_made_it_edited_it_and_read_it(tmp_path, wrong, said):
+    text(tmp_path)
+    units = english(translation.units(tmp_path, "1-061"))
+    store(tmp_path, units)
+    assert translation.check(tmp_path, "1-061")["errors"] == []
+    units[0] |= wrong
+    store(tmp_path, units)
+    assert [said in e for e in translation.check(tmp_path, "1-061")["errors"]] == [True]
+
+
 def test_a_precomposed_file_fails_the_gate(tmp_path):
     text(tmp_path)
     units = english(translation.units(tmp_path, "1-061"))
@@ -207,8 +220,13 @@ def test_a_text_with_no_store_renders_as_before(tmp_path):
 
 def test_the_disclaimer_names_the_models_the_store_records(tmp_path):
     text(tmp_path)
-    store(tmp_path, [])
+    units = english(translation.units(tmp_path, "1-061"))
+    store(tmp_path, units)
     assert translation.disclaimer_models(tmp_path) == ["Claude Opus 5.5"]
+    units[0] |= {"edited": "model:claude-opus-5-6"}
+    units[1] |= {"edited": "ed", "review": "ed"}
+    store(tmp_path, units)
+    assert translation.disclaimer_models(tmp_path) == ["Claude Opus 5.5", "Claude Opus 5.6"]
     assert translation.model_name("claude-sonnet-5-5") == "Claude Sonnet 5.5"
 
 
@@ -287,40 +305,6 @@ def test_only_a_block_of_prose_is_paragraphed(tmp_path):
                for e in translation.check(tmp_path, "1-061")["errors"])
 
 
-def test_breaks_only_admits_whitespace_and_nothing_else(tmp_path):
-    """The gate on a pass that only sets paragraphs."""
-    text(tmp_path)
-    units = english(translation.units(tmp_path, "1-061"))
-    units[0]["en"] = "What a wonder! Your heart’s life."
-    before = {u["src"]: u["en"] for u in units}
-
-    def errors(new_units):
-        store(tmp_path, new_units)
-        return translation.check(tmp_path, "1-061", before=before, rev="HEAD")["errors"]
-
-    para = [dict(u) for u in units]
-    para[0]["en"] = "What a wonder!\n\nYour heart’s life."
-    assert errors(para) == []
-    para[0]["en"] = "What a wonder!\n\nYour heart’s whole life."
-    assert any("more than whitespace" in e for e in errors(para))
-    assert any("and gone" in e for e in errors(units[1:]))
-    assert any("adds no unit" in e
-               for e in errors(units + [{"src": "0" * 16, "kind": "p", "en": "New."}]))
-
-
-def test_the_english_at_a_commit_is_read_from_git(tmp_path):
-    import subprocess
-
-    text(tmp_path)
-    units = english(translation.units(tmp_path, "1-061"))
-    store(tmp_path, units)
-    git = ["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t"]
-    subprocess.run(git + ["init", "-q"], check=True)
-    subprocess.run(git + ["add", "edition"], check=True)
-    subprocess.run(git + ["commit", "-q", "-m", "x"], check=True)
-    got = translation.at_revision(tmp_path, "1-061", "HEAD")
-    assert got == {u["src"]: unicodedata.normalize("NFD", u["en"]) for u in units}
-    assert translation.at_revision(tmp_path, "1-062", "HEAD") == {}
 
 
 def test_the_commentary_label_is_set_from_its_numbers(tmp_path):
@@ -464,7 +448,7 @@ def test_a_unit_lists_the_entity_links_its_source_carries(tmp_path):
     assert u["mentions"] == [nfd("Таньги"), FORM]
 
 
-def test_every_mention_is_marked_once_in_the_sources_order(tmp_path):
+def test_every_mention_is_marked_once_in_any_order(tmp_path):
     text(tmp_path, LINKED)
     units = english(translation.units(tmp_path, "1-061"))
     tan = nfd("Таньги")
@@ -476,8 +460,8 @@ def test_every_mention_is_marked_once_in_the_sources_order(tmp_path):
 
     assert errors(f"The {{{{{tan}|Tangi}}}} came; {{{{{FORM}|{FORM}}}}} wondered.") == []
     assert any("is not marked" in e for e in errors(f"The Tangi came; {{{{{FORM}|{FORM}}}}}."))
-    assert any("is not marked" in e
-               for e in errors(f"{{{{{FORM}|{FORM}}}}} and the {{{{{tan}|Tangi}}}}."))
+    # English may name them the other way round.
+    assert errors(f"{{{{{FORM}|{FORM}}}}} and the {{{{{tan}|Tangi}}}}.") == []
     assert any("marks no mention" in e
                for e in errors(f"{{{{{tan}|Tangi}}}} {{{{Айванъ|Aivan}}}} {{{{{FORM}|{FORM}}}}}."))
     assert any("no entity marker" in e
@@ -518,26 +502,6 @@ def test_a_marker_whose_mention_is_gone_renders_as_its_words(tmp_path):
     assert en.startswith("The Aivan came.") and "<a" not in en.split("came.")[0]
 
 
-def test_marks_only_admits_markers_and_nothing_else(tmp_path):
-    text(tmp_path, LINKED)
-    units = english(translation.units(tmp_path, "1-061"))
-    tan = nfd("Таньги")
-    before = {u["src"]: nfd(f"The Tangi came; {FORM} wept.") for u in units[:1]}
-    units = units[:1]
-    units[0]["en"] = nfd(f"The {{{{{tan}|Tangi}}}} came; {{{{{FORM}|{FORM}}}}} wept.")
-    store(tmp_path, units)
-    assert not any("differs" in e for e in translation.check(
-        tmp_path, "1-061", before=before, rev="X", marks_only=True)["errors"])
-    units[0]["en"] = nfd(f"The {{{{{tan}|Tangi}}}} arrived; {{{{{FORM}|{FORM}}}}} wept.")
-    store(tmp_path, units)
-    assert any("differs" in e for e in translation.check(
-        tmp_path, "1-061", before=before, rev="X", marks_only=True)["errors"])
-    # --breaks-only reads markers as words, so a marking pass fails it.
-    units[0]["en"] = nfd(f"The {{{{{tan}|Tangi}}}} came; {{{{{FORM}|{FORM}}}}} wept.")
-    store(tmp_path, units)
-    assert any("differs" in e for e in translation.check(
-        tmp_path, "1-061", before=before, rev="X")["errors"])
-
 
 def test_a_translation_that_is_not_json_is_a_state_of_the_census_not_a_crash(tmp_path):
     """As an interrupted write leaves it."""
@@ -575,168 +539,3 @@ def test_a_form_ruled_not_native_need_not_reach_the_english(tmp_path):
     assert translation.units(tmp_path, "1-061")[1]["native"] == [FORM]
     ruled(tmp_path, "language", f"{FORM} | none", by="ed")
     assert translation.units(tmp_path, "1-061")[1]["native"] == []
-
-
-# ------------------------------------------------------------ a draft, in keys
-
-def _draft(tmp_path, units: list[dict], **over) -> Path:
-    doc = {"ref": "1-061", "resp": "#llm",
-           "producer": {"agent": "translator", "model": "m", "date": "2026-12-26"},
-           "units": units} | over
-    p = tmp_path / "review" / "1-061" / "translation.json"
-    p.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
-    return p
-
-
-@pytest.fixture
-def workspace(tmp_path):
-    """A page of the *Materials*' notation, beside a book printing `Taˊn˙ñɪn`."""
-    from harness.tests.test_names import small
-    root, other = tmp_path / "jesup" / "one", tmp_path / "jesup" / "two"
-    for r in (root, other):
-        r.mkdir(parents=True)
-        (r / "config").mkdir()
-        conf = "bogoras-materials" if r == root else "bogoras-chukchi"
-        for name in ("handle.json", "keying.json", "marks.json"):
-            if (src := REPO / "jesup" / conf / "config" / name).exists():
-                (r / "config" / name).write_text(src.read_text())
-        rec = json.loads((REPO / "jesup" / conf / "project.json").read_text())
-        (r / "project.json").write_text(json.dumps(rec | {"stem": "chukchi"}))
-    (tmp_path / "jesup" / "config").mkdir()
-    (tmp_path / "jesup" / "workspace.json").write_text(
-        (REPO / "jesup" / "workspace.json").read_text())
-    for p in (REPO / "jesup" / "config").glob("*.json"):
-        (tmp_path / "jesup" / "config" / p.name).write_text(p.read_text())
-    small(root, f"Слово {FORM} и Таньги.")
-    small(other, "Taˊn˙ñɪn came.")
-    for p in list(other.rglob("chukchi-*")):
-        p.rename(p.with_name(p.name.replace("chukchi-", "chukchee-")))
-    manifest = other / "project.json"
-    manifest.write_text(manifest.read_text().replace('"stem": "chukchi"',
-                                                     '"stem": "chukchee"'))
-    layout._project.cache_clear()            # one process reads a manifest once
-    text(root)
-    return root
-
-
-def _keyed_units(root) -> list[dict]:
-    from harness.names import key_of
-    k = "{" + key_of(FORM, root) + "}"
-    units = [{"src": u["src"], "kind": u["kind"], "en": "English."}
-             for u in translation.units(root, "1-061")]
-    units[1]["en"] = f"{k} — of the {{chukchee:Ta'n*n~i_n}} lad."
-    return units
-
-
-def test_a_draft_in_keys_is_installed_as_the_forms(workspace):
-    draft = _draft(workspace, _keyed_units(workspace))
-    rep = translation.put(workspace, "1-061")
-    assert rep["errors"] == [] and not rep["committed"]
-    assert draft.exists() and not translation.path_for(workspace, "1-061").exists()
-    rep = translation.put(workspace, "1-061", commit=True)
-    assert rep["committed"] and rep["units"] == 3 and rep["named"] == 2
-    assert not draft.exists()
-    assert translation.load(workspace, "1-061")["units"][1]["en"] == nfd(
-        f"{FORM} — of the Taˊn˙ñɪn lad.")
-    assert translation.check(workspace, "1-061")["errors"] == []
-
-
-def test_a_draft_that_types_a_form_is_refused_with_its_key(workspace):
-    units = _keyed_units(workspace)
-    units[1]["en"] = f"{FORM} — vital force."
-    draft = _draft(workspace, units)
-    rep = translation.put(workspace, "1-061", commit=True)
-    assert "write {" in rep["errors"][0] and units[1]["src"] in rep["errors"][0]
-    assert not rep["committed"] and draft.exists()
-    assert not translation.path_for(workspace, "1-061").exists()
-
-
-def test_a_correction_may_start_from_the_stored_english(workspace):
-    _draft(workspace, _keyed_units(workspace))
-    assert translation.put(workspace, "1-061", commit=True)["committed"]
-    doc = translation.load(workspace, "1-061")
-    doc["units"][1]["en"] += " More."
-    _draft(workspace, doc["units"])
-    assert translation.put(workspace, "1-061", commit=True)["errors"] == []
-
-
-def test_a_draft_the_gate_refuses_is_not_installed(workspace):
-    units = _keyed_units(workspace)
-    units[1]["en"] = "Vital force."
-    _draft(workspace, units)
-    rep = translation.put(workspace, "1-061", commit=True)
-    assert any("verbatim" in e for e in rep["errors"]) and not rep["committed"]
-    assert not translation.path_for(workspace, "1-061").exists()
-
-
-def test_a_marker_takes_the_printed_words_by_key(workspace):
-    from harness.names import key_of
-    page = workspace / "tei" / "chukchi-1-061.xml"
-    page.write_text(page.read_text().replace(
-        f'<foreign index="1">{FORM}</foreign>',
-        f'<rs ref="place:x" resp="#mz"><foreign index="1">{FORM}</foreign></rs>'))
-    k = "{" + key_of(FORM, workspace) + "}"
-    units = _keyed_units(workspace)
-    units[1]["en"] = f"{{{{{k}|{k}}}}} — force."
-    _draft(workspace, units)
-    assert translation.put(workspace, "1-061", commit=True)["errors"] == []
-    assert translation.load(workspace, "1-061")["units"][1]["en"] == nfd(
-        f"{{{{{FORM}|{FORM}}}}} — force.")
-
-
-def test_put_from_the_command_line(workspace, capsys):
-    from harness.cli import main
-    argv = ["translation", "put", "1-061", "--root", str(workspace)]
-    assert main(argv) == 2                       # no draft
-    _draft(workspace, _keyed_units(workspace))
-    assert main(argv) == 0
-    p = workspace / "review" / "1-061" / "translation.json"
-    p.write_text(p.read_text()[:50])
-    assert main([*argv, "--commit"]) == 1
-    assert "not JSON" in capsys.readouterr().out
-
-
-def test_a_draft_that_leaves_out_a_stored_unit_is_refused(workspace):
-    """Installed, it would replace the file and the rest of the page's English with it."""
-    units = _keyed_units(workspace)
-    _draft(workspace, units)
-    assert translation.put(workspace, "1-061", commit=True)["committed"]
-    before = translation.path_for(workspace, "1-061").read_text()
-    _draft(workspace, units[:1])
-    rep = translation.put(workspace, "1-061", commit=True)
-    assert not rep["committed"] and units[1]["src"] in " ".join(rep["errors"])
-    assert translation.path_for(workspace, "1-061").read_text() == before
-    assert translation.draft_path(workspace, "1-061").exists()
-
-
-def test_a_note_in_another_shape_is_refused(workspace):
-    """Read by nothing, and so checked by nothing."""
-    for note in ("see Zoˊñɪk", {"class": "doubt"}, ["x"]):
-        units = _keyed_units(workspace)
-        units[0]["note"] = note
-        _draft(workspace, units)
-        rep = translation.put(workspace, "1-061", commit=True)
-        assert not rep["committed"] and any("note" in e for e in rep["errors"])
-
-
-def test_a_pass_that_only_paragraphs_is_judged_before_it_is_installed(workspace, capsys):
-    from harness.cli import main
-    git = ["git", "-C", str(workspace), "-c", "user.name=t", "-c", "user.email=t@t"]
-    _draft(workspace, _keyed_units(workspace))
-    assert translation.put(workspace, "1-061", commit=True)["committed"]
-    p = translation.path_for(workspace, "1-061")
-    subprocess.run([*git, "init", "-q"], check=True)
-    subprocess.run([*git, "add", str(p)], check=True)
-    subprocess.run([*git, "commit", "-qm", "x"], check=True)
-    stored = p.read_text()
-    argv = ["translation", "put", "1-061", "--commit", "--root", str(workspace)]
-    for flag in ("--breaks-only", "--marks-only"):
-        doc = json.loads(stored)
-        doc["units"][1]["en"] += " More."
-        _draft(workspace, doc["units"])
-        assert main([*argv, flag, "HEAD"]) == 1
-        assert "more than whitespace" in capsys.readouterr().out
-        assert p.read_text() == stored and translation.draft_path(workspace, "1-061").exists()
-        _draft(workspace, json.loads(stored)["units"])
-        assert main([*argv, flag, "HEAD"]) == 0
-    assert main([*argv, "--breaks-only", "HEAD", "--marks-only", "HEAD"]) == 2
