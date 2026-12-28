@@ -6,6 +6,8 @@ hold their references to the answers the reading view gives.
 from __future__ import annotations
 
 import copy
+import json
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -14,10 +16,12 @@ from lxml import etree
 
 from harness import schema, tei_book
 from harness.ns import TEI_NS
+from harness.tests.test_generate import ruled
 
 REPO = Path(__file__).resolve().parents[2]
 BOOKS = ("bogoras-chukchi", "bogoras-materials")
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 NS = {"t": TEI_NS}
 
 
@@ -296,7 +300,7 @@ def test_the_book_is_tei_and_every_pointer_in_it_lands(built):
     assert schema.check(got.doc, root) == []
     ids = Counter(got.doc.xpath("//@xml:id"))
     assert [i for i, n in ids.items() if n > 1] == []
-    aims = {t[1:] for t in got.doc.xpath("//@target | //@corresp | //@next")
+    aims = {t[1:] for t in got.doc.xpath("//@target | //@corresp | //@next | //@ana")
             for t in t.split() if t.startswith("#")}
     assert aims - set(ids) == set()
 
@@ -312,7 +316,7 @@ def test_no_word_of_any_page_is_lost_or_said_twice(built):
         etree.strip_tags(body, etree.Comment)
         pages.update("".join(tei_book.spaced(body)).split())
     text = copy.deepcopy(got.doc.find(f"{{{TEI_NS}}}text"))
-    for el in text.xpath("//t:head[@type='supplied'] | //t:div[@type='contents']",
+    for el in text.xpath("//t:head[@type='supplied'] | //t:div[@type='contents'] | //t:back",
                          namespaces=NS):
         tei_book.remove(el)
     # What a leaf with no page of its own shows: a plate's pictures and their captions.
@@ -362,6 +366,157 @@ def test_every_entity_named_in_the_text_has_its_record(built):
     from harness.targets import entity_id
     records = set(got.doc.xpath("//t:standOff//@xml:id", namespaces=NS))
     assert {entity_id(i) for i in named} <= records
+
+
+# ---------------------------------------------------------------------- the lexicon
+
+OWNER, OWNERS, CHIEF = "êˊtɪn", "êˊtɪnvɪt", "eˊrɪm"
+
+
+def _nfd(s: str) -> str:
+    return unicodedata.normalize("NFD", s)
+
+
+def _page(root: Path, body: str, ref: str = "1-021") -> None:
+    (root / "tei" / f"chukchi-{ref}.xml").write_text(_nfd(
+        f'<TEI xmlns="{TEI_NS}"><teiHeader><fileDesc/></teiHeader><text xml:lang="en">'
+        f'<body><pb n="{int(ref[2:]) - 20}"/>{body}</body></text></TEI>'), encoding="utf-8")
+
+
+def _ckt(form: str, resp: str = "#llm", lang: str = "ckt") -> str:
+    return f'<foreign xml:lang="{lang}" resp="{resp}">{form}</foreign>'
+
+
+@pytest.fixture
+def native(small: Path) -> Path:
+    """`small`, made a text that sets native words and has a dictionary."""
+    from conftest import write_project
+    write_project(small)
+    _page(small, f"<p>The {_ckt(OWNERS)} came, said the {_ckt(OWNER)}’s son.</p>")
+    ruled(small, "dictionary", f"{OWNER} | | owner | the master of a herd",
+          f"{OWNERS} | {OWNER} | plural | |")
+    return small
+
+
+def _entry(root: Path, form: str):
+    from harness.targets import word_id
+    doc = tei_book.build(root).doc
+    assert schema.check(doc, root) == []
+    got = doc.xpath(f"//t:back//t:entry[@xml:id='{word_id(_nfd(form))}']", namespaces=NS)
+    assert len(got) < 2
+    return got[0] if got else None
+
+
+def _refs(entry, kind: str) -> list[tuple[str, str]]:
+    return [(r.get("target"), _said(r)) for r in entry.xpath(
+        f"t:xr[@type='{kind}']/t:ref", namespaces=NS)]
+
+
+def test_a_native_word_points_at_its_entry(native):
+    from harness.targets import word_id
+    doc = tei_book.build(native).doc
+    aims = [f.get("corresp") for f in doc.iter(f"{{{TEI_NS}}}foreign")
+            if next(f.iterancestors(f"{{{TEI_NS}}}body"), None) is not None]
+    assert aims == [f"#{word_id(_nfd(OWNERS))}", f"#{word_id(_nfd(OWNER))}"]
+
+
+def test_an_entry_says_what_the_card_says(native):
+    e = _entry(native, OWNER)
+    assert _said(e.find("t:form/t:orth", NS)) == _nfd(OWNER)
+    assert e.find("t:form/t:orth", NS).get(LANG) == "ckt"
+    sense = e.find("t:sense", NS)
+    assert sense.get("resp") == "#llm"
+    assert (_said(sense.find("t:gloss", NS)), _said(sense.find("t:def", NS))) == (
+        "“owner”", "the master of a herd")
+
+
+def test_the_word_a_plural_is_of_has_an_entry_though_no_page_sets_it(native):
+    _page(native, f"<p>The {_ckt(OWNERS)} came.</p>")
+    from harness.targets import word_id
+    e = _entry(native, OWNERS)
+    assert _said(e.find("t:gramGrp/t:gram", NS)) == "plural" and e.find("t:sense", NS) is None
+    assert _refs(e, "form-of") == [(f"#{word_id(_nfd(OWNER))}", _nfd(OWNER))]
+    assert _entry(native, OWNER) is not None
+
+
+def test_a_russian_ending_is_not_part_of_the_word(native):
+    from harness.targets import word_id
+    ending = f"{OWNER}’а"
+    (native / "config" / "marks.json").write_text(json.dumps(
+        {"contrasts": [], "_none": "a test's", "rare_max_pct": 1.0,
+         "min_types": 1, "stem_boundary": "’"}))
+    keying = native / "config" / "keying.json"
+    keying.write_text(json.dumps(
+        json.loads(keying.read_text()) | {"prose_alphabet": {"Cyrl": "а"}}))
+    _page(native, f"<p>{_ckt(ending)}</p>")
+    doc = tei_book.build(native).doc
+    assert doc.find(f".//{{{TEI_NS}}}body//{{{TEI_NS}}}foreign").get(
+        "corresp") == f"#{word_id(_nfd(OWNER))}"
+
+
+def test_a_phrase_has_an_entry_and_the_entries_of_its_words_point_at_it(native):
+    from harness.targets import word_id
+    phrase = f"{OWNER} {CHIEF}"
+    ruled(native, "dictionary", f"{OWNER} | | owner |", f"{phrase} | | “master chief” |")
+    _page(native, f'<p><phr resp="#llm">{_ckt(OWNER)}\n{_ckt(CHIEF)}</phr></p>')
+    e = _entry(native, phrase)
+    assert _said(e.find("t:sense/t:gloss", NS)) == "“master chief”"
+    for word in (OWNER, CHIEF):
+        assert _refs(_entry(native, word), "in-phrase") == [
+            (f"#{word_id(_nfd(phrase))}", _nfd(phrase))]
+
+
+def test_a_form_ruled_not_native_has_no_entry(native):
+    """German out of a span, and a handle the language table rules no foreign word."""
+    ruled(native, "language", f"{OWNER} | none")
+    _page(native, f'<p>{_ckt("Hälfte", lang="de")} <foreign index="1">{OWNER}</foreign></p>')
+    doc = tei_book.build(native).doc
+    assert doc.find(f".//{{{TEI_NS}}}back") is None
+    assert not doc.xpath("//t:body//t:foreign/@corresp", namespaces=NS)
+
+
+def test_a_misprints_form_has_no_entry_and_its_correction_has(native):
+    _page(native, f"<p><choice><sic>{_ckt(CHIEF)}</sic>"
+                  f'<corr resp="#llm">{_ckt(OWNER)}</corr></choice></p>')
+    assert _entry(native, CHIEF) is None and _entry(native, OWNER) is not None
+
+
+def test_ipa_is_there_only_where_every_letter_resolved(native):
+    from harness.ipa import impute
+    unread = "□□"
+    _page(native, f"<p>{_ckt(OWNER)} {_ckt(unread)}</p>")
+    pron = _entry(native, OWNER).find("t:form/t:pron", NS)
+    assert (pron.text, pron.get("resp")) == (impute(OWNER).ipa, "#mz")
+    assert _entry(native, unread).find("t:form/t:pron", NS) is None
+
+
+@pytest.mark.parametrize("status, resp", [("proposed", "#llm"), ("ratified", "#ed")])
+def test_an_unratified_note_is_llm_and_a_ratified_one_ed(native, status, resp):
+    from harness import lexicon
+    from harness.targets import word_id
+    p = lexicon.path_for(OWNERS, native)
+    p.parent.mkdir(parents=True)
+    p.write_text(f"# {OWNERS}\n\n- status: {status}\n- see: {CHIEF}\n\n"
+                 "## editor's note\n\nSaid of *many* (1-021).\n", encoding="utf-8")
+    e = _entry(native, OWNERS)
+    note = e.find("t:note", NS)
+    assert (note.get("type"), note.get("resp")) == ("editor", resp)
+    assert _said(note) == "Said of many (1-021)."
+    assert note.find(".//t:ref", NS).get("target") == "#leaf-1-021"
+    assert _refs(e, "see") == [(f"#{word_id(_nfd(CHIEF))}", _nfd(CHIEF))]
+    assert _entry(native, CHIEF) is not None
+
+
+def test_a_word_that_names_an_entry_points_at_its_record(native):
+    d = native / "edition" / "entities" / "person"
+    d.mkdir(parents=True)
+    (d / "owner.md").write_text(
+        "# person:owner — The Owner\n\n- status: ratified\n\n## aliases\n\n"
+        f"| form | lang | auto | note |\n|---|---|---|---|\n| {OWNER} | ckt | yes | |\n\n"
+        "## gloss\n\n(unwritten)\n", encoding="utf-8")
+    assert _refs(_entry(native, OWNER), "names") == []      # no page names it: no record
+    _page(native, f'<p><rs ref="person:owner" resp="#mz">{_ckt(OWNER)}</rs></p>')
+    assert _refs(_entry(native, OWNER), "names") == [("#person.owner", "The Owner")]
 
 
 # ------------------------------------------------------------ the command, the site

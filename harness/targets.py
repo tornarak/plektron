@@ -18,7 +18,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import figrefs
+from . import addresses, figrefs
 from .reference_patterns import Patterns
 from .refs import norm_ref
 
@@ -62,6 +62,12 @@ def commentary_id(text: str, n: str, part: str = "") -> str:
 def entity_id(ident: str) -> str:
     """`place:uelen` → `place.uelen`: an XML id may not hold a colon."""
     return ident.replace(":", ".", 1)
+
+
+def word_id(form: str) -> str:
+    """A native form's lexicon entry, by its card's own address. The prefix, since an XML
+    id may not begin with a digit and a form of unread letters is its hash alone."""
+    return f"word-{addresses.lexicon_name(form)}"
 
 
 @dataclass(frozen=True)

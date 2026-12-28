@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import copy
 import re
+import unicodedata
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -601,19 +602,27 @@ _FROM_HTML = {"p": "p", "ul": "list", "li": "item", "blockquote": "quote", "stro
               "em": "hi", "code": "code", "h5": "label", "h6": "label"}
 
 
-def _gloss(rec: dict, store: dict, held: set[str], own: str) -> list:
-    """An entry's gloss as TEI blocks, through the reading view's own reading of it."""
-    from lxml import html as LH
+def _never(_ref: str) -> bool:
+    return False
 
-    from .edition_ui import gloss_html
-    cited = re.compile(rf"\b{re.escape(own)}-(\d-\d{{3}})\b")
+
+def _blocks(html: str, held: set[str], own: str, bare: Callable[[str], bool] = _never) -> list:
+    """The editor's prose, as the reading view sets it (`edition_ui.gloss_html`), in TEI.
+
+    A scan cited with its book's name is a reference to its leaf. **One cited bare
+    (`1-044`) is one only where `bare` says so**: a store the workspace shares does not say
+    which book it means."""
+    from lxml import html as LH
+    cited = re.compile(rf"(?<![\w-])({re.escape(own)}-)?(\d-\d{{3}})(?![\w-])")
 
     def words(into, text: str | None) -> None:
         at = 0
         text = text or ""
         for m in cited.finditer(text):
+            if not (m[1] or bare(m[2])):
+                continue
             _say(into, text[at:m.start()])
-            into.append(_make("ref", m[1], target=f"#{targets.leaf_id(m[1])}"))
+            into.append(_make("ref", m[2], target=f"#{targets.leaf_id(m[2])}"))
             at = m.end()
         _say(into, text[at:])
 
@@ -635,15 +644,23 @@ def _gloss(rec: dict, store: dict, held: set[str], own: str) -> list:
             turn(kid, el)
             words(el, kid.tail)
 
-    out = _make("note", type="gloss")
-    for block in LH.fragments_fromstring(gloss_html(rec["gloss"], store)):
+    out = _make("div")
+    for block in LH.fragments_fromstring(html):
         if block.tag in ("h5", "h6"):
             p = _make("p")
             out.append(p)
             turn(block, p)
         else:
             turn(block, out)
-    return [out]
+    return list(out)
+
+
+def _note(text: str, store: dict, held: set[str], own: str,
+          bare: Callable[[str], bool] = _never, **attrs):
+    from .edition_ui import gloss_html
+    out = _make("note", **attrs)
+    out.extend(_blocks(gloss_html(text, store), held, own, bare))
+    return out
 
 
 def _say(into, text: str) -> None:
@@ -682,7 +699,7 @@ def _record(rec: dict, store: dict, held: set[str], own: str):
                               target=f"#{targets.entity_id(rec[what])}"))
             el.append(note)
     if rec["gloss"].strip() and rec["gloss"].strip() != entities.UNWRITTEN:
-        el.extend(_gloss(rec, store, held, own))
+        el.append(_note(rec["gloss"], store, held, own, type="gloss"))
     from .edition_ui import LINK_KINDS
     for link in rec["links"]:
         kind, _, rest = link.partition(":")
@@ -707,13 +724,14 @@ def _word(card: dict, store: dict, held: set[str], own: str, authored: dict):
         item.append(_make("ref", store[i]["canonical"], target=f"#{targets.entity_id(i)}"))
         members.append(item)
     if authored and authored.get("gloss", "").strip() not in ("", entities.UNWRITTEN):
-        el.extend(_gloss(authored, store, held, own))
+        el.append(_note(authored["gloss"], store, held, own, type="gloss"))
     el.append(members)
     return el
 
 
-def records(named: dict[str, str], root: Path, store: dict, problems: list[dict]):
-    """`<standOff>`: a record for everything `named` (`{id: the words it is said in}`),
+def records(named: dict[str, str], root: Path, store: dict,
+            problems: list[dict]) -> tuple:
+    """`(<standOff>, the entries it holds)`: a record for everything `named` (`{id: the words it is said in}`),
     and for what those records rest on (what a place is within, what a word may mean).
 
     A Russian form can be contested only where it declines (`Якутскомъ`, the town's or
@@ -741,7 +759,7 @@ def records(named: dict[str, str], root: Path, store: dict, problems: list[dict]
         else:
             problems.append({"page": "", "what": i, "why": "the encyclopedia has no entry"})
     if not held:
-        return None
+        return None, held
     cards, own = entities.cards(root), stem(root)
     out = _make("standOff")
     for cls in entities.ENTITY_CLASSES:
@@ -755,7 +773,177 @@ def records(named: dict[str, str], root: Path, store: dict, problems: list[dict]
             box[-1].tail = "\n"
         box.tail = "\n"
         out.append(box)
+    return out, held
+
+
+# -------------------------------------------------------------------- the lexicon
+
+#: The ranks, the least first: a form set at two of them is said at the lower.
+_RANKS = ("#llm", "#mz", "#gt", "#ed")
+
+
+def _reads(el) -> str:
+    """A span's word as the edition reads it, single-spaced, a misprint's `<sic>` left out."""
+    def walk(node) -> Iterator[str]:
+        yield node.text or ""
+        for kid in node:
+            if isinstance(kid.tag, str) and _name(kid) != "sic":
+                yield from walk(kid)
+            yield kid.tail or ""
+    return unicodedata.normalize("NFD", " ".join("".join(walk(el)).split()))
+
+
+@dataclass
+class _Set:
+    """What the pages say of one form: `{language: its lowest rank}`, the phrases it stands
+    in, the leaves that set it."""
+
+    langs: dict[str, str] = field(default_factory=dict)
+    phrases: set[str] = field(default_factory=set)
+    leaves: set[str] = field(default_factory=set)
+
+
+def _attested(root: Path) -> frozenset[str]:
+    """The forms `gt/ocr/` has a card for that no page gives a language to."""
+    from . import lexicon, lookup
+    from .marks import MarksConfigError
+    from .rulings import not_native
+    try:
+        keyed = lookup.attested(lookup.index(root))
+    except MarksConfigError:
+        return frozenset()
+    return frozenset(lexicon.norm_form(f["form"]) for f in keyed) - not_native(root)
+
+
+def _words(text, root: Path, rows: dict) -> dict[str, _Set]:
+    """Every native form the text sets, keyed as its card is (`tei_html._tier1`), and each
+    span pointed at the entry it will have. A phrase is one where the dictionary explains
+    it. The form of a misprint has none; its correction's has."""
+    from .langs import is_tier1
+    from .layout import native_langs
+    from .marks import stemmer
+    native, stem_of = native_langs(root), stemmer(root)
+    out: dict[str, _Set] = {}
+    handles: frozenset[str] | None = None
+    leaf = ""
+    for el in text.iter(_T + "pb", *(_T + t for t in ("foreign", "term", "name", "phr"))):
+        if _name(el) == "pb":
+            leaf = el.get(_ID) or ""
+            continue
+        if next(el.iterancestors(_T + "sic"), None) is not None:
+            continue
+        form, lang = _reads(el), el.get(_LANG)
+        if _name(el) == "phr":
+            row = rows.get(form)
+            if row is None or not (row.gloss or row.description):
+                continue
+        elif lang is not None:
+            if not is_tier1(lang, native):
+                continue
+            form = stem_of(form)
+        else:
+            if el.get("index") is None:
+                continue
+            form = stem_of(form)
+            handles = _attested(root) if handles is None else handles
+            if form not in handles:
+                continue
+        if not form:
+            continue
+        el.set("corresp", f"#{targets.word_id(form)}")
+        got = out.setdefault(form, _Set())
+        got.leaves.add(leaf)
+        if lang:
+            rank = el.get("resp") or _RANKS[0]
+            got.langs[lang] = min(rank, got.langs.get(lang, rank), key=_RANKS.index)
+        if _name(el) != "phr" and (up := next(el.iterancestors(_T + "phr"), None)) is not None:
+            got.phrases.add(_reads(up))
     return out
+
+
+def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[dict]):
+    """`<div type="lexicon">`: an entry for every native form the text sets, and for every
+    word one of them is a spelling or a plural of or a note points at. None where the text
+    sets none. **Every span is pointed at its entry on the way.**
+
+    What the site's card says, off the same reading (`word_cards`): the dictionary's rows
+    `#llm`, the sound `#mz`, an editor's note `#ed` once ratified. The same word in another
+    book is that book's to say."""
+    from . import addresses, ipa, lexicon, word_cards
+    from .rulings import dictionary, headword, languages, tei_lang
+    rows, notes, ruled = dictionary(root), lexicon.load(root), languages(root)
+    words = _words(text, root, rows)
+    if not words:
+        return None
+    todo = sorted(words)
+    while todo:
+        form = todo.pop()
+        see = notes[form]["see"] if form in notes else ""
+        for more in (headword(rows, form), see):
+            if more and more not in words:
+                words[more] = _Set()
+                todo.append(more)
+        if not words[form].langs and form in ruled:
+            lang, status = ruled[form]
+            words[form].langs[tei_lang(lang)] = "#gt" if status == "ratified" else "#llm"
+    index, own = entities.alias_index(store), stem(root)
+
+    def pointer(kind: str, resp: str, form: str, means: str = ""):
+        xr = _make("xr", type=kind, resp=resp)
+        xr.append(_make("ref", form, target=f"#{targets.word_id(form)}"))
+        if means:
+            xr.append(_make("gloss", means))
+        return xr
+
+    def entry(form: str):
+        said, note = word_cards.reading(rows, form, words.keys()), notes.get(form)
+        el = _make("entry", id=targets.word_id(form))
+        head = _make("form")
+        for lang, resp in sorted(words[form].langs.items()) or [("und", "#mz")]:
+            head.append(_make("orth", form, lang=lang, resp=resp))
+        if (sound := ipa.impute(form)).complete and sound.ipa:
+            head.append(_make("pron", sound.ipa, notation="ipa", resp="#mz"))
+        el.append(head)
+        if said["tags"]:
+            gram = _make("gramGrp")
+            gram.append(_make("gram", said["tags"], resp="#llm"))
+            el.append(gram)
+        if said["reading"]:
+            sense = _make("sense", resp="#llm")
+            for tag, key in (("gloss", "gloss"), ("def", "note")):
+                if said["reading"][key]:
+                    sense.append(_make(tag, said["reading"][key]))
+            el.append(sense)
+        if said["word"]:
+            el.append(pointer("form-of" if said["tags"] else "spelling-of", "#llm",
+                              said["word"], said["word_means"]))
+        for phrase in sorted(words[form].phrases & words.keys()):
+            el.append(pointer("in-phrase", "#mz", phrase))
+        hit = next((h for h in entities.match(form, index)
+                    if h["start"] == 0 and h["end"] == len(form)), None)
+        for ident in (i for i in (hit["ids"] if hit else ()) if i in held):
+            xr = _make("xr", type="names", resp="#mz")
+            xr.append(_make("ref", (store.get(ident) or {}).get("canonical") or form,
+                            target=f"#{targets.entity_id(ident)}"))
+            el.append(xr)
+        if note:
+            resp = "#ed" if note["status"] == "ratified" else "#llm"
+            if note["see"]:
+                el.append(pointer("see", resp, note["see"]))
+            if note["note"]:
+                # Bare, a scan is this book's where the word stands on it.
+                on = words[form].leaves
+                el.append(_note(note["note"], store, held, own,
+                                lambda ref: targets.leaf_id(ref) in on,
+                                type="editor", resp=resp))
+        el.tail = "\n"
+        return el
+
+    div = _make("div", type="lexicon", id="lexicon")
+    div.append(_make("head", "Lexicon"))
+    div.extend(entry(f) for f in sorted(words, key=lambda f: (
+        re.sub(r"[^a-z]", "", addresses.ascii_letters(f).lower()), f)))
+    return div
 
 
 # ----------------------------------------------------------------------- the book
@@ -929,17 +1117,24 @@ def build(root: Path, tick: Callable | None = None) -> Book:
     for el in text.xpath("//*[@ref]"):
         for i in el.get("ref").split():
             named.setdefault(i, " ".join("".join(el.itertext()).split()))
-    if (stand := records(named, root, store, problems)) is not None:
+    stand, held = records(named, root, store, problems)
+    if stand is not None:
         doc.append(stand)
+    back = _make("back")
+    if (words := lexicon_div(text, root, store, held, problems)) is not None:
+        back.append(words)
+    if len(back):
+        text.append(back)
     doc.append(text)
     _drop_dangling(doc, problems)
     count = lambda path: int(doc.xpath(f"count({path})", namespaces={"t": TEI_NS}))
     return Book(doc, problems, {
-        "leaves": count("//t:text//t:pb"), "divisions": count("//t:text//t:div"),
+        "leaves": count("//t:text//t:pb"), "divisions": count("//t:text/*[not(self::t:back)]//t:div"),
         "notes": len(notes), "figures": count("//t:text//t:figure"),
         "references": count("//t:text//t:ref[not(ancestor::t:sic)]"),
         "resolved": count("//t:text//t:ref[@target]"),
-        "records": count("//t:standOff/*/*")})
+        "records": count("//t:standOff/*/*"),
+        "words": count("//t:back//t:entry")})
 
 
 def remove(el) -> None:

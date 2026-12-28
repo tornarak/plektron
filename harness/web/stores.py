@@ -666,12 +666,8 @@ def not_native(root: Path) -> frozenset[str]:
 
 @lru_cache(maxsize=MAXSIZE)
 def _not_native(root: str, _key: bytes) -> frozenset[str]:
-    from ..langs import is_tier1
-    from ..layout import native_langs
-    from ..rulings import NOT_FOREIGN, languages
-    native = native_langs(Path(root))
-    return frozenset(form for form, (lang, _s) in languages(Path(root)).items()
-                     if lang == NOT_FOREIGN or not any(is_tier1(c, native) for c in lang.split()))
+    from ..rulings import not_native as read
+    return read(Path(root))
 
 
 def _ruled(root: Path, *tables: str) -> bytes:
