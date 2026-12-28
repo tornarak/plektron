@@ -406,8 +406,8 @@ with the page, and the set of those comments is stage 7's worklist.
 `tei/book.xml` (derived, ignored), and the site serves the same as `/STEM.xml`. The
 **reading view** is the other surface: `harness edition serve` renders `tei/` in two
 columns with the entities, notes and scan crops beside it, and `harness edition build`
-writes the same routes out as a static site. An epub is to be made from the joined
-document; print is TBD.
+writes the same routes out as a static site. The **EPUB**, `harness edition epub`, is
+made from the joined document and served as `/STEM.epub`; print is TBD.
 
 What the join does (`harness/tei_book.py`):
 
@@ -424,9 +424,40 @@ What the join does (`harness/tei_book.py`):
 - **Footnotes stand at the end of the division a text is read in**, each with its page; one
   that ran over is one note.
 - **Each entity named has a record** in `<standOff>`, with what it rests on: what a place
-  is within, what a contested word may mean.
+  is within, what a contested word may mean. It names the picture its card shows on the
+  site, with what is owed for it, and the map drawn of it, each at its own rank.
+- **The printed lists stand on their own leaves**, set out of their stores: each illustration
+  pointing at its picture and its page, each work of Authorities Quoted as the page prints
+  it and pointing at its entry, which has its title in full, and page 10's alphabet key.
+- **Each native word points at its lexicon entry** in `<back>` (`@corresp`): what the site's
+  card says of it, each part at its own rank (`harness/word_cards.py`).
+- **The editor's notices and supplements stand in `<back>`**, each once and whole; the
+  division, page or record one attaches to points at it (`@ana`). Ratified ones only, as on
+  the site. Nothing of the editor's is set inside Bogoras's text.
 
-Not in it: the editor's notices and supplements, the lexicon, and the *Materials*' English.
+Not in it: the *Materials*' English, and what a word means in another book.
+
+What the EPUB does with it (`harness/epub/`), for a text whose `project.json` says `epub`:
+
+- **It is made of the joined document**, the picture files it names and the cover, and of
+  no store: what the EPUB should say goes in the TEI first.
+- **EPUBCheck is the gate.** A file it faults is not written, and none is where it is not
+  installed: `$EPUBCHECK` names its jar, which needs Java, or `epubcheck` is on the path.
+- **Nothing is lost in silence.** An element with no rule is refused by name, and so are a
+  link that would not land and a picture that is not there.
+- **A file a chapter**, its footnotes at its end with a way back to each mark, its printed
+  page numbers where they fall and in the page list, its notices and supplements in brief
+  where they attach. Then each notice and supplement whole, on a page of its own; the
+  encyclopedia, an entry with its picture and its map; the lexicon; an index of places.
+- **It carries the bytes**, being read with no network. A picture the site takes from
+  Wikimedia Commons is a copy in `jesup/cache/commons/`, which git ignores:
+  `tools/entity_images.py --keep` fetches those not there yet. The maps are painted as the
+  site's previews are, which needs Node and a Chromium.
+- **A link's colour says what it leads to**, in the values of the site's light theme.
+- **A rank shows where it is `#llm`**, as on the site, and an imputed pronunciation says so.
+- **The same stores at one commit make the same bytes.** Its date is the last commit's.
+- **Charis SIL is embedded whole**, for the letters a reader's own faces lack. The few Greek
+  letters of an etymology are not in it and fall to the reader's.
 
 ## Final Product
 

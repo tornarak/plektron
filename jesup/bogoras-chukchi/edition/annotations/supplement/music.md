@@ -14,7 +14,10 @@
 |---|---|---|---|
 | yupik-transitions | https://muse.jhu.edu/book/110968 | Igor Krupnik and Michael Chlenov, *Yupik Transitions: Change and Survival at Bering Strait, 1900–1960* | University of Alaska Press, 2013 |
 | melodiya-1974 | https://archive.org/details/chukchi-eskimo/ | Чукотская и эскимосская музыка / Chukchi and Eskimo Music | 1974; 28 tracks, 17 Eskimo and 11 Chukchi |
+| melodiya-discogs | https://www.discogs.com/release/7920294 | The 1974 record on Discogs | the LP's catalogue entry: Мелодия 33 Д 035505-6 |
 | kolyma | https://www.youtube.com/playlist?list=OLAK5uy_k7wp4QTiM_JWMajaTvwjEZkDTt_49yuIo | Kolyma: chants de nature et d'animaux | Buda Musique 92566-2, "Sibérie 3"; 43 tracks, 1 h 02′ 53″ |
+| kolyma-discogs | https://www.discogs.com/release/16500087 | *Kolyma* on Discogs | the CD's catalogue entry, with its 43 tracks |
+| kolyma-crem | https://archives.crem-cnrs.fr/archives/collections/CNRSMH_E_1995_020_003 | *Kolyma* in the CNRS sound archive | the same CD as the Centre de Recherche en Ethnomusicologie holds it |
 | t01 | https://www.youtube.com/watch?v=j_GLEh8EYYk&list=OLAK5uy_k7wp4QTiM_JWMajaTvwjEZkDTt_49yuIo&index=1 | 1. My planes, my racing reindeers | 0′33″ |
 | t02 | https://www.youtube.com/watch?v=_pZlVtvEegw&list=OLAK5uy_k7wp4QTiM_JWMajaTvwjEZkDTt_49yuIo&index=2 | 2. Wordless song | 0′23″ |
 | t03 | https://www.youtube.com/watch?v=s6V521ymhoI&list=OLAK5uy_k7wp4QTiM_JWMajaTvwjEZkDTt_49yuIo&index=3 | 3. Song of the young sister-in-law | 1′16″ |

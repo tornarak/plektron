@@ -392,6 +392,8 @@ def index(request: Request):
     by = ", ".join(x for x in (work["author"], work["date"]) if x)
     desc = (f"{work['title']}{f' ({by})' if by else ''}"
             f"{f': {work['subtitle']}' if work['subtitle'] else ''}. {here}.")
+    from ..epub import package
+    text = bool(generated) and (root / CORPUS_HEADER).exists()
     declared = layout.image(root)
     cover = ({"src": cover_url(root, _base(request), COVER_WIDTHS[0]),
               "full": cover_url(root, _base(request), COVER_WIDTHS[-1]),
@@ -401,8 +403,10 @@ def index(request: Request):
         "edition/index.html",
         _ctx(request, refs=refs, here=here,
              rows=_outline(request), cover=cover,
-             tei=(f"{_base(request)}/{layout.stem(root)}.xml"
-                  if generated and (root / CORPUS_HEADER).exists() else ""),
+             tei=f"{_base(request)}/{layout.stem(root)}.xml" if text else "",
+             # No link where the file could not be checked, and so could not be made.
+             epub=(f"{_base(request)}/{layout.stem(root)}.epub"
+                   if text and layout.epub(root) and package.checker() else ""),
              meta={"title": work["title"], "kind": "book", "description": desc,
                    "image": preview(root)}),
     )
@@ -420,6 +424,21 @@ def tei_book(request: Request, name: str):
         raise HTTPException(500, str(e)) from None
     return Response(body, media_type="application/xml", headers={
         "Content-Disposition": f'attachment; filename="{name}.xml"'})
+
+
+@router.get("/{name}.epub")
+def epub(request: Request, name: str):
+    """The whole book as an EPUB, where the text offers one."""
+    root = _root(request)
+    if (name != layout.stem(root) or not layout.epub(root)
+            or not (root / CORPUS_HEADER).exists()):
+        raise HTTPException(404, f"no {name}.epub here")
+    try:
+        body = stores.epub(root)
+    except ValueError as e:
+        raise HTTPException(500, str(e)) from None
+    return Response(body, media_type="application/epub+zip", headers={
+        "Content-Disposition": f'attachment; filename="{name}.epub"'})
 
 
 @router.get("/page/{ref}.png")
@@ -548,18 +567,14 @@ def chapter_cover(request: Request, name: str):
     return _cover(root, int(width), ids[0])
 
 
-#: The widths an entity's own file is served at: the card's, and the lightbox's.
-ENTITY_IMAGE_WIDTHS = (330, 1920)
-
-
 def _picture(root: Path, rec: dict, base: str = ui.BASE) -> dict | None:
     """`pictures.resolve`, with a repository file's two URLs filled in: the card
     serves it (`entity_image`), where a Commons picture is hotlinked."""
     pic = pictures.resolve(rec, stores.picture_ledger(root))
     if pic and pic.get("local"):
         at = f"{base}/{addresses.entity(rec['id'])}/image"
-        pic = {**pic, "thumb": f"{at}-{ENTITY_IMAGE_WIDTHS[0]}.jpg",
-               "full": f"{at}-{ENTITY_IMAGE_WIDTHS[-1]}.jpg"}
+        pic = {**pic, "thumb": f"{at}-{ui.ENTITY_IMAGE_WIDTHS[0]}.jpg",
+               "full": f"{at}-{ui.ENTITY_IMAGE_WIDTHS[-1]}.jpg"}
     return pic
 
 
@@ -570,7 +585,7 @@ def entity_image(request: Request, cls: str, slug: str, width: int):
     here: the path comes from the entry, never from the request."""
     root = _root(request)
     rec = stores.load(root).get(f"{cls}:{slug}")
-    if width not in ENTITY_IMAGE_WIDTHS or rec is None \
+    if width not in ui.ENTITY_IMAGE_WIDTHS or rec is None \
             or not pictures.is_file(rec["image"]):
         raise HTTPException(404, f"{cls}:{slug} keeps no picture of its own at {width}")
     return _kept_picture(root, rec, width, "entity check")
@@ -2476,31 +2491,13 @@ def _form_at(request: Request, name: str) -> str:
 
 
 def _reading(root: Path, form: str) -> dict:
-    """What the dictionary says the form means, for its card: the gloss and description
-    (`reading`, its word's where its own row has neither), the word it is a spelling of, or
-    with `tags` the plural or the like of, and what that word means (`word_means`); its
-    other spellings that have a card, the word's tagged forms (`forms`), and the same word in
-    the workspace's other books, whichever of the two names the other (`elsewhere`). All
-    `#llm`."""
-    from ..rulings import headword, in_quotes, in_short, meaning
-    rows = stores.dictionary(root)
-    m, head = meaning(rows, form), headword(rows, form)
-    tags = rows[form].tags if form in rows else ""
-    of = meaning(rows, head) if tags and head != form else None
-    carded = set(stores.lexicon_addresses(root).values())
-    return {
-        "reading": {"gloss": in_quotes(m.gloss), "note": m.description}
-                    if m and (m.gloss or m.description) else None,
-        "word": head if head != form and (tags or head in carded) else "",
-        "word_carded": head in carded, "tags": tags,
-        "word_means": in_short(of) if of else "",
-        "spellings": sorted(f for f in rows if f != form and (tags or f != head) and f in carded
-                            and headword(rows, f) == head and rows[f].tags == tags
-                            and (head != form or rows[f].word)),
-        "forms": sorted((rows[f].tags, f) for f in rows if not tags and f in carded
-                        and rows[f].word == head and rows[f].tags),
-        "elsewhere": stores.elsewhere(root, form),
-    }
+    """What the dictionary says the form means, for its card (`word_cards.reading`), and the
+    same word in the workspace's other books, whichever of the two names the other
+    (`elsewhere`)."""
+    from ..word_cards import reading
+    return {**reading(stores.dictionary(root), form,
+                      set(stores.lexicon_addresses(root).values())),
+            "elsewhere": stores.elsewhere(root, form)}
 
 
 @router.get("/lexicon/{name}")

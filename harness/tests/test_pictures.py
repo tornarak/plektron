@@ -248,6 +248,49 @@ def test_the_artist_comes_out_of_its_html():
     assert t.text_of("") == ""
 
 
+class _Answer:
+    def __init__(self, content=b"", kind="image/jpeg", status=200, **headers):
+        self.content, self.status_code = content, status
+        self.headers = {"Content-Type": kind, **headers}
+
+    def raise_for_status(self):
+        pass
+
+
+def test_keeping_a_copy_asks_for_each_shown_picture_once_and_names_a_failure(tmp_path):
+    t = _tool()
+    entry(tmp_path, "taxon:x", extra="- link: wikidata:Q1\n")
+    entry(tmp_path, "taxon:y", extra="- link: wikidata:Q2\n")
+    _ledger(tmp_path, {"Q1": "A.jpg", "Q2": "B.jpg"},
+            {"A.jpg": _row(sha1="a1"), "B.jpg": _row(sha1="b2")})
+    asked = []
+
+    def get(url):
+        asked.append(url)
+        return _Answer(b"jpeg") if "A.jpg" in url else _Answer(b"busy", "text/html")
+    assert t.keep(tmp_path, get) == (1, ["B.jpg: text/html, not a picture"])
+    assert pictures.kept(_row(sha1="a1"), tmp_path).read_bytes() == b"jpeg"
+    assert not pictures.kept(_row(sha1="b2"), tmp_path).exists()
+    t.keep(tmp_path, get)
+    assert len([u for u in asked if "A.jpg" in u]) == 1
+
+
+def test_a_server_that_says_wait_is_waited_for_and_then_left_alone(tmp_path, monkeypatch):
+    t = _tool()
+    waits = []
+    monkeypatch.setattr(t.time, "sleep", waits.append)
+    entry(tmp_path, "taxon:x", extra="- link: wikidata:Q1\n")
+    entry(tmp_path, "taxon:y", extra="- link: wikidata:Q2\n")
+    _ledger(tmp_path, {"Q1": "A.jpg", "Q2": "B.jpg"},
+            {"A.jpg": _row(sha1="a1"), "B.jpg": _row(sha1="b2")})
+    answers = [_Answer(status=429, **{"Retry-After": "7"}), _Answer(b"jpeg"),
+               _Answer(status=429), _Answer(status=429), _Answer(b"never asked for")]
+    got, failed = t.keep(tmp_path, lambda url: answers.pop(0))
+    assert (got, waits) == (1, [7, 60])
+    assert failed == ["B.jpg: still told to wait; run this again later for the rest"]
+    assert len(answers) == 1
+
+
 def _store(tmp_path, *specs):
     for ident, extra in specs:
         entry(tmp_path, ident, extra=extra)

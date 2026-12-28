@@ -167,6 +167,9 @@ def _project(path: str) -> dict:
         raise ProjectError(f"{p}: `publish` must be one of "
                            f"{sorted(k for k in PUBLISH if k)}, or absent; "
                            f"got {rec['publish']!r}")
+    if not isinstance(rec.get("epub", False), bool):
+        raise ProjectError(f"{p}: `epub` is true where the text offers an EPUB, or absent; "
+                           f"got {rec['epub']!r}")
     image = rec.get("image")
     # Exactly one source: a figure's crop; a whole leaf, for a text with no pictures; or a
     # picture from outside the book, kept in the text's tree (`file`, relative, with the
@@ -529,6 +532,11 @@ def publish(root: Path) -> str | None:
     """What the manifest says about putting this text on the public site. A text that
     says nothing stays off it."""
     return project(root).get("publish")
+
+
+def epub(root: Path) -> bool:
+    """Does this text offer an EPUB of itself?"""
+    return project(root).get("epub", False)
 
 
 def image(root: Path) -> dict | None:

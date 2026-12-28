@@ -1,0 +1,391 @@
+"""The EPUB file: the parts of the joined book in reading order, its pictures and faces, the
+contents and the page list, zipped; and EPUBCheck, which decides whether it is one.
+
+Two builds of one document at one date are the same bytes, so nothing here reads a clock.
+"""
+from __future__ import annotations
+
+import copy
+import io
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import uuid
+import zipfile
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from html import escape
+from pathlib import Path
+
+from lxml import etree
+
+from ..ns import TEI_NS, XML_ID, XML_LANG
+from . import back, xhtml
+from .xhtml import Part, plain
+
+_T = f"{{{TEI_NS}}}"
+_HERE = Path(__file__).parent
+FONTS = ("Regular", "Bold", "Italic", "BoldItalic")
+
+#: The megabytes the book is meant to stay under. More is said, and refuses nothing.
+MEANT = 50
+#: A picture's longest side, an entry's picture's, and the JPEG quality: what keeps it so.
+SIDE, ENTRY_SIDE, QUALITY = 1200, 640, 75
+
+_TYPES = {".xhtml": "application/xhtml+xml", ".css": "text/css", ".jpg": "image/jpeg",
+          ".ttf": "font/ttf", ".txt": "text/plain"}
+
+
+def jpeg(source: Path | bytes, turn: int = 0, side: int = SIDE) -> bytes:
+    """A picture as the EPUB carries it, turned `turn` degrees clockwise."""
+    from PIL import Image
+    with Image.open(io.BytesIO(source) if isinstance(source, bytes) else source) as im:
+        if "A" in im.getbands() or "transparency" in im.info:
+            im = im.convert("RGBA")       # JPEG has no transparency: what shows through
+            im = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im)   # is white
+        im = im.convert("L" if im.mode in ("1", "L") else "RGB")
+        if turn:                          # `rotate` runs anticlockwise; `turn` does not
+            im = im.rotate(-turn, expand=True)
+        im.thumbnail((side, side), Image.Resampling.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=QUALITY, optimize=True)
+    return buf.getvalue()
+
+
+# --------------------------------------------------------------------------- the pages
+
+
+def _make(name: str, text: str = "", **attrs):
+    return back._make(name, text, **attrs)
+
+
+def _words(el) -> str:
+    return " ".join("".join(el.itertext()).split()) if el is not None else ""
+
+
+def _own_page(kind: str, title: str, *kids) -> Part:
+    div = _make("div", type=kind, id=kind)
+    div.append(_make("head", title))
+    div.extend(kids)
+    return Part(f"{kind}.xhtml", title, div, kind)
+
+
+def about(doc) -> dict:
+    """What the header says the book is."""
+    head = doc.find(f"{_T}teiHeader")
+    at = lambda path: head.find("/".join(_T + p for p in path.split("/")))
+    titles = {t.get("type") or "main": _words(t)
+              for t in head.iterfind(f"{_T}fileDesc/{_T}titleStmt/{_T}title")}
+    author = at("fileDesc/titleStmt/author")
+    surname = author.find(f".//{_T}surname") if author is not None else None
+    forename = author.find(f".//{_T}forename") if author is not None else None
+    print_ = at("fileDesc/sourceDesc/biblStruct")
+    imprint = print_.find(f".//{_T}imprint") if print_ is not None else None
+    series = print_.find(f"{_T}series") if print_ is not None else None
+    licences = list(head.iter(_T + "licence"))
+    return {
+        "title": titles.get("main", ""), "sub": titles.get("sub", ""),
+        "author": _words(author),
+        "filed": (f"{_words(surname)}, {_words(forename)}"
+                  if surname is not None and forename is not None else _words(author)),
+        "editor": _words(at("fileDesc/titleStmt/editor")),
+        "publisher": _words(at("fileDesc/publicationStmt/authority")),
+        "series": ", ".join(_words(k) for k in series
+                            if xhtml.name_of(k) in ("title", "biblScope"))
+        if series is not None else "",
+        "imprint": ", ".join(_words(k) for k in imprint
+                             if xhtml.name_of(k) in ("pubPlace", "date"))
+        if imprint is not None else "",
+        "rights": "; ".join(
+            f"{_words(li.find(f'.//{_T}hi'))} ({li.get('target')})" for li in licences),
+        "availability": at("fileDesc/publicationStmt/availability"),
+        "lang": doc.find(f"{_T}text").get(XML_LANG) or "en",
+    }
+
+
+def _title_page(book: dict, address: str) -> Part:
+    say = lambda cls, text: [_make("p", text, rend=cls)] if text else []
+    online = _make("p", rend="address")
+    online.append(_make("ref", address, target=address))
+    page = _own_page(
+        "title", book["title"], *say("sub", book["sub"]), *say("author", book["author"]),
+        *say("editor", book["editor"] and f"Edited by {book['editor']}"),
+        *say("series", book["series"]), *say("imprint", book["imprint"]),
+        *say("publisher", book["publisher"]), online)
+    page.title = "Title page"
+    return page
+
+
+def _colophon(book: dict, address: str, modified: str) -> Part:
+    """Whose it is and on what terms, the header's own words, and what the marks mean."""
+    made = _make("p", "Made from the TEI of the edition" + (
+        "" if modified.startswith("1980") else f", as it stood on {modified[:10]}")
+        + ", which is at ")
+    made.append(_make("ref", address, target=address))
+    made[0].tail = "."
+    marks = _make("p", "A reading marked #llm was made by a language model, and no person has "
+                       "checked it. A pronunciation marked “imputed” is worked out by rule "
+                       "from the book’s account of its own letters: nobody recorded it.")
+    ofl = (_HERE / "fonts" / "OFL.txt").read_text(encoding="utf-8")
+    faces = _make("p", f"Set in Charis SIL. {' '.join(ofl.partition('\n\n')[0].split())} It is "
+                       "under the SIL Open Font License, Version 1.1, whose text is in this "
+                       "file as fonts/ofl.txt.")
+    rights = []
+    for el in (book["availability"] if book["availability"] is not None else ()):
+        name = xhtml.name_of(el)
+        for p in ([el] if name == "p" else el.iterfind(_T + "p")):
+            rights.append(copy.deepcopy(p))
+            rights[-1].tail = "\n"
+        if name == "licence" and el.get("target"):
+            terms = _make("p")
+            terms.append(_make("ref", el.get("target"), target=el.get("target")))
+            rights.append(terms)
+    return _own_page("colophon", "Colophon", made, marks, *rights, faces)
+
+
+def _cover_page(title: str) -> bytes:
+    return (f'<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n'
+            f'<html xmlns="{xhtml.XHTML}" xmlns:epub="{xhtml.OPS}"><head><title>Cover</title>'
+            f'<link rel="stylesheet" type="text/css" href="{xhtml.CSS}"/></head>'
+            f'<body class="cover"><section epub:type="cover"><img src="img/cover.jpg" '
+            f'alt="Cover of {escape(title)}"/></section></body></html>\n').encode()
+
+
+# ------------------------------------------------------------------- the contents, pages
+
+
+def _nested(contents, places: xhtml.Places) -> dict[str, tuple[str, str]]:
+    """`{a part's id: (the Contents' name for it, what it nests under it)}`, the second as
+    a nav list."""
+    def rows(lst) -> str:
+        out = ""
+        for item in lst.iterfind(_T + "item"):
+            ref, sub = item.find(_T + "ref"), item.find(_T + "list")
+            target = ref.get("target") if ref is not None else None
+            words = escape(" ".join(plain(ref if ref is not None else item).split()))
+            link = (f'<a href="{places.href(target, "nav.xhtml")}">{words}</a>' if target
+                    else f"<span>{words}</span>")
+            under = rows(sub) if sub is not None else ""
+            if target or under:           # a heading with nothing to open or to hold is none
+                out += f"<li>{link}{f'<ol>{under}</ol>' if under else ''}</li>"
+        return out
+    if contents is None:
+        return {}
+    return {ref.get("target")[1:]: (
+                " ".join(plain(ref).split()),
+                rows(sub) if (sub := item.find(_T + "list")) is not None else "")
+            for item in contents.el.iterfind(f"{_T}list/{_T}item")
+            if (ref := item.find(_T + "ref")) is not None and ref.get("target")}
+
+
+#: The entry of the contents that files of a kind stand under.
+_GROUPS = {"notice": "Notices and supplements", "supplement": "Notices and supplements",
+           "entities": "Encyclopedia", "lexicon": "Lexicon"}
+
+
+def _nav(parts: list[Part], places: xhtml.Places, title: str, cover: bool) -> bytes:
+    """The contents, as the book's own nests; the printed page numbers; where things are."""
+    under = _nested(next((p for p in parts if p.kind == "contents"), None), places)
+    rows, group = [], {}
+    for part in parts:
+        named, nested = under.get(part.el.get(XML_ID) or "", (part.title, ""))
+        link = f'<a href="{part.name}">{escape(named)}</a>'
+        if under_one := _GROUPS.get(part.kind):       # one entry, its files under it
+            if under_one not in group:
+                group[under_one] = len(rows)
+                rows.append([f'<a href="{part.name}">{under_one}</a>', ""])
+            rows[group[under_one]][1] += f"<li>{link}</li>"
+        else:
+            rows.append([link, nested])
+    toc = "".join(f"<li>{a}{f'<ol>{sub}</ol>' if sub else ''}</li>" for a, sub in rows)
+    numbers = "".join(
+        f'<li><a href="{part.name}#{pb.get(XML_ID)}">{escape(pb.get("n"))}</a></li>'
+        for part in parts for pb in part.el.iter(_T + "pb") if pb.get("n"))
+    first, printed = (next((p.name for p in parts if p.kind == k), "")
+                      for k in ("chapter", "contents"))
+    marks = "".join(
+        f'<li><a epub:type="{kind}" href="{href}">{words}</a></li>' for kind, href, words in (
+            ("cover", "cover.xhtml" if cover else "", "Cover"),
+            ("titlepage", "title.xhtml", "Title page"), ("toc", printed, "Contents"),
+            ("bodymatter", first, "The text")) if href)
+    pages = (f'<nav epub:type="page-list" id="pages" hidden="hidden"><h2>Pages</h2>'
+             f"<ol>{numbers}</ol></nav>") if numbers else ""
+    return (f'<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n'
+            f'<html xmlns="{xhtml.XHTML}" xmlns:epub="{xhtml.OPS}" lang="en" xml:lang="en">'
+            f"<head><title>{escape(title)}</title>"
+            f'<link rel="stylesheet" type="text/css" href="{xhtml.CSS}"/></head><body>'
+            f'<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>{toc}</ol></nav>{pages}'
+            f'<nav epub:type="landmarks" id="landmarks" hidden="hidden"><h2>Landmarks</h2>'
+            f"<ol>{marks}</ol></nav></body></html>\n").encode()
+
+
+def _opf(book: dict, spine: list[str], files: list[str], address: str, modified: str,
+         paged: bool) -> bytes:
+    e = lambda s: escape(s, quote=False)
+    ident = uuid.uuid5(uuid.NAMESPACE_URL, address)
+    printed = ". ".join(filter(None, (book["title"], book["series"], book["imprint"])))
+    meta = [
+        f'<dc:identifier id="id">urn:uuid:{ident}</dc:identifier>',
+        f'<dc:title id="title">{e(book["title"])}</dc:title>',
+        '<meta refines="#title" property="title-type">main</meta>']
+    if book["sub"]:
+        meta += [f'<dc:title id="sub">{e(book["sub"])}</dc:title>',
+                 '<meta refines="#sub" property="title-type">subtitle</meta>']
+    meta.append(f'<dc:language>{e(book["lang"])}</dc:language>')
+    if book["author"]:
+        meta += [f'<dc:creator id="author">{e(book["author"])}</dc:creator>',
+                 '<meta refines="#author" property="role" scheme="marc:relators">aut</meta>',
+                 f'<meta refines="#author" property="file-as">{e(book["filed"])}</meta>']
+    if book["publisher"]:
+        meta.append(f'<dc:publisher>{e(book["publisher"])}</dc:publisher>')
+    if book["rights"]:
+        meta.append(f'<dc:rights>{e(book["rights"])}</dc:rights>')
+    if paged and printed:
+        meta += [f'<dc:source id="print">{e(printed)}</dc:source>',
+                 '<meta refines="#print" property="source-of">pagination</meta>']
+    meta += [f'<meta property="dcterms:modified">{modified}</meta>',
+             *(f'<meta property="schema:{k}">{v}</meta>' for k, v in (
+                 ("accessMode", "textual"), ("accessMode", "visual"),
+                 ("accessModeSufficient", "textual,visual"),
+                 ("accessibilityFeature", "tableOfContents"),
+                 ("accessibilityFeature", "structuralNavigation"),
+                 *((("accessibilityFeature", "pageNavigation"),
+                    ("accessibilityFeature", "pageBreakMarkers")) if paged else ()),
+                 ("accessibilityHazard", "none"),
+                 ("accessibilitySummary", "Pictures are described by their printed captions "
+                                          "alone."))) ]
+    props = {"nav.xhtml": ' properties="nav"', "img/cover.jpg": ' properties="cover-image"'}
+    # An id may not hold a slash; the files at the top keep their names as ids.
+    items = "".join(
+        f'<item id="{f.replace("/", ".")}" href="{f}" '
+        f'media-type="{_TYPES[Path(f).suffix]}"{props.get(f, "")}/>\n' for f in files)
+    refs = "".join(f'<itemref idref="{f}"/>\n' for f in spine)
+    return (f'<?xml version="1.0" encoding="utf-8"?>\n'
+            f'<package xmlns="http://www.idpf.org/2007/opf" version="3.0" '
+            f'unique-identifier="id" xml:lang="en">\n'
+            f'<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n{"\n".join(meta)}\n'
+            f"</metadata>\n<manifest>\n{items}</manifest>\n<spine>\n{refs}</spine>\n"
+            f"</package>\n").encode()
+
+
+_CONTAINER = b"""<?xml version="1.0" encoding="utf-8"?>
+<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles>
+<rootfile full-path="epub/package.opf" media-type="application/oebps-package+xml"/>
+</rootfiles></container>
+"""
+
+
+# ---------------------------------------------------------------------------- the file
+
+
+def _pictures(parts: list[Part],
+              find: Callable[[str], Path | bytes | None]) -> dict[str, bytes]:
+    """Every picture the parts show, by its name in the EPUB. One that is not there is
+    refused by its address: a clone has no crops, and a broken picture says nothing."""
+    found: dict[str, tuple[Path | bytes, int]] = {}
+    urls: dict[str, str] = {}
+    for part in parts:
+        for g in part.el.iter(_T + "graphic"):
+            url = g.get("url")
+            name = xhtml.picture_name(url)
+            if urls.setdefault(name, url) != url:
+                raise ValueError(f"{url} and {urls[name]} would be one file, {name}")
+            if name in found:
+                continue
+            got = find(url)
+            if got is None or (isinstance(got, Path) and not got.is_file()):
+                raise ValueError(f"no picture file for {url}"
+                                 + (f": {got} is not there" if got else ""))
+            found[name] = got, ENTRY_SIDE if part.kind == "entities" else SIDE
+    with ThreadPoolExecutor(min(8, os.cpu_count() or 1)) as pool:
+        return dict(zip(found, pool.map(lambda at: jpeg(at[0], side=at[1]), found.values()),
+                        strict=True))
+
+
+def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, modified: str,
+          cover: bytes | None = None) -> bytes:
+    """The EPUB of a joined book, as bytes. `pictures` gives the file a `<graphic>`'s address
+    names; `address` is where the text is published, which its identifier is made of;
+    `modified` is `CCYY-MM-DDThh:mm:ssZ`; `cover` is a JPEG. `doc` is left as it was."""
+    doc = copy.deepcopy(doc)
+    book = about(doc)
+    parts = xhtml.split(doc)
+    for part in parts:
+        back.place_annotations(part, doc)
+    said, names = back.mentions(doc), xhtml.leaf_names(doc)
+    index = back.place_index(doc, said, names)
+    parts = [_title_page(book, address), *parts, *back.entity_parts(doc, said, names),
+             *back.lexicon_parts(doc, said, names), *([index] if index else []),
+             _colophon(book, address, modified)]
+    places = xhtml.Places(parts, doc)
+    files = {p.name: etree.tostring(xhtml.render(p, places), encoding="utf-8",
+                                    xml_declaration=True, doctype="<!DOCTYPE html>")
+             for p in parts}
+    spine = list(files)
+    if cover is not None:
+        spine.insert(0, "cover.xhtml")
+        files |= {"cover.xhtml": _cover_page(book["title"]), "img/cover.jpg": cover}
+    files["nav.xhtml"] = _nav(parts, places, book["title"], cover is not None)
+    files[xhtml.CSS] = (_HERE / xhtml.CSS).read_bytes()
+    for face in FONTS:
+        files[f"fonts/charissil-{face.lower()}.ttf"] = (
+            _HERE / "fonts" / f"CharisSIL-{face}.ttf").read_bytes()
+    files["fonts/ofl.txt"] = (_HERE / "fonts" / "OFL.txt").read_bytes()
+    files |= _pictures(parts, pictures)
+    paged = any(pb.get("n") for p in parts for pb in p.el.iter(_T + "pb"))
+    opf = _opf(book, spine, list(files), address, modified, paged)
+    return _zip({"META-INF/container.xml": _CONTAINER, "epub/package.opf": opf,
+                 **{f"epub/{name}": data for name, data in files.items()}})
+
+
+def _zip(files: dict[str, bytes]) -> bytes:
+    """The archive, `mimetype` first and stored, every entry dated alike."""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for name, data in ({"mimetype": b"application/epub+zip"} | files).items():
+            info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+            info.external_attr = 0o644 << 16
+            packed = name == "mimetype" or name.endswith(".jpg")
+            info.compress_type = zipfile.ZIP_STORED if packed else zipfile.ZIP_DEFLATED
+            z.writestr(info, data)
+    return buf.getvalue()
+
+
+# ----------------------------------------------------------------------------- the gate
+
+
+def checker() -> list[str] | None:
+    """The command that runs EPUBCheck: `$EPUBCHECK`, a jar, or `epubcheck` on the path.
+    None where there is none, or no Java to run the jar."""
+    if jar := os.environ.get("EPUBCHECK"):
+        java = shutil.which("java")
+        return [java, "-jar", jar] if java and Path(jar).is_file() else None
+    found = shutil.which("epubcheck")
+    return [found] if found else None
+
+
+def check(data: bytes) -> list[str]:
+    """What EPUBCheck finds wrong, each with where; its warnings are not errors."""
+    command = checker()
+    if command is None:
+        raise ValueError("EPUBCheck is not installed")
+    with tempfile.TemporaryDirectory() as tmp:
+        book, report = Path(tmp) / "book.epub", Path(tmp) / "report.json"
+        book.write_bytes(data)
+        ran = subprocess.run([*command, str(book), "--json", str(report)],
+                             capture_output=True, text=True, check=False)
+        try:
+            messages = json.loads(report.read_text(encoding="utf-8"))["messages"]
+        except (OSError, ValueError, KeyError):
+            return [f"EPUBCheck gave no report: {(ran.stderr or ran.stdout).strip()[-500:]}"]
+    out = []
+    for m in messages:
+        if m["severity"] in ("ERROR", "FATAL"):
+            at = [f"{w['path']}:{w['line']}" for w in m.get("locations", ())]
+            more = f" and {len(at) - 3} more" if len(at) > 3 else ""
+            out.append(f"{m['ID']} {', '.join(at[:3])}{more} {m['message']}")
+    if ran.returncode and not out:
+        out = [f"EPUBCheck exited {ran.returncode}: {ran.stderr.strip()[-500:]}"]
+    return out

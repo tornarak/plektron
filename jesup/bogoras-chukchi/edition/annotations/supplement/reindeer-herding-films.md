@@ -9,6 +9,7 @@
 | alias | url | title | note |
 |---|---|---|---|
 | tundra | https://dceff.org/film/tundra/ | The Tundra Book: A Tale of Vukvukai, the Little Rock (Книга тундры) | Aleksei Vakhrushev, 2011; 105 min; Russian and Chukchi, English subtitles |
+| tundra-imdb | https://www.imdb.com/title/tt2137550/ | *The Tundra Book* on IMDb | the film's catalogue entry |
 | reindeer-people | https://www.cultureunplugged.com/documentary/watch-online/play/10959/the-reindeer-people | The Reindeer People | Olga Vershinina, 2011; 26 min; produced by Sergey Yastrzhembskiy |
 
 ## summary

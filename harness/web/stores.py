@@ -29,7 +29,7 @@ from .. import (
 )
 from .. import edition_ui as ui
 from ..edition_ui import BASE
-from ..layout import page_files, shared, stem_for
+from ..layout import PROJECT_JSON, page_files, shared, stem_for
 from ..ns import TEI_NS
 from ..refs import norm_ref
 from ..state import load_toc
@@ -543,10 +543,28 @@ def printed_numbers(root: Path) -> tuple[frozenset, frozenset]:
                             stamp([Path(root) / src] if src else []))
 
 
-@lru_cache(maxsize=4)
-def _tei_book(root: str, _key: bytes) -> bytes:
+@lru_cache(maxsize=2)
+def _joined(root: str, _key: bytes):
+    """The joined book, which both downloads are made of. **Neither may change it.**"""
     from .. import tei_book
-    book = tei_book.build(Path(root))
+    return tei_book.build(Path(root))
+
+
+def _joined_key(root: Path) -> bytes:
+    """Everything `tei_book.build` reads, as it stands now."""
+    from ..annotations import ANNDIR
+    return b"".join([
+        _entity_key(root), _meanings_key(root), _native_key(root),
+        _keyed(root, ANNDIR, _annotation_files(root)),
+        _ruled(root, "figure_number", "reference_here"),
+        stamp([Path(root) / CORPUS_HEADER, *_runs_files(root), *_fig_files(root),
+               *_split_files(root), *_ledger_files(root), *_geo_files(root)])])
+
+
+@lru_cache(maxsize=4)
+def _tei_book(root: str, key: bytes) -> bytes:
+    from .. import tei_book
+    book = _joined(root, key)
     if why := tei_book.errors(book, Path(root)):
         raise ValueError(f"the joined book is not conformant TEI: {why[0]}")
     return tei_book.serialize(book).encode()
@@ -555,10 +573,46 @@ def _tei_book(root: str, _key: bytes) -> bytes:
 def tei_book(root: Path) -> bytes:
     """The whole book as one TEI file (`harness/tei_book.py`), made when first asked for
     and again when a store it is made of has moved."""
-    return _tei_book(str(root), b"".join([
-        _entity_key(root), _ruled(root, "figure_number", "reference_here"),
-        stamp([Path(root) / CORPUS_HEADER, *_runs_files(root), *_fig_files(root),
-               *_gt_ocr_files(root), *_split_files(root)])]))
+    return _tei_book(str(root), _joined_key(root))
+
+
+@listing
+def _picture_files(root: Path) -> list[Path]:
+    """Every picture an EPUB may hold but the maps: the crops, the editor's own over them,
+    what the text and its workspace keep from outside the book, and the copies of
+    Commons'."""
+    at = [Path(root) / figures.CROPDIR, Path(root) / figures.FIG_IMG,
+          Path(root) / "edition" / "images", shared(root, "edition/images"),
+          shared(root, pictures.KEPT)]
+    return sorted({p for d in at for p in d.glob("*")})
+
+
+@lru_cache(maxsize=2)
+def _epub(root: str, key: bytes, _pictures: bytes, _when: str) -> bytes | str:
+    """The file, or why it is refused, which is as slow to find out. A tool that is not
+    installed is raised, and so looked for again."""
+    from ..epub.make import Unequipped, make
+    try:
+        return make(Path(root), book=_joined(root, key))[0]
+    except Unequipped:
+        raise
+    except ValueError as e:
+        return str(e)
+
+
+def epub(root: Path) -> bytes:
+    """The text's EPUB (`harness/epub/make.py`), as `tei_book` is: made when first asked
+    for, and again when the book, a picture, the cover or the last commit has moved. A
+    ValueError with the reason where it is refused."""
+    from ..epub.make import modified
+    from .edition import cover_source
+    cover = cover_source(root)
+    got = _epub(str(root), _joined_key(root), stamp(
+        [Path(root) / PROJECT_JSON, *([cover] if cover else []), *_picture_files(root),
+         *_maps.CODE]), modified(root))
+    if isinstance(got, str):
+        raise ValueError(got)
+    return got
 
 
 def targets(root: Path):
@@ -666,12 +720,8 @@ def not_native(root: Path) -> frozenset[str]:
 
 @lru_cache(maxsize=MAXSIZE)
 def _not_native(root: str, _key: bytes) -> frozenset[str]:
-    from ..langs import is_tier1
-    from ..layout import native_langs
-    from ..rulings import NOT_FOREIGN, languages
-    native = native_langs(Path(root))
-    return frozenset(form for form, (lang, _s) in languages(Path(root)).items()
-                     if lang == NOT_FOREIGN or not any(is_tier1(c, native) for c in lang.split()))
+    from ..rulings import not_native as read
+    return read(Path(root))
 
 
 def _ruled(root: Path, *tables: str) -> bytes:

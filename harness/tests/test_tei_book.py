@@ -6,6 +6,9 @@ hold their references to the answers the reading view gives.
 from __future__ import annotations
 
 import copy
+import json
+import shutil
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -14,11 +17,15 @@ from lxml import etree
 
 from harness import schema, tei_book
 from harness.ns import TEI_NS
+from harness.tei_book import LISTS as _LISTS
+from harness.tests.test_generate import ruled
 
 REPO = Path(__file__).resolve().parents[2]
 BOOKS = ("bogoras-chukchi", "bogoras-materials")
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 NS = {"t": TEI_NS}
+LISTS = tuple(_LISTS.values())
 
 
 def _el(xml: str):
@@ -296,7 +303,7 @@ def test_the_book_is_tei_and_every_pointer_in_it_lands(built):
     assert schema.check(got.doc, root) == []
     ids = Counter(got.doc.xpath("//@xml:id"))
     assert [i for i, n in ids.items() if n > 1] == []
-    aims = {t[1:] for t in got.doc.xpath("//@target | //@corresp | //@next")
+    aims = {t[1:] for t in got.doc.xpath("//@target | //@corresp | //@next | //@ana")
             for t in t.split() if t.startswith("#")}
     assert aims - set(ids) == set()
 
@@ -312,7 +319,10 @@ def test_no_word_of_any_page_is_lost_or_said_twice(built):
         etree.strip_tags(body, etree.Comment)
         pages.update("".join(tei_book.spaced(body)).split())
     text = copy.deepcopy(got.doc.find(f"{{{TEI_NS}}}text"))
-    for el in text.xpath("//t:head[@type='supplied'] | //t:div[@type='contents']",
+    for el in text.xpath("//t:head[@type='supplied'] | //t:div[@type='contents'] | //t:back",
+                         namespaces=NS):
+        tei_book.remove(el)
+    for el in text.xpath(f"t:front/t:div[{' or '.join(f'@type={t!r}' for t in LISTS)}]",
                          namespaces=NS):
         tei_book.remove(el)
     # What a leaf with no page of its own shows: a plate's pictures and their captions.
@@ -362,6 +372,486 @@ def test_every_entity_named_in_the_text_has_its_record(built):
     from harness.targets import entity_id
     records = set(got.doc.xpath("//t:standOff//@xml:id", namespaces=NS))
     assert {entity_id(i) for i in named} <= records
+
+
+# ---------------------------------------------------------------------- the lexicon
+
+OWNER, OWNERS, CHIEF = "êˊtɪn", "êˊtɪnvɪt", "eˊrɪm"
+
+
+def _nfd(s: str) -> str:
+    return unicodedata.normalize("NFD", s)
+
+
+def _page(root: Path, body: str, ref: str = "1-021") -> None:
+    (root / "tei" / f"chukchi-{ref}.xml").write_text(_nfd(
+        f'<TEI xmlns="{TEI_NS}"><teiHeader><fileDesc/></teiHeader><text xml:lang="en">'
+        f'<body><pb n="{int(ref[2:]) - 20}"/>{body}</body></text></TEI>'), encoding="utf-8")
+
+
+def _ckt(form: str, resp: str = "#llm", lang: str = "ckt") -> str:
+    return f'<foreign xml:lang="{lang}" resp="{resp}">{form}</foreign>'
+
+
+@pytest.fixture
+def native(small: Path) -> Path:
+    """`small`, made a text that sets native words and has a dictionary."""
+    from conftest import write_project
+    write_project(small)
+    _page(small, f"<p>The {_ckt(OWNERS)} came, said the {_ckt(OWNER)}’s son.</p>")
+    ruled(small, "dictionary", f"{OWNER} | | owner | the master of a herd",
+          f"{OWNERS} | {OWNER} | plural | |")
+    return small
+
+
+def _entry(root: Path, form: str):
+    from harness.targets import word_id
+    doc = tei_book.build(root).doc
+    assert schema.check(doc, root) == []
+    got = doc.xpath(f"//t:back//t:entry[@xml:id='{word_id(_nfd(form))}']", namespaces=NS)
+    assert len(got) < 2
+    return got[0] if got else None
+
+
+def _refs(entry, kind: str) -> list[tuple[str, str]]:
+    return [(r.get("target"), _said(r)) for r in entry.xpath(
+        f"t:xr[@type='{kind}']/t:ref", namespaces=NS)]
+
+
+def test_a_native_word_points_at_its_entry(native):
+    from harness.targets import word_id
+    doc = tei_book.build(native).doc
+    aims = [f.get("corresp") for f in doc.iter(f"{{{TEI_NS}}}foreign")
+            if next(f.iterancestors(f"{{{TEI_NS}}}body"), None) is not None]
+    assert aims == [f"#{word_id(_nfd(OWNERS))}", f"#{word_id(_nfd(OWNER))}"]
+
+
+def test_an_entry_says_what_the_card_says(native):
+    e = _entry(native, OWNER)
+    assert _said(e.find("t:form/t:orth", NS)) == _nfd(OWNER)
+    assert e.find("t:form/t:orth", NS).get(LANG) == "ckt"
+    sense = e.find("t:sense", NS)
+    assert sense.get("resp") == "#llm"
+    assert (_said(sense.find("t:gloss", NS)), _said(sense.find("t:def", NS))) == (
+        "“owner”", "the master of a herd")
+
+
+def test_the_word_a_plural_is_of_has_an_entry_though_no_page_sets_it(native):
+    _page(native, f"<p>The {_ckt(OWNERS)} came.</p>")
+    from harness.targets import word_id
+    e = _entry(native, OWNERS)
+    assert _said(e.find("t:gramGrp/t:gram", NS)) == "plural" and e.find("t:sense", NS) is None
+    assert _refs(e, "form-of") == [(f"#{word_id(_nfd(OWNER))}", _nfd(OWNER))]
+    assert _entry(native, OWNER) is not None
+
+
+def test_a_russian_ending_is_not_part_of_the_word(native):
+    from harness.targets import word_id
+    ending = f"{OWNER}’а"
+    (native / "config" / "marks.json").write_text(json.dumps(
+        {"contrasts": [], "_none": "a test's", "rare_max_pct": 1.0,
+         "min_types": 1, "stem_boundary": "’"}))
+    keying = native / "config" / "keying.json"
+    keying.write_text(json.dumps(
+        json.loads(keying.read_text()) | {"prose_alphabet": {"Cyrl": "а"}}))
+    _page(native, f"<p>{_ckt(ending)}</p>")
+    doc = tei_book.build(native).doc
+    assert doc.find(f".//{{{TEI_NS}}}body//{{{TEI_NS}}}foreign").get(
+        "corresp") == f"#{word_id(_nfd(OWNER))}"
+
+
+def test_a_phrase_has_an_entry_and_the_entries_of_its_words_point_at_it(native):
+    from harness.targets import word_id
+    phrase = f"{OWNER} {CHIEF}"
+    ruled(native, "dictionary", f"{OWNER} | | owner |", f"{phrase} | | “master chief” |")
+    _page(native, f'<p><phr resp="#llm">{_ckt(OWNER)}\n{_ckt(CHIEF)}</phr></p>')
+    e = _entry(native, phrase)
+    assert _said(e.find("t:sense/t:gloss", NS)) == "“master chief”"
+    for word in (OWNER, CHIEF):
+        assert _refs(_entry(native, word), "in-phrase") == [
+            (f"#{word_id(_nfd(phrase))}", _nfd(phrase))]
+
+
+def test_a_form_ruled_not_native_has_no_entry(native):
+    """German out of a span, and a handle the language table rules no foreign word."""
+    ruled(native, "language", f"{OWNER} | none")
+    _page(native, f'<p>{_ckt("Hälfte", lang="de")} <foreign index="1">{OWNER}</foreign></p>')
+    doc = tei_book.build(native).doc
+    assert doc.find(f".//{{{TEI_NS}}}back") is None
+    assert not doc.xpath("//t:body//t:foreign/@corresp", namespaces=NS)
+
+
+def test_a_misprints_form_has_no_entry_and_its_correction_has(native):
+    _page(native, f"<p><choice><sic>{_ckt(CHIEF)}</sic>"
+                  f'<corr resp="#llm">{_ckt(OWNER)}</corr></choice></p>')
+    assert _entry(native, CHIEF) is None and _entry(native, OWNER) is not None
+
+
+def test_ipa_is_there_only_where_every_letter_resolved(native):
+    from harness.ipa import impute
+    unread = "□□"
+    _page(native, f"<p>{_ckt(OWNER)} {_ckt(unread)}</p>")
+    pron = _entry(native, OWNER).find("t:form/t:pron", NS)
+    assert (pron.text, pron.get("resp")) == (impute(OWNER).ipa, "#mz")
+    assert _entry(native, unread).find("t:form/t:pron", NS) is None
+
+
+@pytest.mark.parametrize("status, resp", [("proposed", "#llm"), ("ratified", "#ed")])
+def test_an_unratified_note_is_llm_and_a_ratified_one_ed(native, status, resp):
+    from harness import lexicon
+    from harness.targets import word_id
+    p = lexicon.path_for(OWNERS, native)
+    p.parent.mkdir(parents=True)
+    p.write_text(f"# {OWNERS}\n\n- status: {status}\n- see: {CHIEF}\n\n"
+                 "## editor's note\n\nSaid of *many* (1-021).\n", encoding="utf-8")
+    e = _entry(native, OWNERS)
+    note = e.find("t:note", NS)
+    assert (note.get("type"), note.get("resp")) == ("editor", resp)
+    assert _said(note) == "Said of many (1-021)."
+    assert note.find(".//t:ref", NS).get("target") == "#leaf-1-021"
+    assert _refs(e, "see") == [(f"#{word_id(_nfd(CHIEF))}", _nfd(CHIEF))]
+    assert _entry(native, CHIEF) is not None
+
+
+def test_a_word_that_names_an_entry_points_at_its_record(native):
+    _entity(native, "person:owner", "The Owner", OWNER)
+    assert _refs(_entry(native, OWNER), "names") == []      # no page names it: no record
+    _page(native, f'<p><rs ref="person:owner" resp="#mz">{_ckt(OWNER)}</rs></p>')
+    assert _refs(_entry(native, OWNER), "names") == [("#person.owner", "The Owner")]
+
+
+# ------------------------------------------------------------- the editor's annotations
+
+
+def _entity(root: Path, ident: str, title: str, alias: str = "") -> None:
+    cls, slug = ident.split(":")
+    row = f"| {alias} | | yes | |\n" if alias else ""
+    p = root / "edition" / "entities" / cls / f"{slug}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(_nfd(f"# {ident} — {title}\n\n- status: ratified\n\n## aliases\n\n"
+                      f"| form | lang | auto | note |\n|---|---|---|---|\n{row}\n"
+                      "## gloss\n\n(unwritten)\n"), encoding="utf-8")
+
+
+def _annotate(root: Path, ident: str, *attaches: str, status: str = "ratified",
+              summary: str = "In short.", full: str = "", links: str = "",
+              image: str = "") -> None:
+    cls, slug = ident.split(":")
+    p = root / "edition" / "annotations" / cls / f"{slug}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    at = "".join(f"- attaches: {a}\n" for a in attaches)
+    rows = ("## links\n\n| alias | url | title | note |\n|---|---|---|---|\n"
+            f"{links}\n\n") if links else ""
+    p.write_text(f"# {ident} — About it\n\n- status: {status}\n{at}{image}\n{rows}"
+                 f"## summary\n\n{summary}\n\n## full\n\n{full}\n", encoding="utf-8")
+
+
+@pytest.fixture
+def annotated(native: Path) -> Path:
+    """`native` with a chapter, a named person and a notice on the chapter, the page and
+    the person."""
+    (native / "edition").mkdir(exist_ok=True)
+    (native / "edition" / "toc.json").write_text(json.dumps([
+        {"id": "chI", "level": 1, "chapter": "I", "number": "I", "title": "Names",
+         "page_start": 1}]))
+    _entity(native, "person:owner", "The Owner")
+    _page(native, '<milestone unit="chapter" n="chI"/><p>Said of '
+                  '<rs ref="person:owner" resp="#mz">him</rs>.</p>')
+    _annotate(native, "notice:one", "toc:chI", "page:1-021", "entity:person:owner")
+    return native
+
+
+def _whole(root: Path):
+    got = tei_book.build(root)
+    assert schema.check(got.doc, root) == []
+    return got
+
+
+def _ana(doc, ident: str) -> str | None:
+    el, = doc.xpath(f"//*[@xml:id='{ident}']")
+    return el.get("ana")
+
+
+def test_each_target_points_at_the_annotation(annotated):
+    doc = _whole(annotated).doc
+    assert {_ana(doc, i) for i in ("chI", "leaf-1-021", "person.owner")} == {"#notice.one"}
+    div, = doc.xpath("//t:back//t:div[@xml:id='notice.one']", namespaces=NS)
+    assert (div.get("type"), div.get("resp"), _said(div.find("t:head", NS))) == (
+        "notice", "#ed", "About it")
+    assert _said(div.find("t:div[@type='summary']", NS)) == "In short."
+
+
+def test_two_annotations_on_one_page_are_both_in_its_ana(annotated):
+    _annotate(annotated, "supplement:two", "page:1-021")
+    assert _ana(_whole(annotated).doc, "leaf-1-021") == "#notice.one #supplement.two"
+
+
+def test_an_unratified_annotation_is_not_in_the_file(annotated):
+    _annotate(annotated, "notice:one", "toc:chI", status="proposed")
+    got = _whole(annotated)
+    assert not got.doc.xpath("//t:div[@type='notice'] | //@ana", namespaces=NS)
+    assert got.counts["annotations"] == 0
+
+
+def test_an_annotation_on_a_section_the_book_lacks_is_listed(annotated):
+    _annotate(annotated, "notice:one", "toc:chX")
+    got = _whole(annotated)
+    assert "notice:one on toc:chX" in [p["what"] for p in got.problems]
+    assert got.doc.xpath("//t:div[@type='notice']", namespaces=NS)
+
+
+def test_an_entity_only_an_annotation_names_has_its_record(annotated):
+    _entity(annotated, "person:other", "The Other")
+    _annotate(annotated, "notice:one", "toc:chI", full="### On him\n\nSee [[person:other]].")
+    doc = _whole(annotated).doc
+    assert doc.xpath("//t:standOff//*[@xml:id='person.other']", namespaces=NS)
+    full, = doc.xpath("//t:div[@type='full']", namespaces=NS)
+    assert full.find(".//t:ref", NS).get("target") == "#person.other"
+    assert _said(full.find("t:p/t:label", NS)) == "On him"
+
+
+def test_a_scan_named_bare_in_an_annotation_is_a_reference_to_its_leaf(annotated):
+    _annotate(annotated, "notice:one", "toc:chI",
+              summary="So he says (1-021), and not (1-999).")
+    doc = _whole(annotated).doc
+    refs = doc.xpath("//t:div[@type='summary']//t:ref", namespaces=NS)
+    assert [(r.get("target"), r.text) for r in refs] == [("#leaf-1-021", "1-021")]
+
+
+def test_a_range_of_pages_in_an_annotation_is_not_a_scan(annotated):
+    _annotate(annotated, "notice:one", "toc:chI",
+              summary="Marett, pp. 1-021, p.1-021. In camp. 1-021 says so.")
+    ref, = _whole(annotated).doc.xpath("//t:div[@type='summary']//t:ref", namespaces=NS)
+    assert ref.tail == " says so."
+
+
+def test_an_annotations_links_and_picture_come_with_it(annotated):
+    _annotate(annotated, "supplement:two", "page:1-021", summary="See [[film]].",
+              links="| film | https://a.example/b?c=1&d=2 | A *Film* | an hour |",
+              image="- image: file:edition/images/a.jpg\n- image-source: https://a.example/p\n"
+                    "- image-caption: A house.\n")
+    div, = _whole(annotated).doc.xpath("//t:div[@xml:id='supplement.two']", namespaces=NS)
+    assert _said(div.find("t:div[@type='summary']", NS)) == "See A Film."
+    item = div.find(".//t:list[@type='links']/t:item", NS)
+    assert item.find("t:ref", NS).get("target") == "https://a.example/b?c=1&d=2"
+    assert _said(item) == "A Film, an hour"
+    assert div.find("t:figure/t:graphic", NS).get("url").endswith(
+        "/annotation/supplement/two/image-1920.jpg")
+    assert _said(div.find("t:figure", NS)) == "A house."
+
+
+# ------------------------------------------------------- what an entry shows on the site
+
+
+def _shown(root: Path, ident: str) -> dict[str, tuple]:
+    """`{picture or map: (its rank, its address, what is said under it)}`."""
+    rec, = _whole(root).doc.xpath(f"//t:standOff//*[@xml:id='{ident}']", namespaces=NS)
+    return {n.get("type"): (n.get("resp"), n.find(".//t:graphic", NS).get("url"),
+                            _said(n.find("t:figure", NS)))
+            for n in rec.findall("t:note", NS) if n.get("type") in ("picture", "map")}
+
+
+def _fields(root: Path, ident: str, fields: str) -> None:
+    cls, slug = ident.split(":")
+    p = root / "edition" / "entities" / cls / f"{slug}.md"
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        "- status: ratified\n", f"- status: ratified\n{fields}", 1), encoding="utf-8")
+
+
+def test_an_entry_shows_the_picture_its_card_does_at_its_rank_with_its_credit(annotated):
+    from harness.tests.test_pictures import _ledger, _row
+    _ledger(annotated, {"Q1": "A.jpg"}, {"A.jpg": _row(licence="CC BY 4.0", artist="Jane Doe",
+                                                      licence_url="https://cc.example/by")})
+    _fields(annotated, "person:owner", "- link: wikidata:Q1\n")
+    rank, url, said = _shown(annotated, "person.owner")["picture"]
+    assert (rank, url) == (
+        "#mz", "https://commons.wikimedia.org/wiki/Special:FilePath/A.jpg?width=1920")
+    assert said == "Jane Doe · CC BY 4.0 · Wikimedia Commons, via Wikidata"
+
+
+def test_a_picture_an_editor_chose_is_the_editors(annotated):
+    _fields(annotated, "person:owner", "- image: file:edition/images/a.jpg\n"
+            "- image-source: https://a.example/p\n- image-caption: The owner.\n")
+    rank, url, said = _shown(annotated, "person.owner")["picture"]
+    assert (rank, said) == ("#ed", "The owner.")
+    assert url.endswith("/entity/person/owner/image-1920.jpg")
+
+
+def test_a_place_the_atlas_draws_has_its_map_and_one_it_does_not_has_none(annotated):
+    _entity(annotated, "place:camp", "The Camp")
+    _fields(annotated, "place:camp", "- geo: 64.5 177.5\n")
+    _page(annotated, '<p><rs ref="place:camp" resp="#mz">x</rs> '
+                     '<rs ref="person:owner" resp="#mz">y</rs></p>')
+    rank, url, said = _shown(annotated, "place.camp")["map"]
+    assert (rank, said) == ("#mz", "The Camp, on the map")
+    assert url.endswith("/map/place/camp.png")
+    assert _shown(annotated, "person.owner") == {}
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="the atlas is composed under Node")
+def test_the_maps_the_book_names_are_the_ones_the_atlas_draws():
+    from harness import entities
+    from harness.web import stores
+    root = REPO / "jesup" / "bogoras-chukchi"
+    store = entities.load(root)
+    assert {i for i in store if tei_book.on_the_map(i, store, root)} == set(
+        stores.map_svgs(root))
+
+
+def test_what_a_work_is_in_is_said_by_its_title_and_never_by_its_key():
+    works = {"a": {"title": "Of colours", "in": "vega1882"}, "vega1882": {"title": "Vega"},
+             "b": {"title": "Of ice", "in": "nowhere"}}
+    said = lambda key: [el.text for el in tei_book._work({"authority": key}, works)]
+    assert said("a") == ["Of colours", "Vega"]
+    assert said("b") == ["Of ice"]
+
+
+def test_a_pointer_at_nothing_is_taken_off_and_said():
+    doc = _el('<p corresp="#a #b" ana="#c"><ref type="page" n="4" target="#d">x</ref>'
+              '<seg xml:id="a"/></p>')
+    problems: list[dict] = []
+    tei_book._drop_dangling(doc, problems)
+    p = doc.find("t:p", NS)
+    assert (p.get("corresp"), p.get("ana"), p.find("t:ref", NS).get("target")) == (
+        "#a", None, None)
+    assert [x["what"] for x in problems] == ["p", "p", "page 4"]
+
+
+# ------------------------------------------------------------------ the printed lists
+
+
+@pytest.fixture
+def listed(annotated: Path) -> Path:
+    """`annotated` with a List of Illustrations over two leaves, Authorities Quoted and an
+    alphabet, their leaves marked as the build marks a leaf that is no text page."""
+    ed = annotated / "edition"
+    fig = lambda n, cap, folio, ref, **k: {"kind": "figure", "numbers": n, "caption": cap,
+                                           "folio": folio, "ref": ref, **k}
+    (ed / "loi.json").write_text(json.dumps({
+        "source": {"refs": ["1-014", "1-015"], "printed_folios": ["xii", "xiii"]},
+        "figures": [fig([1], f"Sledge of an {OWNER}", 1, "1-014", tier1_spans=[OWNER]),
+                    fig([2, 3], "Harpoons", 9, "1-015")],
+        "plates": []}))
+    block = lambda lang, kind, text: {"ref": "1-016", "folio": "3", "lang": lang,
+                                      "kind": kind, "text": text}
+    work = lambda key, ref, *printed, **k: {"key": key, "ref": ref, "printed": list(printed),
+                                            "cited_as": [], **k}
+    (ed / "authorities.json").write_text(json.dumps({
+        "source": {"refs": ["1-016"], "printed_folios": ["3"], "unprinted": ["later1905"],
+                   "closing_note": "For other authorities see references in the text."},
+        "authorities": [
+            work("early1802", "1-016", block("ru", "entry", "Г. Сарычевъ. Путешествіе."),
+                 block("en", "translation", "[G. SARYTCHEFF. Journey.]"),
+                 author="Gavriil Sarychev", title="Путешествіе", title_en="Journey",
+                 lang="ru", year=1802, place="С.-Петербургъ",
+                 url={"url": "https://a.example/s", "provenance": "#llm"}),
+            work("later1905", None, author="W. J.", title="The Koryak", lang="en",
+                 year=1905)]}))
+    (ed / "alphabet.json").write_text(json.dumps({
+        "source": {"refs": ["1-017"], "printed_folios": ["10"]},
+        "keys": [{"id": "key", "ref": "1-017", "opening": "The following alphabet:"},
+                 {"id": "myth", "external": True, "opening": "Another:"}],
+        "sorts": [{"sort": s, "ref": "1-017", "glosses": [
+            {"key": "key", "text": "continental", "shared_with": [o]},
+            {"key": "myth", "text": "elsewhere", "shared_with": [o]}]}
+            for s, o in (("a", "e"), ("e", "a"))] + [
+            {"sort": "ei", "ref": "1-017", "glosses": [
+                {"key": "key", "text": "named under e.", "unprinted": True}]}],
+        "rules": [{"key": "key", "text": "A rule."}, {"key": "myth", "text": "Not ours."}],
+        "notes": []}))
+    run = lambda i, kind, refs, src, **k: {"id": i, "kind": kind, "title": i.capitalize(),
+                                           "refs": refs, "source": f"edition/{src}.json", **k}
+    (ed / "runs.json").write_text(json.dumps({"runs": [
+        run("contents", "toc", ["1-007"], "toc"),
+        run("illustrations", "loi", ["1-014", "1-015"], "loi"),
+        run("authorities", "authorities", ["1-016"], "authorities",
+            toc_id="front.authorities"),
+        run("alphabet", "alphabet", ["1-017"], "alphabet")]}))
+    (ed / "toc.json").write_text(json.dumps([
+        {"id": "front.authorities", "level": 0, "title": "Authorities", "page_start": 3},
+        {"id": "chI", "level": 1, "chapter": "I", "number": "I", "title": "Names",
+         "page_start": 1}]))
+    for ref in ("1-014", "1-015", "1-016", "1-017"):
+        split = annotated / "gt" / "zones" / "_apparatus.lst"
+        split.parent.mkdir(parents=True, exist_ok=True)
+        split.write_text((split.read_text() if split.exists() else "") + f"{ref}\n")
+    _entity(annotated, "source:early-1802", "Sarytcheff")
+    p = ed / "entities" / "source" / "early-1802.md"
+    p.write_text(p.read_text().replace("- status: ratified\n",
+                                       "- status: ratified\n- authority: early1802\n"))
+    return annotated
+
+
+def _list_div(doc, kind: str):
+    div, = doc.xpath(f"//t:front/t:div[@type='{kind}']", namespaces=NS)
+    return div
+
+
+def test_an_illustration_points_at_its_page_and_a_native_form_in_it_is_unchecked(listed):
+    div = _list_div(_whole(listed).doc, "illustrations")
+    one = div.find("t:list/t:item", NS)
+    assert _said(one) == _nfd(f"Fig. 1. Sledge of an {OWNER}, p. 1")
+    assert one.findall("t:ref", NS)[-1].get("target") == "#leaf-1-021"
+    assert one.find("t:foreign", NS).get("resp") == "#llm"
+    assert _said(div.findall("t:list/t:item", NS)[1]) == "Figs. 2, 3. Harpoons, p. 9"
+
+
+@pytest.mark.parametrize("pictures, aim", [
+    ([("1-031", "001")], "#fig-1-031-001"),
+    ([("1-031", "001"), ("1-040", "002")], None), ([], None)])
+def test_a_number_two_pictures_have_is_said_and_not_linked(pictures, aim):
+    from types import SimpleNamespace
+    to = SimpleNamespace(by_plate={}, folio=lambda n: ("1-037", ""), by_number={
+        "1": [{"ref": r, "key": k, "keys": [k]} for r, k in pictures]})
+    problems: list[dict] = []
+    got = tei_book._illustration(
+        {"kind": "figure", "numbers": [1], "caption": "Sledge", "folio": 17, "ref": "1-014"},
+        to, {"fig-1-031-001", "fig-1-040-002"}, problems)
+    assert got.find("t:label/t:ref", NS).get("target") == aim
+    assert _said(got) == "Fig. 1. Sledge, p. 17" and bool(problems) == (aim is None)
+
+
+def test_a_printed_lists_leaves_stand_inside_it_each_before_its_first_entry(listed):
+    doc = _whole(listed).doc
+    kids = [k.get(XML_ID) or k.get("n") for k in _list_div(doc, "illustrations").find("t:list", NS)]
+    assert kids == ["leaf-1-014", "1", "leaf-1-015", "2 3"]
+    assert doc.xpath("//t:pb[@xml:id='leaf-1-015']/@n", namespaces=NS) == ["xiii"]
+    assert not doc.xpath("//t:front/t:pb[@xml:id='leaf-1-016']", namespaces=NS)
+
+
+def test_an_authority_is_what_the_page_prints_in_its_language(listed):
+    div = _list_div(_whole(listed).doc, "authorities")
+    item, = div.findall("t:list/t:item", NS)        # and no `later1905`, which it leaves out
+    assert item.get(XML_ID) == "authority-early1802"
+    assert item.get("corresp") == "#source.early-1802"
+    assert [(b.get(LANG), b.get("type"), _said(b)) for b in item] == [
+        ("ru", "entry", _nfd("Г. Сарычевъ. Путешествіе.")),
+        ("en", "translation", "[G. SARYTCHEFF. Journey.]")]
+    assert _said(div.find("t:p", NS)) == "For other authorities see references in the text."
+
+
+def test_a_work_cited_has_its_full_title(listed):
+    rec, = _whole(listed).doc.xpath("//t:bibl[@xml:id='source.early-1802']", namespaces=NS)
+    assert [(t.get("type"), t.text) for t in rec.findall("t:title", NS)] == [
+        (None, "Sarytcheff"), ("full", "Путешествіе"), ("translation", "Journey")]
+    assert (rec.find("t:author", NS).text, rec.find("t:date", NS).text) == (
+        "Gavriil Sarychev", "1802")
+    assert rec.find("t:note[@type='see']", NS).get("resp") == "#llm"
+
+
+def test_the_contents_points_at_the_printed_lists(listed):
+    doc = _whole(listed).doc
+    assert _list_div(doc, "authorities").get(XML_ID) == "front.authorities"
+    assert doc.xpath("//t:div[@type='contents']//t:ref/@target", namespaces=NS) == [
+        "#front.authorities", "#chI"]
+
+
+def test_the_alphabet_is_page_tens_and_not_the_other_volumes(listed):
+    """Nor the edition's own account of a letter the page gives no line to."""
+    div = _list_div(_whole(listed).doc, "alphabet")
+    assert [[_said(c) for c in r] for r in div.findall("t:table/t:row", NS)] == [
+        ["a, e", "continental"]]
+    assert [_said(p) for p in div.findall("t:p", NS)] == ["The following alphabet:", "A rule."]
 
 
 # ------------------------------------------------------------ the command, the site

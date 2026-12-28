@@ -19,20 +19,23 @@ and its P18 with it, so the card shows nothing it cannot attribute.
 **A failed lookup keeps the row it had**, marked `!`: nothing is dropped that was not
 positively answered.
 
-The bytes are never fetched, as the card hotlinks the thumbnail, so a change on Commons is
-served before this knows. Re-running reports it: `~` is a file, sha1 or licence that moved.
+The card hotlinks the thumbnail, so a change on Commons is served before this knows.
+Re-running reports it: `~` is a file, sha1 or licence that moved. The bytes are fetched for
+the EPUB alone, by `--keep`, into a folder git ignores (`pictures.KEPT`).
 
 Wikidata and Commons are live, so this is a `tools/` script and not a harness verb. Run it
 in the project environment: `uv run python tools/entity_images.py`.
 
     tools/entity_images.py               report: what would change, and why
     tools/entity_images.py --commit      write the ledger
+    tools/entity_images.py --keep        fetch the EPUB's copies of what the ledger names
 """
 from __future__ import annotations
 
 import argparse
 import datetime
 import sys
+import time
 import unicodedata
 from pathlib import Path
 
@@ -220,12 +223,61 @@ def sweep(store: dict, prior: dict, items: dict, info: dict) -> tuple[dict, list
     return new, rows
 
 
+def _fetch(url: str):
+    """One picture, paced, under a client name that says nothing of whose it is."""
+    import requests
+    time.sleep(1)
+    return requests.get(url, headers={"User-Agent": "entity-images/1.0"}, timeout=60)
+
+
+def keep(root: Path, get=_fetch) -> tuple[int, list[str]]:
+    """Fetch the copy of every Commons picture an entry shows that is not here yet
+    (`pictures.kept`): `(how many, what failed and why)`. **Told to wait, it waits as long
+    as it is told; told again, it stops**, and the next run goes on from there."""
+    ledger = pictures.load(root)
+    want = {p["file"]: p for r in load(root).values()
+            if (p := pictures.resolve(r, ledger)) and not p.get("local")}
+    got, failed = 0, []
+    for f, row in sorted(want.items()):
+        path = pictures.kept(row, root)
+        if path.exists():
+            continue
+        try:
+            url = pictures.full_url(f, pictures.KEPT_WIDTH)
+            r = get(url)
+            if r.status_code == 429:
+                after = r.headers.get("Retry-After", "")
+                time.sleep(int(after) if after.isdigit() else 60)
+                r = get(url)
+            if r.status_code == 429:
+                failed.append(f"{f}: still told to wait; run this again later for the rest")
+                break
+            r.raise_for_status()
+        except OSError as e:              # every `requests` error is one
+            failed.append(f"{f}: {e}")
+            continue
+        kind = r.headers.get("Content-Type", "")
+        if not kind.startswith("image/"):
+            failed.append(f"{f}: {kind or 'no type'}, not a picture")
+            continue
+        write_atomic(path, r.content)
+        got += 1
+    return got, failed
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--root", type=Path, default=Path("."))
     ap.add_argument("--commit", action="store_true",
                     help="write edition/entity-images.json")
+    ap.add_argument("--keep", action="store_true",
+                    help="fetch the copies an EPUB is made with, and nothing else")
     a = ap.parse_args(argv)
+    if a.keep:
+        got, failed = keep(a.root)
+        print(f"{got} fetched into {shared(a.root, pictures.KEPT)}, {len(failed)} failed",
+              *failed, sep="\n")
+        return 1 if failed else 0
 
     store = load(a.root)
     prior = pictures.load(a.root)

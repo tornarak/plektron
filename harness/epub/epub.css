@@ -1,0 +1,85 @@
+/* A link's colour says what it leads to, as on the site's light theme (`edition.css`), whose
+   values these are: a test holds the two together. A place in the book is underlined and
+   takes the text's colour, as there. No dark set: a reading app that darkens the page
+   recolours its links. */
+
+@font-face { font-family: "Charis SIL"; src: url("fonts/charissil-regular.ttf"); }
+@font-face { font-family: "Charis SIL"; font-weight: bold;
+             src: url("fonts/charissil-bold.ttf"); }
+@font-face { font-family: "Charis SIL"; font-style: italic;
+             src: url("fonts/charissil-italic.ttf"); }
+@font-face { font-family: "Charis SIL"; font-weight: bold; font-style: italic;
+             src: url("fonts/charissil-bolditalic.ttf"); }
+
+body { font-family: "Charis SIL", serif; line-height: 1.45; margin: 0 4%; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; text-align: left; hyphens: none;
+                         break-after: avoid; page-break-after: avoid; }
+h1 { font-size: 1.6em; margin: 1.5em 0 1em; }
+h2 { font-size: 1.25em; margin: 1.6em 0 .6em; }
+h3, h4, h5, h6 { font-size: 1.05em; margin: 1.3em 0 .5em; }
+p { margin: 0; text-indent: 1.2em; }
+h1 + p, h2 + p, h3 + p, h4 + p, section > p:first-child, blockquote > p:first-child,
+li > p, aside p, td p, .entry p, .title p, .colophon p { text-indent: 0; }
+blockquote { margin: 1em 1.5em; }
+
+a { color: #076b28; text-decoration: none; }
+a.person, a.people { color: #076b28; }
+a.place, a.land { color: #a04200; }
+a.water, a.river { color: #0853a0; }
+a.animal, a.taxon { color: #506400; }
+a.being, a.event, a.sky, a.institution, a.source { color: #8f2496; }
+a.disambig { color: #463b28; }
+a.word { color: #b8104e; }
+a.xref { color: inherit; }
+a.xref, a.ext, .made a, a.made { text-decoration: underline; }
+a.back { text-decoration: none; }
+sup { line-height: 0; font-size: .75em; }
+
+.runin { font-weight: bold; }
+.sc { font-variant: small-caps; }
+.spaced { letter-spacing: .15em; }
+.unclear, .supplied, .gap { opacity: .75; }
+.gap { font-style: italic; }
+.sic { font-style: italic; }
+.attribution, .signed, .dateline { text-align: right; text-indent: 0; margin: .5em 0; }
+.commentary { text-indent: 0; margin: .6em 0; }
+
+figure { margin: 1.2em 0; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+figure.plate { break-inside: auto; page-break-inside: auto; }
+img { max-width: 100%; max-height: 85vh; }
+figcaption { font-size: .9em; margin: .4em 0; }
+
+.table { overflow-x: auto; margin: 1em 0; }
+table { border-collapse: collapse; font-size: .9em; margin: 0 auto; }
+caption { font-weight: bold; margin-bottom: .5em; }
+td, th { padding: .2em .6em; text-align: left; vertical-align: top; }
+thead th { border-bottom: 1px solid; }
+td.indent { padding-left: 1.8em; }
+
+ul.list { list-style: none; padding-left: 1em; margin: .8em 0; }
+ul.list ul.list { margin: 0; }
+ul.list li { margin: .25em 0; }
+
+aside.note { font-size: .9em; margin: .5em 0; }
+section.misprints { margin-top: 1.5em; border-top: 1px solid; padding-top: .5em; }
+aside.notice, aside.supplement { border: 1px solid; border-left-width: 4px;
+    padding: .6em .9em; margin: 1.2em 0; font-size: .92em; }
+aside .title { font-weight: bold; margin-bottom: .3em; }
+aside .whole { margin-top: .4em; }
+
+.entry { margin: 1em 0; }
+.entry h2 { font-size: 1.1em; margin: 1.2em 0 .2em; }
+.entry p { margin: .15em 0; }
+.entry figure { margin: .6em 0; text-align: left; }
+.entry img { max-height: 40vh; }
+.entry .portrait img { max-width: 60%; }
+.entry figcaption { font-size: .8em; }
+.also, .pages, .see, .at, .within, .part-of, .lang, .ipa { font-size: .92em; }
+.rank { font-size: .75em; border: 1px solid; border-radius: .3em; padding: 0 .3em; }
+
+section.title, body.cover { text-align: center; }
+section.title h1 { font-size: 2em; text-align: center; margin-top: 3em; }
+section.title p { margin: .6em 0; text-indent: 0; }
+.title .author { font-size: 1.2em; }
+.colophon p { margin: .7em 0; }
+nav ol { list-style: none; padding-left: 1.2em; }

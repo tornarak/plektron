@@ -3,7 +3,7 @@
   "_shape": {
     "keys": "the printed accounts. `key` is a page of this corpus and carries a ref; `myth` is another volume and carries none, which is why it is marked external.",
     "grids": "Mythology's own arrangement, folio 3. Rows are its labels, verbatim. **Columns are unlabelled in the print and are not named here** — the positions are preserved because they carry his analysis, and naming them stop/affricate/fricative/nasal would be inventing one he did not write. `null` is an empty cell.",
-    "sorts": "one entry per printed sort, keyed on this edition's own spelling of it so the join with `ipa.RULES` is by identity rather than by shape. `ref`/`folio` are the leaf and folio it is printed on, which for every sort here is 1-030 and 10 — Mythology's set is a subset of p. 10's.",
+    "sorts": "one entry per printed sort, keyed on this edition's own spelling of it so the join with `ipa.RULES` is by identity rather than by shape. `ref`/`folio` are the leaf and folio it is printed on, which for every sort here is 1-030 and 10 — Mythology's set is a subset of p. 10's. A gloss marked `unprinted` is the edition's sentence on a sort the page gives no line to; the joined TEI leaves it out.",
     "notes": "the running prose below Mythology's key, folio 4. Rules about how forms are said rather than about the notation."
   },
   "source": {
@@ -99,7 +99,7 @@
      "glosses": [{"key": "key", "text": "a diphthong with an accent on i. It always has a laryngeal intonation, ᵉiᵋ."},
                  {"key": "myth", "text": "a diphtong with an accent on i. It always has a laryngeal intonation, ᵉiᵋ."}]},
     {"sort": "ᵉiᵋ", "codepoint": "U+1D49 + i + U+1D4B", "ref": "1-030", "folio": 10, "ipa": true,
-     "glosses": [{"key": "key", "text": "named in ᵉi's own gloss as what it always is, rather than given a line of its own."}]},
+     "glosses": [{"key": "key", "unprinted": true, "text": "named in ᵉi's own gloss as what it always is, rather than given a line of its own."}]},
     {"sort": "ɵ", "codepoint": "U+0275", "ref": "1-030", "folio": 10, "ipa": true,
      "glosses": [{"key": "key", "text": "between o and u, long."},
                  {"key": "myth", "text": "between o and u, long."}]},

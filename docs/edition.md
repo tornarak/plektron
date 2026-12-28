@@ -2266,6 +2266,11 @@ hit there is silent; here they are tolerable only because a tie rebuilds and
 **A withdrawn text comes down.** A folder this verb built that no text publishes
 now is deleted, since leaving it would keep serving what the manifest took back.
 
+**The index offers the EPUB where the manifest does** (`epub`, `docs/multitext.md`) **and
+EPUBCheck can check it.** `serve` makes it when it is first asked for and again when a store
+has moved; a static build on a host without EPUBCheck refuses the row, so the site is not
+taken for whole. What is in the file is `docs/pipeline.md`'s, "Compilation".
+
 ## The prose points at itself, and now the pointing works
 
 The book cross-references constantly — `(Plate XXVII, Fig. 3)`, `(see Plate
@@ -3331,6 +3336,10 @@ a re-run over an unchanged Commons leaves the file unchanged.
 overwritten after the fetch is served new, under the old attribution, until
 the tool re-runs and reports `~`. A hotlink cannot pin a version. That is the
 price of carrying no bytes, and it is stated rather than gated.
+
+**An EPUB cannot hotlink, so it is made with copies**: `--keep` fetches each picture an
+entry shows, 500 px wide, into the workspace's `cache/commons/`, named by the ledger's sha1
+and ignored by git. A file whose sha1 has moved in the ledger is fetched again.
 
 The report also counts in-scope entries that have a Wikipedia article but no
 P18. That number is what would justify a second source: the article's page

@@ -784,6 +784,16 @@ def languages(root: Path = Path(".")) -> dict[str, tuple[str, str]]:
     return {r["form"]: (r["lang"], status_of(r)) for r in stored(root, "language")}
 
 
+def not_native(root: Path = Path(".")) -> frozenset[str]:
+    """The forms a language ruling says are not native: ruled `none`, or only languages
+    outside Tier-1 (`bâton`, `Hälfte`, `s˙uda`)."""
+    from .langs import is_tier1
+    from .layout import native_langs
+    native = native_langs(Path(root))
+    return frozenset(form for form, (lang, _s) in languages(Path(root)).items()
+                     if lang == NOT_FOREIGN or not any(is_tier1(c, native) for c in lang.split()))
+
+
 def languages_here(root: Path = Path(".")) -> dict[tuple[str, str], tuple[str, str]]:
     """`{(line @ID, form): (lang, status)}` from `rulings/language_here`: a form ruled on one
     line apart from its own row. An `@ID` says its page and is the book's only one."""
