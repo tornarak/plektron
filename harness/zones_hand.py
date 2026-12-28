@@ -93,8 +93,8 @@ def bare_near(ref: str, box: tuple, at: int, root: Path) -> int:
 def line_edit(ref: str, body: dict, root: Path = Path("."), cfg: dict | None = None) -> dict:
     """One line put right, and the page's lines after it. `body` is `{op, key, shown, …}`:
     `add` a box; `box`, give `line` that box; `split` `line` at `at`; `move` `lines`, as they
-    stand, `side` `anchor`; `omit` a box, with a
-    `note`; `back`, take back the fix or the ruling at a point."""
+    stand, `side` `anchor`; `omit` a box, or `drop`
+    `line`, with a `note`; `back`, take back the fix or the ruling at a point."""
     ref, cfg = norm_ref(ref), cfg or zc.load_config(root)
     shown = body.get("shown", "")
     now = line_state(ref, root, shown, cfg)
@@ -130,6 +130,8 @@ def line_edit(ref: str, body: dict, root: Path = Path("."), cfg: dict | None = N
     elif op == "omit":
         corr.omit_ink(ref, box, "ink", body.get("note", ""), root, commit=True)
         said = "ruled no type"
+    elif op == "drop":
+        said = _drop(ref, body["line"], body.get("note", ""), root, now)
     elif op == "back":
         said = _take_back(ref, int(body["x"]), int(body["y"]), root, now)
     else:
@@ -152,6 +154,24 @@ def _move(ref: str, which: list[int], side: str, anchor: int, root: Path) -> str
     return f"{many} read {where} {anchor}" if moved else "read there already"
 
 
+def _drop(ref: str, index: int, note: str, root: Path, now: dict) -> str:
+    """The number goes, and what ink only it held is no type. A page that is read keeps the
+    line, which its text has, and only the ink is ruled on."""
+    from .lines import ink_mask
+    from .paths import scan_for
+    if not note.strip():
+        raise ValueError("say why it is no printed line")
+    at = {r["i"]: {k: r[k] for k in ("x0", "y0", "x1", "y1")} for r in now["rows"]}
+    box, read = at.pop(index), fixes.in_text(ref, root)
+    if read or corr.holds_alone(ink_mask(scan_for(ref, root)), tuple(box.values()),
+                                [tuple(b.values()) for b in at.values()]):
+        corr.omit_ink(ref, box, "ink", note, root, commit=True)
+    if read:
+        return "ruled no type"
+    fixes.change(ref, root, ED, add={"op": "drop", "line": list(box.values()), "note": note})
+    return f"line {index} is no printed line"
+
+
 def _take_back(ref: str, x: int, y: int, root: Path, now: dict) -> str:
     def on(r) -> bool:
         return r["x0"] <= x <= r["x1"] and r["y0"] <= y <= r["y1"]
@@ -160,12 +180,20 @@ def _take_back(ref: str, x: int, y: int, root: Path, now: dict) -> str:
                       commit=True, withdraw=True)
         return "that ink is type again"
     row = next((r for r in now["rows"] if on(r)), None)
+    gone = [] if fixes.in_text(ref, root) else [
+        r for r, _ in fixes.hits(ref, root) if r["op"] == "drop"
+        and on(dict(zip(("x0", "y0", "x1", "y1"), r["line"], strict=True)))]
+    if row is None and gone:
+        fixes.change(ref, root, gone[-1]["by"], drop=gone[-1])
+        return "that line is back"
     if row is None:
         raise ValueError("no line and no ruling there")
     if fixes.in_text(ref, root):
         raise ValueError(f"{ref} is read, with its fixes in it: put the line right again instead")
     ident = next(r["line_id"] for r in corr._lines(ref, root) if r["index"] == row["i"])
     last = [r for r, i in fixes.hits(ref, root) if ident in (i, r.get("id"))]
+    if not last and gone:
+        last = gone
     if not last:
         raise ValueError(f"line {row['i']} is the machine's own: `i` rules it no type")
     fixes.change(ref, root, last[-1]["by"], drop=last[-1])

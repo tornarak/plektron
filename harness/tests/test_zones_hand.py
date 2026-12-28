@@ -177,3 +177,12 @@ def test_a_page_with_no_scan_is_refused_before_the_screen_opens(lined, capsys): 
     from harness.cli import main
     assert main(["zones", "edit", "1-999", "--root", str(lined)]) == 2
     assert "no scan of 1-999" in capsys.readouterr().err
+
+
+def test_a_numbered_line_that_is_no_printed_line_goes_and_comes_back(lined):  # noqa: F811
+    st = edit(lined, op="drop", line=1, note="a smudge")
+    assert [r[2] for r in rows(st)] == [200, 400]
+    assert [o["note"] for o in st["omits"]] == ["a smudge"]    # the ink only it held
+    for _ in range(2):                                         # the ink, then the line
+        st = edit(lined, op="back", x=300, y=320)
+    assert [r[2] for r in rows(st)] == [200, 300, 400] and st["omits"] == []

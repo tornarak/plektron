@@ -1,12 +1,14 @@
 """The line edits of a zone review: what its reviewer says of the page's lines.
 
 The reviewer sees the page with its lines numbered and is the first to look at them, before
-any answer or ruling hangs on their numbers. Four ops, beside `zones_review`'s own:
+any answer or ruling hangs on their numbers. Six ops, beside `zones_review`'s own:
 
 - `add-line` `x0 y0 x1 y1`: a printed line the machine missed;
 - `split-line` `line`, `at`: one that ran across a gutter, parted at x `at`. The part right of
   the cut is `"12b"` to a `move-line`, the next `"12c"`;
 - `move-line` `line`, `before` or `after`: one read elsewhere than its place says;
+- `box-line` `line`, `x0 y0 x1 y1`: one whose box is not where its type is;
+- `drop-line` `line`: a number on no printed line, or a second one on another's;
 - `omit` `x0 y0 x1 y1`: ink with no line that is no type.
 
 Each becomes what the same act by hand becomes (`fixes`, `corrections.omit_ink`): a row that
@@ -21,8 +23,11 @@ from . import fixes
 from .refs import norm_ref
 
 FIELDS = {"add-line": ("x0", "y0", "x1", "y1"), "split-line": ("line", "at"),
-          "move-line": ("line",), "omit": ("x0", "y0", "x1", "y1")}
+          "move-line": ("line",), "box-line": ("line", "x0", "y0", "x1", "y1"),
+          "drop-line": ("line",), "omit": ("x0", "y0", "x1", "y1")}
 SIDES = ("before", "after")
+#: One of these to a line.
+ONE = ("split-line", "box-line", "drop-line")
 
 
 def _whole(v) -> bool:
@@ -34,6 +39,20 @@ def _box(e: dict, size: tuple[int, int]) -> list[int] | None:
     if not all(_whole(v) for v in got):
         return None
     return got if 0 <= x0 < x1 <= size[0] and 0 <= y0 < y1 <= size[1] else None
+
+
+def _in_turn(moves: list[tuple]) -> list[tuple] | None:
+    """`(…, old, new)` boxes so that none lands on a line still waiting to leave: a row names
+    its line by place. None where they go in a ring."""
+    out, left = [], list(moves)
+    while left:
+        free = next((m for m in left if not any(
+            o is not m and fixes.overlap(m[-1], o[-2]) >= fixes.SAME for o in left)), None)
+        if free is None:
+            return None
+        left.remove(free)
+        out.append(free)
+    return out
 
 
 def rows(ref: str, edits: list[tuple[int, dict]], lines: list[dict], root: Path, ink,
@@ -60,9 +79,30 @@ def rows(ref: str, edits: list[tuple[int, dict]], lines: list[dict], root: Path,
         return [], [], [f"edit {edits[0][0]}: the page is read, and a line of it is no longer "
                         "yours to change: say in a note what is wrong"]
     cuts: dict[int, list[tuple[int, dict]]] = {}
+    changed: dict[int, str] = {}
+    moved, dropped = [], []
     for k, e in edits:
-        if e["op"] == "split-line" and mine(k, e, e["line"]):
-            cuts.setdefault(int(e["line"]), []).append((k, e))
+        if e["op"] not in ONE or not (was := mine(k, e, e["line"])):
+            continue
+        index = int(e["line"])
+        if changed.setdefault(index, e["op"]) != e["op"] or (
+                e["op"] != "split-line" and any(index == n for _, _, n, *_ in moved + dropped)):
+            err(k, e, f"line {index} takes one of {', '.join(ONE[:2])} and {ONE[2]}, once")
+        elif e["op"] == "split-line":
+            cuts.setdefault(index, []).append((k, e))
+        elif recs[index].get("fixed") == corr.ED:
+            err(k, e, f"line {index} is the editor's, and stays as they left it")
+        elif e["op"] == "drop-line":
+            dropped.append((k, e, index, was))
+        elif (b := _box(e, size)) is None:
+            err(k, e, f"not a box on the {size[0]}x{size[1]} page")
+        elif not ink[b[1]:b[3], b[0]:b[2]].any():
+            err(k, e, "there is no ink in that box")
+        elif why := next((w for x, o in ((b[0], was[0]), (b[2], was[2])) if x != o
+                          and (w := corr.cut_fault(ink, tuple(b), x, root))), ""):
+            err(k, e, why)
+        else:
+            moved.append((k, e, index, was, b))
     for index, some in cuts.items():
         x0, y0, x1, y1 = box[str(index)]
         if recs[index].get("fixed") == corr.ED:
@@ -82,6 +122,19 @@ def rows(ref: str, edits: list[tuple[int, dict]], lines: list[dict], root: Path,
             box[str(index) if not n else f"{index}{chr(97 + n)}"] = [left, y0, at, y1]
             box[f"{index}{chr(98 + n)}"] = [at, y0, x1, y1]
             left = at
+    # The dropped go first, so that no line is given the place of one still there.
+    for _, e, index, was in dropped:
+        out.append({"op": "drop", "line": was, "note": e["why"]})
+        del box[str(index)]
+    if (turns := _in_turn(moved)) is None:
+        err(*moved[0][:2], "these boxes change places with one another: `move-line` sets an order")
+    for _, e, index, was, b in turns or ():
+        out.append({"op": "box", "line": was, "to": b, "note": e["why"]})
+        box[str(index)] = b
+    for k, e, index, _, b in moved:
+        if over := [n for n, have in box.items() if n != str(index)
+                    and (fixes.inside(b, have) or fixes.inside(have, b))]:
+            err(k, e, f"line {', '.join(over)} is there already")
     for k, e in edits:
         if e["op"] not in ("add-line", "omit"):
             continue
@@ -118,4 +171,9 @@ def rows(ref: str, edits: list[tuple[int, dict]], lines: list[dict], root: Path,
                 err(k, e, "a line is not read before or after itself")
             else:
                 out.append({"op": "move", "line": a, side[0]: b, "note": e["why"]})
+    held = [*box.values(), *([o[k] for k in FIELDS["omit"]] for o in omits)]
+    for k, e, index, was in dropped:
+        if corr.holds_alone(ink, was, held):
+            err(k, e, f"line {index} has print no other line holds: give that a line, or `omit` "
+                      "it if it is no type")
     return out, omits, errors

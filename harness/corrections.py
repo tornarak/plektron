@@ -237,6 +237,17 @@ def cut_fault(mask, box: tuple, at: int, root: Path) -> str:
             f"bare runs in the line are at x {_widest_bare(mask, box)}")
 
 
+def holds_alone(mask, box, others) -> bool:
+    """Whether more than a sliver of the ink in `box` is in none of the `others`."""
+    x0, y0, x1, y1 = (max(0, round(v)) for v in box)
+    here = mask[y0:y1, x0:x1].copy()
+    all_of_it = here.sum()
+    for a0, b0, a1, b1 in others:
+        here[max(0, round(b0) - y0):max(0, round(b1) - y0),
+             max(0, round(a0) - x0):max(0, round(a1) - x0)] = False
+    return bool(here.sum() > 0.1 * all_of_it)
+
+
 def _widest_bare(mask, box) -> str:
     """Where the paper is bare across a line: the widest runs of inkless columns."""
     x0, y0, x1, y1 = box

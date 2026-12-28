@@ -7,6 +7,7 @@ editor's rows are `gt/lines/<page>.json` and an agent's `llm/lines/<page>.json`:
 - `add`: a printed line the machine missed, by its `box`;
 - `split`: the `line` with this box is two, parted at x `at`;
 - `box`: the `line` with this box ends at `to`;
+- `drop`: the `line` with this box is no printed line;
 - `move`: the `line` with this box is read straight `before` or `after` that one.
 
 **A row names a line by its place on the page, never by number or id**: lines found again
@@ -157,8 +158,12 @@ class _Page:
         """The line at `box`; with `past`, also one that was there before another row."""
         best, share = None, 0.0
         for r in self.recs:
-            for b in (self.box(r), *(self.past.get(r["line_id"], ()) if past else ())):
-                if b and (s := overlap(b, box)) >= SAME and s > share:
+            if (b := self.box(r)) and (s := overlap(b, box)) >= SAME and s > share:
+                best, share = r, s
+        # Where a line is now comes first: another may have stood there before it.
+        for r in self.recs if past and best is None else ():
+            for b in self.past.get(r["line_id"], ()):
+                if (s := overlap(b, box)) >= SAME and s > share:
                     best, share = r, s
         return best
 
@@ -196,7 +201,9 @@ class _Page:
         rec = self.at(row["line"])
         if rec is None or (by != ED and rec.get("fixed") == ED):
             return False
-        if row["op"] == "box":
+        if row["op"] == "drop":
+            self.recs.remove(rec)
+        elif row["op"] == "box":
             self.set(rec, row["to"], by)
         else:
             x0, y0, x1, y1 = self.box(rec)

@@ -20,7 +20,7 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 |---|---|---|
 | `scans/` | 832 rasters at 300 dpi, bitonal where the page has no photograph, each carrying a PNG `tEXt` chunk naming the PDF it was cut from. **Derived** from `pdfs/`, not in git | `scans extract --all --rasters DIR`, then `scans swap DIR` |
 | `gt/ocr/` | human ground truth — the pages a reader has been through and an adjudicator has signed. **Bare lines**: one unlabelled block a page, a line's zone derived by containment against `gt/zones/` on every read and never stored here. **The lines stand in reading order**, which is stored and never re-derived (`line_order.py`) | `reading restore --commit`, and a restored page's repairs: `lines split`, `lines move`, `lines box` |
-| `gt/lines/`, `llm/lines/` | a page's **line fixes**, the editor's and agents' (`fixes.py`): a line added, split, given another box or read in another place, one row each in `PAGE.json`, naming its line by its place in raster pixels; `+ _ink_exempt.json`, ink with no line and why. `lines.page_lines` lays them over the machine's lines, so whatever reads a page has them; once the page is in the text they are in its file | `lines add`, `split`, `box`, `move`, `omit` |
+| `gt/lines/`, `llm/lines/` | a page's **line fixes**, the editor's and agents' (`fixes.py`): a line added, split, given another box, read in another place or dropped as no printed line, one row each in `PAGE.json`, naming its line by its place in raster pixels; `+ _ink_exempt.json`, ink with no line and why. `lines.page_lines` lays them over the machine's lines, so whatever reads a page has them; once the page is in the text they are in its file | `lines add`, `split`, `box`, `move`, `omit` |
 | `review/<ref>/lines.json` | the numbers a page's lines have had since somebody started to read it, by `@ID` and box. Tracked, since its reading is keyed by them | `reading claim`, `reading set`, `reading edit` |
 | `mz/ocr/` | what the models emitted: lines from `blla`, text from CATMuS, the same bare-lines shape as `gt/ocr/` — `accept` copies this skeleton. Derived, ignored | `lines predict` |
 | `gt/fig/` | figure ALTOs: boxes for pictures and captions, each caption block holding its adjudicated text | `leaf edit` (`leaves_ui.save` → `leaves.save` → `figures.save_figs`), and `zones edit`'s figure track for the boxes |
@@ -926,7 +926,7 @@ an unmarked page and rows a recognizer wrote, and stamps `kind: rule` with every
 threshold it read, and the page's `flags`. The rule itself is `docs/multitext.md`'s.
 
 **`line_review.py`** — the line edits of a zone review (`add-line`, `split-line`,
-`move-line`, `omit`): each checked against the scan and made the row the same act by hand
+`move-line`, `box-line`, `drop-line`, `omit`): each checked against the scan and made the row the same act by hand
 leaves (`fixes`). Writes nothing.
 
 **`zones_review.py`** — the zone review pass: `review/PP-NNN/zones.json`, an

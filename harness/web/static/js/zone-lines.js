@@ -139,12 +139,12 @@ async function lineAct(a) {
       return true;
     case 'ink_exempt': {
       const u = S.unlined.find(u => p.x >= u.x0 - 10 && p.x <= u.x1 + 10
-                                 && p.y >= u.y0 - 10 && p.y <= u.y1 + 10) || r;
-      if (!u) { say('point at the mark', 'bad'); return true; }
+                                 && p.y >= u.y0 - 10 && p.y <= u.y1 + 10);
+      if (!u && !r) { say('point at the mark', 'bad'); return true; }
       const note = (window.prompt('Why is this no type? (e.g. "smudge", "printed rule")')
                     || '').trim();
       if (!note) { say('not ruled — a reason is required', 'bad'); return true; }
-      await lineSend({op: 'omit', x0: u.x0, y0: u.y0, x1: u.x1, y1: u.y1, note});
+      await lineSend(!u ? {op: 'drop', line: r.i, note} : {op: 'omit', x0: u.x0, y0: u.y0, x1: u.x1, y1: u.y1, note});
       return true; }
     case 'delete': case 'undo':
       if (!S.inside) say('point at what to take back', 'bad');

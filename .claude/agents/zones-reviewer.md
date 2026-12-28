@@ -80,6 +80,8 @@ exits 1 (the queue is out): say so and stop, never pick a page yourself.
    {"op": "add-line",   "x0": 212, "y0": 640, "x1": 1890, "y1": 684, "why": "…"},
    {"op": "split-line", "line": 24, "at": 1012, "why": "…"},
    {"op": "move-line",  "line": "24b", "after": 27, "why": "…"},
+   {"op": "box-line",   "line": 0, "x0": 640, "y0": 601, "x1": 732, "y1": 666, "why": "…"},
+   {"op": "drop-line",  "line": 36, "why": "…"},
    {"op": "omit",       "x0": 212, "y0": 900, "x1": 640, "y1": 912, "why": "…"}],
  "notes": [{"line": 21, "text": "…"}],
  "questions": [{"name": "attribution-line", "lines": [7], "ask": "…"}]}
@@ -96,7 +98,8 @@ exits 1 (the queue is out): say so and stop, never pick a page yourself.
      between the two come with it; absorb them as well, either way, and say why.
   3. `split` — a new band from line N to the band's end, with the given label; the part
      above keeps its label. Not at a line that already opens its band.
-  4. `absorb` — a line in no band joins the band `above` or `below` it.
+  4. `absorb` — a line in no band joins the band `above` or `below` it. A line you add is
+     named by `"y0"`, its top, in place of `line`.
   5. `add` — a new band where there is none, over loose lines or uncovered ink. `y0` and
      `y1` are the ones `zones bands` printed: the first line's top, the last's bottom.
      It may take in no line another band holds. Loose lines of two kinds, a sentence and
@@ -112,8 +115,18 @@ exits 1 (the queue is out): say so and stop, never pick a page yourself.
        refused with where the paper is bare.
      - `move-line` — line N is read straight `before` or `after` another. Two columns read one
        after the other want this once their lines are split.
+     - `box-line` — line N's box is not round its type, and part of the type is in no line: a
+       box round the whole of it, its left and right edges on bare paper. Two boxes over one
+       printed line are one boxed whole and the other dropped.
+     - `drop-line` — number N is on no printed line, or is a second number on one. Print that
+       only its box holds needs a line, or an `omit` in the same verdict.
      - `omit` — ink that is no type: a smudge, a printed rule. `why` says which. A smudge the
-       machine gave a number is omitted too, by a box round it, where no band holds it.
+       machine gave a number is omitted by a box round it, and its number dropped where a
+       band holds it.
+
+     **Where a run of boxes stands a whole row off its type**, the row at one end has no box
+     and the box at the other end no row: add the one and drop the other. Of the rest, box
+     again only one that leaves out part of the row it is on.
 
   A band may be relabelled and split. It may not be relabelled and merged, since a merge
   takes the label above.
@@ -138,6 +151,7 @@ exits 1 (the queue is out): say so and stop, never pick a page yourself.
 - **You start from the machine's output, so your agreement is not a second witness.** Say
   what you checked, not that the page "looks right".
 - **Leave a line's box alone where it merely clips its type**: that is the reader's to see.
+  One that leaves out a letter or a figure wants `box-line`.
 - Figures and their captions are another store's: they have no line indices and need no
   band. A line drawn inside a figure is not yours either.
 

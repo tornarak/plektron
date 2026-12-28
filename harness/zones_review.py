@@ -7,8 +7,8 @@ restatement of it** — a model never authors structure a store already holds
 applied (`zones edit`, the `llm` view), and a human save is what writes `gt/zones/`.
 Nothing here writes a zone file.
 
-**It covers the page's lines too**: a verdict may add a line, part one, set one in its place
-or say a mark is no type (`line_review`). `zones accept` puts both in.
+**It covers the page's lines too**: a verdict may add a line, part one, give one another box
+or place, drop a number that is no line's, or say a mark is no type (`line_review`). `zones accept` puts both in.
 
 **Edits name band numbers and line indices.** A band is numbered 1… in
 `zones.read_zones` order; a line is its `page_lines` index; a line belongs to the
@@ -29,8 +29,8 @@ on another's.
 
 **`add` names pixels**, being for text the machine zoned nothing over. Its `y0`/`y1`
 are the ones `zones bands` printed beside the loose lines or the uncovered ink, and the
-bands it yields may not overlap another's. A `split` names one, `y0` in place of `line`, where
-the new band opens with a line the verdict itself adds.
+bands it yields may not overlap another's. A `split` or an `absorb` names one, `y0` in place of
+`line`, where the line is one the verdict itself adds.
 """
 from __future__ import annotations
 
@@ -291,7 +291,9 @@ def loose(ref: str, zones: list[dict], lines: list[dict], root: Path = Path(".")
         return any(fixes.covers(o, b) for o in said)
     out = [{"line": int(r["index"]), "y0": int(r["vpos"]),
             "y1": int(r["vpos"]) + int(r["height"])}
-           for r in lines if line_band(r, zones) is None and (r.get("text") or "").strip()
+           for r in lines if line_band(r, zones) is None
+           # A line somebody added or cut has no text yet, and is print all the same.
+           and ((r.get("text") or "").strip() or r.get("fixed"))
            and not r.get("in_figdesc") and not r.get("in_graphic") and not settled(fixes.box_of(r))]
     # A text with measured mark sizes sets blots and rules aside; elsewhere every band
     # of ink counts, and a blot costs a human one look.
@@ -373,8 +375,9 @@ def _edit_errors(v: dict, base: dict, cfg: dict, added: list[dict]) -> list[dict
                          "can be trusted")
             continue
         want = {"op", "why", *FIELDS[op]}
-        if op == "split" and "y0" in e:
-            want = {"op", "why", "y0", "label"}
+        by_top = op in ("split", "absorb") and "y0" in e
+        if by_top:
+            want = want - {"line"} | {"y0"}
         if op == "move-line":
             want |= {s for s in line_review.SIDES if s in e}
         for f in sorted(set(e) - want):
@@ -392,7 +395,7 @@ def _edit_errors(v: dict, base: dict, cfg: dict, added: list[dict]) -> list[dict
         if op in line_review.FIELDS:
             continue
         ln = e.get("line")
-        if op == "split" and "y0" in e:
+        if by_top:
             ln = next((int(r["index"]) for r in added if r["vpos"] == e["y0"]), None)
             if ln is None:
                 err("line-range", f"{at} ({op}): no line this verdict adds has its top at "
@@ -436,7 +439,7 @@ def _edit_errors(v: dict, base: dict, cfg: dict, added: list[dict]) -> list[dict
             if into not in ("above", "below"):
                 err("field", f"{at}: `into` is above or below, not {into!r}")
             else:
-                r = next(x for x in base["lines"] if int(x["index"]) == ln)
+                r = next(x for x in lines if int(x["index"]) == ln)
                 side = [z for z in base["zones"]
                         if (z["y1"] < _cy(r) if into == "above" else z["y0"] > _cy(r))]
                 if not side:
@@ -550,7 +553,7 @@ def issues(ref: str, root: Path = Path("."), cfg: dict | None = None,
         return rec
     tops = {r["vpos"]: r["index"] for r in added}
     got = apply(base["zones"], [*base["lines"], *added],
-                [{**e, "line": tops[e["y0"]]} if e["op"] == "split" and "y0" in e else e
+                [{**e, "line": tops[e["y0"]]} if e["op"] in ("split", "absorb") and "y0" in e else e
                  for e in edits if e["op"] not in line_review.FIELDS])
     # Over the page as it is now, or, without the editor's answers, as the review saw it.
     have = fixes.load(ref, root) if answers else base["rows"]

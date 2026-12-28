@@ -43,9 +43,11 @@ the ruling holds.
   title, set above the rule as a heading, is not discarded (the editor,
   2026-11-16): it keeps its label and is read. A parallel block whose two
   columns are both Chukchi (women's and men's pronunciation, nos. 25–28 and 46;
-  Radloff's spelling beside Bogoras's, no. 48) is `DiscardZone` whole; the
-  oath's (no. 47), Chukchi beside Russian, stays `MainZone-Other`, and its
-  reader keys the Russian column.
+  Radloff's spelling beside Bogoras's, no. 48) is `DiscardZone`, but the small
+  Russian row naming the columns («Въ женскомъ произношеніи. Въ мужскомъ
+  произношеніи.») is a `MainZone-Other` band of its own above it, and is read
+  (the editor, 2026-12-28); the oath's (no. 47), Chukchi beside Russian, stays
+  `MainZone-Other`, and its reader keys the Russian column.
 - **Foot matter is `QuireMarksZone`**, as in *The Chukchee*: the gathering's
   signature (`16`, `1-177`) and a chapter's folio (`I`, `1-021`), a lone number
   or numeral as the page's last line.

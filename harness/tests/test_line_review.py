@@ -170,3 +170,70 @@ def test_bands_shows_the_print_no_line_holds(root, capsys):
     assert main(["zones", "bands", REF, "--root", str(root)]) == 0
     said = capsys.readouterr().out
     assert "unlined" in said and "lines_sha256" in said
+
+
+# ------------------------------------------------- a box put right, and a line that is none
+
+def spans(rec):
+    return [(r["hpos"], r["vpos"], r["hpos"] + r["width"], r["vpos"] + r["height"])
+            for r in rec["lines"]]
+
+
+def test_a_line_boxed_short_is_given_the_whole_of_its_type(root):
+    machine(root, [BOXES[0], (100, 300, 500, 340), BOXES[2]])
+    rec = review(root, {"op": "box-line", "line": 1, "x0": 100, "y0": 300, "x1": 1100, "y1": 340})
+    assert rec["errors"] == [] and spans(rec)[1] == (100, 300, 1100, 340)
+    assert [r["op"] for r in rec["rows"]] == ["box"]
+
+
+def test_boxes_a_row_off_all_move_and_none_is_taken_for_another(root):
+    rec = review(root, *({"op": "box-line", "line": i, "x0": 100, "y0": y, "x1": 1100, "y1": y + 40}
+                         for i, y in enumerate((300, 400, 500))),
+                 {"op": "add-line", "x0": 100, "y0": 200, "x1": 1100, "y1": 240},
+                 {"op": "move-line", "line": 2, "before": 0})
+    assert rec["errors"] == []
+    assert [(r["line_id"][-2:], r["vpos"]) for r in rec["lines"] if r["src"] != "corr"] == [
+        ("l3", 500), ("l1", 300), ("l2", 400)]
+
+
+def test_a_second_box_on_one_line_goes(root):
+    machine(root, [*BOXES, (120, 412, 900, 452)])
+    rec = review(root, {"op": "drop-line", "line": 3})
+    assert rec["errors"] == [] and spans(rec) == list(BOXES)
+    # What only it held would be lost: that is a line's, or is said to be no type.
+    drop = {"op": "drop-line", "line": 0}
+    assert "print no other line holds" in said(review(root, drop))
+    rec = review(root, drop, {"op": "omit", "x0": 90, "y0": 195, "x1": 1110, "y1": 245})
+    assert rec["errors"] == [] and len(rec["lines"]) == 3 and rec["unlined"][0]["y0"] > 500
+
+
+@pytest.mark.parametrize("edits, why", [
+    ([{"op": "box-line", "line": 0, "x0": 100, "y0": 300, "x1": 1100, "y1": 340}],
+     "line 1 is there already"),
+    ([{"op": "box-line", "line": 0, "x0": 100, "y0": 200, "x1": 600, "y1": 240}], "a letter"),
+    ([{"op": "box-line", "line": 0, "x0": 100, "y0": 700, "x1": 1100, "y1": 740}], "no ink"),
+    ([{"op": "box-line", "line": 9, "x0": 100, "y0": 200, "x1": 1100, "y1": 240}],
+     "not a line of the page"),
+    ([{"op": "drop-line", "line": 1}, {"op": "split-line", "line": 1, "at": 600}],
+     "one of split-line, box-line and drop-line"),
+])
+def test_a_box_or_a_drop_the_page_cannot_hold_is_refused(root, edits, why):
+    assert why in said(review(root, *edits))
+
+
+def test_the_editors_line_is_neither_boxed_nor_dropped(root):
+    corr.box_line(REF, 1, {"x1": 1120}, "short", root, commit=True)
+    box = {"op": "box-line", "line": 1, "x0": 90, "y0": 300, "x1": 1100, "y1": 340}
+    for edit in (box, {"op": "drop-line", "line": 1}):
+        assert "the editor's" in said(review(root, edit))
+
+
+def test_a_line_added_below_a_band_is_outside_it_until_the_band_takes_it(root):
+    write_zones(root, REF, [("MainZone-P", 100, 480)], x0=50, x1=1150)
+    name = f"chukchi-{REF}.xml"
+    (root / "gt/zones" / name).rename(root / "mz/zones" / name)
+    add = {"op": "add-line", **MISSED}
+    assert [o["y0"] for o in review(root, add)["open"]] == [505]
+    rec = review(root, add, {"op": "absorb", "y0": 505, "into": "above"})
+    assert rec["errors"] == [] and rec["open"] == []
+    assert [(z["y0"], z["y1"]) for z in rec["zones"]] == [(100, 535)]
