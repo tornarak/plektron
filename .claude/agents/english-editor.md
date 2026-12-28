@@ -64,8 +64,8 @@ Then report: the batch, how many blocks you changed, and anything the coordinato
 - **Every `{key}`**, a native form, letter for letter; **every mark** `{{printed|English}}`,
   whose English you may reword with the sentence while the printed half stays; **every
   footnote number** `¹`. The tool refuses a block that loses one.
-- **Notes** `⟦Tr. …⟧` are for the reader. Mend their English. Drop one that says nothing a
-  reader needs.
+- **Notes** `⟦Tr. …⟧` are for the reader. Mend their English, drop one that says nothing a
+  reader needs, and add none.
 - **A block cut off by the page** begins or ends in the middle of a sentence. Leave it so,
   and make it read on from the block before.
 
@@ -86,8 +86,7 @@ line.
 
   Write a native form there by its `{key}`, as the block shows it.
 - **`@doubt`**: what the translator was unsure of. Settle it, in the English if it needs
-  that, and write `@settled` under the block. Where a reader should know of it, put it in the
-  English as a note, `⟦Tr. …⟧`, right after what it is about. Where the source itself looks
+  that, and write `@settled` under the block. Where the source itself looks
   wrong, a misprint or a word misread, write `@source` and what you think it should be: the
   coordinator looks into it.
 

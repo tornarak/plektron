@@ -50,4 +50,7 @@ word for word; Sections II and III are told more freely.
 
 - «стр.» is "line" where it points into a text of this book (`(стр. 4)`, `№ 9, стр. 24`:
   he numbers his texts by line), and "p." in a citation of another work.
-- «…» around speech or a title is “…”.
+- «…» around speech or a title is “…”, and a comma or full stop goes inside it.
+- **Speech is set as *The Chukchee* sets it**: `He said, “Let me try!”`, with a comma and no
+  colon. The dash the Russian puts between two speakers is dropped. A long exchange, or one
+  where it is not plain who speaks, takes a new paragraph for each speaker.
