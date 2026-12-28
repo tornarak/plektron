@@ -9,7 +9,7 @@ import pytest
 from conftest import write_project
 
 from harness import cli
-from harness.entities import alias_index, approve_text, auto_forms, load
+from harness.entities import alias_index, approve_text, auto_forms, load, rank_of
 from harness.layout import (
     ProjectError,
     bare_own_citations,
@@ -159,12 +159,12 @@ def test_an_alias_table_licenses_the_rule_on_its_own_text_only(tmp_path):
     assert auto_forms(alias_index(load(chukchi))) == {
         "Markova": "place:markova", "Markovo": "place:markova"}
     assert load(koryak)["place:markova"]["review"] == "ed"
-    assert auto_forms(alias_index(load(koryak))) == {"Markovo": "place:markova"}
+    ranks = lambda: {f: rank_of(c) for f, c in alias_index(load(koryak)).items()}
+    assert ranks() == {"Markovo": "#mz", "Маркова": "#llm"}
 
     f.write_text(approve_text(f.read_text(encoding="utf-8"), koryak), encoding="utf-8")
     assert f.read_text(encoding="utf-8").count("| model:a | ed |") == 1
-    assert auto_forms(alias_index(load(koryak))) == {
-        "Markovo": "place:markova", "Маркова": "place:markova"}
+    assert ranks() == {"Markovo": "#mz", "Маркова": "#mz"}
     assert approve_text(f.read_text(encoding="utf-8"), koryak) == f.read_text(encoding="utf-8")
 
 

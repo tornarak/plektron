@@ -110,8 +110,9 @@ def test_the_work_must_be_one_entry():
         "source:draft": {"authority": "dall1870", "review": "mz"},
         "source:one": {"authority": "boas1888", "review": "ed"},
         "source:two": {"authority": "boas1888", "review": "ed"},
+        "source:late": {"authority": "nelson1899", "review": "mz"},
     }
     assert citations.work_of("nelson1899", store) == "source:nelson-1899"
-    assert citations.work_of("dall1870", store) == ""
+    assert citations.work_of("dall1870", store) == "source:draft"
     assert citations.work_of("boas1888", store) == ""
     assert citations.work_of("hooper1853", store) == ""

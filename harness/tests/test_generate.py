@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 from conftest import patterns_of, write_scan, write_zone_config
 
+from harness import entities
 from harness import generate as gen
 from harness.detectors import joined_words
 from harness.tests.test_entities import entry
@@ -842,17 +843,6 @@ def test_an_entry_ruled_on_a_form_inside_a_longer_name_is_refused(tmp_path):
     assert "entity candidate" not in doc
 
 
-def test_an_unapproved_owner_is_named_as_unapproved_and_not_as_auto_no(tmp_path):
-    """`auto_forms` withholds a link for three reasons; the comment names the one."""
-    entry(tmp_path, "place:markova", review="mz", canonical="Markova",
-          aliases=[("Markova", True)])
-    blocks = [("MainZone-P", lines_at(["the fair at Markova is large"]))]
-    doc, _ = page(tmp_path, "1-021", blocks)
-    assert "the editor has not approved" in doc
-    assert "harness entity approve place:markova" in doc
-    assert "auto: no" not in doc
-
-
 # ------------------------------------------------------ cross-reference marks
 
 
@@ -1023,15 +1013,63 @@ def test_a_disambiguation_is_linked_once_a_page_per_spelling(tmp_path):
            '<rs ref="disambig:tannit" resp="#mz">Tannit</rs>)' in doc
 
 
-def test_a_collision_with_a_proposed_claimant_stays_a_question(tmp_path):
-    """Every claimant must be ratified, as for a single one."""
-    entry(tmp_path, "people:mongoloids", aliases=[("Mongolian", False)])
-    entry(tmp_path, "people:mongols", review="mz",
-          aliases=[("Mongolian", False)])
-    blocks = [("MainZone-P", lines_at(["A Mongolian type."]))]
+def _markova(tmp_path, text="the fair at Markova is large"):
+    return page(tmp_path, "1-021", [("MainZone-P", lines_at([text]))])[0]
+
+
+LLM = 'ref="{}" resp="#llm">Markova</'
+
+
+def test_an_unapproved_entry_links_at_the_models_rank(tmp_path):
+    entry(tmp_path, "place:markova", review="mz", aliases=[("Markova", True)])
+    assert LLM.format("place:markova") in _markova(tmp_path)
+
+
+def test_an_unapproved_spelling_of_an_approved_entry_links_at_the_models_rank(tmp_path):
+    p = entry(tmp_path, "place:markovo", aliases=[("Markova", True)])
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        "| Markova |  | yes | |", "| Markova | | yes | | model:a | mz |"), encoding="utf-8")
+    assert LLM.format("place:markovo") in _markova(tmp_path)
+
+
+@pytest.mark.parametrize("auto", [True, False])
+def test_nothing_unapproved_changes_what_an_approved_name_does(tmp_path, auto):
+    """It links as it did, or stays the question it was; `entity check` says who gives way."""
+    entry(tmp_path, "place:markova", aliases=[("Markova", auto)])
+    alone = _markova(tmp_path)
+    assert ('ref="place:markova" resp="#mz"' in alone) == auto
+    entry(tmp_path, "person:markova", review="mz", aliases=[("Markova", True)])
+    assert _markova(tmp_path) == alone
+    rep = entities.check(tmp_path)
+    assert rep["ok"] and rep["collisions"][0]["gives_way"] == "person:markova"
+
+
+def test_two_unapproved_claims_are_a_question(tmp_path):
+    entry(tmp_path, "place:markova", review="mz", aliases=[("Markova", True)])
+    entry(tmp_path, "person:markova", review="mz", aliases=[("Markova", True)])
+    doc = _markova(tmp_path)
+    assert "<rs" not in doc and "<name" not in doc
+    assert "person:markova or place:markova" in doc or "place:markova or person:markova" in doc
+    assert entities.check(tmp_path)["ok"]
+
+
+def test_a_ruling_on_the_line_outranks_a_link_nothing_approved_makes(tmp_path):
+    text = "the fair at Markova is large, and Markova is far"
+    entry(tmp_path, "place:markova", review="mz", aliases=[("Markova", False)])
+    line, = _asked_lines(_markova(tmp_path, text))
+    entry(tmp_path, "place:markova", review="mz", aliases=[("Markova", True)])
+    assert _markova(tmp_path, text).count('ref="place:markova"') == 2
+    ruled(tmp_path, "entity_link", f"{line} | Markova | none")
+    assert "place:markova" not in _markova(tmp_path, text)
+
+
+def test_an_unapproved_work_is_linked_by_its_citation(tmp_path):
+    _authorities(tmp_path)
+    entry(tmp_path, "source:nelson-1899", canonical="The Eskimo", review="mz",
+          aliases=[("Nelson", False)], extra="- authority: nelson1899\n")
+    blocks = [("MainZone-P", lines_at(["Compare Nelson, pp. 27, 28."]))]
     doc, _ = page(tmp_path, "1-021", blocks)
-    assert "disambig:" not in doc
-    assert "people:mongoloids or people:mongols" in doc
+    assert '<rs ref="source:nelson-1899" resp="#llm">Nelson</rs>' in doc
 
 
 def test_the_rule_chooses_among_the_stores_claims_and_never_adds_one(tmp_path):

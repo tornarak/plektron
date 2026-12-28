@@ -37,7 +37,7 @@ beside it would be a second entry for one place.
 **`taxon:` — the binomial is the entry; the book's own word rides on it as an alias.**
 `taxon:gulo-gulo` is the entry and *wolverene* is the alias, because *wolverene* is what
 chukchi-1-252 prints and *Gulo gulo* is what the animal is. The identification is a judgement
-and waits for approval like every other.
+and links at `#llm` until it is approved, like every other.
 
 - **Where the vernacular maps to no modern taxon it is an alias, never an entry.**
   *Eagle* is polyphyletic within Accipitridae, *mice* is paraphyletic, *seaweed* spans

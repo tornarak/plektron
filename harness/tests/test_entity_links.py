@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from test_entities import entry
 from test_generate import ruled
 
@@ -143,11 +144,12 @@ def test_a_ruled_link_fails_when_the_alias_is_removed(tmp_path):
                                    'resp="#mz">Markova</rs></p>'))
 
 
-def test_a_ruled_link_fails_when_the_entry_is_no_longer_approved(tmp_path):
-    seeded(tmp_path, review="mz")
-    assert any("is not approved, and a rule" in e for e in
-               gate(tmp_path, body='<p><rs ref="place:markova" '
-                                   'resp="#mz">Markova</rs></p>'))
+@pytest.mark.parametrize("review, right, wrong", [("mz", "#llm", "#mz"), ("ed", "#mz", "#llm")])
+def test_a_rules_link_has_the_rank_its_entrys_approval_gives_it(tmp_path, review, right, wrong):
+    seeded(tmp_path, review=review)
+    body = '<p><rs ref="place:markova" resp="{}">Markova</rs></p>'
+    assert not gate(tmp_path, body=body.format(right))
+    assert any(f"gives this link {right}" in e for e in gate(tmp_path, body=body.format(wrong)))
 
 
 def test_a_ruled_link_fails_when_the_form_becomes_ambiguous(tmp_path):
@@ -181,15 +183,15 @@ def test_a_disambiguation_resolves_to_nothing_once_the_collision_is_gone(
                                    'resp="#mz">Markova</rs></p>'))
 
 
-def test_a_ruled_disambiguation_needs_every_claimant_approved(tmp_path):
+def test_an_unapproved_claim_makes_no_disambiguation(tmp_path):
     _two_markovas(tmp_path, review="mz")
-    assert any("not every claimant" in e for e in
+    assert any("resolves to nothing" in e for e in
                gate(tmp_path, body='<p><rs ref="disambig:markova" '
                                    'resp="#mz">Markova</rs></p>'))
 
 
 def test_a_word_card_link_rests_on_the_cards_approval(tmp_path):
-    """An unratified member does not withhold the link to a card file; an unratified
+    """An unapproved member does not withhold the link to a card file; an unapproved
     card does."""
     from test_entities import _word
 

@@ -318,11 +318,12 @@ def test_who_wrote_and_who_read_are_said_in_the_rulings_words(head, says):
         E.parse(TWO_TEXTS.replace("- by: model:a\n- review: mz", head))
 
 
-def test_a_models_spelling_on_an_approved_entry_says_so_and_links_nothing(tmp_path):
+def test_a_models_spelling_on_an_approved_entry_says_so(tmp_path):
     p = entry(tmp_path, "place:markova", aliases=[("Markova", True)])
     _alias(tmp_path, "place:markova", "Markovo", auto="yes", by="model:a")
     assert "| Markovo | | yes | | model:a | mz |" in p.read_text(encoding="utf-8")
-    assert E.auto_forms(E.alias_index(E.load(tmp_path))) == {"Markova": "place:markova"}
+    idx = E.alias_index(E.load(tmp_path))
+    assert {f: E.rank_of(c) for f, c in idx.items()} == {"Markova": "#mz", "Markovo": "#llm"}
     assert E.approve_text(p.read_text(encoding="utf-8"), tmp_path).count("| model:a | ed |") == 1
 
 
@@ -445,10 +446,12 @@ def test_a_suggest_only_form_is_never_auto_linked():
     assert E.auto_forms(i) == {}
 
 
-def test_a_proposed_entity_is_never_auto_linked():
-    """Models may propose entries because a proposal is inert until ratified."""
-    i = idx(("Markova", [("place:markova", True, False)]))
-    assert E.auto_forms(i) == {}
+def test_an_approved_claim_stands_before_an_unapproved_one():
+    i = idx(("Markova", [("place:markova", True, False), ("person:markova", "once", True)]),
+            ("Anadyr", [("river:anadyr", False, True), ("place:anadyr", True, False)]),
+            ("Kolyma", [("river:kolyma", True, False)]))
+    assert E.auto_forms(i) == {"Markova": "person:markova", "Kolyma": "river:kolyma"}
+    assert [E.rank_of(E.standing(i[f])) for f in ("Markova", "Kolyma")] == ["#mz", "#llm"]
 
 
 def test_the_three_conditions_together_are_what_licenses_a_link():

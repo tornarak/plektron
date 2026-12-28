@@ -1913,7 +1913,7 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 ```
 --by WHO  who writes it: `ed` for the editor, or `model:NAME`. Required
 --lang CODE  the language the form is a name in, from `harness/langs.py`. Omitted means unstated, which most of the store says and which is a different claim from a wrong code
---auto {yes,once,no}  how widely a rule may link the form: `yes` every occurrence, `once` the first on each page and the rest bare, `no` never and a reader is asked on every hit [no]. `yes` and `once` license a link once the row is approved, so the corpus pass runs
+--auto {yes,once,no}  how widely a rule may link the form: `yes` every occurrence, `once` the first on each page and the rest bare, `no` never and a reader is asked on every hit [no]. The pages it is on are built again
 --note TEXT  the note cell, shown to a reader — what else the form means, or what kind of spelling it is. Attestation is the card's
 --shared  put the row in `## aliases`, which every text reads, rather than this text's `## aliases: STEM` [off]
 --commit  write it; without this the row is reported and not added
@@ -1923,9 +1923,9 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 **Note** FORM and `--note` are prose under the rule for names (Conventions): `{Kulu'c^i}` for a form in a book's notation, a plain word as itself. A word the book spells two ways is two keys, so each can be an alias.
 **Note** a duplicate form is refused with a message rather than left to `parse`, which refuses a form listed twice and would otherwise break the file this had just written.
 **Note** **`entity new` writes no placeholder row**: with no `--alias` the table is header-only, and the first alias lands directly under it. A row with no form is refused by `parse`, note or not — `entity new` used to write `| | | no | |` so the table had a body, `parse` skipped it as too short to be a row, and 36 stood in the store claiming nothing.
-**Note** **an approved form runs `entity approve`'s page pass**: every page whose text has the form is built again and those that changed are listed. A form no rule may link can still change one, a second claimant turning a name's link into the card that lists both. A model's spelling is unapproved, so it changes no page.
+**Note** **a new form runs `entity approve`'s page pass**: every page whose text has the form is built again and those that changed are listed. A form no rule may link can still change one, a second claimant turning a name's link into the card that lists both. A model's spelling links at `#llm`, and never where an approved entry has it.
 **Note** **a row is reached by every case above its own and by none below**, so the case to key is the *lowest* the book sets — `sables` reaches the `Sables` that opens a sentence and the `SABLES` of a run-in heading, and a second row for either is not a second form but the compositor's line break entering the store. A row keyed capitalized claims only the capitalized page, which is what a proper name wants. `lookup.case_variants` holds the ladder, shared with the lexicon handles; a shape it cannot rank (`Brown Bear`) is reached only as itself. Where the exact spelling is another entity's row, the two **collide** rather than one winning — sentence-initial case is the compositor's and settles nothing, so the hit goes to a reader as a candidate and `entity check` reports the pair.
-**Note** `licensed` says whether a rule may now link the form: exactly one entity claims it, the claim is not `auto: no`, and both the spelling and its entry are approved (`entities.auto_forms`).
+**Note** `licensed` says whether a rule may now link the form: exactly one entity's claim on it stands, and that is not `auto: no` (`entities.auto_forms`).
 
 **Note** **a row goes in this text's table unless `--shared` says otherwise**, since what a form means is a fact about a book. A form two texts share is one row, in `## aliases` (`docs/edition.md`, "An entry says who wrote it and who has read it").
 
@@ -2013,7 +2013,7 @@ Human-authored and tracked, so `--commit` gates every action that writes.
 **Note** `auto` is `yes` only where nothing else in the store already claims the form — `entity check`'s own rule, applied before the row is written rather than left for it to catch afterwards.
 
 ### entity approve ID...
-**Does** the editor's yes: `review: ed` on the entry and on every spelling this text sees, **and every page that licenses a link on is built again**. Another text's spellings keep the marks they had. **The human act**, and the only thing that lets a rule link the entry's forms without asking.
+**Does** the editor's yes: `review: ed` on the entry and on every spelling this text sees, **and every page that licenses a link on is built again**. Another text's spellings keep the marks they had. **The human act**: what a rule links by these spellings goes from `#llm` to `#mz`.
 **Reads** `edition/entities/`, `tei/`. **Writes** the named files and every page that gained a link, under `--commit`. **Exit** 0.
 ```
 --commit

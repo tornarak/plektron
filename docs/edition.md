@@ -541,8 +541,10 @@ block ones, since a `<p>` or a `<ul>` inside a table cell would be wrong.
 
 ## When a rule may link a form, and when it must ask
 
-`entities.auto_forms` decides, from the store alone, and all three conditions
-are mechanical:
+`entities.auto_forms` decides, from the store alone, and both conditions are
+mechanical. **What the editor approved stands before what nobody has**: where both claim a
+form, the approved claim alone is asked, so nothing unapproved changes an approved name's
+link (`entities.standing`), and `entity check` lists the other as giving way.
 
 1. **Exactly one entity claims the form.** Two claims make it ambiguous *by
    construction*, whatever either file says. `people:eskimo`, `people:inupiat`
@@ -552,14 +554,15 @@ are mechanical:
 2. **That claim is not `auto: no`** — the author's declaration that the form
    means this entity wherever it appears. Bare "Jesup" does not qualify even
    though one entity claims it, because the man it is named after is in the book.
-3. **The entity and the spelling are approved.** A link resting on an unread entry would
-   let the store's unread half into the edition.
 
-Everything failing the second or third is still surfaced — as an `<!-- entity
-candidate -->` comment in the generated page and a row in `reading context` — and the
-comment names what answers it: `entity approve` for an unapproved entry, else a row
-of `rulings/entity_link` against its line, naming the entry or `none`, which
-links at the row's rank. What is refused is the *silent* link. **Failing the
+The link is `#mz` where the entity and the spelling are approved, `#llm` where either is
+not: it is on the page at once, and says nobody has approved it. A row of
+`rulings/entity_link` on the line outranks an `#llm` one.
+
+What fails is still surfaced — as an `<!-- entity candidate -->` comment in the generated
+page and a row in `reading context`, and `ruling open --kind which_entry` lists them — and
+a row of `rulings/entity_link` against its line answers it, naming the entry or `none`,
+which links at the row's rank. What is refused is the *silent* link. **Failing the
 first is not a question any more: it is a link to the form's disambiguation**,
 below.
 
@@ -572,14 +575,14 @@ each with the opening of its gloss — and the rule links it, **once a page per
 spelling** (the editor, 2026-12-24: 1-031's "taˊn˙ñɪtan (pl. taˊn˙ñɪt)" links
 both), at `#mz`, re-derived by `validate` like any other rule link: the span is
 still one of the contested spellings, every claimant is still approved, and the
-page links that spelling to the card once. A collision with an unapproved
-claimant stays a candidate, on condition three's reason.
+page links that spelling to the card once. Two unapproved claims make no card, and stay a
+question.
 
 **It was a question asked per page about the store.** As a candidate, the collision
 put the same choice in front of a reader up to 191 times (`Eskimo`), each answered
 separately, each answer a link somebody would later want to correct; measured
 2026-12-17 the generator asked 513 such questions over 37 forms. Linked to the
-card, it asks 3 — the one collision with an unaudited claimant.
+card, it asked 3.
 
 **Derived, never authored**, so it cannot drift from the claims: the class is in
 `ENTITY_CLASSES` so that `disambig:…` parses as an identity, and `entity check`
@@ -1013,7 +1016,7 @@ run-in depths in small caps and italics.
 | link a form by rule | `tei generate` | `resp="#mz"`, re-derived every run |
 | rule what one occurrence names | a model, or the editor | a row of `rulings/entity_link`: `#llm` while `proposed`, `#gt` once ratified |
 
-**An entry says who wrote it and who has read it**, in the rulings' words: `- by:` is `ed`, `model:NAME`, or `unrecorded` for what stood here before anything said; `- review:` is `mz` where nobody has read it over, `model:NAME`, or `ed`, the editor's yes. A spelling stands at its entry's marks, unless its row has its own in two more columns, `by` and `review`: a model may add a spelling to an entry the editor approved. A rule links a spelling once both it and its entry are approved.
+**An entry says who wrote it and who has read it**, in the rulings' words: `- by:` is `ed`, `model:NAME`, or `unrecorded` for what stood here before anything said; `- review:` is `mz` where nobody has read it over, `model:NAME`, or `ed`, the editor's yes. A spelling stands at its entry's marks, unless its row has its own in two more columns, `by` and `review`: a model may add a spelling to an entry the editor approved. A link rests on both: it is `#mz` once the spelling and its entry are approved, and `#llm` till then.
 
 **What a form means is a fact about a book**, so a card holds `## aliases`, which every text reads, and one `## aliases: STEM` per text, whose rows the others never see. A new text starts with only the shared forms. `entity approve` run from a text approves the entry and the spellings that text sees, and leaves another's as they stood. A form stands in one table of a card: a form two texts share is one row, in `## aliases`.
 

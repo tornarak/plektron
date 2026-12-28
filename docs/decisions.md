@@ -2109,6 +2109,24 @@ languages of 58 agreed. The faults were a spelling not tied to its word, which i
 `lexicon pending` now shows the words spelt like each form, and a list of Koryak star names
 read as Chukchee because the sentence did not say whose they were.
 
+## An entry nobody has approved links at once, and says so (2026-12-28)
+
+An entry was `proposed` until the editor ratified it, and a rule linked nothing by it before.
+The ground was that a proposal must be inert. Rulings had long since worked the other way: a
+model's row is on the page at once, at `#llm`, and nothing waits for the coordinator or the
+editor. So an entry does the same, on the editor's word, and the cost is known: a wrong
+spelling links wrongly on every page that prints it until somebody reads it. Three things
+bound it. An approved claim on a form is the only one asked, so nothing new changes an old
+link; two unapproved claims make a question and no link; and a ruling on the line outranks a
+link that rests on nothing approved. It added 13 links on 7 pages the day it began.
+
+`status:` became `by:` and `review:`, the rulings' own words, on the entry and where they
+differ on a spelling, since agents will mostly add spellings to entries already approved. The
+status line each book's alias table had is gone with it: every one of the 704 agreed with its
+entry's. Who wrote the 605 files there were is recorded nowhere, and they say `unrecorded`.
+Notices and supplements kept `proposed` and `ratified`, and still wait: they speak in the
+editor's voice.
+
 ## A long note on a word is a cell of its dictionary row (2026-12-28)
 
 The editor's notes on words were a store of their own, a file for each form, with its own

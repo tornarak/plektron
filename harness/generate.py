@@ -1009,7 +1009,7 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     naming an entry there is refused, the hit left asking. `verdicts` collects
     each ruling's key: `None` applied, else why not.
     """
-    from .entities import link_owner, link_tags, match, rule_links
+    from .entities import link_owner, link_tags, match, rank_of, rule_links
 
     by_bounds = {(s[0], s[1]): i for i, s in enumerate(taken)}
     tier1 = list(taken)
@@ -1024,23 +1024,26 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     # `rule_links` so it does not spend the card's one link: `Boas, p. 569` is the book,
     # and the bare `Boas` two lines on still gets the card.
     cited = {}
+    # A ruling on the line outranks a rule that rests on nothing approved.
+    settled = {(h["start"], h["end"]) for h in hits
+               if not h["approved"] and ruled is not None and ruled(h) is not None}
     for h in hits:
-        if len(h["ids"]) > 1 and not h["hyphenated"]:
+        if len(h["ids"]) > 1 and not h["hyphenated"] and (h["start"], h["end"]) not in settled:
             work = _cited_owner(h, full, sigla, store, pats)
             if work:
                 cited[(h["start"], h["end"])] = work
     allowed = {(h["start"], h["end"]) for h in rule_links(
-        [h for h in hits if (h["start"], h["end"]) not in cited], autos, once)}
+        [h for h in hits if (h["start"], h["end"]) not in {*cited, *settled}], autos, once)}
     for h in hits:
-        at = by_bounds.get((h["start"], h["end"]))
-        owner = cited.get((h["start"], h["end"])) or link_owner(h, autos)
-        if (owner is not None and (h["start"], h["end"]) not in cited
-                and (h["scope"] == "first" or len(h["ids"]) > 1)
-                and (h["start"], h["end"]) not in allowed):
+        here = (h["start"], h["end"])
+        at = by_bounds.get(here)
+        owner = None if here in settled else cited.get(here) or link_owner(h, autos)
+        if (owner is not None and here not in cited
+                and (h["scope"] == "first" or len(h["ids"]) > 1) and here not in allowed):
             continue
-        if owner is None and not h["hyphenated"]:
+        if owner is None and not h["hyphenated"] and here not in settled:
             owner = _cited_owner(h, full, sigla, store, pats)
-        resp, rule = "#mz", None
+        resp, rule = rank_of([h]), None
         if owner is None and ruled is not None and (rule := ruled(h)) is not None:
             key, o = rule
             if o.entity == "none":
@@ -1607,11 +1610,6 @@ def build(ref: str, root: Path = Path("."),
             elif len(h["ids"]) > 1:
                 say = (f'ambiguous — {escape(" or ".join(h["ids"]))}, and only '
                        f'this sentence says which. {_occurrence(h.get("line", ""))}')
-            elif h["auto"] and not h["approved"]:
-                say = (f'{escape(h["ids"][0])}, which the editor has not approved '
-                       f'for this spelling. `harness entity approve '
-                       f'{escape(h["ids"][0])}` links it here and everywhere '
-                       f'else')
             else:
                 say = (f'{escape(h["ids"][0])}, but the store marks this form '
                        f'`auto: no` — it means other things elsewhere in the '

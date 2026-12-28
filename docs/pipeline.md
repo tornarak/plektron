@@ -285,26 +285,25 @@ entry).
 
 **By hand** `entity new`, then the gloss in any editor, `entity alias` and `entity locate`;
 `annotation new` for a note over a passage. **With agents**
-`/curate-entities`, the same commands. Either way a model's entry links nothing until the editor
+`/curate-entities`, the same commands. Either way a model's entry links at `#llm` until the editor
 approves it (`entity approve`, or its card in the reading view). `entity check`
 and `annotation check` are the gates; `geo verify` reports a shape that does
 not fit its entry.
 
 **Annotation** — a store the generator consults, not a pass over finished
 TEI. `edition/entities/` holds one markdown record per entity; `tei generate`
-links the unambiguous forms by rule at `#mz`, a form several approved entries
+links the unambiguous forms by rule at `#mz` (`#llm` where the entry is unapproved), a form several approved entries
 claim links to its disambiguation card, and a hit no alias may license stays a
 candidate comment until a `rulings/entity_link` row answers it — an entry,
 linked at the row's rank, or `none`.
 
-**The store is the unit of work, not the page.** `entity new` scaffolds at `proposed`, `entity occurrences` finds the rest
+**The store is the unit of work, not the page.** `entity new` scaffolds one, `entity occurrences` finds the rest
 of a form once one instance is understood, `entity alias` and `entity locate`
 fill the record, and `entity check` gates the lot. `#mz` links are re-derived
 from `edition/entities/` on every `tei generate`, so an alias written today
 reaches every page, retroactively and without re-reading one. It also sets the
 failure mode — a careless alias propagates just as widely, which is what
-`auto: no` and `licensed: false` are for, and why a proposal is inert until a
-human ratifies it.
+`auto: no` is for, and why an approved spelling stands before one nobody has approved.
 
 **What a form means** is its row in `rulings/dictionary`, at `#llm`: the word
 agent's (`.claude/agents/word-agent.md`), with its language.

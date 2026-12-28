@@ -835,9 +835,19 @@ def alias_index(store: dict[str, dict]) -> dict[str, list[dict]]:
     return idx
 
 
+def standing(claims: list[dict]) -> list[dict]:
+    """The claims on a form a link may rest on: the approved ones, or all where none is.
+    So nothing unapproved changes what an approved entry's name links to."""
+    return [c for c in claims if c["approved"]] or claims
+
+
+def rank_of(claims: list[dict]) -> str:
+    """The rank of a link a rule makes from these claims."""
+    return "#mz" if claims and claims[0]["approved"] else "#llm"
+
+
 def alias_langs(idx: dict[str, list[dict]]) -> dict[str, str]:
-    """`{form: lang}` for every form whose claims all name one language and are all
-    approved — the language a rule may write on a Tier-1 form, at `#mz`.
+    """`{form: lang}` for every form whose approved claims all name one language — the language a rule may write on a Tier-1 form, at `#mz`.
 
     A lookup, not a reading (`docs/edition.md`, "An alias says what language it is a name
     in"). **Every claim has to agree and carry a language**: two languages, or a blank
@@ -845,9 +855,9 @@ def alias_langs(idx: dict[str, list[dict]]) -> dict[str, str]:
     """
     out: dict[str, str] = {}
     for form, claims in idx.items():
+        claims = standing(claims)
         langs = {c["lang"] or "" for c in claims}
-        if len(langs) == 1 and "" not in langs \
-                and all(c["approved"] for c in claims):
+        if len(langs) == 1 and "" not in langs and claims[0]["approved"]:
             out[form] = next(iter(langs))
     return out
 
@@ -855,24 +865,21 @@ def alias_langs(idx: dict[str, list[dict]]) -> dict[str, str]:
 def auto_forms(idx: dict[str, list[dict]]) -> dict[str, str]:
     """The forms a rule may link without asking → the identity each resolves to.
 
-    Three conditions, all read from the store alone:
+    Two conditions, read from the store alone, of the claims that stand (`standing`):
 
     - **exactly one entity claims the form.** Two claims make it ambiguous *by
       construction*, whatever either file says: only the sentence decides which.
     - **that claim is not `auto: no`**, so its author has declared that the form means
       this entity wherever it appears. `yes` and `once` both qualify; how many
       occurrences get the link is `rule_links`' business.
-    - **the claim is approved.** No machine link rests on an unapproved entry.
 
-    What fails any of the three is still surfaced, as a candidate comment in the
+    An unapproved claim links too, at `#llm` (`rank_of`). What fails is still surfaced, as a candidate comment in the
     generated page and a row in `reading context`.
     """
     out = {}
     for form, claims in idx.items():
-        if len(claims) != 1:
-            continue
-        c = claims[0]
-        if c["auto"] and c["approved"]:
+        c, *others = standing(claims)
+        if not others and c["auto"]:
             out[form] = c["id"]
     return out
 
@@ -1020,17 +1027,18 @@ def disambiguations(idx: dict[str, list[dict]]) -> dict[str, dict]:
     card does not list; that is curation's to fix.
 
     Grouped by casefold, since the case ladder makes every case of a form meet.
-    `approved` is whether every claim is, and only then may a rule link the form.
+    Of an approved and an unapproved claim the approved one stands, so the card does not list
+    the other. `approved` is whether the claims are, and only then may a rule link the form.
     """
-    groups: dict[str, tuple[set[str], dict[str, bool], list[dict]]] = {}
+    groups: dict[str, tuple[set[str], list[dict]]] = {}
     for form, claims in idx.items():
-        forms, ids, all_claims = groups.setdefault(form.casefold(), (set(), {}, []))
+        forms, all_claims = groups.setdefault(form.casefold(), (set(), []))
         forms.add(form)
         all_claims.extend(claims)
-        for c in claims:
-            ids.setdefault(c["id"], c["approved"])
     by_id: dict[str, tuple[set[str], dict[str, bool], int, bool]] = {}
-    for forms, ids, claims in groups.values():
+    for forms, claims in groups.values():
+        claims = standing(claims)
+        ids = {c["id"]: c["approved"] for c in claims}
         if len(ids) < 2:
             continue
         ident = disambig_id(min(forms), claims)
@@ -1260,7 +1268,7 @@ def match(text: str, idx: dict[str, list[dict]]) -> list[dict]:
     Returns `{start, end, text, form, ids, auto, hyphenated, approved}` per hit,
     where `form` is the alias as the store spells it and `text` is what the page
     spells — the two differ wherever a line break fell inside the match. `ids` is
-    every entity claiming the form, so a caller can tell an unambiguous hit from a
+    every entity whose claim on the form stands (`standing`), so a caller can tell an unambiguous hit from a
     contested one without going back to the index.
 
     **`hyphenated`: the page has a hyphen the store's form lacks, mid-line, where the
@@ -1302,6 +1310,7 @@ def match(text: str, idx: dict[str, list[dict]]) -> list[dict]:
                     claims.append(c)
         if not claims:
             continue
+        claims = standing(claims)
         form = forms[0]
         contested = len(claims) > 1
         start = m.start()
@@ -1318,13 +1327,12 @@ def match(text: str, idx: dict[str, list[dict]]) -> list[dict]:
             "scope": claims[0]["scope"] if not contested else "",
             "hyphenated": hyphenated,
             "broken": broken,
-            "approved": not contested and claims[0]["approved"],
+            "approved": claims[0]["approved"],
             # The disambiguation a rule may link a contested hit to — on the
             # same two conditions as any rule link: the spelling is the store's
-            # (no unexplained hyphen), and every claim behind it is audited.
+            # (no unexplained hyphen), and every claim behind it is approved.
             "disambig": (disambig_id(form, claims) if contested and not hyphenated
-                         and all(c["approved"] for c in claims)
-                         else ""),
+                         and claims[0]["approved"] else ""),
         })
     return out
 
@@ -1759,11 +1767,15 @@ def check(root: Path = Path("."), tick: Callable | None = None) -> dict:
     for form in sorted(set(lowest.values())):
         met = by_variant[form]
         ids = sorted(met)
+        stand = {c["id"] for c in standing([c for _, c in met.values()])}
         autos = [i for i in ids if met[i][1]["auto"]]
         rows = sorted({met[i][0] for i in ids})
         collisions.append({"form": form, "claimed_by": " ".join(ids),
                            "auto": len(autos),
+                           "gives_way": " ".join(i for i in ids if i not in stand),
                            "rows": " ".join(rows) if rows != [form] else ""})
+        # What is unapproved gives way, or waits as a question, and fails nothing.
+        autos = [i for i in autos if met[i][1]["approved"]]
         if len(autos) > 1:
             raised = ("" if rows == [form] else
                       f" The store spells it {' and '.join(repr(r) for r in rows)}"

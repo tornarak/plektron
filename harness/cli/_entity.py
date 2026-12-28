@@ -134,8 +134,8 @@ def register(cli):
              "name the book sets thousands of times wants; `no` never, and a "
              "reader is asked on every hit. **`auto` is the author's "
              "declaration**, so the default is the one that claims least. "
-             "`yes` and `once` license a link once the editor has approved the "
-             "row, and the pages it is on are then built again")
+             "`yes` and `once` license a link, at `#llm` until the editor has "
+             "approved the row, and the pages it is on are built again")
     opt(p, "--note", metavar="TEXT",
         help="the note cell, shown to a reader — what else the form means, or what "
              "kind of spelling it is. Attestation is the card's")
@@ -234,8 +234,8 @@ def register(cli):
 
     p = action(g, "approve", run_approve,
                help="the editor's yes to an entry and to every spelling this text "
-               "sees, or to a card's account. **The human act**, and the only thing "
-               "that lets a rule link the entry's forms without asking"
+               "sees, or to a card's account. **The human act**: a rule's links by these "
+               "forms go from `#llm` to `#mz`"
                "\n\nID: `class:slug`; several are allowed")
     arg(p, "idents", nargs=-1, required=True, metavar="ID")
     opt(p, "--commit", is_flag=True, help="write the change")
@@ -562,23 +562,21 @@ def run_alias(a) -> int:
     if a.commit:
         p.write_text(text, encoding="utf-8")
 
-    # **An approved form changes the pages that print it**, licensed or not: a second
-    # claimant turns a name's link into the card listing both. An unapproved one links
-    # nothing.
+    # **A form changes the pages that print it**, licensed or not: a second claimant turns
+    # a name's link into the card listing both.
     after = {**store, ident: {**rec, **after_rec}}
     licensed = auto_forms(alias_index(after)).get(form) == ident
     out(a, {"id": ident, "form": form, "lang": lang or "—",
             "auto": a.auto, "expanded": form != str(a.form),
             "licensed": licensed, "wrote": bool(a.commit)})
-    if approved(after_rec) and marks[1] == "ed":
-        from ..refresh import refresh_pages
+    from ..refresh import refresh_pages
 
-        # Re-read after a write, so what is applied is what the file says.
-        pass_store = _store(a) if a.commit else after
-        stale = refresh_pages(a.root, pass_store, [ident], write=bool(a.commit))
-        if stale:
-            # Named without a verb, so the heading reads true in both modes.
-            out(a, [{"ref": r} for r in stale], "pages this changes", heading=True)
+    # Re-read after a write, so what is applied is what the file says.
+    stale = refresh_pages(a.root, _store(a) if a.commit else after, [ident],
+                          write=bool(a.commit))
+    if stale:
+        # Named without a verb, so the heading reads true in both modes.
+        out(a, [{"ref": r} for r in stale], "pages this changes", heading=True)
     return 0
 
 

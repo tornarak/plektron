@@ -36,7 +36,9 @@ from .entities import (
     ent_dir,
     load,
     match,
+    rank_of,
     split_id,
+    standing,
 )
 from .generate import NOTE_MARKERS
 from .langs import LANGS, base, is_tier1
@@ -986,19 +988,19 @@ def _rule_entities(root, q, ctx, r: Report, store: dict, idx: dict):
         if resp is not None and resp not in RESP_RANKS:
             r.errors.append(f"<{local} ref={ref!r}> carries resp={resp!r}, which "
                             f"is not a declared rank")
-        elif resp in (PROPOSED, ADOPTED) and occurrence_rows is not None:
-            # **A link at a ruling's rank asserts `rulings/entity_link`** and is
-            # re-derived from it: some row on this page must rule this form to this entry
-            # at this rank.
-            if (occurrence_form(span), ref, resp) not in occurrence_rows:
-                r.errors.append(
-                    f"<{local} ref={ref!r} resp=\"{resp}\"> {span!r} does not "
-                    f"re-derive: no row of rulings/entity_link for this page "
-                    f"rules this form to this entry at this rank. Re-run `harness "
-                    f"tei generate`")
-        elif resp == RULED:
-            ruled += 1
-            # Re-derived from the store as it stands: see `RULED`.
+        elif resp in (PROPOSED, ADOPTED) and (
+                occurrence_rows is None or (occurrence_form(span), ref, resp) in occurrence_rows):
+            pass            # a row of `rulings/entity_link` rules this form to this entry
+        elif resp == ADOPTED:
+            r.errors.append(
+                f"<{local} ref={ref!r} resp=\"{resp}\"> {span!r} does not "
+                f"re-derive: no row of rulings/entity_link for this page "
+                f"rules this form to this entry at this rank. Re-run `harness "
+                f"tei generate`")
+        elif resp in (RULED, PROPOSED):
+            # A rule's link, `#llm` where the entry or its spelling is unapproved. Re-derived
+            # from the store as it stands: see `RULED`.
+            ruled += resp == RULED
             form = " ".join(span.split())
             if form not in idx:
                 # **The page's case, back to the store's spelling, by the generator's own
@@ -1010,7 +1012,8 @@ def _rule_entities(root, q, ctx, r: Report, store: dict, idx: dict):
                 if len(whole) == 1:
                     form = whole[0]["form"]
             owner = autos.get(form)
-            if owner is not None and idx[form][0]["scope"] == "first":
+            claims = standing(idx.get(form, []))
+            if owner is not None and claims[0]["scope"] == "first":
                 # A second `#mz` link on a `once` form derives from nothing.
                 if form in spent:
                     owner = None
@@ -1021,7 +1024,6 @@ def _rule_entities(root, q, ctx, r: Report, store: dict, idx: dict):
                 # and is re-derived just the same.
                 owner = ref
             if owner is None:
-                claims = idx.get(form, [])
                 if not claims:
                     why = (f"the store has no alias {form!r} — it was removed, "
                            f"or the text was edited after the link was made")
@@ -1033,23 +1035,22 @@ def _rule_entities(root, q, ctx, r: Report, store: dict, idx: dict):
                            f"{disambig_id(form, claims)}")
                 elif not claims[0]["auto"]:
                     why = f"{form!r} is `auto: no` — it needs a reader, not a rule"
-                elif claims[0]["scope"] == "first" and form in spent:
+                else:
                     why = (f"{form!r} is `auto: once` and this page already "
                            f"links it to {spent[form]}. The convention is one "
                            f"link per page, on the first occurrence; the rest "
                            f"stay bare")
-                else:
-                    why = (f"{form!r} for {claims[0]['id']} is not approved, and a rule "
-                           f"may only apply what is")
                 r.errors.append(
-                    f"<{local} ref={ref!r} resp=\"{RULED}\"> no longer derives: {why}. "
-                    f"Re-run `harness tei generate` for this page, or judge the "
-                    f"span yourself and set resp=\"{PROPOSED}\"")
+                    f"<{local} ref={ref!r} resp=\"{resp}\"> no longer derives: {why}. "
+                    f"Re-run `harness tei generate` for this page")
             elif owner != ref:
                 r.errors.append(
-                    f"<{local} ref={ref!r} resp=\"{RULED}\"> — the store now resolves "
-                    f"{form!r} to {owner}. A rule-applied link that disagrees "
-                    f"with the rule is the stale stamp {RULED} exists to prevent")
+                    f"<{local} ref={ref!r} resp=\"{resp}\"> — the store now resolves "
+                    f"{form!r} to {owner}. Re-run `harness tei generate`")
+            elif resp != (rank := rank_of(claims) if claims else RULED):
+                r.errors.append(
+                    f"<{local} ref={ref!r} resp=\"{resp}\"> — the store gives this link "
+                    f"{rank}, as the entry's approval has it. Re-run `harness tei generate`")
 
     return names, untyped, refs, ruled
 
@@ -1117,7 +1118,7 @@ def _disambig_ref(el, local: str, ref: str, span: str, dis: dict, idx: dict,
                f"({', '.join(held['forms'])}) — the text was edited after the "
                f"link was made")
     elif not all(c["approved"] for f in held["forms"]
-                 if f.casefold() == form.casefold() for c in idx.get(f, [])):
+                 if f.casefold() == form.casefold() for c in standing(idx.get(f, []))):
         # **The claims of the spelling the page prints**, as the generator reads
         # them (`entities.match`), not every claimant the card lists: a card
         # can join spellings whose claims differ, as a card file's form does a

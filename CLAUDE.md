@@ -47,7 +47,7 @@ recurs wherever a check's two inputs can turn out to be the same file, and keeps
 being found in new places; `docs/decisions.md` records the instances.
 
 **LLM remit.** Models read, triage, propose, restructure. A glyph they read is a
-proposal until ratified; no index entry is minted unreviewed.
+proposal until ratified; an entry or a spelling they add links at `#llm` until the editor approves it.
 
 # Environment
 

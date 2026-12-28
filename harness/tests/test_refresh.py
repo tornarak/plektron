@@ -250,18 +250,6 @@ def test_a_report_only_alias_writes_neither_the_entry_nor_a_page(tmp_path):
             page.read_text(encoding="utf-8")) == before
 
 
-def test_an_alias_that_licenses_nothing_runs_no_pass(tmp_path, monkeypatch):
-    """The trigger is `auto_forms`' answer, and this entry is only proposed."""
-    entry(tmp_path, "place:markovo", review="mz", canonical="Markovo",
-          aliases=[("Markova", True)])
-    _page(tmp_path, "1-021", "<p>He left Markovo in June.</p>")
-    called = []
-    monkeypatch.setattr("harness.refresh.refresh_pages",
-                        lambda *a, **k: called.append(1) or [])
-    _alias(tmp_path, "place:markovo", "Markovo", commit=True)
-    assert called == []
-
-
 def test_an_auto_alias_regenerates_the_drafts_that_print_it(tmp_path,
                                                             monkeypatch):
     entry(tmp_path, "place:markovo", review="ed", canonical="Markovo",
