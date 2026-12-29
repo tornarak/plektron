@@ -297,10 +297,10 @@ def _lost(root: Path, ref: str, src: str, old: dict | None, new: dict, u: dict) 
     gone = Counter(_RAISED.findall(first)) - Counter(_RAISED.findall(new["en"]))
     why = [f"the footnote number {n} is gone from the English" for n in gone]
     if old:
-        was = {n["after"] for n in editorial.check(root, ref, {src: old["en"]})["unplaced"]}
-        why += [f"one of the editor's notes hangs on {n['after']!r}, which is gone from the "
-                "English" for n in editorial.check(root, ref, {src: new["en"]})["unplaced"]
-                if n["src"] == src and n["after"] not in was]
+        notes = editorial.of_page(root, ref).get(src, [])
+        was = editorial.unplaced(notes, old["en"])
+        why += [f"one of the editor's notes hangs on {after!r}, which is gone from the "
+                "English" for after in editorial.unplaced(notes, new["en"]) if after not in was]
     return why
 
 

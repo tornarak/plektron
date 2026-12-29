@@ -209,13 +209,13 @@ the text it stands in (`№ 2` for the second of its songs), and the page then m
 reference there. `note` says how that is known. A number the print has wrong is
 no row here: it is a `misprint`, and the link follows the correction."""),
     "editorial_note": Table(("page", "src", "after"), ("says",), """\
-# The editor's notes in the English
+# The editor's short notes
 
-Set inline in a translation, where each applies: `src` is the unit's digest
-(`translation.units`), `after` the English the note follows, blank for the unit's end.
-`says` is the note. The editor's own shows as `Ed.`, a model's as `Ed?` until ratified. If a
-revision of the English loses the phrase the note goes to the unit's end, and `translation
-check` lists it."""),
+Each set below the paragraph, note or cell it is about: `src` is the block's digest
+(`translation.key`), `after` the words the note follows, of the block or of its English,
+blank for its end. `says` is the note. The editor's own shows as `Ed.`, a model's as `Ed?`
+until ratified. If the words go, the note stays at the block's end, and `ruling check` lists
+it."""),
     "reference_pattern": Table(("kind", "name"), ("pattern",), """\
 # How the book prints a reference
 
@@ -899,11 +899,11 @@ def name_forms(root: Path, table: str, r: dict) -> None:
         r["printed"] = text(r["printed"], (page, r["line"]))
         r["corrected"] = text(r["corrected"], allowed=r["printed"])
     elif table == "editorial_note":
-        # Either may quote the English it stands in.
-        english = _unit(root, r)
+        # Either may quote the block it stands in.
+        here = "\n".join(_block(root, r))
         for c in ("after", "says", "note"):
             if r.get(c):
-                r[c] = text(" ".join(r[c].split()), allowed=english)
+                r[c] = text(" ".join(r[c].split()), allowed=here)
 
 
 def same_word(root: Path, name: str) -> str:
@@ -920,13 +920,13 @@ def same_word(root: Path, name: str) -> str:
         raise ValueError(f"same_as {name!r}: {e}") from None
 
 
-def _unit(root: Path, r: dict) -> str:
-    """The English an editor's note stands in, as it is now."""
-    from .translation import lookup
-    english = lookup(root, r["page"]) or {}
-    if r["src"] not in english:
-        raise ValueError(f"{r['page']}: no English filed under {r['src']}")
-    return english[r["src"]]
+def _block(root: Path, r: dict) -> list[str]:
+    """What an editor's note stands in, as it is now: the block's English and its own text."""
+    from .editorial import blocks
+    said = blocks(root, r["page"])
+    if r["src"] not in said:
+        raise ValueError(f"{r['page']}: no block is filed under {r['src']}")
+    return said[r["src"]]
 
 
 def misprint_lines(root: Path, ref: str, printed: str) -> list[dict]:
@@ -974,8 +974,8 @@ def misplaced(root: Path, table: str, r: dict) -> str:
             return f"{r['page']} has no picture box {r['box']}"
     if table == "editorial_note" and r["after"]:
         from .translation import end_of
-        if end_of(_unit(root, r), r["after"]) < 0:
-            return f"{r['page']}: {r['after']!r} is not in that unit's English"
+        if all(end_of(t, r["after"]) < 0 for t in _block(root, r)):
+            return f"{r['page']}: that block does not have {r['after']!r}"
     if table == "misprint":
         got = next((x for x in misprint_lines(root, ref_of_line(r["line"]), r["printed"])
                     if x["line"] == r["line"]), None)

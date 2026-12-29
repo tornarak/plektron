@@ -1276,7 +1276,8 @@ def _chapter_macro():
 
 
 #: Top-level blocks that may stand between the two halves of a paragraph the leaf
-#: break cut: a figure, an editorial flag, an annotation. Anything else there — a
+#: break cut: a figure, an editorial flag, an annotation, a note on its first half, which
+#: goes below the whole (`_chapter_body`). Anything else there — a
 #: heading, a quotation, a table — is a break of its own, and nothing is joined.
 _FLOAT_TAGS = {"figure", "aside"}
 
@@ -1287,7 +1288,13 @@ def _is_float(el) -> bool:
     cls = (el.get("class") or "").split()
     return (el.tag in _FLOAT_TAGS
             or (el.tag == "span" and "flag" in cls)
-            or (el.tag == "p" and "gap" in cls))
+            or (el.tag == "p" and "gap" in cls)
+            or _is_note(el))
+
+
+def _is_note(el) -> bool:
+    """The editor's notes on a paragraph with no English, set after it (`tei_html._noted`)."""
+    return el.tag == "div" and "inotes" in (el.get("class") or "").split()
 
 
 def _blocks(html: str) -> list:
@@ -1408,9 +1415,11 @@ def _chapter_body(leaves: list[dict]) -> str:
             rest = blocks[lead + 1:]
         elif continues:
             # The floats at the head of this leaf join everything else that came
-            # between, above the paragraph: out of `items` and back in after it.
+            # between, above the paragraph: out of `items` and back in after it. A note on
+            # its first half goes below.
             at = items.index(open_p)
-            between = items[at + 1:]
+            noted = [x for x in items[at + 1:] if not isinstance(x, str) and _is_note(x)]
+            between = [x for x in items[at + 1:] if not any(x is n for n in noted)]
             del items[at:]
             items.extend(between)
             items.extend(blocks[:lead])
@@ -1419,7 +1428,7 @@ def _chapter_body(leaves: list[dict]) -> str:
             open_p.append(marked)
             for child in list(first):
                 open_p.append(child)
-            items.append(open_p)
+            items += [open_p, *noted]
             rest = blocks[lead + 1:]
         else:
             items.append(mark)

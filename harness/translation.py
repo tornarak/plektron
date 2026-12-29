@@ -76,8 +76,8 @@ PARA = "\n\n"
 #: **A translator's note, inline where it applies**: `⟦Tr. …⟧` in a unit's
 #: English, after the word or phrase it is about (the editor, 2026-12-23).
 #: Its words are the model's, as the English is. An editor's note is `⟦Ed. …⟧`
-#: or, proposed, `⟦Ed? …⟧`, and is never in a translation file: `editorial`
-#: lays it into the English for the view, from a store of its own.
+#: or, proposed, `⟦Ed? …⟧`, and is never in a translation file: it is a ruling, laid in
+#: as the page is drawn (`editorial.lay`).
 INLINE_NOTE = re.compile(r"⟦(Tr\.|Ed\.|Ed\?) (?:‹([^›]*)› )?(.+?)⟧", re.S)
 TR_NOTE = re.compile(r"⟦Tr\. (.+?)⟧", re.S)
 
@@ -464,20 +464,6 @@ def lookup(root: Path, ref: str) -> dict[str, str] | None:
             if u.get("src") and u.get("en")}
 
 
-def lookup_noted(root: Path, ref: str) -> dict[str, str] | None:
-    """`lookup`, with the editor's notes laid into the English where each
-    applies (`editorial.lay`): what the view draws. The translation file never
-    holds them, so a revision of the English cannot drop one."""
-    english = lookup(root, ref)
-    if not english:
-        return english
-    from . import editorial
-    by_src: dict[str, list] = {}
-    for n in editorial.load(root, ref):
-        by_src.setdefault(n.src, []).append(n)
-    return {src: editorial.lay(en, by_src.get(src, [])) for src, en in english.items()}
-
-
 def has_store(root: Path) -> bool:
     return (root / DIR).is_dir()
 
@@ -676,26 +662,11 @@ def check(root: Path, ref: str, data: dict | None = None) -> dict:
                     "the source — copy a Cyrillic word whole, as printed, or "
                     "translate it")
     row["missing"] = sum(1 for u in want if u["src"] not in have)
-    # The editor's notes, against the English they sit in: reported, never failed
-    # but where the file itself is malformed (`editorial`).
-    from . import editorial
-    from .rulings import Malformed
-    try:
-        ed = editorial.check(root, ref, have)
-    except Malformed as e:
-        row["errors"].append(str(e))
-        ed = {"unplaced": [], "orphaned": []}
-    row["ed_unplaced"], row["ed_orphaned"] = ed["unplaced"], ed["orphaned"]
     # A note's explicit `[[class:slug]]` links are checked, as `entity check` holds a
     # description's.
     from .entities import WIKILINK
     linked = [(src, t) for src, en in have.items() for n in split_notes(en)[1]
               for t in WIKILINK.findall(n)]
-    try:
-        linked += [(n.src, t) for n in editorial.load(root, ref)
-                   for t in WIKILINK.findall(n.text)]
-    except Malformed:
-        pass                             # reported above
     if linked:
         from .entities import load as load_entities
         store = load_entities(root)

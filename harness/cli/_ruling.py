@@ -146,6 +146,20 @@ def register(cli):
         help="take away what is doubted of it, and rule nothing")
     commit(p, "write it")
 
+    p = action(g, "note", run_note, section="The editor's answers",
+               help="set a short note of the editor's below a paragraph, a footnote or a "
+               "table's cell, quoting the words it follows. They are the book's as the edition "
+               "reads it, or its English translation's. The page file is not touched. Report "
+               "by default"
+               f"\n\nPP-NNN: {REF_HELP}.")
+    arg(p, "ref", metavar="PP-NNN")
+    opt(p, "--after", required=True, metavar="TEXT",
+        help="the words the note follows; one block of the page has them")
+    opt(p, "--says", required=True, metavar="TEXT", help="the note")
+    opt(p, "--by", required=True, metavar="WHO",
+        help="`ed` for the editor's own, or `model:NAME` for a model's draft")
+    commit(p, "write the row")
+
     p = action(g, "edit", run_edit, section="The editor's answers",
                help="the editor's screen, on 127.0.0.1: one question after another, each with "
                "the places in the book that decide it, its strip of the scan where that helps, "
@@ -531,6 +545,20 @@ def run_answer(a) -> int:
     if a.note is not None:
         given["note"] = a.note
     return _reported(a, answer(a.root, a.table, list(a.names), given, a.commit))
+
+
+def run_note(a) -> int:
+    from .. import editorial
+    from ..rulings_db import MAKER
+    if not MAKER.fullmatch(a.by):
+        raise click.UsageError(f"--by {a.by!r}: `ed`, or `model:NAME`")
+    try:
+        got = editorial.add(a.root, a.ref, "", a.after, a.says, a.by, a.commit)
+    except ValueError as e:
+        out(a, {"errors": str(e)})
+        return 1
+    out(a, got)
+    return 0
 
 
 def run_edit(a) -> int:

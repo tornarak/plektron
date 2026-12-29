@@ -21,7 +21,7 @@ folio is not derivable from the scan index.
 rather than a shell loop. The actions that take one ref do so because the rest of
 the command names something on that page: `reading context` (the payload is one page's
 whole contract), `reading set` and `shift`, `ruling answer misprint` and
-`transpose`, `lines split`, `move`, `box`, `add` and `omit`, `leaf look`, `translation note`.
+`transpose`, `lines split`, `move`, `box`, `add` and `omit`, `leaf look`, `ruling note`.
 A flag that names something only one page has — `--out`, `zones check --lines`,
 `reading set --path` — refuses a second ref rather than picking one.
 
@@ -1743,6 +1743,19 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 --root --json --toon --pager
 ```
 
+### ruling note PP-NNN
+**Does** sets a short note of the editor's below a paragraph, a footnote or a table's cell of any book, quoting the words it follows: an `editorial_note` row, the editor's own as `ed` and a draft as a model. The words are the book's as the edition reads it, or its English translation's; the note is on the one block of the page that has them. The view shows it as **Ed.**, or, a draft, marked as awaiting the editor (`ruling answer`). No page file or translation is touched, so no revision of either drops it.
+**Reads** `tei/`, `edition/translations/`, the database. **Writes** the database, table `editorial_note`, with `--commit`. **Exit** 0; 1 where no block of the page has the words, or several do, or another note stands there (`ruling change` replaces it); 2 where `--by` is neither `ed` nor `model:NAME`.
+**Note** **not an annotation**: those link a page to something outside it, a source or the state of a question, and are long. The English screen (`translation edit`) hangs the same note on words selected in the English.
+**Note** a `[[class:slug]]` in it links an entry. `ruling check` lists a note whose words or whose paragraph are gone, which shows still at its block's end, and exits 1 for one that links to no entry.
+```
+--after TEXT the words the note follows; one block of the page has them (required)
+--says TEXT  the note (required)
+--by WHO     `ed` for the editor's own, or `model:NAME` for a model's draft (required)
+--commit     write the row; report otherwise
+--root --json --toon --pager
+```
+
 ### ruling edit [REF ...]
 **Does** the rulings screen, on 127.0.0.1 (`harness/cards.py`, `harness/web/ruling.py`): one question after another, each with the places in the book that decide it, its strip of the scan where that helps, how the rest of the book uses the word, what stands and who made it, and what the agents would say and why. The doubts come first (`ruling doubts`), then everything the text leaves open (`ruling open`), to show whole or a list at a time. **It needs no round before it**: with no agent's row in the database it is the whole step by hand.
 **Reads** the database, `edition/entities/`, the book's text, `scans/`. **Writes** the database, as each question is answered: what `ruling answer` writes; and `edition/entities/`, where a name is given its entry. **Exit** 0.
@@ -1781,10 +1794,10 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 ```
 
 ### ruling check
-**Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a block ruling whose two end lines no unresolved band runs between, a seam ruling with no text page before its page to join, a patch whose band no unresolved band is or whose splice the generator refused, an erratum whose line does not print its string once, a spelling ruled as printed its line no longer prints, a figure number whose box is gone, an occurrence ruling no unlinked hit of its form starts on its line, or one naming an entry for a form inside a longer native name. Under `moved`, the block rulings and patches that still apply but whose band's `seen` is no longer the one they were ruled on.
-**Reads** `rulings/hyphen`, `rulings/note_runover`, `rulings/band`, `rulings/page_join`, `rulings/misprint`, `rulings/line_swap`, `rulings/entity_link`, `rulings/language`, `rulings/language_here`, `rulings/reference_pattern`, `rulings/as_printed`, `rulings/figure_number`, `tei/patches/`, and every store `tei generate` reads.
+**Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a block ruling whose two end lines no unresolved band runs between, a seam ruling with no text page before its page to join, a patch whose band no unresolved band is or whose splice the generator refused, an erratum whose line does not print its string once, a spelling ruled as printed its line no longer prints, a figure number whose box is gone, an occurrence ruling no unlinked hit of its form starts on its line, one naming an entry for a form inside a longer native name, or an editor's note whose words or paragraph are gone. Under `moved`, the block rulings and patches that still apply but whose band's `seen` is no longer the one they were ruled on.
+**Reads** `rulings/hyphen`, `rulings/note_runover`, `rulings/band`, `rulings/page_join`, `rulings/misprint`, `rulings/line_swap`, `rulings/entity_link`, `rulings/language`, `rulings/language_here`, `rulings/reference_pattern`, `rulings/as_printed`, `rulings/figure_number`, `rulings/editorial_note`, `tei/patches/`, `tei/`, `edition/translations/`, and every store `tei generate` reads.
 **Writes** —
-**Exit** 1 on a dead override, erratum, transposition or figure number, or on a ruling table that does not parse; 0 otherwise, dead report-only rows included.
+**Exit** 1 on a dead override, erratum, transposition or figure number, an editor's note linking to no entry, or on a ruling table that does not parse; 0 otherwise, dead report-only rows included.
 **Note** **the generator is the witness of "applies".** Every generatable page is built in memory with a collector, and a ruling is live where the rule that reads it reached it. A second derivation of the same question here could agree with itself and not with the page. That is also why it takes no refs: a ruling is consulted on whichever page reaches it, and a narrower scope would read live rows as dead.
 **Note** **what a dead row costs decides whether it gates.** A dead hyphen, note or form row applies to nothing, and its question comes back on its own: `ruling open` lists the form again, the note comment returns. **A dead override does not ask again — it answers differently**, because lookup falls through to the form table, which is the answer the override was written to correct. That exits 1.
 ```
@@ -2321,18 +2334,6 @@ English (`by`), who edited it (`edited`, blank for nobody) and who read the edit
 --root --json --toon --pager
 ```
 
-### translation note BLOCK
-**Does** adds an editor's note to one block's English, inline after a phrase of it: an `editorial_note` row in the rulings database, `ratified` as `ed` and `proposed` as a model; one a place, and a second is refused (`ruling change` replaces it). The view sets it below the paragraph its phrase is in, quoting the phrase, as **Ed.**, or, a model's draft, marked as awaiting the editor; the translation file is never touched, so no revision of the English drops it. A translator's note is set below its paragraph the same way (the editor, 2026-12-24: inline was too distracting).
-**Reads** `edition/translations/`, the rulings database. **Writes** the database, table `editorial_note`, with `--commit`. **Exit** 0; 2 where the block has no English, the phrase is not in it, or `--by` is neither `ed` nor `model:NAME`.
-**Note** **`ed` writes `ratified`, a model `proposed`**, as the rulings' tables do; ratifying is `ruling answer`. Not an annotation: those link a page to something outside it, a source or the state of a question. This is the editor's reading of the story, set where it applies.
-```
---after TEXT the English the note follows; it must be in the block's English now [the block's end]
---note TEXT  the note's words
---by WHO     `ed`, or `model:NAME`
---commit     write the row; report otherwise
---root --json --toon --pager
-```
-
 ### translation check [PP-NNN ...]
 **Does** the gate on `edition/translations/`. Errors: a file not NFD, a `ref` not the page's, a `resp` other than `#llm`, a block that does not say who made it, an empty one, and **a native form of the source missing from its English verbatim** (a form carrying `’` by its stem, `marks.stem`, so `Ку́ркыl’s` passes). Counted, never failed: `translated`, `missing` (blocks with no English yet) and `stale` (English whose source no block has any more).
 **Reads** `edition/translations/`, `tei/`, the keying rules, `review/*/proposal.json`. **Writes** —. **Exit** 0 clean / 1 on any error.
@@ -2340,7 +2341,7 @@ English (`by`), who edited it (`edited`, blank for nobody) and who read the edit
 **Note** **`russian` counts words in plain Russian spelling left in the English** — Cyrillic with no mark of the notation (`Айванъ`) and not on the block's native list, which is what says `терк-арм` is Chukchi where its letters cannot, which the contract romanizes or translates (the editor, 2026-12-23). Measurement and never an error: a word Bogoras discusses as a word (`зимушка`) rightly stays as printed. Each is listed under the summary, by ref and block, since only the word can say which it is.
 **Note** **The English may be paragraphed where the print is not**, by a blank line in it, and the view sets each as a paragraph. The gate errors on a break outside a block of prose (`kind` `p`), on one that does not follow the end of a sentence, and on one that is not exactly one blank line.
 **Note** **an entity link passes from the source into the English, and is never found there again** (the editor, 2026-12-24). Each `<rs ref>` the source block carries is a mention, and the English marks where each lands, `{{таньгинскій|the Taˊn˙ñɪn lad}}`: the printed words, then the English that renders them, in whatever order the English has them. The view links those English words to the identity and rank the source's span holds now; the alias rule does not run over English. Errors: a mention the English does not mark, a mark naming none the source has, one spanning a line or holding a note, a stray `{{` or `}}`, and one inside a translator's note. An unmarked mention fails because the English is then behind its source's links, which an entry added since the English was made brings about: `translation mark` places one, an English editor's round many. Every other check reads the English with its marks reduced to their words, and so does an editor's note's phrase, which is never set inside a mark.
-**Note** **inline notes** (the editor, 2026-12-23: locality over the foot). A translator's note is `⟦Tr. …⟧` inside the English, after what it is about, and the gate holds it: one line, no stray `⟦ ⟧`, a Cyrillic word only as this page prints it, and a form in the notation only as this page or *The Chukchee* prints it (that book's ratified forms), so a note cites a form and never writes one. The native-form and Cyrillic checks read the English without its notes. **A note's links are explicit**, an entity description's markup and code (`[[class:slug]]`, `*em*`, `edition_ui.inline_html`): the alias rule does not run inside a note, and a `[[…]]` the entity store does not hold is an error, in a translator's note and an editor's alike. An editor's note is never in this file: `translation note` writes it to the `editorial_note` rulings, and this lists one whose phrase the English has lost (`unplaced`) or whose block is gone (`orphaned`) — reported, since the note still shows, at the block's end.
+**Note** **inline notes** (the editor, 2026-12-23: locality over the foot). A translator's note is `⟦Tr. …⟧` inside the English, after what it is about, and the gate holds it: one line, no stray `⟦ ⟧`, a Cyrillic word only as this page prints it, and a form in the notation only as this page or *The Chukchee* prints it (that book's ratified forms), so a note cites a form and never writes one. The native-form and Cyrillic checks read the English without its notes. **A note's links are explicit**, an entity description's markup and code (`[[class:slug]]`, `*em*`, `edition_ui.inline_html`): the alias rule does not run inside a note, and a `[[…]]` the entity store does not hold is an error, in a translator's note here and in an editor's by `ruling check`. An editor's note is never in this file: it is a ruling (`ruling note`).
 ```
 --all  every page in tei/
 --root --json --toon --pager

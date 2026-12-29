@@ -861,8 +861,8 @@ def _render(path: str, _page: bytes, _toc: bytes, root: str, base: str,
     return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
                            _translations(Path(root), Path(path)), Path(root),
                            _known(Path(root)), _counterparts(Path(root)),
-                           load(Path(root)),
-                           glosses(Path(root)))
+                           load(Path(root)), glosses(Path(root)),
+                           _notes(Path(root), Path(path)))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -939,11 +939,17 @@ def _known_once(root: str) -> frozenset[str]:
 
 
 def _translations(root: Path, path: Path) -> dict[str, str] | None:
-    """The page's English by source digest, or None for a text that keeps none,
-    with the editor's notes laid into it (`translation.lookup_noted`)."""
+    """The page's English by source digest, or None for a text that keeps none."""
     from .. import translation
     from ..refs import ref_in
-    return translation.lookup_noted(root, ref_in(path.stem))
+    return translation.lookup(root, ref_in(path.stem))
+
+
+def _notes(root: Path, path: Path) -> dict:
+    """The editor's notes on the page's blocks (`editorial.of_page`)."""
+    from .. import editorial
+    from ..refs import ref_in
+    return editorial.of_page(root, ref_in(path.stem))
 
 
 def render(path: Path, root: Path = Path("."), base: str = BASE,
@@ -970,8 +976,8 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
         return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
                                _translations(Path(root), Path(path)), Path(root),
                                _known(Path(root)), _counterparts(Path(root)),
-                               load(Path(root)),
-                               glosses(Path(root)))
+                               load(Path(root)), glosses(Path(root)),
+                               _notes(Path(root), Path(path)))
     return _render(str(path), page, key, str(root), base, flags)
 
 

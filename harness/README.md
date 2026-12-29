@@ -481,10 +481,10 @@ itself; `english_rounds.py` cuts a book into tales, hands them to the two agents
 coordinator who reads the edits, and says what is left; `english_words.py` is how a word of the
 text's own prose is put, a row of the dictionary found by any of its endings.
 
-**`editorial.py`** — the editor's notes in that English, the `editorial_note` rulings,
-laid in after a phrase of the unit when the page is drawn, ranked as the rulings
-are. A note whose phrase the English has lost sets at the unit's end and `check`
-lists it `unplaced`. `translation note` writes one.
+**`editorial.py`** — the editor's short notes, the `editorial_note` rulings: each on a
+block of any book, after words of it or of its English, laid in when the page is drawn and
+ranked as the rulings are. One whose words are gone sets at the block's end, and `ruling
+check` lists it (`lost`). `ruling note` writes one.
 
 **`tei_html.py`** — `tei/`'s pages to HTML, for the reading view. The apparatus is
 rendered rather than tidied away: an unratified rank is marked and an editorial

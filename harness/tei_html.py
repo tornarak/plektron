@@ -540,6 +540,9 @@ class Renderer:
         #: (`translation.lookup`), None for one that keeps none. `render` sets it,
         #: and the caller's cache names the file among its inputs, as for `titles`.
         self.translations: dict[str, str] | None = None
+        #: `{source digest: the editor's notes on that block}` (`editorial.of_page`), each
+        #: taken out as the block it is on is set.
+        self.block_notes: dict[str, list] = {}
         #: Blocks rendered with their English, for the view's notice.
         self.translated_n = 0
         #: `form -> counterpart.reading` (plus `href`), what the English sets beside
@@ -1045,7 +1048,7 @@ class Renderer:
         # never number it, or it reads as a note of its own.
         i = len(self.notes) + 1
         self.notes.append({"n": el.get("n") or "", "i": i,
-                           "html": self.translated(el, self.inline(el))})
+                           "html": self._noted(el, self.translated(el, self.inline(el)))})
         return ""
 
     def el_figure(self, el) -> str:
@@ -1078,6 +1081,25 @@ class Renderer:
     # -- block elements ----------------------------------------------------
 
     def el_p(self, el) -> str:
+        return self._noted(el, self._paragraph(el), True)
+
+    def _noted(self, el, html: str, block: bool = False) -> str:
+        """A block's `html` with the editor's notes on it below, where its English has not
+        taken them already (`_with_notes`)."""
+        if not self.block_notes:
+            return html
+        self._english_noted(self._with_notes(el, ""))
+        return html + self._notes_after(block)
+
+    def _with_notes(self, el, en: str) -> str:
+        """`en` with the editor's notes on this block laid in (`editorial.lay`)."""
+        if not self.block_notes:
+            return en
+        from .editorial import lay
+        from .translation import key
+        return lay(en, self.block_notes.pop(key(el), []))
+
+    def _paragraph(self, el) -> str:
         milestone = _head_only(el)
         if milestone is not None:
             marks = "".join(self.element(k) for k in el if isinstance(k.tag, str)
@@ -1168,16 +1190,14 @@ class Renderer:
             self.commented.add(n)
             ident = f' id="c-{escape(n)}"'
         return (f'<div class="commentary{cls}"{ident}>'
-                f'{head}{self.translated(el, body)}</div>')
+                f'{head}{self._noted(el, self.translated(el, body))}</div>')
 
     def patch_unit(self, el, html: str) -> str:
         """A structure patch's cell, item, head or verse line, with its English
         where the text keeps one (`translation.PATCH_UNITS`). One that holds
         another is a container and sets its parts' English, not its own."""
-        if self.translations is None:
-            return html
         from .translation import holds_unit
-        return html if holds_unit(el) else self.translated(el, html)
+        return html if holds_unit(el) else self._noted(el, self.translated(el, html))
 
     def ruled_head(self, el, label) -> str:
         """A ruled heading's or title's inside: its English, with the printed words as
@@ -1195,6 +1215,7 @@ class Renderer:
             return (f'<span class="untranslated"{_lang_attr(_text_lang(el))}>{html}</span>'
                     if src and _prose_outside_foreign(el) else html)
         self.translated_n += 1
+        en = self._with_notes(el, en)
         forms = self._native_forms(el)
         self._take_mentions(el)
         english, html = _visible_backrefs(self._english_noted(en, forms), html)
@@ -1241,6 +1262,7 @@ class Renderer:
             return wrap(tag, "untranslated", lang + here, html)
         outer = "div" if block else "span"
         self.translated_n += 1
+        en = self._with_notes(el, en)
         # A blank line in a block's English is a paragraph of the English's own
         # (`translation.PARA`). The first keeps the indent the page's witnesses gave the
         # printed block; the source behind the toggle stays the one printed block.
@@ -1686,11 +1708,11 @@ class Renderer:
 
     def el_signed(self, el) -> str:
         return (f'<div class="signed">'
-                f'{self.translated(el, self.inline(el), block=True)}</div>')
+                f'{self._noted(el, self.translated(el, self.inline(el), block=True), True)}</div>')
 
     def el_dateline(self, el) -> str:
         return (f'<div class="dateline">'
-                f'{self.translated(el, self.inline(el), block=True)}</div>')
+                f'{self._noted(el, self.translated(el, self.inline(el), block=True), True)}</div>')
 
     def el_row(self, el) -> str:
         """A row; **a `role="label"` row is the table's column headings**, so each of
@@ -1778,7 +1800,8 @@ def render(path: Path, titles: dict[str, dict] | None = None,
            text_root: Path | None = None,
            known: set[str] | None = None,
            counterparts=None, entity_store=None,
-           glosses: dict[str, str] | None = None) -> dict:
+           glosses: dict[str, str] | None = None,
+           notes: dict[str, list] | None = None) -> dict:
     """One page of `tei/` → `{html, notes, refs, figures, folio, ok}`.
 
     `flags=False` leaves out the comments `Renderer.comment` shows, which is what
@@ -1818,6 +1841,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     r = Renderer(ref, titles=titles, base=base)
     r.flags = flags
     r.translations = translations
+    r.block_notes = dict(notes or {})
     r.translated_n = 0
     r.counterparts = counterparts
     r.entity_store = entity_store

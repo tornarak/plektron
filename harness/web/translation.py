@@ -114,7 +114,7 @@ def _card(root: Path, at: str, known: dict) -> dict:
             "mentions": u["mentions"], "got": got,
             "en": en, "before": was,
             "words": english_words.of_text(root, [u["text"]], known),
-            "notes": [n for n in editorial.load(root, ref) if n.src == u["src"]]}
+            "notes": editorial.of_page(root, ref).get(u["src"], [])}
 
 
 @router.get("/strip/{at}")

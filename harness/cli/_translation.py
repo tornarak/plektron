@@ -129,19 +129,6 @@ def register(cli):
     opt(p, "--by", default="", metavar="WHO", help="who proposes it: `ed`, or `model:NAME`")
     commit(p, "write the row")
 
-    p = action(g, "note", run_note, section="By hand",
-               help="add an editor's note to one block's English, inline after a phrase of it, "
-               "in the rulings database: `ratified` as `ed`, `proposed` as a model. The "
-               "translation file is untouched, so no revision of the English drops the note. "
-               f"Report by default\n\n{block}")
-    arg(p, "block", metavar="BLOCK")
-    opt(p, "--after", default="", metavar="TEXT",
-        help="the English the note follows; it must be in the block's English now "
-             "[the block's end]")
-    opt(p, "--note", "text", required=True, metavar="TEXT", help="the note's words")
-    by(p, "`ed` for the editor's own, or `model:NAME` for a model's draft")
-    commit(p, "write the row")
-
     p = action(g, "check", run_check, section="The gate",
                help="the gate on edition/translations/. Exit 1 on any error: a file that is "
                "not NFD, a resp other than #llm, a block that does not say who made it, an "
@@ -333,17 +320,6 @@ def run_word(a) -> int:
     return 1 if got["errors"] else 0
 
 
-def run_note(a) -> int:
-    from .. import editorial
-    ref, u = _of(a)
-    try:
-        rep = editorial.add(a.root, ref, u["src"], a.after, a.text, a.by, a.commit)
-    except ValueError as e:
-        raise click.UsageError(str(e)) from e
-    out(a, rep)
-    return 0
-
-
 def run_check(a) -> int:
     with progress("checking") as tick:
         rows = [translation.check(a.root, ref) for ref in ptrack(_pages(a), tick)]
@@ -359,14 +335,6 @@ def run_check(a) -> int:
     russian = [{"ref": r["ref"], **w} for r in rows for w in r["russian_words"]]
     if russian:
         out(a, russian, name="russian")
-    # An editor's note whose phrase the English lost, or whose unit is gone: the
-    # note still shows, and this is where the editor finds it to move it.
-    moved = ([{"ref": r["ref"], "state": "unplaced", **n} for r in rows
-              for n in r.get("ed_unplaced", [])]
-             + [{"ref": r["ref"], "state": "orphaned", **n} for r in rows
-                for n in r.get("ed_orphaned", [])])
-    if moved:
-        out(a, moved, name="editorial")
     if errors:
         out(a, errors, name="errors")
     return 1 if errors else 0

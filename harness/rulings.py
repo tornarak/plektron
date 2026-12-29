@@ -1385,7 +1385,7 @@ DEAD_COSTS = {"hyphen": "report", "note_runover": "report", "language": "report"
               "page_join": "report", "patch": "report", "misprint": "error",
               "entity_link": "report", "line_swap": "error",
               "as_printed": "report", "figure_number": "error",
-              "reference_here": "error"}
+              "reference_here": "error", "editorial_note": "report"}
 
 
 @_sweep
@@ -1589,6 +1589,8 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
               "cost": DEAD_COSTS["reference_here"],
               "why": "the page prints no such reference"}
              for k in ruled_references if k not in used.references]
+    from . import editorial
+    rows += editorial.lost(root, refs)
     from .rulings_db import FINGERPRINTED, key
     for table in FINGERPRINTED:
         for r in stored(root, table):
@@ -1605,8 +1607,9 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
               "entity_link": len(ruled_occurrences) + len(nowhere),
               "line_swap": len(ruled_transpositions), "as_printed": len(odd),
               "figure_number": len(stored(root, "figure_number")),
-              "reference_here": len(ruled_references)}
-    summary = {k: f"{n - sum(1 for r in rows if r['kind'] == k)}/{n} live"
+              "reference_here": len(ruled_references),
+              "editorial_note": len(stored(root, "editorial_note"))}
+    summary = {k: f"{n - len({r['key'] for r in rows if r['kind'] == k})}/{n} live"
                for k, n in counts.items()}
     return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,
             "ok": not any(r["cost"] == "error" for r in rows)}

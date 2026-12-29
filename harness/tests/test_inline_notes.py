@@ -1,8 +1,8 @@
-"""Inline notes in the English: the translator's, in its own file, and the
-editor's, in a store of its own, each set where it applies (the editor,
-2026-12-23: locality over the foot)."""
+"""Short notes set where they apply (the editor, 2026-12-23: locality over the foot): a
+translator's, in its own file, and the editor's, a ruling on a block of any book."""
 from __future__ import annotations
 
+import re
 import shutil
 
 import pytest
@@ -52,6 +52,12 @@ def test_a_native_form_in_a_note_does_not_stand_for_the_english(tmp_path):
     assert any(FORM in e and "not in the English verbatim" in e for e in errs)
 
 
+def _drawn(tmp_path) -> str:
+    page = tmp_path / "tei" / "chukchi-1-061.xml"
+    return tei_html.render(page, translations=translation.lookup(tmp_path, "1-061"),
+                           notes=editorial.of_page(tmp_path, "1-061"))["html"]
+
+
 @needs_dolt
 def test_an_editors_note_is_laid_after_its_phrase_and_survives_the_english(tmp_path):
     units = _english_with(tmp_path, "What a marvel, your heart's life.")
@@ -61,18 +67,62 @@ def test_an_editors_note_is_laid_after_its_phrase_and_survives_the_english(tmp_p
                   "ed", commit=True)
     editorial.add(tmp_path, "1-061", src, "", "a model's reading", "model:x",
                   commit=True)
-    noted = translation.lookup_noted(tmp_path, "1-061")[src]
-    assert noted == ("What a marvel ⟦Ed. ‹What a marvel› the year turns in autumn⟧, "
-                     "your heart's life. ⟦Ed? a model's reading⟧")
+    laid = editorial.lay(units[0]["en"], editorial.of_page(tmp_path, "1-061")[src])
+    assert laid == ("What a marvel ⟦Ed. ‹What a marvel› the year turns in autumn⟧, "
+                    "your heart's life. ⟦Ed? a model's reading⟧")
+    assert editorial.lost(tmp_path, ["1-061"]) == []
     # The English revised so the phrase is gone: the note stays, at the end, and
-    # the gate says where to look.
+    # `ruling check` says where to look.
     units[0]["en"] = "Such a wonder, your heart's life."
     store(tmp_path, units)
-    assert translation.lookup_noted(tmp_path, "1-061")[src].endswith(
+    assert editorial.lay(units[0]["en"], editorial.of_page(tmp_path, "1-061")[src]).endswith(
         "⟦Ed? a model's reading⟧ ⟦Ed. ‹What a marvel› the year turns in autumn⟧")
-    row = translation.check(tmp_path, "1-061")
-    assert row["ed_unplaced"] == [{"src": src, "after": "What a marvel"}]
-    assert row["errors"] == []
+    (gone,) = editorial.lost(tmp_path, ["1-061"])
+    assert gone["key"] == f"1-061 {src} What a marvel" and gone["cost"] == "report"
+    assert "words it follows" in gone["why"]
+    assert "ed_unplaced" not in translation.check(tmp_path, "1-061")
+
+
+@needs_dolt
+def test_a_note_hangs_on_the_books_own_words_where_nothing_is_translated(tmp_path):
+    """Any book takes one: *The Chukchee* keeps no English to hang it on."""
+    text(tmp_path)
+    db.create(tmp_path)
+    for after, says in (("жизненная сила", "of the commentary"), ("Извѣстія", "of the foot"),
+                        ("за диво", "of a paragraph")):
+        got = editorial.add(tmp_path, "1-061", "", after, says, "ed", commit=True)
+        assert got["src"]
+    page = tmp_path / "tei" / "chukchi-1-061.xml"
+    r = tei_html.render(page, notes=editorial.of_page(tmp_path, "1-061"))
+    html = r["html"]
+    para, rest = html.split("твою сердечную", 1)[1].split("</p>", 1)
+    assert "inote" not in para and rest.startswith('<div class="inotes">')
+    assert "“за диво”</span> of a paragraph" in rest
+    assert html.count("of the commentary") == 1 and "of the foot" not in html
+    assert "of the foot" in r["notes"][0]["html"]
+    assert editorial.lost(tmp_path, ["1-061"]) == []
+
+
+@needs_dolt
+def test_a_note_on_the_print_of_a_translated_block_is_placed(tmp_path):
+    _english_with(tmp_path, "What a marvel.")
+    db.create(tmp_path)
+    editorial.add(tmp_path, "1-061", "", "сердечную жизнь", "his soul", "ed", commit=True)
+    assert "“сердечную жизнь”</span> his soul" in _drawn(tmp_path)
+    assert editorial.lost(tmp_path, ["1-061"]) == []
+
+
+@needs_dolt
+def test_a_note_whose_block_is_gone_or_whose_link_is_dead_is_listed(tmp_path):
+    p = text(tmp_path)
+    db.create(tmp_path)
+    editorial.add(tmp_path, "1-061", "", "за диво", "as [[people:koryak]] say", "ed",
+                  commit=True)
+    (link,) = editorial.lost(tmp_path, ["1-061"])
+    assert link["cost"] == "error" and "people:koryak" in link["why"]
+    p.write_text(p.read_text(encoding="utf-8").replace("Что за диво", "Что за чудо"),
+                 encoding="utf-8")
+    assert any("paragraph" in x["why"] for x in editorial.lost(tmp_path, ["1-061"]))
 
 
 def test_a_notes_phrase_is_read_through_entity_markers_and_never_splits_one():
@@ -89,8 +139,12 @@ def test_a_notes_phrase_is_read_through_entity_markers_and_never_splits_one():
 
 def test_a_note_needs_a_phrase_the_english_holds_and_a_voice(tmp_path):
     units = _english_with(tmp_path, "What a marvel.")
-    with pytest.raises(ValueError, match="is not in that unit"):
+    with pytest.raises(ValueError, match="does not have"):
         editorial.add(tmp_path, "1-061", units[0]["src"], "elsewhere", "x", "ed")
+    with pytest.raises(ValueError, match="no block"):
+        editorial.add(tmp_path, "1-061", "", "elsewhere", "x", "ed")
+    with pytest.raises(ValueError, match="say more of them"):
+        editorial.add(tmp_path, "1-061", "", "а", "x", "ed")
     with pytest.raises(ValueError, match="by 'claude'"):
         editorial.add(tmp_path, "1-061", units[0]["src"], "", "x", "claude")
 
@@ -115,15 +169,14 @@ def test_a_notes_links_are_explicit_and_checked(tmp_path):
 
 @needs_dolt
 def test_the_view_sets_each_note_in_its_voice(tmp_path):
-    page = text(tmp_path)
+    text(tmp_path)
     units = english(translation.units(tmp_path, "1-061"))
     units[0]["en"] = nfd("What a marvel ⟦Tr. Rus. «диво».⟧ your heart's life.")
     store(tmp_path, units)
     db.create(tmp_path)
     editorial.add(tmp_path, "1-061", units[0]["src"], "your heart's life",
                   "autumn", "ed", commit=True)
-    html = tei_html.render(page, translations=translation.lookup_noted(
-        tmp_path, "1-061"))["html"]
+    html = _drawn(tmp_path)
     assert '<span class="inote tn"' in html and '<span class="inote-who">Tr.</span>' in html
     assert ('<span class="inote-lemma">“your heart&#x27;s life”</span> autumn</span>'
             in html)
@@ -131,3 +184,19 @@ def test_the_view_sets_each_note_in_its_voice(tmp_path):
     # After the paragraph, never inside it: the English reads unbroken.
     para, rest = html.split('lang="en">', 1)[1].split("</p>", 1)
     assert "inote" not in para and rest.lstrip().startswith('<div class="inotes">')
+
+
+def test_a_note_follows_a_paragraph_the_page_turn_cut(monkeypatch):
+    """Below the whole of it, never between its halves nor above it."""
+    from harness.web import edition as view
+    note = '<div class="inotes"><p>{}</p></div>'
+
+    def leaf(ref, html):
+        return {"kind": "text", "ref": ref, "folio": "", "href": "", "doc": {"ok": True, "html": html}}
+    monkeypatch.setattr(view, "_chapter_macro", lambda: type("M", (), {
+        "leafmark": staticmethod(lambda leaf: "<a class='leaf'></a>")}))
+    got = view._chapter_body([
+        leaf("1-001", "<p>He went</p>" + note.format("first")),
+        leaf("1-002", '<p class="opens-continued">home.</p>' + note.format("second") + "<p>Next.</p>")])
+    said = re.sub(r"<[^>]+>", " ", got).split()
+    assert said == ["He", "went", "home.", "first", "second", "Next."]
