@@ -304,7 +304,8 @@ the scan as the source and forbids respelling a form to match.
 names *The Chukchee*'s word, judged by what the two mean, and brings its meaning; the
 *Chukchee* card derives the inverse. The English sets a link **confirmed** where the editor
 has approved its row, as `та́ньга` is *Taˊn˙ñɪt*, a Russianization no pair derives, and
-*linked*, at `#llm`, where nobody has. Both go ahead of every rule-made reading.
+*linked*, at `#llm`, where nobody has. Both go ahead of every rule-made reading. A spelling
+names only its word, so it is linked as that is (`stores.linked`): `кэ́lэ` is `Кэ́lє`, *keˊlᴇ*.
 
 **The English shows every form's counterpart, by rule** (the editor,
 2026-12-23). After a Chukchi form's first occurrence on a page, the English

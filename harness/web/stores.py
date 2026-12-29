@@ -8,6 +8,7 @@ name every file that can change the answer (`test_stores_keys.py`).
 """
 from __future__ import annotations
 
+from collections.abc import Collection
 from functools import cache, lru_cache
 from html import escape
 from pathlib import Path
@@ -892,13 +893,22 @@ def _counterparts(root: Path):
 
 
 
-def linked(root: Path, book: str) -> tuple[dict[str, str], dict[str, str]]:
+def linked(root: Path, book: str, printed: Collection[str] = ()
+           ) -> tuple[dict[str, str], dict[str, str]]:
     """Which word of `book` each form here is, as the dictionary's `same_as` has it: those
-    whose row the editor has approved, and the rest."""
+    whose row the editor has approved, and the rest. A spelling is linked as its word is,
+    with its own first letter, large or small, where `printed`, the book's forms, has that."""
     out: tuple[dict[str, str], dict[str, str]] = {}, {}
-    for f, m in dictionary(root).items():
-        if m.there and m.there.book == book:
-            out[not m.approved][f] = m.there.form
+    rows = dictionary(root)
+    for f, m in rows.items():
+        head = m if m.there or m.tags else rows.get(m.word)
+        if head is None or not head.there or head.there.book != book:
+            continue
+        there = head.there.form
+        if head is not m:
+            first = there[:1].upper() if f[:1].isupper() else there[:1].lower()
+            there = first + there[1:] if first + there[1:] in printed else there
+        out[not (m.approved and head.approved)][f] = there
     return out
 
 
@@ -913,7 +923,7 @@ def _counterparts_once(root: str, _table: int, _links: bytes):
     t = counterpart.table(r)
     oidx = counterpart.other_index(r, t)
     other = t.other_root(r)
-    links, said = linked(r, layout.stem(other))
+    links, said = linked(r, layout.stem(other), oidx["forms"])
     cards = _known(other)
     base = layout.site_base(other)
 

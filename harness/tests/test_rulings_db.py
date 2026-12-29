@@ -963,6 +963,22 @@ def test_the_editors_link_to_the_other_book_is_told_from_a_models(pair):
     assert web.linked(other, "chukchi") == (kele, {})
 
 
+def test_a_spelling_is_linked_as_its_word_is(pair):
+    """Its row says only which word it is of; a form that is something of its word, a plural,
+    is not that word."""
+    from harness.web import stores as web
+    _book, other = pair
+    link = {nfd("keˊlet"): nfd("keˊlet")}
+    assert add(other, THERE + "| ke'let | | | chukchi:ke'let | | | |\n"
+               "| Ke'let | ke'let | | | | | |") == 0
+    db.write(other, {"dictionary": [{"form": nfd("keˊletti"), "word": nfd("keˊlet"),
+                                     "tags": "plural"}]}, A)
+    capital = nfd("Keˊlet")
+    assert web.linked(other, "chukchi") == ({}, link | {capital: nfd("keˊlet")})
+    # With its own first letter, where the other book prints it so.
+    assert web.linked(other, "chukchi", {capital}) == ({}, link | {capital: capital})
+
+
 THERE = "| form | word | tags | same_as | gloss | description | note |\n"
 
 
