@@ -160,6 +160,28 @@ def pages(doc, known: set[str],
     return out
 
 
+def _is_title(n) -> bool:
+    return isinstance(n, dict) and (n["t"] in ("h1", "h2", "h3", "h4") or "notes" in n["c"])
+
+
+def level(n: dict, opposite: list[tuple[str, float | None]]) -> None:
+    """Tells each heading of an English page how far down its own stands `opposite`. **Where
+    the English has fewer**, a Chukchi title it leaves out, those that read alike are paired
+    from the top and the rest from the foot."""
+    ours = [k for k in n["k"] if _is_title(k)]
+    alike = 0
+    for k, (words, _) in zip(ours, opposite, strict=False):
+        if own._said(k).split() != words.split():
+            break
+        alike += 1
+    rest = len(ours) - alike
+    if len(opposite) < len(ours):
+        return
+    for k, (_, y) in zip(ours, [*opposite[:alike], *opposite[len(opposite) - rest:]], strict=True):
+        if y is not None:
+            k["y"] = y
+
+
 def _spelled(n: dict, more: dict[str, str]) -> None:
     """With each word's other spelling after it, where it first stands."""
     kids = []

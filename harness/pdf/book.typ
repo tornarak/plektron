@@ -306,19 +306,36 @@
     set par(justify: true, leading: .54em, spacing: .54em, first-line-indent: 1.4em)
     some.map(node.with("english", false)).join()
   })
+  // What stands under each heading that has one opposite, and what is over the first.
+  let parts = ()
+  for k in text-of {
+    if parts.len() == 0 or "y" in k { parts.push((k.at("y", default: none), ())) }
+    parts.last().at(1).push(k)
+  }
   at(l.left, l.top, context {
     let room = (l.foot - l.top) * 1pt
-    let tall(size) = {
-      let foot = if notes.len() > 0 { measure(sized(size - 1, notes)).height + 14pt } else { 0pt }
-      measure(sized(size, text-of)).height + foot
-    }
+    let high(size) = parts.map(((_, some)) => measure(sized(size, some)).height)
+    let under(size) = if notes.len() > 0 { measure(sized(size - 1, notes)).height + 14pt } else { 0pt }
+    let gap(size) = size * 1.1pt
+    let tall(size) = high(size).sum(default: 0pt) + gap(size) * calc.max(0, parts.len() - 1) + under(size)
     let sizes = (10, 9.75, 9.5, 9.25, 9)
     let size = sizes.find(s => tall(s) <= room)
     if size == none { [#metadata((l.ref, calc.round(tall(9) / room, digits: 2)))<full>] }
     if size == none { size = 9 }
     if size < 10 { [#metadata((l.ref, size))<small>] }
     box(width: w, height: room, {
-      place(top + left, sized(size, text-of))
+      // Each heading level with its own, or as near as what is over and under it allows.
+      let highs = high(size)
+      let capital = measure(text(size: size * 1.08pt, bottom-edge: "baseline")[H]).height
+      let down = 0pt
+      for (i, (y, some)) in parts.enumerate() {
+        if y != none {
+          let rest = highs.slice(i).sum() + gap(size) * (parts.len() - 1 - i) + under(size)
+          down = calc.max(down, calc.min((y - l.top) * 1pt - capital, room - rest))
+        }
+        place(top + left, dy: down, sized(size, some))
+        down += highs.at(i) + gap(size)
+      }
       if notes.len() > 0 {
         place(bottom + left, block(width: w, stack(spacing: 7pt,
           line(length: 60pt, stroke: .5pt), sized(size - 1, notes))))

@@ -11,8 +11,8 @@ from __future__ import annotations
 import re
 from itertools import groupby
 
-from .place import _baseline, _zone
-from .stream import Text
+from .place import Line, _baseline, _zone
+from .stream import GAPS, Text
 
 #: The zones `ready` makes, which no store has.
 NUMBER, GAP = "Printed-Number", "Printed-Gap"
@@ -138,6 +138,22 @@ def _closed(recs: list[dict], gaps: list[tuple[str, str, str]], ref: str) -> lis
             if due is not None and not _zone(r, "RunningTitle"):
                 by, due = _baseline(r) - due, None
             out.append(_up(r, by) if by and _zone(r, "Main") else r)
+    return out
+
+
+def levels(text: Text, ref: str, lines: list[Line]) -> list[float | None]:
+    """How far down the page each of the leaf's headings has its first line. None for one the
+    print has no line of."""
+    def bare(words: str) -> str:
+        return "".join(c for c in words if c not in GAPS)
+    rows = [(bare(ln.text), ln.y) for ln in sorted(lines, key=lambda ln: ln.y)
+            if ln.kind not in ("number", "folio", "gap")]
+    out, at = [], 0
+    for title in map(bare, text.titles.get(ref, [])):
+        i = next((i for i in range(at, len(rows)) if rows[i][0] and title.startswith(rows[i][0])),
+                 None)
+        out.append(None if i is None else rows[i][1])
+        at = at if i is None else i + 1
     return out
 
 

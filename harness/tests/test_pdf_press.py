@@ -439,3 +439,33 @@ def test_a_lost_accent_is_still_a_fault(typeset):
 def test_a_glyph_is_found_however_its_number_is_written():
     shown = rb" 9 Tf 1 0 0 -1 0 0 Tm[<0097>67.38(\000w)-8(\000\)\000\177)]TJ"
     assert press._glyphs(shown) == [0x97, 0x77, 0x29, 0x7f]
+
+
+def _english(blocks, foot: float = 760) -> dict:
+    return {"kind": "english", "ref": "en-1-044", "ids": [], "starts": [], "over": [],
+            "left": 106, "right": 468, "top": 98, "foot": foot, "node": {
+                "t": "div", "c": [], "k": [{"t": t, "c": [], "k": [words]} | (
+                    {"y": y} if y else {}) for t, words, y in blocks]}}
+
+
+def _baselines(made) -> dict[str, float]:
+    with pymupdf.open(stream=made.pdf) as doc:
+        return {ln["spans"][0]["text"].strip(): round(ln["spans"][0]["origin"][1], 1)
+                for b in doc[2].get_text("dict", flags=0)["blocks"] for ln in b["lines"]}
+
+
+def test_an_english_heading_stands_level_with_the_one_opposite(typeset):
+    said = _baselines(typeset(_book(_english([
+        ("h2", "One", 150), ("p", "Some words.", 0), ("h2", "Two", 400), ("h2", "Three", 405),
+        ("p", "More words.", 0)]))))
+    assert abs(said["One"] - 150) < .3 and abs(said["Two"] - 400) < .3
+    # Nearer than two headings can stand: the second is under the first.
+    assert 412 < said["Three"] < 425 < said["More words."]
+
+
+def test_an_english_heading_goes_up_when_what_follows_has_no_room(typeset):
+    made = typeset(_book(_english([("p", "Some words.", 0), ("h2", "Two", 300)] + [
+        ("p", f"Line {i}.", 0) for i in range(8)], foot=330)))
+    said = _baselines(made)
+    assert not made.full and not made.small
+    assert said["Some words."] < said["Two"] < 300 and said["Line 7."] <= 330

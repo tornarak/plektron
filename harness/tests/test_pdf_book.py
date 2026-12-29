@@ -262,3 +262,19 @@ def test_opposite_a_contents_stands_the_contents_in_english():
     made = _made(_doc(), english=english, rows=rows)
     assert [(n["ref"], n["title"], len(n["body"])) for n in made["leaves"] if n["kind"] == "list"
             ] == [("1-001", "CONTENTS.", 3), ("en-1-001", "CONTENTS.", 3)]
+
+
+def test_an_english_heading_is_told_where_its_own_stands():
+    english = _doc()
+    for picture in list(english.iter(f"{back.T}figure")):
+        picture.getparent().remove(picture)
+    ours, theirs = _doc(), english
+    for doc in (ours, theirs):
+        section = doc.find(f".//{back.T}div[@type='section']")
+        section.insert(0, etree.fromstring(f'<head xmlns="{back.TEI_NS}">Of the people.</head>'))
+    leaves = LEAVES | {"1-044": [*LEAVES["1-044"][:1], _rec(5, "Of the people."),
+                                 LEAVES["1-044"][1] | {"baseline": "366 900 2146 900"}]}
+    made = _made(ours, leaves, english=theirs)
+    line, = [ln for ln in _leaf(made, "1-044")["lines"] if said(ln["runs"]) == "Of the people."]
+    head, = [k for k in _leaf(made, "en-1-044")["node"]["k"] if k["t"].startswith("h")]
+    assert head["y"] == line["y"]

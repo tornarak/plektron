@@ -286,6 +286,8 @@ def document(doc, leaves: dict[str, list[dict]], shown: dict[str, list[Shown]],
     for level, name, ident in contents(ours):
         starts.setdefault(on.get(ident, ident), []).append([level, name])
 
+    levels: dict[str, list[tuple[str, float | None]]] = {}
+
     def page(ref: str) -> dict:
         here = shown.get(ref, [])
         if ref in leaves:
@@ -294,8 +296,11 @@ def document(doc, leaves: dict[str, list[dict]], shown: dict[str, list[Shown]],
                 head = Head(title, *heads[ref], said.n.get(ref, ""))
                 if shape.heads:
                     head = Head("", "", prints.section(leaves[ref]), said.n.get(ref, ""))
-            return sheet.leaf(place(ref, leaves[ref], tops[ref], measure, shape), text, head, here,
-                              marks.get(ref, []))
+            set_out = place(ref, leaves[ref], tops[ref], measure, shape)
+            if english is not None:
+                levels[ref] = list(zip(text.titles.get(ref, []),
+                                       prints.levels(text, ref, set_out.lines), strict=True))
+            return sheet.leaf(set_out, text, head, here, marks.get(ref, []))
         if said.kind[ref] == "plate" and here:
             return sheet.plate(text, ref, here, (
                 _series(book["series"]),
@@ -323,7 +328,7 @@ def document(doc, leaves: dict[str, list[dict]], shown: dict[str, list[Shown]],
         known = {i for ids in said.ids.values() for i in ids} | {
             f"leaf-{ref}" for ref in said.order} | {
             el.get(XML_ID) for p in parts for el in p.el.iter() if name_of(el) and el.get(XML_ID)}
-        opposite = _opposite(english, known, said, shape, rows, beside)
+        opposite = _opposite(english, known, said, shape, rows, beside, levels)
         pages = [p for one in pages for p in (one, opposite[one["ref"]])]
     return {
         "page": shape.page, "face": shape.face, "spare": shape.spare, "facing": english is not None,
@@ -348,7 +353,8 @@ def _halves(doc) -> dict[str, dict]:
     return out
 
 
-def _opposite(english, known: set[str], said: _Leaves, shape: Shape, rows, beside) -> dict[str, dict]:
+def _opposite(english, known: set[str], said: _Leaves, shape: Shape, rows, beside,
+              levels: dict[str, list[tuple[str, float | None]]]) -> dict[str, dict]:
     """What stands opposite each leaf: its English, or the English of its printed list."""
     pages, there = facing.pages(english, known, beside), _Leaves(english)
     halves = _halves(english)
@@ -362,6 +368,7 @@ def _opposite(english, known: set[str], said: _Leaves, shape: Shape, rows, besid
         elif ref in halves:
             out[ref] = one | halves[ref]
         elif pages[ref]["k"]:
+            facing.level(pages[ref], levels.get(ref, []))
             chapter, section = heads[ref]
             over = [sheet._over(at, shape.head, size, words) for at, words, size in (
                 ("middle", section or chapter, 9.5), ("right", said.n.get(ref, ""), 11))]

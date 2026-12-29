@@ -130,3 +130,17 @@ def test_what_the_text_says_is_a_note_is_in_the_smaller_type_however_far_apart_i
         "1 (стр. 4). умкы", "Что же, если"))))
     assert [ln.kind for ln in _place(recs).lines] == ["body", *["table"] * 4, "body"]
     assert not any(c.label for c in text.line("1-058", "Примѣчанія къ № 1."))
+
+
+def test_each_heading_is_found_at_its_first_printed_line():
+    text = _text(
+        "<head>1.</head><head>Ка́а</head><head>Заговоръ о дѣланіи. Бычачій заговоръ.</head>"
+        '<p>Что за диво! <lb n="1"/>Что</p><p><label type="notes">Примѣчанія къ № 1.</label></p>'
+        "</div><div><head>2.</head><head>Ка́а</head><head>Нѣтъ</head>")
+    recs = _ready(text, *(_rec(words, 400 + 70 * i) for i, words in enumerate((
+        "1.", "Ка́а", "Заговоръ о дѣланіи.", "Бычачій заговоръ.", "Что за диво!", "1 Что",
+        "Примѣчанія къ № 1.", "2.", "Ка́а"))))
+    lines = _place(recs).lines
+    at = {i: ln.y for i, ln in enumerate(sorted(
+        (ln for ln in lines if ln.kind != "number"), key=lambda ln: ln.y))}
+    assert prints.levels(text, "1-058", lines) == [at[0], at[1], at[2], at[6], at[7], at[8], None]

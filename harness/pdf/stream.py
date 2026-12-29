@@ -91,6 +91,8 @@ class Text:
         #: what, and why.
         self.numbers: dict[str, list[str]] = {}
         self.gaps: dict[str, list[tuple[str, str, str]]] = {}
+        #: Each heading's words, and those over a text's notes, in the order they stand in.
+        self.titles: dict[str, list[str]] = {}
         self._leaf, self._cells = "", 0
         text = doc.find(_T + "text")
         for home in (text.find(_T + "front"), text.find(_T + "body")):
@@ -138,6 +140,8 @@ class Text:
         if name == "head" and el.get("type") == "supplied":
             self._heads.setdefault(self._leaf, []).append(_said(el))
             return
+        if name == "head" or el.get("type") == "notes":
+            self.titles.setdefault(self._leaf, []).append(_said(el))
         if name == "note":
             if el.get("type") in ("notice", "supplement"):
                 return
