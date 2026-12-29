@@ -1164,9 +1164,14 @@ def _header(root: Path):
     return head
 
 
-def _contents(toc: list[dict], title: str, lang: str, ids: set[str]):
-    """The book's Contents as a list, each entry pointing at its division."""
+def _contents(toc: list[dict], title: str, lang: str, ids: set[str], marks: dict[str, object],
+              folios: dict[str, str]):
+    """The book's Contents as a list, each entry pointing at its division. **Its leaves'
+    page marks (`marks`, by leaf) move into it**, as the other printed lists' do."""
     div = _make("div", type="contents", id="contents")
+    waiting = sorted(marks)
+    if waiting:
+        _move_mark(marks[waiting.pop(0)], div, folios)
     div.append(_make("head", title))
     top = _make("list")
     div.append(top)
@@ -1187,8 +1192,12 @@ def _contents(toc: list[dict], title: str, lang: str, ids: set[str]):
             item.append(_make("ref", _title(e, lang), target=f"#{e['id']}"))
         else:
             item.text = _title(e, lang)
+        while waiting and e.get("ref") and waiting[0] <= norm_ref(e["ref"]):
+            _move_mark(marks[waiting.pop(0)], into, folios)
         into.append(item)
         stack.append((depth, item))
+    for ref in waiting:
+        _move_mark(marks[ref], top, folios)
     return div
 
 
@@ -1250,24 +1259,41 @@ def _authority(e: dict, entry: str):
 
 def _alphabet(run: dict, root: Path) -> tuple[list, list, list]:
     """`(what stands before the table, its rows with the leaf of each, what stands after)`:
-    the key this book prints. The store has another volume's beside it, and what a sort is
-    worth is the edition's to say, as is a gloss the page does not print (`unprinted`)."""
-    from . import alphabet
+    the key this book prints, and beside each sign the edition's IPA, by rule (`#mz`): what
+    Bogoras's account comes to, and what a current description calls the sound. Signs one
+    line explains together have a row each, but for those with no value. The store has
+    another volume's key too, and glosses the page does not print (`unprinted`)."""
+    from . import alphabet, ipa
     doc = alphabet.load(root)
     ours = {k["id"]: k for k in doc["keys"] if not k.get("external")}
     lead = [_make("p", _nfd(k["opening"])) for k in ours.values() if k.get("opening")]
+    worth = {_nfd(s): f"[{out}]" + (f" ~ [{alt}]" if alt else "")
+             for s, out, _grade, alt in ipa.RULES if any(map(str.isalpha, out))}
+    today = {_nfd(s): f"/{said}/" for s, (said, _note) in ipa.MODERN.items() if said}
+
+    def row(*cells: str, **how):
+        el = _make("row", **how)
+        for i, c in enumerate(cells):
+            el.append(_make("cell", _nfd(c), role="" if i or how else "label",
+                            resp="#mz" if i in (1, 2) and not how else ""))
+        return el
+
     rows, seen = [], set()
     for e in doc["sorts"]:
+        sign = _nfd(e["sort"])
         for g in e["glosses"]:
             group = (e["sort"], *(g.get("shared_with") or ()))
+            if sign in worth:
+                group = (e["sort"],)
             if (g["key"] not in ours or g.get("unprinted")
                     or (frozenset(group), g["text"]) in seen):
                 continue
             seen.add((frozenset(group), g["text"]))
-            row = _make("row")
-            row.append(_make("cell", _nfd(", ".join(group)), role="label"))
-            row.append(_make("cell", _nfd(g["text"])))
-            rows.append((e["ref"], row))
+            if not rows:
+                rows.append((e["ref"], row("Sign", "His sound", "Today", "In his words",
+                                           role="label")))
+            rows.append((e["ref"], row(", ".join(group), worth.get(sign, "—"),
+                                       today.get(sign, "—"), g["text"])))
     tail = [_make("p", _nfd(r["text"])) for r in doc["rules"] if r["key"] in ours]
     return lead, rows, tail
 
@@ -1309,8 +1335,7 @@ def printed_lists(text, root: Path, to: targets.Targets, store: dict,
             if source.get("closing_note"):
                 tail = [_make("p", _nfd(source["closing_note"]))]
         marks = {p.get(_ID): p for p in text.iter(_T + "pb")}
-        folios = source.get("printed_folios") or []
-        folios = dict(zip(refs, folios, strict=True)) if len(folios) == len(refs) else {}
+        folios = _folios(refs, source)
         div = _make("div", type=LISTS[kind], id=run.get("toc_id") or run["id"])
         div.append(_make("head", run.get("title") or LISTS[kind].capitalize()))
         first = marks.get(targets.leaf_id(refs[0]))
@@ -1335,13 +1360,20 @@ def printed_lists(text, root: Path, to: targets.Targets, store: dict,
         for ref in waiting:
             if (pb := marks.get(targets.leaf_id(ref))) is not None:
                 _move_mark(pb, box, folios)
-        if lead and _name(box[0]) == "pb":
-            lead.insert(0, box[0])
+        # Before the heading, which is on that leaf, or the division would open a leaf early.
+        if len(box) and _name(box[0]) == "pb":
+            div.insert(0, box[0])
         div.extend([*lead, box, *tail])
         for kid in div:
             kid.tail = "\n"
         div.tail = "\n"
     return named
+
+
+def _folios(refs: list[str], source: dict) -> dict[str, str]:
+    """The page number each leaf of a list prints, where its store has one for each."""
+    said = source.get("printed_folios") or []
+    return dict(zip(refs, said, strict=True)) if len(said) == len(refs) else {}
 
 
 def _move_mark(pb, into, folios: dict[str, str]) -> None:
@@ -1473,10 +1505,15 @@ def build(root: Path, tick: Callable | None = None) -> Book:
     cited = printed_lists(text, root, pages.to, store, problems)
     run = next((r for r in apparatus.load_runs(root) if r.get("kind") == "toc"), None)
     if run is not None and toc:
-        listed = _contents(toc, run.get("title") or "Contents", lang,
-                           set(text.xpath("//@xml:id")))
-        at = next((p for p in front if p.get(_ID) == targets.leaf_id(run["refs"][0])), None)
-        front.insert(0 if at is None else front.index(at) + 1, listed)
+        refs = [norm_ref(r) for r in run["refs"]]
+        on = {p.get(_ID): p for p in front if _name(p) == "pb"}
+        marks = {r: on[targets.leaf_id(r)] for r in refs if targets.leaf_id(r) in on}
+        ids, place = set(text.xpath("//@xml:id")), 0
+        if marks:
+            place = front.index(marks[min(marks)])
+        source = apparatus.store_for(run, root).get("source") or {}
+        front.insert(place, _contents(toc, run.get("title") or "Contents", lang, ids, marks,
+                                      _folios(refs, source)))
     doc = etree.Element(_T + "TEI", nsmap={None: TEI_NS})
     doc.append(_header(root))
     notes_on = annotations.renderable(annotations.load(root))
