@@ -89,7 +89,7 @@ master that is already stamped.
 
 **Exit codes.** `0` clean · `1` a documented gate failed · `2` usage error or a
 caught exception. Measurement never gates: `zones check --store mz`, `train
-score`, `train diff zones`, `zones paragraphs`, everything under `find`, `reading
+score`, `train diff zones`, `zones paragraphs`, `apparatus toc`, `folio` and `authority`, `reading
 counts` and `edition ipa` always exit 0.
 
 **A closed set is written `{a,b,c}`, and the gate reads it.** One spelling, on
@@ -276,7 +276,7 @@ is for, and which of its commands to run by hand and which with agents, is
 | 9. The page | `tei` |
 | 10. English | `translation` |
 | 11. The edition | `edition`, `issue`, `site` |
-| At any step | `corpus`, `find`, `views`, `train`, `agents`, `verbs` |
+| At any step | `corpus`, `apparatus`, `views`, `train`, `agents`, `verbs` |
 
 ---
 
@@ -610,6 +610,18 @@ put new text on the same lines but never new lines.
 ```
 --all      every page in scans/ not ruled exempt
 --force    re-import over a page already in mz/ocr/, whatever produced it [off]
+--root --json --toon --pager
+```
+
+### lines pair [REF ...]
+**Does** pairs each master page with its page in a witness copy by the two text layers' words (`witness.PAGE_MIN`, `MARGIN`, `WINDOW`), never by index: copy B of the 1900 *Materials* is cropped differently and scanned two pages twice. A page whose best two candidates lie within `MARGIN` is **named under `ambiguous`, never chosen**, and is settled by the editor in the witness's `map` in `project.json` (`{"1-058": 60}`); a ruled page is taken as given and scored for the record. A page with too few words to pair on is `empty`.
+**Reads** `pdfs/` (the master), the witness's PDF, `project.json`'s `witnesses`.
+**Writes** `data/witness-b.json` (named for the witness's own id) under `--commit`, with the method and the witness PDF's sha256; `--commit` wants `--all`, since the receipt is the whole pairing.
+**Exit** 0 — measurement; an ambiguous or unmatched page is reported, not a failure. 2 for an undeclared witness or a ruling past the PDF's end.
+```
+--witness ID   the witness's id in project.json (required)
+--all          every scan of the text
+--commit       write data/witness-b.json [off]
 --root --json --toon --pager
 ```
 
@@ -1418,18 +1430,6 @@ A row ruled on every line it stands on, or for the whole book, is **kept and fla
 --root --json --toon --pager
 ```
 
-### reading pair [REF ...]
-**Does** pairs each master page with its page in a witness copy by the two text layers' words (`witness.PAGE_MIN`, `MARGIN`, `WINDOW`), never by index: copy B of the 1900 *Materials* is cropped differently and scanned two pages twice. A page whose best two candidates lie within `MARGIN` is **named under `ambiguous`, never chosen**, and is settled by the editor in the witness's `map` in `project.json` (`{"1-058": 60}`); a ruled page is taken as given and scored for the record. A page with too few words to pair on is `empty`.
-**Reads** `pdfs/` (the master), the witness's PDF, `project.json`'s `witnesses`.
-**Writes** `data/witness-b.json` (named for the witness's own id) under `--commit`, with the method and the witness PDF's sha256; `--commit` wants `--all`, since the receipt is the whole pairing.
-**Exit** 0 — measurement; an ambiguous or unmatched page is reported, not a failure. 2 for an undeclared witness or a ruling past the PDF's end.
-```
---witness ID   the witness's id in project.json (required)
---all          every scan of the text
---commit       write data/witness-b.json [off]
---root --json --toon --pager
-```
-
 ### reading witness [REF ...]
 **Does** sets the master's lines (`mz/ocr/`) beside the paired witness page's, aligned by text (`witness.align`, a monotone alignment at `LINE_MIN`), each marked `same`, `spacing` (equal but for spaces — the layers disagree on space before punctuation far more than on a letter), `differ` or `alone`, with `native`: the tokens either copy reads as Tier-1 under the text's keying rules. `b_only` are witness lines with no master match.
 **Reads** `mz/ocr/`, `data/witness-b.json`, the witness's PDF, `config/keying.json`.
@@ -2232,6 +2232,21 @@ What each part of a page is made from. How a rule came to be as it is, with what
 --root --json --toon --pager
 ```
 
+### tei figrefs PP-NNN [PP-NNN ...]
+**Does** every cross-reference the pages print at a picture — `(Plate XXVII, Fig. 3)`, `Fig. 87 represents a knife` — and what became of each: the crop it points at, or which of the three things stopped it. One row per mark, in the order the page prints them.
+**Reads** `tei/`, `gt/fig/`, `gt/zones/`, `edition/loi.json`, `edition/authorities.json`, `edition/runs.json`. **Writes** — **Exit** 0.
+**Note** **the four states are not equally interesting, and only one of them is a worklist.** `a store declined` is the figure track's — a plate `gt/fig/` has not boxed yet, or one where two boxes claim a number — and it clears as the keying proceeds. `another author's` and `outside the book's numbers` are the two guards working: the first is a plate of Nelson's or Schrenck's that `Authorities Quoted` named, refused by reading the prose in front of the numeral; the second is a number the printed List of Illustrations does not carry, this book stopping at Plate XXXV and Fig. 302. **The state to doubt is `link`**: a reference pointing at the wrong picture reads as correct under a caption that fits, and is the one outcome here with no error signal of its own.
+**Note** it goes through the same join `edition serve` renders, deliberately. The join spans three stores and two guards, and a census that re-implemented it would be a second answer to the same question — free to disagree with the served page and to go on disagreeing unnoticed, which is the thing a census exists to prevent.
+**Note** written after a hand sweep found seven references linking to this book's pictures under Nelson's, Hough's and Teit's numbers, each through a shape of citation furniture the guard had never been taught. The defect had been servable for as long as the marks existed, because nothing counted them. `docs/decisions.md` has it whole.
+```
+PP-NNN         a page; several are several pages
+--all          every page the reading view can show
+--refused      only the marks that do not link. The counts are over everything either way, so a filtered listing still says what it is a part of
+--limit N      stop the listing after N rows; the counts are unaffected [all]
+--root --json --toon --pager
+```
+**Emits** `figrefs` (one row per mark: `ref`, `rank`, `prints`, `state`, `points_at`, `why`) and `counts` (one row per state). `points_at` is the `ref/key` handle rather than a URL, so a row can be chased into `gt/fig/` or into `scans/fig-crops/`.
+
 ---
 
 ## translation
@@ -2404,19 +2419,6 @@ OUT            the directory to write the site into
 --root --json --toon --pager
 ```
 
-### edition runs
-**Does** the page-runs the reading view serves as one document instead of a leaf at a time — the printed Contents, List of Illustrations and Authorities Quoted, and each chapter — plus a census of what every leaf outside the transcription tracks was ruled, one row per leaf and per editor's leaf, and everything wrong with the declarations. Six scans of List of Illustrations are one printed list, and serving them as six pages is serving the binding rather than the book. Reports the folio count too: every folio link a run renders goes through the index, and that number says how much of the book the locator can reach at all.
-**Reads** `edition/runs.json` and each run's `source`, `edition/toc.json`, `gt/zones/` split lists, `tei/`, `gt/ocr/`, `edition/page-img/`, `scans/`. **Writes** — **Exit** 0 clean / 1 on a declaration that cannot be true.
-**Note** **a chapter's span is derived, not declared** (`chapters.py`): from the leaf its `<milestone unit="chapter">` stands on in `tei/` to the leaf before the next chapter's, and to a part's last text leaf for the last chapter in it. A leaf carrying text above the head is in both chapters. It is checked for what can be wrong with a derivation rather than a declaration: an opener missing or found twice (`chapter-no-opener`), which also leaves the chapter before it unended (`chapter-no-end`), an opener out of the ToC's order (`chapter-out-of-order`), a head with the next chapter's straight after it, which leaves it no text (`chapter-no-text`), and a chapter claiming a declared run's leaf or id. An underived chapter's leaves stay served one at a time. A derived chapter is served at its name, `/chapter/xii/religious-ideas`, and by number at `/chapter/xii`, and two headings whose titles no ancestor tells apart share no fragment: both keep their toc id and each is a `fragment-collision` error (`docs/edition.md`).
-**Note** the fatal set: a run over a leaf not ruled `apparatus` (`not-apparatus`), a leaf ruled `apparatus` that no run names (`apparatus-not-in-run`), a ref that is no scan, a span that is discontiguous or that two runs both claim, a run that names no leaves (`empty-run`), a `kind` with no renderer, a `toc_id` that names no Contents entry (`unknown-toc-id`) or that two runs claim (`duplicate-toc-id`), a span its own store contradicts, a run leaf the store records no entry for (`unwitnessed-leaf`), two pages claiming one folio **at the same rank**, and an editor's leaf that names no page (`leaf-not-a-page`), is for a page still in the tracks or is a different shape from the scan (>0.5% aspect). A folio two witnesses of *different* rank disagree on is a **warning**: rank resolves it, and the disagreement is usually a misread running title worth seeing rather than a fault.
-**Note** **`apparatus` is checked in both directions, and only one of them used to be.** A run's leaves must be ruled `apparatus` rather than merely be out of the transcription tracks: a plate in a run would render as a list of entries it does not have, and the looser test could not say so, a plate having left the tracks exactly as the Contents did. The other direction is new — the kind promises the leaf's content is held parsed somewhere and the run is what names which store, so a leaf ruled `apparatus` with no run has a promise and no reading behind it, and falls back to a bare scan.
-**Note** `leaf_kinds` is the census — one row per `zones.LEAF_KINDS` member and how many leaves carry it. **Measurement, never a gate**, and it is the frame the rest of the report is read in: a run is a span of `apparatus` leaves, so how many of each kind exist is what says whether the runs cover what they should.
-**Note** `plates_located` is a **measurement and does not gate**: a plate carries no number on its own leaf, so `figures.by_plate` derives it by matching the printed list's abbreviated caption against the keyed under-figure one. What would be wrong is a plate resolving to two leaves, and that resolves to none by construction — the reading view then prints it plain.
-**Note** **three statements of one span, and they are not all checked the same way.** `runs.json`'s `refs` and the store's own `source.refs` must **agree** — both are declarations about the printed section, and a disagreement means one of them is stale. The per-entry `ref` fields are checked in **one direction only: the run demands full presence, and the store may hold more.** Every leaf a run names must carry at least one entry (`unwitnessed-leaf`), because a run declaring a leaf its store says nothing about renders an empty apparatus page and nothing else could report it. An entry naming a leaf **outside** every run is not a fault: Authorities Quoted is an open list, folio 9's asterism admits a work printed anywhere in the book, and the chapter XXIII footnote on `3-146`/`3-147` is a second bibliography of twenty-one numbered works. Gating that direction made the run the store's boundary and forced such a record to drop its `ref` — discarding the leaf it is printed on to satisfy a check about rendering. Nothing is needed to keep it off a leaf: `entries_for` resolves the leaf to a run first and returns `[]` when there is none. A store with no per-entry `ref` **at all** is still reported unrenderable, because `entries_for` has no fallback: a leaf shows what the store says was printed on it, and attributing a whole list to one leaf would be inventing that.
-```
---root --json --toon
-```
-
 ### edition ipa [FORM...]
 **Does** imputes IPA for a keyed native form, by rule. Feeds the pronunciation line and the speaker on a lexicon card in `edition serve`.
 **Reads** `gt/ocr/` (with `--all`). **Writes** — **Exit** 0.
@@ -2432,31 +2434,6 @@ FORM...        a keyed form, NFD or not; several are several rows
 **Note** **five sorts have no row on purpose** — `š`, `ë`, `ṛ`, `ḷ` and plain `g`. Each has a *gloss* in the p. 10 key and no IPA value, and turning "like *a* in *make*" into a symbol is a judgement rather than a lookup. They fall through, are named in `unresolved`, and `--partial` is the worklist. Likewise U+0027, which is both the spirant and the pause mark and which `keying_spec.md` says outright not to propose: it is refused rather than read in one direction for the sake of a complete-looking answer.
 **Note** stress is dropped. U+02CA follows the stressed vowel where IPA's `ˈ` precedes the stressed *syllable*, so placing it needs syllabification and any rule for that is a guess. It still does work on the way out: `au` is one diphthong and `aˊu` is two vowels, because longest match sees the mark between them.
 **Note** nearly every native form resolves completely (1,520 of 1,559 on 2026-12-26). What does not is the bare `g` above, a European name inside a Tier-1 span (`Nordenskiöld`, `Lütke`), a form carrying `ṛ`/`ḷ`/`š`, or one carrying a curly apostrophe — which the Tier-1 ASCII policy forbids and which is a ground-truth defect rather than a gap here.
-
-### edition informants
-**Does** the informant ledger — who each item was taken down from, where and when, one record per printed «Записано отъ …» line — as a census by narrator, and the store's gate.
-**Reads** `edition/informants.json`, `edition/toc.json`, `data/pdf_images.json`, the shared `edition/entities/`. **Writes** — **Exit** 0 clean / 1 on a defect.
-**Note** the fatal set: a record naming an undeclared narrator, a narrator no record names, a `form`, `where.printed` or `year` that does not occur in the record's `printed` line, an item that is no ToC entry, a ref that is no page of the text, two records at one `on_leaf` position, a `where.entity` the encyclopedia lacks, a `resp` outside `#llm`/`#ed`, and an item declared `unattributed` that has a record. **The parse is held to the line because `printed` is the record**: a field that could drift from the line it was read from would be a second, unchecked witness.
-**Note** reported, not fatal: a record printed outside its item's span in the ToC — a misprinted ToC folio, as no. 121's was, or a misplaced item — and an item with neither a record nor an `unattributed` declaration, which is a worklist line.
-**Note** a text with no ledger — a monograph has no narrators — reports an empty census and exits 0.
-```
---root --json --toon
-```
-
-### edition figrefs PP-NNN [PP-NNN ...]
-**Does** every cross-reference the pages print at a picture — `(Plate XXVII, Fig. 3)`, `Fig. 87 represents a knife` — and what became of each: the crop it points at, or which of the three things stopped it. One row per mark, in the order the page prints them.
-**Reads** `tei/`, `gt/fig/`, `gt/zones/`, `edition/loi.json`, `edition/authorities.json`, `edition/runs.json`. **Writes** — **Exit** 0.
-**Note** **the four states are not equally interesting, and only one of them is a worklist.** `a store declined` is the figure track's — a plate `gt/fig/` has not boxed yet, or one where two boxes claim a number — and it clears as the keying proceeds. `another author's` and `outside the book's numbers` are the two guards working: the first is a plate of Nelson's or Schrenck's that `Authorities Quoted` named, refused by reading the prose in front of the numeral; the second is a number the printed List of Illustrations does not carry, this book stopping at Plate XXXV and Fig. 302. **The state to doubt is `link`**: a reference pointing at the wrong picture reads as correct under a caption that fits, and is the one outcome here with no error signal of its own.
-**Note** it goes through the same join `edition serve` renders, deliberately. The join spans three stores and two guards, and a census that re-implemented it would be a second answer to the same question — free to disagree with the served page and to go on disagreeing unnoticed, which is the thing a census exists to prevent.
-**Note** written after a hand sweep found seven references linking to this book's pictures under Nelson's, Hough's and Teit's numbers, each through a shape of citation furniture the guard had never been taught. The defect had been servable for as long as the marks existed, because nothing counted them. `docs/decisions.md` has it whole.
-```
-PP-NNN         a page; several are several pages
---all          every page the reading view can show
---refused      only the marks that do not link. The counts are over everything either way, so a filtered listing still says what it is a part of
---limit N      stop the listing after N rows; the counts are unaffected [all]
---root --json --toon --pager
-```
-**Emits** `figrefs` (one row per mark: `ref`, `rank`, `prints`, `state`, `points_at`, `why`) and `counts` (one row per state). `points_at` is the `ref/key` handle rather than a URL, so a row can be chased into `gt/fig/` or into `scans/fig-crops/`.
 
 ---
 
@@ -2714,12 +2691,15 @@ STORE         gt/ocr, gt/fig, gt/zones, gt/lines, mz/ocr, mz/fig, mz/zones — o
 
 ---
 
-## find
+## apparatus
 
-Apparatus lookups. Every one returns candidates a human then reads; none
-resolves anything, and no hit is a legitimate outcome.
+What the book prints about itself, and the stores that hold it: the Contents, the
+Authorities Quoted, the leaves its lists stand on, who told each tale. `toc`, `folio` and
+`authority` look something up: each returns candidates a human then reads, none resolves
+anything, and no hit is a legitimate outcome. `runs` and `informants` are the gates on two
+of the stores.
 
-### find toc QUERY
+### apparatus toc QUERY
 **Does** ToC entries whose title matches a heading read off the page (word-set match).
 **Reads** `edition/toc.json`. **Writes** — **Exit** 0.
 ```
@@ -2727,7 +2707,7 @@ resolves anything, and no hit is a legitimate outcome.
 --root --json --toon --pager
 ```
 
-### find folio N
+### apparatus folio N
 **Does** ToC entries near a *known* folio — for once the printed folio has been read, not a substitute for `toc_window`'s prediction.
 **Reads** `edition/toc.json`. **Writes** — **Exit** 0.
 ```
@@ -2735,7 +2715,7 @@ resolves anything, and no hit is a legitimate outcome.
 --root --json --toon --pager
 ```
 
-### find authority [QUERY...]
+### apparatus authority [QUERY...]
 **Does** works matching a citation read in the body — siglum, bare name in prose, title, or a string off the printed entry. Every match returned and ranked by which field caught it: sigla outnumber the names they share (`docs/apparatus.md` counts them), so a single answer would be manufactured. A footnote form (`Dall, I, p. 375.`) goes in whole; the lifted volume is echoed on stderr, because a silently rewritten query is an unexplainable miss.
 **Several queries pool into one table** with a leading `query` column, and a query that matched nothing gets a row saying so — dropping it would make "no such work" indistinguishable from "I forgot to ask". One query emits exactly what it always did. A page's footnotes name half a dozen works, and asking six times was six turns against a reader's budget. Bare, it lists every record — those printed on folios 3–9 plus the `source.unprinted` ones (`jochelson1905`, and the chapter XXIII footnote bibliography on `3-146`/`3-147`) — which is one small JSON file, not a corpus sweep. The two totals are `docs/apparatus.md`'s, and are the pair most often confused.
 **Reads** `edition/authorities.json`. **Writes** — **Exit** 0.
@@ -2745,6 +2725,29 @@ resolves anything, and no hit is a legitimate outcome.
 --key KEY     one record in full, printed blocks included
 --unlocated   only works with neither doi nor url — the worklist
 --root --json --toon --pager
+```
+
+### apparatus runs
+**Does** the page-runs the reading view serves as one document instead of a leaf at a time — the printed Contents, List of Illustrations and Authorities Quoted, and each chapter — plus a census of what every leaf outside the transcription tracks was ruled, one row per leaf and per editor's leaf, and everything wrong with the declarations. Six scans of List of Illustrations are one printed list, and serving them as six pages is serving the binding rather than the book. Reports the folio count too: every folio link a run renders goes through the index, and that number says how much of the book the locator can reach at all.
+**Reads** `edition/runs.json` and each run's `source`, `edition/toc.json`, `gt/zones/` split lists, `tei/`, `gt/ocr/`, `edition/page-img/`, `scans/`. **Writes** — **Exit** 0 clean / 1 on a declaration that cannot be true.
+**Note** **a chapter's span is derived, not declared** (`chapters.py`): from the leaf its `<milestone unit="chapter">` stands on in `tei/` to the leaf before the next chapter's, and to a part's last text leaf for the last chapter in it. A leaf carrying text above the head is in both chapters. It is checked for what can be wrong with a derivation rather than a declaration: an opener missing or found twice (`chapter-no-opener`), which also leaves the chapter before it unended (`chapter-no-end`), an opener out of the ToC's order (`chapter-out-of-order`), a head with the next chapter's straight after it, which leaves it no text (`chapter-no-text`), and a chapter claiming a declared run's leaf or id. An underived chapter's leaves stay served one at a time. A derived chapter is served at its name, `/chapter/xii/religious-ideas`, and by number at `/chapter/xii`, and two headings whose titles no ancestor tells apart share no fragment: both keep their toc id and each is a `fragment-collision` error (`docs/edition.md`).
+**Note** the fatal set: a run over a leaf not ruled `apparatus` (`not-apparatus`), a leaf ruled `apparatus` that no run names (`apparatus-not-in-run`), a ref that is no scan, a span that is discontiguous or that two runs both claim, a run that names no leaves (`empty-run`), a `kind` with no renderer, a `toc_id` that names no Contents entry (`unknown-toc-id`) or that two runs claim (`duplicate-toc-id`), a span its own store contradicts, a run leaf the store records no entry for (`unwitnessed-leaf`), two pages claiming one folio **at the same rank**, and an editor's leaf that names no page (`leaf-not-a-page`), is for a page still in the tracks or is a different shape from the scan (>0.5% aspect). A folio two witnesses of *different* rank disagree on is a **warning**: rank resolves it, and the disagreement is usually a misread running title worth seeing rather than a fault.
+**Note** **`apparatus` is checked in both directions, and only one of them used to be.** A run's leaves must be ruled `apparatus` rather than merely be out of the transcription tracks: a plate in a run would render as a list of entries it does not have, and the looser test could not say so, a plate having left the tracks exactly as the Contents did. The other direction is new — the kind promises the leaf's content is held parsed somewhere and the run is what names which store, so a leaf ruled `apparatus` with no run has a promise and no reading behind it, and falls back to a bare scan.
+**Note** `leaf_kinds` is the census — one row per `zones.LEAF_KINDS` member and how many leaves carry it. **Measurement, never a gate**, and it is the frame the rest of the report is read in: a run is a span of `apparatus` leaves, so how many of each kind exist is what says whether the runs cover what they should.
+**Note** `plates_located` is a **measurement and does not gate**: a plate carries no number on its own leaf, so `figures.by_plate` derives it by matching the printed list's abbreviated caption against the keyed under-figure one. What would be wrong is a plate resolving to two leaves, and that resolves to none by construction — the reading view then prints it plain.
+**Note** **three statements of one span, and they are not all checked the same way.** `runs.json`'s `refs` and the store's own `source.refs` must **agree** — both are declarations about the printed section, and a disagreement means one of them is stale. The per-entry `ref` fields are checked in **one direction only: the run demands full presence, and the store may hold more.** Every leaf a run names must carry at least one entry (`unwitnessed-leaf`), because a run declaring a leaf its store says nothing about renders an empty apparatus page and nothing else could report it. An entry naming a leaf **outside** every run is not a fault: Authorities Quoted is an open list, folio 9's asterism admits a work printed anywhere in the book, and the chapter XXIII footnote on `3-146`/`3-147` is a second bibliography of twenty-one numbered works. Gating that direction made the run the store's boundary and forced such a record to drop its `ref` — discarding the leaf it is printed on to satisfy a check about rendering. Nothing is needed to keep it off a leaf: `entries_for` resolves the leaf to a run first and returns `[]` when there is none. A store with no per-entry `ref` **at all** is still reported unrenderable, because `entries_for` has no fallback: a leaf shows what the store says was printed on it, and attributing a whole list to one leaf would be inventing that.
+```
+--root --json --toon
+```
+
+### apparatus informants
+**Does** the informant ledger — who each item was taken down from, where and when, one record per printed «Записано отъ …» line — as a census by narrator, and the store's gate.
+**Reads** `edition/informants.json`, `edition/toc.json`, `data/pdf_images.json`, the shared `edition/entities/`. **Writes** — **Exit** 0 clean / 1 on a defect.
+**Note** the fatal set: a record naming an undeclared narrator, a narrator no record names, a `form`, `where.printed` or `year` that does not occur in the record's `printed` line, an item that is no ToC entry, a ref that is no page of the text, two records at one `on_leaf` position, a `where.entity` the encyclopedia lacks, a `resp` outside `#llm`/`#ed`, and an item declared `unattributed` that has a record. **The parse is held to the line because `printed` is the record**: a field that could drift from the line it was read from would be a second, unchecked witness.
+**Note** reported, not fatal: a record printed outside its item's span in the ToC — a misprinted ToC folio, as no. 121's was, or a misplaced item — and an item with neither a record nor an `unattributed` declaration, which is a worklist line.
+**Note** a text with no ledger — a monograph has no narrators — reports an empty census and exits 0.
+```
+--root --json --toon
 ```
 
 ---

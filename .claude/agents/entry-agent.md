@@ -120,7 +120,7 @@ hyphens. **Pick the class with care**; it is in the address of every link.
   and let the description say so. No entry for a genus the book only prints inside a
   species' name.
 - **`source:` is the author and the year**, `source:crantz-1820`, and its `authority` is
-  the key `find authority NAME --root ROOT` prints, blank where that knows no such work, or says the
+  the key `apparatus authority NAME --root ROOT` prints, blank where that knows no such work, or says the
   book has no `authorities.json`: your root is right, the book has no bibliography.
 
 # Its spellings

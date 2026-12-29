@@ -1,4 +1,4 @@
-"""`edition informants`: the informant ledger's gate holds each parse to its line.
+"""`apparatus informants`: the informant ledger's gate holds each parse to its line.
 
 Each test builds the smallest store that can be wrong in one way. The point of
 the gate is that `printed` is the record, so most cases are a field that says

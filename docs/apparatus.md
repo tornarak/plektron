@@ -495,7 +495,7 @@ which is a binding-versus-list discrepancy in the volume and not in the store.
 
 **`figures.by_plate` is what locates a plate**, since nothing on its leaf names
 it: the list's abbreviated caption against the keyed under-figure caption, every
-segment required and exactly one leaf permitted. All 35 resolve; `edition runs`
+segment required and exactly one leaf permitted. All 35 resolve; `apparatus runs`
 reports the count and does not gate on it.
 
 **Computing the leaf from the stated folio was considered and is worse on every
@@ -663,7 +663,7 @@ validator has been enforcing it.
 (printed folios 3–9, ToC `front.authorities-quoted`): **73 works**, one record each,
 keyed with a BibTeX-style moniker (`bogoras1900`, `krause1882`, `nordquist1882a`). The
 third apparatus store alongside `loi.json` and `toc.json`, and apparatus for the same
-reason — reachable without parsing TEI. `find authority` and `entity open` read it.
+reason — reachable without parsing TEI. `apparatus authority` and `entity open` read it.
 
 **73 is the printed count, not the record count.** The store holds **138**, the
 extras being the sixty-five `source.unprinted` records the provision below
@@ -672,10 +672,10 @@ bibliography, and forty-three works the text cites and Authorities Quoted
 does not (Tylor, Westermarck, Crantz and the rest), each keyed from its
 footnote as printed. Which number a sentence wants turns on whether it is about folios
 3–9 or about what a reader returns: `source.count` is 73 and `read_from` is true
-of those alone, while `find authority` bare lists 138. The two have been conflated
+of those alone, while `apparatus authority` bare lists 138. The two have been conflated
 in this file and in `authorities.py` before.
 
-`harness find authority` is the reader. It searches `cited_as`, then `author`, then the
+`harness apparatus authority` is the reader. It searches `cited_as`, then `author`, then the
 titles, then the printed blocks, reports which of those caught each hit, and
 **returns all of them** — 105 sigla over 75 names means a single answer would be
 manufactured, and no hit at all is a legitimate outcome on an open list. It
@@ -736,7 +736,7 @@ renders on no leaf.
 
 **Null `ref` records the absence of a printed block, and nothing else.** It used
 to do double duty: the span gate ran in both directions, so *any* record naming a
-leaf outside the `authorities` run failed `edition runs`, and dropping `ref` was
+leaf outside the `authorities` run failed `apparatus runs`, and dropping `ref` was
 the only way to admit one. That made a record about rendering rather than about
 the print, and it could not express the case that actually arrived — a work
 printed in the book but not in folios 3–9. The gate now runs **one way**: a run

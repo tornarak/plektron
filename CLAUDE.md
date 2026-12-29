@@ -182,7 +182,7 @@ directory: `--root`, else the one the cwd is in.
 
 **Two tiers: a group, then an action** — `scans`, `leaf`, `lines`, `zones`, `reading`, `text`,
 `tei`, `views`, `train`, `ruling`, `entity`, `annotation`, `geo`, `edition`, `issue`,
-`site`, `find`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
+`site`, `apparatus`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
 action what it does.
 
 **`harness/VERBS.md` is the reference** — one entry per action: what it does,

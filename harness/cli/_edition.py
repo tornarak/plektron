@@ -22,8 +22,6 @@ from ._common import (
     group,
     opt,
     out,
-    page_refs,
-    refs_arg,
     say_unread,
 )
 
@@ -87,23 +85,6 @@ def register(cli):
                "the Brill typeface is not installed")
     opt(p, "--out", metavar="FILE", help="where to write it [tei/STEM.pdf]")
 
-    p = action(g, "runs", run_runs, pageable=False,
-               help="the page-runs the reading view serves as one document "
-               "instead of a leaf at a time — the printed Contents, List of "
-               "Illustrations and Authorities Quoted, and each chapter, its span "
-               "derived from the milestones — plus a census of what "
-               "every leaf outside the transcription tracks was ruled, and "
-               "everything wrong with the declarations. Reads and writes "
-               "nothing; exit 1 on a declaration that cannot be true, which is a "
-               "run over a leaf not ruled `apparatus`, a leaf ruled `apparatus` "
-               "that no run names, a span its own store contradicts, a kind "
-               "with no renderer, two pages claiming one folio at one rank, or "
-               "an editor's leaf that is a different leaf. A folio two witnesses "
-               "of *different* rank disagree on is reported, not fatal: rank "
-               "resolves it, and the disagreement is usually a misread running "
-               "title worth seeing")
-
-
     p = action(g, "ipa", run_ipa,
                help="imputed IPA for a keyed native form, as its card shows it. "
                "**The table is a rule "
@@ -125,42 +106,6 @@ def register(cli):
     opt(p, "--partial", is_flag=True,
         help="only the forms that did not resolve, which is the worklist "
              "the table is extended from [off]")
-
-    action(g, "informants", run_informants, pageable=False,
-           help="the informant ledger `edition/informants.json` — who each "
-           "item was taken down from, where and when — as a census by "
-           "narrator, and its gate. Exit 1 when a record names an undeclared "
-           "narrator, a field does not occur in the printed line it was "
-           "parsed from, an item, page or entity does not exist, or a "
-           "narrator has no record. A record outside its item's printed span, "
-           "and an item with neither a record nor an `unattributed` "
-           "declaration, are reported, not fatal. Reads and writes nothing; a "
-           "text with no ledger reports an empty census and exits 0")
-
-    p = action(g, "figrefs", run_figrefs,
-               help="every cross-reference the pages print at a picture — "
-               "`(Plate XXVII, Fig. 3)`, `Fig. 87 represents a knife` — and what "
-               "became of each: the crop it points at, or which of the three "
-               "things stopped it. **The states are not equally interesting.** "
-               "`a store declined` is the figure track's worklist — a plate "
-               "`gt/fig/` has not boxed yet — and clears as the keying "
-               "proceeds. The other two are the guards working: `another "
-               "author's` is a plate of Nelson's or Schrenck's that "
-               "`Authorities Quoted` named, and `outside the book's numbers` is "
-               "a number the printed List of Illustrations does not carry, this "
-               "book stopping at Plate XXXV and Fig. 302. "
-               "**A refusal is the safe outcome and a link is the one to "
-               "doubt**: a reference pointed at the wrong picture reads as "
-               "correct, which is why this exists — seven of them were servable "
-               "until a sweep counted them. Goes through the same join the "
-               "reading view serves, so it cannot report one thing and show "
-               "another. Reads and writes nothing; reports, never gates")
-    refs_arg(p, all_="every page the reading view can show")
-    opt(p, "--refused", is_flag=True,
-        help="only the marks that do not link. The counts are over everything "
-             "either way, so a filtered listing still says what it is a part of")
-    opt(p, "--limit", type=int, default=0, metavar="N",
-        help="stop the listing after N rows; the counts are unaffected [all]")
 
 
 def run_build(a) -> int:
@@ -250,42 +195,6 @@ def run_pdf(a) -> int:
     return 0
 
 
-def run_figrefs(a) -> int:
-    from ..web import stores
-    from ..web.edition import figref_census
-
-    refs = page_refs(a) or stores.text_leaves(a.root)
-    with progress("censusing") as tick:
-        rep = figref_census(a.root, refs, tick=tick)
-    rows = rep["rows"]
-    shown = [r for r in rows if not a.refused or r["state"] != "link"]
-    if a.limit > 0:
-        shown = shown[:a.limit]
-    if shown or a.json:                  # `--json` has the key whether or not it has rows
-        out(a, shown, name="figrefs")
-    # The counts are over every mark, never over what `--refused` or `--limit` listed.
-    out(a, rep["counts"], name="counts", heading=True)
-    print(f"{len(rows)} mark(s) on {rep['pages']} page(s)"
-          + (f", {len(shown)} shown" if len(shown) != len(rows) else ""),
-          file=sys.stderr)
-    return 0
-
-
-def run_informants(a) -> int:
-    from .. import informants
-
-    rep = informants.check(a.root)
-    out(a, rep["census"], name="narrators")
-    if rep["warnings"]:
-        out(a, rep["warnings"], name="warnings", heading=True)
-    if rep["errors"]:
-        out(a, rep["errors"], name="errors", heading=True)
-    print(f"{rep['records']} record(s), {rep['narrators']} narrator(s), "
-          f"{len(rep['errors'])} error(s), {len(rep['warnings'])} warning(s)",
-          file=sys.stderr)
-    return 1 if rep["errors"] else 0
-
-
 def run_ipa(a) -> int:
     if a.every_form:
         with progress("reading the corpus") as tick:
@@ -303,32 +212,6 @@ def run_ipa(a) -> int:
     out(a, [scope], name="scope")
     out(a, rows, name="forms", heading=True)
     return 0
-
-
-def run_runs(a) -> int:
-    from .. import apparatus
-
-    rep = apparatus.check(a.root)
-    out(a, rep["runs"], name="runs")
-    # How many leaves of each kind exist says whether the runs cover what they should.
-    # Measurement, never a gate.
-    out(a, rep["leaf_kinds"], name="leaf_kinds", heading=True)
-    if rep["leaves"]:
-        out(a, rep["leaves"], name="leaves", heading=True)
-    if rep["editor_leaves"]:
-        out(a, rep["editor_leaves"], name="editor_leaves", heading=True)
-    if rep["warnings"]:
-        out(a, rep["warnings"], name="warnings", heading=True)
-    if rep["errors"]:
-        out(a, rep["errors"], name="errors", heading=True)
-    # The folio count says how much of the book the locator, which every folio link a run
-    # renders goes through, can reach.
-    leaves = sum(r["leaves"] for r in rep["leaf_kinds"])
-    print(f"{len(rep['runs'])} run(s), {leaves} leaf/leaves ruled, "
-          f"{rep['folios']} folio(s) witnessed, "
-          f"{len(rep['errors'])} error(s), {len(rep['warnings'])} warning(s)",
-          file=sys.stderr)
-    return 1 if rep["errors"] else 0
 
 
 def run_serve(a) -> int:

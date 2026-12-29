@@ -34,7 +34,7 @@ The text is built by rule, so going round costs a rebuild and no reading.
 
 Training a model is beside the stages, not one of them (`harness train`, the `/train-…`
 skills). So are the commands that serve any stage: `corpus state`, which says how far each
-page has got and what to run next, `find`, `views`, `agents` and `verbs`.
+page has got and what to run next, `apparatus`, `views`, `agents` and `verbs`.
 
 **Between stages:** some pages are opened beside the scan, by the stage's own rules in
 `/take-on-a-volume`. **For a new book, "takes for granted" is the checklist**: each entry is

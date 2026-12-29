@@ -159,11 +159,11 @@ def write(root: Path, wid: str, result: dict) -> Path:
 
 
 def page_of(ref: str, root: Path, wid: str) -> int:
-    """The witness page paired with `ref`, from the receipt `reading pair` wrote."""
+    """The witness page paired with `ref`, from the receipt `lines pair` wrote."""
     ref = norm_ref(ref)
     p = Path(root) / DATA.format(id=wid)
     if not p.exists():
-        raise WitnessError(f"no {p.name}: run `harness reading pair --all` first")
+        raise WitnessError(f"no {p.name}: run `harness lines pair --all` first")
     doc = json.loads(p.read_text(encoding="utf-8"))
     if ref in doc["map"]:
         return doc["map"][ref]
@@ -172,7 +172,7 @@ def page_of(ref: str, root: Path, wid: str) -> int:
             hint = (" — rule it in the witness's `map` in project.json"
                     if why == "ambiguous" else "")
             raise WitnessError(f"{ref}: {why} in {p.name}{hint}")
-    raise WitnessError(f"{ref}: not in {p.name}; re-run `reading pair`")
+    raise WitnessError(f"{ref}: not in {p.name}; re-run `lines pair`")
 
 
 def rows(ref: str, root: Path, wid: str) -> list[str]:

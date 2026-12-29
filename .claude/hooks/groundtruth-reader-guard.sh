@@ -362,7 +362,7 @@ esac
 # The reader's whole legitimate surface, and it is read-only over the stores
 # bar one marker: `claim` is the exception and has to be, since taking a ref off
 # the queue is how the reader learns which page is its own. `corpus normalize`
-# gates the reader's own proposal, and `find` is measurement and always exits 0.
+# gates the reader's own proposal, and `apparatus toc|folio|authority` are lookups that always exit 0.
 #
 # `queue` and `reconcile` are the coordinator's and stay out: a reader that can
 # queue can deal itself a batch, and one that can reconcile is auditing a run it
@@ -416,7 +416,7 @@ esac
 
 READING="claim|calls|sheets|zoom|set|codepoints|lookup$EXTRA"
 KINDS="( (marks|suffixes|digraphs|--json|--toon|--root[ =][^ ]+))+"
-if printf '%s' "$COMMAND" | grep -qE "^uv run harness (lines (list|gaps|numbered)|reading ($READING)|corpus normalize|find [a-z]+|verbs show)( |\$)|^uv run harness reading check [^\"'\\\\]*\$|^uv run harness reading counts$KINDS *\$"; then
+if printf '%s' "$COMMAND" | grep -qE "^uv run harness (lines (list|gaps|numbered)|reading ($READING)|corpus normalize|apparatus (toc|folio|authority)|verbs show)( |\$)|^uv run harness reading check [^\"'\\\\]*\$|^uv run harness reading counts$KINDS *\$"; then
   case "$COMMAND" in
     *--all*)
       echo "Blocked: no --all form of anything; you have exactly one page." >&2
@@ -440,5 +440,5 @@ if printf '%s' "$COMMAND" | grep -qE "^uv run harness (lines (list|gaps|numbered
   allow "$AGENT running a verb from its closed surface, on one page"
 fi
 
-echo "Blocked: Glob answers existence, Read answers content, and the verbs answer everything else — reach for those three before the shell. Your Bash surface is exactly: uv run harness {lines list|gaps|numbered, reading claim|calls|sheets|zoom|lookup|counts|set|codepoints|check, corpus normalize, find *, verbs show}, plus 'ls'/'cat' over review/ and your own memory, and 'echo'. Chain them with '&&' or ';' as much as you like — each segment is checked on its own — but no pipes, redirection or substitution, and no --all. If you want to know what a command does, that is 'verbs show reading zoom', not a Read of the reference. Everything else (restore, review, clean, views, git, python3) is not yours. If a tool you genuinely need is missing from this list, say so in your report rather than working around it." >&2
+echo "Blocked: Glob answers existence, Read answers content, and the verbs answer everything else — reach for those three before the shell. Your Bash surface is exactly: uv run harness {lines list|gaps|numbered, reading claim|calls|sheets|zoom|lookup|counts|set|codepoints|check, corpus normalize, apparatus toc|folio|authority, verbs show}, plus 'ls'/'cat' over review/ and your own memory, and 'echo'. Chain them with '&&' or ';' as much as you like — each segment is checked on its own — but no pipes, redirection or substitution, and no --all. If you want to know what a command does, that is 'verbs show reading zoom', not a Read of the reference. Everything else (restore, review, clean, views, git, python3) is not yours. If a tool you genuinely need is missing from this list, say so in your report rather than working around it." >&2
 exit 2

@@ -186,7 +186,7 @@ STEPS = (
     ("9. The page", ("tei",)),
     ("10. English", ("translation",)),
     ("11. The edition", ("edition", "issue", "site")),
-    ("At any step", ("corpus", "find", "views", "train", "agents", "verbs")),
+    ("At any step", ("corpus", "apparatus", "views", "train", "agents", "verbs")),
 )
 
 
@@ -565,9 +565,9 @@ RENAMED_VERBS = {
     "clean": "reading accept REF",
     "proposal-check": "reading check REF  (--set/--fix/--replace are now `reading set`, "
                       "--codepoints `reading codepoints`)",
-    "toc-search": "find toc QUERY",
-    "toc-near": "find folio N",
-    "authority": "find authority QUERY",
+    "toc-search": "apparatus toc QUERY",
+    "toc-near": "apparatus folio N",
+    "authority": "apparatus authority QUERY",
     "figures": "leaf check --all",
     "normalize": "corpus normalize  (--convert is now --commit)",
 }
@@ -675,7 +675,8 @@ RENAMED_ACTIONS = {
     ("ocr", "predict"): "lines predict",
     ("ocr", "import"): "lines import",
     ("ocr", "pages"): "corpus state --all  (its `ocr` and `stage` columns)",
-    ("ocr", "pair"): "reading pair",
+    ("ocr", "pair"): "lines pair",
+    ("reading", "pair"): "lines pair",
     ("reading", "gaps"): "lines gaps",
     ("reading", "numbered"): "lines numbered",
     ("reading", "split"): "lines split",
@@ -714,6 +715,13 @@ RENAMED_ACTIONS = {
     ("lexicon", "suffixes"): "reading counts suffixes",
     ("lexicon", "digraphs"): "reading counts digraphs",
     ("agents", "sync"): "reading sync",
+    # What the book prints about itself, one group since 2026-12-29.
+    ("find", "toc"): "apparatus toc",
+    ("find", "folio"): "apparatus folio",
+    ("find", "authority"): "apparatus authority",
+    ("edition", "runs"): "apparatus runs",
+    ("edition", "informants"): "apparatus informants",
+    ("edition", "figrefs"): "tei figrefs",
     ("tei", "context"): "reading context",
     # The commands over the rulings, one group since 2026-12-27.
     ("tei", "blocks"): "ruling open --kind band",

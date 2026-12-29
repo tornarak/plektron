@@ -523,7 +523,7 @@ scan order is the binding's; the Contents' order is the book's. A division is
 placed by a run that declares it — a chapter run's `toc_id` is its milestone; a
 declared run's is the editor's own word in `edition/runs.json`, which is how
 *Authorities Quoted* and *Alphabet* merge with the stores that render them, and
-`edition runs` fails on a `toc_id` that names no entry or that two runs claim —
+`apparatus runs` fails on a `toc_id` that names no entry or that two runs claim —
 or, where no run does, by the one leaf a milestone opens it on, or else by the
 folio index: the served leaf that prints its `page_start`, which is what puts
 *Introductory* on `1-021`. Nothing is matched
@@ -560,7 +560,7 @@ reading behind it and the page falls back to a bare scan.
 Six scans of List of Illustrations are **one printed list**, so the unit the view
 serves is the **run**: an ordered contiguous span of scans presented as one
 document. `edition/runs.json` declares them — `{id, kind, title, refs, source}` —
-`harness/apparatus.py` reads them, and `edition runs` is the gate.
+`harness/apparatus.py` reads them, and `apparatus runs` is the gate.
 
 **Every leaf of a run redirects into it**, the first included, so a run has one
 canonical URL rather than a head that renders and interior leaves that bounce.
@@ -722,7 +722,7 @@ group climbs one ancestor together, prefixing its title slug — `reindeer-races
 and `maritime-races` — and a chapter's slug carries its roman, so twins in two
 chapters always part: `iii-trade-anui-fair` and `trade-anui-fair`, whose parents
 are both titled *Trade*. What no ancestor parts keeps its toc id and is an
-`edition runs` error, `fragment-collision`. Neither text's ToC has one.
+`apparatus runs` error, `fragment-collision`. Neither text's ToC has one.
 
 **A printed number leads the address**, as a chapter's roman does. The 1900
 *Materials* numbers its 168 items and titles dozens of them only «Сказка.» or
@@ -753,7 +753,7 @@ scan linked, never closed over and never a reason to refuse the chapter.
 
 **Nothing is derived past a hole.** An opener missing or found twice leaves that
 chapter underived and the one before it too, since its end is the missing start;
-`edition runs` reports both, and their leaves stay served one at a time. A span
+`apparatus runs` reports both, and their leaves stay served one at a time. A span
 that guessed its end would put one chapter's text under another's title.
 
 **A leaf with text above the head belongs to both chapters.** Each shows it whole,
@@ -801,8 +801,8 @@ and fail rather than go stale.
 **Rank resolves; it does not silence.** The redirect follows the strongest
 witness; two refs claiming one folio *at the same rank* is a refusal showing both,
 not a tie to break; a weaker witness contradicting a stronger one is reported by
-`edition runs` rather than dropped, since that is usually a misread running title
-and is worth seeing. `edition runs` counts what is witnessed.
+`apparatus runs` rather than dropped, since that is usually a misread running title
+and is worth seeing. `apparatus runs` counts what is witnessed.
 
 **Which witness a store supplies had to be declared and could not be guessed, and
 this is the correction worth keeping.** The apparatus stores carry a `folio` beside a `ref`, and
@@ -865,7 +865,7 @@ printed list poses, and each is **omitted rather than guessed** where it cannot.
   own `authority` field, never a match on the printed name: several sigla share a
   name, which would make that a guess.
 
-**Printed is the record**, `find authority`'s own rule: the Authorities run shows
+**Printed is the record**, `apparatus authority`'s own rule: the Authorities run shows
 the block the store copied off the page, and the parsed fields ride beneath it
 rather than replacing it.
 
@@ -1671,7 +1671,7 @@ marked. Every refusal names what declined and shows it on
 hover: a reader has to be able to tell a gap in `gt/fig/` from an edition that
 does not link.
 
-**`edition figrefs` is the census**, one row per mark with what became of it, and
+**`tei figrefs` is the census**, one row per mark with what became of it, and
 `--refused` is the worklist. It goes through the same join the view serves rather
 than asking the stores again, because two answers to one question are free to
 disagree and to go on disagreeing unnoticed — which is the thing a census is for.

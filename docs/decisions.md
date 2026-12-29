@@ -1518,7 +1518,7 @@ The corpus stands at **6142 links, +58 on the 6084 before the ladder**, with the
 store now saying out loud, in `entity check`'s census, that `Raven`, `Eagle` and
 `Lynx` are each claimed by two entities.
 
-**The sweep is a verb now.** `edition figrefs` prints one row per mark and what
+**The sweep is a verb now.** `tei figrefs` prints one row per mark and what
 became of it, `--refused` narrowing it to the worklist. It runs through
 `figref_rows` — the join the reading view serves — rather than reading the stores
 a second time, so it cannot report one thing while the page shows another; a test
@@ -1647,7 +1647,7 @@ form was most likely to suffer from.
 
 The pages are paired by their text for the same reason a line is: copy B
 scanned two of its pages twice, and a fixed offset would compare a page with its
-neighbour and report nothing. `reading pair` names a page that matches two (`1-058`,
+neighbour and report nothing. `lines pair` names a page that matches two (`1-058`,
 `1-059`, and the title page the book prints twice) and leaves the choice to the
 editor's `map`.
 

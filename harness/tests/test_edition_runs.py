@@ -594,7 +594,7 @@ def test_the_tail_does_not_join_the_runs_span(open_list: Path):
 
 
 def test_a_record_with_no_ref_at_all_stays_off_the_page(open_list: Path):
-    """`jochelson1905` is in none of the book's lists. It exists for `find authority`
+    """`jochelson1905` is in none of the book's lists. It exists for `apparatus authority`
     to resolve a body citation, and has no printed block to show."""
     doc = json.loads((open_list / "edition" / "authorities.json").read_text())
     doc["authorities"].append({"key": "jochelson1905", "ref": None,

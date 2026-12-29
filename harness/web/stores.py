@@ -1044,7 +1044,7 @@ def _fragments(root: str, _key: bytes) -> dict[str, str]:
 
 def fragments(root: Path) -> dict[str, str]:
     """`{toc id: fragment}` — the id each heading carries, and every link to one
-    goes through. The collisions are `edition runs`'s to report."""
+    goes through. The collisions are `apparatus runs`'s to report."""
     return _fragments(str(root), stamp([Path(root) / "edition" / "toc.json"]))
 
 

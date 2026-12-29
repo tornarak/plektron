@@ -4,7 +4,7 @@
 the name makes it a citation, and the rule links the work.
 
 Every string below is one the corpus prints. `test_citations.py` is about the parse
-behind `find authority`, not this rule.
+behind `apparatus authority`, not this rule.
 """
 from __future__ import annotations
 

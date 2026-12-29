@@ -72,7 +72,7 @@ def blocked(guard, tool, **ti):
     "uv run harness reading check --pool 1-031",
     "uv run harness reading lookup --for 1-075 kulu",
     "uv run harness reading lookup --for 1-075 kulu --min-pages 3",
-    "uv run harness find glyph",
+    "uv run harness apparatus toc glyph",
 ])
 def test_gt_the_whole_loop_runs_unprompted(cmd):
     """Every command the reader's contract names. Refused `reading calls`, a reader reports
@@ -635,7 +635,7 @@ def entry_agent(tmp_path, monkeypatch):
     f"uv run harness entity show place:uelen {ROOT}",
     f"uv run harness entity add scratch/rulings/e1-entry-01.md --by model:x --round e1 --commit {ROOT}",
     f"uv run harness text grep Kolyma {ROOT}",
-    f"uv run harness find authority Wrangell {ROOT}",
+    f"uv run harness apparatus authority Wrangell {ROOT}",
     "uv run harness text show 1-038 --root jesup/bogoras-materials",       # the same workspace
     "uv run harness verbs show entity add",
 ])
@@ -817,3 +817,8 @@ def test_an_issues_agent_writes_the_words_it_calls_good_and_nothing_else(issues_
               "jesup/bogoras-chukchi/edition/entities/place/x.md",
               "scratch/issues/r1-/../../x.good.md"):
         blocked(ISSUES_GUARD, "Write", file_path=str(REPO / p))
+
+
+def test_a_reader_looks_the_apparatus_up_and_does_not_run_its_gates():
+    allowed(GT_GUARD, "Bash", command="uv run harness apparatus authority Dall")
+    blocked(GT_GUARD, "Bash", command="uv run harness apparatus runs")

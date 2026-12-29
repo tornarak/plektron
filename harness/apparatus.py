@@ -46,7 +46,7 @@ KINDS = {
 ANCHOR_KINDS = ("leaf", "folio", "toc")
 
 #: Folio witnesses, strongest first; the rank is the index. The redirect follows the
-#: strongest, and `edition runs` reports a weaker one that contradicts it.
+#: strongest, and `apparatus runs` reports a weaker one that contradicts it.
 WITNESSES = ("tei", "apparatus", "running-title")
 
 
@@ -70,7 +70,7 @@ def load_runs(root: Path = Path(".")) -> list[dict]:
     """The declared runs, or none.
 
     A missing `edition/runs.json` is an empty list and not an error: a book may declare no
-    runs. `edition runs` is where a malformed one is caught.
+    runs. `apparatus runs` is where a malformed one is caught.
     """
     p = Path(root) / RUNS_JSON
     if not p.exists():
@@ -171,7 +171,7 @@ def entries_for(ref: str, root: Path = Path(".")) -> list[dict]:
     """The apparatus entries recorded as printed on this scan.
 
     **No fallback.** A store that records no per-entry `ref` renders nothing, never the
-    whole list on one of its leaves; `edition runs` reports it.
+    whole list on one of its leaves; `apparatus runs` reports it.
     """
     ref = norm_ref(ref)
     run = run_for(ref, root, among=load_runs(root))
@@ -393,7 +393,7 @@ def locate(root: Path = Path("."), *, ref: str | None = None,
 
 
 def check(root: Path = Path(".")) -> dict:
-    """`edition runs`' report: one row per run, plus every gate failure.
+    """`apparatus runs`' report: one row per run, plus every gate failure.
 
     The per-leaf entry counts and the folio disagreements are measurement and never gate.
     What fails is a declaration that cannot be true: a run over a page the pipeline still

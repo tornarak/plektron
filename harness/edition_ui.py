@@ -80,7 +80,7 @@ def leaf_source(ref: str, root: Path) -> tuple[Path | None, str]:
     must not reach anything that measures ink.
 
     **Exempt leaves only**, of any kind. A file for a page the pipeline still owns is
-    ignored here and reported by `edition runs`.
+    ignored here and reported by `apparatus runs`.
     """
     from .zones import is_exempt
 

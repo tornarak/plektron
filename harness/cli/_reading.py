@@ -521,16 +521,6 @@ def register(cli):
     opt(p, "--spans", is_flag=True,
         help="without --witness, every difference singly, not grouped by kind")
 
-    p = add("pair", help="pair each master page with its page in a witness copy, "
-            "by the two text layers' words, never by index. A page matching two "
-            "equally is named, never chosen: rule it in the witness's `map` in "
-            "project.json")
-    refs_arg(p, all_="every scan of the text")
-    opt(p, "--witness", "wid", metavar="ID", required=True,
-        help="the witness's id in project.json")
-    opt(p, "--commit", is_flag=True,
-        help="write the pairing to data/witness-ID.json — bare form only reports")
-
     p = add("blind", help="the words a reader kept (`as_printed`) or doubts, for "
             "a second reader who is told nothing. Cuts each word nobody has read over out of "
             "its line, prints where each stands and, on stderr, the prompt for one "
@@ -1423,34 +1413,6 @@ def run_counts(a) -> int:
             rows = COUNTS[kind](a.root, tick=tick)
         out(a, with_key(rows, a.root) if kind == "native" else rows, name=kind,
             heading=len(set(a.kinds)) > 1)
-    return 0
-
-
-def run_pair(a) -> int:
-    """Measurement unless --commit; a named or unmatched page is not a failure."""
-    from ..witness import WitnessError, pair, write
-
-    try:
-        with progress("pairing") as tick:
-            res = pair(a.root, a.wid, page_refs(a) or None, tick)
-    except WitnessError as e:
-        print(f"ERROR: {e}", file=sys.stderr)
-        return 2
-    out(a, {"paired": len(res["map"]), "ruled": len(res["ruled"]),
-            "ambiguous": len(res["ambiguous"]), "unmatched": len(res["unmatched"]),
-            "empty": len(res["empty"]),
-            "low": min(res["score"].values(), default=None)})
-    if res["ambiguous"]:
-        out(a, [{"ref": r, "candidates": " ".join(f"{c['page']}@{c['score']}" for c in cs)}
-                for r, cs in res["ambiguous"].items()], "ambiguous")
-    if res["unmatched"]:
-        out(a, [{"ref": r} for r in res["unmatched"]], "unmatched")
-    if a.commit:
-        if page_refs(a):
-            print("ERROR: --commit writes the whole pairing; run it with --all",
-                  file=sys.stderr)
-            return 2
-        out(a, {"wrote": str(write(a.root, a.wid, res))})
     return 0
 
 

@@ -190,7 +190,7 @@ test on `ckt-Cyrl` is False and every gate on a Tier-1 span would fall silent on
 ## Witness B, and the reading flow
 
 Copy B (`pdfs/witness/`) is a second reading of the same print by the same
-engine on another scan. `reading pair` maps each copy-A page to its copy-B page by
+engine on another scan. `lines pair` maps each copy-A page to its copy-B page by
 the text alone, never by index; a page that matches two (copy B scanned pp. 2–3
 twice, so 1-058 and 1-059 do) is named and settled by the editor in the witness's
 `map` in `project.json`, never chosen. `reading witness` then sets the two copies'

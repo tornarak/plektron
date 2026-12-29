@@ -391,7 +391,7 @@ STAR_WITHOUT_ALL_OK = {
     ("text", "grep"): "a search of everything is what it is for, and reads one kept file",
     ("reading", "queue"): "refused without --order, whose no refs is every unread page",
     ("ruling", "review"): "refused: it takes named rows or a --round",
-    ("find", "authority"): "lists edition/authorities.json; walks no store",
+    ("apparatus", "authority"): "lists edition/authorities.json; walks no store",
 }
 
 

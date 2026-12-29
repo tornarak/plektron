@@ -80,7 +80,7 @@ report is measurement and always exits 0, because nothing there is ratified.
 ## Modules
 
 **`cli/`** — the two-tier command tree, **click**, one module per group: `_tei _lines
-_reading _leaf _zones _ruling _entity _annotation _geo _edition _issue _site _find _corpus
+_reading _leaf _zones _ruling _entity _annotation _geo _edition _issue _site _apparatus _corpus
 _scans _text _views _train _agents _translation _verbs`, each exposing `register(cli)` and
 one `run_*` handler per action, which returns the exit code. `__init__.py` holds
 `main`, `build_parser` (separate so the surface test can walk the tree without
@@ -260,7 +260,7 @@ relative path) and `site_base`, the static site's prefix from the folders.
 rows rebuilt by rule, provenance `kind=model` with the PDF as its checkpoint.
 `docs/multitext.md` has why the PDF is the model.
 
-**`witness.py`** — `reading pair` and `reading witness`: a second copy's text layer set
+**`witness.py`** — `lines pair` and `reading witness`: a second copy's text layer set
 beside the master's, pages paired and lines aligned by text, never by index. An
 ambiguous page is named for the editor's `map` in `project.json`, never chosen;
 the receipt is `data/witness-b.json`. Both copies were read by one engine, so
@@ -292,7 +292,7 @@ Chukchee*'s, matched against the other text's ratified index as `exact`, `near` 
 misreading, never a source of a glyph.
 
 **`informants.py`** — the informant ledger, `edition/informants.json`: its load,
-its census by narrator and its gate, `edition informants`. The parse of each
+its census by narrator and its gate, `apparatus informants`. The parse of each
 record is held to the printed line it came from; `docs/apparatus.md` owns the
 shape. The reading view sets it as the tellers' page, `/informants`
 (`web/edition.informants_page`): one section per teller, each text with its
@@ -571,7 +571,7 @@ that safe.
 witnesses, and `locate`, the single resolver every redirect route goes through.
 **The locator and the anchors are the load-bearing part, not the renderers**: a
 chapter is a run with a derived span, and nothing downstream may care which kind
-it got. `edition runs` is the gate. `docs/edition.md` has the model.
+it got. `apparatus runs` is the gate. `docs/edition.md` has the model.
 
 **`chapters.py`** — the chapter runs `apparatus.runs()` folds in: each span from
 the leaf its chapter milestone stands on to the leaf before the next one's, read
@@ -902,7 +902,7 @@ be talked out of its answer by the other's blind spot: the first is silent on
 Boas's `Fig. 525`, which names its author *after* the numeral, and the second is
 silent on every foreign citation that happens to fall in range. Both must pass
 before a reference is treated as this book's. `docs/decisions.md` has what the
-sweep that found the second one turned up, and `edition figrefs` is that sweep as
+sweep that found the second one turned up, and `tei figrefs` is that sweep as
 a verb — the census, through the join the view serves rather than a second
 reading of the same stores.
 

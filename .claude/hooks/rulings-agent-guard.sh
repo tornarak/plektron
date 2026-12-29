@@ -34,8 +34,8 @@ case "$WHO" in
           SAID='text show|grep, reading zoom, ruling claim|add|about|list, verbs show' ;;
   word)   VERBS='(text (show|grep)|reading lookup|entity (list|show)|ruling (claim|add|change|query|about|list)|verbs show)'
           SAID='text show|grep, reading lookup, entity list|show, ruling claim|add|change|query|about|list, verbs show' ;;
-  entry)  VERBS='(text (show|grep)|reading lookup|find authority|entity (list|show|add)|ruling (claim|query|about|list)|verbs show)'
-          SAID='text show|grep, reading lookup, find authority, entity list|show|add, ruling claim|query|about|list, verbs show' ;;
+  entry)  VERBS='(text (show|grep)|reading lookup|apparatus authority|entity (list|show|add)|ruling (claim|query|about|list)|verbs show)'
+          SAID='text show|grep, reading lookup, apparatus authority, entity list|show|add, ruling claim|query|about|list, verbs show' ;;
   *) echo "Blocked: this guard is called as 'rulings-agent-guard.sh layout', '… word' or '… entry'." >&2; exit 2 ;;
 esac
 ADDS='ruling add'; [ "$WHO" = entry ] && ADDS='entity add'

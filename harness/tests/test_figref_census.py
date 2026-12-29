@@ -1,4 +1,4 @@
-"""`edition figrefs` over the whole book: its counts, and that it is the view's own answer.
+"""`tei figrefs` over the whole book: its counts, and that it is the view's own answer.
 
 Apart from `test_edition_runs.py` because it walks the live corpus: a file stays on one
 worker (`--dist loadfile`), and with this in it that one held the whole run open.
@@ -32,7 +32,7 @@ def _figrefs_cli(*argv):
 
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(edition, "figref_census", once)
-        r = CliRunner().invoke(build_parser(), ["edition", "figrefs", *argv, "--json"])
+        r = CliRunner().invoke(build_parser(), ["tei", "figrefs", *argv, "--json"])
     assert r.exit_code == 0, r.output
     return json.loads(r.stdout[r.stdout.index("{"):])
 
