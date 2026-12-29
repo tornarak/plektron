@@ -291,7 +291,7 @@
   if t == "p" {
     if any-of(..small) { body = text(size: .92em, body) }
     if any-of("author") { body = text(size: 1.2em, body) }
-    return if entry or kind in ("title", "colophon") { block(above: .62em, below: .62em, body) }
+    return if entry or kind in ("title", "about", "sources") { block(above: .62em, below: .62em, body) }
     else { par(body) }
   }
   if t == "li" { return block(above: .6em, below: .6em, par(hanging-indent: 1em, body)) }

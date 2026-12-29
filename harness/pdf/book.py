@@ -23,15 +23,19 @@ from .stream import Text
 
 _T = f"{{{TEI_NS}}}"
 _HERE = Path(__file__).parent
-FACES = ("Set in the Brill typeface (brill.com/brill-typeface), which may be used without "
-         "leave where nothing is sold. This file is for its maker’s own use, and is not to be "
-         "sold or handed out. Each page holds what the printed page holds, line for line; what "
-         "is the edition’s own stands after the last of them.")
+HOLDS = ("Up to its last printed page this is the book as it was printed, page for page and line "
+         "for line; only its contents, lists and alphabet are set anew. After that come this "
+         "edition’s own pages: notices and supplements, an encyclopedia, a lexicon of the native "
+         "words, an index of places, the misprints, and the sources and licences. Words in "
+         "colour lead to them.")
+FACES = ("Set in the Brill typeface (brill.com/brill-typeface), which is free to use where nothing "
+         "is sold. This file is for personal use, and is not to be sold or handed out.")
 #: What a kind of part is set as, and what stands over its pages and them in the bookmarks.
 _GROUPS = {"notice": ("annotations", "Notices and supplements"),
            "supplement": ("annotations", "Notices and supplements"),
            "entities": ("entities", "Encyclopedia"), "lexicon": ("lexicon", "Lexicon"),
-           "index": ("index", "Index of places"), "misprints": ("misprints", "Misprints")}
+           "index": ("index", "Index of places"), "misprints": ("misprints", "Misprints"),
+           "sources": ("sources", "Sources and licences")}
 #: The most a picture may fill, in points. An entry's stands in one of two columns.
 _ROOM = {"entities": (206, 120)}
 _WHOLE = (428, 420)
@@ -133,7 +137,8 @@ def _misprints(leaves: _Leaves, names: dict[str, str]) -> Part | None:
     if not leaves.sics:
         return None
     lst = _make("list")
-    for ref, sic, corr in leaves.sics:
+    # A footnote stands after the text in the TEI, and on its page in the book.
+    for ref, sic, corr in sorted(leaves.sics, key=lambda s: leaves.order.index(s[0])):
         item = _make("item")
         item.append(_make("ref", xhtml.called(names[ref]), target=f"#leaf-{ref}"))
         item[0].tail = f": {sic}, for {corr}"
@@ -148,7 +153,9 @@ def _back(doc, leaves: _Leaves) -> list[Part]:
     names, said = xhtml.leaf_names(doc), back.mentions(doc)
     parts = [p for p in xhtml.split(doc) if p.kind in ("notice", "supplement")]
     return [*parts, *back.entity_parts(doc, said, names), *back.lexicon_parts(doc, said, names),
-            *filter(None, (back.place_index(doc, said, names), _misprints(leaves, names)))]
+            *filter(None, (back.place_index(doc, said, names), _misprints(leaves, names))),
+            package.own_page("sources", "Sources and licences",
+                             *package.rights(package.about(doc)))]
 
 
 def _first(parts: list[Part]) -> str:
@@ -164,7 +171,7 @@ def labels(doc) -> list[tuple[str, str]]:
     """`(an id, what the page it falls on is called)`, for each page that starts a label;
     after the last, the pages count on."""
     leaves, first = _Leaves(doc), first_back(doc)
-    return [("title", "Title page"), ("colophon", "Colophon"),
+    return [("title", "Title page"), ("about", "About this edition"),
             *((f"leaf-{r}", leaves.label(r)) for r in leaves.order),
             *([(first, str(leaves.number_after()))] if first else [])]
 
@@ -178,7 +185,7 @@ def contents(doc) -> list[tuple[int, str, str]]:
     unnamed = [(1, _words(div.find(_T + "head")), div.get(XML_ID))
                for div in doc.iterfind(f"{_T}text/{_T}front/{_T}div")
                if div.get("type") in lists.KINDS and div.get(XML_ID) not in names]
-    out = [(1, "Title page", "title"), (1, "Colophon", "colophon"),
+    out = [(1, "Title page", "title"), (1, "About this edition", "about"),
            *(row for row in unnamed if row[2] in held),
            *((depth, name, ident) for ident, (depth, name) in names.items() if ident in held)]
     group = ""
@@ -187,7 +194,7 @@ def contents(doc) -> list[tuple[int, str, str]]:
         if over != group:
             out.append((1, over, ident))
             group = over
-        if part.kind not in ("index", "misprints"):
+        if part.kind not in ("index", "misprints", "sources"):
             out.append((2, part.title, ident))
     # A bookmark may open one level under the last, and no more.
     fit: list[tuple[int, str, str]] = []
@@ -259,7 +266,9 @@ def document(doc, leaves: dict[str, list[dict]], shown: dict[str, list[Shown]],
     text, book, said = Text(doc), package.about(doc), _Leaves(doc)
     split = xhtml.split(copy.deepcopy(doc))
     parts = _back(copy.deepcopy(doc), said)
-    front = [package.title_page(book, address), package.colophon(book, address, modified, FACES)]
+    front = [package.title_page(book, address),
+             package.own_page("about", "About this edition", _make("p", HOLDS),
+                              *package.about_the_file(address, modified), _make("p", FACES))]
     marks, heads = _marks(doc, said), _heads(said, _names(doc), doc)
     tops, title = head_line(leaves), _running(book)
     printed_lists = lists.leaves(doc, said, title)

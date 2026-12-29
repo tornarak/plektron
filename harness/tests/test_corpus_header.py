@@ -6,7 +6,11 @@ per-page gate cannot notice when the header stops declaring a rank.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
+
+import pytest
+from lxml import etree
 
 from harness.entities import ENTITY_CLASSES
 from harness.validate import CORPUS_HEADER, RESP_RANKS, check_corpus_header
@@ -139,6 +143,19 @@ def test_the_committed_header_grants_both_licences():
     targets = [c.get("target") for c in doc.getroot().iter(f"{{{TEI_NS}}}licence")]
     assert any("publicdomain/zero" in t for t in targets)
     assert any("licenses/by/4.0" in t for t in targets)
+
+
+@pytest.mark.parametrize("path", sorted(REPO.glob("jesup/*/tei/corpus-header.xml")),
+                         ids=lambda p: p.parent.parent.name)
+def test_the_rights_are_written_for_a_reader(path):
+    """The site, the EPUB and the PDF print these words. What a licence covers file by file is
+    a comment's to say."""
+    avail = etree.parse(str(path)).find(f".//{{{TEI_NS}}}availability")
+    for ref in avail.iter(f"{{{TEI_NS}}}ref"):
+        ref.text = ""
+    said = " ".join(avail.xpath("string()").split())
+    assert not re.findall(r"\w+/\w*|\w+\.(?:json|md|xml)\b|\b(?:geo|link|base|region|marine|langarea|watershed):", said)
+    assert not re.findall(r"\bTEI\b|apparatus|unsettled|header|\bgloss\b|\brecords?\b", said)
 
 
 def test_a_settled_status_granting_nothing_is_an_error(tmp_path):

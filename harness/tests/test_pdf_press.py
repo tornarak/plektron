@@ -42,13 +42,13 @@ def _group(kind, over, *nodes) -> dict:
 def _book(*leaves, back=(), after=18) -> dict:
     title = _el("section", _el("h1", "The Chukchee"), _el("p", "Waldemar Bogoras", c=["author"]),
                 c=["title"], id="title")
-    colophon = _el("section", _el("h1", "Colophon"), _el("p", "Set in Brill."),
-                   c=["colophon"], id="colophon")
+    colophon = _el("section", _el("h1", "About this edition"), _el("p", "Set in Brill."),
+                   c=["about"], id="about")
     return {"about": {"title": "The Chukchee", "author": "Waldemar Bogoras", "lang": "en",
                       "description": "Memoirs", "modified": "2026-12-27T10:00:00Z"},
             "colours": COLOURS, "after": after, "leaves": list(leaves), "back": list(back),
             "front": [_group("title", "", (title, [[1, "Title page"]])),
-                      _group("colophon", "", (colophon, [[1, "Colophon"]]))]}
+                      _group("about", "", (colophon, [[1, "About this edition"]]))]}
 
 
 @pytest.fixture(scope="module")
@@ -214,8 +214,8 @@ def whole(typeset):
 
 def test_the_front_and_the_back_are_whole_and_apart_from_the_leaves(whole):
     pages = _texts(whole.pdf)
-    assert "The Chukchee" in pages[0] and "Colophon" in pages[1]
-    assert "Colophon" not in pages[0] and "Bogoras" not in pages[1]
+    assert "The Chukchee" in pages[0] and "About this edition" in pages[1]
+    assert "About this edition" not in pages[0] and "Bogoras" not in pages[1]
     back = " ".join(pages[whole.pages["notice.souls"]:])
     assert "https://example.org/a_b#c [x] $y$" in back
     assert [f"word{i} " in back for i in range(300)] == [True] * 300
@@ -231,7 +231,7 @@ def test_the_back_pages_are_numbered_on_and_a_mark_names_its_page(whole):
 def test_the_bookmarks_and_the_metadata_are_the_files_own(whole):
     with pymupdf.open(stream=whole.pdf) as doc:
         assert [(level, name) for level, name, _ in doc.get_toc()] == [
-            (1, "Title page"), (1, "Colophon"), (1, "I. Names"), (2, "Habitat"),
+            (1, "Title page"), (1, "About this edition"), (1, "I. Names"), (2, "Habitat"),
             (1, "Notices and supplements"), (2, "Souls"), (1, "Lexicon")]
         assert [p for _, _, p in doc.get_toc()][2] == whole.pages["leaf-1-044"] + 1
         assert (doc.metadata["title"], doc.metadata["author"]) == (
@@ -241,11 +241,11 @@ def test_the_bookmarks_and_the_metadata_are_the_files_own(whole):
 
 def test_a_page_is_called_what_the_print_calls_it(whole):
     data = press.numbered(whole.pdf, whole.pages, [
-        ("title", "Title page"), ("colophon", "Colophon"), ("leaf-1-001", "vi"),
+        ("title", "Title page"), ("about", "About this edition"), ("leaf-1-001", "vi"),
         ("leaf-1-044", "16"), ("leaf-1-045", "17"), ("notice.souls", "18")])
     with pymupdf.open(stream=data) as doc:
         assert [doc[i].get_label() for i in range(7)] == [
-            "Title page", "Colophon", "vi", "16", "17", "18", "19"]
+            "Title page", "About this edition", "vi", "16", "17", "18", "19"]
         assert doc.metadata["title"] == "The Chukchee" and len(doc.get_toc()) == 7
 
 

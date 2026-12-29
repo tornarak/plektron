@@ -142,9 +142,21 @@ def test_a_printed_list_is_set_and_not_its_scan():
 
 def test_a_misprint_is_listed_at_the_back_by_page():
     made = _made()
-    row, = [n for n in _nodes(made["back"][-1]["parts"][0]["node"]) if n["t"] == "li"]
+    row, = [n for n in _nodes(made["back"][-2]["parts"][0]["node"]) if n["t"] == "li"]
     assert " ".join(_all(row).split()) == "p. 17: spririts, for spirits"
     assert [t for t in _targets(row) if t] == ["#leaf-1-045"]
+
+
+def test_a_footnotes_misprint_is_listed_at_its_page():
+    """The notes stand after the text in the joined book."""
+    doc = _doc()
+    note = next(n for n in doc.iter(f"{back.T}note") if n.get("place") == "bottom")
+    note.set("corresp", "#leaf-1-044")
+    note.append(etree.fromstring(f'<choice xmlns="{back.TEI_NS}"><sic>Saur</sic>'
+                                 "<corr>Sauer</corr></choice>"))
+    rows = [" ".join(_all(n).split()) for n in _nodes(_made(doc)["back"][-2]["parts"][0]["node"])
+            if n["t"] == "li"]
+    assert rows == ["p. 16: Saur, for Sauer", "p. 17: spririts, for spirits"]
 
 
 def test_the_back_pages_are_numbered_on_from_the_last():
@@ -156,10 +168,14 @@ def test_each_kind_of_back_matter_has_its_name_over_it():
         ("annotations", "Notices and supplements"), ("entities", "Encyclopedia")]
 
 
-def test_who_made_it_stands_in_front_and_in_what_face():
-    title, colophon = _made()["front"]
-    said_ = _all(colophon["parts"][0]["node"])
-    assert "Brill" in said_ and "Charis" not in said_
+def test_a_short_note_stands_in_front_and_the_licences_at_the_very_end():
+    made = _made()
+    title, about = made["front"]
+    said_ = _all(about["parts"][0]["node"])
+    assert "Brill" in said_ and "Charis" not in said_ and "#llm" in said_
+    assert "CC0" not in said_ and len(said_.split()) < 170
+    last = made["back"][-1]
+    assert last["over"] == "Sources and licences" and "CC0" in _all(last["parts"][0]["node"])
     assert "Waldemar Bogoras" in _all(title["parts"][0]["node"])
 
 
@@ -176,7 +192,7 @@ def test_a_bookmark_stands_on_the_page_it_names():
     first = made["back"][0]["parts"][0]
     assert first["starts"] == [[1, "Notices and supplements"], [2, "Souls"]]
     assert [p["starts"] for g in made["front"] for p in g["parts"]] == [
-        [[1, "Title page"]], [[1, "Colophon"]]]
+        [[1, "Title page"]], [[1, "About this edition"]]]
 
 
 def test_a_links_colour_is_the_epubs():
@@ -194,19 +210,20 @@ def test_the_document_given_is_left_as_it_was():
 
 def test_the_labels_are_the_prints_own_numbers():
     assert book.labels(_doc()) == [
-        ("title", "Title page"), ("colophon", "Colophon"), ("leaf-1-001", "1-001"),
+        ("title", "Title page"), ("about", "About this edition"), ("leaf-1-001", "1-001"),
         ("leaf-1-044", "16"), ("leaf-1-045", "17"), ("leaf-1-046", "Plate I"),
         ("leaf-1-047", "1-047"), ("leaf-1-048", "1-048"), ("notice.souls", "18")]
 
 
 def test_the_contents_are_the_books_and_then_the_back():
     rows = book.contents(_doc())
-    assert rows[:5] == [(1, "Title page", "title"), (1, "Colophon", "colophon"),
+    assert rows[:5] == [(1, "Title page", "title"), (1, "About this edition", "about"),
                         (1, "Contents", "contents"), (1, "I. Of names", "chI"),
                         (2, "Of the people", "chI.1")]
     assert (1, "Notices and supplements", "notice.souls") in rows
     assert (2, "Persons", "entities-person") in rows
-    assert rows[-1] == (1, "Misprints", "misprints")
+    assert rows[-2:] == [(1, "Misprints", "misprints"),
+                         (1, "Sources and licences", "sources")]
 
 
 def test_a_printed_list_the_contents_leave_out_has_its_bookmark():
@@ -220,7 +237,7 @@ def test_a_printed_list_the_contents_leave_out_has_its_bookmark():
 def test_every_page_with_words_is_held_to_them():
     made = _made()
     at = {f"leaf-{x['ref']}": 2 + i for i, x in enumerate(made["leaves"])} | {
-        "title": 0, "colophon": 1}
+        "title": 0, "about": 1}
     n = 2 + len(made["leaves"])
     for group in made["back"]:
         for part in group["parts"]:
@@ -234,4 +251,4 @@ def test_every_page_with_words_is_held_to_them():
     souls = held["notice.souls"]
     assert (souls.last - souls.first, souls.over) == (2, "Notices and supplements")
     assert "Souls" in souls.words and any("At length." in w for w in souls.words)
-    assert held["misprints"].last == n
+    assert (held["misprints"].last, held["sources"].last) == (n - 2, n)

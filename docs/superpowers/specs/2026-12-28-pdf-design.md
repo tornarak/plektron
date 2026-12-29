@@ -102,5 +102,6 @@ commercial products", which need Brill's written permission. This edition is CC0
   the end of the chapter.
 - Table cells the store holds as one line are parted where the TEI has two cells.
 - The back matter flows freely in the same type. Its order is the EPUB's.
-- A new title page and colophon stand before the old cover, so nobody takes it for Brill's.
+- A new title page and a short note on the edition stand before the old cover, so nobody takes it
+  for Brill's. The sources and licences are the last page.
 - The *Materials* wait: their English has no printed lines to follow.
