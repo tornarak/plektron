@@ -350,7 +350,7 @@ def _plain(root: Path, _key) -> dict[str, str]:
             cases = {v for v in variants(base) if v.startswith(stem_)}
             cases |= {stem_ + e for e in _POSSESSIVE}
             for f in forms - {base, *out}:
-                if f in cases and f != base + "ъ":
+                if f in cases:
                     out[f] = base
     return out
 
@@ -559,8 +559,12 @@ def check(root: Path, ref: str, data: dict | None = None) -> dict:
     from .detectors import bears_inventory
     from .keying import rules as keying_rules
     from .marks import stemmer
+    from .rulings import dictionary
 
     rules, plain_of, stem = keying_rules(root), plains(root), stemmer(root)
+    # The word as another book prints it, where the dictionary makes the two one: a text's
+    # conventions may ask for it (`та́ньга`, set as *The Chukchee*'s people).
+    theirs = {f: m.there.form for f, m in dictionary(root).items() if m.there}
     row = {"ref": ref, "errors": [], "units": 0, "translated": 0,
            "missing": 0, "stale": 0, "russian": 0, "russian_words": []}
     want = units(root, ref)
@@ -641,7 +645,7 @@ def check(root: Path, ref: str, data: dict | None = None) -> dict:
             if in_plain_letters(form, root):
                 continue
             s = stem(form)
-            if s not in en and plain_of.get(s, s) not in en:
+            if not any(f in en for f in (s, plain_of.get(s, s), theirs.get(s, s))):
                 row["errors"].append(
                     f"unit {src}: the native form {s!r} is not in the English "
                     "verbatim — copy it exactly as the source prints it")

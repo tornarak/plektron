@@ -587,6 +587,30 @@ def test_a_name_in_a_russian_case_has_a_plain_form(tmp_path):
     assert translation.plain(FORM, tmp_path) == ""                       # no word of the kind
 
 
+def test_the_english_may_give_a_word_as_the_other_book_prints_it(tmp_path, monkeypatch):
+    """`та́ньга`, set as *The Chukchee*'s `Taˊn˙ñɪt`: only where the dictionary makes them
+    one word."""
+    from harness import rulings
+    text(tmp_path)
+    units = english(translation.units(tmp_path, "1-061"))
+    n = next(i for i, u in enumerate(translation.units(tmp_path, "1-061")) if FORM in u["native"])
+    units[n]["en"] = units[n]["en"].replace(FORM, "Taˊlo")
+    store(tmp_path, units)
+    assert any("verbatim" in e for e in translation.check(tmp_path, "1-061")["errors"])
+    there = rulings.There("chukchi", "The Chukchee", nfd("Taˊlo"), "")
+    monkeypatch.setattr(rulings, "dictionary", lambda root: {
+        FORM: rulings.Meaning(FORM, "", "", "", there=there)})
+    assert translation.check(tmp_path, "1-061")["errors"] == []
+
+
+def test_a_name_headed_without_its_hard_sign_is_plain_without_it(tmp_path):
+    """`Ну́тэнутъ` in a Russian sentence is `Ну́тэнут`, as every other case of it is."""
+    from harness.tests.test_generate import ruled
+    text(tmp_path)
+    ruled(tmp_path, "dictionary", f"{NAME} | | | a male name", f"{NAME}ъ | {NAME} | |", by="ed")
+    assert translation.plain(f"{NAME}ъ", tmp_path) == NAME
+
+
 def test_the_english_may_give_a_declined_name_plain_and_the_page_sets_it(tmp_path):
     page = declined(tmp_path)
     units = english(translation.units(tmp_path, "1-061"))

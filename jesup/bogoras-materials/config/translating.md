@@ -48,11 +48,10 @@ word for word; Sections II and III are told more freely.
   after a vowel, `ъ` or `ь`), ё *yo*, ж *zh*, з *z*, и і й *i*, к *k*, л *l*, м *m*, н *n*,
   о *o*, п *p*, р *r*, с *s*, т *t*, у *u*, ф ѳ *f*, х *kh*, ц *ts*, ч *ch*, ш *sh*,
   щ *shch*, ы *y*, э *e*, ю *yu*, я *ya*, ѣ as е, ѵ *i*; `ъ` and `ь` dropped.
-- **The Taˊn˙ñɪt** (the editor, 2026-12-23), the strangers of these tales: every Russian
-  spelling of «таньга» is set as *The Chukchee* prints the people,
-  `{chukchi:Ta'n*n~i_n}` for one of them or as an adjective, `{chukchi:Ta'n*n~i_t}` for the
-  people or more than one. Never "Tang" or "Tangi". A form printed in the notation
-  (`та́ньга`) is copied as printed.
+- **The Taˊn˙ñɪt** (the editor, 2026-12-23), the strangers of these tales: every
+  spelling of «таньга», `та́ньга` with its stress among them, is set as *The Chukchee*
+  prints the people, `{chukchi:Ta'n*n~i_n}` for one of them or as an adjective,
+  `{chukchi:Ta'n*n~i_t}` for the people or more than one. Never "Tang" or "Tangi".
 - **Peoples and places** take their usual English names: Chukchi, Lamut, Kolyma, Anadyr.
 - **A tale he names in *The Chukchee* keeps his English name**, in its title and wherever it
   is spoken of: 78 The Scabby Shaman, 81 The Contest of Two Shamans, 82 The Shaman with
