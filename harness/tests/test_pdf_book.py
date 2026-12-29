@@ -48,12 +48,12 @@ SHOWN = {"1-046": [Shown((300, 300, 2000, 1000), "a.png"),
                    Shown((300, 1350, 2000, 60), words=["Fig. 1. A camp."])]}
 
 
-def _made(doc=None, leaves=LEAVES) -> dict:
+def _made(doc=None, leaves=LEAVES, **more) -> dict:
     return book.document(doc if doc is not None else _doc(), leaves, SHOWN,
                          scans=lambda ref: f"scan/{ref}.png",
                          picture=lambda url: (f"pic/{url}", 100, 50),
                          measure=lambda words, size: 427 * size / 15, address=ADDRESS,
-                         modified=WHEN)
+                         modified=WHEN, **more)
 
 
 def _nodes(n):
@@ -252,3 +252,13 @@ def test_every_page_with_words_is_held_to_them():
     assert (souls.last - souls.first, souls.over) == (2, "Notices and supplements")
     assert "Souls" in souls.words and any("At length." in w for w in souls.words)
     assert (held["misprints"].last, held["sources"].last) == (n - 2, n)
+
+
+def test_opposite_a_contents_stands_the_contents_in_english():
+    rows = dict.fromkeys(("chI", "chI.1", "chI.2"), ("1-001", "2 (5)"))
+    english = _doc()
+    for picture in list(english.iter(f"{back.T}figure")):
+        picture.getparent().remove(picture)
+    made = _made(_doc(), english=english, rows=rows)
+    assert [(n["ref"], n["title"], len(n["body"])) for n in made["leaves"] if n["kind"] == "list"
+            ] == [("1-001", "CONTENTS.", 3), ("en-1-001", "CONTENTS.", 3)]

@@ -19,8 +19,10 @@ from ..epub import package, xhtml
 from ..epub.make import address, modified, pictures
 from ..lines import raster_path
 from ..ns import TEI_NS, XML_ID
+from ..state import load_toc
+from ..web import stores
 from . import book as setting
-from . import own, press
+from . import own, press, shape
 from .sheet import Shown
 
 #: A photograph's dots to the inch, which is what the scans hold of one, and its JPEG quality.
@@ -110,22 +112,24 @@ def _entry_pictures(root: Path, tmp: Path) -> own.Picture:
 
 
 def make(root: Path, tick: Callable | None = None,
-         book: tei_book.Book | None = None) -> tuple[bytes, dict, list[dict], list]:
+         book: tei_book.Book | None = None, english=None) -> tuple[bytes, dict, list[dict], list]:
     """`(the PDF, what is in it, what the join left unsettled, the lines drawn together)`. A
     ValueError with the reason where it is refused."""
     root = Path(root)
     if not layout.pdf(root):
         raise ValueError("this text offers no PDF: its project.json does not say `pdf`")
+    own_shape, dpi = shape.of(layout.pdf(root)), layout.dpi(root)
     press.compiler()
-    advance = cache(pymupdf.Font(fontfile=str(press.font())).glyph_advance)
+    advance = cache(pymupdf.Font(fontfile=str(press.font(own_shape.face))).glyph_advance)
     book = book or tei_book.build(root, tick)
     if why := tei_book.errors(book, root):
         raise ValueError(f"the joined book is not conformant TEI: {why[0]}")
     leaves = [pb.get(XML_ID).removeprefix("leaf-") for pb in book.doc.iter(f"{{{TEI_NS}}}pb")]
     texts = set(readings.text_refs(root))
-    recs = {ref: lines.page_lines(readings.text_source(ref, root)[0], root, ref)
+    recs = {ref: shape.at_300(lines.page_lines(readings.text_source(ref, root)[0], root, ref), dpi)
             for ref in leaves if ref in texts}
     figs = set(figures.page_refs(root))
+    rows = {r["id"]: (r["ref"], _pages(r)) for r in load_toc(root) if r.get("id") and r.get("ref")}
     with tempfile.TemporaryDirectory(prefix="pdf-") as folder:
         tmp = Path(folder)
         with ThreadPoolExecutor() as pool:
@@ -135,19 +139,42 @@ def make(root: Path, tick: Callable | None = None,
         said = setting.document(
             book.doc, recs, shown, address=address(root), modified=modified(root),
             picture=_entry_pictures(root, tmp), scans=lambda ref: str(_scan(ref, root, tmp)),
-            measure=lambda words, size: size * sum(advance(ord(c)) for c in words))
+            measure=lambda words, size: size * sum(advance(ord(c)) for c in words),
+            shape=own_shape, english=english, rows=rows, beside=_beside(root))
         made = press.typeset(said, tmp)
     with pymupdf.open(stream=made.pdf) as doc:
         n = len(doc)
-    if faults := press.faults(made.pdf, setting.held(book.doc, said, recs, shown, made.pages, n)):
+    if made.full:
+        raise ValueError("the English does not fit its page: " + ", ".join(
+            f"{ref} by {over}" for ref, over in made.full[:20]))
+    if faults := press.faults(made.pdf, setting.held(book.doc, said, recs, shown, made.pages, n, rows)):
         raise ValueError(f"the PDF does not read back as the book, in {len(faults)} places:\n"
                          + "\n".join(faults[:20]))
     if over := press.overlaid(made.pdf):
         raise ValueError(f"the PDF has text over text, in {len(over)} places:\n"
                          + "\n".join(over[:20]))
-    data = press.numbered(made.pdf, made.pages, setting.labels(book.doc))
+    data = press.numbered(made.pdf, made.pages, setting.labels(book.doc, english))
     return data, {"megabytes": round(len(data) / 1e6, 1), "pages": n,
                   "drawn_together": len(made.tight)}, book.problems, made.tight
+
+
+def _pages(row: dict) -> str:
+    """A Contents' row's page as the print gives it, and its notes' in brackets."""
+    last, notes = row.get("page_end"), row.get("notes")
+    return (str(row["page_start"]) + (f"–{last}" if last else "")
+            + (f" ({notes})" if notes else ""))
+
+
+def _beside(root: Path) -> Callable[[str, str], str]:
+    """What the web edition sets after a native word: its spelling in the book it is named
+    beside, `cf.` where the two differ, and `*` where a rule made it."""
+    reading = stores._counterparts(root)
+    marks = {"near": "cf. ", "imputed": "*"}
+
+    def said(form: str, lang: str) -> str:
+        got = reading(form, lang) if reading else None
+        return marks.get(got["status"], "") + got["spelling"] if got else ""
+    return said
 
 
 def _scan(ref: str, root: Path, tmp: Path) -> Path:

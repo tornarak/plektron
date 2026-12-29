@@ -155,22 +155,31 @@ def _pieces(div, said) -> Iterator:
             yield k
 
 
-def leaves(doc, said, book: str) -> dict[str, Listed]:
+def leaves(doc, said, book: str, rows: dict[str, tuple[str, str]] | None = None) -> dict[str, Listed]:
     """Each leaf the printed lists stand on. `said` is the book's `_Leaves`, and `book` its
-    name as its running heads have it."""
+    name as its running heads have it. `rows` is the leaf each division's row is printed on
+    and the page it gives, for a Contents whose leaves' marks the TEI has after it, not in it."""
     out: dict[str, Listed] = {}
     front = doc.find(f"{_T}text/{_T}front")
     for div in front if front is not None else ():
         if div.get("type") not in KINDS:
             continue
         held: list[tuple[str, list]] = []
+        kind = div.get("type")
         for piece in _pieces(div, said):
+            if rows and kind == "contents" and div.find(f".//{_T}pb") is None:
+                to = piece["cells"][1][1][0][0]
+                ref, page = rows[to.removeprefix("#")]
+                piece["cells"][2][1] = [run(page, to, "xref")]
+                piece["wide"] = True
+                if not held or ref != held[-1][0]:
+                    held.append((ref, []))
             if isinstance(piece, (dict, tuple)):
                 if held:
                     held[-1][1].append(piece if isinstance(piece, tuple) else (piece, None))
             elif name_of(piece) == "pb":
                 held.append(((piece.get(XML_ID) or "").removeprefix("leaf-"), []))
-        kind, title = div.get("type"), _plain(div.find(_T + "head"))
+        title = _plain(div.find(_T + "head"))
         # The alphabet stands on a page numbered with the text's, under the book's own name.
         titled = kind != "alphabet"
         for i, (ref, some) in enumerate(held):
@@ -182,7 +191,7 @@ def leaves(doc, said, book: str) -> dict[str, Listed]:
                 page["body"] = [r for r in page["body"] if _figure(r)]
             folio = said.n.get(ref, "")
             if titled and not i:
-                page |= {"title": f"{title.upper()}.", "foot": f"[{folio}]"}
+                page |= {"title": f"{title.upper()}.", "foot": f"[{folio}]" if folio else ""}
             else:
                 page["over"] = over(Head(f"{title.upper()}." if titled else book, "" if titled
                                          else title, title if titled else book, folio.upper()))

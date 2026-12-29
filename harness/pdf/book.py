@@ -15,9 +15,10 @@ from ..epub import back, package, xhtml
 from ..epub.back import _make
 from ..epub.xhtml import Part, name_of, plain
 from ..ns import TEI_NS, XML_ID
-from . import lists, own, sheet
+from . import facing, lists, own, prints, sheet
 from .place import head_line, place, printed
 from .press import Held
+from .shape import CHUKCHEE, Shape
 from .sheet import Head, Mark, Shown
 from .stream import Text
 
@@ -167,12 +168,13 @@ def first_back(doc) -> str:
     return _first(_back(copy.deepcopy(doc), _Leaves(doc)))
 
 
-def labels(doc) -> list[tuple[str, str]]:
+def labels(doc, english=None) -> list[tuple[str, str]]:
     """`(an id, what the page it falls on is called)`, for each page that starts a label;
     after the last, the pages count on."""
-    leaves, first = _Leaves(doc), first_back(doc)
+    leaves, first = _Leaves(doc), first_back(doc if english is None else english)
     return [("title", "Title page"), ("about", "About this edition"),
-            *((f"leaf-{r}", leaves.label(r)) for r in leaves.order),
+            *((f"leaf-{side}{r}", leaves.label(r) + more) for r in leaves.order
+              for side, more in (("", ""), ("en-", " English"))[:1 if english is None else 2]),
             *([(first, str(leaves.number_after()))] if first else [])]
 
 
@@ -259,22 +261,29 @@ def _running(book: dict) -> str:
 
 def document(doc, leaves: dict[str, list[dict]], shown: dict[str, list[Shown]],
              scans: Callable[[str], str], picture: own.Picture,
-             measure: Callable[[str, float], float], address: str, modified: str) -> dict:
+             measure: Callable[[str, float], float], address: str, modified: str,
+             shape: Shape = CHUKCHEE, english=None, rows: dict[str, tuple[str, str]] | None = None,
+             beside: Callable[[str, str], str] = lambda form, lang: "") -> dict:
     """The book as data. `leaves` are each leaf's printed lines and `shown` its pictures and
     captions; `scans` gives the file of a leaf's scan and `picture` of what a `<graphic>`'s
-    address names. `doc` is left as it was."""
-    text, book, said = Text(doc), package.about(doc), _Leaves(doc)
-    split = xhtml.split(copy.deepcopy(doc))
-    parts = _back(copy.deepcopy(doc), said)
+    address names. `english` is a translated book in English, which stands opposite and gives
+    the edition's own pages. `doc` is left as it was."""
+    text, said = Text(doc), _Leaves(doc)
+    leaves = {ref: prints.ready(recs, text, ref) for ref, recs in leaves.items()}
+    ours = doc if english is None else english
+    book = package.about(ours)
+    split = xhtml.split(copy.deepcopy(ours))
+    parts = _back(copy.deepcopy(ours), said)
     front = [package.title_page(book, address),
              package.own_page("about", "About this edition", _make("p", HOLDS),
                               *package.about_the_file(address, modified), _make("p", FACES))]
     marks, heads = _marks(doc, said), _heads(said, _names(doc), doc)
     tops, title = head_line(leaves), _running(book)
-    printed_lists = lists.leaves(doc, said, title)
+    printed_lists, halves = lists.leaves(doc, said, title, rows), (
+        {} if english is None else _halves(doc))
     on = {ident: ref for ref, ids in said.ids.items() for ident in ids}
     starts: dict[str, list] = {}
-    for level, name, ident in contents(doc):
+    for level, name, ident in contents(ours):
         starts.setdefault(on.get(ident, ident), []).append([level, name])
 
     def page(ref: str) -> dict:
@@ -283,45 +292,103 @@ def document(doc, leaves: dict[str, list[dict]], shown: dict[str, list[Shown]],
             head = None
             if any((r["zone"] or "").startswith("RunningTitle") for r in leaves[ref]):
                 head = Head(title, *heads[ref], said.n.get(ref, ""))
-            return sheet.leaf(place(ref, leaves[ref], tops[ref], measure), text, head, here,
+                if shape.heads:
+                    head = Head("", "", prints.section(leaves[ref]), said.n.get(ref, ""))
+            return sheet.leaf(place(ref, leaves[ref], tops[ref], measure, shape), text, head, here,
                               marks.get(ref, []))
         if said.kind[ref] == "plate" and here:
             return sheet.plate(text, ref, here, (
                 _series(book["series"]),
-                f"Plate {said.plate[ref]}." if ref in said.plate else "", f"{book['title']}."))
+                f"Plate {said.plate[ref]}." if ref in said.plate else "", f"{book['title']}."),
+                shape)
         if ref in printed_lists:
             return printed_lists[ref].page
+        if ref in halves:
+            return halves[ref]
         if said.kind[ref] == "blank":
             return {"kind": "blank"}
         return {"kind": "scan", "picture": scans(ref)}
 
     for part in [*front, *split, *parts]:
         part.name = "book"
-    places = xhtml.Places([*front, *split, *parts], doc)
+    places = xhtml.Places([*front, *split, *parts], ours)
 
     def group(kind: str, over: str, some) -> dict:
         return {"kind": kind, "over": over, "parts": [
             {"id": p.el.get(XML_ID), "node": _own(p, places, picture),
              "starts": starts.get(p.el.get(XML_ID), [])} for p in some]}
+    pages = [{"ref": ref, "ids": said.ids.get(ref, []), "starts": starts.get(ref, [])} | page(ref)
+             for ref in said.order]
+    if english is not None:
+        known = {i for ids in said.ids.values() for i in ids} | {
+            f"leaf-{ref}" for ref in said.order} | {
+            el.get(XML_ID) for p in parts for el in p.el.iter() if name_of(el) and el.get(XML_ID)}
+        opposite = _opposite(english, known, said, shape, rows, beside)
+        pages = [p for one in pages for p in (one, opposite[one["ref"]])]
     return {
+        "page": shape.page, "face": shape.face, "spare": shape.spare, "facing": english is not None,
         "about": {"title": book["title"], "author": book["author"], "lang": book["lang"],
                   "description": ". ".join(filter(None, (
                       book["sub"], book["series"], book["imprint"]))), "modified": modified},
         "colours": _colours(), "after": said.number_after(),
         "front": [group(p.el.get(XML_ID), "", [p]) for p in front],
-        "leaves": [{"ref": ref, "ids": said.ids.get(ref, []), "starts": starts.get(ref, [])} | page(ref) for ref in said.order],
+        "leaves": pages,
         "back": [group(*of, some) for of, some in groupby(parts, lambda p: _GROUPS[p.kind])]}
 
 
+def _halves(doc) -> dict[str, dict]:
+    """The leaf before a part whose heading the edition supplies: the print has it there."""
+    out, before, last = {}, "", ""
+    for el in doc.find(_T + "text").iter(_T + "pb", _T + "head"):
+        if name_of(el) == "head" and el.get("type") == "supplied":
+            number, _, title = _words(el).partition(". ")
+            out[before] = {"kind": "half", "over": [], "number": f"{number}.", "title": title}
+        elif name_of(el) == "pb":
+            before, last = last, (el.get(XML_ID) or "").removeprefix("leaf-")
+    return out
+
+
+def _opposite(english, known: set[str], said: _Leaves, shape: Shape, rows, beside) -> dict[str, dict]:
+    """What stands opposite each leaf: its English, or the English of its printed list."""
+    pages, there = facing.pages(english, known, beside), _Leaves(english)
+    halves = _halves(english)
+    heads, (wide, tall) = _heads(there, _names(english), english), shape.page
+    listed = lists.leaves(english, there, "", rows)
+    out = {}
+    for ref in said.order:
+        one = {"ref": f"en-{ref}", "ids": [], "starts": []}
+        if ref in listed:
+            out[ref] = one | listed[ref].page
+        elif ref in halves:
+            out[ref] = one | halves[ref]
+        elif pages[ref]["k"]:
+            chapter, section = heads[ref]
+            over = [sheet._over(at, shape.head, size, words) for at, words, size in (
+                ("middle", section or chapter, 9.5), ("right", said.n.get(ref, ""), 11))]
+            out[ref] = one | {"kind": "english", "over": over, "node": pages[ref],
+                              "left": wide / 2 - 181, "right": wide / 2 + 181,
+                              "top": shape.head + 18, "foot": tall - 66}
+        else:
+            out[ref] = one | {"kind": "blank"}
+    return out
+
+
 def held(doc, made: dict, leaves: dict[str, list[dict]], shown: dict[str, list[Shown]],
-         pages: dict[str, int], count: int) -> list[Held]:
+         pages: dict[str, int], count: int,
+         rows: dict[str, tuple[str, str]] | None = None) -> list[Held]:
     """What each page must read back as. **A leaf's words are the printed lines and the
     captions it was made from**, not what `document` made of them. `pages` is where each leaf
     and each of the edition's own pages starts, and `count` how many there are."""
-    in_lists = lists.leaves(doc, _Leaves(doc), _running(package.about(doc)))
+    in_lists = lists.leaves(doc, _Leaves(doc), _running(package.about(doc)), rows)
+    text = Text(doc)
+    leaves = {ref: prints.ready(recs, text, ref) for ref, recs in leaves.items()}
     out = []
     for leaf in made["leaves"]:
         ref, at = leaf["ref"], pages[f"leaf-{leaf['ref']}"]
+        if leaf["kind"] == "english":
+            out.append(Held(ref, at, at + 1, own.words(leaf["node"])))
+        if ref.startswith("en-"):
+            continue
         out.append(Held(ref, at, at + 1, in_lists[ref].words if ref in in_lists else [
             *(r["text"] for r in printed(leaves.get(ref, []))),
             *(w for s in shown.get(ref, []) if not s.picture for w in s.words)]))

@@ -38,6 +38,8 @@ class Char:
     label: bool = False
     #: The table cell it is in: which one, and its column; one over several columns is in -1.
     cell: tuple[int, int] | None = None
+    #: Of the notes on a text, or of who told it: the print has both in its smaller type.
+    small: bool = False
 
     @property
     def look(self) -> tuple[str, str, bool]:
@@ -85,6 +87,10 @@ class Text:
         self._captions: dict[str, list[Char]] = {}
         #: Headings the TEI supplies: said, but not in the words the page prints them in.
         self._heads: dict[str, list[str]] = {}
+        #: What the print has in the margin by a line, and the lines left out: how many, of
+        #: what, and why.
+        self.numbers: dict[str, list[str]] = {}
+        self.gaps: dict[str, list[tuple[str, str, str]]] = {}
         self._leaf, self._cells = "", 0
         text = doc.find(_T + "text")
         for home in (text.find(_T + "front"), text.find(_T + "body")):
@@ -122,6 +128,11 @@ class Text:
             return
         if name in ("corr", "listTranspose"):
             return
+        if name == "lb" and el.get("n"):
+            self.numbers.setdefault(self._leaf, []).append(el.get("n"))
+        if name == "gap":
+            self.gaps.setdefault(self._leaf, []).append((
+                el.get("quantity") or "", el.get("unit") or "line", el.get("reason") or "omitted"))
         if name == "figDesc":
             note = ""
         if name == "head" and el.get("type") == "supplied":
@@ -133,6 +144,8 @@ class Text:
             if el.get("place") == "bottom":
                 note = (el.get("corresp") or "").removeprefix("#leaf-")
                 self._put((el.get("n") or "").translate(_SUPERSCRIPT), Char(""), note)
+        if name in ("p", "note") and not look.small and _aside(el):
+            look = replace(look, small=True)
         look = self._look(el, name, look)
         self._put(el.text, look, note)
         for k in el:
@@ -150,8 +163,9 @@ class Text:
         if look.cls == "-":
             return look
         if name in ("head", "label"):
-            return Char("", cls="-", cell=look.cell,
-                        label=name == "label" and el.getparent().tag == _T + "p")
+            return Char("", cls="-", cell=look.cell, small=look.small,
+                        label=name == "label" and el.getparent().tag == _T + "p"
+                        and el.get("type") != "notes")
         if name == "ref" and (target := el.get("target") or "").startswith("#"):
             return replace(look, href=target,
                            cls="noteref" if el.get("type") == "note" else "xref")
@@ -176,6 +190,11 @@ class Text:
         **Asked in printed order**: a line said twice on its leaf is the next one."""
         bare = "".join(c for c in words if c not in GAPS)
         found = self._find(leaf, bare)
+        if found is None and (opens := re.match(r"(\d+)\)", bare)):
+            # A note opens `1)` where the TEI has its number raised, as its mark is.
+            raised = opens[1].translate(_SUPERSCRIPT)
+            if rest := self._find(leaf, raised + bare[opens.end():]):
+                found = [Char(c) for c in opens[0]] + rest[len(raised):]
         if found is None:
             raise Unmatched(f"{leaf}: the line {words!r} is not in the book's TEI")
         return _set(words, found)
@@ -190,6 +209,19 @@ class Text:
         self._at[key] = at + len(bare)
         return _set(words, chars[at:at + len(bare)])
 
+    def has(self, leaf: str, words: str) -> bool:
+        """Do these words stand on the leaf, just so?"""
+        bare = "".join(c for c in words if c not in GAPS)
+        return any(bare in run.plain for run in [self._runs.get(leaf, _Run()),
+                                                 *self._before.get(leaf, [])])
+
+    def small(self, leaf: str, words: str) -> bool:
+        """Has the print these words in its smaller type, by what the TEI says they are?"""
+        bare = "".join(c for c in words if c not in GAPS)
+        for run in (self._runs.get(leaf, _Run()), *self._before.get(leaf, [])):
+            if bare and (at := run.plain.find(bare)) >= 0:
+                return run.chars[at].small
+        return False
 
     def _find(self, leaf: str, bare: str) -> list[Char] | None:
         run = self._runs.get(leaf, _Run())
@@ -207,6 +239,15 @@ class Text:
         if any(_letters(bare) in _letters(h) for h in self._heads.get(leaf, [])):
             return [Char(c) for c in bare]
         return None
+
+
+def _aside(el) -> bool:
+    """Is this a note on the text, its heading or what follows that, or who told the text?"""
+    if el.get("type") == "commentary" or el.get("rend") == "attribution":
+        return True
+    return etree.QName(el).localname == "p" and any(
+        k.find(f"{_T}label[@type='notes']") is not None
+        for k in (el, *el.itersiblings(_T + "p", preceding=True)))
 
 
 def _set(words: str, found: list[Char]) -> list[Char]:

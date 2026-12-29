@@ -117,7 +117,7 @@ def test_a_book_typst_cannot_set_stops_it(offered, equipped, monkeypatch, capsys
 
 
 def test_without_the_font_nothing_is_written(offered, monkeypatch, capsys):
-    def none():
+    def none(face=None):
         raise Unequipped(press.NO_FONT)
     monkeypatch.setattr(press, "font", none)
     assert _cli(offered) == 1
@@ -127,7 +127,7 @@ def test_without_the_font_nothing_is_written(offered, monkeypatch, capsys):
 def test_without_typst_it_says_so_before_it_joins_the_book(offered, monkeypatch, capsys):
     import sys
     monkeypatch.setitem(sys.modules, "typst", None)
-    monkeypatch.setattr(press, "font", lambda: Path("Brill-Roman.ttf"))
+    monkeypatch.setattr(press, "font", lambda face=None: Path("Brill-Roman.ttf"))
     monkeypatch.setattr(make.tei_book, "build", lambda *a: pytest.fail("joined the book"))
     assert _cli(offered) == 1
     assert "uv sync" in capsys.readouterr().err
@@ -174,8 +174,9 @@ def test_a_photograph_has_the_dots_its_place_shows_and_a_drawing_is_itself(tmp_p
 def test_the_setting_modules_import_no_store():
     """What a page says comes from the joined TEI and what it is given, never a store."""
     allowed = {"epub", "ns", "targets", "web", "stream", "place", "sheet", "lists", "book",
-               "own", "press", ""}
-    for name in ("stream", "place", "sheet", "lists", "own", "book"):
+               "own", "press", "shape", "prints", "facing", ""}
+    for name in ("stream", "place", "sheet", "lists", "own", "book", "shape", "prints",
+                 "facing"):
         tree = ast.parse((PACKAGE / f"{name}.py").read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             if isinstance(node, ast.ImportFrom):

@@ -15,18 +15,15 @@ from dataclasses import dataclass
 from itertools import pairwise
 from statistics import mean, median
 
+from .shape import CHUKCHEE, Shape
+
 #: The scan is 300 dpi. Down the page a little more, or the dot under a `g̣` hangs over the
 #: next line's letters.
 ACROSS, DOWN = .24, .24 * 1.045
-#: The middle of the page, and the running head's baseline.
-MIDDLE, HEAD = 306, 92
-SIZES = {"body": 13.6, "chapter": 13.6, "heading": 13.6, "folio": 11, "table": 11, "note": 9.5}
 #: How much of the size at which a line would fill its width a page is set at, at most.
 _ROOM = .93
-#: Pixels: one edge, one row, one paragraph's spacing, and a column too narrow to be Brill's.
-_EDGE, _ROW, _STEP, _NARROW = 12, 16, 10, 1700
-#: The text's lines are 60 apart, and a quotation's 47.
-_CLOSE = 53
+#: Pixels: one edge, one row, and one paragraph's spacing.
+_EDGE, _ROW, _STEP = 12, 16, 10
 
 
 @dataclass(frozen=True)
@@ -52,13 +49,15 @@ class Leaf:
     rule: float | None
     x: Callable[[float], float]
     y: Callable[[float], float]
+    shape: Shape = CHUKCHEE
 
 
 def _baseline(rec: dict) -> float:
-    """**A line somebody added has its box's bottom for one**, which hangs below the letters."""
+    """**A line somebody added has its box's bottom for one, or nearly**, which hangs below
+    the letters."""
     y = mean(float(n) for n in rec["baseline"].split()[1::2])
     top, tall = rec.get("vpos"), rec.get("height")
-    return top + .6 * tall if tall and y >= top + tall - 1 else y
+    return top + .6 * tall if tall and y >= top + .9 * tall else y
 
 
 def _zone(rec: dict, name: str) -> bool:
@@ -96,8 +95,12 @@ def _kind(rec: dict, left: float, right: float) -> str:
     text, x, end = rec["text"], rec["hpos"], rec["hpos"] + rec["width"]
     if _zone(rec, "QuireMarks"):
         return "folio"
+    if _zone(rec, "Printed-"):
+        return rec["zone"].removeprefix("Printed-").lower()
     if _zone(rec, "MarginText"):
         return "note"
+    if rec.get("small"):
+        return "table"
     if re.match(r"[IVX]+\. — [A-Z]", text) and text == text.upper():
         return "chapter"
     if text.isupper() and abs(x + end - left - right) < 80 and x > left + 250:
@@ -105,20 +108,20 @@ def _kind(rec: dict, left: float, right: float) -> str:
     return "table" if "Other" in rec["zone"] else "body"
 
 
-def _small(body: list[dict], kinds: dict[int, str], measure) -> set[int]:
+def _small(body: list[dict], kinds: dict[int, str], measure, shape: Shape) -> set[int]:
     """The lines of the text that are in the quotations' type and in no zone of their own:
     they stand close together, and one of them holds more than its size has room for."""
     text = sorted((r for r in body if kinds[id(r)] == "body"), key=_baseline)
     fills = {id(r): r["width"] * ACROSS / measure(r["text"], 1) for r in text}
-    usual = median([fills[id(r)] for r in text if r["width"] > _NARROW / 2] or [0])
+    usual = median([fills[id(r)] for r in text if r["width"] > shape.narrow / 2] or [0])
     runs: list[list[dict]] = []
     for r in text:
-        if runs and _baseline(r) - _baseline(runs[-1][-1]) < _CLOSE:
+        if runs and _baseline(r) - _baseline(runs[-1][-1]) < shape.close:
             runs[-1].append(r)
         else:
             runs.append([r])
     return {id(r) for run in runs if len(run) > 1 for r in run
-            if any(q["width"] > _NARROW / 2 and fills[id(q)] < .88 * usual for q in run)}
+            if any(q["width"] > shape.narrow / 2 and fills[id(q)] < .88 * usual for q in run)}
 
 
 def _even(rows: list[list[dict]], kinds: dict[int, str]) -> list[float]:
@@ -146,12 +149,12 @@ def printed(recs: list[dict]) -> list[dict]:
     """The lines a page is set from: not its running head, nor the printer's marks at the
     foot, but for the number a chapter's first page has there."""
     return [r for r in recs if r["text"].strip() and (
-        _zone(r, "Main") or _zone(r, "MarginText") or
+        _zone(r, "Main") or _zone(r, "MarginText") or _zone(r, "Printed-") or
         _zone(r, "QuireMarks") and re.fullmatch(r"\[\d+\]", r["text"].strip()))]
 
 
 def place(ref: str, recs: list[dict], top: float,
-          measure: Callable[[str, float], float]) -> Leaf:
+          measure: Callable[[str, float], float], shape: Shape = CHUKCHEE) -> Leaf:
     """`recs` on the page. `top` is the running head's baseline in the scan, and
     `measure(words, size)` the width the font gives them."""
     body = printed(recs)
@@ -163,20 +166,20 @@ def place(ref: str, recs: list[dict], top: float,
 
     text = [r for r in body if _zone(r, "Main")] or body
     left, right = min(edges(r)[0] for r in text), max(edges(r)[1] for r in text)
-    if right - left < _NARROW:
+    if right - left < shape.narrow:
         heads = [r for r in recs if _zone(r, "RunningTitle")]
         left = min([left, *(r["hpos"] for r in heads)])
         right = max([right, *(r["hpos"] + r["width"] for r in heads)])
     middle = (left + right) / 2
 
     def x(px: float) -> float:
-        return MIDDLE + (px - middle) * ACROSS
+        return shape.middle + (px - middle) * ACROSS
 
     def y(px: float) -> float:
-        return HEAD + (px - top) * DOWN
+        return shape.head + (px - top) * DOWN
 
     kinds = {id(r): _kind(r, left, right) for r in body}
-    kinds |= dict.fromkeys(_small(body, kinds, measure), "table")
+    kinds |= dict.fromkeys(_small(body, kinds, measure, shape), "table")
     rows: list[list[dict]] = []
     for r in sorted(body, key=_baseline):
         if rows and _baseline(r) - mean(map(_baseline, rows[-1])) < _ROW:
@@ -190,23 +193,23 @@ def place(ref: str, recs: list[dict], top: float,
     def loose(r: dict) -> bool:
         """A cell that ends where others do, and does not fill its width."""
         return kinds[id(r)] == "table" and \
-            measure(r["text"], SIZES["table"]) < .85 * r["width"] * ACROSS
+            measure(r["text"], shape.sizes["table"]) < .85 * r["width"] * ACROSS
 
     full = {id(r): kinds[id(r)] in ("body", "table", "note") and not loose(r) and
             (ends[edges(r)[1]] >= 3 or edges(r)[1] > right - _EDGE) for r in body}
-    size = dict(SIZES)
+    size = dict(shape.sizes)
     for kind in ("body", "table", "note"):
         fills = [r["width"] * ACROSS / measure(r["text"], 1) for r in body
-                 if kinds[id(r)] == kind and full[id(r)] and r["width"] > _NARROW / 2]
+                 if kinds[id(r)] == kind and full[id(r)] and r["width"] > shape.narrow / 2]
         if len(fills) >= 3:
             size[kind] = min(size[kind], _ROOM * median(fills))
     out = [Line(r["text"].strip(), x(edges(r)[0]), y(at[id(r)]),
                 (edges(r)[1] - edges(r)[0]) * ACROSS, size[kinds[id(r)]], kinds[id(r)],
                 full[id(r)], r["index"]) for r in body]
-    said = [o.y for o in out if o.kind not in ("note", "folio")]
+    said = [o.y for o in out if o.kind not in ("note", "folio", "number")]
     notes = [o.y for o in out if o.kind == "note"]
     rule = None
     if notes:
-        last = max(said, default=HEAD)
+        last = max(said, default=shape.head)
         rule = last + .45 * (min(notes) - last)
-    return Leaf(ref, out, x(left), x(right), rule, x, y)
+    return Leaf(ref, out, x(left), x(right), rule, x, y, shape)

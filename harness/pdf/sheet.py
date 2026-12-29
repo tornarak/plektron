@@ -18,14 +18,15 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from itertools import groupby
 
-from .place import ACROSS, HEAD, MIDDLE, Leaf, Line
+from .place import ACROSS, Leaf, Line
+from .shape import CHUKCHEE, Shape
 from .stream import Char, Text
 
 _SMALL = {"OF", "AND", "THE", "IN", "TO", "WITH", "FOR", "ON", "FROM"}
 _LETTERS = re.compile(r"Figs?\. \d+[¹²³]?((?:, ?[a-z](?:-[a-z])?(?![a-z]))+)")
 _SENTENCE = re.compile(r"(?<!\b[A-Z])(?<!\bMr)(?<!\bDr)(?<!\bSt)[.?!][”’)]?[¹²³⁴-⁹]? (?=[“(]?[A-Z])")
-#: What a plate may fill, in points: left, top, right, bottom.
-_PLATE = (76, 66, 536, 786)
+#: What a plate leaves bare, in points: at either side, above and below.
+_BARE = (76, 66, 60)
 
 
 @dataclass(frozen=True)
@@ -206,13 +207,18 @@ def _over(at: str, y: float, size: float, words: str, face: str = "") -> dict:
     return {"at": at, "y": y, "size": size, "words": words, "face": face}
 
 
-def over(head: Head) -> list[dict]:
+def over(head: Head, shape: Shape = CHUKCHEE) -> list[dict]:
     """What stands over a page: at its left, in its middle and at its right."""
     odd = _right(head.folio)
+    if shape.heads:
+        middle, number, part = shape.heads[odd], (head.folio, 11), (head.section, 9)
+        return [_over(at, shape.head, size, words) for at, (words, size) in zip(
+            ("left", "middle", "right"),
+            (part, (middle, 9), number) if odd else (number, (middle, 9), part), strict=True)]
     chapter, number = (head.chapter, 8.5, "it"), (head.folio, 12, "")
     section = (head.section or head.chapter).upper().rstrip(".") + "."
     title = (section if odd else head.title, 9, "")
-    return [_over(at, HEAD, size, words, face) for at, (words, size, face) in zip(
+    return [_over(at, shape.head, size, words, face) for at, (words, size, face) in zip(
         ("left", "middle", "right"),
         (chapter, title, number) if odd else (number, title, chapter), strict=True)]
 
@@ -236,7 +242,7 @@ def _shown(ref: str, text: Text, one: Shown, x, y, scale: float) -> dict:
 def _marks(marks: list[Mark], leaf: Leaf, odd: bool) -> dict | None:
     if not marks:
         return None
-    top = min((ln.y for ln in leaf.lines), default=HEAD + 20) - 7
+    top = min((ln.y for ln in leaf.lines), default=leaf.shape.head + 20) - 7
     return _round(x=leaf.right + 9 if odd else leaf.left - 9 - 74, y=top) | {
         "said": [[m.title, f"#{m.target}"] for m in marks]}
 
@@ -271,32 +277,34 @@ def _clear(heads: list[dict], shown: list[dict], place: Leaf) -> list[dict]:
 
 def leaf(place: Leaf, text: Text, head: Head | None, shown: list[Shown],
          marks: list[Mark]) -> dict:
-    lines = [(ln, [Char(c) for c in ln.text] if ln.kind == "folio"
+    lines = [(ln, [Char(c) for c in ln.text] if ln.kind in ("folio", "number", "gap")
               else text.line(place.ref, ln.text)) for ln in place.lines]
     pictures = [_shown(place.ref, text, s, place.x, place.y, ACROSS) for s in shown]
-    return {"kind": "text", "over": _clear(over(head) if head else [], pictures, place),
+    return {"kind": "text", "over": _clear(over(head, place.shape) if head else [], pictures, place),
             "left": place.left, "right": place.right, "rule": _rule(place, pictures),
             "shown": pictures,
             "lines": [_line(ln, chars, place) for ln, chars in _cells(lines)],
             "marks": _marks(marks, place, _odd(place, head))}
 
 
-def plate(text: Text, ref: str, shown: list[Shown], heads: tuple[str, str, str]) -> dict:
+def plate(text: Text, ref: str, shown: list[Shown], heads: tuple[str, str, str],
+          shape: Shape = CHUKCHEE) -> dict:
     """A plate: its pictures and captions, as large as they are on the scan or as the page
     has room for. `heads` are what stands over it at either side, and under it."""
-    left, top, right, bottom = _PLATE
+    (wide, tall), (side, top, foot) = shape.page, _BARE
+    left, right, bottom = side, wide - side, tall - foot
     x0, y0 = min(s.box[0] for s in shown), min(s.box[1] for s in shown)
     x1 = max(s.box[0] + s.box[2] for s in shown)
     y1 = max(s.box[1] + s.box[3] for s in shown)
     scale = min(ACROSS, (right - left) / (x1 - x0), (bottom - top) / (y1 - y0))
 
     def x(px: float) -> float:
-        return MIDDLE + (px - (x0 + x1) / 2) * scale
+        return shape.middle + (px - (x0 + x1) / 2) * scale
 
     def y(px: float) -> float:
         return (top + bottom) / 2 + (px - (y0 + y1) / 2) * scale
 
     return {"kind": "plate", "left": left, "right": right,
             "over": [_over(at, base, 9, words) for at, base, words in zip(
-                ("left", "right", "middle"), (50, 50, 806), heads, strict=True)],
+                ("left", "right", "middle"), (top - 16, top - 16, bottom + 20), heads, strict=True)],
             "shown": [_shown(ref, text, s, x, y, scale) for s in shown]}

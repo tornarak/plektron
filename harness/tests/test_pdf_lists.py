@@ -133,3 +133,18 @@ def test_what_a_leaf_must_read_back_as(made):
     assert made["1-008"].words == ["Habitat", "12"]
     assert made["1-030"].words == ["The following:", "Sign", "IPA", "Today", "The book",
                                    "a", "[aː]", "/a/", "continental", "A rule."]
+
+
+def test_a_list_whose_leaves_follow_it_is_parted_where_the_print_parts_it():
+    div = CONTENTS.replace('<pb xml:id="leaf-1-007" n="v"/>', "").replace(
+        '<pb xml:id="leaf-1-008" n="vi"/>', "")
+    loose = '<pb xml:id="leaf-1-007" type="apparatus"/><pb xml:id="leaf-1-008" type="apparatus"/>'
+    doc = etree.fromstring(f'<TEI xmlns="{TEI_NS}"><text><front>{div}{loose}{REST}</text></TEI>')
+    on = {"front.in": ("1-007", "I–X"), "chI": ("1-007", "1–9"), "chI.1": ("1-007", "2 (5)"),
+          "chI.2": ("1-008", "7")}
+    made = lists.leaves(doc, book._Leaves(doc), "BOOK", on)
+    assert [said(dict(r["cells"])["t"]) for r in made["1-007"].page["body"]] == [
+        "Introductory", "Names", "Of names"]
+    assert [said(dict(r["cells"])["p"]) for r in made["1-007"].page["body"]] == [
+        "I–X", "1–9", "2 (5)"]
+    assert [said(dict(r["cells"])["t"]) for r in made["1-008"].page["body"]] == ["Habitat"]

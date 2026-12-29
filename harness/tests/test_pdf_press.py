@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import subprocess
+import unicodedata
 from itertools import pairwise
 
 import pymupdf
@@ -415,3 +416,26 @@ def test_what_is_set_is_left_as_it_was(typeset):
     was = copy.deepcopy(book)
     typeset(book)
     assert book == was
+
+
+@pytest.mark.parametrize("words", ["Е\u0301рго", "ӓ\u0302\u0301м ора\u0301w", "Ага\u0301 а\u0302\u0301",
+                                   "а\u0308\u0301м ора\u0301w е\u0301н"])
+def test_a_letter_with_its_accents_is_read_once(typeset, tmp_path, words):
+    book = _book(_leaf("1-044", _line(words, how=""))) | {"face": "Charis SIL"}
+    made = typeset(book)
+    (tmp_path / "a.pdf").write_bytes(made.pdf)
+    said = subprocess.run(["pdftotext", "-f", "3", "-l", "3", tmp_path / "a.pdf", "-"],
+                          capture_output=True, text=True, check=True).stdout
+    assert unicodedata.normalize("NFD", said).split() == unicodedata.normalize("NFD", words).split()
+    assert not press.faults(made.pdf, [press.Held("1-044", 2, 3, [words])])
+
+
+def test_a_lost_accent_is_still_a_fault(typeset):
+    book = _book(_leaf("1-044", _line("ора\u0301w", how=""))) | {"face": "Charis SIL"}
+    assert press.faults(typeset(book).pdf, [press.Held("1-044", 2, 3, ["ора\u0301\u0302w"])])
+    assert press.faults(typeset(book).pdf, [press.Held("1-044", 2, 3, ["ораw"])])
+
+
+def test_a_glyph_is_found_however_its_number_is_written():
+    shown = rb" 9 Tf 1 0 0 -1 0 0 Tm[<0097>67.38(\000w)-8(\000\)\000\177)]TJ"
+    assert press._glyphs(shown) == [0x97, 0x77, 0x29, 0x7f]

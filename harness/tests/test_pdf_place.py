@@ -6,7 +6,7 @@ from itertools import pairwise
 
 import pytest
 
-from harness.pdf.place import head_line, place
+from harness.pdf.place import _baseline, head_line, place
 
 
 def _rec(text, x, right, y, zone="MainZone-P", index=0):
@@ -158,3 +158,9 @@ def test_a_book_with_no_running_heads_starts_where_its_lines_do():
 def test_the_running_head_is_at_its_height():
     leaf = _place(_page(), top=640)
     assert leaf.y(640) == 92 and leaf.lines[0].y == pytest.approx(92, abs=.5)
+
+
+def test_a_baseline_at_the_foot_of_its_box_is_not_the_letters():
+    high = _rec("КОЛАЕВИЧУ, Его", 1084, 1834, 2072) | {"vpos": 2016, "height": 58}
+    true = _rec("обѣщаюсь", 1084, 1834, 1864) | {"vpos": 1832, "height": 52}
+    assert round(_baseline(high)) == 2051 and _baseline(true) == 1864

@@ -8,9 +8,11 @@
 #let colours = book.colours
 #let after = book.after
 #let brown = rgb("#7a1f1f")
+#let (across, down) = book.at("page", default: (612, 846)).map(n => n * 1pt)
+#let facing = book.at("facing", default: false)
 
 #set document(title: about.title, author: about.author, description: about.description)
-#set page(width: 612pt, height: 846pt, margin: 0pt)
+#set page(width: across, height: down, margin: 0pt)
 #set text(font: book.faces, size: 10.5pt, lang: about.lang, fallback: false, hyphenate: false)
 #show heading: none
 
@@ -185,7 +187,7 @@
   let pic = r.row == "pic"
   let deep = if r.deep == none { 0 } else { r.deep }
   block(breakable: false, above: if r.row == "top" { 1em } else { .5em }, below: .5em,
-    grid(columns: (if pic { 2.4em } else { 3.2em }, 1fr, 2.2em), column-gutter: (.5em, 0em),
+    grid(columns: (if pic { 2.4em } else { 3.2em }, 1fr, if "wide" in r { 5em } else { 2.2em }), column-gutter: (.5em, 0em),
       align: (if pic { right } else { left }, left, right + bottom),
       cell("n"),
       pad(left: deep * 1.4em, par(hanging-indent: .8em, cell("t") + dots)),
@@ -195,7 +197,7 @@
 // A list is set as large as its leaf has room for.
 #let listed(l) = {
   let first = l.title != ""
-  let (x, w, y) = (116, 380, if first { 150 } else { 110 })
+  let (x, w, y) = (across / 2pt - 190, 380, if first { 150 } else { 110 })
   let h = if first { 606 } else { 650 }
   if first {
     at(x, 132, box(width: w * 1pt, align(center, on-line(13, text(tracking: .03em, l.title)))))
@@ -232,31 +234,6 @@
   }))
 }
 
-// ---------------------------------------------------------------------------- the leaves
-
-// A `return` with a value drops what stands before it, so nothing here returns.
-#let leaf(l) = if l.kind == "scan" {
-  align(center + horizon, image(l.picture, width: 612pt, height: 846pt, fit: "contain"))
-} else if l.kind != "blank" {
-  over(l.over, l.at("left", default: 116), l.at("right", default: 496))
-  if l.kind == "list" { listed(l) }
-  for s in l.at("shown", default: ()) { shown(s) }
-  for ln in l.at("lines", default: ()) { line-of(l.ref, ln) }
-  if l.at("rule", default: none) != none {
-    at(l.left, l.rule, line(length: (l.right - l.left) * 1pt, stroke: .5pt))
-  }
-  if l.at("marks", default: none) != none {
-    at(l.marks.x, l.marks.y, block(width: 74pt, {
-      set text(size: 7.5pt)
-      set par(leading: .4em, spacing: .8em)
-      for (title, to) in l.marks.said {
-        let there = label(to.slice(1))
-        par(link(there, text(fill: brown)[◇ #title, p. #context number(locate(there))]))
-      }
-    }))
-  }
-}
-
 // ----------------------------------------------------------------- the edition's own pages
 
 #let small = ("also", "pages", "see", "at", "within", "part-of", "lang", "ipa")
@@ -274,11 +251,23 @@
   if t == "sup" { return super(body) }
   if t == "img" { return image(n.src, width: n.w * 1pt, height: n.h * 1pt, alt: n.alt) }
   if t in ("span", "code") {
+    if any-of("cp") { return text(size: .86em, fill: luma(70), body) }
     if any-of("rank") {
       return box(stroke: .4pt, radius: 2pt, inset: (x: 2pt), outset: (y: 2pt),
         text(size: .75em, body))
     }
     return if any-of("sc") { smallcaps(body) } else if any-of(..small) { text(size: .92em, body) } else { body }
+  }
+  if kind == "english" {
+    if t in ("h1", "h2", "h3", "h4") {
+      return block(width: 100%, above: 1.1em, below: .9em, sticky: true, align(center, text(size: 1.08em, body)))
+    }
+    if t == "p" {
+      if any-of("commentary") { body = text(size: .94em, body) }
+      let set-as = if any-of("continued", "foot") { par(first-line-indent: 0em, body) } else { par(first-line-indent: (amount: 1.4em, all: true), body) }
+      if any-of("inote") { set-as = block(above: .5em, below: .7em, inset: (left: 1.4em), text(size: .88em, set-as)) }
+      return set-as
+    }
   }
   if t == "h1" {
     if kind == "title" { return v(130pt) + block(below: 20pt, text(size: 26pt, body)) }
@@ -303,6 +292,75 @@
   if t == "figcaption" { return block(above: .5em, text(size: .85em, body)) }
   if any-of("entry") { return block(above: 1.1em, below: 1.1em, body) }
   body
+}
+
+// ------------------------------------------------------------- the English of a page opposite
+
+// As large as the room lets it be, and one size on nearly every page: at the top what the page
+// says, and its footnotes at the foot.
+#let english(l) = {
+  let w = (l.right - l.left) * 1pt
+  let (text-of, notes) = (l.node.k.filter(k => "foot" not in k.c), l.node.k.filter(k => "foot" in k.c))
+  let sized(size, some) = block(width: w, {
+    set text(size: size * 1pt, lang: "en", hyphenate: true)
+    set par(justify: true, leading: .54em, spacing: .54em, first-line-indent: 1.4em)
+    some.map(node.with("english", false)).join()
+  })
+  at(l.left, l.top, context {
+    let room = (l.foot - l.top) * 1pt
+    let tall(size) = {
+      let foot = if notes.len() > 0 { measure(sized(size - 1, notes)).height + 14pt } else { 0pt }
+      measure(sized(size, text-of)).height + foot
+    }
+    let sizes = (10, 9.75, 9.5, 9.25, 9)
+    let size = sizes.find(s => tall(s) <= room)
+    if size == none { [#metadata((l.ref, calc.round(tall(9) / room, digits: 2)))<full>] }
+    if size == none { size = 9 }
+    if size < 10 { [#metadata((l.ref, size))<small>] }
+    box(width: w, height: room, {
+      place(top + left, sized(size, text-of))
+      if notes.len() > 0 {
+        place(bottom + left, block(width: w, stack(spacing: 7pt,
+          line(length: 60pt, stroke: .5pt), sized(size - 1, notes))))
+      }
+    })
+  })
+}
+
+// A part's own leaf: its number and its title.
+#let half(l) = at(across / 2pt - 150, 250, block(width: 300pt, align(center, {
+  text(size: 15pt, l.number)
+  v(4pt)
+  line(length: 24pt, stroke: .5pt)
+  v(4pt)
+  text(size: 11.5pt, l.title)
+})))
+
+// ---------------------------------------------------------------------------- the leaves
+
+// A `return` with a value drops what stands before it, so nothing here returns.
+#let leaf(l) = if l.kind == "scan" {
+  align(center + horizon, image(l.picture, width: across, height: down, fit: "contain"))
+} else if l.kind != "blank" {
+  over(l.over, l.at("left", default: across / 2pt - 190), l.at("right", default: across / 2pt + 190))
+  if l.kind == "english" { english(l) }
+  if l.kind == "list" { listed(l) }
+  if l.kind == "half" { half(l) }
+  for s in l.at("shown", default: ()) { shown(s) }
+  for ln in l.at("lines", default: ()) { line-of(l.ref, ln) }
+  if l.at("rule", default: none) != none {
+    at(l.left, l.rule, line(length: (l.right - l.left) * 1pt, stroke: .5pt))
+  }
+  if l.at("marks", default: none) != none {
+    at(l.marks.x, l.marks.y, block(width: 74pt, {
+      set text(size: 7.5pt)
+      set par(leading: .4em, spacing: .8em)
+      for (title, to) in l.marks.said {
+        let there = label(to.slice(1))
+        par(link(there, text(fill: brown)[◇ #title, p. #context number(locate(there))]))
+      }
+    }))
+  }
 }
 
 #let own(group, first) = {
@@ -331,7 +389,11 @@
   }
 }
 
-#for group in book.front { own(group, false) }
+#for (i, group) in book.front.enumerate() {
+  own(group, false)
+  // Three pages before the first, so that the print is on the left and its English opposite.
+  if facing and i == 0 { page([]) }
+}
 #for l in book.leaves {
   page({
     opens("leaf-" + l.ref, l.ids, l.starts)
