@@ -47,9 +47,9 @@ nobody after you has to wonder about it again.
 | `misprint` | the compositor set a Russian or Latin word wrong, with one possible correction | `неподвлежно => неподвижно` |
 | `as_printed` | it looks wrong and is meant: an old spelling, a new native word you have looked at twice | `form => what the scan shows` |
 | `doubt` | you looked at 4× and still cannot say | `form => what else it may be` |
-| `meaning` | the page says what a native word means | `form => «настоящія сказки», real tales` |
+| `meaning` | the page says what a native word means | `form => настоящія сказки` |
 | `language` | the page says it is not Chukchee | `form => kpy` (the code: `kpy` Koryak, `ypk` Eskimo, `eve` Lamut, `evn` Tungus, `xcv` Chuvantzy) |
-| `breakdown` | the page takes the word apart | `form => the parts, in English too` |
+| `breakdown` | the page takes the word apart | `form => the page's words for the parts` |
 | `swapped` | this line and the next are printed the wrong way round (not one line cut into two boxes) | the next line's index |
 | `broken` | this line and the next break a word with no hyphen printed | the word, whole |
 | `resolved` | the codepoints of a native word's letters | below |
@@ -249,8 +249,9 @@ note saying whose spelling it is. Spell each form's codepoints in
 - **An ordinary word you changed from copy A by a letter or two is shown back to you** on
   the same image. Read it a letter at a time. If copy A had it, copy A was right however
   odd the word: key that, with its `misprint`. If the scan shows your letters, leave it.
-- Where the prose says what a form means, give it as `meaning`, the page's words with
-  English after them. It is the page's contribution to this text's dictionary.
+- Where the prose says what a form means, give it as `meaning`, in the page's own Russian
+  and nothing added. It is the page's contribution to this text's dictionary, where a word
+  agent sets the English beside it.
 - **The same word in *The Chukchee*.** Bogoras set both books from one set of
   notes, so most native forms here have a counterpart there:
   `uv run harness reading counterpart REF FORM … --root jesup/bogoras-materials`,
