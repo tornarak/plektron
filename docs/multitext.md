@@ -22,7 +22,7 @@ so the first text's manifest needed no edit. `layout._project` checks them all.
 | `omit` | none | leaves the *digitizer* added, never cut |
 | `masterless` | none | leaves taken at their own size; the copy's, not the digitizer's |
 | `image` | no picture | the editor's picture for the text, on the landing page, its index and link previews. An object of the fields every picture has: `image`, `image-source`, `image-caption` (`docs/edition.md`, "Pictures") |
-| `epub` | false | the text offers an EPUB of itself, or three where it keeps a translation (`edition epub`, and links on its site) |
+| `epub` | false | the text's site offers an EPUB of it, or three where it keeps a translation. `edition epub` makes them either way |
 | `hyphen_leads` | false | the printer sets a compound broken at its own hyphen with the hyphen opening the next line (`тен` / `-ко́јӈын`), so the line join takes the `-`-opened token whole and records no cut (`detectors.joined_words`), `tier1_terms` offers the compound on the line it starts on, and a hyphen at both ends is one printed twice (`Чело-` / `-вѣкъ`). The *Materials*' print, read off `1-091`'s scan: 20 compounds, each given a language row and its readers' `native` lists rejoined when it was set (2026-12-23). The Chukchee sets a cited suffix there instead (`the word` / `-ret`) |
 | `read_twice` | 0.05 | the share of the pages a model reads that a second reader reads too, told nothing of the first (`reading twice`), and of the leaves (`leaf twice`): what the book's error rate is measured on. It stops nothing |
 | `reader` | `groundtruth-reader` | the agent `reading queue`, `reading claim` and `reading reconcile` dispatch for this text, which a pass's own `dispatch.md` names in a `<!-- reader: NAME -->` line (`dispatch.reading_tracks`) |
@@ -607,9 +607,9 @@ class. The source is untouched, so the digest and the toggle are too. The gate
 holds a break to a block of prose and to the end of a sentence.
 
 **The English carries the source's links; it is never matched itself** (the
-editor, 2026-12-24). Each `<rs ref>` in a source block is a mention
-(`translation.mentions`), listed for whoever translates it, and the English marks
-where each lands: `{{таньгинскій|the Taˊn˙ñɪn lad}}`, the printed words, then
+editor, 2026-12-24). Each `<rs ref>` in a source block, and each `<name ref>` (a place, a
+river), is a mention (`translation.mentions`), listed for whoever translates it, and the
+English marks where each lands: `{{таньгинскій|the Taˊn˙ñɪn lad}}`, the printed words, then
 the English. The view links the English words to the identity and rank the
 source's span holds now (`Renderer._english_links`), so a link is found once, in
 the Russian, by the rule, and a ruling on it reaches both languages at once.

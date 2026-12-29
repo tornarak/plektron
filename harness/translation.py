@@ -170,14 +170,15 @@ def end_of(en: str, phrase: str) -> int:
 
 def mentions(el) -> list[dict]:
     """`[{printed, ref, resp}]`: the block's entity links as the source carries
-    them, `<rs ref>`, in order, read as `_walk` reads the block's text, so a
-    mention in a nested note is that note's, not this block's."""
+    them, `<rs ref>` and a place's or a river's `<name ref>`, in order, read as `_walk`
+    reads the block's text, so a mention in a nested note is that note's, not this
+    block's, and a misprint is its correction."""
     out: list[dict] = []
 
     def walk(e, top: bool) -> None:
-        if not top and _local(e) == "rs" and e.get("ref"):
+        if not top and _local(e) in ("rs", "name") and e.get("ref"):
             out.append({"printed": unicodedata.normalize(
-                            "NFD", " ".join("".join(e.itertext()).split())),
+                            "NFD", " ".join("".join(_walk(e)).split())),
                         "ref": e.get("ref"), "resp": e.get("resp") or ""})
             return
         for kid in e:

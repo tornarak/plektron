@@ -448,6 +448,17 @@ def test_a_unit_lists_the_entity_links_its_source_carries(tmp_path):
     assert u["mentions"] == [nfd("Таньги"), FORM]
 
 
+def test_a_place_or_a_river_is_a_link_like_any_other(tmp_path):
+    """The generator writes one as `<name ref>`, its misprint read as corrected."""
+    text(tmp_path, PAGE.replace(nfd("Что за диво"), nfd(
+        '<name type="hydronym" ref="river:kolyma" resp="#mz">Колымѣ</name> и '
+        '<name type="toponym" ref="place:east-cape" resp="#mz">мысу <choice>'
+        '<sic>Вежнева</sic><corr resp="#gt">Дежнева</corr></choice></name> диво, '
+        '<name type="person">Никто</name>')))
+    u = translation.units(tmp_path, "1-061")[0]
+    assert u["mentions"] == [nfd("Колымѣ"), nfd("мысу Дежнева")]
+
+
 def test_every_mention_is_marked_once_in_any_order(tmp_path):
     text(tmp_path, LINKED)
     units = english(translation.units(tmp_path, "1-061"))
