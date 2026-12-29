@@ -64,6 +64,11 @@ from the others' is worth a look: "N. Dyachkoff" among four without one.
 - **The spelling itself is what links wrongly**, line after line: one issue on the entry,
   `issue new class:slug --kind link --says '…'`, naming the spelling and a few pages.
 
+- **A broad word whose paragraph means one kind** is wrong on the broad entry: *the bear* of a
+  passage on polar bears. Where the page does not say which, it is right.
+- **A village's entry on the bay, spit, island or cape of its name** is right, unless that has an
+  entry of its own.
+
 A link that is short or missing is not for you, and neither is an old name for a people or an
 animal. An entry with nothing wrong needs no word.
 

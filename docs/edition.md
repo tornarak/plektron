@@ -178,7 +178,9 @@ what nobody has**: where both claim a form, the approved claim alone is asked
 2. **That claim is not `auto: no`**, its author's word that the form means other things too.
 
 The link is `#mz` where the entity and the spelling are approved, `#llm` where either is not.
-A row of `rulings/entity_link` on the line is of that one place, and outranks either.
+A row of `rulings/entity_link` on the line is of that one place, and outranks either. That is how
+a broad word (*bear*, *mushroom*) reaches the narrower entry its line means. A spelling that links
+`once` moves on to its next line when the first is ruled away, so all of them on the page are ruled.
 
 What fails the second is a question: an `<!-- entity candidate -->` comment in the page, a row
 in `reading context`, and `ruling open --kind which_entry`. A `rulings/entity_link` row

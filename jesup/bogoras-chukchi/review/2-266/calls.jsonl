@@ -7,3 +7,5 @@
 {"action": "zoom", "zoom": 4, "only": "2@42", "images": 1, "reason": "read stress mark position in Amra'kwurgin - before or after Amra"}
 {"action": "zoom", "zoom": 4, "only": "5@44", "images": 1, "reason": "read Qe'eqi name precisely: stress placement, any dot below q"}
 {"action": "zoom", "zoom": 4, "only": "5@62", "images": 1, "reason": "Qe'eqi, unratified: stress position and letters"}
+{"action": "zoom", "zoom": 2, "only": "5", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[5, 263, 759, 2147, 844]], "reason": "is the island printed Achon or Ayon"}
+{"action": "zoom", "zoom": 2, "only": "4", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[4, 370, 700, 2149, 783]], "reason": "the island name itself"}

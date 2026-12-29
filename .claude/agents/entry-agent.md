@@ -104,6 +104,11 @@ hyphens. **Pick the class with care**; it is in the address of every link.
 - **One name for two things is two entries**: `river:anadyr`, `place:anadyr`,
   `water:anadyr-bay`. A river's country is the river's: *the Chaun tundra* is a spelling of
   `river:chaun`, not a `land:`.
+- **A village's entry covers the bay, spit, island or cape of its name** where that has no entry
+  of its own: *Cape {Wan~qare+'man}* leads to `place:vankarem`.
+- **A broad word leads to the narrower entry on a line that means it**: *the bear*, two
+  sentences after *polar bears*, is `taxon:ursus-maritimus`. Where the page does not say which,
+  the broad one stays.
 - **`taxon:` is under its Latin name**, and the book's own word is its spelling:
   `taxon:gulo-gulo` has *wolverene*. The modern name is yours to give where it is certain.
   Where the book's word covers several kinds, use the narrowest group that is honest
