@@ -172,13 +172,15 @@ _LOOKED: ContextVar[dict[tuple, Any] | None] = ContextVar("_LOOKED", default=Non
 
 
 @contextmanager
-def one_look() -> Iterator[None]:
+def one_look(looked: dict[tuple, Any] | None = None) -> Iterator[None]:
     """Look once at whether a book's text has changed, until the block exits: a store holds
-    hundreds of keys. This thread's or request's alone, unlike `text.held`."""
+    hundreds of keys. This thread's or request's alone, unlike `text.held`. A screen that
+    writes the text line by line hands the same `looked` to every block, and goes by the
+    book as it first found it."""
     if _LOOKED.get() is not None:
         yield
         return
-    token = _LOOKED.set({})
+    token = _LOOKED.set({} if looked is None else looked)
     try:
         yield
     finally:
@@ -512,6 +514,46 @@ def _typed_in(text: str, root: Path, old: frozenset[str] = frozenset()) -> list[
                 why := _typed(form, root)):
             out.append(why)
     return out
+
+
+def strange(typed: str, now: str, was: str, root: Path, keys: bool = True) -> list[str]:
+    """What an answer's text holds that is likelier a slip of the hand than the print, a
+    reason each: `typed` as it was given, `now` with its `{key}`s written out, `was` what
+    stood there, whose words may be typed again.
+
+    A native word close to one the book has or holding a letter no key spells, and with
+    `keys` any typed outright; a word that mixes two alphabets, by the text's
+    `tier2_scripts` and `script_folds`; a straight `'`."""
+    rules, old, out = keying.rules(root), _forms_in(was, root), []
+    typed = _NAME.sub("\0", _nfd(typed))
+    for a, b in _segments(typed, root):
+        form = typed[a:b].strip("-!")
+        if ordinary(form, root) or form in old or not (why := _typed(form, root)):
+            continue
+        if _printed(form, root):
+            if not keys:
+                continue
+        else:
+            near = _near(form, root)
+            if not (keys or near) and key_of(form, root):
+                continue
+            why = f"{form}: no page of the book has it" + (
+                "" if not near else f"; the book has {{{near}}}" if keys
+                else f"; the book has {anywhere(root, near)}")
+        out.append(why)
+    had = set(was.split())
+    for word in now.split():
+        if word in had:
+            continue
+        # What a word fold has left Latin stands alone past the ’, where no word tells it.
+        left = any(c in f["pairs"] and any(keying.in_script(o, script) for o in word)
+                   for script, f in rules.script_folds.items() for c in word)
+        if left or rules.tier2(word) and any(
+                unicodedata.name(c, "").startswith("LATIN") for c in word):
+            out.append(f"{word} mixes two alphabets")
+        if "'" in word and "'" not in was:
+            out.append(f"{word} has a straight ', which no page prints")
+    return list(dict.fromkeys(out))
 
 
 def _bare_keys(typed: str, root: Path, allowed: str) -> list[str]:

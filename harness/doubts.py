@@ -16,7 +16,7 @@ import unicodedata
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from . import keying
+from . import keying, names
 from .judgements import is_native, keeps_a_mark, whole_word
 from .paths import proposal_path
 from .proposal_check import _said, _value
@@ -145,10 +145,13 @@ def _place(ref: str, rec: dict, text: str, root: Path, path: Path) -> int:
 
 
 def answer(ref: str, line: int, root: Path = Path("."), text: str | None = None,
-           note: str = "", commit: bool = False) -> dict:
+           note: str = "", commit: bool = False, strict: bool = False) -> dict:
     """The editor's reading of one line, `text` or the line as it stands: into the page's
-    text and onto the line. A `{key}` is written out. A line of a finished page that was
-    boxed since goes into the page with its text, and `line` is then its index there."""
+    text and onto the line. A `{key}` is written out, and a lookalike the text's `folds`
+    know is put right. `strict`, for a command, which a model types, refuses what is
+    likelier a slip (`names.strange`); the editor at the scan is only told (`hand`). A line
+    of a finished page that was boxed since goes into the page with its text, and `line` is
+    then its index there."""
     import time
 
     from lxml import etree
@@ -159,7 +162,9 @@ def answer(ref: str, line: int, root: Path = Path("."), text: str | None = None,
     ref = norm_ref(ref)
     rec, path = page_line(ref, line, root), text_source(ref, root)[0]
     was = rec["text"]
-    now = was if text is None else _nfd(_value(text, "text", root)[0])
+    now = was if text is None else keying.rules(root).fold(_nfd(_value(text, "text", root)[0]))
+    if strict and now != was:
+        _hold(ref, line, names.strange(text or "", now, was, root))
     if bad := unlicensed_marks(now, keying.rules(root)):
         raise ValueError(f"{ref} line {line}: unlicensed mark: " + "; ".join(
             f"{h['mark']} on {h['base']} in {h['context']!r}" for h in bad))
@@ -185,6 +190,13 @@ def answer(ref: str, line: int, root: Path = Path("."), text: str | None = None,
         write_tree(tree, path)
     _keep_as_printed(ref, line, rec["line_id"], now, root)
     return rep | {"line": line, "written": True}
+
+
+def _hold(ref: str, line: int, odd: list[str]) -> None:
+    if odd:
+        raise ValueError(f"{ref} line {line}: " + "; ".join(odd) + ". A native word is given "
+                         "by its {key}, one the book has nowhere else as {?key}. Nothing was "
+                         "written")
 
 
 def _keep_as_printed(ref: str, line: int, line_id: str, now: str, root: Path) -> None:
@@ -233,16 +245,20 @@ def dismiss(ref: str, line: int, root: Path, form: str, commit: bool = False) ->
 
 
 def rule(ref: str, line: int, root: Path, said: str, meant: bool, note: str = "",
-         commit: bool = False) -> list[dict]:
+         commit: bool = False, strict: bool = False) -> list[dict]:
     """The editor's yes or no to a misprint: `printed => corrected` makes the `misprint` row
-    theirs; `form => why`, with `meant`, an `as_printed` one, and takes a misprint row back."""
+    theirs; `form => why`, with `meant`, an `as_printed` one, and takes a misprint row back.
+    A correction is held to what `answer` holds a line to."""
     from . import rulings_db as db
     ref = norm_ref(ref)
     rec = page_line(ref, line, root)
     line_id, out = rec["line_id"], []
+    has = rec.get("text") or ""
     for left, right in _said(said, "as_printed" if meant else "misprint", root).items():
         if not meant:
-            left, right = whole_word(left, right, rec.get("text") or "")
+            left, right = whole_word(left, keying.rules(root).fold(right), has)
+            if strict:
+                _hold(ref, line, names.strange(said, right, has, root))
         old, new = ("misprint", "as_printed") if meant else ("as_printed", "misprint")
         col = {"misprint": "printed", "as_printed": "form"}[old]
         gone = [r for r in db.stored(root, old) if (r["line"], r[col]) == (line_id, left)]

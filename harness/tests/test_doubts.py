@@ -8,16 +8,18 @@ import shutil
 import pytest
 from lxml import etree
 
+from harness import hand
 from harness import rulings_db as db
 from harness.accept import accept
 from harness.cli import main
 from harness.detectors import native_corpus_context, unconfirmed_context
-from harness.doubts import answer, asked, unread
+from harness.doubts import answer, asked, rule, unread
 from harness.generate import build
 from harness.lines import page_lines
 from harness.readings import checked, text_source
 from harness.review import load_decisions
 from harness.tei_html import render
+from harness.tests.test_english import key, workspace  # noqa: F401
 from harness.tests.test_lookup import nfd
 from harness.tests.test_readings import REF, TEXT, _line_text, _page
 from harness.validate import Report, _rule_line_and_division, _rule_provenance
@@ -272,3 +274,73 @@ def test_a_misprint_its_line_does_not_print_is_refused(root):
     with pytest.raises(ValueError, match="0 times"):
         rule(REF, 1, root, "xyz => abc", meant=False, commit=True)
     assert not db.read(root, "misprint")
+
+
+# --- what an answer given by command may type --------------------------------------------
+
+@pytest.fixture
+def native(root):
+    (root / "config/marks.json").write_text(json.dumps(
+        {"contrasts": [], "_none": "a test's", "rare_max_pct": 1.0, "min_types": 1}))
+    accept(REF, root, commit=True)
+    return root
+
+
+@pytest.mark.parametrize("typed, says", [
+    ("the camp of Uweˊlen was", r"is typed: write \{Uwe'len\}"),      # the book has it
+    ("the camp of Uwéˊlen was", r"the book has \{Uwe'len\}"),          # near one it has
+    ("the camp of Kereˊtkuñ was", "no page of the book has it"),       # near none
+    ("the cаmp was", "mixes two alphabets"),                           # a Cyrillic а
+    ("the camp of Ke'let was", "straight"),                            # ' for the stress
+])
+def test_a_command_types_no_native_word_and_no_lookalike(native, typed, says):
+    was = text(native)[1]
+    with pytest.raises(ValueError, match=says):
+        answer(REF, 1, native, text=nfd(typed), commit=True, strict=True)
+    assert text(native)[1] == was
+
+
+def test_a_command_spells_a_word_by_its_key_and_a_new_one_after_a_question_mark(native):
+    got = answer(REF, 1, native, text="the camp of {Uwe'len} and {?Kere'tkun}", strict=True)
+    assert got["now"] == nfd("the camp of Uweˊlen and Kereˊtkun")
+
+
+def test_a_word_already_on_the_line_may_be_typed_again(native):
+    line = text(native)[0]
+    assert answer(REF, 0, native, text=line.replace("camp", "tent"), strict=True)["now"] \
+        == line.replace("camp", "tent")
+
+
+def test_the_screens_answer_goes_in_and_says_what_looks_a_slip(native):
+    """The editor types what stands on the scan: it is told, never refused."""
+    def save(typed):
+        got = hand.save(REF, [{"index": 1, "prior": text(native)[1], "text": nfd(typed)}], native)
+        assert text(native)[1] == nfd(typed)
+        return [x["why"] for x in got["strange"]]
+    slip = nfd("Uwéˊlen") + ": no page of the book has it; the book has " + nfd("Uweˊlen")
+    assert save("the camp of Uwéˊlen was") == [slip]
+    assert save("the camp was") == []
+    assert save("the camp of Uwéˊlen was") == [slip], "writing a slip makes it no word"
+    assert save("the camp of Uweˊlen was") == []
+
+
+@pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+def test_a_misprints_correction_is_held_to_the_same(native):
+    db.create(native)
+    said = nfd("Uweˊlen => Uwéˊlen")
+    with pytest.raises(ValueError, match=r"the book has \{Uwe'len\}"):
+        rule(REF, 0, native, said, meant=False, commit=True, strict=True)
+    assert not db.read(native, "misprint")
+    assert rule(REF, 0, native, said, meant=False)[0]["said"] == nfd("Uwéˊlen")
+
+
+def test_a_lookalike_the_book_has_a_rule_for_is_put_right_unsaid(workspace):  # noqa: F811
+    """The *Materials*: a Latin letter in a Cyrillic word is the Cyrillic one."""
+    from harness.tests.test_names import REF as PAGE
+    at = next(r["index"] for r in page_lines(text_source(PAGE, workspace)[0], workspace, ref=PAGE)
+              if "Слово" in r["text"])
+    assert answer(PAGE, at, workspace, text="Cлoво мужa", strict=True)["now"] == "Слово мужа"
+    with pytest.raises(ValueError, match="mixes two"):      # Latin, alone past the ’
+        answer(PAGE, at, workspace, text=f"{key(workspace)}’a", strict=True)
+    with pytest.raises(ValueError, match="straight"):
+        answer(PAGE, at, workspace, text=f"{key(workspace)}'а", strict=True)

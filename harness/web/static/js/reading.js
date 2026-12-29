@@ -143,7 +143,10 @@ async function post(l, edit) {
     l.classList.add('yours'); l.querySelector('.whose').textContent = ' · yours';
   }
   if (no.length) throw new Error('not taken: ' + no.join('; '));
-  trouble(l, ''); say(`${name(l)} saved`, 'ok');
+  // What looks a slip of the hand went in all the same: the scan is the editor's to read.
+  const odd = [...new Set((j.strange || []).map(x => x.why))];
+  trouble(l, odd.length ? 'saved, but look again: ' + odd.join('; ') : '');
+  say(`${name(l)} saved`, 'ok');
   if (j.moved) { await queue; location.reload(); }
 }
 

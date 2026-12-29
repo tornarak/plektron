@@ -60,6 +60,14 @@ def test_a_saved_line_waits_on_its_page_and_no_text_is_written(root):
     assert not text_source(REF, root)[0].exists()
 
 
+def test_what_looks_a_slip_goes_in_and_the_editor_is_told(root):
+    """A Cyrillic а in an English word: nothing on the screen shows it."""
+    rep = hand.save(REF, [edit(1, "the cаmp", "machine 1")], root)
+    assert words(root)[1] == "the cаmp"
+    assert rep["strange"] == [{"line": 1, "why": "cаmp mixes two alphabets"}]
+    assert hand.save(REF, [edit(1, "the camp", "the cаmp")], root)["strange"] == []
+
+
 def test_finishing_takes_the_rest_as_it_stands_and_makes_the_page_checked_text(root):
     hand.save(REF, [edit(1, "a line I read", "machine 1")], root)
     rep = hand.save(REF, [edit(0, "the first", "machine 0")], root, finish=True)

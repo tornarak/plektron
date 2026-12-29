@@ -16,8 +16,9 @@ import re
 import time
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
-from . import judgements, keying
+from . import judgements, keying, names
 from .accept import _lay
 from .doubts import _nfd, answer, asked, dismiss, rule
 from .fixes import freeze
@@ -27,6 +28,8 @@ from .refs import DISCARD_ZONES, norm_ref
 from .review import load_decisions, load_proposal, save_decisions
 
 DRAFT = "mz/ocr"
+#: What `_strange` found when it first looked at each book.
+_LOOKED: dict[tuple, Any] = {}
 #: Yes and no to a misprint, each `printed => …` as `doubts.rule` takes it.
 RULED = ("misprint", "meant")
 MISPRINTS = ("native misprint", "misprint")
@@ -156,7 +159,7 @@ def _read(ref: str, edits: list[dict], lines: dict[int, dict], root: Path) -> di
                              "the text the two answers are kept as one. Nothing was written")
         text = lines[i]["text"]
         if given is not None and _nfd(given) != text:
-            text = _nfd(_value(re.sub(r"\s*\n\s*", " ", given), "text", root)[0])
+            text = rules.fold(_nfd(_value(re.sub(r"\s*\n\s*", " ", given), "text", root)[0]))
         if not text.strip():
             raise ValueError(f"{ref}:{i} is empty. Nothing was written. A mark that is not "
                              f"print is ruled out with `harness lines omit {ref}`")
@@ -184,6 +187,13 @@ def _dismiss(ref: str, edits: list[dict], lines: dict[int, dict], held: dict[int
         save_decisions(ref, held, root, stamp=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
 
 
+def _strange(typed: str, was: str, root: Path) -> list[str]:
+    """`names.strange`, by the book's words as they were when the screen was first used:
+    gathering them again after every line would hold up the next one for seconds."""
+    with names.one_look(_LOOKED):
+        return names.strange(typed, _nfd(typed), was, root, keys=False)
+
+
 def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = False) -> dict:
     """Take what the editor says of these lines, `{index, prior, text, note, misprint, meant}`
     each, all or none. One with no `text` says nothing of how its line reads. One with
@@ -193,10 +203,14 @@ def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = Fal
     `{ref, lines, texts, changed, finished, refused, moved}`: `texts` is each line given one
     as it was kept, a `{key}` written out; `refused` names each answer about a misprint that
     could not go in, whose line is saved all the same; `moved` says a line has a new index,
-    so a page opened before this names the wrong ones."""
+    so a page opened before this names the wrong ones; `strange`, what looks a slip in what
+    was typed, which went in all the same (`names.strange`)."""
     was = page(ref, root)
     ref, root, lines = was["ref"], Path(root), {x["index"]: x for x in was["lines"]}
     texts = _read(ref, edits, lines, root)
+    # Before anything is written, or a slip would be a word of the book.
+    odd = {i: _strange(t, lines[i]["text"], root) for i, t in sorted(texts.items())
+           if t != lines[i]["text"]}
     freeze(ref, root)
     # Not stripped: `form => ` is one meant as printed for no reason given.
     said = {int(e["index"]): {k: e.get(k) or "" for k in ("note", *RULED)}
@@ -223,7 +237,7 @@ def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = Fal
         _lay(ref, root, was["store"], commit=True, to=GT_STORE, texts=whole)
     at = {x["line_id"]: x["index"] for x in page(ref, root)["lines"]}
     now = {i: at[x["line_id"]] for i, x in lines.items()}
-    refused = []
+    refused, strange = [], [{"line": now[i], "why": w} for i, why in odd.items() for w in why]
     for i, x in sorted((held if finish else said).items()):
         for k in RULED if finish or i not in waiting else ():
             for printed, given in judgements.parse(x.get(k) or "").items():
@@ -231,8 +245,12 @@ def save(ref: str, edits: list[dict], root: Path = Path("."), finish: bool = Fal
                 pair = f"{printed} => {given or 'the editor, at the scan'}"
                 try:
                     rule(ref, now[i], root, pair, meant=k == "meant", commit=True)
+                    if k == "misprint":
+                        strange += [{"line": now[i], "why": w}
+                                    for w in _strange(given, lines[i]["text"], root)]
                 except ValueError as e:
                     refused.append({"line": now[i], "said": pair, "why": str(e)})
-    return {"ref": ref, "lines": len(texts_in), "texts": texts, "finished": finish, "refused": refused,
+    return {"ref": ref, "lines": len(texts_in), "texts": texts, "finished": finish,
+            "refused": refused, "strange": strange,
             "moved": any(i != n for i, n in now.items()),
             "changed": sorted(i for i in texts if texts[i] != lines[i]["text"])}

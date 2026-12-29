@@ -582,7 +582,7 @@ def register(cli):
             "\n\nLINE: the line's index.")
     arg(p, "ref", metavar="PP-NNN")
     arg(p, "line", metavar="LINE", type=int)
-    opt(p, "--text", default=None, help="what the line reads, a rare letter by its {key}")
+    opt(p, "--text", default=None, help="what the line reads, a native word by its {key}")
     opt(p, "--misprint", default=None, metavar="'PRINTED => CORRECTED'",
         help="yes, it is a misprint, and what it should be")
     opt(p, "--meant", default=None, metavar="'FORM => WHY'",
@@ -1026,10 +1026,11 @@ def run_answer(a) -> int:
         out(a, got, "answer")
         return 0
     if a.misprint or a.meant:
-        out(a, rule(ref, a.line, a.root, a.misprint or a.meant, bool(a.meant), a.note,
-                    a.commit), "answer")
+        got = rule(ref, a.line, a.root, a.misprint or a.meant, bool(a.meant), a.note,
+                   a.commit, strict=True)
     else:
-        out(a, [answer(ref, a.line, a.root, a.text, a.note, a.commit)], "answer")
+        got = [answer(ref, a.line, a.root, a.text, a.note, a.commit, strict=True)]
+    out(a, got, "answer")
     return 0
 
 

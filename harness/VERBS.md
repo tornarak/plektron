@@ -1479,13 +1479,14 @@ Exit 1 if any ref's source resolves to the ground truth that proposal produced â
 **Does** records the editor's answer about one line. Bare, the line is right as it stands; `--text` gives what it reads. The answer is kept on its line and written into the page's text, and that line alone is then the editor's: `#ed` on the page (`<lb resp>`), its native words `#gt` and counted as confirmed. It is also how a line of a finished page is corrected, and how a line boxed on one (`lines add`) gets its text: it goes in where it is read, and the keys of the page's review files move with their lines. `--misprint` and `--meant` answer a misprint instead, in the rulings; `--dismiss` takes one away, the reader's or your own, and says nothing of the word.
 **Reads** `gt/ocr/` or `llm/ocr/`, whichever holds the page; `gt/lines/`; `config/handle.json`, `config/keying.json`.
 **Writes** under `--commit`: that page file and `review/PP-NNN/decision.json`, which keeps one `.prev`; or a row of `rulings/misprint` or `rulings/as_printed`, by `ed`, taking back the row that says the opposite. `--dismiss` writes no row: it takes out the word's `misprint` row, or an `as_printed` one of the editor's, and the reader's `misprint` in `proposal.json`, which would bring it back; that file's journal keeps it.
-**Exit** 0; 2 for a page in no text yet, a line it does not have, a mark the notation does not allow, a misprint that does not stand once on its line, or none there to dismiss.
+**Exit** 0; 2 for a page in no text yet, a line it does not have, a mark the notation does not allow, a misprint that does not stand once on its line, none there to dismiss, or a word typed that this refuses:
+**Note** **a native word is given by its `{key}`, and one the book has nowhere else as `{?key}`**, in `--text` and in a correction; one already on the line may be typed again. A word that mixes two alphabets and a straight `'` for the printed mark are refused too, and a lookalike the text's `folds` name is put right. `reading edit` refuses none of these: it saves the line and says what looks a slip (`names.strange`).
 **Note** **the editor's alone**: no reader may run it. A session runs it with what the editor said.
 **Note** the English of a *Materials* paragraph is filed under its Russian, so a corrected line leaves that paragraph's English to be made again (`translation open --kind changed`).
 **Note** a word the reader kept, which a second reader read otherwise and the answer leaves standing, becomes an `as_printed` row of the editor's, so no check asks about it again.
 ```
 LINE                             the line's index
---text TEXT                      what the line reads, a rare letter by its {key}
+--text TEXT                      what the line reads, a native word by its {key}
 --misprint 'PRINTED => CORRECTED'  yes, a misprint, and what it should be
 --meant 'FORM => WHY'            no, it is meant as printed
 --dismiss PRINTED                take the misprint away; nothing is ruled of the word
