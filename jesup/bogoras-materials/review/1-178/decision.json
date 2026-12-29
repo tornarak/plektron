@@ -1,7 +1,7 @@
 {
  "ref": "1-178",
  "proposal": "review/1-178/proposal.json",
- "saved_at": "2026-11-21T06:58:15-0500",
+ "saved_at": "2026-12-28T19:42:32-0500",
  "lines": {
   "5": {
    "text": "Записано на р. Острокаменной отъ чукчанки Кутјэ́ўт.",
@@ -47,7 +47,13 @@
   },
   "29": {
    "text": "Въ женскомъ произношеніи. Въ мужскомъ произношеніи.",
+   "edited": false,
    "note": "the column heads over the two pronunciations; the line was in the DiscardZone band of the untranscribed native text until the editor gave it a band of its own (2026-12-25)"
+  },
+  "19": {
+   "text": "мужъ открываетъ обманъ и убиваетъ «Блестящую женщину». Но передъ смертью",
+   "edited": true,
+   "note": "Н with its bar worn away; seen on the scan at 4x; the editor, 2026-12-28"
   }
  }
 }
