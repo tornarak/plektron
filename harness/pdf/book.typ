@@ -71,6 +71,7 @@
 #let line-of(ref, l) = context {
   let set-as(..how) = on-line(l.size, text(..how, runs(l.runs)))
   let nat = wide(set-as())
+  if l.how == "right" { return at(l.x + l.w - nat, l.y, set-as()) }
   if l.how == "centre" { return at(l.x + (l.w - nat) / 2, l.y, set-as()) }
   let words = words-of(l.runs)
   let gaps = words.matches(" ").len()
@@ -124,9 +125,13 @@
   if lines.len() * size * .8 * 1.22 > c.h * 1.15 {
     let half = calc.ceil((lines.len() - 1) / 2)
     size = calc.min(size, c.h * 1.1 / (half + 1) / 1.22)
+    // Each column as wide as its words ask, and both small enough to stand side by side.
+    let (a, b) = (wides.slice(1, half + 1), wides.slice(half + 1)).map(some => calc.max(..some))
+    size = calc.min(size, 9.5 * (c.w - 12) / (a + b))
+    let even = calc.max(a, b) * size / 9.5 <= (c.w - 12) / 2
     let row(l) = box(height: size * 1.22pt, text(size: size * 1pt, l))
     return align(horizon, stack(spacing: 0pt, align(center, row(lines.first())),
-      grid(columns: (1fr, 1fr), column-gutter: 12pt,
+      grid(columns: if even { (1fr, 1fr) } else { (a * 1fr, b * 1fr) }, column-gutter: 12pt,
         ..(lines.slice(1, half + 1), lines.slice(half + 1)).map(some =>
           stack(spacing: 0pt, ..some.map(row))))))
   }

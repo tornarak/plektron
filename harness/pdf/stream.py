@@ -36,7 +36,7 @@ class Char:
     italic: bool = False
     #: Part of a heading run into its paragraph.
     label: bool = False
-    #: The table cell it is in: which one, and its column.
+    #: The table cell it is in: which one, and its column; one over several columns is in -1.
     cell: tuple[int, int] | None = None
 
     @property
@@ -144,7 +144,9 @@ class Text:
         """**The outermost link wins**, as in the EPUB, but for a reference inside a name."""
         if name == "cell":
             self._cells += 1
-            look = replace(look, cell=(self._cells, el.getparent().index(el)))
+            before = sum(int(c.get("cols", 1)) for c in el.itersiblings("{*}cell", preceding=True))
+            over = int(el.get("cols", 1)) > 1
+            look = replace(look, cell=(self._cells, -1 if over else before))
         if look.cls == "-":
             return look
         if name in ("head", "label"):

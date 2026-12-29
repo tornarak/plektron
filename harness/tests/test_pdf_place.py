@@ -78,6 +78,22 @@ def test_a_short_cell_is_not_spread_out():
         recs, measure=lambda words, size: size * .36 * len(words)).lines)
 
 
+def test_a_paragraph_printed_small_is_set_small():
+    """p. 321: a paragraph in the quotations' type, in no zone of its own."""
+    small = [_rec("n" * 78, 458, 2230, 1240), _rec("n" * 79, 458, 2230, 1287),
+             _rec("n" * 15, 458, 810, 1334)]
+    leaf = _place(_page() + small + [_rec("w" * 60, 366, 2146, 1430)],
+                  measure=lambda words, size: 1780 * .24 * size / 14.7 * len(words) / 60)
+    assert [ln.size for ln in leaf.lines[-5:]] == [13.6, 11, 11, 11, 13.6]
+
+
+def test_a_full_line_as_far_from_its_neighbours_as_the_text_is_not_small():
+    """A heading in small capitals at a paragraph's start takes more letters to the line."""
+    leaf = _place(_page() + [_rec("n" * 78, 458, 2230, 1250), _rec("w" * 60, 366, 2146, 1310)],
+                  measure=lambda words, size: 1780 * .24 * size / 14.7 * len(words) / 60)
+    assert {ln.size for ln in leaf.lines[-3:]} == {13.6}
+
+
 def test_the_column_stands_in_the_middle_of_the_page():
     leaf = _place(_page())
     assert (leaf.left + leaf.right) / 2 == pytest.approx(306)

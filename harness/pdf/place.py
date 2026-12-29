@@ -25,6 +25,8 @@ SIZES = {"body": 13.6, "chapter": 13.6, "heading": 13.6, "folio": 11, "table": 1
 _ROOM = .93
 #: Pixels: one edge, one row, one paragraph's spacing, and a column too narrow to be Brill's.
 _EDGE, _ROW, _STEP, _NARROW = 12, 16, 10, 1700
+#: The text's lines are 60 apart, and a quotation's 47.
+_CLOSE = 53
 
 
 @dataclass(frozen=True)
@@ -37,6 +39,8 @@ class Line:
     kind: str
     full: bool
     index: int
+    #: It ends where its line does: dots lead to it.
+    right: bool = False
 
 
 @dataclass(frozen=True)
@@ -101,6 +105,22 @@ def _kind(rec: dict, left: float, right: float) -> str:
     return "table" if "Other" in rec["zone"] else "body"
 
 
+def _small(body: list[dict], kinds: dict[int, str], measure) -> set[int]:
+    """The lines of the text that are in the quotations' type and in no zone of their own:
+    they stand close together, and one of them holds more than its size has room for."""
+    text = sorted((r for r in body if kinds[id(r)] == "body"), key=_baseline)
+    fills = {id(r): r["width"] * ACROSS / measure(r["text"], 1) for r in text}
+    usual = median([fills[id(r)] for r in text if r["width"] > _NARROW / 2] or [0])
+    runs: list[list[dict]] = []
+    for r in text:
+        if runs and _baseline(r) - _baseline(runs[-1][-1]) < _CLOSE:
+            runs[-1].append(r)
+        else:
+            runs.append([r])
+    return {id(r) for run in runs if len(run) > 1 for r in run
+            if any(q["width"] > _NARROW / 2 and fills[id(q)] < .88 * usual for q in run)}
+
+
 def _even(rows: list[list[dict]], kinds: dict[int, str]) -> list[float]:
     """Each row's baseline, put on the straight line that fits its paragraph's best."""
     ys = [mean(map(_baseline, row)) for row in rows]
@@ -156,6 +176,7 @@ def place(ref: str, recs: list[dict], top: float,
         return HEAD + (px - top) * DOWN
 
     kinds = {id(r): _kind(r, left, right) for r in body}
+    kinds |= dict.fromkeys(_small(body, kinds, measure), "table")
     rows: list[list[dict]] = []
     for r in sorted(body, key=_baseline):
         if rows and _baseline(r) - mean(map(_baseline, rows[-1])) < _ROW:

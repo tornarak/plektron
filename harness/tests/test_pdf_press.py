@@ -353,6 +353,25 @@ def test_a_caption_with_a_list_under_it_keeps_to_its_box(typeset):
         f"wind{i}y (“it is so”)" for i in range(25)))]) == []
 
 
+def test_a_caption_with_two_uneven_words_under_it_breaks_neither(typeset):
+    """Fig. 228: the one at the right is too long for half the width."""
+    long = "ginonhupu angaihin (“from the open sea-wind, which is cold”)."
+    cap = {"caption": [[_run("Fig. 228. Winds.")], [_run("qiti (“cold”).")], [_run(long)]],
+           "x": 156, "y": 400, "w": 300, "h": 24, "turn": 0}
+    made = typeset(_book(_leaf("1-044", _line("x"), shown=[cap])))
+    title, = _boxes(made.pdf, 2, "Winds.")
+    left, = _boxes(made.pdf, 2, "qiti")
+    right, = _boxes(made.pdf, 2, long)
+    assert left.y0 == pytest.approx(right.y0, abs=.5) and title.y1 < right.y1 - 5
+
+
+def test_a_line_may_end_at_the_right(typeset):
+    made = typeset(_book(_leaf("1-044", _line("2 red foxes.", how="right"))))
+    box, = _boxes(made.pdf, 2, "2 red foxes.")
+    line = _line("x")
+    assert box.x1 == pytest.approx(line["x"] + line["w"], abs=1)
+
+
 def test_no_font_is_refused_by_name(monkeypatch):
     def match(cmd, **kw):
         return subprocess.CompletedProcess(cmd, 0, "DejaVu Sans|/usr/share/DejaVuSans.ttf", "")

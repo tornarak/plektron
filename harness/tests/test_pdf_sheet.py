@@ -152,8 +152,8 @@ def test_two_cells_on_one_line_stand_in_their_columns():
     page = _leaf("<table><row><cell>Yeˊtɪlɪn,</cell><cell>The One Coming.</cell></row>"
                  "<row><cell>Atčɪˊɪrgɪn,</cell><cell>The Hidden One.</cell></row></table>",
                  _recs(("Yeˊtɪlɪn,", 480, 700, "MainZone-Other"),
-                       ("The One Coming.", 1100, 1500, "MainZone-Other"),
-                       ("Atčɪˊɪrgɪn, The Hidden One.", 480, 1500, "MainZone-Other")))
+                       ("The One Coming.", 1100, 1400, "MainZone-Other"),
+                       ("Atčɪˊɪrgɪn, The Hidden One.", 480, 1400, "MainZone-Other")))
     at = {said(ln["runs"]): ln["x"] for ln in page["lines"]}
     assert at["The Hidden One."] == at["The One Coming."]
     assert at["Atčɪˊɪrgɪn,"] == at["Yeˊtɪlɪn,"]
@@ -170,9 +170,9 @@ def test_a_part_of_a_line_stands_to_the_right_of_the_part_before_it():
                        ("The One Coming.", 700, 1000, "MainZone-Other"),
                        ("Raˊhtɪlɪn,", 480, 700, "MainZone-Other"),
                        ("The One at Home.", 700, 1000, "MainZone-Other"),
-                       ("Atčɪˊɪrgɪn, The Hidden One.", 1200, 1900, "MainZone-Other"),
+                       ("Atčɪˊɪrgɪn, The Hidden One.", 1200, 1770, "MainZone-Other"),
                        ("Omrɪlqoˊt,", 1200, 1400, "MainZone-Other"),
-                       ("The One Standing.", 1450, 1900, "MainZone-Other")))
+                       ("The One Standing.", 1450, 1800, "MainZone-Other")))
     at = {said(ln["runs"]): ln["x"] for ln in page["lines"]}
     assert at["The Hidden One."] == at["The One Standing."] > at["Atčɪˊɪrgɪn,"]
 
@@ -184,14 +184,98 @@ def test_a_cells_edge_is_inside_its_line_and_past_the_cell_before_it():
     page = _leaf("<table><row><cell/><cell>Low.</cell><cell>High.</cell></row>"
                  + row.format("Spring", "13.06", "(8.49)")
                  + row.format("A very long name of a season indeed", "10.37", "") + "</table>",
-                 _recs(("Low.", 1000, 1200, "MainZone-Other"),
-                       ("High.", 1700, 1900, "MainZone-Other"),
+                 _recs(("Low.", 1000, 1090, "MainZone-Other"),
+                       ("High.", 1700, 1800, "MainZone-Other"),
                        ("Spring 13.06 (8.49)", 480, 1500, "MainZone-Other"),
-                       ("A very long name of a season indeed 10.37", 480, 1500,
+                       ("A very long name of a season indeed 10.37", 480, 1150,
                         "MainZone-Other")))
     assert [said(ln["runs"]) for ln in page["lines"]] == [
-        "Low.", "High.", "Spring", "13.06\u2003(8.49)",
+        "Low.", "High.", "Spring", "13.06", "(8.49)",
         "A very long name of a season indeed\u200310.37"]
+
+
+def test_what_dots_lead_to_ends_where_its_line_does():
+    """The scan's line takes in the dots, which are not in its text."""
+    row = "<row><cell>{}</cell><cell>{}</cell></row>"
+    page = _leaf("<table>" + row.format("1 gray fox", "2 red foxes.")
+                 + row.format("1 lynx", "3 red foxes.") + "</table>",
+                 _recs(("1 gray fox", 480, 700, "MainZone-Other"),
+                       ("2 red foxes.", 760, 2000, "MainZone-Other"),
+                       ("1 lynx 3 red foxes.", 480, 2000, "MainZone-Other")))
+    assert [(said(ln["runs"]), ln["how"], ln["x"] + ln["w"]) for ln in page["lines"]
+            if "red" in said(ln["runs"])] == [
+        ("2 red foxes.", "right", pytest.approx(488.4)),
+        ("3 red foxes.", "right", pytest.approx(488.4))]
+
+
+def _ends(page) -> dict:
+    return {said(ln["runs"]): (ln["how"], round(ln["x"]), round(ln["x"] + ln["w"]))
+            for ln in page["lines"]}
+
+
+def test_a_cell_in_the_middle_ends_where_its_column_does_on_another_row():
+    """p. 714: two pairs of columns, and the row above is one line of the scan."""
+    row = "<row><cell>{}</cell><cell>{}</cell><cell>{}</cell><cell>{}</cell></row>"
+    page = _leaf("<table>" + row.format("Asses", "001", "Corn", "002")
+                 + row.format("Camels", "003", "Tanneries", "004") + "</table>",
+                 _recs(("Asses 001 Corn 002", 480, 2230, "MainZone-Other"),
+                       ("Camels 003", 480, 1300, "MainZone-Other"),
+                       ("Tanneries 004", 1400, 2230, "MainZone-Other")))
+    at = _ends(page)
+    assert at["001"][0] == at["003"][0] == "right" and at["001"][2] == at["003"][2]
+    assert at["Corn"][1] == at["Tanneries"][1]
+    assert at["002"][2] == at["004"][2]
+
+
+def test_a_cell_of_no_known_place_goes_with_the_one_after_it():
+    """p. 24: a heading over two columns shows where neither begins."""
+    page = _leaf('<table><row><cell/><cell cols="2">Nishne.</cell></row>'
+                 "<row><cell>Winter</cell><cell>32 C.</cell><cell>(27 F.)</cell></row></table>",
+                 _recs(("Nishne.", 1300, 1500, "MainZone-Other"),
+                       ("Winter 32 C. (27 F.)", 480, 1700, "MainZone-Other")))
+    at = _ends(page)
+    assert at["32 C.\u2003(27 F.)"][0] == "right" and "Winter" in at
+
+
+def test_a_short_cell_in_a_box_a_little_wide_is_not_led_to():
+    """p. 515: "Vaˊlᴇ," begins the second pair of columns."""
+    page = _leaf("<table><row><cell>Spear,</cell><cell>Vale,</cell></row></table>",
+                 _recs(("Spear,", 480, 620, "MainZone-Other"),
+                       ("Vale,", 1400, 1560, "MainZone-Other")))
+    assert _ends(page)["Vale,"][0] != "right"
+
+
+def test_a_cell_does_not_touch_the_one_before_it():
+    """p. 515: a name as long as its column is wide."""
+    row = "<row><cell>{}</cell><cell>{}</cell></row>"
+    page = _leaf("<table>" + row.format("Stone,", "Spear.")
+                 + row.format("Wukwuqaiqa,", "Little Stone.") + "</table>",
+                 _recs(("Stone,", 480, 600, "MainZone-Other"),
+                       ("Spear.", 710, 830, "MainZone-Other"),
+                       ("Wukwuqaiqa, Little Stone.", 480, 990, "MainZone-Other")))
+    at = _ends(page)
+    assert at["Little Stone."][0] == "right"
+
+
+def test_a_last_cell_ends_where_its_line_does_whatever_stands_over_it():
+    """p. 703: the heading of the column begins well before its figures."""
+    row = "<row><cell>{}</cell><cell>{}</cell></row>"
+    page = _leaf("<table>" + row.format("", "Chukchee Equivalent.")
+                 + row.format("1 parkee", "1 red fox.") + "</table>",
+                 _recs(("Chukchee Equivalent.", 1600, 2040, "MainZone-Other"),
+                       ("1 parkee 1 red fox.", 480, 1867, "MainZone-Other")))
+    at = _ends(page)
+    assert at["1 red fox."][0] == "right" and at["1 red fox."][2] < at["Chukchee Equivalent."][2]
+
+
+def test_the_rule_over_the_notes_is_under_the_last_picture():
+    page = _leaf('<p>Scissors</p><p>Teit</p>',
+                 _recs("Scissors", ("Teit", 480, 700, "MarginTextZone"))[:1]
+                 + [_recs("x", ("Teit", 480, 700, "MarginTextZone"))[1] | {
+                     "baseline": "480 1500 700 1500"}],
+                 shown=[Shown((400, 900, 1000, 500), picture="p.png")])
+    picture, = page["shown"]
+    assert picture["y"] + picture["h"] < page["rule"] < page["lines"][1]["y"]
 
 
 def test_a_picture_printed_over_the_running_head_keeps_its_place():

@@ -118,7 +118,8 @@ def _line(line: Line, chars: Sequence[Char], leaf: Leaf) -> dict:
     x, width = (leaf.left, leaf.right - leaf.left) if centre else (line.x, line.width)
     return _round(x=x, y=line.y, w=width,
                   size=line.size * (1.12 if line.kind == "chapter" else 1)) | {
-        "how": "centre" if centre else "full" if line.full else "", "kind": line.kind,
+        "how": ("centre" if centre else "right" if line.right else "full" if line.full else ""),
+        "kind": line.kind,
         "runs": inline(chars, heading=line.kind == "heading")}
 
 
@@ -127,33 +128,70 @@ def _wide(words: str, size: float) -> float:
     return .45 * size * sum(not unicodedata.combining(c) for c in words)
 
 
+def _bare(chars: list[Char]) -> list[Char]:
+    """Some characters without the spaces at their ends."""
+    solid = [i for i, c in enumerate(chars) if not c.ch.isspace()]
+    return chars[solid[0]:solid[-1] + 1]
+
+
 def _cells(lines: list[tuple[Line, list[Char]]]) -> list[tuple[Line, list[Char]]]:
-    """A line that holds two cells of a table, parted. **The second stands where its column
-    does on the nearest row that shows it, if that is inside the line and past the cell
-    before**; where none is, it follows that cell."""
-    edges = [(chars[0].cell[1], line) for line, chars in lines if chars and chars[0].cell]
-    out = []
+    """A line that holds several cells of a table, parted. **The last ends where the line does;
+    another begins, or else ends, where its column does on the nearest row that shows it**,
+    if there is room there. One of no known place goes with the cell after it, or else with
+    the one before. A cell with a line to itself ends where that does if dots lead to it: the
+    scan's line takes in the dots, which are not in its text."""
+    def wide(line: Line, chars: list[Char]) -> float:
+        return _wide("".join(c.ch for c in chars), line.size)
+
+    rows: list[tuple[Line, list[Char], list[list[Char]]]] = []
+    begins, ends = [], []
     for line, chars in lines:
         parts = [list(run) for _, run in groupby(chars, lambda c: c.cell)]
-        parts = [p for p in parts if any(not c.ch.isspace() for c in p)]
-        if len(parts) < 2 or not all(p[0].cell for p in parts):
+        parts = [_bare(p) for p in parts if any(not c.ch.isspace() for c in p)]
+        if not parts or not all(p[0].cell for p in parts):
+            parts = []
+        elif len(parts) == 1 and parts[0][0].cell[1] \
+                and wide(line, chars) < min(.7 * line.width, line.width - 2 * line.size):
+            line = replace(line, right=True, full=False)
+        if parts:
+            if not line.right:
+                begins.append((parts[0][0].cell[1], line.y, line.x))
+            ends.append((parts[-1][0].cell[1], line.y, line.x + line.width))
+        rows.append((line, chars, parts))
+
+    def near(marks: list, column: int, y: float, low: float, high: float) -> float | None:
+        fit = [(abs(at - y), x) for col, at, x in marks if col == column and low < x < high]
+        return min(fit)[1] if fit else None
+
+    out = []
+    for line, chars, parts in rows:
+        if len(parts) < 2:
             out.append((line, chars))
             continue
-        past = line.x + 1
+        close = line.x + line.width
+        placed: list[tuple[Line, list[Char]]] = []
+        past, waits = line.x - 1, []
         for i, part in enumerate(parts):
-            near = [e for col, e in edges
-                    if col == part[0].cell[1] and past < e.x < line.x + line.width]
-            if i and not near:
-                out[-1] = (out[-1][0], [*out[-1][1], Char("\u2003"), *part])
-                past += _wide("".join(c.ch for c in part), line.size) + line.size
+            column, last = part[0].cell[1], i == len(parts) - 1
+            run = [*waits, *part]
+            w = wide(line, run)
+            x = line.x if not i else None if waits else near(begins, column, line.y, past, close)
+            if x is not None and last and abs(x + w - close) > .2 * w:
+                x = None
+            if x is not None:
+                placed.append((replace(line, x=x, full=False), run))
+                past, waits = x + w + .3 * line.size, []
                 continue
-            x = min(near, key=lambda e: abs(e.y - line.y)).x if i else line.x
-            past = x + _wide("".join(c.ch for c in part), line.size)
-            while part and part[-1].ch.isspace():
-                part.pop()
-            while part and part[0].ch.isspace():
-                part.pop(0)
-            out.append((replace(line, x=x, full=False), part))
+            end = close if last else near(ends, column, line.y, past + w, close)
+            if end is not None and end - w > past:
+                placed.append((replace(line, x=end - 2 * w, width=2 * w, right=True, full=False),
+                               run))
+                past, waits = end + .3 * line.size, []
+            elif last:
+                placed[-1] = (placed[-1][0], [*placed[-1][1], Char("\u2003"), *run])
+            else:
+                waits = [*run, Char("\u2003")]
+        out += placed
     return out
 
 
@@ -209,6 +247,16 @@ def _odd(leaf: Leaf, head: Head | None) -> bool:
     return not folio.isdigit() or int(folio) % 2 == 1
 
 
+def _rule(place: Leaf, shown: list[dict]) -> float | None:
+    """The rule over the notes, which a picture between them and the text puts lower."""
+    if place.rule is None:
+        return None
+    top = min(ln.y for ln in place.lines if ln.kind == "note")
+    ends = [s["y"] + (s["h"] + (s["w"] if s["turn"] in (90, -90) else s["h"])) / 2 for s in shown]
+    last = max((y for y in ends if y < top - 4), default=0)
+    return max(place.rule, last + .3 * (top - last))
+
+
 def _clear(heads: list[dict], shown: list[dict], place: Leaf) -> list[dict]:
     """What stands over a page, without what a picture covers: printed up there, it has the
     print's own running head on it."""
@@ -227,7 +275,7 @@ def leaf(place: Leaf, text: Text, head: Head | None, shown: list[Shown],
               else text.line(place.ref, ln.text)) for ln in place.lines]
     pictures = [_shown(place.ref, text, s, place.x, place.y, ACROSS) for s in shown]
     return {"kind": "text", "over": _clear(over(head) if head else [], pictures, place),
-            "left": place.left, "right": place.right, "rule": place.rule,
+            "left": place.left, "right": place.right, "rule": _rule(place, pictures),
             "shown": pictures,
             "lines": [_line(ln, chars, place) for ln, chars in _cells(lines)],
             "marks": _marks(marks, place, _odd(place, head))}
