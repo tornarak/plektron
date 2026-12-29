@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import unicodedata
+from collections.abc import Collection
 from pathlib import Path
 
 import pytest
@@ -838,10 +839,10 @@ def test_an_edited_patch_is_a_ruling_moved(book):
     assert pages.moved(book) == ["patch"]
 
 
-def as_it_was(book: Path) -> None:
+def as_it_was(book: Path, tables: Collection[str] = tuple(db.TABLES)) -> None:
     """The database as it stood before `review`: `status` in its place."""
     with db._alone(book) as d:
-        for t in db.TABLES:
+        for t in tables:
             db._sql(d, f"alter table `{t}` drop constraint `{t}_review`; alter table `{t}` add "
                        "column status enum('proposed','ratified') not null default 'proposed';"
                        f"update `{t}` set status = 'ratified' where review = 'ed'; "
@@ -868,6 +869,32 @@ def test_an_older_database_is_brought_up_to_date_with_its_history(book, capsys):
     assert len(db.log(book, "language", "old")) == 2
 
 
+
+
+def test_the_log_reads_a_history_older_than_a_column_and_than_a_table(book):
+    """Every row's history is read in the shape its database had then."""
+    assert add(book, UWELEN, by="ed") == 0
+    with db._alone(book) as d:
+        for c in ("remark", "same_as", "tags"):
+            db._sql(d, f"alter table dictionary drop column `{c}`;")
+        db._sql(d, "drop table reference_pattern;")
+    as_it_was(book, {t for t in db.TABLES if t != "reference_pattern"})
+    with db._alone(book) as d:
+        db._sql(d, "insert into dictionary (book, form, gloss, description, `by`, status, note) "
+                   "values ('chukchi', 'old', 'a gloss', '', 'model:z', 'proposed', ''); "
+                   "call dolt_commit('-Am', 'an old word');")
+    assert run(book, "create", "--commit") == 0
+    assert add(book, TEXTS) == 0
+    assert [(e["did"], e["gloss"], e["tags"]) for e in db.log(book, "dictionary", "old")][0] == (
+        "added", "a gloss", "")
+    assert [e["did"] for e in db.log(book, "reference_pattern", "text/joins")] == ["added"]
+
+
+def test_the_log_finds_a_row_whose_place_has_a_slash_in_it(book):
+    """A caption's: `fig:` and the figure, page and number."""
+    db.write(book, {"misprint": [{"line": "fig:1-021/002", "printed": "cm.)", "corrected": "cm."}]},
+             A)
+    assert [e["did"] for e in db.log(book, "misprint", "fig:1-021/002/cm.)")] == ["added"]
 
 
 TEXTS = r'''| kind | name | pattern | note |

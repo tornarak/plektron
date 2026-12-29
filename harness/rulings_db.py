@@ -1489,12 +1489,12 @@ def log(root: Path, table: str, name: str) -> list[dict]:
     t = TABLES[table]
     name = _unbraced(name)
     with _alone(root) as d:
-        got = _entries(d, root, table, name, "review")
+        got = _entries(d, root, table, name)
         cut = _sql(d, "select l.commit_order n, a.parent_hash p, database() db from dolt_log l "
                       "join dolt_commit_ancestors a on a.commit_hash = l.commit_hash "
                       f"where l.message = {_q(_CHANGED)};")
         if cut:                                 # before it, Dolt shows no `status`: ask there
-            got = _entries(d, root, table, name, "status", f"{cut[0]['db']}/{cut[0]['p']}") + [
+            got = _entries(d, root, table, name, f"{cut[0]['db']}/{cut[0]['p']}") + [
                 r for r in got if r["commit_order"] >= cut[0]["n"]]
     out = []
     for r in got:
@@ -1506,18 +1506,23 @@ def log(root: Path, table: str, name: str) -> list[dict]:
     return out
 
 
-def _entries(d: Path, root: Path, table: str, name: str, review_: str,
-             at: str = "") -> list[dict]:
-    """The changes that may be one row's, `review_` the column that said who had read it, in
-    the database or as it stood at a commit."""
+def _entries(d: Path, root: Path, table: str, name: str, at: str = "") -> list[dict]:
+    """The changes that may be one row's, in the database or as it stood at the commit `at`:
+    with `status` for `review`, blank for a column it had not yet, none for a table."""
     t, first = TABLES[table], TABLES[table].key[0]
-    sel = ", ".join(f"d.`{side}_{review_ if c == 'review' else c}` as `{side}_{c}`"
-                    for side in ("to", "from") for c in (*t.key, *t.answer, *_SHARED))
-    return _sql(d, (f"use `{at}`; " if at else "")
-                + f"select d.diff_type, l.date, l.message, l.commit_order, {sel} from "
+    use, shown = f"use `{at}`; " if at else "", {c: c for c in (*t.key, *t.answer, *_SHARED)}
+    if at:
+        had = {r["c"] for r in _sql(d, use + _COLUMNS) if r["t"] == table}
+        if not had:
+            return []
+        shown = {c: x for c in shown if (x := "status" if c == "review" else c) in had}
+    sel = ", ".join(f"d.`{side}_{x}` as `{side}_{c}`"
+                    for side in ("to", "from") for c, x in shown.items())
+    return _sql(d, use + f"select d.diff_type, l.date, l.message, l.commit_order, {sel} from "
                   f"`dolt_diff_{table}` d join dolt_log l on l.commit_hash = d.to_commit where "
                   f"coalesce(d.to_book, d.from_book) = {_q(layout.stem(root))} "
-                + (f"and coalesce(d.to_{first}, d.from_{first}) = {_q(name.split('/')[0])} "
+                + (f"and substring_index(coalesce(d.to_{first}, d.from_{first}), '/', 1) = "
+                   f"{_q(name.split('/')[0])} "
                    if first in _PLACES else "") + "order by l.commit_order, l.date;")
 
 
