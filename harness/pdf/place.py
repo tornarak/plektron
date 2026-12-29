@@ -1,0 +1,170 @@
+"""Where each printed line of a leaf goes on a page of the PDF.
+
+**Straightened, not traced.** A scan is skewed and its lines were found one by one, so
+margins that are one edge in the print are a few pixels apart here, and so are baselines.
+Edges near one another are drawn together and the lines of a paragraph put at one spacing.
+
+**Imports no store**: it is given the lines, as `lines.page_lines` returns them.
+"""
+from __future__ import annotations
+
+import re
+from collections import Counter
+from collections.abc import Callable
+from dataclasses import dataclass
+from statistics import mean, median
+
+#: The scan is 300 dpi. Down the page a little more, or the dot under a `g̣` hangs over the
+#: next line's letters.
+ACROSS, DOWN = .24, .24 * 1.045
+#: The middle of the page, and the running head's baseline.
+MIDDLE, HEAD = 306, 92
+SIZES = {"body": 13.6, "chapter": 13.6, "heading": 13.6, "folio": 11, "table": 11, "note": 9.5}
+#: How much of the size at which a line would fill its width a page is set at, at most.
+_ROOM = .93
+#: Pixels: one edge, one row, one paragraph's spacing, and a column too narrow to be Brill's.
+_EDGE, _ROW, _STEP, _NARROW = 12, 16, 10, 1700
+
+
+@dataclass(frozen=True)
+class Line:
+    text: str
+    x: float
+    y: float
+    width: float
+    size: float
+    kind: str
+    full: bool
+    index: int
+
+
+@dataclass(frozen=True)
+class Leaf:
+    ref: str
+    lines: list[Line]
+    left: float
+    right: float
+    rule: float | None
+    x: Callable[[float], float]
+    y: Callable[[float], float]
+
+
+def _baseline(rec: dict) -> float:
+    return mean(float(n) for n in rec["baseline"].split()[1::2])
+
+
+def _zone(rec: dict, name: str) -> bool:
+    return (rec["zone"] or "").startswith(name)
+
+
+def head_line(pages: dict[str, list[dict]]) -> dict[str, float]:
+    """Each leaf's running head's baseline, or its part's where it has none."""
+    said = {ref: mean(map(_baseline, heads)) for ref, recs in pages.items()
+            if (heads := [r for r in recs if _zone(r, "RunningTitle")])}
+    parts: dict[str, list[float]] = {}
+    for ref, y in said.items():
+        parts.setdefault(ref[0], []).append(y)
+    return {ref: said[ref] if ref in said else median(parts.get(ref[0]) or said.values())
+            for ref in pages}
+
+
+def _together(values, gap: float) -> dict[float, float]:
+    """`{value: the edge it belongs to}`."""
+    groups: list[list[float]] = []
+    for v in sorted(set(values)):
+        if groups and v - groups[-1][-1] <= gap:
+            groups[-1].append(v)
+        else:
+            groups.append([v])
+    return {v: median(g) for g in groups for v in g}
+
+
+def _kind(rec: dict, left: float, right: float) -> str:
+    text, x, end = rec["text"], rec["hpos"], rec["hpos"] + rec["width"]
+    if _zone(rec, "QuireMarks"):
+        return "folio"
+    if _zone(rec, "MarginText"):
+        return "note"
+    if re.match(r"[IVX]+\. — [A-Z]", text) and text == text.upper():
+        return "chapter"
+    if text.isupper() and abs(x + end - left - right) < 80 and x > left + 250:
+        return "heading"
+    return "table" if "Other" in rec["zone"] else "body"
+
+
+def _even(rows: list[list[dict]], kinds: dict[int, str]) -> list[float]:
+    """Each row's baseline, put on the straight line that fits its paragraph's best."""
+    ys = [mean(map(_baseline, row)) for row in rows]
+    sorts = [kinds[id(row[0])] for row in rows]
+    steps = [b - a for a, b in zip(ys, ys[1:])]
+    i = 0
+    while i < len(rows):
+        near = [s for k, s in enumerate(steps[i:i + 5], i) if sorts[k + 1] == sorts[i]]
+        j = i + 1
+        while j < len(rows) and sorts[j] == sorts[i] and \
+                abs(steps[j - 1] - median(near)) < _STEP:
+            j += 1
+        if (n := j - i) > 2:
+            at, y = (n - 1) / 2, mean(ys[i:j])
+            step = (sum((k - at) * (ys[i + k] - y) for k in range(n))
+                    / sum((k - at) ** 2 for k in range(n)))
+            ys[i:j] = [y + step * (k - at) for k in range(n)]
+        i = j
+    return ys
+
+
+def place(ref: str, recs: list[dict], top: float,
+          measure: Callable[[str, float], float]) -> Leaf:
+    """`recs` on the page. `top` is the running head's baseline in the scan, and
+    `measure(words, size)` the width the font gives them."""
+    body = [r for r in recs if r["text"].strip() and (
+        _zone(r, "Main") or _zone(r, "MarginText") or
+        _zone(r, "QuireMarks") and re.fullmatch(r"\[\d+\]", r["text"].strip()))]
+    lefts = _together([r["hpos"] for r in body], _EDGE)
+    rights = _together([r["hpos"] + r["width"] for r in body], _EDGE)
+
+    def edges(r: dict) -> tuple[float, float]:
+        return lefts[r["hpos"]], rights[r["hpos"] + r["width"]]
+
+    text = [r for r in body if _zone(r, "Main")] or body
+    left, right = min(edges(r)[0] for r in text), max(edges(r)[1] for r in text)
+    if right - left < _NARROW:
+        heads = [r for r in recs if _zone(r, "RunningTitle")]
+        left = min([left, *(r["hpos"] for r in heads)])
+        right = max([right, *(r["hpos"] + r["width"] for r in heads)])
+    middle = (left + right) / 2
+
+    def x(px: float) -> float:
+        return MIDDLE + (px - middle) * ACROSS
+
+    def y(px: float) -> float:
+        return HEAD + (px - top) * DOWN
+
+    kinds = {id(r): _kind(r, left, right) for r in body}
+    rows: list[list[dict]] = []
+    for r in sorted(body, key=_baseline):
+        if rows and _baseline(r) - mean(map(_baseline, rows[-1])) < _ROW:
+            rows[-1].append(r)
+        else:
+            rows.append([r])
+    at = {id(r): px for row, px in zip(rows, _even(rows, kinds)) for r in row}
+
+    ends = Counter(edges(r)[1] for r in body)
+    full = {id(r): kinds[id(r)] in ("body", "table", "note") and
+            (ends[edges(r)[1]] >= 3 or edges(r)[1] > right - _EDGE) for r in body}
+    size = dict(SIZES)
+    for kind in ("body", "table", "note"):
+        fills = [r["width"] * ACROSS / measure(r["text"], 1) for r in body
+                 if kinds[id(r)] == kind and full[id(r)] and r["width"] > _NARROW / 2]
+        if len(fills) >= 3:
+            size[kind] = min(size[kind], _ROOM * median(fills))
+    out = [Line(r["text"].strip(), x(edges(r)[0]), y(at[id(r)]),
+                (edges(r)[1] - edges(r)[0]) * ACROSS, size[kinds[id(r)]], kinds[id(r)],
+                full[id(r)], r["index"]) for r in body]
+    said = [o.y for o in out if o.kind not in ("note", "folio")]
+    notes = [o.y for o in out if o.kind == "note"]
+    rule = None
+    if notes:
+        last = max(said, default=HEAD)
+        rule = last + .45 * (min(notes) - last)
+    return Leaf(ref, out, x(left), x(right), rule, x, y)

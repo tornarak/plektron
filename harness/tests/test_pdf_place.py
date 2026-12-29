@@ -1,0 +1,124 @@
+"""A leaf's lines, straightened off the scan (`harness/pdf/place.py`)."""
+from __future__ import annotations
+
+import statistics
+
+import pytest
+
+from harness.pdf.place import head_line, place
+
+
+def _rec(text, x, right, y, zone="MainZone-P", index=0):
+    return {"text": text, "hpos": x, "width": right - x, "zone": zone, "index": index,
+            "baseline": f"{x} {y} {right} {y}"}
+
+
+def _natural(ratio):
+    """A font whose words fill a full 1780 px line at `ratio` pt."""
+    return lambda words, size: 1780 * .24 * size / ratio
+
+
+def _place(recs, top=518, measure=None):
+    return place("2-033", [r | {"index": i} for i, r in enumerate(recs)], top,
+                 measure or _natural(15.05))
+
+
+def _page(n=10, y0=640):
+    return [_rec("w" * 60, 366 + i % 7, 2146 - i % 5, y0 + i * 60) for i in range(n)]
+
+
+def test_a_skewed_page_comes_out_straight():
+    wobble = [0, 3, -4, 2, 4, -3, 1, -2, 4, 0]
+    recs = [_rec("w" * 60, 366 + i % 7, 2146 + i % 7, 640 + i * 60 + w)
+            for i, w in enumerate(wobble)]
+    leaf = _place(recs)
+    assert len({line.x for line in leaf.lines}) == len({line.width for line in leaf.lines}) == 1
+    steps = [b.y - a.y for a, b in zip(leaf.lines, leaf.lines[1:])]
+    assert max(steps) - min(steps) < .01
+    assert statistics.mean(steps) == pytest.approx(60 * .2508, abs=.1)
+
+
+def test_a_gap_between_paragraphs_is_kept():
+    recs = _page(4) + _page(4, y0=1000)
+    ys = [line.y for line in _place(recs).lines]
+    assert ys[4] - ys[3] == pytest.approx(180 * .2508, abs=.5)
+
+
+def test_an_indent_is_not_the_margin():
+    recs = [_rec("w" * 50, 479, 2146, 580), *_page()]
+    leaf = _place(recs)
+    assert leaf.lines[0].x - leaf.lines[1].x == pytest.approx(110 * .24, abs=1)
+
+
+def test_text_beside_a_picture_keeps_its_own_edges():
+    recs = _page() + [_rec("w" * 9, x, x + 300, 1400 + 60 * i)
+                      for i in range(3) for x in (637, 1200, 1843)]
+    assert len({line.x for line in _place(recs).lines[10:]}) == 3
+
+
+def test_columns_of_a_table_share_a_row():
+    recs = _page() + [_rec("Yeˊtɪlɪn,", 480, 700, 1400, "MainZone-Other"),
+                      _rec("The One Coming.", 1100, 1500, 1406, "MainZone-Other")]
+    a, b = _place(recs).lines[-2:]
+    assert a.y == b.y and a.kind == "table"
+
+
+def test_the_column_stands_in_the_middle_of_the_page():
+    leaf = _place(_page())
+    assert (leaf.left + leaf.right) / 2 == pytest.approx(306)
+    assert leaf.x((366 + 2146) / 2) == pytest.approx(306, abs=1)
+
+
+def test_a_page_of_narrow_text_finds_its_column_by_the_running_head():
+    recs = [_rec("117", 2045, 2116, 630, "RunningTitleZone"),
+            *[_rec("w" * 20, 370, 1154, 700 + 60 * i) for i in range(5)]]
+    leaf = _place(recs, top=630)
+    assert len(leaf.lines) == 5
+    assert leaf.right - leaf.left == pytest.approx((2116 - 370) * .24)
+
+
+def test_a_page_set_small_is_set_small():
+    leaf = _place(_page(), measure=_natural(11.66))
+    assert leaf.lines[0].size == pytest.approx(11.66 * .93, abs=.05)
+    assert _place(_page()).lines[0].size == 13.6
+
+
+def test_a_kind_has_its_size():
+    recs = _page() + [_rec("x", 480, 700, 1400, "MainZone-Other"),
+                      _rec("¹ See p. 9.", 480, 900, 1600, "MarginTextZone-Notes")]
+    assert [line.size for line in _place(recs).lines[-2:]] == [11, 9.5]
+
+
+def test_a_short_last_line_is_not_spaced_out():
+    recs = [*_page(), _rec("the end.", 367, 900, 1240)]
+    assert [line.full for line in _place(recs).lines] == [True] * 10 + [False]
+
+
+def test_a_heading_is_told_from_the_text():
+    recs = [_rec("XII. — RELIGIOUS IDEAS.", 900, 1610, 640, "MainZone-Other"),
+            _rec("BIRTH.", 1180, 1330, 740, "MainZone-Other"), *_page(y0=840),
+            _rec("[277]", 1220, 1290, 1500, "QuireMarksZone"),
+            _rec("19—JESUP NORTH PACIFIC EXPED., VOL. VII.", 367, 900, 1500, "QuireMarksZone")]
+    kinds = [line.kind for line in _place(recs).lines]
+    assert kinds == ["chapter", "heading", *["body"] * 10, "folio"]
+
+
+def test_the_rule_stands_between_the_text_and_the_notes():
+    recs = _page() + [_rec("¹ See p. 9.", 480, 900, 1400, "MarginTextZone-Notes")]
+    leaf = _place(recs)
+    last, note = leaf.lines[-2].y, leaf.lines[-1].y
+    assert leaf.rule == pytest.approx(last + .45 * (note - last))
+    assert _place(_page()).rule is None
+
+
+def test_a_page_with_no_running_head_stands_where_its_part_does():
+    pages = {f"2-00{i}": [_rec("9", 367, 400, y, "RunningTitleZone")]
+             for i, y in enumerate((510, 518, 530), 1)}
+    pages |= {"2-004": _page(), "1-044": [_rec("9", 367, 400, 640, "RunningTitleZone")]}
+    tops = head_line(pages)
+    assert (tops["2-001"], tops["2-004"], tops["1-044"]) == (510, 518, 640)
+
+
+def test_the_running_head_is_at_its_height():
+    leaf = _place(_page(), top=640)
+    assert leaf.y(640) == 92 and leaf.lines[0].y == pytest.approx(92, abs=.5)
