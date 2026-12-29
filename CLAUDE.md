@@ -166,7 +166,7 @@ workspace `jesup/` holds `edition/{entities,geo,entity-images.json}` and
 Counts deliberately absent — they go stale in a file nothing regenerates.
 **`harness corpus state` answers**, across every store at once as no store's own
 verb can; `--stage`/`--refs`/`--limit` make it a worklist, and a page is ready to
-generate when it puts one at `ocr-gt`.
+generate when its `next` is `tei generate`.
 
 ## Page segmentation
 
@@ -253,7 +253,7 @@ every byte of this file on every page.
 | `.claude/skills/read-moll-page/` | the Moll & Inenlikej 1957 pass, whole. Not a Bogoras corpus track; nothing it produces enters `gt/` or `tei/` |
 | `.claude/skills/read-b1937-page/` | the Bogoraz 1937 dictionary pass, dispatch and checking; its contract is the `b1937-reader` agent. Same exclusion |
 
-One pass reads pages: the ground-truth loop (raster → ALTO, `gt/ocr/`), one agent
+One pass reads pages: the ground-truth loop (raster → ALTO, `llm/ocr/`), one agent
 per page off a queue, contract in the agent body. **No pass writes a page**
 (`docs/decisions.md`, "The TEI is a join, and collation is not a pass"): every
 judgement a page needs lives once in a store keyed by what it judges, and the
@@ -268,9 +268,8 @@ do not settle, and `ruling answer page_join` rules one in `rulings/page_join`.
 
 # Current pipeline
 
-A new or half-done book: `/take-on-a-volume`. `leaf queue` first; `zones predict` → editor → `gt/zones/`; `lines predict` → `mz/ocr/`;
-both → `/rebuild-groundtruth` → `gt/ocr/` (bare lines — a line's zone is derived by containment on every read,
-never stored in the ALTO) → **`tei generate` → `tei/`** (by rule: the keyed
+A new or half-done book: `/take-on-a-volume`. `leaf queue` first; `zones predict` → `/review-zones` → `llm/zones/`; `lines predict` → `mz/ocr/`;
+both → `/rebuild-groundtruth` → `llm/ocr/`; by hand, `gt/` (bare lines: a line's zone is derived by containment, never stored) → **`tei generate` → `tei/`** (by rule: the keyed
 zone labels are the paragraph boundaries, every ruling store joined; it lists the lines
 that changed and checks what it built) → `harness edition serve`, the reading view.
 

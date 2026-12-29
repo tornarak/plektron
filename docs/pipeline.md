@@ -45,7 +45,8 @@ book's `volume.md`. A stage whose assumption fails is changed, not worked around
 
 ### 1. Cut the scans
 
-**By rule, the same either way**: `scans extract --commit`, then `scans check`, and look at a
+**By rule, the same either way**: `scans extract --all --rasters DIR`, `scans swap DIR --commit`,
+then `scans check --all`, and look at a
 few pages from each part. Nothing in it is a judgement. `docs/rasters.md`.
 
 ### 2. Leaves
@@ -234,7 +235,8 @@ construction. The judgements and their keys (formats in `harness/rulings.py`):
 - an entity hit no alias may link: page, line `@ID` and form,
   `rulings/entity_link` (below);
 - a misprint, and two lines set the wrong way round: `rulings/misprint` and
-  `rulings/line_swap` (`ruling answer misprint`, `ruling answer line_swap`), the editor's;
+  `rulings/line_swap` (`ruling answer misprint`, `ruling answer line_swap`), a reader's at `#llm` or
+  the editor's; a native word's correction, the editor's alone;
 - a figure its caption does not number: its box, `rulings/figure_number`;
 - a reference that means something its words do not say, a footnote or another work's
   picture: the page and the reference, `rulings/reference_here`;
@@ -308,8 +310,7 @@ propagates just as widely.
 entries lack: approval, a second reader, a description, a position. A position is `entity
 locate`'s, off `tools/gazetteer.py`; a picture `tools/entity_images.py`'s.
 
-**Not built**: the published indices, of places and of species, and the link to D-PLACE (`bd
-list -l entities`).
+**Not built**: the published indices, of places and of species, and the link to D-PLACE.
 
 ### 9. The page
 
@@ -339,8 +340,8 @@ weigh against the first. `zones paragraphs` asks that of the zones, before the p
 **With agents** `/translate`: `translator` agents put whole tales into English, `english-editor`
 agents then edit each as an English text, and a coordinator reads every edited tale beside its
 old wording. **By hand** `translation edit`: every block beside its scan and its source, to
-translate, reword, mark or say is right; `translation mark`, `word` and `note` do one such thing
-from the command line.
+translate, reword, mark or say is right; `translation mark` and `word`, and `ruling note`, do one
+such thing from the command line.
 
 `translation open` is the worklist, by kind: what has no English, what its source has since left
 behind, a name not marked, a doubt. A block is keyed by its source's letters, and each says who

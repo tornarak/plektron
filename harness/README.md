@@ -2,8 +2,8 @@
 
 The console script (`harness`, `[project.scripts]`). Every path resolves against
 one text's stores: `--root`, else the nearest directory above the cwd holding a
-`project.json`. Neither is an error only for `verbs`, `agents` and `site`, which
-read the repo. `uv run python -m
+`project.json`. Neither is an error only for `verbs`, `agents` and `site`, which read the repo, and
+`text grep`. `uv run python -m
 harness <group> <action>` is the same thing.
 
 This file covers **structure**: what each module owns, which stores it touches, and
@@ -19,18 +19,18 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | path | what | written by |
 |---|---|---|
 | `scans/` | 832 rasters at 300 dpi, bitonal where the page has no photograph, each carrying a PNG `tEXt` chunk naming the PDF it was cut from. **Derived** from `pdfs/`, not in git | `scans extract --all --rasters DIR`, then `scans swap DIR` |
-| `gt/ocr/` | human ground truth — the pages a reader has been through and an adjudicator has signed. **Bare lines**: one unlabelled block a page, a line's zone derived by containment against `gt/zones/` on every read and never stored here. **The lines stand in reading order**, which is stored and never re-derived (`line_order.py`) | `reading restore --commit`, and a restored page's repairs: `lines split`, `lines move`, `lines box` |
+| `gt/ocr/` | human ground truth — the pages a reader has been through and the editor has finished. **Bare lines**: one unlabelled block a page, a line's zone derived by containment against `gt/zones/` on every read and never stored here. **The lines stand in reading order**, which is stored and never re-derived (`line_order.py`) | `reading edit`'s Finish page, and a finished page's repairs: `reading answer`, `lines split`, `lines move`, `lines box` |
 | `gt/lines/`, `llm/lines/` | a page's **line fixes**, the editor's and agents' (`fixes.py`): a line added, split, given another box, read in another place or dropped as no printed line, one row each in `PAGE.json`, naming its line by its place in raster pixels; `+ _ink_exempt.json`, ink with no line and why. `lines.page_lines` lays them over the machine's lines, so whatever reads a page has them; once the page is in the text they are in its file | `lines add`, `split`, `box`, `move`, `omit` |
 | `review/<ref>/lines.json` | the numbers a page's lines have had since somebody started to read it, by `@ID` and box. Tracked, since its reading is keyed by them | `reading claim`, `reading set`, `reading edit` |
 | `mz/ocr/` | what the models emitted: lines from `blla`, text from CATMuS, the same bare-lines shape as `gt/ocr/` — `accept` copies this skeleton. Derived, ignored | `lines predict` |
 | `gt/fig/` | figure ALTOs: boxes for pictures and captions, each caption block holding its adjudicated text | `leaf edit` (`leaves_ui.save` → `leaves.save` → `figures.save_figs`), and `zones edit`'s figure track for the boxes |
 | `gt/zones/` | the **current** segmentation: the types the text's `config/zones.json` declares, fixed-width bands, `+ gt/zones/_train.lst gt/zones/_eval.lst`, one list per leaf kind (`gt/zones/_plate.lst gt/zones/_blank.lst gt/zones/_cover.lst gt/zones/_map.lst gt/zones/_apparatus.lst` — `zones.LEAF_KINDS`, asked through `is_exempt`),  `gt/zones/_rule_exempt.json gt/zones/_ink_exempt.json gt/zones/_para_exempt.json` | `zones edit` |
 | `mz/zones/` | the machine's bands: configured-width ones, `dp_` ids off the segmenter or `rule_` off a text layer. Under `--decode raw`, kraken's own free polygons and ids. Derived, ignored | `zones predict`, `zones propose` |
-| `mz/fig/` | figure boxes as a model emitted them. Derived, ignored | `leaf predict` |
+| `mz/fig/` | figure boxes as a model emitted them, or as the PDF places them, by rule. Derived, ignored | `leaf predict`, `leaf queue` |
 | `llm/ocr/` `llm/zones/` `llm/fig/` | unreviewed, and never ground truth (`readings.py`): text and figures once their reading is accepted, zones and line fixes once their review is. `llm/zones/`'s lists are the leaves out of the text on agents' word alone. Tracked | `reading accept`, `zones accept`, `leaf accept` |
 | `tei/` | the edition's pages, by rule from the ground truth (`llm/` where the text publishes it) + every ruling store, rebuilt on every run and edited by nobody. Derived, ignored — except `corpus-header.xml`, which is a tracked fragment, not a page | `tei generate` |
 | `tei/patches/` | structure patches: a `MainZone-Other` band's table, list, verse or dialogue, which the generator lays its own text into (`patch.py`). Tracked | `ruling patch --commit` |
-| `rulings/` | the rulings database, the workspace's (`rulings_db.py`): the judgements `tei generate` joins, one table per kind, keyed by what each judges. No branch holds it: Dolt tracks it, in the git remote under a ref of its own (`ruling push`) | every `ruling` write, `ruling create --commit`, `ruling pull --commit`, `translation note --commit` |
+| `rulings/` | the rulings database, the workspace's (`rulings_db.py`): the judgements `tei generate` joins, one table per kind, keyed by what each judges. No branch holds it: Dolt tracks it, in the git remote under a ref of its own (`ruling push`) | every `ruling` write, `ruling create --commit`, `ruling pull --commit`, `reading accept --commit`, `reading answer --commit`, `reading edit`, `translation edit` |
 | `edition/entities/` | the encyclopedia: one markdown record per entity under its class directory. The referent of every `@ref`, and the source of the alias vocabulary a rule links by | `entity new --commit`, `entity approve --commit`, `edition serve` |
 | `edition/annotations/` | the editor's own voice (`annotations.py`) | `annotation new --commit`, `edition serve` |
 | `edition/translations/` | a non-English text's English at `#llm` | `english.py` alone, for the two agents and by hand |
@@ -400,8 +400,9 @@ its deletion. A change is tried on the store (`entities.check`, `would`) before 
 read, absence is `{}`); an identity is `class:slug` and lives twice, as the
 directory and in the heading, so `check` can compare them — a file's role must not
 live only in its directory name. `auto_forms` is the whole bar for a machine link
-to an entry: one claimant, not `auto: no`, approved; a form two or more approved
-entries claim links instead to its derived `disambig:` card (`disambiguations`,
+to an entry: one claimant among the claims that stand (approved ones before the rest), not `auto:
+no`, at `#mz` where it is approved and `#llm` where not; a form two or more standing entries claim
+links instead to its derived `disambig:` card (`disambiguations`,
 `link_owner`). **`match` is called by three modules** —
 `generate` links with it, `context` reports with it, `validate` re-derives `#mz`
 against it — because three implementations of one rule would be three witnesses
@@ -437,8 +438,8 @@ passed. `area:` is retired there too — a second location field beside `geo:`,
 which now repeats and holds a point, a shape or another entity's extent.
 `occurrences` finds where an entity appears across a **caller-supplied** page
 list: its links, and the alias hits nobody has linked.
-`harness entity rename` is the only thing that moves an identity, and it
-regenerates every page that names the old one.
+`harness entity rename` and the form on an entry's card are the only things that move an identity,
+and each regenerates every page that names the old one.
 
 **`refresh.py`** — pages behind their stores, both ways of asking put to the builder.
 `behind` builds a page again and names the entity links the one on disk lacks: `tei
@@ -947,8 +948,8 @@ leaves (`fixes`). Writes nothing.
 **`zones_review.py`** — the zone review pass: `review/PP-NNN/zones.json`, an
 agent's edits against a page's `mz/zones/` file (`#llm`). `baseline` reads the file
 numbered, never re-derived; `apply` is pure, and every op names an original band
-or line, so no edit's meaning depends on another's; `issues` is the gate `zones
-verdict` runs, through `zones.zone_list_errors`, the same zone errors a save is
+or line, so no edit's meaning depends on another's; `issues` is the gate `zones check` runs, through
+`zones.zone_list_errors`, the same zone errors a save is
 checked by, and `loose` lists the text its bands leave out. Nothing here writes a
 zone file: the editor's `llm` view shows the edits applied, a human save is what
 reaches `gt/zones/`, and `zones_accept` is what writes `llm/zones/`. `dispatch.ZONING` is
@@ -1443,7 +1444,7 @@ columns and neither has to say so. Four properties bind callers:
 - **A page's non-empty texts are not its lines**: a list that drops empty lines
   and `@ID` has positions that are *not* ALTO indices. Join through
   `lines.page_lines`. `detector_flags` carries `index`, the ALTO identity, so a
-  flag joins `ocr_lines` and resolves with `reading zoom --only` (`detectors.detect_all`).
+  flag joins `ocr_lines` and resolves with `reading zoom REF LINE` (`detectors.detect_all`).
 - **A line polygon can exclude printed text.** `1-074` prints `5.` and `9.` outside
   their boxes; `1-073` puts its `5.` and its folio outside *every* box on the page.
   The omission is horizontal, so vertical padding never reaches it — `PAD_X` is
@@ -1511,14 +1512,14 @@ columns and neither has to say so. Four properties bind callers:
 harness/tests/test_<x>.py` for the files a change touches. `loadfile` keeps a
 module on one worker, so a module-scoped fixture is built once — and so a slow
 module holds the run open: a walk of the live corpus gets a file of its own
-(`test_figref_census.py`). Either form also
-runs `ruff check` (`test_lint.py`). The ten slowest tests print under every run
+(`test_figref_census.py`). The whole suite also runs `ruff check` (`test_lint.py`); one file does
+not. The ten slowest tests print under every run
 (`addopts` in `pyproject.toml`). A whole-corpus answer, such as `lookup.index`
 over the real text or `figrefs --all`, belongs in a session- or module-scoped
 fixture, never recomputed per test; `conftest._memoised_corpus_index` is the
 pattern. And **`bun test
-harness/tests/js`** for the one piece of logic that runs in the browser — the map
-composed from a selection (`harness/web/static/js/geomap.js`). Separate runners on
+harness/tests/js`** for the browser logic that has tests: the map composed from a selection
+(`harness/web/static/js/geomap.js`) and the zone list (`zones-list.js`). Separate runners on
 purpose: pytest says whether the atlas data is right, bun whether a map is
 composed from it correctly, and neither suite pays for the other's runtime.
 A figure in prose is gated by `test_store_census.py` only where the set it counts is

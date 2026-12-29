@@ -20,8 +20,7 @@ folio is not derivable from the scan index.
 **Refs are plural.** `REF [REF ...]` everywhere, so a batch is one invocation
 rather than a shell loop. The actions that take one ref do so because the rest of
 the command names something on that page: `reading context` (the payload is one page's
-whole contract), `reading set` and `shift`, `ruling answer misprint` and
-`transpose`, `lines split`, `move`, `box`, `add` and `omit`, `leaf look`, `ruling note`.
+whole contract), `reading set` and `shift`,  `lines split`, `move`, `box`, `add` and `omit`, `leaf look`, `ruling note`.
 A flag that names something only one page has — `--out`, `zones check --lines`,
 `reading set --path` — refuses a second ref rather than picking one.
 
@@ -70,10 +69,9 @@ gates every tracked store: `gt/` with its split and exemption sidecars, `llm/`,
 `edition/`, `rulings/`, `tei/patches/`, `data/`, `models/`, the readers' transcluded
 blocks — and `zones propose`, whose `mz/zones/` is a rule's. Derived output writes on
 invocation — the pages in `tei/`, crops, sheets, zoom, blots, `mz/` predictions,
-`review.html`, the assemble scratch — because there the write *is* the action and the
+the assemble scratch — because there the write *is* the action and the
 same command rebuilds it. `proposal.json` is a working file of a live pass, kept with
-a `.prev` and a journal, and its editors write directly. The browser editors (`zones
-edit`, `reading edit`, `leaf edit`, `edition serve`) save without `--commit` too: the save
+a `.prev` and a journal, and its editors write directly. The browser editors (`zones edit`, `reading edit`, `leaf edit`, `ruling edit`, `translation edit`, `edition serve`) save without `--commit` too: the save
 is the human act the flag exists to demand, and a flag typed before the page was ever seen
 would attest nothing.
 
@@ -106,7 +104,7 @@ canonical form is not a style rule — it is what makes the values checkable at 
 **One meaning per flag name.** `--store {gt,mz}` names one of a group's two real
 stores. A closed set of two, **never a free path** — a free path is how a check
 ends up compared against its own input, which is the whole reason the set is
-closed. It appears in `zones` (default `gt`: the checks gate on ground truth) and
+closed. It appears on `zones check` (none by default: the editor's zones, else the agent's review) and
 in `lines` and `reading` (default `mz`: they are used while the page has only a
 machine reading). `--force`
 overwrites existing output. `--out` redirects a
@@ -125,7 +123,7 @@ model saw. `--json` gives indented JSON.
 
 **Colour is by type, not by verdict**, and the palette is rich's own `repr.*`
 theme rather than one invented here: a null is dim, the two booleans take rich's
-green and red, numbers are cyan, headers bold. The renderer knows a cell's type
+green and red, numbers are left plain, headers bold. The renderer knows a cell's type
 and nothing about its meaning — it cannot tell `keyed: false` (an unread page)
 from `ok: false` (a gate failed) — so a scheme claiming to say which would be a
 judgement the display layer is not entitled to make. The exception is `tei
@@ -141,7 +139,7 @@ restated per entry.
 **`--root` names one text's stores**, a directory holding a `project.json`, and
 one that holds none is a usage error. Left out, the nearest such directory above
 the cwd answers, and with none there the action exits 2 and names the texts it
-found. `verbs` and `agents` read the repo and need no text.
+found. `verbs`, `agents` and `site` read the repo and need no text, nor does `text grep`.
 
 **Long sweeps draw a progress bar on stderr, and `--all` is the rule.** Every
 action that takes `--all` reports the item it is on, how many are done and how
@@ -176,7 +174,7 @@ segments a checkpoint in memory; naming it on another track exits 2.
 the parser, since which kind of worker a flag spawns is the one thing about a
 pooled sweep the parser cannot say.
 
-**The four `scans` read sweeps are threaded for a machine this is not.** Locally
+**The three `scans` read sweeps are threaded for a machine this is not.** Locally
 they are 0.5–1.8 s and most of that is the interpreter starting, so on this
 workstation the flag buys nothing measurable and `parallel.py`'s own rule would
 exclude them. They carry it for the VPS with the corpus on NFS, where each page's
@@ -237,8 +235,7 @@ precedence standing in for rejection is what the one-tier CLI was retired for.
 A flag whose scope is narrower than its action says so in its entry here:
 `zones check --ink` is a sweep flag, `--lines` a single-page one.
 
-**The browser tools share one server.** `reading edit`, `zones edit`, `leaf edit` and
-`edition serve` are one process on six ports, 8731 to 8736, so `--port` names an editor's
+**The browser tools share one server.** `reading edit`, `zones edit`, `leaf edit`, `ruling edit`, `translation edit` and `edition serve` are one process on six ports, 8731 to 8736, so `--port` names an editor's
 door onto it. A second invocation for the same text joins the
 running server, prints `(joined the running server)` and opens a tab; for another
 text it exits 2 naming both roots. **A leftover process holds every port, not just
@@ -607,7 +604,7 @@ put new text on the same lines but never new lines.
 **Reads** `pdfs/` (the part's PDF, page = scan index), the master's placement on that page, `project.json`'s `dpi`, and `scans/` for the alignment.
 **Writes** `mz/ocr/` (derived). **Never `gt/ocr/`.** A page already in the store, from either verb, is kept unless `--force`.
 **Exit** 1 when a page was refused (no master, a rotated page, no PDF for its part), listed under `refused` and the rest still imported; 0 otherwise. A page already in the store is a skip.
-**Note** **`kind: model`, and the PDF is the model.** The glyphs were inferred from a raster by the digitizer's OCR; this verb only carries them. So the file names the PDF as the model, by path and sha256, and the layer's own producer string in `in.text_layer_producer`. Nothing here ranks above a guess: the page reaches `gt/ocr/` through `reading review` and `reading restore` like any other.
+**Note** **`kind: model`, and the PDF is the model.** The glyphs were inferred from a raster by the digitizer's OCR; this verb only carries them. So the file names the PDF as the model, by path and sha256, and the layer's own producer string in `in.text_layer_producer`. Nothing here ranks above a guess: the page reaches `gt/ocr/` through `reading edit` like any other.
 **Note** **the boxes are font metrics, not ink.** The layer is set in `GlyphLessFont`, so a box is the engine's word box stretched to a nominal size. A consistently tall or short box is harmless, since zones and the generator place a line by its vertical centre; an offset one is not. Overlay a sample with `reading sheets` before importing a whole text.
 **Note** **the boxes are moved vertically onto the scan's ink** (`textlayer.align`), because the layer's own drift against the raster runs to ±100 px by a page's foot on the 1900 *Materials*, though the master is placed exactly. Each full row votes how far its baseline sits from the nearest ink baseline; a line down the page is fitted through the votes, less the font metric's own 25 px drop; and each block of rows between gaps takes that drift, none, or a shift of its own, whichever lands most of its rows on their own line (ink starting and ending where their boxes do), since the layer places some blocks, footnotes most often, apart from the body. Only y moves: text, x and line indices are unchanged. A page whose fit is loose, or whose raster is not the master's size or missing, keeps the layer's geometry. The fit is recorded in `in.align`. Over the 451 text pages, rows sitting on another line's ink fell from 770 to 161.
 ```
@@ -697,7 +694,7 @@ put new text on the same lines but never new lines.
 **Reads** the `--store` store, `scans/`, `gt/fig/`, `gt/zones/`, and both `_ink_exempt.json` layers.
 **Writes** —
 **Exit** always 0.
-**Note** `--all` is the corpus dropped-line sweep, at a raster read per page, over the `--store` store — `mz/ocr/` by default, which is where the lines are while the loop runs. This verb neither gates nor publishes a rate; `reading publish` gates on the bands that look like print.
+**Note** `--all` is the corpus dropped-line sweep, at a raster read per page, over the `--store` store — `mz/ocr/` by default, which is where the lines are while the loop runs. This verb neither gates nor publishes a rate; `reading accept` gates on the bands that look like print.
 **Note** each band reports the `zone` containing it, or empty for none, resolved by overlap against `gt/zones/` (or `llm/zones/`, where the text publishes them). A page with no zoning yields no containment and every band reads out-of-zone — the honest degradation, not a gate; it is `lines add` that requires zoning, not this.
 **Note** **authority runs downstream only, and `layer` names whichever ruled.** Zoning is the first stage of accounting for the page's ink and recognition is the last — `lines blot` over a finished page should leave a blank leaf — so `gt/lines/_ink_exempt.json` settles any band, in a zone or not, while `gt/zones/_ink_exempt.json` settles only what is already outside every zone. The upstream direction stays shut: one file used to serve both, so a band ruled "scanner smudge" while zoning — a claim about what the *zoning* need not cover — also stopped this check from ever reporting that strip again, and a folio dropped inside a `RunningTitleZone` is what that hid. Routing *both* directions by zone was the opposite error and left bands no editor could reach, since the two checks do not see the same ink: `zones.uncovered_ink` masks coverage by row, this masks by box, so a band beside a zone rather than below it is visible only here. `1-034`'s two were ruled in `lines add` and sat inert with nothing saying so.
 **Note** **Flagged, never suppressed** — an exempted band still reports, carrying `exempted`, its `note` and its `layer`, because dropping it would make this the one place a wrong call could hide. Earlier this verb read no ruling at all, and an OCR-side reader re-adjudicated from the raster a band a human had already settled.
@@ -794,7 +791,7 @@ put new text on the same lines but never new lines.
 
 ## zones
 
-Two stores — `gt/zones/` (human, tracked), `mz/zones/` (machine, derived) —
+Three stores — `gt/zones/` (human, tracked), `llm/zones/` (accepted, unreviewed, tracked), `mz/zones/` (machine, derived) —
 and the segmenter trained on the first. There was a view over the pair, `zones/`,
 the human file winning; it went with `ocr/`'s, and the editor's store selector is
 how a human looks at either.
@@ -1054,7 +1051,7 @@ is accepted. A store is read as `lines` reads one: `mz/ocr/` unless `--store gt`
 
 **Never assemble either text by hand.** It was done twice in one session and the second time five clauses reached the agent that existed nowhere in `dispatch.md`, so the doc described a prompt nobody sent and the run measured something unwritten. Same fault as writing a glyph into a note instead of citing its codepoint.
 
-Every page is checked before any is queued, and its block is rendered and thrown away — a page whose survey raises fails here, where the fix is still a command. Six refusals, five of them `dispatch.md`'s survey made mechanical rather than eyeballed: a ref named twice (one page, two readers, who overwrite each other); no `gt/zones/` entry (not a keyed text page); ruled a leaf kind (a human ruled it not a text page, and said which); **`gt/ocr/` already present** — the sharp one, since a reader sent at a keyed page reads the human text through every ALTO verb and its proposal stops being an independent witness, and a named range contains such a page sooner or later (`2-031`–`2-035` contained `2-034`); nothing in `mz/ocr/`, naming `lines predict`; and an `mz/ocr/` file holding no lines, naming `lines add` — `predict` writes the file whether or not the segmenter found a baseline, and `2-100` reached a reader that way.
+Every page is checked before any is queued, and its block is rendered and thrown away — a page whose survey raises fails here, where the fix is still a command. Six refusals, five of them `dispatch.md`'s survey made mechanical rather than eyeballed: a ref named twice (one page, two readers, who overwrite each other); no zones in `gt/zones/` or `llm/zones/`; ruled a leaf kind (a human ruled it not a text page, and said which); **`gt/ocr/` already present** — the sharp one, since a reader sent at a keyed page reads the human text through every ALTO verb and its proposal stops being an independent witness, and a named range contains such a page sooner or later (`2-031`–`2-035` contained `2-034`); nothing in `mz/ocr/`, naming `lines predict`; and an `mz/ocr/` file holding no lines, naming `lines add` — `predict` writes the file whether or not the segmenter found a baseline, and `2-100` reached a reader that way.
 ```
 --note TEXT  a sentence appended to the branch paragraph of every page block in
              this batch; per-page notes want separate queue calls
@@ -1110,7 +1107,7 @@ Exit 0: a measurement. Emits `summary` (unread, occurrences, distinct, already_s
 
 ### reading context REF
 **Does** the whole per-page contract — everything about the page that is *not* in the page itself, which is `tei/` — and what `tei validate` checks the page against.
-**Reads** `tei/`, `gt/ocr/`, `gt/zones/`, `gt/fig/`, `data/*.json`. **`gt/ocr/`**, or `llm/ocr/` where the text publishes its unreviewed reading, and never `mz/ocr/`: a machine reading would arrive with nothing in the payload saying so.
+**Reads** `tei/`, `gt/ocr/`, `gt/zones/`, `gt/fig/`, `edition/toc.json`. **`gt/ocr/`**, or `llm/ocr/` where the text publishes its unreviewed reading, and never `mz/ocr/`: a machine reading would arrive with nothing in the payload saying so.
 **Writes** —
 **Exit** always 0.
 **Note** **`generated` is the page's path in `tei/`, and no copy of its text rides beside it**: a second copy of the text beside the file built from it is the two-witnesses-that-are-one hazard (`docs/decisions.md`, "Collation moved behind ground truth").
@@ -1267,7 +1264,7 @@ KINDS...     which counts, several being several tables: native, marks, suffixes
 **Writes** the proposal, in place — keeping one `.prev` and journalling both sides of every edit to `proposal.jsonl`.
 **Exit** 0; 2 if a handle does not resolve or a `{?key}` spells nothing.
 **Note** **a handle is expanded here, on write, and that is the whole reason the field exists.** `text` gets the ratified glyphs and `as_typed` keeps the line as the reader wrote it, so the proposal and the decision go on comparing like with like. Expanding when the review server *serves* the line would do the same job for the adjudicator's eye and wreck the measurement behind it: every handled line would differ from what it is measured against, `save_decisions` would record a human edit nobody made, and `reading corrections` would grow classes the tooling manufactured — `'` → `ˊ` and `^` → U+030C among them, which is not merely noise but noise shaped like the corpus's real error classes.
-**Note** **nothing half-expands, and a bulk write dry-runs every line before writing any.** One unresolvable handle refuses the whole call: a partly-expanded line records neither what was read nor what was meant, and a partly-authored page cannot be told from a finished one. Same rule as `reading restore` across refs.
+**Note** **nothing half-expands, and a bulk write dry-runs every line before writing any.** One unresolvable handle refuses the whole call: a partly-expanded line records neither what was read nor what was meant, and a partly-authored page cannot be told from a finished one. Same rule as `reading accept` across refs.
 **Note** `as_typed` is **cleared** when a handled line is later keyed by hand, because a provenance record that outlives its provenance is worse than none — the review UI would badge a hand-read line as a corpus match for good. A `{?key}` is kept in it and never badged: the reader spelled it, and the corpus supplied nothing. A note may mention a handle without meaning it.
 **Note** **the bulk form is a budget fix, not a convenience.** A reader issues a command and reads its result as two separate turns, so a single-line write costs two of `maxTurns: 80`. `1-101` — a two-column numbered list of native names, nearly every line wanting Tier-1 keying — spent 23 `set`, 3 `replace` and 14 `Edit` calls over 21 distinct lines, hit the cap exactly, and was cut off mid-correction. One line was touched twice, so it was not thrash: forty corrections arriving one per turn on a page needing forty corrections. The class of page this fails on is the vocabulary list, which is the densest Tier-1 material in the book. It reports `changed` and `unchanged` per line, because re-sending a whole page most of which was already right is the ordinary use and a bulk write that says only "ok" cannot be checked.
 **Note** **`--values` exists beside stdin because the reader cannot reach stdin.** Its guard refuses any unquoted operator, so `<` and `|` are both unavailable inside a reading pass. Same pairing as `--value` and stdin on the singular form, at a different scale.
@@ -1342,7 +1339,7 @@ KINDS...     which counts, several being several tables: native, marks, suffixes
 
 **Overlap with the suffix check is wanted, not deduplicated**: a bare `-gɪn` yields both a `bare suffix` and a `rare form` issue on the same line. They reach one defect from different directions — a measured shape and a corpus share — and a second witness this cheap is what the governing principle asks for.
 
-**Two severities, and only one of them gates.** A **defect** claims something *is* wrong and is the reader's to fix: `resolved` naming codepoints the text lacks, notation with no `resolved` at all, a straight apostrophe, an unpaired footnote marker, a note class outside the closed set or asserting nothing, an added line-final comma. **A running head's reference keyed with a space**, `II, 134` for the printed `II,134.`, is a defect on any line whose zone is a folio zone: the reader keys the head from the copies, which space it, because `reading zoom` refuses the head. Counted 2026-12-08 on the 1900 *Materials*: 13 of 333 finished heads keyed spaced and 16 more in two batches, every one tight in print; *The Chukchee* sets none. **An unpaired marker gates only until the page's `footnotes` key says why** (a seam, a compositor's slip): the reason is everything a reader can do about a pairing the print broke, so it drops to an advisory carrying it. A bare ASCII digit opening a note stays a defect whatever the key says, since that is the keying and its remedy is the superscript. **The line-final comma likewise gates only while the line says nothing about it** and drops to an advisory once the line carries a `note`: eleven instances across 93 proposals were on no page and in no draft, but a comma the recognizer genuinely dropped is a real correction, so the reader discharges it by looking and then either deleting the mark or saying what it saw. An **advisory** is measurement — a corpus share saying "go look": a rare form, a dot-prone bare suffix, a word spelled two ways. **A note with no class is the one advisory that is not measurement**, and it is an advisory anyway: the class only picks the badge, while the part that fixes the failure it exists for — a noted line is never dimmed in review, the way a Tier-1 line never was — happens without it. Gating there would make an observation the reader cannot confidently classify cost the note itself, and the reader who resolves that by writing nothing has been made worse by the check. The rule is that **a gate must be satisfiable by the actor it gates**, and an advisory is not: a rare-but-correct form cannot be made common, and the second witness in a spelling conflict is another page, which the firewall forbids a reader to open. It gated anyway until the severity split, and eight of eighteen failing proposals failed on advisories alone — so `check` exiting 1 stopped distinguishing a mistyped mark from a rare surname, and the reading brief had been rewritten to teach readers that exit 1 is sometimes fine. An advisory still prints, at the same volume, in the same table; it just stops claiming to be a gate. `--strict` gates on both, for a sweep meant to chase every prompt.
+**Two severities, and only one of them gates.** A **defect** claims something *is* wrong and is the reader's to fix: `resolved` naming codepoints the text lacks, notation with no `resolved` at all, a straight apostrophe, an unpaired footnote marker, a note class outside the closed set or asserting nothing, an added line-final comma. **A running head's reference keyed with a space**, `II, 134` for the printed `II,134.`, is a defect on any line whose zone is a folio zone: the reader keys the head from the copies, which space it, because `reading zoom` refuses the head. Counted 2026-12-08 on the 1900 *Materials*: 13 of 333 finished heads keyed spaced and 16 more in two batches, every one tight in print; *The Chukchee* sets none. **An unpaired marker gates only until the page's `footnotes` key says why** (a seam, a compositor's slip): the reason is everything a reader can do about a pairing the print broke, so it drops to an advisory carrying it. A bare ASCII digit opening a note stays a defect whatever the key says, since that is the keying and its remedy is the superscript. **The line-final comma likewise gates until `as_printed` names the word with its mark; a `note` does not answer it**: eleven instances across 93 proposals were on no page and in no draft, but a comma the recognizer genuinely dropped is a real correction, so the reader discharges it by looking and then either deleting the mark or keeping it in `as_printed`. An **advisory** is measurement — a corpus share saying "go look": a rare form, a dot-prone bare suffix, a word spelled two ways. **A note with no class is the one advisory that is not measurement**, and it is an advisory anyway: the class only picks the badge, while the part that fixes the failure it exists for — a noted line is never dimmed in review, the way a Tier-1 line never was — happens without it. Gating there would make an observation the reader cannot confidently classify cost the note itself, and the reader who resolves that by writing nothing has been made worse by the check. The rule is that **a gate must be satisfiable by the actor it gates**, and an advisory is not: a rare-but-correct form cannot be made common, and the second witness in a spelling conflict is another page, which the firewall forbids a reader to open. It gated anyway until the severity split, and eight of eighteen failing proposals failed on advisories alone — so `check` exiting 1 stopped distinguishing a mistyped mark from a rare surname, and the reading brief had been rewritten to teach readers that exit 1 is sometimes fine. An advisory still prints, at the same volume, in the same table; it just stops claiming to be a gate. `--strict` gates on both, for a sweep meant to chase every prompt.
 
 **Every issue is one record shape — `line, issue, severity, token, context, detail` — whatever detector raised it** (`proposal_check.ISSUE_FIELDS`, and the `issue()` constructor is the only way one is built). `line` is `-` for a page-level finding; `token` is the flagged string where there is one; `context` is where it sits on the line; `detail` carries anything else as text, including the codepoint sets both `resolved` arms report and the footnote arm's `explained:` note. The six detectors each used to name their own fields, which made the list ragged, and a ragged list of records is not a table — TOON silently degrades it to the nested form, so a corpus sweep printed 265 findings as 51 KB of indented blocks and pooling two refs tripped the emitter's list guard. **No field holds a list.**
 ```
@@ -1393,8 +1390,8 @@ The band is the **per-page** spread over ground-truth pages clearing `config/mar
 **`--all` says less than a batch does**, which is the one place in this CLI where the corpus form is the *weaker* reading. The prior is leave-one-out over `gt/ocr/`, so pooling every proposal in the repo drives the sample towards its own prior and the `ratio` arm goes quiet. It is there for the `rare` and `conflict` arms, which are deterministic and gain from breadth.
 
 **`--text`** lists every decision that does not say what its `gt/ocr/` line says (`review.decision_drift`): `text` where the two differ, `no line` where a key names no line of the page. They are one reading in two files, which `reading answer` writes together, so either one alone is a line half corrected. `harness/tests/test_decision_drift.py` holds both texts to zero.
-Reads `gt/ocr/`, `gt/lines/`, `review/PP-NNN/decision.json`. Writes the decisions under `--commit`, through the review save (`.prev`, journal).
-Exit 1 on any drift left after the run; 0 otherwise.
+Reads `gt/ocr/`, `mz/ocr/`, `gt/lines/`, `review/PP-NNN/decision.json`. Writes the decisions under `--commit`, through the review save (`.prev`, journal).
+Exit 1 on any drift left after the run, or a line-end comma the draft lacks; 0 otherwise.
 **Note** **it cannot say which file is the later act, so `--commit` is a ruling, not a repair.** It writes `gt/ocr/`'s text into each `text` row's decision and keeps what the decision read in its note, which is right where `gt/ocr/` was corrected since (`cdc3af7b`'s and `d7aa647a`'s 23, synced 2026-12-23). Where the decision is the later act, `reading answer` is the fix. A `no line` row is left as it is: what it named is not knowable from here.
 It then lists one word spelled two ways across ground truth — the corpus-wide, store-side arm of `reading check --pool`' `conflict`.
 **Note** rows are **one per (fold, form, page)** and carry `lines`, so a fold is a worklist rather than a notification: the fold is the word with every contrast axis collapsed, and two rows sharing one mean the corpus spells it two ways. `gt/ocr/` and not the `ocr/` view, on the rule that anything publishing a corpus-wide number names the store — through the view every predicted page would contribute, and CATMuS reads 0% of the inventory, so each of its Tier-1 tokens would be a spelling nobody keyed.
@@ -1661,7 +1658,7 @@ first one's database.
 ```
 --what TEXT  what the round is sent to do (required)
 --agent {layout,word,entry}  which agents the round is for; may be given twice. `entry` goes after `word`, since it starts from what a word is said to mean, and is told on stderr how many have no meaning yet [layout and word]
---by WHO     whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
+--by WHO     what the agents run on, `model:NAME` (required)
 --all        every page with a text, and every leaf with a caption
 --commit     open the round and queue it; report otherwise
 --root --json --toon --pager
@@ -1794,10 +1791,10 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 ```
 
 ### ruling check
-**Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a block ruling whose two end lines no unresolved band runs between, a seam ruling with no text page before its page to join, a patch whose band no unresolved band is or whose splice the generator refused, an erratum whose line does not print its string once, a spelling ruled as printed its line no longer prints, a figure number whose box is gone, an occurrence ruling no unlinked hit of its form starts on its line, one naming an entry for a form inside a longer native name, or an editor's note whose words or paragraph are gone. Under `moved`, the block rulings and patches that still apply but whose band's `seen` is no longer the one they were ruled on.
-**Reads** `rulings/hyphen`, `rulings/note_runover`, `rulings/band`, `rulings/page_join`, `rulings/misprint`, `rulings/line_swap`, `rulings/entity_link`, `rulings/language`, `rulings/language_here`, `rulings/reference_pattern`, `rulings/as_printed`, `rulings/figure_number`, `rulings/editorial_note`, `tei/patches/`, `tei/`, `edition/translations/`, and every store `tei generate` reads.
+**Does** lists every ruling `tei generate` joins whose anchor no longer resolves, with a count of the live rows out of all per kind (`95/95 live`): a hyphen ruling no line-end break folds to, a note ruling whose line heads no markerless note, a language form no Tier-1 handle is, an override whose line no longer carries its form, a block ruling whose two end lines no unresolved band runs between, a seam ruling with no text page before its page to join, a patch whose band no unresolved band is or whose splice the generator refused, an erratum whose line does not print its string once, a spelling ruled as printed its line no longer prints, a figure number whose box is gone, an occurrence ruling no unlinked hit of its form starts on its line, one naming an entry for a form inside a longer native name, or an editor's note whose words or paragraph are gone. Under `moved`, the block rulings, patches, page joins, line swaps and note runovers that still apply but whose band's `seen` is no longer the one they were ruled on.
+**Reads** `rulings/hyphen`, `rulings/note_runover`, `rulings/band`, `rulings/page_join`, `rulings/misprint`, `rulings/line_swap`, `rulings/entity_link`, `rulings/language`, `rulings/language_here`, `rulings/reference_pattern`, `rulings/reference_here`, `rulings/as_printed`, `rulings/figure_number`, `rulings/editorial_note`, `tei/patches/`, `tei/`, `edition/translations/`, and every store `tei generate` reads.
 **Writes** —
-**Exit** 1 on a dead override, erratum, transposition or figure number, an editor's note linking to no entry, or on a ruling table that does not parse; 0 otherwise, dead report-only rows included.
+**Exit** 1 on a dead override, erratum, transposition, figure number or reference ruling, an editor's note linking to no entry, or on a ruling table that does not parse; 0 otherwise, dead report-only rows included.
 **Note** **the generator is the witness of "applies".** Every generatable page is built in memory with a collector, and a ruling is live where the rule that reads it reached it. A second derivation of the same question here could agree with itself and not with the page. That is also why it takes no refs: a ruling is consulted on whichever page reaches it, and a narrower scope would read live rows as dead.
 **Note** **what a dead row costs decides whether it gates.** A dead hyphen, note or form row applies to nothing, and its question comes back on its own: `ruling open` lists the form again, the note comment returns. **A dead override does not ask again — it answers differently**, because lookup falls through to the form table, which is the answer the override was written to correct. That exits 1.
 ```
@@ -2182,7 +2179,7 @@ What each part of a page is made from. How a rule came to be as it is, with what
 | `<figure>` | its box, at the head of a paragraph it stands inside; its caption's text and number |
 | `<ref type n>` | how the book prints a reference (`rulings/reference_pattern`), never another author's; what it points at is found when it is read (`docs/edition.md`) |
 | `<foreign xml:lang>` | a native word, its language from `rulings/language`; with none ruled, a handle that fails the check |
-| `<rs ref>`, `<name ref>` | a name a ratified entry holds, or `rulings/entity_link`; a surname with a page number after it is the book cited (`docs/edition.md`) |
+| `<rs ref>`, `<name ref>` | a name an entry holds (`#mz` where the entry is approved, `#llm` where not), or `rulings/entity_link`; a surname with a page number after it is the book cited (`docs/edition.md`) |
 | `<choice>` | `rulings/misprint`; `<transpose>`, `rulings/line_swap` |
 | a word broken at a line end | joined by how the book sets it elsewhere, then a dictionary, then `rulings/hyphen` (`docs/text.md`) |
 | `@part`, `@prev`, `@next` | the two witnesses to the page turn where they agree, else `rulings/page_join` |
@@ -2629,7 +2626,7 @@ FARM...       which trees, space-separated: w-figs-blotted, w-figs, w-ocr,
 --all         every farm this action handles
 --root --json --toon --pager
 ```
-**Note** the selector is a **positional, not `--only`**, because `--only` already means "line indices" throughout `ocr` and the harness holds to one meaning per flag name. "Everything" must be *said* rather than implied, for symmetry with `build`, where the cost is real — a selector meaning "everything" on one action and needing to be spelled on the other is a difference the caller has to carry between two commands usually typed in sequence. It used to be spelled `all`, a *value* of the positional, which made this the one place in the CLI where everything was not `--all`; the old form is caught by the rename trap.
+**Note** the selector is a **positional, not a flag**. "Everything" must be *said* rather than implied, for symmetry with `build`, where the cost is real — a selector meaning "everything" on one action and needing to be spelled on the other is a difference the caller has to carry between two commands usually typed in sequence. It used to be spelled `all`, a *value* of the positional, which made this the one place in the CLI where everything was not `--all`; the old form is caught by the rename trap.
 **Note** four states, and the fourth is the point. `absent` is the directory not existing; `stale` is membership disagreeing with the criterion, or a link pointing nowhere; `ok` is neither; **`?` is no verdict available** — `scans/` and `train/zones-seg/data/` have no criterion the harness can compute, and reporting `ok` there would be a clean bill of health nobody issued. `?` does not gate: it describes the check's reach, not the tree.
 **Note** `verified` says how deep the comparison went, and `membership` is not a hedge — but it is a statement about *this verb*, not about what is knowable. Nothing here opens pixel data or the timestamps behind it, so `state: ok` must not be read as "up to date". What escapes any timestamp is a **deleted** figure ALTO, and that is a membership question anyway.
 **Note** `dangling` counts links whose target has gone. On a machine without `scans/` the two selection farms report their whole membership as dangling, which is correct and deliberate — see `views build`.
@@ -2669,7 +2666,7 @@ build` paints rasters; `check`/`edit`/`delete` are each store's own.
 
 **TRACK is a positional with a per-action pool**, `views build FARM`'s shape and
 for its reason — a selector spelled as a flag is what that group already decided
-against, `--only` meaning "line indices" throughout `ocr`. A one-value pool
+against. A one-value pool
 (`train remap zones`) is honest: it says the act exists and applies to one track,
 which is not the same statement as the act not existing. `ocr` is absent from
 `install` and `score` because neither action exists for it: the recognizer is scored by the
@@ -2846,9 +2843,8 @@ TRACK         which model. One of: zones
 
 ## agents
 
-Cache telemetry over a dispatched batch, and the contract the batch is dispatched
-with. The only group that touches no corpus store: it reads Claude Code's task
-transcripts, and writes one tracked file under `.claude/`. Nothing here gates.
+Cache telemetry over a dispatched batch. The only group that touches no corpus store: it reads Claude Code's task
+transcripts, and writes nothing. Nothing here gates.
 
 ### agents usage
 **Does** per-agent cache reads and writes for one session's dispatched agents, then groups them into cohorts. **The opening total is the diagnostic** — `read + write` on an agent's first request is what its context cost to establish, whatever the cache did with it, so siblings dispatched with identical prompts must open at the same number. Two agents join one cohort when they agree on model *and* opening, which is exactly the condition under which they could have shared a cached prefix. Six readers dispatched together should appear as one cohort of six; appearing as six singletons means a byte varies ahead of the shared block, and the openings say how much. A large `tail` write is ordinary by contrast: content behind the prefix was going to be written anyway.

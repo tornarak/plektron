@@ -283,7 +283,7 @@ def register(cli):
                         "default hesitation; 1 is what a contact sheet already is")
     opt(p, "--reason", required=True,
                    help="why this crop, in a few words — recorded in the call and "
-                        "so visible to `agents transcripts`. Required because a "
+                        "so visible to `agents transcript`. Required because a "
                         "zoom nobody has to justify is one nobody counts: the "
                         "pages that failed did so at 59 and 81 crops apiece, each "
                         "individually plausible. Naming the question before the "

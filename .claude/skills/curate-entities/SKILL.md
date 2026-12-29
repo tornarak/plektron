@@ -9,7 +9,8 @@ description: Give the names a book prints their entries — send entry-agents ov
 says are `.claude/agents/entry-agent.md`'s, whole**, and hold for whoever writes one. This
 says how to send that agent, and what only the editor or you do.
 
-    uv run harness ruling open --all --kind no_entry --kind which_entry --root ROOT
+    uv run harness ruling open --all --kind no_entry --root ROOT
+    uv run harness ruling open --all --kind which_entry --root ROOT
 
 lists the names there are, **not work to be finished**: most earn no entry, no page waits for
 one, and nobody need go through them all. **The words come first** (`/rule-pages`): an entry starts from what
@@ -25,7 +26,8 @@ batches, each the prompt unedited. A new book has hundreds of names: send the fi
 batches, read what they wrote, and ask the editor whether they want more. If the agent type is not available, the session
 is older than its file: ask the editor to restart it.
 
-`ruling reconcile ROUND` says which batches are back, and `--release` offers a lost one again.
+`ruling reconcile ROUND` says which batches are back, and `--release --commit` offers a lost one
+again.
 
 ## Read every entry over
 
@@ -68,7 +70,8 @@ the pages when the round is done, and validate them.
 
 The editor has `ruling edit --kind no_entry` (or `which_entry`) for the names left open, and the
 form on an entry's card in the reading view (`edition serve`) to change, move or delete it. You
-have `entity new`, `entity alias`, `entity locate`, and the gloss in any editor; `--by` says who.
+have `entity new` and `entity alias`, whose `--by` says who, `entity locate`, and the gloss in any
+editor.
 What is the editor's own is approved as it is written. `entity check` exits 0 before you stop,
 and `entity open` lists what the entries still lack.
 

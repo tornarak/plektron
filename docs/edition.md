@@ -184,9 +184,11 @@ file lists, and `entity alias` refuses to write one.
 
 ### What a description may be written in
 
-`*em*`, `**strong**`, `` `code` ``, `- ` lists, `[text](url)`, and `[[class:slug]]` for
+`*em*`, `**strong**`, `` `code` ``, `- ` lists, `> ` quotations, `###` headings, `[text](url)`, and
+`[[class:slug]]` for
 another entry, which `entity check` refuses where it resolves to nothing. No markdown library: **escape first, then a closed set of rules**, so no value in the
-store can reach the page as markup. Only `http` and `https` become links; anything else shows
+store can reach the page as markup. Only `http`, `https` and `#lang-…` (a word's card) become links;
+anything else shows
 as it was typed. A block is a list where its first line is a bullet, and a continuation line
 joins the item above it. An alias note and a caption take the inline rules and no block ones.
 
@@ -319,7 +321,7 @@ beside it.
 | amend, rename or delete an entry | a human | the form on its card (`edition serve`), or the file by hand |
 | name a form in any of these | whoever writes | its key, `{key}`, which is what the file keeps; a page shows the form |
 | link a form by rule | `tei generate` | `resp="#mz"`, re-derived every run |
-| rule what one occurrence names | a model, or the editor | a row of `rulings/entity_link`: `#llm` while `proposed`, `#gt` once ratified |
+| rule what one occurrence names | a model, or the editor | a row of `rulings/entity_link`: `#llm` until its `review` is `ed`, `#gt` after |
 
 **An entry says who wrote it and who has read it**, in the rulings' words: `- by:` is `ed`, `model:NAME`, or `unrecorded` for what stood here before anything said; `- review:` is `mz` where nobody has read it over, `model:NAME`, or `ed`, the editor's yes. A spelling stands at its entry's marks, unless its row has its own in two more columns, `by` and `review`: a model may add a spelling to an entry the editor approved. A link rests on both: it is `#mz` once the spelling and its entry are approved, and `#llm` till then.
 
@@ -379,9 +381,9 @@ elements share one frame by their `@source`, and a `rulings/band` block has
 a frame of its own. Ratifying the patch or the row removes the frame. **A
 language span is the exception**. It is titled with its language ("Chukchi-language
 text") and unframed at any rank, because no row-by-row review of the language
-rulings is coming (`docs/decisions.md`, "A model's language ruling stands"). An entity entry
-still `proposed` reaches no page as a link (`entities.for_text`), so there is no
-proposed identification in the text to mark.
+rulings is coming (`docs/decisions.md`, "A model's language ruling stands"). A link that rests on an
+entry or a spelling the editor has not approved is `#llm` (`entities.rank_of`), and is framed like
+any other.
 
 **What a reader is shown says nothing about how it was made.** No path, verb, field
 or rank name reaches a reader's page; the proposed marks stay, since unfinished
@@ -397,8 +399,8 @@ it is a question for an editor that has not been answered.
 
 ### Pages that will never be prose
 
-115 pages carry a **leaf kind** in `gt/zones/` — a human ruled them not text
-pages, and said what each one is — and `dispatch.py` refuses them to every
+115 pages carry a **leaf kind**, all the editor's, in `gt/zones/` (a kind agents settled is in
+`llm/zones/`, `leaf accept`) — and `dispatch.py` refuses them to every
 reading track. **No amount of transcription will ever
 produce a `tei/` page for one**, so leaving them to the "no page" 404 would
 drop every plate, foldout and piece of front matter out of the book silently.
@@ -428,10 +430,10 @@ the index listed it as `1-361` with no tag.
 The objection that rule answered was to *inference* — deciding what a page is
 from evidence no store carries, which on this book would mean reading the
 plate/text-figure split out of prose in a caption's adjudication note. That objection
-stands and the kinds do not violate it. A kind is **declared**, not derived: it
-is written by a human in `zones edit` at the moment they are looking at the
-raster, which is the only authority entitled to make the call. Nothing proposes
-one, nothing infers one from figure boxes or from a neighbouring leaf, and a page
+stands and the kinds do not violate it. A kind is **declared**, not derived: it is written by
+someone looking at the raster: the editor (`leaf edit`, `leaf answer --kind`), or agents (`leaf
+accept`), whom the editor overrules. Nothing infers one from figure boxes or from a neighbouring
+leaf, and a page
 in no kind list is not a leaf at all — it renders as it always did.
 
 What the page says is exactly what the store holds and no more. A `blank` is
@@ -716,7 +718,7 @@ are both titled *Trade*. What no ancestor parts keeps its toc id and is an
 
 **A printed number leads the address**, as a chapter's roman does. The 1900
 *Materials* numbers its 168 items and titles dozens of them only «Сказка.» or
-«Разсказъ.», so `18-сказка` and `30-сказка` part on the number the book itself
+«Разсказъ.», so `18-skazka` and `30-skazka` part on the number the book itself
 tells them apart by, and no. 168, printed with no title, is `168`. *The Chukchee*
 numbers only its chapters, so none of its addresses carry a second number.
 
@@ -785,7 +787,7 @@ and fail rather than go stale.
 | rank | witness | what it is |
 |---|---|---|
 | 1 | `tei` | the generated `<pb n>`, taken from `context._running_title`: one witness with rank 3, not two |
-| 2 | `apparatus` | a store's own `ref`/`folio` pair, from `authorities.json` |
+| 2 | `apparatus` | a store's own `ref`/`folio` pair, from `authorities.json` or `alphabet.json` |
 | 3 | `running-title` | `context._running_title` over `gt/ocr/` |
 
 **Rank resolves; it does not silence.** The redirect follows the strongest
@@ -795,8 +797,8 @@ not a tie to break; a weaker witness contradicting a stronger one is reported by
 and is worth seeing. `edition runs` counts what is witnessed.
 
 **Which witness a store supplies had to be declared and could not be guessed, and
-this is the correction worth keeping.** All three apparatus stores carry a `folio`
-beside a `ref`, and in only one do the two describe the same leaf. An
+this is the correction worth keeping.** The apparatus stores carry a `folio` beside a `ref`, and
+only in `authorities.json` and `alphabet.json` do the two describe the same leaf. An
 `authorities.json` entry says "this entry was printed on `1-023`, which is folio
 3" — the entry *is* the thing on that page. An `loi.json` entry says "this figure
 appears on folio 17" while its `ref` is the List-of-Illustrations leaf the caption
@@ -899,8 +901,8 @@ own route and the page says which it is showing.
 The store is tracked: a vouched-for artefact a clone does not get is not vouched
 for. Drop a file in and the route serves it.
 
-**Served by the shared web layer**, with the two editors: one FastAPI app in
-one process listening on three ports, mounted at `/edition`. Its routes are
+**Served by the shared web layer**, with the editors: one FastAPI app in one process listening on a
+port for each, mounted at `/edition`. Its routes are
 `harness/web/edition.py` and its markup the templates beside them;
 `harness/edition_ui.py` keeps what a different front end would still need — the
 little markup a gloss may use, what an imputed pronunciation may claim, which
@@ -1585,9 +1587,8 @@ semicolon in the roman loop would read `Plate II; I have seen` as two plates,
 The same fact runs the other way for a *bare* number. A plate's figure number
 means nothing away from its plate, so it is never cited alone; a bare `Fig. 2` is
 therefore the text-figure series, and dropping the plate leaves from `by_number`'s
-answer turns ten of the list's unresolvable collisions into links. `Fig. 1` still
-refuses — 31 pictures print it and none is on a text page, the fold-out map
-having no box in `gt/fig/`.
+answer turns ten of the list's unresolvable collisions into links. `Fig. 1` resolves through
+`rulings/figure_number` alone, to the fold-out map on `1-037`.
 
 ### Another author's plate is not a link
 
@@ -1615,7 +1616,7 @@ found the second one needed, and the seven fabricated links it turned up.
 The prose guard is asked in three places on the same terms — `tei generate`
 refuses to *mark* another author's plate, `tei validate` re-derives that refusal
 as an `#mz` claim, and the reading view refuses to *link* one, so the refusal
-does not rest on the generator alone. **The range guard is the reading view's alone**, because what it asks is
+does not rest on the generator alone. **The range guard is the resolver's alone** (`harness/targets.py`, for the reading view and `tei book` alike), because what it asks is
 not a fact about the string the page prints: which numerals are set as a
 reference cannot be invalidated by any store, and whether the book prints a
 picture of that number is a join over an amendable List of Illustrations. It
@@ -1929,7 +1930,8 @@ word's card alone (the site's, the joined book's and the EPUB's), and marked una
 until the editor says yes to the row. Hardly a word has one, and a word nobody has ruled native has
 a card only where it has. It was a store of its own until 2026-12-28, a file a word.
 
-**The population is every attested form, not every addressable one.** That
+**The population is every attested form not ruled out as not native, and not only the addressable
+ones.** That
 distinction cost three forms before it was noticed. `lookup.index` buckets what
 `handle_key` can spell and files the rest under `unkeyable`, which is right for
 an instrument whose product *is* the key and wrong for a lexicon, whose question
@@ -1951,7 +1953,7 @@ it by construction (`docs/decisions.md`, "The TEI is a join, and collation is no
 a pass"). Asked per page it was 2,997 questions on 492 pages (2026-12-17), most
 of them forms set once.
 
-**The rulings are the book's**, four tables of the rulings database (`harness ruling`),
+**The rulings are the book's**, in the rulings database (`harness ruling`):
 `rulings/language` rules a form wherever the book
 prints it, and `rulings/language_here` on one line, keyed by the line's ALTO `@ID`, for a form
 the book sets in two languages or one only its places can be ruled for. `by` says who
@@ -2030,7 +2032,7 @@ spellings' lines under the headword.
 
 **A meaning is `#llm`, whatever its language's row carries.** Nobody proofreads the
 meanings row by row, and the rank says so. `ruling add` refuses a gloss
-whose words `gt/ocr/` does not print. That check is a floor: the book printing
+whose words the book's text does not print. That check is a floor: the book printing
 the words does not prove they gloss this form, and the pairing stays a reading.
 
 **The gloss pass reads; nothing detects.** A gloss stands before the form or
@@ -2054,8 +2056,9 @@ The outer `@resp` is the language's rank and the element holds no text of its
 own; the inner `<seg>` holds the glyphs, `#gt` against `gt/ocr/`. One `@resp`
 speaking for both would carry the glyphs' `#gt` onto the language, and a model's
 language would read as ratified. It is the shape
-`<rs resp="#mz">` already has over a `<foreign>`. A ruling `by` a model is `#llm`, one
-by the editor `#gt`, an alias's `#mz`; `validate` re-derives the last two from
+`<rs resp="#mz">` already has over a `<foreign>`. A ruling is `#llm` until the editor's yes
+(`review`) and `#gt` after, whoever wrote it; an alias's is `#mz`; `validate` re-derives the last
+two from
 their stores on every run, so a ruling withdrawn or an alias unapproved fails
 the page rather than standing.
 
@@ -2105,8 +2108,9 @@ share a hash; `test_addresses` counts both. Eight digits keep a collision anywhe
 in the population near 0.03%, which is the bar because the lookup is by hash
 alone. If one ever appears, the index refuses to load
 (`stores.lexicon_addresses`) and the build refuses the page: one card never opens
-for another's address. The population is every form the book's text attests, every form
-a page in `tei/` sets, and every form the note store holds, so every form the
+for another's address. The population is every form the book's text attests and no ruling says is
+not native, every form a page in `tei/` sets, and every form whose `rulings/dictionary` row has a
+`remark`, so every form the
 reading view links has a card.
 
 **The key is unusable as a filename**, and that is not a contradiction: URLs

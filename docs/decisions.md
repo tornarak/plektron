@@ -5,6 +5,10 @@ reasoning is what stops a rule being "fixed" by someone who does not know
 why it exists. Headings kept verbatim so citations resolve. Nothing here is
 a rule a pass executes; those live in `CLAUDE.md`, the skills and the specs.
 
+**Each entry keeps the names of its day.** A command, file or store named below may since have been
+renamed or dropped: the rulings were files, `rulings/*.md`, and are tables of one database now
+(`harness ruling`), and `harness/VERBS.md` has the commands there are.
+
 ## What the firewall is not
 
 **What the firewall is not** — stated because it was stated the other way for most of
@@ -25,7 +29,8 @@ directory name**, while `ocr/` symlinks into `gt/ocr/`, so anything written into
 one wrote through to the other. Nothing in an ALTO says which it is: the
 `Description` block of a hand-keyed page and of an empty shell are byte-identical.
 
-Hence the current rule, which is the whole lesson: **`gt/` is what a human has been
+Hence the rule of the time, which is the whole lesson (the views have gone since, "The views were a
+second name for one store"): **`gt/` is what a human has been
 through, `ocr/` is only a view over it, and nothing writes through a view.**
 
 The rebuild ran as `/rebuild-groundtruth PP-NNN` and its skill remains normative

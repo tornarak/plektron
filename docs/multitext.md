@@ -23,8 +23,9 @@ so the first text's manifest needed no edit. `layout._project` checks them all.
 | `masterless` | none | leaves taken at their own size; the copy's, not the digitizer's |
 | `image` | no picture | the editor's picture for the text, on the landing page, its index and link previews. An object of the fields every picture has: `image`, `image-source`, `image-caption` (`docs/edition.md`, "Pictures") |
 | `epub` | false | the text's site offers an EPUB of it, or three where it keeps a translation. `edition epub` makes them either way |
+| `publish` | not published | the public site includes the text (`docs/edition.md`, "The public site is those builds under one page") |
 | `hyphen_leads` | false | the printer sets a compound broken at its own hyphen with the hyphen opening the next line (`тен` / `-ко́јӈын`), so the line join takes the `-`-opened token whole and records no cut (`detectors.joined_words`), `tier1_terms` offers the compound on the line it starts on, and a hyphen at both ends is one printed twice (`Чело-` / `-вѣкъ`). The *Materials*' print, read off `1-091`'s scan: 20 compounds, each given a language row and its readers' `native` lists rejoined when it was set (2026-12-23). The Chukchee sets a cited suffix there instead (`the word` / `-ret`) |
-| `read_twice` | 0.05 | the share of the pages a model reads that a second reader reads too, told nothing of the first (`reading twice`), and of the leaves (`leaf twice`): what the book's error rate is measured on. It stops nothing |
+| `read_twice` | 0.05 | the share of the pages a model reads that a second reader reads too, told nothing of the first (`reading twice`), of the leaves (`leaf twice`), the reviewed zones (`zones twice`) and the ruled words (`ruling twice`): what the book's error rate is measured on. It stops nothing |
 | `reader` | `groundtruth-reader` | the agent `reading queue`, `reading claim` and `reading reconcile` dispatch for this text, which a pass's own `dispatch.md` names in a `<!-- reader: NAME -->` line (`dispatch.reading_tracks`) |
 
 `omit` and `masterless` are two rules, not one with two names. A QR code or a
@@ -178,8 +179,8 @@ a grave in the other), so neither can inherit from the other.
 
 ## Language tags
 
-A tag may carry a script subtag: the 1900 book prints Chukchi in Cyrillic, and
-`ckt-Cyrl` says so. Every membership test goes through `langs.is_tier1` and
+A tag may carry a script subtag, `ckt-Cyrl`; the 1900 book's pages carry plain `ckt`, though it
+prints Chukchi in Cyrillic. Every membership test goes through `langs.is_tier1` and
 `langs.is_known`, which read the base, because a bare
 test on `ckt-Cyrl` is False and every gate on a Tier-1 span would fall silent on it with no error.
 `test_tier1_scope.py` refuses a bare membership test anywhere outside
@@ -360,7 +361,8 @@ and the scan, so no segmenter is trained on it and none is keyed from scratch.
 **`harness zones propose`** is that derivation (`harness/zones_rule.py`). It is
 a **rule**, so its output goes to `mz/zones/`, `#mz`, with `kind: rule` and
 every threshold it used in its provenance, and it reaches `gt/zones/` only
-through `zones edit`, where the editor ratifies or corrects each page. The
+through `zones edit`, where the editor ratifies or corrects each page. Reviewed by agents it goes
+into `llm/zones/` (`zones accept`), and the pages stand on that at `#llm` until then. The
 thresholds are this book's, in its `config/zones.json` `text_rule` block, each
 beside what it was measured on: `lines list` over all 451 text pages, the rule's
 own report, and six pages read band by band (`1-021`, `1-022`, `1-100`,
@@ -475,7 +477,8 @@ An agent's edit is `#llm`, so it cannot live in `mz/`, which the next `propose
 against the rule's numbered bands (relabel, merge, split at a line, absorb an
 unzoned line), each with its reason, and naming the rule file's digest so it goes
 stale visibly. `zones check` gates it; `zones edit` shows it applied in the
-`llm` view, and a human save is still what writes `gt/zones/`. The rule records
+`llm` view, `zones accept` puts it in `llm/zones/`, which the page is built from meanwhile, and a
+human save is what writes `gt/zones/`. The rule records
 `flags`, its page-level reasons a band may be wrong (`unzoned`, `parallel`,
 `continued`, `fallback`, `uncovered`), as hints in the reviewer's page block.
 
@@ -614,7 +617,7 @@ editor, 2026-12-24). Each `<rs ref>` in a source block, and each `<name ref>` (a
 river), is a mention (`translation.mentions`), listed for whoever translates it, and the
 English marks where each lands: `{{таньгинскій|the Taˊn˙ñɪn lad}}`, the printed words, then
 the English. The view links the English words to the identity and rank the
-source's span holds now (`Renderer._english_links`), so a link is found once, in
+source's span holds now (`Renderer._english_name`), so a link is found once, in
 the Russian, by the rule, and a ruling on it reaches both languages at once.
 **This replaced matching the English against the alias store**
 (2026-12-23 to -24), which needed every romanized spelling as an alias as well
@@ -730,8 +733,10 @@ and grave are notation; all four detectors are off.
 **`folds`** maps what an OCR emits for a sort to what the editor identified it
 as. Each side is a letter, or a letter and its marks, in NFD, so `ď` (d + U+030C)
 folds to one `ð`. The 1900 text's, each with its capital: `қ`→`ӄ`, `ң`→`ӈ`,
-`ә`→`э`, the palochka `ӏ`→`l`, `ď`→`ð`, `ę`→`є` and Latin `ä`→Cyrillic `ӓ`. Each fold is
-an identity, so only the editor's ruling may add one. It takes the longest key
+`ә`→`э`, the palochka `ӏ`→`l`, `ď`→`ð`, `ę`→`є` and Latin `ä`→Cyrillic `ӓ`. Two more fold by
+context: `script_folds` turns a Latin letter inside a Cyrillic word into the Cyrillic one of its
+shape, all but `l` and `w`, and `numeral_folds` sets the `І` and `Х` of a Roman numeral in Latin.
+Each fold is an identity, so only the editor's ruling may add one. It takes the longest key
 first, and it never chains or lands on a lookalike trap. It is applied wherever text enters
 a store: `lines import` (and its producer records the folds), `reading witness` for
 both copies, and `corpus normalize`, which reports an unwritten fold as blocking

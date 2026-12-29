@@ -43,7 +43,7 @@ an entry only sometimes, with its `text` and the entries it `may_be`.
 and nothing is recorded of it. A line under `which_entry` always gets one: a row, or a doubt.
 
 1. **Read all its lines.** Where they do not say what the thing is, read the page
-   (`text show 1-038 --root ROOT`) or search the book (`text grep "PATTERN"`).
+   (`text show 1-038 --root ROOT`) or search the book (`text grep "PATTERN" --root ROOT`).
 2. **Look for its entry**: under `may_be`, then `entity list --class place`, by the English
    name, the Russian one and the native one. A village may be there under the name another
    people has for it. `entity show ID` prints an entry whole.
@@ -111,7 +111,8 @@ hyphens. **Pick the class with care**; it is in the address of every link.
   and let the description say so. No entry for a genus the book only prints inside a
   species' name.
 - **`source:` is the author and the year**, `source:crantz-1820`, and its `authority` is
-  the key `find authority NAME --root ROOT` prints, blank where that knows no such work.
+  the key `find authority NAME --root ROOT` prints, blank where that knows no such work, or says the
+  book has no `authorities.json`: your root is right, the book has no bibliography.
 
 # Its spellings
 

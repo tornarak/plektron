@@ -43,10 +43,10 @@
 
         #mz is mechanical: a rule with no judgement in it, applied over a store
         a human keyed, regenerated at will and asserting nothing of its own.
-        The only mechanical output that surfaces in the TEI at all is the entity
-        link a trigger row in entities/ licenses, so #mz appears on @ref on rs
-        and nowhere else — it never carries a glyph, a language or a name's
-        type. #gt is machine-read and human-ratified: transcluded whole out of
+        What a rule may say is listed at RULED in harness/validate.py: what a string
+        refers to, a cross-reference, the heading a page opens, a language every
+        ratified claim gives. It never carries a glyph. #gt is machine-read and
+        human-ratified: transcluded whole out of
         ground truth a human adjudicated against the artifact. No model chose
         the characters and no human read this document; the responsible act
         happened one artifact upstream, and the rank records where. #llm is a
@@ -91,16 +91,13 @@
         <name type="role">language model, proposing a ruling</name>
       </respStmt>
       <respStmt xml:id="mz">
-        <resp>mechanical — an entity reference derived by rule from the trigger table
-          in entities/, where a human declared what the form means in this book
-          and ratified the entry. No model chose it and no human read this page;
+        <resp>mechanical — a link, a cross-reference, a heading's place or a word's
+          language, derived by rule from a store: for a link to an entry, one a
+          human approved. No model chose it and no human read this page;
           the responsible act happened one artifact upstream, and this records
-          where. Re-derived against the store on every validation run — entry
-          present, ratified, trigger intact, claimed by nobody else, text still
-          matching — so it fails rather than going stale. Confined to entity
-          reference: it never carries a glyph, a language or a name's
-          type.</resp>
-        <name type="role">the entity store, applied by rule</name>
+          where. Re-derived against the store on every validation run, so it fails
+          rather than going stale. It never carries a glyph.</resp>
+        <name type="role">a rule, applied to a store</name>
       </respStmt>
     </titleStmt>
     <publicationStmt>
@@ -141,7 +138,7 @@
           <p><hi rend="bold">CC0 1.0 Universal</hi>. Applies to the transcribed text of the source: the
             contents of <gi>p</gi>, <gi>note</gi>, <gi>foreign</gi> and other
             text-bearing elements in the page files, and the caption readings in
-            data/readings.md. The underlying work is in the public domain and this
+            gt/fig/. The underlying work is in the public domain and this
             edition asserts no new right over its reproduction.</p>
         </licence>
         <licence target="https://creativecommons.org/licenses/by/4.0/">
@@ -387,8 +384,9 @@
           plates I-XXXV. Neither was consulted when those files were built.</note>
         <note>832 pages. Each PDF carries a bitonal JBIG2 text master at
           approximately 300 dpi; figure photographs are separate embedded JPEGs at
-          150 dpi and gain nothing from re-rendering. Rasters in scans/ are exactly
-          `pdftoppm -r 300` over these files and are derived, not source.</note>
+          150 dpi and gain nothing from re-rendering. Rasters in scans/ are cut from
+          these layers by `harness scans extract` and are derived, not
+          source.</note>
         <note>The record carries no rights statement, so it settles nothing about
           this edition's licence. The 1904 date on it is the volume's, not any
           part's.</note>
@@ -408,10 +406,11 @@
       fails if the two drift. The replacement is the file on disk, so a reference
       resolves to a readable record and not to an abstraction — for every class
       but disambig, which is derived from the other classes' alias tables (a form
-      two or more entities claim) and has no file: its record is the claims.
+      two or more entities claim) and needs no file: a card there is only the word's
+      account.
 
-      Four classes have no counterpart in the <name @type> vocabulary — language,
-      taxon, institution, source. That asymmetry is the reason rs exists here: a
+      Five classes have no counterpart in the <name @type> vocabulary — sky, taxon,
+      institution, source, disambig. That asymmetry is the reason rs exists here: a
       rule may say what a string refers to, but only a reader of the page can say
       the page marked a proper noun and what kind it is.
     -->
@@ -457,7 +456,7 @@
           the editor corrects one, the correction stands beside it in corr, at its
           rank, from rulings/misprint, and the reading view gives the printed
           reading in a lettered note. A word broken at a line end is joined where
-          the book sets it whole elsewhere, or as rulings/hyphens.md rules it.
+          the book sets it whole elsewhere, or as rulings/hyphen rules it.
           Pre-1918 Russian orthography is not a misspelling and is not
           touched.</p>
         <p>Forms in Chukchi, Koryak and Yupik are <emph>never</emph> normalized, and
@@ -487,9 +486,9 @@
       -->
       <application ident="kraken" version="7.0.3">
         <label>kraken</label>
-        <desc>Layout segmentation and text recognition. Produces ALTO in
-          gt/ and ocr/; such output carries no rank, and none of it enters the
-          TEI until a human has adjudicated it at the raster.</desc>
+        <desc>Layout segmentation and text recognition. Produces ALTO in mz/; none
+        of it enters the TEI until a model or a human has read it against the
+        raster, and @resp says which.</desc>
       </application>
       <application ident="catmus-print" version="0">
         <label>CATMuS print</label>
@@ -513,8 +512,9 @@
       <!--
         The Tier-1 languages are what @resp is for: a query over the corpus for a
         Tier-1 xml:lang not at #ed returns exactly the forms awaiting a human.
-        English and Russian carry no such requirement. The set is `validate.TIER1`
-        and `test_tier1_scope.py` holds this list and that one together — the two
+        English and Russian carry no such requirement. The set is `native_langs` in
+        project.json and `test_tier1_scope.py` holds this list and that one together
+        — the two
         disagreed silently for as long as both existed, this file declaring xcv
         Tier-1 while the code enforced nothing of the sort over it.
       -->
@@ -537,7 +537,7 @@
         book does not settle. Tier-1, as above — the notation is the firewall's
         question, not the language.</language>
       <language ident="mul">Several languages: a form the book gives as a word of
-        each, the languages named in edition/lexicon/languages/. Tier-1, as
+        each, the languages named in rulings/language. Tier-1, as
         above.</language>
       <language ident="la">Latin, in binomials.</language>
       <language ident="de">German, in quoted titles and citations.</language>
