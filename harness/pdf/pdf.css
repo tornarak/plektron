@@ -31,6 +31,9 @@ a.xref, a.ext { text-decoration: underline .4pt; text-underline-offset: 1.5pt; }
         break-inside: avoid; }
 .l, .cap, .mark, .leaf img, .rule, .id { position: absolute; }
 .l { white-space: pre; line-height: 1; word-spacing: .06em; }
+/* Chromium makes no destination of an anchor with no size, nor of one no link points at. */
+.id, .wanted a { width: 1px; height: 1px; }
+.wanted a { position: absolute; }
 .it { font-style: italic; }
 .sc { font-variant-caps: small-caps; }
 .chapter { letter-spacing: .03em; }
@@ -41,4 +44,3 @@ a.xref, a.ext { text-decoration: underline .4pt; text-underline-offset: 1.5pt; }
 .mark { width: 74pt; font-size: 7.5pt; line-height: 1.2; }
 .mark a { display: block; margin-bottom: 4pt; color: #7a1f1f; }
 .scan img { inset: 0; width: 612pt; height: 846pt; object-fit: contain; }
-#fit { display: none; }

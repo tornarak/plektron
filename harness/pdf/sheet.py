@@ -46,10 +46,12 @@ class Mark:
 class Shown:
     """A picture, by its address, or a caption, by its words. **A caption with both is
     shown as its picture**: nobody has read it whole. `box` is the scan's: left, top, width
-    and height."""
+    and height. `turn` is how far clockwise it is to be turned to stand upright, as the
+    picture's file already does; it is shown as the page prints it."""
     box: tuple[float, float, float, float]
     picture: str = ""
     words: str = ""
+    turn: int = 0
 
 
 def _pt(n: float) -> str:
@@ -162,13 +164,16 @@ def _head(head: Head, leaf: Leaf) -> str:
 def _shown(ref: str, text: Text, one: Shown, x, y, scale: float) -> str:
     left, top, width, height = one.box
     w, h = width * scale, height * scale
-    y0 = y(top) + (y(top + height) - y(top) - h) / 2
+    x0, y0 = x(left), y(top) + (y(top + height) - y(top) - h) / 2
+    turned = f";transform:rotate({-one.turn}deg)" if one.turn else ""
+    if one.turn in (90, 270):
+        x0, y0, w, h = x0 + (w - h) / 2, y0 + (h - w) / 2, h, w
     if one.picture:
         return (f'<img src="{escape(one.picture)}" alt="{escape(one.words)}" '
-                f'style="{_style(left=x(left), top=y0, width=w, height=h)}">')
+                f'style="{_style(left=x0, top=y0, width=w, height=h)}{turned}">')
     # A little wider than the box, which is drawn close round the ink.
-    return (f'<div class="cap" style="{_style(left=x(left) - 3, top=y0, width=w + 6, height=h)}">'
-            f"<div>{inline(text.caption(ref, one.words))}</div></div>")
+    return (f'<div class="cap" style="{_style(left=x0 - 3, top=y0, width=w + 6, height=h)}'
+            f'{turned}"><div>{inline(text.caption(ref, one.words))}</div></div>')
 
 
 def _marks(marks: list[Mark], leaf: Leaf, odd: bool) -> str:
@@ -239,8 +244,9 @@ def blank(ref: str, ids: Iterable[str] = ()) -> str:
 
 
 #: Run in the page: spaces each full line out to its width, puts the centred ones in the
-#: middle, and leaves in `#fit` what it drew together. **Every width is read before anything
-#: is set**, or a book of 30,000 lines is laid out as many times.
+#: middle, and leaves what it drew together as the document's title, which a PDF keeps.
+#: **Every width is read before anything is set**, or a book of 30,000 lines is laid out as
+#: many times.
 FIT = """
 (async () => {
   await Promise.all([document.fonts.load('10pt Brill'), document.fonts.load('italic 10pt Brill')]);
@@ -250,7 +256,7 @@ FIT = """
     size: parseFloat(e.style.fontSize), n: e.textContent.length,
     gaps: (e.textContent.match(/ /g) || []).length }));
   const caps = [...document.querySelectorAll('.cap')].map(e => ({
-    e, room: e.getBoundingClientRect().height, tall: e.firstChild.getBoundingClientRect().height }));
+    e, room: e.offsetHeight, tall: e.firstChild.offsetHeight }));
   const has = (l, c) => l.e.classList.contains(c);
   const move = (l, by) => l.e.style.left = parseFloat(l.e.style.left) + by + 'pt';
   for (const [i, l] of lines.entries()) {
@@ -280,9 +286,6 @@ FIT = """
   }
   for (const c of caps) if (c.tall > c.room * 1.15)
     c.e.style.fontSize = 7.4 * Math.max(.8, Math.sqrt(c.room * 1.15 / c.tall)) + 'pt';
-  const e = document.createElement('pre');
-  e.id = 'fit';
-  e.textContent = JSON.stringify(tight);
-  document.body.append(e);
+  document.title = JSON.stringify(tight);
 })();
 """

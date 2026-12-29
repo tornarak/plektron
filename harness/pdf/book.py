@@ -306,13 +306,17 @@ def document(doc, leaves: dict[str, list[dict]], shown: dict[str, list[Shown]],
     for part in [*front, *split, *parts]:
         part.name = "book"
     places = xhtml.Places([*front, *split, *parts], doc)
+    # Chromium says where an id fell only if a link points at it.
+    wanted = "".join(f'<a href="#{escape(i)}"></a>' for i in dict.fromkeys(
+        [i for i, _ in labels(doc)] + [i for _, _, i in contents(doc)]))
     own = {"notice": "annotations", "supplement": "annotations"}
     sections = lambda some: "".join(
         f'<section class="own {kind}">{"".join(_own(p, places, picture) for p in run)}</section>\n'
         for kind, run in groupby(some, lambda p: own.get(p.kind, p.kind)))
     return (f'<!doctype html>\n<html lang="{book["lang"]}"><head><meta charset="utf-8">'
             f"<title>{escape(book['title'])}</title><style>{_styles(after, pages[first] if pages else 0)}</style></head>\n"
-            f"<body>{sections(front)}{''.join(out)}{sections(parts)}"
+            f'<body>{sections(front).replace(">", f"><nav class=\"wanted\">{wanted}</nav>", 1)}'
+            f"{''.join(out)}{sections(parts)}"
             f"<script>{sheet.FIT}</script></body></html>\n")
 
 

@@ -19,7 +19,7 @@ from harness.ns import TEI_NS, XML_ID, XML_LANG
 
 _T = f"{{{TEI_NS}}}"
 #: What a line end, or the space between two words, may differ by.
-_GAPS = set(" \n\t\r\u00a0-\u2010\u00ad")
+GAPS = set(" \n\t\r\u00a0-\u2010\u00ad")
 _SUPERSCRIPT = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 
 
@@ -107,7 +107,7 @@ class Text:
             return
         into = (self._captions if note == "" else self._notes if note else self._body
                 ).setdefault(leaf, [])
-        into += [replace(look, ch=c) for c in s if c not in _GAPS]
+        into += [replace(look, ch=c) for c in s if c not in GAPS]
 
     def _walk(self, el, look: Char, note: str | None) -> None:
         name = etree.QName(el).localname
@@ -167,7 +167,7 @@ class Text:
         """`words` as the page prints them, each character with what it leads to.
 
         **Asked in printed order**: a line said twice on its leaf is the next one."""
-        bare = "".join(c for c in words if c not in _GAPS)
+        bare = "".join(c for c in words if c not in GAPS)
         found = self._find(leaf, bare)
         if found is None:
             raise Unmatched(f"{leaf}: the line {words!r} is not in the book's TEI")
@@ -175,7 +175,7 @@ class Text:
 
     def caption(self, leaf: str, words: str) -> list[Char]:
         """The same of a line of a caption."""
-        bare = "".join(c for c in words if c not in _GAPS)
+        bare = "".join(c for c in words if c not in GAPS)
         chars = self._captions.get(leaf, [])
         if (at := "".join(c.ch for c in chars).find(bare)) < 0:
             raise Unmatched(f"{leaf}: the caption {words!r} is not in the book's TEI")
@@ -202,7 +202,7 @@ class Text:
 
 def _set(words: str, found: list[Char]) -> list[Char]:
     looks = iter(found)
-    out = [None if c in _GAPS else replace(next(looks), ch=c) for c in words]
+    out = [None if c in GAPS else replace(next(looks), ch=c) for c in words]
     return [c or _gap(words[i], out, i) for i, c in enumerate(out)]
 
 

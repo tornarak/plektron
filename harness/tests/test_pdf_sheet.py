@@ -135,6 +135,15 @@ def test_a_picture_keeps_its_shape():
     assert "width:240pt" in style and "height:120pt" in style
 
 
+def test_a_picture_printed_sideways_stays_so():
+    page = _leaf('<figure><figDesc>Fig. 1. Fair.</figDesc></figure>x', _recs("x"),
+                 shown=[Shown((400, 900, 500, 1000), "file:///a.png", turn=90),
+                        Shown((950, 900, 60, 1000), words="Fig. 1. Fair.", turn=90)])
+    img, cap = page.xpath("//img")[0].get("style"), page.xpath("//*[@class='cap']")[0].get("style")
+    assert "width:240pt" in img and "height:120pt" in img and "rotate(-90deg)" in img
+    assert "rotate(-90deg)" in cap and "height:14.4pt" in cap
+
+
 def test_two_cells_on_one_line_stand_in_their_columns():
     page = _leaf("<table><row><cell>Yeˊtɪlɪn,</cell><cell>The One Coming.</cell></row>"
                  "<row><cell>Atčɪˊɪrgɪn,</cell><cell>The Hidden One.</cell></row></table>",

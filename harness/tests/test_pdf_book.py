@@ -141,6 +141,12 @@ def test_the_labels_are_the_prints_own_numbers():
         ("leaf-1-047", "1-047"), ("leaf-1-048", "1-048"), ("notice.souls", "18")]
 
 
+def test_every_page_with_a_label_or_a_bookmark_is_asked_for():
+    asked = set(_made().xpath("//nav[@class='wanted']/a/@href"))
+    assert {f"#{i}" for i, _ in book.labels(_doc())} <= asked
+    assert {f"#{i}" for _, _, i in book.contents(_doc())} <= asked
+
+
 def test_the_contents_are_the_books_and_then_the_back():
     rows = book.contents(_doc())
     assert rows[:4] == [(1, "Title page", "title"), (1, "Colophon", "colophon"),
