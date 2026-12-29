@@ -109,6 +109,11 @@
 
 // ------------------------------------------------------------- pictures and their captions
 
+// Rows in the middle of a caption's box, and past it at both ends alike where they are taller:
+// in the box itself Typst would push the last up over the one before.
+#let rows(c, tall, some) = place(center + horizon,
+  box(width: c.w * 1pt, height: tall * 1pt, stack(spacing: 0pt, ..some)))
+
 #let caption(c) = context {
   let size = 9.5
   let lines = c.caption.map(runs)
@@ -130,20 +135,22 @@
     size = calc.min(size, 9.5 * (c.w - 12) / (a + b))
     let even = calc.max(a, b) * size / 9.5 <= (c.w - 12) / 2
     let row(l) = box(height: size * 1.22pt, text(size: size * 1pt, l))
-    return align(horizon, stack(spacing: 0pt, align(center, row(lines.first())),
+    return rows(c, (half + 1) * size * 1.22, (align(center, row(lines.first())),
       grid(columns: if even { (1fr, 1fr) } else { (a * 1fr, b * 1fr) }, column-gutter: 12pt,
         ..(lines.slice(1, half + 1), lines.slice(half + 1)).map(some =>
           stack(spacing: 0pt, ..some.map(row))))))
   }
-  size *= calc.min(1, calc.max(.8, c.w / calc.max(..wides)))
-  align(horizon, stack(spacing: 0pt, ..lines.enumerate().map(((i, l)) => {
+  // The box is drawn a little outside the ink, and may reach into the text beside it.
+  let room = c.w - 6
+  size *= calc.min(1, calc.max(.8, room / calc.max(..wides)))
+  rows(c, lines.len() * size * 1.22, lines.enumerate().map(((i, l)) => {
     let nat = wides.at(i) * size / 9.5
     let gaps = words-of(c.caption.at(i)).matches(" ").len()
-    let full = i + 1 < lines.len() and nat > .85 * c.w and gaps > 0
-    let extra = if full { (c.w - nat) / gaps * 1pt } else { 0pt }
+    let full = i + 1 < lines.len() and nat > .85 * room and gaps > 0
+    let extra = if full { (room - nat) / gaps * 1pt } else { 0pt }
     box(width: c.w * 1pt, height: size * 1.22pt, place(center + horizon,
       box(width: calc.max(c.w, nat) * 1pt, align(center, text(size: size * 1pt, spacing: 100% + extra, l)))))
-  })))
+  }))
 }
 
 // Turned about its middle by way of a box of no size: Typst would draw in one wider than the page.

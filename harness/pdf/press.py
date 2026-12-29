@@ -150,6 +150,26 @@ def faults(pdf: bytes, held: list[Held]) -> list[str]:
     return out
 
 
+def overlaid(pdf: bytes) -> list[str]:
+    """Each two pieces of text that lie over one another, which reading back cannot tell."""
+    out = []
+    with pymupdf.open(stream=pdf) as doc:
+        for page in doc:
+            spans = sorted(
+                (s["origin"][1], s["bbox"][0], s["bbox"][2], s["size"], s["text"].strip())
+                for block in page.get_text("dict", flags=0)["blocks"]
+                for line in block.get("lines", []) if abs(line["dir"][0] - 1) < .001
+                for s in line["spans"] if len(s["text"].strip()) > 1)
+            for i, (y, left, right, size, words) in enumerate(spans):
+                for low, x0, x1, other, under in spans[i + 1:]:
+                    if low - y > .8 * min(size, other):
+                        break
+                    if min(right, x1) - max(left, x0) > 2:
+                        out.append(f"page {page.number + 1} of the file: {under!r} lies over "
+                                   f"{words!r}")
+    return out
+
+
 def numbered(pdf: bytes, pages: dict[str, int], labels: list[tuple[str, str]]) -> bytes:
     """The PDF with its pages called what the print calls them, which Typst can say of a
     number and not of `Plate II`. `labels` is `(what starts there, its name)`."""

@@ -100,6 +100,13 @@ def test_a_page_that_reads_back_wrong_stops_it(offered, equipped, monkeypatch, c
     assert not (offered / "tei" / "chukchi.pdf").exists()
 
 
+def test_text_over_text_stops_it(offered, equipped, monkeypatch, capsys):
+    monkeypatch.setattr(press, "overlaid", lambda _: ["page 3 of the file: 'a' lies over 'b'"])
+    assert _cli(offered) == 1
+    assert "text over text" in capsys.readouterr().err
+    assert not list((offered / "tei").glob("*.pdf"))
+
+
 def test_a_book_typst_cannot_set_stops_it(offered, equipped, monkeypatch, capsys):
     def cannot(*a):
         raise ValueError("Typst cannot set the book: label `<person.x>` does not exist")

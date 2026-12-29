@@ -433,7 +433,8 @@ What the PDF does with it (`harness/pdf/`), for a text whose `project.json` says
 - **Typst sets it**, by `harness/pdf/book.typ`, out of one JSON file that says what stands on
   each page. That file is the whole of what the two sides share.
 - **It is read back before it is written**, the edition's own pages too: every line's letters,
-  and every link, since Typst sets nothing with a link that lands nowhere.
+  and every link, since Typst sets nothing with a link that lands nowhere. Text over text
+  stops it too, which reading back cannot tell.
 - **Photographs are JPEGs at 150 dots to the inch**, which is what the scans hold; line art
   stays as it is, at 300.
 

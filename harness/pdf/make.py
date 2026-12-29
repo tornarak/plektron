@@ -142,6 +142,9 @@ def make(root: Path, tick: Callable | None = None,
     if faults := press.faults(made.pdf, setting.held(book.doc, said, recs, shown, made.pages, n)):
         raise ValueError(f"the PDF does not read back as the book, in {len(faults)} places:\n"
                          + "\n".join(faults[:20]))
+    if over := press.overlaid(made.pdf):
+        raise ValueError(f"the PDF has text over text, in {len(over)} places:\n"
+                         + "\n".join(over[:20]))
     data = press.numbered(made.pdf, made.pages, setting.labels(book.doc))
     return data, {"megabytes": round(len(data) / 1e6, 1), "pages": n,
                   "drawn_together": len(made.tight)}, book.problems, made.tight

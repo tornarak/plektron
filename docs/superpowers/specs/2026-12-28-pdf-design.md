@@ -64,7 +64,7 @@ about try to replicate the original here".
 - Every line found in the TEI, every link landing, every picture there; otherwise no file.
 - **The finished PDF's text is read back** and compared with the store's, page by page, marks
   included, and so are the edition's own pages. That is what catches a font or a typesetter
-  dropping a dot, or saying it twice.
+  dropping a dot, or saying it twice. Text that lies over other text is refused as well.
 - Lines drawn together are listed, and so is any letter the font lacks. Brill has every one
   in the book itself; 21 Japanese characters in the edition's own notes need a second font.
 

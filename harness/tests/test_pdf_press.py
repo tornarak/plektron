@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import subprocess
+from itertools import pairwise
 
 import pymupdf
 import pytest
@@ -10,7 +11,7 @@ from PIL import Image
 
 from harness.epub.make import Unequipped
 from harness.pdf import press
-from harness.pdf.press import Held
+from harness.pdf.press import Held, overlaid
 
 COLOURS = {"a": "#076b28", "people": "#076b28", "word": "#b8104e"}
 
@@ -363,6 +364,35 @@ def test_a_caption_with_two_uneven_words_under_it_breaks_neither(typeset):
     left, = _boxes(made.pdf, 2, "qiti")
     right, = _boxes(made.pdf, 2, long)
     assert left.y0 == pytest.approx(right.y0, abs=.5) and title.y1 < right.y1 - 5
+
+
+@pytest.mark.parametrize(("lines", "tall"), [(3, 24), (3, 20), (13, 73), (25, 150)])
+def test_no_line_of_a_caption_is_over_another(typeset, lines, tall):
+    """p. 304: the last line of a full column was pushed up over the one before it."""
+    cap = {"caption": [[_run(f"word{n:02} (“dawn”).")] for n in range(lines)],
+           "x": 156, "y": 300, "w": 300, "h": tall, "turn": 0}
+    made = typeset(_book(_leaf("1-044", _line("x"), shown=[cap])))
+    rows = sorted({round(_boxes(made.pdf, 2, f"word{n:02}")[0].y0, 1) for n in range(lines)})
+    steps = [b - a for a, b in pairwise(rows)]
+    assert min(steps) == pytest.approx(max(steps), abs=.3)
+    assert overlaid(made.pdf) == []
+
+
+def test_a_caption_of_two_lines_keeps_off_the_text_beside_it(typeset):
+    """p. 315: its box is drawn a little into the text."""
+    cap = {"caption": [[_run("Fig. 221. Chukchee Sketch, representing Luck-giving Being")],
+                       [_run("in the Form of a Raven.")]],
+           "x": 284, "y": 270, "w": 236, "h": 25, "turn": 0}
+    made = typeset(_book(_leaf("1-044", _line("x"), shown=[cap])))
+    assert _boxes(made.pdf, 2, "Fig.")[0].x0 >= 286.5
+    assert _boxes(made.pdf, 2, "Being")[0].x1 <= 517.5
+
+
+def test_words_over_words_are_told(typeset):
+    made = typeset(_book(_leaf("1-044", _line("The first line."), _line("The second line.", y=204),
+                               _line("The third line.", y=230))))
+    faults = overlaid(made.pdf)
+    assert faults and all(f.startswith("page 3 ") and "third" not in f for f in faults)
 
 
 def test_a_line_may_end_at_the_right(typeset):
