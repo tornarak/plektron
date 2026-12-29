@@ -436,6 +436,24 @@ def test_an_entry_says_what_the_card_says(native):
         "“owner”", "the master of a herd")
 
 
+def test_a_native_word_in_a_meaning_points_at_its_entry(native):
+    from harness.targets import word_id
+    ruled(native, "dictionary", f"{OWNER} | | owner | not the {CHIEF} of a herd",
+          f"{OWNERS} | {OWNER} | plural | |", f"{CHIEF} | | strong man | a chief")
+    _page(native, f"<p>The {_ckt(OWNERS)} came, and the {_ckt(CHIEF)}.</p>")
+    said = _entry(native, OWNER).find("t:sense/t:def", NS)
+    assert _said(said) == _nfd(f"not the {CHIEF} of a herd")
+    assert [(r.get("target"), r.get("resp")) for r in said] == [
+        (f"#{word_id(_nfd(CHIEF))}", "#mz")]
+
+
+def test_a_word_of_several_languages_names_them(native):
+    ruled(native, "language", f"{OWNER} | ckt kpy")
+    _page(native, f"<p>The {_ckt(OWNER, lang='mul')} came.</p>")
+    said = _entry(native, OWNER).findall("t:form/t:orth", NS)
+    assert [(o.get(LANG), o.get("resp")) for o in said] == [("ckt", "#llm"), ("kpy", "#llm")]
+
+
 def test_the_word_a_plural_is_of_has_an_entry_though_no_page_sets_it(native):
     _page(native, f"<p>The {_ckt(OWNERS)} came.</p>")
     from harness.targets import word_id

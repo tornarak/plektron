@@ -995,6 +995,17 @@ def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[di
             words[form].langs[tei_lang(lang)] = LANG_RANK[status]
     index, own = entities.alias_index(store), stem(root)
 
+    def linked(el, said: str, form: str):
+        """`said` in `el`, each native word of it that has an entry pointed there."""
+        for text, to in word_cards.parts(said, form, words.keys()):
+            if to:
+                el.append(_make("ref", text, target=f"#{targets.word_id(to)}", resp="#mz"))
+            elif len(el):
+                el[-1].tail = text
+            else:
+                el.text = text
+        return el
+
     def pointer(kind: str, resp: str, form: str, means: str = ""):
         xr = _make("xr", type=kind, resp=resp)
         xr.append(_make("ref", form, target=f"#{targets.word_id(form)}"))
@@ -1006,8 +1017,9 @@ def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[di
         said = word_cards.reading(rows, form, words.keys())
         el = _make("entry", id=targets.word_id(form))
         head = _make("form")
-        for lang, resp in sorted(words[form].langs.items()) or [("und", "#mz")]:
-            head.append(_make("orth", form, lang=lang, resp=resp))
+        langs = words[form].langs or {"und": "#mz"}
+        for lang in word_cards.tongues(langs, ruled.get(form, ("",))[0]):
+            head.append(_make("orth", form, lang=lang, resp=langs.get(lang) or langs["mul"]))
         if (sound := ipa.impute(form)).complete and sound.ipa:
             head.append(_make("pron", sound.ipa, notation="ipa", resp="#mz"))
         el.append(head)
@@ -1019,7 +1031,7 @@ def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[di
             sense = _make("sense", resp="#llm")
             for tag, key in (("gloss", "gloss"), ("def", "note")):
                 if said["reading"][key]:
-                    sense.append(_make(tag, said["reading"][key]))
+                    sense.append(linked(_make(tag), said["reading"][key], form))
             el.append(sense)
         if said["word"]:
             el.append(pointer("form-of" if said["tags"] else "spelling-of", "#llm",

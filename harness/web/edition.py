@@ -2439,16 +2439,19 @@ def _reading(root: Path, form: str) -> dict:
     """What the dictionary says the form means, for its card (`word_cards.reading`), and the
     same word in the workspace's other books, whichever of the two names the other
     (`elsewhere`)."""
-    from ..word_cards import reading
-    return {**reading(stores.dictionary(root), form,
-                      set(stores.lexicon_addresses(root).values())),
-            "elsewhere": stores.elsewhere(root, form)}
+    from ..word_cards import parts, reading
+    carded = frozenset(stores.lexicon_addresses(root).values())
+    said = reading(stores.dictionary(root), form, carded)
+    if said["reading"]:
+        said["reading"] = {k: parts(v, form, carded) for k, v in said["reading"].items()}
+    return {**said, "elsewhere": stores.elsewhere(root, form)}
 
 
 @router.get("/lexicon/{name}")
 @router.get("/partial/lexicon/{name}")
 def lexicon_card(request: Request, name: str):
     """One form's card, at `addresses.lexicon(form)`: `lexicon/kuluci-<hash8>`."""
+    from ..word_cards import tongues
     root = _root(request)
     native = stores.native(root)
     form = _form_at(request, name)
@@ -2456,7 +2459,7 @@ def lexicon_card(request: Request, name: str):
     said = _reading(root, form)
     attested = stores.attestations(root).get(form, [])
     # Named `assigned`, not `langs`, which is the module used below.
-    assigned = sorted({la for _r, la in attested})
+    assigned = tongues({la for _r, la in attested}, stores.languages(root).get(form, ""))
     ctx: dict = {
         "form": form,
         "base": _base(request),

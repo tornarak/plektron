@@ -725,6 +725,17 @@ def _meanings_key(root: Path) -> bytes:
     return b"".join(_ruled(r, "dictionary") for r in _dictionary_roots(root))
 
 
+def languages(root: Path) -> dict[str, str]:
+    """The language codes each form is ruled to be of (`rulings.languages`)."""
+    return _languages(str(root), _ruled(root, "language"))
+
+
+@lru_cache(maxsize=4)
+def _languages(root: str, _key: bytes) -> dict[str, str]:
+    from ..rulings import languages as read
+    return {form: codes for form, (codes, _status) in read(Path(root)).items()}
+
+
 def dictionary(root: Path) -> dict:
     """What each form means (`rulings.dictionary`)."""
     return _dictionary(str(root), _meanings_key(root))

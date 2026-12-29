@@ -6,9 +6,11 @@ card are the caller's.
 """
 from __future__ import annotations
 
-from collections.abc import Set
+import re
+from collections.abc import Iterable, Set
+from functools import lru_cache
 
-from .rulings import Meaning, headword, in_quotes, in_short, meaning
+from .rulings import SEVERAL, Meaning, headword, in_quotes, in_short, meaning
 
 
 def reading(rows: dict[str, Meaning], form: str, carded: Set[str]) -> dict:
@@ -34,3 +36,35 @@ def reading(rows: dict[str, Meaning], form: str, carded: Set[str]) -> dict:
         "forms": sorted((rows[f].tags, f) for f in rows if not tags and f in carded
                         and rows[f].word == head and rows[f].tags),
     }
+
+
+@lru_cache(maxsize=4)
+def _finder(carded: frozenset[str]) -> re.Pattern | None:
+    """Any of the forms standing whole, the longest first. After a hyphen it is part of a
+    longer word; before one it is whole where English follows (`keˊlᴇ-woman`). **A form with
+    nothing in it but plain letters is not looked for**, being perhaps an English word."""
+    forms = sorted((f for f in carded if not f.isascii()), key=lambda f: (-len(f), f))
+    letter = r"[\w\u0300-\u036f˙]"
+    return re.compile(
+        rf"(?<!{letter})(?<!-)(?:{'|'.join(map(re.escape, forms))})"
+        rf"(?!{letter}|-(?![A-Za-z]{{3,}}(?!{letter})))") if forms else None
+
+
+def parts(words: str, form: str, carded: Set[str]) -> list[tuple[str, str]]:
+    """What is said of `form`, in pieces: `(the text, the form whose card it leads to, or
+    "")`. A native word a meaning names leads to its own card, by the spelling alone."""
+    find, out, at = _finder(frozenset(carded)), [], 0
+    for m in find.finditer(words) if find else ():
+        if m[0] != form:
+            out += [(words[at:m.start()], ""), (m[0], m[0])]
+            at = m.end()
+    return [p for p in [*out, (words[at:], "")] if p[0]]
+
+
+def tongues(said: Iterable[str], ruled: str) -> list[str]:
+    """The languages a form is of. **A page's tag holds one code**, so it says `mul` for a
+    word of several, and the ruling (`ruled`, its codes) says which. `mul` is left only for
+    a word the ruling gives to no one language."""
+    codes = ruled.split()
+    out = {c for la in said for c in (codes if la == SEVERAL and len(codes) > 1 else [la])}
+    return [*(c for c in codes if c in out), *sorted(out - set(codes))]
