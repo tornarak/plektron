@@ -485,7 +485,8 @@ def models(root: Path) -> list[str]:
             continue
         seen |= {str(u.get(k) or "") for u in units_ if isinstance(u, dict)
                  for k in ("by", "edited")}
-    return sorted(m.removeprefix("model:") for m in seen if m.startswith("model:"))
+    return sorted({m.removeprefix("model:").partition("/")[0]      # `NAME/reads` is NAME
+                   for m in seen if m.startswith("model:")})
 
 
 def model_name(model: str) -> str:

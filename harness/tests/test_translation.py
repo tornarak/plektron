@@ -227,6 +227,10 @@ def test_the_disclaimer_names_the_models_the_store_records(tmp_path):
     units[1] |= {"edited": "ed", "review": "ed"}
     store(tmp_path, units)
     assert translation.disclaimer_models(tmp_path) == ["Claude Opus 5.5", "Claude Opus 5.6"]
+    # A coordinator who put a block right signs `NAME/reads`: the same model, not another.
+    units[0] |= {"edited": "model:claude-opus-5-6/reads"}
+    store(tmp_path, units)
+    assert translation.disclaimer_models(tmp_path) == ["Claude Opus 5.5", "Claude Opus 5.6"]
     assert translation.model_name("claude-sonnet-5-5") == "Claude Sonnet 5.5"
 
 
