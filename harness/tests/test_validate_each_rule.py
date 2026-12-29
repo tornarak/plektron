@@ -374,11 +374,10 @@ class TestPhrases:
                       q, None, r)
         assert "rulings/language" in only(r)
 
-    def test_a_ratified_phrase_holding_an_erratum_reads_as_printed(self, tmp_path):
-        """The row matched the print, so the phrase is read without the erratum's
-        correction: «vice versá» and not «vice versáversâ»."""
+    def test_a_ratified_phrase_holding_an_erratum_reads_as_corrected(self, tmp_path):
+        """«vice versâ», and never the print and the correction run together."""
         from harness.tests.test_generate import ruled
-        ruled(tmp_path, "language", "vice versá | none", by="ed")
+        ruled(tmp_path, "language", "vice versâ | none", by="ed")
         r = Report()
         _rule_phrases(page(f"<pb n='1'/><p><phr resp='{ADOPTED}'>vice <choice>"
                            f"<sic>versá</sic><corr resp='{ADOPTED}'>versâ</corr>"

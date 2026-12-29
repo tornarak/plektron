@@ -52,6 +52,7 @@ from .ns import TEI_NS
 from .refs import norm_ref
 from .seam import NOT_FLOW, UNITS
 from .state import MILESTONE_UNITS, load_toc
+from .tei_text import reads
 from .validate import CORPUS_HEADER
 
 _T = f"{{{TEI_NS}}}"
@@ -894,13 +895,7 @@ _RANKS = ("#llm", "#mz", "#gt", "#ed")
 
 def _reads(el) -> str:
     """A span's word as the edition reads it, single-spaced, a misprint's `<sic>` left out."""
-    def walk(node) -> Iterator[str]:
-        yield node.text or ""
-        for kid in node:
-            if isinstance(kid.tag, str) and _name(kid) != "sic":
-                yield from walk(kid)
-            yield kid.tail or ""
-    return _nfd(" ".join("".join(walk(el)).split()))
+    return _nfd(" ".join(reads(el).split()))
 
 
 @dataclass

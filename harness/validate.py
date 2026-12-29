@@ -49,6 +49,7 @@ from .reference_patterns import Patterns
 from .rulings import reference_patterns, references_here
 from .state import load_toc, toc_starts
 from .tei_text import printed as _printed
+from .tei_text import reads
 
 XML_ID_ATTR = "{http://www.w3.org/XML/1998/namespace}id"
 # Provenance ranks, declared as respStmt/@xml:id once in the corpus teiHeader and never in
@@ -1610,9 +1611,8 @@ def _rule_phrases(root, q, ctx, r: Report) -> None:
         from .rulings import phrases
         rows = phrases(Path(ctx["root"]))
     for el in found:
-        # The print, not the print and an erratum's correction run together: the
-        # generator matched the row on the printed words (`_printed`).
-        text = " ".join(unicodedata.normalize("NFD", _printed(el)).split())
+        # As corrected: the generator matched the row on that (`generate._phrase_spans`).
+        text = " ".join(unicodedata.normalize("NFD", reads(el)).split())
         resp = el.get("resp")
         if resp not in (PROPOSED, ADOPTED):
             r.errors.append(f"PROVENANCE: <phr> {text!r}: resp={resp!r} — a phrase is "

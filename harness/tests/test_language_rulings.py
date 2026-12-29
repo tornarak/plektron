@@ -16,7 +16,8 @@ import pytest
 from conftest import write_captions
 
 from harness import generate as gen
-from harness import rulings
+from harness import rulings, tei_html
+from harness.layout import stem_for
 from harness.lines import page_lines
 from harness.tests.test_entities import entry
 from harness.tests.test_figure_pairing import _fig_alto
@@ -181,6 +182,28 @@ def test_a_phrase_row_is_set_round_its_words_across_a_line(tmp_path):
     assert doc.count("<phr ") == 1
     assert rulings.phrases(tmp_path) == {nfd("Qoˊrên vaˊɪrg̣ɪn"): ("ckt", "proposed")}
     assert not [e for e in _errors(tmp_path, doc) if "phr" in e]
+
+
+def test_a_phrase_is_found_by_its_words_as_corrected(tmp_path):
+    """The row says how the phrase should read, as every row does; the print stays inside."""
+    stores(tmp_path, "1-021", PHRASE_BLOCKS)
+    alto = tmp_path / "gt" / "ocr" / f"{stem_for('1-021', tmp_path)}.xml"
+    second = page_lines(alto, tmp_path, ref="1-021")[1]["line_id"]
+    ruled(tmp_path, "misprint", f"{second} | vaˊɪrg̣ɪn | vaˊɪrg̣ɪt", by="ed")
+    ruled(tmp_path, "language", "Qoˊrên vaˊɪrg̣ɪt | ckt", "Qoˊrên | ckt", "vaˊɪrg̣ɪt | ckt",
+          "vaˊɪrg̣ɪn | ckt", by="ed")
+    doc, _ = gen.build("1-021", tmp_path)
+    m, = re.findall(r'<phr resp="#gt">(.*?)</phr>', doc, re.S)
+    assert m.endswith("</choice>") and nfd("vaˊɪrg̣ɪn") in m and nfd("vaˊɪrg̣ɪt") in m
+    assert nfd("Being; not") in doc
+    assert not [e for e in _errors(tmp_path, doc) if "phr" in e]
+    assert nfd("Qoˊrên vaˊɪrg̣ɪt") not in json.dumps(
+        rulings.dead(tmp_path, ["1-021"]), ensure_ascii=False)
+    page = tmp_path / "tei" / "chukchi-1-021.xml"
+    page.parent.mkdir(exist_ok=True)
+    page.write_text(doc, encoding="utf-8")
+    shown = tei_html.render(page, text_root=tmp_path)["html"]
+    assert f'data-key="{nfd("Qoˊrên vaˊɪrg̣ɪt")}"' in shown
 
 
 def test_a_phrase_in_a_caption_is_not_set_and_its_row_is_live(tmp_path):

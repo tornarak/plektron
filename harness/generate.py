@@ -36,7 +36,7 @@ from __future__ import annotations
 import bisect
 import re
 import unicodedata
-from collections.abc import Callable, Set
+from collections.abc import Callable, Iterable, Set
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -256,15 +256,15 @@ def _caption(f: dict, by_line: dict, native: frozenset[str], lang_of,
     """One caption's text with its native forms and its misprints marked, as the prose
     marks them. A phrase is counted as met and not marked: TEI takes no `<phr>` in a
     `<figDesc>`."""
-    if consulted is not None:
-        _phrase_spans(f["caption"], phrases_at, phrases, consulted.forms)
     rows = [(f["zone"], f["caption"])]
     spans = _tier1_spans(rows, by_line, [0], native, lang_of, f["resp"])
     line = f"fig:{ref}/{f['zone'].removeprefix('fig:')}"
     fixes, done, refused = _errata_spans(rows, [0], {f["zone"]: {"line_id": line}},
                                          errata, spans, lang_of)
     if consulted is not None:
-        consulted.errata |= done
+        _phrase_spans(f["caption"], phrases_at, phrases, consulted.forms,
+                      _corrected(fixes, done, errata))
+        consulted.errata.update(done)
         consulted.errata_refused.update(refused)
     return _emit(f["caption"], fixes + spans, "")
 
@@ -851,15 +851,18 @@ def phrase_matcher(phrases: dict[str, tuple[str, str]]) -> re.Pattern | None:
 
 
 def _phrase_spans(full: str, matcher: re.Pattern | None,
-                  phrases: dict[str, tuple[str, str]], seen: set[str] | None = None
+                  phrases: dict[str, tuple[str, str]], seen: set[str] | None = None,
+                  fixed: Iterable[tuple[int, int, str]] = ()
                   ) -> list[tuple[int, int, str, str]]:
-    """A `rulings/language` phrase row, wherever the block prints its words in order:
+    """A `rulings/language` phrase row, wherever the block has its words in order:
     `<phr resp>` round them, the words' own `<foreign>` spans nested inside. **No
     `xml:lang`**: the phrase claims only that the words are one unit, at its row's rank.
-    `seen` collects the rows that matched."""
+    `seen` collects the rows that matched. `fixed` is the block's misprints,
+    `(start, end, corrected)`: the words are matched as corrected, and the span is the
+    print's."""
     if matcher is None:
         return []
-    spans = []
+    spans, full, back = [], *_with_fixes(full, fixed)
     for m in matcher.finditer(full):
         form = " ".join(m.group().split())
         lang_status = phrases.get(form)
@@ -867,9 +870,41 @@ def _phrase_spans(full: str, matcher: re.Pattern | None,
             continue
         if seen is not None:
             seen.add(form)
-        spans.append((m.start(), m.end(),
+        spans.append((back(m.start()), back(m.end(), end=True),
                       f'<phr resp="{rulings.LANG_RANK[lang_status[1]]}">', "</phr>"))
     return spans
+
+
+def _corrected(fixes: list, done: list, errata: dict) -> list[tuple[int, int, str]]:
+    """`_errata_spans`' answer as `_phrase_spans` takes it."""
+    return [(s, e, errata[k].corrected) for (s, e, *_), k in zip(fixes, done, strict=True)]
+
+
+def _with_fixes(full: str, fixed: Iterable[tuple[int, int, str]]
+                ) -> tuple[str, Callable[..., int]]:
+    """`full` with each misprint corrected, and where a place in that stands in `full`: one
+    inside a correction is the edge of what was printed there."""
+    parts, runs, at = [], [], 0                 # runs: (start there, start here, end here)
+    size = 0
+    for a, b, said in sorted(fixed):
+        if a < at:
+            continue
+        parts += [full[at:a], said]
+        size += a - at
+        runs.append((size, size + len(said), a, b))
+        size += len(said)
+        at = b
+
+    def back(i: int, end: bool = False) -> int:
+        moved = 0
+        for start, stop, a, b in runs:
+            if i <= start:
+                break
+            if i < stop:
+                return b if end else a
+            moved = b - stop
+        return i + moved
+    return "".join([*parts, full[at:]]), back
 
 
 def block_anchor(ref: str, rows: list[tuple[int, str]], by_index: dict[int, dict]
@@ -1190,9 +1225,9 @@ def _line_marks(lines: list[int], offsets: list[int], margins: dict, checked: fr
 
 def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                   by_index: dict[int, dict], page_errata: dict, others: list,
-                  lang_of, references=lambda _: []) -> tuple[list, set, dict]:
+                  lang_of, references=lambda _: []) -> tuple[list, list, dict]:
     """The `<choice>` each `rulings/misprint` row sets over its printed string:
-    `(spans, applied keys, {key: why refused})`.
+    `(spans, the key each applies, {key: why refused})`.
 
     **The print stays, in `<sic>`, and keeps every span the rule set inside it.** The
     correction is the row's, at its rank, and a cross-reference it sets right is marked in
@@ -1204,7 +1239,7 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
 
     A corrected native word is marked with its language and no `<seg>`: that is the claim
     that `gt/ocr/` holds these glyphs, and it holds the print's."""
-    spans, applied, refused = [], set(), {}
+    spans, applied, refused = [], [], {}
     full = "\n".join(t for _, t in rows)
     for (idx, text), at in zip(rows, offsets, strict=True):
         line = by_index[idx].get("line_id")
@@ -1235,7 +1270,7 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                                 f"{cross[0][2].split()[0].lstrip('<')} markup "
                                 "the rule set")
                 continue
-            applied.add(key)
+            applied.append(key)
             to = s + len(e.corrected)
             corr = _emit(e.corrected, [
                 (a - s, b - s, *tags)
@@ -1530,10 +1565,6 @@ def build(ref: str, root: Path = Path("."),
         pending.extend(cands)
         # The margin's line number, at the head of the line it numbers.
         lbs = _line_marks([ln for ln, _ in rows], offsets, margins, mine, text_rank)
-        # After the links: a phrase partly overlapping a link yields to it,
-        # and one holding a link or a word holds it inside (`_emit`).
-        phr = _phrase_spans(full, phrases_at, phrase_rows,
-                            consulted.forms if consulted is not None else None)
         def read(label: str) -> str:
             if consulted is not None:
                 consulted.references.add((ref, label))
@@ -1542,15 +1573,20 @@ def build(ref: str, root: Path = Path("."),
         def references(text: str) -> list[tuple]:
             return _figref_spans(text, cited, pats, read)
 
-        rest = (heads or []) + spans + links + phr + references(full)
+        rest = (heads or []) + spans + links + references(full)
         # First in the list, so a correction over exactly a link contains it (`_emit`
         # keeps list order among spans of one extent).
         fixes, done, refused = _errata_spans(rows, offsets, by_index,
                                              page_errata, rest, lang_of, references)
         rep["errata"] += len(done)
         if consulted is not None:
-            consulted.errata |= done
+            consulted.errata.update(done)
             consulted.errata_refused.update(refused)
+        # After the links: a phrase partly overlapping a link yields to it, and one holding
+        # a link, a word or a correction holds it inside (`_emit`).
+        rest += _phrase_spans(full, phrases_at, phrase_rows,
+                              consulted.forms if consulted is not None else None,
+                              _corrected(fixes, done, page_errata))
         segs, meta, set_, unset = _transpose_spans(ref, rows, offsets, by_index,
                                                    page_transpositions,
                                                    lbs + fixes + rest)
