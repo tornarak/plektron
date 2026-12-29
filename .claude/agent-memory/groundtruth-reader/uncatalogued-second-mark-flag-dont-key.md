@@ -40,5 +40,5 @@ pass on case 1 and case 2 immediately).
 catalogued sort fit here phonologically/positionally, and (b) would keying it
 violate a validated rule (culminative stress, mark-licensing table §2.6)? If
 (a) yes and (b) no: key the catalogued sort, flag the doubt. If (a) no or (b)
-yes: don't key it, describe it in `note`, let the human resolve it in
-`harness reading review`.
+yes: don't key it; give the word a `doubt`, which a second reader and then the editor
+resolve.

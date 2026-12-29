@@ -72,7 +72,7 @@ context.
    misprints in native words, first. **`harness reading edit`** shows the same questions beside
    the scan and saves each answer as they give it; `--issues PATH` shows lines you list. It
    blocks, so run it in the background, and hand over the URL.
-6. **`harness reading answer PP-NNN LINE …`** records what they say to you instead, one line at
+6. **`harness reading answer PP-NNN LINE … --commit`** records what they say to you instead, one line at
    a time. Never answer for them, and never on what a reader says.
 
 **Do not rewrite an accepted proposal's `text` fields.** `reading corrections` measures the

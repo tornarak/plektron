@@ -24,7 +24,7 @@ plausible — `present` gated on `keyed` drew `gt — 0` for a page whose ALTO h
 just been deleted, and the resume gated on `has_zones` sent a human back to the
 same plate every session.
 
-`clear_leaf` is what a ruling performs: `.prev` on both stores, delete both,
+`clear_leaf` is what a ruling performs: `.prev` in `gt/`, `mz/` and `llm/zones/`, delete each,
 keep the mark, journal it. `save_zones` routes to it whenever the effective
 split is a leaf kind, so the editor and the CLI perform one act. `zones check`
 errors `exempt-holds-zones` on a page that drifted out of that state.
@@ -130,8 +130,8 @@ single-core CPU-bound, so a process pool is the right instrument if the eleven
 minutes are ever worth attacking. Do not re-derive either number from the
 `lines predict` paragraph above.
 
-**They were attacked, and the pool pays the same 2.8× it pays there.** `zones
-score --model --decode raw`, 100 s each side: **73 pages serial, 206 with four
+**They were attacked, and the pool pays the same 2.8× it pays there.** `train
+score zones --model --decode raw`, 100 s each side: **73 pages serial, 206 with four
 processes**. `predicted_zones` routes only the cache *misses* through
 `zones._segment_pool` (`parallel.gpu_workers` sizes it, `capture_stderr` closes
 each worker's fd 2 so kraken's polygon warning cannot land on the live bar), and

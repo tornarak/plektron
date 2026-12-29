@@ -42,7 +42,7 @@ scaled down, so **take every coordinate from the ruler**, never from the image a
    - `map`: a map leaf
    - `blank`: nothing printed, or a stray mark
    - `cover`: a cover or its inside, a title page, a printer's imprint, a library's or a
-     scanner's leaf
+     scanner's leaf. Nothing on a cover or a blank is boxed
    - `apparatus`: contents, a list of authorities or abbreviations, a list of plates or
      illustrations, plate explanations, errata, advertisements: matter about the book
 

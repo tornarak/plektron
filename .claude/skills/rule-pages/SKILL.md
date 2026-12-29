@@ -27,7 +27,8 @@ session is older than its file: ask the editor to restart it.
 
     uv run harness ruling reconcile ROUND --root ROOT
 
-says which batches are back. One whose agent is gone is offered again with `--release`.
+says which batches are back. One whose agent is gone is offered again with
+`--release --commit`.
 
 ## Read every row over
 
@@ -56,7 +57,8 @@ with goes in the same way, as a FILE of its own. **A row you did not read is not
 named.** Your reading is no ratification: the rows stay `#llm` until the editor answers.
 
 Nothing waits for you: the rows are on the pages meanwhile. The round is finished when
-`ruling reconcile ROUND` says so. Say what kept going wrong with `--faults`. Then generate the
+`ruling reconcile ROUND` says so. Say what kept going wrong with
+`--faults "…" --commit`. Then generate the
 pages and validate them.
 
 ## Read twice

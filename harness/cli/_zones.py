@@ -113,7 +113,7 @@ def register(cli):
             "something is asked about, or, with none, those nobody has finished. The "
             "session steps through pages with the arrow keys and saving a page makes it "
             "yours whole, in gt/zones/, so the ref is where to start, not the only "
-            "page reachable. `/` and `?` cycle the store shown (gt, mz, "
+            "page reachable. `/` and `?` cycle the store shown (gt, mz, llm, "
             "paras); a machine page opens as an unsaved proposal and promoting it "
             "takes an edit or an explicit save")
     refs_arg(p, all_="every scan, in order",

@@ -132,7 +132,8 @@ consistent with CCKD *kejŋən*.
   vowel concordance to the per-language classifier. Test via the harvest;
   no judgement.
 
-(F4 lives in the spec. F10, F11 and the Ģ candidate were dropped from it when it was
+(F4: which lateral and rhotic sort the book sets where is unverified against the plate;
+the spec's §2.2 marks the sorts. F10, F11 and the Ģ candidate were dropped from it when it was
 consolidated; their text is in its git history.)
 
 **Closed, one line each (histories in git):** F1 — h ~ /ɣ/ real in native

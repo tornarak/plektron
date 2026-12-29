@@ -27,7 +27,8 @@ earlier sessions found and what the editor still owes.
 ## A new text
 
 A directory in the workspace with a `project.json` (its fields: `docs/multitext.md`, "What a
-manifest declares"), its PDF under `pdfs/`, then `scans extract`. **Look before running
+manifest declares"), its PDF under `pdfs/`, then
+`scans extract --all --rasters DIR` and `scans swap DIR --commit`. **Look before running
 anything over it**: a page from the front, the middle, the back, and the oddest you can
 find. Settle these, asking where the book does not answer:
 
@@ -88,7 +89,6 @@ Say how many pages you opened. "Checked" without a number is not a report.
 Theirs alone, whatever the book:
 
 - what `leaf doubts` asks: a leaf two readers call differently, a photograph nobody boxed
-- every `*_publish` ruling, its sample and its error rate
 - anything that would write `gt/`, or raise a rank
 - a new letter, sound or convention of the notation
 - a problem that runs through the book, or a plan you want to change

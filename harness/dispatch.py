@@ -193,7 +193,7 @@ def _refuse_unreadable(s: dict, r: str, root: Path) -> None:
     every reading pass, since a reading needs the same stores whoever makes it."""
     if not s["zones"]:
         raise Unready(
-            f"{r}: no gt/zones/{stem_for(r, root)}.xml — not a keyed text page, so a "
+            f"{r}: no {stem_for(r, root)}.xml in gt/zones/ or llm/zones/ — not a zoned text page, so a "
             "reader could not tell its folio, notes and running title from the body. "
             "No zones, no dispatch.")
     if s["exempt"]:

@@ -57,7 +57,7 @@
   },
 
   "train_merges": {
-    "_about": "Classes the *segmenter* is not asked to tell apart, applied by `harness zones --assemble` when it builds the training copies and nowhere else. The editor still offers every type, `gt/zones/` still stores what was keyed, and every check still reads the keyed label — a distinction a human drew is evidence and is not destroyed to suit a model. Read the measurement before adding one, and record it here: this file is where a fold has to be arguable.",
+    "_about": "Classes the *segmenter* is not asked to tell apart, applied by `harness train assemble zones` when it builds the training copies and nowhere else. The editor still offers every type, `gt/zones/` still stores what was keyed, and every check still reads the keyed label — a distinction a human drew is evidence and is not destroyed to suit a model. Read the measurement before adding one, and record it here: this file is where a fold has to be arguable.",
     "MainZone-Quote": {
       "into": "MainZone-Other",
       "why": "Block quote and 'other' are set at the same size with the same measure, and the model cannot separate them: of 31 MainZone-Quote regions it drew over the held-out pages, 6 were right and 23 were really MainZone-Other, while 15 of MainZone-Other's misses were really Quote — 38 zones swapped, the largest single error in the matrix. Folding them for training raises held-out precision 61.3% -> 78.2% and recall 93.9% -> 94.9%. Quote was also the class this design was already unsure of: zero instances at 75 pages, 25 at 181, joint-smallest either way."

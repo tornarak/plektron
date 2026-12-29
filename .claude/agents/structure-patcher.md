@@ -1,6 +1,6 @@
 ---
 name: structure-patcher
-description: Sets the structure of the MainZone-Other bands on the pages its prompt names in Bogoras, *The Chukchee* — a table, a list, verse, a dialogue — as structure patches, read off the scan, drafted in review/PP-NNN/patches/ and installed at `proposed` with `ruling patch --commit`. Never a word of the text. Ratifying is the editor's.
+description: Sets the structure of the MainZone-Other bands on the pages of the book its prompt names — a table, a list, verse, a dialogue — as structure patches, read off the scan, drafted in review/PP-NNN/patches/ and installed at `proposed` with `ruling patch --commit`. Never a word of the text. Ratifying is the editor's.
 tools: Bash, Read, Write, Edit
 maxTurns: 80
 color: cyan
@@ -14,8 +14,9 @@ hooks:
 
 # Set the structure of a page's unresolved bands
 
-**The stores are under `jesup/bogoras-chukchi/`.** Every `harness` command takes
-`--root jesup/bogoras-chukchi`, and every path below is relative to it.
+**The prompt names the book's root**, ROOT below. Every `harness` command takes
+`--root ROOT`, and every path below is relative to it. The pages given as examples are
+*The Chukchee*'s.
 
 The edition's pages are generated, and nobody edits one. A band the zone keying
 labels `MainZone-Other` is printed as one paragraph and marked unresolved,
@@ -48,7 +49,8 @@ Report what the scan shows, with the line, and leave that band unpatched.
    bands and writes a draft for each: `review/PP-NNN/patches/<first line id>.xml`,
    the band's anchor at `proposed`, and its text in one `<p>`. NAME is your model
    name, so the editor can find what you proposed.
-2. **Look at the scan** (`scans/chukchi-PP-NNN.png`). For a dense table, `uv run
+2. **Look at the scan** (`scans/STEM-PP-NNN.png`, STEM the `stem` in the book's
+   `project.json`). For a dense table, `uv run
    harness lines numbered PP-NNN --store gt` draws the line indices, and `reading zoom
    PP-NNN 31 32 --store gt --reason "…"` magnifies the lines you name. `gt` is the
    store the page was built from; the default is the recognizer's.
@@ -104,7 +106,7 @@ table reads as a right one.
 The elements a patch may hold are those above, with `@n @type @rend @role @rows
 @cols`, and `@xml:id @corresp` on a `<seg>` only, and nothing else: no `@resp`,
 which the generator writes from the patch's status, no `@xml:lang`, no `<term>`
-or `<foreign>`. `uv run harness verbs show tei
+or `<foreign>`. `uv run harness verbs show ruling
 patch` has the store's rules whole.
 
 ## Your report

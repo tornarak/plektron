@@ -49,7 +49,7 @@ Two things about every line, kept apart:
 | `misprint` | the compositor set it wrong | `teh => the` |
 | `as_printed` | it looks wrong and is meant: an author's spelling, an old one, a new native word you have looked at twice | `form => what the scan shows` |
 | `doubt` | you looked at 4× and still cannot say | `form => what else it may be` |
-| `language` | the page says what language a native word is in | `form => ypk` (the code: `ckt` Chukchee, `kpy` Koryak, `ypk` Eskimo, `itl` Kamchadal, `krk` Kerek, `eve` Lamut, `evn` Tungus, `xcv` Chuvantzy, `yux` Yukaghir) |
+| `language` | the page says what language a native word is in | `form => ypk` (the code: `ckt` Chukchee, `kpy` Koryak, `ypk` Eskimo, `ipk` American Eskimo, `itl` Kamchadal, `krk` Kerek, `eve` Lamut, `evn` Tungus, `xcv` Chuvantzy, `yux` Yukaghir) |
 | `meaning` | the page says what a native word means | `form => the page's words` |
 | `breakdown` | the page takes the word apart | `form => old iceberg` |
 | `swapped` | this line and the next are printed the wrong way round (not one line cut into two boxes) | the next line's index |
@@ -189,6 +189,9 @@ capital — never a second pass over every line with a mark on it.
 - **`reading set PP-NNN LINE --old X --new Y [--which N]`** changes a letter and leaves the
   rest alone. Prefer it to retyping a line.
 - An empty value removes a field.
+- A footnote mark whose other half is not on this page (its note runs over a page turn) stops `check`
+  until the file says why: `"footnotes": {"note": "…"}` beside `contamination`. `reading set` cannot
+  write it: put it in the `Write`, or add it with `Edit`, the one use of `Edit` here.
 - **`reading codepoints PP-NNN LINE`** names every special character you typed. It says
   which marks are there, not that the letters are right.
 - `contamination` is `blind: true` unless you saw something specific that told you what a
@@ -381,7 +384,7 @@ ladder, the instruments, what a `note` may claim — is the reader's contract,
   *Attested:* `Oncorhynchus horbusha`, `niarka`.
 - **Two-tier settlement.** SETTLED rows are law, stated flat. PROPOSED rows are
   the best available disposition awaiting the editor's stamp; they enter force
-  via changelog, not by ceasing to be questioned.
+  by the editor's ruling, not by ceasing to be questioned.
 
 ## 2. Inventory
 
@@ -407,7 +410,7 @@ disjoint (ᵉ only pre-`i`, ᵋ never). U+1D49 not immediately followed by `i` i
 an error; U+1D4B immediately before `i` is a review flag.
 
 **§2.2 and §2.3 are also held machine-readably in `edition/alphabet.json`**, which
-this file owns and `harness edition runs` checks against it.
+this file owns and `harness/tests/test_alphabet.py` checks against it.
 
 ### 2.2 Letters — marked sorts (SETTLED)
 
@@ -575,7 +578,7 @@ print; three settings occur:
 |---|---|---|
 | run-in heading | spaced both sides | `LANGUAGE. — The Chukchee language` (§2.13) |
 | list introduction | spaced left, line-final | `are as follows: —` |
-| quire mark / signature line | unspaced | `82—JESUP NORTH PACIFIC EXPED., VOL. VII.` — the number is the signature, read by `reading context` |
+| quire mark / signature line | unspaced | `82—JESUP NORTH PACIFIC EXPED., VOL. VII.` — the number is the signature |
 
 ### 2.12 Roman numerals and folio slots — plain ASCII, always (SETTLED, editor ruling)
 
@@ -690,7 +693,7 @@ be told apart, the other rows of the same table settle it.
 
 ## 3. Forbidden lookalikes
 
-Codepoints that are always an error in the scope named. The four marked
+Codepoints that are always an error in the scope named. The five marked
 *corpus-wide* are `validate.FORBIDDEN_PROSE`; the rest are greps inside Tier-1
 spans, where the licensed sort is the one in the right-hand column.
 
@@ -699,6 +702,7 @@ spans, where the licensed sort is the one in the right-hand column.
 | U+00B4 ´ | corpus-wide | U+02CA |
 | U+02BC ʼ, U+02BB ʻ | corpus-wide | U+02CA |
 | U+2010 ‐ | corpus-wide | U+002D |
+| U+2013 – | corpus-wide | U+002D, or U+2014 for a dash (§2.11) |
 | U+0027 ' , U+2019 ’ , U+2018 ‘ | Tier-1 | U+02CA (§2.1) |
 | U+00B7 · (middle dot) | Tier-1 | U+02D9 |
 | U+0121 ġ, g + U+0307 | Tier-1 | g + U+0323 |
@@ -712,13 +716,14 @@ for g̣: annotate in working docs, correct in normative ones.
 ## 4. Validation (print-compliance, never inference)
 
 1. Stress culminativity: ≤1 U+02CA per root (§5.5). Unimplemented.
-2. U+1D49 not immediately before `i`: error.
-3. U+1D4B immediately before `i`: review flag.
+2. U+1D49 not immediately before `i`: error. Unimplemented.
+3. U+1D4B immediately before `i`: review flag. Unimplemented.
 4. The §3 greps, each in its scope.
 5. §2.6 mark licences: error.
 6. NFD conformance.
 7. Per-language frequency table of the seven lateral/rhotic sorts — the
-   mechanical F4 resolution.
+   mechanical F4 resolution. Unimplemented; `reading counts marks` counts them for the
+   whole book.
 
 Ground truth: zero tolerance.
 
@@ -727,7 +732,7 @@ Ground truth: zero tolerance.
 The store is overwhelmingly Chukchee and mid-rebuild, so every share here moves
 and none is written down: the claim is a direction plus the verb that recomputes
 it. **Where the text glosses a form as another language — Koryak, Chuvan,
-Eskimo — no prior applies**: key what is printed and say so in `note`. How a
+Eskimo — no prior applies**: key what is printed and give its `language`. How a
 prior is applied at the raster is the reader's contract (R-items); this section
 says only what the count says.
 
@@ -770,7 +775,7 @@ The spec above is long because the failure catalogue is long, and none of it
 changes what a turn costs. Before your first image:
 
 - **Batch before you look.** Read the sheets, collect every doubt into one list
-  of places, and render them together — the folio among them, not on its own. A
+  of places, and render them together — never the folio: one refuses the whole call. A
   reader that zooms one line at a time dies at the turn cap with nothing written;
   the one that batched over a hundred tool uses into its eighty turns finished.
 - **Batch at 2×, aim at 4×.** The two rules pull against each other: a sheet holds
@@ -783,8 +788,7 @@ changes what a turn costs. Before your first image:
 - **Aim at points, not ranges.** `23@60`, `42@0`, `12@100` — one number each,
   widened and snapped to whitespace for you. A range is two guesses about a word
   you cannot measure, and re-aiming one three times around a single word is the
-  signature of a page that failed. A folio is `N@0` or `N@100`, never a walk
-  across the box.
+  signature of a page that failed.
 - **Ask what has to fit before you escalate.** 4× shows about a fifth of a line,
   so a long word comes back in pieces; if the target will not fit, 2× is the
   answer, not more crops.

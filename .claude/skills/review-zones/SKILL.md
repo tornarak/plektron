@@ -1,6 +1,6 @@
 ---
 name: review-zones
-description: Zone a text's pages with models — dispatch a batch of zones-reviewer agents that correct the machine's bands and lines against the scan, each writing review/PP-NNN/zones.json; gate the verdicts; then publish the zones unreviewed where the text's ruling allows it, or hand the pages to the editor. Use for the zone review pass on any text, or on /review-zones. The review contract lives in the zones-reviewer agent, not here. Not the zone keying itself — a human does that in zones edit.
+description: Zone a text's pages with models — dispatch a batch of zones-reviewer agents that correct the machine's bands and lines against the scan, each writing review/PP-NNN/zones.json; gate the verdicts; then put the zones into the text unreviewed and bring the editor what is left. Use for the zone review pass on any text, or on /review-zones. The review contract lives in the zones-reviewer agent, not here. Not the zone keying itself — a human does that in zones edit.
 ---
 
 # Zone a text's pages with models

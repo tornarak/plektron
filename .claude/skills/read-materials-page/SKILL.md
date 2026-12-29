@@ -1,6 +1,6 @@
 ---
 name: read-materials-page
-description: Read pages of Bogoras's 1900 «Матеріалы» (jesup/bogoras-materials) into review/PP-NNN/proposal.json — dispatch a batch of materials-reader agents off the queue, check what comes back, and hand it to the editor; or do one page yourself. Use when reading, proposing or "doing" pages of the 1900 Materials, or on /read-materials-page PP-NNN. Not The Chukchee's pass — that is rebuild-groundtruth.
+description: Read pages of Bogoras's 1900 «Матеріалы» (jesup/bogoras-materials) into review/PP-NNN/proposal.json — dispatch a batch of materials-reader agents off the queue, check what comes back, put the readings into the text unreviewed, and bring the editor what two readers could not settle; or do one page yourself. Use when reading, proposing or "doing" pages of the 1900 Materials, or on /read-materials-page PP-NNN. Not The Chukchee's pass — that is rebuild-groundtruth.
 ---
 
 # Read pages of the 1900 *Materials*
@@ -101,6 +101,6 @@ to look on the scan), ⊕ a hyphened compound new whole whose every part another
 confirmed (two such parts do not confirm the compound), or *new*. Only Bogoras's hyphen
 splits a form: an unhyphened word is never cut into elements (the editor, 2026-11-17).
 
-`reading answer REF LINE …` records what they say to you instead. **Read every note the editor writes**: a
+`reading answer REF LINE … --commit` records what they say to you instead. **Read every note the editor writes**: a
 note is often a request ("corpus check again", "scan for barred l occurrences"), and is
 answered before the next batch (the editor, 2026-11-24).

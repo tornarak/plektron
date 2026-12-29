@@ -5,8 +5,7 @@ loop made them.
 
 `usage` says whether the siblings shared a prefix and the ones after the first read it.
 `transcript` is what to open when the answer is no, or when a total looks wrong: it walks
-one agent request by request and shows what each one added. `sync` measures nothing: it
-refills the reader's transcluded blocks from their sources.
+one agent request by request and shows what each one added.
 """
 from __future__ import annotations
 

@@ -69,8 +69,8 @@ What the rule does, so you do not undo it:
   full-width rule above it. `fallback`: the column window could not be measured.
   `uncovered`: ink no band covers that looks like a printed line, listed by its
   y range in `zones bands`. Look at it on the composite. A line the text layer
-  has no row for wants one (`add-line`); a band whose lines sit a line off
-  their ink is a note, never an edit.
+  has no row for wants one (`add-line`); lines that sit a row off
+  their ink are put right as your contract says.
 - **A gap of 80 px or more ends a band**, and the next one is `MainZone-Continued`
   when its first line is flush. On a Section I page the Chukchi runs first and its
   Russian translation after it, under a full-width rule, each continuing from the
@@ -88,7 +88,7 @@ What the rule does, so you do not undo it:
   (`1-048`). A footnote block with no rule found over it comes to you as body
   bands.
 - **In the Примѣчанія every indent starts a band**, since the opener is not
-  read. Which of those bands start a note is the ruling's, below.
+  read. Which of those bands start a note is the ruling's, above.
 - **A margin mark joined to a row** (a line number, often misread as `зо` or
   `5.`, or a speck like `}`) is taken off the row before it is measured.
 - **A two-line parallel block is not found** (the rule needs three lines).

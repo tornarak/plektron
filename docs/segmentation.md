@@ -111,8 +111,9 @@ not judged by the layout warnings, which describe a text page and would be
 permanent known-false noise on a plate.
 
 **`exempt => no zones`, and the ruling is the whole record.** A leaf with no text
-column has nothing for a zone to sit in, so ruling one *clears* both stores — its
-`gt/zones/` ALTO and any `mz/zones/` prediction — and the kind in the split lists
+column has nothing for a zone to sit in, so the editor's ruling *clears* all three stores — its
+`gt/zones/` ALTO, any `mz/zones/` prediction and any `llm/zones/` page; a kind agents
+settled deletes nothing — and the kind in the split lists
 is what says a human looked. An empty ALTO beside the mark was the older spelling,
 from before the kinds existed, and it was one fact stated twice with the weaker
 half surviving a `cp -r`; `zones check` errors `exempt-holds-zones` on a page that
@@ -137,8 +138,10 @@ zones, at which point a flag was carrying a judgement. Five different things
 accumulated behind it, and the edition ended up sorting them with discriminators
 borrowed from other stores — figure boxes for a plate, `edition/runs.json` for the
 apparatus, `edition/page-img/` for a hand-worked leaf — under which a blank verso and
-the volume's folding map were the same page. Nothing infers a kind: a model may
-not propose one, and no rule derives one from figure boxes or from a neighbour.
+the volume's folding map were the same page. No rule derives a kind from figure
+boxes or from a neighbour. Agents may settle one, on two witnesses, in `llm/zones/`'s
+lists and never `gt/zones/`'s (`docs/decisions.md`, "A leaf leaves the text on two
+witnesses").
 `docs/edition.md` has what the reader gets from it.
 
 **The training selection was `gt/seg/`'s 122 pages plus the first two chapters.** The
@@ -234,14 +237,16 @@ and `train score zones` would read whichever lists happened to be lying there re
 which model it was scoring. Nothing detected that.
 
 **Its output does not go in `gt/zones/`, and this is the store rule rather than a
-preference.** Two directories:
+preference.** Three directories:
 
     gt/zones/     what a human has been through. Tracked.
     mz/zones/     what the model emitted. Derived, ignored.
+    llm/zones/    an agent's review of it, put in unread (`zones accept`). `#llm`.
 
 The shape `mz/ocr/` has beside `gt/ocr/`, and for the same reason: a file's role
-must not live only in the directory holding it, so the two stores never alias.
-**Every read names one; writes name `gt/zones/`.** No view joins them
+must not live only in the directory holding it, so no two stores alias.
+**Every read names one; a human's save writes `gt/zones/`, and `zones accept`
+`llm/zones/`.** No view joins them
 (`docs/decisions.md`, "The views were a second name for one store"). `save_zones`
 takes no store argument at all — there is no parameter in which a caller could
 name somewhere else.
@@ -253,14 +258,15 @@ Four properties worth knowing before touching any of it:
   happens in the editor. A store that normalised its own contents could no longer
   tell you what the model did, which is the only question it exists to answer.
 - **A prediction is measured, never gated.** `harness zones check --store mz` runs the same
-  checks and always exits 0; `--store gt` (the default) still gates.
+  checks and always exits 0; `--store gt` gates the editor's zones, and with neither the
+  gate is on those and, where a page is not saved, on the agent's review.
   A raw polygon fails the fixed-measure width check by construction, so gating there
   would be permanent known-false noise — and a machine store could then block a build
   that has nothing to do with it. `--store` takes a closed set of two and deliberately
   **not** a free directory path: a free path is how a check ends up compared against
   its own input, and a blend of the two would put ratified and unratified pages
   under one verdict.
-- **The editor is the only route from one store to the other.** `/` and `?` cycle a
+- **The editor is the only route into `gt/zones/`.** `/` and `?` cycle a
   store selector — `gt`, `mz`, `llm` (`mz` with the review agent's edits applied)
   and `paras` (gt with the paragraph rule applied), the last two computed on open
   and stored nowhere — **orthogonal to the itinerary**: the itinerary picks the

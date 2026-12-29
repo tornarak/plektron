@@ -1275,8 +1275,8 @@ def figure_boxes(ref: str, root: Path, size: tuple[int, int]) -> list[tuple]:
 # A model sees an image as 28x28 patches (`ceil(w/28) * ceil(h/28)` visual tokens), and
 # anything over the per-image ceiling (2576 px long edge, 4784 tokens) is downscaled. So a
 # 2550x3525 page arrives at about 0.64x and **cannot be made sharper by sending more
-# pixels**. The ladder is this image, then `reading sheets --only` for the lines it leaves in
-# doubt, then `reading zoom --only` for the marks those leave in doubt.
+# pixels**. The ladder is this image, then `reading sheets REF LINE…` for the lines it leaves in
+# doubt, then `reading zoom REF LINE…` for the marks those leave in doubt.
 #
 # The label sits just left of the type, not out at the canvas edge: the gutter is only
 # headroom for a line that starts near x=0. The font is serif, since at 0.64x a sans `1`
@@ -1325,7 +1325,7 @@ def write_numbered_page(ref: str, out_path: Path, root: Path,
                         drawn: list | None = None, given: list | None = None) -> dict:
     """The page raster with every line's ALTO `index` drawn in a left gutter.
 
-    The label is the `page_lines` **index**, which `reading sheets`, `reading zoom --only`,
+    The label is the `page_lines` **index**, which `reading sheets`, `reading zoom`,
     `proposal.json` and `accept` all join on, never a position in reading order. So the
     numbers may legitimately not be consecutive down the page (docs/segmentation.md).
 

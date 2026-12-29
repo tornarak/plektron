@@ -114,9 +114,9 @@ so both captions still key to `003` and `004`.
 
 ## What the checks say, and what they refuse to
 
-`harness leaf check` splits **three mechanical errors** — a label the store does
+`harness leaf check` splits **four mechanical errors** — a label the store does
 not declare, a polygon that is not the rectangle its own bbox claims, a box off
-the raster — from configured, exemptable warnings.
+the raster, a turn that is no quarter turn or sits on a caption — from configured, exemptable warnings.
 
 `picture-overlap` and `tiny-picture` were written as errors first, on the zone
 track's model, and that was **importing a rule from a geometry regime that does
@@ -756,7 +756,7 @@ work appeared. It exists so that `Vol. VI, Jochelson, The Koryak, p. 117.`
 resolves, and it asserts nothing about the print.
 Note where the volume sits: **before the name**, so `cited_as.volume` is null and
 the short title is what discriminates this Jochelson from the other four —
-`citations._fits` reads only what follows the name. Its `url` is also the
+`citations.cited` reads only what follows the name. Its `url` is also the
 store's first `#ed` located copy: the editor handed the AMNH Digital Library
 link over directly, which is exactly the human act every `#llm` one is waiting
 for. Its `doi` stays null, none having been looked up.

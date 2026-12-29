@@ -9,8 +9,9 @@ them has the doubts read again, accepts the pages, and brings the editor what is
 **Accept a batch before dispatching the next one.** A chapter's names recur across its
 pages within a few leaves of each other, and an accepted page's words are what the next
 reader's lookup finds: `2-168` resolved `G̣almuˊurg̣ɪn` from `2-159`, one batch earlier,
-instead of hand-keying a name with no second witness. They are found as unconfirmed, a hint
-and never a key.
+instead of hand-keying a name with no second witness. They are found as unconfirmed, and
+have a key unless a confirmed page spells the word otherwise or the book sets it two ways:
+one reader's slip can travel by its key.
 
 **Predict first, in the parent.** A page with nothing in `mz/ocr/` has no line
 indices, so an agent sent at it has nothing to key against and will either stall or
@@ -18,7 +19,7 @@ invent a numbering — and so does a page whose prediction found no baseline, si
 `predict` writes the file either way; `queue` refuses both, and the second wants
 `lines add`, not another `predict`. `harness lines predict` also wants the GPU, and five agents racing
 for it is slower than one loop. Survey the batch across four stores first —
-`gt/zones/`, `gt/fig/`, `gt/ocr/`, `mz/ocr/` — because each answers a different
+zones and figures (`gt/`, else `llm/`), `gt/ocr/`, `mz/ocr/` — because each answers a different
 question about the dispatch:
 
 **`harness corpus state` answers all four in one call, and its filters are how the
@@ -35,21 +36,21 @@ leaves (two plates and their blank versos) sitting in the middle of an otherwise
 unbroken run. Widening the window is
 free; a `queue` refusal after the fact is not.
 
-- **`gt/zones/`** — is it a text page at all, and does it have the zones a reader
+- **`gt/zones/`, else `llm/zones/`** — is it a text page at all, and does it have the zones a reader
   finds the folio, the notes and the running title by. No zones, no dispatch.
 - **`gt/ocr/`** — **a page already in the ground-truth store is not a restoration
-  candidate and must be dropped from the batch or dispatched knowingly.** A named
+  candidate, and `queue` refuses it.** A named
   range will contain one sooner or later: `2-031`–`2-035` contained `2-034`, one of
-  the 20 pilot pages, fully keyed. Sending a reader at it puts it on the *revision*
-  branch (`--store gt`), and there its ALTO verbs hand it the
-  keyed human text — so its proposal is no longer an independent
-  reading and the two witnesses the span diff exists to compare have collapsed into
+  the 20 pilot pages, fully keyed. A reader sent at it would be handed the
+  keyed human text, so its proposal would be no independent
+  reading and the two witnesses the span diff exists to compare would have collapsed into
   one. Substitute the next page with zones and no gt, and say in the report that you
   did and why.
-- **`gt/fig/`** — decides whether the agent's `lines gaps` result means anything, and
-  the *figure track is complete at 252 pages*, so absence is information rather than
-  a gap in the segmentation: no figure ALTO means the page has no figures, so every
-  band `gaps` reports is a genuine candidate. Where one exists the figures are
+- **`gt/fig/`, else `llm/fig/`** — decides whether the agent's `lines gaps` result means
+  anything. Where the editor has been through the figures, as over the whole of *The
+  Chukchee*, absence is information: no figure ALTO means the page has no figures, so every
+  band `gaps` reports is a genuine candidate. On a leaf only a model has read it could be a
+  picture the model missed, and the page block says so. Where one exists the figures are
   masked and a band is meaningful too — what the agent must be told either way is
   *which* of those two situations it is in, or it will read artwork as a dropped
   line, or discount a real one as artwork.
@@ -177,7 +178,8 @@ assertion inside it could never catch the case it exists for.
   checkable; "don't overstep" is not. `--all` is worth naming as a class now that
   every corpus-wide form is spelled that way: one flag stands between a per-page
   job and a corpus sweep, and an agent has no business on the far side of it.
-- **Bar ad-hoc Python and shell listing, and list the verbs that replace them.**
+- **Bar ad-hoc Python, and list the verbs that replace it.** (`ls` and `cat` over the
+  page's `review/` directory have been allowed since.)
   This is the clause that needed sending twice. Both readers hit permission prompts
   reaching for `ls` and `python3` — and not to edit anything, but to check that
   their own `proposal.json` existed and parsed. That case *feels* like verification
@@ -204,8 +206,8 @@ assertion inside it could never catch the case it exists for.
   say each is paid for only where it is used. See below.
 - **Superscript markers, spelled out.** `¹` U+00B9, never the ASCII digit. The error
   class with no internal signal.
-- **Prefer unresolved.** "A doubt that survives one 4× look IS the answer — write it
-  in `note`." Without this an agent will manufacture a disposition rather than hand
+- **Prefer unresolved.** "A doubt that survives one 4× look IS the answer — give
+  the word a `doubt`." Without this an agent will manufacture a disposition rather than hand
   one up.
 
 ## The failure this dispatch actually produced
@@ -221,7 +223,7 @@ in the `text`, because `text` is mandatory and something had to go in it. **An a
 that must emit a character will emit one**, and "closest visual match" is the
 reasoning that produces a trap glyph. The prompt should say what to do with the
 mandatory field when the identity is open: key the catalogued sort whose *letterform*
-it is, and put the unlicensed environment in the `note` — never reach outside the
+it is, and give the word a `doubt` naming what else it may be — never reach outside the
 inventory for a shape that looks nearer.
 
 **Check the Tier-1 dispositions in the returned report against the raster yourself.**
@@ -359,8 +361,8 @@ still gets a closer look at the lines that earned one.
 Two constants are tuned against that ceiling and should not be nudged without
 redoing the arithmetic. `ZOOM_CLIENT_W = 1450` with `ZOOM_SHEET_H = 1600` is 3016
 of the 4784 patches, so a zoom sheet is **not** resized and `--zoom N` really is
-N×. And `NUMBER_FONT = 48` is large for the same reason in reverse: 0.64× of it is
-the ~31 px the reader actually sees, where the contact sheets' 26 px would arrive
+N×. And `NUMBER_FONT = 36` is large for the same reason in reverse: 0.64× of it is
+the ~23 px the reader actually sees, where the contact sheets' 26 px would arrive
 at 17 px and be a guess. The labels are serif rather than the sheets' mono because
 at that delivered size a sans `1` is a bare stroke.
 
@@ -408,10 +410,9 @@ rank rather than a probability.
 Tier-1 tokens, so every arm goes silent on it and the report looks clean. `types:
 0` beside a page whose zones promise Tier-1 content is itself the finding.
 
-**The two deterministic arms also run inside `harness reading check`**, so a
-reader that ran its own check should not be shipping either class. If one arrives
-anyway, that is worth noting in the pass's report — it means the reader skipped
-its gate, which is a different problem from misreading a glyph.
+**The two deterministic arms also run inside `harness reading check`**, as
+advisories: the reader was shown the row and may have kept the word. See whether the
+line has an `as_printed` saying why.
 
 What none of it can do is decide. An outlier is a page to re-read, never a page
 to correct by ratio — the number is a prompt to look, and the raster still rules.
@@ -435,8 +436,8 @@ Worth keeping because the *shape* recurred rather than the instances.
 
 - **Dropped `g̣`, five times across three of the five readers.** One quoted §5.1's
   90% prior and named `vaˊɪrg̣ɪt` as the documented trap in the same note it keyed
-  bare in, twice. Emphasis had already been tried; §5.1 now carries the contrast
-  technique and the distributional check instead.
+  bare in, twice. Emphasis had already been tried; what catches it is
+  `reading check --pool`.
 - **`ɪ` keyed as `i` or `r`, four times over two batches**, every one on a line
   whose reader reported checking it. See §5.2.
 - **A note arguing against its own correct text.** `2-031` keyed its footnote
@@ -474,7 +475,7 @@ Read these five, in this order:
    turn disagreed.
 2. **`refused`, in the classes table.** This is the batch's dead weight: calls a
    guard stopped, so every token bought nothing. It has run 2–4 per reader per
-   batch, and the reaches repeat — `ls`, `cat`, a shell operator. **A refusal
+   batch, and the reaches repeat — a pipe, a redirect, a file outside the page. **A refusal
    that recurs across independent readers is a defect in the instruction or the
    allowlist, not in the readers**, and one that appears for the first time is
    worth reading in full: a guard arm that refuses the spelling everyone actually

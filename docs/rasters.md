@@ -7,7 +7,7 @@ Moved out of `CLAUDE.md` whole; headings kept verbatim so citations resolve.
 AMNH Digital Library PDFs (`M11Pt01–03`).
 
 **`scans/` is derived, not source.** It is **`harness scans extract --all --rasters
-DIR`** over `pdfs/`, then **`harness scans swap DIR`**, so it is regenerable and
+DIR`** over `pdfs/`, then **`harness scans swap DIR --commit`**, so it is regenerable and
 stays out of git. The cut is ~20 s over the whole corpus on eight cores, and 133 s
 on one: `--jobs` there means **processes**, because the page read is C-level and
 holds the GIL — four *threads* made it slower than serial. Every page carries a PNG `tEXt` chunk naming the PDF it was cut
@@ -73,7 +73,7 @@ can tell "correctly untouched" from "not yet reached".
 harness is offline and deterministic over what is committed — and where a
 **one-shot migration** of a store lives: run once, then marked spent in its own
 docstring. None of it is part of a loop. Live: `build_geo.py`, `gazetteer.py`,
-`entity_images.py` and `build_leaf_layers.py`. Spent and kept as records: every
+`identify.py`, `entity_images.py`, `build_leaf_layers.py`, `pipeline_figure.py` and `shot.mjs`. Spent and kept as records: every
 `migrate_*`, `flatten_ocr.py`, `order_ocr.py`, `qualify_refs.py`,
 `ratify_per_text.py`, `rekey_handles.py` and `toc_provenance.py`.
 
@@ -145,10 +145,10 @@ the same way a per-page normalize names its page rather than sweeping the corpus
 
     scans/w-figs-blotted/        the segmenter's training rasters
     scans/w-figs/  scans/w-ocr/  selections over scans/, by criterion
-    scans/plate/  scans/blank/   one per leaf kind: the leaves gt/zones/ rules
-      …                          that kind, derived from LEAF_KINDS
+    scans/plate/  scans/blank/   one per leaf kind: the leaves gt/zones/ or
+      …                          llm/zones/ lists as that kind, from LEAF_KINDS
     scans/fig-crops/             the figures themselves, cut out: one PNG per
-                                 GraphicZone in gt/fig/, for the edition and
+                                 GraphicZone in gt/fig/, else llm/fig/, for the edition and
                                  whatever builds an epub. `harness views build fig-crops`
     scans/                       reported, never built here: harness scans extract
                                  over pdfs/ (symlinks outside the repo), then swap

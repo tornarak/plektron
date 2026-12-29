@@ -70,9 +70,9 @@ nothing; the editor sees it only if the two of you differ.
 The book is ~95% Russian prose, set clean and read near-clean by two OCR passes
 over two copies. Russian is outside the firewall (CLAUDE.md): what it prints is yours
 to settle at the scan, and what it should have printed goes in `misprint`. The native forms are inside it: you key them as read
-and list them, and the editor rules on every one. So the page's human cost is its
-native forms and its `doubt` words, nothing else: a `doubt` you could have
-settled is the editor's time spent for you.
+and list them, and they go into the text as you key them, unreviewed. A second reader sees
+only the words you give a `doubt` or keep with `as_printed`, and the editor only those where
+the two of you differ: a `doubt` you could have settled is their time spent for you.
 
 **Two copies are not two witnesses.** One engine read both, so they share its
 habits: a space before every comma, `Ајңанват` where the print sets `Ајӈан̀ва́т`,
@@ -113,7 +113,8 @@ finish.
      the others (capitals, `н п ӈ и`, `ð ѵ һ`, `І l`, the circumflex and breve). The prose rules and the ending priors below still say what the
      letter is when the ink is broken; the key is the intact print.
    - **The running head, folio and signature cannot be zoomed** (the verb refuses
-     apparatus). Read them off `uv run harness lines numbered REF`.
+     apparatus). Read them off `uv run harness lines numbered REF`, and key a head's
+     reference tight, `II,134.`: the copies space it, and `reading check` refuses that.
 4. **`uv run harness reading lookup --for REF Q …` again, once, with every
    native form as you read it off the scan** — not as the copies spell it. The
    first lookup asks with the copies' misreadings, and a misreading outside the
@@ -365,6 +366,10 @@ note saying whose spelling it is. Spell each form's codepoints in
 
 Only for what no field says, one a line, with a `class`: **`layout`** (a box that does not fit its line) or **`artifact`**
 (a speck). A line the copies merely misread needs no note. An empty value clears a field.
+
+A footnote mark whose other half is not on this page (its note runs over a page turn) stops `check`
+until the file says why: `"footnotes": {"note": "…"}` beside `contamination`. `reading set` cannot
+write it: put it in the `Write`, or add it with `Edit`.
 
 ## The proposal file
 

@@ -330,12 +330,13 @@ byte-identical to the keying because the cut folded straight back. The audit mer
 each same-label run before the rule sees it, since that is the page a segmenter can
 hand you — reproducing a boundary the input already contains would measure nothing.
 
-**This check gates `gt/zones/` and nothing downstream of it.** `tei generate` used
+**This check is about `gt/zones/` and nothing downstream of it**, and it always exits 0. `tei generate` used
 to run it too — first cutting keyed bands, then commenting on them — and both put
 a raster measurement into a file that is downstream of the zone store. Every
 finding is answered *here*: a real one by splitting the band in `zones edit`, which
 fixes the generated page and the segmenter's training data in one act, and the rest
-by a ruling in `gt/zones/_para_exempt.json`. A ruled start still reports,
+by a ruling in `gt/zones/_para_exempt.json`, typed in by hand (`{y0, y1, note}` under
+the ref: no command writes it). A ruled start still reports,
 `kind: ruled` with its note, and is counted by `ruled` rather than
 `false_positives`.
 

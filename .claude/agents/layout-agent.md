@@ -99,8 +99,8 @@ goes in the report.
 
 # The file
 
-`scratch/rulings/ROUND-layout-KK.md`, ROUND the round's name and K the number the prompt gives, in
-two digits; a blank line between its tables, and no table you have no row for:
+`scratch/rulings/ROUND-layout-KK.md`, the name `ruling claim` gave you; a blank line between its
+tables, and no table you have no row for:
 
     | first | last | kind | seen | note |
     |---|---|---|---|---|
@@ -122,8 +122,8 @@ two digits; a blank line between its tables, and no table you have no row for:
     |---|---|---|---|
     | band | mz_3-040_l2/mz_3-040_l9 | patch: table | names in two columns under heads |
 
-- `first`, `last`, `seen`, `line` and the compound's `key` are copied from the lists as they
-  stand. **`form` is the key, never the form**; a native form in a `note` is `{key}`.
+- `first`, `last`, `seen`, `line` and the compound's key (the lists' `row` column) are copied as
+  they stand. **`form` is the key, never the form**; a native form in a `note` is `{key}`.
 - `note` says what decided it, `text:` or `scan:` first for a band.
 - **The last table is your doubts, for the editor**: `about` the table the answer would go in,
   `named` the question's `row`, `answer` what you would say, blank where you cannot choose,

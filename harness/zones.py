@@ -98,8 +98,9 @@ EVAL_LST = "_eval.lst"
 #: it is neither an example of the layout nor a test of it. That is not "keyed and holds
 #: nothing", nor "not reached yet".
 #:
-#: Only a human's act writes one. No rule may derive one from figure boxes or from a
-#: neighbouring page, and no model may settle one.
+#: `gt/zones/`'s lists are written by a human's act alone; `llm/zones/`'s by agents, on two
+#: witnesses (`leaves.accept`). No rule may derive one from figure boxes or from a
+#: neighbouring page.
 #:
 #: Closed: an unknown value is refused.
 LEAF_KINDS = ("plate", "blank", "cover", "map", "apparatus")

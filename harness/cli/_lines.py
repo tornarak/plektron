@@ -112,7 +112,7 @@ def register(cli):
     # Processes here, where the other `--jobs` are threads: the cost is CPU-side
     # vectorization inside kraken. The default is capped by free VRAM as well as by cores,
     # since each worker holds ~1.4 GB of CUDA context.
-    add_jobs(p)
+    add_jobs(p, processes=True)
 
     p = add("import", help="the source PDF's own text layer into mz/ocr/, as "
             "ALTO shaped like predict's — for a text whose PDFs carry a usable "

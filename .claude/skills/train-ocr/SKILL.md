@@ -1,6 +1,6 @@
 ---
 name: train-ocr
-description: Fine-tune, evaluate and install the text recognizer from gt/ocr/, and judge what it produces. Use when training a Brill-specific OCR model for the first time or retraining it, reading its CER against the stock recognizer, or deciding whether a keyed store is ready to train on. Not the keying itself — that is /rebuild-groundtruth, and this track consumes what that one ratifies.
+description: Fine-tune, evaluate and install the text recognizer from gt/ocr/, and judge what it produces. Use when training a Brill-specific OCR model for the first time or retraining it, reading its CER against the stock recognizer, or deciding whether a keyed store is ready to train on. Not the reading itself — that is /rebuild-groundtruth, whose accepted pages stand in llm/ocr/ and do not train; this track takes the pages the editor has finished, in gt/ocr/.
 ---
 
 # Train the recognizer (gt/ocr/ → a checkpoint → models/text-rec/)
@@ -54,7 +54,8 @@ model had right. Against the text as corrected since, the model has 99 character
 
 ## When to train, on a new book
 
-**After about 100 checked pages, not at the end.** *The Chukchee* had all 717 read by agents
+**After about 100 checked pages, not at the end.** Checked means finished by the editor in
+`reading edit`: only `gt/ocr/` trains, and an accepted reading is in `llm/ocr/`. *The Chukchee* had all 717 read by agents
 and corrected before anything was trained; the training then took about three and a half
 hours, much of it with the GPU held back. Read the first hundred, train, let the model draft
 the rest, and send readers where a draft is doubtful. That 100 is enough is the editor's
@@ -156,7 +157,8 @@ links the blot because the blot is what `lines predict` reads. Same rule, opposi
 conclusions: a model is trained on the raster it will be asked to read. A line
 polygon that runs up against an inset figure — `1-283` is the standing case — is
 dewarped with that figure's ink in it on the raw page and with white in it on
-the blot. `assemble` refuses a page with no blot rather than falling back.
+the blot. `assemble` leaves out a page with no blot, and one with no split mark, and
+names them in `missing_blot` and `unmarked`: both should be empty before you train.
 
 ## The store is the target, and §2.14 decides what that means
 

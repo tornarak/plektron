@@ -56,9 +56,10 @@ pointing at the cause.
 
 **Its negatives are derived, and they had to be witnessed.** A segmenter that
 only ever sees pages with figures learns that every page has one, and two thirds
-of this corpus has none — but "no figures here" is recorded nowhere. Absence of
-the file *is* the record, and every reader takes an existing file as "this page
-has figures", so `gt/fig/` never holds an empty ALTO. `assemble` synthesizes the
+of this corpus has none. The editor's word that a leaf has no picture is in
+`gt/fig/_none.lst` (`leaf answer --no-pictures`), which the split does not read; and
+every reader takes an existing file as "this page has figures", so `gt/fig/` never
+holds an empty ALTO. `assemble` synthesizes the
 empty region sets into `train/` and nowhere else.
 
 > **A negative is a keyed *text* page whose ink verdict is `clean`, with no

@@ -120,10 +120,11 @@ line is typed: `proposal.json`, `decision.json` and the review editor's text box
 That spelling is `⟦i:Canis lupus⟧`, a run between `⟦ ⟧` opening with its face's
 name.
 
-- **It lives in `review/` only.** Restore parses it into runs for `gt/ocr/`, and
+- **It lives in `review/` only.** `reading accept` and `reading edit` parse it into runs, and
   the editor renders a page's runs back into it. Each store has one encoding of a
   fact.
-- **The delimiters were chosen by census.** `⟦ ⟧ ⟨ ⟩ ‹ › ⌜ ⌝` occur nowhere: not
+- **The delimiters were chosen by census**, before `⟦Tr. …⟧` came to mark a translator's
+  note in `edition/translations/`: `⟦ ⟧` is taken there now. `⟦ ⟧ ⟨ ⟩ ‹ › ⌜ ⌝` occurred nowhere: not
   in either book's `gt/ocr/` or `mz/ocr/`, any proposal or decision, or anything
   under `jesup/edition/`. Every likelier character is taken:
   - `[ ]` are printed;
@@ -166,9 +167,7 @@ they stood then; the function names are what to look for):
 | site | today | change |
 |---|---|---|
 | `lines._line_text` (`lines.py:350`), behind `page_lines` and its ~30 callers | joins Strings with `" "`, ignores `<SP>` | kraken's join |
-| `corrections.load_lines` (`corrections.py:105`) | first `String` only | read through `_line_text` |
 | `accept._lay`, `line_order` | refuses a line without exactly one `String` | parse the notation into runs |
-| `corrections.build_fragment` (`corrections.py:152`) | one `String` | runs |
 | `normalize` quote and apostrophe traps (`normalize.py:479`, `:528`) | per `String`, so a token across a run edge is missed | read lines |
 | `normalize` footnote check (`normalize.py:571`) | joins with `" "` | read lines |
 | captions (`figures.py:3112`, `:3130`) | one `String` per *printed line* | group by `TextLine` before joining |
@@ -179,13 +178,12 @@ they stood then; the function names are what to look for):
 The order keeps the corpus valid at each step:
 
 1. `_line_text` takes kraken's join, a no-op today.
-2. `corrections.load_lines` reads through it.
-3. normalize reads lines, not Strings.
-4. Captions group by `TextLine`.
-5. Restore and `build_fragment` write runs, and `reading check` learns the
+2. normalize reads lines, not Strings.
+3. Captions group by `TextLine`.
+4. `reading accept` and `reading edit` write runs, and `reading check` learns the
    notation.
-6. The review editor renders and accepts it.
-7. `tei generate` emits `<hi>`.
+5. The review editor renders and accepts it.
+6. `tei generate` emits `<hi>`.
 
 Only human-ratified writers ever emit runs.
 
