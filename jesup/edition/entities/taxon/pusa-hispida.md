@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Phoca hispida | | yes | |
+| Phoca hispida | la | yes | |
 | ringed seal | | yes | |
 | rough seal | | yes | |
 | rough-seal | | yes | |

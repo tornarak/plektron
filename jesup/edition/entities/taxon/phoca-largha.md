@@ -15,7 +15,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Phoca ochotensis macrodens | | yes | |
+| Phoca ochotensis macrodens | la | yes | |
 | ларга | ru | yes | |
 
 ## gloss

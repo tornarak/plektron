@@ -10,12 +10,12 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Polygonum polymorphum | la | yes | |
 
 ## aliases: chukchi
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Polygonum polymorphum | la | yes | |
 
 ## gloss
 
