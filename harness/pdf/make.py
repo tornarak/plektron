@@ -1,0 +1,156 @@
+"""A text's PDF, made and checked. The one module here that knows the text's folder: it joins
+the book, reads the printed lines and finds the pictures, and refuses a file that does not
+read back as the book.
+"""
+from __future__ import annotations
+
+import shutil
+import tempfile
+from collections.abc import Callable
+from concurrent.futures import Executor, Future, ThreadPoolExecutor
+from dataclasses import replace
+from functools import cache
+from pathlib import Path
+
+import pymupdf
+
+from .. import figures, layout, lines, readings, tei_book
+from ..epub import package, xhtml
+from ..epub.make import address, modified, pictures
+from ..lines import raster_path
+from ..ns import TEI_NS, XML_ID
+from . import book as setting
+from . import own, press
+from .sheet import Shown
+
+#: A photograph's dots to the inch, which is what the scans hold of one, and its JPEG quality.
+DPI, QUALITY = 150, 80
+#: The scans' own.
+_SCANNED = 300
+#: What stands in a caption for a museum number nobody has read.
+UNREAD = "??"
+
+
+def cut(raster: Path, box: tuple[float, float, float, float], turn: int, out: Path) -> Path:
+    """A box of a page's scan as a file, stood upright as a picture's is
+    (`figures.write_crops`)."""
+    from PIL import Image
+    upright = {90: Image.Transpose.ROTATE_270, 180: Image.Transpose.ROTATE_180,
+               270: Image.Transpose.ROTATE_90}
+    x, y, w, h = box
+    with Image.open(raster) as im:
+        part = im.crop((round(x), round(y), round(x + w), round(y + h)))
+    (part.transpose(upright[turn]) if turn in upright else part).save(out)
+    return out
+
+
+def light(path: Path, out: Path, across: float, down: float) -> Path:
+    """A picture as the PDF carries it: a drawing as it is, and a photograph as a JPEG with no
+    more in it than its place on the page shows. `across` and `down` are that place, in the
+    scan's dots."""
+    from PIL import Image
+    out.mkdir(parents=True, exist_ok=True)
+    with Image.open(path) as im:
+        if im.mode == "1":
+            return Path(shutil.copyfile(path, out / f"{path.stem}.png"))
+        im = im.convert("L" if im.mode == "L" else "RGB")
+        most = DPI / _SCANNED
+        im.thumbnail((max(1, round(across * most)), max(1, round(down * most))),
+                     Image.Resampling.LANCZOS)
+        im.save(done := out / f"{path.stem}.jpg", "JPEG", quality=QUALITY, optimize=True)
+    return done
+
+
+def _shown(ref: str, root: Path, tmp: Path, pool: Executor) -> list[tuple[Shown, Future | None]]:
+    """A leaf's pictures, and its captions, and the picture's file while it is being made."""
+    turns = figures.turns(ref, root, readings.fig_source(ref, root)[0])
+    boxes = {z["id"]: (z["hpos"], z["vpos"], z["width"], z["height"])
+             for z in figures.page_zones(ref, root)}
+    captions = figures.readings_for(ref, root)
+    out = []
+    for fig in figures.figure_boxes(ref, root):
+        for zone in fig["zone_ids"]:
+            key = figures.zone_suffix(zone)
+            path = figures.crop_source(ref, key, root)[0]
+            if not path.is_file():
+                raise ValueError(f"no picture for {ref}/{key}: {path} is not there "
+                                 "(`views build fig-crops`)")
+            turn = turns.get(zone) or 0
+            across, down = boxes[zone][2:][::-1 if turn in (90, 270) else 1]
+            out.append((Shown(boxes[zone], turn=turn),
+                        pool.submit(light, path, tmp / "crops", across, down)))
+        # As printed: `figure_boxes` gives a caption with its misprints put right.
+        said = captions.get(figures.zone_suffix(fig["caption_zone"]), {}).get("lines")
+        if said and (box := boxes.get(fig["caption_zone"])):
+            turn = (turns.get(fig["zone_ids"][0]) or 0) if box[3] > box[2] else 0
+            picture = None
+            if any(UNREAD in line for line in said):
+                picture = pool.submit(cut, raster_path(ref, root), box, turn,
+                                      tmp / f"caption-{ref}-{fig['key']}.png")
+            out.append((Shown(box, words=said, turn=turn), picture))
+    return out
+
+
+def _entry_pictures(root: Path, tmp: Path) -> own.Picture:
+    """The file of what a `<graphic>` in the edition's own pages names, at the size an entry's
+    picture has in the EPUB, and how large that is."""
+    find = pictures(root)
+
+    def picture(url: str) -> tuple[str, int, int]:
+        from PIL import Image
+        path = tmp / Path(xhtml.picture_name(url)).name
+        if not path.is_file():
+            got = find(url)
+            if got is None or (isinstance(got, Path) and not got.is_file()):
+                raise ValueError(f"no picture file for {url}")
+            path.write_bytes(package.jpeg(got, side=package.ENTRY_SIDE))
+        with Image.open(path) as im:
+            return path.name, *im.size
+    return picture
+
+
+def make(root: Path, tick: Callable | None = None,
+         book: tei_book.Book | None = None) -> tuple[bytes, dict, list[dict], list]:
+    """`(the PDF, what is in it, what the join left unsettled, the lines drawn together)`. A
+    ValueError with the reason where it is refused."""
+    root = Path(root)
+    if not layout.pdf(root):
+        raise ValueError("this text offers no PDF: its project.json does not say `pdf`")
+    press.compiler()
+    advance = cache(pymupdf.Font(fontfile=str(press.font())).glyph_advance)
+    book = book or tei_book.build(root, tick)
+    if why := tei_book.errors(book, root):
+        raise ValueError(f"the joined book is not conformant TEI: {why[0]}")
+    leaves = [pb.get(XML_ID).removeprefix("leaf-") for pb in book.doc.iter(f"{{{TEI_NS}}}pb")]
+    texts = set(readings.text_refs(root))
+    recs = {ref: lines.page_lines(readings.text_source(ref, root)[0], root, ref)
+            for ref in leaves if ref in texts}
+    figs = set(figures.page_refs(root))
+    with tempfile.TemporaryDirectory(prefix="pdf-") as folder:
+        tmp = Path(folder)
+        with ThreadPoolExecutor() as pool:
+            cutting = {ref: _shown(ref, root, tmp, pool) for ref in leaves if ref in figs}
+            shown = {ref: [replace(s, picture=str(f.result().relative_to(tmp))) if f else s
+                           for s, f in some] for ref, some in cutting.items()}
+        said = setting.document(
+            book.doc, recs, shown, address=address(root), modified=modified(root),
+            picture=_entry_pictures(root, tmp), scans=lambda ref: str(_scan(ref, root, tmp)),
+            measure=lambda words, size: size * sum(advance(ord(c)) for c in words))
+        made = press.typeset(said, tmp)
+    with pymupdf.open(stream=made.pdf) as doc:
+        n = len(doc)
+    if faults := press.faults(made.pdf, setting.held(book.doc, said, recs, shown, made.pages, n)):
+        raise ValueError(f"the PDF does not read back as the book, in {len(faults)} places:\n"
+                         + "\n".join(faults[:20]))
+    data = press.numbered(made.pdf, made.pages, setting.labels(book.doc))
+    return data, {"megabytes": round(len(data) / 1e6, 1), "pages": n,
+                  "drawn_together": len(made.tight)}, book.problems, made.tight
+
+
+def _scan(ref: str, root: Path, tmp: Path) -> Path:
+    """A leaf's whole scan."""
+    from PIL import Image
+    path = raster_path(ref, root)
+    with Image.open(path) as im:
+        size = im.size
+    return light(path, tmp / "scans", *size).relative_to(tmp)

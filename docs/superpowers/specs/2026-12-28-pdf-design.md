@@ -22,7 +22,8 @@ about try to replicate the original here".
   margin names a notice or a supplement and the page it is on. They follow his last page,
   whole, with the entries, the native words and the place index, all on pages numbered on
   from his.
-- **Pictures** at the scans' own sharpness, where the original has them.
+- **Pictures** at the scans' own sharpness, where the original has them: photographs at 150
+  dots to the inch and drawings at 300. The file is to be smaller than the scans' 66 MB.
 - **A caption whose museum numbers nobody has read is cut from the scan**: 162 figure files
   hold such numbers. The rest are set in type.
 
@@ -50,16 +51,20 @@ about try to replicate the original here".
   species' Latin name, where the link is to a `taxon:` by one of its Latin spellings. That
   catches 69 names, and 7 more once two spellings are marked `la` in their entries and a third
   is moved to this book's own list, the only one the TEI carries.
-- **Leaves with no text in the store** (covers, title pages, the printed Contents, the map) are
-  shown as scans. Plates are set: their pictures, captions and headings.
-- **Chromium prints it**, as it does the maps, and PyMuPDF adds page numbers, bookmarks from the
-  Contents, and the title. Both are here already.
+- **Covers, title pages and the map** are shown as scans. Plates are set: their pictures,
+  captions and headings. So are the printed Contents, List of Illustrations, Authorities
+  Quoted and alphabet, out of the TEI, a leaf a page, with links; they need not match the
+  scan line for line, since the edition adds to them (the editor, on seeing them as scans).
+- **Typst sets it** (`harness/pdf/book.typ`), out of one file that says what stands on every
+  page. Links, bookmarks, title and authors are its own. PyMuPDF adds only what the viewer
+  calls each page ("Plate II"), which Typst cannot say.
 
 ## Checks
 
 - Every line found in the TEI, every link landing, every picture there; otherwise no file.
 - **The finished PDF's text is read back** and compared with the store's, page by page, marks
-  included. That is what catches a font or a printer dropping a dot.
+  included, and so are the edition's own pages. That is what catches a font or a typesetter
+  dropping a dot, or saying it twice.
 - Lines drawn together are listed, and so is any letter the font lacks. Brill has every one
   in the book itself; 21 Japanese characters in the edition's own notes need a second font.
 
@@ -83,6 +88,11 @@ commercial products", which need Brill's written permission. This edition is CC0
 - Not: the same pages with lines of our own. A tight page overflows, and nothing is simpler.
 - Not: the look alone, the text flowing. Its page numbers would be new ones.
 - Not WeasyPrint or LaTeX: both are for deciding where lines break, which Brill did.
+- **Not Chromium, which was built first and dropped** (the editor, 2026-12-28: "a bad ad-hoc hack
+  for building PDFs"). It prints web pages: the book was printed twice to learn its own page
+  numbers, links were hidden in it to make it keep its places, its lines were fitted by a
+  script in the page, and its title and outline were put in afterwards. The file was 104 MB,
+  and the title page had printed over the colophon.
 
 ## My calls, for the editor to correct
 

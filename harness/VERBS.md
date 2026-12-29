@@ -2390,6 +2390,18 @@ OUT            the directory to write the site into
 --root --json --toon --pager
 ```
 
+### edition pdf
+**Does** makes the text's PDF out of the joined book (`tei book`): the printed book page for page and line for line, its words where the scan has them, with the edition's links and running heads; then, numbered on from the last printed page, the edition's own pages as the EPUB has them, the notices, the entries, the lexicon and the index. The Contents, the List of Illustrations, Authorities Quoted and the alphabet are set in type, a printed leaf a page, with links; a cover and a map are their scans.
+**Reads** what `edition epub` reads, and `gt/ocr/` with `gt/zones/` (each line's place), `gt/fig/`, `scans/`, and the Brill typeface installed on the machine, which is in no repository.
+**Writes** `tei/STEM.pdf`, or `--out`. Derived, so there is no `--commit`.
+**Exit** 1 where nothing is written: the text's `project.json` does not say `pdf`, the Brill typeface is not installed, there is no Chromium to draw the entries' maps, a printed line is not in the joined book, or the file, read back, lost a letter, a page or the place a link leads to. The reason is on stderr.
+**Note** `tight` lists the printed lines whose letters had to be drawn together to keep the line's width, and by how many ems; `left` lists what the join left unsettled. Neither refuses anything.
+**Note** the site does not offer it. It takes about three minutes.
+```
+--out FILE   where to write it [tei/STEM.pdf]
+--root --json --toon --pager
+```
+
 ### edition runs
 **Does** the page-runs the reading view serves as one document instead of a leaf at a time — the printed Contents, List of Illustrations and Authorities Quoted, and each chapter — plus a census of what every leaf outside the transcription tracks was ruled, one row per leaf and per editor's leaf, and everything wrong with the declarations. Six scans of List of Illustrations are one printed list, and serving them as six pages is serving the binding rather than the book. Reports the folio count too: every folio link a run renders goes through the index, and that number says how much of the book the locator can reach at all.
 **Reads** `edition/runs.json` and each run's `source`, `edition/toc.json`, `gt/zones/` split lists, `tei/`, `gt/ocr/`, `edition/page-img/`, `scans/`. **Writes** — **Exit** 0 clean / 1 on a declaration that cannot be true.

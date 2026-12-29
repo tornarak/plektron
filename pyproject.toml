@@ -65,6 +65,9 @@ dependencies = [
     # that renders them is our compatibility question and not fastapi's. That is
     # the line `starlette`, `pydantic` and `anyio` fall on the other side of.
     "jinja2>=3.1",
+    # **The PDF's typesetter** (`harness/pdf/`): the compiler itself, in a wheel. The template
+    # it runs, `book.typ`, is ours, and Typst still changes its language between versions.
+    "typst>=0.15,<0.16",
 ]
 
 [project.scripts]

@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass, replace
+from functools import cached_property
 
 from lxml import etree
 
@@ -49,7 +50,10 @@ class _Run:
     def __init__(self, chars=()):
         self.chars: list[Char] = list(chars)
         self.plain = "".join(c.ch for c in self.chars)
-        self.folded = _fold(self.plain)
+
+    @cached_property
+    def folded(self) -> str:
+        return _fold(self.plain)
 
     def __add__(self, other: _Run) -> _Run:
         return _Run(self.chars + other.chars)
@@ -107,7 +111,8 @@ class Text:
             return
         into = (self._captions if note == "" else self._notes if note else self._body
                 ).setdefault(leaf, [])
-        into += [replace(look, ch=c) for c in s if c not in GAPS]
+        made = {c: replace(look, ch=c) for c in set(s) - GAPS}
+        into += [made[c] for c in s if c in made]
 
     def _walk(self, el, look: Char, note: str | None) -> None:
         name = etree.QName(el).localname
@@ -177,8 +182,10 @@ class Text:
         """The same of a line of a caption."""
         bare = "".join(c for c in words if c not in GAPS)
         chars = self._captions.get(leaf, [])
-        if (at := "".join(c.ch for c in chars).find(bare)) < 0:
-            raise Unmatched(f"{leaf}: the caption {words!r} is not in the book's TEI")
+        plain, key = "".join(c.ch for c in chars), f"{leaf} captions"
+        if (at := plain.find(bare, self._at.get(key, 0))) < 0 and (at := plain.find(bare)) < 0:
+            raise Unmatched(f"{leaf}: the caption's line {words!r} is not in the book's TEI")
+        self._at[key] = at + len(bare)
         return _set(words, chars[at:at + len(bare)])
 
 

@@ -1,12 +1,12 @@
-"""The whole book as one HTML document (`harness/pdf/book.py`)."""
+"""The whole book as what the typesetter is given (`harness/pdf/book.py`)."""
 from __future__ import annotations
 
 from collections import Counter
 
-from lxml import etree, html
+from lxml import etree
 
 from harness.pdf import book
-from harness.pdf.sheet import Shown
+from harness.pdf.sheet import Shown, said
 from harness.tests import test_epub_back as back
 from harness.tests.test_epub import HEADER, PLATE
 
@@ -44,87 +44,145 @@ LEAVES = {
     "1-044": [_rec(1, "I. — NAMES."), _rec(2, "See Pavlutsky’s aˊñqᴀ.¹")],
     "1-045": [_rec(0, "17", "RunningTitleZone"), _rec(1, "He was spririts, by Fig. 1."),
               _rec(2, "¹ See Sauer.", "MarginTextZone-Notes")]}
-SHOWN = {"1-046": [Shown((300, 300, 2000, 1000), "file:///a.png"),
-                   Shown((300, 1350, 2000, 60), words="Fig. 1. A camp.")]}
+SHOWN = {"1-046": [Shown((300, 300, 2000, 1000), "a.png"),
+                   Shown((300, 1350, 2000, 60), words=["Fig. 1. A camp."])]}
 
 
-def _made(doc=None, leaves=LEAVES, **kw):
-    said = book.document(doc if doc is not None else _doc(), leaves, SHOWN,
-                         scans=lambda ref: f"file:///scan/{ref}.png",
-                         picture=lambda url: f"file:///pic/{url}",
+def _made(doc=None, leaves=LEAVES) -> dict:
+    return book.document(doc if doc is not None else _doc(), leaves, SHOWN,
+                         scans=lambda ref: f"scan/{ref}.png",
+                         picture=lambda url: (f"pic/{url}", 100, 50),
                          measure=lambda words, size: 427 * size / 15, address=ADDRESS,
-                         modified=WHEN, **kw)
-    return html.fromstring(said)
+                         modified=WHEN)
 
 
-def _leaves(page) -> list[tuple[str, str]]:
-    return [(d.get("id"), d.get("class")) for d in page.xpath("//div[contains(@class,'leaf')]")]
+def _nodes(n):
+    if isinstance(n, dict):
+        yield n
+        for k in n["k"]:
+            yield from _nodes(k)
+
+
+def _own(made) -> list[dict]:
+    return [n for group in [*made["front"], *made["back"]] for part in group["parts"]
+            for n in _nodes(part["node"])]
+
+
+def _all(n) -> str:
+    return n if isinstance(n, str) else "".join(map(_all, n["k"]))
+
+
+def _leaf(made, ref) -> dict:
+    return next(x for x in made["leaves"] if x["ref"] == ref)
+
+
+def _targets(x):
+    """Every place a page's links lead to."""
+    if isinstance(x, dict):
+        yield from (v for k, v in x.items() if k == "to")
+        for v in x.values():
+            yield from _targets(v)
+    elif isinstance(x, list):
+        if len(x) == 3 and isinstance(x[0], str) and isinstance(x[2], list):
+            yield x[0]
+        elif len(x) == 2 and all(isinstance(i, str) for i in x):
+            yield x[1] if x[1].startswith("#") else ""
+        for v in x:
+            yield from _targets(v)
 
 
 def test_the_leaves_are_in_order_and_none_is_left_out():
-    assert _leaves(_made()) == [("leaf-1-001", "leaf scan"), ("leaf-1-044", "leaf"),
-                                ("leaf-1-045", "leaf"), ("leaf-1-046", "leaf plate"),
-                                ("leaf-1-047", "leaf blank"), ("leaf-1-048", "leaf scan")]
+    assert [(x["ref"], x["kind"]) for x in _made()["leaves"]] == [
+        ("1-001", "scan"), ("1-044", "text"), ("1-045", "text"), ("1-046", "plate"),
+        ("1-047", "blank"), ("1-048", "scan")]
 
 
 def test_every_link_lands_and_no_id_is_said_twice():
-    page = _made()
-    ids = Counter(page.xpath("//@id"))
+    made = _made()
+    ids = Counter([i for x in made["leaves"] for i in [f"leaf-{x['ref']}", *x["ids"]]]
+                  + [n["id"] for n in _own(made) if n.get("id")])
     assert [i for i, n in ids.items() if n > 1] == []
-    links = [a for a in page.xpath("//a/@href") if not a.startswith("http")]
+    links = [t for t in _targets([made["leaves"], made["front"], made["back"]])
+             if t and not t.startswith("http")]
     assert len(links) > 10
-    assert [a for a in links if not a.startswith("#") or a[1:] not in ids] == []
+    assert [t for t in links if not t.startswith("#") or t[1:] not in ids] == []
 
 
 def test_the_ids_stand_on_their_own_leaves():
-    page = _made()
-    at = {i: d.get("id") for d in page.xpath("//div[contains(@class,'leaf')]")
-          for i in d.xpath(".//@id")}
-    assert (at["chI"], at["chI.1"], at["chI.2"]) == ("leaf-1-044", "leaf-1-044", "leaf-1-045")
-    assert at["note-1-045-1"] == "leaf-1-045"
-    assert at["fig-1-046-001"] == at["plate-I"] == "leaf-1-046"
+    at = {i: x["ref"] for x in _made()["leaves"] for i in x["ids"]}
+    assert (at["chI"], at["chI.1"], at["chI.2"]) == ("1-044", "1-044", "1-045")
+    assert at["note-1-045-1"] == "1-045"
+    assert at["fig-1-046-001"] == at["plate-I"] == "1-046"
 
 
 def test_a_running_head_is_where_the_print_has_one():
-    page = _made()
-    heads = page.xpath("//div[contains(@class,'head-') and not(ancestor::*[contains(@class,"
-                       "'plate')])]")
-    assert [h.text_content() for h in heads] == ["I. Of names", "OF THE SPIRITS.", "17"]
+    made = _made()
+    assert _leaf(made, "1-044")["over"] == []
+    assert [h["words"] for h in _leaf(made, "1-045")["over"]] == [
+        "I. Of names", "OF THE SPIRITS.", "17"]
 
 
 def test_an_annotation_is_whole_at_the_back_and_marked_once():
-    page = _made()
-    marks = page.xpath("//*[@class='mark']/a")
-    assert [(m.get("href"), m.text_content()) for m in marks] == [
-        ("#notice.souls", "◆ Notice: Souls")]
-    assert marks[0].xpath("ancestor::div[contains(@class,'leaf')]/@id") == ["leaf-1-044"]
-    assert "At length." in page.get_element_by_id("notice.souls").text_content()
+    made = _made()
+    assert [(x["ref"], x["marks"]["said"]) for x in made["leaves"] if x.get("marks")] == [
+        ("1-044", [["Notice: Souls", "#notice.souls"]])]
+    whole, = [n for n in _own(made) if n.get("id") == "notice.souls"]
+    assert "At length." in _all(whole)
 
 
-def test_a_mark_names_the_page_once_it_is_known():
-    doc = _doc(' ana="#supplement.war"')
-    assert book.first_back(doc) == "notice.souls"
-    page = _made(doc, pages={"notice.souls": 9, "supplement.war": 11})
-    assert page.xpath("//*[@class='mark']/a")[0].text_content() == "◆ Supplement: War, p. 20"
+def test_a_printed_list_is_set_and_not_its_scan():
+    doc = _doc()
+    front = doc.find(f"{back.T}text/{back.T}front")
+    front[-1].insert(0, etree.fromstring(
+        f'<pb xmlns="{back.TEI_NS}" xml:id="leaf-1-007" type="apparatus" n="v"/>'))
+    leaf = _leaf(_made(doc), "1-007")
+    assert leaf["kind"] == "list" and "picture" not in leaf
+    assert "Of the spirits" in [said(runs) for r in leaf["body"] for _, runs in r["cells"]]
 
 
 def test_a_misprint_is_listed_at_the_back_by_page():
-    page = _made()
-    row, = page.get_element_by_id("misprints").xpath(".//li")
-    assert " ".join(row.text_content().split()) == "p. 17: spririts, for spirits"
-    assert row.xpath(".//a/@href") == ["#leaf-1-045"]
+    made = _made()
+    row, = [n for n in _nodes(made["back"][-1]["parts"][0]["node"]) if n["t"] == "li"]
+    assert " ".join(_all(row).split()) == "p. 17: spririts, for spirits"
+    assert [t for t in _targets(row) if t] == ["#leaf-1-045"]
 
 
 def test_the_back_pages_are_numbered_on_from_the_last():
-    said = etree.tostring(_made(), encoding="unicode", method="html")
-    assert 'symbols: "18" "19" "20"' in said
+    assert _made()["after"] == 18
+
+
+def test_each_kind_of_back_matter_has_its_name_over_it():
+    assert [(g["kind"], g["over"]) for g in _made()["back"]][:2] == [
+        ("annotations", "Notices and supplements"), ("entities", "Encyclopedia")]
 
 
 def test_who_made_it_stands_in_front_and_in_what_face():
-    page = _made()
-    colophon = page.get_element_by_id("colophon").text_content()
-    assert "Brill" in colophon and "Charis" not in colophon
-    assert "Waldemar Bogoras" in page.get_element_by_id("title").text_content()
+    title, colophon = _made()["front"]
+    said_ = _all(colophon["parts"][0]["node"])
+    assert "Brill" in said_ and "Charis" not in said_
+    assert "Waldemar Bogoras" in _all(title["parts"][0]["node"])
+
+
+def test_the_file_says_what_it_is():
+    about = _made()["about"]
+    assert (about["title"], about["author"]) == ("The Chukchee", "Waldemar Bogoras")
+    assert about["lang"] == "en" and about["description"]
+
+
+def test_a_bookmark_stands_on_the_page_it_names():
+    made = _made()
+    assert _leaf(made, "1-044")["starts"] == [[1, "I. Of names"], [2, "Of the people"]]
+    assert _leaf(made, "1-045")["starts"] == [[2, "Of the spirits"]]
+    first = made["back"][0]["parts"][0]
+    assert first["starts"] == [[1, "Notices and supplements"], [2, "Souls"]]
+    assert [p["starts"] for g in made["front"] for p in g["parts"]] == [
+        [[1, "Title page"]], [[1, "Colophon"]]]
+
+
+def test_a_links_colour_is_the_epubs():
+    colours = _made()["colours"]
+    assert colours["people"] == "#076b28" and colours["word"] == "#b8104e"
+    assert colours["a"] == "#076b28" and "xref" not in colours
 
 
 def test_the_document_given_is_left_as_it_was():
@@ -141,16 +199,39 @@ def test_the_labels_are_the_prints_own_numbers():
         ("leaf-1-047", "1-047"), ("leaf-1-048", "1-048"), ("notice.souls", "18")]
 
 
-def test_every_page_with_a_label_or_a_bookmark_is_asked_for():
-    asked = set(_made().xpath("//nav[@class='wanted']/a/@href"))
-    assert {f"#{i}" for i, _ in book.labels(_doc())} <= asked
-    assert {f"#{i}" for _, _, i in book.contents(_doc())} <= asked
-
-
 def test_the_contents_are_the_books_and_then_the_back():
     rows = book.contents(_doc())
-    assert rows[:4] == [(1, "Title page", "title"), (1, "Colophon", "colophon"),
-                        (1, "I. Of names", "chI"), (2, "Of the people", "chI.1")]
+    assert rows[:5] == [(1, "Title page", "title"), (1, "Colophon", "colophon"),
+                        (1, "Contents", "contents"), (1, "I. Of names", "chI"),
+                        (2, "Of the people", "chI.1")]
     assert (1, "Notices and supplements", "notice.souls") in rows
     assert (2, "Persons", "entities-person") in rows
     assert rows[-1] == (1, "Misprints", "misprints")
+
+
+def test_a_printed_list_the_contents_leave_out_has_its_bookmark():
+    doc = _doc()
+    front = doc.find(f"{back.T}text/{back.T}front")
+    front[-1].insert(0, etree.fromstring(
+        f'<pb xmlns="{back.TEI_NS}" xml:id="leaf-1-007" type="apparatus" n="v"/>'))
+    assert book.contents(doc)[2:4] == [(1, "Contents", "contents"), (1, "I. Of names", "chI")]
+
+
+def test_every_page_with_words_is_held_to_them():
+    made = _made()
+    at = {f"leaf-{x['ref']}": 2 + i for i, x in enumerate(made["leaves"])} | {
+        "title": 0, "colophon": 1}
+    n = 2 + len(made["leaves"])
+    for group in made["back"]:
+        for part in group["parts"]:
+            at[part["id"]] = n
+            n += 2
+    held = {h.name: h for h in book.held(_doc(), made, LEAVES, SHOWN, at, n)}
+    assert (held["1-044"].first, held["1-044"].last) == (3, 4)
+    assert held["1-044"].words == ["I. — NAMES.", "See Pavlutsky’s aˊñqᴀ.¹"]
+    assert held["1-046"].words == ["Fig. 1. A camp."]
+    assert "Waldemar Bogoras" in held["title"].words
+    souls = held["notice.souls"]
+    assert (souls.last - souls.first, souls.over) == (2, "Notices and supplements")
+    assert "Souls" in souls.words and any("At length." in w for w in souls.words)
+    assert held["misprints"].last == n

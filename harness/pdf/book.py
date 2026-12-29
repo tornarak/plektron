@@ -1,29 +1,23 @@
-"""The book as one HTML document: a title page, every leaf in its order, and the edition's
-own pages after the last.
+"""The book as `book.typ` is given it: a title page, every leaf in its order, and the
+edition's own pages after the last. What those hold is the EPUB's to say (`harness/epub/`).
 
-**One document, so that every link in it lands**: the back matter is the EPUB's
-(`harness/epub/`), whose parts are here all given one file's name.
-
-**Imports no store**: it is given the joined TEI, the printed lines and the pictures'
-addresses.
+**Imports no store**: it is given the joined TEI, the printed lines and the pictures' files.
 """
 from __future__ import annotations
 
 import copy
 import re
 from collections.abc import Callable
-from html import escape
 from itertools import groupby
 from pathlib import Path
-
-from lxml import etree
 
 from ..epub import back, package, xhtml
 from ..epub.back import _make
 from ..epub.xhtml import Part, name_of, plain
 from ..ns import TEI_NS, XML_ID
-from . import sheet
-from .place import head_line, place
+from . import lists, own, sheet
+from .place import head_line, place, printed
+from .press import Held
 from .sheet import Head, Mark, Shown
 from .stream import Text
 
@@ -33,10 +27,14 @@ FACES = ("Set in the Brill typeface (brill.com/brill-typeface), which may be use
          "leave where nothing is sold. This file is for its maker’s own use, and is not to be "
          "sold or handed out. Each page holds what the printed page holds, line for line; what "
          "is the edition’s own stands after the last of them.")
-#: What a kind of part stands under in the bookmarks, and over its pages.
-_GROUPS = {"notice": "Notices and supplements", "supplement": "Notices and supplements",
-           "entities": "Encyclopedia", "lexicon": "Lexicon", "index": "Index of places",
-           "misprints": "Misprints"}
+#: What a kind of part is set as, and what stands over its pages and them in the bookmarks.
+_GROUPS = {"notice": ("annotations", "Notices and supplements"),
+           "supplement": ("annotations", "Notices and supplements"),
+           "entities": ("entities", "Encyclopedia"), "lexicon": ("lexicon", "Lexicon"),
+           "index": ("index", "Index of places"), "misprints": ("misprints", "Misprints")}
+#: The most a picture may fill, in points. An entry's stands in one of two columns.
+_ROOM = {"entities": (206, 120)}
+_WHOLE = (428, 420)
 
 
 class _Leaves:
@@ -175,12 +173,17 @@ def contents(doc) -> list[tuple[int, str, str]]:
     """The bookmarks: `(level, name, id)`."""
     leaves = _Leaves(doc)
     held = {i for ids in leaves.ids.values() for i in ids}
+    names = _names(doc)
+    # The Contents names neither itself nor the lists printed before the text.
+    unnamed = [(1, _words(div.find(_T + "head")), div.get(XML_ID))
+               for div in doc.iterfind(f"{_T}text/{_T}front/{_T}div")
+               if div.get("type") in lists.KINDS and div.get(XML_ID) not in names]
     out = [(1, "Title page", "title"), (1, "Colophon", "colophon"),
-           *((depth, name, ident) for ident, (depth, name) in _names(doc).items()
-             if ident in held)]
+           *(row for row in unnamed if row[2] in held),
+           *((depth, name, ident) for ident, (depth, name) in names.items() if ident in held)]
     group = ""
     for part in _back(copy.deepcopy(doc), leaves):
-        over, ident = _GROUPS[part.kind], part.el.get(XML_ID)
+        over, ident = _GROUPS[part.kind][1], part.el.get(XML_ID)
         if over != group:
             out.append((1, over, ident))
             group = over
@@ -214,7 +217,7 @@ def _heads(leaves: _Leaves, names: dict[str, tuple[int, str]], doc) -> dict[str,
     return out
 
 
-def _marks(doc, leaves: _Leaves, number: Callable[[str], int | None]) -> dict[str, list[Mark]]:
+def _marks(doc, leaves: _Leaves) -> dict[str, list[Mark]]:
     """Each annotation, on the first leaf of the narrowest thing it is attached to."""
     out: dict[str, list[Mark]] = {}
     for div in doc.iter(_T + "div"):
@@ -223,101 +226,103 @@ def _marks(doc, leaves: _Leaves, number: Callable[[str], int | None]) -> dict[st
             deepest = max(depth for depth, _ in leaves.ana[ident])
             ref = next(r for depth, r in leaves.ana[ident] if depth == deepest)
             title = f"{div.get('type').capitalize()}: {_words(div.find(_T + 'head'))}"
-            out.setdefault(ref, []).append(Mark(title, ident, number(ident)))
+            out.setdefault(ref, []).append(Mark(title, ident))
     return out
 
 
-def _own(part: Part, places: xhtml.Places, picture: Callable[[str], str]) -> str:
-    """One of the edition's own pages, as the EPUB sets it."""
+def _own(part: Part, places: xhtml.Places, picture: own.Picture) -> dict:
+    """One of the edition's own pages, as the EPUB has it."""
     urls = {xhtml.picture_name(g.get("url")): g.get("url") for g in part.el.iter(_T + "graphic")}
     body = xhtml.render(part, places).find(f"{{{xhtml.XHTML}}}body")
-    for el in body.iter(etree.Element):
-        el.tag = etree.QName(el).localname
-        for k in [k for k in el.attrib if k.startswith("{")]:
-            del el.attrib[k]
-        if el.tag == "img":
-            el.set("src", picture(urls[el.get("src")]))
-    etree.cleanup_namespaces(body)
-    said = "".join(etree.tostring(k, encoding="unicode", method="html") for k in body)
-    return re.sub(r' xmlns(:\w+)?="[^"]*"', "", said)
+    return own.node(body, lambda src: picture(urls[src]), _ROOM.get(part.kind, _WHOLE))
 
 
-def _styles(after: int, before: int) -> str:
-    """The stylesheets. **The EPUB's holds for the edition's own pages only**, and Chromium
-    counts a file's pages from one whatever it is told, so the numbers after the last leaf
-    are a list of their own."""
-    epub = (_HERE.parent / "epub" / xhtml.CSS).read_text(encoding="utf-8")
-    epub = re.sub(r"@font-face\s*\{[^}]*\}", "", epub)
-    numbers = " ".join(f'"{n}"' for n in range(after, after + 3000))
-    pages = "".join(
-        f'@page {kind} {{ size: 612pt 846pt; margin: 88pt 92pt 72pt; '
-        f'@top-center {{ content: "{words.upper()}."; {_OVER} font-size: 9pt; }} '
-        f'@top-right {{ content: counter(page, folio); {_OVER} font-size: 12pt; }} }}\n'
-        f".own.{kind} {{ page: {kind}; }}\n" for kind, words in _PAGES.items())
-    return (f"{(_HERE / 'pdf.css').read_text(encoding='utf-8')}\n.own {{\n{epub}\n}}\n"
-            f"@counter-style folio {{ system: fixed {before + 1}; symbols: {numbers}; }}\n{pages}"
-            f"{(_HERE / 'own.css').read_text(encoding='utf-8')}")
+def _colours() -> dict[str, str]:
+    """`{a link's class: its colour}`, and `a` for any other: the EPUB's, read off its
+    stylesheet. One that takes the text's colour is not there."""
+    css = (_HERE.parent / "epub" / xhtml.CSS).read_text(encoding="utf-8")
+    return {name.strip().removeprefix("a.") or "a": rule[2]
+            for rule in re.finditer(r"^(a[^{}]*)\{ color: (#\w+)", css, re.MULTILINE)
+            for name in rule[1].split(",")}
 
 
-_PAGES = {"annotations": "Notices and supplements", "entities": "Encyclopedia",
-          "lexicon": "Lexicon", "index": "Index of places", "misprints": "Misprints"}
-_OVER = "font-family: Brill; vertical-align: bottom; padding-bottom: 12pt;"
+def _running(book: dict) -> str:
+    return f"{book['filed'].partition(',')[0]}, {book['title']}.".upper()
 
 
 def document(doc, leaves: dict[str, list[dict]], shown: dict[str, list[Shown]],
-             scans: Callable[[str], str], picture: Callable[[str], str],
-             measure: Callable[[str, float], float], address: str, modified: str,
-             pages: dict[str, int] | None = None) -> str:
-    """The book as HTML. `leaves` are each leaf's printed lines and `shown` its pictures and
-    captions; `scans` gives the address of a leaf's scan and `picture` of what a
-    `<graphic>`'s names; `pages` is where in the file the last printing put each id, None
-    the first time. `doc` is left as it was."""
+             scans: Callable[[str], str], picture: own.Picture,
+             measure: Callable[[str, float], float], address: str, modified: str) -> dict:
+    """The book as data. `leaves` are each leaf's printed lines and `shown` its pictures and
+    captions; `scans` gives the file of a leaf's scan and `picture` of what a `<graphic>`'s
+    address names. `doc` is left as it was."""
     text, book, said = Text(doc), package.about(doc), _Leaves(doc)
-    work = copy.deepcopy(doc)
     split = xhtml.split(copy.deepcopy(doc))
-    parts = _back(work, said)
-    after, first = said.number_after(), _first(parts)
-
-    def number(ident: str) -> int | None:
-        return after + pages[ident] - pages[first] if pages and ident in pages else None
-
+    parts = _back(copy.deepcopy(doc), said)
     front = [package.title_page(book, address), package.colophon(book, address, modified, FACES)]
-    marks, heads = _marks(doc, said, number), _heads(said, _names(doc), doc)
-    tops = head_line(leaves)
-    title = f"{book['filed'].partition(',')[0]}, {book['title']}.".upper()
-    out = []
-    for ref in said.order:
-        ids, here = said.ids.get(ref, []), shown.get(ref, [])
+    marks, heads = _marks(doc, said), _heads(said, _names(doc), doc)
+    tops, title = head_line(leaves), _running(book)
+    printed_lists = lists.leaves(doc, said, title)
+    on = {ident: ref for ref, ids in said.ids.items() for ident in ids}
+    starts: dict[str, list] = {}
+    for level, name, ident in contents(doc):
+        starts.setdefault(on.get(ident, ident), []).append([level, name])
+
+    def page(ref: str) -> dict:
+        here = shown.get(ref, [])
         if ref in leaves:
             head = None
             if any((r["zone"] or "").startswith("RunningTitle") for r in leaves[ref]):
                 head = Head(title, *heads[ref], said.n.get(ref, ""))
-            out.append(sheet.leaf(place(ref, leaves[ref], tops[ref], measure), text, head, here,
-                                  marks.get(ref, []), ids))
-        elif said.kind[ref] == "plate" and here:
-            over = (_series(book["series"]), f"Plate {said.plate[ref]}." if ref in said.plate
-                    else "", f"{book['title']}.")
-            out.append(sheet.plate(ref, text, here, over, ids))
-        elif said.kind[ref] == "blank":
-            out.append(sheet.blank(ref, ids))
-        else:
-            out.append(sheet.scan(ref, scans(ref), ids))
+            return sheet.leaf(place(ref, leaves[ref], tops[ref], measure), text, head, here,
+                              marks.get(ref, []))
+        if said.kind[ref] == "plate" and here:
+            return sheet.plate(text, ref, here, (
+                _series(book["series"]),
+                f"Plate {said.plate[ref]}." if ref in said.plate else "", f"{book['title']}."))
+        if ref in printed_lists:
+            return printed_lists[ref].page
+        if said.kind[ref] == "blank":
+            return {"kind": "blank"}
+        return {"kind": "scan", "picture": scans(ref)}
 
     for part in [*front, *split, *parts]:
         part.name = "book"
     places = xhtml.Places([*front, *split, *parts], doc)
-    # Chromium says where an id fell only if a link points at it.
-    wanted = "".join(f'<a href="#{escape(i)}"></a>' for i in dict.fromkeys(
-        [i for i, _ in labels(doc)] + [i for _, _, i in contents(doc)]))
-    own = {"notice": "annotations", "supplement": "annotations"}
-    sections = lambda some: "".join(
-        f'<section class="own {kind}">{"".join(_own(p, places, picture) for p in run)}</section>\n'
-        for kind, run in groupby(some, lambda p: own.get(p.kind, p.kind)))
-    return (f'<!doctype html>\n<html lang="{book["lang"]}"><head><meta charset="utf-8">'
-            f"<title>{escape(book['title'])}</title><style>{_styles(after, pages[first] if pages else 0)}</style></head>\n"
-            f'<body>{sections(front).replace(">", f"><nav class=\"wanted\">{wanted}</nav>", 1)}'
-            f"{''.join(out)}{sections(parts)}"
-            f"<script>{sheet.FIT}</script></body></html>\n")
+
+    def group(kind: str, over: str, some) -> dict:
+        return {"kind": kind, "over": over, "parts": [
+            {"id": p.el.get(XML_ID), "node": _own(p, places, picture),
+             "starts": starts.get(p.el.get(XML_ID), [])} for p in some]}
+    return {
+        "about": {"title": book["title"], "author": book["author"], "lang": book["lang"],
+                  "description": ". ".join(filter(None, (
+                      book["sub"], book["series"], book["imprint"]))), "modified": modified},
+        "colours": _colours(), "after": said.number_after(),
+        "front": [group(p.el.get(XML_ID), "", [p]) for p in front],
+        "leaves": [{"ref": ref, "ids": said.ids.get(ref, []), "starts": starts.get(ref, [])} | page(ref) for ref in said.order],
+        "back": [group(*of, some) for of, some in groupby(parts, lambda p: _GROUPS[p.kind])]}
+
+
+def held(doc, made: dict, leaves: dict[str, list[dict]], shown: dict[str, list[Shown]],
+         pages: dict[str, int], count: int) -> list[Held]:
+    """What each page must read back as. **A leaf's words are the printed lines and the
+    captions it was made from**, not what `document` made of them. `pages` is where each leaf
+    and each of the edition's own pages starts, and `count` how many there are."""
+    in_lists = lists.leaves(doc, _Leaves(doc), _running(package.about(doc)))
+    out = []
+    for leaf in made["leaves"]:
+        ref, at = leaf["ref"], pages[f"leaf-{leaf['ref']}"]
+        out.append(Held(ref, at, at + 1, in_lists[ref].words if ref in in_lists else [
+            *(r["text"] for r in printed(leaves.get(ref, []))),
+            *(w for s in shown.get(ref, []) if not s.picture for w in s.words)]))
+    ends = sorted([*pages.values(), count])
+    for group in [*made["front"], *made["back"]]:
+        for part in group["parts"]:
+            ident = part["id"]
+            last = next(n for n in ends if n > pages[ident])
+            out.append(Held(ident, pages[ident], last, own.words(part["node"]), group["over"]))
+    return out
 
 
 def _series(words: str) -> str:

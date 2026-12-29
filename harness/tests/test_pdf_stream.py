@@ -131,6 +131,12 @@ def test_a_caption_is_apart_from_the_text_and_keeps_its_links():
     assert t.caption("1-044", "Fig. 1. A Keˊlᴇ.")[-2].cls == "word"
 
 
+def test_a_captions_line_said_twice_takes_its_own_place():
+    t = _leaf('<figure><figDesc>a, Knife; b, <foreign corresp="#word-x">x</foreign>. a, Knife; '
+              'b, x.</figDesc></figure>')
+    assert [t.caption("1-044", "a, Knife; b, x.")[-2].cls for _ in "ab"] == ["word", ""]
+
+
 def test_every_printed_line_is_in_the_book():
     root = REPO / "jesup/bogoras-chukchi"
     if not (root / "tei/book.xml").exists():

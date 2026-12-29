@@ -74,6 +74,15 @@ def register(cli):
                "not written, nor is one where it is not installed, and either exits 1")
     opt(p, "--out", metavar="FILE", help="where to write it [tei/STEM.epub]")
 
+    p = action(g, "pdf", run_pdf,
+               help="make the text's PDF, tei/STEM.pdf, out of the joined book (`tei book`): "
+               "the printed book page for page and line for line, its links, and the "
+               "edition's own pages after its last. Only a text whose project.json says "
+               "`pdf`, and the site offers none. It is read back, and a file that lost a "
+               "letter or has a link that lands nowhere is not written: exit 1, as where "
+               "the Brill typeface is not installed")
+    opt(p, "--out", metavar="FILE", help="where to write it [tei/STEM.pdf]")
+
     p = action(g, "runs", run_runs, pageable=False,
                help="the page-runs the reading view serves as one document "
                "instead of a leaf at a time — the printed Contents, List of "
@@ -201,6 +210,29 @@ def run_epub(a) -> int:
         print(f"{counts['megabytes']} MB, and it is meant to stay under {package.MEANT}: "
               "`SIDE`, `ENTRY_SIDE` and `QUALITY` in harness/epub/package.py set the "
               "pictures' size", file=sys.stderr)
+    return 0
+
+
+def run_pdf(a) -> int:
+    from pathlib import Path
+
+    from ..atomic import write_atomic
+    from ..layout import stem
+    from ..pdf.make import make
+    path = Path(a.out) if a.out else a.root / "tei" / f"{stem(a.root)}.pdf"
+    try:
+        with progress("making") as tick:
+            data, counts, left, tight = make(a.root, tick)
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        return 1
+    write_atomic(path, data)
+    out(a, {"file": str(path), **counts}, name="pdf")
+    if tight:
+        out(a, [{"page": leaf, "ems": by, "line": words} for leaf, by, words in tight],
+            name="tight", heading=True)
+    if left:
+        out(a, left, name="left", heading=True)
     return 0
 
 

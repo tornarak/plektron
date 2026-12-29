@@ -12,6 +12,7 @@ import re
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
+from itertools import pairwise
 from statistics import mean, median
 
 #: The scan is 300 dpi. Down the page a little more, or the dot under a `g̣` hangs over the
@@ -64,8 +65,13 @@ def head_line(pages: dict[str, list[dict]]) -> dict[str, float]:
     parts: dict[str, list[float]] = {}
     for ref, y in said.items():
         parts.setdefault(ref[0], []).append(y)
-    return {ref: said[ref] if ref in said else median(parts.get(ref[0]) or said.values())
-            for ref in pages}
+
+    def guess(ref: str) -> float:
+        if near := parts.get(ref[0]) or list(said.values()):
+            return median(near)
+        # A book with none: a line above the first.
+        return min(map(_baseline, pages[ref]), default=0) - 60
+    return {ref: said[ref] if ref in said else guess(ref) for ref in pages}
 
 
 def _together(values, gap: float) -> dict[float, float]:
@@ -96,7 +102,7 @@ def _even(rows: list[list[dict]], kinds: dict[int, str]) -> list[float]:
     """Each row's baseline, put on the straight line that fits its paragraph's best."""
     ys = [mean(map(_baseline, row)) for row in rows]
     sorts = [kinds[id(row[0])] for row in rows]
-    steps = [b - a for a, b in zip(ys, ys[1:])]
+    steps = [b - a for a, b in pairwise(ys)]
     i = 0
     while i < len(rows):
         near = [s for k, s in enumerate(steps[i:i + 5], i) if sorts[k + 1] == sorts[i]]
@@ -113,13 +119,19 @@ def _even(rows: list[list[dict]], kinds: dict[int, str]) -> list[float]:
     return ys
 
 
+def printed(recs: list[dict]) -> list[dict]:
+    """The lines a page is set from: not its running head, nor the printer's marks at the
+    foot, but for the number a chapter's first page has there."""
+    return [r for r in recs if r["text"].strip() and (
+        _zone(r, "Main") or _zone(r, "MarginText") or
+        _zone(r, "QuireMarks") and re.fullmatch(r"\[\d+\]", r["text"].strip()))]
+
+
 def place(ref: str, recs: list[dict], top: float,
           measure: Callable[[str, float], float]) -> Leaf:
     """`recs` on the page. `top` is the running head's baseline in the scan, and
     `measure(words, size)` the width the font gives them."""
-    body = [r for r in recs if r["text"].strip() and (
-        _zone(r, "Main") or _zone(r, "MarginText") or
-        _zone(r, "QuireMarks") and re.fullmatch(r"\[\d+\]", r["text"].strip()))]
+    body = printed(recs)
     lefts = _together([r["hpos"] for r in body], _EDGE)
     rights = _together([r["hpos"] + r["width"] for r in body], _EDGE)
 
@@ -147,7 +159,7 @@ def place(ref: str, recs: list[dict], top: float,
             rows[-1].append(r)
         else:
             rows.append([r])
-    at = {id(r): px for row, px in zip(rows, _even(rows, kinds)) for r in row}
+    at = {id(r): px for row, px in zip(rows, _even(rows, kinds), strict=True) for r in row}
 
     ends = Counter(edges(r)[1] for r in body)
     full = {id(r): kinds[id(r)] in ("body", "table", "note") and

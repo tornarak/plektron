@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import statistics
+from itertools import pairwise
 
 import pytest
 
@@ -33,7 +34,7 @@ def test_a_skewed_page_comes_out_straight():
             for i, w in enumerate(wobble)]
     leaf = _place(recs)
     assert len({line.x for line in leaf.lines}) == len({line.width for line in leaf.lines}) == 1
-    steps = [b.y - a.y for a, b in zip(leaf.lines, leaf.lines[1:])]
+    steps = [b.y - a.y for a, b in pairwise(leaf.lines)]
     assert max(steps) - min(steps) < .01
     assert statistics.mean(steps) == pytest.approx(60 * .2508, abs=.1)
 
@@ -117,6 +118,11 @@ def test_a_page_with_no_running_head_stands_where_its_part_does():
     pages |= {"2-004": _page(), "1-044": [_rec("9", 367, 400, 640, "RunningTitleZone")]}
     tops = head_line(pages)
     assert (tops["2-001"], tops["2-004"], tops["1-044"]) == (510, 518, 640)
+
+
+def test_a_book_with_no_running_heads_starts_where_its_lines_do():
+    assert head_line({"1-044": _page(y0=640), "1-045": _page(y0=700)}) == \
+        {"1-044": 580, "1-045": 640}
 
 
 def test_the_running_head_is_at_its_height():

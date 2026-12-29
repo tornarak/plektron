@@ -1,37 +1,76 @@
-"""The document printed, numbered and read back (`harness/pdf/press.py`)."""
+"""The book set by Typst, numbered and read back (`harness/pdf/press.py`, `book.typ`)."""
 from __future__ import annotations
 
-import shutil
+import copy
 import subprocess
-from functools import cache
-from pathlib import Path
 
 import pymupdf
 import pytest
+from PIL import Image
 
 from harness.epub.make import Unequipped
-from harness.pdf import press, sheet
-from harness.web import mapshots
+from harness.pdf import press
+from harness.pdf.press import Held
 
-REPO = Path(__file__).resolve().parents[2]
+COLOURS = {"a": "#076b28", "people": "#076b28", "word": "#b8104e"}
 
 
-@cache
-def _printed(words: str, more: str = "") -> tuple[bytes, list]:
-    if not any(map(shutil.which, mapshots.BROWSERS)):
-        pytest.skip("no Chromium here")
+def _run(words, to="", cls="", face=""):
+    return [to, cls, [[words, face]]]
+
+
+def _line(words, y=200, how="full", w=380, runs=None) -> dict:
+    return {"x": 116, "y": y, "w": w, "size": 13.6, "how": how, "kind": "body",
+            "runs": runs or [_run(words)]}
+
+
+def _leaf(ref, *lines, **more) -> dict:
+    return {"ref": ref, "kind": "text", "ids": [], "starts": [], "over": [],
+            "left": 116, "right": 496, "rule": None, "shown": [], "marks": None,
+            "lines": list(lines)} | more
+
+
+def _el(t, *k, c=(), **more) -> dict:
+    return {"t": t, "c": list(c), "k": list(k)} | more
+
+
+def _group(kind, over, *nodes) -> dict:
+    return {"kind": kind, "over": over, "parts": [{"id": n["id"], "node": n, "starts": s} for n, s in nodes]}
+
+
+def _book(*leaves, back=(), after=18) -> dict:
+    title = _el("section", _el("h1", "The Chukchee"), _el("p", "Waldemar Bogoras", c=["author"]),
+                c=["title"], id="title")
+    colophon = _el("section", _el("h1", "Colophon"), _el("p", "Set in Brill."),
+                   c=["colophon"], id="colophon")
+    return {"about": {"title": "The Chukchee", "author": "Waldemar Bogoras", "lang": "en",
+                      "description": "Memoirs", "modified": "2026-12-27T10:00:00Z"},
+            "colours": COLOURS, "after": after, "leaves": list(leaves), "back": list(back),
+            "front": [_group("title", "", (title, [[1, "Title page"]])),
+                      _group("colophon", "", (colophon, [[1, "Colophon"]]))]}
+
+
+@pytest.fixture(scope="module")
+def typeset(tmp_path_factory):
+    pytest.importorskip("typst")
     try:
         press.font()
     except Unequipped:
         pytest.skip("no Brill here")
-    css = (REPO / "harness/pdf/pdf.css").read_text(encoding="utf-8")
-    line = ('<div class="l full" data-w="100" style="left:90pt;top:90pt;font-size:13.6pt">'
-            f"{words}</div>")
-    return press.printed(
-        f'<!doctype html><meta charset="utf-8"><title>x</title><style>{css}</style>'
-        f'<div class="leaf" id="leaf-1-044">{line}<a href="#n">n</a></div>'
-        f'<div class="leaf" id="leaf-1-045"><span class="id" id="n"></span>{more}</div>'
-        f"<script>{sheet.FIT}</script>")
+
+    def made(book, folder=None) -> press.Set:
+        return press.typeset(book, folder or tmp_path_factory.mktemp("book"))
+    return made
+
+
+def _held(made, ref, *words) -> Held:
+    at = made.pages[f"leaf-{ref}"]
+    return Held(ref, at, at + 1, list(words))
+
+
+def _texts(data: bytes) -> list[str]:
+    with pymupdf.open(stream=data) as doc:
+        return [" ".join(p.get_text(flags=0).split()) for p in doc]
 
 
 def _plain(*pages: str) -> bytes:
@@ -41,54 +80,264 @@ def _plain(*pages: str) -> bytes:
     return doc.tobytes()
 
 
-def test_a_dotted_letter_survives():
-    data, _ = _printed("Attɪˊg̣ɪtkɪ")
-    assert press.faults(data, [(0, "1-044", ["Attɪˊg̣ɪtkɪ"])]) == []
+def test_a_dotted_letter_survives(typeset):
+    made = typeset(_book(_leaf("1-044", _line("Attɪˊg̣ɪtkɪ"))))
+    assert press.faults(made.pdf, [_held(made, "1-044", "Attɪˊg̣ɪtkɪ")]) == []
 
 
-def test_a_lost_dot_is_a_fault_that_names_its_page():
-    data, _ = _printed("Attɪˊgɪtkɪ")
-    fault, = press.faults(data, [(0, "1-044", ["Attɪˊg̣ɪtkɪ"])])
+def test_a_lowered_dot_is_read_once_and_stands_as_low_as_the_faces_own(typeset, tmp_path):
+    typst = pytest.importorskip("typst")
+    (tmp_path / "x.typ").write_text('#set page(width: 612pt, height: 200pt, margin: 100pt)\n'
+                                    '#set text(font: "Brill", size: 13.6pt)\nag\u0323a')
+    made = typeset(_book(_leaf("1-044", _line("ag\u0323a", how=""))))
+
+    def lowest(data, page) -> float:
+        """How far under the baseline the ink goes."""
+        with pymupdf.open(stream=data) as doc:
+            base = doc[page].get_text("rawdict")["blocks"][0]["lines"][0]["spans"][0]["origin"][1]
+            pix = doc[page].get_pixmap(dpi=288, colorspace="gray")
+            rows = [y for y in range(pix.height)
+                    if min(pix.samples[y * pix.stride:(y + 1) * pix.stride]) < 128]
+            return rows[-1] / 4 - base
+    assert _texts(made.pdf)[2] == "ag\u0323a"
+    own = typst.compile(tmp_path / "x.typ", font_paths=[press.font().parent])
+    assert lowest(made.pdf, 2) == pytest.approx(lowest(own, 0), abs=.4)
+
+
+def test_a_lost_dot_is_a_fault_that_names_its_page(typeset):
+    made = typeset(_book(_leaf("1-044", _line("Attɪˊgɪtkɪ"))))
+    fault, = press.faults(made.pdf, [_held(made, "1-044", "Attɪˊg̣ɪtkɪ")])
     assert "1-044" in fault and "Attɪˊg̣ɪtkɪ" in fault
 
 
 def test_a_line_on_the_wrong_page_is_a_fault():
     data = _plain("He came.", "He left.")
-    assert press.faults(data, [(0, "1-044", ["He came."]), (1, "1-045", ["He left."])]) == []
-    assert len(press.faults(data, [(1, "1-045", ["He came."])])) == 1
+    assert press.faults(data, [Held("1-044", 0, 1, ["He came."]),
+                               Held("1-045", 1, 2, ["He left."])]) == []
+    assert len(press.faults(data, [Held("1-045", 1, 2, ["He came."])])) == 1
+
+
+def test_a_paragraph_over_a_page_turn_is_read_past_what_stands_over_the_page():
+    data = _plain("LEXICON. 7\nHe came to", "LEXICON. 8\n62 villages.")
+    held = ["He came to 62 villages."]
+    assert press.faults(data, [Held("lexicon", 0, 2, held, "Lexicon")]) == []
+    assert len(press.faults(data, [Held("lexicon", 0, 2, held)])) == 1
 
 
 def test_small_letters_and_line_end_hyphens_read_back_as_the_words():
     data = _plain("stages of devel-opment.")
-    assert press.faults(data, [(0, "1-044", ["STAGES OF DEVEL-", "OPMENT."])]) == []
+    assert press.faults(data, [Held("1-044", 0, 1, ["STAGES OF DEVEL-", "OPMENT."])]) == []
 
 
-def test_lines_drawn_together_are_told():
-    _, tight = _printed("a line of far too many words for the room it is given here")
-    (leaf, by, words), = tight
+def _spans(data, page) -> list[dict]:
+    with pymupdf.open(stream=data) as doc:
+        return [s for b in doc[page].get_text("dict")["blocks"] for ln in b.get("lines", [])
+                for s in ln["spans"] if s["text"].strip()]
+
+
+def test_a_full_line_ends_at_the_measure_and_stands_on_its_baseline(typeset):
+    made = typeset(_book(_leaf("1-044", _line(
+        "He came to the village with all of his reindeer and his dogs", w=400))))
+    spans = _spans(made.pdf, made.pages["leaf-1-044"])
+    assert max(s["bbox"][2] for s in spans) == pytest.approx(516, abs=1.5)
+    assert spans[0]["origin"] == (pytest.approx(116, abs=.1), pytest.approx(200, abs=.1))
+
+
+def test_lines_drawn_together_are_told(typeset):
+    long = "a line of far too many words for the room it is given here, and more"
+    made = typeset(_book(_leaf("1-044", _line(long, w=300)), _leaf("1-045", _line("Attɪˊg̣ɪtkɪ"))))
+    (leaf, by, words), = made.tight
     assert leaf == "1-044" and by < -.02 and words.startswith("a line of")
-    assert _printed("Attɪˊg̣ɪtkɪ")[1] == []
+    with pymupdf.open(stream=made.pdf) as doc:
+        assert len(doc) == 4
 
 
-def test_every_font_in_the_file_is_brill():
-    data, _ = _printed("Attɪˊg̣ɪtkɪ", '<i class="it">Phoca</i>')
-    assert {f.rpartition("+")[2].partition("-")[0] for f in press.fonts(data)} == {"Brill"}
+def test_every_font_in_the_file_is_brill(typeset):
+    made = typeset(_book(_leaf("1-044", _line("", runs=[
+        _run("Attɪˊg̣ɪtkɪ "), _run("Phoca", face="it"), _run("small", face="sc")]))))
+    assert {f.rpartition("+")[2].partition("-")[0] for f in press.fonts(made.pdf)} == {"Brill"}
 
 
-def test_an_id_is_found_on_its_page():
-    data, _ = _printed("x")
-    assert press.where(data, ["n"]) == {"n": 1}
+def test_a_character_brill_has_not_is_refused_on_a_leaf(typeset):
+    with pytest.raises(ValueError, match="1-044.*U\\+3042"):
+        typeset(_book(_leaf("1-044", _line("a \u3042"))))
 
 
-def test_a_link_to_nothing_is_told():
-    # An anchor with no size inside a box that clips: Chromium takes it for the next thing
-    # painted, and where nothing is, makes no place of it.
-    data, _ = _printed("x", '<a href="#z">z</a>')
-    assert press.dead(data) == []
-    leaf = '<div style="position:relative;height:700px;overflow:hidden;break-after:page">'
-    data, _ = press.printed(f'<title>[]</title>{leaf}<a href="#z">z</a><a href="#y">y</a></div>'
-                            f'{leaf}<b id="y">x</b><i style="position:absolute" id="z"></i></div>')
-    assert press.dead(data) == ["z"]
+def test_the_editions_own_words_may_want_another_face(typeset):
+    """The title of a Japanese film, in a notice."""
+    note = _el("section", _el("h1", "Films"), _el("p", "Named \u3042\u3044."), id="notice.films")
+    try:
+        made = typeset(_book(back=[_group("annotations", "Notices", (note, []))]))
+    except ValueError as e:
+        pytest.skip(str(e))
+    assert "Named \u3042\u3044." in _texts(made.pdf)[made.pages["notice.films"]]
+    with pytest.raises(ValueError, match="U\\+0378"):
+        typeset(_book(back=[_group("annotations", "Notices", (
+            _el("section", _el("p", "\u0378"), id="n"), []))]))
+
+
+def test_a_link_to_nothing_is_refused_by_name(typeset):
+    with pytest.raises(ValueError, match="person.x"):
+        typeset(_book(_leaf("1-044", _line("", runs=[_run("He", "#person.x", "people")]))))
+
+
+def test_a_link_leads_to_the_page_its_id_is_on(typeset):
+    made = typeset(_book(
+        _leaf("1-044", _line("", runs=[_run("a word", "#word-x", "word")])),
+        _leaf("1-045", _line("x"), ids=["word-x"])))
+    with pymupdf.open(stream=made.pdf) as doc:
+        link, = doc[made.pages["leaf-1-044"]].get_links()
+        assert link["page"] == made.pages["leaf-1-045"]
+
+
+ENTRY = _el("section", _el("h1", "Lexicon"), *(
+    _el("div", _el("p", _el("b", f"word{i}"), " — ", _el("a", "p. 16", c=["xref"],
+                                                        to="#leaf-1-044"), c=["pages"]),
+        c=["entry"], id=f"word-{i}") for i in range(300)), c=["lexicon"], id="lexicon-1")
+NOTICE = _el("section", _el("h1", "Souls"), _el("p", "At length. ", _el("i", "Quite."),
+                                               " https://example.org/a_b#c [x] $y$"),
+             _el("ul", _el("li", "One"), _el("li", "Two"), c=["list"]), c=["notice"],
+             id="notice.souls")
+
+
+@pytest.fixture(scope="module")
+def whole(typeset):
+    return typeset(_book(
+        _leaf("1-001", kind="blank"), _leaf("1-044", _line("x"), starts=[[1, "I. Names"]],
+              marks={"x": 505, "y": 190, "said": [["Notice: Souls", "#notice.souls"]]}),
+        _leaf("1-045", _line("y"), starts=[[2, "Habitat"]]),
+        back=[_group("annotations", "Notices and supplements",
+                     (NOTICE, [[1, "Notices and supplements"], [2, "Souls"]])),
+              _group("lexicon", "Lexicon", (ENTRY, [[1, "Lexicon"]]))]))
+
+
+def test_the_front_and_the_back_are_whole_and_apart_from_the_leaves(whole):
+    pages = _texts(whole.pdf)
+    assert "The Chukchee" in pages[0] and "Colophon" in pages[1]
+    assert "Colophon" not in pages[0] and "Bogoras" not in pages[1]
+    back = " ".join(pages[whole.pages["notice.souls"]:])
+    assert "https://example.org/a_b#c [x] $y$" in back
+    assert [f"word{i} " in back for i in range(300)] == [True] * 300
+
+
+def test_the_back_pages_are_numbered_on_and_a_mark_names_its_page(whole):
+    pages = _texts(whole.pdf)
+    assert "◇ Notice: Souls, p. 18" in pages[whole.pages["leaf-1-044"]]
+    assert pages[whole.pages["notice.souls"]].startswith("NOTICES AND SUPPLEMENTS. 18")
+    assert "LEXICON. 19" in pages[whole.pages["lexicon-1"]]
+
+
+def test_the_bookmarks_and_the_metadata_are_the_files_own(whole):
+    with pymupdf.open(stream=whole.pdf) as doc:
+        assert [(level, name) for level, name, _ in doc.get_toc()] == [
+            (1, "Title page"), (1, "Colophon"), (1, "I. Names"), (2, "Habitat"),
+            (1, "Notices and supplements"), (2, "Souls"), (1, "Lexicon")]
+        assert [p for _, _, p in doc.get_toc()][2] == whole.pages["leaf-1-044"] + 1
+        assert (doc.metadata["title"], doc.metadata["author"]) == (
+            "The Chukchee", "Waldemar Bogoras")
+        assert "Chrome" not in doc.metadata["creator"]
+
+
+def test_a_page_is_called_what_the_print_calls_it(whole):
+    data = press.numbered(whole.pdf, whole.pages, [
+        ("title", "Title page"), ("colophon", "Colophon"), ("leaf-1-001", "vi"),
+        ("leaf-1-044", "16"), ("leaf-1-045", "17"), ("notice.souls", "18")])
+    with pymupdf.open(stream=data) as doc:
+        assert [doc[i].get_label() for i in range(7)] == [
+            "Title page", "Colophon", "vi", "16", "17", "18", "19"]
+        assert doc.metadata["title"] == "The Chukchee" and len(doc.get_toc()) == 7
+
+
+def _list(**more) -> dict:
+    return {"ref": "1-007", "kind": "list", "list": "contents", "ids": [], "starts": [],
+            "over": [], "title": "CONTENTS.", "foot": "[v]", "body": []} | more
+
+
+def _row(kind, *cells, deep=None) -> dict:
+    return {"row": kind, "deep": deep, "cells": [[c, r] for c, r in cells]}
+
+
+def test_a_linked_word_in_a_list_is_read_back_in_its_place(typeset):
+    row = _row("pic", ("n", [_run("1.")]), ("t", [
+        _run("Village "), _run("Uñiˊsak", "#leaf-1-007", "word"), _run("; Street in it")]),
+        ("p", [_run("29")]))
+    made = typeset(_book(_list(list="illustrations", body=[row], plates=[row])))
+    assert press.faults(made.pdf, [_held(made, "1-007", "Village Uñiˊsak; Street in it")]) == []
+
+
+def _boxes(data, page, word) -> list:
+    with pymupdf.open(stream=data) as doc:
+        return doc[page].search_for(word)
+
+
+def test_what_stands_over_a_page_is_at_its_left_its_middle_and_its_right(typeset):
+    over = [{"at": at, "y": 92, "size": size, "words": words, "face": ""} for at, size, words in (
+        ("left", 12, "306"), ("middle", 9, "BOGORAS"), ("right", 8.5, "Spirits"))]
+    made = typeset(_book(_leaf("1-044", _line("x"), over=over)))
+    at, = _boxes(made.pdf, 2, "306")
+    mid, = _boxes(made.pdf, 2, "BOGORAS")
+    end, = _boxes(made.pdf, 2, "Spirits")
+    assert (at.x0, end.x1) == (pytest.approx(116, abs=1), pytest.approx(496, abs=1))
+    assert (mid.x0 + mid.x1) / 2 == pytest.approx(306, abs=1)
+
+
+def test_the_figures_fill_two_columns(typeset):
+    rows = [_row("pic", ("n", [_run(f"{i}.")]), ("t", [_run(f"Entry{i}x of the list")]),
+                 ("p", [_run(str(i))])) for i in range(60)]
+    made = typeset(_book(_list(list="illustrations", body=rows, plates=rows[:2])))
+    first, last = (_boxes(made.pdf, 2, f"Entry{i}x")[0] for i in (3, 58))
+    assert first.x0 < 200 and last.x0 > 306
+    assert abs(first.y0 - _boxes(made.pdf, 2, "Entry35x")[0].y0) < 80
+
+
+@pytest.mark.parametrize("kind", ["contents", "illustrations"])
+def test_a_long_list_stays_on_its_page_whole(typeset, kind):
+    rows = [_row("top" if kind == "contents" else "pic", ("n", [_run(f"{i}.")]),
+                 ("t", [_run(f"Entry{i} of the list, with a title that has some length to it")]),
+                 ("p", [_run(str(i))]), deep=i % 3) for i in range(70)]
+    made = typeset(_book(_list(list=kind, body=rows, plates=rows[:4])))
+    with pymupdf.open(stream=made.pdf) as doc:
+        assert len(doc) == 3
+        page = doc[2]
+        assert max(b[3] for b in page.get_text("blocks")) < 800
+    assert press.faults(made.pdf, [_held(made, "1-007", *(
+        f"Entry{i} of" for i in range(70)))]) == []
+
+
+def test_a_photograph_goes_in_as_it_is(typeset, tmp_path):
+    Image.effect_noise((400, 200), 60).convert("L").save(tmp_path / "a.jpg", quality=80)
+    size = (tmp_path / "a.jpg").stat().st_size
+    shown = {"picture": "a.jpg", "alt": "", "x": 120, "y": 100, "w": 200, "h": 100, "turn": 0}
+    bare = len(typeset(_book(_leaf("1-044", _line("x")))).pdf)
+    made = typeset(_book(_leaf("1-044", _line("x"), shown=[shown, shown])), tmp_path)
+    assert len(made.pdf) - bare < size * 1.2
+
+
+def test_a_caption_and_a_sideways_picture_stand_in_their_boxes(typeset, tmp_path):
+    Image.new("1", (400, 200)).save(tmp_path / "b.png")
+    turned = {"picture": "b.png", "alt": "", "x": 200, "y": 300, "w": 200, "h": 100, "turn": -90}
+    cap = {"caption": [[_run("Fig. 3. Cake of Brick-")], [_run("Tea. Length, 24 cm.")]],
+           "x": 120, "y": 500, "w": 120, "h": 24, "turn": 0}
+    made = typeset(_book(_leaf("1-044", _line("x"), shown=[turned, cap])), tmp_path)
+    with pymupdf.open(stream=made.pdf) as doc:
+        page = doc[2]
+        at = pymupdf.Rect(page.get_image_info()[0]["bbox"])
+        assert (at.width, at.height) == (pytest.approx(100, abs=1), pytest.approx(200, abs=1))
+        words = page.search_for("Brick")[0]
+        assert 495 < words.y0 < words.y1 < 530
+
+
+def test_a_caption_with_a_list_under_it_keeps_to_its_box(typeset):
+    """Fig. 213: a title, and what is on the figure in two columns."""
+    cap = {"caption": [[_run("Fig. 213. Directions.")],
+                       *([_run(f"wind{i}y (“it is so”)")] for i in range(25))],
+           "x": 116, "y": 400, "w": 380, "h": 160, "turn": 0}
+    made = typeset(_book(_leaf("1-044", _line("x"), shown=[cap])))
+    first, last = (_boxes(made.pdf, 2, f"wind{i}y")[0] for i in (0, 24))
+    assert 395 < first.y0 and last.y1 < 575
+    assert first.x0 < 200 and last.x0 > 290
+    assert made and press.faults(made.pdf, [_held(made, "1-044", *(
+        f"wind{i}y (“it is so”)" for i in range(25)))]) == []
 
 
 def test_no_font_is_refused_by_name(monkeypatch):
@@ -99,24 +348,8 @@ def test_no_font_is_refused_by_name(monkeypatch):
         press.font()
 
 
-def test_no_browser_is_refused_by_name(monkeypatch):
-    monkeypatch.setattr(mapshots.shutil, "which", lambda name: None)
-    with pytest.raises(Unequipped, match="[Cc]hromium"):
-        press.printed("<p>x")
-
-
-def test_the_book_opens_at_a_printed_number():
-    data = press.finish(
-        _plain(*"abcdef"), {"title": 0, "leaf-1-044": 1, "leaf-1-045": 2, "leaf-1-046": 3,
-                            "notice.souls": 4, "chI": 1},
-        [("title", "Title page"), ("leaf-1-044", "306"), ("leaf-1-045", "307"),
-         ("leaf-1-046", "Plate I"), ("notice.souls", "733")],
-        [(1, "Of names", "chI"), (1, "Notices", "notice.souls")],
-        {"title": "The Chukchee", "author": "Waldemar Bogoras"})
-    doc = pymupdf.open(stream=data)
-    assert [doc[i].get_label() for i in range(6)] == \
-        ["Title page", "306", "307", "Plate I", "733", "734"]
-    assert doc.get_page_numbers("307") == [2]
-    assert [row[:3] for row in doc.get_toc()] == [[1, "Of names", 2], [1, "Notices", 5]]
-    assert (doc.metadata["title"], doc.metadata["author"]) == \
-        ("The Chukchee", "Waldemar Bogoras")
+def test_what_is_set_is_left_as_it_was(typeset):
+    book = _book(_leaf("1-044", _line("x")))
+    was = copy.deepcopy(book)
+    typeset(book)
+    assert book == was
