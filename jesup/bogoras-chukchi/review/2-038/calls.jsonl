@@ -12,3 +12,5 @@
 {"action": "zoom", "zoom": 4, "only": "6@35,7@22", "images": 1, "reason": "review: velar r dots in tornirak/tornak"}
 {"action": "zoom", "zoom": 4, "only": "8@14,8@52", "images": 1, "reason": "review: bare r in mira'xpak/mira'xpahit beside dotted torn.ak"}
 {"action": "zoom", "zoom": 4, "only": "13@62", "images": 1, "reason": "review: velar r pair in kIya'r.nar.ak"}
+{"action": "zoom", "zoom": 2, "only": "2,3,7,8,14,15", "images": 3, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[2, 414, 557, 2196, 644], [3, 312, 606, 2196, 691], [7, 320, 2234, 2198, 2307], [8, 320, 2279, 2194, 2356], [14, 320, 2557, 2196, 2632], [15, 321, 2594, 2198, 2681]], "reason": "full reading: marks in the native words"}
+{"action": "zoom", "zoom": 2, "only": "12,13,16,18,19", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[12, 321, 2465, 2198, 2538], [13, 323, 2514, 2198, 2589], [16, 320, 2645, 2200, 2728], [18, 421, 2733, 2204, 2820], [19, 321, 2784, 2200, 2867]], "reason": "full reading: marks in the native words"}

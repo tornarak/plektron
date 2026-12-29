@@ -2,3 +2,4 @@
 {"action": "zoom", "zoom": 2, "only": "31@0", "images": 1, "reason": "stray mark before 'tribute' - check if ink or artifact"}
 {"action": "zoom", "zoom": 4, "only": "8@65,13@30", "images": 1, "reason": "check final letter of surname: Sivtzov/Sivtzoy and Vinogradov/Vinogradoy"}
 {"action": "zoom", "zoom": 2, "only": "5@80", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["3-194", 4, 1320, 702, 1516, 779, 4]], "labels": ["4@46"]}

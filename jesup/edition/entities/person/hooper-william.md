@@ -12,10 +12,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| W. H. Hooper | | yes | |
-| Hooper | | no | also the work, [[source:hooper-1853]] |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| W. H. Hooper | | yes | | | |
+| Hooper | | no | also the work, [[source:hooper-1853]] | | |
+| W. Hooper | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 2, "only": "42@0,33@90", "images": 1, "reason": "confirm footnote marker superscript shape at opener and body reference"}
 {"action": "zoom", "zoom": 2, "only": "37@80", "images": 1, "reason": "loanword mark check"}
 {"action": "zoom", "zoom": 4, "only": "37@80", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "37", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[37, 410, 2661, 2284, 2744]], "reason": "accent on versa: circumflex or acute"}

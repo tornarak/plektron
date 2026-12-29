@@ -24,6 +24,9 @@ with and the one you end on (`then`). Read the whole file: it is long, and comes
 one plain `uv run harness …` command at a time from the repo's root, `--root` as your prompt
 spells it. A native word stands as its key, `{ke'let}`, and is written so in a command.
 
+**Anything else that is plainly wrong in a line you read, file too**: a slip, a stray comma, a
+missing word. Do not go looking for it.
+
 One issue for one fault, on the fewest words that show it, as the line has them. `--says` is for
 whoever settles it without having seen the list. A line that does not decide it: `text show
 PP-NNN`, or `text grep` for the word elsewhere.

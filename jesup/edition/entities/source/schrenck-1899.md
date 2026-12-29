@@ -11,11 +11,14 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Schrenck | | no | |
-| Schrenck, II | | yes | |
-| Schrenck II | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Schrenck | | no | | | |
+| Schrenck, II | | yes | | | |
+| Schrenck II | | yes | | | |
+| Die Völker des Amur Landes | de | yes | | model:claude-opus-5-6/reads | mz |
+| Völker des Amur Landes | de | yes | | model:claude-opus-5-6/reads | mz |
+| Reisen und Forschungen im Amur-Lande | de | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

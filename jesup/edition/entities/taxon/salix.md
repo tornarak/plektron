@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| willow | en | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| willow | en | yes | | | |
+| willows | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

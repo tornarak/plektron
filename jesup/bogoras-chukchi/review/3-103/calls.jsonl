@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 4, "only": "39@45", "images": 1, "reason": "check odd mark on 'appreciate' - grave-looking accent on initial a, likely printer's error/broken type"}
 {"action": "zoom", "zoom": 2, "only": "3@90", "images": 1, "reason": "check line-final comma after 'daily fare' - draft lacks it, verify against print"}
 {"action": "zoom", "zoom": 2, "only": "8@94,24@19", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["3-103", 8, 1262, 893, 1534, 980, 4], ["3-103", 33, 1637, 2396, 1798, 2478, 4]], "labels": ["8@55", "33@75"]}

@@ -14,11 +14,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Erignathus barbatus | | yes | |
-| thong-seal | | yes | |
-| ground-seal | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Erignathus barbatus | | yes | | | |
+| thong-seal | | yes | | | |
+| ground-seal | | yes | | | |
+| thong-seals | en | once | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

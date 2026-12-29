@@ -1,3 +1,4 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "13@46,31@0,23@75", "images": 1, "reason": "line13: footnote marker after 'armor,' keyed as '!' in draft, check for superscript digit; line31: footnote opener digit, check superscript vs ASCII; line23: 'Ka/ka' name, check mark type (apostrophe/prime vs slash)"}
 {"action": "sheets", "only": "9-11,17-19,25,27-29", "images": 1}
+{"action": "blind", "images": 1, "boxes": [["1-208", 25, 1370, 2757, 1605, 2858, 4]], "labels": ["25@92"]}

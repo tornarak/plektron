@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "4@60", "images": 1, "reason": "check Fig 209 locant: digit 6 vs italic letter b"}
 {"action": "zoom", "zoom": 2, "only": "4@30", "images": 1, "reason": "check Fig 209 locant letters a, b"}
 {"action": "zoom", "zoom": 2, "only": "17@40", "images": 1, "reason": "wich spelling"}
+{"action": "blind", "images": 1, "boxes": [["2-024", 17, 1018, 1476, 1266, 1567, 4]], "labels": ["17@55"]}

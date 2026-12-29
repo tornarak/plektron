@@ -3,3 +3,5 @@
 {"action": "zoom", "zoom": 2, "only": "20@60,20@90", "images": 1, "reason": "check '(Fig. 187, 6)' — is that digit 6 or italic letter b, matching the pattern in line 33"}
 {"action": "zoom", "zoom": 2, "only": "20@0,20@15", "images": 1, "reason": "check '(Fig. 187, 6)' beginning of line 20 for digit vs italic letter b"}
 {"action": "zoom", "zoom": 2, "only": "12@60,12@75", "images": 1, "reason": "check punctuation after 'women' in line 12 — comma or period before 'embellish'"}
+{"action": "zoom", "zoom": 2, "only": "12", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[12, 680, 1297, 2456, 1405]], "reason": "is the mark after women a comma, a stop or a speck"}
+{"action": "blind", "images": 1, "boxes": [["1-334", 12, 1786, 1297, 1958, 1405, 4]], "labels": ["12@64"]}

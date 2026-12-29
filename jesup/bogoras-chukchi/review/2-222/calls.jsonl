@@ -1,1 +1,4 @@
 {"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "10", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[10, 321, 1041, 2198, 1122]], "reason": "semicolon or comma after man"}
+{"action": "zoom", "zoom": 4, "only": "11@10", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[11, 341, 1112, 951, 1191]], "reason": "semicolon, or a comma with a speck, after man"}
+{"action": "blind", "images": 1, "boxes": [["2-222", 11, 518, 1112, 717, 1191, 4]], "labels": ["11@11"]}

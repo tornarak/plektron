@@ -7,3 +7,5 @@
 {"action": "zoom", "zoom": 2, "only": "3@25,15@75,20@62", "images": 1, "reason": "check stray marks: 'make .this', 'obtaining .the', 'considered .as' - artifact or real punctuation"}
 {"action": "zoom", "zoom": 2, "only": "1@50", "images": 1, "reason": "coordinator check: proposal keys folio 141, run is 36..40 and box holds one digit"}
 {"action": "zoom", "zoom": 2, "only": "13@40", "images": 1, "reason": "test a legitimate target"}
+{"action": "zoom", "zoom": 2, "only": "12", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[12, 438, 1315, 2215, 1390]], "reason": "semicolon or comma after Chuvantzy"}
+{"action": "zoom", "zoom": 2, "only": "13@75", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[13, 1379, 1373, 2207, 1455]], "reason": "semicolon or comma after Chuvantzy"}

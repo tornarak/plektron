@@ -150,6 +150,33 @@ def test_a_corrected_reference_is_marked_in_the_correction_too(tmp_path):
     assert [h["number"] for h in got["figrefs"]] == ["V", "1", "525"]
 
 
+def test_a_name_put_right_takes_its_link_in_the_correction(tmp_path):
+    """The print's `Kuvár` is no spelling of an entry, `Kuvaˊr` is (1-099)."""
+    from harness.tests.test_entities import entry
+    from harness.validate import validate
+    entry(tmp_path, "person:kuvar", aliases=[("Kuvaˊr", True)])
+    entry(tmp_path, "place:tkachen", aliases=[("Čeˊčin", True)])
+    entry(tmp_path, "person:gilder", aliases=[("Gilder", "once")])
+    ids = _page(tmp_path, [("MainZone-P", lines_at(
+        ["Thus Kuvar of the Point,", "and Hilder", "of Ceˊčin.", "Then Hilder"]))])
+    ruled(tmp_path, "misprint", f"{ids[0]} | Kuvar | Kuvaˊr", f"{ids[1]} | Hilder | Gilder",
+          f"{ids[2]} | Ceˊčin | Čeˊčin", f"{ids[3]} | Hilder | Gilder", by="ed")
+    doc, _ = gen.build("1-021", tmp_path)
+    assert ('<sic>Kuvar</sic><corr resp="#gt"><rs ref="person:kuvar" resp="#mz">Kuvaˊr'
+            '</rs></corr>') in doc
+    # Round a native word, as in the prose.
+    assert ('<corr resp="#gt"><name type="toponym" ref="place:tkachen" resp="#mz"><foreign'
+            in doc)
+    # One linked once a page is linked at the first.
+    assert doc.count('ref="person:gilder"') == 1
+    assert doc.index('ref="person:gilder"') < doc.index('<corr resp="#gt">Gilder</corr>')
+    page = tmp_path / "tei" / "chukchi-1-021.xml"
+    page.parent.mkdir(exist_ok=True)
+    page.write_text(doc, encoding="utf-8")
+    assert not [e for e in validate(page, {"page_ref": "1-021", "root": str(tmp_path)}).errors
+                if "ref=" in e or "PROVENANCE" in e]
+
+
 def test_a_reference_ruled_another_works_is_not_marked(tmp_path):
     _page(tmp_path, CITES)
     ruled(tmp_path, "reference_here", "1-021 | Fig. 525 | none", note="another book's")

@@ -12,10 +12,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Cossacks | | yes | |
-| Cossack | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Cossacks | | yes | | | |
+| Cossack | | yes | | | |
+| cossacks | en | yes | | model:claude-opus-5-6/reads | mz |
+| cossack | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

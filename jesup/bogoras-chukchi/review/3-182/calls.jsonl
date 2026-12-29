@@ -3,3 +3,6 @@
 {"action": "zoom", "zoom": 2, "only": "7@75,8@0,16@85,33@90,37@92", "images": 2, "reason": "check quote style, statisties/insistance spelling, dash form"}
 {"action": "zoom", "zoom": 2, "only": "16@15,33@35", "images": 1, "reason": "confirm spelling of statisties and insistance"}
 {"action": "numbered", "images": 1}
+{"action": "blind", "images": 1, "boxes": [["3-182", 33, 811, 2329, 1041, 2412, 4]], "labels": ["33@28"]}
+{"action": "blind", "images": 1, "boxes": [["3-182", 11, 1248, 1129, 1580, 1221, 4]], "labels": ["11@46"]}
+{"action": "zoom", "zoom": 2, "only": "11", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[11, 499, 1129, 2382, 1221]], "reason": "the year 1822 or 1882"}

@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "8@27", "images": 1, "reason": "b-for-h in 'There be staid': set wrong letter or damaged h"}
 {"action": "zoom", "zoom": 2, "only": "20@4,30@66", "images": 1, "reason": "loanword mark check"}
 {"action": "zoom", "zoom": 4, "only": "30@66", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["3-153", 8, 853, 928, 1057, 1015, 4]], "labels": ["8@28"]}

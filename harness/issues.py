@@ -22,12 +22,13 @@ import time
 import unicodedata
 from bisect import bisect_right
 from collections.abc import Callable, Sequence
-from functools import lru_cache
+from functools import cached_property, lru_cache
 from pathlib import Path
 from typing import NamedTuple
 
 from . import layout
 from . import rulings_db as db
+from .parallel import ptrack
 from .refs import norm_ref
 
 OPEN, YOURS, FIXED, DISMISSED = STATES = ("open", "yours", "fixed", "dismissed")
@@ -205,17 +206,44 @@ def _line_id(root: Path, ref: str, index: int | str) -> str:
     return next((r.get("line_id") or "" for r in db._page(root, ref) if r["index"] == index), "")
 
 
-def find(root: Path, ref: str, quote: str, before: str = "", after: str = "") -> Place | None:
-    """Where on the page these words start. Where they stand more than once, the place with
-    most of the same on either side of it."""
-    from .search import passages
+def _bare(words: str) -> str:
+    """Words without the marks round them."""
+    return re.sub(r"^\W+|\W+$", "", " ".join(words.split()))
+
+
+class Book:
+    """What an issue is looked up in, each part read once and only if it is asked for: a
+    caller with many issues hands one of these round."""
+
+    def __init__(self, root: Path):
+        self.root = root
+
+    @cached_property
+    def pages(self) -> dict[str, list[dict]]:
+        """The text's passages, by each page they stand on."""
+        from .search import passages
+        out: dict[str, list[dict]] = {}
+        for p in passages(self.root):
+            for ref in dict.fromkeys(at[0] for at in p["at"]):
+                out.setdefault(ref, []).append(p)
+        return out
+
+    @cached_property
+    def entries(self) -> dict[str, dict]:
+        from .entities import load as entries
+        return entries(self.root)
+
+
+def find(root: Path, ref: str, quote: str, before: str = "", after: str = "",
+         book: Book | None = None) -> Place | None:
+    """Where on the page these words start. Where they stand more than once, a place that
+    spells them so, whole, before one that does not, and then the one with most of the same
+    on either side of it."""
     want, left, right = letters(quote), letters(before)[::-1], letters(after)
     if not want:
         raise IssueError("choose at least one word")
-    best: tuple[int, dict, int, int] | None = None
-    for p in passages(root):
-        if all(at[0] != ref for at in p["at"]):
-            continue
+    best: tuple[tuple[bool, int], dict, int, int] | None = None
+    for p in (book or Book(root)).pages.get(ref, ()):
         said = [_of_word(w) for w in p["words"]]
         text = "".join(said)
         starts: list[int] = []
@@ -234,10 +262,11 @@ def find(root: Path, ref: str, quote: str, before: str = "", after: str = "") ->
             i = bisect_right(starts, at) - 1
             j = bisect_right(starts, at + len(want) - 1)
             if p["at"][bisect_right(lines, i)][0] == ref:
-                like = (_alike(text[:at][::-1], left) + _alike(text[at + len(want):], right))
+                like = (_bare(" ".join(p["words"][i:j])) == _bare(_nfd(quote)),
+                        _alike(text[:at][::-1], left) + _alike(text[at + len(want):], right))
                 if best is None or like > best[0]:
                     best = like, p, i, j
-                    row, end = (p["at"][bisect_right(lines, k)] for k in (i, j))
+                    row, end = (p["at"][bisect_right(lines, k)] for k in (i, j - 1))
                     line = " ".join(p["words"][i:lines[bisect_right(lines, i)]])
             at = text.find(want, at + 1)
     if best is None:
@@ -247,19 +276,19 @@ def find(root: Path, ref: str, quote: str, before: str = "", after: str = "") ->
                  end[0] if end[0] != ref else "", line)
 
 
-def lost(root: Path, issue: dict) -> bool:
+def lost(root: Path, issue: dict, book: Book | None = None) -> bool:
     """Whether what the issue is on is no longer there."""
     on, target = issue["on"], issue["target"]
     if on == "words":
         return bool(issue["line"]) and find(root, issue["ref"], issue["quote"], issue["before"],
-                                            issue["after"]) is None
-    return not _exists(root, on, target)
+                                            issue["after"], book) is None
+    return not _exists(book or Book(root), on, target)
 
 
-def _exists(root: Path, on: str, target: str) -> bool:
+def _exists(book: Book, on: str, target: str) -> bool:
+    root = book.root
     if on == "entry":
-        from .entities import load as entries
-        return target in entries(root)
+        return target in book.entries
     if on == "annotation":
         from .annotations import load as annotations
         return target in annotations(root)
@@ -301,7 +330,7 @@ def file(root: Path, on: str, target: str, says: str, by: str, *, quote: str = "
         if (at := find(root, ref, quote, before, after)) is None:
             raise IssueError(f"{ref} does not say {quote!r}")
         line = at.line
-    elif not _exists(root, on, target):
+    elif not _exists(Book(root), on, target):
         raise IssueError(f"there is no {on} {target}")
     row = {"kind": kind, "on": on, "target": target, "ref": ref, "line": line, "quote": quote,
            "before": _line(before)[-AROUND:], "after": _line(after)[:AROUND], "says": says,
@@ -384,14 +413,18 @@ def _differing(quote: str, reads: str) -> tuple[int, int]:
     return min(head, len(was) - end - 1, len(now) - end - 1), end
 
 
-def in_question(x: dict) -> tuple[str, str]:
-    """The words of an issue that it says are wrong, and those it quotes before them: the
-    ones that would change, or all where it does not say what they should read."""
+def in_question(x: dict) -> tuple[str, str, str]:
+    """The words of an issue that it says are wrong, and those it quotes before and after
+    them: the ones that would change, or all where it does not say what they should read."""
     if not x["reads"]:
-        return x["quote"], ""
+        return x["quote"], "", ""
     was = x["quote"].split()
     head, end = _differing(x["quote"], x["reads"])
-    return " ".join(was[head:len(was) - end]), " ".join(was[:head])
+    while not letters(" ".join(was[head:len(was) - end])) and head + end:
+        # A mark by itself is found by the word beside it.
+        head, end = (head, end - 1) if end else (head - 1, end)
+    return (" ".join(was[head:len(was) - end]), " ".join(was[:head]),
+            " ".join(was[len(was) - end:]))
 
 
 def _on_a_line(root: Path, x: dict, reads: str) -> tuple[Place, str, str]:
@@ -407,6 +440,8 @@ def _on_a_line(root: Path, x: dict, reads: str) -> tuple[Place, str, str]:
         for h, e in dict.fromkeys(((head, max(end - wide, 0)), (max(head - wide, 0), end),
                                    (max(head - wide, 0), max(end - wide, 0)))):
             some = " ".join(was[h:len(was) - e])
+            if not letters(some):
+                continue
             for ref in filter(None, (at.ref, at.onto)):
                 got = find(root, ref, some, " ".join([x["before"], *was[:h]]),
                            " ".join([*was[len(was) - e:], x["after"]]))
@@ -469,6 +504,22 @@ def _misreading(root: Path, x: dict, reads: str, by: str, commit: bool) -> set[s
     return _beside(root, at.ref)
 
 
+def _name_in(root: Path, x: dict, names: list[dict]) -> tuple[Place, str]:
+    """Where the one name that links stands in the words chosen, and the name: a ruling is of
+    a name, and the words are often wider."""
+    quote = x["quote"]
+    if len(names) != 1:
+        raise IssueError(f"{quote!r} links nothing" if not names else
+                         f"{quote!r} holds several names ({', '.join(h['text'] for h in names)}): "
+                         "file it on the one")
+    start, end = names[0].get("core", (names[0]["start"], names[0]["end"]))
+    name = quote[start:end]
+    at = find(root, x["ref"], name, f"{x['before']} {quote[:start]}", f"{quote[end:]} {x['after']}")
+    if at is None:
+        raise IssueError(f"{x['ref']} no longer says {name!r}: look at it again")
+    return at, name
+
+
 def _link(root: Path, x: dict, reads: str, by: str, commit: bool) -> set[str]:
     from . import entity_edit
     from .entities import alias_index, match
@@ -476,14 +527,22 @@ def _link(root: Path, x: dict, reads: str, by: str, commit: bool) -> set[str]:
     from .refresh import refresh_pages
     at, form = _found(root, x), x["quote"]
     row = {"line": at.line, "form": form, "entity": reads, "note": f"issue #{x['id']}"}
+    store = entries(root)
     if reads == "none":
+        at, row["form"] = _name_in(root, x, match(form, alias_index(store)))
+        row["line"] = at.line
         _ruled(root, "entity_link", row, by, commit)
         return {at.ref}
-    store = entries(root)
     if reads not in store:
         raise IssueError(f"no entry {reads}")
     index = alias_index(store)
-    if any(reads in h["ids"] and h["end"] - h["start"] == len(form) for h in match(form, index)):
+    names = [h for h in match(form, index) if reads in h["ids"]]
+    whole = [h for h in names if h["end"] - h["start"] == len(form)]
+    # Words wider than the name mean the name, where no rule sends it to the entry already.
+    asked = [h for h in names if len(h["ids"]) > 1 or not h["auto"]]
+    if whole or (len(asked) == 1 and not x.get("spelling")):
+        at, row["form"] = _name_in(root, x, whole or asked)
+        row["line"] = at.line
         _ruled(root, "entity_link", row, by, commit)
         return {at.ref}
     if other := index.get(form):
@@ -507,8 +566,17 @@ def _language(root: Path, x: dict, reads: str, by: str, commit: bool) -> set[str
     if x["on"] == "word":
         form = x["target"]
     else:
-        _found(root, x)
-        form = x["quote"]
+        from . import keying
+        from .detectors import EDGE_PUNCT, bears_inventory
+        at = _found(root, x)
+        form = x["quote"].strip(EDGE_PUNCT)
+        if x["quote"].startswith("-"):
+            form = "-" + form
+        if at.line and " " not in form and not bears_inventory(form, keying.rules(root)):
+            # In plain letters a native word is known by its place alone.
+            _ruled(root, "language_here", {"line": at.line, "form": form, "lang": reads,
+                                           "note": f"issue #{x['id']}"}, by, commit)
+            return {x["ref"]}
     _ruled(root, "language", {"form": form, "lang": reads, "note": f"issue #{x['id']}"}, by,
            commit)
     from .search import passages, standing
@@ -584,7 +652,34 @@ def accept(root: Path, id_: int, by: str, reads: str = "", kind: str = "",
     fixed: `{issue, pages}`. Where no page changed it stays open, with a note of that.
     `reads` and `kind` where whoever accepts says otherwise than whoever filed it;
     `spelling` lets a link add its words to the entry, which is else asked (`NoSpelling`)."""
-    root = Path(root)
+    x, refs = _written(Path(root), id_, by, reads, kind, commit, spelling)
+    if not commit:
+        return {"issue": x, "pages": sorted(refs)}
+    return _called_fixed(Path(root), x, refs, _build(Path(root), refs), by)
+
+
+def accept_all(root: Path, ids: Sequence[int], by: str, reads: str = "", kind: str = "",
+               commit: bool = True, spelling: bool = False,
+               tick: Callable | None = None) -> list[dict]:
+    """`accept` for each of several, the pages built once, after the last is written:
+    `{issue, pages, refused}`, a refused one left as it was."""
+    root, did, out = Path(root), {}, {}
+    for id_ in ptrack(ids, tick):
+        try:
+            did[id_] = _written(root, id_, by, reads, kind, commit, spelling)
+        except ValueError as e:
+            out[id_] = {"issue": get(root, id_), "pages": [], "refused": str(e)}
+    built = _build(root, set().union(*(r for _, r in did.values()))) if commit and did else []
+    for id_, (x, refs) in did.items():
+        got = (_called_fixed(root, x, refs, [r for r in built if r in refs], by) if commit
+               else {"issue": x, "pages": sorted(refs)})
+        out[id_] = {**got, "refused": ""}
+    return [out[i] for i in dict.fromkeys(ids)]
+
+
+def _written(root: Path, id_: int, by: str, reads: str, kind: str, commit: bool,
+             spelling: bool) -> tuple[dict, set[str]]:
+    """The issue as accepted, its fix written, and the pages that reaches."""
     _maker(by)
     x = get(root, id_)
     if x["state"] not in (OPEN, YOURS):
@@ -600,22 +695,21 @@ def accept(root: Path, id_: int, by: str, reads: str = "", kind: str = "",
         raise IssueError("say what it should read")
     if x["reads"] == x["quote"]:
         raise IssueError("what it should read is what it says")
-    refs = FIXES[x["kind"]](root, x, x["reads"], by, commit)
-    pages: list[str] = []
-    if commit:
-        pages = _build(root, refs)
-        if refs and not pages:
-            # Written, and no page says otherwise than it did: nobody is told it is mended.
-            x = reply(root, id_, f"{x['kind']}: {x['reads']} was written, and no page changed", by)
-            return {"issue": x, "pages": []}
-        with db._alone(root):
-            _write(root, [f"update `issue` set `kind` = {db._q(x['kind'])}, `reads` = "
-                          f"{db._q(x['reads'])}, `state` = '{FIXED}', `why` = "
-                          f"{db._q(x['kind'] + ': ' + x['reads'])}, `closed_by` = {db._q(by)} "
-                          f"where book = {db._q(layout.stem(root))} and `id` = {x['id']};"],
-                   f"issue {id_}: {FIXED}", by)
-        x = get(root, id_)
-    return {"issue": x, "pages": pages if commit else sorted(refs)}
+    return x, FIXES[x["kind"]](root, x, x["reads"], by, commit)
+
+
+def _called_fixed(root: Path, x: dict, refs: set[str], pages: list[str], by: str) -> dict:
+    if refs and not pages:
+        # Written, and no page says otherwise than it did: nobody is told it is mended.
+        said = f"{x['kind']}: {x['reads']} was written, and no page changed"
+        return {"issue": reply(root, x["id"], said, by), "pages": []}
+    with db._alone(root):
+        _write(root, [f"update `issue` set `kind` = {db._q(x['kind'])}, `reads` = "
+                      f"{db._q(x['reads'])}, `state` = '{FIXED}', `why` = "
+                      f"{db._q(x['kind'] + ': ' + x['reads'])}, `closed_by` = {db._q(by)} "
+                      f"where book = {db._q(layout.stem(root))} and `id` = {x['id']};"],
+               f"issue {x['id']}: {FIXED}", by)
+    return {"issue": get(root, x["id"]), "pages": pages}
 
 
 # --- listing them ------------------------------------------------------------------------
@@ -630,16 +724,16 @@ def order(x: dict) -> tuple:
 
 def listed(root: Path, refs: set[str] | None = None, states: tuple[str, ...] = (OPEN, YOURS),
            kind: str = "", by: str = "", target: str = "",
-           tick: Callable | None = None) -> list[dict]:
+           tick: Callable | None = None, book: Book | None = None) -> list[dict]:
     """The issues that fit, in the book's order, each with `again` where what it is on has
     gone since. `by` is `ed`, a `model:NAME`, or `agents` for every one of those."""
     out = [x for x in load(root) if (not states or x["state"] in states)
            and (refs is None or x["ref"] in refs) and (not kind or x["kind"] == kind)
            and (not target or x["target"] == target)
            and (not by or x["by"] == by or (by == "agents" and x["by"] != "ed"))]
-    said = []
+    said, book = [], book or Book(root)
     for n, x in enumerate(sorted(out, key=order), 1):
-        said.append({**x, "again": x["state"] in (OPEN, YOURS) and lost(root, x)})
+        said.append({**x, "again": x["state"] in (OPEN, YOURS) and lost(root, x, book)})
         if tick:
             tick(x["ref"] or x["target"], n, len(out))
     return said

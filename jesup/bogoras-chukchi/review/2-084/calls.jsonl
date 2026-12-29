@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 2, "only": "27@0", "images": 1, "reason": "check open quote style before 'spirits of disease'"}
 {"action": "zoom", "zoom": 2, "only": "26@45", "images": 1, "reason": "check open quote style before 'spirits of disease'"}
 {"action": "zoom", "zoom": 2, "only": "12", "images": 1, "reason": "second witness"}
+{"action": "blind", "images": 1, "boxes": [["2-084", 27, 1753, 2077, 1984, 2164, 4]], "labels": ["27@83"]}

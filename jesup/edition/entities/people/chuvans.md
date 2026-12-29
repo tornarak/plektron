@@ -30,6 +30,13 @@
 | чуванцами | ru | yes | |
 | чуванцамъ | ru | yes | |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {C^a'ac^e+t} | ckt | yes | | model:claude-opus-5-6/reads | mz |
+| {E'tel} | ckt | no | | model:claude-opus-5-6/reads | mz |
+
 ## gloss
 
 [[people:yukaghir]] subgroup living around [[water:chaunskaya-bay]]

@@ -12,9 +12,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Okhota | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Okhota | | yes | | | |
+| Okhota River | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

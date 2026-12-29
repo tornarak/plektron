@@ -1,3 +1,6 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "40@95,41@0,41@45", "images": 1, "reason": "confirm footnote marker after Lamut, note opener glyph, and case of 'in the more remote parts'"}
 {"action": "zoom", "zoom": 2, "only": "43@25,43@35", "images": 1, "reason": "check stray mark between 'their' and 'fire'"}
+{"action": "zoom", "zoom": 2, "only": "41@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[41, 982, 2958, 2220, 3029]], "reason": "capital In inside the sentence"}
+{"action": "zoom", "zoom": 4, "only": "41@58", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[41, 1297, 2958, 1907, 3029]], "reason": "capital I, or a small i with its dot run into the stem"}
+{"action": "blind", "images": 1, "boxes": [["2-074", 41, 1298, 2958, 1473, 3029, 4]], "labels": ["41@48"]}

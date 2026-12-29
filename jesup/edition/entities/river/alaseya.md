@@ -12,9 +12,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Alaseya | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Alaseya | | yes | | | |
+| Alaseya River | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

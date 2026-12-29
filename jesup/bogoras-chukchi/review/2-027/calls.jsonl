@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "16@85", "images": 1, "reason": "confirm footnote marker shape after 'bear.' before Never-"}
 {"action": "zoom", "zoom": 2, "only": "21@90,21@100", "images": 1, "reason": "small mark after closing quote at end of line 21 - stray ink or punctuation?"}
 {"action": "zoom", "zoom": 2, "only": "30@80,30@100", "images": 1, "reason": "letter after 'spirit;\" ' - italic b or O?"}
+{"action": "blind", "images": 1, "boxes": [["2-027", 20, 618, 1648, 850, 1737, 4]], "labels": ["20@19"]}

@@ -20,11 +20,15 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Asiatic Eskimo | | once | |
-| Siberian Eskimo | | once | |
-| {Ai'wan} Eskimo | | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Asiatic Eskimo | | once | | | |
+| Siberian Eskimo | | once | | | |
+| {Ai'wan} Eskimo | | once | | | |
+| Asiatic-Eskimo | en | yes | | model:claude-opus-5-6/reads | mz |
+| Aiwan Eskimo | en | yes | | model:claude-opus-5-6/reads | mz |
+| {Yu'i_t} | ypk | yes | | model:claude-opus-5-6/reads | mz |
+| {Yu-pi'i_t} | ypk | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

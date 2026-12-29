@@ -13,11 +13,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Large Chukchee River | | yes | |
-| Большая Чукочья рѣка | ru | yes | |
-| Chukchee River | | no | bare, the book does not say which |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Large Chukchee River | | yes | | | |
+| Большая Чукочья рѣка | ru | yes | | | |
+| Chukchee River | | no | bare, the book does not say which | | |
+| Big Chukchee River | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

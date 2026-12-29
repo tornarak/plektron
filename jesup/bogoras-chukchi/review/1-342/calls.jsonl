@@ -1,2 +1,3 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "7@70,10@75", "images": 1, "reason": "read the Tier-1 forms in parens: ire'lin (line7) and rr/pyo (line10) - check apostrophe/stress mark and letters"}
+{"action": "blind", "images": 1, "boxes": [["1-342", 35, 814, 3042, 951, 3118, 4]], "labels": ["35@19"]}

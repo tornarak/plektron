@@ -159,6 +159,16 @@ def test_a_word_with_an_entrys_name_for_its_meaning_is_asked_with_the_entry(tmp_
     assert got["entries"] == "taxon:canis-lupus"
 
 
+def test_a_word_spelt_like_an_entry_but_for_its_marks_is_asked_with_it(tmp_path):
+    entry(tmp_path, "people:kerek", canonical="Kerek", aliases=[("Kerek", True)])
+    told(tmp_path, "he went to the Keˊrek, and the Kerek paid; a keˊrek of wood")
+    ruled(tmp_path, "language", "Keˊrek | ckt", "keˊrek | ckt")
+    ruled(tmp_path, "dictionary", "Keˊrek | | | the eastern branch of the Koryak",
+          "keˊrek | | | a wooden spoon")
+    (got,) = unlisted(tmp_path)
+    assert (got["form"], got["count"], got["entries"]) == (nfd("Keˊrek"), 1, "people:kerek")
+
+
 def test_a_spelling_an_entry_has_for_another_book_only_is_asked_with_it(tmp_path):
     entry(tmp_path, "river:kolyma", aliases=[])
     p = tmp_path / "edition/entities/river/kolyma.md"

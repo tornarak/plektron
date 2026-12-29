@@ -2,3 +2,5 @@
 {"action": "sheets", "only": "1-3,17-22,24-28", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "2@55,2@60", "images": 1, "reason": "checking small mark after 'tassels' on line 2 - possible stray footnote marker or artifact"}
 {"action": "zoom", "zoom": 2, "only": "6@90,10@75", "images": 1, "reason": "confirm superscript footnote markers on 'adornment' and 'Chukchee,' are true superscript digits not ASCII"}
+{"action": "blind", "images": 1, "boxes": [["2-198", 26, 1614, 2888, 1823, 3008, 4]], "labels": ["26@78"]}
+{"action": "blind", "images": 1, "boxes": [["2-198", 17, 1195, 2351, 1515, 2456, 4]], "labels": ["17@24"]}

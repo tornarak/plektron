@@ -1,0 +1,2 @@
+{"action": "blind", "images": 1, "boxes": [["1-036", 20, 1870, 1808, 2176, 1899, 4], ["1-036", 41, 1087, 3105, 1741, 3189, 2]], "labels": ["20@81", "41@43"]}
+{"action": "zoom", "zoom": 2, "only": "42@95,43@5", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[42, 1619, 3153, 2289, 3248], [43, 509, 3198, 1789, 3278]], "reason": "is of printed"}

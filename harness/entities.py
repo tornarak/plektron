@@ -1206,9 +1206,9 @@ def name_lead(full: str, known_titles: tuple[str, ...]) -> str:
         # both for one man (`D. I.` and `D. J. Melikoff`). Initials only.
         if bare[0] in "IJ":
             alts |= {"I\\.", "J\\."}
-        parts.append(f"(?:(?:{'|'.join(sorted(alts))})[ \\t]+)?")
-    title = ("(?:(?:" + "|".join(re.escape(t).replace(r"\ ", r"[ \t]+")
-                                 for t in known_titles) + r")[ \t]+)?"
+        parts.append(f"(?:(?:{'|'.join(sorted(alts))})\\s+)?")
+    title = ("(?:(?:" + "|".join(re.escape(t).replace(r"\ ", r"\s+")
+                                 for t in known_titles) + r")\s+)?"
              if known_titles else "")
     if not parts and not title:
         return ""
@@ -1218,11 +1218,11 @@ def name_lead(full: str, known_titles: tuple[str, ...]) -> str:
 def _widen(text: str, start: int, floor: int, leads: list[str]) -> int:
     """Where a surname's link starts once the names before it are taken in.
 
-    The same line only, and never back over `floor` — the end of the hit before —
-    so a widened link never meets another. The longest lead any claimant allows
+    Its line and the one before, and never back over `floor` — the end of the hit
+    before — so a widened link never meets another. The longest lead any claimant allows
     wins: on a contested surname the card's link takes in a given name any member
     bears."""
-    line = text.rfind("\n", 0, start) + 1
+    line = text.rfind("\n", 0, max(0, text.rfind("\n", 0, start))) + 1
     lo = max(line, floor)
     best = start
     for lead in leads:
@@ -1236,6 +1236,11 @@ def matcher(idx: dict[str, list[dict]]) -> tuple:
     """What `match` looks for, made once by whoever has a whole book to look through."""
     return _matcher(tuple(sorted(idx)), tuple(sorted(f for f, cs in idx.items()
                                                      if is_russian(cs))))
+
+
+#: What follows a name that is the first half of a longer one: `Spider-Woman` is a being of
+#: the tales, not the spider (2-056).
+_LONGER = re.compile(r"-[A-Z][a-z]")
 
 
 def match(text: str, idx: dict[str, list[dict]], made: tuple = ()) -> list[dict]:
@@ -1267,6 +1272,8 @@ def match(text: str, idx: dict[str, list[dict]], made: tuple = ()) -> list[dict]
     out = []
     for m in pat.finditer(text):
         got = " ".join(m.group(0).split())
+        if got[0].isupper() and _LONGER.match(text, m.end()) and not got.isupper():
+            continue
         forms, hyphenated, broken = variants.get(got), False, False
         if forms is None:
             forms = dehyphenated.get(got.replace("-", ""), [])
@@ -1414,8 +1421,9 @@ def _unlinked_text(el) -> tuple[str, str]:
 
 
 def _linked(body) -> dict:
-    """`{link: (the words before it, the words after)}`, a `WINDOW` of each, as printed. By
+    """`{link: (the words before it, the words after)}`, a `WINDOW` of each. By
     the element and not its `id()`: lxml makes a new one for an element nothing holds."""
+    from lxml import etree
     said, at = [], {}
     n = 0
 
@@ -1428,8 +1436,8 @@ def _linked(body) -> dict:
             if isinstance(text, str):
                 said.append(unicodedata.normalize("NFD", text))
                 n += len(said[-1])
-            elif isinstance(text.tag, str):
-                go(text)
+            elif isinstance(text.tag, str) and etree.QName(text).localname != "sic":
+                go(text)                # of a misprint the correction, not both
         if el.get("ref"):
             at[el] = start, n
     go(body)

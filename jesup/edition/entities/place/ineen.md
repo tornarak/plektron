@@ -12,10 +12,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {Inn~e'rn~ik} | ypk | yes | |
-| {In~e'e_1en} | ckt | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Inn~e'rn~ik} | ypk | yes | | | |
+| {In~e'e_1en} | ckt | yes | | | |
+| {In~e'en} | ckt | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

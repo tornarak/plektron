@@ -1,2 +1,4 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "4@75,15@40,36@75,38@75", "images": 1, "reason": "check stray marks near 'contamination'(L4) and 'above'(L15); read catalogue fraction digits L36,L38"}
+{"action": "zoom", "zoom": 2, "only": "36@40-60,38@80-100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[36, 953, 2748, 2230, 2839], [38, 1192, 2865, 1877, 2962]], "reason": "are the catalogue numbers legible"}
+{"action": "blind", "images": 1, "boxes": [["1-309", 36, 832, 2748, 1502, 2839, 2], ["1-309", 38, 1237, 2865, 1877, 2962, 2]], "labels": ["36@43", "38@88"]}

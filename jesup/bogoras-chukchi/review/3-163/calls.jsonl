@@ -3,3 +3,6 @@
 {"action": "zoom", "zoom": 2, "only": "12@85-100", "images": 1, "reason": "confirm spelling: Shalaurov vs Shalauroy at line end"}
 {"action": "zoom", "zoom": 2, "only": "6@56", "images": 1, "reason": "loanword mark check"}
 {"action": "zoom", "zoom": 4, "only": "6@56", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "37", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[37, 277, 2672, 2160, 2761]], "reason": "the total does not add up: which digits are printed"}
+{"action": "zoom", "zoom": 2, "only": "36,38", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[36, 277, 2616, 2160, 2702], [38, 277, 2731, 2162, 2823]], "reason": "the total does not add up: which digits are printed"}
+{"action": "blind", "images": 1, "boxes": [["3-163", 5, 314, 757, 575, 841, 4], ["3-163", 28, 1617, 2140, 1851, 2231, 4], ["3-163", 38, 1416, 2731, 1832, 2823, 2]], "labels": ["5@6", "28@78", "38@71"]}

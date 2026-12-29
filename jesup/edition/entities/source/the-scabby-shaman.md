@@ -12,10 +12,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| The Scabby Shaman | | yes | |
-| Scabby-Shaman | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| The Scabby Shaman | | yes | | | |
+| Scabby-Shaman | | yes | | | |
+| Scabby Shaman | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

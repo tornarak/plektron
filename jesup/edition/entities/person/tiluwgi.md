@@ -11,9 +11,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {Tilu'wg.i} | ckt | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Tilu'wg.i} | ckt | yes | | | |
+| {Ti_lu'wg.e+} | ckt | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

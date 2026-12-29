@@ -2,3 +2,5 @@
 {"action": "zoom", "zoom": 2, "only": "3@62,8@66,17@84,29@10,31@72,34@100,43@0,43@100", "images": 2, "reason": "check ya'ñan mark, opéning accent, va'rêt mark, Fig 99 a/b vs a/6, Eskimo. footnote marker, Nelson. footnote ref, footnote opener digit, footnote page number tail"}
 {"action": "zoom", "zoom": 4, "only": "43@92", "images": 1, "reason": "confirm final digit of page number in footnote citation p. 7X"}
 {"action": "zoom", "zoom": 2, "only": "7@62", "images": 1, "reason": "check accent mark over e in opening, index 7"}
+{"action": "zoom", "zoom": 2, "only": "43@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 1105, 3174, 1851, 3254]], "reason": "does the footnote end in a stop"}
+{"action": "blind", "images": 1, "boxes": [["1-226", 43, 1614, 3174, 1820, 3254, 4]], "labels": ["43@97"]}

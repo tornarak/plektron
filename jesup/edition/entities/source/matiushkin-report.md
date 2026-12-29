@@ -11,9 +11,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Matiushkin | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Matiushkin | | yes | | | |
+| Matushkin | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

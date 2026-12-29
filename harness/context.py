@@ -248,7 +248,9 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
             # An override is one named occurrence and outranks both tests: the
             # glyph floor, and `tier2`, which takes «Гу-гук» (a fox's cry in a
             # Chukchi tale, 1-370) for Russian because its letters are.
-            named = tok in overridden.get(ids[index], ())
+            # It names a suffix with its hyphen (`-ret`, `3-005`), as the page does.
+            named = bool({tok, "-" + tok if printed_tok.startswith("-") else tok}
+                         & overridden.get(ids[index], set()))
             if (tok
                     and (named or (not tier2(tok, rules)
                                    and (bears_inventory(tok, rules)

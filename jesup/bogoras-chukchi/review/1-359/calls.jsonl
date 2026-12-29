@@ -19,3 +19,5 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "17,18,21,58", "images": 1, "reason": "Cecin Bay brace order; trailing dot after Small Boat"}
 {"action": "zoom", "zoom": 2, "only": "68", "images": 1, "reason": "is the full stop after Small Boat a speck"}
+{"action": "zoom", "zoom": 2, "only": "37", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[37, 403, 2176, 745, 2256]], "reason": "White River in Russian: is the ending printed"}
+{"action": "blind", "images": 1, "boxes": [["1-359", 38, 816, 2185, 1052, 2258, 4]], "labels": ["38@22"]}

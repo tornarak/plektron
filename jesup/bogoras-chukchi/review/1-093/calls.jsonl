@@ -9,3 +9,5 @@
 {"action": "zoom", "zoom": 2, "only": "20@45", "images": 1, "reason": "check odd mark between Chukchee and Peninsula - composite showed unusual spacing/character"}
 {"action": "zoom", "zoom": 4, "only": "26@95", "images": 1, "reason": "confirm diaeresis (not ring/breve) over a in Telqa'p"}
 {"action": "sheets", "only": "0-1", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[20, 312, 1787, 2194, 1873]], "reason": "is the mark before Peninsula a hyphen or a speck"}
+{"action": "blind", "images": 1, "boxes": [["1-093", 20, 617, 1787, 1277, 1873, 2]], "labels": ["20@33"]}

@@ -76,8 +76,9 @@ def register(cli):
     p = action(g, "answer", run_answer, constraints=(
         require_exactly_one("accept", "fixed", "dismiss", "yours", "reopen"),),
         help="settle an issue: write its fix where that belongs and build the pages again, or "
-        "say it was mended by hand, that it is no fault, or that it waits for the editor" + _ID)
-    arg(p, "id", type=int, metavar="ID")
+        "say it was mended by hand, that it is no fault, or that it waits for the editor. "
+        "Several are answered alike, and the pages built once" + _ID)
+    arg(p, "ids", type=int, nargs=-1, required=True, metavar="ID")
     opt(p, "--accept", is_flag=True, help="write what it should read where its kind lives")
     opt(p, "--fixed", metavar="WHAT", default=None, help="it was mended by hand, and how")
     opt(p, "--dismiss", metavar="WHY", default=None, help="it is no fault, and why")
@@ -142,6 +143,8 @@ def register(cli):
                "holds no issue: what is found only there is what a round misses. Prints the "
                "prompts, and the copy's root for `issue list`")
     refs_arg(p, all_="every page of the edition")
+    opt(p, "--one-in", type=click.IntRange(min=2), default=None, metavar="N",
+        help="only one page of every N named, drawn at random and spread over them all")
     opt(p, "--clear", is_flag=True, help="take the copy away, its issues with it; name no page")
     opt(p, "--by", metavar="model:NAME", default=None, help="what the agents run on")
     opt(p, "--commit", is_flag=True, help="lay the copy out, or clear it; report otherwise")
@@ -203,7 +206,38 @@ def run_reply(a) -> int:
     return 0
 
 
+def _answer_each(a) -> int:
+    """Several at once: the pages are built once, and one refused holds up no other."""
+    if a.accept:
+        with progress("writing") as tick:
+            got = I.accept_all(a.root, a.ids, a.by, prose(a, a.reads, "--reads"), a.kind or "",
+                               a.commit, a.spelling, tick)
+    else:
+        state, why = _state(a)
+        got = []
+        for i in dict.fromkeys(a.ids):
+            try:
+                got.append({"issue": I.settle(a.root, i, state, a.by, prose(a, why, "why"),
+                                              a.commit), "pages": [], "refused": ""})
+            except I.IssueError as e:
+                got.append({"issue": I.get(a.root, i), "pages": [], "refused": str(e)})
+    out(a, [{**_row(g["issue"]), "pages": " ".join(g["pages"]), "refused": g["refused"]}
+            for g in got])
+    return int(any(g["refused"] for g in got))
+
+
+def _state(a) -> tuple[str, str]:
+    if a.reads or a.kind or a.spelling:
+        raise click.UsageError("--reads, --kind and --spelling go with --accept")
+    return next((s, w) for s, w in (
+        (I.FIXED, a.fixed), (I.DISMISSED, a.dismiss), (I.YOURS, a.yours),
+        (I.OPEN, "" if a.reopen else None)) if w is not None)
+
+
 def run_answer(a) -> int:
+    if len(a.ids) > 1:
+        return _answer_each(a)
+    a.id = a.ids[0]
     if a.accept:
         if a.commit and (said := I.warns(a.root, I.get(a.root, a.id))):
             click.echo(said, err=True)
@@ -214,11 +248,7 @@ def run_answer(a) -> int:
             raise I.IssueError(f"{e}. To add it: --spelling") from None
         out(a, {**_row(got["issue"]), "pages": " ".join(got["pages"]), "committed": a.commit})
         return 0
-    if a.reads or a.kind or a.spelling:
-        raise click.UsageError("--reads, --kind and --spelling go with --accept")
-    state, why = next((s, w) for s, w in (
-        (I.FIXED, a.fixed), (I.DISMISSED, a.dismiss), (I.YOURS, a.yours),
-        (I.OPEN, "" if a.reopen else None)) if w is not None)
+    state, why = _state(a)
     got = I.settle(a.root, a.id, state, a.by, prose(a, why, "why"), a.commit)
     out(a, {**_row(got), "committed": a.commit})
     return 0
@@ -320,8 +350,11 @@ def run_twice(a) -> int:
         return 0
     refs = _pages(a)
     _model(a.by)
+    if a.one_in:
+        refs = R.drawn(refs, a.one_in, a.root.resolve().name)
     if not a.commit:
-        out(a, {"copy": str(R.copy_of(a.root)), "pages": len(refs), "laid": False})
+        out(a, {"copy": str(R.copy_of(a.root)), "pages": len(refs), "laid": False,
+                **({"drawn": " ".join(refs)} if a.one_in else {})})
         return 0
     with progress("laying the copy out") as tick:
         copy, id_ = R.lay(refs, a.root, a.by, tick)

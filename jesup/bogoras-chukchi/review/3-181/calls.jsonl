@@ -1,3 +1,4 @@
 {"action": "numbered", "images": 1}
 {"action": "sheets", "only": "2,19-20,30,40-41", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "20@62", "images": 1, "reason": "stray mark before '1837' — artifact or intentional punctuation?"}
+{"action": "blind", "images": 1, "boxes": [["3-181", 38, 1884, 2739, 2140, 2829, 4]], "labels": ["38@93"]}

@@ -8,3 +8,4 @@
 {"action": "zoom", "zoom": 4, "only": "9@25", "images": 1, "reason": "check for dot below g in Qo'tergin, and confirm i vs ɪ shape"}
 {"action": "zoom", "zoom": 4, "only": "3@72", "images": 1, "reason": "confirm small-cap E vs ASCII E in ke'lE"}
 {"action": "zoom", "zoom": 4, "only": "7@32,28@8,30@58", "images": 2, "reason": "rekken vs corpus rekken~; and two names that disagree with 2-206's spellings"}
+{"action": "blind", "images": 1, "boxes": [["2-230", 35, 493, 2956, 853, 3037, 4]], "labels": ["35@50"]}

@@ -3,3 +3,5 @@
 {"action": "zoom", "zoom": 2, "only": "7@62,11@42,16@52,28@95,39@0,40@0,41@0,42@0", "images": 2, "reason": "footnote marker shapes: confirm superscript digit vs stray letter/punctuation (Nelson l, Nordenskiold ?, Nordenskiold 3, Boas ., and the four footnote openers)"}
 {"action": "zoom", "zoom": 2, "only": "13@85", "images": 1, "reason": "mz text has 'threé' with what may be a stray mark over the e; check against print"}
 {"action": "zoom", "zoom": 2, "only": "3@55", "images": 1, "reason": "mz text reads (Fig. 20, 6) with digit 6 -- check if this is actually italic letter b"}
+{"action": "zoom", "zoom": 2, "only": "33", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[33, 340, 2577, 2224, 2665]], "reason": "dog driving-sledge: is the hyphen so in the print"}
+{"action": "blind", "images": 1, "boxes": [["1-131", 35, 1872, 2694, 2192, 2785, 4]], "labels": ["35@91"]}

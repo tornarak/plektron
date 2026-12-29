@@ -1,3 +1,4 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "16@100,24@100,33@100,13@100,6@100,8@100,25@0,19@100,31@100,35@100", "images": 3, "reason": "check trailing punctuation, footnote markers, quote curliness, and stray mark after 'men'"}
 {"action": "zoom", "zoom": 2, "only": "25@55,25@65,31@25,31@35,33@92,33@100", "images": 2, "reason": "confirm quote curliness before 'idle wanderer', footnote marker after 'table.', and stray mark after 'men'"}
+{"action": "blind", "images": 1, "boxes": [["3-101", 20, 907, 1587, 1095, 1685, 4]], "labels": ["20@31"]}

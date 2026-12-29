@@ -12,3 +12,4 @@
 {"action": "zoom", "zoom": 2, "only": "18@92,32@92", "images": 1, "reason": "verify line-final comma at end of line 18 (herdsman of her,) and line 32 (defect which,) against draft mismatch flag"}
 {"action": "zoom", "zoom": 2, "only": "18@100,32@100", "images": 1, "reason": "confirm exact line-final punctuation at line end for lines 18 and 32"}
 {"action": "zoom", "zoom": 4, "only": "18@98,32@98", "images": 1, "reason": "confirm exact line-final punctuation, high res"}
+{"action": "blind", "images": 1, "boxes": [["3-035", 24, 588, 2234, 768, 2320, 4]], "labels": ["24@20"]}

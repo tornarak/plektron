@@ -4,3 +4,5 @@
 {"action": "zoom", "zoom": 2, "only": "5@85,9@85,16@90,17@0,18@82,19@0,31@85,33@95,43@0,22@60", "images": 3, "reason": "check quote curliness, em-dash, footnote markers, stray dot after Anadyr, semicolon spacing"}
 {"action": "zoom", "zoom": 2, "only": "31@50,9@25", "images": 1, "reason": "locate footnote reference marker after 'head.' on line 31; confirm closing quote after 'traitor.' on line 9"}
 {"action": "zoom", "zoom": 4, "only": "18@45", "images": 1, "reason": "confirm curly vs straight closing quote after 'grass.' before em dash on line 18"}
+{"action": "blind", "images": 1, "boxes": [["3-119", 4, 1396, 667, 1942, 757, 2], ["3-119", 10, 1136, 1035, 1375, 1120, 4]], "labels": ["4@74", "10@45"]}
+{"action": "zoom", "zoom": 2, "only": "24@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[24, 1510, 1864, 2246, 1948]], "reason": "words the issues name"}

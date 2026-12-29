@@ -12,3 +12,4 @@
 {"action": "zoom", "zoom": 2, "only": "2,4,8,9", "images": 2, "reason": "review pass: tier-1 rows incl. edited Hito-Lap"}
 {"action": "zoom", "zoom": 2, "only": "16,19,23,36", "images": 2, "reason": "review pass: tier-1 rows incl. Ye'-pket-tagin and capital G-dot"}
 {"action": "zoom", "zoom": 2, "only": "36", "images": 1, "reason": "review pass: Tetke'yun"}
+{"action": "blind", "images": 1, "boxes": [["2-058", 41, 340, 2902, 579, 2996, 4]], "labels": ["41@6"]}

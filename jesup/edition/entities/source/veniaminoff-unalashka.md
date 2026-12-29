@@ -11,10 +11,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Veniaminoff | | yes | |
-| Notes on the Islands of Unalashka District | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Veniaminoff | | yes | | | |
+| Notes on the Islands of Unalashka District | | yes | | | |
+| Notes on the Islands of the Unalashka District | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

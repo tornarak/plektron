@@ -40,7 +40,10 @@ def cited(name: str, after: str, rows: Iterable[dict], pats: Patterns) -> str:
     cand = [r for r in rows if r.get("name") == name]
     # **A full name cites by its surname**, which is what the sigla hold (`Franz Boas,
     # Central Eskimo, p. 582`). Only where the whole name is no siglum, so a siglum that
-    # is itself two words still answers for itself.
+    # is itself two words still answers for itself. A short title names its work too, where
+    # the author stands before it in the sentence: `(Central Eskimo, p. 581)`, 3-128.
+    if not cand:
+        cand = [r for r in rows if r.get("short_title") == name]
     if not cand and " " in name:
         cand = [r for r in rows if r.get("name") == name.split()[-1]]
     keys = {r["key"] for r in cand}

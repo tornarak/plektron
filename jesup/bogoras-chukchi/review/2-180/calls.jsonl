@@ -5,3 +5,7 @@
 {"action": "zoom", "zoom": 4, "only": "18@38,18@72", "images": 2, "reason": "check for dot below g in Telu'wge and Tilu'wgi (non-suffix g, contrast with dotted g in tirgin)"}
 {"action": "zoom", "zoom": 2, "only": "41@0,42@0,42@30", "images": 1, "reason": "check footnote opener superscript form and the odd digit in 'Ibid. 3. p. 222'"}
 {"action": "zoom", "zoom": 4, "only": "43@0-20", "images": 1, "reason": "confirm ke'lE-wife small-cap E and apostrophe on the corrected line"}
+{"action": "blind", "images": 1, "boxes": [["2-180", 37, 805, 2655, 1062, 2740, 4]], "labels": ["37@28"]}
+{"action": "zoom", "zoom": 2, "only": "37", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[37, 380, 2655, 2147, 2740]], "reason": "whether the last vowel of the shaman name is plain i, for issue 129"}
+{"action": "zoom", "zoom": 2, "only": "18", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[18, 273, 1515, 2145, 1614]], "reason": "order of bracket and closing quotation mark after the name"}
+{"action": "blind", "images": 1, "boxes": [["2-180", 5, 904, 745, 1126, 824, 4], ["2-180", 18, 1848, 1515, 2114, 1614, 4], ["2-180", 43, 1318, 3035, 1542, 3116, 4]], "labels": ["5@35", "18@92", "43@33"]}

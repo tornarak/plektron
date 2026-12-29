@@ -3,3 +3,5 @@
 {"action": "zoom", "zoom": 2, "only": "12@8,12@12,43@0,43@2", "images": 1, "reason": "check footnote marker shape after 'recalled.' on line 12, and footnote opener at start of line 43 'Archives.'"}
 {"action": "zoom", "zoom": 2, "only": "8@25,8@30,13@8,13@12", "images": 1, "reason": "verify unusual punctuation: comma after 'its' on line 8, comma after 'was' on line 13"}
 {"action": "zoom", "zoom": 2, "only": "30@92,30@98", "images": 1, "reason": "check line-final word: 'thirties ot' vs 'of' at right edge, printer error or wear"}
+{"action": "blind", "images": 1, "boxes": [["3-164", 8, 1538, 924, 1841, 1013, 4], ["3-164", 30, 2276, 2246, 2359, 2330, 4]], "labels": ["8@60", "30@97"]}
+{"action": "zoom", "zoom": 2, "only": "8@60,30@97", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[8, 1267, 924, 2390, 1013], [30, 1698, 2246, 2390, 2330]], "reason": "words the issues name"}

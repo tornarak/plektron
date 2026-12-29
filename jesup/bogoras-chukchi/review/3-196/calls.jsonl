@@ -2,3 +2,4 @@
 {"action": "zoom", "zoom": 2, "only": "15@35,15@92,17@27,22@57,23@95,24@12,44@22", "images": 2, "reason": "check small-cap ɪ vs r/i in Kila'ti, ʟ in Valka'lên, Rê'tkên, Iru'-ve'em"}
 {"action": "zoom", "zoom": 4, "only": "15@78", "images": 1, "reason": "confirm dot below small-cap L in Valka'Len"}
 {"action": "zoom", "zoom": 2, "only": "23@0,27@92,33@22,40@60,42@10,43@0,43@92", "images": 2, "reason": "confirm single vs double curly quote marks in nested speech"}
+{"action": "blind", "images": 1, "boxes": [["3-196", 20, 1575, 1653, 1878, 1736, 4]], "labels": ["20@69"]}

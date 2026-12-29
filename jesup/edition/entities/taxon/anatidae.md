@@ -13,8 +13,16 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| duck | en | once | | model:claude-opus-5-6/reads | mz |
+| ducks | en | once | | model:claude-opus-5-6/reads | mz |
+| goose | en | once | | model:claude-opus-5-6/reads | mz |
+| geese | en | once | | model:claude-opus-5-6/reads | mz |
+| swan | en | once | | model:claude-opus-5-6/reads | mz |
+| swans | en | once | | model:claude-opus-5-6/reads | mz |
+| eider-duck | en | once | | model:claude-opus-5-6/reads | mz |
+| eider-ducks | en | once | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

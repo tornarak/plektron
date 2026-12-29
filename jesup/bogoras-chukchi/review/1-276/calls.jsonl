@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "7@75,32@70", "images": 1, "reason": "verify italic b vs digit 6 in Fig. captions — mz OCR draft shows '6' where composite looks like italic b"}
 {"action": "zoom", "zoom": 2, "only": "7@5", "images": 1, "reason": "verify italic b vs digit 6 in '138, b)' at start of line 7"}
 {"action": "zoom", "zoom": 2, "only": "20@8", "images": 1, "reason": "check WOMAN'S WORK heading — small caps vs italic title case, and apostrophe shape"}
+{"action": "blind", "images": 1, "boxes": [["1-276", 39, 1606, 2928, 1954, 3014, 4]], "labels": ["39@18"]}

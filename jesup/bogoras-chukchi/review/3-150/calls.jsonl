@@ -6,3 +6,6 @@
 {"action": "zoom", "zoom": 2, "only": "11@70,36@0,12@70,17@75", "images": 1, "reason": "check '160th'/'163d' digit shapes for 0 vs o"}
 {"action": "zoom", "zoom": 2, "only": "9@85", "images": 1, "reason": "check stray mark near 'axes put on long'"}
 {"action": "zoom", "zoom": 2, "only": "19@25,17@60", "images": 1, "reason": "check period after Reindeer line 19; check 163d digit rendering line 17"}
+{"action": "blind", "images": 1, "boxes": [["3-150", 19, 502, 1591, 746, 1675, 4]], "labels": ["19@12"]}
+{"action": "zoom", "zoom": 2, "only": "19@10", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[19, 466, 1591, 1429, 1675]], "reason": "words the issues name"}
+{"action": "blind", "images": 1, "boxes": [["3-150", 42, 1077, 2998, 1413, 3075, 4]], "labels": ["42@18"]}

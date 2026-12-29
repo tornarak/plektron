@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "24@20,14@85", "images": 1, "reason": "check stray mark after 'the' near Arctic on line 24; check closing quote shape after use. on line 14"}
 {"action": "zoom", "zoom": 4, "only": "17@40", "images": 1, "reason": "spririts: printer doubling or OCR artifact"}
 {"action": "zoom", "zoom": 2, "only": "17", "images": 1, "reason": "spririts: whole line"}
+{"action": "blind", "images": 1, "boxes": [["1-087", 17, 308, 1598, 956, 1700, 2]], "labels": ["17@14"]}

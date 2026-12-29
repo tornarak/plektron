@@ -16,6 +16,7 @@
 |---|---|---|---|---|---|
 | {Valka'l_.e+n} | ckt | yes | | | |
 | {Valka'l_.e_n} | ckt | yes | | model:sonnet-5-6 | model:opus-5-6 |
+| {Valqa'l_e+n} | ckt | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

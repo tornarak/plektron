@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "15@70-85", "images": 1, "reason": "check for stray punctuation between 'Fig.' and '168'"}
 {"action": "zoom", "zoom": 4, "only": "15@55", "images": 1, "reason": "check for stray punctuation between 'Fig.' and '168'"}
 {"action": "zoom", "zoom": 2, "only": "18@50,24@30", "images": 1, "reason": "check closing quote curliness after 'garment' on 18, and roman numeral case in '(Plate xxiv' on 24"}
+{"action": "blind", "images": 1, "boxes": [["1-301", 24, 1139, 2975, 1314, 3062, 4]], "labels": ["24@41"]}

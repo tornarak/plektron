@@ -12,9 +12,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Lena | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Lena | | yes | | | |
+| Lena River | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

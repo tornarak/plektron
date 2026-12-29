@@ -1,2 +1,3 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "33@0,33@30,33@60,33@90,34@0,34@50", "images": 3, "reason": "read dense small-print footnote text precisely"}
+{"action": "zoom", "zoom": 2, "only": "3,4", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[3, 276, 618, 2157, 742], [4, 278, 683, 960, 781]], "reason": "whether Fig. 273 opens a paragraph"}

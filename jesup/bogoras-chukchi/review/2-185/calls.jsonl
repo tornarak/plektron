@@ -9,3 +9,4 @@
 {"action": "zoom", "zoom": 2, "only": "34@30", "images": 1, "reason": "verify I vs 1 before 'have said' on line 34, second attempt further along"}
 {"action": "zoom", "zoom": 2, "only": "15@100", "images": 1, "reason": "verify line-final punctuation after 'Yukaghir of the same'"}
 {"action": "zoom", "zoom": 2, "only": "14@67", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["2-185", 20, 2012, 1660, 2205, 1753, 4]], "labels": ["20@95"]}

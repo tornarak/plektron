@@ -13,3 +13,5 @@
 {"action": "zoom", "zoom": 2, "only": "25@0", "images": 1, "reason": "confirm quote mark type opening 'Then let the sons of the guest enter'"}
 {"action": "zoom", "zoom": 4, "only": "3@85,7@60", "images": 1, "reason": "check for dot below the g in Ai'ginto - ground truth elsewhere on the page's chapter spells it Aig̣ɪnto with dot"}
 {"action": "zoom", "zoom": 4, "only": "46@80,45@30", "images": 1, "reason": "dot below g in gum, against plain g in follows on the line above"}
+{"action": "zoom", "zoom": 2, "only": "46", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[46, 781, 2873, 1841, 2956]], "reason": "does Mei have a mark after it"}
+{"action": "blind", "images": 1, "boxes": [["3-081", 46, 816, 2873, 1031, 2956, 4]], "labels": ["46@6"]}

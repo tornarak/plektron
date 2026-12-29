@@ -16,6 +16,7 @@ import re
 import unicodedata
 from pathlib import Path
 
+from .keying import rules
 from .lines import (
     ZOOM_CLIENT_W,
     ZOOM_MAX,
@@ -287,9 +288,8 @@ def raised(ref: str, root: Path) -> list[dict]:
     for x in I.listed(root, {norm_ref(ref)}, (I.OPEN,)):
         if x["on"] != "words" or x["kind"] not in I.PRINTED:
             continue
-        form, head = I.in_question(x)
-        at = I.find(root, x["ref"], form, f"{x['before']} {head}",
-                    "" if x["reads"] else x["after"])
+        form, head, tail = I.in_question(x)
+        at = I.find(root, x["ref"], form, f"{x['before']} {head}", f"{tail} {x['after']}")
         if at is None or not isinstance(at.index, int) or len(form.split()) > WORDS:
             continue
         text = page_line(at.ref, at.index, root).get("text") or ""
@@ -306,6 +306,9 @@ def _as_seen(read: str, root: Path) -> str:
     if re.search(r"\{(?!\?)", read):
         raise ValueError("write what the picture shows: a `{key}` is a word the book has, "
                          "and this reading may not lean on one. `{?key}` spells one out")
+    kr = rules(root)            # a codepoint no file may hold is a slip of the hand, not a reading
+    for slip in kr.tier1_traps.keys() & kr.lookalike_chars.keys():
+        read = read.replace(slip, kr.tier1_traps[slip])
     return _value(read, "text", root)[0]
 
 
@@ -349,7 +352,8 @@ def prompts(pages: list[tuple[str, list[dict], list[Path]]], root: Path) -> str:
             "Places: " + " ".join(dict.fromkeys(w["place"] for w in words)))),
         f"Letters and marks this book uses, each with its key spelling: {letters}",
         f"Answer each place: uv run harness reading blind {one} PLACE "
-        f"--value 'WHAT YOU READ' --by model:NAME --root {root}"])
+        f"--value 'WHAT YOU READ' --by model:NAME --root {root}",
+        "NAME is the model you are."])
 
 
 def write_blind(ref: str, root: Path, words: list[dict]) -> tuple[list[Path], dict]:

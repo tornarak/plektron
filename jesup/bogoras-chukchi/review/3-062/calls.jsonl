@@ -6,3 +6,5 @@
 {"action": "zoom", "zoom": 2, "only": "37@95,40@95", "images": 1, "reason": "check trailing comma at line end for lines 37 and 40 - suspect fabricated terminal punctuation per known bug pattern"}
 {"action": "zoom", "zoom": 2, "only": "31@100", "images": 1, "reason": "verify trailing comma after 'hearth' at line 31 flagged by proposal check as fabricated"}
 {"action": "zoom", "zoom": 4, "only": "4@8-35", "images": 1, "reason": "g in gi'Li-qai'ut: bare or dotted"}
+{"action": "zoom", "zoom": 2, "only": "13", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[13, 322, 1211, 2191, 1301]], "reason": "a stop or comma after the bracket"}
+{"action": "zoom", "zoom": 2, "only": "14", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[14, 316, 1269, 2191, 1352]], "reason": "a stop or comma after the bracket"}

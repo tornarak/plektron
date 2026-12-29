@@ -9,3 +9,5 @@
 {"action": "zoom", "zoom": 4, "only": "44@95", "images": 1, "reason": "confirm digit form of trailing number after 'about' on line 44 (5o vs 50)"}
 {"action": "zoom", "zoom": 2, "only": "8@30", "images": 1, "reason": "check 'reguiarly' vs 'regularly' spelling"}
 {"action": "zoom", "zoom": 2, "only": "8", "images": 1, "reason": "check whether the print sets reguiarly or regularly"}
+{"action": "zoom", "zoom": 2, "only": "18", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[18, 596, 1603, 2395, 1678]], "reason": "range 2,000-3,000 across a line end, space in the edition"}
+{"action": "blind", "images": 1, "boxes": [["1-046", 21, 2224, 1745, 2364, 1821, 4]], "labels": ["21@96"]}

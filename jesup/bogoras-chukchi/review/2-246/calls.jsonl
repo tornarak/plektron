@@ -14,3 +14,5 @@
 {"action": "zoom", "zoom": 2, "only": "28,29,36", "images": 2, "reason": "second pass over Tier-1 lines on 2-246, batch 3"}
 {"action": "zoom", "zoom": 2, "only": "28@30", "images": 1, "reason": "circumflex outside the inventory"}
 {"action": "zoom", "zoom": 2, "only": "27", "images": 1, "reason": "circumflex outside the inventory"}
+{"action": "zoom", "zoom": 2, "only": "27@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[27, 857, 2032, 2137, 2121]], "reason": "the vowel of the second Ya'tirgin"}
+{"action": "blind", "images": 1, "boxes": [["2-246", 43, 1699, 3017, 1933, 3096, 4]], "labels": ["43@91"]}

@@ -7,3 +7,4 @@
 {"action": "sheets", "only": "2-22", "images": 2}
 {"action": "zoom", "zoom": 2, "only": "25@100", "images": 1, "reason": "check whether line 25 ends with a comma per draft mismatch flag"}
 {"action": "zoom", "zoom": 2, "only": "35@75", "images": 1, "reason": "Peˊkul-ñei: is there a final stress"}
+{"action": "blind", "images": 1, "boxes": [["1-175", 42, 1711, 3092, 1980, 3183, 4]], "labels": ["42@85"]}

@@ -178,7 +178,7 @@ what nobody has**: where both claim a form, the approved claim alone is asked
 2. **That claim is not `auto: no`**, its author's word that the form means other things too.
 
 The link is `#mz` where the entity and the spelling are approved, `#llm` where either is not.
-A row of `rulings/entity_link` on the line outranks an `#llm` one.
+A row of `rulings/entity_link` on the line is of that one place, and outranks either.
 
 What fails the second is a question: an `<!-- entity candidate -->` comment in the page, a row
 in `reading context`, and `ruling open --kind which_entry`. A `rulings/entity_link` row
@@ -233,8 +233,12 @@ and takes a printed line break for a space.
 - **A surname takes in the name and title printed before it**: the given names and initials
   the entry itself gives, in its order (a person's heading, a source's `author` in
   `edition/authorities.json`), then a title from `config/titles.txt`. `L. Schrenck` reaches
-  Leopold von Schrenck; an initial the entry lacks is not matched. It stays on the surname's
-  line and never enters a native form. A ruling on the line is keyed by the surname alone.
+  Leopold von Schrenck; an initial the entry lacks is not matched. It goes back over one line
+  end at most (`W. H. / Gilder`, 1-080) and never enters a native form. A ruling on the line is
+  keyed by the surname alone. A full name that means one man where the surname means several is
+  a spelling of its own (`W. H. Gilder`).
+- **The first half of a longer name links nothing**: `Spider-Woman` (2-056) is no spider. A
+  capital after the hyphen says so (`entities._LONGER`), a small letter does not.
 - **A native spelling links by enclosing the form**, never by reaching into it: where the
   two coincide, or the spelling holds the whole form with plain words round it (`Kuluˊči Bay`).
   One that covers part of a form is a question.
@@ -255,7 +259,9 @@ hand-keyed tables have to agree, the printed names in `Authorities Quoted` and t
 of a `source:` entry, and either giving other than one answer leaves the question standing. It
 chooses among the entries that claim the form and never adds one. What may stand between name
 and locator is citation punctuation, a possessive, `op. cit.`, and the volume or short title
-the store records; never a full stop, nor a word in lower case.
+the store records; never a full stop, nor a word in lower case. A short title by itself does as
+well as the name, where the author stands further back: `(Central Eskimo, p. 581)` is the book,
+and `the Central Eskimo` the people.
 
 A citation comes before the card, and does not spend the card's one link.
 
@@ -1523,7 +1529,8 @@ would be a reader who clicked.
 
 **A reference the print has wrong is a misprint, and its link follows the correction**: the
 `<corr>` carries a mark of its own, derived from the text as corrected, and the printed one
-in `<sic>` points nowhere. **One whose words are right and mean something else** is a row of
+in `<sic>` points nowhere. A name put right takes its entry's link in the same way, inside the
+`<corr>`. **One whose words are right and mean something else** is a row of
 `rulings/reference_here`: `1-358`'s Fig. 525 is Boas's, so the page marks nothing there, and
 the *Materials*' `№ 82, note 4` is a footnote on `1-276`, where its commentary has none.
 Its `№ 4` on `1-203` is the fourth of the songs the note is on, and no text.

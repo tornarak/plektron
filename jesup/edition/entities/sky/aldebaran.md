@@ -17,10 +17,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Aldebaran | en | yes | |
-| {C^e+'l_o-ma'e_1qi_m} | ckt | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Aldebaran | en | yes | | | |
+| {C^e+'l_o-ma'e_1qi_m} | ckt | yes | | | |
+| {C^e+l_.o'-ma'e_1qi_m} | ckt | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

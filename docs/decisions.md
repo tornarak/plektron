@@ -2128,6 +2128,12 @@ bound it. An approved claim on a form is the only one asked, so nothing new chan
 link; two unapproved claims make a question and no link; and a ruling on the line outranks a
 link that rests on nothing approved. It added 13 links on 7 pages the day it began.
 
+The third was widened the same day: a ruling on a line outranks an approved spelling too. The
+first list of links showed approved spellings that lead wrongly on a single line (the *seals*
+on 3-178 that were not broken), and a row that took such a link off did nothing. An
+approval says what a spelling means as a rule, a row what it means there. One line changed
+that nobody had just ruled on, 1-053, where an earlier row now does what it says.
+
 `status:` became `by:` and `review:`, the rulings' own words, on the entry and where they
 differ on a spelling, since agents will mostly add spellings to entries already approved. The
 status line each book's alias table had is gone with it: every one of the 704 agreed with its

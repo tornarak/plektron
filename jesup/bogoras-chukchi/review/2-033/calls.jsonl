@@ -1,2 +1,5 @@
 {"action": "zoom", "zoom": 2, "only": "5@45,32@25,33@30", "images": 1, "reason": "read the marks on Pehiˊttin and Attɪˊg̣ɪtkɪ independently, to write resolved as a checksum rather than derive it from the text"}
 {"action": "zoom", "zoom": 4, "only": "5@26", "images": 1, "reason": "confirm the dot below g and the small-cap ɪ in Attɪˊg̣ɪtkɪ before writing line 5's resolved"}
+{"action": "blind", "images": 1, "boxes": [["2-033", 27, 1052, 2075, 1337, 2166, 4]], "labels": ["27@36"]}
+{"action": "zoom", "zoom": 2, "only": "40@15", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[40, 361, 2849, 1641, 2947]], "reason": "words the issues name"}
+{"action": "zoom", "zoom": 2, "only": "2,7,8,9,21,22", "images": 3, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[2, 357, 571, 2249, 670], [7, 359, 869, 2251, 975], [8, 361, 930, 2247, 1020], [9, 359, 988, 2247, 1081], [21, 359, 1709, 2249, 1800], [22, 363, 1770, 2247, 1866]], "reason": "full reading: marks in the native words"}

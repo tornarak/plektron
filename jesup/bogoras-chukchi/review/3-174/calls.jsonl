@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 4, "only": "7@20,7@30,29@20", "images": 2, "reason": "confirm i-glyphs (dotted vs small-cap ɪ) in Gêla'irgin, and check spelling of 'obeisanse'"}
 {"action": "zoom", "zoom": 2, "only": "19@25", "images": 1, "reason": "check 'hang form his neck' - verify printer's error 'form' vs 'from'"}
 {"action": "zoom", "zoom": 4, "only": "7@40", "images": 1, "reason": "language-pass net: Gêlaˊɪrg̣ɪn's initial G is plain beside the g̣ later in the word"}
+{"action": "blind", "images": 1, "boxes": [["3-174", 19, 995, 1581, 1216, 1667, 4], ["3-174", 29, 640, 2181, 903, 2266, 4]], "labels": ["19@26", "29@12"]}

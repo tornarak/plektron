@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 2, "only": "33@25,33@35,43@0", "images": 1, "reason": "check footnote marker glyph after 'Koryak,' and footnote opener numeral"}
 {"action": "zoom", "zoom": 2, "only": "16@15", "images": 1, "reason": "verify 'han been given' vs 'have been given' - possible printer's error"}
 {"action": "zoom", "zoom": 2, "only": "15@96", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["3-116", 16, 1021, 1402, 1251, 1490, 4]], "labels": ["16@27"]}

@@ -2,3 +2,4 @@
 {"action": "zoom", "zoom": 2, "only": "39@0,39@30,34@85", "images": 1, "reason": "verify 'himself' spelling and curly-quote rendering in footnote 1 openers"}
 {"action": "zoom", "zoom": 2, "only": "4@100,5@45,14@100,23@62,34@0,46@0,47@0", "images": 2, "reason": "confirm footnote marker digits (superscript vs plain) at reference and opener positions"}
 {"action": "sheets", "only": "34-47", "images": 1}
+{"action": "blind", "images": 1, "boxes": [["2-004", 38, 1378, 2714, 1655, 2785, 4], ["2-004", 47, 1308, 3048, 1566, 3127, 4]], "labels": ["38@67", "47@58"]}

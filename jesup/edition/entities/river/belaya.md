@@ -12,10 +12,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| White River | | yes | |
-| Бѣла рѣка | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| White River | | yes | | | |
+| Бѣла рѣка | ru | yes | | | |
+| White Rivers | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

@@ -71,6 +71,13 @@ def test_a_link_is_listed_with_the_words_either_side_of_it(linked):
     assert row["after"].startswith("in the spring, and teh spi")
 
 
+def test_a_corrected_misprint_beside_a_link_is_said_once(linked):
+    filed(linked, "teh", "a slip", M, reads="the", kind="misprint")
+    I.accept(linked, 1, M)
+    got = occurrences(["place:uwelen"], ["1-021"], entries(linked), linked)["place:uwelen"]
+    assert "and the spi" in got["linked"][0]["after"]
+
+
 # --- pages ----------------------------------------------------------------------------------
 
 def test_a_page_is_given_as_a_reader_sees_it_with_what_is_already_said_of_it(linked):
@@ -105,6 +112,30 @@ def test_no_text_of_a_page_is_left_out_whatever_holds_it(book):  # noqa: F811
     assert proof_page.blocks("1-021", book) == [
         "note 3: **3.** of a kind apart", "beside a quotation it (goes on over the page)",
         "| one | two |", "He", "says"]
+
+
+def test_what_a_page_shows_without_words_is_said(book):  # noqa: F811
+    (book / "edition").mkdir(exist_ok=True)
+    (book / "edition" / "toc.json").write_text(
+        '{"entries": [{"id": "chI.1", "title": "The Dog"}]}', encoding="utf-8")
+    p = book / "tei" / "chukchi-1-021.xml"
+    p.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><pb n="9"/>'
+                 '<list><item xml:id="item-1-021-1">a lead</item><item>a team</item>'
+                 '<item next="#item-1-022-1">a sledge</item></list>'
+                 '<milestone unit="section" n="chI.1"/><milestone unit="section" n="gone"/>'
+                 '<figure/><figure n="2"><figDesc>Fig. 2. A dog.</figDesc></figure>'
+                 '<p>It barks.</p></body></text></TEI>', encoding="utf-8")
+    assert proof_page.blocks("1-021", book) == [
+        "(goes on from the page before) - a lead", "- a team",
+        "- a sledge (goes on over the page)", "(here begins: The Dog)",
+        "(a picture, no caption)", "caption: Fig. 2. A dog.", "It barks."]
+
+
+def test_a_reader_of_pages_is_given_every_entry_there_is(linked):
+    queued(linked, "pages")
+    at = R.FILES.absolute() / "r1-entries.md"
+    assert f"Every entry there is: {at}" in given(linked)[1]
+    assert "place: " in at.read_text() and "uwelen" in at.read_text()
 
 
 def test_batches_are_cut_where_a_section_opens(book, monkeypatch):  # noqa: F811
@@ -294,6 +325,17 @@ def test_of_a_word_quoted_twice_the_second_reader_is_shown_the_one_in_question(b
     assert (word["line"], word["form"]) == ("2", "The")
 
 
+def test_what_follows_the_word_in_question_says_which_copy_it_is(book):  # noqa: F811
+    filed(book, "The dog barked again", "sense", M, kind="misprint", reads="A dog barked again")
+    word, = strips.raised("1-021", book)
+    assert (word["line"], word["form"]) == ("2", "The")
+
+
+def test_a_mark_by_itself_is_shown_with_the_word_beside_it():
+    x = {"quote": "the camp , and", "reads": "the camp and"}
+    assert I.in_question(x)[0] == "camp ,"
+
+
 def test_the_prompt_for_issues_is_one_for_several_pages(book, capsys):  # noqa: F811
     filed(book, "teh spirits", "a slip", M, kind="misprint")
     capsys.readouterr()
@@ -318,6 +360,29 @@ def test_a_coordinator_is_handed_what_others_filed_and_who_settles_it(book, caps
 
 
 # --- the same pages read again --------------------------------------------------------------
+
+def test_a_share_is_drawn_from_all_over_and_the_same_again():
+    refs = [f"1-{n:03}" for n in range(1, 101)]
+    got = R.drawn(refs, 20, "chukchi")
+    assert [(int(r[2:]) - 1) // 20 for r in got] == [0, 1, 2, 3, 4]
+    assert got == R.drawn(refs[::-1], 20, "chukchi") != R.drawn(refs, 20, "koryak")
+
+
+def test_single_pages_read_in_full_go_to_one_reader_each_with_its_neighbours(book):  # noqa: F811
+    for n in range(22, 28):
+        stores(book, f"1-0{n}", [("MainZone-P", lines_at([f"Page {n} says this."]))])
+        generate(f"1-0{n}", book)
+    copy, id_ = R.lay(["1-022", "1-025"], book, M)
+    b, = R.load(copy, id_)["batches"]
+    assert b["asks"] == ["1-022", "1-025"]
+    text = Path(R.claim(copy, id_)["read"]).read_text(encoding="utf-8")
+    R.clear(book)
+    assert text.index("## 1-022") < text.index("Page 23 says") < text.index("Page 24 says") \
+        < text.index("## 1-025") < text.index("Page 26 says")
+    assert "## 1-023" not in text and text.count("for the sense") == 4
+    assert [x["asks"] for x in R.cut(book, "r1", "pages", ["1-022", "1-025"], M)["batches"]] == [
+        ["1-022"], ["1-025"]]
+
 
 def test_a_full_reading_is_done_in_a_copy_that_holds_no_issue(book, capsys):  # noqa: F811
     filed(book, "teh spirits", "a slip", M, kind="misprint")

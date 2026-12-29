@@ -2,3 +2,6 @@
 {"action": "zoom", "zoom": 2, "only": "6@0,6@30,8@75,20@0,22@60,22@85,25@90,28@15,28@85,29@85,39@0,40@0,40@10,41@0,44@55,44@85,47@0", "images": 4, "reason": "verify quote curliness/nesting, bracket type, footnote-marker rendering, spelling of 'fcelings' and 'be may kill'"}
 {"action": "zoom", "zoom": 2, "only": "12@75,25@78", "images": 1, "reason": "confirm footnote marker rendering: 'elsewhere' superscript 1, 'work' superscript 2"}
 {"action": "zoom", "zoom": 2, "only": "25@15", "images": 1, "reason": "confirm footnote marker after 'work.' is superscript 2 not ASCII digit"}
+{"action": "blind", "images": 1, "boxes": [["3-133", 41, 1136, 2791, 1786, 2864, 2]], "labels": ["41@63"]}
+{"action": "zoom", "zoom": 2, "only": "44@75-100,38@60-100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 1393, 2610, 2178, 2693], [44, 1498, 2912, 2180, 2991]], "reason": "be or he in the note; stop after Eskimo"}
+{"action": "blind", "images": 1, "boxes": [["3-133", 40, 1203, 2752, 1347, 2821, 4], ["3-133", 44, 1524, 2912, 2180, 2991, 2]], "labels": ["40@50", "44@84"]}

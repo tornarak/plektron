@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Angarka | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Angarka | | yes | | | |
+| Angarka River | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

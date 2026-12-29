@@ -5,3 +5,4 @@
 {"action": "sheets", "only": "29-35", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "3@80", "images": 1, "reason": "check punctuation before the em-dash: comma or period after 'continues'"}
 {"action": "zoom", "zoom": 2, "only": "14@74", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["2-254", 16, 929, 1415, 1168, 1498, 4], ["2-254", 40, 765, 2923, 1045, 2994, 4]], "labels": ["16@36", "40@87"]}

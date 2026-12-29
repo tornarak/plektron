@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 4, "only": "40@18", "images": 1, "reason": "confirm vowel and marks in ocitke'lin word fully"}
 {"action": "zoom", "zoom": 2, "only": "19@85,16@15", "images": 1, "reason": "check quote mark shape at end of Ah ya ka line and apostrophe in shaman's"}
 {"action": "zoom", "zoom": 2, "only": "25@29", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["2-162", 42, 1323, 2956, 1524, 3041, 4]], "labels": ["42@58"]}

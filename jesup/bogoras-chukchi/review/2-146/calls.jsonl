@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 2, "only": "8@100", "images": 1, "reason": "check footnote marker after revive quote"}
 {"action": "zoom", "zoom": 2, "only": "45@0,44@45,43@0,47@0,46@0", "images": 1, "reason": "check footnote opener spacing and superscript markers at foot"}
 {"action": "zoom", "zoom": 2, "only": "41@35", "images": 1, "reason": "confirm exceedly vs exceedingly spelling"}
+{"action": "blind", "images": 1, "boxes": [["2-146", 41, 1170, 2845, 1378, 2939, 4]], "labels": ["41@46"]}

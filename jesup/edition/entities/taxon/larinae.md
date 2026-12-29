@@ -17,6 +17,14 @@
 |---|---|---|---|
 | чайка | ru | once | |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| gull | en | once | | model:claude-opus-5-6/reads | mz |
+| gulls | en | once | | model:claude-opus-5-6/reads | mz |
+| sea-gulls | en | once | | model:claude-opus-5-6/reads | mz |
+
 ## gloss
 
 (unwritten)

@@ -17,6 +17,12 @@
 |---|---|---|---|
 | гагара | ru | once | |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| great diver | en | once | | model:claude-opus-5-6/reads | mz |
+
 ## gloss
 
 (unwritten)

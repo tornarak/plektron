@@ -5,3 +5,5 @@
 {"action": "zoom", "zoom": 4, "only": "43@0,43@95", "images": 1, "reason": "verify footnote opener superscript marker and closing quote"}
 {"action": "zoom", "zoom": 4, "only": "39@15", "images": 1, "reason": "check stray mark between 'on' and 'a' in war expedition line"}
 {"action": "zoom", "zoom": 4, "only": "2@45,2@60", "images": 1, "reason": "check Plate XXXIV Fig 3 setting and punctuation"}
+{"action": "zoom", "zoom": 2, "only": "2@90,3@95", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[2, 1521, 577, 2220, 666], [3, 1540, 642, 2210, 726]], "reason": "Fig 3 without its stop, and the native word"}
+{"action": "blind", "images": 1, "boxes": [["2-119", 2, 1501, 577, 1713, 666, 4]], "labels": ["2@66"]}

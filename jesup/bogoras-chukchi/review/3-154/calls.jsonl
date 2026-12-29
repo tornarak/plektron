@@ -6,3 +6,7 @@
 {"action": "zoom", "zoom": 2, "only": "4@85", "images": 1, "reason": "check spacing between colon and footnote marker 1 at end of line 4"}
 {"action": "zoom", "zoom": 2, "only": "21@100", "images": 1, "reason": "verify line-final punctuation after 'The next day'"}
 {"action": "zoom", "zoom": 4, "only": "43@12", "images": 1, "reason": "Cyrillic numeral: з or а in -дцать"}
+{"action": "blind", "images": 1, "boxes": [["3-154", 33, 1822, 2429, 2113, 2513, 4]], "labels": ["33@80"]}
+{"action": "zoom", "zoom": 2, "only": "44", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[44, 516, 3049, 1139, 3131]], "reason": "a Russian word that is no word: which letters are printed"}
+{"action": "zoom", "zoom": 2, "only": "43", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 626, 3004, 2390, 3082]], "reason": "a Russian word that is no word: which letters are printed"}
+{"action": "blind", "images": 1, "boxes": [["3-154", 43, 718, 3004, 1014, 3082, 4]], "labels": ["43@9"]}

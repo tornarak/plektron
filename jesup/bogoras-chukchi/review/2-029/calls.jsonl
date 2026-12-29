@@ -16,3 +16,6 @@
 {"action": "zoom", "zoom": 4, "only": "4@92,6@55", "images": 1, "reason": "review: n vs n-tilde in taaro'nyo against taaro'ng.irg.it"}
 {"action": "zoom", "zoom": 4, "only": "7@88,18@50", "images": 1, "reason": "review: n vs n-tilde in taaro'nyo against taaro'ng.irg.it"}
 {"action": "zoom", "zoom": 4, "only": "30@100", "images": 1, "reason": "language-pass net: Ñaˊchɪ- has ch where the key prints čh; is there a caron on the c"}
+{"action": "zoom", "zoom": 2, "only": "27@70-100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[27, 353, 2075, 780, 2168]], "reason": "comma or stop after the Right-hand Dawn bracket"}
+{"action": "zoom", "zoom": 2, "only": "29@95", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[29, 1564, 2195, 2239, 2289]], "reason": "comma or stop after the Right-hand Dawn bracket"}
+{"action": "blind", "images": 1, "boxes": [["2-029", 30, 1782, 2255, 2206, 2352, 2]], "labels": ["30@98"]}

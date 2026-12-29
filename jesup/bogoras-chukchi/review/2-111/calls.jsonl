@@ -10,3 +10,4 @@
 {"action": "zoom", "zoom": 2, "only": "16@62", "images": 1, "reason": "check whether two-sets uses hyphen or another mark"}
 {"action": "zoom", "zoom": 2, "only": "10@100,11@100", "images": 1, "reason": "verify trailing comma at line end, lines 10 and 11, flagged by proposal check as commonest fabrication"}
 {"action": "zoom", "zoom": 2, "only": "14@20", "images": 1, "reason": "shaking-off thin or thing"}
+{"action": "blind", "images": 1, "boxes": [["2-111", 14, 796, 1307, 920, 1396, 4]], "labels": ["14@24"]}

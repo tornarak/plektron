@@ -22,6 +22,12 @@
 | русскій | ru | yes | |
 | русакъ | ru | yes | |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Great-Russians | en | yes | | model:claude-opus-5-6/reads | mz |
+
 ## gloss
 
 (unwritten)

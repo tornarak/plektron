@@ -15,11 +15,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Kamenskoye | | yes | |
-| {Vai'kenan} | ckt | yes | |
-| Каменское | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Kamenskoye | | yes | | | |
+| {Vai'kenan} | ckt | yes | | | |
+| Каменское | ru | yes | | | |
+| {Va'ikenan} | ckt | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

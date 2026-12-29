@@ -14,12 +14,14 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Chaun | | once | |
-| Chaun River | | yes | |
-| Chaun country | | yes | |
-| Chaun tundra | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Chaun | | once | | | |
+| Chaun River | | yes | | | |
+| Chaun country | | yes | | | |
+| Chaun tundra | | yes | | | |
+| {C^a'an} | ckt | yes | | model:claude-opus-5-6/reads | mz |
+| {C^a'wan} | ckt | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

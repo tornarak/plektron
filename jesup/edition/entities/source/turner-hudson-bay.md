@@ -11,9 +11,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Turner | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Turner | | yes | | | |
+| Turner (Hudson Bay Eskimo | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

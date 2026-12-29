@@ -15,10 +15,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Nishne-Kolymsk | | yes | |
-| Нижнеколымск | ru | no | the modern spelling; not printed in the book |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Nishne-Kolymsk | | yes | | | |
+| Нижнеколымск | ru | no | the modern spelling; not printed in the book | | |
+| {Umeke't-wui'wun} | ckt | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

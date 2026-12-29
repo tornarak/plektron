@@ -1,3 +1,6 @@
 {"action": "numbered", "images": 1}
 {"action": "sheets", "only": "9,17-23,25-26,36,43-44", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "29@85", "images": 1, "reason": "check for stray period after 'more than' before line wraps to 'a hundred years'"}
+{"action": "zoom", "zoom": 2, "only": "28", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[28, 283, 2119, 2164, 2209]], "reason": "a stop after than, inside the sentence"}
+{"action": "zoom", "zoom": 2, "only": "29", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[29, 281, 2179, 2174, 2277]], "reason": "a stop after than, inside the sentence"}
+{"action": "blind", "images": 1, "boxes": [["3-165", 29, 1994, 2179, 2144, 2277, 4]], "labels": ["29@96"]}

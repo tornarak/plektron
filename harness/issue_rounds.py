@@ -11,6 +11,7 @@ batch in `round`, `r1/pages-02`; and, of the spellings, in `rulings/as_printed`.
 """
 from __future__ import annotations
 
+import random
 import re
 import shutil
 from pathlib import Path
@@ -91,6 +92,24 @@ def _runs(root: Path, refs: list[str], tick=None) -> list[list[str]]:
     return out
 
 
+def _gathered(runs: list[list[str]]) -> list[list[str]]:
+    """Runs too short to send a reader out for, put together up to `PAGES`."""
+    out: list[list[str]] = []
+    for run in runs:
+        if out and len(out[-1]) + len(run) <= PAGES:
+            out[-1] += run
+        else:
+            out.append([*run])
+    return out
+
+
+def drawn(refs: list[str], one_in: int, seed: str) -> list[str]:
+    """One page at random of every `one_in` in the book's order, so that the share is spread
+    over all of it. The same pages and `seed` draw the same."""
+    refs, pick = sorted(refs, key=parse_ref), random.Random(seed)
+    return [pick.choice(refs[i:i + one_in]) for i in range(0, len(refs), one_in)]
+
+
 def two_ways(root: Path) -> list[dict]:
     """The words the text has in two spellings nobody has ruled on: `{forms, at}`, `at` the
     pages of each."""
@@ -135,7 +154,8 @@ def cut(root: Path, id_: str, what: str, refs: list[str], by: str, full: bool = 
     pages to be read whole against the scan."""
     batches: list[dict] = []
     if what == "pages":
-        batches = [{"asks": run} for run in _runs(root, refs, tick)]
+        runs = _runs(root, refs, tick)
+        batches = [{"asks": run} for run in (_gathered(runs) if full else runs)]
     elif what == "spelling":
         rows = Q.ask(root, refs, ("spelling",), tick)["spelling"]
         batches = [{"asks": [r["token"] for r in rows[i:i + WORDS]]}
@@ -191,21 +211,42 @@ def claim(root: Path, id_: str) -> dict | None:
     return None
 
 
+def _entries_file(root: Path, id_: str) -> Path:
+    """The entries a link may lead to, a line a class, for the whole round: `entity list` is
+    longer than a command may print."""
+    from . import entities as E
+    by: dict[str, list[str]] = {}
+    for i, e in sorted(E.load(root).items()):
+        cls, slug = E.split_id(i)
+        name = keyed(e["canonical"], root)
+        by.setdefault(cls, []).append(
+            slug if name.casefold().replace(" ", "-") == slug else f"{slug} ({name})")
+    at = FILES.absolute() / f"{id_}-entries.md"
+    at.write_text(I._nfd("\n\n".join(f"{c}: {', '.join(s)}" for c, s in by.items())) + "\n",
+                  encoding="utf-8")
+    return at
+
+
 def _pages_file(root: Path, round_: dict, b: dict, _stem: str) -> tuple[str, list[str]]:
     from . import proof_page as P
     from .generate import text_neighbour
     from .lines import raster_path
     refs, look = b["asks"], []
-    out = [f"# Pages {refs[0]} to {refs[-1]}\n"]
+    out = [f"# Pages {' '.join(refs)}\n"]
     if round_["full"]:
         out.append("**Read these pages in full, each line against the scan.**\n")
+    out.append(f"Every entry there is: {_entries_file(root, round_['round'])}\n")
 
     def around(ref: str | None, which: int, says: str) -> None:
         if ref and (lines := P.blocks(ref, root)):
-            text = [ln for ln in lines if not ln.startswith(("note ", "caption: "))] or lines
+            text = [ln for ln in lines if not ln.startswith(P.ASIDE)] or lines
             out.append(f"({says}, {ref}, for the sense: not yours) {text[which]}\n")
-    around(text_neighbour(refs[0], root, -1), -1, "the page before ends")
-    for ref in refs:
+    for n, ref in enumerate(refs):
+        before = text_neighbour(ref, root, -1)
+        if not n or before != refs[n - 1]:
+            if n:
+                around(text_neighbour(refs[n - 1], root, 1), 0, "the page after begins")
+            around(before, -1, "the page before ends")
         try:
             scan = str(raster_path(ref, root).absolute())
             look.append(scan)
@@ -421,27 +462,27 @@ def release(root: Path, id_: str) -> list[str]:
 def to_settle(root: Path, by: str, id_: str = "") -> list[dict]:
     """The agents' open issues that `by` did not file, each with its line, what the second
     reader saw and who may settle it."""
-    out = []
-    for x in I.listed(root, None, (I.OPEN,)):
+    out, book = [], I.Book(root)
+    for x in I.listed(root, None, (I.OPEN,), book=book):
         if x["by"] in ("ed", by) or (id_ and not x["round"].startswith(f"{id_}/")):
             continue
         out.append({
             "id": x["id"], "on": x["target"] if x["on"] != "words" else x["ref"],
             "kind": x["kind"], "words": x["quote"], "says": x["says"], "reads": x["reads"],
-            "at": _around(root, x), "second": I.second(x), "settles": _whose(root, x),
+            "at": _around(book, x), "second": I.second(x),
+            "settles": _whose(book, x),
             "by": x["by"], "again": x.get("again", False),
             "replies": [f"{n['by']}: {n['text']}" for n in x["notes"]
                         if not n["text"].startswith(I.SECOND)]})
     return sorted(out, key=lambda r: r["id"])
 
 
-def _around(root: Path, x: dict) -> str:
+def _around(book: I.Book, x: dict) -> str:
     """The words with what stands either side of them now."""
-    from .search import passages
-    if x["on"] != "words" or (at := I.find(root, x["ref"], x["quote"], x["before"],
-                                           x["after"])) is None:
+    if x["on"] != "words" or (at := I.find(book.root, x["ref"], x["quote"], x["before"],
+                                           x["after"], book)) is None:
         return ""
-    for p in passages(root):
+    for p in book.pages[at.ref]:
         n = 0
         for page, line, *_, many in p["at"]:
             if (page, line) == (at.ref, at.index):
@@ -453,20 +494,19 @@ def _around(root: Path, x: dict) -> str:
     return ""
 
 
-def _whose(root: Path, x: dict) -> str:
+def _whose(book: I.Book, x: dict) -> str:
     """Who may settle it. The editor's: a misreading, a picture, how a native word is spelled,
     the editor's own notes, and an entry the editor approved."""
-    from .entities import load as entries
     if x["kind"] in ("misreading", "picture") or x["on"] in ("figure", "annotation"):
         return "the editor"
     if x["on"] == "entry":
-        e = entries(root).get(x["target"])
+        e = book.entries.get(x["target"])
         return "the editor" if e and e["review"] == "ed" else "you"
     if x["kind"] in I.PRINTED and x["on"] == "words":
         from .doubts import is_native, page_line
-        at = I.find(root, x["ref"], x["quote"], x["before"], x["after"])
-        rec = (page_line(at.ref, at.index, root) if at and isinstance(at.index, int) else {})
-        if is_native(I.in_question(x)[0], rec, root):
+        at = I.find(book.root, x["ref"], x["quote"], x["before"], x["after"], book)
+        rec = (page_line(at.ref, at.index, book.root) if at and isinstance(at.index, int) else {})
+        if is_native(I.in_question(x)[0], rec, book.root):
             return "the editor"
     return "you"
 

@@ -1,1 +1,3 @@
 {"action": "zoom", "zoom": 2, "only": "18", "images": 1, "reason": "confirm printed casing of the System of Winds run-in heading"}
+{"action": "blind", "images": 1, "boxes": [["2-046", 5, 809, 743, 1060, 838, 4]], "labels": ["5@32"]}
+{"action": "zoom", "zoom": 2, "only": "5@30", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[5, 520, 743, 1800, 838]], "reason": "settling an issue"}

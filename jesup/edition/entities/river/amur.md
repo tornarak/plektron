@@ -12,9 +12,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Amur | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Amur | | yes | | | |
+| Amur River | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

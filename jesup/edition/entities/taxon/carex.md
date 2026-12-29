@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Carex | la | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Carex | la | yes | | | |
+| sedge-grass | en | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

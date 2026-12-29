@@ -10,3 +10,5 @@
 {"action": "zoom", "zoom": 4, "only": "32@66", "images": 1, "reason": "check closing quote mark after aside"}
 {"action": "zoom", "zoom": 4, "only": "39@60", "images": 1, "reason": "check punctuation mark after father in line 39, comma or period"}
 {"action": "zoom", "zoom": 4, "only": "8@10,8@42", "images": 1, "reason": "E,L,i'hi_ki_: small-cap initials and whether the stressed vowel is dotted, against quantity"}
+{"action": "zoom", "zoom": 2, "only": "16", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[16, 378, 1337, 2266, 1412]], "reason": "the name seems to have a plain i in its third syllable here"}
+{"action": "zoom", "zoom": 2, "only": "16@30,16@60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[16, 609, 1337, 1889, 1412], [16, 1172, 1337, 2266, 1412]], "reason": "settling an issue"}

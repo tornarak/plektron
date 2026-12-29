@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 4, "only": "4@57,31@25", "images": 1, "reason": "4x confirm breve (not diaeresis) shape on Ñĭroˊn, and check Uñiˊsak diacritics"}
 {"action": "zoom", "zoom": 4, "only": "21@90", "images": 1, "reason": "check 'himself' vs 'himselt' - possible printer's error at line end"}
 {"action": "zoom", "zoom": 2, "only": "10@100", "images": 1, "reason": "check line-final comma after 'carcass' - draft does not have it"}
+{"action": "zoom", "zoom": 4, "only": "4@60-100", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[4, 1495, 679, 2208, 764]], "reason": "compare the i-breve sort with 2-039's in Kilu"}

@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 4, "only": "38@5", "images": 1, "reason": "confirm quote glyph closing the inner speech after 'give back.'"}
 {"action": "zoom", "zoom": 4, "only": "40@75,41@95", "images": 1, "reason": "confirm quote glyph opening 'Oh, but I am a fool' inner speech and its closing after 'her!'"}
 {"action": "zoom", "zoom": 2, "only": "26@95,32@95", "images": 1, "reason": "verify line-final comma at line wrap for lines 26 and 32"}
+{"action": "blind", "images": 1, "boxes": [["3-158", 51, 726, 3025, 1049, 3104, 4]], "labels": ["51@51"]}

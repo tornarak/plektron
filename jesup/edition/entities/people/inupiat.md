@@ -16,14 +16,15 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| American Eskimo | | yes | |
-| {Ki_'i_mi_li_t} | ckt | yes | the inhabitants of {Ki_'i_mi_n}, the American Continent |
-| {Yi_ki_rg.a'uli_t} | ckt | yes | “the [large] mouthed”, from {yi_ki_'rg.i_n} “mouth”, for the labrets |
-| {Ro'c^hi_li_t} | ckt | yes | “opposite-shore people” |
-| Inupiat | en | no | |
-| Alaskan Eskimo | en | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| American Eskimo | | yes | | | |
+| {Ki_'i_mi_li_t} | ckt | yes | the inhabitants of {Ki_'i_mi_n}, the American Continent | | |
+| {Yi_ki_rg.a'uli_t} | ckt | yes | “the [large] mouthed”, from {yi_ki_'rg.i_n} “mouth”, for the labrets | | |
+| {Ro'c^hi_li_t} | ckt | yes | “opposite-shore people” | | |
+| Inupiat | en | no | | | |
+| Alaskan Eskimo | en | yes | | | |
+| American-Eskimo | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

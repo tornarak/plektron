@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 2, "only": "2@45", "images": 1, "reason": "check 'for' word in 'diary for the year'"}
 {"action": "zoom", "zoom": 2, "only": "3@0", "images": 1, "reason": "check 'missionary' vs 'missiopary' misread"}
 {"action": "zoom", "zoom": 2, "only": "23@87", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["2-176", 5, 1601, 745, 2071, 822, 2]], "labels": ["5@78"]}

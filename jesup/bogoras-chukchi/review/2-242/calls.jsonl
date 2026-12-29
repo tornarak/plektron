@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 4, "only": "38@22,38@33", "images": 1, "reason": "confirm exact marks in Tier-1 form keimi'tkin e'wgan: stress placement, g-dot"}
 {"action": "zoom", "zoom": 2, "only": "13@100", "images": 1, "reason": "confirm line-final comma flagged by proposal check defect"}
 {"action": "zoom", "zoom": 4, "only": "38@30", "images": 1, "reason": "second witness on keimi'tkin e'wg.an: stress marks and the g-dot"}
+{"action": "zoom", "zoom": 2, "only": "9", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[9, 300, 978, 1248, 1071]], "reason": "whether a new paragraph opens at This is more than a mere verbal formula"}

@@ -4,3 +4,4 @@
 {"action": "sheets", "only": "7,20,21,42,43", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "36@0-30", "images": 1, "reason": "check spelling membrum vs memorum in draft's odd accent"}
 {"action": "zoom", "zoom": 2, "only": "24@0-40", "images": 1, "reason": "verify exact wording/punctuation at start of quoted tale, especially comma after first"}
+{"action": "blind", "images": 1, "boxes": [["3-117", 24, 618, 1910, 943, 1987, 4]], "labels": ["24@16"]}

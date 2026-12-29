@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Coregonidæ | la | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Coregonidæ | la | yes | | | |
+| white-fish | en | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

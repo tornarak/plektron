@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "5@25", "images": 1, "reason": "check for double period after tobacco word"}
 {"action": "zoom", "zoom": 4, "only": "5@30", "images": 1, "reason": "confirm double period after tobacco is set type vs blot"}
 {"action": "zoom", "zoom": 2, "only": "7@66", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["2-124", 4, 742, 679, 1035, 771, 4]], "labels": ["4@32"]}

@@ -4,3 +4,5 @@
 {"action": "sheets", "only": "12-14,36-41", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "13@69,24@83,32@22", "images": 1, "reason": "loanword mark check"}
 {"action": "zoom", "zoom": 4, "only": "13@69,32@22", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "12", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[12, 331, 1164, 2213, 1252]], "reason": "a mark over the e of creole"}
+{"action": "zoom", "zoom": 2, "only": "13", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[13, 331, 1222, 2211, 1315]], "reason": "a mark over the e of creole"}

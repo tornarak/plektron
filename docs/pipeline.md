@@ -230,7 +230,9 @@ construction. The judgements and their keys (formats in `harness/rulings.py`):
   into `data/opens.json` as a page is saved in `zones edit` or taken in by `zones accept`
   (`zones opens` measures a whole book again);
 - what a `MainZone-Other` band is: its first and last line `@ID`,
-  `rulings/band` (`ruling open --kind band`);
+  `rulings/band` (`ruling open --kind band`). A quotation of several paragraphs is parted by
+  rule: where a line opens with “ and is set in from the lines on both sides
+  (`generate._quoted_paragraphs`);
 - an entity hit no alias may link: page, line `@ID` and form,
   `rulings/entity_link` (below);
 - a misprint, and two lines set the wrong way round: `rulings/misprint` and

@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 4, "only": "18@78,19@10,19@78", "images": 2, "reason": "read compound forms aqa'm-va'IrgIt, pagcem-va'IrgIt letterforms and marks"}
 {"action": "zoom", "zoom": 4, "only": "34@62,38@32", "images": 1, "reason": "check whether ! and ? after quoted text are actually superscript footnote markers 1 and 2"}
 {"action": "zoom", "zoom": 4, "only": "3@17", "images": 1, "reason": "identify stray mark between Chukchee. and Most - artifact or real punctuation"}
+{"action": "blind", "images": 1, "boxes": [["2-016", 12, 1848, 1168, 2092, 1263, 4]], "labels": ["12@96"]}

@@ -208,6 +208,56 @@ def test_a_link(book):
     assert I.get(book, 2)["state"] == "open" and len(db.stored(book, "entity_link")) == 1
 
 
+@pytest.fixture
+def heard(book) -> Path:
+    """The page with a link on it that an approved spelling makes."""
+    entry(book, "event:hearing", review="ed", aliases=[("man heard", True)])
+    generate("1-021", book)
+    assert 'ref="event:hearing" resp="#mz">man heard</rs>' in page(book)
+    return book
+
+
+@pytest.mark.parametrize("words", ["man heard", "and the man heard it"])
+def test_a_link_an_approved_spelling_makes_is_taken_off_on_its_line(heard, words):
+    filed(heard, words, reads="none", kind="link", by=M)
+    got = I.accept(heard, 1, "model:b")
+    assert got["pages"] == ["1-021"] and got["issue"]["state"] == "fixed"
+    assert "event:hearing" not in page(heard)
+    line = db._page(heard, "1-021")[2]["line_id"]
+    assert [(r["line"], r["form"]) for r in db.stored(heard, "entity_link")] == [
+        (line, "man heard")]
+
+
+def test_a_ruling_on_one_line_sends_an_approved_spelling_elsewhere(heard):
+    line = db._page(heard, "1-021")[2]["line_id"]
+    db.rule(heard, "entity_link", {"line": line, "form": "man heard", "entity": "event:thaw",
+                                   "note": ""}, by=M, commit=True)
+    generate("1-021", heard)
+    assert 'ref="event:thaw" resp="#llm">man heard</rs>' in page(heard)
+
+
+def test_a_phrase_is_ruled_on_by_the_doubtful_name_in_it(book):
+    """`Compare Bogdanovitch, Chapter V` (1-091): the name is what a ruling is kept by."""
+    entry(book, "event:hearing", review="ed", aliases=[("man heard", True)])
+    entry(book, "event:thaw", review="ed", aliases=[("man heard", True)])
+    generate("1-021", book)
+    filed(book, "and the man heard it", reads="event:thaw", kind="link", by=M)
+    I.accept(book, 1, "model:b")
+    assert [r["form"] for r in db.stored(book, "entity_link")] == ["man heard"]
+    assert 'ref="event:thaw" resp="#llm">man heard</rs>' in page(book)
+
+
+def test_words_with_two_links_or_none_must_be_chosen_again(heard):
+    entry(heard, "event:barking", review="ed", aliases=[("barked again", True)])
+    filed(heard, "man heard it. The dog barked again", reads="none", kind="link")
+    with pytest.raises(I.IssueError, match="man heard, barked again"):
+        I.accept(heard, 1, "ed")
+    filed(heard, "went there with them", reads="none", kind="link")
+    with pytest.raises(I.IssueError, match="links nothing"):
+        I.accept(heard, 2, "ed")
+    assert db.stored(heard, "entity_link") == []
+
+
 def test_a_link_to_an_entry_without_the_spelling_asks_and_then_adds_it(book):
     from harness.entities import load as entries
     stores(book, "1-022", [("MainZone-P", lines_at(["The man heard a dog."]))])
@@ -238,6 +288,17 @@ def test_a_language(book):
     I.accept(book, 1, "ed")
     assert rulings.languages(book)[nfd("Uweˊlen")][0] == "ypk"
     assert 'xml:lang="ypk"' in page(book)
+
+
+@pytest.mark.parametrize("word", ["kret", "-ret"])
+def test_a_native_word_in_plain_letters_is_ruled_on_its_line(book, word):
+    stores(book, "1-022", [("MainZone-P", lines_at([f"they say {word}, a set of boys."]))])
+    generate("1-022", book)
+    I.file(book, "words", "1-022", "native", "ed", quote=f"{word},", reads="ckt",
+           kind="language")
+    assert I.accept(book, 1, "ed")["issue"]["state"] == "fixed"
+    assert [(r["form"], r["lang"]) for r in db.stored(book, "language_here")] == [(word, "ckt")]
+    assert f">{word}<" in (book / "tei" / "chukchi-1-022.xml").read_text(encoding="utf-8")
 
 
 def test_one_that_changes_no_page_is_not_called_fixed(book):
@@ -334,3 +395,36 @@ def test_the_commands_do_what_the_screen_does(book, capsys):
     assert I.listed(book) == []
     assert cli(book, "answer", "1", "--by", "ed") == 2
     assert cli(book, "show", "1", "2") == 0
+
+
+def test_words_are_found_as_they_are_spelled_and_whole(book):
+    stores(book, "1-022", [("MainZone-P", lines_at(
+        ["Three fawn-skins were being sold, and", "five fawns-kins be sold."]))])
+    generate("1-022", book)
+    assert I.find(book, "1-022", "fawns-kins").index == 1
+    assert I.find(book, "1-022", "fawn-skins").index == 0
+    assert I.find(book, "1-022", "be").index == 1
+
+
+def test_several_are_settled_with_one_build(book, capsys, monkeypatch):
+    built = []
+    was = I._build
+    monkeypatch.setattr(I, "_build", lambda root, refs: built.append(set(refs)) or was(root, refs))
+    filed(book, "teh", "a slip", M, reads="the", kind="misprint")
+    filed(book, "man heard", "what is this", M)                  # nothing to write
+    filed(book, "barked, and", "a comma", M, reads="barked and", kind="misprint")
+    assert cli(book, "answer", "1", "2", "3", "--accept", "--by", "model:b", "--commit",
+               "--json") == 1                                     # one was refused, two went in
+    rows = json.loads(capsys.readouterr().out)
+    assert [(r["id"], r["state"], bool(r["refused"])) for r in rows] == [
+        (1, "fixed", False), (2, "open", True), (3, "fixed", False)]
+    assert len(built) == 1 and "<corr" in page(book)
+    filed(book, "The dog", "one", M)
+    assert cli(book, "answer", "2", "4", "--dismiss", "no fault", "--by", "ed", "--commit") == 0
+    assert I.listed(book) == []
+
+
+def test_the_last_words_of_a_passage_are_found_and_run_on_to_no_page(book):
+    got = I.find(book, "1-021", "at the man.")
+    assert got is not None and (got.words, got.onto) == ("at the man.", "")
+    assert filed(book, "at the man.", "which man?")["quote"] == "at the man."

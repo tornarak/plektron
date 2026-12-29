@@ -13,9 +13,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Thymallus vulgaris | la | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Thymallus vulgaris | la | yes | | | |
+| grayling | en | once | | model:claude-opus-5-6/reads | mz |
+| graylings | en | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

@@ -62,9 +62,17 @@ def test_a_word_not_on_the_list_is_no_title(root):
     assert linked(root, "Compare Dall") == ["Dall"]
 
 
-def test_the_widening_stays_on_the_line_and_off_the_hit_before(root):
-    assert linked(root, "W. H.\nDall") == ["Dall"]
+def test_the_widening_goes_one_line_back_and_stays_off_the_hit_before(root):
+    """1-080 breaks `W. H. / Gilder`."""
+    assert linked(root, "W. H.\nDall") == ["W. H.\nDall"]
+    assert linked(root, "W.\nH.\nDall") == ["H.\nDall"]
     assert linked(root, "Markova Dall") == ["Markova", "Dall"]
+
+
+def test_the_first_half_of_a_longer_name_links_nothing(root):
+    """`Spider-Woman` (2-056) is no spider; `Markova-fair` still names the village."""
+    assert linked(root, "The Markova-Woman descends") == []
+    assert linked(root, "at the Markova-fair") == ["Markova"]
 
 
 def test_a_place_never_widens(root):

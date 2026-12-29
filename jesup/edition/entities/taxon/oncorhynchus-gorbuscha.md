@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Oncorhynchus horbusha | la | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Oncorhynchus horbusha | la | yes | | | |
+| O. gorbusha | la | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

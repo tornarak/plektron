@@ -12,10 +12,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Gilder | | no | |
-| Hilder | | yes | a misprint for Gilder |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Gilder | | no | | | |
+| Hilder | | yes | a misprint for Gilder | | |
+| W. H. Gilder | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

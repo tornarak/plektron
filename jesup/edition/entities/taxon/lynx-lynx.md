@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| lynx | en | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| lynx | en | yes | | | |
+| lynxes | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

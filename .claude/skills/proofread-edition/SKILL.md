@@ -32,7 +32,8 @@ is told nothing:
 
     uv run harness reading blind --raised --all --root ROOT
 
-prints a prompt for each `blind-reader`. Their answers are kept under the issues.
+prints a prompt for each `blind-reader`, to be sent as it stands: they can open nothing but the
+pictures it names. Their answers are kept under the issues.
 
 ## Settle each issue
 
@@ -43,7 +44,9 @@ never settle one you filed. Read every one. Where it is about more than a few wo
 second reader saw something else, open the scan yourself.
 
 **Yours**, at `#llm`: a misprint in an ordinary word, a link on its line, a spelling added to an
-entry no editor has approved, a language, a page join, English.
+entry, a language, a page join, English. Dismiss a comma or a wording the author may have
+chosen: a misprint is a slip of the press. A number that is wrong as a fact, a year or a page,
+is the editor's, with what the rest of the book says of it.
 
     uv run harness issue answer ID --accept --by model:NAME --commit --root ROOT
 
@@ -79,7 +82,8 @@ punctuation apart. `issue twice --clear --commit` takes the copy away.
 
 Do this on a book's first pages, about 30 in whole sections with tables, lists and notes among
 them, and **stop there**: bring the editor what was found, wrongly raised and missed. How much
-of the rest is read, and what share in full, is theirs to say.
+of the rest is read, and what share in full, is theirs to say. `issue twice PP-NNN … --one-in N`
+draws the share, single pages from all over; lay it out before the round it measures is settled.
 
 ## When it is done
 

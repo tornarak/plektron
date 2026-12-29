@@ -10,3 +10,5 @@
 {"action": "zoom", "zoom": 4, "only": "10@100", "images": 1, "reason": "check for line-final comma per fabrication check on L10"}
 {"action": "zoom", "zoom": 4, "only": "16@30,19@25,13@30", "images": 2, "reason": "the raised mark closing ine'lhii: laryngeal or something else, and the g-dots"}
 {"action": "zoom", "zoom": 2, "only": "15@100,16@0,18@15", "images": 1, "reason": "Čeˊñet-ɪm: is the mid-line hyphen printed"}
+{"action": "zoom", "zoom": 2, "only": "15", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[15, 292, 1330, 2180, 1416]], "reason": "is there a hyphen at the line end, or a space"}
+{"action": "zoom", "zoom": 2, "only": "15@95,16@5", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[15, 1507, 1330, 2180, 1416], [16, 292, 1392, 1572, 1476]], "reason": "settling an issue"}

@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {Kuva'r} | ypk | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Kuva'r} | ypk | yes | | | |
+| {Ku'var} | ypk | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

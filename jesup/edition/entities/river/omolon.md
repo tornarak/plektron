@@ -12,9 +12,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Omolon | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Omolon | | yes | | | |
+| Omolon River | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

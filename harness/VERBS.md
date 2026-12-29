@@ -2502,9 +2502,10 @@ TEXT      what is said
 --root --json --toon
 ```
 
-### issue answer ID
+### issue answer ID [ID ...]
 **Does** settle an issue. `--accept` writes what it should read where its kind lives (a misprint, a link, a language or a page join as a ruling, a misreading as the line's text, English as the block's), builds the pages that reaches, and calls it fixed. Where a fix would run over a line end it is made on the words that differ. The other kinds have no store behind them: mend it, then say what was done with `--fixed`.
-**Reads** the rulings database, the text. **Writes** under `--commit` the store the fix belongs to, the pages it reaches, the rulings database. **Exit** 1 where the fix is refused, the issue staying as it was.
+**Reads** the rulings database, the text. **Writes** under `--commit` the store the fix belongs to, the pages it reaches, the rulings database. **Exit** 1 where a fix is refused, the issue staying as it was.
+**Note** several issues are answered alike, the pages built once at the end, and one refused holds up no other.
 **Note** where the fix is written and no page comes out otherwise, the issue stays open with a reply that says so.
 **Note** a link to an entry that does not list the words as a spelling is refused, saying which pages would change if it did; `--spelling` adds it. The words are then linked wherever the book prints them. Where another entry has the spelling it is not added: such a name leads to a card listing both.
 **Note** a model may not close an issue the editor filed, open one the editor closed, accept a misreading, or accept a misprint in a native word; and what it writes is refused where a ruling of the editor's stands.
@@ -2578,6 +2579,7 @@ ROUND            the round's name [every round's]
 ```
 PP-NNN           page refs, any number
 --all            every page of the edition
+--one-in N       only one page of every N named, drawn at random and spread over them all
 --clear          take the copy away, its issues with it; name no page
 --by model:NAME  what the agents run on
 --commit         lay the copy out, or clear it; report otherwise

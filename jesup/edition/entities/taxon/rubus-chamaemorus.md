@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Rubus chamæmorus | la | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Rubus chamæmorus | la | yes | | | |
+| cloud-berry | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

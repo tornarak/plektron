@@ -1,0 +1,2 @@
+{"action": "blind", "images": 1, "boxes": [["2-035", 16, 1090, 3056, 1328, 3131, 4]], "labels": ["16@69"]}
+{"action": "zoom", "zoom": 2, "only": "8,10,15,16", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[8, 339, 2048, 1797, 2136], [10, 449, 2169, 1797, 2256], [15, 343, 3021, 1327, 3088], [16, 447, 3056, 1507, 3131]], "reason": "full reading: marks in the native words"}

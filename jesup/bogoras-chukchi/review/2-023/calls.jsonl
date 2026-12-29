@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "41@0,42@0,16@92", "images": 1, "reason": "check footnote opener marker shape (superscript vs baseline) and spacing before superscript 2 after ke'lE"}
 {"action": "zoom", "zoom": 4, "only": "6@38", "images": 1, "reason": "confirm spelling ranson vs ransom, printer error check"}
 {"action": "zoom", "zoom": 4, "only": "21@58,27@45", "images": 1, "reason": "review: double dotted g in Te'g.g.i, and i vs small-cap I in Pi'ti"}
+{"action": "blind", "images": 1, "boxes": [["2-023", 6, 928, 824, 1248, 912, 4]], "labels": ["6@34"]}

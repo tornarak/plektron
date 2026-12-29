@@ -13,11 +13,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Gadus | la | yes | |
-| Gadi | la | yes | |
-| Вахня | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Gadus | la | yes | | | |
+| Gadi | la | yes | | | |
+| Вахня | ru | yes | | | |
+| wachna | en | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

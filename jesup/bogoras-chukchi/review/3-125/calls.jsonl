@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 4, "only": "11@80", "images": 1, "reason": "confirm ñe'us·qät spelling: stress, palatalization dot placement, diaeresis on ä"}
 {"action": "zoom", "zoom": 4, "only": "40@92,39@92", "images": 1, "reason": "check line-final punctuation: does line 40 end in a comma after 'When', and line 39 exclamation mark spacing"}
 {"action": "zoom", "zoom": 4, "only": "12@72,18@16", "images": 1, "reason": "check for a dot below the initial g of gŭpɪˊlɪn/Gŭpɪˊlɪn — 3-086 keys the same word as g̣ŭpɪˊlɪn with a dotted velar g"}
+{"action": "blind", "images": 1, "boxes": [["3-125", 23, 1174, 1815, 1468, 1890, 4]], "labels": ["23@55"]}

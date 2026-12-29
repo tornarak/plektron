@@ -1,3 +1,4 @@
 {"action": "numbered", "images": 1}
 {"action": "sheets", "only": "21-24,41-43", "images": 1}
 {"action": "sheets", "only": "36-39", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "22", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[22, 477, 1778, 2359, 1860]], "reason": "the native word for traders"}

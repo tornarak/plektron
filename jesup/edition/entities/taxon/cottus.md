@@ -13,11 +13,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Cottus | la | yes | |
-| Cotti | la | yes | |
-| быкъ рыба | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Cottus | la | yes | | | |
+| Cotti | la | yes | | | |
+| быкъ рыба | ru | yes | | | |
+| sculpin | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

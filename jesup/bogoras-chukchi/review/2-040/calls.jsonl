@@ -26,3 +26,4 @@
 {"action": "zoom", "zoom": 2, "only": "19,21", "images": 1, "reason": "review pass: tier-1 rows"}
 {"action": "zoom", "zoom": 4, "only": "22@0-20", "images": 1, "reason": "confirm the dot added to Yagta"}
 {"action": "zoom", "zoom": 2, "only": "32,41,42", "images": 2, "reason": "review pass: tier-1 rows in body and footnotes"}
+{"action": "zoom", "zoom": 2, "only": "5,7,10,11,19,20,21,22,40,41,42,43", "images": 5, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[5, 294, 753, 2173, 846], [7, 290, 871, 2173, 963], [10, 292, 1055, 2173, 1146], [11, 290, 1110, 2175, 1196], [19, 394, 1591, 2173, 1686], [20, 292, 1650, 2175, 1747], [21, 298, 1707, 2173, 1805], [22, 298, 1770, 2169, 1870], [40, 402, 2868, 2175, 2951], [41, 294, 2919, 2173, 2994], [42, 296, 2962, 2175, 3037], [43, 296, 3005, 616, 3076]], "reason": "full reading: marks in the native words"}

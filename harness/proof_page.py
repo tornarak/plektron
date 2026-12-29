@@ -9,6 +9,7 @@ Read off `tei/`, which is what the edition is built from. Nothing is written.
 """
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -22,6 +23,9 @@ from .ns import TEI_NS
 _BEGINS = {"quote": "> ", "head": "### ", "item": "- ", "l": "    ", "row": "| "}
 _INLINE = {"rs", "foreign", "seg", "name", "ref", "phr", "choice", "sic", "corr", "hi", "cell",
            "lb", "pb", "milestone", "label"}
+_ID = "{http://www.w3.org/XML/1998/namespace}id"
+#: How a line begins that is no part of the page's running text.
+ASIDE = ("note ", "caption: ", "(here begins: ", "(a picture, ")
 
 
 def _name(el) -> str:
@@ -59,7 +63,9 @@ def _blocks(el):
     for kid in el:
         name = _name(kid)
         beside = [kid.text, *(k.tail for k in kid)]
-        if any(_name(k) not in _INLINE for k in kid if _name(k)) and not any(
+        if name == "milestone" or name == "figure" and not len(kid):
+            yield kid, ""
+        elif any(_name(k) not in _INLINE for k in kid if _name(k)) and not any(
                 t and t.strip() for t in beside):
             yield from _blocks(kid)
         elif name and (text := _line(_inline(kid) if name == "label" else _said(kid))):
@@ -78,14 +84,30 @@ def body(ref: str, root: Path):
     return etree.parse(str(path)).getroot().find(f".//{{{TEI_NS}}}body")
 
 
+def _titles(root: Path) -> dict[str, str]:
+    """`{what a page's milestone is called: the title of what begins there}`."""
+    p = root / "edition" / "toc.json"
+    return {e["id"]: e["title"] for e in json.loads(p.read_text(encoding="utf-8"))["entries"]
+            } if p.exists() else {}
+
+
 def blocks(ref: str, root: Path) -> list[str]:
-    """The page, a line a block. One that a page turn cuts says so."""
+    """The page, a line a block. One that a page turn cuts says so, and what has no words on
+    the page is said in brackets (`ASIDE`): a section's title, a picture with no caption."""
     at = body(ref, root)
-    out = []
+    out, titles = [], _titles(root)
     for el, line in _blocks(at) if at is not None else ():
+        if not line:
+            line = "(a picture, no caption)" if _name(el) == "figure" else \
+                f"(here begins: {titles[el.get('n')]})" if el.get("n") in titles else ""
+            out += [line] if line else []
+            continue
+        # A paragraph says it is a part; an item or a row is pointed at (`generate._mark_seams`).
         part = el.get("part")
-        out.append(keyed(("(goes on from the page before) " if part in ("F", "M") else "") + line
-                         + (" (goes on over the page)" if part in ("I", "M") else ""), root))
+        since = part in ("F", "M") or el.get(_ID) == f"{_name(el)}-{ref}-1"
+        on = part in ("I", "M") or bool(el.get("next"))
+        out.append(keyed(("(goes on from the page before) " if since else "") + line
+                         + (" (goes on over the page)" if on else ""), root))
     return out
 
 

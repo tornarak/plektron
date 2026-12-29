@@ -32,7 +32,11 @@ scan. Leaves with no text (plates, blanks) are not among them.
   that is. One to `disambig:…` leads to a card listing the entries that share the name, and is
   meant.
 - `the ⟦print: teh⟧` is a misprint corrected already: the edition's word, then the print's.
-- `{ke'let}` is a native word, by its key. In a command write it as it stands there.
+- `{ke'let}` is a native word, by its key. In a command write it as it stands there. One the
+  book has nowhere goes into no command: leave `--reads` out and describe it in `--says`. Put
+  double quotes round one in a command: its `'` is the stress, and ends a single-quoted one.
+- `(here begins: …)` is a section's title, `(a picture, no caption)` a picture, each where the
+  edition has it.
 - What is filed on these pages already is at the end.
 
 # What to do, page by page
@@ -45,7 +49,8 @@ scan. Leaves with no text (plates, blanks) are not among them.
    - **a number that cannot be right**: a plate, figure, page, year or sum that the text round
      it contradicts;
    - **a link missing or cut short**: a name of a person, people, place, kind of animal or
-     plant, being or book that has an entry (`entity list`) and stands here without its link;
+     plant, being or book that has an entry (the file your batch names at its head lists them
+     all) and stands here without its link;
      or a link on part of a longer name. An entry's name is linked wherever it is meant, and
      not in headings.
 2. **Then open the page's scan once**, as it is, and set the page beside it: is every paragraph,
@@ -69,6 +74,7 @@ what the scan shows if you looked.
 | `misprint` | the scan has it so, and it is a slip | the words put right |
 | `misreading` | the scan has something else | what the scan has |
 | `link` | a link is missing, short or wrong | the entry it should lead to, or `none` |
+| `language` | a native word is not marked as one, or as the wrong language | its code |
 | `join` | a paragraph is wrongly cut, or run on, at a page turn | |
 | `english` | the English of a translated page is wrong or reads badly | the English |
 | `layout`, `picture`, `note` | the page is set wrongly; a picture or its caption; a note | |
@@ -89,7 +95,8 @@ book, and say what you found with `issue reply ID '…'`. Closing one is theirs.
   waggon); an old name for an animal or a people, whose card has the present one; a name in
   two spellings; `(??/????)` for a number too small to read; dot leaders and the space before
   `!` and `?` left out; an English compound that renders a native one word for word.
-- **The author's facts and style.** He may be wrong, and clumsy.
+- **The author's facts and style.** He may be wrong, and clumsy. A comma between a subject and
+  its verb, or one left out round a phrase, is his way of writing; so is an odd turn of words.
 
 **Finding nothing is a result.** An issue filed for the sake of one costs a person's time to
 read and close.

@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 2, "only": "28@95,35@60,37@30", "images": 1, "reason": "check stray marks near line-end of 28 (after 'the'), near comma in 35, and after 'chance' in 37"}
 {"action": "zoom", "zoom": 4, "only": "2@68", "images": 1, "reason": "distinguish lowercase l+dot-below vs small-cap L+dot-below in ora'we_at, cf. lexicon match oraˊwêʟ̣at 'genuine men'"}
 {"action": "zoom", "zoom": 2, "only": "2,9,19,21", "images": 2, "reason": "second witness"}
+{"action": "blind", "images": 1, "boxes": [["2-083", 9, 833, 1000, 1161, 1085, 4]], "labels": ["9@27"]}

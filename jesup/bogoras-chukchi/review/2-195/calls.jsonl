@@ -8,3 +8,4 @@
 {"action": "zoom", "zoom": 2, "only": "15@100,18@100,19@100,27@100,28@100,30@100,34@100,41@100", "images": 2, "reason": "verify line-final commas are printed, not fabricated (known defect class)"}
 {"action": "zoom", "zoom": 2, "only": "28@100", "images": 1, "reason": "verify trailing punctuation after 'in a way'"}
 {"action": "sheets", "only": "26,42", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "6", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[6, 353, 806, 2229, 897]], "reason": "the other spelling of the name on 2-180, for issue 129"}

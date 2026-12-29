@@ -1,3 +1,4 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "6@62,26@98,29@25,36@40,39@10,39@98,41@98", "images": 2, "reason": "footnote marker after doublescores; closing quote glyphs at line ends; O. Reta vs O. keta; colon/semicolon before 'so we spare'"}
 {"action": "zoom", "zoom": 2, "only": "36@55", "images": 1, "reason": "confirm O. keta vs O. Reta spelling"}
+{"action": "blind", "images": 1, "boxes": [["3-152", 36, 1027, 2606, 1342, 2695, 4]], "labels": ["36@34"]}

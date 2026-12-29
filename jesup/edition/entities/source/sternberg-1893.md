@@ -11,9 +11,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| The Giliak of Saghalien | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| The Giliak of Saghalien | | yes | | | |
+| L. Sternberg | en | no | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

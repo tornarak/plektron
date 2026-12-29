@@ -13,10 +13,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| wolverine | en | yes | |
-| wolverene | en | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| wolverine | en | yes | | | |
+| wolverene | en | yes | | | |
+| wolverines | en | yes | | model:claude-opus-5-6/reads | mz |
+| wolverenes | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

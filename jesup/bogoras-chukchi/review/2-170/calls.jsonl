@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 4, "only": "33@30,33@40", "images": 1, "reason": "confirm exact case of A/i in Aki'mlake name - small-cap vs capital vs dotless i"}
 {"action": "zoom", "zoom": 2, "only": "13@10", "images": 1, "reason": "confirm footnote marker 1 placement after colon on line 13"}
 {"action": "zoom", "zoom": 4, "only": "33@20,15@5", "images": 1, "reason": "compare cap-height of A in Aki'mlake (both initial and medial) against confirmed small-cap E in ke'lE on line 15, to judge medial A as ASCII cap vs small-cap"}
+{"action": "blind", "images": 1, "boxes": [["2-170", 42, 869, 3052, 1142, 3137, 4]], "labels": ["42@84"]}

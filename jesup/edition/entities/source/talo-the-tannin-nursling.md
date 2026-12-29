@@ -12,10 +12,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {Ta'lo}, the {Ta'n*n~i_n} Nursling | | yes | |
-| {Ta'lo} the {Ta'n*n~i_n} Nursling | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Ta'lo}, the {Ta'n*n~i_n} Nursling | | yes | | | |
+| {Ta'lo} the {Ta'n*n~i_n} Nursling | | yes | | | |
+| {Ta'lo}, {Ta'n*n~i_n} {ri_main~a'wg.o} | ckt | yes | | model:claude-opus-5-6/reads | mz |
+| legend of Talo | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

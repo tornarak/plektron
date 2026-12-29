@@ -11,9 +11,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Murdoch | | no | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Murdoch | | no | | | |
+| Murdoch, Point Barrow Eskimo | en | yes | | model:claude-opus-5-6/reads | mz |
+| Murdoch (Point Barrow Eskimo | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

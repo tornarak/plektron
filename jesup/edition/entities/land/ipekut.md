@@ -12,10 +12,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {Ipe'kut} | ckt | yes | |
-| {Ci'r.luk} | ypk | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Ipe'kut} | ckt | yes | | | |
+| {Ci'r.luk} | ypk | yes | | | |
+| Ettyhren | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

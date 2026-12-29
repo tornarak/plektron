@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| fish | en | once | the English word names no clade |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| fish | en | once | the English word names no clade | | |
+| fishes | en | once | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

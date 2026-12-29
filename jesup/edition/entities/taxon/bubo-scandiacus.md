@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Strix nyctea | la | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Strix nyctea | la | yes | | | |
+| polar owls | en | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 
