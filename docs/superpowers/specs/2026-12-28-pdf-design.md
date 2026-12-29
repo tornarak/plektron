@@ -40,11 +40,11 @@ about try to replicate the original here".
   of a paragraph evenly spaced, so a crooked scan does not make a crooked page.
 - **Each line is spaced out to its printed width.** Where it will not fit, its letters are
   drawn together slightly, and the build lists those lines. Of about 24,000 in the book 61 need
-  it, most of them on 2-038, before its smaller type is allowed for.
+  it, at least 14 of them on 2-038, before its smaller type is allowed for.
 - **Type sizes** are 13.6 pt for the text, 11 for tables and 9.5 for notes, and smaller where
-  Brill set a page smaller (2-038). The lines stand
-  4.5% further apart than the original's. Closer, the dot under `g̣` hangs over the next line's
-  letters and reads as theirs. It is not moved by hand: a word copied out would lose it.
+  Brill set a page smaller (2-038). The lines stand 4.5% further apart than the original's.
+  Closer, the dot under `g̣` hangs over the next line's letters and reads as theirs. It is not
+  moved by hand: a word copied out would lose it.
 - **Small capitals and italics follow rules**, since the text does not record them: a run-in
   heading by its level (`keying_spec.md` §2.13), a figure's letters (Fig. 32, *a*), and a
   species' Latin name, where the link is to a `taxon:` by one of its Latin spellings. That
