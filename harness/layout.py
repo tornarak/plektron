@@ -161,9 +161,9 @@ def _project(path: str) -> dict:
     if not isinstance(rec.get("epub", False), bool):
         raise ProjectError(f"{p}: `epub` is true where the text offers an EPUB, or absent; "
                            f"got {rec['epub']!r}")
-    if not isinstance(rec.get("pdf", False), bool):
-        raise ProjectError(f"{p}: `pdf` is true where a PDF is made of the text, or absent; "
-                           f"got {rec['pdf']!r}")
+    if not isinstance(rec.get("pdf", False), bool | dict):
+        raise ProjectError(f"{p}: `pdf` is true, or the shape of the page, where a PDF is "
+                           f"made of the text, or absent; got {rec['pdf']!r}")
     if "image" in rec:
         try:
             picture_names.record(rec["image"], "`image`")
@@ -522,8 +522,8 @@ def epub(root: Path) -> bool:
     return project(root).get("epub", False)
 
 
-def pdf(root: Path) -> bool:
-    """Is a PDF made of this text? The site offers none."""
+def pdf(root: Path) -> bool | dict:
+    """Is a PDF made of this text, or what shape is its page (`pdf.shape`)? The site offers none."""
     return project(root).get("pdf", False)
 
 

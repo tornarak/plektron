@@ -7,6 +7,7 @@ from lxml import etree
 from harness.ns import TEI_NS
 from harness.pdf import sheet
 from harness.pdf.place import place
+from harness.pdf.shape import Shape
 from harness.pdf.sheet import Head, Mark, Shown, said
 from harness.pdf.stream import Text
 
@@ -306,3 +307,26 @@ def test_a_plate_has_its_number_and_the_books_name():
     img, cap = page["shown"]
     assert img["picture"] == "a.png" and said(cap["caption"][0]) == "Fig. 1. Fair."
     assert img["x"] >= 76 and img["x"] + img["w"] <= 536
+
+
+def _materials(inner, *words, zone="MainZone-P"):
+    text, recs = _text(inner), _recs(*words, zone=zone)
+    shape = Shape(face="Charis SIL", upright=True)
+    leaf = place("2-033", recs, 518, lambda w, size: len(w) * size / 2, shape)
+    return [ln["runs"] for ln in sheet.leaf(leaf, text, None, [], [])["lines"]]
+
+
+def test_a_title_over_a_text_stands_upright_where_the_book_sets_it_so():
+    assert _faced(_materials("<p><label>A tale.</label></p>", "A tale.")[0], "it") == []
+
+
+def test_a_reference_to_a_line_is_in_italics_where_the_book_has_it_so():
+    runs = _materials("<p>5 (стр. 16). Слово</p>", "5 (стр. 16). Слово")[0]
+    assert _faced(runs, "it") == ["(стр. 16)."]
+
+
+def test_a_run_of_words_in_capitals_is_in_small_ones():
+    """1-048: the reader keyed the print's small capitals as large."""
+    runs = _materials("<p>Сеи ЕЯ ИМПЕРАТОРСКАГО указъ XVII ВѢКА А Я ЧЕСТВА</p>",
+                      "Сеи ЕЯ ИМПЕРАТОРСКАГО указъ XVII ВѢКА А Я ЧЕСТВА")[0]
+    assert _faced(runs, "sc") == ["я", "мператорскаго", "ества"]

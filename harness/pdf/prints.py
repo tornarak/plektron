@@ -9,7 +9,8 @@ in the web edition's words (`tei_html.el_gap`), and what is under it moves up.
 from __future__ import annotations
 
 import re
-from itertools import groupby
+from itertools import groupby, pairwise
+from statistics import median
 
 from .place import Line, _baseline, _zone
 from .stream import GAPS, Text
@@ -19,8 +20,14 @@ NUMBER, GAP = "Printed-Number", "Printed-Gap"
 #: Edges as near as this are one, and a number is as wide as this for each of its digits. In
 #: dots of 300 to the inch, as all here is.
 _OUT, _DIGIT = 25, 14
+#: Between a number at the left and its line; and how wide one of its digits is set.
+_CLEAR, _SET = 22, 18
 #: How many of the lines about a line say where its column is.
 _NEAR = 8
+#: The most the halves of one line stand apart up and down: under one line's pitch.
+_SAME = 40
+#: How far short of the margin a line's box stops where it leaves out the dash at its end.
+_DASH = 130
 _BEFORE, _AFTER = re.compile(r"(\d+)(?: |$)"), re.compile(r"(?:^| )(\d+)$")
 #: From what is said of the lines left out to the first line after them.
 _UNDER = 90
@@ -76,8 +83,127 @@ def _parted(recs: list[dict], text: Text, ref: str) -> list[dict]:
         if rest:
             out.append(r | {"text": rest, "hpos": x0, "width": x1 - x0})
         out.append(r | {"text": m[1], "zone": NUMBER, "width": wide,
-                        "hpos": r["hpos"] if first else end - wide})
+                        "hpos": min(r["hpos"], left - _CLEAR - _SET * len(m[1]))
+                        if first and rest else r["hpos"] if first else end - wide})
     return out
+
+
+def _level(recs: list[dict], low: list[dict]) -> list[dict]:
+    """The lines, each with its baseline where its letters stand: `low` have their box's
+    bottom, and a box that took in some of the line over it is no lower for that. **One out
+    of place between two that are not** stands half way."""
+    usual, at = median(r["height"] for r in low), {}
+    for r in low:
+        at[id(r)] = float(r["baseline"].split()[1]) - .4 * min(r["height"], usual)
+    rows = sorted((r for r in low if _zone(r, "Main") and r["width"] > 4 * _OUT),
+                  key=lambda r: at[id(r)])
+    ys = [at[id(r)] for r in rows]
+    step = median([b - a for a, b in pairwise(ys)] or [0])
+    for i in range(1, len(rows) - 1):
+        if abs(ys[i + 1] - ys[i - 1] - 2 * step) < _OUT / 2 and \
+                min(ys[i] - ys[i - 1], ys[i + 1] - ys[i]) > .6 * step:
+            ys[i] = at[id(rows[i])] = (ys[i - 1] + ys[i + 1]) / 2
+    return [r | {"baseline": " ".join(str(at[id(r)]) if i % 2 else n
+                                      for i, n in enumerate(r["baseline"].split()))}
+            if id(r) in at else r for r in recs]
+
+
+def mended(recs: list[dict]) -> list[dict]:
+    """A leaf's lines as its print has them, where they are a PDF's text layer: that gives a
+    box for each, and now and then two for one. A leaf whose lines were drawn on their
+    letters is left as it is."""
+    said = [r for r in recs if r["text"].strip()]
+    low = [r for r in said if float(r["baseline"].split()[1]) >= r["vpos"] + .8 * r["height"]]
+    return _dashed(_whole(_down(_within(_level(recs, low))))) if len(low) > len(said) / 2 else recs
+
+
+def _within(recs: list[dict]) -> list[dict]:
+    """The lines, a box that begins off the leaf cut to the column."""
+    main = [r for r in recs if _zone(r, "Main") and r["text"].strip() and r["hpos"] >= 0]
+    out = []
+    for r in recs:
+        if r["hpos"] < 0 and r["width"] > 5 * _OUT and _zone(r, "Main") and main:
+            x0, x1 = _edges(r, main)
+            ys = r["baseline"].split()[1::2]
+            r = r | {"hpos": x0, "width": x1 - x0, "baseline": f"{x0} {ys[0]} {x1} {ys[-1]}"}
+        out.append(r)
+    return out
+
+
+def _down(recs: list[dict]) -> list[dict]:
+    """The lines, the pieces of a number that stands beside a note made one: each lies in the
+    one before."""
+    out: list[dict] = []
+    for r in recs:
+        last = out[-1] if out else r
+        if last is not r and _zone(r, "MarginText") and r["text"].strip() and \
+                last["zone"] == r["zone"] and last["hpos"] < r["hpos"] and \
+                r["hpos"] + r["width"] <= last["hpos"] + last["width"] + 2 and \
+                abs(_baseline(r) - _baseline(last)) < _OUT:
+            more = r["text"].strip()
+            out[-1] = last | {"text": last["text"].strip() + " " * (more not in ".,") + more}
+        else:
+            out.append(r)
+    return out
+
+
+def _dashed(recs: list[dict]) -> list[dict]:
+    """The lines, one that ends in a dash its box left out drawn to the margin."""
+    main = [r for r in recs if _zone(r, "Main") and r["text"].strip()]
+    out = []
+    for r in recs:
+        if r["text"].rstrip().endswith("—") and any(r is o for o in main) and len(main) > 1:
+            end = r["hpos"] + r["width"]
+            right = _edges(r, [o for o in main if o is not r])[1]
+            if 0 < right - end < _DASH:
+                r = r | {"width": right - r["hpos"]}
+        out.append(r)
+    return out
+
+
+def _whole(recs: list[dict]) -> list[dict]:
+    """The lines, where the scan's reader took one for two: its halves made one again, and a
+    sliver of it that says over what the line has already dropped."""
+    main = [r for r in recs if _zone(r, "Main") and r["text"].strip()]
+    gone, made = set(), {}
+    for r in recs:
+        if (words := r["text"].strip()) and any(
+                o is not r and o["width"] > 5 * r["width"] and words in o["text"] and
+                o["hpos"] <= r["hpos"] and r["hpos"] + r["width"] <= o["hpos"] + o["width"] and
+                abs(_baseline(o) - _baseline(r)) < _OUT for o in recs):
+            gone.add(id(r))
+    rows = sorted((r for r in main if id(r) not in gone), key=_baseline)
+    for n, a in enumerate(rows):
+        near = [r for r in rows[max(0, n - _NEAR):n + _NEAR + 1] if r is not a]
+        if not near:
+            continue
+        left, right = _edges(a, near)
+        if abs(a["hpos"] - left) > _OUT or a["hpos"] + a["width"] > right - _OUT:
+            continue
+        line = [a, *sorted((r for r in near if abs(_baseline(r) - _baseline(a)) < _SAME and
+                            r["hpos"] > left + 2 * _OUT), key=lambda r: r["hpos"])]
+        end = line[-1]["hpos"] + line[-1]["width"]
+        if len(line) < 2 or abs(end - right) > _OUT or \
+                not .8 < sum(r["width"] for r in line) / (right - left) < 1.2:
+            continue
+        # In a list of two columns the lines over and under it are two as well.
+        ids = {id(r) for r in line}
+        rest = [r for r in rows if id(r) not in ids]
+        at = sum(_baseline(r) < _baseline(a) for r in rest)
+        if any(abs(_baseline(r) - _baseline(o)) <= _OUT
+               for k in (at - 1, at) if 0 <= k < len(rest) for r in [rest[k]]
+               for o in rest[max(0, k - 1):k + 2] if o is not r):
+            continue
+        words = a["text"].strip()
+        for r in line[1:]:
+            more = r["text"].strip()
+            words += " " * (more[0] not in "!?,.;:»)") + more
+        level, x0 = max(line, key=lambda r: r["width"]), a["hpos"]
+        ys = level["baseline"].split()[1::2]
+        made[id(a)] = level | {"text": words, "hpos": x0, "width": end - x0, "index": a["index"],
+                               "baseline": f"{x0} {ys[0]} {end} {ys[-1]}"}
+        gone |= ids - {id(a)}
+    return [made.get(id(r), r) for r in recs if id(r) not in gone]
 
 
 def _up(r: dict, by: float) -> dict:
@@ -95,16 +221,24 @@ def _beside(rows: list[dict], gaps: list[tuple[str, str, str]]) -> list[dict]:
     """The lines, with what is said of the one column left out in its place: at the left,
     level with the first line of the column beside it."""
     main = [r for r in rows if _zone(r, "Main")]
-    if len(gaps) != 1 or gaps[0][1] != "column" or not main:
+    if {unit for _, unit, _ in gaps} != {"column"} or not main:
         return []
-    left, right = min(r["hpos"] for r in main), max(r["hpos"] + r["width"] for r in main)
+    wide = [*main, *(r for r in rows if _zone(r, "RunningTitle"))]
+    left, right = min(r["hpos"] for r in wide), max(r["hpos"] + r["width"] for r in wide)
     column = [r for r in main if r["hpos"] > (left + right) / 2 - _OUT and "Other" not in r["zone"]]
-    if not column:
+    if len(column) < len(gaps):
         return []
-    first = column[0]
-    said = _said_at(first, gaps[0], left, _baseline(first), first["hpos"] - left - _OUT)
-    at = rows.index(first)
-    return [*rows[:at], said, *rows[at:]]
+    # One under another are parted where the lines beside them stand furthest apart.
+    parted = sorted(range(1, len(column)), reverse=True,
+                    key=lambda i: _baseline(column[i]) - _baseline(column[i - 1]))
+    opens = {id(column[i]): one for i, one in zip(
+        sorted([0, *parted[:len(gaps) - 1]]), gaps, strict=True)}
+    out = []
+    for r in rows:
+        if id(r) in opens:
+            out.append(_said_at(r, opens[id(r)], left, _baseline(r), r["hpos"] - left - _OUT))
+        out.append(r)
+    return out
 
 
 def _closed(recs: list[dict], gaps: list[tuple[str, str, str]], ref: str) -> list[dict]:
@@ -113,7 +247,7 @@ def _closed(recs: list[dict], gaps: list[tuple[str, str, str]], ref: str) -> lis
     runs = [list(g) for left_out, g in groupby(
         (r for r in rows if not _zone(r, "RunningTitle")),
         lambda r: not r["text"].strip()) if left_out]
-    if not runs and (beside := _beside(rows, gaps)):
+    if beside := _beside([r for r in rows if r["text"].strip()], gaps):
         return beside
     if not runs:
         raise ValueError(f"{ref}: the scan has no place for what the text says is "
@@ -129,10 +263,12 @@ def _closed(recs: list[dict], gaps: list[tuple[str, str, str]], ref: str) -> lis
         if id(r) in opens:
             g, words = opens[id(r)]
             # Two with no line between them stand one under the other.
-            top = due if due is not None else _baseline(g[0]) - by
+            wide = max(n["width"] for n in g)
+            at = next(n for n in g if n["width"] > wide / 2)      # and not a speck over it
+            top = due if due is not None else _baseline(at) - by
             for i, one in enumerate(words):
                 y = top + i * _UNDER * .7
-                out.append(_said_at(r, one, r["hpos"], y, r["width"]))
+                out.append(_said_at(at, one, at["hpos"], y, at["width"]))
             due = top + (len(words) - 1) * _UNDER * .7 + _UNDER
         elif id(r) not in skip:
             if due is not None and not _zone(r, "RunningTitle"):

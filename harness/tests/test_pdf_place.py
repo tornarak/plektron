@@ -164,3 +164,11 @@ def test_a_baseline_at_the_foot_of_its_box_is_not_the_letters():
     high = _rec("КОЛАЕВИЧУ, Его", 1084, 1834, 2072) | {"vpos": 2016, "height": 58}
     true = _rec("обѣщаюсь", 1084, 1834, 1864) | {"vpos": 1832, "height": 52}
     assert round(_baseline(high)) == 2051 and _baseline(true) == 1864
+
+
+def test_a_column_that_ends_where_the_next_begins_is_not_filled_out():
+    """1-048: each line of a ticket in two columns has its column's width."""
+    note = "MarginTextZone-Notes"
+    leaf = _place([*_page(3), *(_rec(w, x, end, 1200 + 55 * i, note) for i in range(4)
+                                for w, x, end in (("on the left", 700, 1445), ("on the right", 1445, 2100)))])
+    assert {ln.full for ln in leaf.lines if ln.text == "on the left"} == {False}

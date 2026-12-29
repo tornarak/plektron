@@ -423,9 +423,20 @@ What the PDF does with it (`harness/pdf/`), for a text whose `project.json` says
   joined document, a printed leaf a page under its own number, as large as there is room
   for, every entry a link. Covers and the map are their scans.
 - **A line that is not in the joined document is an error**, never set from `gt/ocr/`.
-- **The type is Brill's own of today**, by its installed name. Its licence does not let it be
-  carried here, so a machine without it makes no PDF.
-- **The running heads name the chapter and the section**, which the print's do not. The
+- **A book's shape is its `project.json`'s** (`harness/pdf/shape.py`): its page, its sizes, its
+  typeface, its running heads. *The Chukchee* is the default. Its type is Brill's own of today,
+  by its installed name, whose licence does not let it be carried here, so a machine without it
+  makes no PDF of that book. The *Materials* are in the Charis SIL the EPUB carries.
+- **A book with an English has it on the page opposite**, the original always at the left: what
+  stands on a printed leaf faces its own English, each heading level with its own where there
+  is room, at 10 points and never under 9, below which nothing is written. The dialogue of a
+  page that would not fit is run on, as the print's is. A block with no English says so.
+- **Its title leaves are set anew in both languages** from the setting's `titles`, whose words
+  are a reading of the scan at `#llm`. Leaves with nothing on them and no number are left out.
+- **A text layer's boxes are mended first** (`prints.mended`), since they are looser than lines
+  drawn on their letters: a line in pieces is one, a box as wide as the leaf is its column's.
+- **What was not transcribed is said in its place**, in brackets, with how many lines it is.
+- **The running heads name the chapter and the section**, which *The Chukchee*'s do not. The
   printed page number stays where it was, and is the PDF's page label.
 - **The edition's own pages come after the last printed one**, numbered on from it, set by
   the EPUB's rules. A mark in the margin says where a notice or supplement attaches and

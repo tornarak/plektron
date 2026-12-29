@@ -259,6 +259,12 @@
     return if any-of("sc") { smallcaps(body) } else if any-of(..small) { text(size: .92em, body) } else { body }
   }
   if kind == "english" {
+    if t == "tr" {
+      // The names of columns the edition has not the words of.
+      let cells = n.k.filter(k => type(k) != str)
+      return block(width: 100%, above: .9em, below: .9em, grid(columns: (1fr,) * cells.len(), align: center,
+        ..cells.map(k => text(size: .94em, k.k.map(node.with(kind, entry)).join()))))
+    }
     if t in ("h1", "h2", "h3", "h4") {
       return block(width: 100%, above: 1.1em, below: .9em, sticky: true, align(center, text(size: 1.08em, body)))
     }
@@ -278,7 +284,8 @@
     else { block(sticky: true, above: 14pt, below: 7pt, text(size: 1.15em, emph(body))) }
   }
   if t == "p" {
-    if any-of(..small) { body = text(size: .92em, body) }
+    if any-of("also") and kind == "title" { body = text(size: 1.4em, body) }
+    else if any-of(..small) { body = text(size: .92em, body) }
     if any-of("author") { body = text(size: 1.2em, body) }
     return if entry or kind in ("title", "about", "sources") { block(above: .62em, below: .62em, body) }
     else { par(body) }
@@ -298,6 +305,20 @@
 
 // As large as the room lets it be, and one size on nearly every page: at the top what the page
 // says, and its footnotes at the foot.
+// The talk on a page run on, one speech after another with a dash between, as the print sets it.
+#let said(n) = if type(n) == str { n } else { n.k.map(said).join(default: "") }
+#let run-on(some) = {
+  let out = ()
+  for k in some {
+    let talk = k.t == "p" and k.c == () and said(k).starts-with("“")
+    if talk and out.len() > 0 and out.last().t == "p" and "inote" not in out.last().c and (
+      "commentary" not in out.last().c) and said(out.last()).trim().ends-with("”") {
+      let was = out.pop()
+      out.push(was + (k: was.k + (" — ", k + (t: "span"))))
+    } else { out.push(k) }
+  }
+  out
+}
 #let english(l) = {
   let w = (l.right - l.left) * 1pt
   let (text-of, notes) = (l.node.k.filter(k => "foot" not in k.c), l.node.k.filter(k => "foot" in k.c))
@@ -307,25 +328,33 @@
     some.map(node.with("english", false)).join()
   })
   // What stands under each heading that has one opposite, and what is over the first.
-  let parts = ()
-  for k in text-of {
-    if parts.len() == 0 or "y" in k { parts.push((k.at("y", default: none), ())) }
-    parts.last().at(1).push(k)
+  let parted(some) = {
+    let parts = ()
+    for k in some {
+      if parts.len() == 0 or "y" in k { parts.push((k.at("y", default: none), ())) }
+      parts.last().at(1).push(k)
+    }
+    parts
   }
   at(l.left, l.top, context {
     let room = (l.foot - l.top) * 1pt
-    let high(size) = parts.map(((_, some)) => measure(sized(size, some)).height)
+    let high(size, parts) = parts.map(((_, some)) => measure(sized(size, some)).height)
     let under(size) = if notes.len() > 0 { measure(sized(size - 1, notes)).height + 14pt } else { 0pt }
     let gap(size) = size * 1.1pt
-    let tall(size) = high(size).sum(default: 0pt) + gap(size) * calc.max(0, parts.len() - 1) + under(size)
+    let tall(size, parts) = high(size, parts).sum(default: 0pt) + gap(size) * calc.max(0, parts.len() - 1) + under(size)
     let sizes = (10, 9.75, 9.5, 9.25, 9)
-    let size = sizes.find(s => tall(s) <= room)
-    if size == none { [#metadata((l.ref, calc.round(tall(9) / room, digits: 2)))<full>] }
+    let parts = parted(text-of)
+    let size = sizes.find(s => tall(s, parts) <= room)
+    if size == none {
+      parts = parted(run-on(text-of))
+      size = sizes.find(s => tall(s, parts) <= room)
+    }
+    if size == none { [#metadata((l.ref, calc.round(tall(9, parts) / room, digits: 2)))<full>] }
     if size == none { size = 9 }
     if size < 10 { [#metadata((l.ref, size))<small>] }
     box(width: w, height: room, {
       // Each heading level with its own, or as near as what is over and under it allows.
-      let highs = high(size)
+      let highs = high(size, parts)
       let capital = measure(text(size: size * 1.08pt, bottom-edge: "baseline")[H]).height
       let down = 0pt
       for (i, (y, some)) in parts.enumerate() {
@@ -344,14 +373,31 @@
   })
 }
 
-// A part's own leaf: its number and its title.
-#let half(l) = at(across / 2pt - 150, 250, block(width: 300pt, align(center, {
-  text(size: 15pt, l.number)
-  v(4pt)
-  line(length: 24pt, stroke: .5pt)
-  v(4pt)
-  text(size: 11.5pt, l.title)
-})))
+// A title leaf: each row at its own height, in the middle, and level with its English.
+#let titled(l) = for r in l.rows {
+  if "columns" in r {
+    let column(some, side) = block(width: 182pt, align(left, {
+      set text(size: r.size * 1pt, top-edge: "baseline", bottom-edge: "baseline")
+      set par(leading: r.size * 1.32pt, hanging-indent: 1.6em, spacing: r.size * 1.32pt)
+      for w in some { par(w) }
+    }))
+    at(across / 2pt - 191, r.y, column(r.columns.first(), left))
+    at(across / 2pt + 9, r.y, column(r.columns.last(), right))
+  } else if "words" in r {
+    at(across / 2pt - 200, r.y, context {
+      // A line a little too long for the page is set smaller; a long one is a paragraph.
+      let nat = measure(text(size: r.size * 1pt, r.words)).width / 400pt
+      let size = if nat > 1 and nat < 1.35 { r.size / nat } else { r.size }
+      block(width: 400pt, align(center, {
+        set text(size: size * 1pt, top-edge: "baseline", bottom-edge: "baseline")
+        set par(leading: size * 1.32pt)
+        r.words
+      }))
+    })
+  } else {
+    at(across / 2pt - 18, r.y, line(length: 36pt, stroke: .5pt))
+  }
+}
 
 // ---------------------------------------------------------------------------- the leaves
 
@@ -362,7 +408,7 @@
   over(l.over, l.at("left", default: across / 2pt - 190), l.at("right", default: across / 2pt + 190))
   if l.kind == "english" { english(l) }
   if l.kind == "list" { listed(l) }
-  if l.kind == "half" { half(l) }
+  if l.kind == "title" { titled(l) }
   for s in l.at("shown", default: ()) { shown(s) }
   for ln in l.at("lines", default: ()) { line-of(l.ref, ln) }
   if l.at("rule", default: none) != none {
@@ -392,10 +438,9 @@
       }
     })
   set std.columns(gutter: if columns == 3 { 14pt } else { 16pt })
-  set text(size: if columns > 1 { 9pt } else { 10.5pt }, hyphenate: true)
-  set par(justify: columns < 3, leading: .52em, spacing: .52em,
+  set text(size: if columns > 1 { 9pt } else { 10.5pt }, hyphenate: kind != "title")
+  set par(justify: columns < 3 and kind != "title", leading: .52em, spacing: .52em,
     first-line-indent: if columns > 1 { 0em } else { 1.2em })
-  if kind == "title" { set align(center) }
   show: body => if kind == "title" { align(center, body) } else { body }
   for (i, part) in group.parts.enumerate() {
     if i > 0 { pagebreak() }

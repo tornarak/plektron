@@ -101,3 +101,35 @@ def test_a_paragraph_the_join_parted_at_a_page_goes_on_there():
             for ref, n in pages.items()} == {
         "1-001": [False], "1-002": [True, False], "1-003": [False], "1-004": [True],
         "1-005": [False], "1-006": [True]}
+
+
+def test_a_misprint_is_put_right_in_the_english_with_no_mark():
+    body = ('<pb xml:id="leaf-1-001"/><p>The <choice><sic>Chukhci</sic><corr>Chukchi '
+            '<foreign corresp="#word-a">а́</foreign></corr></choice> came.</p>')
+    pages = facing.pages(_doc(f"<div>{body}</div>"), known={"word-a"})
+    assert words(pages["1-001"]) == ["The Chukchi а́ came."]
+
+
+def test_a_misprint_in_a_footnote_is_put_right_too():
+    body = ('<pb xml:id="leaf-1-001"/><p>A.</p><note place="bottom" n="1" xml:id="note-1" '
+            'corresp="#leaf-1-001">So <choice><sic>teh</sic><corr>the</corr></choice> man.</note>')
+    page = facing.pages(_doc(f"<div>{body}</div>"), known=set())["1-001"]
+    assert words(page)[-1].endswith("So the man.") and "misprint" not in str(page)
+
+
+def test_a_note_with_no_number_has_none_and_a_star_alone_is_no_paragraph():
+    body = ('<pb xml:id="leaf-1-015"/><p>The “Samples” *) are his.</p><p>*</p>'
+            '<note place="bottom" xml:id="note-u1" corresp="#leaf-1-015">*) Samples of it.</note>')
+    page = facing.pages(_doc(f"<div>{body}</div>"), known=set())["1-015"]
+    assert words(page) == ["The “Samples” *) are his.", "*) Samples of it."]
+
+
+def test_a_notes_number_goes_over_the_page_with_its_words():
+    """1-083: the page turns after `11 (line 40).`"""
+    body = ('<pb xml:id="leaf-1-001"/><p>One.</p><ab type="commentary"><note type="commentary" n="11" '
+            'place="end" xml:id="c-11"><label>11 (line 40).</label> <pb xml:id="leaf-1-002"/>Its '
+            'words.</note></ab>')
+    pages = facing.pages(_doc(f"<div>{body}</div>"), known=set())
+    assert words(pages["1-001"]) == ["One."]
+    assert words(pages["1-002"]) == ["11 (line 40). Its words."]
+    assert "c-11'" in str(pages["1-002"]) and "c-11" not in str(pages["1-001"])

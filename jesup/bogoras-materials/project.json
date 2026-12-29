@@ -10,6 +10,87 @@
   "hyphen_leads": true,
   "dpi": 600,
   "reader": "materials-reader",
+  "pdf": {
+    "page": [574, 835],
+    "head": 80,
+    "narrow": 1200,
+    "close": 59,
+    "face": "Charis SIL",
+    "spare": "Ѡ҃",
+    "upright": true,
+    "sizes": {"body": 10, "table": 9.5, "heading": 12, "chapter": 12, "note": 9.5, "folio": 9},
+    "heads": ["В. Г. БОГОРАЗЪ,", "МАТЕРІАЛЫ ПО ИЗУЧЕНІЮ ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА."],
+    "title": "Materials for the Study of the Chukchi Language and Folklore, Collected in the Kolyma District",
+    "note": ["Bogoras printed the first forty-eight texts in Chukchi, and under each its Russian. The Russian is here, and the Chukchi has not been transcribed yet: a line in brackets says how many printed lines are missing. The Chukchi words in the notes and in the Russian are here, each followed in the English by its spelling in his later book, The Chukchee, where one is known."],
+    "titles": {
+      "1-011": [
+        [297, 11, "В. Г. БОГОРАЗЪ.", "V. G. BOGORAS"],
+        [323],
+        [378, 24, "Ч У К Ч И.", "THE CHUKCHI"],
+        [408],
+        [455, 14, "I.", "I"]
+      ],
+      "1-012": [
+        [101, 21, "ТРУДЫ", "PROCEEDINGS"],
+        [157, 21, "ЯКУТСКОЙ ЭКСПЕДИЦІИ,", "OF THE YAKUT EXPEDITION,"],
+        [194, 11, "СНАРЯЖЕННОЙ НА СРЕДСТВА", "EQUIPPED WITH FUNDS DONATED BY"],
+        [231, 12, "И. М. Сибирякова.", "I. M. Sibiryakov"],
+        [252],
+        [283, 12, "Отдѣлъ III. Томъ XI. Часть III.", "Section III. Volume XI. Part III."],
+        [311],
+        [349, 13, "МАТЕРІАЛЫ", "MATERIALS"],
+        [375, 8, "ПО ИЗУЧЕНІЮ", "FOR THE STUDY OF"],
+        [406, 14, "ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА.", "THE CHUKCHI LANGUAGE AND FOLKLORE"],
+        [436, 12, "В. Г. Богораза.", "by V. G. Bogoras"],
+        [472, 14, "I.", "I"],
+        [500],
+        [535, 9, "Изданіе Императорской Академіи Наукъ.", "Published by the Imperial Academy of Sciences"],
+        [661, 10, "С.-ПЕТЕРБУРГЪ.", "ST PETERSBURG"],
+        [677, 8, "ТИПОГРАФІЯ ИМПЕРАТОРСКОЙ АКАДЕМІИ НАУКЪ.", "PRESS OF THE IMPERIAL ACADEMY OF SCIENCES"],
+        [691, 8, "Вас. Остр., 9 линія, № 12.", "Vasilyevsky Island, 9th Line, No. 12"],
+        [706, 10, "1900.", "1900"]
+      ],
+      "1-013": [
+        [96, 20, "МАТЕРІАЛЫ", "MATERIALS"],
+        [133, 10, "ПО ИЗУЧЕНІЮ", "FOR THE STUDY OF"],
+        [196, 20, "ЧУКОТСКАГО ЯЗЫКА И ФОЛЬКЛОРА,", "THE CHUKCHI LANGUAGE AND FOLKLORE,"],
+        [240, 13, "СОБРАННЫЕ ВЪ КОЛЫМСКОМЪ ОКРУГѢ", "COLLECTED IN THE KOLYMA DISTRICT"],
+        [281, 12, "В. Г. Богоразомъ.", "by V. G. Bogoras"],
+        [312],
+        [352, 13, "Часть I-ая.", "Part I"],
+        [390, 13, "ОБРАЗЦЫ НАРОДНОЙ СЛОВЕСНОСТИ ЧУКОЧЪ", "SAMPLES OF CHUKCHI FOLK LITERATURE"],
+        [419, 9, "(ТЕКСТЫ СЪ ПЕРЕВОДОМЪ И ПЕРЕСКАЗЫ).", "(TEXTS WITH TRANSLATION, AND RETELLINGS)"],
+        [450],
+        [485, 8.5, "(Доложено въ засѣданіи Историко-филологическаго отдѣленія 7 апрѣля 1899 г.)", "(Reported at the meeting of the Historical-Philological Division on 7 April 1899)"],
+        [588, 11, "С.-ПЕТЕРБУРГЪ. 1900. ST.-PÉTERSBOURG.", "ST PETERSBURG. 1900"],
+        [606, 7, [["Продается у коммиссіонеровъ Императорской Академіи Наукъ:", "И. И. Глазунова, М. Эггерса и Комп. и К. Л. Риккера въ С.-Петербургѣ.", "Н. П. Карбасникова въ С.-Петербургѣ, Москвѣ, Варшавѣ и Вильнѣ.", "Н. Я. Оглоблина въ С.-Петербургѣ и Кіевѣ.", "М. В. Клюкина въ Москвѣ.", "Е. П. Распопова въ Одессѣ.", "Н. Киммеля въ Ригѣ.", "Фоссъ (Г. Гэссель) въ Лейпцигѣ."], ["Commissionaires de l’Académie Impériale des Sciences:", "MM. J. Glasounof, Eggers & Cie. et C. Ricker à St.-Pétersbourg.", "M. N. Karbasnikof à S.-Pétersbourg, Moscou, Varsovie et Vilna.", "M. N. Oglobline à S.-Pétersbourg et Kief.", "M. M. Kluckine à Moscou.", "M. E. Raspopof à Odessa.", "M. N. Kymmel à Riga.", "Voss’ Sortiment (G. Haessel) à Leipsic."]], "On sale from the agents of the Imperial Academy of Sciences: I. I. Glazunov, M. Eggers & Co. and K. L. Ricker in St Petersburg; N. P. Karbasnikov in St Petersburg, Moscow, Warsaw and Vilna; N. Ya. Ogloblin in St Petersburg and Kiev; M. V. Klyukin in Moscow; E. P. Raspopov in Odessa; N. Kymmel in Riga; Voss (G. Haessel) in Leipzig."],
+        [738, 8, "Цѣна: 3 руб. 60 коп. — Prix: 9 Mrk.", "Price: 3 roubles 60 kopecks, or 9 marks"]
+      ],
+      "1-014": [
+        [368, 7.5, "Напечатано по распоряженію Императорской Академіи Наукъ.", "Printed by order of the Imperial Academy of Sciences."],
+        [380, 7.5, "С.-Петербургъ, Сентябрь 1900 г. Непремѣнный секретарь, Академикъ Н. Дубровинъ.", "St Petersburg, September 1900. N. Dubrovin, Academician, Permanent Secretary."]
+      ],
+      "1-057": [
+        [318, 18, "ОТДѢЛЪ I.", "SECTION I"],
+        [341],
+        [384, 12, "ЧУКОТСКІЕ ТЕКСТЫ СЪ ПЕРЕВОДОМЪ И ПРИМѢЧАНІЯМИ.", "CHUKCHI TEXTS WITH TRANSLATION AND NOTES"],
+        [457]
+      ],
+      "1-213": [
+        [318, 18, "ОТДѢЛЪ II.", "SECTION II"],
+        [340],
+        [384, 12, "ПЕРЕСКАЗЫ БЕЗЪ ТЕКСТОВЪ СЪ ПРИМѢЧАНІЯМИ.", "RETELLINGS WITHOUT TEXTS, WITH NOTES"],
+        [437]
+      ],
+      "1-443": [
+        [293, 18, "ОТДѢЛЪ III.", "SECTION III"],
+        [315],
+        [356, 12, "ПЕРЕСКАЗЫ БЕЗЪ ТЕКСТОВЪ", "RETELLINGS WITHOUT TEXTS"],
+        [390, 9, "(ЗАПИСАННЫЕ СО СЛОВЪ ПЕРЕВОДЧИКОВЪ).", "(TAKEN DOWN FROM INTERPRETERS’ WORDS)"],
+        [443]
+      ]
+    }
+  },
   "parts": [
     {
       "n": 1,

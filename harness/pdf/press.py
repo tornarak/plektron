@@ -253,9 +253,11 @@ def overlaid(pdf: bytes) -> list[str]:
     return out
 
 
-def numbered(pdf: bytes, pages: dict[str, int], labels: list[tuple[str, str]]) -> bytes:
+def numbered(pdf: bytes, pages: dict[str, int], labels: list[tuple[str, str]],
+             facing: bool = False) -> bytes:
     """The PDF with its pages called what the print calls them, which Typst can say of a
-    number and not of `Plate II`. `labels` is `(what starts there, its name)`."""
+    number and not of `Plate II`. `labels` is `(what starts there, its name)`.
+    A book `facing` its English opens two pages at a time, the first by itself."""
     rules = []
     for ident, name in sorted(labels, key=lambda r: pages[r[0]]):
         rule = {"startpage": pages[ident], "prefix": "", "style": "D", "firstpagenum": 1}
@@ -263,4 +265,6 @@ def numbered(pdf: bytes, pages: dict[str, int], labels: list[tuple[str, str]]) -
                              else {"prefix": name, "style": ""}))
     with pymupdf.open(stream=pdf) as doc:
         doc.set_page_labels(rules)
+        if facing:
+            doc.set_pagelayout("TwoPageRight")
         return doc.tobytes(use_objstms=1, deflate=True)

@@ -22,7 +22,7 @@ from ..ns import TEI_NS, XML_ID
 from ..state import load_toc
 from ..web import stores
 from . import book as setting
-from . import own, press, shape
+from . import own, press, prints, shape
 from .sheet import Shown
 
 #: A photograph's dots to the inch, which is what the scans hold of one, and its JPEG quality.
@@ -126,7 +126,8 @@ def make(root: Path, tick: Callable | None = None,
         raise ValueError(f"the joined book is not conformant TEI: {why[0]}")
     leaves = [pb.get(XML_ID).removeprefix("leaf-") for pb in book.doc.iter(f"{{{TEI_NS}}}pb")]
     texts = set(readings.text_refs(root))
-    recs = {ref: shape.at_300(lines.page_lines(readings.text_source(ref, root)[0], root, ref), dpi)
+    recs = {ref: prints.mended(shape.at_300(lines.page_lines(
+                readings.text_source(ref, root)[0], root, ref), dpi))
             for ref in leaves if ref in texts}
     figs = set(figures.page_refs(root))
     rows = {r["id"]: (r["ref"], _pages(r)) for r in load_toc(root) if r.get("id") and r.get("ref")}
@@ -153,7 +154,8 @@ def make(root: Path, tick: Callable | None = None,
     if over := press.overlaid(made.pdf):
         raise ValueError(f"the PDF has text over text, in {len(over)} places:\n"
                          + "\n".join(over[:20]))
-    data = press.numbered(made.pdf, made.pages, setting.labels(book.doc, english))
+    data = press.numbered(made.pdf, made.pages, setting.labels(book.doc, english),
+                          facing=english is not None)
     return data, {"megabytes": round(len(data) / 1e6, 1), "pages": n,
                   "drawn_together": len(made.tight)}, book.problems, made.tight
 

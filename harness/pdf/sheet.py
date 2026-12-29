@@ -24,6 +24,8 @@ from .stream import Char, Text
 
 _SMALL = {"OF", "AND", "THE", "IN", "TO", "WITH", "FOR", "ON", "FROM"}
 _LETTERS = re.compile(r"Figs?\. \d+[¹²³]?((?:, ?[a-z](?:-[a-z])?(?![a-z]))+)")
+_CAPITALS = re.compile(r"\b[А-ЯѢІѲ]{6,}\b|\b[А-ЯѢІѲ]{2,}(?: [А-ЯѢІѲ]{2,})+\b")
+_LINE = re.compile(r"\(стр\. [^)]*\)\.?")
 _SENTENCE = re.compile(r"(?<!\b[A-Z])(?<!\bMr)(?<!\bDr)(?<!\bSt)[.?!][”’)]?[¹²³⁴-⁹]? (?=[“(]?[A-Z])")
 #: What a plate leaves bare, in points: at either side, above and below.
 _BARE = (76, 66, 60)
@@ -84,20 +86,25 @@ def _small(words: str) -> list[bool]:
     return out
 
 
-def inline(chars: Sequence[Char], heading: bool = False) -> Runs:
-    """Characters as runs: links, italics, small capitals."""
+def inline(chars: Sequence[Char], heading: bool = False, upright: bool = False) -> Runs:
+    """Characters as runs: links, italics, small capitals. `upright` is the shape's."""
     words = "".join(c.ch for c in chars)
     chars, small = list(chars), [False] * len(words)
     run_in = next((i for i, c in enumerate(chars) if not c.label), len(chars))
     head = words if heading else words[:run_in].rstrip()
     if head and head == head.upper():
         small[:len(head)] = _small(head)
-    elif head:
+    elif head and not upright:
         chars[:len(head)] = [replace(c, italic=True) for c in chars[:len(head)]]
     for m in _LETTERS.finditer(words):
         for i in range(*m.span(1)):
             if words[i].isalpha():
                 chars[i] = replace(chars[i], italic=True)
+    for m in _LINE.finditer(words) if upright else ():
+        chars[m.start():m.end()] = [replace(c, italic=True) for c in chars[m.start():m.end()]]
+    for m in _CAPITALS.finditer(words):
+        if not any(small[m.start():m.end()]) and len(m[0]) > 5:
+            small[m.start():m.end()] = _small(m[0])
     wide = {m.end() - 1 for m in _SENTENCE.finditer(words)}
 
     out = []
@@ -121,7 +128,7 @@ def _line(line: Line, chars: Sequence[Char], leaf: Leaf) -> dict:
                   size=line.size * (1.12 if line.kind == "chapter" else 1)) | {
         "how": ("centre" if centre else "right" if line.right else "full" if line.full else ""),
         "kind": line.kind,
-        "runs": inline(chars, heading=line.kind == "heading")}
+        "runs": inline(chars, heading=line.kind == "heading", upright=leaf.shape.upright)}
 
 
 def _wide(words: str, size: float) -> float:

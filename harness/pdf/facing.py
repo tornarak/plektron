@@ -61,7 +61,15 @@ class _Cut:
         self._leaf = self.leaves[ref] = _make("div", type="english")
         was, self._open = self._open, []
         for el, before in was:
-            self._begin(el, again=bool("".join(before.itertext()).strip()))
+            said = "".join(before.itertext()).strip()
+            if name_of(el) == "note" and len(before) == 1 and name_of(before[0]) == "label" and (
+                    said == "".join(before[0].itertext()).strip()):
+                # Its number alone goes with the words it is the number of.
+                before.getparent().remove(before)
+                self._begin(el).append(before[0])
+                self._add(" ")
+                continue
+            self._begin(el, again=bool(said))
 
     def walk(self, el) -> None:
         name = name_of(el)
@@ -91,8 +99,18 @@ class _Cut:
             self._open.pop()
 
 
+def _put_right(div) -> None:
+    """Each misprint is its correction: the list of them has what the print's page says."""
+    for el in list(div.iter(_T + "choice")):
+        right, over = el.find(_T + "corr"), el.getparent()
+        right.tail, right.tag = el.tail, _T + "seg"
+        right.attrib.clear()
+        over.replace(el, right)
+
+
 def _empty(el) -> bool:
-    return not "".join(el.itertext()).strip() and el.find(f".//{_T}graphic") is None
+    """Has it no word in it, nor a picture?"""
+    return not re.search(r"\w", "".join(el.itertext())) and el.find(f".//{_T}graphic") is None
 
 
 #: What closes a sentence, and what may stand after it.
@@ -120,8 +138,11 @@ def _carried(leaves: list) -> None:
 def _footnote(note):
     """A footnote as a paragraph with its number."""
     p = _make("p", rend="foot", id=note.get(XML_ID))
-    p.append(_make("label", f"{note.get('n')}."))
-    p[0].tail = " " + (note.text or "").lstrip()
+    if note.get("n"):
+        p.append(_make("label", f"{note.get('n')}."))
+        p[0].tail = " " + (note.text or "").lstrip()
+    else:
+        p.text = note.text
     p.extend(list(note))
     return p
 
@@ -145,6 +166,7 @@ def pages(doc, known: set[str],
     _carried(list(cut.leaves.values()))
     for ref, div in cut.leaves.items():
         div.extend(map(_footnote, cut.notes.get(ref, [])))
+        _put_right(div)
         parts[ref] = Part("book", "", div, "english")
     here = {el.get(XML_ID) for p in parts.values() for el in p.el.iter(etree.Element)
             if el.get(XML_ID)}

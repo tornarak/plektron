@@ -195,7 +195,13 @@ def place(ref: str, recs: list[dict], top: float,
         return kinds[id(r)] == "table" and \
             measure(r["text"], shape.sizes["table"]) < .85 * r["width"] * ACROSS
 
-    full = {id(r): kinds[id(r)] in ("body", "table", "note") and not loose(r) and
+    def beside(r: dict) -> bool:
+        """It is as wide as its column: the next begins where it ends."""
+        return kinds[id(r)] == "note" and any(
+            abs(o["hpos"] - r["hpos"] - r["width"]) < _EDGE and
+            abs(_baseline(o) - _baseline(r)) < _ROW for o in body)
+
+    full = {id(r): kinds[id(r)] in ("body", "table", "note") and not loose(r) and not beside(r) and
             (ends[edges(r)[1]] >= 3 or edges(r)[1] > right - _EDGE) for r in body}
     size = dict(shape.sizes)
     for kind in ("body", "table", "note"):

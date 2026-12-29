@@ -29,6 +29,16 @@ class Shape:
     #: What stands over the middle of its left pages and its right, where the print's own
     #: running heads are kept: with the number, and the part and text the page is in.
     heads: tuple[str, str] | None = None
+    #: A heading run into its text stands upright, and `(стр. 5)` in a note is in italics.
+    upright: bool = False
+
+    #: For a book with its English opposite: its title in English, what its front note says of
+    #: it, and its title leaves, set anew. A leaf is its rows, each how far down it stands, its
+    #: size, its words and their English; one with no words is a rule, and one whose words are
+    #: two lists stands in two columns.
+    title: str = ""
+    note: list[str] = field(default_factory=list)
+    titles: dict[str, list[list]] = field(default_factory=dict)
 
     @property
     def middle(self) -> float:

@@ -469,3 +469,55 @@ def test_an_english_heading_goes_up_when_what_follows_has_no_room(typeset):
     said = _baselines(made)
     assert not made.full and not made.small
     assert said["Some words."] < said["Two"] < 300 and said["Line 7."] <= 330
+
+
+def test_a_title_leaf_has_each_line_where_it_is_told(typeset):
+    leaf = {"kind": "title", "ref": "1-044", "ids": [], "starts": [], "over": [], "rows": [
+        {"y": 100, "size": 20, "words": "THE BOOK"}, {"y": 120},
+        {"y": 300, "size": 7, "columns": [["one", "two"], ["un", "deux"]]}]}
+    made = typeset(_book(leaf))
+    said = _baselines(made)
+    assert abs(said["THE BOOK"] - 100) < .3 and abs(said["one"] - 300) < .3 < said["two"] - said["one"]
+    assert said["un"] == said["one"]
+
+
+def test_a_book_with_its_english_opens_two_pages_at_a_time(typeset):
+    made = typeset(_book(_leaf("1-044", _line("a", how=""))))
+    names = [("title", "Title page"), ("leaf-1-044", "44")]
+    for facing, layout in ((True, "TwoPageRight"), (False, "SinglePage")):
+        with pymupdf.open(stream=press.numbered(made.pdf, made.pages, names, facing)) as doc:
+            assert doc.pagelayout == layout
+
+
+def test_talk_runs_on_where_a_page_has_no_room_for_it(typeset):
+    """1-260: a word to a line, which the print sets one after another with a dash between."""
+    def set_out(n):
+        talk = [("p", f"“Said {i}.”", None) for i in range(n)]
+        made = typeset(_book(_english([*talk, ("p", "He went.", None)])))
+        return " ".join(_texts(made.pdf)), made.full
+    text, full = set_out(70)
+    assert "“Said 3.” — “Said 4.”" in text and "— He went" not in text and not full
+    assert "—" not in set_out(9)[0]
+
+
+def test_a_page_too_long_even_so_is_told(typeset):
+    made = typeset(_book(_english([("p", "word " * 90, None)] * 24)))
+    assert [ref for ref, _ in made.full] == ["en-1-044"]
+
+
+def test_the_names_of_two_columns_stand_side_by_side(typeset):
+    leaf = _english([("p", "Before.", None)])
+    cell = [{"t": "th", "c": [], "k": [w]} for w in ("In the one.", "In the other.")]
+    leaf["node"]["k"].append({"t": "table", "c": [], "k": [{"t": "tr", "c": [], "k": cell}]})
+    made = typeset(_book(leaf))
+    with pymupdf.open(stream=made.pdf) as doc:
+        at = {w: doc[2].search_for(w)[0] for w in ("In the one.", "In the other.")}
+    assert abs(at["In the one."].y0 - at["In the other."].y0) < .5
+    assert at["In the other."].x0 - at["In the one."].x1 > 40
+
+
+def test_no_word_of_the_books_name_is_broken(typeset):
+    made = _book(_leaf("1-044", _line("a", how="")))
+    long = "Materials for the Study of the Chukchi Language and Folklore, Collected in the Kolyma District"
+    made["front"][0]["parts"][0]["node"]["k"].insert(1, _el("p", long, c=["also"]))
+    assert "Folklore" in _texts(typeset(made | {"face": "Charis SIL", "page": [574, 835]}).pdf)[0]

@@ -1,11 +1,13 @@
 """The whole book as what the typesetter is given (`harness/pdf/book.py`)."""
 from __future__ import annotations
 
+import copy
 from collections import Counter
 
 from lxml import etree
 
 from harness.pdf import book
+from harness.pdf.shape import Shape
 from harness.pdf.sheet import Shown, said
 from harness.tests import test_epub_back as back
 from harness.tests.test_epub import HEADER, PLATE
@@ -278,3 +280,84 @@ def test_an_english_heading_is_told_where_its_own_stands():
     line, = [ln for ln in _leaf(made, "1-044")["lines"] if said(ln["runs"]) == "Of the people."]
     head, = [k for k in _leaf(made, "en-1-044")["node"]["k"] if k["t"].startswith("h")]
     assert head["y"] == line["y"]
+
+
+def _english():
+    doc = _doc()
+    for picture in list(doc.iter(f"{back.T}figure")):
+        picture.getparent().remove(picture)
+    return doc
+
+
+TITLES = Shape(face="Charis SIL", title="The Book", titles={"1-001": [
+    [100, 20, "КНИГА", "THE BOOK"], [120], [140, 7, [["а", "б"], ["a", "b"]], "Sold by A and B."]]})
+
+
+def test_a_title_leaf_is_set_anew_in_both_languages():
+    made = _made(_doc(), english=_english(), shape=TITLES)
+    ours, theirs = _leaf(made, "1-001"), _leaf(made, "en-1-001")
+    assert (ours["kind"], theirs["kind"]) == ("title", "title")
+    assert ours["rows"] == [{"y": 100, "size": 20, "words": "КНИГА"}, {"y": 120},
+                            {"y": 140, "size": 7, "columns": [["а", "б"], ["a", "b"]]}]
+    assert [r.get("words") for r in theirs["rows"]] == ["THE BOOK", None, "Sold by A and B."]
+    held = {h.name: h.words for h in book.held(
+        _doc(), made, LEAVES, SHOWN, {f"leaf-{n['ref']}": i for i, n in enumerate(made["leaves"])} | {
+            p["id"]: 900 + i for i, p in enumerate(
+                q for g in [*made["front"], *made["back"]] for q in g["parts"])}, 999)}
+    assert held["1-001"] == ["КНИГА", "а", "б", "a", "b"]
+    assert held["en-1-001"] == ["THE BOOK", "Sold by A and B."]
+
+
+def test_a_blank_leaf_has_no_pair():
+    refs = [n["ref"] for n in _made(_doc(), english=_english())["leaves"]]
+    assert "1-047" not in refs and "en-1-047" not in refs
+    assert not [i for i, _ in book.labels(_doc(), _english()) if i.endswith("1-047")]
+    assert "1-047" in [n["ref"] for n in _made()["leaves"]]
+
+
+def test_a_book_with_its_english_says_so_in_front():
+    title, about = (_all(g["parts"][0]["node"]) for g in _made(
+        _doc(), english=_english(), shape=TITLES)["front"])
+    assert "The Book" in title
+    assert "On the left" in about and "made by a language model" in about
+    assert "Charis SIL" in about and "Brill" not in about and "sold" not in about
+    assert "not transcribed" not in about
+
+
+def test_an_untitled_tale_is_named_by_its_number_over_the_english():
+    assert book._running_name("131. [untitled]") == "No. 131"
+    assert book._running_name("58. The same") == "58. The same"
+
+
+def _front(rest: str):
+    return etree.fromstring(
+        f'<TEI xmlns="{back.T[1:-1]}"><text><front>{rest}</front><body><div type="chapter" '
+        'xml:id="one"><head>One</head><p>Words.</p></div></body></text></TEI>')
+
+
+def test_what_the_print_gives_no_name_opens_on_its_own_leaf_and_has_a_bookmark():
+    doc = _front('<div type="contents" xml:id="contents"><head>CONTENTS.</head><list><item>'
+                 '<ref target="#one">One</ref></item></list></div>'
+                 '<pb type="cover" xml:id="leaf-1-014"/><div type="introduction" xml:id="foreword">'
+                 '<head type="supplied">The foreword</head><pb xml:id="leaf-1-015"/><p>So.</p>'
+                 '<pb type="apparatus" xml:id="leaf-1-017"/></div><pb n="1" xml:id="leaf-1-018"/>')
+    leaves = book._Leaves(doc)
+    assert leaves.starts["foreword"] == "1-015" and leaves.starts["contents"] == "1-017"
+    doc.insert(0, copy.deepcopy(_doc()[0]))
+    assert [r[1] for r in book.contents(doc)][2:5] == ["CONTENTS.", "The foreword", "One"]
+
+
+def test_an_entrys_picture_is_no_wider_than_its_column():
+    """The Materials' page is narrower than The Chukchee's, and its two columns with it."""
+    for shape, column in ((Shape(), 206), (Shape(page=(574, 835)), 187)):
+        doc = _doc()
+        doc.xpath("//*[@xml:id='place.markovo']")[0].append(etree.fromstring(
+            f'<note xmlns="{back.TEI_NS}" type="map" resp="#mz"><figure><graphic url="m.png"/>'
+            "<p>Markovo</p></figure></note>"))
+        made = book.document(doc, LEAVES, SHOWN, scans=lambda ref: f"scan/{ref}.png",
+                             picture=lambda url: (url, 1000, 200), address=ADDRESS, modified=WHEN,
+                             measure=lambda words, size: 427 * size / 15, shape=shape)
+        wide = {n["w"] for group in made["back"] if group["kind"] == "entities"
+                for part in group["parts"] for n in _nodes(part["node"])
+                if isinstance(n, dict) and n.get("t") == "img"}
+        assert max(wide) == column

@@ -2391,10 +2391,10 @@ OUT            the directory to write the site into
 ```
 
 ### edition pdf
-**Does** makes the text's PDF out of the joined book (`tei book`): the printed book page for page and line for line, its words where the scan has them, with the edition's links and running heads; then, numbered on from the last printed page, the edition's own pages as the EPUB has them, the notices, the entries, the lexicon and the index. The Contents, the List of Illustrations, Authorities Quoted and the alphabet are set in type, a printed leaf a page, with links; a cover and a map are their scans.
-**Reads** what `edition epub` reads, and `gt/ocr/` with `gt/zones/` (each line's place), `gt/fig/`, `scans/`, and the Brill typeface installed on the machine, which is in no repository.
+**Does** makes the text's PDF out of the joined book (`tei book`): the printed book page for page and line for line, its words where the scan has them, with the edition's links and running heads; then, numbered on from the last printed page, the edition's own pages as the EPUB has them, the notices, the entries, the lexicon and the index. The Contents, the List of Illustrations, Authorities Quoted and the alphabet are set in type, a printed leaf a page, with links; a cover and a map are their scans. A text with an English has it on the page opposite, and the file opens two pages at a time.
+**Reads** what `edition epub` reads, `project.json`'s `pdf`, and `gt/ocr/` with `gt/zones/` (each line's place), `gt/fig/`, `scans/`, and for *The Chukchee* the Brill typeface installed on the machine, which is in no repository.
 **Writes** `tei/STEM.pdf`, or `--out`. Derived, so there is no `--commit`.
-**Exit** 1 where nothing is written: the text's `project.json` does not say `pdf`, Typst (`uv sync`) or the Brill typeface is not installed, there is no Chromium to draw the entries' maps, a printed line is not in the joined book, or the file, read back, lost a letter, a page or the place a link leads to, or has text over text. The reason is on stderr.
+**Exit** 1 where nothing is written: the text's `project.json` does not say `pdf`, Typst (`uv sync`) or the text's typeface is not installed, there is no Chromium to draw the entries' maps, a printed line is not in the joined book, an English page is too long for its page at 9 points, or the file, read back, lost a letter, a page or the place a link leads to, or has text over text. The reason is on stderr.
 **Note** `tight` lists the printed lines whose letters had to be drawn together to keep the line's width, and by how many ems; `left` lists what the join left unsettled. Neither refuses anything.
 **Note** the site does not offer it. It takes about four minutes.
 ```
