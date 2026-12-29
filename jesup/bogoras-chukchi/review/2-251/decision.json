@@ -1,7 +1,7 @@
 {
  "ref": "2-251",
  "proposal": "review/2-251/proposal.json",
- "saved_at": "2026-08-20T00:33:43-0400",
+ "saved_at": "2026-12-29T18:09:12-0500",
  "lines": {
   "1": {
    "text": "521",
@@ -52,8 +52,9 @@
    "edited": false
   },
   "12": {
-   "text": "Then the ceremonial, with all the incantations, had to be repeated, again.",
-   "edited": false
+   "text": "Then the ceremonial, with all the incantations, had to be repeated again.",
+   "edited": true,
+   "note": "issue #426"
   },
   "13": {
    "text": "Another prescription forbids any kind of woman’s work with needle and",
@@ -160,8 +161,9 @@
    "edited": false
   },
   "39": {
-   "text": "feeling against me!”.",
-   "edited": false
+   "text": "feeling against me!”",
+   "edited": true,
+   "note": "issue #429"
   },
   "40": {
    "text": "After the farewell, the “followers” wash the body! This is done symboli-",

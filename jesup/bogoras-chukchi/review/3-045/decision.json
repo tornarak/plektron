@@ -1,7 +1,7 @@
 {
  "ref": "3-045",
  "proposal": "review/3-045/proposal.json",
- "saved_at": "2026-08-21T02:26:23-0400",
+ "saved_at": "2026-12-29T18:09:46-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -104,8 +104,9 @@
    "edited": false
   },
   "25": {
-   "text": "dangers and overcoming, enemies and competitors.",
-   "edited": false
+   "text": "dangers and overcoming enemies and competitors.",
+   "edited": true,
+   "note": "issue #457"
   },
   "26": {
    "text": "Marriages of this kind are very popular in Chukchee tales. Many of",

@@ -1,7 +1,7 @@
 {
  "ref": "1-157",
  "proposal": "review/1-157/proposal.json",
- "saved_at": "2026-08-07T14:21:36-0400",
+ "saved_at": "2026-12-29T18:04:58-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -140,8 +140,9 @@
    "edited": false
   },
   "34": {
-   "text": "is sighted, the sealer begins to creep.",
-   "edited": false
+   "text": "is sighted, the sealer begins to creep",
+   "edited": true,
+   "note": "issue #221"
   },
   "35": {
    "text": "towards it from the windward side,",

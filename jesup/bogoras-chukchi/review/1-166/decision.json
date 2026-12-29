@@ -1,7 +1,7 @@
 {
  "ref": "1-166",
  "proposal": "review/1-166/proposal.json",
- "saved_at": "2026-12-28T03:50:20-0500",
+ "saved_at": "2026-12-29T18:05:20-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -153,8 +153,9 @@
    "edited": false
   },
   "37": {
-   "text": "material. I have never heard of large Chukchee boats, being made of skins",
-   "edited": false
+   "text": "material. I have never heard of large Chukchee boats being made of skins",
+   "edited": true,
+   "note": "issue #269"
   },
   "38": {
    "text": "of smaller seals. The Koryak, and especially the Kerek, sometimes have",

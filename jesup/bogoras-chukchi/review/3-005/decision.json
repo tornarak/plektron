@@ -1,7 +1,7 @@
 {
  "ref": "3-005",
  "proposal": "review/3-005/proposal.json",
- "saved_at": "2026-12-23T04:54:47-0500",
+ "saved_at": "2026-12-29T18:12:17-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -16,8 +16,9 @@
    "edited": false
   },
   "3": {
-   "text": "Ñêˊnča-čaˊkêt-tɵˊmg̣ɪn (“younger sister-mate”). Younger sister (said by female).",
-   "edited": false
+   "text": "Ñêˊnča-čaˊkêt-tɵˊmg̣ɪn (“younger sister-mate”) Younger sister (said by female).",
+   "edited": true,
+   "note": "issue #170"
   },
   "4": {
    "text": "Yêᵋˊlhɪ-tɵˊmg̣ɪn (“cousin-mate”), more rarely",

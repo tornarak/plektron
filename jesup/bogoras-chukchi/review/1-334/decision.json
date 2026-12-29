@@ -1,7 +1,7 @@
 {
  "ref": "1-334",
  "proposal": "review/1-334/proposal.json",
- "saved_at": "2026-08-07T13:58:54-0400",
+ "saved_at": "2026-12-29T18:07:02-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -52,8 +52,9 @@
    "edited": false
   },
   "12": {
-   "text": "PERSONAL ADORNMENT. — Chukchee men and women, embellish their per-",
-   "edited": false
+   "text": "PERSONAL ADORNMENT. — Chukchee men and women embellish their per-",
+   "edited": true,
+   "note": "issue #292"
   },
   "13": {
    "text": "sons with various adornments of rudest fashion, most of which are regarded",

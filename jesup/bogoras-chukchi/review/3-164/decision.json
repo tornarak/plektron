@@ -1,7 +1,7 @@
 {
  "ref": "3-164",
  "proposal": "review/3-164/proposal.json",
- "saved_at": "2026-08-22T18:49:44-0400",
+ "saved_at": "2026-12-29T18:11:51-0500",
  "lines": {
   "0": {
    "text": "698",
@@ -36,8 +36,9 @@
    "edited": false
   },
   "8": {
-   "text": "The church of Anadyrsk was dismantled, and its, bells and utensils taken to",
-   "edited": false
+   "text": "The church of Anadyrsk was dismantled, and its bells and utensils taken to",
+   "edited": true,
+   "note": "issue #90"
   },
   "9": {
    "text": "Gishiginsk and Sredne-Kolymsk, in 1766. In 1774 the Anadyr bells were",
@@ -124,8 +125,9 @@
    "edited": false
   },
   "30": {
-   "text": "armed with bows as late as the thirties ot",
-   "edited": false
+   "text": "armed with bows as late as the thirties of",
+   "edited": true,
+   "note": "issue #97"
   },
   "31": {
    "text": "the nineteenth century. Thus I have the",

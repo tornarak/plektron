@@ -1,7 +1,7 @@
 {
  "ref": "3-039",
  "proposal": "review/3-039/proposal.json",
- "saved_at": "2026-08-20T12:53:38-0400",
+ "saved_at": "2026-12-29T18:09:23-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -92,8 +92,9 @@
    "edited": false
   },
   "22": {
-   "text": "very young girls bear children; and, the language contains a special term for",
-   "edited": false
+   "text": "very young girls bear children; and the language contains a special term for",
+   "edited": true,
+   "note": "issue #447"
   },
   "23": {
    "text": "them, as êčvaˊk-äᵋʟaˊ (“the fawn mother”), which is the same term as that",

@@ -1,7 +1,7 @@
 {
  "ref": "2-078",
  "proposal": "review/2-078/proposal.json",
- "saved_at": "2026-08-18T01:53:28-0400",
+ "saved_at": "2026-12-29T18:07:17-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -48,8 +48,9 @@
    "edited": false
   },
   "11": {
-   "text": "for each, part of the herd. During the ceremonial in the fall, these lassos",
-   "edited": false
+   "text": "for each part of the herd. During the ceremonial in the fall, these lassos",
+   "edited": true,
+   "note": "issue #322"
   },
   "12": {
    "text": "are changed for new ones; but later in the winter they are taken off and",

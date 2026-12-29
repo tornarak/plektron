@@ -1,7 +1,7 @@
 {
  "ref": "1-230",
  "proposal": "review/1-230/proposal.json",
- "saved_at": "2026-08-07T11:16:50-0400",
+ "saved_at": "2026-12-29T18:05:41-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -160,8 +160,9 @@
    "edited": false
   },
   "39": {
-   "text": "Yakut, arrangement of the fireplace has been copied by most of the Russians",
-   "edited": false
+   "text": "Yakut arrangement of the fireplace has been copied by most of the Russians",
+   "edited": true,
+   "note": "issue #213"
   },
   "40": {
    "text": "and Yukaghir in their log-cabins and huts, and the Chukchee of the Middle",

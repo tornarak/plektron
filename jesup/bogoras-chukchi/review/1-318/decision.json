@@ -1,7 +1,7 @@
 {
  "ref": "1-318",
  "proposal": "review/1-318/proposal.json",
- "saved_at": "2026-08-07T13:54:50-0400",
+ "saved_at": "2026-12-29T18:06:47-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -169,9 +169,9 @@
    "edited": false
   },
   "41": {
-   "text": "use them in boot-making, but only for tracing patterns on soft curried leather,",
-   "edited": false,
-   "note": "blot"
+   "text": "use them in boot-making, but only for tracing patterns on soft curried leather",
+   "edited": true,
+   "note": "issue #285"
   },
   "42": {
    "text": "or cloth for the embroidered fringe of the overcoat. Boots of the style just",

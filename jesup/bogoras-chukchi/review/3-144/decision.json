@@ -1,7 +1,7 @@
 {
  "ref": "3-144",
  "proposal": "review/3-144/proposal.json",
- "saved_at": "2026-08-21T07:29:38-0400",
+ "saved_at": "2026-12-29T18:10:30-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -56,8 +56,9 @@
    "edited": false
   },
   "13": {
-   "text": "matter. I was told that in earlier times the family-group, would gather and",
-   "edited": false
+   "text": "matter. I was told that in earlier times the family-group would gather and",
+   "edited": true,
+   "note": "issue #506"
   },
   "14": {
    "text": "come to a decision, but of late no such gatherings are known to me. Kinsmen",

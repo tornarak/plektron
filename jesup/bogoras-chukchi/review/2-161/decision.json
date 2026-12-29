@@ -1,7 +1,7 @@
 {
  "ref": "2-161",
  "proposal": "review/2-161/proposal.json",
- "saved_at": "2026-08-18T17:24:45-0400",
+ "saved_at": "2026-12-29T18:08:17-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -80,8 +80,9 @@
    "edited": false
   },
   "19": {
-   "text": "‘faculties and shamanistic powers. Every one of them is ready to offer a repetition",
-   "edited": false
+   "text": "faculties and shamanistic powers. Every one of them is ready to offer a repetition",
+   "edited": true,
+   "note": "issue #393"
   },
   "20": {
    "text": "of the séance, and, if taken at his word, will really again go through all the",

@@ -1,7 +1,7 @@
 {
  "ref": "3-129",
  "proposal": "review/3-129/proposal.json",
- "saved_at": "2026-12-23T13:47:15-0500",
+ "saved_at": "2026-12-29T18:11:21-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -145,8 +145,9 @@
    "edited": false
   },
   "35": {
-   "text": "material interest, Such was the case of fratricide mentioned above. In still",
-   "edited": false
+   "text": "material interest. Such was the case of fratricide mentioned above. In still",
+   "edited": true,
+   "note": "issue #528"
   },
   "36": {
    "text": "another case, a man of the Chukchee country, Yaˊyaq by name, was murdered",
