@@ -607,7 +607,7 @@ def unread(root: Path, round_: str = "") -> list[tuple[str, str, dict]]:
             out.append(("entry", i, rec))
         else:
             out += [("spelling", i, {**t, "entry": rec}) for t in rec["aliases"]
-                    if t["review"] == db.UNREAD and (mine is None or [i, t["form"]] in mine["spellings"])]
+                    if not t["of"] and t["review"] == db.UNREAD and (mine is None or [i, t["form"]] in mine["spellings"])]
     return out
 
 

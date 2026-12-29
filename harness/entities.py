@@ -36,7 +36,7 @@ from collections.abc import Callable, Iterator
 from functools import lru_cache
 from pathlib import Path
 
-from . import langs, names, picture_names, pictures, russian
+from . import entity_variants, langs, names, picture_names, pictures, russian
 from .chapters import slugify
 from .geo import index as geo_index
 from .langs import ALIAS_LANGS, is_known
@@ -208,8 +208,11 @@ ENTITY_FIELDS = PARSE_FIELDS + LOAD_FIELDS
 #: rows as a TOON table: `lang` is `""` where unstated, never absent. `word` is the
 #: card a row comes from: `""` on a row the entry's own file holds, and the
 #: card's slug on one `load` lends it from a card file's forms (`card_claims`).
+#: `of` is the name a spelling the dictionary lends belongs to, and `known` whether that name
+#: is approved (`entity_variants`).
 #: `by` and `review` are the row's own where it has them, else its entry's or its card's.
-ALIAS_FIELDS = ("form", "lang", "auto", "scope", "note", "word", "by", "review", "text")
+ALIAS_FIELDS = ("form", "lang", "auto", "scope", "note", "word", "by", "review", "text",
+                "of", "known")
 
 #: How one entry names another, in a gloss or an alias note. Brackets rather
 #: than a bare `class:slug`, so a reference is distinguishable from prose that
@@ -512,7 +515,8 @@ def parse(text: str, where: str = "", root: Path = Path(".")) -> dict:
             aliases.append({"form": form, "lang": lang, "auto": auto != "no",
                             "scope": AUTO_VALUES[auto],
                             "note": cells[3] if len(cells) > 3 else "",
-                            "word": "", "by": made, "review": read, "text": text_stem})
+                            "word": "", "by": made, "review": read, "text": text_stem,
+                            "of": "", "known": False})
 
     # **One location field, repeatable: the union of its members**, so not `one()`, and a
     # point beside a shape is no contradiction.
@@ -580,18 +584,21 @@ def load(root: Path = Path(".")) -> dict[str, dict]:
     reads `class`, which is the file's own word.
     """
     out: dict[str, dict] = {}
+    files: dict[str, list[dict]] = {}
     d = ent_dir(root)
     if not d.is_dir():
         return out
     for p in sorted(d.glob("*/*.md")):
         if p.parent.name == DISAMBIG:
             continue            # a card's authored account, not an entry (`cards`)
-        rec = for_text(parse(p.read_text(encoding="utf-8"), where=str(p), root=root), root)
+        whole = parse(p.read_text(encoding="utf-8"), where=str(p), root=root)
+        rec = for_text(whole, root)
         rec["dir_class"] = p.parent.name
         rec["stem"] = p.stem
         rec["path"] = str(p)
-        out[rec["id"]] = rec
+        out[rec["id"]], files[rec["id"]] = rec, whole["aliases"]
     card_claims(out, cards(root))
+    entity_variants.lend(out, files, root)
     # The name a person or a source's author bears, as a pattern for the given
     # names and title a link on the surname may take in (`name_lead`). Read here,
     # once, because `match` is called per block and has no root to read from.
@@ -633,7 +640,7 @@ def card_claims(store: dict[str, dict], authored: dict[str, dict]) -> None:
             rec["aliases"] = [*rec["aliases"], *(
                 {"form": f["form"], "lang": f["lang"], "auto": False, "scope": "",
                  "note": "", "word": slug, "by": card["by"],
-                 "review": card["review"], "text": ""}
+                 "review": card["review"], "text": "", "of": "", "known": False}
                 for f in card["forms"])]
 
 
@@ -768,7 +775,8 @@ def alias_index(store: dict[str, dict]) -> dict[str, list[dict]]:
     """`{form: [{id, lang, auto, scope, approved}, …]}` — every claim on every form.
 
     A form appears once whoever claims it, so this is where a collision shows. `approved`
-    is both the spelling's and its entry's; a card's claims rest on the card alone.
+    is both the spelling's and its entry's; a card's claims rest on the card alone. `of` is
+    the name a dictionary's spelling belongs to, and `known` whether that one is approved.
     """
     idx: dict[str, list[dict]] = {}
     for rec in store.values():
@@ -777,7 +785,8 @@ def alias_index(store: dict[str, dict]) -> dict[str, list[dict]]:
                 {"id": rec["id"], "lang": t["lang"], "auto": t["auto"],
                  "scope": t["scope"],
                  "approved": approved(t) and (bool(t["word"]) or approved(rec)),
-                 "word": t.get("word", ""), "lead": rec.get("lead", "")})
+                 "word": t.get("word", ""), "lead": rec.get("lead", ""),
+                 "of": t.get("of", ""), "known": t.get("known", False)})
     return idx
 
 
@@ -979,9 +988,11 @@ def disambig_id(form: str, claims: list[dict] = ()) -> str:
 
     **Unless a card file says which word it is** (`parse_card`, carried on each
     claim it lends as `word`): then the card is the word's, `disambig:tannit` for
-    `taˊn˙ñɪt`, `taˊn˙ñɪtan` and the Russian cases of `таньги` alike.
+    `taˊn˙ñɪt`, `taˊn˙ñɪtan` and the Russian cases of `таньги` alike. A spelling the
+    dictionary files under another is on that one's card.
     """
-    word = next((c["word"] for c in claims if c.get("word")), "")
+    word = next((c["word"] for c in claims if c.get("word")), "") or slugify(
+        next((c["of"] for c in claims if c.get("of")), ""))
     return f"{DISAMBIG}:{word or slugify(form)}"
 
 
@@ -1012,12 +1023,14 @@ def disambiguations(idx: dict[str, list[dict]]) -> dict[str, dict]:
         if len(ids) < 2:
             continue
         ident = disambig_id(min(forms), claims)
-        declared = any(c.get("word") for c in claims)
+        lent = all(c.get("of") for c in claims)     # of a name that is counted itself
+        declared = lent or any(c.get("word") for c in claims)
         # Two contested spellings that differ beyond case but share an address
         # (`Kiˊhi` and `Kihi` would) land on one card. `clash` marks it for `check`,
         # unless a card file lists both forms: then they are one word by the editor's say.
         f0, i0, n, d0 = by_id.get(ident, (set(), {}, 0, True))
-        by_id[ident] = (f0 | forms, i0 | ids, n + 1, d0 and declared)
+        ids = {i: i0.get(i, False) or ids.get(i, False) for i in {**i0, **ids}}
+        by_id[ident] = (f0 | forms, ids, n + (not lent), d0 and declared)
     return {ident: {"id": ident, "forms": sorted(forms), "ids": sorted(ids),
                     "approved": all(ids.values()),
                     "clash": n > 1 and not declared}
@@ -1305,9 +1318,10 @@ def match(text: str, idx: dict[str, list[dict]], made: tuple = ()) -> list[dict]
             "approved": claims[0]["approved"],
             # The disambiguation a rule may link a contested hit to — on the
             # same two conditions as any rule link: the spelling is the store's
-            # (no unexplained hyphen), and every claim behind it is approved.
+            # (no unexplained hyphen), and every claim behind it is approved, or is
+            # for the dictionary's spelling of a name whose claims are.
             "disambig": (disambig_id(form, claims) if contested and not hyphenated
-                         and claims[0]["approved"] else ""),
+                         and (claims[0]["approved"] or claims[0].get("known")) else ""),
         })
     return out
 
@@ -1524,6 +1538,7 @@ def check(root: Path = Path("."), tick: Callable | None = None,
     errors: list[str] = []
     doubtful: list[dict] = []
     store: dict[str, dict] = {}
+    listed: dict[str, list[dict]] = {}
     native = frozenset().union(*map(native_langs, workspace_texts(root)))
     d = ent_dir(root)
     if d.is_dir():
@@ -1536,7 +1551,8 @@ def check(root: Path = Path("."), tick: Callable | None = None,
             if p.parent.name == DISAMBIG:
                 continue        # checked below, against the cards the claims derive
             try:
-                rec = for_text(parse(text, where=str(p), root=root), root)
+                whole = parse(text, where=str(p), root=root)
+                rec = for_text(whole, root)
             except (Malformed, ValueError) as e:
                 errors.append(str(e))
                 continue
@@ -1561,7 +1577,7 @@ def check(root: Path = Path("."), tick: Callable | None = None,
                 errors.append(f"{p}: {rec['id']} is already defined at "
                               f"{store[rec['id']]['path']}")
                 continue
-            store[rec["id"]] = rec
+            store[rec["id"]], listed[rec["id"]] = rec, whole["aliases"]
         # Stray files outside a class directory are silently invisible to
         # `glob("*/*.md")`, so name them rather than let one sit unread.
         for p in sorted(d.glob("*.md")):
@@ -1710,6 +1726,7 @@ def check(root: Path = Path("."), tick: Callable | None = None,
                               f"lists {i}; name it in the card's `members:` or "
                               f"narrow the form")
     card_claims(store, authored)
+    entity_variants.lend(store, listed, root)
 
     idx = alias_index(store)
     # **Censused over the case ladder, because that is what `match` will do**: `raven` and

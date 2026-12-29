@@ -1152,7 +1152,11 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
             if {k[0] for k in touched["dictionary"]} - ruled:
                 # An entity's ratified names have its language, and no row here.
                 from .entities import alias_index, alias_langs, load
-                ruled |= set(alias_langs(alias_index(load(root))))
+                names = set(alias_langs(alias_index(load(root))))
+                ruled |= names
+                if by == "ed":          # an unapproved spelling lends a page no language
+                    ruled |= {k[0] for k in touched["dictionary"]
+                              if after["dictionary"][k]["word"] in names}
                 # A word of the text's own prose is in its language.
                 from .english_words import own_word
                 ruled |= {k[0] for k in touched["dictionary"] if own_word(root, k[0])}

@@ -104,7 +104,10 @@ def _keyed(root: Path, store: str, paths: list[Path]) -> bytes:
 
 
 def _entity_key(root: Path) -> bytes:
-    return _keyed(root, entities.ENTDIR, _entity_files(root))
+    from .. import rulings_db
+    said = b"" if not rulings_db.exists(root) else b"".join(
+        _ruled(book, "dictionary", "language") for book in workspace_texts(root))
+    return _keyed(root, entities.ENTDIR, _entity_files(root)) + said
 
 
 @lru_cache(maxsize=MAXSIZE)

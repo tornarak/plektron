@@ -58,6 +58,7 @@
        carry `[[…]]` links too. #}
     <td>{% if t.word %}<a class='ent' data-ref='disambig:{{ t.word }}'
         href='{{ base }}/{{ addr.entity("disambig:" ~ t.word) }}'>the word's card</a>
+        {%- elif t.of %}a spelling of {{ t.of }}
         {%- else %}{{ t.note_html | safe }}{% endif %}</td></tr>
 {% endfor %}
 </table>

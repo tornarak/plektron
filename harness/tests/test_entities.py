@@ -66,7 +66,8 @@ def test_a_record_parses(tmp_path):
     assert (rec["class"], rec["by"], rec["review"]) == ("place", "unrecorded", "ed")
     assert rec["aliases"] == [
         {"form": "Markova", "lang": "", "auto": True, "scope": "all", "word": "",
-         "note": "", "by": "unrecorded", "review": "ed", "text": ""}]
+         "note": "", "by": "unrecorded", "review": "ed", "text": "",
+         "of": "", "known": False}]
 
 
 def test_the_file_is_read_as_nfd(tmp_path):

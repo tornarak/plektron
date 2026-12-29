@@ -599,7 +599,8 @@ def run_approve(a) -> int:
 
     after = _store(a) if a.commit else {
         **store, **{i: {**store[i], "review": "ed", "aliases": [
-            {**t, "review": "ed"} for t in store[i]["aliases"]]} for i in ids}}
+            {**t, "review": t["review"] if t["of"] else "ed"}
+            for t in store[i]["aliases"]]} for i in ids}}
     stale = refresh_pages(a.root, after, ids, write=bool(a.commit))
     if stale:
         # Named without a verb, so the heading reads true in both modes.
