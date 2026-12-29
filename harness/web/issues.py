@@ -4,13 +4,20 @@ answering nothing in a static build. The judgement is `harness/issues.py`'s."""
 from __future__ import annotations
 
 import io
+from contextlib import contextmanager
 from pathlib import Path
+from threading import Lock
+from typing import Annotated
+from urllib.parse import urlencode
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, HTTPException, Query, Request, Response
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from .. import addresses, apparatus, issue_looks
 from .. import issues as I
+from ..names import one_look
+from ..refs import norm_ref
 from ..rulings import Malformed
 from ..rulings_db import DbError
 from . import stores, templates
@@ -48,8 +55,15 @@ def _href(root: Path, base: str, x: dict) -> str:
 
 
 def _shown(root: Path, base: str, rows: list[dict]) -> list[dict]:
+    from .edition import _lightbox
     return [{**x, "href": _href(root, base, x), "called": STATES[x["state"]],
              "live": x["state"] in (I.OPEN, I.YOURS), "warns": I.warns(root, x),
+             # A yes to it writes something: it may be ticked with others.
+             "whole": x["state"] in (I.OPEN, I.YOURS) and x["kind"] in I.FIXES
+             and bool(x["reads"]),
+             "leaf": _lightbox(x["ref"], "the page", root, base) if x["ref"] else None,
+             "scan": f"{base}/issue/scan/{x['id']}.png?" + urlencode(
+                 {"kind": x["kind"], "reads": x["reads"]}),
              # Whoever accepts one may say it is of another kind, where its place allows.
              "kinds": [k for k in I.FIXES if (k == "english") == (x["on"] == "english")]
              if x["on"] in ("words", "english") else
@@ -57,11 +71,29 @@ def _shown(root: Path, base: str, rows: list[dict]) -> list[dict]:
             for x in rows]
 
 
+def _put(root: Path, said: list[str]) -> list[dict]:
+    """The issues somebody puts before the editor, in their order and as they put them."""
+    out = []
+    for one in said:
+        id_, kind, reads = issue_looks.asked(root, one)
+        x = I.get(root, id_)
+        out.append({**x, "kind": kind or x["kind"], "reads": reads or x["reads"], "again": False})
+    return out
+
+
 @router.get("/issues")
-def book(request: Request, state: str = "", kind: str = "", by: str = ""):
-    """Every issue of the book, narrowed as asked."""
+def book(request: Request, state: str = "", kind: str = "", by: str = "",
+         ask: Annotated[list[str] | None, Query()] = None):
+    """Every issue of the book, narrowed as asked; or with `ask`, those alone, ticked."""
     from .edition import _ctx
     root, base = _root(request), _base(request)
+    if ask:
+        try:
+            rows = _put(root, ask)
+        except I.IssueError as e:
+            raise HTTPException(404, str(e)) from None
+        return templates.TemplateResponse(request, "edition/issues.html", _ctx(
+            request, here=f"{len(rows)} issue(s)", rows=_shown(root, base, rows), put=True))
     if state not in SHOW or (kind and kind not in I.KINDS):
         raise HTTPException(404, "no such list")
     states = {"": (I.OPEN, I.YOURS), "any": ()}.get(state, (state,))
@@ -83,11 +115,14 @@ def panel(request: Request, refs: str = "", target: str = ""):
 
 
 @router.get("/issue/scan/{id_}.png")
-def scan(request: Request, id_: int):
-    """The line of the scan an issue's words are on, or the picture it is of."""
+def scan(request: Request, id_: int, kind: str = "", reads: str = ""):
+    """The line of the scan an issue's words are on, or the picture it is of; with the text
+    under it, as `reads` or what was filed would have it."""
     root = _root(request)
     try:
-        img = issue_looks.cut(root, I.get(root, id_))
+        x = I.get(root, id_)
+        img = issue_looks.cut(root, {**x, "kind": kind or x["kind"],
+                                     "reads": I._line(reads) or x["reads"]})
     except I.IssueError as e:
         raise HTTPException(404, str(e)) from None
     if img is None:
@@ -95,6 +130,16 @@ def scan(request: Request, id_: int):
     out = io.BytesIO()
     img.save(out, "png")
     return Response(out.getvalue(), media_type="image/png")
+
+
+@router.get("/partial/around/{ref}")
+def around(request: Request, ref: str):
+    """The text an issue's words are in: its page and what runs onto it and off it."""
+    from .edition import around as laid
+    root = _root(request)
+    if (ref := norm_ref(ref)) not in stores.text_leaves(root):
+        raise HTTPException(404, f"{ref} has no page in the edition")
+    return HTMLResponse(laid(ref, root, _base(request)))
 
 
 @router.get("/partial/issue-form")
@@ -128,12 +173,39 @@ class Settle(BaseModel):
     why: str = ""
 
 
+class One(BaseModel):
+    id: int
+    kind: str = ""
+    reads: str = ""
+
+
+class AcceptEach(BaseModel):
+    asked: list[One]
+
+
 class Accept(BaseModel):
     id: int
     reads: str = ""
     kind: str = ""
     spelling: bool = False
     here: bool = False
+
+
+_WRITING = Lock()
+
+
+@contextmanager
+def _as_found(request: Request):
+    """The book as this process first found it, for whatever looks up its words while several
+    issues are accepted: each one accepted changes the text, and reading the book again for
+    every name of the encyclopedia is most of ten seconds. The page itself is built from the
+    text as it is."""
+    state = request.app.state
+    if not hasattr(state, "issues_looked"):
+        state.issues_looked = {}
+    # One at a time: several cards may be answered while the first is still being written.
+    with _WRITING, one_look(state.issues_looked):
+        yield
 
 
 def _refused(e: Exception) -> HTTPException:
@@ -189,8 +261,9 @@ def settle(request: Request, body: Settle):
 def accept(request: Request, body: Accept):
     root = _root(request)
     try:
-        got = I.accept(root, body.id, "ed", body.reads, body.kind, spelling=body.spelling,
-                       here=body.here)
+        with _as_found(request):
+            got = I.accept(root, body.id, "ed", body.reads, body.kind, spelling=body.spelling,
+                           here=body.here)
     except I.NoSpelling as e:
         return {"id": body.id, "asks": str(e), "name": e.name}      # nothing written: the form asks
     except WORDED as e:
@@ -199,3 +272,22 @@ def accept(request: Request, body: Accept):
     print(f"issue #{body.id}: {x['state']}, {len(got['pages'])} page(s) built")
     return {"id": x["id"], "state": x["state"], "pages": got["pages"],
             "said": "" if x["state"] == I.FIXED else x["notes"][-1]["text"]}
+
+
+@router.post("/issue/accept-each")
+@fetched
+def accept_each(request: Request, body: AcceptEach):
+    """Those ticked, each as it stood on the screen; one refused holds up no other."""
+    root = _root(request)
+    if len({x.id for x in body.asked}) != len(body.asked):
+        raise HTTPException(409, "the same issue twice")
+    try:
+        with _as_found(request):
+            got = I.accept_each(root, [(x.id, x.kind, x.reads) for x in body.asked], "ed")
+    except WORDED as e:
+        raise _refused(e) from None
+    said = [{"id": g["issue"]["id"], "state": g["issue"]["state"],
+             "said": g["refused"] or ("" if g["issue"]["state"] == I.FIXED
+                                      else g["issue"]["notes"][-1]["text"])} for g in got]
+    print(f"{sum(x['state'] == I.FIXED for x in said)} issue(s) accepted together")
+    return {"done": said}

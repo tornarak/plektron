@@ -5,7 +5,7 @@
 {% block main %}
 <div id='primary' class='issues-page'>
 <h1>Issues</h1>
-<form class='issues-by' method='get'>
+{% if not put %}<form class='issues-by' method='get'>
   <label>Show <select name='state'>{% for k, v in show.items() %}<option value='{{ k }}'{% if k == asked.state %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
   <label>Kind <select name='kind'><option value=''>any</option>{% for k in kinds %}<option value='{{ k }}'{% if k == asked.kind %} selected{% endif %}>{{ "not sure" if k == "unsure" else k }}</option>{% endfor %}</select></label>
   <label>Filed by <select name='by'><option value=''>anyone</option>
@@ -13,8 +13,12 @@
     <option value='agents'{% if asked.by == "agents" %} selected{% endif %}>any agent</option>
     {% for w in who %}<option value='{{ w }}'{% if asked.by == w %} selected{% endif %}>{{ w | replace("model:", "") }}</option>{% endfor %}</select></label>
   <button>show</button>
-</form>
-{% if rows %}<ul class='issues'>{% for x in rows %}{{ one.item(x, base, true) }}{% endfor %}</ul>
+</form>{% endif %}
+{% if rows %}<ul class='issues'>{% for x in rows %}{{ one.item(x, true, true, put) }}{% endfor %}</ul>
+<div class='issues-all'><button data-ticked>accept the ticked</button>
+  <button data-tick='all'>tick all</button> <button data-tick='none'>tick none</button>
+  {% if put %}<button data-done title='stop the server'>done</button>{% endif %}
+  <span class='issues-said' role='status'></span></div>
 {% else %}<p>None. To file one, select words on a page of the book, or press ⚑ on a picture, a card or a note of the editor's.</p>{% endif %}
 </div>
 {% endblock %}

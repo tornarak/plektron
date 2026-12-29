@@ -6,6 +6,7 @@ import json
 from collections.abc import Callable
 from functools import lru_cache
 from pathlib import Path
+from threading import RLock
 from typing import Any
 
 from . import provenance
@@ -20,6 +21,17 @@ def gathered(root: Path, rel: str, seen: str, step: str, label: str,
     whatever `compute` reads that no text is built from."""
     from .text import _stamp
     p = root / rel
+    with _GATHERING:        # who asks while it is being gathered waits for it
+        return _gathered(p, root, seen, step, label, compute, also, _stamp)
+
+
+#: One gathering at a time in a process: a screen's many requests ask for the same thing, and
+#: one gathering may ask for another.
+_GATHERING = RLock()
+
+
+def _gathered(p: Path, root: Path, seen: str, step: str, label: str,
+              compute: Callable[[], Any], also: str, _stamp: Callable) -> Any:
     try:
         rec = json.loads(p.read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):

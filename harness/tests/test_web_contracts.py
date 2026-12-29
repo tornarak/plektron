@@ -87,6 +87,8 @@ CASES = [
     ("issue /accept", IS.Accept,
      {"id": 1, "reads": "the", "kind": "misprint", "spelling": False},
      ("id", "reads", "kind", "spelling")),
+    ("issue /accept-each", IS.AcceptEach,
+     {"asked": [{"id": 1, "kind": "misprint", "reads": "the"}]}, ("asked",)),
     ("english /note", TR.Note, {"ref": "1-394", "src": "a1", "after": "Hm", "text": "x"},
      ("ref", "src", "after", "text")),
     # static/js/entry.js.

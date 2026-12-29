@@ -392,6 +392,9 @@ STAR_WITHOUT_ALL_OK = {
     ("reading", "queue"): "refused without --order, whose no refs is every unread page",
     ("ruling", "review"): "refused: it takes named rows or a --round",
     ("apparatus", "authority"): "lists edition/authorities.json; walks no store",
+    ("issue", "edit"):
+        "the editor's screen; named nothing it is the list of what is open, a page of the "
+        "reading view",
 }
 
 

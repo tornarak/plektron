@@ -24,6 +24,7 @@ from ._common import (
     prose,
     refs_arg,
     require_exactly_one,
+    sit_down,
     verdict,
 )
 
@@ -51,12 +52,24 @@ def register(cli):
     p = action(g, "show", run_show, help="issues whole, with what was said of them" + _ID)
     arg(p, "ids", type=int, nargs=-1, required=True, metavar="ID")
 
+    p = action(g, "edit", run_edit, pageable=False,
+               help="the editor's: issues in the browser, one under another, each with its line "
+               "of the scan over the text as it is and as it would be, the paragraph it stands "
+               "in and what was said of it. Those named are ticked, to be accepted together "
+               "once any that are wrong are unticked; with none named, every one still open, "
+               "none ticked"
+               "\n\nID: the issue's number; `ID:KIND`, `ID=TEXT` or `ID:KIND=TEXT` where it "
+               "is of another kind, or should read something else, than was filed")
+    arg(p, "ids", nargs=-1, required=False, metavar="[ID[:KIND][=TEXT]]")
+    opt(p, "--port", type=int, default=None, metavar="N",
+        help="the port to bind on 127.0.0.1 [8734]")
+
     p = action(g, "look", run_look,
                help="lay issues out on one image, two in a row: each under its number, the line "
                "of the scan its words are on with a bar under them, or its picture with its box "
                "drawn, and what it says and would say: a correction word by word under the print, "
-               "what differs coloured. A coordinator's, to show the editor what "
-               "is asked and take one answer for all of it; it settles nothing"
+               "what differs coloured. A coordinator's, to look at many before asking the "
+               "editor; it settles nothing"
                "\n\nID: the issue's number, as `issue list` gives it; `ID:KIND`, `ID=TEXT` or "
                "`ID:KIND=TEXT` where it is of another kind, or should read something else, than "
                "was filed")
@@ -189,16 +202,22 @@ def run_show(a) -> int:
     return 0
 
 
+def _asked(a) -> list[tuple[int, str, str]]:
+    from ..issue_looks import asked
+    return [(id_, kind, prose(a, reads, "TEXT") if reads else "") for id_, kind, reads in
+            (asked(a.root, said) for said in a.ids)]
+
+
+def run_edit(a) -> int:
+    from urllib.parse import urlencode
+    said = [f"{id_}{kind and ':' + kind}{reads and '=' + reads}" for id_, kind, reads in _asked(a)]
+    return sit_down("edition", a, {}, "/issues" + (said and "?" + urlencode(
+        [("ask", x) for x in said]) or ""), f"{len(said) or 'the open'} issue(s)")
+
+
 def run_look(a) -> int:
     from ..issue_looks import looks_dir, sheet
-    asked = []
-    for said in a.ids:
-        what, _, reads = said.partition("=")
-        id_, _, kind = what.partition(":")
-        if not id_.isdigit() or (kind and kind not in I.KINDS):
-            raise click.UsageError(f"{said!r}: an issue's number, `ID:KIND`, `ID=TEXT` or "
-                                   f"`ID:KIND=TEXT`, the kind one of {', '.join(I.KINDS)}")
-        asked.append((int(id_), kind, prose(a, reads, "TEXT") if reads else ""))
+    asked = _asked(a)
     with progress("cutting") as tick:
         paths = sheet(a.root, asked, a.out or looks_dir(a.root), tick)
     out(a, [{"sheet": str(p)} for p in paths])

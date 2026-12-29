@@ -35,13 +35,13 @@ const wrong = (f, m) => { const w = f.querySelector('.issue-wrong'); w.textConte
 
 // --- what is in view
 
-const marks = () => [...PRIMARY.querySelectorAll('.leaf-scan[data-scan]')];
+const marks = (within = PRIMARY) => [...within.querySelectorAll('.leaf-scan[data-scan]')];
 /* A chapter's `STATE.ref` is its first leaf only; the marks name every one. */
 const refs = [...new Set([STATE.ref, ...marks().map(m => m.dataset.scan)])].filter(Boolean);
 /* The leaf a place is on: the last page mark before it. */
-function refOf(node) {
+function refOf(node, within = PRIMARY) {
   let ref = refs[0] || '';
-  for (const m of marks()) {
+  for (const m of marks(within)) {
     if (m.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING) ref = m.dataset.scan;
     else break;
   }
@@ -63,19 +63,20 @@ const OWN = ownCard();
 // --- the text, by its letters
 
 function textNodes(within) {
+  const no = n => { const e = n.parentElement.closest(NOT_TEXT); return e && within.contains(e); };
   const w = document.createTreeWalker(within, NodeFilter.SHOW_TEXT, {acceptNode: n =>
-    n.parentElement.closest(NOT_TEXT) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+    no(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
   const out = [];
   while (w.nextNode()) out.push(w.currentNode);
   return out;
 }
-let READ = null;
-/* `{text, at}`: the letters of the page, and where each one stands. */
-function read() {
-  if (READ) return READ;
+const READ = new WeakMap();
+/* `{text, at}`: the letters of the page, or of a piece of one, and where each one stands. */
+function read(within = PRIMARY) {
+  if (READ.has(within)) return READ.get(within);
   let text = '';
   const at = [];
-  for (const n of textNodes(PRIMARY)) {
+  for (const n of textNodes(within)) {
     let i = 0;
     for (const ch of n.data) {
       for (const c of ch.normalize('NFD')) if (KEPT.test(c)) {
@@ -85,22 +86,23 @@ function read() {
       i += ch.length;
     }
   }
-  return READ = {text, at};
+  READ.set(within, {text, at});
+  return READ.get(within);
 }
 const same = (a, b) => { let n = 0; while (n < a.length && n < b.length && a[n] === b[n]) n++; return n; };
 const back = s => [...s].reverse().join('');
 
-function rangeOf(li) {
+function rangeOf(li, within = PRIMARY) {
   const d = li.dataset, want = letters(d.quote || '');
   if (!want) return null;
-  const {text, at} = read(), left = back(letters(d.before || '')), right = letters(d.after || '');
+  const {text, at} = read(within), left = back(letters(d.before || '')), right = letters(d.after || '');
   let best = null, like = -1;
   for (let i = text.indexOf(want); i >= 0; i = text.indexOf(want, i + 1)) {
     const on = d.on !== 'english' || at[i][0].parentElement.closest(`[data-en="${CSS.escape(d.target)}"]`);
     if (!on) continue;
     let n = 2 * (same(back(text.slice(Math.max(0, i - 2 * AROUND), i)), left)
       + same(text.slice(i + want.length, i + want.length + 2 * AROUND), right));
-    if (d.on === 'words' && refOf(at[i][0]) === d.ref) n += 1;
+    if (d.on === 'words' && refOf(at[i][0], within) === d.ref) n += 1;
     if (n > like) { like = n; best = i; }
   }
   if (best === null) return null;
@@ -136,6 +138,7 @@ async function refresh() {
     PANEL.id = 'issues';
     PANEL.className = 'card';                   // what opens the column (`edition.css`)
     PANEL.append(html);
+    deltas(PANEL);
     // Below the cards: what was just asked for stays in sight.
     const cards = document.getElementById('panel-entities');
     if (cards) cards.after(PANEL); else body.prepend(PANEL);
@@ -173,7 +176,8 @@ async function open(about) {
   const f = FORM.querySelector('form');
   f.reset();
   wrong(f, '');
-  FORM.querySelector('.issue-about').textContent = about.quote ? `“${about.quote}”` : about.called;
+  FORM.querySelector('.issue-about').textContent = about.quote || about.called;
+  FORM.querySelector('.issue-about').classList.toggle('said', !!about.quote);
   f.elements.kind.value = about.kind || 'unsure';
   hint();
   FORM.showModal();
@@ -323,11 +327,32 @@ function unasked(f) {
   f.querySelector('button:not([data-issue])').textContent = 'do it';
 }
 document.addEventListener('input', ev => { const f = ev.target.closest('form.issue-act'); if (f) unasked(f); });
+/* A card of the list after its answer. One still open keeps its buttons. */
+function settled(li, j, f) {
+  const over = ['fixed', 'dismissed'].includes(j.state), what = f.dataset.act;
+  for (const x of li.querySelectorAll('button, input, select')) x.disabled = over;
+  if (over) {
+    li.classList.add('accepted');
+    const tick = li.querySelector('.issue-tick input');
+    if (tick) { tick.checked = false; tick.dispatchEvent(new Event('change', {bubbles: true})); }
+    const was = li.querySelector('.issue-state');
+    if (was) was.textContent = j.state;
+  } else if (what === 'reply') {
+    const n = document.createElement('div');
+    n.className = 'issue-note';
+    n.innerHTML = '<b>you</b>: ';
+    n.append(f.elements.text.value);
+    li.querySelector('.issue-acts').before(n);
+  }
+  f.hidden = true;
+}
 async function done(li, f, call) {
   const all = [...li.querySelectorAll('button, input, select')];
   all.forEach(x => { x.disabled = true; });
+  const head = li.querySelector('.issue-state'), was = head?.textContent;
+  if (head) head.textContent = 'writing…';
   try {
-    const j = await call();
+    const j = await call().finally(() => { if (head) head.textContent = was; });
     if (j.asks) {
       all.forEach(x => { x.disabled = false; });
       wrong(f, j.asks);
@@ -339,6 +364,8 @@ async function done(li, f, call) {
       return;
     }
     if (j.said) { all.forEach(x => { x.disabled = false; }); wrong(f, j.said); return; }
+    // In the list a card is settled where it stands: nothing else on the screen has changed.
+    if (li.matches('.issues-page *')) return settled(li, j, f);
     // A fix written leaves the old words on the screen, whether or not a page was built.
     if (j.pages || !PANEL?.contains(li)) {
       if (li.matches('#issues *')) history.replaceState(null, '', location.pathname + location.search);
@@ -386,6 +413,107 @@ document.addEventListener('change', ev => { if (FORM && ev.target === FORM.query
 document.addEventListener('keydown', ev => {
   if (ev.target.closest?.('.issue-new, .issue-act')) ev.stopPropagation();
 }, true);
+
+// --- the book's list: the words where they stand, and several accepted together
+
+const BLOCK = 'p, li, figcaption, tr, blockquote, dd, dt, h1, h2, h3, h4, h5, h6, .ab';
+const PAGES = new Map();
+function pageOf(ref) {
+  if (!PAGES.has(ref)) PAGES.set(ref, got(`/partial/around/${ref}`).then(t => t.firstElementChild));
+  return PAGES.get(ref);
+}
+/* The paragraph, note or caption the words are in, as the page sets it, with them marked. */
+async function context(to) {
+  const li = to.closest('.issue'), page = await pageOf(li.dataset.ref), r = page && rangeOf(li, page);
+  if (!r) { to.textContent = 'the page no longer has these words'; return; }
+  const from = r.startContainer.parentElement;
+  let block = from.closest(BLOCK) || from;
+  const copy = document.importNode(block, true);
+  for (const e of [copy, ...copy.querySelectorAll('[id]')]) e.removeAttribute('id');
+  if (block.tagName === 'TR') {
+    const t = document.createElement('table');
+    t.append(copy);
+    to.append(t);
+  } else if (block.tagName === 'LI') to.append(...copy.childNodes);
+  else to.append(copy);
+  const here = rangeOf(li, to);
+  if (!here) return;
+  CSS.highlights?.get('issue')?.add(here) ?? CSS.highlights?.set('issue', new Highlight(here));
+  const a = here.getBoundingClientRect(), b = to.getBoundingClientRect();
+  to.scrollTop += a.top - b.top - (b.height - a.height) / 2;
+}
+const LISTED = PRIMARY.querySelectorAll('.issue-text');
+if (LISTED.length) {
+  const seen = new IntersectionObserver(rows => {
+    for (const {isIntersecting, target} of rows) if (isIntersecting) {
+      seen.unobserve(target);
+      context(target).catch(e => { target.textContent = e.message; });
+    }
+  }, {rootMargin: '600px'});
+  LISTED.forEach(x => seen.observe(x));
+}
+const ALL = PRIMARY.querySelector('.issues-all');
+if (ALL) {
+  const ticks = () => [...PRIMARY.querySelectorAll('.issue-tick input:not(:disabled)')];
+  const b = ALL.querySelector('[data-ticked]'), said = ALL.querySelector('.issues-said');
+  const count = () => {
+    const n = ticks().filter(t => t.checked).length;
+    b.textContent = `accept the ${n} ticked`;
+    b.disabled = !n;
+  };
+  PRIMARY.addEventListener('change', ev => { if (ev.target.closest('.issue-tick')) count(); });
+  ALL.addEventListener('click', async ev => {
+    const t = ev.target.closest('button');
+    if (!t) return;
+    if (t.dataset.tick) { ticks().forEach(x => { x.checked = t.dataset.tick === 'all'; }); return count(); }
+    if ('done' in t.dataset) {
+      await fetch('/stop', {method: 'POST'}).catch(() => {});
+      said.textContent = 'stopped: you can close this tab';
+      return;
+    }
+    const some = ticks().filter(x => x.checked);
+    if (t !== b || !some.length) return;
+    b.disabled = true;
+    said.textContent = 'writing, and building the pages…';
+    try {
+      const j = await post('/issue/accept-each', {asked: some.map(x => ({
+        id: +x.closest('.issue').dataset.id, kind: x.dataset.kind, reads: x.dataset.reads}))});
+      let no = 0;
+      for (const {id, state, said: why} of j.done) {
+        const li = document.getElementById(`issue-${id}`);
+        if (state === 'fixed') {
+          settled(li, {state}, li.querySelector('form.issue-act'));
+        } else {
+          no += 1;
+          const f = li.querySelector('form.issue-act');
+          act(li, 'accept');
+          wrong(f, why);
+        }
+      }
+      said.textContent = `${j.done.length - no} accepted` + (no ? `, ${no} not: it says why on each` : '');
+    } catch (e) { said.textContent = e.message; }
+    count();
+  });
+  count();
+}
+
+/* What goes and what comes, coloured in the two wordings. */
+function deltas(within) {
+  for (const q of within.querySelectorAll('.issue-quote')) {
+    const [a, b] = q.querySelectorAll('.said');
+    if (!b || !['misprint', 'misreading', 'unsure', 'english'].includes(q.closest('.issue').dataset.kind)) continue;
+    const cut = s => [...new Intl.Segmenter('en', {granularity: 'grapheme'}).segment(s)].map(x => x.segment);
+    const x = cut(a.textContent), y = cut(b.textContent), n = same(x, y);
+    const m = Math.min(same([...x].reverse(), [...y].reverse()), x.length - n, y.length - n);
+    for (const [to, s, how] of [[a, x, 'gone'], [b, y, 'new']]) {
+      const mid = document.createElement('span');
+      mid.className = how;
+      mid.textContent = s.slice(n, s.length - m).join('');
+      to.replaceChildren(s.slice(0, n).join(''), mid, s.slice(s.length - m).join(''));
+    }
+  }
+}
+deltas(PRIMARY);
 
 flags();
 refresh().then(said).catch(e => console.error('issues:', e));

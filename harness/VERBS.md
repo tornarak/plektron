@@ -71,7 +71,7 @@ blocks — and `zones propose`, whose `mz/zones/` is a rule's. Derived output wr
 invocation — the pages in `tei/`, crops, sheets, zoom, blots, `mz/` predictions,
 the assemble scratch — because there the write *is* the action and the
 same command rebuilds it. `proposal.json` is a working file of a live pass, kept with
-a `.prev` and a journal, and its editors write directly. The browser editors (`zones edit`, `reading edit`, `leaf edit`, `ruling edit`, `translation edit`, `edition serve`) save without `--commit` too: the save
+a `.prev` and a journal, and its editors write directly. The browser editors (`zones edit`, `reading edit`, `leaf edit`, `ruling edit`, `issue edit`, `translation edit`, `edition serve`) save without `--commit` too: the save
 is the human act the flag exists to demand, and a flag typed before the page was ever seen
 would attest nothing.
 
@@ -2463,8 +2463,18 @@ ID   the issue's number
 --root --json --toon --pager
 ```
 
+### issue edit [ID[:KIND][=TEXT] ...]
+**Does** the editor's: issues in the browser, on the reading view's own server, one under another. Each has its line of the scan over the text as it is and as it would be, what differs coloured; the paragraph, note or caption it stands in, with the words marked; and what was said of it. Those named are ticked, and one button accepts the ticked together, each as it stands on the screen, once any that are wrong are unticked. One that is refused holds up no other, and says why. Each can also be answered by itself. With none named, every issue still open, none ticked.
+**Reads** the rulings database, `tei/`, the scans. **Writes** what `issue answer --accept --by ed` does. **Exit** 0 / 1 where there is no such issue.
+**Note** what is asked is in the page's address and is kept nowhere.
+```
+ID[:KIND][=TEXT]  the issue's number, its kind and what it should read, where they are not what was filed
+--port N  the port to bind on 127.0.0.1 [8734]
+--root --json --toon
+```
+
 ### issue look ID[:KIND][=TEXT] [ID ...]
-**Does** lay issues out on one image, two in a row and in the order given: each under its number and its kind, a misreading (our text is wrong) told from a misprint (the book is), with the line of the scan its words are on and a bar under them, or its picture with its box drawn, and what it says and would say. A correction of the wording has the text set under the print word by word, and under that the text corrected, with only what differs coloured. `ID:KIND` and `ID=TEXT` where it is of another kind, or should read something else, than was filed. It is how a coordinator asks the editor about many at once: the editor looks and answers in a word, and `issue answer ID ... --accept --by ed` writes what they said yes to. It settles nothing.
+**Does** lay issues out on one image, two in a row and in the order given: each under its number and its kind, a misreading (our text is wrong) told from a misprint (the book is), with the line of the scan its words are on and a bar under them, or its picture with its box drawn, and what it says and would say. A correction of the wording has the text set under the print word by word, and under that the text corrected, with only what differs coloured. `ID:KIND` and `ID=TEXT` where it is of another kind, or should read something else, than was filed. It is a coordinator's own look at many before the editor is asked, with `issue edit`. It settles nothing.
 **Reads** the rulings database, the text, the scans. **Writes** the images, which nothing keeps track of. **Exit** 0 / 1 where there is no such issue.
 ```
 ID[:KIND][=TEXT]  the issue's number, its kind and what it should read, where they are not what was filed

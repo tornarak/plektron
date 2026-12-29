@@ -37,12 +37,33 @@ def test_an_issue_shows_its_line_of_the_scan(book):  # noqa: F811
     filed(book, "teh", "a slip")
     I.file(book, "entry", "place:uwelen", "no picture", "ed")
     c = _app(book)
-    assert "src='/edition/issue/scan/1.png'" in c.get(
+    assert "src='/edition/issue/scan/1.png?kind=unsure" in c.get(
         "/edition/partial/issues", params={"refs": "1-021"}).text
     assert "scan/2.png" not in c.get("/edition/issues").text
+    assert "data-lightbox='/edition/page/1-021.png'" in c.get("/edition/issues").text
+    text = c.get("/edition/partial/around/1-021")
+    assert text.status_code == 200 and "went there with them" in text.text
+    assert c.get("/edition/partial/around/1-022").status_code == 404
     got = c.get("/edition/issue/scan/1.png")
     assert got.status_code == 200 and got.content[:4] == b"\x89PNG"
     assert [c.get(f"/edition/issue/scan/{n}.png").status_code for n in (2, 9)] == [404, 404]
+
+
+def test_issues_put_before_the_editor_are_accepted_together_as_they_stood(book):  # noqa: F811
+    filed(book, "teh", "a slip")
+    filed(book, "man heard", reads="none", kind="link")
+    filed(book, "Uweˊlen", "not asked", kind="card")
+    c = _app(book)
+    page = c.get("/edition/issues", params={"ask": ["2", "1:misprint=the"]}).text
+    assert page.index("id='issue-2'") < page.index("id='issue-1'") and "issue-3" not in page
+    assert page.count(" checked>") == 2 and "data-reads='the'" in page
+    assert c.get("/edition/issues").text.count(" checked>") == 0
+    assert c.get("/edition/issues", params={"ask": "9"}).status_code == 404
+    done = post(book, "/issue/accept-each", asked=[
+        {"id": 2, "kind": "link", "reads": "none"},
+        {"id": 1, "kind": "misprint", "reads": "the"}]).json()["done"]
+    assert [x["state"] for x in done] == ["open", "fixed"] and "links nothing" in done[0]["said"]
+    assert I.get(book, 1)["closed_by"] == "ed" and I.get(book, 1)["reads"] == "the"
 
 
 def test_a_refusal_says_why_and_a_fix_says_which_pages(book):  # noqa: F811

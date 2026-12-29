@@ -1,10 +1,7 @@
 """What an issue is about, cut from the scan: the line its words are printed on with those words
 marked, or its picture with what stands round it. The reading view shows one with each issue
 (`web/issues.py`), and `sheet` lays several out on one image, each under its number and over what
-it says and should say, for the editor to say yes or no to together.
-
-A sheet is a coordinator's, made when there is something to ask and kept nowhere: the answer is
-`issue answer`, on the editor's word.
+it says and should say, for a coordinator to look at before asking the editor (`issue edit`).
 
 **Nothing is drawn on the print.** The mark is a bar under the strip, where a comma or a dot that
 is in question can be seen past it. A correction has the text under the print, word under word,
@@ -360,6 +357,18 @@ def _cell(root: Path, x: dict, reads: str):
         y += 36
     pen.rectangle((0, 0, CELL - 1, height - 1), outline=(90, 90, 90))
     return out
+
+
+def asked(root: Path, said: str) -> tuple[int, str, str]:
+    """`ID`, `ID:KIND`, `ID=TEXT` or `ID:KIND=TEXT`: an issue, and its kind and what it should
+    read where whoever asks says otherwise than was filed."""
+    what, _, reads = said.partition("=")
+    id_, _, kind = what.partition(":")
+    if not id_.isdigit() or (kind and kind not in I.KINDS):
+        raise I.IssueError(f"{said!r}: an issue's number, `ID:KIND`, `ID=TEXT` or "
+                           f"`ID:KIND=TEXT`, the kind one of {', '.join(I.KINDS)}")
+    I.get(root, int(id_))
+    return int(id_), kind, I._line(reads)
 
 
 def sheet(root: Path, asked: list[tuple[int, str, str]], out_dir: Path,

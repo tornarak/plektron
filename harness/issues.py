@@ -692,10 +692,19 @@ def accept(root: Path, id_: int, by: str, reads: str = "", kind: str = "",
 def accept_all(root: Path, ids: Sequence[int], by: str, reads: str = "", kind: str = "",
                commit: bool = True, spelling: bool = False, here: bool = False,
                tick: Callable | None = None) -> list[dict]:
-    """`accept` for each of several, the pages built once, after the last is written:
-    `{issue, pages, refused}`, a refused one left as it was."""
+    """`accept_each`, all of them the same way."""
+    return accept_each(root, [(i, kind, reads) for i in dict.fromkeys(ids)], by, commit,
+                       spelling, here, tick)
+
+
+def accept_each(root: Path, asked: Sequence[tuple[int, str, str]], by: str, commit: bool = True,
+                spelling: bool = False, here: bool = False,
+                tick: Callable | None = None) -> list[dict]:
+    """`accept` for each of several, `(number, kind, what it should read)`, a blank as it was
+    filed, the pages built once, after the last is written: `{issue, pages, refused}`, a refused
+    one left as it was."""
     root, did, out = Path(root), {}, {}
-    for id_ in ptrack(ids, tick):
+    for id_, kind, reads in ptrack(asked, tick):
         try:
             did[id_] = _written(root, id_, by, reads, kind, commit, spelling, here)
         except ValueError as e:
@@ -705,7 +714,7 @@ def accept_all(root: Path, ids: Sequence[int], by: str, reads: str = "", kind: s
         got = (_called_fixed(root, x, refs, [r for r in built if r in refs], by) if commit
                else {"issue": x, "pages": sorted(refs)})
         out[id_] = {**got, "refused": ""}
-    return [out[i] for i in dict.fromkeys(ids)]
+    return [out[i] for i, *_ in asked]
 
 
 def _written(root: Path, id_: int, by: str, reads: str, kind: str, commit: bool,

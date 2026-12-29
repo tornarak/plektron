@@ -341,3 +341,32 @@ def test_what_the_book_prints_anywhere_follows_a_correction(tmp_path):
     line = text.book(tmp_path).lines("1-021")[0]["line_id"]
     ruled(tmp_path, "misprint", f"{line} | riendeer | reindeer", by="ed")
     assert text.book(tmp_path).everything == ["the reindeer ran home."]
+
+
+def test_many_threads_may_write_one_file_at_once(tmp_path):
+    """A page asks the server for thirty pictures together, and each may keep the same file."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from harness.atomic import write_atomic
+    p = tmp_path / "kept.json"
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(lambda n: write_atomic(p, f"{n}" * 50_000), range(200)))
+    assert len(set(p.read_text())) <= 3 and not list(tmp_path.glob("*.tmp"))
+
+
+def test_what_is_gathered_is_gathered_once_however_many_ask(tmp_path, monkeypatch):
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    from harness import kept, text
+    monkeypatch.setattr(text, "_stamp", lambda root: "s")
+    ran = []
+
+    def compute():
+        ran.append(1)
+        time.sleep(.05)
+        return ["x"]
+    with ThreadPoolExecutor(8) as pool:
+        got = list(pool.map(lambda _: kept.gathered(tmp_path, "k.json", "g", "s", "l", compute),
+                            range(16)))
+    assert got == [["x"]] * 16 and len(ran) == 1

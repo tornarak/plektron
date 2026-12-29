@@ -2,6 +2,6 @@
 {% import "edition/_issue.html" as one %}
 {% if rows %}
 <h4>Issues here <span class='dim'>{{ rows | length }} open</span></h4>
-<ul class='issues'>{% for x in rows %}{{ one.item(x, base) }}{% endfor %}</ul>
+<ul class='issues'>{% for x in rows %}{{ one.item(x) }}{% endfor %}</ul>
 <p class='meta'><a href='{{ base }}/issues' target='_blank'>all issues of the book</a></p>
 {% endif %}

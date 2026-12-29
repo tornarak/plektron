@@ -1457,6 +1457,23 @@ def _chapter_body(leaves: list[dict]) -> str:
                 for i in items))
 
 
+def around(ref: str, root: Path, base: str) -> str:
+    """A leaf's text between its two neighbours', so that a paragraph either turn cut is whole,
+    and its own notes: what an issue's words are shown in, without a chapter being laid out."""
+    from ..generate import text_neighbour
+    leaves = []
+    for r in (text_neighbour(ref, root, -1), ref, text_neighbour(ref, root, 1)):
+        path = tei_html.page_source(r, root)[0] if r else None
+        if path is None:
+            continue
+        doc = stores.render(path, root, base, flags=False)
+        leaves.append({"kind": "text", "ref": r, "folio": doc.get("folio"),
+                       "doc": _hang_pictures(doc, _figures(r, root, doc, base), [])})
+    notes = "".join(f"<li>{n['html']}</li>" for x in leaves if x["ref"] == ref
+                    for n in x["doc"].get("notes") or [])
+    return f"<div>{_chapter_body(leaves)}<ol>{notes}</ol></div>"
+
+
 def _place_attributions(html: str) -> str:
     """Each attribution set where its text ends, across the leaves of a run.
 

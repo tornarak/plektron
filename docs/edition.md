@@ -1425,8 +1425,9 @@ one to look at again, and only a person or an agent says what became of it.
 **Every issue shows the print it is about**, cut from the scan (`issue_looks.py`): the line with a
 bar under the words, never over them, since the question is often a single dot. A correction has
 the text under the print, word under word, then the text corrected, what differs coloured. A coordinator
-with many to ask lays them out on one image (`issue look`). Such a sheet is made for one asking
-and is no store: the answer is what the editor says of it.
+with many to ask hands the editor a list of them (`issue edit`), each with the paragraph it stands
+in, since a mark that never closes is seen in the sentence and not on the line; the editor takes
+out the wrong ones and accepts the rest at once. The list is in the page's address and is no store.
 
 **Agents go over the edition in rounds** (`issue_rounds.py`, `/proofread-edition`), and what
 they write is issues, with an `as_printed` ruling for each odd word that is good. What a list over the whole book shows is settled on the list: a link to the

@@ -63,11 +63,14 @@ to close, whatever the agents replied.
 
 **The words a spelling batch called good** are read over like any ruling, `ruling review ROUND`.
 
-**Ask the editor about many at once.** `issue look ID ID:KIND=TEXT … --root ROOT` puts them on one
-image, each under its number and kind with its line of the scan and what it would read. Like goes with
-like, a screenful or two to a sheet, and only what you have looked at yourself and would say yes
-to: what is a real choice is asked by itself, in words. Give them the path. What they say yes to
-is theirs: `issue answer ID … --accept --by ed --commit`. The agents of a round make none.
+**Ask the editor about many at once.** Give them the command to run:
+
+    uv run harness issue edit ID ID:KIND=TEXT … --root ROOT
+
+It opens the issues you name in the browser, ticked, each with its line of the scan, what it would
+read, its paragraph and what was said of it, and they accept those they leave ticked. Name only
+what you have looked at yourself (`issue look` puts the same lines on one image for you) and would
+say yes to: what is a real choice is asked by itself, in words. The agents of a round ask nothing.
 
 ## A fault that could happen twice
 

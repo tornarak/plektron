@@ -76,8 +76,8 @@ def _captioned(root: Path) -> set[str]:
 
 
 def passages(root: Path) -> list[dict]:
-    """The book's text, built or kept."""
-    from .text import glance
+    """The book's text, built or kept; within `names.one_look`, as it was first found."""
+    from .names import glance
     root = Path(root).resolve()
     return gathered(root, PASSAGES, glance(root), "harness.search",
                     "the book's text by passage", lambda: _gathered(root))
