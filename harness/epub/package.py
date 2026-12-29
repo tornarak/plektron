@@ -103,7 +103,7 @@ def about(doc) -> dict:
     }
 
 
-def _title_page(book: dict, address: str) -> Part:
+def title_page(book: dict, address: str) -> Part:
     say = lambda cls, text: [_make("p", text, rend=cls)] if text else []
     online = _make("p", rend="address")
     online.append(_make("ref", address, target=address))
@@ -116,8 +116,16 @@ def _title_page(book: dict, address: str) -> Part:
     return page
 
 
-def _colophon(book: dict, address: str, modified: str) -> Part:
-    """Whose it is and on what terms, the header's own words, and what the marks mean."""
+def _charis() -> str:
+    ofl = (_HERE / "fonts" / "OFL.txt").read_text(encoding="utf-8")
+    return (f"Set in Charis SIL. {' '.join(ofl.partition('\n\n')[0].split())} It is "
+            "under the SIL Open Font License, Version 1.1, whose text is in this "
+            "file as fonts/ofl.txt.")
+
+
+def colophon(book: dict, address: str, modified: str, faces: str) -> Part:
+    """Whose it is and on what terms, the header's own words, what the marks mean, and what
+    it is set in."""
     made = _make("p", "Made from the TEI of the edition" + (
         "" if modified.startswith("1980") else f", as it stood on {modified[:10]}")
         + ", which is at ")
@@ -126,10 +134,6 @@ def _colophon(book: dict, address: str, modified: str) -> Part:
     marks = _make("p", "A reading marked #llm was made by a language model, and no person has "
                        "checked it. A pronunciation marked “imputed” is worked out by rule "
                        "from the book’s account of its own letters: nobody recorded it.")
-    ofl = (_HERE / "fonts" / "OFL.txt").read_text(encoding="utf-8")
-    faces = _make("p", f"Set in Charis SIL. {' '.join(ofl.partition('\n\n')[0].split())} It is "
-                       "under the SIL Open Font License, Version 1.1, whose text is in this "
-                       "file as fonts/ofl.txt.")
     rights = []
     for el in (book["availability"] if book["availability"] is not None else ()):
         name = xhtml.name_of(el)
@@ -140,7 +144,7 @@ def _colophon(book: dict, address: str, modified: str) -> Part:
             terms = _make("p")
             terms.append(_make("ref", el.get("target"), target=el.get("target")))
             rights.append(terms)
-    return _own_page("colophon", "Colophon", made, marks, *rights, faces)
+    return _own_page("colophon", "Colophon", made, marks, *rights, _make("p", faces))
 
 
 def _cover_page(title: str) -> bytes:
@@ -314,9 +318,9 @@ def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, mod
         back.place_annotations(part, doc)
     said, names = back.mentions(doc), xhtml.leaf_names(doc)
     index = back.place_index(doc, said, names)
-    parts = [_title_page(book, address), *parts, *back.entity_parts(doc, said, names),
+    parts = [title_page(book, address), *parts, *back.entity_parts(doc, said, names),
              *back.lexicon_parts(doc, said, names), *([index] if index else []),
-             _colophon(book, address, modified)]
+             colophon(book, address, modified, _charis())]
     places = xhtml.Places(parts, doc)
     files = {p.name: etree.tostring(xhtml.render(p, places), encoding="utf-8",
                                     xml_declaration=True, doctype="<!DOCTYPE html>")

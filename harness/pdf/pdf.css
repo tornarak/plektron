@@ -6,6 +6,11 @@
 @font-face { font-family: Brill; font-style: italic;
              src: local("Brill Italic"), local("Brill-Italic");
              ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: Brill; font-weight: bold; src: local("Brill Bold"), local("Brill-Bold");
+             ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: Brill; font-weight: bold; font-style: italic;
+             src: local("Brill Bold Italic"), local("Brill-BoldItalic");
+             ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
 @page { size: 612pt 846pt; margin: 0; }
 html { font-family: Brill, serif; font-kerning: normal; font-synthesis: none; }
 body { margin: 0; color: #000; }
