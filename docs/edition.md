@@ -1368,6 +1368,25 @@ word native says nothing about the hyphen, which stays recorded as unsettled (th
 word's `join` is `tier1`). Until 2026-12-26 an unruled break got no handle at all, and
 94 native words stood unmarked on their pages.
 
+### Issues: what is wrong with the page, said on the page
+
+`edition serve` lets the editor say what is wrong where they see it: choose words, or press the ⚑ on
+a picture, a card, a leaf or a note of the editor's. An agent says the same with `issue new`.
+**An issue is no ruling.** It is a claim about the page, and nothing is built from it; the fix is a
+ruling, and accepting an issue writes that one through the code that already does
+(`issues.FIXES`). So the two tables stay out of `rulings_db.TABLES`, whose digests every page
+carries: one issue filed would otherwise make every page look out of date.
+
+**Words are found again by their letters**, in the book's one text: a line end, a page turn, a
+stop or a note's raised number between them does not matter, and of two places the one with more
+of the same around it is meant. The script marks them by the same rule, with the browser's own
+highlights, so the page's markup stays as the renderer wrote it. An issue whose words are gone is
+one to look at again, and only a person or an agent says what became of it.
+
+**The public site has none.** The marks, the panel and the buttons come from a script the static
+build leaves out, and a build with issues open is the same bytes as one with none
+(`test_issues_web.py`).
+
 ### The static build is the served output, written down
 
 `harness edition build OUT` writes the reading view as files a static host can

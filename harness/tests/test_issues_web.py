@@ -1,0 +1,65 @@
+"""The issues on the reading view (`harness/web/issues.py`), and that a public build knows
+nothing of them."""
+from __future__ import annotations
+
+import filecmp
+import shutil
+
+import pytest
+
+from harness import issues as I
+from harness.tests.test_edition_exempt import _app
+from harness.tests.test_issues import book, filed  # noqa: F401
+from harness.web.build import build
+
+pytestmark = pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+
+
+def post(root, path, **body):
+    return _app(root).post("/edition" + path, json=body, headers={"X-Requested-With": "fetch"})
+
+
+def test_what_the_form_files_is_in_the_panel_and_the_books_list(book):  # noqa: F811
+    # The words of a foot note say only which pages are in view: the page they are on is found.
+    r = post(book, "/issue/file", on="words", target="1-020", refs=["1-020", "1-021"],
+             quote="teh", says="a <slip>", reads="the", kind="misprint")
+    assert r.status_code == 200 and I.get(book, r.json()["id"])["ref"] == "1-021"
+    c = _app(book)
+    here = c.get("/edition/partial/issues", params={"refs": "1-021"}).text
+    assert "a &lt;slip&gt;" in here and "data-issue='accept'" in here
+    assert "class='issue " not in c.get("/edition/partial/issues", params={"refs": "1-022"}).text
+    assert "a &lt;slip&gt;" in c.get("/edition/issues").text
+    assert "a &lt;slip&gt;" not in c.get("/edition/issues", params={"by": "agents"}).text
+    assert c.get("/edition/issues", params={"state": "odd"}).status_code == 404
+
+
+def test_a_refusal_says_why_and_a_fix_says_which_pages(book):  # noqa: F811
+    r = post(book, "/issue/file", on="words", target="1-021", quote="not there", says="x")
+    assert r.status_code == 409 and "does not say" in r.text
+    filed(book, "teh", reads="the", kind="misprint")
+    assert post(book, "/issue/reply", id=1, text="yes").status_code == 200
+    assert post(book, "/issue/settle", id=1, state="dismissed").status_code == 409
+    assert post(book, "/issue/accept", id=1).json()["pages"] == ["1-021"]
+    assert I.get(book, 1)["state"] == "fixed"
+
+
+def test_a_link_without_its_spelling_asks_before_it_writes(book):  # noqa: F811
+    filed(book, "man heard", reads="event:thaw", kind="link")
+    asked = post(book, "/issue/accept", id=1).json()
+    assert "changes 1 page(s): 1-021" in asked["asks"] and I.get(book, 1)["state"] == "open"
+    assert post(book, "/issue/accept", id=1, spelling=True).json()["state"] == "fixed"
+
+
+def test_a_build_with_issues_open_is_the_same_bytes_as_one_with_none(book, tmp_path):  # noqa: F811
+    build(book, tmp_path / "none", base="/x")
+    filed(book, "teh", "a slip")
+    I.file(book, "entry", "place:uwelen", "no picture", "ed")
+    build(book, tmp_path / "two", base="/x")
+    files = [sorted(str(p.relative_to(d)) for p in d.rglob("*") if p.is_file())
+             for d in (tmp_path / "none", tmp_path / "two")]
+    assert files[0] == files[1] and not [f for f in files[0] if "issue" in f]
+    _, mismatch, errors = filecmp.cmpfiles(tmp_path / "none", tmp_path / "two", files[0],
+                                           shallow=False)
+    assert mismatch == [] and errors == []
+    page = (tmp_path / "two" / "page" / "1-021" / "index.html").read_text(encoding="utf-8")
+    assert "issue" not in page

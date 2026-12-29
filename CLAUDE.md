@@ -181,7 +181,7 @@ modules are open.
 directory: `--root`, else the one the cwd is in.
 
 **Two tiers: a group, then an action** — `scans`, `leaf`, `lines`, `zones`, `reading`, `text`,
-`tei`, `views`, `train`, `ruling`, `entity`, `annotation`, `geo`, `edition`,
+`tei`, `views`, `train`, `ruling`, `entity`, `annotation`, `geo`, `edition`, `issue`,
 `site`, `find`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
 action what it does.
 
@@ -231,7 +231,7 @@ every byte of this file on every page.
 | `docs/pipeline.md` | the pipeline stage by stage |
 | `docs/text.md` | the one text of a book: steps, authority, migration |
 | `docs/apparatus.md` | the figure track and its editor, the List of Illustrations, Authorities Quoted and informant stores |
-| `docs/edition.md` | the entity and annotation stores, a word's card, the rule that links a form, `#mz`, and the reading view |
+| `docs/edition.md` | the entity and annotation stores, issues, a word's card, the rule that links a form, `#mz`, and the reading view |
 | `.claude/agents/entry-agent.md` | writing an entry, whole: whether it is earned, its class, its spellings, its gloss |
 | `.claude/skills/curate-entities/` | sending entry agents and reading them over; an entry by hand |
 | `docs/rasters.md` | the source rasters, the derived trees and the `tools/` scripts |

@@ -1,0 +1,336 @@
+"""The issues on the finished edition (`harness/issues.py`): filed, found again, settled, and
+a fix written where its kind lives."""
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from harness import issues as I
+from harness import rulings, text
+from harness import rulings_db as db
+from harness.cli import main
+from harness.generate import generate
+from harness.tests.test_entities import entry
+from harness.tests.test_generate import lines_at, stores
+from harness.tests.test_lexicon_tokens import nfd
+
+pytestmark = pytest.mark.skipif(shutil.which("dolt") is None, reason="needs dolt")
+
+M = "model:a"
+LINES = ["They came to Uweˊlen in the spring, and teh spi-",
+         "rits went there with them. The dog barked, and the",
+         "man heard it. The dog barked again at the man."]
+
+
+@pytest.fixture
+def book(tmp_path: Path) -> Path:
+    (tmp_path / "workspace.json").write_text("{}")
+    root = tmp_path / "one"
+    root.mkdir()
+    (root / "project.json").write_text(json.dumps(
+        {"stem": "chukchi", "prose_langs": ["en"], "native_langs": ["ckt", "ypk"]}))
+    stores(root, "1-021", [("MainZone-P", lines_at([nfd(t) for t in LINES]))])
+    assert main(["ruling", "create", "--commit", "--root", str(root)]) == 0
+    entry(root, "place:uwelen", review="ed", aliases=[("Uwelen", True)])
+    entry(root, "event:thaw", review="ed", aliases=[("spring", False)])
+    generate("1-021", root)
+    return root
+
+
+def cli(root: Path, *argv: str) -> int:
+    return main(["issue", *argv, "--root", str(root)])
+
+
+def filed(root: Path, words: str, says: str = "wrong", by: str = "ed", **kw) -> dict:
+    return I.file(root, "words", "1-021", says, by, quote=words, **kw)
+
+
+def page(root: Path) -> str:
+    return (root / "tei" / "chukchi-1-021.xml").read_text(encoding="utf-8")
+
+
+# --- filing and finding -------------------------------------------------------------------
+
+def test_words_are_kept_with_the_line_they_start_on(book):
+    x = filed(book, "teh spirits went", "a slip")
+    assert (x["id"], x["ref"], x["state"], x["by"]) == (1, "1-021", "open", "ed")
+    ids = [r["line_id"] for r in db._page(book, "1-021")]
+    assert x["line"] == ids[0]                      # across the line end, by its first word
+    assert I.get(book, 1)["quote"] == "teh spirits went"
+
+
+def test_a_note_mark_or_a_line_break_in_the_words_does_not_matter(book):
+    assert I.find(book, "1-021", "teh\nspirits¹ went").words == "teh spirits went"
+
+
+def test_of_two_places_the_one_that_stands_in_the_same_words(book):
+    first = I.find(book, "1-021", "dog barked", before="with them. The ", after=", and the")
+    second = I.find(book, "1-021", "dog barked", before="heard it. The ", after=" again at")
+    assert first.index != second.index
+
+
+@pytest.mark.parametrize("kw,why", [
+    ({"words": "no such words"}, "does not say"),
+    ({"words": "—"}, "at least one word"),
+    ({"words": "spring", "says": ""}, "say what is wrong"),
+    ({"words": "spring", "kind": "odd"}, "is no kind"),
+    ({"words": "spring", "reads": "spring"}, "is what it says"),
+    ({"words": "spring", "by": "somebody"}, "model:NAME"),
+])
+def test_what_cannot_be_filed(book, kw, why):
+    with pytest.raises(I.IssueError, match=why):
+        filed(book, kw.pop("words"), **kw)
+    assert I.load(book) == []
+
+
+def test_an_issue_on_nothing_that_is_there_is_refused(book):
+    for on, target in (("entry", "place:nowhere"), ("figure", "1-021/009"),
+                       ("annotation", "notice:none")):
+        with pytest.raises(I.IssueError, match="there is no"):
+            I.file(book, on, target, "wrong", "ed")
+    assert I.file(book, "entry", "place:uwelen", "wrong", "ed")["ref"] == ""
+
+
+def test_the_same_thing_is_not_said_twice_while_it_is_open(book):
+    filed(book, "teh spirits", "a slip", M)
+    with pytest.raises(I.IssueError, match="#1 says that already"):
+        filed(book, "teh spirits", "a slip", "model:b")
+    I.settle(book, 1, "dismissed", "ed", "it is meant")
+    assert filed(book, "teh spirits", "a slip")["id"] == 2
+
+
+def test_a_report_without_commit_files_nothing(book):
+    assert cli(book, "new", "1-021", "--words", "teh", "--says", "x", "--by", "ed") == 0
+    assert I.load(book) == []
+
+
+# --- look again ---------------------------------------------------------------------------
+
+def test_words_that_are_gone_are_said_to_be_and_nothing_is_stored(book):
+    filed(book, "The dog barked, and the")
+    assert [x["again"] for x in I.listed(book)] == [False]
+    from harness import doubts
+    was = doubts.page_line("1-021", 1, book)["text"]
+    doubts.answer("1-021", 1, book, was.replace("dog", "cat"), commit=True)
+    assert [(x["again"], x["state"]) for x in I.listed(book)] == [(True, "open")]
+    doubts.answer("1-021", 1, book, was, commit=True)
+    assert [x["again"] for x in I.listed(book)] == [False]
+
+
+# --- settling -----------------------------------------------------------------------------
+
+def test_a_closed_issue_says_why_and_can_be_opened_again(book):
+    filed(book, "teh", by=M)
+    with pytest.raises(I.IssueError, match="say why"):
+        I.settle(book, 1, "dismissed", "ed")
+    x = I.settle(book, 1, "dismissed", "ed", "it is dialect")
+    assert (x["state"], x["why"], x["closed_by"]) == ("dismissed", "it is dialect", "ed")
+    assert I.listed(book) == []
+    assert I.settle(book, 1, "open", "ed")["closed_by"] == ""
+
+
+def test_a_model_closes_nothing_of_the_editors(book):
+    filed(book, "teh", reads="the", kind="misprint")
+    for act in (lambda: I.settle(book, 1, "dismissed", M, "no"), lambda: I.accept(book, 1, M)):
+        with pytest.raises(I.IssueError, match="the editor's to close"):
+            act()
+    assert I.reply(book, 1, "I see teh too", M)["notes"][0]["by"] == M
+    assert I.settle(book, 1, "yours", M, "yes or no?")["state"] == "yours"
+    filed(book, "barked, and", by=M)
+    I.settle(book, 2, "dismissed", "ed", "no")
+    with pytest.raises(I.IssueError, match="closed by the editor"):
+        I.settle(book, 2, "open", M)
+
+
+# --- a fix goes where its kind lives --------------------------------------------------------
+
+def test_a_misprint_accepted_is_a_ruling_and_on_the_page(book):
+    filed(book, "teh", reads="the", kind="misprint")
+    got = I.accept(book, 1, "ed")
+    assert got["pages"] == ["1-021"] and got["issue"]["state"] == "fixed"
+    assert [(r["printed"], r["corrected"], r["by"]) for r in db.stored(book, "misprint")] == [
+        ("teh", "the", "ed")]
+    assert '<sic>teh</sic><corr resp="#gt">the</corr>' in page(book)
+    with pytest.raises(I.IssueError, match="is fixed already"):
+        I.accept(book, 1, "ed")
+
+
+def test_a_models_misprint_stands_unreviewed_and_never_on_a_native_word(book):
+    filed(book, "teh", reads="the", kind="misprint", by=M)
+    I.accept(book, 1, M)
+    assert '<corr resp="#llm">the</corr>' in page(book)
+    filed(book, nfd("Uweˊlen"), reads=nfd("Uweˊlek"), kind="misprint", by=M)
+    with pytest.raises(I.IssueError, match="only the editor corrects a native word"):
+        I.accept(book, 2, M)
+    assert I.get(book, 2)["state"] == "open"
+
+
+def test_a_misreading_changes_the_line_and_is_the_editors_alone(book):
+    filed(book, "man heard", reads="men heard", kind="misreading", by=M)
+    with pytest.raises(I.IssueError, match="only the editor"):
+        I.accept(book, 1, M)
+    I.accept(book, 1, "ed")
+    assert "men heard it." in page(book)
+    # Words that run over a line end stand on no one line: nothing is written.
+    filed(book, "the men", reads="a men", kind="misreading")
+    with pytest.raises(I.IssueError, match="reading screen"):
+        I.accept(book, 2, "ed")
+    assert I.get(book, 2)["state"] == "open"
+
+
+@pytest.mark.parametrize("kind", ["misprint", "misreading"])
+def test_a_fix_over_a_line_end_is_made_on_the_words_that_differ(book, kind):
+    filed(book, "with them. The dog barked, and the man heard it",
+          reads="with them. The dog barked, and the men heard it", kind=kind)
+    I.accept(book, 1, "ed")
+    assert I.get(book, 1)["state"] == "fixed"
+    assert ("<corr resp=\"#gt\">men heard</corr>" if kind == "misprint" else
+            "and the\nmen heard it. The dog") in page(book)
+
+
+@pytest.mark.parametrize("was,now,alike", [
+    ("a b c", "a x c", (1, 1)), ("a b", "a the b", (0, 1)), ("a the b", "a b", (0, 1)),
+    ("a", "b", (0, 0)), ("a a", "a a a", (0, 1))])
+def test_the_words_that_differ(was, now, alike):
+    assert I._differing(was, now) == alike
+
+
+def test_a_link(book):
+    filed(book, "spring", reads="event:thaw", kind="link")
+    I.accept(book, 1, "ed")
+    assert 'ref="event:thaw"' in page(book)
+    filed(book, "man heard", reads="place:nowhere", kind="link")
+    with pytest.raises(I.IssueError, match="no entry"):
+        I.accept(book, 2, "ed")
+    assert I.get(book, 2)["state"] == "open" and len(db.stored(book, "entity_link")) == 1
+
+
+def test_a_link_to_an_entry_without_the_spelling_asks_and_then_adds_it(book):
+    from harness.entities import load as entries
+    stores(book, "1-022", [("MainZone-P", lines_at(["The man heard a dog."]))])
+    generate("1-022", book)
+    filed(book, "man heard", reads="event:thaw", kind="link")
+    was = page(book)
+    with pytest.raises(I.NoSpelling, match="changes 2 page") as e:
+        I.accept(book, 1, "ed")
+    assert e.value.pages == ["1-021", "1-022"]
+    assert page(book) == was and I.get(book, 1)["state"] == "open"
+    got = I.accept(book, 1, "ed", spelling=True)
+    assert got["pages"] == ["1-021", "1-022"] and got["issue"]["state"] == "fixed"
+    assert ">man heard</rs>" in page(book)
+    row = next(t for t in entries(book)["event:thaw"]["aliases"] if t["form"] == "man heard")
+    assert row["auto"] is True and db.stored(book, "entity_link") == []
+
+
+def test_a_spelling_another_entry_has_is_not_added(book):
+    entry(book, "event:hearing", review="ed", aliases=[("man heard", False)])
+    filed(book, "man heard", reads="event:thaw", kind="link")
+    with pytest.raises(I.IssueError, match="event:hearing has the spelling"):
+        I.accept(book, 1, "ed", spelling=True)
+    assert I.get(book, 1)["state"] == "open" and db.stored(book, "entity_link") == []
+
+
+def test_a_language(book):
+    filed(book, nfd("Uweˊlen"), reads="ypk", kind="language")
+    I.accept(book, 1, "ed")
+    assert rulings.languages(book)[nfd("Uweˊlen")][0] == "ypk"
+    assert 'xml:lang="ypk"' in page(book)
+
+
+def test_one_that_changes_no_page_is_not_called_fixed(book):
+    filed(book, nfd("Uweˊlen"), reads="ypk", kind="language")
+    I.accept(book, 1, "ed")
+    filed(book, nfd("Uweˊlen"), "still wrong", reads="ypk", kind="language")
+    got = I.accept(book, 2, "ed")
+    assert got["pages"] == [] and got["issue"]["state"] == "open"
+    assert "no page changed" in got["issue"]["notes"][0]["text"]
+
+
+def test_a_join_is_ruled_under_the_page_after_the_turn(book):
+    stores(book, "1-022", [("MainZone-Continued", lines_at(["and then he went home."]))])
+    generate("1-022", book)
+    generate("1-021", book)
+    I.file(book, "page", "1-022", "one paragraph", "ed", reads="fresh", kind="join")
+    I.accept(book, 1, "ed")
+    assert [(r["page"], r["ruling"]) for r in db.stored(book, "page_join")] == [
+        ("1-022", "fresh")]
+    filed(book, "dog barked, and", reads="fresh", kind="join")
+    with pytest.raises(I.IssueError, match="do not run over a page turn"):
+        I.accept(book, 2, "ed")
+
+
+def test_what_has_no_store_is_mended_by_hand(book):
+    I.file(book, "page", "1-021", "the heading is too large", "ed", kind="layout")
+    with pytest.raises(I.IssueError, match="mend it, then mark it fixed"):
+        I.accept(book, 1, "ed", reads="x")
+    assert I.settle(book, 1, "fixed", "ed", "a rule in edition.css")["state"] == "fixed"
+
+
+# --- beside the rulings, and none of them ---------------------------------------------------
+
+def test_filing_one_makes_no_page_look_out_of_date(book):
+    from harness.generate import built
+    assert not {*I.TABLES} & {*db.TABLES}
+    assert built("1-021", book) != "stale"
+    was, asked = text._stamp(book), db._take
+    try:
+        db._take = lambda d: pytest.fail("the rulings were read again for an issue")
+        filed(book, "teh")
+        assert built("1-021", book) != "stale" and text._stamp(book) == was
+    finally:
+        db._take = asked
+    filed(book, "barked, and")
+    assert [x["id"] for x in I.load(book)] == [1, 2]
+
+
+def test_a_database_made_before_them_gets_the_tables_with_the_first(book):
+    with db._alone(book) as d:
+        db._sql(d, "drop table `issue`; drop table `issue_note`; "
+                   "call dolt_commit('-Am', 'as it was');")
+    assert I.load(book) == []
+    assert filed(book, "teh")["id"] == 1
+    assert len(I.load(book)) == 1
+
+
+def test_a_second_readers_copy_holds_none(book, tmp_path):
+    filed(book, "teh")
+    other = tmp_path / "copy" / "one"
+    shutil.copytree(book, other)
+    (tmp_path / "copy" / "workspace.json").write_text("{}")
+    db.copy_without(book, other, {"1-099"})
+    assert I.load(other) == [] and len(I.load(book)) == 1
+
+
+def test_two_books_number_their_own(book):
+    two = book.parent / "two"
+    two.mkdir()
+    (two / "project.json").write_text('{"stem": "other", "native_langs": ["ckt"]}')
+    (two / "gt" / "ocr").mkdir(parents=True)
+    filed(book, "teh")
+    assert I.file(two, "page", "1-001", "odd", "ed")["id"] == 1
+    assert len(I.load(book)) == len(I.load(two)) == 1
+
+
+# --- the commands ---------------------------------------------------------------------------
+
+def test_the_commands_do_what_the_screen_does(book, capsys):
+    assert cli(book, "new", "1-021", "--words", "teh", "--says", "a slip", "--reads", "the",
+               "--kind", "misprint", "--by", M, "--commit") == 0
+    assert cli(book, "new", "place:uwelen", "--says", "no picture", "--by", "ed",
+               "--commit") == 0
+    assert cli(book, "reply", "1", "so do I", "--by", "ed", "--commit") == 0
+    capsys.readouterr()
+    assert cli(book, "list", "--all", "--json") == 0
+    rows = json.loads(capsys.readouterr().out)
+    assert [(r["id"], r["on"], r["replies"]) for r in rows] == [(1, "1-021", 1),
+                                                                (2, "place:uwelen", 0)]
+    assert cli(book, "list", "1-021", "--by", "agents", "--json") == 0
+    assert [r["id"] for r in json.loads(capsys.readouterr().out)] == [1]
+    assert cli(book, "answer", "1", "--accept", "--by", "ed", "--commit") == 0
+    assert cli(book, "answer", "2", "--dismiss", "it needs none", "--by", "ed", "--commit") == 0
+    assert I.listed(book) == []
+    assert cli(book, "answer", "1", "--by", "ed") == 2
+    assert cli(book, "show", "1", "2") == 0

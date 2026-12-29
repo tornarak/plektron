@@ -55,7 +55,7 @@ from ..entities import (
 from ..refs import norm_ref, parse_ref
 from ..state import MILESTONE_UNITS, load_toc, toc_containing
 from ..validate import CORPUS_HEADER
-from . import Editor, mapshots, register, stores, templates
+from . import Editor, issues, mapshots, register, stores, templates
 from . import meta as M
 from .cache import frozen
 from .errors import fetched
@@ -2880,4 +2880,5 @@ def site_mark(request: Request, name: str):
     return RedirectResponse(f"{_assets(request)}/site/{name}", status_code=308)
 
 
+router.include_router(issues.router)
 register(Editor(name="edition", port=ui.PORT, home="/", router=router))

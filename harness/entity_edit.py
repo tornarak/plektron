@@ -43,6 +43,27 @@ def of_store(files: dict[Path, str | None], root: Path) -> dict[Path, str | None
     return {p: t for p, t in files.items() if p.is_relative_to(E.ent_dir(root))}
 
 
+def with_spelling(root: Path, store: dict, ident: str, form: str, by: str, lang: str = "",
+                  auto: str = "no", note: str = "", shared: bool = False
+                  ) -> tuple[Path, str, dict]:
+    """An entry with one spelling more: its file, what that would hold, and the store as it
+    would be. Writes nothing."""
+    rec = store[ident]
+    p = Path(rec["path"])
+    text = p.read_text(encoding="utf-8")
+    # Against every table of the file, not the rows this text sees: a form in
+    # another text's table is still a form the file lists.
+    if form in {t["form"] for t in E.parse(text, where=str(p), root=root)["aliases"]}:
+        raise ValueError(f"{ident}: already lists {form!r}. `parse` refuses a "
+                         f"form twice, so this would break the file it wrote")
+    e = EntryFile.read(text)
+    e.add(stored(form, root, E.ENTDIR), "" if shared else stem(root), E.written_by(by), lang,
+          auto, stored(note, root, E.ENTDIR))
+    text = e.text()
+    after = E.for_text(E.parse(text, where=str(p), root=root), root)
+    return p, text, {**store, ident: {**rec, **after}}
+
+
 # --- the form -----------------------------------------------------------------------------
 
 def _shown(raw: str, root: Path) -> str:

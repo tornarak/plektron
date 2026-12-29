@@ -452,6 +452,7 @@ def create(root: Path, empty: bool = False) -> str:
     one's columns. `there`, `fetched` or `empty`.
 
     **A remote holding no rulings is refused, never taken for a book with none.**"""
+    from . import issues
     d = home(root)
     if _there(d):
         how = "there"
@@ -468,6 +469,7 @@ def create(root: Path, empty: bool = False) -> str:
     with _alone(root):
         _bring_up(d)
         _sql(d, _schema())
+        _sql(d, issues.SCHEMA)
         if _sql(d, "select table_name from dolt_status;"):
             _sql(d, "call dolt_commit('-Am', 'tables');")
     return how
@@ -1474,9 +1476,14 @@ def copy_without(root: Path, other: Path, refs: set[str]) -> None:
 
 def copy_less(root: Path, other: Path, gone: list[tuple[str, dict]]) -> None:
     """Copy the database to where the text at `other`, a copy of this one, looks for its
-    own, without these rows, each with its table."""
+    own, without these rows, each with its table. **Nor any issue**: a second reader who sees
+    what the first found is no second reader."""
+    from . import issues
     with _alone(root) as d:
         shutil.copytree(d, home(other), ignore=shutil.ignore_patterns("harness.lock"))
+    if issues.there(home(other)):
+        _sql(home(other), _commit([f"delete from `{t}`;" for t in issues.TABLES],
+                                  "leave the issues out", "harness"))
     if gone:
         gone = sorted(gone, key=lambda x: not x[1].get("word"))   # a spelling before its word
         _sql(home(other), _commit([f"delete from `{t}` where {_where(t, r)};"

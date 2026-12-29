@@ -47,7 +47,8 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;
 <link rel="icon" href="{{ assets }}/site/plektron.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ assets }}/css/edition.css">
 <link rel="stylesheet" href="{{ assets }}/css/geomap.css">
-{% endblock %}
+{% if not static %}<link rel="stylesheet" href="{{ assets }}/css/issues.css">
+{% endif %}{% endblock %}
 
 {% block body %}
 {# First in the document, for a keyboard reader. Shown only when focused. #}
@@ -67,6 +68,7 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;
           href='{{ base }}/run/alphabet'>Key</a>{% endif %}
         {% if map_leaf %}<a target="_blank" {{ lightbox(map_leaf) }}
           href='{{ map_leaf.url }}'>Map</a>{% endif %}
+        {% if not static %}<a target="_blank" href='{{ base }}/issues'>Issues</a>{% endif %}
     </span>
   <span class='page-specific-buttons'>
       <button data-toggle-class='cols-reversed' data-toggle-store='edition-cols-reversed'
@@ -115,4 +117,5 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;
 {% block page_scripts %}{% endblock %}
 {% if not static %}<script src="{{ assets }}/js/entry.js"></script>
 {% endif %}<script src="{{ assets }}/js/edition.js"></script>
-{% endblock %}
+{% if not static %}<script src="{{ assets }}/js/issues.js"></script>
+{% endif %}{% endblock %}

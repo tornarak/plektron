@@ -80,7 +80,7 @@ report is measurement and always exits 0, because nothing there is ratified.
 ## Modules
 
 **`cli/`** — the two-tier command tree, **click**, one module per group: `_tei _lines
-_reading _leaf _zones _ruling _entity _annotation _geo _edition _site _find _corpus
+_reading _leaf _zones _ruling _entity _annotation _geo _edition _issue _site _find _corpus
 _scans _text _views _train _agents _translation _verbs`, each exposing `register(cli)` and
 one `run_*` handler per action, which returns the exit code. `__init__.py` holds
 `main`, `build_parser` (separate so the surface test can walk the tree without
@@ -470,6 +470,12 @@ placement (`ANNOTATION_CLASSES`). Attachment — to pages, ToC sections or entit
 is declared on the annotation and never on its target, and `status:` gates it: a
 `proposed` annotation has its own page and attaches to nothing. `annotation check`
 gates the store.
+
+**`issues.py`** — what somebody thinks is wrong with the finished edition: `issue` and
+`issue_note`, two tables of the rulings database that are not in `rulings_db.TABLES`, since
+every page carries those tables' digests. `find` is the one rule for where words stand, and
+`FIXES` what accepting an issue writes, through the module that owns each fix.
+`harness/web/issues.py` is its screen, on the reading view.
 
 **`translation.py`** — a non-English text's English, `edition/translations/`, at
 `#llm` and never more. A unit is a `<p>` or `<note>` of the page's TEI keyed by the

@@ -360,6 +360,10 @@ columns with the entities, notes and scan crops beside it, and `harness edition 
 writes the same routes out as a static site. The **EPUB**, `harness edition epub`, is
 made from the joined document and served as `/STEM.epub`; print is TBD.
 
+**Faults found on the finished page** are issues (`edition.md`, "Issues"): filed where they are
+seen in `edition serve`, or with `issue new`, and accepted or dismissed there or with
+`issue answer`. The public site shows none.
+
 What the join does (`harness/tei_book.py`):
 
 - **What a page turn cut is whole**, by the pages' own `@part` and `@next`, with the

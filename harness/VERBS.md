@@ -278,7 +278,7 @@ is for, and which of its commands to run by hand and which with agents, is
 | 8. Entries | `entity`, `annotation`, `geo` |
 | 9. The page | `tei` |
 | 10. English | `translation` |
-| 11. The edition | `edition`, `site` |
+| 11. The edition | `edition`, `issue`, `site` |
 | At any step | `corpus`, `find`, `views`, `train`, `agents`, `verbs` |
 
 ---
@@ -2357,8 +2357,8 @@ was read from are three stores, and the point of the view is that they are in on
 place.
 
 ### edition serve
-**Does** open the reading view on 127.0.0.1 — the edition's TEI in a main column, a stack of entity, note, map and scan cards beside it, plus the encyclopedia, its audit queue, and `/atlas`: the `within:` hierarchy as a navigable tree with each node drawn inside its parent's extent. Shows every page `tei generate` has built into `tei/`; what is still unsettled inside a page is marked span by span, on its `@resp`. An entry's card has `approve`, and `edit`, a form for its name, class, address, spellings, what it is inside, position and description, with `delete` where nothing names it. What is saved there is the editor's and approved, written without `--commit`; nothing is written that `entity check` would refuse, and the pages it changes are built again and listed. Blocks until the page or ctrl-c stops it.
-**Reads** `tei/`, `edition/entities/`, `edition/geo/`, `scans/`. **Writes** `edition/entities/` on an explicit click, what names an entry whose address is changed (`entity rename`), and the pages behind it. **Exit** 0.
+**Does** open the reading view on 127.0.0.1 — the edition's TEI in a main column, a stack of entity, note, map and scan cards beside it, plus the encyclopedia, its audit queue, and `/atlas`: the `within:` hierarchy as a navigable tree with each node drawn inside its parent's extent. Shows every page `tei generate` has built into `tei/`; what is still unsettled inside a page is marked span by span, on its `@resp`. An entry's card has `approve`, and `edit`, a form for its name, class, address, spellings, what it is inside, position and description, with `delete` where nothing names it. Words chosen on a page, and the ⚑ on a picture, a card, a leaf or a note of the editor's, file an issue; those open on what is in view are marked in the text and listed beside it, and `/issues` lists the book's (`issue`). What is saved there is the editor's and approved, written without `--commit`; nothing is written that `entity check` would refuse, and the pages it changes are built again and listed. Blocks until the page or ctrl-c stops it.
+**Reads** `tei/`, `edition/entities/`, `edition/geo/`, `scans/`. **Writes** the issues, and what accepting one writes (`issue answer`); `edition/entities/` on an explicit click, what names an entry whose address is changed (`entity rename`), and the pages behind it. **Exit** 0.
 **Note** the atlas is **scoped to located subtrees** — a root is an entity with no `within:` that has somewhere to put on a map, itself or below it — otherwise every person and source in the store is an atlas root. A node with no `geo:` is framed by the union of what lies beneath it, and the map says so: no source draws a boundary for Chukotka, and a frame is a viewport rather than a claim.
 ```
 --port N  this editor's door onto the shared server [8734]
@@ -2446,6 +2446,79 @@ PP-NNN         a page; several are several pages
 **Emits** `figrefs` (one row per mark: `ref`, `rank`, `prints`, `state`, `points_at`, `why`) and `counts` (one row per state). `points_at` is the `ref/key` handle rather than a URL, so a row can be chased into `gt/fig/` or into `scans/fig-crops/`.
 
 ---
+
+## issue
+
+What somebody thinks is wrong with the finished edition: on words of a page, a whole page, a picture, an entry, an annotation, a word's card or a block of English. It is kept in the rulings database beside the rulings and is none of them: no page is stamped with it, `edition build` knows nothing of it, and a second reader's copy holds none (`docs/edition.md`, "Issues"). The reading view files and settles the same ones.
+
+**States**: `open`; `yours`, waiting for the editor; `fixed`; `dismissed`. **`again`** marks an open one whose words or picture are no longer there. It is worked out when it is listed.
+
+### issue list [PP-NNN ...]
+**Does** the issues of these pages still open, in the book's order: what each is on, its words, its kind, what it says, what it should read, who filed it, its state and how many replies it has.
+**Reads** the rulings database, `tei/` for `again`. **Writes** — **Exit** 0.
+```
+PP-NNN        page refs, any number
+--all         every issue of the book, those on a card and on no page among them
+--state {open,yours,fixed,dismissed,any}  only those in this state, `any` for closed ones too [open and yours]
+--kind {unsure,misprint,misreading,link,language,join,english,picture,note,card,layout}  only this kind
+--by WHO      only what one of them filed: ed, model:NAME, or agents
+--root --json --toon --pager
+```
+
+### issue show ID [ID ...]
+**Does** issues whole, with what was said of each.
+**Reads** the rulings database. **Writes** — **Exit** 0 / 1 where there is no such issue.
+```
+ID   the issue's number
+--root --json --toon --pager
+```
+
+### issue new ON
+**Does** file an issue. ON is a page, `PP-NNN`; a picture of it, `PP-NNN/001`; a block of its English, `PP-NNN.N`; or an entry or an annotation, its `class:slug`. With `--words` it is on those words of the page, found by their letters whether or not they run over a line end or a page turn.
+**Reads** the text, the store of what it is on. **Writes** the rulings database under `--commit`. **Exit** 1 where the page does not say the words, there is no such thing, or an open issue says the same already.
+**Note** the kinds: `unsure`, `misprint` (the book's own slip), `misreading` (the book prints something else), `link`, `language`, `join` (a paragraph at a page turn), `english`, `picture`, `note`, `card`, `layout`.
+```
+ON            what it is on
+--says TEXT   what is wrong
+--words TEXT  the words it is about, as the page has them
+--reads TEXT  what they should read
+--kind {unsure,misprint,misreading,link,language,join,english,picture,note,card,layout}  what sort of fault it is [unsure]
+--by WHO      who says so: ed, or model:NAME
+--commit      file it; report otherwise
+--root --json --toon
+```
+
+### issue reply ID TEXT
+**Does** say something of an issue, under it.
+**Reads** and, under `--commit`, **writes** the rulings database. **Exit** 0 / 1 where there is no such issue.
+```
+ID        the issue's number
+TEXT      what is said
+--by WHO  who says so: ed, or model:NAME
+--commit  keep it; report otherwise
+--root --json --toon
+```
+
+### issue answer ID
+**Does** settle an issue. `--accept` writes what it should read where its kind lives (a misprint, a link, a language or a page join as a ruling, a misreading as the line's text, English as the block's), builds the pages that reaches, and calls it fixed. Where a fix would run over a line end it is made on the words that differ. The other kinds have no store behind them: mend it, then say what was done with `--fixed`.
+**Reads** the rulings database, the text. **Writes** under `--commit` the store the fix belongs to, the pages it reaches, the rulings database. **Exit** 1 where the fix is refused, the issue staying as it was.
+**Note** where the fix is written and no page comes out otherwise, the issue stays open with a reply that says so.
+**Note** a link to an entry that does not list the words as a spelling is refused, saying which pages would change if it did; `--spelling` adds it. The words are then linked wherever the book prints them. Where another entry has the spelling it is not added: such a name leads to a card listing both.
+**Note** a model may not close an issue the editor filed, open one the editor closed, accept a misreading, or accept a misprint in a native word; and what it writes is refused where a ruling of the editor's stands.
+```
+ID             the issue's number
+--accept       write what it should read where its kind lives
+--fixed WHAT   it was mended by hand, and how
+--dismiss WHY  it is no fault, and why
+--yours WHY    it waits for the editor, and why
+--reopen       it is open again
+--reads TEXT   with --accept, what it should read, where that is not what was filed
+--kind {unsure,misprint,misreading,link,language,join,english,picture,note,card,layout}  with --accept, the kind it is, where that is not what was filed
+--spelling     with --accept of a link, add its words to the entry where it lacks them
+--by WHO       who says so: ed, or model:NAME
+--commit       write it; report otherwise
+--root --json --toon
+```
 
 ## site
 
