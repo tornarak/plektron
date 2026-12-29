@@ -323,10 +323,10 @@ def test_the_command_lists_what_the_book_left_and_says_when_it_is_too_big(
     assert "MB" in said.err and "meant" in said.err
 
 
-def test_a_text_that_does_not_offer_one_is_refused(listed, passes, capsys):  # noqa: F811
-    assert _cli(listed) == 1
-    assert "project.json" in capsys.readouterr().err
-    assert not (listed / "tei" / "chukchi.epub").exists()
+def test_a_text_whose_site_offers_none_can_still_be_made_into_one(listed, passes):  # noqa: F811
+    """`epub` in the manifest is what the site offers (the editor, 2026-12-28)."""
+    assert _cli(listed) == 0
+    assert (listed / "tei" / "chukchi.epub").exists()
 
 
 def test_with_no_checker_nothing_is_written(offered, monkeypatch, capsys):

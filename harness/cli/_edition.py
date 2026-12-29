@@ -69,8 +69,8 @@ def register(cli):
     p = action(g, "epub", run_epub,
                help="make the text's EPUB, tei/STEM.epub, out of the joined book (`tei "
                "book`): a file a chapter with its footnotes, the pictures, the editor's "
-               "notices, the encyclopedia, the lexicon and an index of places. Only a text "
-               "whose project.json says `epub`. EPUBCheck is the gate: a file it faults is "
+               "notices, the encyclopedia, the lexicon and an index of places. Whether "
+               "the site offers it is project.json's `epub`. EPUBCheck is the gate: a file it faults is "
                "not written, nor is one where it is not installed, and either exits 1")
     opt(p, "--text", metavar="LANG",
         help="one of the files a translated text has: `en`, its English; its own language, "

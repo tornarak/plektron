@@ -398,7 +398,7 @@ What the join does (`harness/tei_book.py`):
 
 Not in it: what a word means in another book.
 
-What the EPUB does with it (`harness/epub/`), for a text whose `project.json` says `epub`:
+What the EPUB does with it (`harness/epub/`); a site offers the file where the text's `project.json` says `epub`:
 
 - **It is made of the joined document**, the picture files it names and the cover, and of
   no store: what the EPUB should say goes in the TEI first.

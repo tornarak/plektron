@@ -101,8 +101,6 @@ def ready(root: Path, texts_: tuple[str, ...]) -> None:
     if unknown := [t for t in texts_ if t not in texts(root)]:
         raise ValueError(f"this text has no EPUB in {unknown[0]!r}: it has "
                          f"{', '.join(filter(None, texts(root))) or 'one, in its own words'}")
-    if not layout.epub(root):
-        raise ValueError("this text offers no EPUB: its project.json does not say `epub`")
     if package.checker() is None:
         raise Unequipped(NO_CHECKER)
 
