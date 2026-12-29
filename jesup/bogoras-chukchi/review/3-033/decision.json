@@ -1,7 +1,7 @@
 {
  "ref": "3-033",
  "proposal": "review/3-033/proposal.json",
- "saved_at": "2026-08-20T11:50:01-0400",
+ "saved_at": "2026-12-29T18:26:23-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -108,9 +108,9 @@
    "edited": false
   },
   "26": {
-   "text": "of only a few cases, however. Thus, in the village of Euˊnmun, a man",
-   "edited": true,
-   "note": "misspelling (tier 1 corruption)"
+   "text": "of only a few cases, however. Thus, in the village of Euˊnmum, a man",
+   "edited": false,
+   "note": "issue #438"
   },
   "27": {
    "text": "of middle age, who suffered from an abscess in his side, had himself strangled",

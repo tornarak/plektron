@@ -1,7 +1,7 @@
 {
  "ref": "2-250",
  "proposal": "review/2-250/proposal.json",
- "saved_at": "2026-08-20T00:33:36-0400",
+ "saved_at": "2026-12-29T18:32:07-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -156,9 +156,9 @@
    "edited": false
   },
   "38": {
-   "text": "tied forebodes danger to the life of some member of the family.³ The funeral",
-   "edited": true,
-   "note": "The marker was SUPPLIED, not read: no ink for it survives here, and the reader found no third reference anywhere on the page (nor is one on 2-251 or 2-252, so it is not a seam). Editor's ruling that the sort was abraded off the scan, on three witnesses — the opener at the foot attests the value, the space after \"family.\" is visibly wider than every other word space on the line and wide enough to have held a sort, and the referenced p. 492 is about taboos, which is what this sentence is. keying_spec.md §2.10."
+   "text": "tied forebodes danger to the life of some member of the family. The funeral",
+   "edited": false,
+   "note": "issue #424"
   },
   "39": {
    "text": "garments are spread on the skin covering the body. To them are added,",
