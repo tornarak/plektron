@@ -90,6 +90,8 @@ def register(cli):
         help="with --accept, the kind it is, where that is not what was filed")
     opt(p, "--spelling", is_flag=True,
         help="with --accept of a link, add its words to the entry where it lacks them")
+    opt(p, "--here", is_flag=True,
+        help="with --accept of a link, send the one name in its words there on this line alone")
     opt(p, "--by", metavar="WHO", required=True, help=_BY)
     opt(p, "--commit", is_flag=True, help="write it; report otherwise")
 
@@ -211,7 +213,7 @@ def _answer_each(a) -> int:
     if a.accept:
         with progress("writing") as tick:
             got = I.accept_all(a.root, a.ids, a.by, prose(a, a.reads, "--reads"), a.kind or "",
-                               a.commit, a.spelling, tick)
+                               a.commit, a.spelling, a.here, tick)
     else:
         state, why = _state(a)
         got = []
@@ -227,8 +229,8 @@ def _answer_each(a) -> int:
 
 
 def _state(a) -> tuple[str, str]:
-    if a.reads or a.kind or a.spelling:
-        raise click.UsageError("--reads, --kind and --spelling go with --accept")
+    if a.reads or a.kind or a.spelling or a.here:
+        raise click.UsageError("--reads, --kind, --spelling and --here go with --accept")
     return next((s, w) for s, w in (
         (I.FIXED, a.fixed), (I.DISMISSED, a.dismiss), (I.YOURS, a.yours),
         (I.OPEN, "" if a.reopen else None)) if w is not None)
@@ -243,9 +245,10 @@ def run_answer(a) -> int:
             click.echo(said, err=True)
         try:
             got = I.accept(a.root, a.id, a.by, prose(a, a.reads, "--reads"), a.kind or "",
-                           a.commit, a.spelling)
+                           a.commit, a.spelling, a.here)
         except I.NoSpelling as e:
-            raise I.IssueError(f"{e}. To add it: --spelling") from None
+            only = f"; to link only {e.name!r}, on this line: --here" if e.name else ""
+            raise I.IssueError(f"{e}. To add it: --spelling{only}") from None
         out(a, {**_row(got["issue"]), "pages": " ".join(got["pages"]), "committed": a.commit})
         return 0
     state, why = _state(a)

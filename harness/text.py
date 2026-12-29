@@ -38,6 +38,7 @@ from typing import Any
 from . import keying, rulings, rulings_db
 from .detectors import (
     _BREAK_HYPHEN,
+    _BREAK_RANGE,
     _ENDS_LETTER,
     _LEADS_HYPHEN,
     EDGE_PUNCT,
@@ -289,6 +290,8 @@ class Book:
             twice = self.lead and _LEADS_HYPHEN.match(rest) is not None
             a.setdefault("cuts", []).append(len(stem) - 1)
             rest = rest[1:] if twice else rest
+        elif _BREAK_RANGE.search(stem) and rest[:1].isdigit():
+            a["join"] = "range"                     # the hyphen is the range's own
         elif not _ENDS_LETTER.search(stem):
             return False
         elif self.lead and _LEADS_HYPHEN.match(rest):

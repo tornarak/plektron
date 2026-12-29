@@ -2495,7 +2495,7 @@ TEXT      what is said
 **Reads** the rulings database, the text. **Writes** under `--commit` the store the fix belongs to, the pages it reaches, the rulings database. **Exit** 1 where a fix is refused, the issue staying as it was.
 **Note** several issues are answered alike, the pages built once at the end, and one refused holds up no other.
 **Note** where the fix is written and no page comes out otherwise, the issue stays open with a reply that says so.
-**Note** a link to an entry that does not list the words as a spelling is refused, saying which pages would change if it did; `--spelling` adds it. The words are then linked wherever the book prints them. Where another entry has the spelling it is not added: such a name leads to a card listing both.
+**Note** a link to an entry that does not list the words as a spelling is refused, saying which pages would change if it did; `--spelling` adds it. The words are then linked wherever the book prints them. Where another entry has the spelling it is not added, and none is needed: the words are its name, and are sent to this entry on this line alone. `--here` does the same for the one name in words that are wider.
 **Note** a model may not close an issue the editor filed, open one the editor closed, accept a misreading, or accept a misprint in a native word; and what it writes is refused where a ruling of the editor's stands.
 ```
 ID             the issue's number
@@ -2507,6 +2507,7 @@ ID             the issue's number
 --reads TEXT   with --accept, what it should read, where that is not what was filed
 --kind {unsure,misprint,misreading,link,language,join,english,picture,note,card,layout}  with --accept, the kind it is, where that is not what was filed
 --spelling     with --accept of a link, add its words to the entry where it lacks them
+--here         with --accept of a link, send the one name in its words there on this line alone
 --by WHO       who says so: ed, or model:NAME
 --commit       write it; report otherwise
 --root --json --toon

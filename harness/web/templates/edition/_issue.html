@@ -33,7 +33,8 @@
     <input name='text' autocomplete='off' data-reads='{{ x.reads }}'></label>
     {% if x.warns %}<p class='issue-warns'>{{ x.warns }}</p>{% endif %}
     <p class='issue-wrong' role='alert' hidden></p>
-    <button>do it</button> <button type='button' data-issue='cancel'>cancel</button>
+    <button>do it</button> <button class='issue-only' value='here' hidden></button>
+    <button type='button' data-issue='cancel'>cancel</button>
   </form>
 </li>
 {% endmacro %}

@@ -15,6 +15,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | {e_'nmi_li_n} | ckt | yes | |
+| {Ti_ki_'vak} | ypk | yes | |
 
 ## gloss
 

@@ -119,6 +119,12 @@ def test_a_misprint_is_as_printed():
     assert t.line("1-044", "“снохачн! hands off”")
 
 
+def test_a_leaf_that_turns_inside_a_corrected_word_still_turns():
+    t = _leaf('Kolyma <choice><sic>westward</sic><corr>east<pb xml:id="leaf-1-045"/>ward</corr>'
+              '</choice> along the coast')
+    assert t.line("1-044", "Kolyma west-") and t.line("1-045", "ward along the coast")
+
+
 def test_a_species_is_italic_only_by_its_latin_name():
     t = _leaf('<rs ref="taxon:pusa-hispida">Phoca hispida</rs>, <rs ref="taxon:pusa-hispida">'
               'ringed seal</rs>, <rs ref="taxon:pusa-hispida">Pusa hispida</rs>')

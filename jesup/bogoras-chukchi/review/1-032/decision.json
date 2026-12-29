@@ -1,7 +1,7 @@
 {
  "ref": "1-032",
  "proposal": "review/1-032/proposal.json",
- "saved_at": "2026-08-04T15:43:14-0400",
+ "saved_at": "2026-12-29T02:53:02-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -72,8 +72,9 @@
    "edited": false
   },
   "17": {
-   "text": "term êlh-aˊñqa-ñaw-yɪtooˊot (“offspring of the white-sea-woman”), which the",
-   "edited": false
+   "text": "term êlh-aˊñqa-ñaw-yɪtoˊot (“offspring of the white-sea-woman”), which the",
+   "edited": true,
+   "note": "issue #262"
   },
   "18": {
    "text": "Chukchee apply to themselves in their heroic tales. To the Maritime Chuk-",

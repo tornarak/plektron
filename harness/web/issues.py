@@ -117,6 +117,7 @@ class Accept(BaseModel):
     reads: str = ""
     kind: str = ""
     spelling: bool = False
+    here: bool = False
 
 
 def _refused(e: Exception) -> HTTPException:
@@ -172,9 +173,10 @@ def settle(request: Request, body: Settle):
 def accept(request: Request, body: Accept):
     root = _root(request)
     try:
-        got = I.accept(root, body.id, "ed", body.reads, body.kind, spelling=body.spelling)
+        got = I.accept(root, body.id, "ed", body.reads, body.kind, spelling=body.spelling,
+                       here=body.here)
     except I.NoSpelling as e:
-        return {"id": body.id, "asks": str(e)}      # nothing written: the form asks
+        return {"id": body.id, "asks": str(e), "name": e.name}      # nothing written: the form asks
     except WORDED as e:
         raise _refused(e) from None
     x = got["issue"]

@@ -35,6 +35,13 @@ def test_a_word_cut_by_the_line_is_one_word_that_knows_both_its_places(tmp_path)
     assert unaccounted(page, raw_lines(REF, tmp_path)) == []
 
 
+@pytest.mark.parametrize("rest, reads", [("3,000 head.", "2,000-3,000"), ("odd head.", "2,000-")])
+def test_a_range_of_numbers_cut_at_its_hyphen_is_one(tmp_path, rest, reads):
+    page = _page(tmp_path, ["they number 2,000-", rest]).page(REF)
+    assert _words(page)[2] == reads
+    assert unaccounted(page, raw_lines(REF, tmp_path)) == []
+
+
 def test_a_hyphen_nobody_can_settle_stays(tmp_path):
     page = _page(tmp_path, ["they drove the zorb-", "quax away."]).page(REF)
     assert "zorb-quax" in _words(page)

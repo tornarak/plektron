@@ -1049,7 +1049,8 @@ def _cited_owner(h: dict, full: str, sigla: list[dict], store: dict,
 def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
                   sigla: list[dict], store: dict, pats: Patterns, once: set[str],
                   ruled=None, verdicts: dict | None = None,
-                  misprints: list[tuple[int, int]] | None = None
+                  misprints: list[tuple[int, int]] | None = None,
+                  headings: list[tuple[int, int]] | None = None
                   ) -> tuple[list[tuple], list[tuple], list[dict]]:
     """Trigger hits over the block: the ones a rule may link, and the ones it may not.
 
@@ -1087,6 +1088,9 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
 
     **A name wholly inside a misprint's print is no link** (`misprints`, their extents): the
     reader is shown the correction, and that is what links (`_errata_spans`).
+
+    **No rule links a name in a heading** (`headings`, their extents), and it does not spend
+    a `once` name's link, which is the first mention's in the text. A ruling still does.
     """
     from .entities import rule_links
 
@@ -1107,6 +1111,8 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     # A ruling on the line is of this one place, and outranks the rule for the form.
     settled = {(h["start"], h["end"]) for h in hits
                if ruled is not None and ruled(h) is not None}
+    hits = [h for h in hits if (h["start"], h["end"]) in settled or not any(
+        a <= h["start"] and h["end"] <= b for a, b in headings or ())]
     for h in hits:
         if len(h["ids"]) > 1 and not h["hyphenated"] and (h["start"], h["end"]) not in settled:
             work = _cited_owner(h, full, sigla, store, pats)
@@ -1574,12 +1580,12 @@ def build(ref: str, root: Path = Path("."),
     once: set[str] = set()
 
     def rendered(rows: list[tuple[int, str]], indent: str = "",
-                 heads: list | None = None) -> str:
+                 heads: list | None = None, heading: bool = False) -> str:
         """One block of lines, marked up whole. Records its candidates in `pending`.
 
         `heads` are the `<label>` spans the ToC join found at the front of this block.
         They go in with the rest, so a link or a Tier-1 handle inside a run-in head
-        nests inside the label (`_emit`).
+        nests inside the label (`_emit`). `heading` where the whole block is one.
         """
         if not rows:
             return ""
@@ -1608,9 +1614,10 @@ def build(ref: str, root: Path = Path("."),
                      for _, line, p in page_errata
                      if by_index[ln].get("line_id") == line and text.count(p) == 1]
         verdicts: dict = {}
+        headings = [(0, len(full))] if heading else [(s, e) for s, e, *_ in heads or ()]
         spans, links, cands = _entity_spans(full, spans, ents, autos,
                                             sigla, store, pats, once, ruled, verdicts,
-                                            misprints)
+                                            misprints, headings)
         for c in cands:
             i = bisect.bisect_right(offsets, c["start"]) - 1
             c["line"] = by_index[rows[i][0]].get("line_id") or f"#{rows[i][0]}"
@@ -1642,7 +1649,8 @@ def build(ref: str, root: Path = Path("."),
         # keeps list order among spans of one extent).
         fixes, done, refused = _errata_spans(
             rows, offsets, by_index, page_errata, rest, lang_of, references,
-            lambda text, s, to: _names_in(text, s, to, ents, autos, once))
+            lambda text, s, to: [] if any(a <= s < b for a, b in headings)
+            else _names_in(text, s, to, ents, autos, once))
         rep["errata"] += len(done)
         if consulted is not None:
             consulted.errata.update(done)
@@ -2051,7 +2059,7 @@ def build(ref: str, root: Path = Path("."),
                 commentary["heading"], "\n".join(t for _, t in rows).strip()):
             # The commentary's own heading (`Примѣчанія къ № 1.`), by the book's printed
             # pattern. A `<label>` in a `<p>` for `_ruled_block`'s reason.
-            body.append(f'      <p><label type="notes">{rendered(rows)}</label></p>')
+            body.append(f'      <p><label type="notes">{rendered(rows, heading=True)}</label></p>')
             body.extend(_commentary_check(rows, folio, load_toc(root)))
             flush_candidates()
             continue
@@ -2085,7 +2093,8 @@ def build(ref: str, root: Path = Path("."),
                 # at its front is not wrapped a second time inside it.
                 body.append(_ruled_block(ruled, quoted(rows, heads)
                     if ruled.kind in ("quote", "paraphrase") else rendered(
-                        rows, heads=None if ruled.kind in ("heading", "title") else heads)))
+                        rows, heading=True) if ruled.kind in ("heading", "title")
+                    else rendered(rows, heads=heads)))
                 flush_candidates()
                 continue
             if not marks and (m := _NUMBER_LINE.match(

@@ -15,7 +15,6 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | {Nu'nlig.ren} | ckt | yes | |
-| {Ti_ki_'vak} | ypk | yes | |
 
 ## gloss
 

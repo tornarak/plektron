@@ -92,8 +92,10 @@ def test_nothing_joins_past_the_last_line():
 
 
 def test_only_a_letter_licenses_the_join():
-    """A numeric range and a dash used as punctuation are not word breaks."""
-    assert join_broken_words([rec("1900-"), rec("1901 was")])[0] == "1900-"
+    """A dash used as punctuation is no break. A range of numbers cut at its own hyphen is
+    one, and keeps the hyphen: no cut is recorded for a later step to close."""
+    assert joined_words([rec("1900-"), rec("1901 was")]) == (["1900-1901", "was"], [[], []])
+    assert join_broken_words([rec("1900-"), rec("and was")])[0] == "1900-"
     assert join_broken_words([rec("aside --"), rec("then")])[0] == "aside --"
 
 

@@ -275,12 +275,40 @@ def test_a_link_to_an_entry_without_the_spelling_asks_and_then_adds_it(book):
     assert row["auto"] is True and db.stored(book, "entity_link") == []
 
 
+def test_another_entrys_name_is_sent_here_on_its_line_alone(heard):
+    """`Chukchee fair` on 1-078, which is the Anui fair and has its own entry elsewhere."""
+    stores(heard, "1-022", [("MainZone-P", lines_at(["The man heard a dog."]))])
+    generate("1-022", heard)
+    filed(heard, "man heard", reads="event:thaw", kind="link")
+    assert I.accept(heard, 1, "ed")["pages"] == ["1-021"]
+    assert 'ref="event:thaw" resp="#gt">man heard</rs>' in page(heard)
+    assert 'ref="event:hearing"' in (
+        heard / "tei" / "chukchi-1-022.xml").read_text(encoding="utf-8")
+
+
+def test_the_one_name_in_wider_words_may_be_sent_there_alone(heard):
+    """`settled at Cape Olutorsky`: a spelling of nothing, with a name in it."""
+    filed(heard, "and the man heard it", reads="event:thaw", kind="link")
+    with pytest.raises(I.NoSpelling) as e:
+        I.accept(heard, 1, "ed")
+    assert e.value.name == "man heard"
+    I.accept(heard, 1, "ed", here=True)
+    assert [r["form"] for r in db.stored(heard, "entity_link")] == ["man heard"]
+    assert 'ref="event:thaw" resp="#gt">man heard</rs>' in page(heard)
+
+
 def test_a_spelling_another_entry_has_is_not_added(book):
     entry(book, "event:hearing", review="ed", aliases=[("man heard", False)])
     filed(book, "man heard", reads="event:thaw", kind="link")
     with pytest.raises(I.IssueError, match="event:hearing has the spelling"):
         I.accept(book, 1, "ed", spelling=True)
     assert I.get(book, 1)["state"] == "open" and db.stored(book, "entity_link") == []
+
+
+def test_a_card_is_told_from_an_entry_that_is_not_there(book):
+    filed(book, "man heard", reads="disambig:hearing", kind="link")
+    with pytest.raises(I.IssueError, match="is the card of a word"):
+        I.accept(book, 1, "ed")
 
 
 def test_a_language(book):

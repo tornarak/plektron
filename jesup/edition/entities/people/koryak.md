@@ -25,5 +25,4 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| {C^au'c^u} | kpy | no | the Reindeer Koryak's name for themselves too |
 

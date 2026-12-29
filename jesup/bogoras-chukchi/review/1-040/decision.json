@@ -1,7 +1,7 @@
 {
  "ref": "1-040",
  "proposal": "review/1-040/proposal.json",
- "saved_at": "2026-08-05T14:17:55-0400",
+ "saved_at": "2026-12-29T02:51:42-0500",
  "lines": {
   "1": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -160,9 +160,9 @@
    "edited": false
   },
   "38": {
-   "text": "St. Lawrence Island, because the latter are comparatively poorer in reindeer-skins and other products of reindeer-",
-   "edited": false,
-   "note": "original had a misspelling: \"comparetively\". \"wolverene\" is another ubiquitous one down the line"
+   "text": "St. Lawrence Island, because the latter are comparetively poorer in reindeer-skins and other products of reindeer-",
+   "edited": true,
+   "note": "issue #209"
   },
   "39": {
    "text": "breeding, and can get them only from the natives of the Asiatic coast.",

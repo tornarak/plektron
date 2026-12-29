@@ -82,13 +82,15 @@ class IssueError(ValueError):
 
 class NoSpelling(IssueError):
     """The entry a link should lead to does not list the words as a spelling: to be asked
-    about, since adding it links them wherever the book prints them."""
+    about, since adding it links them wherever the book prints them. `name` is the one name
+    in the words that links elsewhere, where there is one: it may be sent there on this line
+    and no other (`here`)."""
 
-    def __init__(self, entry: str, form: str, pages: list[str]):
+    def __init__(self, entry: str, form: str, pages: list[str], name: str = ""):
         super().__init__(
             f"{entry} has no spelling {form!r}. Adding it links the words wherever the book "
             f"prints them, and changes {len(pages)} page(s): {', '.join(pages)}")
-        self.pages = pages
+        self.pages, self.name = pages, name
 
 
 def _nfd(s: str) -> str:
@@ -533,6 +535,10 @@ def _link(root: Path, x: dict, reads: str, by: str, commit: bool) -> set[str]:
         row["line"] = at.line
         _ruled(root, "entity_link", row, by, commit)
         return {at.ref}
+    if reads.startswith("disambig:"):
+        raise IssueError(f"{reads} is the card of a word with several meanings: it links by its "
+                         "spellings, which the dictionary or the card's file gives it. File this "
+                         "word there as a spelling, or name the one entry meant here")
     if reads not in store:
         raise IssueError(f"no entry {reads}")
     index = alias_index(store)
@@ -542,6 +548,15 @@ def _link(root: Path, x: dict, reads: str, by: str, commit: bool) -> set[str]:
     asked = [h for h in names if len(h["ids"]) > 1 or not h["auto"]]
     if whole or (len(asked) == 1 and not x.get("spelling")):
         at, row["form"] = _name_in(root, x, whole or asked)
+        row["line"] = at.line
+        _ruled(root, "entity_link", row, by, commit)
+        return {at.ref}
+    # Another entry's name, which means this one here: ruled on this line, and nowhere else.
+    others = [] if x.get("spelling") else [
+        h for h in match(form, index) if reads not in h["ids"] and not h["hyphenated"]]
+    exact = [h for h in others if h["end"] - h["start"] == len(form)]
+    if exact or x.get("here"):
+        at, row["form"] = _name_in(root, x, exact or others)
         row["line"] = at.line
         _ruled(root, "entity_link", row, by, commit)
         return {at.ref}
@@ -555,7 +570,7 @@ def _link(root: Path, x: dict, reads: str, by: str, commit: bool) -> set[str]:
         raise IssueError(f"{reads} has no spelling {form!r}, and with it no page would come out "
                          "otherwise")
     if not x.get("spelling"):
-        raise NoSpelling(reads, form, pages)
+        raise NoSpelling(reads, form, pages, others[0]["text"] if len(others) == 1 else "")
     if commit:
         with entity_edit.lock(root):
             entity_edit.lay({p: text})
@@ -647,26 +662,27 @@ def _build(root: Path, refs: set[str]) -> list[str]:
 
 
 def accept(root: Path, id_: int, by: str, reads: str = "", kind: str = "",
-           commit: bool = True, spelling: bool = False) -> dict:
+           commit: bool = True, spelling: bool = False, here: bool = False) -> dict:
     """Write the fix where its kind lives, build the pages it reaches, and call the issue
     fixed: `{issue, pages}`. Where no page changed it stays open, with a note of that.
     `reads` and `kind` where whoever accepts says otherwise than whoever filed it;
-    `spelling` lets a link add its words to the entry, which is else asked (`NoSpelling`)."""
-    x, refs = _written(Path(root), id_, by, reads, kind, commit, spelling)
+    `spelling` lets a link add its words to the entry, which is else asked (`NoSpelling`);
+    `here` sends the one name in them there on this line alone."""
+    x, refs = _written(Path(root), id_, by, reads, kind, commit, spelling, here)
     if not commit:
         return {"issue": x, "pages": sorted(refs)}
     return _called_fixed(Path(root), x, refs, _build(Path(root), refs), by)
 
 
 def accept_all(root: Path, ids: Sequence[int], by: str, reads: str = "", kind: str = "",
-               commit: bool = True, spelling: bool = False,
+               commit: bool = True, spelling: bool = False, here: bool = False,
                tick: Callable | None = None) -> list[dict]:
     """`accept` for each of several, the pages built once, after the last is written:
     `{issue, pages, refused}`, a refused one left as it was."""
     root, did, out = Path(root), {}, {}
     for id_ in ptrack(ids, tick):
         try:
-            did[id_] = _written(root, id_, by, reads, kind, commit, spelling)
+            did[id_] = _written(root, id_, by, reads, kind, commit, spelling, here)
         except ValueError as e:
             out[id_] = {"issue": get(root, id_), "pages": [], "refused": str(e)}
     built = _build(root, set().union(*(r for _, r in did.values()))) if commit and did else []
@@ -678,7 +694,7 @@ def accept_all(root: Path, ids: Sequence[int], by: str, reads: str = "", kind: s
 
 
 def _written(root: Path, id_: int, by: str, reads: str, kind: str, commit: bool,
-             spelling: bool) -> tuple[dict, set[str]]:
+             spelling: bool, here: bool) -> tuple[dict, set[str]]:
     """The issue as accepted, its fix written, and the pages that reaches."""
     _maker(by)
     x = get(root, id_)
@@ -687,7 +703,7 @@ def _written(root: Path, id_: int, by: str, reads: str, kind: str, commit: bool,
     if by != "ed" and x["by"] == "ed":
         raise IssueError(f"#{id_} is the editor's to close: reply to it")
     x = {**x, "kind": kind or x["kind"], "reads": _line(reads) or x["reads"],
-         "spelling": spelling}
+         "spelling": spelling, "here": here}
     if x["kind"] not in FIXES:
         raise IssueError(f"nothing holds a fix of this kind ({x['kind']}): mend it, then mark "
                          "it fixed, saying what was done")

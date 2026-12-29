@@ -794,6 +794,26 @@ def test_the_once_count_is_the_page_and_not_the_block(tmp_path):
     assert doc.count('<rs ref="people:chukchi"') == 1
 
 
+@pytest.mark.parametrize("auto", ["once", True])
+def test_a_heading_takes_no_rules_link_and_leaves_it_to_the_text(tmp_path, auto):
+    entry(tmp_path, "people:chukchi", canonical="Chukchi", aliases=[("Chukchee", auto)])
+    doc, _ = _joined(tmp_path, [_entry("chI.1", "Chukchee Names", 11)],
+                     ["CHUKCHEE NAMES. — The Chukchee say so."])
+    assert "<label>CHUKCHEE NAMES.</label>" in doc
+    assert doc.count('<rs ref="people:chukchi"') == 1
+
+
+def test_a_ruling_links_a_name_in_a_heading(tmp_path):
+    entry(tmp_path, "people:chukchi", canonical="Chukchi", aliases=[("Chukchee", "once")])
+    said = ["CHUKCHEE NAMES. — The Chukchee say so."]
+    _joined(tmp_path, [_entry("chI.1", "Chukchee Names", 11)], said)
+    from harness.lines import page_lines
+    line = page_lines(tmp_path / "gt/ocr/chukchi-1-031.xml", tmp_path, "1-031")[-1]["line_id"]
+    ruled(tmp_path, "entity_link", f"{line} | CHUKCHEE | people:chukchi", by="ed")
+    doc, _ = _joined(tmp_path, [_entry("chI.1", "Chukchee Names", 11)], said)
+    assert '<label><rs ref="people:chukchi" resp="#gt">CHUKCHEE</rs> NAMES.</label>' in doc
+
+
 def test_a_second_rule_link_on_a_once_form_fails_the_gate(tmp_path):
     from harness.validate import validate
     entry(tmp_path, "people:chukchi", canonical="Chukchi",

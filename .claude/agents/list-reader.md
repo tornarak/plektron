@@ -59,8 +59,8 @@ not in the next, a person's name on a place, two people with one surname, a rive
 village on it, an animal's name on a man, a book's author for another. An initial that differs
 from the others' is worth a look: "N. Dyachkoff" among four without one.
 
-- **One line is wrong**: file it there, `--kind link`, `--reads` the entry it should lead to
-  (`entity list`) or `none`.
+- **One line is wrong**: file it there, `--kind link`, `--words` the name alone, whole, and
+  `--reads` the entry it should lead to (`entity list`) or `none`.
 - **The spelling itself is what links wrongly**, line after line: one issue on the entry,
   `issue new class:slug --kind link --says '…'`, naming the spelling and a few pages.
 

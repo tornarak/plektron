@@ -1,7 +1,7 @@
 {
  "ref": "1-060",
  "proposal": "review/1-060/proposal.json",
- "saved_at": "2026-08-05T16:52:48-0400",
+ "saved_at": "2026-12-29T02:51:30-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -116,8 +116,9 @@
    "edited": false
   },
   "29": {
-   "text": "the Anui Chukchee, I happened to procure a document of the year 1789;",
-   "edited": false
+   "text": "the Anui Chukchee, I happened to procure a document of the year 1789,",
+   "edited": true,
+   "note": "issue #184"
   },
   "30": {
    "text": "acknowledging the loyal faith of a certain Qɪˊmɪqäi, evidently a rich reindeer-",

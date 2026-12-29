@@ -73,7 +73,7 @@ what the scan shows if you looked.
 |---|---|---|
 | `misprint` | the scan has it so, and it is a slip | the words put right |
 | `misreading` | the scan has something else | what the scan has |
-| `link` | a link is missing, short or wrong | the entry it should lead to, or `none` |
+| `link` | a link is missing, short or wrong; `--words` the name alone, whole, and none of its sentence | the entry it should lead to, or `none` |
 | `language` | a native word is not marked as one, or as the wrong language | its code |
 | `join` | a paragraph is wrongly cut, or run on, at a page turn | |
 | `english` | the English of a translated page is wrong or reads badly | the English |

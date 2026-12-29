@@ -1,7 +1,7 @@
 {
  "ref": "1-093",
  "proposal": "review/1-093/proposal.json",
- "saved_at": "2026-08-06T01:00:28-0400",
+ "saved_at": "2026-12-29T02:41:01-0500",
  "lines": {
   "0": {
    "text": "BOGORAS, THE CHUKCHEE.",
@@ -84,8 +84,9 @@
    "edited": false
   },
   "20": {
-   "text": "village of the Chukchee-Peninsula to the Reindeer camps, collecting large",
-   "edited": false
+   "text": "village of the Chukchee Peninsula to the Reindeer camps, collecting large",
+   "edited": true,
+   "note": "issue #205"
   },
   "21": {
    "text": "fawn-skins and ready-made garments. Later in the summer whole squadrons",

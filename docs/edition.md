@@ -216,6 +216,9 @@ links to a card, below.
 `once` the first on a page, the rest left bare: for a name that is never in doubt and stands on
 every page. Two entities both claiming a form at `yes` or `once` is `entity check`'s error.
 
+**No rule links a name in a heading**, and a heading does not spend a `once` name's link: the
+first mention in the text has it. A ruling on the line (`entity_link`) still links there.
+
 ### A contested form links to its disambiguation
 
 One statement is true of a form several approved entries claim, whichever the sentence means:

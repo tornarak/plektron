@@ -203,6 +203,8 @@ def opens_sentence(text: str, at: int) -> bool:
 # after the letter is needed because the corpus is NFD and `\w` matches neither a
 # combining mark (`reˊkkeñ-`) nor U+02D9, a spacing modifier (`viˊn˙-`, `3-038`).
 _BREAK_HYPHEN = re.compile(r"[^\W\d_][̀-ͯ˙]*-$")
+#: A range of numbers cut at its own hyphen, `2,000-` / `3,000`: a digit opens the next line.
+_BREAK_RANGE = re.compile(r"\d-$")
 #: The two sides of a hyphen the compositor moved to the continuation's head:
 #: a line ending on a letter, and a next line opening `-` then a letter.
 _ENDS_LETTER = re.compile(r"[^\W\d_][̀-ͯ˙]*$")
@@ -255,7 +257,8 @@ def joined_words(recs: list[dict], lead: bool = False,
     for i in range(len(out) - 2, -1, -1):
         stem = out[i].rstrip()
         broken = bool(_BREAK_HYPHEN.search(stem))
-        if not broken and not ((lead or joins) and _ENDS_LETTER.search(stem)):
+        ranged = bool(_BREAK_RANGE.search(stem))
+        if not (broken or ranged) and not ((lead or joins) and _ENDS_LETTER.search(stem)):
             continue
         nxt = next((k for k in range(i + 1, len(out)) if out[k].strip()), None)
         if nxt is None:
@@ -266,7 +269,10 @@ def joined_words(recs: list[dict], lead: bool = False,
         parts = out[nxt].split(None, 1)
         if not broken:
             glue = ""
-            if not (lead and _LEADS_HYPHEN.match(parts[0])):
+            if ranged:
+                if not parts[0][0].isdigit():
+                    continue
+            elif not (lead and _LEADS_HYPHEN.match(parts[0])):
                 # A ruled join: only the row's spelling may supply a hyphen.
                 last = stem.split()[-1]
                 glue = next((g for g in ("", "-")

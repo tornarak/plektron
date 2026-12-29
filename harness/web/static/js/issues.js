@@ -319,6 +319,7 @@ function act(li, what) {
 function unasked(f) {
   if (f.dataset.spelling) wrong(f, '');
   delete f.dataset.spelling;
+  f.querySelector('.issue-only').hidden = true;
   f.querySelector('button:not([data-issue])').textContent = 'do it';
 }
 document.addEventListener('input', ev => { const f = ev.target.closest('form.issue-act'); if (f) unasked(f); });
@@ -332,6 +333,9 @@ async function done(li, f, call) {
       wrong(f, j.asks);
       f.dataset.spelling = '1';
       f.querySelector('button:not([data-issue])').textContent = 'add the spelling and link';
+      const only = f.querySelector('.issue-only');
+      only.hidden = !j.name;
+      only.textContent = `link only “${j.name}”, here`;
       return;
     }
     if (j.said) { all.forEach(x => { x.disabled = false; }); wrong(f, j.said); return; }
@@ -369,10 +373,11 @@ document.addEventListener('submit', ev => {
   const f = ev.target.closest('form.issue-act');
   if (!f) return;
   ev.preventDefault();
-  const li = f.closest('.issue'), id = +li.dataset.id, text = f.elements.text.value, what = f.dataset.act;
+  const li = f.closest('.issue'), id = +li.dataset.id, text = f.elements.text.value, what = f.dataset.act,
+    here = ev.submitter?.value === 'here';
   if (what === 'accept' && f.elements.kind && !f.elements.kind.value) return wrong(f, 'choose what kind it is');
   done(li, f, () => what === 'accept' ? post('/issue/accept', {id, reads: text, kind: f.elements.kind?.value || '',
-      spelling: !!f.dataset.spelling})
+      spelling: !here && !!f.dataset.spelling, here})
     : what === 'reply' ? post('/issue/reply', {id, text})
     : post('/issue/settle', {id, state: what, why: text}));
 });

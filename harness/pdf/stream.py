@@ -129,6 +129,9 @@ class Text:
             self._body.setdefault(self._leaf, [])
             return
         if name in ("corr", "listTranspose"):
+            # The leaf may turn inside a corrected word (`west|ward`, 1-075).
+            for pb in el.iter(_T + "pb"):
+                self._walk(pb, look, note)
             return
         if name == "lb" and el.get("n"):
             self.numbers.setdefault(self._leaf, []).append(el.get("n"))
