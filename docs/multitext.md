@@ -314,7 +314,9 @@ titled as rule output and linked to that text's card where it has one:
 - **attested**, upright: *The Chukchee* prints the word as the table derives it.
   The link is the rule's, not yet the editor's;
 - **uncertain**, `cf.`: the nearest form it prints, which differs, or of which
-  this form is only a part (`ан̀а́ӈыlы-ва́ырђын`, cf. *vaˊɪrg̣ɪn*);
+  this form is only a part (`ан̀а́ӈыlы-ва́ырђын`, cf. *vaˊɪrg̣ɪn*). Of several, the one on
+  most pages; of those on as many, the one with fewest letters more or less than the word
+  (`counterpart.match`), so `е́wђанте` is *êˊwg̣an* and not *oiwaˊčirg̣-êˊwg̣an*;
 - **imputed**, `*` and italic: it prints none, and the spelling is the table's,
   each sequence by its first spelling, the ones it hedged named in the title.
   Bogoras never wrote it so. **None is shown** where a glyph falls through the

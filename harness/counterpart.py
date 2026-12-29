@@ -175,6 +175,16 @@ def _near(m: str, j: str, t: Table) -> bool:
     return True
 
 
+def _apart(a: str, b: str) -> int:
+    """How many letters must be put in or left out to make `b` of `a`."""
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        prev, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + 2 * (x != y))
+    return row[-1]
+
+
 def _skeleton(reduced: str, t: Table) -> str:
     """The consonants of a reduced spelling, for finding candidates quickly."""
     return "".join(c for c in reduced if c not in t.vowels and c not in t.obscure)
@@ -210,9 +220,12 @@ def index_forms(forms: dict[str, dict], t: Table) -> dict:
 
 
 def match(form: str, root: Path, t: Table | None = None,
-          oidx: dict | None = None) -> dict:
+          oidx: dict | None = None, top: int | None = 5) -> dict:
     """`{form, status, matches: [{form, pages, refs, line}]}` for one native form;
-    `status` is `exact`, `near` or `none`. `line` is the other text's first
+    `status` is `exact`, `near` or `none`. Those on most pages come first; of those on as
+    many, the one that takes fewest letters put in or left out to make from the table's
+    first spelling of the whole word (`_apart`): a compound with both its parts goes before
+    one with a single part, and the word itself before a compound it is in. `line` is the other text's first
     printed line holding the counterpart, which is the context an editor reads."""
     t = t or table(root)
     if t is None:
@@ -224,8 +237,9 @@ def match(form: str, root: Path, t: Table | None = None,
     for s in spells:
         hits += oidx["exact"].get(s.casefold(), [])
     status = "exact" if hits else "none"
+    # In the table's order, never a set's, which is another at every start.
+    derived = list(dict.fromkeys(map(reduce, spells))) or [reduce(stem)]
     if not hits:
-        derived = {reduce(s) for s in spells} or {reduce(stem)}
         for d in derived:
             for r, f in oidx["by_skel"].get(_skeleton(d, t)[:3], []):
                 if _near(d, r, t):
@@ -242,7 +256,7 @@ def match(form: str, root: Path, t: Table | None = None,
     if not hits and "-" in stem:
         for piece in stem.split("-"):
             if len(reduce(piece)) >= MIN_LETTERS or reduce(piece) in t.elements:
-                sub = match(piece, root, t, oidx)
+                sub = match(piece, root, t, oidx, None)
                 hits += [m["form"] for m in sub["matches"]]
         status = "near" if hits else "none"
     # The editor's gloss of each listed element the form holds, matched or not.
@@ -258,8 +272,8 @@ def match(form: str, root: Path, t: Table | None = None,
                      "refs": " ".join(sorted(rec["refs"])[:6]),
                      "line": f"{first.get('ref', '')} l{first.get('line', '')}: "
                              f"{first.get('text', '')}".strip()})
-    rows.sort(key=lambda r: -r["pages"])
-    return {"form": form, "status": status, "matches": rows[:5], "glosses": glosses}
+    rows.sort(key=lambda r: (-r["pages"], _apart(derived[0], reduce(r["form"]))))
+    return {"form": form, "status": status, "matches": rows[:top], "glosses": glosses}
 
 
 # ---------------------------------------------------------------------------

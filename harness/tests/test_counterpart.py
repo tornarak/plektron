@@ -64,6 +64,45 @@ def test_the_obscure_vowel_is_never_exact(t, oidx):
     assert cp.match(nfd("та́н̀ӈен"), MATERIALS, t, oidx)["status"] == "near"
 
 
+def _of(t, **pages):
+    return cp.index_forms({nfd(f): {"form": nfd(f), "refs": {f"1-{i:03}" for i in range(n)},
+                                    "lines": []} for f, n in pages.items()}, t)
+
+
+def test_between_equals_the_word_itself_goes_before_a_compound_it_is_in(t):
+    """`е́wђанте`, incantations, is *êˊwg̣an* and not *oiwaˊčirg̣-êˊwg̣an*, on as many pages;
+    a part of our own compound the same."""
+    idx = _of(t, **{"oiwaˊčirg̣-êˊwg̣an": 1, "êˊwg̣an": 1})
+    for form in ("е́wђанте", "е́wђан", "кынта̀-е́wђан"):
+        m = cp.match(nfd(form), MATERIALS, t, idx)["matches"]
+        assert [r["form"] for r in m] == [nfd("êˊwg̣an"), nfd("oiwaˊčirg̣-êˊwg̣an")], form
+    more = _of(t, **{"oiwaˊčirg̣-êˊwg̣an": 2, "êˊwg̣an": 1})
+    assert cp.match(nfd("е́wђанте"), MATERIALS, t, more)["matches"][0]["pages"] == 2
+
+
+def test_between_equals_the_whole_compound_goes_before_a_part_of_it(t):
+    idx = _of(t, **{"ñew": 1, "vinreˊt-tuˊmg̣ɪn": 1, "ñew-tuˊmg̣ɪt": 1})
+    m = cp.match(nfd("ӈэw-ту́мђын"), MATERIALS, t, idx)["matches"]
+    assert m[0]["form"] == nfd("ñew-tuˊmg̣ɪt")
+    # However many others hold only the one part.
+    idx = _of(t, **{f"{x}-qor": 1 for x in ("krɪˊm", "waˊwa", "tɪmñêˊ", "vañqaˊs˙",
+                                                 "ñêraˊn-ɪg̣rɪˊm", "g̣aˊlha")},
+              **{"qor-êmtêˊ-qaˊa-raˊmkɪt": 1})
+    m = cp.match(nfd("ӄор-емте́lын"), MATERIALS, t, idx)["matches"]
+    assert m[0]["form"] == nfd("qor-êmtêˊ-qaˊa-raˊmkɪt")
+
+
+def test_between_equals_the_tables_first_spelling_goes_first_every_time(t):
+    """`мӈік` is near both *mñiˊkin* and *mñiˊqin*: `к` is *k* first. The order was a set's,
+    so a build now and then gave the other."""
+    for c in "mtvprlgn":
+        idx = _of(t, **{f"{c}ñiˊqin": 1, f"{c}ñiˊkin": 1})
+        form = {"m": "м", "t": "т", "v": "в", "p": "п", "r": "р", "l": "l", "g": "ђ",
+                "n": "н"}[c] + "ӈік"
+        m = cp.match(nfd(form), MATERIALS, t, idx)["matches"]
+        assert [r["form"] for r in m][:1] == [nfd(f"{c}ñiˊkin")], (form, m)
+
+
 def test_every_pair_carries_its_attestation(tmp_path):
     (tmp_path / "config").mkdir(exist_ok=True)
     (tmp_path / "config/counterpart.json").write_text(
