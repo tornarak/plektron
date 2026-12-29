@@ -6,7 +6,7 @@ each batch.
 
 ## What it is
 
-Kolyma Chukchi tales, spells, songs and accounts, in Bogoras's own Russian, with his notes.
+Kolyma Chukchi tales, incantations, songs and accounts, in Bogoras's own Russian, with his notes.
 The spelling is the one before 1918 (ѣ, і, ъ, -аго). Section I's Russian follows the Chukchi
 word for word; Sections II and III are told more freely.
 
@@ -28,14 +28,15 @@ word for word; Sections II and III are told more freely.
   how the tales are told. Break one only where a reader would lose the thread.
 - **The words are *The Chukchee*'s** where it has one for the thing, and a folk-tale's where
   it has none: an "incantation" is said, an "evil charm" is sent, and "an old witch" sends it;
-  "world", "vent-hole", "sleeping-room", "white fox", "thong-seal". `text grep` over that book
-  shows what it calls a thing. Everything else may be smoothed.
+  "world", "vent-hole", "sleeping-room", "white fox", "thong-seal". The dictionary has its
+  words, listed at the head of a batch; the coordinator looks up the rest. Everything else may
+  be smoothed.
 - **American spelling**, as *The Chukchee* has it: neighbor, armor, color.
 - **One tense to a passage.** The Russian slips between past and present from clause to
   clause. English tells a scene in one, the past unless the whole of it is told as happening.
 - **Bogoras's round brackets** hold words he supplied. Drop the brackets where English simply
   needs the word (`they tie (him)`: "they tie him"); keep them where he explains something
-  (`(of the spell)`, `(since a man had died)`).
+  (`(of the incantation)`, `(since a man had died)`).
 
 ## Words and names
 
