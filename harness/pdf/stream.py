@@ -33,6 +33,10 @@ class Char:
     href: str = ""
     cls: str = ""
     italic: bool = False
+    #: Part of a heading run into its paragraph.
+    label: bool = False
+    #: The table cell it is in: which one, and its column.
+    cell: tuple[int, int] | None = None
 
     @property
     def look(self) -> tuple[str, str, bool]:
@@ -77,7 +81,7 @@ class Text:
         self._captions: dict[str, list[Char]] = {}
         #: Headings the TEI supplies: said, but not in the words the page prints them in.
         self._heads: dict[str, list[str]] = {}
-        self._leaf = ""
+        self._leaf, self._cells = "", 0
         text = doc.find(_T + "text")
         for home in (text.find(_T + "front"), text.find(_T + "body")):
             if home is not None:
@@ -133,8 +137,14 @@ class Text:
 
     def _look(self, el, name: str, look: Char) -> Char:
         """**The outermost link wins**, as in the EPUB, but for a reference inside a name."""
-        if look.cls == "-" or name in ("head", "label"):
-            return Char("", cls="-")
+        if name == "cell":
+            self._cells += 1
+            look = replace(look, cell=(self._cells, el.getparent().index(el)))
+        if look.cls == "-":
+            return look
+        if name in ("head", "label"):
+            return Char("", cls="-", cell=look.cell,
+                        label=name == "label" and el.getparent().tag == _T + "p")
         if name == "ref" and (target := el.get("target") or "").startswith("#"):
             return replace(look, href=target,
                            cls="noteref" if el.get("type") == "note" else "xref")
@@ -197,7 +207,7 @@ def _set(words: str, found: list[Char]) -> list[Char]:
 
 
 def _plain(chars: list[Char]) -> list[Char]:
-    return [Char(c.ch) if c.cls == "-" else c for c in chars]
+    return [replace(c, cls="") if c.cls == "-" else c for c in chars]
 
 
 def _gap(ch: str, out: list[Char | None], i: int) -> Char:

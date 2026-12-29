@@ -1,0 +1,39 @@
+/* The book as Brill set it, one leaf a page. The links' colours are `../epub/epub.css`'s,
+   which `test_pdf_sheet.py` holds them to. The font is the reader's own copy: its licence
+   lets nobody pass it on. */
+@font-face { font-family: Brill; src: local("Brill Roman"), local("Brill-Roman");
+             ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: Brill; font-style: italic;
+             src: local("Brill Italic"), local("Brill-Italic");
+             ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
+@page { size: 612pt 846pt; margin: 0; }
+html { font-family: Brill, serif; font-kerning: normal; font-synthesis: none; }
+body { margin: 0; color: #000; }
+
+a { color: #076b28; text-decoration: none; }
+a.person, a.people { color: #076b28; }
+a.place, a.land { color: #a04200; }
+a.water, a.river { color: #0853a0; }
+a.animal, a.taxon { color: #506400; }
+a.being, a.event, a.sky, a.institution, a.source { color: #8f2496; }
+a.disambig { color: #463b28; }
+a.word { color: #b8104e; }
+a.xref { color: inherit; }
+a.xref, a.ext { text-decoration: underline .4pt; text-underline-offset: 1.5pt; }
+.leaf a.noteref { color: inherit; }
+
+.leaf { position: relative; width: 612pt; height: 846pt; overflow: hidden; break-after: page;
+        break-inside: avoid; }
+.l, .cap, .mark, .leaf img, .rule, .id { position: absolute; }
+.l { white-space: pre; line-height: 1; word-spacing: .06em; }
+.it { font-style: italic; }
+.sc { font-variant-caps: small-caps; }
+.chapter { letter-spacing: .03em; }
+.l b.s { display: inline-block; width: .22em; }
+.cap { display: flex; align-items: center; line-height: 1.22; font-size: 7.4pt; }
+.cap div { width: 100%; text-align: justify; text-align-last: center; }
+.rule { border-top: .5pt solid #000; }
+.mark { width: 74pt; font-size: 7.5pt; line-height: 1.2; }
+.mark a { display: block; margin-bottom: 4pt; color: #7a1f1f; }
+.scan img { inset: 0; width: 612pt; height: 846pt; object-fit: contain; }
+#fit { display: none; }
