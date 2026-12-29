@@ -51,6 +51,11 @@ def _annotation_files(root: Path) -> list[Path]:
 
 
 @listing
+def _translation_files(root: Path) -> list[Path]:
+    return sorted((Path(root) / "edition" / "translations").glob("*.json"))
+
+
+@listing
 def _gt_ocr_files(root: Path) -> list[Path]:
     return sorted(page_files(Path(root) / "gt" / "ocr", ".xml", root))
 
@@ -191,9 +196,7 @@ def _translators(root: str, _key: bytes) -> list[str] | None:
 def translators(root: Path) -> list[str] | None:
     """Who translated this text, by the store's own producer records — what the
     disclaimer names — or None where the text keeps no translation store."""
-    from .. import translation
-    d = Path(root) / translation.DIR
-    return _translators(str(root), stamp(sorted(d.glob("*.json")) if d.is_dir() else []))
+    return _translators(str(root), stamp(_translation_files(root)))
 
 
 def work(root: Path) -> dict:
@@ -547,7 +550,8 @@ def _joined_key(root: Path) -> bytes:
     return b"".join([
         _entity_key(root), _meanings_key(root), _native_key(root),
         _keyed(root, ANNDIR, _annotation_files(root)),
-        _ruled(root, "figure_number", "reference_here"),
+        _ruled(root, "figure_number", "reference_here", "editorial_note"),
+        stamp(_translation_files(root)),
         stamp([Path(root) / CORPUS_HEADER, *_runs_files(root),
                # Another book's too: an entry may show one of its figures.
                *(p for t in workspace_texts(root) for p in _fig_files(t)),
@@ -581,25 +585,25 @@ def _picture_files(root: Path) -> list[Path]:
                      and (p := pictures.source_path(v, root))})
 
 
-@lru_cache(maxsize=2)
-def _epub(root: str, key: bytes, _pictures: bytes, _when: str) -> bytes | str:
+@lru_cache(maxsize=4)
+def _epub(root: str, text: str, key: bytes, _pictures: bytes, _when: str) -> bytes | str:
     """The file, or why it is refused, which is as slow to find out. A tool that is not
     installed is raised, and so looked for again."""
     from ..epub.make import Unequipped, make
     try:
-        return make(Path(root), book=_joined(root, key))[0]
+        return make(Path(root), book=_joined(root, key), text=text)[0]
     except Unequipped:
         raise
     except ValueError as e:
         return str(e)
 
 
-def epub(root: Path) -> bytes:
-    """The text's EPUB (`harness/epub/make.py`), as `tei_book` is: made when first asked
+def epub(root: Path, text: str = "") -> bytes:
+    """The text's EPUB (`harness/epub/make.py`), in the languages `text` names, as `tei_book` is: made when first asked
     for, and again when the book, a picture, the cover or the last commit has moved. A
     ValueError with the reason where it is refused."""
     from ..epub.make import modified
-    got = _epub(str(root), _joined_key(root), stamp(
+    got = _epub(str(root), text, _joined_key(root), stamp(
         [Path(root) / PROJECT_JSON, *_picture_files(root),
          *_maps.CODE]), modified(root))
     if isinstance(got, str):

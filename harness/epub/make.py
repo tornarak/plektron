@@ -11,8 +11,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from .. import layout, tei_book
-from . import package
+from .. import layout, tei_book, tei_english, translation
+from . import back, package
 
 #: For a text in no repository: a fixed date, and never the build's.
 NO_DATE = "1980-01-01T00:00:00Z"
@@ -36,6 +36,17 @@ def modified(root: Path) -> str:
         return NO_DATE
     when = datetime.fromisoformat(ran.stdout.strip()).astimezone(UTC)
     return when.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def texts(root: Path) -> tuple[str, ...]:
+    """The EPUBs a text has, by the languages in each: its English, its own words, and the
+    two together. One that keeps no translation has the one, `""`."""
+    own = layout.lang(root)
+    return ("en", own, f"{own}-en") if translation.has_store(root) else ("",)
+
+
+def file_name(root: Path, text: str = "") -> str:
+    return f"{layout.stem(root)}{f'-{text}' if text else ''}.epub"
 
 
 def address(root: Path) -> str:
@@ -85,20 +96,34 @@ def cover(root: Path) -> bytes | None:
     return package.jpeg(path)
 
 
-def make(root: Path, tick: Callable | None = None,
-         book: tei_book.Book | None = None) -> tuple[bytes, dict, list[dict]]:
-    """`(the EPUB, what is in it, what the join left unsettled)`, of `book` where the caller
-    has joined it already. A ValueError with the reason where it is refused."""
-    root = Path(root)
+def ready(root: Path, texts_: tuple[str, ...]) -> None:
+    """Refuse what can be refused before the book is joined."""
+    if unknown := [t for t in texts_ if t not in texts(root)]:
+        raise ValueError(f"this text has no EPUB in {unknown[0]!r}: it has "
+                         f"{', '.join(filter(None, texts(root))) or 'one, in its own words'}")
     if not layout.epub(root):
         raise ValueError("this text offers no EPUB: its project.json does not say `epub`")
     if package.checker() is None:
         raise Unequipped(NO_CHECKER)
+
+
+def make(root: Path, tick: Callable | None = None,
+         book: tei_book.Book | None = None,
+         text: str | None = None) -> tuple[bytes, dict, list[dict]]:
+    """`(the EPUB, what is in it, what the join left unsettled)`, of `book` where the caller
+    has joined it already, in `text` (the first of `texts`). A ValueError with the reason
+    where it is refused."""
+    root = Path(root)
+    text = texts(root)[0] if text is None else text
+    ready(root, (text,))
     book = book or tei_book.build(root, tick)
     if why := tei_book.errors(book, root):
         raise ValueError(f"the joined book is not conformant TEI: {why[0]}")
-    data = package.build(book.doc, pictures(root), address=address(root),
-                         modified=modified(root), cover=cover(root))
+    doc = tei_english.one(book.doc, text) if text else book.doc
+    by = translation.disclaimer_models(root) if "en" in text.split("-") else None
+    data = package.build(doc, pictures(root), address=address(root), modified=modified(root),
+                         cover=cover(root), text=text, translators=by,
+                         said=back.mentions(book.doc) if text else None)
     if faults := package.check(data):
         raise ValueError("EPUBCheck refuses it:\n" + "\n".join(faults[:20]) + (
             f"\nand {len(faults) - 20} more" if len(faults) > 20 else ""))

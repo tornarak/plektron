@@ -6,6 +6,7 @@ import ast
 import io
 import json
 import re
+import unicodedata
 import zipfile
 from pathlib import Path
 
@@ -18,7 +19,9 @@ from harness.epub import make, package
 from harness.ns import TEI_NS
 from harness.tests import test_epub_back as back
 from harness.tests.test_epub_xhtml import _all, _said
+from harness.tests.test_epub_xhtml import _page as xhtml_page
 from harness.tests.test_tei_book import annotated, listed, native, small  # noqa: F401
+from harness.tests.test_tei_english import FORM, russian  # noqa: F401
 
 WHEN = "2026-12-27T10:00:00Z"
 HEADER = f"""<teiHeader xmlns="{TEI_NS}"><fileDesc><titleStmt>
@@ -471,6 +474,133 @@ def test_a_static_build_that_cannot_check_it_says_so(offered, monkeypatch, tmp_p
     row, = [r for r in build(offered, out, base="/b", jobs=1).rows if "epub" in r["url"]]
     assert row["url"] == "/b/chukchi.epub" and "EPUBCHECK" in row["why"]
     assert not (out / "chukchi.epub").exists()
+
+
+# ---------------------------------------------------------- a text with a translation
+
+
+@pytest.fixture
+def translated(russian: Path) -> Path:  # noqa: F811
+    (russian / "edition" / "toc.json").write_text(json.dumps([
+        {"id": "s1", "level": 1, "number": "1", "title": "Сказка", "title_en": "A Tale",
+         "page_start": 1}], ensure_ascii=False), encoding="utf-8")
+    page = russian / "tei" / "chukchi-1-021.xml"
+    page.write_text(page.read_text(encoding="utf-8").replace(
+        '<pb n="1"/>', '<pb n="1"/><milestone unit="chapter" n="s1"/>'), encoding="utf-8")
+    p = russian / "project.json"
+    p.write_text(json.dumps(json.loads(p.read_text()) | {"epub": True}))
+    from harness.layout import _project
+    _project.cache_clear()
+    return russian
+
+
+def _made(root: Path, text: str) -> zipfile.ZipFile:
+    return zipfile.ZipFile(io.BytesIO(make.make(root, text=text)[0]))
+
+
+def _text_of(z: zipfile.ZipFile) -> str:
+    """What is said on the pages of the book itself."""
+    names = [n for n in z.namelist() if n.endswith(".xhtml") and not re.search(
+        r"/(title|translation|colophon|nav|lexicon|entities|cover|places)", n)]
+    return " ".join(_said(etree.fromstring(z.read(n)).find("{*}body")) for n in names)
+
+
+def test_a_translated_text_has_three(translated, passes):
+    assert make.texts(translated) == ("en", "ru", "ru-en")
+    assert _cli(translated) == 0
+    got = sorted(p.name for p in (translated / "tei").glob("*.epub"))
+    assert got == ["chukchi-en.epub", "chukchi-ru-en.epub", "chukchi-ru.epub"]
+
+
+def test_one_of_them_is_made_by_its_name(translated, passes, tmp_path_factory, capsys):
+    out = tmp_path_factory.mktemp("out") / "a.epub"
+    assert _cli(translated, "--text", "ru", "--out", str(out)) == 0 and out.exists()
+    assert _cli(translated, "--out", str(out)) == 2 and "--text" in capsys.readouterr().err
+    assert _cli(translated, "--text", "de") == 1 and "ru-en" in capsys.readouterr().err
+    assert not list((translated / "tei").glob("*.epub"))
+
+
+def test_each_says_what_it_is_in(translated, passes):
+    langs, ids = {}, set()
+    for text in make.texts(translated):
+        opf = etree.fromstring(_made(translated, text).read("epub/package.opf"))
+        langs[text] = [e.text for e in opf.iter("{*}language")]
+        ids.add(opf.find(".//{*}identifier").text)
+    assert langs == {"en": ["en"], "ru": ["ru"], "ru-en": ["ru", "en"]} and len(ids) == 3
+
+
+def test_the_english_one_has_no_russian_and_the_russian_one_no_english(translated, passes):
+    en, ru = (_text_of(_made(translated, t)) for t in ("en", "ru"))
+    assert "He went home. He slept." in en and "Translator’s note:" in en
+    assert not re.search("[\u0400-\u04ff]", en.replace(FORM, ""))
+    assert unicodedata.normalize("NFD", "Онъ пошелъ домой.") in ru
+    assert not re.search("He |Tr|Koryak", ru)
+
+
+def test_each_says_the_same_pages_name_a_thing(translated, passes):
+    """The book names it in its own words, whether or not the English is marked with it."""
+    from harness.tests.test_tei_english import _translate
+    _translate(translated, "1-021", [
+        "There lived a Koryak¹.", f"{FORM}, “strength”.", None, "He went", "Proceedings."])
+    for text in make.texts(translated):
+        page = etree.fromstring(_made(translated, text).read("epub/entities-people.xhtml"))
+        assert "Pages: 1" in _said(page), text
+
+
+def test_the_english_is_under_the_russian(translated, passes):
+    z = _made(translated, "ru-en")
+    page = next(d for n in z.namelist() if n.endswith(".xhtml")
+                and "Онъ" in _said(d := etree.fromstring(z.read(n))))
+    p = next(p for p in page.iter("{*}p") if _said(p).startswith("Онъ"))
+    under = [p.getnext(), p.getnext().getnext()]
+    assert [(e.get("class"), e.get("lang"), _said(e)) for e in under] == [
+        ("english", "en", "He went home."), ("english", "en", "He slept.")]
+    note = next(p for p in page.iter("{*}p") if p.get("class") == "inote")
+    assert _said(note).startswith("Translator’s note:")
+    assert note.getprevious().get("class") == "english"
+
+
+def test_the_two_with_english_say_who_made_it_in_the_sites_words(translated, passes):
+    from harness.translation import disclaimer_models
+    from harness.web.edition import templates
+    names = [*disclaimer_models(translated), "Another", "A third"]
+    macro = templates.env.get_template("edition/_translation_note.html").module.disclaimer
+    site = etree.fromstring(str(macro(names)).replace("'", '"'))
+    assert _said(package._translated(names, "https://a.example/").el.find(
+        f"{{{TEI_NS}}}p")) == _said(site)
+    has = {t: "epub/translation.xhtml" in _made(translated, t).namelist()
+           for t in make.texts(translated)}
+    assert has == {"en": True, "ru": False, "ru-en": True}
+
+
+def test_a_block_with_no_english_is_marked_in_the_english_one(translated, passes):
+    from harness.tests.test_tei_english import _translate
+    _translate(translated, "1-022", ["home.", None])
+    en, ru = (_text_of(_made(translated, t)) for t in ("en", "ru"))
+    said = unicodedata.normalize("NFD", "Конецъ.")
+    assert f"[Not translated] {said}" in en and "Not translated" not in ru and said in ru
+
+
+def test_a_line_number_of_the_print_ends_no_line():
+    page = xhtml_page('<p>one <lb n="5"/>two<lb/>three</p>')
+    assert len(_all(page, "//h:p//h:br")) == 1
+
+
+@needs_checker
+def test_epubcheck_passes_all_three(translated, monkeypatch):
+    monkeypatch.setattr(make, "address", lambda root: "https://plectrum.example/a/b")
+    for text in make.texts(translated):
+        _made(translated, text)
+
+
+def test_the_site_offers_all_three(translated, passes):
+    site = _site(translated)
+    front = site.get("/edition/").text
+    for text, words in (("en", "in English"), ("ru", "in Russian"),
+                        ("ru-en", "in Russian, with the English")):
+        assert f"/edition/chukchi-{text}.epub" in front and f"EPUB {words}<" in front
+        assert site.get(f"/edition/chukchi-{text}.epub").status_code == 200
+    assert site.get("/edition/chukchi.epub").status_code == 404
 
 
 def test_the_back_half_reads_no_store():

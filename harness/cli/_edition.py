@@ -72,7 +72,11 @@ def register(cli):
                "notices, the encyclopedia, the lexicon and an index of places. Only a text "
                "whose project.json says `epub`. EPUBCheck is the gate: a file it faults is "
                "not written, nor is one where it is not installed, and either exits 1")
-    opt(p, "--out", metavar="FILE", help="where to write it [tei/STEM.epub]")
+    opt(p, "--text", metavar="LANG",
+        help="one of the files a translated text has: `en`, its English; its own language, "
+             "`ru`; or `ru-en`, each paragraph with its English under it [all of them]")
+    opt(p, "--out", metavar="FILE",
+        help="where to write it [tei/STEM.epub, or tei/STEM-LANG.epub for each]")
 
     p = action(g, "runs", run_runs, pageable=False,
                help="the page-runs the reading view serves as one document "
@@ -182,23 +186,33 @@ def run_build(a) -> int:
 def run_epub(a) -> int:
     from pathlib import Path
 
+    from .. import tei_book
     from ..atomic import write_atomic
-    from ..epub import package
-    from ..epub.make import make
-    from ..layout import stem
-    path = Path(a.out) if a.out else a.root / "tei" / f"{stem(a.root)}.epub"
+    from ..epub import make, package
+    texts = make.texts(a.root) if a.text is None else (a.text,)
+    if a.out and len(texts) > 1:
+        print(f"--out names one file, and this text has {len(texts)}: say which with "
+              f"--text ({', '.join(texts)})", file=sys.stderr)
+        return 2
+    rows, left = [], []
     try:
+        make.ready(a.root, texts)
         with progress("making") as tick:
-            data, counts, left = make(a.root, tick)
+            book = tei_book.build(a.root, tick)
+        for text in texts:
+            data, counts, left = make.make(a.root, book=book, text=text)
+            path = Path(a.out) if a.out else a.root / "tei" / make.file_name(a.root, text)
+            write_atomic(path, data)
+            rows.append({"file": str(path), **counts})
     except ValueError as e:
         print(e, file=sys.stderr)
         return 1
-    write_atomic(path, data)
-    out(a, {"file": str(path), **counts}, name="epub")
+    for row in rows:
+        out(a, row, name="epub")
     if left:
         out(a, left, name="left", heading=True)
-    if counts["megabytes"] > package.MEANT:
-        print(f"{counts['megabytes']} MB, and it is meant to stay under {package.MEANT}: "
+    if (most := max(r["megabytes"] for r in rows)) > package.MEANT:
+        print(f"{most} MB, and it is meant to stay under {package.MEANT}: "
               "`SIDE`, `ENTRY_SIDE` and `QUALITY` in harness/epub/package.py set the "
               "pictures' size", file=sys.stderr)
     return 0

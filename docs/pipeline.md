@@ -358,7 +358,8 @@ dictionary. `docs/multitext.md`, "The English translation", owns the design.
 **reading view** is the other surface: `harness edition serve` renders `tei/` in two
 columns with the entities, notes and scan crops beside it, and `harness edition build`
 writes the same routes out as a static site. The **EPUB**, `harness edition epub`, is
-made from the joined document and served as `/STEM.epub`; print is TBD.
+made from the joined document and served as `/STEM.epub`, or as `/STEM-en.epub`,
+`/STEM-ru.epub` and `/STEM-ru-en.epub`; print is TBD.
 
 What the join does (`harness/tei_book.py`):
 
@@ -384,14 +385,28 @@ What the join does (`harness/tei_book.py`):
   card says of it, each part at its own rank (`harness/word_cards.py`).
 - **The editor's notices and supplements stand in `<back>`**, each once and whole; the
   division, page or record one attaches to points at it (`@ana`). Ratified ones only, as on
-  the site. Nothing of the editor's is set inside Bogoras's text.
+  the site.
+- **A translation stands beside what it translates** (`harness/tei_english.py`): in each
+  paragraph, heading, note and cell, after its own words, a `<seg type="translation"
+  xml:lang="en" resp="#llm">` for each paragraph of the English. A paragraph the page turn
+  cut is one in both, an `<anchor type="turn">` saying where in the English. Its names and
+  native words point where the book's own do. A block with none has `@rend="untranslated"`
+  and is listed.
+- **A short note stands in the block it is on**, saying whose it is: `<note
+  type="translator" resp="#llm">` in the English, and the editor's, `type="editorial"
+  resp="#ed"`, approved ones only.
 
-Not in it: the *Materials*' English, and what a word means in another book.
+Not in it: what a word means in another book.
 
 What the EPUB does with it (`harness/epub/`), for a text whose `project.json` says `epub`:
 
 - **It is made of the joined document**, the picture files it names and the cover, and of
   no store: what the EPUB should say goes in the TEI first.
+- **A text that keeps a translation has three** (`make.texts`): its English, its own words,
+  and the two together. Each is a copy of the one joined book with a language taken out, or
+  neither (`tei_english.one`), so they say the same thing. Which pages name a thing is the
+  book's own words' to say in all three. In the English one a misprint is noted only on a
+  native word, since the English was made from the correction.
 - **EPUBCheck is the gate.** A file it faults is not written, and none is where it is not
   installed: `$EPUBCHECK` names its jar, which needs Java, or `epubcheck` is on the path.
 - **Nothing is lost in silence.** An element with no rule is refused by name, and so are a

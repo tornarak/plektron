@@ -391,7 +391,7 @@ def index(request: Request):
     by = ", ".join(x for x in (work["author"], work["date"]) if x)
     desc = (f"{work['title']}{f' ({by})' if by else ''}"
             f"{f': {work['subtitle']}' if work['subtitle'] else ''}. {here}.")
-    from ..epub import package
+    from ..epub import make, package
     text = bool(generated) and (root / CORPUS_HEADER).exists()
     cover = declared(root, _base(request))
     return templates.TemplateResponse(
@@ -401,8 +401,9 @@ def index(request: Request):
              rows=_outline(request), cover=cover,
              tei=f"{_base(request)}/{layout.stem(root)}.xml" if text else "",
              # No link where the file could not be checked, and so could not be made.
-             epub=(f"{_base(request)}/{layout.stem(root)}.epub"
-                   if text and layout.epub(root) and package.checker() else ""),
+             epubs=([(f"{_base(request)}/{make.file_name(root, t)}", _epub_name(t))
+                     for t in make.texts(root)]
+                    if text and layout.epub(root) and package.checker() else []),
              meta={"title": work["title"], "kind": "book", "description": desc,
                    "image": preview(root)}),
     )
@@ -422,15 +423,24 @@ def tei_book(request: Request, name: str):
         "Content-Disposition": f'attachment; filename="{name}.xml"'})
 
 
+def _epub_name(text: str) -> str:
+    """What a reader is told is in an EPUB: `in English`, `in Russian, with the English`."""
+    own, _, beside = text.partition("-")
+    return ((f" in {langs.name(own)}" if own else "")
+            + (f", with the {langs.name(beside)}" if beside else ""))
+
+
 @router.get("/{name}.epub")
 def epub(request: Request, name: str):
     """The whole book as an EPUB, where the text offers one."""
     root = _root(request)
-    if (name != layout.stem(root) or not layout.epub(root)
+    from ..epub import make
+    have = {make.file_name(root, t): t for t in make.texts(root)}
+    if (f"{name}.epub" not in have or not layout.epub(root)
             or not (root / CORPUS_HEADER).exists()):
         raise HTTPException(404, f"no {name}.epub here")
     try:
-        body = stores.epub(root)
+        body = stores.epub(root, have[f"{name}.epub"])
     except ValueError as e:
         raise HTTPException(500, str(e)) from None
     return Response(body, media_type="application/epub+zip", headers={

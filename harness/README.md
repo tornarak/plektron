@@ -486,6 +486,10 @@ block of any book, after words of it or of its English, laid in when the page is
 ranked as the rulings are. One whose words are gone sets at the block's end, and `ruling
 check` lists it (`lost`). `ruling note` writes one.
 
+**`english_text.py`** — a block's English cut into its pieces: its names, native words,
+note marks and short notes. The reading view and the joined book each set what it gives,
+so neither reads the marks for itself.
+
 **`tei_html.py`** — `tei/`'s pages to HTML, for the reading view. The apparatus is
 rendered rather than tidied away: an unratified rank is marked and an editorial
 comment becomes a flag, because a page with an open question must not look
@@ -831,17 +835,22 @@ figure. `Targets` holds a text's lookups; `of` fills them off the stores and
 `web/stores.targets` off the server's caches. The reading view makes a URL of the answer and
 `tei_book` a `@target`, so the two cannot part.
 
+**`tei_english.py`** — the English and the short notes in the joined book, beside each
+block (`docs/pipeline.md`); and `one`, a copy of the book in one of its languages, or in
+both, which the EPUBs are made of.
+
 **`tei_book.py`** — the pages joined into one TEI document (`tei book`; the site's
 `/STEM.xml`): page turns closed, the Contents' divisions, ids and targets, the printed lists,
 entity records, the lexicon, the editor's annotations.
 It decides nothing: where two pages do not meet it leaves them and says so in
 `Book.problems`. Never read back.
 
-**`epub/`** — the joined book as an EPUB (`edition epub`; the site's `/STEM.epub`).
+**`epub/`** — the joined book as an EPUB (`edition epub`; the site's `/STEM.epub`, or three for a translated text).
 `xhtml.py` cuts it into parts and sets each as XHTML, `back.py` makes the entries, the
 lexicon and the place index, and `package.py` the contents, the file and EPUBCheck's
 verdict. **Those three are given the document and import no store** (`test_epub.py`);
-`make.py` alone knows the text's folder, and finds the pictures, the maps, the cover and the date.
+`make.py` alone knows the text's folder: which EPUBs it has (`texts`), and the pictures, the
+maps, the cover and the date.
 
 **`word_cards.py`** — what a native word's card says, off the dictionary's rows: the site's
 card and `tei_book`'s lexicon entry are one reading.

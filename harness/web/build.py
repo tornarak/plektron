@@ -49,7 +49,7 @@ from lxml import html as LH
 from .. import addresses, apparatus, layout, parallel, rulings_db
 from ..annotations import ANNOTATION_CLASSES
 from ..entities import ENTITY_CLASSES
-from ..epub import package
+from ..epub import make, package
 from ..epub.make import NO_CHECKER
 from . import STATIC, cache, stores
 
@@ -317,7 +317,8 @@ def build(root: Path, out: Path, base: str = "",
         # The index shows no link to an EPUB that cannot be checked, so nothing above asks
         # for it, and a site built without one would pass for whole.
         if layout.epub(root) and stores.readable(root) and package.checker() is None:
-            site.refuse(f"{base}/{layout.stem(root)}.epub", NO_CHECKER)
+            for text in make.texts(root):
+                site.refuse(f"{base}/{make.file_name(root, text)}", NO_CHECKER)
     return site
 
 

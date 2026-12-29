@@ -61,7 +61,7 @@
     if work.author and work.date %}, {% endif %}{{ work.date }}</p>{% endif %}
   {# The text's one declared picture (`project.json` `image`), the landing's. #}
   {% if cover %}{{ pic.picture(cover, cover.caption or work.title, 'index-cover') }}{% endif %}
-  {% if epub %}<p class='download'><a href='{{ epub }}' download>Download the edition as an EPUB</a></p>{% endif %}
+  {% for href, words in epubs %}<p class='download'><a href='{{ href }}' download>Download the edition as an EPUB{{ words }}</a></p>{% endfor %}
   {% if tei %}<p class='download'><a href='{{ tei }}' download>Download the text as TEI XML</a></p>{% endif %}
 </div>
 {{ tr.disclaimer(translators) }}

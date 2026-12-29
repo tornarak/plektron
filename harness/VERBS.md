@@ -2210,8 +2210,8 @@ What each part of a page is made from. How a rule came to be as it is, with what
 ```
 
 ### tei book
-**Does** joins the text's pages into one TEI document. A paragraph, quotation or list the page turn cut is whole, with the page mark where the page turned; the Contents nests the divisions; the printed List of Illustrations, Authorities Quoted and alphabet key stand on their own leaves; every page, note, picture, plate and text has an id and each reference names the one it points at (`harness/targets.py`, the reading view's own resolver); each entity named has its record, each native word its lexicon entry, and the editor's ratified notices and supplements stand at the back, what they attach to pointing at them.
-**Reads** `tei/`, `edition/toc.json`, `edition/runs.json`, `edition/loi.json`, `edition/authorities.json`, `edition/alphabet.json`, `edition/entities/`, `edition/annotations/`, the rulings, `gt/fig/`, `gt/zones/`.
+**Does** joins the text's pages into one TEI document. A paragraph, quotation or list the page turn cut is whole, with the page mark where the page turned; the Contents nests the divisions; the printed List of Illustrations, Authorities Quoted and alphabet key stand on their own leaves; every page, note, picture, plate and text has an id and each reference names the one it points at (`harness/targets.py`, the reading view's own resolver); each entity named has its record, each native word its lexicon entry, and the editor's ratified notices and supplements stand at the back, what they attach to pointing at them. A text's English stands beside each block it translates (`harness/tei_english.py`), and `translated` counts them; a block that has none is listed.
+**Reads** `tei/`, `edition/translations/`, `edition/toc.json`, `edition/runs.json`, `edition/loi.json`, `edition/authorities.json`, `edition/alphabet.json`, `edition/entities/`, `edition/annotations/`, the rulings, `gt/fig/`, `gt/zones/`.
 **Writes** `tei/book.xml`, or `--out`. Derived, so there is no `--commit`.
 **Exit** 1 where the result is not conformant TEI, which writes nothing, or the text has no header. What was left as the pages have it is listed under `left` and fails nothing.
 **Note** the site serves the same document as `/STEM.xml`, made on request.
@@ -2381,14 +2381,15 @@ OUT            the directory to write the site into
 ```
 
 ### edition epub
-**Does** makes the text's EPUB out of the joined book (`tei book`), and out of nothing else but its picture files and its cover: a file a chapter, each with its footnotes; the contents as the book nests them and its printed page numbers; the editor's notices and supplements where they attach, and whole at the back, a file each; an entry for each thing and each native word the text names, with the pages that name it and the picture and map its card shows on the site; an index of places.
+**Does** makes the text's EPUB out of the joined book (`tei book`), and out of nothing else but its picture files and its cover: a file a chapter, each with its footnotes; the contents as the book nests them and its printed page numbers; the editor's notices and supplements where they attach, and whole at the back, a file each; an entry for each thing and each native word the text names, with the pages that name it and the picture and map its card shows on the site; an index of places. **A text that keeps a translation has three**: `en`, its English, where a block with nothing to translate stands as printed; its own language, `ru`; and `ru-en`, each paragraph, heading, note and cell with its English under it. The two with English open with the site's notice of who translated it. Entries, the word list and the editor's notes are in English in all three.
 **Reads** what `tei book` reads, `scans/fig-crops/`, `edition/fig-img/`, `edition/images/` (the text's and the workspace's), `edition/entity-images.json`, `edition/geo/`, the workspace's `cache/commons/` (`tools/entity_images.py --keep` fills it), `project.json` and the cover it names.
-**Writes** `tei/STEM.epub`, or `--out`. Derived, so there is no `--commit`.
-**Exit** 1 where nothing is written: the text's `project.json` does not say `epub`, EPUBCheck finds an error or is not installed (`$EPUBCHECK`, its jar, or `epubcheck` on the path), a picture is not there, the maps cannot be painted (Node, a Chromium), an element has no rule, or the joined book is not TEI. The reason is on stderr.
-**Note** `left` lists what the join left unsettled, as `tei book` does, and refuses nothing; nor does a file over the 50 MB it is meant to stay under, which stderr says.
+**Writes** `tei/STEM.epub`, or `tei/STEM-LANG.epub` for each of three, or `--out`. Derived, so there is no `--commit`.
+**Exit** 1 where nothing is written: the text's `project.json` does not say `epub`, it has none in `--text`, EPUBCheck finds an error or is not installed (`$EPUBCHECK`, its jar, or `epubcheck` on the path), a picture is not there, the maps cannot be painted (Node, a Chromium), an element has no rule, or the joined book is not TEI. The reason is on stderr. 2 where `--out` would name three files.
+**Note** `left` lists what the join left unsettled, a block with no English among it, as `tei book` does, and refuses nothing; nor does a file over the 50 MB it is meant to stay under, which stderr says.
 **Note** two builds of the same stores at one commit are the same bytes. The date in the file is the last commit's, and a ruling is in no commit.
 ```
---out FILE   where to write it [tei/STEM.epub]
+--text LANG  one of the three: en, ru or ru-en [all of them]
+--out FILE   where to write it [tei/STEM.epub, or tei/STEM-LANG.epub for each]
 --root --json --toon --pager
 ```
 

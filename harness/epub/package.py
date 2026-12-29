@@ -70,8 +70,13 @@ def _own_page(kind: str, title: str, *kids) -> Part:
     return Part(f"{kind}.xhtml", title, div, kind)
 
 
-def about(doc) -> dict:
-    """What the header says the book is."""
+#: What an edition's subtitle says of its translation, and the text without one does not.
+_WITH = ", with a translation into English"
+
+
+def about(doc, text: str = "") -> dict:
+    """What the header says the book is. `text` is which of its languages the file holds
+    (`make.texts`): the English goes by the short title the site heads it with."""
     head = doc.find(f"{_T}teiHeader")
     at = lambda path: head.find("/".join(_T + p for p in path.split("/")))
     titles = {t.get("type") or "main": _words(t)
@@ -83,8 +88,14 @@ def about(doc) -> dict:
     imprint = print_.find(f".//{_T}imprint") if print_ is not None else None
     series = print_.find(f"{_T}series") if print_ is not None else None
     licences = list(head.iter(_T + "licence"))
+    main, short = titles.get("main", ""), titles.get("short", "")
+    own, both = doc.find(f"{_T}text").get(XML_LANG) or "en", "-" in text
+    names = [short, main] if text == "en" else [main, short] if both else [main]
+    sub = titles.get("sub", "")
     return {
-        "title": titles.get("main", ""), "sub": titles.get("sub", ""),
+        "title": " / ".join(filter(None, names)) if both else names[0] or main,
+        "names": list(filter(None, names)) or [main], "printed": main,
+        "sub": sub.removesuffix(_WITH) if text and text != "en" and not both else sub,
         "author": _words(author),
         "filed": (f"{_words(surname)}, {_words(forename)}"
                   if surname is not None and forename is not None else _words(author)),
@@ -99,7 +110,9 @@ def about(doc) -> dict:
         "rights": "; ".join(
             f"{_words(li.find(f'.//{_T}hi'))} ({li.get('target')})" for li in licences),
         "availability": at("fileDesc/publicationStmt/availability"),
-        "lang": doc.find(f"{_T}text").get(XML_LANG) or "en",
+        "langs": [own, "en"] if both else [own],
+        "tongue": next((t.get(XML_LANG) for t in head.iterfind(
+            f"{_T}fileDesc/{_T}titleStmt/{_T}title[@type='main']")), None) or own,
     }
 
 
@@ -108,12 +121,29 @@ def _title_page(book: dict, address: str) -> Part:
     online = _make("p", rend="address")
     online.append(_make("ref", address, target=address))
     page = _own_page(
-        "title", book["title"], *say("sub", book["sub"]), *say("author", book["author"]),
+        "title", book["names"][0], *say("also", " ".join(book["names"][1:])),
+        *say("sub", book["sub"]), *say("author", book["author"]),
         *say("editor", book["editor"] and f"Edited by {book['editor']}"),
         *say("series", book["series"]), *say("imprint", book["imprint"]),
         *say("publisher", book["publisher"]), online)
     page.title = "Title page"
+    if book["langs"][0] != "en" or len(book["names"]) > 1:      # each name in its language
+        page.el.find(_T + "head").set(XML_LANG, book["langs"][0])
+        for also in page.el.iterfind(f"{_T}p[@rend='also']"):
+            also.set(XML_LANG, "en" if book["langs"][0] != "en" else book["tongue"])
     return page
+
+
+def _translated(names: list[str], address: str) -> Part:
+    """Who put the book into English, in the words the site says it in."""
+    *most, last = names
+    p = _make("p", "This translation was done by " + (
+        f"{', '.join(most)} and {last}" if most else last)
+        + " and orchestrated by an individual with no working knowledge of Russian or "
+          "Chukchi. Please consult ")
+    p.append(_make("ref", "the original scan", target=address))
+    p[0].tail = " if anything looks off!"
+    return _own_page("translation", "The translation", p)
 
 
 def _colophon(book: dict, address: str, modified: str) -> Part:
@@ -154,16 +184,23 @@ def _cover_page(title: str) -> bytes:
 # ------------------------------------------------------------------- the contents, pages
 
 
+def _tongue(places: xhtml.Places) -> str:
+    """The attributes of the book's own words on a page that is in English."""
+    return "" if places.lang == "en" else f' lang="{places.lang}" xml:lang="{places.lang}"'
+
+
 def _nested(contents, places: xhtml.Places) -> dict[str, tuple[str, str]]:
     """`{a part's id: (the Contents' name for it, what it nests under it)}`, the second as
     a nav list."""
+    tongue = _tongue(places)
+
     def rows(lst) -> str:
         out = ""
         for item in lst.iterfind(_T + "item"):
             ref, sub = item.find(_T + "ref"), item.find(_T + "list")
             target = ref.get("target") if ref is not None else None
             words = escape(" ".join(plain(ref if ref is not None else item).split()))
-            link = (f'<a href="{places.href(target, "nav.xhtml")}">{words}</a>' if target
+            link = (f'<a{tongue} href="{places.href(target, "nav.xhtml")}">{words}</a>' if target
                     else f"<span>{words}</span>")
             under = rows(sub) if sub is not None else ""
             if target or under:           # a heading with nothing to open or to hold is none
@@ -189,7 +226,7 @@ def _nav(parts: list[Part], places: xhtml.Places, title: str, cover: bool) -> by
     rows, group = [], {}
     for part in parts:
         named, nested = under.get(part.el.get(XML_ID) or "", (part.title, ""))
-        link = f'<a href="{part.name}">{escape(named)}</a>'
+        link = f'<a{"" if part.lang else _tongue(places)} href="{part.name}">{escape(named)}</a>'
         if under_one := _GROUPS.get(part.kind):       # one entry, its files under it
             if under_one not in group:
                 group[under_one] = len(rows)
@@ -220,10 +257,10 @@ def _nav(parts: list[Part], places: xhtml.Places, title: str, cover: bool) -> by
 
 
 def _opf(book: dict, spine: list[str], files: list[str], address: str, modified: str,
-         paged: bool) -> bytes:
+         paged: bool, text: str = "") -> bytes:
     e = lambda s: escape(s, quote=False)
-    ident = uuid.uuid5(uuid.NAMESPACE_URL, address)
-    printed = ". ".join(filter(None, (book["title"], book["series"], book["imprint"])))
+    ident = uuid.uuid5(uuid.NAMESPACE_URL, address + (f"#{text}" if text else ""))
+    printed = ". ".join(filter(None, (book["printed"], book["series"], book["imprint"])))
     meta = [
         f'<dc:identifier id="id">urn:uuid:{ident}</dc:identifier>',
         f'<dc:title id="title">{e(book["title"])}</dc:title>',
@@ -231,7 +268,7 @@ def _opf(book: dict, spine: list[str], files: list[str], address: str, modified:
     if book["sub"]:
         meta += [f'<dc:title id="sub">{e(book["sub"])}</dc:title>',
                  '<meta refines="#sub" property="title-type">subtitle</meta>']
-    meta.append(f'<dc:language>{e(book["lang"])}</dc:language>')
+    meta += [f"<dc:language>{e(x)}</dc:language>" for x in book["langs"]]
     if book["author"]:
         meta += [f'<dc:creator id="author">{e(book["author"])}</dc:creator>',
                  '<meta refines="#author" property="role" scheme="marc:relators">aut</meta>',
@@ -303,20 +340,29 @@ def _pictures(parts: list[Part],
 
 
 def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, modified: str,
-          cover: bytes | None = None) -> bytes:
+          cover: bytes | None = None, text: str = "",
+          translators: list[str] | None = None,
+          said: dict[str, list[str]] | None = None) -> bytes:
     """The EPUB of a joined book, as bytes. `pictures` gives the file a `<graphic>`'s address
     names; `address` is where the text is published, which its identifier is made of;
-    `modified` is `CCYY-MM-DDThh:mm:ssZ`; `cover` is a JPEG. `doc` is left as it was."""
+    `modified` is `CCYY-MM-DDThh:mm:ssZ`; `cover` is a JPEG. `text` is the languages of the book `doc` holds, where
+    it has a translation, `translators` who made that, and `said` the leaves of the book that name each
+    thing (`back.mentions`), which its English need not. `doc` is left as it was."""
     doc = copy.deepcopy(doc)
-    book = about(doc)
+    book = about(doc, text)
     parts = xhtml.split(doc)
     for part in parts:
         back.place_annotations(part, doc)
-    said, names = back.mentions(doc), xhtml.leaf_names(doc)
+    said = back.mentions(doc) if said is None else said
+    names = xhtml.leaf_names(doc)
     index = back.place_index(doc, said, names)
-    parts = [_title_page(book, address), *parts, *back.entity_parts(doc, said, names),
+    said_by = [_translated(translators, address)] if translators else []
+    own = {id(p) for p in parts if p.kind not in ("notice", "supplement")}
+    parts = [_title_page(book, address), *said_by, *parts, *back.entity_parts(doc, said, names),
              *back.lexicon_parts(doc, said, names), *([index] if index else []),
              _colophon(book, address, modified)]
+    for p in parts:
+        p.lang = "" if id(p) in own else "en"
     places = xhtml.Places(parts, doc)
     files = {p.name: etree.tostring(xhtml.render(p, places), encoding="utf-8",
                                     xml_declaration=True, doctype="<!DOCTYPE html>")
@@ -333,7 +379,7 @@ def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, mod
     files["fonts/ofl.txt"] = (_HERE / "fonts" / "OFL.txt").read_bytes()
     files |= _pictures(parts, pictures)
     paged = any(pb.get("n") for p in parts for pb in p.el.iter(_T + "pb"))
-    opf = _opf(book, spine, list(files), address, modified, paged)
+    opf = _opf(book, spine, list(files), address, modified, paged, text)
     return _zip({"META-INF/container.xml": _CONTAINER, "epub/package.opf": opf,
                  **{f"epub/{name}": data for name, data in files.items()}})
 
