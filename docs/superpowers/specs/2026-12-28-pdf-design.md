@@ -32,21 +32,24 @@ about try to replicate the original here".
   line stands. Each of its lines is found in its page's TEI, letter for letter, leaving out
   spaces and line-end hyphens, and takes its links from there.
 - **A line that is not found stops the build, by name.** The two are one text by two roads,
-  so a difference is a fault in one of them. Tried on the whole book, a first rough match
-  found 27,605 of 28,552 lines. Those left looked mostly like footnotes, whose number the TEI
-  keeps apart, and chapter headings. All those on the trial's six text pages were found.
+  so a difference is a fault in one of them. Tried on the whole book, 30,051 lines: all were
+  found but folios, running heads, sheet marks, 862 footnotes whose number the TEI keeps apart
+  (and 9 with one inside), and 37 others, each with its cause: headings set in capitals, words
+  split over a page turn, and one note run over from the page before. The rules cover them all.
 - **Lines are straightened, not traced**: margins and indents are drawn together and the lines
   of a paragraph evenly spaced, so a crooked scan does not make a crooked page.
 - **Each line is spaced out to its printed width.** Where it will not fit, its letters are
-  drawn together slightly, and the build lists those lines. None of the trial's 184 full lines
-  needs it.
-- **Type sizes** are 13.6 pt for the text, 11 for tables and 9.5 for notes, and the lines stand
+  drawn together slightly, and the build lists those lines. Of about 24,000 in the book 61 need
+  it, most of them on 2-038, before its smaller type is allowed for.
+- **Type sizes** are 13.6 pt for the text, 11 for tables and 9.5 for notes, and smaller where
+  Brill set a page smaller (2-038). The lines stand
   4.5% further apart than the original's. Closer, the dot under `g̣` hangs over the next line's
   letters and reads as theirs. It is not moved by hand: a word copied out would lose it.
 - **Small capitals and italics follow rules**, since the text does not record them: a run-in
   heading by its level (`keying_spec.md` §2.13), a figure's letters (Fig. 32, *a*), and a
   species' Latin name, where the link is to a `taxon:` by one of its Latin spellings. That
-  catches 67 names, and 7 more once three spellings are marked `la` in their entries.
+  catches 69 names, and 7 more once two spellings are marked `la` in their entries and a third
+  is moved to this book's own list, the only one the TEI carries.
 - **Leaves with no text in the store** (covers, title pages, the printed Contents, the map) are
   shown as scans. Plates are set: their pictures, captions and headings.
 - **Chromium prints it**, as it does the maps, and PyMuPDF adds page numbers, bookmarks from the
