@@ -117,6 +117,23 @@ def test_a_word_is_found_by_its_width_where_the_gaps_do_not_tell():
     assert [abs(a - b) < 6 for (a, _), b in zip(got, [at[0], *at[2:]], strict=True)] == [True] * 4
 
 
+def test_a_paragraph_the_page_runs_on_is_opened_where_its_first_words_are(book):
+    x = filed(book, "went there with them", "a new paragraph opens further on", M, kind="layout",
+              reads="¶ man heard it")
+    with pytest.raises(I.IssueError, match="only the editor"):
+        I.accept(book, x["id"], M)
+    was = page(book).count("<p")
+    got = I.accept(book, x["id"], "ed")
+    assert got["issue"]["state"] == "fixed" and got["pages"] == ["1-021"]
+    assert page(book).count("<p") == was + 1 and "and the</p>" in page(book).replace("\n", "")
+    again = filed(book, "man heard it", "again", kind="layout", reads="¶ man heard it")
+    with pytest.raises(I.IssueError, match="opens a paragraph already"):
+        I.accept(book, again["id"], "ed")
+    for reads, why in (("¶ dog barked", "does not begin a line"), ("wider", "only a paragraph")):
+        with pytest.raises(I.IssueError, match=why):
+            I.accept(book, again["id"], "ed", reads=reads)
+
+
 @pytest.mark.parametrize("kw,why", [
     ({"words": "no such words"}, "does not say"),
     ({"words": "—"}, "at least one word"),

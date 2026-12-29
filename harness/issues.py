@@ -31,6 +31,10 @@ from . import rulings_db as db
 from .parallel import ptrack
 from .refs import norm_ref
 
+#: Begins what a `layout` issue should read where a paragraph opens and the page opens none:
+#: the words after it are the new paragraph's first.
+OPENS = "¶"
+
 OPEN, YOURS, FIXED, DISMISSED = STATES = ("open", "yours", "fixed", "dismissed")
 #: What an issue may be on. `words` and `page` name a page; `figure` a box, `2-026/001`;
 #: `entry` and `annotation` a `class:slug`; `word` a form's lexicon card; `english` a block,
@@ -642,6 +646,48 @@ def _english(root: Path, x: dict, reads: str, by: str, commit: bool) -> set[str]
     return set()                                    # no page is built from the English
 
 
+def _layout(root: Path, x: dict, reads: str, by: str, commit: bool) -> set[str]:
+    """A paragraph the page runs on from the one before: its zone is cut above its first
+    line, midway to the line before, and the lower part is a paragraph of its own."""
+    from . import zones
+    from .doubts import page_line
+    from .lines import line_boxes
+    from .zones_config import load_config
+    if by != "ed":
+        raise IssueError("only the editor changes the zones of a page")
+    if not reads.startswith(OPENS):
+        raise IssueError(f"of the layout, only a paragraph is opened from here: `{OPENS} ` and "
+                         "its first words. Anything else, mend it, then mark it fixed")
+    first = _line(reads.removeprefix(OPENS))
+    at = find(root, x["ref"], first, x["before"], x["after"])
+    if at is None or not isinstance(at.index, int):
+        raise IssueError(f"{x['ref']} does not say {first!r} in its text")
+    printed = letters(page_line(at.ref, at.index, root).get("text") or "")
+    if not printed.startswith(letters(first)[:len(printed)]):
+        raise IssueError(f"{first!r} does not begin a line of {at.ref}")
+    if not zones.has_zones(at.ref, root):
+        raise IssueError(f"{at.ref} has no zones of the editor's: open it in `zones edit`")
+    boxes, kept = line_boxes(at.ref, root), zones.read_zones(at.ref, root)
+    top, foot = boxes[at.index]
+    here = next((z for z in kept if z["y0"] <= (top + foot) / 2 < z["y1"]), None)
+    if here is None or here["label"] not in ("MainZone-P", "MainZone-Continued"):
+        raise IssueError(f"{first!r} is in no paragraph of {at.ref}")
+    over = [b for n, b in boxes.items() if n != at.index
+            and here["y0"] <= sum(b) / 2 < (top + foot) / 2]
+    if over:
+        cut = round((max(b for _, b in over) + top) / 2)
+        now = [{**here, "y1": cut}, {**here, "label": "MainZone-P", "y0": cut, "id": ""}]
+    elif here["label"] == "MainZone-P":
+        raise IssueError(f"{first!r} opens a paragraph already")
+    else:                               # the first of a zone said to run on, below a picture
+        now = [{**here, "label": "MainZone-P"}]
+    if commit:
+        zones.save_zones(at.ref, [z for z in kept if z is not here] + now, root)
+        # What is said of how the page opens is of its zones as they are (`data/opens.json`).
+        zones.measure_opens(at.ref, root, load_config(root))
+    return _beside(root, at.ref)
+
+
 def _beside(root: Path, ref: str) -> set[str]:
     """The page and the text pages either side: a word or a paragraph may run over."""
     from .generate import text_neighbour
@@ -651,7 +697,7 @@ def _beside(root: Path, ref: str) -> set[str]:
 #: What accepting an issue of a kind writes. A kind that is not here has no store behind it.
 FIXES: dict[str, Callable[[Path, dict, str, str, bool], set[str]]] = {
     "misprint": _misprint, "misreading": _misreading, "link": _link,
-    "language": _language, "join": _join, "english": _english}
+    "language": _language, "join": _join, "english": _english, "layout": _layout}
 
 
 def warns(root: Path, x: dict) -> str:

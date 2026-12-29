@@ -186,7 +186,8 @@ async function open(about) {
 /* What a proposed reading is for a kind that is not read off the page. */
 const HINTS = {link: 'It should read: the entry, as place:markova, or none.',
   language: 'It should read: the language’s code, as ckt, or none.',
-  join: 'It should read: continues, resumes or fresh.'};
+  join: 'It should read: continues, resumes or fresh.',
+  layout: 'Where a paragraph should open: ¶ and its first words.'};
 function hint() {
   FORM.querySelector('.issue-hint').textContent =
     HINTS[FORM.querySelector('form').elements.kind.value] || '';

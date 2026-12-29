@@ -685,6 +685,17 @@ def line_crops(ref: str, root: Path, store: str,
         yield rec, img.crop(box)
 
 
+def line_boxes(ref: str, root: Path) -> dict[int, tuple[float, float]]:
+    """`{index: (top, foot)}` of each line of the text's own page, on the raster, unpadded."""
+    from .readings import text_source
+    path = text_source(ref, root)[0]
+    page = etree.parse(str(path)).find(".//{*}Page")
+    from .zones import raster_size
+    _, sy = _scale_for(page, raster_size(ref, root))
+    return {int(r["index"]): (r["vpos"] * sy, (r["vpos"] + r["height"]) * sy)
+            for r in page_lines(path, root, ref=ref) if r.get("vpos") is not None}
+
+
 def given_crops(ref: str, root: Path, scans: str, boxes: list, drawn: list | None = None):
     """`line_crops` off rectangles in hand, `[index, x0, y0, x1, y1]`, whatever lines the
     page has now."""

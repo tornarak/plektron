@@ -2510,7 +2510,7 @@ TEXT      what is said
 ```
 
 ### issue answer ID [ID ...]
-**Does** settle an issue. `--accept` writes what it should read where its kind lives (a misprint, a link, a language or a page join as a ruling, a misreading as the line's text, English as the block's), builds the pages that reaches, and calls it fixed. Where a fix would run over a line end it is made on the words that differ. The other kinds have no store behind them: mend it, then say what was done with `--fixed`.
+**Does** settle an issue. `--accept` writes what it should read where its kind lives (a misprint, a link, a language or a page join as a ruling, a misreading as the line's text, English as the block's, `¶ ` and the first words of a paragraph the page runs on as a cut in its zone), builds the pages that reaches, and calls it fixed. Where a fix would run over a line end it is made on the words that differ. The other kinds have no store behind them: mend it, then say what was done with `--fixed`.
 **Reads** the rulings database, the text. **Writes** under `--commit` the store the fix belongs to, the pages it reaches, the rulings database. **Exit** 1 where a fix is refused, the issue staying as it was.
 **Note** several issues are answered alike, the pages built once at the end, and one refused holds up no other.
 **Note** where the fix is written and no page comes out otherwise, the issue stays open with a reply that says so.
