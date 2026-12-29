@@ -29,7 +29,7 @@ the line or in a ruling.
 | set aside | the zone's label; for a margin number, its offset into the margin | it stays in the text |
 | group | the keyed zones; at a page turn a seam ruling, else label and indent agreeing, else a hyphen at the foot and a block labelled `Continued` | not joined, and asked |
 | join | a ruling; never by rule inside native notation; the book's own whole words; a dictionary; a misprinted word is looked up as corrected | the hyphen stays, and asked |
-| correct | an erratum. A native word only by the editor, one whole word for another | the print stands, and `text check` fails |
+| correct | an erratum. A native word only by the editor, one whole word for another, or what stands beside it | the print stands, and `text check` fails |
 
 - **A word is one thing wherever it is printed**, across a line end or a page turn. It
   belongs to the page it starts on.

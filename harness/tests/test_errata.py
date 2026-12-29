@@ -304,7 +304,35 @@ def test_a_language_row_for_a_misprint_is_dead(tmp_path):
                            if d["kind"] == "language"]
 
 
+@pytest.mark.parametrize("line, printed, corrected, reads", [
+    ("“Who? The Uweˊlen he said", "Uweˊlen", "Uweˊlen”", "Uweˊlen”"),
+    ("put r for y Uweˊlen). The", "Uweˊlen)", "(Uweˊlen)", "(Uweˊlen)."),
+    ("(“husband of Uweˊlen)”.", "husband of Uweˊlen)”.", "husband of Uweˊlen”).", "Uweˊlen”)."),
+])
+def test_the_editor_may_set_right_what_stands_beside_a_native_word(
+        tmp_path, line, printed, corrected, reads):
+    """A bracket or a quotation mark the press lost: the word itself is as printed, so it keeps
+    its language, and no word is asked about that ends in a quotation mark."""
+    from harness.text import Book
+    from harness.validate import validate
+    ids = _page(tmp_path, [("MainZone-P", lines_at([line]))])
+    _rule(tmp_path, ids[0], printed=printed, corrected=corrected, by="ed")
+    ruled(tmp_path, "language", "Uweˊlen | ckt")
+    doc, rep = gen.build("1-021", tmp_path)
+    assert rep["errata"] == 1 and "<foreign>" not in doc
+    assert '<foreign xml:lang="ckt" resp="#llm">Uweˊlen</foreign>' in doc.split("<corr")[1]
+    assert reads in [w["text"] for _, ws in Book(tmp_path).by_line("1-021") for w in ws]
+    page = tmp_path / "tei" / "chukchi-1-021.xml"
+    page.parent.mkdir(exist_ok=True)
+    page.write_text(doc, encoding="utf-8")
+    ctx = {"page_ref": "1-021", "root": str(tmp_path)}
+    assert not [e for e in validate(page, ctx).errors
+                if "ERRATA" in e or "PROVENANCE" in e or "foreign" in e]
+
+
 @pytest.mark.parametrize("by, printed, corrected", [
+    ("model:x", "Uweˊlen is", "Uweˊlen, is"),       # a model's, though the word stands
+    ("ed", "Uweˊlen is", "Uweˊlen-a is"),           # more letters on the word
     ("model:x", "Uweˊlen", "Uweˊlin"),              # a model's, at whatever rank
     ("ed", "Uweˊlen is", "Uweˊlin is"),             # a word and what stands beside it
     ("ed", "weˊlen", "weˊlin"),                     # a piece of one

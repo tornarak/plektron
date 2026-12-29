@@ -35,7 +35,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from bisect import bisect_right
-from collections.abc import Set
+from collections.abc import Sequence, Set
 from dataclasses import dataclass, field
 from functools import wraps
 from itertools import pairwise
@@ -149,6 +149,29 @@ def corrects_native(e: Erratum, printed: str, native: str) -> bool:
     letters in the edition that nobody has read off a page."""
     return (e.status == "ratified" and printed == native
             and len(e.corrected.split()) == 1)
+
+
+def keeps_native(e: Erratum, forms: Sequence[str]) -> list[int] | None:
+    """Where each of these native words stands in the correction, in their order, if it leaves
+    them all as printed and is the editor's own: it sets right the bracket, the quotation mark
+    or the English beside them. None where it changes one or drops it."""
+    if e.status != "ratified" or not forms:
+        return None
+    out, at = [], 0
+    for form in forms:
+        while True:
+            at = e.corrected.find(form, at)
+            if at < 0:
+                return None
+            end = at + len(form)
+            if not any(c == "-" or unicodedata.category(c)[0] in "LMN"
+                       or unicodedata.category(c) == "Sk"
+                       for c in (e.corrected[at - 1:at], e.corrected[end:end + 1]) if c):
+                break
+            at += 1
+        out.append(at)
+        at = end
+    return out
 
 
 def errata(root: Path = Path(".")) -> dict[tuple[str, str, str], Erratum]:

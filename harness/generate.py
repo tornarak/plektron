@@ -1297,7 +1297,8 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
     marked in it too (`references`, `names`, asked of the block as corrected): a link
     follows the correction.
     Refused where the string touches a Tier-1
-    form, unless the editor corrects that one word whole (`rulings.corrects_native`); where
+    form, unless the editor corrects that one word whole (`rulings.corrects_native`) or leaves
+    each such word as printed and sets right what is beside it (`rulings.keeps_native`); where
     it does not stand exactly once on its line; or where a span the rule set crosses its
     edge, since `_emit` would silently drop one.
 
@@ -1319,7 +1320,10 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
             end = s + len(printed)
             tier1 = [o for o in others if o[0] < end and o[1] > s
                      and o[2].startswith("<foreign")]
-            if tier1 and not (len(tier1) == 1 and tier1[0][:2] == (s, end)
+            inside = [full[o[0]:o[1]] for o in tier1 if s <= o[0] and o[1] <= end]
+            kept = rulings.keeps_native(e, inside) if len(inside) == len(tier1) else None
+            if tier1 and kept is None and not (
+                    len(tier1) == 1 and tier1[0][:2] == (s, end)
                               and rulings.corrects_native(e, printed, printed)):
                 refused[key] = (f"{printed!r} touches the Tier-1 form "
                                 f"{text[max(0, tier1[0][0] - at):tier1[0][1] - at]!r}"
@@ -1340,7 +1344,13 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
             # A name's link goes round the word it is, and the correction may stand in one.
             marks = [] if any(o[0] <= s and end <= o[1] and o[:2] != (s, end)
                               and "ref=" in o[2] for o in others) else names(whole, s, to)
-            if tier1 and (lang := lang_of(e.word, idx)) is None:
+            if kept is not None:
+                for form, n in zip(inside, kept, strict=True):
+                    lang = lang_of(form, idx)
+                    marks.append((s + n, s + n + len(form), "<foreign>" if lang is None else
+                                  f'<foreign xml:lang="{lang[0]}" resp="{lang[1]}">',
+                                  "</foreign>"))
+            elif tier1 and (lang := lang_of(e.word, idx)) is None:
                 # An unruled word, asked about as any other is (`_tier1_spans`).
                 marks.append((s, s + len(e.word), "<foreign>", "</foreign>"))
             elif tier1 and lang[0] != rulings.NOT_FOREIGN:
