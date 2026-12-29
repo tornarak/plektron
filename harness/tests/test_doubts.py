@@ -334,6 +334,17 @@ def test_a_misprints_correction_is_held_to_the_same(native):
     assert rule(REF, 0, native, said, meant=False)[0]["said"] == nfd("Uwéˊlen")
 
 
+def test_the_printed_side_of_a_misprint_may_be_typed_where_a_line_breaks_it(native, monkeypatch):
+    """`Пічву́-` and `чінъ`: neither line has the word whole."""
+    db.create(native)
+    monkeypatch.setattr(db, "misplaced", lambda *a: "")
+    typed = nfd("Uwéˊlen")
+    got = rule(REF, 0, native, f"{typed} => {{Uwe'len}}", meant=False, strict=True)
+    assert got[0]["said"] == nfd("Uweˊlen")
+    with pytest.raises(ValueError, match="no page of the book"):
+        rule(REF, 0, native, f"{typed} => {nfd('Uwëˊlen')}", meant=False, strict=True)
+
+
 def test_a_lookalike_the_book_has_a_rule_for_is_put_right_unsaid(workspace):  # noqa: F811
     """The *Materials*: a Latin letter in a Cyrillic word is the Cyrillic one."""
     from harness.tests.test_names import REF as PAGE

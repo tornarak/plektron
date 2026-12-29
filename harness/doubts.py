@@ -258,7 +258,8 @@ def rule(ref: str, line: int, root: Path, said: str, meant: bool, note: str = ""
         if not meant:
             left, right = whole_word(left, keying.rules(root).fold(right), has)
             if strict:
-                _hold(ref, line, names.strange(said, right, has, root))
+                # The printed word again: broken across two lines, it is not whole on this one.
+                _hold(ref, line, names.strange(said, right, f"{has} {left}", root))
         old, new = ("misprint", "as_printed") if meant else ("as_printed", "misprint")
         col = {"misprint": "printed", "as_printed": "form"}[old]
         gone = [r for r in db.stored(root, old) if (r["line"], r[col]) == (line_id, left)]
