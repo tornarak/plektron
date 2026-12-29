@@ -388,8 +388,9 @@ says only what the count says.
 
 1. **Dot below `g`.** **Word-final `-gɪn`/`-gɪt` — the last letters of the
    word — is dotted; a bare one is a printer's error** (`3-006` L20
-   `yaraˊ-tɵˊmgɪt`): key `-g̣ɪn`/`-g̣ɪt` whether or not the dot is visible, and do
-   not note that you could not see it. In every other position the dot is a large
+   `yaraˊ-tɵˊmgɪt`): where the ink does not say, key `-g̣ɪn`/`-g̣ɪt`,
+   and do not note it; where the scan plainly has no dot, key it bare, with its
+   `misprint` (the editor, 2026-12-29). In every other position the dot is a large
    majority and not a constant: a bare `g` there is a reading to make, never a
    default. `detectors.SUFFIX_MARK_DROPS`
    flags a bare token ending `-gɪ`/`-gɪn`/`-gɪt` in `reading check`, report-only.

@@ -35,7 +35,8 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
 - [ ] Dot-leader runs dropped, not reproduced
 - [ ] Breve keyed only on `u`/`i`, never on the obscure-vowel series — §2.6
 - [ ] No uncatalogued codepoint keyed; letter keyed as printed, mark flagged — R5
-- [ ] Word-final `-gɪn`/`-gɪt` keyed dotted, without a note — §5.1
+- [ ] Word-final `-gɪn`/`-gɪt` keyed dotted, without a note; bare with a `misprint` only where
+      the scan plainly has no dot — §5.1
 
 ## Evidence — read from the glyph's own ink, never a comparison
 
