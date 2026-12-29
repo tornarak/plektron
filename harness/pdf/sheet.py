@@ -13,6 +13,7 @@ a species by its Latin name (`stream.py`).
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from itertools import groupby
@@ -121,10 +122,15 @@ def _line(line: Line, chars: Sequence[Char], leaf: Leaf) -> dict:
         "runs": inline(chars, heading=line.kind == "heading")}
 
 
+def _wide(words: str, size: float) -> float:
+    """About how wide some words are."""
+    return .45 * size * sum(not unicodedata.combining(c) for c in words)
+
+
 def _cells(lines: list[tuple[Line, list[Char]]]) -> list[tuple[Line, list[Char]]]:
     """A line that holds two cells of a table, parted. **The second stands where its column
-    does on the nearest row that shows it, to the right of the first**; where none does, the
-    line is left whole."""
+    does on the nearest row that shows it, if that is inside the line and past the cell
+    before**; where none is, it follows that cell."""
     edges = [(chars[0].cell[1], line) for line, chars in lines if chars and chars[0].cell]
     out = []
     for line, chars in lines:
@@ -133,12 +139,16 @@ def _cells(lines: list[tuple[Line, list[Char]]]) -> list[tuple[Line, list[Char]]
         if len(parts) < 2 or not all(p[0].cell for p in parts):
             out.append((line, chars))
             continue
+        past = line.x + 1
         for i, part in enumerate(parts):
-            near = [e for col, e in edges if col == part[0].cell[1] and e.x > line.x + 1]
+            near = [e for col, e in edges
+                    if col == part[0].cell[1] and past < e.x < line.x + line.width]
             if i and not near:
                 out[-1] = (out[-1][0], [*out[-1][1], Char("\u2003"), *part])
+                past += _wide("".join(c.ch for c in part), line.size) + line.size
                 continue
             x = min(near, key=lambda e: abs(e.y - line.y)).x if i else line.x
+            past = x + _wide("".join(c.ch for c in part), line.size)
             while part and part[-1].ch.isspace():
                 part.pop()
             while part and part[0].ch.isspace():
@@ -179,8 +189,9 @@ def _shown(ref: str, text: Text, one: Shown, x, y, scale: float) -> dict:
     if one.picture:
         return _round(x=x0, y=y0, w=w, h=h) | turn | {
             "picture": one.picture, "alt": " ".join(one.words)}
-    # A little wider than the box, which is drawn close round the ink.
-    return _round(x=x0 - 3, y=y0, w=w + 6, h=h) | turn | {
+    # The box is drawn close round the ink, and a caption of one line may need a little more.
+    more = 3 if len(one.words) == 1 else 0
+    return _round(x=x0 - more, y=y0, w=w + 2 * more, h=h) | turn | {
         "caption": [inline(text.caption(ref, words)) for words in one.words]}
 
 
@@ -198,13 +209,26 @@ def _odd(leaf: Leaf, head: Head | None) -> bool:
     return not folio.isdigit() or int(folio) % 2 == 1
 
 
+def _clear(heads: list[dict], shown: list[dict], place: Leaf) -> list[dict]:
+    """What stands over a page, without what a picture covers: printed up there, it has the
+    print's own running head on it."""
+    def covered(o: dict) -> bool:
+        wide = _wide(o["words"], o["size"])
+        x = {"left": place.left, "right": place.right - wide,
+             "middle": (place.left + place.right - wide) / 2}[o["at"]]
+        return any("picture" in s and s["x"] < x + wide and x < s["x"] + s["w"]
+                   and s["y"] < o["y"] for s in shown)
+    return [o for o in heads if not covered(o)]
+
+
 def leaf(place: Leaf, text: Text, head: Head | None, shown: list[Shown],
          marks: list[Mark]) -> dict:
     lines = [(ln, [Char(c) for c in ln.text] if ln.kind == "folio"
               else text.line(place.ref, ln.text)) for ln in place.lines]
-    return {"kind": "text", "over": over(head) if head else [],
+    pictures = [_shown(place.ref, text, s, place.x, place.y, ACROSS) for s in shown]
+    return {"kind": "text", "over": _clear(over(head) if head else [], pictures, place),
             "left": place.left, "right": place.right, "rule": place.rule,
-            "shown": [_shown(place.ref, text, s, place.x, place.y, ACROSS) for s in shown],
+            "shown": pictures,
             "lines": [_line(ln, chars, place) for ln, chars in _cells(lines)],
             "marks": _marks(marks, place, _odd(place, head))}
 

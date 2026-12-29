@@ -51,7 +51,10 @@ class Leaf:
 
 
 def _baseline(rec: dict) -> float:
-    return mean(float(n) for n in rec["baseline"].split()[1::2])
+    """**A line somebody added has its box's bottom for one**, which hangs below the letters."""
+    y = mean(float(n) for n in rec["baseline"].split()[1::2])
+    top, tall = rec.get("vpos"), rec.get("height")
+    return top + .6 * tall if tall and y >= top + tall - 1 else y
 
 
 def _zone(rec: dict, name: str) -> bool:
@@ -162,7 +165,13 @@ def place(ref: str, recs: list[dict], top: float,
     at = {id(r): px for row, px in zip(rows, _even(rows, kinds), strict=True) for r in row}
 
     ends = Counter(edges(r)[1] for r in body)
-    full = {id(r): kinds[id(r)] in ("body", "table", "note") and
+
+    def loose(r: dict) -> bool:
+        """A cell that ends where others do, and does not fill its width."""
+        return kinds[id(r)] == "table" and \
+            measure(r["text"], SIZES["table"]) < .85 * r["width"] * ACROSS
+
+    full = {id(r): kinds[id(r)] in ("body", "table", "note") and not loose(r) and
             (ends[edges(r)[1]] >= 3 or edges(r)[1] > right - _EDGE) for r in body}
     size = dict(SIZES)
     for kind in ("body", "table", "note"):

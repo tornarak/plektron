@@ -327,6 +327,19 @@ def test_a_caption_and_a_sideways_picture_stand_in_their_boxes(typeset, tmp_path
         assert 495 < words.y0 < words.y1 < 530
 
 
+def test_a_sideways_picture_longer_than_the_page_is_wide_stands_in_its_place(typeset, tmp_path):
+    pix = pymupdf.Pixmap(pymupdf.csGRAY, pymupdf.IRect(0, 0, 70, 40))
+    pix.clear_with(90)
+    pix.save(tmp_path / "wide.png")
+    x, y, w, h = -52, 200, 716, 430
+    made = typeset(_book(_leaf("1-044", _line("x"), shown=[
+        {"picture": "wide.png", "alt": "", "x": x, "y": y, "w": w, "h": h, "turn": -90}])), tmp_path)
+    with pymupdf.open(stream=made.pdf) as doc:
+        box = pymupdf.Rect(doc[2].get_image_info()[0]["bbox"])
+    assert ((box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2) == pytest.approx(
+        (x + w / 2, y + h / 2), abs=1)
+
+
 def test_a_caption_with_a_list_under_it_keeps_to_its_box(typeset):
     """Fig. 213: a title, and what is on the figure in two columns."""
     cap = {"caption": [[_run("Fig. 213. Directions.")],

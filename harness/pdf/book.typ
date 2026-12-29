@@ -141,11 +141,13 @@
   })))
 }
 
-#let shown(s) = at(s.x, s.y, rotate(s.turn * 1deg, box(width: s.w * 1pt, height: s.h * 1pt,
+// Turned about its middle by way of a box of no size: Typst would draw in one wider than the page.
+#let shown(s) = at(s.x + s.w / 2, s.y + s.h / 2, rotate(s.turn * 1deg, box(width: 0pt, height: 0pt,
+  place(top + left, dx: -s.w / 2 * 1pt, dy: -s.h / 2 * 1pt, box(width: s.w * 1pt, height: s.h * 1pt,
   if "picture" in s {
     image(s.picture, width: 100%, height: 100%, fit: "stretch",
       alt: if s.alt == "" { none } else { s.alt })
-  } else { caption(s) })))
+  } else { caption(s) })))))
 
 // --------------------------------------------------------------------- the printed lists
 

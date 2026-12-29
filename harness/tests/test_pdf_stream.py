@@ -101,6 +101,13 @@ def test_a_chapter_heading_in_capitals_is_found_and_links_nowhere():
     assert set(_classes(t.line("1-044", "XII. — RELIGIOUS IDEAS."))) == {""}
 
 
+def test_a_space_between_two_links_of_a_cell_is_in_the_cell():
+    line = _leaf('<table><row><cell>Iqa.</cell><cell>(<rs ref="taxon:pisces">fish</rs> of '
+                 '<rs ref="taxon:gadus">Gadus</rs>)</cell></row></table>').line(
+        "1-044", "Iqa. (fish of Gadus)")
+    assert line[5].cell and [c.cell for c in line[5:]] == [line[5].cell] * 15
+
+
 def test_a_section_heading_in_capitals_is_found_and_links_nowhere():
     t = _book('<div><pb xml:id="leaf-1-044"/><head>The <rs ref="people:koryak">Koryak</rs>'
               ' War</head></div>')

@@ -120,6 +120,13 @@ def test_a_captions_lines_are_the_prints():
     assert [said(r) for r in cap["caption"]] == ["Fig. 3. Cake of Brick-", "Tea. Length, 24 cm."]
 
 
+def test_a_caption_of_several_lines_keeps_off_the_text_beside_it():
+    text = "<figure><figDesc>Fig. 3. Brick-Tea.</figDesc></figure>x"
+    several, one = (_leaf(text, _recs("x"), shown=[Shown((400, 900, 1000, 96), words=words)])
+                    ["shown"][0] for words in (["Fig. 3. Brick-", "Tea."], ["Fig. 3. Brick-Tea."]))
+    assert several["w"] == 240 < one["w"]
+
+
 def test_a_caption_nobody_read_whole_is_cut_from_the_scan():
     cap, = _leaf("x", _recs("x"), shown=[Shown((400, 900, 1000, 60), "cap.png",
                                                ["Fig. 2 (??/????", "A)."])])["shown"]
@@ -168,6 +175,31 @@ def test_a_part_of_a_line_stands_to_the_right_of_the_part_before_it():
                        ("The One Standing.", 1450, 1900, "MainZone-Other")))
     at = {said(ln["runs"]): ln["x"] for ln in page["lines"]}
     assert at["The Hidden One."] == at["The One Standing."] > at["Atčɪˊɪrgɪn,"]
+
+
+def test_a_cells_edge_is_inside_its_line_and_past_the_cell_before_it():
+    """A heading over two columns stands over neither, and a long first cell runs past the
+    edge of the second."""
+    row = "<row><cell>{}</cell><cell>{}</cell><cell>{}</cell></row>"
+    page = _leaf("<table><row><cell/><cell>Low.</cell><cell>High.</cell></row>"
+                 + row.format("Spring", "13.06", "(8.49)")
+                 + row.format("A very long name of a season indeed", "10.37", "") + "</table>",
+                 _recs(("Low.", 1000, 1200, "MainZone-Other"),
+                       ("High.", 1700, 1900, "MainZone-Other"),
+                       ("Spring 13.06 (8.49)", 480, 1500, "MainZone-Other"),
+                       ("A very long name of a season indeed 10.37", 480, 1500,
+                        "MainZone-Other")))
+    assert [said(ln["runs"]) for ln in page["lines"]] == [
+        "Low.", "High.", "Spring", "13.06\u2003(8.49)",
+        "A very long name of a season indeed\u200310.37"]
+
+
+def test_a_picture_printed_over_the_running_head_keeps_its_place():
+    """Fig. 33: the head is on the picture already."""
+    head = Head("BOGORAS, THE CHUKCHEE.", "VI. Hunting", "Seal-Hunting", "117")
+    page = _leaf("Scissors", _recs("Scissors"), head=head,
+                 shown=[Shown((700, 500, 1100, 800), picture="p.png")])
+    assert [o["words"] for o in page["over"] if o["words"]] == ["VI. Hunting", "117"]
 
 
 def test_marks_stand_in_the_outer_margin():

@@ -218,12 +218,14 @@ def _plain(chars: list[Char]) -> list[Char]:
 
 
 def _gap(ch: str, out: list[Char | None], i: int) -> Char:
-    """A space inside one link is the link's; a hyphen at the line's end is its word's."""
+    """A space inside one link is the link's; a hyphen at the line's end is its word's;
+    and one inside a table's cell is the cell's."""
     before = next((c for c in reversed(out[:i]) if c), None)
     after = next((c for c in out[i + 1:] if c), None)
     if before and (before.look == after.look if after else not ch.isspace()):
         return replace(before, ch=ch)
-    return Char(ch)
+    same = before and after and before.cell == after.cell
+    return Char(ch, cell=before.cell if same else None)
 
 
 def _latin_names(doc) -> dict[str, set[str]]:

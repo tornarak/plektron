@@ -64,6 +64,20 @@ def test_columns_of_a_table_share_a_row():
     assert a.y == b.y and a.kind == "table"
 
 
+def test_a_line_somebody_added_stands_level_with_its_row():
+    """Its baseline is the bottom of its box, which hangs below the letters."""
+    recs = [_rec("1. grey", 585, 1200, 2541, "MainZone-Other") | {"vpos": 2511, "height": 48},
+            _rec("9. white", 1545, 2352, 2561, "MainZone-Other") | {"vpos": 2511, "height": 50}]
+    one, nine = _place(recs).lines
+    assert one.y == nine.y
+
+
+def test_a_short_cell_is_not_spread_out():
+    recs = [_rec("Toy, to-oy.", 1900, 2130, 640 + 48 * i, "MainZone-Other") for i in range(4)]
+    assert not any(ln.full for ln in _place(
+        recs, measure=lambda words, size: size * .36 * len(words)).lines)
+
+
 def test_the_column_stands_in_the_middle_of_the_page():
     leaf = _place(_page())
     assert (leaf.left + leaf.right) / 2 == pytest.approx(306)
