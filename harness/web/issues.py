@@ -3,12 +3,13 @@ the form and its buttons post (`static/js/issues.js`). Mounted with the edition'
 answering nothing in a static build. The judgement is `harness/issues.py`'s."""
 from __future__ import annotations
 
+import io
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel
 
-from .. import addresses, apparatus
+from .. import addresses, apparatus, issue_looks
 from .. import issues as I
 from ..rulings import Malformed
 from ..rulings_db import DbError
@@ -79,6 +80,21 @@ def panel(request: Request, refs: str = "", target: str = ""):
         x for x in I.listed(root, set(refs.split(","))) if x["ref"]]
     return templates.TemplateResponse(request, "edition/_issues.html", {
         "rows": _shown(root, _base(request), rows), "base": _base(request)})
+
+
+@router.get("/issue/scan/{id_}.png")
+def scan(request: Request, id_: int):
+    """The line of the scan an issue's words are on, or the picture it is of."""
+    root = _root(request)
+    try:
+        img = issue_looks.cut(root, I.get(root, id_))
+    except I.IssueError as e:
+        raise HTTPException(404, str(e)) from None
+    if img is None:
+        raise HTTPException(404, f"#{id_} is on no place of a scan")
+    out = io.BytesIO()
+    img.save(out, "png")
+    return Response(out.getvalue(), media_type="image/png")
 
 
 @router.get("/partial/issue-form")

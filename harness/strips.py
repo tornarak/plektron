@@ -78,7 +78,7 @@ def place(line: str, text: str, form: str) -> str:
     return f"{line}@{(lo + hi) // 2}"
 
 
-def _store(ref: str, root: Path) -> str:
+def store_of(ref: str, root: Path) -> str:
     """The lines the page is boxed by: its text's, else the machine's."""
     from .readings import text_source
     p = text_source(ref, root)[0]
@@ -89,7 +89,7 @@ def _letters(s: str) -> int:
     return sum(1 for c in _nfd(s) if not unicodedata.combining(c))
 
 
-def _inked(img):
+def inked(img):
     """The columns with ink in the body of the line's letters: the lines above and below reach
     into the box. A speck standing off either end is not the line's."""
     import numpy as np
@@ -109,7 +109,7 @@ def words_at(img, text: str) -> list[tuple[int, int]] | None:
     between words (19 lines in 20 pass, 2026-12)."""
     import numpy as np
     words = text.split()
-    xs = _inked(img)
+    xs = inked(img)
     if not words or len(xs) < len(words):
         return None
     gaps = np.diff(xs)
@@ -125,7 +125,7 @@ def words_at(img, text: str) -> list[tuple[int, int]] | None:
     return at
 
 
-def _word(img, text: str, form: str) -> tuple[int, int] | None:
+def word_at(img, text: str, form: str) -> tuple[int, int] | None:
     """The columns the word itself stands on, or None where the gaps do not tell."""
     at, form = printed(text, form)
     places = words_at(img, _nfd(text)) if at >= 0 else None
@@ -135,21 +135,21 @@ def _word(img, text: str, form: str) -> tuple[int, int] | None:
     return places[first][0], places[first + len(form.split()) - 1][1]
 
 
-def _middle(img, text: str, form: str, window: int) -> tuple[int, int]:
+def middle(img, text: str, form: str, window: int) -> tuple[int, int]:
     """The columns to show of a line: `window` round the word, or the word whole where it is
     wider, and no other word cut."""
     import numpy as np
     full = img.width
-    word = _word(img, text, form)
-    if word:
-        lo, hi = word
+    at = word_at(img, text, form)
+    if at:
+        lo, hi = at
         a, b = min(lo, (lo + hi - window) // 2), max(hi, (lo + hi + window) // 2)
         places = words_at(img, _nfd(text))
         shown = [w for w in places if a <= w[0] and w[1] <= b]
         before = max((w[1] for w in places if w[1] <= shown[0][0]), default=0)
         after = min((w[0] for w in places if w[0] >= shown[-1][1]), default=full)
         return (before + shown[0][0]) // 2, (shown[-1][1] + after + 1) // 2
-    xs = _inked(img)
+    xs = inked(img)
     start, end = (int(xs[0]), int(xs[-1])) if len(xs) else (0, full)
     lo, hi = (start + (end - start) * x // 100 for x in span(text, form))
     window = min(full, max(window, hi - lo + window // 5))
@@ -177,15 +177,15 @@ def _cut(groups: list[list[tuple[str, str, str, str, str]]], root: Path) -> list
             if ref not in pages:
                 boxes: list = []
                 pages[ref] = {str(rec["index"]): (img, boxes[-1]) for rec, img in
-                              line_crops(ref, root, _store(ref, root), drawn=boxes)}
+                              line_crops(ref, root, store_of(ref, root), drawn=boxes)}
             if line in pages[ref]:
                 got.append((label, ref, *pages[ref][line], text, form))
-        words = [_word(img, text, form) for *_, img, _, text, form in got]
+        words = [word_at(img, text, form) for *_, img, _, text, form in got]
         need = max((w[1] - w[0] for w in words if w), default=0)
         zoom = next((z for z in STEPS if all(words) and
                      need * 1.1 <= zoom_window(z, ZOOM_CLIENT_W)), STEPS[-1])
         for label, ref, img, (n, x0, y0, _x1, y1), text, form in got:
-            a, b = _middle(img, text, form, zoom_window(zoom, ZOOM_CLIENT_W))
+            a, b = middle(img, text, form, zoom_window(zoom, ZOOM_CLIENT_W))
             crop = img.crop((a, 0, b, img.height))
             out.append((label, crop.resize((crop.width * zoom, crop.height * zoom),
                                            Image.Resampling.NEAREST),
@@ -288,8 +288,7 @@ def raised(ref: str, root: Path) -> list[dict]:
     for x in I.listed(root, {norm_ref(ref)}, (I.OPEN,)):
         if x["on"] != "words" or x["kind"] not in I.PRINTED:
             continue
-        form, head, tail = I.in_question(x)
-        at = I.find(root, x["ref"], form, f"{x['before']} {head}", f"{tail} {x['after']}")
+        at, form = I.asked(root, x) or (None, "")
         if at is None or not isinstance(at.index, int) or len(form.split()) > WORDS:
             continue
         text = page_line(at.ref, at.index, root).get("text") or ""

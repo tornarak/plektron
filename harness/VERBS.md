@@ -2463,6 +2463,15 @@ ID   the issue's number
 --root --json --toon --pager
 ```
 
+### issue look ID[:KIND][=TEXT] [ID ...]
+**Does** lay issues out on one image, two in a row and in the order given: each under its number and its kind, a misreading (our text is wrong) told from a misprint (the book is), with the line of the scan its words are on and a bar under them, or its picture with its box drawn, and what it says and would say. A correction of the wording has the text set under the print word by word, and under that the text corrected, with only what differs coloured. `ID:KIND` and `ID=TEXT` where it is of another kind, or should read something else, than was filed. It is how a coordinator asks the editor about many at once: the editor looks and answers in a word, and `issue answer ID ... --accept --by ed` writes what they said yes to. It settles nothing.
+**Reads** the rulings database, the text, the scans. **Writes** the images, which nothing keeps track of. **Exit** 0 / 1 where there is no such issue.
+```
+ID[:KIND][=TEXT]  the issue's number, its kind and what it should read, where they are not what was filed
+--out DIR  write elsewhere [review/issues/sheets]
+--root --json --toon --pager
+```
+
 ### issue new ON
 **Does** file an issue. ON is a page, `PP-NNN`; a picture of it, `PP-NNN/001`; a block of its English, `PP-NNN.N`; or an entry or an annotation, its `class:slug`. With `--words` it is on those words of the page, found by their letters whether or not they run over a line end or a page turn.
 **Reads** the text, the store of what it is on. **Writes** the rulings database under `--commit`. **Exit** 1 where the page does not say the words, there is no such thing, or an open issue says the same already.

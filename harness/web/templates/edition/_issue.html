@@ -1,6 +1,6 @@
 {# One issue, beside its page and in the book's list alike. `static/js/issues.js` finds its
    words on the page by the `data-` attributes. #}
-{% macro item(x, link=false) %}
+{% macro item(x, base, link=false) %}
 <li class='issue {{ x.state }}' id='issue-{{ x.id }}' data-id='{{ x.id }}' data-on='{{ x.on }}'
     data-target='{{ x.target }}' data-ref='{{ x.ref }}' data-quote='{{ x.quote }}'
     data-before='{{ x.before }}' data-after='{{ x.after }}'{% if x.live %} data-live{% endif %}>
@@ -11,6 +11,8 @@
     {%- if x.state != "open" %} · <span class='issue-state'>{{ x.called }}</span>{% endif %}
     {%- if x.again %} <span class='issue-again'
       title='what this is about is no longer there'>look again</span>{% endif %}</div>
+  {% if x.live and x.on in ("words", "figure") %}<a class='issue-look' href='{{ base }}/issue/scan/{{ x.id }}.png' target='_blank' title='larger'><img
+    src='{{ base }}/issue/scan/{{ x.id }}.png' loading='lazy' alt='the scan there'></a>{% endif %}
   {% if x.quote %}<div class='issue-quote'>“{{ x.quote }}”{% if x.reads %} → “{{ x.reads }}”{% endif %}</div>
   {% elif x.reads %}<div class='issue-quote'>→ “{{ x.reads }}”</div>{% endif %}
   {% if x.says %}<div class='issue-says'>{{ x.says }}</div>{% endif %}

@@ -240,12 +240,12 @@ class Book:
 def find(root: Path, ref: str, quote: str, before: str = "", after: str = "",
          book: Book | None = None) -> Place | None:
     """Where on the page these words start. Where they stand more than once, a place that
-    spells them so, whole, before one that does not, and then the one with most of the same
-    on either side of it."""
+    spells them so, whole, before one that does not, then the one with most of the same on
+    either side of it, and of two alike in that, the one with the same stops."""
     want, left, right = letters(quote), letters(before)[::-1], letters(after)
     if not want:
         raise IssueError("choose at least one word")
-    best: tuple[tuple[bool, int], dict, int, int] | None = None
+    best: tuple[tuple[bool, int, bool], dict, int, int] | None = None
     for p in (book or Book(root)).pages.get(ref, ()):
         said = [_of_word(w) for w in p["words"]]
         text = "".join(said)
@@ -265,8 +265,10 @@ def find(root: Path, ref: str, quote: str, before: str = "", after: str = "",
             i = bisect_right(starts, at) - 1
             j = bisect_right(starts, at + len(want) - 1)
             if p["at"][bisect_right(lines, i)][0] == ref:
-                like = (_bare(" ".join(p["words"][i:j])) == _bare(_nfd(quote)),
-                        _alike(text[:at][::-1], left) + _alike(text[at + len(want):], right))
+                here = " ".join(p["words"][i:j])
+                like = (_bare(here) == _bare(_nfd(quote)),
+                        _alike(text[:at][::-1], left) + _alike(text[at + len(want):], right),
+                        here == _line(quote))
                 if best is None or like > best[0]:
                     best = like, p, i, j
                     row, end = (p["at"][bisect_right(lines, k)] for k in (i, j - 1))
@@ -430,6 +432,13 @@ def in_question(x: dict) -> tuple[str, str, str]:
         head, end = (head, end - 1) if end else (head - 1, end)
     return (" ".join(was[head:len(was) - end]), " ".join(was[:head]),
             " ".join(was[len(was) - end:]))
+
+
+def asked(root: Path, x: dict) -> tuple[Place, str] | None:
+    """Where the words an issue says are wrong stand, and those words."""
+    form, head, tail = in_question(x)
+    at = find(root, x["ref"], form, f"{x['before']} {head}", f"{tail} {x['after']}")
+    return at and (at, form)
 
 
 def _on_a_line(root: Path, x: dict, reads: str) -> tuple[Place, str, str]:

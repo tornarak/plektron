@@ -63,6 +63,12 @@ to close, whatever the agents replied.
 
 **The words a spelling batch called good** are read over like any ruling, `ruling review ROUND`.
 
+**Ask the editor about many at once.** `issue look ID ID:KIND=TEXT … --root ROOT` puts them on one
+image, each under its number and kind with its line of the scan and what it would read. Like goes with
+like, a screenful or two to a sheet, and only what you have looked at yourself and would say yes
+to: what is a real choice is asked by itself, in words. Give them the path. What they say yes to
+is theirs: `issue answer ID … --accept --by ed --commit`. The agents of a round make none.
+
 ## A fault that could happen twice
 
 Search the whole book for it (`text grep`, `entity occurrences`) before you settle the one in

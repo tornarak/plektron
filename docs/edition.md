@@ -1422,6 +1422,12 @@ of the same around it is meant. The script marks them by the same rule, with the
 highlights, so the page's markup stays as the renderer wrote it. An issue whose words are gone is
 one to look at again, and only a person or an agent says what became of it.
 
+**Every issue shows the print it is about**, cut from the scan (`issue_looks.py`): the line with a
+bar under the words, never over them, since the question is often a single dot. A correction has
+the text under the print, word under word, then the text corrected, what differs coloured. A coordinator
+with many to ask lays them out on one image (`issue look`). Such a sheet is made for one asking
+and is no store: the answer is what the editor says of it.
+
 **Agents go over the edition in rounds** (`issue_rounds.py`, `/proofread-edition`), and what
 they write is issues, with an `as_printed` ruling for each odd word that is good. What a list over the whole book shows is settled on the list: a link to the
 wrong place reads well on its page and stands out among the entry's other links. So the words no

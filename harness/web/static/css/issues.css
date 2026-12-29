@@ -11,6 +11,8 @@
 .issue-state { font-weight:600 }
 .issue-again { background:var(--warn); color:var(--bg); padding:0 .35em; font-weight:600 }
 .issue-quote { font-family:var(--text); font-weight:600 }
+.issue-look { display:block; margin:.35rem 0 }
+.issue-look img { display:block; max-width:100%; max-height:15rem; background:#fff; border:1px solid var(--rule) }
 .issue-note { font-size:.9em; padding-inline-start:.7rem; border-inline-start:2px solid var(--rule); margin:.25rem 0 }
 .issue-acts { display:flex; flex-wrap:wrap; gap:.35rem; align-items:baseline; margin-top:.3rem }
 .issue-act label, .issue-new label { display:block; margin:.4rem 0 }

@@ -42,7 +42,7 @@ def redraw(ref: str, root: Path, wanted: set[int] | None = None) -> list[dict]:
 
 
 def _store(ref: str, root: Path, call: dict) -> str:
-    return call.get("store") or strips._store(ref, root)
+    return call.get("store") or strips.store_of(ref, root)
 
 
 def _zoom(ref: str, root: Path, call: dict, where: Path) -> None:

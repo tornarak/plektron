@@ -478,6 +478,10 @@ every page carries those tables' digests. `find` is the one rule for where words
 `FIXES` what accepting an issue writes, through the module that owns each fix.
 `harness/web/issues.py` is its screen, on the reading view.
 
+**`issue_looks.py`** — an issue's own piece of the scan: its line with a bar under the words, or
+its picture with the box drawn. The screen shows one with each issue, and `issue look` lays
+several out on one image for the editor.
+
 **`issue_rounds.py`** — agents over the finished edition: a list or a run of pages cut into
 batches, kept and claimed by `rounds.py`'s code under `review/_rounds/issues/`. A batch is
 written out when it is claimed, so its agent sees the issues filed since the round was cut.

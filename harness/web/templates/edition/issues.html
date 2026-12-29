@@ -14,7 +14,7 @@
     {% for w in who %}<option value='{{ w }}'{% if asked.by == w %} selected{% endif %}>{{ w | replace("model:", "") }}</option>{% endfor %}</select></label>
   <button>show</button>
 </form>
-{% if rows %}<ul class='issues'>{% for x in rows %}{{ one.item(x, true) }}{% endfor %}</ul>
+{% if rows %}<ul class='issues'>{% for x in rows %}{{ one.item(x, base, true) }}{% endfor %}</ul>
 {% else %}<p>None. To file one, select words on a page of the book, or press ⚑ on a picture, a card or a note of the editor's.</p>{% endif %}
 </div>
 {% endblock %}

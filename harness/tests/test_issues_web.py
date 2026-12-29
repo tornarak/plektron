@@ -33,6 +33,18 @@ def test_what_the_form_files_is_in_the_panel_and_the_books_list(book):  # noqa: 
     assert c.get("/edition/issues", params={"state": "odd"}).status_code == 404
 
 
+def test_an_issue_shows_its_line_of_the_scan(book):  # noqa: F811
+    filed(book, "teh", "a slip")
+    I.file(book, "entry", "place:uwelen", "no picture", "ed")
+    c = _app(book)
+    assert "src='/edition/issue/scan/1.png'" in c.get(
+        "/edition/partial/issues", params={"refs": "1-021"}).text
+    assert "scan/2.png" not in c.get("/edition/issues").text
+    got = c.get("/edition/issue/scan/1.png")
+    assert got.status_code == 200 and got.content[:4] == b"\x89PNG"
+    assert [c.get(f"/edition/issue/scan/{n}.png").status_code for n in (2, 9)] == [404, 404]
+
+
 def test_a_refusal_says_why_and_a_fix_says_which_pages(book):  # noqa: F811
     r = post(book, "/issue/file", on="words", target="1-021", quote="not there", says="x")
     assert r.status_code == 409 and "does not say" in r.text

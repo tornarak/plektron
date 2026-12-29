@@ -222,12 +222,12 @@ def printed_line(words, width=2000, letter=20, between=6, gap=70):
 
 @pytest.mark.parametrize("form", ["ab", "target", "word"])
 def test_a_strip_holds_whole_words_and_the_one_asked_about(form):
-    from harness.strips import _middle, words_at
+    from harness.strips import middle, words_at
     words = ["ab", "cd", "ef", "gh", "ij", "target", "kl", "a", "last", "word"]
     text = " ".join(words)
     img, at = printed_line(words)
     assert words_at(img, text) == at
-    a, b = _middle(img, text, form, 335)
+    a, b = middle(img, text, form, 335)
     lo, hi = at[words.index(form)]
     assert a <= lo and hi <= b and b - a <= 335 + 70
     assert not [w for w in at if w[0] < a < w[1] or w[0] < b < w[1]], "no word is cut"
@@ -247,7 +247,7 @@ def test_a_word_that_cannot_be_placed_is_shown_wide(scanned):
 
 
 def test_a_speck_past_the_line_and_a_box_wider_than_it_move_no_word():
-    from harness.strips import _middle, words_at
+    from harness.strips import middle, words_at
     words = ["ab", "cd", "target", "kl"]
     img, at = printed_line(words)
     wide = Image.new("1", (3000, 50), 1)
@@ -255,7 +255,7 @@ def test_a_speck_past_the_line_and_a_box_wider_than_it_move_no_word():
     wide.paste(0, (2900, 20, 2902, 23))
     there = [(a + 900, b + 900) for a, b in at]
     assert words_at(wide, "ab cd target kl") == there
-    a, b = _middle(wide, "ab cd targ et k l", "targ", 335)     # placed by the letters alone
+    a, b = middle(wide, "ab cd targ et k l", "targ", 335)     # placed by the letters alone
     assert a <= there[2][0] and there[2][1] - 60 <= b
 
 

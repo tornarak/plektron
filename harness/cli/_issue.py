@@ -51,6 +51,19 @@ def register(cli):
     p = action(g, "show", run_show, help="issues whole, with what was said of them" + _ID)
     arg(p, "ids", type=int, nargs=-1, required=True, metavar="ID")
 
+    p = action(g, "look", run_look,
+               help="lay issues out on one image, two in a row: each under its number, the line "
+               "of the scan its words are on with a bar under them, or its picture with its box "
+               "drawn, and what it says and would say: a correction word by word under the print, "
+               "what differs coloured. A coordinator's, to show the editor what "
+               "is asked and take one answer for all of it; it settles nothing"
+               "\n\nID: the issue's number, as `issue list` gives it; `ID:KIND`, `ID=TEXT` or "
+               "`ID:KIND=TEXT` where it is of another kind, or should read something else, than "
+               "was filed")
+    arg(p, "ids", nargs=-1, required=True, metavar="ID[:KIND][=TEXT]")
+    opt(p, "--out", type=click.Path(path_type=Path), default=None, metavar="DIR",
+        help="write elsewhere [review/issues/sheets]")
+
     p = action(g, "new", run_new,
                help="file an issue"
                "\n\nON: a page, `PP-NNN`; a picture of it, `PP-NNN/001`; a block of its English, "
@@ -173,6 +186,22 @@ def run_show(a) -> int:
     got = [I.get(a.root, i) for i in a.ids]
     out(a, [{k: v for k, v in x.items() if k != "notes"} for x in got], "issues")
     out(a, [{"id": x["id"], **n} for x in got for n in x["notes"]], "replies", heading=True)
+    return 0
+
+
+def run_look(a) -> int:
+    from ..issue_looks import looks_dir, sheet
+    asked = []
+    for said in a.ids:
+        what, _, reads = said.partition("=")
+        id_, _, kind = what.partition(":")
+        if not id_.isdigit() or (kind and kind not in I.KINDS):
+            raise click.UsageError(f"{said!r}: an issue's number, `ID:KIND`, `ID=TEXT` or "
+                                   f"`ID:KIND=TEXT`, the kind one of {', '.join(I.KINDS)}")
+        asked.append((int(id_), kind, prose(a, reads, "TEXT") if reads else ""))
+    with progress("cutting") as tick:
+        paths = sheet(a.root, asked, a.out or looks_dir(a.root), tick)
+    out(a, [{"sheet": str(p)} for p in paths])
     return 0
 
 

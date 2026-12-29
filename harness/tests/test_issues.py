@@ -72,6 +72,51 @@ def test_of_two_places_the_one_that_stands_in_the_same_words(book):
     assert first.index != second.index
 
 
+def test_a_stop_alone_tells_two_places_apart(book):
+    comma, none = (I.find(book, "1-021", w) for w in ("dog barked,", "dog barked"))
+    assert comma.index == 1 and none.index == 2
+
+
+def test_what_an_issue_is_about_is_cut_from_the_scan(book, tmp_path, capsys):
+    from PIL import Image
+
+    from harness import issue_looks as looks
+    x = filed(book, "teh", "a slip", reads="the", kind="misprint")
+    strip = looks.cut(book, x)
+    assert looks.RED in {c for _, c in strip.getcolors(1 << 20)}          # the bar under the word
+    assert looks.cut(book, I.file(book, "entry", "place:uwelen", "no picture", "ed")) is None
+    assert cli(book, "look", "1", "2", "--out", str(tmp_path / "out")) == 0
+    assert cli(book, "look", "1:misreading=thee", "--out", str(tmp_path / "out")) == 0
+    sheets = sorted((tmp_path / "out").glob("*.png"))
+    assert len(sheets) == 2 and all(Image.open(p).width > 1800 for p in sheets)
+    assert str(sheets[0]) in capsys.readouterr().out and I.get(book, 1)["state"] == "open"
+    assert cli(book, "look", "one") == 2 and cli(book, "look", "1:slip") == 2
+
+
+def test_a_correction_shows_what_goes_and_what_comes_under_the_print(book):
+    from harness import issue_looks as looks
+    x = filed(book, "teh spirits", "a slip", reads="the spirits", kind="misprint")
+    colours = {c for _, c in looks.cut(book, x).getcolors(1 << 20)}
+    assert {looks.GONE, looks.NEW} <= colours
+    link = filed(book, "dog barked", "wrong", reads="none", kind="link")
+    colours = {c for _, c in looks.cut(book, link).getcolors(1 << 20)}
+    assert not {looks.GONE, looks.NEW} & colours        # where a name leads is no other wording
+
+
+def test_a_word_is_found_by_its_width_where_the_gaps_do_not_tell():
+    from PIL import Image, ImageDraw
+
+    from harness import issue_looks as looks
+    img = Image.new("L", (700, 60), 255)
+    pen, font, x, at = ImageDraw.Draw(img), looks._font(40), 10, []
+    for word, after in (("children", 14), (";", 26), ("and", 12), ("the", 30), ("language", 0)):
+        pen.text((x, 0), word, fill=0, font=font)
+        at.append(x)
+        x += round(pen.textlength(word, font=font)) + after
+    got = looks._by_width(img, "children; and the language")
+    assert [abs(a - b) < 6 for (a, _), b in zip(got, [at[0], *at[2:]], strict=True)] == [True] * 4
+
+
 @pytest.mark.parametrize("kw,why", [
     ({"words": "no such words"}, "does not say"),
     ({"words": "—"}, "at least one word"),
