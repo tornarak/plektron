@@ -11,7 +11,7 @@ of `attaches:` is the "attached to" list a reader sees.
 
 **`status:` gates attachment, not the annotation's own page.** A `proposed` annotation
 has a URL, where a reviewer reads it, and attaches to nothing: a notice is put in front
-of a reader unasked, so an unratified one must never be.
+of a reader unasked, so an unapproved one must never be.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ ANNDIR = "edition/annotations"
 ANNOTATION_CLASSES = {"notice": "top", "supplement": "bottom"}
 
 #: `annotation new` writes `proposed`, and only a human moves an entry on.
-STATUSES = ("proposed", "ratified")
+STATUSES = ("proposed", "approved")
 
 #: What an `attaches:` value may name. One namespaced field, not three, so that the
 #: targets keep their authored order.
@@ -357,7 +357,7 @@ def set_status(text: str, status: str, where: str = "") -> str:
     """Move an annotation's `status`, keyed off the line the parser reads.
 
     **Never a literal substring replace**: `_FIELD` accepts `- status:proposed` with no
-    space, so the first literal match can sit in `## full`, and a ratification would be
+    space, so the first literal match can sit in `## full`, and an approval would be
     reported that did not happen.
     """
     if status not in STATUSES:
@@ -388,16 +388,16 @@ def load(root: Path = Path(".")) -> dict[str, dict]:
 
 
 def renderable(store: dict[str, dict]) -> dict[str, dict]:
-    """The subset that may attach to anything: the ratified ones.
+    """The subset that may attach to anything: the approved ones.
 
     No route and no template may re-derive the rule. `proposed` records are still served
     at their own URL (module docstring).
     """
-    return {k: v for k, v in store.items() if v["status"] == "ratified"}
+    return {k: v for k, v in store.items() if v["status"] == "approved"}
 
 
 def has_toc_attachments(store: dict[str, dict]) -> bool:
-    """Does any ratified annotation attach to a ToC section?
+    """Does any approved annotation attach to a ToC section?
 
     The reading view asks before printing its unwitnessed-folio sentence, which would
     otherwise explain the absence of something nobody has written.
@@ -562,7 +562,7 @@ def check(root: Path = Path("."), tick=None) -> dict:
             if row["alias"] not in rec["used_links"]:
                 unused.append(f"{ident} {row['alias']}")
 
-    proposed = sorted(k for k, v in store.items() if v["status"] != "ratified")
+    proposed = sorted(k for k, v in store.items() if v["status"] != "approved")
     return {
         "annotations": len(store),
         "notices": sum(1 for v in store.values() if v["class"] == "notice"),

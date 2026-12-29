@@ -1790,9 +1790,9 @@ first.
 A `proposed` annotation is served at its own URL, with its pill, and attaches to
 nothing. The asymmetry against the entity store is the point. An entity card is
 reached by a click; **a notice is the editor's voice inserted at the top of the
-artifact, unasked**, and rendering an unratified one there would be the edition
-asserting something no human signed. Reviewing it before ratifying is exactly
-what the standalone page is for, and a store whose unratified entries were
+artifact, unasked**, and rendering an unapproved one there would be the edition
+asserting something no human signed. Reviewing it before approving is exactly
+what the standalone page is for, and a store whose unapproved entries were
 unreachable would have no review step at all.
 
 ### One picture

@@ -1,6 +1,6 @@
 # supplement:pegtymel — Pegtymel (Golovnev, 2000)
 
-- status: ratified
+- status: approved
 - attaches: toc:chXV.8
 - attaches: toc:chXV
 - attaches: toc:chXIV.14

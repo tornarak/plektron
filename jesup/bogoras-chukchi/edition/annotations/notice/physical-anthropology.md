@@ -1,6 +1,6 @@
 # notice:physical-anthropology — Race, skull measurement, and what replaced them
 
-- status: ratified
+- status: approved
 - attaches: toc:chII.1
 - attaches: entity:people:physical-anthropology
 - attaches: entity:people:mongoloids

@@ -528,7 +528,7 @@ def _entity(root: Path, ident: str, title: str, alias: str = "") -> None:
                       "## gloss\n\n(unwritten)\n"), encoding="utf-8")
 
 
-def _annotate(root: Path, ident: str, *attaches: str, status: str = "ratified",
+def _annotate(root: Path, ident: str, *attaches: str, status: str = "approved",
               summary: str = "In short.", full: str = "", links: str = "",
               image: str = "") -> None:
     cls, slug = ident.split(":")
@@ -581,7 +581,7 @@ def test_two_annotations_on_one_page_are_both_in_its_ana(annotated):
     assert _ana(_whole(annotated).doc, "leaf-1-021") == "#notice.one #supplement.two"
 
 
-def test_an_unratified_annotation_is_not_in_the_file(annotated):
+def test_an_unapproved_annotation_is_not_in_the_file(annotated):
     _annotate(annotated, "notice:one", "toc:chI", status="proposed")
     got = _whole(annotated)
     assert not got.doc.xpath("//t:div[@type='notice'] | //@ana", namespaces=NS)

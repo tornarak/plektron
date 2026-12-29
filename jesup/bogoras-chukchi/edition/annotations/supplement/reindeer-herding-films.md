@@ -1,6 +1,6 @@
 # supplement:reindeer-herding-films — Films of Reindeer Chukchi herding
 
-- status: ratified
+- status: approved
 - attaches: entity:people:reindeer-chukchi
 - attaches: toc:chIV
 

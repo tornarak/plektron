@@ -203,20 +203,20 @@ S.
 
 A line that reads `- status: proposed` in prose.
 """)
-    out = ann.set_status(text, "ratified")
-    assert ann.parse(out)["status"] == "ratified"
+    out = ann.set_status(text, "approved")
+    assert ann.parse(out)["status"] == "approved"
     assert "A line that reads `- status: proposed` in prose." in out
 
 
 def test_set_status_as_the_heads_last_field_keeps_the_next_heading():
     text = "# x\n\n- status: proposed\n\n## full\n\nbody\n"
-    assert ann.set_status(text, "ratified") == text.replace("proposed", "ratified")
+    assert ann.set_status(text, "approved") == text.replace("proposed", "approved")
 
 
 # --- resolvers -------------------------------------------------------------
 
 def _store(**over):
-    rec = ann.parse(GOOD, "t.md") | {"status": "ratified"}
+    rec = ann.parse(GOOD, "t.md") | {"status": "approved"}
     rec |= over
     return {rec["id"]: rec}
 
@@ -254,7 +254,7 @@ def test_a_proposed_annotation_attaches_to_nothing():
 def test_placement_routes_a_supplement_to_the_bottom():
     rec = ann.parse(GOOD.replace("notice:physical-anthropology",
                                  "supplement:physical-anthropology"), "t.md")
-    rec["status"] = "ratified"
+    rec["status"] = "approved"
     out = ann.for_page({rec["id"]: rec}, "3-060")
     assert out["bottom"] and not out["top"]
 
@@ -376,3 +376,15 @@ def test_a_picture_the_block_cannot_attribute_is_refused(old, new, why):
 def test_check_reports_a_picture_that_is_not_there(tmp_path):
     _write(tmp_path, "notice", "physical-anthropology", _pictured(PICTURE))
     assert any("p.jpg` — no such file" in e for e in ann.check(tmp_path)["errors"])
+
+
+def test_approve_is_the_command_and_the_word_it_writes(tmp_path):
+    from harness import cli
+    store = tmp_path / ann.ANNDIR / "notice"
+    store.mkdir(parents=True)
+    (tmp_path / "project.json").write_text('{"stem": "chukchi"}', encoding="utf-8")
+    p = store / "t.md"
+    p.write_text(GOOD.replace(GOOD.split(" — ")[0], "# notice:t", 1), encoding="utf-8")
+    assert cli.main(["annotation", "approve", "notice:t", "--commit",
+                     "--root", str(tmp_path)]) == 0
+    assert ann.parse(p.read_text(encoding="utf-8"))["status"] == "approved"

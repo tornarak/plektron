@@ -40,7 +40,7 @@ def register(cli):
 
     p = action(g, "new", run_new,
                help="scaffold an annotation at status: proposed. Nothing mints "
-               "one ratified, and until it is ratified it attaches to nothing — "
+               "one approved, and until it is approved it attaches to nothing — "
                "a notice is the editor's voice inserted at the top of the "
                "artifact, unasked, so a human signs it first"
                "\n\nID: class:slug, e.g. notice:physical-anthropology")
@@ -88,8 +88,8 @@ def register(cli):
                "\n\nID: class:slug; several are allowed")
     arg(p, "idents", nargs=-1, required=True, metavar="ID")
 
-    p = action(g, "ratify", run_ratify,
-               help="proposed -> ratified, and **this is what makes an "
+    p = action(g, "approve", run_approve,
+               help="proposed -> approved, and **this is what makes an "
                "annotation attach to anything**. The human act: it means the "
                "text has been read against what it will appear over"
                "\n\nID: several are allowed")
@@ -263,26 +263,26 @@ def run_show(a) -> int:
     return 0
 
 
-def run_ratify(a) -> int:
+def run_approve(a) -> int:
     store = ann.load(a.root)
     rows = []
     for ident in _resolve(a, store):
         rec = store[ident]
-        if rec["status"] == "ratified":
-            rows.append({"id": ident, "was": "ratified", "now": "ratified",
+        if rec["status"] == "approved":
+            rows.append({"id": ident, "was": "approved", "now": "approved",
                          "wrote": False})
             continue
         path = rec["path"]
         text = path.read_text(encoding="utf-8")
         # The store's own field writer, never a substring replace: the parser accepts
         # `- status:proposed` with no space and reads fields only above the first
-        # `##`, so a literal search could land in the long text and ratify nothing.
-        new = ann.set_status(text, "ratified", where=str(path))
+        # `##`, so a literal search could land in the long text and approve nothing.
+        new = ann.set_status(text, "approved", where=str(path))
         if a.commit:
             path.write_text(new, encoding="utf-8")
-        rows.append({"id": ident, "was": rec["status"], "now": "ratified",
+        rows.append({"id": ident, "was": rec["status"], "now": "approved",
                      "wrote": bool(a.commit)})
-    out(a, rows, "ratified", heading=True)
+    out(a, rows, "approved", heading=True)
     if not a.commit:
         out(a, {"means": "would write — pass --commit"})
     return 0

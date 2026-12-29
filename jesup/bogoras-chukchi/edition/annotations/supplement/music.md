@@ -1,6 +1,6 @@
 # supplement:music — Recorded Chukchi and Eskimo music
 
-- status: ratified
+- status: approved
 - attaches: entity:people:chukchi
 - attaches: page:1-062
 - attaches: toc:chXI.2

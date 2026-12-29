@@ -155,7 +155,7 @@ def test_an_annotations_picture_is_found_where_the_workspace_keeps_it(annotated)
     """`…/annotation/notice/one/image-1920.jpg` is the store's own file, not a crop."""
     p = annotated / "edition" / "annotations" / "notice" / "one.md"
     p.write_text(p.read_text().replace(
-        "- status: ratified\n", "- status: ratified\n- image: file:edition/images/a.jpg\n"
+        "- status: approved\n", "- status: approved\n- image: file:edition/images/a.jpg\n"
         "- image-source: https://x.example/a\n- image-caption: A camp\n", 1))
     (annotated / "edition" / "images").mkdir()
     Image.new("RGB", (40, 30)).save(annotated / "edition" / "images" / "a.jpg")

@@ -1,6 +1,6 @@
 # supplement:ancient-city — Hearth, heir and the dead: Fustel's Ancient City
 
-- status: ratified
+- status: approved
 - attaches: toc:chXIII.6
 - attaches: toc:chXIII.11
 - attaches: toc:chXVII.16

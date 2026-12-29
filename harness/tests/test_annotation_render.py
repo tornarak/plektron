@@ -15,7 +15,7 @@ LINKS = """
 """
 
 
-def annotation(root: Path, cls: str, slug: str, *, status="ratified",
+def annotation(root: Path, cls: str, slug: str, *, status="approved",
                attaches=("page:1-021",), title="T", summary="See [[album]].",
                links=LINKS, full="") -> Path:
     p = root / "edition" / "annotations" / cls / f"{slug}.md"
@@ -69,7 +69,7 @@ def test_a_proposed_annotation_attaches_to_nothing_but_keeps_its_own_page(client
     annotation(root, "notice", "n", status="proposed", title="Unsigned")
     c = make()
     assert "class='ann notice" not in c.get("/edition/page/1-021").text
-    # Its own URL is where a reviewer reads it before ratifying.
+    # Its own URL is where a reviewer reads it before approving.
     own = c.get("/edition/annotation/notice/n")
     assert own.status_code == 200
     assert "Unsigned" in own.text

@@ -2031,7 +2031,7 @@ earns an entry is `.claude/agents/entry-agent.md`'s. Every action that writes wa
 The editor's own voice over the book, one markdown file each at
 `edition/annotations/<class>/<slug>.md`. A `notice` renders above what it attaches to, a
 `supplement` below. What it attaches to is said on the annotation: `page:PP-NNN`, `toc:ID`,
-`entity:class:slug`. Until it is ratified it is served at its own address, with its status, and
+`entity:class:slug`. Until it is approved it is served at its own address, with its status, and
 attaches to nothing. The file's format is `docs/edition.md`, "The editor's annotations". The
 three actions that write wait for `--commit`.
 
@@ -2079,8 +2079,8 @@ three actions that write wait for `--commit`.
 --root --json --toon --pager
 ```
 
-### annotation ratify ID
-**Does** `proposed` to `ratified`, **which is what makes an annotation attach to anything**: its text has been read against what it will stand over.
+### annotation approve ID
+**Does** `proposed` to `approved`, **which is what makes an annotation attach to anything**: its text has been read against what it will stand over.
 **Reads** `edition/annotations/`. **Writes** the named files under `--commit`. **Exit** 0.
 ```
 --commit  write the change

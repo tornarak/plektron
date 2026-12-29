@@ -1,6 +1,6 @@
 # supplement:maritime-hunting-films — Films of Maritime Chukchi sea hunting
 
-- status: ratified
+- status: approved
 - attaches: entity:people:maritime-chukchi
 - attaches: toc:chVI
 

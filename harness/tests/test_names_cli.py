@@ -154,7 +154,7 @@ def test_an_annotation_and_a_note_are_written_by_key(root):
     assert run(root, "annotation", "new", "notice:x", "--title", "Of {ke'let}", "--attach",
                "entity:being:kele", "--commit") == 0
     p = root / "edition/annotations/notice/x.md"
-    for args in (("attach", "notice:x", "page:1-048"), ("ratify", "notice:x")):
+    for args in (("attach", "notice:x", "page:1-048"), ("approve", "notice:x")):
         assert run(root, "annotation", *args, "--commit") == 0
         assert "# notice:x — Of {ke'let}\n" in p.read_text()
     assert annotations.load(root)["notice:x"]["title"] == nfd("Of keˊlet")

@@ -1,6 +1,6 @@
 # notice:animism — Animation before animism: Bogoras among the evolutionists
 
-- status: ratified
+- status: approved
 - attaches: toc:chXII
 
 ## links

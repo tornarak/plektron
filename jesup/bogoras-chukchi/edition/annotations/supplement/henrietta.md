@@ -1,6 +1,6 @@
 # supplement:henrietta — {Kuva'r}'s schooner, from the other side's papers
 
-- status: ratified
+- status: approved
 - attaches: page:1-088
 - attaches: page:1-089
 - attaches: entity:person:kuvar

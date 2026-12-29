@@ -9,7 +9,7 @@
 {% for a in items %}
 <aside class='ann {{ a.class }}' id='{{ addr.annotation_fragment(a.id) }}'>
     <h5><a target="_blank" href='{{ a.url }}'>{{ a.title }}</a>
-    {%- if a.status != 'ratified' %}
+    {%- if a.status != 'approved' %}
     <span class='pill {{ a.status }}'>{{ a.status }}</span>{% endif %}</h5>
   {% if a.image %}{{ pic.picture(a.image, a.title, 'ann-img') }}{% endif %}
   <div class='summary'>{{ a.summary_html | safe }}</div>

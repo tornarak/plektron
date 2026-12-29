@@ -17,7 +17,7 @@
 {% for r in g.rows %}
 <tr>
   <td><a href='{{ r.url }}'>{{ r.title }}</a></td>
-  <td>{% if r.status != 'ratified' %}<span class='pill {{ r.status }}'
+  <td>{% if r.status != 'approved' %}<span class='pill {{ r.status }}'
     >{{ r.status }}</span>{% endif %}</td>
   <td>{{ r.attaches }}</td>
 </tr>

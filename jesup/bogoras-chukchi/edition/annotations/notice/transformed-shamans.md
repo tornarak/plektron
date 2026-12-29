@@ -1,6 +1,6 @@
 # notice:transformed-shamans — The transformed shamans, and the words for them
 
-- status: ratified
+- status: approved
 - attaches: toc:chXV.14
 
 ## links

@@ -1,6 +1,6 @@
 # supplement:other-hands — The other hands: Sofia Bogoras, Alexander Axelrod, and the rest
 
-- status: ratified
+- status: approved
 - attaches: toc:front.introductory
 - attaches: entity:person:bogoras
 - attaches: entity:person:axelrod
