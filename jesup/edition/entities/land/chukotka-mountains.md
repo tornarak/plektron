@@ -17,10 +17,8 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| {Pe'kul-n~ei} | ckt | yes | |
 | {Pe'qul-n~ei} | ckt | yes | |
 | Чукотское нагорье | ru | no | the range's modern name; not printed in the book |
-| {Pe'qul-n~ei'} | ckt | yes | |
 
 ## gloss
 

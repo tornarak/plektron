@@ -13,10 +13,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| {Kavra'li_t} | ckt | yes | |
 | {Kavra'li_n} | ckt | yes | |
-| {kavra'li_t} | ckt | yes | |
-| {=kavraˊlɪn} | ckt | yes | |
 | {A'e_1tti_-kavra'li_t} | ckt | yes | the dog-driving kavralit |
 | {Dog-kavra'li_t} | | yes | the book's English for {A'e_1tti_-kavra'li_t} |
 
@@ -25,7 +22,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | кавралинъ | ru | yes | |
-| {chukchi-materials:kavra'l_0yt} | ckt | yes | |
+| {chukchi-materials:kavra'l_0yn} | ckt | yes | |
 
 ## gloss
 

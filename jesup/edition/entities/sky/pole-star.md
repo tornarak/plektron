@@ -21,7 +21,6 @@
 |---|---|---|---|
 | Polar Star | en | yes | |
 | {Ilu'ka:lin e'n~er} | ckt | yes | |
-| {Ilu'k-e'n~er} | ckt | yes | |
 | {A:e_1lqe'p-e'n~er} | ckt | yes | |
 | {Unp-e'n~er} | ckt | yes | |
 

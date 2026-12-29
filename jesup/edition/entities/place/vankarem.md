@@ -17,7 +17,6 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | {Wan~kare+'man} | ckt | yes | |
-| {Wan~qare+'man} | ckt | yes | |
 
 ## aliases: chukchi-materials
 

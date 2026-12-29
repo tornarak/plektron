@@ -10,8 +10,6 @@
 | form | lang |
 |---|---|
 | {Ai'wan} | ckt |
-| {Aiwa'nat} | ckt |
-| {Ai'wanat} | ckt |
 
 ## gloss
 

@@ -2,15 +2,13 @@
 
 - by: unrecorded
 - review: ed
-- title: {ta'n*n~i_t}
+- title: {Ta'n*n~i_n}
 - members: people:koryak people:russians people:chuvans people:americans
 
 ## forms
 
 | form | lang |
 |---|---|
-| {ta'n*n~i_t} | ckt |
-| {ta'n*n~i_tan} | ckt |
 | {Ta'n*n~i_n} | ckt |
 | таньги | ru |
 | таньговъ | ru |

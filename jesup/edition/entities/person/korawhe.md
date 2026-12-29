@@ -20,8 +20,6 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | {chukchi-materials:Kora'w_0g_1e} | ckt | yes | |
-| {chukchi-materials:Kara'w_0g_1e} | ckt | yes | |
-| {chukchi-materials:Kora'w_0g_1ena} | ckt | yes | possessive |
 
 ## gloss
 

@@ -12,10 +12,9 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note | by | review |
-|---|---|---|---|---|---|
-| {Valka'l_.e+n} | ckt | yes | | | |
-| {Valka'l_.e_n} | ckt | yes | | model:sonnet-5-6 | model:opus-5-6 |
+| form | lang | auto | note |
+|---|---|---|---|
+| {Valka'l_.e+n} | ckt | yes | |
 
 ## gloss
 

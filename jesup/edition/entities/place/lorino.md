@@ -17,7 +17,6 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | {Lu'e_1ren} | ckt | yes | |
-| {Lue_1'ren} | ckt | yes | |
 | {Nu'kak} | ypk | yes | |
 
 ## aliases: chukchi-materials
