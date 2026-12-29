@@ -362,7 +362,8 @@ dictionary. `docs/multitext.md`, "The English translation", owns the design.
 columns with the entities, notes and scan crops beside it, and `harness edition build`
 writes the same routes out as a static site. The **EPUB**, `harness edition epub`, is
 made from the joined document and served as `/STEM.epub`, or as `/STEM-en.epub`,
-`/STEM-ru.epub` and `/STEM-ru-en.epub`; print is TBD.
+`/STEM-ru.epub` and `/STEM-ru-en.epub`; the **PDF**, `harness edition pdf`, is made from it
+and the scans, and is not served.
 
 **Faults found on the finished page** are issues (`edition.md`, "Issues"): filed where they are
 seen in `edition serve`, or with `issue new`, and accepted or dismissed there or with
@@ -388,7 +389,9 @@ What the join does (`harness/tei_book.py`):
   site, with what is owed for it, and the map drawn of it, each at its own rank.
 - **The printed lists stand on their own leaves**, set out of their stores: each illustration
   pointing at its picture and its page, each work of Authorities Quoted as the page prints
-  it and pointing at its entry, which has its title in full, and page 10's alphabet key.
+  it and pointing at its entry, which has its title in full, and page 10's alphabet key, with
+  the edition's two IPA values beside each sign (`harness/ipa.py`, `#mz`). The leaves' own
+  marks stand in the lists, the Contents' too, each division opening on its first.
 - **Each native word points at its lexicon entry** in `<back>` (`@corresp`): what the site's
   card says of it, each part at its own rank (`harness/word_cards.py`).
 - **The editor's notices and supplements stand in `<back>`**, each once and whole; the
@@ -432,6 +435,48 @@ What the EPUB does with it (`harness/epub/`); a site offers the file where the t
 - **The same stores at one commit make the same bytes.** Its date is the last commit's.
 - **Charis SIL is embedded whole**, for the letters a reader's own faces lack. The few Greek
   letters of an etymology are not in it and fall to the reader's.
+
+What the PDF does with it (`harness/pdf/`), for a text whose `project.json` says `pdf`:
+
+- **It is the printed book again**: the same leaves in the same order, each line where the
+  scan has it and as wide. `gt/ocr/` says only where a line stands and where it breaks; the
+  words, the links and the italics are the joined document's.
+- **The printed lists are held to less.** The Contents, the List of Illustrations,
+  Authorities Quoted and the alphabet have no lines in `gt/ocr/`; they are set from the
+  joined document, a printed leaf a page under its own number, as large as there is room
+  for, every entry a link. Covers and the map are their scans.
+- **A line that is not in the joined document is an error**, never set from `gt/ocr/`.
+- **A book's shape is its `project.json`'s** (`harness/pdf/shape.py`): its page, its sizes, its
+  typeface, its running heads. *The Chukchee* is the default. Its type is Brill's own of today,
+  by its installed name, whose licence does not let it be carried here, so a machine without it
+  makes no PDF of that book. The *Materials* are in the Charis SIL the EPUB carries.
+- **A book with an English has it on the page opposite**, the original always at the left: what
+  stands on a printed leaf faces its own English, each heading level with its own where there
+  is room, at 10 points and never under 9, below which nothing is written; footnotes are a
+  point smaller. The dialogue of a page that would not fit is run on, as the print's is. A
+  block with no English says so. **`harness edition pdf` does not pass the English yet**: the
+  code that joins it (`tei book`'s) is not on this branch, so the verb cannot yet
+  make such a book.
+- **The Contents gives the pages the print does**, its parts and remarks too (`toc.json`); the
+  English beside it gives the page a text is on where the print has another.
+- **Its title leaves are set anew in both languages** from the setting's `titles`, whose words
+  are a reading of the scan at `#llm`. Leaves with nothing on them and no number are left out.
+- **A text layer's boxes are mended first** (`prints.mended`), since they are looser than lines
+  drawn on their letters: a line in pieces is one, a box as wide as the leaf is its column's.
+  Letters lost in the mending stop the build, but for a sliver that repeats its own line.
+- **What was not transcribed is said in its place**, in brackets, with how many lines it is.
+- **The running heads name the chapter and the section**, which *The Chukchee*'s do not. The
+  printed page number stays where it was, and is the PDF's page label.
+- **The edition's own pages come after the last printed one**, numbered on from it, set by
+  the EPUB's rules. A mark in the margin says where a notice or supplement attaches and
+  which page has it.
+- **Typst sets it**, by `harness/pdf/book.typ`, out of one JSON file that says what stands on
+  each page. That file is the whole of what the two sides share.
+- **It is read back before it is written**, the edition's own pages too: every line's letters,
+  and every link, since Typst sets nothing with a link that lands nowhere. Text over text
+  stops it too, which reading back cannot tell.
+- **Photographs are JPEGs at 150 dots to the inch**, which is what the scans hold; line art
+  stays as it is, at 300.
 
 ## Final Product
 

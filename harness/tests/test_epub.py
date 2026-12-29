@@ -110,6 +110,7 @@ def test_the_title_page_and_the_colophon_say_whose_it_is(picture):
     title = _said(_xml(z, "title.xhtml"))
     assert "The Chukchee" in title and "Waldemar Bogoras" in title and "Plectrum" in title
     end = _said(_xml(z, "colophon.xhtml"))
+    assert "as it stood on 27 December 2026" in end and "TEI" not in end
     assert "CC0 1.0 Universal" in end and "Charis SIL" in end and "SIL Open Font License" in end
     opf = _xml(z, "package.opf")
     dc = lambda n: opf.findtext(f".//{{http://purl.org/dc/elements/1.1/}}{n}")

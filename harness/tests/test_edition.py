@@ -2049,3 +2049,18 @@ def test_a_commentary_note_the_turn_cut_is_one_note_again():
     assert edition._chapter_body(leaves).count("<div") == 2
 
 
+
+
+def test_a_words_card_links_the_words_its_meaning_names_and_says_its_languages(server):
+    base, root = server
+    ruled(root, "dictionary", "Kuluˊči | | bay | a bay by Uweˊlen’s spit",
+          "Uweˊlen | | black earth |")
+    ruled(root, "language", "Kuluˊči | ckt kpy", "Uweˊlen | ckt")
+    page(root, "1-022", unicodedata.normalize("NFD", (
+        '<p><foreign xml:lang="mul" resp="#llm">Kuluˊči</foreign> and '
+        '<foreign xml:lang="ckt" resp="#llm">Uweˊlen</foreign></p>')))
+    card = get(base + lex("Kuluˊči").replace("/lexicon/", "/partial/lexicon/"))
+    to = unicodedata.normalize("NFD", "Uweˊlen")
+    assert re.search(rf"a bay by <a class='tier1 lex'\s+data-key='{to}'\s+href='[^']+'>{to}</a>’s spit",
+                     card)
+    assert "Chukchi" in card and "Koryak" in card and "several" not in card

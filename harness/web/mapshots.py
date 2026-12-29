@@ -51,12 +51,14 @@ class Unavailable(OSError):
     """A tool the pictures need is not installed."""
 
 
-def _tool(*names: str) -> str:
+def tool(*names: str) -> str:
+    """The first of `names` that is installed."""
     for n in names:
         if found := shutil.which(n):
             return found
     raise Unavailable(f"none of {', '.join(names)} on PATH: an entity's map picture "
-                      "needs Node (for `geomap.js`) and Chromium (to paint it)")
+                      "needs Node (for `geomap.js`) and Chromium (to paint it), and a PDF "
+                      "Chromium")
 
 
 def compose(root: Path, atlas: dict) -> dict[str, str]:
@@ -68,7 +70,7 @@ def compose(root: Path, atlas: dict) -> dict[str, str]:
     shapes = {s: geo.shape(s, root) for s in sorted(sids)}
     payload = json.dumps({"atlas": atlas, "shapes": shapes,
                           "ids": sorted(atlas["entities"])})
-    run = subprocess.run([_tool("node"), str(SCRIPT)], input=payload.encode(),
+    run = subprocess.run([tool("node"), str(SCRIPT)], input=payload.encode(),
                          capture_output=True, check=True)
     return json.loads(run.stdout)
 
@@ -131,7 +133,7 @@ def _sheet(svgs: list[str]) -> str:
 
 def paint(svgs: dict[str, str]) -> dict[str, bytes]:
     """`{ident: png}`, one screenshot per `SHEET` maps."""
-    browser = _tool(*BROWSERS)
+    browser = tool(*BROWSERS)
     ids = sorted(svgs)
     out: dict[str, bytes] = {}
     with tempfile.TemporaryDirectory(prefix="mapshots-") as tmp:

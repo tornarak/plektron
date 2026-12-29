@@ -56,29 +56,30 @@
         transcription of a public-domain book attracts no fresh right, and the
         apparatus is editorial work. The translation is apparatus — authored
         English, not a reproduction of anything — and is licensed with it.
+
+        The words below are printed by the site and the EPUB, so they are written
+        for a reader and name no file. CC BY covers the TEI encoding and structural
+        decisions, edition/translations/, the entity records, the indices and the
+        annotation layer. The full list of geodata sources, and what each obliges,
+        is in The Chukchee's header and in edition/geo/SOURCES.md; the three here
+        oblige attribution wherever the data is shown, and the reading view shows it.
       -->
       <authority>Plectrum Press</authority>
       <ptr target="https://plectrum.press/"/>
       <availability status="free">
         <licence target="https://creativecommons.org/publicdomain/zero/1.0/">
-          <p><hi rend="bold">CC0 1.0 Universal</hi>. Applies to the transcribed text of the source: the
-            contents of <gi>p</gi>, <gi>note</gi>, <gi>foreign</gi> and other
-            text-bearing elements in the page files. The underlying work is in the
-            public domain and this edition asserts no new right over its
-            reproduction.</p>
+          <p><hi rend="bold">CC0 1.0 Universal</hi>. The words of the book, as they are
+            transcribed here with its captions, are free for any use. The book is in the
+            public domain, and this edition claims no right over it.</p>
         </licence>
         <licence target="https://creativecommons.org/licenses/by/4.0/">
-          <p><hi rend="bold">Creative Commons Attribution 4.0 International</hi>. Applies to the
-            editorial apparatus: the TEI encoding and structural decisions, the
-            English translation in edition/translations/, the entity records in
-            entities/, the indices, and the annotation layer.</p>
-          <p>Where a reuse cannot separate the two, treat it as CC BY.</p>
+          <p><hi rend="bold">Creative Commons Attribution 4.0 International</hi>. What this edition
+            adds is free for anyone who credits it: the English translation, the encyclopedia,
+            the lexicon, the indices, the links and the mark-up. Where the two cannot be told apart, credit
+            the edition.</p>
         </licence>
-        <p>Third-party geodata is licensed by its own publishers and not by this
-          edition. The full list, and what each source obliges, is in the first
-          text's header and in edition/geo/SOURCES.md; the three below oblige
-          attribution wherever the data is shown, and this text's reading view
-          shows it.</p>
+        <p>The maps and the positions of places come from the sources below, among others,
+          each on its own terms.</p>
         <p>
           <bibl><title>Atlas of the World's Languages</title>, 2nd edn., ed.
           <author>R. E. Asher</author> and <author>Christopher J. Moseley</author>,

@@ -56,10 +56,12 @@ LANGS: dict[str, str] = {
     "sv": "Swedish",
     # BCP-47's two special codes, which are answers rather than languages. `und`: the
     # contexts were read and the book does not settle which language a form is in. `mul`:
-    # it is in several, and the language rulings say which. Tier-1 in every book, because
+    # on a page, it is in several, and the language rulings say which (`word_cards.tongues`);
+    # in a ruling, and so on a card, it is used across the region and is no one language's.
+    # Tier-1 in every book, because
     # the form is still in its notation.
     "und": "undetermined",
-    "mul": "several languages",
+    "mul": "shared by the region's languages",
 }
 
 #: The two answers that are no language, so on no book's lists. Always Tier-1.

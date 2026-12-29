@@ -15,7 +15,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| Phoca ochotensis macrodens | | yes | | | |
+| Phoca ochotensis macrodens | la | yes | | | |
 | ларга | ru | yes | | | |
 | spotted seal | en | yes | | model:claude-opus-5-6/reads | mz |
 | spotted seals | en | yes | | model:claude-opus-5-6/reads | mz |

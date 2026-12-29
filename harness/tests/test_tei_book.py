@@ -438,6 +438,24 @@ def test_an_entry_says_what_the_card_says(native):
         "“owner”", "the master of a herd")
 
 
+def test_a_native_word_in_a_meaning_points_at_its_entry(native):
+    from harness.targets import word_id
+    ruled(native, "dictionary", f"{OWNER} | | owner | not the {CHIEF} of a herd",
+          f"{OWNERS} | {OWNER} | plural | |", f"{CHIEF} | | strong man | a chief")
+    _page(native, f"<p>The {_ckt(OWNERS)} came, and the {_ckt(CHIEF)}.</p>")
+    said = _entry(native, OWNER).find("t:sense/t:def", NS)
+    assert _said(said) == _nfd(f"not the {CHIEF} of a herd")
+    assert [(r.get("target"), r.get("resp")) for r in said] == [
+        (f"#{word_id(_nfd(CHIEF))}", "#mz")]
+
+
+def test_a_word_of_several_languages_names_them(native):
+    ruled(native, "language", f"{OWNER} | ckt kpy")
+    _page(native, f"<p>The {_ckt(OWNER, lang='mul')} came.</p>")
+    said = _entry(native, OWNER).findall("t:form/t:orth", NS)
+    assert [(o.get(LANG), o.get("resp")) for o in said] == [("ckt", "#llm"), ("kpy", "#llm")]
+
+
 def test_the_word_a_plural_is_of_has_an_entry_though_no_page_sets_it(native):
     _page(native, f"<p>The {_ckt(OWNERS)} came.</p>")
     from harness.targets import word_id
@@ -750,6 +768,9 @@ def listed(annotated: Path) -> Path:
             {"key": "key", "text": "continental", "shared_with": [o]},
             {"key": "myth", "text": "elsewhere", "shared_with": [o]}]}
             for s, o in (("a", "e"), ("e", "a"))] + [
+            *({"sort": s, "ref": "1-017", "glosses": [
+                {"key": "key", "text": "a spirant added", "shared_with": [o]}]}
+              for s, o in (("b'", "p'"), ("p'", "b'"))),
             {"sort": "ei", "ref": "1-017", "glosses": [
                 {"key": "key", "text": "named under e.", "unprinted": True}]}],
         "rules": [{"key": "key", "text": "A rule."}, {"key": "myth", "text": "Not ours."}],
@@ -809,7 +830,7 @@ def test_a_number_two_pictures_have_is_said_and_not_linked(pictures, aim):
 def test_a_printed_lists_leaves_stand_inside_it_each_before_its_first_entry(listed):
     doc = _whole(listed).doc
     kids = [k.get(XML_ID) or k.get("n") for k in _list_div(doc, "illustrations").find("t:list", NS)]
-    assert kids == ["leaf-1-014", "1", "leaf-1-015", "2 3"]
+    assert kids == ["1", "leaf-1-015", "2 3"]
     assert doc.xpath("//t:pb[@xml:id='leaf-1-015']/@n", namespaces=NS) == ["xiii"]
     assert not doc.xpath("//t:front/t:pb[@xml:id='leaf-1-016']", namespaces=NS)
 
@@ -834,6 +855,25 @@ def test_a_work_cited_has_its_full_title(listed):
     assert rec.find("t:note[@type='see']", NS).get("resp") == "#llm"
 
 
+def test_a_list_opens_on_its_own_leaf_and_the_contents_leaves_stand_inside_it(listed):
+    """A division whose heading comes before its leaf's mark would open on the leaf before."""
+    (listed / "edition" / "toc.json").write_text(json.dumps([
+        {"id": "front.authorities", "level": 0, "title": "Authorities", "page_start": 3,
+         "ref": "1-007"},
+        {"id": "chI", "level": 1, "chapter": "I", "number": "I", "title": "Names",
+         "page_start": 1, "ref": "1-008"}]))
+    (listed / "gt" / "zones" / "_apparatus.lst").open("a").write("1-007\n1-008\n")
+    runs = json.loads((listed / "edition" / "runs.json").read_text())
+    runs["runs"][0]["refs"] = ["1-007", "1-008"]
+    (listed / "edition" / "runs.json").write_text(json.dumps(runs))
+    doc = _whole(listed).doc
+    for kind, ref in (("contents", "1-007"), ("illustrations", "1-014"),
+                      ("authorities", "1-016"), ("alphabet", "1-017")):
+        assert _list_div(doc, kind)[0].get(XML_ID) == f"leaf-{ref}", kind
+    rows = _list_div(doc, "contents").find("t:list", NS)
+    assert [k.get(XML_ID) or _said(k) for k in rows] == ["Authorities", "leaf-1-008", "I. Names"]
+
+
 def test_the_contents_points_at_the_printed_lists(listed):
     doc = _whole(listed).doc
     assert _list_div(doc, "authorities").get(XML_ID) == "front.authorities"
@@ -842,10 +882,15 @@ def test_the_contents_points_at_the_printed_lists(listed):
 
 
 def test_the_alphabet_is_page_tens_and_not_the_other_volumes(listed):
-    """Nor the edition's own account of a letter the page gives no line to."""
+    """Nor the edition's own account of a letter the page gives no line to. Each sign has the
+    edition's IPA, by rule; those with none stay together, as printed."""
     div = _list_div(_whole(listed).doc, "alphabet")
-    assert [[_said(c) for c in r] for r in div.findall("t:table/t:row", NS)] == [
-        ["a, e", "continental"]]
+    head, *rows = div.findall("t:table/t:row", NS)
+    assert head.get("role") == "label" and len(head) == 4
+    assert [[_said(c) for c in r] for r in rows] == [
+        ["a", "[aː]", "/a/", "continental"], ["e", "[eː]", "/e/", "continental"],
+        ["b', p'", "—", "—", "a spirant added"]]
+    assert [c.get("resp") for c in rows[0]] == [None, "#mz", "#mz", None]
     assert [_said(p) for p in div.findall("t:p", NS)] == ["The following alphabet:", "A rule."]
 
 

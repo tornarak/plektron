@@ -255,6 +255,7 @@
 # The pages joined into one book (`tei book`), made whole on every run.
 /*/tei/book.xml
 /*/tei/*.epub
+/*/tei/*.pdf
 # `mz/tei/` held the generated pages while `tei/` held signed ones; it is gone, and
 # stays ignored so an old checkout's copy never shows up as new.
 /*/mz/tei/

@@ -868,6 +868,13 @@ verdict. **Those three are given the document and import no store** (`test_epub.
 `make.py` alone knows the text's folder: which EPUBs it has (`texts`), and the pictures, the
 maps, the cover and the date.
 
+**`pdf/`** — the joined book as a PDF, paged as the print is (`edition pdf`). `place.py`
+says where each printed line stands, off `gt/ocr/`; `stream.py` finds its words, links and
+italics in the joined book; `sheet.py` says what is on a leaf, `lists.py` on a leaf of the
+lists the book prints, `own.py` on one of the edition's own pages, out of `epub/`'s, and
+`book.py` puts the whole in one dict. `book.typ` sets that; `press.py` runs Typst on it and
+reads the file back. **Those import no store.** `make.py` alone knows the text's folder.
+
 **`word_cards.py`** — what a native word's card says, off the dictionary's rows: the site's
 card and `tei_book`'s lexicon entry are one reading.
 

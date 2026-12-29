@@ -21,8 +21,10 @@
 data-key='{{ word }}' href='{{ base }}/{{ addr.lexicon(word) }}'>{{ word }}</a>{% else %}<span
 class='tier1'>{{ word }}</span>{% endif %}{% if word_means %} ({{ word_means }}){% endif %}{% endif %}
 {%- if reading and (reading.gloss or reading.note) %}: {% endif %}{% endif %}
-{%- if reading.gloss %}{{ reading.gloss }}{% endif %}
-{%- if reading.gloss and reading.note %} — {% endif %}{{ reading.note }}
+{% macro pieces(said) %}{% for text, to in said %}{% if to %}<a class='tier1 lex'
+data-key='{{ to }}' href='{{ base }}/{{ addr.lexicon(to) }}'>{{ text }}</a>{% else %}{{ text }}{% endif %}{% endfor %}{% endmacro %}
+{%- if reading.gloss %}{{ pieces(reading.gloss) }}{% endif %}
+{%- if reading.gloss and reading.note %} — {% endif %}{% if reading.note %}{{ pieces(reading.note) }}{% endif %}
 <span class='resp' title="a model's reading of the page, checked by no one">#llm</span></div>
 {% endif %}
 {# The entries the form names, as the encyclopedia's alias table says (`_named`). #}

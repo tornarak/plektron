@@ -130,116 +130,104 @@
         record and long said this citation was carried here — it was not, until
         now, which is a claim about a file with nothing behind it and precisely
         what that record exists to prevent.
+
+        The words below are printed by the site, the EPUB and the PDF, so they
+        are written for a reader and name no file (test_corpus_header.py). File
+        by file, for whoever reuses the repository:
+
+        CC0 covers the contents of p, note, foreign and the other text-bearing
+        elements in the page files, and the caption readings. CC BY covers the
+        TEI encoding and structural decisions, the provenance and adjudication
+        notes, edition/loi.json, edition/toc.json, edition/authorities.json and
+        their research, the entity records and trigger vocabulary in
+        edition/entities/, the indices and the annotation layer.
+
+        Asher 2007 is drawn as the langarea: shapes and Global Watersheds as the
+        watershed: shapes; Natural Earth (1:50m physical, 1:10m label vectors) as
+        base:, region: and marine:. A geo: coordinate comes from GeoNames (country
+        dumps RU and US) or Wikidata where the record carries that link, and
+        otherwise from the charts, about thirty points and the largest single
+        source, nearly all of the maritime ones off C-8. A picture is its Wikidata
+        item's P18, its licence and author in edition/entity-images.json.
+
+        UNSETTLED, and so not asserted below: which of its two licences Global
+        Watersheds is taken under (CC BY-NC forbids commercial reuse, ODbL is
+        share-alike on the database), and whether consulting OpenStreetMap for the
+        points placed by hand engages ODbL's share-alike term. Each such record
+        says so in its gloss. edition/geo/SOURCES.md carries the detail.
       -->
       <authority>Plectrum Press</authority>
       <ptr target="https://plectrum.press/"/>
       <availability status="free">
         <licence target="https://creativecommons.org/publicdomain/zero/1.0/">
-          <p><hi rend="bold">CC0 1.0 Universal</hi>. Applies to the transcribed text of the source: the
-            contents of <gi>p</gi>, <gi>note</gi>, <gi>foreign</gi> and other
-            text-bearing elements in the page files, and the caption readings in
-            gt/fig/. The underlying work is in the public domain and this
-            edition asserts no new right over its reproduction.</p>
+          <p><hi rend="bold">CC0 1.0 Universal</hi>. The words of the book, as they are
+            transcribed here with its captions, are free for any use. The book is in the
+            public domain, and this edition claims no right over it.</p>
         </licence>
         <licence target="https://creativecommons.org/licenses/by/4.0/">
-          <p><hi rend="bold">Creative Commons Attribution 4.0 International</hi>. Applies to the
-            editorial apparatus: the TEI encoding and structural decisions, the
-            provenance and adjudication notes, edition/loi.json, edition/toc.json,
-            edition/authorities.json and their research, the entity records and
-            trigger vocabulary in entities/, the indices, and the annotation
-            layer.</p>
-          <p>The two are separable in principle and interleaved in practice. Where a
-            reuse cannot separate them, treat it as CC BY: attribution costs the
-            reuser nothing the CC0 grant was meant to save them.</p>
+          <p><hi rend="bold">Creative Commons Attribution 4.0 International</hi>. What this edition
+            adds is free for anyone who credits it: the encyclopedia, the lexicon, the
+            notices, the indices, the links and the mark-up, and the research behind its lists
+            of illustrations and authorities. Where the two cannot be told apart, credit
+            the edition.</p>
         </licence>
         <p>
-          <bibl><title>The Chukchee</title>, read from the scans in the American
+          <bibl><title>The Chukchee</title> was read from the scans in the American
           Museum of Natural History Digital Library,
           <ref target="https://digitallibrary.amnh.org/items/91a87fd0-5989-4f79-b2ff-a939ef5533aa">digitallibrary.amnh.org/items/91a87fd0-5989-4f79-b2ff-a939ef5533aa</ref>.</bibl>
         </p>
-        <p>Third-party geodata, licensed by its own publishers and not by this
-          edition. The shapes in edition/geo/ and the coordinates on the records in
-          entities/ derive from the seven sources below. Two of them oblige
-          attribution, one is share-alike, one is unsettled, and three ask for
-          nothing — and the three are listed anyway, because a source list that
-          named only what it was compelled to name would be an accounting of
-          obligations rather than of provenance. edition/geo/SOURCES.md carries the
-          detail and the one live question.</p>
+        <p>The maps, the positions of places and the encyclopedia's pictures come from the
+          sources below, each on its own terms.</p>
         <p>
           <bibl><title>Atlas of the World's Languages</title>, 2nd edn., ed.
           <author>R. E. Asher</author> and <author>Christopher J. Moseley</author>,
-          Routledge <date>2007</date>; traditional speaker areas via Glottography
-          <ref target="https://github.com/Glottography/asher2007world">asher2007world</ref>. Licensed
-          <hi rend="bold"><ref target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ref></hi>,
-          attribution required. Drawn as the langarea: shapes.</bibl>
+          Routledge <date>2007</date>, by way of Glottography's
+          <ref target="https://github.com/Glottography/asher2007world">asher2007world</ref>: where each
+          language is spoken.
+          <hi rend="bold"><ref target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ref></hi>.</bibl>
         </p>
         <p>
           <bibl><title>GeoNames</title>,
-          <ref target="https://www.geonames.org/">geonames.org</ref>, country dumps
-          RU and US. Licensed
-          <hi rend="bold"><ref target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ref></hi>,
-          attribution required. The source of the geo: coordinate on every entity
-          record carrying a link: geonames: identifier beside it.</bibl>
+          <ref target="https://www.geonames.org/">geonames.org</ref>: positions of places.
+          <hi rend="bold"><ref target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ref></hi>.</bibl>
         </p>
         <p>
           <bibl><title>Global Watersheds</title>,
-          <ref target="https://mghydro.com/">mghydro.com</ref>, over MERIT-Hydro and
-          HydroSHEDS. Dual-licensed <hi rend="bold">CC BY-NC 4.0 or ODbL 1.0</hi>. <hi rend="bold">Which
-          branch this edition takes is unsettled</hi> and is recorded as open in
-          edition/geo/SOURCES.md rather than answered here: the first forbids
-          commercial reuse by anyone who clones this, the second is share-alike on
-          the database. A rights statement quietly asserting one of them would be
-          the overclaim this whole block exists to avoid. Drawn as the watershed:
-          shapes.</bibl>
+          <ref target="https://mghydro.com/">mghydro.com</ref>, made from MERIT-Hydro and
+          HydroSHEDS: the basins of the rivers. Offered under <hi rend="bold">CC BY-NC 4.0 or
+          ODbL 1.0</hi>.</bibl>
         </p>
         <p>
           <bibl><title>OpenStreetMap</title>,
           <ref target="https://www.openstreetmap.org/">openstreetmap.org</ref>,
-          © OpenStreetMap contributors. Licensed
-          <hi rend="bold"><ref target="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</ref></hi>,
-          attribution required and share-alike on a derived database. Consulted as
-          one of the two cross-references behind every hand-located geo: point —
-          36 entity records name it, and each says so in its own gloss. Whether
-          that extraction is substantial enough to engage the share-alike term is
-          the same unsettled question the watersheds raise, and is deliberately
-          not answered here.</bibl>
+          © OpenStreetMap contributors: a check on positions found by hand.
+          <hi rend="bold"><ref target="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</ref></hi>.</bibl>
         </p>
         <p>
           <bibl><title>Wikidata</title>,
-          <ref target="https://www.wikidata.org/">wikidata.org</ref>. Dedicated
+          <ref target="https://www.wikidata.org/">wikidata.org</ref>: positions of places, and
+          which picture goes with an entry.
           <hi rend="bold"><ref target="https://creativecommons.org/publicdomain/zero/1.0/">CC0
-          1.0</ref></hi>; no attribution required. Named because it is the source of the
-          geo: coordinate on every record carrying a link: wikidata: identifier,
-          and a coordinate whose origin is not written down is what the provenance
-          ranks exist to prevent, whatever the licence permits. Also the source of
-          each entity card's picture, as the item's P18.</bibl>
+          1.0</ref></hi>.</bibl>
         </p>
         <p>
           <bibl><title>Wikimedia Commons</title>,
-          <ref target="https://commons.wikimedia.org/">commons.wikimedia.org</ref>.
-          Entity pictures are shown from Commons and are not part of this edition.
-          Each carries its own licence (<hi rend="bold">public domain, CC0, CC BY, CC BY-SA or
-          copyrighted free use</hi>),
-          recorded with its author in edition/entity-images.json and printed
-          beneath the picture.</bibl>
+          <ref target="https://commons.wikimedia.org/">commons.wikimedia.org</ref>: the
+          encyclopedia's pictures, which are not part of this edition. Each has its own
+          licence, given with its author beneath the picture.</bibl>
         </p>
         <p>
           <bibl><title>Operational Navigation Charts</title>, US Defense Mapping
-          Agency / National Geospatial-Intelligence Agency; scanned sheets at the
-          University of Texas Perry-Castañeda Library Map Collection,
-          <ref target="https://maps.lib.utexas.edu/maps/onc/">maps.lib.utexas.edu/maps/onc/</ref>. A work of the United States
-          Government and so <hi rend="bold">uncopyrighted</hi>; no attribution required. Named because
-          it is the largest single source of coordinates in this edition — the
-          roughly thirty points a human read off it by hand, each recorded in the
-          gloss of the record that carries it. The sheets consulted are C-7, C-8,
-          D-8, D-9, D-10 (southern Kamchatka) and E-10 (Bering Strait); the
-          maritime gazetteer is very nearly all C-8.</bibl>
+          Agency, sheets C-7, C-8, D-8, D-9, D-10 and E-10, as scanned by the
+          Perry-Castañeda Library Map Collection, University of Texas,
+          <ref target="https://maps.lib.utexas.edu/maps/onc/">maps.lib.utexas.edu/maps/onc/</ref>:
+          positions read off by hand. A work of the United States Government,
+          <hi rend="bold">not under copyright</hi>.</bibl>
         </p>
         <p>
           <bibl><title>Natural Earth</title>,
-          <ref target="https://www.naturalearthdata.com/">naturalearthdata.com</ref>,
-          1:50m physical and 1:10m label vectors. <hi rend="bold">Public domain</hi>; no attribution
-          required. Drawn as the base:, region: and marine: shapes.</bibl>
+          <ref target="https://www.naturalearthdata.com/">naturalearthdata.com</ref>: coastlines,
+          regions and seas. <hi rend="bold">Public domain</hi>.</bibl>
         </p>
       </availability>
     </publicationStmt>

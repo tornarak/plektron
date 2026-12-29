@@ -16,6 +16,7 @@ import uuid
 import zipfile
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -63,7 +64,7 @@ def _words(el) -> str:
     return " ".join("".join(el.itertext()).split()) if el is not None else ""
 
 
-def _own_page(kind: str, title: str, *kids) -> Part:
+def own_page(kind: str, title: str, *kids) -> Part:
     div = _make("div", type=kind, id=kind)
     div.append(_make("head", title))
     div.extend(kids)
@@ -116,11 +117,11 @@ def about(doc, text: str = "") -> dict:
     }
 
 
-def _title_page(book: dict, address: str) -> Part:
+def title_page(book: dict, address: str) -> Part:
     say = lambda cls, text: [_make("p", text, rend=cls)] if text else []
     online = _make("p", rend="address")
     online.append(_make("ref", address, target=address))
-    page = _own_page(
+    page = own_page(
         "title", book["names"][0], *say("also", " ".join(book["names"][1:])),
         *say("sub", book["sub"]), *say("author", book["author"]),
         *say("editor", book["editor"] and f"Edited by {book['editor']}"),
@@ -143,34 +144,52 @@ def _translated(names: list[str], address: str) -> Part:
           "Chukchi. Please consult ")
     p.append(_make("ref", "the original scan", target=address))
     p[0].tail = " if anything looks off!"
-    return _own_page("translation", "The translation", p)
+    return own_page("translation", "The translation", p)
 
 
-def _colophon(book: dict, address: str, modified: str) -> Part:
-    """Whose it is and on what terms, the header's own words, and what the marks mean."""
-    made = _make("p", "Made from the TEI of the edition" + (
-        "" if modified.startswith("1980") else f", as it stood on {modified[:10]}")
-        + ", which is at ")
+def _charis() -> str:
+    ofl = (_HERE / "fonts" / "OFL.txt").read_text(encoding="utf-8")
+    return (f"Set in Charis SIL. {' '.join(ofl.partition('\n\n')[0].split())} It is "
+            "under the SIL Open Font License, Version 1.1, whose text is in this "
+            "file as fonts/ofl.txt.")
+
+
+def _day(modified: str) -> str:
+    day = date.fromisoformat(modified[:10])
+    return f"{day.day} {day:%B %Y}"
+
+
+def about_the_file(address: str, modified: str) -> list:
+    """What this is a copy of, and what the edition's marks mean."""
+    made = _make("p", "This is the edition" + (
+        "" if modified.startswith("1980") else f" as it stood on {_day(modified)}")
+        + ". It is kept up at ")
     made.append(_make("ref", address, target=address))
     made[0].tail = "."
-    marks = _make("p", "A reading marked #llm was made by a language model, and no person has "
-                       "checked it. A pronunciation marked “imputed” is worked out by rule "
-                       "from the book’s account of its own letters: nobody recorded it.")
-    ofl = (_HERE / "fonts" / "OFL.txt").read_text(encoding="utf-8")
-    faces = _make("p", f"Set in Charis SIL. {' '.join(ofl.partition('\n\n')[0].split())} It is "
-                       "under the SIL Open Font License, Version 1.1, whose text is in this "
-                       "file as fonts/ofl.txt.")
-    rights = []
+    return [made, _make(
+        "p", "A reading marked #llm was made by a language model, and no person has "
+             "checked it. A pronunciation marked “imputed” is worked out by rule "
+             "from the book’s account of its own letters: nobody recorded it.")]
+
+
+def rights(book: dict) -> list:
+    """On what terms it may be used, and what it is made from: the header's own words."""
+    out = []
     for el in (book["availability"] if book["availability"] is not None else ()):
         name = xhtml.name_of(el)
         for p in ([el] if name == "p" else el.iterfind(_T + "p")):
-            rights.append(copy.deepcopy(p))
-            rights[-1].tail = "\n"
+            out.append(copy.deepcopy(p))
+            out[-1].tail = "\n"
         if name == "licence" and el.get("target"):
             terms = _make("p")
             terms.append(_make("ref", el.get("target"), target=el.get("target")))
-            rights.append(terms)
-    return _own_page("colophon", "Colophon", made, marks, *rights, faces)
+            out.append(terms)
+    return out
+
+
+def _colophon(book: dict, address: str, modified: str, faces: str) -> Part:
+    return own_page("colophon", "Colophon", *about_the_file(address, modified), *rights(book),
+                    _make("p", faces))
 
 
 def _cover_page(title: str) -> bytes:
@@ -358,9 +377,9 @@ def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, mod
     index = back.place_index(doc, said, names)
     said_by = [_translated(translators, address)] if translators else []
     own = {id(p) for p in parts if p.kind not in ("notice", "supplement")}
-    parts = [_title_page(book, address), *said_by, *parts, *back.entity_parts(doc, said, names),
+    parts = [title_page(book, address), *said_by, *parts, *back.entity_parts(doc, said, names),
              *back.lexicon_parts(doc, said, names), *([index] if index else []),
-             _colophon(book, address, modified)]
+             _colophon(book, address, modified, _charis())]
     for p in parts:
         p.lang = "" if id(p) in own else "en"
     places = xhtml.Places(parts, doc)

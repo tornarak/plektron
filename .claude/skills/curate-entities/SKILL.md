@@ -45,6 +45,9 @@ itself. Ask of each:
 - **Does every line mean it?** A spelling at `yes` links all of them. `text grep` the name
   where `lines` is more than you were shown.
 - **Is the class right**, and what it is `within` or `part_of`?
+- **Is a `taxon:` under the Latin name used now?** The book's is a century old: look it up, and
+  look for a split since, which leaves the name to a kind that lives somewhere else. The
+  book's own name stays as a spelling, `lang` `la`.
 - **Does the description say something the passages do not**, and nothing the book does not
   bear out?
 - **A `none`**: does the word on that line truly mean none of the entries?

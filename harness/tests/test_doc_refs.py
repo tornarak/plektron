@@ -95,6 +95,7 @@ EXPECTED_ABSENT = {
     "gt/fig/chukchi-PP-NNN.xml",
     "ocr/chukchi-PP-NNN.xml",
     "tei/chukchi-PP-NNN.xml",
+    "tei/STEM.pdf",
     "gt/zones/_ink_cache.json",
     # An agent's own batch, in git-ignored scratch.
     "scratch/pages",
