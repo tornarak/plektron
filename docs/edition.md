@@ -159,6 +159,29 @@ The column is `lang`, from `harness/langs.py`: shortest BCP-47, the string a pag
 `aliases_untagged`); a code outside the vocabulary is. The column records the fact and nothing
 infers from it, but for one thing: a row in `ru` declines ("A Russian row", below).
 
+### An entry lists a name once
+
+**By its main spelling, the singular where the book prints one** (the editor, 2026-12-28).
+Which other spellings, plurals and cases are that word's is the dictionary's to say
+(`rulings/dictionary`, `word`), and each of them links as the listed one does, at the same
+`auto`. `harness/entity_variants.py` brings them in as the store is read, so the pages, the
+check, the site and the EPUB have them from one place, and no entry's file names them. A card
+file's forms work the same way.
+
+- **A name with one spelling stays on its entry**, and needs no dictionary row.
+- **Two names of one thing are listed both**: a village's Chukchee and its Eskimo name,
+  `Kuˊurkɪl` and `Valvɪyaˊk`. So is an older form the book gives a meaning of its own.
+- **A word of another book reaches the entry of the word it is** (`same_as`), except where
+  that is a person: a name is one word whoever bears it, so each book's person is listed.
+  Two men with like names keep their spellings on their entries for the same reason.
+- A spelling with a sense of its own and no tag is not only its word, and is not brought in.
+- The link is `#mz` where the entry, the name and the dictionary's row are all approved,
+  `#llm` where one is not. An unapproved spelling of a card's word still links to the card.
+- English and Russian spellings stay on the entry; a Russian one reaches its cases by rule.
+
+`entity check` refuses a file listing a spelling the dictionary files under a name the same
+file lists, and `entity alias` refuses to write one.
+
 ### What a description may be written in
 
 `*em*`, `**strong**`, `` `code` ``, `- ` lists, `[text](url)`, and `[[class:slug]]` for
@@ -194,7 +217,8 @@ every page. Two entities both claiming a form at `yes` or `once` is `entity chec
 One statement is true of a form several approved entries claim, whichever the sentence means:
 *one of these*. `entities.disambiguations` makes that a referent, `disambig:eskimo`, a card of
 every entry claiming the form, and the rule links it **once a page per spelling**, at `#mz`.
-Two unapproved claims make no card and stay a question. The card is derived from the claims.
+Two unapproved claims make no card and stay a question; an unapproved spelling of a word that
+has one links to it at `#llm`. The card is derived from the claims.
 **A sense the store has no entry for is one the card leaves out**, so a contested form is
 curated against every line it stands on.
 

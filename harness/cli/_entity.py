@@ -466,7 +466,11 @@ def run_alias(a) -> int:
     text = e.text()
 
     from ..entities import alias_index, auto_forms, for_text, parse
-    after_rec = for_text(parse(text, where=str(p), root=a.root), a.root)
+    from ..entity_variants import repeated
+    whole = parse(text, where=str(p), root=a.root)
+    for _, why in repeated({ident: whole["aliases"]}, a.root):
+        raise ValueError(f"{ident}: {why}")
+    after_rec = for_text(whole, a.root)
     if a.commit:
         p.write_text(text, encoding="utf-8")
 

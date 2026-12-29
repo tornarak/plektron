@@ -1725,6 +1725,10 @@ def check(root: Path = Path("."), tick: Callable | None = None,
                               f"{ident}'s forms on the case ladder, so the card "
                               f"lists {i}; name it in the card's `members:` or "
                               f"narrow the form")
+    where = {**{i: r["path"] for i, r in store.items()},
+             **{i: c["path"] for i, c in authored.items()}}
+    errors += [f"{where[i]}: {why}" for i, why in entity_variants.repeated(
+        {**listed, **{i: c["forms"] for i, c in authored.items()}}, root)]
     card_claims(store, authored)
     entity_variants.lend(store, listed, root)
 

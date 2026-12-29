@@ -135,6 +135,11 @@ Leave out what is a spelling of something else that only mentions it.
 - **Where one name covers several entries, it goes on the one that holds them all**, if there
   is one: *reindeer-fly*, either of two flies, is a spelling of `taxon:diptera`. Where none
   does, give it to each of them; a reader then sees all of them.
+- **A native name goes in once, by its main spelling**, the singular where the book prints one.
+  The dictionary says which other spellings, plurals and cases are that word's, and they link
+  with it: `entity add` refuses one here, and names the spelling that brings it in. One the
+  dictionary does not have yet you leave out, and name in your report. Two
+  different names of one thing, such as a village's Chukchee and Eskimo ones, both go in.
 - The cases of a Russian name need no rows: the rule reads them. A name that differs by its
   letters does.
 - `note` is nearly always blank. It says what else the form means, or what kind of

@@ -71,6 +71,24 @@ def lend(store: dict[str, dict], files: dict[str, list[dict]], root: Path) -> No
                 _take(store[i], [got, *own.spelt([got])])
 
 
+def repeated(files: dict[str, list[dict]], root: Path) -> Iterator[tuple[str, str]]:
+    """`(entry or card, what is wrong)` for each spelling a file lists that the dictionary
+    files under a name the same file lists."""
+    from .layout import workspace_texts
+    from .rulings_db import exists
+    for text in workspace_texts(root) if exists(root) else ():
+        book = _Book(root, stem(text))
+        of = {r["form"]: r["word"] for rows in book.of.values() for r in rows}
+        for ident, rows in files.items():
+            here = [t["form"] for t in rows if t.get("text", "") in ("", book.name)]
+            reached = {v for form in here for v in case_variants(form)}
+            for form in here:
+                if of.get(form) in reached:
+                    yield ident, (f"{form!r} is listed here, and the dictionary of {book.name} "
+                                  f"files it under {of[form]!r}, which brings it in: list "
+                                  f"only {of[form]!r}")
+
+
 def _take(rec: dict, rows: Iterable[dict]) -> None:
     """What the entry lists itself stands, with every case it reaches, and each spelling is
     there once."""

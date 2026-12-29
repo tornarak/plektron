@@ -134,3 +134,48 @@ def test_a_spelling_the_entrys_own_already_reaches_is_not_lent(one):
     assert high not in forms(one)
     (hit,) = E.match(high, E.alias_index(E.load(one)))
     assert hit["approved"]
+
+
+NAME, SPELT = nfd("Uweˊlen"), nfd("keˊlet")
+
+
+@pytest.fixture
+def filed(one):
+    """Two words the book prints, one filed under the other."""
+    say(one, {"form": NAME}, {"form": SPELT, "word": NAME})
+    return one
+
+
+def test_a_spelling_the_dictionary_files_under_a_listed_name_is_refused(filed):
+    """It would be said twice, and the two could differ."""
+    entry(filed, "people:koryak", aliases=[("{Uwe'len}", True, "ckt"), ("{ke'let}", True, "ckt")])
+    (e,) = E.check(filed)["errors"]
+    assert SPELT in e and NAME in e and "dictionary" in e
+
+
+def test_a_spelling_whose_name_the_entry_does_not_list_is_its_own(filed):
+    entry(filed, "people:koryak", aliases=[("{ke'let}", True, "ckt")])
+    assert not E.check(filed)["errors"]
+
+
+def test_a_card_lists_a_spelling_once_too(filed):
+    entry(filed, "people:koryak")
+    entry(filed, "people:russians")
+    p = filed / "edition/entities/disambig/uwelen.md"
+    p.parent.mkdir()
+    p.write_text("# disambig:uwelen\n\n- by: ed\n- review: ed\n"
+                 "- members: people:koryak people:russians\n\n## forms\n\n| form | lang |\n"
+                 "|---|---|\n| {Uwe'len} | ckt |\n| {ke'let} | ckt |\n\n"
+                 "## gloss\n\nx\n", encoding="utf-8")
+    (e,) = E.check(filed)["errors"]
+    assert SPELT in e and "uwelen.md" in e
+
+
+def test_entity_alias_sends_such_a_spelling_to_the_dictionary(filed, capsys):
+    from harness.cli import main
+    p = entry(filed, "people:koryak", aliases=[("{Uwe'len}", True, "ckt")])
+    before = p.read_text()
+    assert main(["entity", "alias", "people:koryak", "{ke'let}", "--lang", "ckt", "--by", "ed",
+                 "--commit", "--root", str(filed)]) == 2
+    assert "dictionary" in capsys.readouterr().err
+    assert p.read_text() == before

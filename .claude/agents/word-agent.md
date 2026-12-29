@@ -244,6 +244,10 @@ words that mean the same:
 Two forms the page says only *mean* the same (`Leˊutti` and `Naˊs˙kut`, both
 "Heads") are two words: each gets its own gloss, never a `word`. **The headword names an
 existing row whose own `word` is blank**: pick the spelling the book uses most, or the one it glosses.
+**What you file under a name links wherever the name does**: an entry of the encyclopedia lists
+its native name once, and takes the rest from here. So where an entry lists one of the
+spellings, that one is the headword, and two people's or places' names are never filed together
+because they look alike.
 
 **A plural, a case, a possessive or a diminutive is filed under its word with a tag** (the
 editor, 2026-12-27): `keˊlet` has `keˊlᴇ` for its `word` and `#plural` for its `tags`, and

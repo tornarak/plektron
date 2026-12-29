@@ -77,10 +77,14 @@ and `entity open` lists what the entries still lack.
   `{chukchi:key}`, and a name in such letters that no book prints is `{=…}`. The file keeps
   the key and the edition shows the form. `lang` is the shortest BCP-47 code, blank for
   unstated: a guess is worse (`docs/edition.md`, "An alias says what language it is a name in").
+- **A native name is listed once**, by its main spelling, the singular where the book prints
+  one. Its other spellings, plurals and cases are rows of the dictionary (`ruling add`, `word`),
+  and link with it (`docs/edition.md`, "An entry lists a name once"). Read the entries'
+  reports for spellings to file there.
 - **A word whose meanings want explaining has a card**, `edition/entities/disambig/SLUG.md`: its
   spellings (`## forms`) and the entries it means (`- members:`). They live there and nowhere
-  else. A new sense is a name added to `members:`, a new spelling a row under `## forms`, never a
-  row of a member's own, which `entity check` refuses. A spelling only one entry has stays that
+  else. A new sense is a name added to `members:`, a new Russian or English spelling a row under
+  `## forms`, a native one the dictionary's, never a row of a member's own, which `entity check` refuses. A spelling only one entry has stays that
   entry's.
 - **Every sense of a contested name is given its entry**: a reader is shown exactly the entries
   that claim it, so one with none is left out. Read where the name stands (`text grep`) to

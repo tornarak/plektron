@@ -1906,7 +1906,7 @@ earns an entry is `.claude/agents/entry-agent.md`'s. Every action that writes wa
 
 ### entity alias ID FORM
 **Does** adds one spelling to an entry that is there, written into the file as its key, and builds again every page whose text has it, listing those that changed: a second entry's claim can turn a name's link into the card that lists both.
-**Reads** `edition/entities/`, `tei/`, and the text of every book a key names. **Writes** the entry, and under `--commit` those pages. **Exit** 0, or 2 on a refusal: a form listed twice, a bad `--lang`.
+**Reads** `edition/entities/`, `tei/`, and the text of every book a key names. **Writes** the entry, and under `--commit` those pages. **Exit** 0, or 2 on a refusal: a form listed twice, one the dictionary files under a name the entry lists (file it there, `ruling add`), a bad `--lang`.
 ```
 --by WHO  who writes it: `ed` for the editor, or `model:NAME`. Required
 --lang CODE  the language the form is a name in, from `harness/langs.py` [unstated]
@@ -1949,7 +1949,7 @@ earns an entry is `.claude/agents/entry-agent.md`'s. Every action that writes wa
 **Note** **`--geo` is where the thing is, `--frame` where the map looks**: a frame overrides the one that would be derived for this entry's map and nothing else.
 
 ### entity check
-**Does** the store's gate. An error: a file that does not parse; a native word that is no key, or names no word (Conventions); an unknown class or language; a heading that disagrees with its directory or file name; a `within:`, `part-of:` or `geo:` that resolves to nothing or runs in a circle, or a `within:` between classes that are not geographic; a form linked by rule for two entities at once; a `[[link]]` to nothing; a row of the picture ledger that is incomplete or under a licence the card cannot attribute. It reports without failing: forms several entries claim, spellings with no language, pictures not yet fetched, and descriptions that name a file or command a reader would be shown (`apparatus_mentions`).
+**Does** the store's gate. An error: a file that does not parse; a native word that is no key, or names no word (Conventions); an unknown class or language; a heading that disagrees with its directory or file name; a `within:`, `part-of:` or `geo:` that resolves to nothing or runs in a circle, or a `within:` between classes that are not geographic; a form linked by rule for two entities at once; a spelling listed beside the name the dictionary files it under (`docs/edition.md`, "An entry lists a name once"); a `[[link]]` to nothing; a row of the picture ledger that is incomplete or under a licence the card cannot attribute. It reports without failing: forms several entries claim, spellings with no language, pictures not yet fetched, and descriptions that name a file or command a reader would be shown (`apparatus_mentions`).
 **Reads** `edition/entities/`, its `disambig/` card files, `edition/geo/index.json`, `edition/entity-images.json`, and the text of every book. **Writes** — **Exit** 0 clean, 1 on any error.
 ```
 --root --json --toon --pager
