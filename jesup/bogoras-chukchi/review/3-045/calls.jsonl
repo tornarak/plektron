@@ -6,3 +6,5 @@
 {"action": "zoom", "zoom": 4, "only": "42@22,43@30", "images": 1, "reason": "resolve letterforms in Ye'tiläqäi and Inta'ırınkên: dotless ɪ vs i, diaeresis placement"}
 {"action": "zoom", "zoom": 2, "only": "40@45,44@92", "images": 1, "reason": "check odd dot before 'Some' in line 40 and stray mark after 'customary.' in line 44"}
 {"action": "zoom", "zoom": 2, "only": "25@55", "images": 1, "reason": "check punctuation after 'overcoming' - comma or period"}
+{"action": "zoom", "zoom": 2, "only": "25@40", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[25, 477, 1959, 1589, 2032]], "reason": "comma or speck after overcoming"}
+{"action": "blind", "images": 1, "boxes": [["3-045", 25, 684, 1959, 964, 2032, 4]], "labels": ["25@36"]}

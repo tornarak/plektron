@@ -1,3 +1,4 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "21@40,21@55,6@85", "images": 1, "reason": "check native term cuke-irgin diacritics on line 21, and Kere'tkun stress mark on line 6"}
 {"action": "zoom", "zoom": 4, "only": "21@62", "images": 1, "reason": "check dot below g in cuke-irgin suffix -rgin"}
+{"action": "zoom", "zoom": 2, "only": "21@55", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[21, 1093, 1713, 2282, 1805]], "reason": "native word against the page"}

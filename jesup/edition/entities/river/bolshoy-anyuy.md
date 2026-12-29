@@ -12,10 +12,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Large Anui | | yes | |
-| Big Anui | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Large Anui | | yes | | | |
+| Big Anui | | yes | | | |
+| Large Anui River | en | yes | | model:claude-opus-5-6/reads | mz |
+| Large-Anui River | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

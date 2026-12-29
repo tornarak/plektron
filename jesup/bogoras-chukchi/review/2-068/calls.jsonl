@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "2@58,44@8", "images": 1, "reason": "confirm footnote marker superscript digit shape; confirm 'small'/'smali' spelling in footnote"}
 {"action": "zoom", "zoom": 4, "only": "26@80,26@90", "images": 1, "reason": "check for dot-below on g in Nu'nligren, per lexicon match Nuˊnlig̣ren"}
 {"action": "zoom", "zoom": 2, "only": "18,26", "images": 1, "reason": "second witness"}
+{"action": "blind", "images": 1, "boxes": [["2-068", 42, 632, 2999, 879, 3074, 4]], "labels": ["42@14"]}

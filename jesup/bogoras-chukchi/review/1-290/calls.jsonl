@@ -1,2 +1,4 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "15@5,37@95,38@5,42@0,42@60", "images": 1, "reason": "confirm small-cap headings, footnote marker at line 37 tail, footnote opener and Plate LXII at line 42"}
+{"action": "zoom", "zoom": 2, "only": "31@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[31, 1770, 2434, 2430, 2527]], "reason": "is there a stop after Fig"}
+{"action": "blind", "images": 1, "boxes": [["1-290", 31, 2273, 2434, 2398, 2527, 4]], "labels": ["31@93"]}

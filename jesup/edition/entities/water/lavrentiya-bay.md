@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| St. Lawrence Bay | | yes | distinct from St. Lawrence Island, [[land:st-lawrence-island]] |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| St. Lawrence Bay | | yes | distinct from St. Lawrence Island, [[land:st-lawrence-island]] | | |
+| St. Lawrence Bays | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

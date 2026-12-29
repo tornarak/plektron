@@ -1,2 +1,4 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "16@15,16@20,16@25", "images": 1, "reason": "read the parenthetical native term (kr/tkaw) - is second letter r or dotted-i/ɪ, and confirm apostrophe/stress mark"}
+{"action": "blind", "images": 1, "boxes": [["3-127", 12, 1997, 1162, 2194, 1245, 4]], "labels": ["12@97"]}
+{"action": "zoom", "zoom": 2, "only": "16", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[16, 337, 1396, 2217, 1482]], "reason": "the native word for ransom"}

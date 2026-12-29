@@ -11,11 +11,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Kyber | | no | |
-| Kyber, II | | yes | |
-| Kyber II | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Kyber | | no | | | |
+| Kyber, II | | yes | | | |
+| Kyber II | | yes | | | |
+| KYBER, II | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

@@ -12,11 +12,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {=Maiˊn} | | yes | |
-| Maïn | | yes | |
-| Большая рѣка | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {=Maiˊn} | | yes | | | |
+| Maïn | | yes | | | |
+| Большая рѣка | ru | yes | | | |
+| river Main | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

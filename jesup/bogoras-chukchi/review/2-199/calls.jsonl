@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 4, "only": "9@25,9@30", "images": 1, "reason": "check period after 'me' before 'that' - possible artifact or intentional"}
 {"action": "zoom", "zoom": 2, "only": "29@100,31@100", "images": 1, "reason": "confirm trailing comma at line end, flagged by proposal check as commonest fabrication"}
 {"action": "zoom", "zoom": 4, "only": "9@25", "images": 1, "reason": "stray mid-sentence period: type or blot; two readers disposed of this shape opposite ways"}
+{"action": "blind", "images": 1, "boxes": [["2-199", 35, 966, 2952, 1149, 3041, 4]], "labels": ["35@9"]}

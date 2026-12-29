@@ -14,9 +14,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Kolyma | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Kolyma | | yes | | | |
+| Kolyma River | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

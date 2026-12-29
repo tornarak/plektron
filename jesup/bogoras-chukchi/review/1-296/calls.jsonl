@@ -6,3 +6,5 @@
 {"action": "zoom", "zoom": 4, "only": "2@16,2@20,2@76", "images": 2, "reason": "check for dot below on both g's in girgir and the g in nirgicicocin — proposal check flagged bare g as rare (8.7%), confirm not g-dot-below"}
 {"action": "zoom", "zoom": 2, "only": "2", "images": 1, "reason": "reader ruled five Tier-1 g bare against the 93.9% dotted prior; coordinator check per rebuild-groundtruth"}
 {"action": "zoom", "zoom": 2, "only": "6,21", "images": 1, "reason": "confirming the g-dot finding on the two repeats of the same word; reader ruled bare, line 2 shows dotted"}
+{"action": "zoom", "zoom": 2, "only": "18@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[18, 1683, 1663, 2417, 1758]], "reason": "is there a comma between Fig. 3 and opp."}
+{"action": "blind", "images": 1, "boxes": [["1-296", 18, 1870, 1663, 2160, 1758, 4]], "labels": ["18@81"]}

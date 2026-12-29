@@ -12,9 +12,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Wrangell | | no | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Wrangell | | no | | | |
+| Wrangel | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

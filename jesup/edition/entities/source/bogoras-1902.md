@@ -11,11 +11,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Anthropologist | | no | |
-| Bogoras | | no | |
-| Bogoras, Anthropologist | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Anthropologist | | no | | | |
+| Bogoras | | no | | | |
+| Bogoras, Anthropologist | | yes | | | |
+| American Anthropologist | | yes | | ed | ed |
 
 ## gloss
 

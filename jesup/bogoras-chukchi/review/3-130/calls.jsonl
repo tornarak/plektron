@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 4, "only": "11@25,16@5,16@75,20@40,35@60,36@15,36@45", "images": 4, "reason": "letterform check: E'rrig-li'i shapes, yi'rkum-va'lin initial/final vowels, cedilla-c in 'cases', Qitu'wgi, ci'n-yirin vowels, root cin/lin marks"}
 {"action": "zoom", "zoom": 4, "only": "11@2", "images": 1, "reason": "confirm vowel in 'qim' (Qailo'qim) matches lexicon key's dotted i_"}
 {"action": "zoom", "zoom": 4, "only": "20@40,11@28", "images": 1, "reason": "dot below g in Qituwgi and Errig-lii"}
+{"action": "blind", "images": 1, "boxes": [["3-130", 5, 2040, 741, 2164, 827, 4], ["3-130", 15, 1852, 1339, 2059, 1436, 4]], "labels": ["5@90", "15@78"]}

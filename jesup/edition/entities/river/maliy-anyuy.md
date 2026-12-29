@@ -12,10 +12,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Small Anui | | yes | |
-| Dry Anui | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Small Anui | | yes | | | |
+| Dry Anui | | yes | | | |
+| Dry Anui River | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

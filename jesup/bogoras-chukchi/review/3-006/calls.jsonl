@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 4, "only": "11@88", "images": 1, "reason": "confirm small-cap letters in Enna'n- at end of line 11"}
 {"action": "zoom", "zoom": 4, "only": "9@58,12@38,19@22", "images": 2, "reason": "check for dot below the g in -tomge'pu/-to'mgin/-to'mgit, since proposal check flagged bare -gin/-git as advisory"}
 {"action": "zoom", "zoom": 4, "only": "9@48,8@70,12@32,12@92,19@16,20@5", "images": 3, "reason": "three g-dots keyed on prior without sight; contrast plain English g on neighbouring lines"}
+{"action": "zoom", "zoom": 2, "only": "9@50,11@90,12@30,19@60,20@30,2@80,6@50", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[2, 1490, 595, 2205, 681], [6, 880, 833, 2160, 927], [9, 893, 1010, 2173, 1100], [11, 1513, 1133, 2203, 1219], [12, 511, 1191, 1791, 1280], [19, 1153, 1608, 2201, 1699], [20, 545, 1671, 1825, 1761]], "reason": "full reading: marks on the native words"}

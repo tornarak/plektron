@@ -2,3 +2,4 @@
 {"action": "sheets", "only": "21-26", "images": 1}
 {"action": "zoom", "zoom": 4, "only": "22@35,23@30,25@18", "images": 2, "reason": "check stray marks: comma after 'they' L22, period after 'the' L23, mark near 'boots' L25 - printer artifact vs real punctuation"}
 {"action": "sheets", "only": "12-14", "images": 1}
+{"action": "blind", "images": 1, "boxes": [["1-313", 19, 1743, 2746, 1967, 2819, 4]], "labels": ["19@86"]}

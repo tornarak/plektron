@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 2, "only": "6@35,39@65,39@80,42@65,4@60,53@15,56@15,59@15", "images": 2, "reason": "check raised marks: stress vs palatalization dot on Kuyqınn·a'qu, Ta'n·ñıt/Ta'n·ñın-wê'thaw forms, apa'pêl circumflex, and ı/ɪ shape in table entries"}
 {"action": "zoom", "zoom": 4, "only": "39@55", "images": 1, "reason": "confirm punctuation between 'call' and opening quote before Ta'n·ñıt"}
 {"action": "zoom", "zoom": 4, "only": "39@55", "images": 1, "reason": "coordinator check: stray period before opening quote, §2.14 disposition"}
+{"action": "blind", "images": 1, "boxes": [["2-015", 21, 1751, 1715, 1936, 1800, 4], ["2-015", 26, 1073, 2016, 1499, 2097, 2]], "labels": ["21@81", "26@56"]}

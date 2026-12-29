@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 2, "only": "13@0,13@30,13@100", "images": 1, "reason": "verify quote marks around dog! and Do it! - draft shows escaped backslash-quote and guillemet, need actual glyphs"}
 {"action": "zoom", "zoom": 2, "only": "23@85,41@0", "images": 1, "reason": "verify closing punctuation after bad and opening quote before rich"}
 {"action": "zoom", "zoom": 2, "only": "25@15", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["3-107", 19, 810, 1589, 1003, 1683, 4]], "labels": ["19@33"]}

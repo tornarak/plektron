@@ -1,0 +1,15 @@
+{# What files an issue. `issues.js` fills in what it is about. #}
+<dialog class='issue-new'>
+<form>
+  <h4>New issue</h4>
+  <p class='issue-about'></p>
+  <label>What is wrong <textarea name='says' rows='3'></textarea></label>
+  <label class='issue-reads'>It should read (optional) <input name='reads' autocomplete='off'></label>
+  <label>Kind <select name='kind'>
+  {% for k, what in kinds.items() %}<option value='{{ k }}' title='{{ what }}'>{{ "not sure" if k == "unsure" else k }}</option>{% endfor %}
+  </select></label>
+  <p class='issue-hint'></p>
+  <p class='issue-wrong' role='alert' hidden></p>
+  <p><button>File it</button> <button type='button' data-issue='close'>Cancel</button></p>
+</form>
+</dialog>

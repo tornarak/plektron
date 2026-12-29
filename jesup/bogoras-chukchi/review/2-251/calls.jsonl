@@ -1,3 +1,7 @@
 {"action": "numbered", "images": 1}
 {"action": "sheets", "only": "11-13,21-23,38-40", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "39@85,39@100,12@75", "images": 1, "reason": "line 39: mark after closing quote at line end (stray dot/period vs artifact); line 12: comma spacing before 'again'"}
+{"action": "blind", "images": 1, "boxes": [["2-251", 20, 1816, 1635, 2059, 1715, 4], ["2-251", 22, 1108, 1748, 1359, 1845, 4]], "labels": ["20@84", "22@44"]}
+{"action": "zoom", "zoom": 2, "only": "12@100,39@40", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[12, 1575, 1161, 2245, 1236], [39, 374, 2768, 947, 2863]], "reason": "comma before again; stop after the closing quotation"}
+{"action": "blind", "images": 1, "boxes": [["2-251", 12, 1834, 1161, 2050, 1236, 4], ["2-251", 40, 1448, 2821, 1691, 2916, 4]], "labels": ["12@84", "40@66"]}
+{"action": "zoom", "zoom": 2, "only": "37@50,37@90", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[37, 951, 2649, 2231, 2734], [37, 1574, 2649, 2247, 2734]], "reason": "settling an issue"}

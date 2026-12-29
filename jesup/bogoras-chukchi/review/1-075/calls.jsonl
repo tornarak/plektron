@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 2, "only": "16@97,37@0", "images": 1, "reason": "confirm footnote marker is superscript vs ASCII digit, and any stray mark after slave.1"}
 {"action": "zoom", "zoom": 2, "only": "29@97,6@95", "images": 1, "reason": "check trailing punctuation after 'adopted in' and stray mark after 'present day.'"}
 {"action": "zoom", "zoom": 2, "only": "6@40", "images": 1, "reason": "check stray dot mark near 'present day.' before On the American side"}
+{"action": "blind", "images": 1, "boxes": [["1-075", 36, 1541, 3086, 2198, 3181, 2]], "labels": ["36@96"]}

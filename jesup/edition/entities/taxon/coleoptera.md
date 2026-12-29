@@ -18,6 +18,13 @@
 | жукъ | ru | once | |
 | coloeoptera | la | yes | |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| beetle | en | once | | model:claude-opus-5-6/reads | mz |
+| beetles | en | once | | model:claude-opus-5-6/reads | mz |
+
 ## gloss
 
 Beetles. Bogoras gives the Chukchee name on chukchi-materials-1-041 to a small black

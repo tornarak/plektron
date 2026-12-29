@@ -8,3 +8,4 @@
 {"action": "zoom", "zoom": 4, "only": "28@55", "images": 1, "reason": "verify ɪ vs i in qlik-qli'kkin compound, first element only"}
 {"action": "zoom", "zoom": 4, "only": "2@63", "images": 1, "reason": "check final vowel of Kulu'či - dotted i or dotless ɪ"}
 {"action": "zoom", "zoom": 4, "only": "3@60", "images": 1, "reason": "confirm shape of superscript mark in Lu'?ren - laryngeal epsilon vs other candidate"}
+{"action": "blind", "images": 1, "boxes": [["1-072", 19, 1392, 1722, 1521, 1810, 4]], "labels": ["19@39"]}

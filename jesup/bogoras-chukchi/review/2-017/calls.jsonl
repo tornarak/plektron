@@ -6,3 +6,4 @@
 {"action": "sheets", "only": "2,7,16,23,33,40-45", "images": 1}
 {"action": "zoom", "zoom": 4, "only": "23@68", "images": 1, "reason": "check spacing between closing quote, footnote marker 4, and following word on line 23"}
 {"action": "zoom", "zoom": 2, "only": "21@3", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["2-017", 22, 1970, 1783, 2204, 1860, 4]], "labels": ["22@94"]}

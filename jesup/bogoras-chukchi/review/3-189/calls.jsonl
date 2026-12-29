@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "43@98", "images": 1, "reason": "verify line-final comma after Jochelson against draft mismatch flagged by proposal check"}
 {"action": "zoom", "zoom": 2, "only": "29@54,35@39,36@33", "images": 1, "reason": "loanword mark check"}
 {"action": "zoom", "zoom": 4, "only": "29@54", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["3-189", 31, 1826, 1930, 2083, 2005, 4]], "labels": ["31@83"]}

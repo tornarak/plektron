@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "9@55", "images": 1, "reason": "new Tier-1 form pala'wkun: confirm the raised mark and letters"}
 {"action": "zoom", "zoom": 2, "only": "27@46", "images": 1, "reason": "loanword mark check"}
 {"action": "zoom", "zoom": 2, "only": "2@33,20@84,25@87", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["2-258", 7, 659, 865, 803, 950, 4], ["2-258", 7, 1119, 865, 1307, 950, 4]], "labels": ["7@20", "7@47"]}

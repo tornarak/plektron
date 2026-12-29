@@ -14,12 +14,13 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {Vati_'rkan} | ckt | yes | |
-| Хатырка | ru | no | also [[place:khatyrka]], which the Russians call this too |
-| {Hati_'ykan} | | yes | |
-| {Hati_'rkan} | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Vati_'rkan} | ckt | yes | | | |
+| Хатырка | ru | no | also [[place:khatyrka]], which the Russians call this too | | |
+| {Hati_'ykan} | | yes | | | |
+| {Hati_'rkan} | | yes | | | |
+| Khatyrka | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

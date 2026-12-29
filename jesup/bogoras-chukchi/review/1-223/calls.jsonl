@@ -2,3 +2,4 @@
 {"action": "zoom", "zoom": 2, "only": "40@55,40@70,40@85,40@95,40@100,42@0", "images": 2, "reason": "line 40: read Chukchee gloss 'lei'hu-tu'mgin' and footnote marker; line 42: footnote opener digit"}
 {"action": "zoom", "zoom": 4, "only": "40@88", "images": 1, "reason": "close look at 'lei'hu-tu'mgɪn' - mark under g and vowel shape before n"}
 {"action": "zoom", "zoom": 2, "only": "39@48", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "39,40", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[39, 323, 2936, 2207, 3036], [40, 334, 2990, 1317, 3094]], "reason": "native form for travelling-companion"}

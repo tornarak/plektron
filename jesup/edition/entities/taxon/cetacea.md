@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| whale | en | once | the page names no species |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| whale | en | once | the page names no species | | |
+| whales | en | once | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

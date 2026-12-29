@@ -12,9 +12,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Lynx | en | no | every capitalized occurrence in the book, and not one of them the animal |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Lynx | en | no | every capitalized occurrence in the book, and not one of them the animal | | |
+| Elk-Hunter | en | yes | the Chukchee constellation | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

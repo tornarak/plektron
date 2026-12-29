@@ -8,3 +8,4 @@
 {"action": "zoom", "zoom": 4, "only": "9@60", "images": 1, "reason": "check punctuation after 'try' - comma or period"}
 {"action": "zoom", "zoom": 2, "only": "19@83,42@40", "images": 1, "reason": "loanword mark check"}
 {"action": "zoom", "zoom": 4, "only": "42@40", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["2-160", 34, 596, 2484, 848, 2577, 4]], "labels": ["34@20"]}

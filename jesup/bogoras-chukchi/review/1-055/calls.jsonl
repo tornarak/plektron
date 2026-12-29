@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 4, "only": "20@85", "images": 1, "reason": "spell out reindeer-carcass word ending"}
 {"action": "zoom", "zoom": 4, "only": "35@85,37@2", "images": 1, "reason": "confirm footnote marker is superscript at reference (line 35) and opener (line 37)"}
 {"action": "zoom", "zoom": 4, "only": "35@18", "images": 1, "reason": "confirm footnote marker after strong. is superscript"}
+{"action": "blind", "images": 1, "boxes": [["1-055", 3, 419, 1124, 1069, 1204, 2]], "labels": ["3@20"]}

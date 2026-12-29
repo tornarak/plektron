@@ -6,3 +6,5 @@
 {"action": "zoom", "zoom": 2, "only": "30@100", "images": 1, "reason": "check whether line 30 ends in a comma per proposal check R9"}
 {"action": "zoom", "zoom": 4, "only": "3@55", "images": 1, "reason": "dot below g in aigis.qaoron"}
 {"action": "zoom", "zoom": 2, "only": "36@40", "images": 1, "reason": "maked or marked"}
+{"action": "blind", "images": 1, "boxes": [["3-143", 36, 1163, 2616, 1358, 2706, 4]], "labels": ["36@52"]}
+{"action": "blind", "images": 1, "boxes": [["3-143", 12, 1516, 1178, 1702, 1266, 4], ["3-143", 42, 1491, 3019, 2158, 3112, 2]], "labels": ["12@69", "42@97"]}

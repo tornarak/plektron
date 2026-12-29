@@ -10,3 +10,7 @@
 {"action": "zoom", "zoom": 4, "only": "29@60", "images": 1, "reason": "check apostrophe style in English possessive 'brother's camp', line 29"}
 {"action": "zoom", "zoom": 4, "only": "28@10,28@22", "images": 1, "reason": "confirm stress mark placement in Umeke't-wui'wun, two hyphenated parts"}
 {"action": "zoom", "zoom": 2, "only": "8@100", "images": 1, "reason": "check whether line 8 ends with a comma after 'reindeer'"}
+{"action": "zoom", "zoom": 2, "only": "42", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[42, 312, 2809, 2193, 2878]], "reason": "the mark after No"}
+{"action": "zoom", "zoom": 2, "only": "44", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[44, 314, 2891, 2193, 2973]], "reason": "a comma after the closing quote"}
+{"action": "blind", "images": 1, "boxes": [["3-092", 42, 1177, 2809, 1494, 2878, 4], ["3-092", 44, 349, 2891, 525, 2973, 4]], "labels": ["42@53", "44@5"]}
+{"action": "zoom", "zoom": 2, "only": "42@53", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[42, 973, 2809, 2193, 2878]], "reason": "settling an issue"}

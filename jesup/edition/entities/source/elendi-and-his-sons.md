@@ -12,10 +12,13 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Elendi and his Sons | | yes | |
-| {Ele'ndi} and His Sons | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Elendi and his Sons | | yes | | | |
+| {Ele'ndi} and His Sons | | yes | | | |
+| Elendi and his sons | en | yes | | model:claude-opus-5-6/reads | mz |
+| {Ele'ndi} and his sons | en | yes | | model:claude-opus-5-6/reads | mz |
+| {Ele'ndi} and his Sons | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

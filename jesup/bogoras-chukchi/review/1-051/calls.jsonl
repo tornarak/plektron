@@ -23,3 +23,6 @@
 {"action": "zoom", "zoom": 2, "only": "27", "images": 1, "reason": "check comma after 16 in the Eu'nmun entry"}
 {"action": "zoom", "zoom": 2, "only": "27@95", "images": 1, "reason": "check the comma after 16 an agent reported"}
 {"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "49@0", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[49, 321, 3101, 1601, 3185]], "reason": "whether the fraction reads as one half"}
+{"action": "zoom", "zoom": 2, "only": "11", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[11, 397, 1167, 2196, 1247]], "reason": "the village name beside the island name"}
+{"action": "zoom", "zoom": 2, "only": "10", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[10, 319, 1118, 2194, 1208]], "reason": "the village name itself"}

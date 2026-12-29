@@ -12,9 +12,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| The Shaman with Warts | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| The Shaman with Warts | | yes | | | |
+| Shaman with Warts | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

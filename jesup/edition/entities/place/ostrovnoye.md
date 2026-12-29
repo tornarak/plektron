@@ -13,12 +13,13 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Ostrovnoye | | yes | |
-| Fort Anuisk | | yes | the wooden fort the Russians built there |
-| Anuisk | | no | bare, it is as easily the fort, the fair or the river |
-| Anui fair | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Ostrovnoye | | yes | | | |
+| Fort Anuisk | | yes | the wooden fort the Russians built there | | |
+| Anuisk | | no | bare, it is as easily the fort, the fair or the river | | |
+| Anui fair | | yes | | | |
+| Anui-fair | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

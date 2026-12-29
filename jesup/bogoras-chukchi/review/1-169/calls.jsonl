@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 4, "only": "37@80", "images": 1, "reason": "Fig. numeral shape in 'Plate xI, Fig. 1)': roman I or arabic 1"}
 {"action": "sheets", "only": "6,9", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "36@45", "images": 1, "reason": "confirm 'Fig. 45, 6)' vs 'Fig. 45, b)' - machine text has digit 6"}
+{"action": "blind", "images": 1, "boxes": [["1-169", 42, 1503, 3114, 1752, 3209, 4]], "labels": ["42@68"]}

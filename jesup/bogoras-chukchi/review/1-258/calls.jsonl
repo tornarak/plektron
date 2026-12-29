@@ -1,3 +1,4 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "3@20,7@12,34@18,39@40", "images": 1, "reason": "check italic b vs 6 in Fig. references"}
 {"action": "zoom", "zoom": 2, "only": "33@10", "images": 1, "reason": "check italic b vs 6 in Fig. 119 b, c reference"}
+{"action": "blind", "images": 1, "boxes": [["1-258", 39, 1345, 2837, 1580, 2934, 4]], "labels": ["39@37"]}

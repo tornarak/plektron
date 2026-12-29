@@ -113,7 +113,7 @@ if (SIDE_OFF) SIDE_OFF.checked = ROOT.classList.contains('side-dismissed');
    showing the contents. Keep the two in step. */
 const STACK_EL = document.getElementById('stack');
 const PANE_EL = document.getElementById('map-pane');
-const empty = () => !(STACK_EL && STACK_EL.querySelector('.card'))
+const empty = () => !(SECONDARY && SECONDARY.querySelector('.card'))
   && !(PANE_EL && !PANE_EL.hidden);
 
 /* A card or a map arriving shows the column again, and the last one leaving puts it

@@ -1,0 +1,39 @@
+{# One issue, beside its page and in the book's list alike. `static/js/issues.js` finds its
+   words on the page by the `data-` attributes. #}
+{% macro item(x, link=false) %}
+<li class='issue {{ x.state }}' id='issue-{{ x.id }}' data-id='{{ x.id }}' data-on='{{ x.on }}'
+    data-target='{{ x.target }}' data-ref='{{ x.ref }}' data-quote='{{ x.quote }}'
+    data-before='{{ x.before }}' data-after='{{ x.after }}'{% if x.live %} data-live{% endif %}>
+  <div class='issue-head'><a href='{{ x.href }}'>#{{ x.id }}</a>
+    {%- if x.ref %} · {{ x.ref }}{% elif link %} · {{ x.target }}{% endif %} ·
+    <b>{{ "not sure" if x.kind == "unsure" else x.kind }}</b> ·
+    {{ "you" if x.by == "ed" else x.by | replace("model:", "") }}
+    {%- if x.state != "open" %} · <span class='issue-state'>{{ x.called }}</span>{% endif %}
+    {%- if x.again %} <span class='issue-again'
+      title='what this is about is no longer there'>look again</span>{% endif %}</div>
+  {% if x.quote %}<div class='issue-quote'>“{{ x.quote }}”{% if x.reads %} → “{{ x.reads }}”{% endif %}</div>
+  {% elif x.reads %}<div class='issue-quote'>→ “{{ x.reads }}”</div>{% endif %}
+  {% if x.says %}<div class='issue-says'>{{ x.says }}</div>{% endif %}
+  {% for n in x.notes %}<div class='issue-note'><b>{{ "you" if n.by == "ed" else n.by | replace("model:", "") }}</b>: {{ n.text }}</div>{% endfor %}
+  {% if x.why %}<div class='issue-note'><b>{{ x.called }}</b>: {{ x.why }}</div>{% endif %}
+  <div class='issue-acts'>
+  {% if x.live %}
+    {% if x.kinds %}<button data-issue='accept'>accept…</button>{% endif %}
+    <button data-issue='fixed' title='it was put right by hand'>fixed…</button>
+    <button data-issue='dismissed'>dismiss…</button>
+  {% else %}<button data-issue='open'>open again</button>{% endif %}
+    <button data-issue='reply'>reply…</button>
+    {% if x.ref %}<a href='#' class='issue-scan' data-scan='{{ x.ref }}'>scan</a>{% endif %}
+  </div>
+  <form class='issue-act' hidden>
+    {% if x.kinds %}<label class='issue-kind'>as a <select name='kind'>
+      {%- if x.kind not in x.kinds %}<option value=''>choose…</option>{% endif %}
+      {%- for k in x.kinds %}<option{% if k == x.kind %} selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>{% endif %}
+    <label><span class='issue-asks'></span>
+    <input name='text' autocomplete='off' data-reads='{{ x.reads }}'></label>
+    {% if x.warns %}<p class='issue-warns'>{{ x.warns }}</p>{% endif %}
+    <p class='issue-wrong' role='alert' hidden></p>
+    <button>do it</button> <button type='button' data-issue='cancel'>cancel</button>
+  </form>
+</li>
+{% endmacro %}

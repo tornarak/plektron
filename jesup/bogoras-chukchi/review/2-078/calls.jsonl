@@ -5,3 +5,5 @@
 {"action": "sheets", "only": "39-43", "images": 1}
 {"action": "zoom", "zoom": 4, "only": "25@88,25@100", "images": 1, "reason": "check for a breve on the u of -la'ul; reader discounted it on corpus attestation"}
 {"action": "zoom", "zoom": 2, "only": "25", "images": 1, "reason": "second witness"}
+{"action": "zoom", "zoom": 2, "only": "10@20,11@20,12@20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[10, 356, 1057, 1636, 1147], [11, 354, 1112, 1634, 1196], [12, 354, 1176, 1024, 1257]], "reason": "comma after each, or a speck"}
+{"action": "blind", "images": 1, "boxes": [["2-078", 11, 347, 1112, 714, 1196, 4]], "labels": ["11@8"]}

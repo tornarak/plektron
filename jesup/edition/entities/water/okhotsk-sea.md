@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Okhotsk Sea | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Okhotsk Sea | | yes | | | |
+| Sea of Okhotsk | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

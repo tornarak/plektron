@@ -10,3 +10,4 @@
 {"action": "zoom", "zoom": 2, "only": "36@100", "images": 1, "reason": "check trailing comma after 'often' at line end"}
 {"action": "zoom", "zoom": 2, "only": "33@100", "images": 1, "reason": "check trailing comma after 'own' at line end"}
 {"action": "zoom", "zoom": 2, "only": "3,6,24", "images": 2, "reason": "review pass: uviritkilin, yanra-kalat, Rintew"}
+{"action": "zoom", "zoom": 2, "only": "24", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[24, 341, 1909, 2224, 1990]], "reason": "does a new paragraph start at In another tale"}

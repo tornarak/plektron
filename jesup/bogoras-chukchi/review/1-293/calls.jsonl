@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 4, "only": "23@16,24@20", "images": 1, "reason": "confirm dotted i vs dotless ɪ in neči and rirka forms"}
 {"action": "zoom", "zoom": 4, "only": "7@31", "images": 1, "reason": "confirm dot presence on first vowel of ñilhi'lhin, immediately after ñ"}
 {"action": "zoom", "zoom": 2, "only": "40@60,40@70", "images": 1, "reason": "check whether Fig. 162 locant is letter b or numeral 6"}
+{"action": "blind", "images": 1, "boxes": [["1-293", 4, 529, 843, 851, 931, 4]], "labels": ["4@15"]}

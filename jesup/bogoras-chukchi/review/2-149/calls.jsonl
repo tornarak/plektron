@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 4, "only": "15@20", "images": 1, "reason": "line15 confirm punctuation mark before em dash: comma or period after 'shaman'"}
 {"action": "zoom", "zoom": 4, "only": "20@90", "images": 1, "reason": "line20 check for spurious accent on practice"}
 {"action": "zoom", "zoom": 2, "only": "20@94", "images": 1, "reason": "loanword mark check"}
+{"action": "blind", "images": 1, "boxes": [["2-149", 43, 1880, 3025, 2122, 3120, 4]], "labels": ["43@88"]}

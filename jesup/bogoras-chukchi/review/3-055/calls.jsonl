@@ -13,3 +13,6 @@
 {"action": "zoom", "zoom": 2, "only": "48@10,48@20", "images": 1, "reason": "check mark under 'e' in Besides - bleed-through or real mark"}
 {"action": "zoom", "zoom": 2, "only": "30@75,30@85", "images": 1, "reason": "check stray mark before 'deprive'"}
 {"action": "zoom", "zoom": 2, "only": "15@35,15@45", "images": 1, "reason": "check comma vs semicolon after 'furthermore'"}
+{"action": "zoom", "zoom": 2, "only": "15", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[15, 353, 1176, 2230, 1248]], "reason": "semicolon or comma after furthermore"}
+{"action": "zoom", "zoom": 2, "only": "25", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[25, 360, 1645, 2234, 1712]], "reason": "opening quotation mark before Where"}
+{"action": "blind", "images": 1, "boxes": [["3-055", 15, 1131, 1176, 1392, 1248, 4], ["3-055", 25, 959, 1645, 1249, 1712, 4]], "labels": ["15@43", "25@39"]}

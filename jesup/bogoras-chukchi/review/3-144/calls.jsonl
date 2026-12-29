@@ -5,3 +5,6 @@
 {"action": "sheets", "only": "10,13,21,43", "images": 1}
 {"action": "zoom", "zoom": 4, "only": "13@62", "images": 1, "reason": "punctuation after family-group: comma or period"}
 {"action": "zoom", "zoom": 4, "only": "29@22", "images": 1, "reason": "colon vs semicolon after 'strife'"}
+{"action": "zoom", "zoom": 4, "only": "12@50-75", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[12, 1442, 1187, 2052, 1258]], "reason": "comma or speck after family-group"}
+{"action": "zoom", "zoom": 4, "only": "13@50-75", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[13, 1435, 1234, 2045, 1319]], "reason": "comma or speck after family-group, one line lower"}
+{"action": "blind", "images": 1, "boxes": [["3-144", 13, 1622, 1234, 1920, 1319, 4]], "labels": ["13@69"]}

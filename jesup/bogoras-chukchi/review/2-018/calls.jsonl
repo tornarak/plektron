@@ -6,3 +6,5 @@
 {"action": "zoom", "zoom": 2, "only": "12@20", "images": 1, "reason": "confirm footnote marker 2 location after 'shunning.'"}
 {"action": "zoom", "zoom": 4, "only": "10@20,10@60", "images": 1, "reason": "coordinator check: g in pagčêˊm-vaˊɪrgɪt, dotted or bare"}
 {"action": "zoom", "zoom": 2, "only": "33", "images": 1, "reason": "coordinator check: two footnote openers on one line, §2.10 spacing gate"}
+{"action": "zoom", "zoom": 2, "only": "8@30,8@70,9@25,14@80", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[8, 466, 935, 1746, 1026], [8, 1213, 935, 2139, 1026], [9, 375, 992, 1655, 1087], [14, 1416, 1296, 2143, 1388]], "reason": "native words against the page"}
+{"action": "zoom", "zoom": 2, "only": "10@25,9@95", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[9, 1432, 992, 2137, 1087], [10, 389, 1053, 1669, 1142]], "reason": "native words against the page"}

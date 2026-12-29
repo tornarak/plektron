@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 4, "only": "21@26", "images": 1, "reason": "Fiver/River: set F or wear-damaged R"}
 {"action": "zoom", "zoom": 2, "only": "3@55,7@60", "images": 1, "reason": "heavier words: bold face or ink gain"}
 {"action": "zoom", "zoom": 2, "only": "21@30", "images": 1, "reason": "Anui Fiver or River"}
+{"action": "blind", "images": 1, "boxes": [["3-166", 21, 994, 1696, 1147, 1786, 4]], "labels": ["21@28"]}

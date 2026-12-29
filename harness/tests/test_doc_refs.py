@@ -139,6 +139,13 @@ EXPECTED_ABSENT = {
     "scratch/translation/ROUND-BATCH.given.md",
     "scratch/translation/ROUND-BATCH.md",
     "scratch/translation/ROUND-BATCH.read.md",
+    # A round over the finished edition: its batches, its agents' files, the copy read in full,
+    # and how a batch is named.
+    "review/_rounds/issues",
+    "scratch/issues",
+    "scratch/issues/ROUND-BATCH.good.md",
+    "scratch/issues-twice",
+    "r1/pages-02",
     # Written by `ruling twice` once a first word has been ruled twice.
     "data/rulings_twice.json",
     # Written the first time an editor says of a leaf that it is text, or has no picture.

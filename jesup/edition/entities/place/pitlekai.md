@@ -12,10 +12,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Pitlekai | | yes | |
-| Pitlekaj | | yes | the Swedish spelling |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Pitlekai | | yes | | | |
+| Pitlekaj | | yes | the Swedish spelling | | |
+| {Pi'lha:qa:i} | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

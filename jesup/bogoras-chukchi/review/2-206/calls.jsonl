@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 4, "only": "37@10,37@45", "images": 1, "reason": "confirm Ra'ucha (plain c) vs Ku'ca (caron c) and ña'ut diacritics"}
 {"action": "zoom", "zoom": 4, "only": "15@15,38@60", "images": 1, "reason": "confirm ke'lE small-cap E vs full cap; confirm Topca has no diacritic"}
 {"action": "zoom", "zoom": 4, "only": "37@20", "images": 1, "reason": "verify caron-c and tilde-n on two hand-keyed names with no ratified handle"}
+{"action": "blind", "images": 1, "boxes": [["2-206", 38, 1333, 2706, 1629, 2798, 4]], "labels": ["38@64"]}

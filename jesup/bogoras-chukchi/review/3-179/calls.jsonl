@@ -2,3 +2,4 @@
 {"action": "sheets", "only": "2-4,11-13,18-20,33-36,38-41,43-44", "images": 1}
 {"action": "zoom", "zoom": 4, "only": "39@35,42@0", "images": 1, "reason": "check stray mark near 'not an investigator' on L39; confirm footnote-2 opener superscript shape on L42"}
 {"action": "zoom", "zoom": 4, "only": "39@60", "images": 1, "reason": "check for stray mark between 'not' and 'an investigator' on L39"}
+{"action": "blind", "images": 1, "boxes": [["3-179", 37, 1943, 2770, 2187, 2841, 4], ["3-179", 44, 1337, 3060, 1625, 3135, 4]], "labels": ["37@94", "44@85"]}

@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 4, "only": "27@82", "images": 1, "reason": "closer look at the mark between 'which' and 'the' on line 27 — hyphen or ink speck"}
 {"action": "zoom", "zoom": 2, "only": "23@100", "images": 1, "reason": "check whether line 23 genuinely ends with a comma after 'large family'"}
 {"action": "zoom", "zoom": 4, "only": "10@40", "images": 1, "reason": "checking whether the superscript after 'f' in 'Fig. 17, f' is a figure-part label or a footnote reference; Fig. 17's caption on 1-118 lists parts a-g only"}
+{"action": "blind", "images": 1, "boxes": [["1-121", 3, 653, 756, 899, 847, 4]], "labels": ["3@26"]}

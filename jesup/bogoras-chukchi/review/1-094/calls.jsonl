@@ -2,3 +2,4 @@
 {"action": "zoom", "zoom": 2, "only": "2@70,2@80,20@35,20@45", "images": 1, "reason": "confirm footnote marker shape after kopeks; on line 2, and fraction glyph in chewing-tobacco parenthetical on line 20"}
 {"action": "zoom", "zoom": 2, "only": "5@0,5@15", "images": 1, "reason": "verify exact spelling: fawns-kins vs fawn-skins at start of line 5"}
 {"action": "zoom", "zoom": 2, "only": "5@0", "images": 1, "reason": "fawns-kins as printed?"}
+{"action": "zoom", "zoom": 2, "only": "5@10", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[5, 748, 884, 2028, 964]], "reason": "words the issues name"}

@@ -25,3 +25,4 @@
 {"action": "zoom", "zoom": 2, "only": "46,47,49", "images": 2, "reason": "second pass over Tier-1 lines, batch D3"}
 {"action": "zoom", "zoom": 2, "only": "38,42,49", "images": 2, "reason": "gt has a comma after 'compounds' the scan seems not to set; and a mark under Q in Qoraˊwg̣ê and Qlaˊul"}
 {"action": "numbered", "images": 1}
+{"action": "blind", "images": 1, "boxes": [["2-245", 16, 2008, 1253, 2212, 1339, 4], ["2-245", 16, 616, 1253, 889, 1339, 4]], "labels": ["16@95", "16@17"]}

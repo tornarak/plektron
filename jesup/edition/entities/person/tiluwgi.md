@@ -11,9 +11,9 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {Tilu'wg.i} | ckt | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Tilu'wg.i} | ckt | yes | | | |
 
 ## gloss
 

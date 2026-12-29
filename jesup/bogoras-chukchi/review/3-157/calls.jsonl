@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "42@38,53@0", "images": 1, "reason": "confirm footnote marker is superscript numeral 1, not exclamation; confirm footnote opener marker glyph"}
 {"action": "zoom", "zoom": 2, "only": "33@100", "images": 1, "reason": "check whether line ends in a comma - defect flag raised"}
 {"action": "zoom", "zoom": 4, "only": "18@30", "images": 1, "reason": "Chuckchee: set c or blot"}
+{"action": "blind", "images": 1, "boxes": [["3-157", 18, 850, 1302, 1062, 1373, 4]], "labels": ["18@29"]}

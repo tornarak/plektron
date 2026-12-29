@@ -185,7 +185,7 @@ STEPS = (
     ("8. Entries", ("entity", "annotation", "geo")),
     ("9. The page", ("tei",)),
     ("10. English", ("translation",)),
-    ("11. The edition", ("edition", "site")),
+    ("11. The edition", ("edition", "issue", "site")),
     ("At any step", ("corpus", "find", "views", "train", "agents", "verbs")),
 )
 

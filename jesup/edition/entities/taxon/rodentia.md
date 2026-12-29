@@ -13,9 +13,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| mice | en | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| mice | en | once | | | |
+| mouse | en | once | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

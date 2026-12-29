@@ -11,9 +11,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Kumlien Contributions | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Kumlien Contributions | | yes | | | |
+| Kumlien, Contributions | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

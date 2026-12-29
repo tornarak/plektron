@@ -13,9 +13,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Oncorhynchus | la | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Oncorhynchus | la | yes | | | |
+| salmon | en | once | | model:claude-opus-5-6/reads | mz |
+| red-fish | en | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 4, "only": "3@38,3@45,3@52", "images": 2, "reason": "read ke'rgi-pce'kit notation precisely: marks and letterforms"}
 {"action": "zoom", "zoom": 2, "only": "28@55", "images": 1, "reason": "check speck above 'protection' visible in composite"}
 {"action": "zoom", "zoom": 2, "only": "40@0,40@100", "images": 1, "reason": "verify dash forms at both ends of line 40 - em dash vs en dash"}
+{"action": "blind", "images": 1, "boxes": [["1-320", 40, 1152, 2986, 1383, 3059, 4]], "labels": ["40@39"]}

@@ -6,3 +6,6 @@
 {"action": "zoom", "zoom": 4, "only": "34@78", "images": 1, "reason": "check stray dot between of and personal"}
 {"action": "zoom", "zoom": 2, "only": "15@38,18@8", "images": 1, "reason": "check stray dots near 'soul. The' and 'is represented' - speck vs mark"}
 {"action": "zoom", "zoom": 2, "only": "10@100", "images": 1, "reason": "verify trailing comma after 'spirits' at end of line 10"}
+{"action": "zoom", "zoom": 2, "only": "32@30", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[32, 517, 2371, 1797, 2458]], "reason": "is the mark after life a comma"}
+{"action": "zoom", "zoom": 2, "only": "34@20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[34, 288, 2494, 1568, 2577]], "reason": "is the mark after life a comma"}
+{"action": "blind", "images": 1, "boxes": [["2-006", 22, 1996, 1787, 2139, 1860, 4], ["2-006", 34, 590, 2494, 815, 2577, 4]], "labels": ["22@96", "34@25"]}

@@ -3,3 +3,5 @@
 {"action": "zoom", "zoom": 2, "only": "6@62,8@18,10@52,11@65,33@66,41@20-70,42@60", "images": 2, "reason": "check ɪ vs ASCII I/i in mid-word position for čɪmče'kin, Yu'ɪt, Nɵ'ɵkan, Nɵ'ɵkalɪt, Eiwhue'lɪt, nɪpê'whaqên, Ro'wtɪn, Pee'kiñei"}
 {"action": "sheets", "only": "37-39,43-45", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "1@0-100", "margins": true, "images": 1, "reason": "read folio digits clearly in RunningTitleZone, appears to show 1/20/0 split oddly"}
+{"action": "zoom", "zoom": 2, "only": "38@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 1240, 2880, 2518, 2958]], "reason": "comparetively or comparatively"}
+{"action": "blind", "images": 1, "boxes": [["1-040", 38, 1316, 2880, 1595, 2958, 4]], "labels": ["38@44"]}

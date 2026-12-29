@@ -1,0 +1,35 @@
+/* The issues on the reading view (`static/js/issues.js`). Never in a static build. */
+::highlight(issue) { background-color:color-mix(in srgb, var(--warn) 22%, transparent);
+  text-decoration:underline 3px var(--warn) }
+::highlight(issue-at) { background-color:var(--warn); color:var(--bg) }
+#issues { border-inline-start:4px solid var(--warn) }
+#issues[hidden] { display:none }
+.issues { list-style:none; margin:0; padding:0 }
+.issue { padding:.55rem 0; border-top:1px solid var(--rule); font-family:var(--ui) }
+.issue.at { background:color-mix(in srgb, var(--warn) 14%, transparent) }
+.issue-head { font-size:.85em }
+.issue-state { font-weight:600 }
+.issue-again { background:var(--warn); color:var(--bg); padding:0 .35em; font-weight:600 }
+.issue-quote { font-family:var(--text); font-weight:600 }
+.issue-note { font-size:.9em; padding-inline-start:.7rem; border-inline-start:2px solid var(--rule); margin:.25rem 0 }
+.issue-acts { display:flex; flex-wrap:wrap; gap:.35rem; align-items:baseline; margin-top:.3rem }
+.issue-act label, .issue-new label { display:block; margin:.4rem 0 }
+.issue-act input, .issue-new :is(input, textarea) { width:100%; box-sizing:border-box; font:inherit; font-family:var(--text) }
+.issue-act[hidden], .issue-kind[hidden], .issue-warns[hidden] { display:none }
+.issue-wrong { color:var(--warn); font-weight:600; margin:.3rem 0 }
+.issue-warns, .issue-hint { font-size:.85em; margin:.3rem 0 }
+.issue-new { width:min(30rem, 92vw); background:var(--card); color:var(--fg); border:2px solid var(--fg); font-family:var(--ui) }
+.issue-new::backdrop { background:rgb(0 0 0 / .45) }
+.issue-new h4 { margin:0 }
+.issue-about { font-family:var(--text); font-weight:600; max-height:6rem; overflow:auto }
+#issue-here { position:absolute; z-index:60; white-space:nowrap }
+.issue-flag { font-size:.8rem; padding:0 .35em; margin-inline-start:.4em }
+figure.figure { position:relative }
+figure.figure > .issue-flag { position:absolute; top:.2rem; right:.2rem; opacity:0 }
+figure.figure:is(:hover, :focus-within) > .issue-flag { opacity:1 }
+.leaf-at > .issue-flag { opacity:0; margin:0; padding:0 .2em; border:0; background:none; color:var(--warn) }
+.leaf-at:is(:hover, :focus-within) > .issue-flag { opacity:1 }
+@media (hover:none) { .leaf-at > .issue-flag, figure.figure > .issue-flag { opacity:1 } }
+.issues-page .issue { padding:.8rem 0 }
+.issues-by { display:flex; flex-wrap:wrap; gap:.8rem; align-items:baseline; margin:1rem 0; font-family:var(--ui) }
+@media print { #issues, #issue-here, .issue-flag { display:none } }

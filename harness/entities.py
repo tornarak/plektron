@@ -1219,9 +1219,9 @@ def name_lead(full: str, known_titles: tuple[str, ...]) -> str:
         # both for one man (`D. I.` and `D. J. Melikoff`). Initials only.
         if bare[0] in "IJ":
             alts |= {"I\\.", "J\\."}
-        parts.append(f"(?:(?:{'|'.join(sorted(alts))})[ \\t]+)?")
-    title = ("(?:(?:" + "|".join(re.escape(t).replace(r"\ ", r"[ \t]+")
-                                 for t in known_titles) + r")[ \t]+)?"
+        parts.append(f"(?:(?:{'|'.join(sorted(alts))})\\s+)?")
+    title = ("(?:(?:" + "|".join(re.escape(t).replace(r"\ ", r"\s+")
+                                 for t in known_titles) + r")\s+)?"
              if known_titles else "")
     if not parts and not title:
         return ""
@@ -1231,11 +1231,11 @@ def name_lead(full: str, known_titles: tuple[str, ...]) -> str:
 def _widen(text: str, start: int, floor: int, leads: list[str]) -> int:
     """Where a surname's link starts once the names before it are taken in.
 
-    The same line only, and never back over `floor` — the end of the hit before —
-    so a widened link never meets another. The longest lead any claimant allows
+    Its line and the one before, and never back over `floor` — the end of the hit
+    before — so a widened link never meets another. The longest lead any claimant allows
     wins: on a contested surname the card's link takes in a given name any member
     bears."""
-    line = text.rfind("\n", 0, start) + 1
+    line = text.rfind("\n", 0, max(0, text.rfind("\n", 0, start))) + 1
     lo = max(line, floor)
     best = start
     for lead in leads:
@@ -1249,6 +1249,11 @@ def matcher(idx: dict[str, list[dict]]) -> tuple:
     """What `match` looks for, made once by whoever has a whole book to look through."""
     return _matcher(tuple(sorted(idx)), tuple(sorted(f for f, cs in idx.items()
                                                      if is_russian(cs))))
+
+
+#: What follows a name that is the first half of a longer one: `Spider-Woman` is a being of
+#: the tales, not the spider (2-056).
+_LONGER = re.compile(r"-[A-Z][a-z]")
 
 
 def match(text: str, idx: dict[str, list[dict]], made: tuple = ()) -> list[dict]:
@@ -1280,6 +1285,8 @@ def match(text: str, idx: dict[str, list[dict]], made: tuple = ()) -> list[dict]
     out = []
     for m in pat.finditer(text):
         got = " ".join(m.group(0).split())
+        if got[0].isupper() and _LONGER.match(text, m.end()) and not got.isupper():
+            continue
         forms, hyphenated, broken = variants.get(got), False, False
         if forms is None:
             forms = dehyphenated.get(got.replace("-", ""), [])
@@ -1427,6 +1434,40 @@ def _unlinked_text(el) -> tuple[str, str]:
     return "".join(sought), "".join(shown)
 
 
+def _linked(body) -> dict:
+    """`{link: (the words before it, the words after)}`, a `WINDOW` of each. By
+    the element and not its `id()`: lxml makes a new one for an element nothing holds."""
+    from lxml import etree
+    said, at = [], {}
+    n = 0
+
+    def go(el) -> None:
+        nonlocal n
+        start = n
+        for text in (el.text, *(k for kid in el for k in (kid, kid.tail))):
+            if text is None:
+                continue
+            if isinstance(text, str):
+                said.append(unicodedata.normalize("NFD", text))
+                n += len(said[-1])
+            elif isinstance(text.tag, str) and etree.QName(text).localname != "sic":
+                go(text)                # of a misprint the correction, not both
+        if el.get("ref"):
+            at[el] = start, n
+    go(body)
+    whole = "".join(said)
+    out = {}
+    for k, (start, end) in at.items():
+        before, _, after = window(whole, start, end)
+        # No piece of a word at either edge.
+        if whole[max(0, start - WINDOW - 1):start - WINDOW].strip():
+            before = before.partition(" ")[2]
+        if whole[end + WINDOW:end + WINDOW + 1].strip():
+            after = after.rpartition(" ")[0]
+        out[k] = " ".join(before.split()), " ".join(after.split())
+    return out
+
+
 def _by_line(text: str) -> str:
     """Runs of space collapsed within each line, the line breaks kept."""
     return "\n".join(" ".join(ln.split()) for ln in text.splitlines())
@@ -1497,15 +1538,19 @@ def occurrences(ids, refs, store: dict, root: Path = Path("."),
             doc = etree.parse(str(path)).getroot()
         except (OSError, etree.XMLSyntaxError):
             continue
+        body = doc.find(f".//{{{TEI_NS}}}body")
+        around = _linked(body) if body is not None and any(
+            el.get("ref") in out for el in body.iter()) else {}
         for el in doc.iter():
             r = el.get("ref")
             if r in out:
+                before, after = around.get(el, ("", ""))
                 out[r]["linked"].append({
                     "id": r, "ref": ref, "rank": rank,
                     "element": etree.QName(el).localname,
                     "resp": el.get("resp") or "",
-                    "text": " ".join("".join(el.itertext()).split())})
-        body = doc.find(f".//{{{TEI_NS}}}body")
+                    "before": before, "text": " ".join("".join(el.itertext()).split()),
+                    "after": after})
         if body is None:
             continue
         # **The line breaks must survive to `match`**, which reads them to tell a break

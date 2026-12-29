@@ -1,1 +1,3 @@
 {"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "42", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[42, 835, 3048, 1526, 3129]], "reason": "is there a stop after p. 24"}
+{"action": "blind", "images": 1, "boxes": [["2-212", 42, 1376, 3048, 1493, 3129, 4]], "labels": ["42@97"]}

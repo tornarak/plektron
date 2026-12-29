@@ -13,13 +13,14 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| white fox | en | once | |
-| white foxes | en | once | |
-| white-fox | en | once | |
-| blue fox | en | yes | |
-| blue foxes | en | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| white fox | en | once | | | |
+| white foxes | en | once | | | |
+| white-fox | en | once | | | |
+| blue fox | en | yes | | | |
+| blue foxes | en | yes | | | |
+| polar foxes | en | once | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

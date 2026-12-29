@@ -1,3 +1,5 @@
 {"action": "numbered", "images": 1}
 {"action": "sheets", "only": "1-4,15-18,41-44", "images": 1}
 {"action": "zoom", "zoom": 4, "only": "42@30", "images": 1, "reason": "check punctuation after 'p' in footnote 1: comma or period before 105"}
+{"action": "zoom", "zoom": 2, "only": "42@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[42, 652, 3122, 1213, 3205]], "reason": "is it p, or p. before 105 in note 1"}
+{"action": "blind", "images": 1, "boxes": [["1-202", 31, 1618, 2445, 1833, 2523, 4], ["1-202", 42, 973, 3122, 1180, 3205, 4]], "labels": ["31@70", "42@78"]}

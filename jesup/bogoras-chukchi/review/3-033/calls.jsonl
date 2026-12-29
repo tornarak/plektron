@@ -4,3 +4,7 @@
 {"action": "zoom", "zoom": 2, "only": "23@95,46@0", "images": 1, "reason": "confirm footnote marker is superscript digit at body reference and note opener"}
 {"action": "zoom", "zoom": 4, "only": "8@68,8@38", "images": 1, "reason": "initial E of Eu'nmum: capital or small-cap, against Thus on the same line"}
 {"action": "zoom", "zoom": 4, "only": "26@70,26@40", "images": 1, "reason": "initial E of Eu'nmum: capital or small-cap, against Thus on the same line"}
+{"action": "blind", "images": 1, "boxes": [["3-033", 8, 1688, 866, 1912, 937, 4]], "labels": ["8@76"]}
+{"action": "zoom", "zoom": 2, "only": "26", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[26, 399, 1786, 2287, 1870]], "reason": "the village is Eu nmum on the page scan, Eu nmun in the edition"}
+{"action": "zoom", "zoom": 2, "only": "33", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[33, 399, 2203, 2291, 2289]], "reason": "Noakum or Nokum"}
+{"action": "blind", "images": 1, "boxes": [["3-033", 26, 1811, 1786, 2118, 1870, 4]], "labels": ["26@84"]}

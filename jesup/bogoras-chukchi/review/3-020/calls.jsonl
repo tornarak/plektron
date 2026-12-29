@@ -1,2 +1,3 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "12@10,26@0,19@95", "images": 1, "reason": "line12: Tier-1 ethnonym Ta'n.n~i_t vs machine 'Ta/neñit'; line26: opening quote mark shape before Yes; line19: closing quote after size."}
+{"action": "blind", "images": 1, "boxes": [["3-020", 43, 547, 3013, 840, 3106, 4]], "labels": ["43@18"]}

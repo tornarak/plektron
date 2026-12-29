@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 4, "only": "29@10", "images": 1, "reason": "check mark after 'on a' - comma-like speck in composite not present in machine draft"}
 {"action": "zoom", "zoom": 2, "only": "43@0,43@50,43@100", "images": 1, "reason": "read the corrected line box in full (indented paragraph opener above the figure)"}
 {"action": "zoom", "zoom": 4, "only": "25@30", "images": 1, "reason": "language-pass net: naˊrgɪn has a plain g beside g̣ in the same form; is there a dot under it"}
+{"action": "blind", "images": 1, "boxes": [["2-118", 14, 891, 1280, 1140, 1375, 4]], "labels": ["14@35"]}

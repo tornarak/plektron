@@ -1,3 +1,4 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "27@5", "images": 1, "reason": "check for cedilla under c in 'Tobacco' - suspect OCR artifact"}
 {"action": "zoom", "zoom": 2, "only": "8@100", "images": 1, "reason": "check line-final comma after 'tribes' - verify not fabricated"}
+{"action": "blind", "images": 1, "boxes": [["1-257", 25, 1570, 2053, 1765, 2144, 4]], "labels": ["25@75"]}

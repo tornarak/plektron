@@ -11,3 +11,6 @@
 {"action": "zoom", "zoom": 4, "only": "42@57", "images": 1, "reason": "distinguish final letter of the Cyrillic adjective - и-kratkoe breve vs plain н"}
 {"action": "zoom", "zoom": 2, "only": "18@95", "images": 1, "reason": "confirm whether line 18 ends with a comma after 'stature'"}
 {"action": "zoom", "zoom": 2, "only": "3@35", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "43@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 956, 2947, 2236, 3020]], "reason": "whether the Russian adjective ends in the short i"}
+{"action": "zoom", "zoom": 4, "only": "42@50", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[42, 1243, 2902, 1853, 2973]], "reason": "one line up from the last crop: whether the Russian adjective ends in the short i"}
+{"action": "blind", "images": 1, "boxes": [["3-106", 42, 1440, 2902, 1601, 2973, 4]], "labels": ["42@53"]}

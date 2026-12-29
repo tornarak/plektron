@@ -451,32 +451,15 @@ def run_alias(a) -> int:
             f"{ident}: `{lang}` is not in the alias vocabulary. One of: "
             f"{', '.join(sorted(ALIAS_LANGS))}. A blank language is legal and "
             f"means unstated, which is a different claim from a wrong one")
-    p = Path(rec["path"])
-    text = p.read_text(encoding="utf-8")
-    from ..entities import parse
-    # Against every table of the file, not the rows this text sees: a form in
-    # another text's table is still a form the file lists.
-    if form in {t["form"] for t in parse(text, where=str(p), root=a.root)["aliases"]}:
-        raise ValueError(f"{ident}: already lists {form!r}. `parse` refuses a "
-                         f"form twice, so this would break the file it wrote")
-
-    e = EntryFile.read(text)
-    e.add(_keyed(a, form), "" if a.shared else stem(a.root), written_by(a.by), lang, a.auto,
-          _keyed(a, note))
-    text = e.text()
-
-    from ..entities import alias_index, auto_forms, for_text, parse
-    from ..entity_variants import repeated
-    whole = parse(text, where=str(p), root=a.root)
-    for _, why in repeated({ident: whole["aliases"]}, a.root):
-        raise ValueError(f"{ident}: {why}")
-    after_rec = for_text(whole, a.root)
+    from ..entities import alias_index, auto_forms
+    from ..entity_edit import with_spelling
+    p, text, after = with_spelling(a.root, store, ident, form, a.by, lang, a.auto, note,
+                                   a.shared)
     if a.commit:
         p.write_text(text, encoding="utf-8")
 
     # **A form changes the pages that print it**, licensed or not: a second claimant turns
     # a name's link into the card listing both.
-    after = {**store, ident: {**rec, **after_rec}}
     licensed = auto_forms(alias_index(after)).get(form) == ident
     out(a, {"id": ident, "form": form, "lang": lang or "—",
             "auto": a.auto, "expanded": form != str(a.form),

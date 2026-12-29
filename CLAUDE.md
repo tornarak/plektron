@@ -181,7 +181,7 @@ modules are open.
 directory: `--root`, else the one the cwd is in.
 
 **Two tiers: a group, then an action** — `scans`, `leaf`, `lines`, `zones`, `reading`, `text`,
-`tei`, `views`, `train`, `ruling`, `entity`, `annotation`, `geo`, `edition`,
+`tei`, `views`, `train`, `ruling`, `entity`, `annotation`, `geo`, `edition`, `issue`,
 `site`, `find`, `corpus`, `agents`, `translation`, `verbs`. The group names what it touches; the
 action what it does.
 
@@ -231,7 +231,7 @@ every byte of this file on every page.
 | `docs/pipeline.md` | the pipeline stage by stage |
 | `docs/text.md` | the one text of a book: steps, authority, migration |
 | `docs/apparatus.md` | the figure track and its editor, the List of Illustrations, Authorities Quoted and informant stores |
-| `docs/edition.md` | the entity and annotation stores, a word's card, the rule that links a form, `#mz`, and the reading view |
+| `docs/edition.md` | the entity and annotation stores, issues, a word's card, the rule that links a form, `#mz`, and the reading view |
 | `.claude/agents/entry-agent.md` | writing an entry, whole: whether it is earned, its class, its spellings, its gloss |
 | `.claude/skills/curate-entities/` | sending entry agents and reading them over; an entry by hand |
 | `docs/rasters.md` | the source rasters, the derived trees and the `tools/` scripts |
@@ -250,8 +250,9 @@ every byte of this file on every page.
 | `.claude/agents/zones-reviewer.md` | the zone review contract, any text: edits against `mz/zones/` off the scan |
 | `.claude/skills/review-zones/` | dispatching zone reviewers and publishing their zones |
 | `config/zoning.md` | zoning conventions: the workspace's, then the text's; the review prompt carries both |
-| `.claude/skills/read-moll-page/` | the Moll & Inenlikej 1957 pass, whole. Not a Bogoras corpus track; nothing it produces enters `gt/` or `tei/` |
-| `.claude/skills/read-b1937-page/` | the Bogoraz 1937 dictionary pass, dispatch and checking; its contract is the `b1937-reader` agent. Same exclusion |
+| `.claude/agents/proofreader.md`, `.claude/agents/list-reader.md`, `.claude/skills/proofread-edition/` | faults left in the finished edition: lists, then pages |
+| `.claude/skills/read-moll-page/` | the Moll & Inenlikej 1957 pass, whole. Nothing it produces enters `gt/` or `tei/` |
+| `.claude/skills/read-b1937-page/` | the same for Bogoraz 1937 |
 
 One pass reads pages: the ground-truth loop (raster → ALTO, `llm/ocr/`), one agent
 per page off a queue, contract in the agent body. **No pass writes a page**

@@ -7,3 +7,6 @@
 {"action": "sheets", "only": "44", "images": 1}
 {"action": "zoom", "zoom": 4, "only": "13@0", "images": 1, "reason": "Kuvar: accent or postposed stress"}
 {"action": "zoom", "zoom": 4, "only": "13@45", "images": 1, "reason": "Kuvar: accent or postposed stress"}
+{"action": "zoom", "zoom": 2, "only": "4@60-100,5@0-50,12@20-60,16,17@40-100", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[4, 1480, 791, 2237, 888], [5, 351, 856, 1631, 942], [12, 710, 1274, 1990, 1362], [16, 457, 1512, 2237, 1600], [17, 1104, 1572, 2237, 1659]], "reason": "native forms"}
+{"action": "zoom", "zoom": 2, "only": "5@85,6@15,13@35,18@60,18@80", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[5, 1545, 856, 2237, 942], [6, 353, 916, 1633, 1001], [13, 658, 1332, 1938, 1425], [18, 1125, 1633, 2235, 1724], [18, 1503, 1633, 2235, 1724]], "reason": "native forms; the first call missed the lines by one"}
+{"action": "blind", "images": 1, "boxes": [["1-099", 20, 387, 1763, 591, 1843, 4]], "labels": ["20@5"]}

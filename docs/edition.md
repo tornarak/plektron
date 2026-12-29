@@ -203,7 +203,9 @@ what nobody has**: where both claim a form, the approved claim alone is asked
 2. **That claim is not `auto: no`**, its author's word that the form means other things too.
 
 The link is `#mz` where the entity and the spelling are approved, `#llm` where either is not.
-A row of `rulings/entity_link` on the line outranks an `#llm` one.
+A row of `rulings/entity_link` on the line is of that one place, and outranks either. That is how
+a broad word (*bear*, *mushroom*) reaches the narrower entry its line means. A spelling that links
+`once` moves on to its next line when the first is ruled away, so all of them on the page are ruled.
 
 What fails the second is a question: an `<!-- entity candidate -->` comment in the page, a row
 in `reading context`, and `ruling open --kind which_entry`. A `rulings/entity_link` row
@@ -259,8 +261,12 @@ and takes a printed line break for a space.
 - **A surname takes in the name and title printed before it**: the given names and initials
   the entry itself gives, in its order (a person's heading, a source's `author` in
   `edition/authorities.json`), then a title from `config/titles.txt`. `L. Schrenck` reaches
-  Leopold von Schrenck; an initial the entry lacks is not matched. It stays on the surname's
-  line and never enters a native form. A ruling on the line is keyed by the surname alone.
+  Leopold von Schrenck; an initial the entry lacks is not matched. It goes back over one line
+  end at most (`W. H. / Gilder`, 1-080) and never enters a native form. A ruling on the line is
+  keyed by the surname alone. A full name that means one man where the surname means several is
+  a spelling of its own (`W. H. Gilder`).
+- **The first half of a longer name links nothing**: `Spider-Woman` (2-056) is no spider. A
+  capital after the hyphen says so (`entities._LONGER`), a small letter does not.
 - **A native spelling links by enclosing the form**, never by reaching into it: where the
   two coincide, or the spelling holds the whole form with plain words round it (`Kuluˊči Bay`).
   One that covers part of a form is a question.
@@ -283,7 +289,9 @@ hand-keyed tables have to agree, the printed names in `Authorities Quoted` and t
 of a `source:` entry, and either giving other than one answer leaves the question standing. It
 chooses among the entries that claim the form and never adds one. What may stand between name
 and locator is citation punctuation, a possessive, `op. cit.`, and the volume or short title
-the store records; never a full stop, nor a word in lower case.
+the store records; never a full stop, nor a word in lower case. A short title by itself does as
+well as the name, where the author stands further back: `(Central Eskimo, p. 581)` is the book,
+and `the Central Eskimo` the people.
 
 A citation comes before the card, and does not spend the card's one link.
 
@@ -1396,6 +1404,35 @@ word native says nothing about the hyphen, which stays recorded as unsettled (th
 word's `join` is `tier1`). Until 2026-12-26 an unruled break got no handle at all, and
 94 native words stood unmarked on their pages.
 
+### Issues: what is wrong with the page, said on the page
+
+`edition serve` lets the editor say what is wrong where they see it: choose words, or press the ⚑ on
+a picture, a card, a leaf or a note of the editor's. An agent says the same with `issue new`.
+**An issue is no ruling.** It is a claim about the page, and nothing is built from it; the fix is a
+ruling, and accepting an issue writes that one through the code that already does
+(`issues.FIXES`). So the two tables stay out of `rulings_db.TABLES`, whose digests every page
+carries: one issue filed would otherwise make every page look out of date.
+
+**Words are found again by their letters**, in the book's one text: a line end, a page turn, a
+stop or a note's raised number between them does not matter, and of two places the one with more
+of the same around it is meant. The script marks them by the same rule, with the browser's own
+highlights, so the page's markup stays as the renderer wrote it. An issue whose words are gone is
+one to look at again, and only a person or an agent says what became of it.
+
+**Agents go over the edition in rounds** (`issue_rounds.py`, `/proofread-edition`), and what
+they write is issues, with an `as_printed` ruling for each odd word that is good. What a list over the whole book shows is settled on the list: a link to the
+wrong place reads well on its page and stands out among the entry's other links. So the words no
+dictionary has, the links and the pictures go first, and whoever reads the pages afterwards is
+told not to look for those. Wrong punctuation and a missing link are no list's: a search finds
+only the mark that breaks a pattern, and whether a name wants a link is the sentence's to say
+(the editor, 2026-12-28). What an issue says of the print is read a second time by somebody told
+nothing, and nobody settles an issue they filed. A round's own misses are counted by having pages
+read in full in a copy that holds no issue.
+
+**The public site has none.** The marks, the panel and the buttons come from a script the static
+build leaves out, and a build with issues open is the same bytes as one with none
+(`test_issues_web.py`).
+
 ### The static build is the served output, written down
 
 `harness edition build OUT` writes the reading view as files a static host can
@@ -1522,7 +1559,8 @@ would be a reader who clicked.
 
 **A reference the print has wrong is a misprint, and its link follows the correction**: the
 `<corr>` carries a mark of its own, derived from the text as corrected, and the printed one
-in `<sic>` points nowhere. **One whose words are right and mean something else** is a row of
+in `<sic>` points nowhere. A name put right takes its entry's link in the same way, inside the
+`<corr>`. **One whose words are right and mean something else** is a row of
 `rulings/reference_here`: `1-358`'s Fig. 525 is Boas's, so the page marks nothing there, and
 the *Materials*' `№ 82, note 4` is a footnote on `1-276`, where its commentary has none.
 Its `№ 4` on `1-203` is the fourth of the songs the note is on, and no text.

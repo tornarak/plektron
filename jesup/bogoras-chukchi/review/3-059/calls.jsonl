@@ -2,3 +2,5 @@
 {"action": "zoom", "zoom": 2, "only": "28@55,28@100,24@75,25@85,30@90,35@85", "images": 2, "reason": "confirm quote glyph types: single vs double curly quotes around 'knowing woman', closing quotes after hungry/legs/life/river"}
 {"action": "zoom", "zoom": 2, "only": "24@40", "images": 1, "reason": "confirm closing quote glyph after 'hungry,' on line 24"}
 {"action": "zoom", "zoom": 2, "only": "3@38", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "39", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[39, 380, 2780, 2258, 2868]], "reason": "opening quotation mark before on account"}
+{"action": "blind", "images": 1, "boxes": [["3-059", 39, 380, 2780, 1040, 2868, 2]], "labels": ["39@1"]}

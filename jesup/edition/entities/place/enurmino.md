@@ -14,9 +14,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {Enu'rmin} | ckt | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Enu'rmin} | ckt | yes | | | |
+| {Ano'rmik} | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

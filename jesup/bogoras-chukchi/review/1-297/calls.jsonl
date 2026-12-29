@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "29@80", "images": 1, "reason": "check dot presence on i in lhimil, distinguish ɪ vs i"}
 {"action": "zoom", "zoom": 4, "only": "29@58", "images": 1, "reason": "check shape of raised mark after ke, confirm stress vs apostrophe"}
 {"action": "zoom", "zoom": 2, "only": "22@95,11@60", "images": 1, "reason": "check trailing mark after 'are' on line 22, and italic figure label b/6 on line 11"}
+{"action": "blind", "images": 1, "boxes": [["1-297", 11, 376, 1243, 626, 1334, 4]], "labels": ["11@21"]}

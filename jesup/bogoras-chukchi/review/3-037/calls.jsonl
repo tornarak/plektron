@@ -7,3 +7,4 @@
 {"action": "sheets", "only": "3-4,28-34,42-44", "images": 1}
 {"action": "zoom", "zoom": 4, "only": "44@0,43@0", "images": 1, "reason": "confirm footnote opener markers are superscript digits, not baseline"}
 {"action": "zoom", "zoom": 2, "only": "27@55,27@75", "images": 1, "reason": "verify dash and quote sequence between daughter and No it is impossible"}
+{"action": "blind", "images": 1, "boxes": [["3-037", 12, 1669, 1152, 1901, 1239, 4]], "labels": ["12@81"]}

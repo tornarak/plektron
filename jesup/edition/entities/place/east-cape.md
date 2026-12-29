@@ -15,10 +15,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| East Cape | | yes | |
-| Мысъ Дежневъ | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| East Cape | | yes | | | |
+| Мысъ Дежневъ | ru | yes | | | |
+| {Pe'ek} | ckt | once | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

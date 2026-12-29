@@ -2,3 +2,4 @@
 {"action": "sheets", "only": "8-13,20-21,23-28,43-44", "images": 1}
 {"action": "sheets", "only": "2-7,14-19,22,29-35", "images": 2}
 {"action": "zoom", "zoom": 4, "only": "20@55,19@60", "images": 2, "reason": "does this page's own Nuˊnlig̣ren carry the dot, against 'villages' on the line above"}
+{"action": "blind", "images": 1, "boxes": [["2-120", 20, 1450, 1656, 1700, 1751, 4]], "labels": ["20@16"]}

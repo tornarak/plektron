@@ -1,3 +1,6 @@
 {"action": "numbered", "images": 1}
 {"action": "sheets", "only": "3,5,8-11,16,27,37", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "5@62,8@52,9@22,27@47", "images": 1, "reason": "small raised marks: speck after 'latter' L5, between 'very'/'good' L8, after 'everything.' L9, before 'the' L27 - determine ink vs artifact"}
+{"action": "zoom", "zoom": 2, "only": "38", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 458, 2731, 2246, 2813]], "reason": "special or social life"}
+{"action": "zoom", "zoom": 2, "only": "38", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 458, 2731, 2246, 2813]], "reason": "special or social life"}
+{"action": "blind", "images": 1, "boxes": [["3-200", 38, 1853, 2731, 2094, 2813, 4]], "labels": ["38@86"]}

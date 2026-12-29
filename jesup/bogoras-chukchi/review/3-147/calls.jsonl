@@ -6,3 +6,6 @@
 {"action": "zoom", "zoom": 2, "only": "19@0", "images": 1, "reason": "check for closing quotation mark after 'tribute.' opening the quoted passage"}
 {"action": "zoom", "zoom": 2, "only": "6@95,15@90,22@30", "images": 1, "reason": "check footnote marker superscripts after Kolymsk), after Suponev, and after sedentary]"}
 {"action": "zoom", "zoom": 2, "only": "23@55,40@25", "images": 1, "reason": "confirm Cyrillic spelling of чюхча (line 23) and воеводы (line 40)"}
+{"action": "zoom", "zoom": 2, "only": "8@0-40", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[8, 308, 916, 1588, 1003]], "reason": "a comma after 1672"}
+{"action": "zoom", "zoom": 2, "only": "9@0-30", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[9, 310, 977, 980, 1071]], "reason": "a comma after 1672, one line lower"}
+{"action": "blind", "images": 1, "boxes": [["3-147", 9, 487, 977, 697, 1071, 4]], "labels": ["9@9"]}

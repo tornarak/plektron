@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 4, "only": "40@48", "images": 1, "reason": "confirm footnote marker superscript 1 after 'words.'"}
 {"action": "zoom", "zoom": 4, "only": "41@90", "images": 1, "reason": "check 'tha' vs 'the' before Chukchee in footnote line 41"}
 {"action": "zoom", "zoom": 4, "only": "43@60,43@64", "images": 1, "reason": "read exact punctuation in censored expletive 'Mice be...!'"}
+{"action": "blind", "images": 1, "boxes": [["2-155", 25, 1230, 1946, 1450, 2033, 4]], "labels": ["25@47"]}

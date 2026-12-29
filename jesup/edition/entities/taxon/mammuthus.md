@@ -17,6 +17,12 @@
 |---|---|---|---|
 | мамонтъ | ru | yes | |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| mammoth | en | once | | model:claude-opus-5-6/reads | mz |
+
 ## gloss
 
 (unwritten)

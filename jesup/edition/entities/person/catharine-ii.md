@@ -12,9 +12,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Catharine the Second | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Catharine the Second | | yes | | | |
+| Katherine the Second | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

@@ -2,3 +2,4 @@
 {"action": "zoom", "zoom": 2, "only": "33@70,33@100,34@85", "images": 1, "reason": "check quote style around 'kill me' dialogue - opening quote before Why, closing quote after kill me on next line"}
 {"action": "zoom", "zoom": 4, "only": "43@55", "images": 1, "reason": "check accent mark on don't - is it real diacritic or dust/ink artifact"}
 {"action": "zoom", "zoom": 2, "only": "35@0,30@0", "images": 1, "reason": "confirm curly opening quote presence at paragraph starts within nested story quote"}
+{"action": "blind", "images": 1, "boxes": [["3-067", 13, 1474, 1220, 1681, 1317, 4]], "labels": ["13@64"]}

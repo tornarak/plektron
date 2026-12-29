@@ -1,2 +1,4 @@
 {"action": "zoom", "zoom": 2, "only": "38,39", "images": 1, "reason": "Spring row, Sredne-Kolymsk F cell: is the ditto after 5.72 the same glyph as the others"}
 {"action": "zoom", "zoom": 2, "only": "36@45,44@50,45@50", "images": 1, "reason": "Winter Nishne C sign glyph; Absolute maximum stray point before C."}
+{"action": "zoom", "zoom": 2, "only": "46", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[46, 685, 2990, 1914, 3072]], "reason": "the minimum in C and F do not agree"}
+{"action": "blind", "images": 1, "boxes": [["1-044", 46, 1418, 2990, 1611, 3072, 4]], "labels": ["46@65"]}

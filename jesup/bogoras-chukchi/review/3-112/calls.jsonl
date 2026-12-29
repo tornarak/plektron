@@ -7,3 +7,8 @@
 {"action": "zoom", "zoom": 2, "only": "19@95", "images": 1, "reason": "check whether line 19 ends with comma after 'the' before wrap to 'spear'"}
 {"action": "zoom", "zoom": 2, "only": "16@95", "images": 1, "reason": "check whether line 16 ends with comma after 'long' before wrap to 'distances'"}
 {"action": "zoom", "zoom": 4, "only": "37@6", "images": 1, "reason": "final letter of the italic subheading Tan.nim: m or t"}
+{"action": "zoom", "zoom": 2, "only": "9", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[9, 458, 971, 2342, 1059]], "reason": "mark after the native word before the comma"}
+{"action": "zoom", "zoom": 2, "only": "10", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[10, 458, 1022, 2338, 1114]], "reason": "mark after the native word before the comma"}
+{"action": "zoom", "zoom": 4, "only": "10", "images": 2, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[10, 458, 1022, 2338, 1114]], "reason": "a dot joined to the last n of the native word, as n with raised dot"}
+{"action": "zoom", "zoom": 4, "only": "37", "images": 2, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[37, 573, 2641, 2338, 2730]], "reason": "the raised dot in Tannit to compare with line 10"}
+{"action": "blind", "images": 1, "boxes": [["3-112", 10, 1775, 1022, 2308, 1114, 2]], "labels": ["10@84"]}

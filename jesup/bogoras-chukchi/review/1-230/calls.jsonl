@@ -4,3 +4,5 @@
 {"action": "zoom", "zoom": 4, "only": "12@58,19@45", "images": 1, "reason": "4x: dotless-i+stress in lI'e-ran L12 (word near 58%), raised mark before n in Vesn L19 (word near 45%)"}
 {"action": "zoom", "zoom": 4, "only": "12@55", "images": 1, "reason": "isolate the word (lI-ran) alone for letterform comparison against real r on same line"}
 {"action": "zoom", "zoom": 4, "only": "19@42", "images": 1, "reason": "isolate Vesn word alone to identify the raised mark before n"}
+{"action": "zoom", "zoom": 2, "only": "38@0,39@0,40@0", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 490, 2850, 1770, 2927], [39, 492, 2906, 1162, 2990], [40, 488, 2960, 1768, 3049]], "reason": "is the comma after Yakut a comma or a speck"}
+{"action": "blind", "images": 1, "boxes": [["1-230", 39, 526, 2906, 713, 2990, 4]], "labels": ["39@4"]}

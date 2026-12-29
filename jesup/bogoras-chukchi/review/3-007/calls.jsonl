@@ -11,3 +11,6 @@
 {"action": "zoom", "zoom": 4, "only": "12@78", "images": 1, "reason": "isolate li'nlin word (heart) near end of line 12 to check i dot status"}
 {"action": "zoom", "zoom": 2, "only": "3@45,5@35,6@30,7@60,8@25,10@40,11@70,12@60", "images": 2, "reason": "coordinator Tier-1 sweep: every native form on the page"}
 {"action": "zoom", "zoom": 2, "only": "13@25,14@10,15@35,17@55,20@5,22@40,24@45,34@40", "images": 2, "reason": "coordinator Tier-1 sweep: remaining native forms"}
+{"action": "zoom", "zoom": 2, "only": "6", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[6, 353, 1215, 2232, 1305]], "reason": "ending of the verb, and the comma after it"}
+{"action": "blind", "images": 1, "boxes": [["3-007", 6, 1110, 1215, 1341, 1305, 4], ["3-007", 7, 1382, 1275, 2031, 1365, 2]], "labels": ["6@40", "7@71"]}
+{"action": "zoom", "zoom": 2, "only": "6@30,7@70,10@50,11@70,12@60,13@65,22@50,24@70", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[6, 581, 1215, 1861, 1305], [7, 1337, 1275, 2238, 1365], [10, 962, 1456, 2240, 1545], [11, 1333, 1517, 2242, 1601], [12, 1112, 1573, 2236, 1669], [13, 1244, 1636, 2238, 1724], [22, 962, 2173, 2242, 2262], [24, 1341, 2296, 2242, 2379]], "reason": "full reading: marks on the native words"}

@@ -6,3 +6,4 @@
 {"action": "sheets", "only": "4-5,12,16,18,20,28,36,39-41", "images": 1}
 {"action": "sheets", "only": "15,29", "images": 1}
 {"action": "zoom", "zoom": 4, "only": "6@48,5@57,2@15", "images": 2, "reason": "g-dot advisory on Giggrin: contrast against ordinary English G and g on the same page"}
+{"action": "zoom", "zoom": 2, "only": "6", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[6, 273, 794, 2152, 882]], "reason": "dots under the g in the native name of Geek Cape"}

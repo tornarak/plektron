@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 2, "only": "21@10", "images": 1, "reason": "read Tier-1 gloss yichr/yikwin letterforms and marks"}
 {"action": "sheets", "only": "32-34", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "36@0", "images": 1, "reason": "check 'are' vs printer error at line start"}
+{"action": "zoom", "zoom": 2, "only": "21", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[21, 286, 1839, 2172, 1934]], "reason": "native form for lineage"}

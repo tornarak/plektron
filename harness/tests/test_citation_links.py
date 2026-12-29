@@ -74,6 +74,12 @@ def test_a_short_title_tells_two_works_apart():
     assert cited(", Baffin-Land Eskimo, Fig. 44, a", "Boas") == "boas1901"
 
 
+def test_a_short_title_by_itself_is_the_work_where_a_page_follows():
+    """`Boas … (Central Eskimo, p. 581)`, 3-128: the author stands further back."""
+    assert cited(", p. 581).", "Central Eskimo") == "boas1888"
+    assert cited(" of America", "Central Eskimo") == ""
+
+
 def test_a_possessive_carries_a_short_title():
     """`in Boas’s Central Eskimo, p. 569` (1-358)."""
     assert cited("’s Central Eskimo, p. 569", "Boas") == "boas1888"

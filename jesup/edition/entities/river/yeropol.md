@@ -12,9 +12,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Yeropol | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Yeropol | | yes | | | |
+| Yeropol River | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

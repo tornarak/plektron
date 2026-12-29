@@ -16,3 +16,6 @@
 {"action": "zoom", "zoom": 4, "only": "16@75", "images": 1, "reason": "get clear я glyph from Изданія for comparison against ambiguous letter in line 30"}
 {"action": "zoom", "zoom": 4, "only": "9@50,30@40", "images": 1, "reason": "adjudicate ии/нн and я/н letterforms against facing English"}
 {"action": "zoom", "zoom": 4, "only": "20@55,21@55", "images": 1, "reason": "Roman II vs Arabic 11 in item 6, Russian and its facing English"}
+{"action": "zoom", "zoom": 2, "only": "10", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[10, 553, 1283, 2371, 1358]], "reason": "izdannye: is the word misread"}
+{"action": "zoom", "zoom": 4, "only": "9@20-50", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[9, 806, 1242, 1416, 1319]], "reason": "izdannye: is the word misread, one line higher"}
+{"action": "blind", "images": 1, "boxes": [["3-146", 9, 1128, 1242, 1337, 1319, 4]], "labels": ["9@46"]}

@@ -3,3 +3,5 @@
 {"action": "zoom", "zoom": 2, "only": "19@30", "images": 1, "reason": "confirm superscript footnote marker 2 after Czarina,"}
 {"action": "zoom", "zoom": 2, "only": "25@85", "images": 1, "reason": "check 'be?ause' - cedilla-looking OCR artifact in English word because"}
 {"action": "zoom", "zoom": 2, "only": "24@85", "images": 1, "reason": "check 'be?ause' cedilla-looking OCR artifact - index 24 is the beçause line"}
+{"action": "zoom", "zoom": 2, "only": "29@75", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[29, 1760, 2317, 2566, 2393]], "reason": "is the mark after Ostrovnoye a comma or a speck"}
+{"action": "blind", "images": 1, "boxes": [["1-078", 29, 1752, 2317, 2075, 2393, 4]], "labels": ["29@64"]}

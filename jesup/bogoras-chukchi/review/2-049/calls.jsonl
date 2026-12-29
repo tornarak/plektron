@@ -8,3 +8,5 @@
 {"action": "zoom", "zoom": 2, "only": "35@0", "images": 1, "reason": "check word spacing in hunt the Chukchee reindeer herds line, looks cramped in composite"}
 {"action": "zoom", "zoom": 2, "only": "2,3,28", "images": 2, "reason": "review pass: tier-1 rows incl. the edited i in enipcikit"}
 {"action": "zoom", "zoom": 2, "only": "25,41", "images": 1, "reason": "review pass: remaining tier-1 rows"}
+{"action": "zoom", "zoom": 2, "only": "2@80,3@30,28@20,26@60", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[2, 1567, 569, 2267, 662], [3, 589, 626, 1869, 724], [26, 1163, 1999, 2263, 2099], [28, 384, 2122, 1189, 2211]], "reason": "native words and killerwhales"}
+{"action": "zoom", "zoom": 2, "only": "25@55,41@20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[25, 1109, 1936, 2267, 2029], [41, 506, 2947, 1786, 3035]], "reason": "native words against the page"}

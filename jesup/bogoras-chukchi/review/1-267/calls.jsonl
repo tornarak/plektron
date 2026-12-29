@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 4, "only": "7@15", "images": 1, "reason": "confirm stress+laryngeal mark shapes on lu'{mark}mine word"}
 {"action": "zoom", "zoom": 2, "only": "34@0,15@88", "images": 1, "reason": "check stray leading period on line 34 'drill', and em-dash on line15 man,--a"}
 {"action": "zoom", "zoom": 4, "only": "34@2", "images": 1, "reason": "is the mark before 'drill' real ink or a speck"}
+{"action": "blind", "images": 1, "boxes": [["1-267", 6, 773, 836, 1005, 936, 4]], "labels": ["6@88"]}

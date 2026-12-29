@@ -8,3 +8,5 @@
 {"action": "zoom", "zoom": 4, "only": "31@72", "images": 1, "reason": "confirm Te'lpina vs Te'lpina-umlaut, check final vowel diacritic"}
 {"action": "zoom", "zoom": 2, "only": "27@100,35@45", "images": 1, "reason": "check line-end punctuation after mnulin paren; check inner quote curliness on evil-minded"}
 {"action": "zoom", "zoom": 2, "only": "16@61", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "28@20,28@45,30@75", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[28, 410, 2134, 1080, 2221], [28, 877, 2134, 2157, 2221], [30, 629, 2257, 1299, 2348]], "reason": "native words against the page"}
+{"action": "zoom", "zoom": 2, "only": "27@80,29@15,29@45,12@50,14@30,22@90,31@70", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[12, 1006, 1180, 2249, 1261], [14, 582, 1294, 1862, 1382], [22, 1581, 1781, 2251, 1868], [27, 1538, 2075, 2255, 2164], [29, 369, 2193, 1649, 2281], [29, 876, 2193, 2156, 2281], [31, 1386, 2316, 2253, 2405]], "reason": "native words against the page"}

@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 2, "only": "2@8,6@23,14@28", "images": 1, "reason": "line2: raised mark shape after Eenei before vu (stress vs apostrophe); line6: stray mark above 'used'; line14: letterforms in Qr'mIqai - dotted vs dotless i, stress mark position"}
 {"action": "zoom", "zoom": 4, "only": "14@30", "images": 1, "reason": "letterforms in Qr'mIqai: is the vowel after Q and after m a small-cap dotless ɪ or ASCII i; confirm stress mark placement"}
 {"action": "zoom", "zoom": 4, "only": "14@37", "images": 1, "reason": "letterform of vowel between m and q in Qr'mIqai: dotted i vs dotless small-cap I"}
+{"action": "blind", "images": 1, "boxes": [["3-169", 24, 1319, 1879, 1967, 1966, 2]], "labels": ["24@71"]}

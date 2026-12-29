@@ -231,7 +231,9 @@ construction. The judgements and their keys (formats in `harness/rulings.py`):
   into `data/opens.json` as a page is saved in `zones edit` or taken in by `zones accept`
   (`zones opens` measures a whole book again);
 - what a `MainZone-Other` band is: its first and last line `@ID`,
-  `rulings/band` (`ruling open --kind band`);
+  `rulings/band` (`ruling open --kind band`). A quotation of several paragraphs is parted by
+  rule: where a line opens with “ and is set in from the lines on both sides
+  (`generate._quoted_paragraphs`);
 - an entity hit no alias may link: page, line `@ID` and form,
   `rulings/entity_link` (below);
 - a misprint, and two lines set the wrong way round: `rulings/misprint` and
@@ -361,6 +363,11 @@ columns with the entities, notes and scan crops beside it, and `harness edition 
 writes the same routes out as a static site. The **EPUB**, `harness edition epub`, is
 made from the joined document and served as `/STEM.epub`, or as `/STEM-en.epub`,
 `/STEM-ru.epub` and `/STEM-ru-en.epub`; print is TBD.
+
+**Faults found on the finished page** are issues (`edition.md`, "Issues"): filed where they are
+seen in `edition serve`, or with `issue new`, and accepted or dismissed there or with
+`issue answer`. Agents file them in rounds, lists over the book first and then its pages
+(`/proofread-edition`). The public site shows none.
 
 What the join does (`harness/tei_book.py`):
 

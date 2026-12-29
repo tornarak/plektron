@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "33@18", "images": 1, "reason": "letter after R in Rr'ntew/Rintew - small-cap I vs r vs i"}
 {"action": "zoom", "zoom": 2, "only": "16@100,45@0", "images": 1, "reason": "check trailing comma after 'believed to' and leading mark before 'been able'"}
 {"action": "zoom", "zoom": 2, "only": "11@100,12@100,13@100", "images": 1, "reason": "check trailing comma at end of lines 11,12,13 flagged by proposal check"}
+{"action": "blind", "images": 1, "boxes": [["2-213", 40, 1201, 2833, 1476, 2902, 4]], "labels": ["40@48"]}

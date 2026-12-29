@@ -13,10 +13,13 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Phoca ochotensis macrodens | | yes | |
-| ларга | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Phoca ochotensis macrodens | | yes | | | |
+| ларга | ru | yes | | | |
+| spotted seal | en | yes | | model:claude-opus-5-6/reads | mz |
+| spotted seals | en | yes | | model:claude-opus-5-6/reads | mz |
+| Phoca ochotensis | la | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

@@ -11,3 +11,6 @@
 {"action": "zoom", "zoom": 4, "only": "41@3", "images": 1, "reason": "reader kept printed 'perpatural'; verify the p is type and not a broken n"}
 {"action": "zoom", "zoom": 2, "only": "12@40", "images": 1, "reason": "loanword mark check"}
 {"action": "zoom", "zoom": 4, "only": "11@5", "images": 1, "reason": "language-pass net: Ñaˊrgɪnên has a plain g where the book elsewhere prints Ñaˊrg̣ɪnên"}
+{"action": "blind", "images": 1, "boxes": [["2-208", 11, 328, 1086, 672, 1179, 4]], "labels": ["11@8"]}
+{"action": "zoom", "zoom": 2, "only": "43", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 1203, 2988, 1569, 3065]], "reason": "Ibid without its stop"}
+{"action": "blind", "images": 1, "boxes": [["2-208", 43, 1242, 2988, 1534, 3065, 4]], "labels": ["43@32"]}

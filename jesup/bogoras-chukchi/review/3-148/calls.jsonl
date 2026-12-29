@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 2, "only": "11@92,34@0", "images": 1, "reason": "closing quote char after walrus-heads (single vs double curly); footnote marker style on 1649"}
 {"action": "zoom", "zoom": 2, "only": "10@92", "images": 1, "reason": "closing quote character after walrus-heads, single vs double curly"}
 {"action": "zoom", "zoom": 2, "only": "35@0", "images": 1, "reason": "confirm Ankudinov vs Ankudinoy spelling"}
+{"action": "blind", "images": 1, "boxes": [["3-148", 45, 524, 2998, 741, 3071, 4]], "labels": ["45@6"]}

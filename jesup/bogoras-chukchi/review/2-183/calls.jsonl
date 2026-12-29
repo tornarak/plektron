@@ -5,3 +5,5 @@
 {"action": "sheets", "only": "0-1,4,9,13-14,44", "images": 1}
 {"action": "zoom", "zoom": 4, "only": "13@52", "images": 1, "reason": "check accent mark over 'a' in 'at a small' - printer's error or ink speck"}
 {"action": "zoom", "zoom": 2, "only": "2@38,3@62", "images": 1, "reason": "confirm Kuku'lpin spelling and ke'lE-wife small-cap E boundary"}
+{"action": "blind", "images": 1, "boxes": [["2-183", 2, 893, 546, 1150, 636, 4]], "labels": ["2@31"]}
+{"action": "zoom", "zoom": 2, "only": "2", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[2, 392, 546, 2273, 636]], "reason": "whether the last vowel of the shaman name is plain i, for issue 130"}

@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 2, "only": "22@100", "images": 1, "reason": "check for line-final comma after 'certain' (R9 - wrapped line should end bare)"}
 {"action": "zoom", "zoom": 2, "only": "40@5", "images": 1, "reason": "loanword mark check"}
 {"action": "zoom", "zoom": 2, "only": "15@10", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "15-17", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[15, 286, 1351, 2172, 1436], [16, 288, 1408, 2174, 1496], [17, 290, 1468, 2172, 1564]], "reason": "letter after the t of the Russian word"}

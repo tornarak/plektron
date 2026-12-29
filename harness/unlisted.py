@@ -3,8 +3,9 @@
 Four rules find them, and none decides anything: a capital that opens no sentence, on words
 the book never prints small; a Latin name of two words; a spelling an entry has for another
 book alone; and a word whose dictionary row calls it a place, a people, an animal or a plant,
-or means what an entry is called. A name the book spells like any other word (`Wolf` for a
-man, `wolverene` the animal) is found by none of them.
+or means what an entry is called, or is an entry's name but for its marks. A name the book
+spells like any other word (`Wolf` for a man, `wolverene` the animal) is found by none of
+them.
 
 Every rule reads the finished text (`text.Book`), so a corrected misprint reads as corrected.
 """
@@ -209,7 +210,8 @@ def _of_other_books(root: Path) -> dict[str, list[dict]]:
 
 def _said(root: Path, idx: dict[str, list[dict]]) -> Iterator[tuple[str, list[str], list[str]]]:
     """The dictionary's words that an entry could stand for and none does: each with its
-    spellings, and the entries called what it means."""
+    spellings, and the entries called what it means, or spelt like it but for its marks."""
+    from .entity_batch import fold
     from .rulings import dictionary, headword
     said = dictionary(root)
     spelt = defaultdict(list)
@@ -218,13 +220,21 @@ def _said(root: Path, idx: dict[str, list[dict]]) -> Iterator[tuple[str, list[st
     called = defaultdict(set)
     for f, claims in idx.items():
         called[f.lower()] |= {c["id"] for c in claims}
+    alike = defaultdict(set)
+    for f, claims in idx.items():
+        if f[:1].isupper() and len(fold(f)) > 3:
+            alike[fold(f)] |= {c["id"] for c in claims}
+    near = {f: alike[fold(f)] for f in said
+            if f[:1].isupper() and f not in idx and fold(f) in alike}
     for head, forms in spelt.items():
         if head not in said or any(f in idx for f in forms):
+            yield from ((f, [], sorted(near[f])) for f in forms if f in near)
             continue
         m = said[head]
         first = _ARTICLE.sub("", _NOUN_ENDS.split(m.description)[0].strip(' "“”')).lower()
         gloss = _ARTICLE.sub("", m.gloss.strip(" .,;")).lower()
-        entries = sorted(called.get(gloss, set()) | called.get(first, set()))
+        entries = sorted(called.get(gloss, set()) | called.get(first, set())
+                         | {i for f in forms for i in near.get(f, ())})
         # "the root of the noun": a part of a word, where "an edible root" is a plant's.
         if entries or (first != "root" and (first.split() or [""])[-1] in CALLED):
             yield head, [f for f in forms if f != head], entries

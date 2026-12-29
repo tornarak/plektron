@@ -14,6 +14,13 @@
 |---|---|---|---|
 | Куча-женщина | ru | yes | |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Ku'c^a:-n~e'ut} | ckt | yes | | model:claude-opus-5-6/reads | mz |
+| {Ku'c^a-n~a'ut} | ckt | yes | | model:claude-opus-5-6/reads | mz |
+
 ## gloss
 
 One of the two very old women of the healing incantations, owners of all kinds of charms

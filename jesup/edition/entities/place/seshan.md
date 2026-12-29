@@ -12,9 +12,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {C^e+c^a'n~i_n} | ckt | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {C^e+c^a'n~i_n} | ckt | yes | | | |
+| {C^ec^a'n~ik} | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

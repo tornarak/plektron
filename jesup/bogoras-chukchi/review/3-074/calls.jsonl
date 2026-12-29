@@ -3,3 +3,6 @@
 {"action": "zoom", "zoom": 4, "only": "18@36,22@78", "images": 1, "reason": "raised mark in Ča'nla - confirm stress U+02CA vs apostrophe shape"}
 {"action": "zoom", "zoom": 4, "only": "18@73,22@88", "images": 1, "reason": "raised mark in Ča'nla - confirm stress U+02CA vs apostrophe shape"}
 {"action": "sheets", "only": "40-43", "images": 1}
+{"action": "blind", "images": 1, "boxes": [["3-074", 41, 1291, 2971, 1550, 3043, 4]], "labels": ["41@57"]}
+{"action": "zoom", "zoom": 2, "only": "38@0", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 298, 2731, 656, 2823]], "reason": "is there a closing quotation mark after permitted"}
+{"action": "blind", "images": 1, "boxes": [["3-074", 38, 333, 2731, 627, 2823, 4]], "labels": ["38@45"]}

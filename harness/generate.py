@@ -50,7 +50,7 @@ from .detectors import (
 from .detectors import (
     EDGE_PUNCT,
 )
-from .entities import alias_index, auto_forms, load
+from .entities import alias_index, auto_forms, link_owner, link_tags, load, match, rank_of
 from .langs import is_tier1
 from .layout import stem_for
 from .lines import page_lines
@@ -244,10 +244,30 @@ def _figures_with_geometry(ref: str, root: Path,
     from .figures import crop_keys, figure_boxes, unnumbered, zone_suffix
     none = {k for u in unnumbered(root) if norm_ref(u.get("ref", "")) == ref
             for k in u.get("keys") or []}
-    return [{"n": f["n"], "caption": f["printed"], "y": f["y"],
+    return [{"n": f["n"], "caption": f["printed"], "y": y,
              "zone": f"fig:{zone_suffix(f['caption_zone'])}" if f["caption_zone"] else "",
              "unnumbered": bool(none & set(crop_keys(f))), "resp": f["resp"]}
-            for f in figure_boxes(ref, root, all_readings)]
+            for f, y in _abreast(figure_boxes(ref, root, all_readings))]
+
+
+def _abreast(figs: list[dict]) -> list[tuple[dict, int]]:
+    """Each figure with the height it is set in at: its own, but pictures that stand beside
+    one another take each other's heights in the order of the book's numbers. Which of two
+    abreast has its top a hair higher says nothing (`1-114`'s figs. 7 and 8)."""
+    rows: list[list[dict]] = []
+    foot = 0
+    for f in figs:
+        if f["box"] and rows and f["y"] < foot:
+            rows[-1].append(f)
+        else:
+            rows.append([f])
+        foot = max(foot, f["box"][3] if f["box"] else 0)
+    out = []
+    for row in rows:
+        order = sorted(row, key=lambda f: int(f["n"])) \
+            if all((f["n"] or "").isdecimal() for f in row) else row
+        out += zip(order, [f["y"] for f in row], strict=True)
+    return out
 
 
 def _caption(f: dict, by_line: dict, native: frozenset[str], lang_of,
@@ -923,6 +943,26 @@ def block_anchor(ref: str, rows: list[tuple[int, str]], by_index: dict[int, dict
     return (ref, ids[0], ids[-1]), seen
 
 
+def _quoted_paragraphs(rows: list[tuple[int, str]], by_index: dict[int, dict]
+                       ) -> list[list[tuple[int, str]]]:
+    """A quotation's lines by paragraph. Its band is one, so nobody keyed a break inside it,
+    and the print shows each twice: the opening mark again at the head of a line, and the
+    line set in. Both are asked for: a speech may open at a line's head, and a speck moves a
+    line's edge."""
+    def x(i: int) -> int | None:
+        return by_index[rows[i][0]].get("hpos") if 0 <= i < len(rows) else None
+
+    out = [rows[:1]]
+    for i, row in enumerate(rows[1:], 1):
+        here, beside = x(i), [v for v in (x(i - 1), x(i + 1)) if v is not None]
+        tall = by_index[row[0]].get("height") or 0
+        if (row[1].startswith("“") and here is not None and beside and tall
+                and all(here - v >= tall for v in beside)):
+            out.append([])
+        out[-1].append(row)
+    return out
+
+
 def _ruled_block(ruled: rulings.BlockRuling, inner: str) -> str:
     """The element a block ruling writes, carrying the ruling's rank. A heading
     outside the ToC is a `<label>` in a `<p>`, the commentary heading's shape: a
@@ -1038,8 +1078,8 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     length of the page. Which hits it admits is `entities.rule_links`' decision, so that
     this and the re-deriver in `validate` cannot drift apart.
 
-    **A hit no rule may link asks `ruled` first** (`rulings.occurrences`, looked
-    up by the line it starts on): `none` leaves it bare and silent, an entry links
+    **Every hit asks `ruled` first** (`rulings.occurrences`, looked
+    up by the line it starts on), whatever a rule would link it to: `none` leaves it bare and silent, an entry links
     it at the ruling's rank. A form inside a longer native name takes `none` and
     nothing else. Its extent is the question no rule can answer, and a ruling
     naming an entry there is refused, the hit left asking. `verdicts` collects
@@ -1048,7 +1088,7 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     **A name wholly inside a misprint's print is no link** (`misprints`, their extents): the
     reader is shown the correction, and that is what links (`_errata_spans`).
     """
-    from .entities import link_owner, link_tags, match, rank_of, rule_links
+    from .entities import rule_links
 
     by_bounds = {(s[0], s[1]): i for i, s in enumerate(taken)}
     tier1 = list(taken)
@@ -1064,9 +1104,9 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     # `rule_links` so it does not spend the card's one link: `Boas, p. 569` is the book,
     # and the bare `Boas` two lines on still gets the card.
     cited = {}
-    # A ruling on the line outranks a rule that rests on nothing approved.
+    # A ruling on the line is of this one place, and outranks the rule for the form.
     settled = {(h["start"], h["end"]) for h in hits
-               if not h["approved"] and ruled is not None and ruled(h) is not None}
+               if ruled is not None and ruled(h) is not None}
     for h in hits:
         if len(h["ids"]) > 1 and not h["hyphenated"] and (h["start"], h["end"]) not in settled:
             work = _cited_owner(h, full, sigla, store, pats)
@@ -1138,7 +1178,7 @@ def _names_in(text: str, start: int, end: int, ents: dict, autos: dict,
               once: set[str]) -> list[tuple]:
     """The links a rule sets on the names standing whole between two places of a text. Read
     in all of it, so part of a longer name is not the shorter one."""
-    from .entities import link_owner, link_tags, match, rank_of, rule_links
+    from .entities import rule_links
     here = [h for h in match(text, ents) if start <= h["start"] and h["end"] <= end]
     return [(h["start"], h["end"], *link_tags(link_owner(h, autos), resp=rank_of([h])))
             for h in rule_links(here, autos, once)]
@@ -1507,6 +1547,7 @@ def build(ref: str, root: Path = Path("."),
     bands = [b for b, _ in blocks[:-1]]
     buckets = [rows for _, rows in blocks]
 
+    base = {r["index"]: r["baseline"] for r in recs if r.get("baseline")}
     by_line: dict[int, list[dict]] = {}
     # `keys=False`: the generator buckets by `line` and writes `index`; the
     # `key` column is `reading context`'s and costs a corpus walk to build.
@@ -1620,6 +1661,12 @@ def build(ref: str, root: Path = Path("."),
             consulted.transpositions_refused.update(unset)
         # The `<seg>`s first, so everything on the line nests inside its segment.
         return _emit(full, segs + lbs + fixes + rest, indent) + meta
+
+    def quoted(rows: list[tuple[int, str]], heads: list | None = None) -> str:
+        """A quotation, its paragraphs parted; the caller writes the outer `<p>`."""
+        parts = _quoted_paragraphs(rows, by_index)
+        return "</p>\n        <p>".join(
+            rendered(p, "        ", heads=None if n else heads) for n, p in enumerate(parts))
 
     body: list[str] = []
     # Every key present from the start: a row one key short would collapse the whole
@@ -1987,15 +2034,17 @@ def build(ref: str, root: Path = Path("."),
             if tag == "quote":
                 close_paragraph()
                 rep["quotes"] += 1
-                block = rendered(rows, "        ")
-                body.append(f'      <quote>\n        <p>{block}'
+                body.append(f'      <quote>\n        <p>{quoted(rows)}'
                             f'</p>\n      </quote>')
             else:
                 # The keyed label, and nothing else, opens a paragraph.
                 if label == "MainZone-P":
                     close_paragraph()
                 para.extend(rows)
-                para_y1 = band["y1"]
+                # The last line's own foot: a band reaches lower, into what stands
+                # close under it (`2-038`'s fig. 219).
+                feet = [int(y) for i, _ in rows if i in base for y in base[i].split()[1::2]]
+                para_y1 = max(feet, default=band["y1"])
             continue
         flush_held()            # a heading, a number line: the translation ended
         if label == OTHER_ZONE and commentary and re.match(
@@ -2034,9 +2083,9 @@ def build(ref: str, root: Path = Path("."),
                 body.extend(marks)
                 # A heading ruling is itself the `<label>`, so a ToC run-in head
                 # at its front is not wrapped a second time inside it.
-                body.append(_ruled_block(ruled, rendered(
-                    rows, "        " if ruled.kind in ("quote", "paraphrase") else "",
-                    heads=None if ruled.kind in ("heading", "title") else heads)))
+                body.append(_ruled_block(ruled, quoted(rows, heads)
+                    if ruled.kind in ("quote", "paraphrase") else rendered(
+                        rows, heads=None if ruled.kind in ("heading", "title") else heads)))
                 flush_candidates()
                 continue
             if not marks and (m := _NUMBER_LINE.match(

@@ -12,10 +12,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {Kulu'c^i} | ckt | yes | |
-| Колючинъ | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Kulu'c^i} | ckt | yes | | | |
+| Колючинъ | ru | yes | | | |
+| {Kulu'sik} | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

@@ -15,6 +15,7 @@ import re
 import pytest
 
 from harness.web import edition as E
+from harness.web import issues as IS
 from harness.web import leaf as LF
 from harness.web import review as R
 from harness.web import ruling as RL
@@ -74,6 +75,18 @@ CASES = [
     # static/js/translation.js `send()` and `noted()`.
     ("english /save", TR.Save, {"ref": "1-394", "src": "a1", "en": "Hm.", "settled": True},
      ("ref", "src", "en", "settled")),
+    # static/js/issues.js `file()` and the panel's own forms.
+    ("issue /file", IS.File,
+     {"on": "words", "target": "1-021", "refs": ["1-021", "1-022"], "quote": "teh",
+      "before": "in ", "after": " spring", "says": "a slip", "reads": "the",
+      "kind": "misprint"},
+     ("on", "target", "refs", "quote", "before", "after", "says", "reads", "kind")),
+    ("issue /reply", IS.Say, {"id": 1, "text": "yes"}, ("id", "text")),
+    ("issue /settle", IS.Settle, {"id": 1, "state": "dismissed", "why": "meant"},
+     ("id", "state", "why")),
+    ("issue /accept", IS.Accept,
+     {"id": 1, "reads": "the", "kind": "misprint", "spelling": False},
+     ("id", "reads", "kind", "spelling")),
     ("english /note", TR.Note, {"ref": "1-394", "src": "a1", "after": "Hm", "text": "x"},
      ("ref", "src", "after", "text")),
     # static/js/entry.js.

@@ -160,6 +160,7 @@ def test_the_prediction_is_never_filled_from_the_page_itself(tmp_path):
     centres on it."""
     from pathlib import Path
 
+    from harness import rulings_db
     from harness.context import build_context
     text = Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchi"
     if not (text / "scans").exists():
@@ -169,8 +170,10 @@ def test_the_prediction_is_never_filled_from_the_page_itself(tmp_path):
     repo.mkdir(parents=True)
     for src, into in ((text.parent, space), (text, repo)):
         for p in src.iterdir():
-            if p.name not in (text.name, "tei"):
+            if p.name not in (text.name, "tei", rulings_db.DIR):
                 (into / p.name).symlink_to(p)
+    # The one the harness reads, which a second checkout does not hold itself.
+    (space / rulings_db.DIR).symlink_to(rulings_db.home(text))
     ctx = build_context("1-075", repo)
     assert ctx["expected_folio"] is None, "the prediction stays absent"
     assert ctx["toc_window_folio"] == {"folio": 53, "witness": "running_title"}

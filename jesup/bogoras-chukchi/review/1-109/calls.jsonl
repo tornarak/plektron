@@ -4,3 +4,5 @@
 {"action": "zoom", "zoom": 2, "only": "9@25,20@60", "images": 1, "reason": "check stray marks: dot before 'When' on line 9, mark near 'to men' on line 20 - printer artifacts or real punctuation"}
 {"action": "zoom", "zoom": 2, "only": "20@30", "images": 1, "reason": "check stray mark near 'conveyed to men' - possible printer artifact or real punctuation"}
 {"action": "zoom", "zoom": 4, "only": "23@60", "images": 1, "reason": "check apparent accent mark above O in 'Occasionally' - artifact or real mark"}
+{"action": "zoom", "zoom": 2, "only": "8@25,9@25", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[8, 468, 1068, 1748, 1156], [9, 425, 1120, 1705, 1206]], "reason": "is the mark before When a quotation mark or a speck"}
+{"action": "blind", "images": 1, "boxes": [["1-109", 9, 763, 1120, 1019, 1206, 4]], "labels": ["9@25"]}

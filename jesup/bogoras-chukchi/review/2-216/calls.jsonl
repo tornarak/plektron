@@ -4,3 +4,5 @@
 {"action": "zoom", "zoom": 2, "only": "29@45", "images": 1, "reason": "checking small mark between 'suspended' and 'objects' - print artifact or real mark"}
 {"action": "zoom", "zoom": 4, "only": "31@48", "images": 1, "reason": "unattested Koryak form: verify the palatalization dot U+02D9 after n"}
 {"action": "zoom", "zoom": 2, "only": "42", "images": 1, "reason": "is 'Chuckchee' printed so"}
+{"action": "zoom", "zoom": 2, "only": "42", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[42, 582, 3029, 1293, 3104]], "reason": "is there a stop after p. 83"}
+{"action": "blind", "images": 1, "boxes": [["2-216", 42, 1139, 3029, 1258, 3104, 4]], "labels": ["42@97"]}

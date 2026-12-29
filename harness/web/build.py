@@ -294,7 +294,9 @@ def build(root: Path, out: Path, base: str = "",
     out.mkdir(parents=True)
     (out / OUT_MARK).write_text("written by `harness edition build`, which clears "
                                 "this directory\n", encoding="utf-8")
-    shutil.copytree(STATIC, out / "static", ignore=shutil.ignore_patterns("README.md"))
+    # What files issues is the live view's, and a host has nowhere to send one.
+    shutil.copytree(STATIC, out / "static",
+                    ignore=shutil.ignore_patterns("README.md", "issues.js", "issues.css"))
     site = Site(out=out, base=base)
     # The static files are copied rather than crawled, so the alphabet is held
     # over them here; everything else meets it in `_write`.

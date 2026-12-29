@@ -314,6 +314,21 @@ def test_a_runover_ruling_on_another_line_applies_to_nothing(tmp_path):
     assert "the recognizer dropped it" in doc
 
 
+def test_a_quotation_of_several_paragraphs_keeps_them():
+    """`3-055`: one band, and a paragraph opens where the print sets the line in and prints
+    the opening mark again. Either alone opens none."""
+    from harness.generate import _quoted_paragraphs
+
+    def cut(*lines):
+        by = {i: {"hpos": x, "height": 45} for i, (x, _) in enumerate(lines)}
+        got = _quoted_paragraphs([(i, t) for i, (_, t) in enumerate(lines)], by)
+        return [[i for i, _ in p] for p in got]
+    assert cut((411, "‘No.’"), (514, "“When the sun"), (411, "have gone.")) == [[0], [1, 2]]
+    assert cut((411, "she said,"), (413, "“Let us go,”"), (411, "and went.")) == [[0, 1, 2]]
+    assert cut((411, "‘No.’"), (514, "When the sun"), (411, "have gone.")) == [[0, 1, 2]]
+    assert cut((411, "‘No.’"), (514, "“After that")) == [[0], [1]]
+
+
 def test_a_quote_zone_becomes_a_quote(tmp_path):
     blocks = [("MainZone-Quote", lines_at(["Quoted matter."]))]
     doc, rep = page(tmp_path, "1-021", blocks)
@@ -619,6 +634,31 @@ def test_a_figure_heads_the_paragraph_it_is_adjacent_to(tmp_path):
         f"a figure heads a paragraph; got {blocks[i:i + 2]}")
     # The placement is final, so a numbered figure carries no comment.
     assert "<!--" not in body[body.index("<figure"):body.index("</figure>")]
+
+
+def test_a_figure_close_under_a_paragraph_stands_below_it():
+    """The band of `2-038`'s first paragraph reaches a few pixels into fig. 219, and none
+    of its lines does."""
+    if not (PROJECT / "gt" / "fig" / "chukchi-2-038.xml").exists():
+        pytest.skip("2-038 has no figure store in this checkout")
+    import re
+    doc, _ = gen.build("2-038", PROJECT)
+    blocks = re.findall(r"<(p|figure|quote|table|head)\b", doc[doc.index("<body>"):])
+    assert blocks[:3] == ["p", "figure", "p"]
+
+
+def test_pictures_abreast_stand_in_the_order_of_their_numbers():
+    from harness.generate import _abreast
+
+    def fig(n, y0, y1):
+        return {"n": n, "y": y0, "box": (0, y0, 9, y1)}
+    # `1-114`: 8 stands beside 7, its top a hair higher; 9 begins beside 8's foot.
+    assert [(f["n"], y) for f, y in _abreast(
+        [fig("8", 744, 1705), fig("7", 753, 1379), fig("9", 1530, 3140)])] == [
+        ("7", 744), ("8", 753), ("9", 1530)]
+    # One under the other, or one of them without a number, they stay as they are.
+    for row in ([fig("8", 10, 20), fig("7", 30, 40)], [fig("8", 10, 20), fig(None, 12, 40)]):
+        assert [f for f, _ in _abreast(row)] == row
 
 
 def test_a_figure_inside_the_last_paragraph_still_heads_it(tmp_path):

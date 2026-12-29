@@ -1,3 +1,4 @@
 {"action": "numbered", "images": 1}
 {"action": "sheets", "only": "13-17", "images": 1}
 {"action": "zoom", "zoom": 4, "only": "15@0", "images": 1, "reason": "check for a faint/worn 'b' before 'y means of a combi-' on line 15, or confirm dropped letter"}
+{"action": "blind", "images": 1, "boxes": [["1-247", 15, 347, 1494, 429, 1579, 4]], "labels": ["15@3"]}

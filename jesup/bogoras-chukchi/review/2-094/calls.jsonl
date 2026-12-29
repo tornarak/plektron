@@ -10,3 +10,4 @@
 {"action": "zoom", "zoom": 2, "only": "38@0,38@30,38@60", "images": 1, "reason": "check quote marks in wooden face and hairy faces line"}
 {"action": "zoom", "zoom": 4, "only": "2", "images": 2, "reason": "va'i_rgi_t: dot below the g, against 'graphite'/'coming' on the next line"}
 {"action": "zoom", "zoom": 4, "only": "2@85,3@5", "images": 1, "reason": "the contested g of va'i_rgi_t beside the g of 'graphite' on the next line"}
+{"action": "blind", "images": 1, "boxes": [["2-094", 15, 1541, 1341, 1824, 1435, 4]], "labels": ["15@19"]}

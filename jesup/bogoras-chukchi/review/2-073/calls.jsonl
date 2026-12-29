@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 2, "only": "23@85", "images": 1, "reason": "confirm figure number after Fig. - old-style figures 190 vs 100"}
 {"action": "zoom", "zoom": 2, "only": "5,10", "images": 1, "reason": "second witness"}
 {"action": "zoom", "zoom": 4, "only": "10@30", "images": 1, "reason": "Kuwar vs Kuva'r: does the page set w or v, and is there a stress mark"}
+{"action": "blind", "images": 1, "boxes": [["2-073", 20, 501, 1648, 730, 1749, 4]], "labels": ["20@13"]}

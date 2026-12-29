@@ -1,3 +1,6 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "5@30,5@45,10@75", "images": 1, "reason": "Tier-1 form E'nmilin small-cap E and raised mark; roman numeral x in Plate x citation"}
 {"action": "zoom", "zoom": 2, "only": "38@75", "images": 1, "reason": "verify 'haye' vs 'have' - possible printer error or OCR misread"}
+{"action": "zoom", "zoom": 2, "only": "34@55", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[34, 1275, 2640, 1945, 2713]], "reason": "comma after boats, or a speck"}
+{"action": "zoom", "zoom": 2, "only": "37@62", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[37, 1384, 2806, 2460, 2893]], "reason": "comma after boats, or a speck"}
+{"action": "blind", "images": 1, "boxes": [["1-166", 37, 1784, 2806, 1929, 2893, 4]], "labels": ["37@68"]}

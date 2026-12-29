@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 2, "only": "23@62,25@78,4@0,10@10", "images": 1, "reason": "verify quote type: line23 'He left his winter place' opener, line25 closing after return, line4 paragraph opening quote, line10 opening quote before Your"}
 {"action": "zoom", "zoom": 2, "only": "22@85,24@10", "images": 1, "reason": "opening quote before 'He left his winter place' (end of line22/start23), and closing quote after 'return.' on line24"}
 {"action": "zoom", "zoom": 2, "only": "22@58", "images": 1, "reason": "opening quote before 'He left his winter place' on line 22"}
+{"action": "blind", "images": 1, "boxes": [["3-132", 39, 1887, 2341, 2068, 2412, 4]], "labels": ["39@75"]}

@@ -3,3 +3,5 @@
 {"action": "zoom", "zoom": 2, "only": "43@92", "images": 1, "reason": "check Cyrillic word at end of line 43 (Auban -> likely Zhivaya)"}
 {"action": "zoom", "zoom": 4, "only": "23@30", "images": 1, "reason": "ecva'k-a...La' compound - identify the raised mark after a-diaeresis (looks s-shaped) and whether L is small-cap ʟ or full-height L"}
 {"action": "zoom", "zoom": 2, "only": "21@95", "images": 1, "reason": "check whether line 21 ends with a comma before wrap (Not infrequently,)"}
+{"action": "zoom", "zoom": 2, "only": "22@45", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[22, 894, 1764, 2174, 1849]], "reason": "is the mark after \"and\" a comma or a speck"}
+{"action": "blind", "images": 1, "boxes": [["3-039", 22, 915, 1764, 1572, 1849, 2]], "labels": ["22@44"]}

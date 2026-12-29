@@ -5,3 +5,5 @@
 {"action": "zoom", "zoom": 4, "only": "15@35,15@40", "images": 1, "reason": "check footnote marker after Nelson;"}
 {"action": "zoom", "zoom": 4, "only": "39@5,39@10", "images": 1, "reason": "verify Wooden vs Woöden - check for diaeresis over o"}
 {"action": "zoom", "zoom": 4, "only": "30@8,30@15", "images": 1, "reason": "check punctuation after 'analogous' - period or comma"}
+{"action": "zoom", "zoom": 2, "only": "26", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[26, 359, 2011, 2237, 2099]], "reason": "is the village name I-wtun or I-mtun"}
+{"action": "blind", "images": 1, "boxes": [["2-129", 33, 1981, 2432, 2205, 2514, 4]], "labels": ["33@93"]}

@@ -8,3 +8,5 @@
 {"action": "zoom", "zoom": 4, "only": "4@62", "images": 1, "reason": "check the shape of the apostrophe in ke'lE's possessive — stress mark vs plain english apostrophe"}
 {"action": "zoom", "zoom": 4, "only": "12@42", "images": 1, "reason": "settle g-dot: does tirgɪn carry a dot below the g, per §5.1 prior favoring g̣ɪn"}
 {"action": "zoom", "zoom": 4, "only": "20@22,26@22,32@22", "images": 1, "reason": "three unattested attribution names hand-keyed with dotted-i vs iota contrasts"}
+{"action": "zoom", "zoom": 2, "only": "30", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[30, 282, 2479, 2163, 2569]], "reason": "bucks, backs or ducks"}
+{"action": "blind", "images": 1, "boxes": [["2-228", 30, 1236, 2479, 1692, 2569, 2]], "labels": ["30@67"]}
