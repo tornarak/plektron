@@ -105,7 +105,11 @@ hyphens. **Pick the class with care**; it is in the address of every link.
   `water:anadyr-bay`. A river's country is the river's: *the Chaun tundra* is a spelling of
   `river:chaun`, not a `land:`.
 - **`taxon:` is under its Latin name**, and the book's own word is its spelling:
-  `taxon:gulo-gulo` has *wolverene*. The modern name is yours to give where it is certain.
+  `taxon:gulo-gulo` has *wolverene*. **A Latin name the book prints is a spelling too, and
+  the entry is under the one used now**, for the kind that lives where the book is: *Phoca
+  hispida* is `taxon:pusa-hispida`, and *Larus argentatus*, split since, is in this country
+  `taxon:larus-vegae`. The modern name is yours to give where it is certain. Where it is not,
+  keep the book's and give the editor the doubt.
   Where the book's word covers several kinds, use the narrowest group that is honest
   (*eagle* is a spelling of `taxon:aves`); where the kind is not certain, stop at the genus,
   and let the description say so. No entry for a genus the book only prints inside a
