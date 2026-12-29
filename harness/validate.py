@@ -1282,7 +1282,9 @@ def _rule_provenance(root, q, ctx, r: Report, idx: dict | None = None) -> None:
         name = etree.QName(el).localname
         span = " ".join("".join(el.itertext()).split())[:40]
         resp = el.get("resp")
-        if (corr := el.getparent()) is not None and corr.tag == f"{{{TEI_NS}}}corr" and resp:
+        corr = next((a for a in el.iterancestors()      # through a link on the word
+                     if etree.QName(a).localname not in ("name", "rs")), None)
+        if corr is not None and corr.tag == f"{{{TEI_NS}}}corr" and resp:
             # A corrected native word: only its language is claimed here. Its letters are
             # the erratum's, which `_rule_errata` re-derives, and only the editor's.
             _lang_claim_rank(el, name, span, resp, ctx, idx or {}, r)

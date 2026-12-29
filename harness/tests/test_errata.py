@@ -399,7 +399,8 @@ def _linked(tmp_path, lines, printed, corrected, *aliases, lang="ckt"):
     page.parent.mkdir(exist_ok=True)
     page.write_text(doc, encoding="utf-8")
     ctx = {"page_ref": "1-021", "root": str(tmp_path)}
-    assert not [e for e in validate(page, ctx).errors if "<name" in e or "<rs" in e]
+    assert not [e for e in validate(page, ctx).errors
+                if any(w in e for w in ("<name", "<rs", "PROVENANCE", "ERRATA"))]
     return doc
 
 
