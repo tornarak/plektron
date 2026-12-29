@@ -1,6 +1,6 @@
 ---
 name: blind-reader
-description: Reads single words cut out of a page's scan, told nothing about them — not what another reader made of them, not what the book spells elsewhere — and answers with exactly what each picture shows. Works on any text. Its prompt is what `harness reading blind REF` prints. One agent a page.
+description: Reads single words cut out of a page's scan, told nothing about them — not what another reader made of them, not what the book spells elsewhere — and answers with exactly what each picture shows. Works on any text. Its prompt is what `harness reading blind` prints, one agent a prompt.
 tools: Bash, Read
 model: sonnet
 maxTurns: 40

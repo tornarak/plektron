@@ -29,26 +29,27 @@ class NoRound(ValueError):
     """There is no such round, or it cannot be cut."""
 
 
-def folder(root: Path, id_: str) -> Path:
+def folder(root: Path, id_: str, under: Path = DIR) -> Path:
     if not re.fullmatch(r"[\w.-]+", id_):
         raise NoRound(f"round {id_!r}: letters, digits, `.`, `_` and `-`")
-    return Path(root) / DIR / id_
+    return Path(root) / under / id_
 
 
-def load(root: Path, id_: str) -> dict:
-    path = folder(root, id_) / "queue.json"
+def load(root: Path, id_: str, under: Path = DIR) -> dict:
+    path = folder(root, id_, under) / "queue.json"
     if not path.exists():
-        raise NoRound(f"no round {id_} is queued here: `ruling queue {id_} … --what … --by …`")
+        how = f"ruling queue {id_} … --what … --by …" if under == DIR else f"issue queue {id_} …"
+        raise NoRound(f"no round {id_} is queued here: `{how}`")
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def here(root: Path) -> list[str]:
+def here(root: Path, under: Path = DIR) -> list[str]:
     """The rounds queued in this book, by name."""
-    return sorted(p.parent.name for p in (Path(root) / DIR).glob("*/queue.json"))
+    return sorted(p.parent.name for p in (Path(root) / under).glob("*/queue.json"))
 
 
-def _state(root: Path, id_: str, batch: str) -> str:
-    at = folder(root, id_)
+def _state(root: Path, id_: str, batch: str, under: Path = DIR) -> str:
+    at = folder(root, id_, under)
     if (at / "back" / batch).exists():
         return "back"
     return "out" if (at / "claims" / batch).exists() else "waiting"
@@ -160,9 +161,9 @@ def cut(root: Path, id_: str, refs: list[str], by: str, tick=None,
             "elsewhere": sum(map(len, skipped.values()))}
 
 
-def queue(root: Path, cut_: dict) -> None:
+def queue(root: Path, cut_: dict, under: Path = DIR) -> None:
     """Keep a cut round where its agents will claim from it. Never over another."""
-    at = folder(root, cut_["round"])
+    at = folder(root, cut_["round"], under)
     if (at / "queue.json").exists():
         raise NoRound(f"round {cut_['round']} is queued already: name another. Any number "
                       "may run at once")
@@ -219,11 +220,12 @@ def filed(root: Path, id_: str) -> dict[str, list]:
     return out
 
 
-def release(root: Path, id_: str) -> list[str]:
+def release(root: Path, id_: str, under: Path = DIR) -> list[str]:
     """Offer again the batches that were taken and never came back."""
-    gone = [b["id"] for b in load(root, id_)["batches"] if _state(root, id_, b["id"]) == "out"]
+    gone = [b["id"] for b in load(root, id_, under)["batches"]
+            if _state(root, id_, b["id"], under) == "out"]
     for b in gone:
-        (folder(root, id_) / "claims" / b).unlink(missing_ok=True)
+        (folder(root, id_, under) / "claims" / b).unlink(missing_ok=True)
     return gone
 
 

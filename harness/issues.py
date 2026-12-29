@@ -49,6 +49,10 @@ KINDS = {
     "card": "what an entry or a word's card says is wrong",
     "layout": "the page is set wrongly",
 }
+#: The kinds that say something of how words are printed, for a second reader to look at, and
+#: how a reply begins that is what that reader saw.
+PRINTED = ("misprint", "misreading", "unsure")
+SECOND = "Shown the place alone, a second reader reads: "
 #: How much is kept of what stands either side of the words.
 AROUND = 60
 
@@ -331,6 +335,12 @@ def reply(root: Path, id_: int, text: str, by: str, commit: bool = True) -> dict
     return x
 
 
+def second(x: dict) -> str:
+    """What a second reader read there, the last of them, or blank."""
+    return next((n["text"].removeprefix(SECOND) for n in reversed(x["notes"])
+                 if n["text"].startswith(SECOND)), "")
+
+
 def _noted(root: Path, x: dict, text: str, by: str) -> str:
     return ("insert into `issue_note` (book, `issue`, `n`, `by`, `text`, `made`) values "
             f"({db._q(layout.stem(root))}, {x['id']}, {len(x['notes']) + 1}, {db._q(by)}, "
@@ -372,6 +382,16 @@ def _differing(quote: str, reads: str) -> tuple[int, int]:
     end = min(end, len(was) - 1, len(now) - 1)
     head = _alike(was[:len(was) - end], now[:len(now) - end])
     return min(head, len(was) - end - 1, len(now) - end - 1), end
+
+
+def in_question(x: dict) -> tuple[str, str]:
+    """The words of an issue that it says are wrong, and those it quotes before them: the
+    ones that would change, or all where it does not say what they should read."""
+    if not x["reads"]:
+        return x["quote"], ""
+    was = x["quote"].split()
+    head, end = _differing(x["quote"], x["reads"])
+    return " ".join(was[head:len(was) - end]), " ".join(was[:head])
 
 
 def _on_a_line(root: Path, x: dict, reads: str) -> tuple[Place, str, str]:

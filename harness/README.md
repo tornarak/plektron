@@ -477,6 +477,15 @@ every page carries those tables' digests. `find` is the one rule for where words
 `FIXES` what accepting an issue writes, through the module that owns each fix.
 `harness/web/issues.py` is its screen, on the reading view.
 
+**`issue_rounds.py`** — agents over the finished edition: a list or a run of pages cut into
+batches, kept and claimed by `rounds.py`'s code under `review/_rounds/issues/`. A batch is
+written out when it is claimed, so its agent sees the issues filed since the round was cut.
+`done` is where a spelling batch's good words become rulings, all of them or none.
+
+**`proof_page.py`** — a finished page as lines of text for whoever proofreads it, links and
+corrected misprints written out. A block of a kind it does not know is text all the same: no
+page may come out shorter than it is (`test_issue_rounds.py`).
+
 **`translation.py`** — a non-English text's English, `edition/translations/`, at
 `#llm` and never more. A unit is a `<p>` or `<note>` of the page's TEI keyed by the
 letters of its source as printed, so a corrected line unmatches the English rather

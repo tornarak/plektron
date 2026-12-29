@@ -362,7 +362,8 @@ made from the joined document and served as `/STEM.epub`; print is TBD.
 
 **Faults found on the finished page** are issues (`edition.md`, "Issues"): filed where they are
 seen in `edition serve`, or with `issue new`, and accepted or dismissed there or with
-`issue answer`. The public site shows none.
+`issue answer`. Agents file them in rounds, lists over the book first and then its pages
+(`/proofread-edition`). The public site shows none.
 
 What the join does (`harness/tei_book.py`):
 

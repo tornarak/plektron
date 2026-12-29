@@ -732,3 +732,88 @@ def test_an_english_agent_takes_its_batch_first(tmp_path, monkeypatch):
     monkeypatch.setenv("TMPDIR", str(tmp_path))
     blocked(TRANSLATOR, "Bash", command=f"uv run harness text show 1-226 {MATERIALS}")
     blocked((ENGLISH_GUARD,), "Bash", command=f"uv run harness translation claim t1 {MATERIALS}")
+
+
+# --- the agents that go over the finished edition ---------------------------
+#
+# They file issues and answer them, and write nothing else.
+
+ISSUES_GUARD = REPO / ".claude/hooks/issues-agent-guard.sh"
+FILED = f"--round r1/pages-02 --by model:x --commit {ROOT}"
+
+
+@pytest.fixture
+def issues_agent(tmp_path, monkeypatch):
+    """One with its batch taken, whose guard remembers where in a folder of the test's."""
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
+    allowed(ISSUES_GUARD, "Bash", command=f"uv run harness issue claim r1 {ROOT}")
+
+
+@pytest.mark.parametrize("cmd", [
+    f"uv run harness issue new 1-157 --words 'creep. towards' --says 'a stop; see the scan' --kind misprint {FILED}",
+    f"uv run harness issue new place:uwelen --says 'also a man' --kind link {FILED}",
+    f"uv run harness issue reply 12 'the scan has it so' --by model:x --commit {ROOT}",
+    f"uv run harness issue done r1/pages-02 --commit {ROOT}",
+    f"uv run harness issue list 1-157 --state any {ROOT}",
+    f"uv run harness issue show 12 {ROOT}",
+    f"uv run harness text show 1-157 {ROOT}",
+    f"uv run harness text grep Kolyma {ROOT}",
+    f"uv run harness entity show place:uelen {ROOT}",
+    f"uv run harness reading zoom 1-157 40 --store gt --reason 'a stop?' {ROOT}",
+    "uv run harness verbs show issue new",
+])
+def test_an_issues_agent_s_surface_runs_without_a_prompt(issues_agent, cmd):
+    allowed(ISSUES_GUARD, "Bash", command=cmd)
+
+
+@pytest.mark.parametrize("cmd", [
+    f"uv run harness issue answer 12 --accept --by model:x --commit {ROOT}",
+    f"uv run harness issue answer 12 --dismiss no --by model:x {ROOT}",
+    f"uv run harness issue queue r2 pages --all --by model:x --commit {ROOT}",
+    f"uv run harness issue reconcile r1 --release --commit {ROOT}",
+    f"uv run harness issue review r1 --by model:x {ROOT}",
+    f"uv run harness issue twice --clear --commit {ROOT}",
+    f"uv run harness issue new 1-157 --says x --round r1/pages-02 --by ed --commit {ROOT}",
+    f"uv run harness issue new 1-157 --says x --round r1/pages-02 --by e\"d\" --commit {ROOT}",
+    f"uv run harness issue reply 12 x --by model:x --by ed --commit {ROOT}",
+    f"uv run harness issue new 1-157 --says x --by model:x --commit {ROOT}",
+    f"uv run harness issue new 1-157 --says x --round r9/pages-02 --by model:x --commit {ROOT}",
+    f"uv run harness issue done r9/pages-02 --commit {ROOT}",
+    f"uv run harness issue claim r9 {ROOT}",
+    "uv run harness issue list 1-157 --root jesup/bogoras-materials",
+    "uv run harness issue show 12",
+    f"uv run harness ruling add scratch/rulings/x.md --by model:x --commit {ROOT}",
+    f"uv run harness entity alias place:uelen --commit {ROOT}",
+    f"uv run harness reading blind 1-157 40@20 --value x --by model:x {ROOT}",
+    f"uv run harness tei generate 1-157 {ROOT}",
+    f"uv run harness issue list 1-157 {ROOT} | head",
+    "python3 -c 1",
+])
+def test_an_issues_agent_files_in_its_own_round_and_does_nothing_else(issues_agent, cmd):
+    blocked(ISSUES_GUARD, "Bash", command=cmd)
+
+
+def test_an_issues_agent_takes_its_batch_before_anything(tmp_path, monkeypatch):
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
+    assert "claim" in blocked(ISSUES_GUARD, "Bash",
+                              command=f"uv run harness text show 1-157 {ROOT}")
+
+
+def test_an_issues_agent_reads_its_batch_the_scans_and_its_zooms(issues_agent):
+    for p in (REPO / "scratch/issues/r1-pages-02.md", REPO / "scratch/issues/r1-pictures-01-03.png",
+              REPO / "jesup/bogoras-chukchi/scans/chukchi-1-157.png",
+              REPO / "jesup/bogoras-chukchi/review/1-157/zoom/l40.png"):
+        allowed(ISSUES_GUARD, "Read", file_path=str(p))
+    for p in ("scratch/issues/full-x-pages-01.md", "docs/decisions.md",
+              "scratch/issues/r1-../../CLAUDE.md",
+              "jesup/bogoras-chukchi/review/1-157/proposal.json",
+              "jesup/bogoras-chukchi/gt/ocr/chukchi-1-157.xml"):
+        blocked(ISSUES_GUARD, "Read", file_path=str(REPO / p))
+
+
+def test_an_issues_agent_writes_the_words_it_calls_good_and_nothing_else(issues_agent):
+    allowed(ISSUES_GUARD, "Write", file_path=str(REPO / "scratch/issues/r1-spelling-01.good.md"))
+    for p in ("scratch/issues/r1-spelling-01.md", "scratch/issues/r9-spelling-01.good.md",
+              "jesup/bogoras-chukchi/edition/entities/place/x.md",
+              "scratch/issues/r1-/../../x.good.md"):
+        blocked(ISSUES_GUARD, "Write", file_path=str(REPO / p))

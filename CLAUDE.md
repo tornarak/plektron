@@ -250,8 +250,9 @@ every byte of this file on every page.
 | `.claude/agents/zones-reviewer.md` | the zone review contract, any text: edits against `mz/zones/` off the scan |
 | `.claude/skills/review-zones/` | dispatching zone reviewers and publishing their zones |
 | `config/zoning.md` | zoning conventions: the workspace's, then the text's; the review prompt carries both |
-| `.claude/skills/read-moll-page/` | the Moll & Inenlikej 1957 pass, whole. Not a Bogoras corpus track; nothing it produces enters `gt/` or `tei/` |
-| `.claude/skills/read-b1937-page/` | the Bogoraz 1937 dictionary pass, dispatch and checking; its contract is the `b1937-reader` agent. Same exclusion |
+| `.claude/agents/proofreader.md`, `.claude/agents/list-reader.md`, `.claude/skills/proofread-edition/` | faults left in the finished edition: lists, then pages |
+| `.claude/skills/read-moll-page/` | the Moll & Inenlikej 1957 pass, whole. Nothing it produces enters `gt/` or `tei/` |
+| `.claude/skills/read-b1937-page/` | the same for Bogoraz 1937 |
 
 One pass reads pages: the ground-truth loop (raster → ALTO, `gt/ocr/`), one agent
 per page off a queue, contract in the agent body. **No pass writes a page**

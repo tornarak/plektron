@@ -1,0 +1,87 @@
+---
+name: proofread-edition
+description: Go over a finished edition for what is still wrong — lists over the whole book first (words no dictionary has, links by entry, pictures with their captions), then agents reading pages as a reader sees them — and settle what they file, or leave it for the editor. Use when pages are generated and ruled, when asked to proofread, or on /proofread-edition. Not for reading a page off its scan the first time (/rebuild-groundtruth), nor for ruling words (/rule-pages).
+---
+
+# Go over the finished edition
+
+**The contracts are `.claude/agents/list-reader.md` and `.claude/agents/proofreader.md`,
+whole.** What an issue is, and what accepting one writes, is `docs/edition.md`, "Issues". The
+editor can do all of it by hand: every issue is filed, answered and settled in `edition serve`
+too.
+
+**What a list over the book can show, no page reader is asked to spot.** So the lists go
+first and are settled before the pages go out: the readers are given what is filed already.
+
+## A round
+
+    uv run harness issue queue ROUND spelling|links|pictures|pages --all --by model:NAME --root ROOT
+
+shows the batches; `--commit` keeps them and prints the prompt. Send as many agents as there are
+batches, each the prompt unedited. `pages` takes a run of pages as well as `--all`. If the agent
+type is not available, the session is older than its file: ask the editor to restart it.
+
+    uv run harness issue reconcile ROUND --root ROOT
+
+says what came back. One whose agent is gone is offered again with `--release`.
+
+## A second look at the print
+
+Before anything is settled, whatever is said of how a few words are printed goes to a reader who
+is told nothing:
+
+    uv run harness reading blind --raised --all --root ROOT
+
+prints a prompt for each `blind-reader`. Their answers are kept under the issues.
+
+## Settle each issue
+
+    uv run harness issue review ROUND --by model:NAME --root ROOT
+
+lists them with the words round each, what the second reader saw and **who settles it**. You
+never settle one you filed. Read every one. Where it is about more than a few words, or the
+second reader saw something else, open the scan yourself.
+
+**Yours**, at `#llm`: a misprint in an ordinary word, a link on its line, a spelling added to an
+entry no editor has approved, a language, a page join, English.
+
+    uv run harness issue answer ID --accept --by model:NAME --commit --root ROOT
+
+or `--dismiss WHY`. **The scan decides between a misprint and a misreading**: one a list-reader
+filed as `misprint` is a misreading where the second reader saw the word right.
+
+**The editor's**: a misreading, anything in a native word, a picture, an entry they approved,
+and whatever would change a ruling of theirs. Say what you found, and leave it:
+
+    uv run harness issue answer ID --yours 'the scan has: …' --by model:NAME --commit --root ROOT
+
+It stays marked on its page, and no reader raises it again. The editor's own issues are theirs
+to close, whatever the agents replied.
+
+**The words a spelling batch called good** are read over like any ruling, `ruling review ROUND`.
+
+## A fault that could happen twice
+
+Search the whole book for it (`text grep`, `entity occurrences`) before you settle the one in
+front of you. Where it recurs, or the code makes it, it is one bead (`bd create`) and its issues
+say so: `--yours 'plektron-xyz'`. Where a list should have shown what a page reader tripped
+over, mend the list.
+
+## What a round misses
+
+    uv run harness issue twice PP-NNN … --by model:NAME --commit --root ROOT
+
+lays out a copy of the book with no issue in it and prints the prompt for readers who set the
+same pages against the scan in full. When they are done, put `issue list --all --state any
+--root COPY` beside the book's own. What only the copy has was missed: check it on the scan,
+file what holds, and count it against the list or the reader that should have caught it, with
+punctuation apart. `issue twice --clear --commit` takes the copy away.
+
+Do this on a book's first pages, about 30 in whole sections with tables, lists and notes among
+them, and **stop there**: bring the editor what was found, wrongly raised and missed. How much
+of the rest is read, and what share in full, is theirs to say.
+
+## When it is done
+
+`issue reconcile ROUND` says the round is finished. Then `tei validate --all`, and tell the
+editor what waits for them: `issue list --all --state yours`.

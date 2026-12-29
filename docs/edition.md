@@ -1383,6 +1383,16 @@ of the same around it is meant. The script marks them by the same rule, with the
 highlights, so the page's markup stays as the renderer wrote it. An issue whose words are gone is
 one to look at again, and only a person or an agent says what became of it.
 
+**Agents go over the edition in rounds** (`issue_rounds.py`, `/proofread-edition`), and what
+they write is issues, with an `as_printed` ruling for each odd word that is good. What a list over the whole book shows is settled on the list: a link to the
+wrong place reads well on its page and stands out among the entry's other links. So the words no
+dictionary has, the links and the pictures go first, and whoever reads the pages afterwards is
+told not to look for those. Wrong punctuation and a missing link are no list's: a search finds
+only the mark that breaks a pattern, and whether a name wants a link is the sentence's to say
+(the editor, 2026-12-28). What an issue says of the print is read a second time by somebody told
+nothing, and nobody settles an issue they filed. A round's own misses are counted by having pages
+read in full in a copy that holds no issue.
+
 **The public site has none.** The marks, the panel and the buttons come from a script the static
 build leaves out, and a build with issues open is the same bytes as one with none
 (`test_issues_web.py`).

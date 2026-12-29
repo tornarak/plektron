@@ -541,6 +541,9 @@ def register(cli):
     opt(p, "--value", default=None, help="what the picture shows at PLACE, the words either "
         "side with it")
     opt(p, "--by", default=None, metavar="model:NAME", help="who read it. Goes with --value")
+    opt(p, "--raised", is_flag=True, help="instead, the few words an open issue on a finished "
+        "page says are printed otherwise, or are a slip (`issue list`). The answer is kept "
+        "under the issue; one prompt serves several pages")
 
     # Accepting
     add = adder("Accepting")
@@ -1279,6 +1282,8 @@ def run_blind(a) -> int:
     from .. import strips
     places = [t for t in a.ref if "@" in t]
     a.ref = [t for t in a.ref if "@" not in t]
+    if a.raised:
+        return _blind_raised(a, places)
     # `--all` is over the pages not checked: a finished one is asked about no more.
     from ..accept import waiting
     refs = waiting(a.root) if a.all else _proposals(a)
@@ -1298,6 +1303,31 @@ def run_blind(a) -> int:
             log_call(r, "blind", a.root, **drawn)
             click.echo(f"\nPROMPT for one blind-reader:\n"
                        f"{strips.prompt(r, a.root, unread, sheets)}", err=True)
+    return 0
+
+
+def _blind_raised(a, places: list[str]) -> int:
+    """The strips of what the issues say is printed, `strips.A_READER` places a prompt."""
+    from .. import issues, strips
+    if places or a.value is not None or a.by:
+        raise click.UsageError("--raised cuts the strips; an answer is given without it")
+    refs = page_refs(a) or sorted({x["ref"] for x in issues.listed(a.root, None, (issues.OPEN,))
+                                   if x["ref"]})
+    with progress("finding the words") as tick:
+        words = [w for r in ptrack(refs, tick) for w in strips.raised(r, a.root)]
+    out(a, words, "words")
+    batch: list[tuple] = []
+    batches = [batch]
+    for r in refs:
+        if not (unread := [w for w in words if w["ref"] == r and not w["second"]]):
+            continue
+        if batch and sum(len(b[1]) for b in batch) + len(unread) > strips.A_READER:
+            batches.append(batch := [])
+        sheets, drawn = strips.write_blind(r, a.root, unread)
+        log_call(r, "blind", a.root, **drawn)
+        batch.append((r, unread, sheets))
+    for b in filter(None, batches):
+        click.echo(f"\nPROMPT for one blind-reader:\n{strips.prompts(b, a.root)}", err=True)
     return 0
 
 

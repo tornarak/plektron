@@ -26,6 +26,10 @@ from .paths import blind_dir, proposal_path, zoom_dir
 from .proposal_check import _value, _write_json, key_order
 from .refs import norm_ref
 
+#: Words an issue may ask about and still be one look at one strip.
+WORDS = 3
+#: Places one reader is sent to, over however many pages.
+A_READER = 25
 #: A word at the ceiling: the question is a letter or a mark. A long one takes 2x whole.
 STEPS = (ZOOM_MAX, 2)
 
@@ -273,15 +277,51 @@ def kept(ref: str, root: Path) -> list[dict]:
     return out
 
 
-def record(ref: str, root: Path, at: str, read: str, by: str) -> None:
-    """Keep what a second reader read at a place, beside the line and apart from it."""
-    if at not in {w["place"] for w in kept(ref, root)}:
-        raise ValueError(f"{norm_ref(ref)} {at}: no word there is waiting for a second reader")
+def raised(ref: str, root: Path) -> list[dict]:
+    """Every place on a finished page where an open issue says something of how a few words are
+    printed, with what a second reader read there. A caption has no line to cut, and a longer
+    passage is no single look: whoever settles those opens the scan."""
+    from . import issues as I
+    from .doubts import page_line
+    out = []
+    for x in I.listed(root, {norm_ref(ref)}, (I.OPEN,)):
+        if x["on"] != "words" or x["kind"] not in I.PRINTED:
+            continue
+        form, head = I.in_question(x)
+        at = I.find(root, x["ref"], form, f"{x['before']} {head}",
+                    "" if x["reads"] else x["after"])
+        if at is None or not isinstance(at.index, int) or len(form.split()) > WORDS:
+            continue
+        text = page_line(at.ref, at.index, root).get("text") or ""
+        if printed(text, form)[0] < 0:
+            form = form.split()[0]
+        if printed(text, form)[0] >= 0:
+            out.append({"id": x["id"], "ref": at.ref, "line": str(at.index),
+                        "place": place(str(at.index), text, form), "form": form,
+                        "text": text, "second": I.second(x)})
+    return out
+
+
+def _as_seen(read: str, root: Path) -> str:
     if re.search(r"\{(?!\?)", read):
         raise ValueError("write what the picture shows: a `{key}` is a word the book has, "
                          "and this reading may not lean on one. `{?key}` spells one out")
+    return _value(read, "text", root)[0]
+
+
+def record(ref: str, root: Path, at: str, read: str, by: str) -> None:
+    """Keep what a second reader read at a place: under each issue that asked, or beside the
+    line of the proposal and apart from it."""
+    from . import issues as I
+    asked = [w["id"] for w in raised(ref, root) if w["place"] == at and not w["second"]]
+    if not asked and at not in {w["place"] for w in kept(ref, root)}:
+        raise ValueError(f"{norm_ref(ref)} {at}: no word there is waiting for a second reader")
+    read = _as_seen(read, root)
+    for id_ in asked:
+        I.reply(root, id_, I.SECOND + read, by)
+    if asked:
+        return
     line, where = at.split("@")
-    read, _ = _value(read, "text", root)
     path = proposal_path(ref, root)
     src = path.read_text(encoding="utf-8")
     data = json.loads(src)
@@ -293,16 +333,22 @@ def record(ref: str, root: Path, at: str, read: str, by: str) -> None:
 
 
 def prompt(ref: str, root: Path, words: list[dict], sheets: list[Path]) -> str:
+    return prompts([(ref, words, sheets)], root)
+
+
+def prompts(pages: list[tuple[str, list[dict], list[Path]]], root: Path) -> str:
     """All a second reader is told: the pictures, the places on them, the characters the book
     is set in and the command to answer with. Never a word anyone has read there."""
     from .marks import handle_table
     letters = " ".join(f"{'◌' * bool(unicodedata.combining(c))}{c}={t}"
                        for c, t in handle_table(root).tokens.items())
+    one = norm_ref(pages[0][0]) if len(pages) == 1 else "REF"
     return "\n".join([
-        f"Page {norm_ref(ref)}, root {root}. Look at: " + ", ".join(map(str, sheets)),
-        "Places: " + " ".join(w["place"] for w in words),
+        *(line for ref, words, sheets in pages for line in (
+            f"Page {norm_ref(ref)}, root {root}. Look at: " + ", ".join(map(str, sheets)),
+            "Places: " + " ".join(dict.fromkeys(w["place"] for w in words)))),
         f"Letters and marks this book uses, each with its key spelling: {letters}",
-        f"Answer each place: uv run harness reading blind {norm_ref(ref)} PLACE "
+        f"Answer each place: uv run harness reading blind {one} PLACE "
         f"--value 'WHAT YOU READ' --by model:NAME --root {root}"])
 
 
@@ -310,9 +356,11 @@ def write_blind(ref: str, root: Path, words: list[dict]) -> tuple[list[Path], di
     """The strips a second reader is shown, labelled by place alone, the glyph key under
     them. Lines are cut by the text the first reader wrote, which the picture does not say."""
     from . import glyph_key
-    lines = json.loads(proposal_path(ref, root).read_text(encoding="utf-8"))["lines"]
-    cut = _cut([[(w["place"], ref, w["line"], lines[w["line"]]["text"], w["form"])]
-                for w in words], root)
+    lines = {} if all("text" in w for w in words) else json.loads(
+        proposal_path(ref, root).read_text(encoding="utf-8"))["lines"]
+    once = {w["place"]: w for w in words}.values()
+    cut = _cut([[(w["place"], ref, w["line"], w["text"] if "text" in w
+                  else lines[w["line"]]["text"], w["form"])] for w in once], root)
     sheets = _sheet(cut, blind_dir(ref, root), "strips", "harness reading blind",
                     glyph_key.footer(root, 2, ZOOM_CLIENT_W, None))
     return sheets, {"images": len(sheets), "boxes": [box for *_, box in cut],

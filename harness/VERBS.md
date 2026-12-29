@@ -1411,11 +1411,13 @@ A row ruled on every line it stands on, or for the whole book, is **kept and fla
 **Writes** `review/PP-NNN/blind/`, `calls.jsonl`; with `--value`, `proposal.json`, which keeps one `.prev`.
 **Exit** 0; 2 for a place no word is waiting at, or an answer using `{key}`, which is a word the book has and so a hint.
 **Note** **the line is never changed here.** Agreement is the second reading an `as_printed` row needs; two agents of one model can share a blind spot, so the word stays `#llm`. Where they differ `reading doubts` brings it to the editor.
+**Note** with `--raised` the places are the issues' (`issue list`), `--all` is every page with one, a prompt serves several pages, and the answer is kept as a reply under the issue. A caption, and a passage of more than three words, are left to whoever settles the issue.
 **Note** the words are compared case aside, and a letter two alphabets share is one letter whichever it was typed in; a word the line breaks off by the part that stands on it, and one in a hyphened word by the whole of it. A strip is cut at the gaps between the words of the print, at 2x where the gaps do not give the line's words.
 ```
 --all             every page holding a proposal and no gt/ocr/ page
 --value TEXT      what the picture shows at PLACE, the words either side with it
 --by model:NAME   who read it. Goes with --value
+--raised          instead, the few words an open issue on a finished page says are printed otherwise, or are a slip
 --root --json --toon --pager
 ```
 
@@ -2007,7 +2009,7 @@ earns an entry is `.claude/agents/entry-agent.md`'s. Every action that writes wa
 **Note** a card's id approves its account (`disambig:tannit`).
 
 ### entity occurrences [ID...]
-**Does** where an entity appears in `tei/`: the links there are, and the names nobody has linked.
+**Does** where an entity appears in `tei/`: the links there are, and the names nobody has linked, each with the words either side.
 **Reads** `edition/entities/`, `tei/`. **Writes** — **Exit** 0.
 ```
 --all
@@ -2483,6 +2485,7 @@ ON            what it is on
 --words TEXT  the words it is about, as the page has them
 --reads TEXT  what they should read
 --kind {unsure,misprint,misreading,link,language,join,english,picture,note,card,layout}  what sort of fault it is [unsure]
+--round ROUND/BATCH  the batch it was found in, `r1/pages-02`
 --by WHO      who says so: ed, or model:NAME
 --commit      file it; report otherwise
 --root --json --toon
@@ -2518,6 +2521,67 @@ ID             the issue's number
 --by WHO       who says so: ed, or model:NAME
 --commit       write it; report otherwise
 --root --json --toon
+```
+
+### issue queue ROUND WHAT [PP-NNN ...]
+**Does** cut one of the lists over the book, or its pages, into batches for a new round of agents, and print the prompt to send to each. WHAT is `spelling`, the words no dictionary has and the native ones the text has in two spellings; `links`, every link by its entry; `pictures`, on sheets with their captions; or `pages`, cut where a section of the Contents opens. The lists go first: the readers of the pages are told not to look for what is on them.
+**Reads** the text, `tei/`, `edition/entities/`, `gt/fig/`, `.claude/skills/proofread-edition/dispatch.md`. **Writes** `review/_rounds/issues/ROUND/` and the round in the rulings database under `--commit`. **Exit** 1 where the round is queued already.
+```
+ROUND            a name for the round, new to this book
+WHAT             spelling, links, pictures, pages
+PP-NNN           page refs, any number
+--all            every page of the edition
+--by model:NAME  what the agents run on
+--commit         open the round and queue it; report otherwise
+--root --json --toon --pager
+```
+
+### issue claim ROUND
+**Does** an agent's: takes the round's next batch, writes out what it is to read under `scratch/issues/`, and prints where that is, the command to file with and the one to end on.
+**Reads** `review/_rounds/issues/ROUND/`, the text, `tei/`, the issues of the batch's pages. **Writes** `scratch/issues/`, the claim. **Exit** 0 / 1 when every batch is taken.
+```
+ROUND   the round's name
+--root --json --toon
+```
+
+### issue done BATCH
+**Does** an agent's: notes that a batch is finished. Of the spellings, takes in the words its file calls good as `as_printed` rulings of the round, for the whole book.
+**Reads** the batch, its issues, `scratch/issues/ROUND-BATCH.good.md`. **Writes** under `--commit` the note, and the rulings. **Exit** 1, taking nothing, while a word asked about is neither good nor filed, is both, or was not asked about, and where a word the book has two ways is called good.
+```
+BATCH      ROUND/BATCH, `r1/pages-02`
+--commit   note it; report otherwise
+--root --json --toon
+```
+
+### issue reconcile ROUND
+**Does** what came back of a round: each batch `waiting`, `out` with an agent or `back`, how many issues it filed and how many of those are open.
+**Reads** the round, the rulings database. **Writes** the claims it takes back, with `--release --commit`. **Exit** 0 when the round is finished / 1 while a batch is not back, an issue is open, or a word called good has not been read over.
+```
+ROUND       the round's name
+--release   offer again each batch that was taken and has not come back, once its agent is known to be gone
+--commit    release; report otherwise
+--root --json --toon --pager
+```
+
+### issue review [ROUND]
+**Does** the agents' open issues, for whoever reads them over: the words with what stands round them, what a second reader read there (`reading blind --raised`), what was replied, and `settles`, who may settle it. The editor's are a misreading, a picture, a native word, an annotation and an entry they approved.
+**Reads** the rulings database, the text, `edition/entities/`. **Writes** — **Exit** 0.
+```
+ROUND            the round's name [every round's]
+--by model:NAME  who is reading: what they filed themselves is left out
+--root --json --toon --pager
+```
+
+### issue twice [PP-NNN ...]
+**Does** has pages read again in full against the scan, in a copy of the book that holds no issue: what is found only there is what a round misses. Lays the copy out, queues a round over the pages in it and prints the prompts and the copy's root. One copy a book.
+**Reads** the book. **Writes** `scratch/issues-twice/` under `--commit`: links to the book, and a rulings database of its own. **Exit** 1 where a copy is laid out already, or there is none to clear.
+```
+PP-NNN           page refs, any number
+--all            every page of the edition
+--clear          take the copy away, its issues with it; name no page
+--by model:NAME  what the agents run on
+--commit         lay the copy out, or clear it; report otherwise
+--root --json --toon --pager
 ```
 
 ## site
