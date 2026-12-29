@@ -133,3 +133,22 @@ def test_a_notes_number_goes_over_the_page_with_its_words():
     assert words(pages["1-001"]) == ["One."]
     assert words(pages["1-002"]) == ["11 (line 40). Its words."]
     assert "c-11'" in str(pages["1-002"]) and "c-11" not in str(pages["1-001"])
+
+
+def test_a_footnote_that_runs_over_the_page_does_so_in_english():
+    """1-048: two old papers in one note, over two pages."""
+    note = ('<note place="bottom" n="1" xml:id="note-1-001-1" corresp="#leaf-1-001">The first. '
+            '<anchor type="turn" corresp="#leaf-1-002"/>The <hi>second</hi>.</note>')
+    pages = facing.pages(_doc(f'<div><pb xml:id="leaf-1-001"/><p>One.</p>{note}'
+                              '<pb xml:id="leaf-1-002"/><p>Two.</p></div>'), known=set())
+    assert words(pages["1-001"]) == ["One.", "1. The first."]
+    assert words(pages["1-002"]) == ["Two.", "The second."]
+
+
+def test_headings_alike_are_level_where_the_english_has_one_more():
+    """1-172 and 1-127: a line over two columns, or a number."""
+    def page(*heads):
+        return {"k": [{"t": "h1", "c": [], "k": [h]} for h in heads]}
+    more = page("25.", "Ја́ј", "In both.", "Tale of the orphan.")
+    facing.level(more, [("25.", 10), ("Ја́ј", 20), ("Сказка", 40)])
+    assert [k.get("y") for k in more["k"]] == [10, 20, None, 40]

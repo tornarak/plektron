@@ -104,4 +104,5 @@ commercial products", which need Brill's written permission. This edition is CC0
 - The back matter flows freely in the same type. Its order is the EPUB's.
 - A new title page and a short note on the edition stand before the old cover, so nobody takes it
   for Brill's. The sources and licences are the last page.
-- The *Materials* wait: their English has no printed lines to follow.
+- The *Materials* were left for after. They have their English on the page opposite, not line
+  for line: `docs/pipeline.md` says how.

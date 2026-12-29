@@ -7,6 +7,7 @@ from itertools import pairwise
 import pytest
 
 from harness.pdf.place import _baseline, head_line, place
+from harness.pdf.shape import Shape
 
 
 def _rec(text, x, right, y, zone="MainZone-P", index=0):
@@ -172,3 +173,16 @@ def test_a_column_that_ends_where_the_next_begins_is_not_filled_out():
     leaf = _place([*_page(3), *(_rec(w, x, end, 1200 + 55 * i, note) for i in range(4)
                                 for w, x, end in (("on the left", 700, 1445), ("on the right", 1445, 2100)))])
     assert {ln.full for ln in leaf.lines if ln.text == "on the left"} == {False}
+
+
+def test_the_rule_over_the_notes_keeps_clear_of_their_accents():
+    """1-279: the first note stands close under the text."""
+    note = _rec("note", 700, 2146, 0, "MarginTextZone-Notes")
+    recs = [*_page(3, 600), note]
+    last = max(float(r["baseline"].split()[1]) for r in recs[:3])
+    y = last + 52
+    recs[-1] = note | {"baseline": f"700 {y} 2146 {y}", "vpos": y - 40, "height": 50}
+    leaf = place("2-033", [r | {"index": i} for i, r in enumerate(recs)], 518, _natural(15.05),
+                 shape=Shape(clear=9))
+    below = next(ln.y for ln in leaf.lines if ln.kind == "note")
+    assert below - leaf.rule >= 9

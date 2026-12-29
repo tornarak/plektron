@@ -281,7 +281,7 @@ def _running(book: dict) -> str:
 def document(doc, leaves: dict[str, list[dict]], shown: dict[str, list[Shown]],
              scans: Callable[[str], str], picture: own.Picture,
              measure: Callable[[str, float], float], address: str, modified: str,
-             shape: Shape = CHUKCHEE, english=None, rows: dict[str, tuple[str, str]] | None = None,
+             shape: Shape = CHUKCHEE, english=None, rows: dict[str, lists.Row] | None = None,
              beside: Callable[[str, str], str] = lambda form, lang: "") -> dict:
     """The book as data. `leaves` are each leaf's printed lines and `shown` its pictures and
     captions; `scans` gives the file of a leaf's scan and `picture` of what a `<graphic>`'s
@@ -397,7 +397,7 @@ def _opposite(english, known: set[str], said: _Leaves, shape: Shape, rows, besid
     """What stands opposite each leaf: its English, or the English of its printed list."""
     pages, there = facing.pages(english, known, beside), _Leaves(english)
     heads, (wide, tall) = _heads(there, _names(english), english), shape.page
-    listed = lists.leaves(english, there, "", rows)
+    listed = lists.leaves(english, there, "", rows, english=True)
     out = {}
     for ref in said.order:
         one = {"ref": f"en-{ref}", "ids": [], "starts": []}
@@ -420,7 +420,7 @@ def _opposite(english, known: set[str], said: _Leaves, shape: Shape, rows, besid
 
 def held(doc, made: dict, leaves: dict[str, list[dict]], shown: dict[str, list[Shown]],
          pages: dict[str, int], count: int,
-         rows: dict[str, tuple[str, str]] | None = None) -> list[Held]:
+         rows: dict[str, lists.Row] | None = None) -> list[Held]:
     """What each page must read back as. **A leaf's words are the printed lines and the
     captions it was made from**, not what `document` made of them. `pages` is where each leaf
     and each of the edition's own pages starts, and `count` how many there are."""

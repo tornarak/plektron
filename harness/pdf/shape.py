@@ -23,6 +23,9 @@ class Shape:
     #: smaller type stand closer than.
     narrow: int = 1700
     close: int = 53
+    #: In points, the least from the rule over the notes to the first one's baseline, for the
+    #: accents of its typeface.
+    clear: float = 0
     face: str = "Brill"
     #: The letters on its printed pages that its typeface lacks, and another may give.
     spare: str = ""

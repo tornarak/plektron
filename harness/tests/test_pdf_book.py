@@ -7,6 +7,7 @@ from collections import Counter
 from lxml import etree
 
 from harness.pdf import book
+from harness.pdf.lists import Row
 from harness.pdf.shape import Shape
 from harness.pdf.sheet import Shown, said
 from harness.tests import test_epub_back as back
@@ -257,13 +258,18 @@ def test_every_page_with_words_is_held_to_them():
 
 
 def test_opposite_a_contents_stands_the_contents_in_english():
-    rows = dict.fromkeys(("chI", "chI.1", "chI.2"), ("1-001", "2 (5)"))
+    rows = dict.fromkeys(("chI", "chI.1", "chI.2"), Row("1-001", "2 (5)")) | {
+        "chI.1": Row("1-001", "I: 201. II: 207", "201", "Тоже.", "Likewise.")}
     english = _doc()
     for picture in list(english.iter(f"{back.T}figure")):
         picture.getparent().remove(picture)
     made = _made(_doc(), english=english, rows=rows)
     assert [(n["ref"], n["title"], len(n["body"])) for n in made["leaves"] if n["kind"] == "list"
-            ] == [("1-001", "CONTENTS.", 3), ("en-1-001", "CONTENTS.", 3)]
+            ] == [("1-001", "CONTENTS.", 4), ("en-1-001", "CONTENTS.", 4)]
+    ours, theirs = ([[said(c[1]) for c in row["cells"]] for row in _leaf(made, ref)["body"][1:3]]
+                    for ref in ("1-001", "en-1-001"))
+    assert [row[2] for row in ours] == ["I: 201. II: 207", ""] and ours[1][1] == "Тоже."
+    assert theirs[0][2] == "201" and theirs[1][1] == "Likewise."
 
 
 def test_an_english_heading_is_told_where_its_own_stands():

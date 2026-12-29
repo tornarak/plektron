@@ -281,3 +281,24 @@ def test_a_line_that_ends_in_a_dash_reaches_the_margin():
                   _rec("“What?” —", 586, 600, 2010), _rec("the end of it.", 648, 600, 2010),
                   _rec("said —", 710, 600, 1200))
     assert [r[2] for r in _said(recs)[3:]] == [2090, 2010, 1200]
+
+
+def test_a_column_and_lines_left_out_of_one_page_are_each_said_in_its_place():
+    """1-205: the end of an oath in two columns, and under its notes another text."""
+    text = _text('<gap reason="not transcribed" unit="column" quantity="1"/><p>the oath</p>'
+                 '<p>Notes over both.</p><gap reason="not transcribed" unit="line" quantity="2"/>'
+                 "<p>Russian</p>")
+    recs = _ready(text, _rec("the oath", 420, 1380), _rec("Notes over both.", 700),
+                  _rec("", 800, zone="DiscardZone"), _rec("", 860, zone="DiscardZone"),
+                  _rec("Russian", 1000))
+    assert [(r["text"], r["hpos"], float(r["baseline"].split()[1])) for r in recs] == [
+        ("[a printed column not transcribed here]", 600, 420), ("the oath", 1380, 420),
+        ("Notes over both.", 600, 700), ("[2 printed lines not transcribed here]", 600, 800),
+        ("Russian", 600, 890)]
+
+
+def test_a_line_the_mending_loses_is_told_and_a_repeated_sliver_is_not():
+    recs = _recs(_rec("Надеется [Рос]сія Что", 400), _rec("с]сія", 398), _rec("Вы", 460))
+    whole, sliver, last = recs
+    assert prints.lost(recs, [whole, last]) == ""
+    assert prints.lost(recs, [whole]) == "Вы"

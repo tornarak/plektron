@@ -140,8 +140,9 @@ def test_a_list_whose_leaves_follow_it_is_parted_where_the_print_parts_it():
         '<pb xml:id="leaf-1-008" n="vi"/>', "")
     loose = '<pb xml:id="leaf-1-007" type="apparatus"/><pb xml:id="leaf-1-008" type="apparatus"/>'
     doc = etree.fromstring(f'<TEI xmlns="{TEI_NS}"><text><front>{div}{loose}{REST}</text></TEI>')
-    on = {"front.in": ("1-007", "I–X"), "chI": ("1-007", "1–9"), "chI.1": ("1-007", "2 (5)"),
-          "chI.2": ("1-008", "7")}
+    on = {ident: lists.Row(*row) for ident, row in {
+        "front.in": ("1-007", "I–X"), "chI": ("1-007", "1–9"), "chI.1": ("1-007", "2 (5)"),
+        "chI.2": ("1-008", "7")}.items()}
     made = lists.leaves(doc, book._Leaves(doc), "BOOK", on)
     assert [said(dict(r["cells"])["t"]) for r in made["1-007"].page["body"]] == [
         "Introductory", "Names", "Of names"]

@@ -4,6 +4,7 @@ read back as the book.
 """
 from __future__ import annotations
 
+import json
 import shutil
 import tempfile
 from collections.abc import Callable
@@ -23,6 +24,7 @@ from ..state import load_toc
 from ..web import stores
 from . import book as setting
 from . import own, press, prints, shape
+from .lists import Row
 from .sheet import Shown
 
 #: A photograph's dots to the inch, which is what the scans hold of one, and its JPEG quality.
@@ -126,11 +128,16 @@ def make(root: Path, tick: Callable | None = None,
         raise ValueError(f"the joined book is not conformant TEI: {why[0]}")
     leaves = [pb.get(XML_ID).removeprefix("leaf-") for pb in book.doc.iter(f"{{{TEI_NS}}}pb")]
     texts = set(readings.text_refs(root))
-    recs = {ref: prints.mended(shape.at_300(lines.page_lines(
-                readings.text_source(ref, root)[0], root, ref), dpi))
-            for ref in leaves if ref in texts}
+    found = {ref: shape.at_300(lines.page_lines(
+                readings.text_source(ref, root)[0], root, ref), dpi)
+             for ref in leaves if ref in texts}
+    recs = {ref: prints.mended(some) for ref, some in found.items()}
+    if gone := [f"{ref} ({less})" for ref in found if (less := prints.lost(found[ref], recs[ref]))]:
+        raise ValueError(f"mending the lines lost some of their letters: {', '.join(gone[:20])}")
     figs = set(figures.page_refs(root))
-    rows = {r["id"]: (r["ref"], _pages(r)) for r in load_toc(root) if r.get("id") and r.get("ref")}
+    rows = {r["id"]: _row(r) for r in load_toc(root) if r.get("id") and r.get("ref")}
+    for doc in (book.doc, english):
+        _numbered(doc, root)
     with tempfile.TemporaryDirectory(prefix="pdf-") as folder:
         tmp = Path(folder)
         with ThreadPoolExecutor() as pool:
@@ -160,11 +167,27 @@ def make(root: Path, tick: Callable | None = None,
                   "drawn_together": len(made.tight)}, book.problems, made.tight
 
 
-def _pages(row: dict) -> str:
-    """A Contents' row's page as the print gives it, and its notes' in brackets."""
+def _row(row: dict) -> Row:
+    """A line of the Contents: its page as the print gives it, a text's parts each with its
+    own, and its notes' in brackets."""
     last, notes = row.get("page_end"), row.get("notes")
-    return (str(row["page_start"]) + (f"–{last}" if last else "")
-            + (f" ({notes})" if notes else ""))
+    more = (f"–{last}" if last else "") + (f" ({notes})" if notes else "")
+    parts = ". ".join(f"{p['n']}: {p['page']}" for p in row.get("parts") or ())
+    page, printed = (parts or f"{start}{more}" for start in (
+        row["page_start"], row.get("page_printed") or row["page_start"]))
+    return Row(row["ref"], printed, page, row.get("remark") or "", row.get("remark_en") or "")
+
+
+def _numbered(doc, root: Path) -> None:
+    """Gives the Contents' leaves the numbers it prints on them, where the TEI has none."""
+    path = root / "edition/toc.json"
+    said = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    source = said.get("source", {}) if isinstance(said, dict) else {}
+    folios = dict(zip(source.get("refs", ()), source.get("printed_folios", ()), strict=False))
+    for pb in doc.iter(f"{{{TEI_NS}}}pb") if doc is not None else ():
+        folio = folios.get((pb.get(XML_ID) or "").removeprefix("leaf-"))
+        if folio and not pb.get("n"):
+            pb.set("n", str(folio))
 
 
 def _beside(root: Path) -> Callable[[str, str], str]:

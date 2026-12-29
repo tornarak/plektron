@@ -429,12 +429,18 @@ What the PDF does with it (`harness/pdf/`), for a text whose `project.json` says
   makes no PDF of that book. The *Materials* are in the Charis SIL the EPUB carries.
 - **A book with an English has it on the page opposite**, the original always at the left: what
   stands on a printed leaf faces its own English, each heading level with its own where there
-  is room, at 10 points and never under 9, below which nothing is written. The dialogue of a
-  page that would not fit is run on, as the print's is. A block with no English says so.
+  is room, at 10 points and never under 9, below which nothing is written; footnotes are a
+  point smaller. The dialogue of a page that would not fit is run on, as the print's is. A
+  block with no English says so. **`harness edition pdf` does not pass the English yet**: the
+  code that joins it (`tei book`'s) is not on this branch, so the verb cannot yet
+  make such a book.
+- **The Contents gives the pages the print does**, its parts and remarks too (`toc.json`); the
+  English beside it gives the page a text is on where the print has another.
 - **Its title leaves are set anew in both languages** from the setting's `titles`, whose words
   are a reading of the scan at `#llm`. Leaves with nothing on them and no number are left out.
 - **A text layer's boxes are mended first** (`prints.mended`), since they are looser than lines
   drawn on their letters: a line in pieces is one, a box as wide as the leaf is its column's.
+  Letters lost in the mending stop the build, but for a sliver that repeats its own line.
 - **What was not transcribed is said in its place**, in brackets, with how many lines it is.
 - **The running heads name the chapter and the section**, which *The Chukchee*'s do not. The
   printed page number stays where it was, and is the PDF's page label.

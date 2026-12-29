@@ -9,7 +9,8 @@ in the web edition's words (`tei_html.el_gap`), and what is under it moves up.
 from __future__ import annotations
 
 import re
-from itertools import groupby, pairwise
+from collections import Counter
+from itertools import groupby, pairwise, takewhile
 from statistics import median
 
 from .place import Line, _baseline, _zone
@@ -117,6 +118,19 @@ def mended(recs: list[dict]) -> list[dict]:
     return _dashed(_whole(_down(_within(_level(recs, low))))) if len(low) > len(said) / 2 else recs
 
 
+def lost(recs: list[dict], made: list[dict]) -> str:
+    """What the lines have and the mended ones do not, but for a sliver that repeats the line
+    it stands in: a leaf is read back against its mended lines, which cannot tell."""
+    def signs(some: list[dict]) -> Counter:
+        return Counter(c for r in some for c in r["text"] if not c.isspace())
+    gone = signs(recs) - signs(made)
+    for r in recs if gone else ():
+        if any(r is not o and len(r["text"]) < len(o["text"]) and r["text"] in o["text"]
+               and abs(_baseline(r) - _baseline(o)) < _SAME for o in recs):
+            gone -= signs([r])
+    return "".join(sorted(gone.elements()))
+
+
 def _within(recs: list[dict]) -> list[dict]:
     """The lines, a box that begins off the leaf cut to the column."""
     main = [r for r in recs if _zone(r, "Main") and r["text"].strip() and r["hpos"] >= 0]
@@ -220,7 +234,7 @@ def _said_at(r: dict, one: tuple[str, str, str], x: float, y: float, width: floa
 def _beside(rows: list[dict], gaps: list[tuple[str, str, str]]) -> list[dict]:
     """The lines, with what is said of the one column left out in its place: at the left,
     level with the first line of the column beside it."""
-    main = [r for r in rows if _zone(r, "Main")]
+    main = [r for r in rows if _zone(r, "Main") and r["text"].strip()]
     if {unit for _, unit, _ in gaps} != {"column"} or not main:
         return []
     wide = [*main, *(r for r in rows if _zone(r, "RunningTitle"))]
@@ -249,6 +263,9 @@ def _closed(recs: list[dict], gaps: list[tuple[str, str, str]], ref: str) -> lis
         lambda r: not r["text"].strip()) if left_out]
     if beside := _beside([r for r in rows if r["text"].strip()], gaps):
         return beside
+    columns = list(takewhile(lambda gap: gap[1] == "column", gaps))
+    if columns and runs and (beside := _beside(rows, columns)):
+        rows, gaps = beside, gaps[len(columns):]
     if not runs:
         raise ValueError(f"{ref}: the scan has no place for what the text says is "
                          "not transcribed")

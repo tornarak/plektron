@@ -83,9 +83,8 @@ class _Cut:
                 if name_of(k):
                     self.walk(k)
         elif name == "note" and el.get("place") == "bottom":
-            note = copy.deepcopy(el)
-            note.tail = None
-            self.notes.setdefault(el.get("corresp").removeprefix("#leaf-"), []).append(note)
+            for ref, note in _over(el):
+                self.notes.setdefault(ref, []).append(note)
         elif name == "gap" or name == "head" and el.get("type") == "supplied":
             # The print's page says the one, and the leaf before it the other.
             return
@@ -97,6 +96,21 @@ class _Cut:
                     self.walk(k)
                 self._add(k.tail)
             self._open.pop()
+
+
+def _over(el) -> list[tuple[str, etree._Element]]:
+    """A footnote, and what of it runs over to each leaf after its own."""
+    note = copy.deepcopy(el)
+    note.tail = None
+    out = [(el.get("corresp").removeprefix("#leaf-"), note)]
+    for k in list(note):
+        if name_of(k) == "anchor" and k.get("type") == "turn":
+            out.append((k.get("corresp").removeprefix("#leaf-"),
+                        _make("note", (k.tail or "").lstrip(), place="bottom")))
+            note.remove(k)
+        elif len(out) > 1:
+            out[-1][1].append(k)
+    return out
 
 
 def _put_right(div) -> None:
@@ -137,7 +151,9 @@ def _carried(leaves: list) -> None:
 
 def _footnote(note):
     """A footnote as a paragraph with its number."""
-    p = _make("p", rend="foot", id=note.get(XML_ID))
+    p = _make("p", rend="foot")
+    if note.get(XML_ID):
+        p.set(XML_ID, note.get(XML_ID))
     if note.get("n"):
         p.append(_make("label", f"{note.get('n')}."))
         p[0].tail = " " + (note.text or "").lstrip()
@@ -188,7 +204,7 @@ def _is_title(n) -> bool:
 
 def level(n: dict, opposite: list[tuple[str, float | None]]) -> None:
     """Tells each heading of an English page how far down its own stands `opposite`. **Where
-    the English has fewer**, a Chukchi title it leaves out, those that read alike are paired
+    one has fewer**, a Chukchi title left out or a line more, those that read alike are paired
     from the top and the rest from the foot."""
     ours = [k for k in n["k"] if _is_title(k)]
     alike = 0
@@ -196,10 +212,10 @@ def level(n: dict, opposite: list[tuple[str, float | None]]) -> None:
         if own._said(k).split() != words.split():
             break
         alike += 1
-    rest = len(ours) - alike
-    if len(opposite) < len(ours):
-        return
-    for k, (_, y) in zip(ours, [*opposite[:alike], *opposite[len(opposite) - rest:]], strict=True):
+    # Of the rest as many as both have: the last with the last.
+    rest = min(len(ours), len(opposite)) - alike
+    for k, (_, y) in [*zip(ours[:alike], opposite, strict=False),
+                      *zip(ours[len(ours) - rest:], opposite[len(opposite) - rest:], strict=True)]:
         if y is not None:
             k["y"] = y
 

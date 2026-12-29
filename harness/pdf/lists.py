@@ -35,6 +35,17 @@ class Listed:
     words: list[str] = field(default_factory=list)
 
 
+@dataclass(frozen=True)
+class Row:
+    """A line of a printed Contents: the leaf it is on, the page it gives, the page its text is
+    on where that is another, and the remark under it, in the book's language and in English."""
+    ref: str
+    page: str
+    right: str = ""
+    remark: str = ""
+    remark_en: str = ""
+
+
 #: One entry: its kind, its cells as `[class, runs]`, and how far down the Contents it is.
 def _row(kind: str, *cells: tuple[str, Runs], deep: int | None = None) -> dict:
     return {"row": kind, "deep": deep, "cells": [list(c) for c in cells]}
@@ -155,10 +166,12 @@ def _pieces(div, said) -> Iterator:
             yield k
 
 
-def leaves(doc, said, book: str, rows: dict[str, tuple[str, str]] | None = None) -> dict[str, Listed]:
+def leaves(doc, said, book: str, rows: dict[str, Row] | None = None,
+           english: bool = False) -> dict[str, Listed]:
     """Each leaf the printed lists stand on. `said` is the book's `_Leaves`, and `book` its
     name as its running heads have it. `rows` is the leaf each division's row is printed on
-    and the page it gives, for a Contents whose leaves' marks the TEI has after it, not in it."""
+    and the page it gives, for a Contents whose leaves' marks the TEI has after it, not in it:
+    as the print has them, or put right for the `english`."""
     out: dict[str, Listed] = {}
     front = doc.find(f"{_T}text/{_T}front")
     for div in front if front is not None else ():
@@ -169,11 +182,15 @@ def leaves(doc, said, book: str, rows: dict[str, tuple[str, str]] | None = None)
         for piece in _pieces(div, said):
             if rows and kind == "contents" and div.find(f".//{_T}pb") is None:
                 to = piece["cells"][1][1][0][0]
-                ref, page = rows[to.removeprefix("#")]
+                row = rows[to.removeprefix("#")]
+                page = english and row.right or row.page
                 piece["cells"][2][1] = [run(page, to, "xref")]
-                piece["wide"] = True
-                if not held or ref != held[-1][0]:
-                    held.append((ref, []))
+                piece["wide"] = "auto" if ":" in page else "notes"
+                if not held or row.ref != held[-1][0]:
+                    held.append((row.ref, []))
+                if remark := row.remark_en if english else row.remark:
+                    held[-1][1].append((piece, None))
+                    piece = _entry("", "", remark, "", piece["deep"] + 1) | {"bare": True}
             if isinstance(piece, (dict, tuple)):
                 if held:
                     held[-1][1].append(piece if isinstance(piece, tuple) else (piece, None))

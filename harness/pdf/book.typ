@@ -187,10 +187,11 @@
   let pic = r.row == "pic"
   let deep = if r.deep == none { 0 } else { r.deep }
   block(breakable: false, above: if r.row == "top" { 1em } else { .5em }, below: .5em,
-    grid(columns: (if pic { 2.4em } else { 3.2em }, 1fr, if "wide" in r { 5em } else { 2.2em }), column-gutter: (.5em, 0em),
+    grid(columns: (if pic { 2.4em } else { 3.2em }, 1fr, ("auto": auto, "notes": 5em).at(r.at("wide", default: ""), default: 2.2em)), column-gutter: (.5em, 0em),
       align: (if pic { right } else { left }, left, right + bottom),
       cell("n"),
-      pad(left: deep * 1.4em, par(hanging-indent: .8em, cell("t") + dots)),
+      pad(left: deep * 1.4em, par(hanging-indent: .8em,
+        if "bare" in r { text(size: .85em, cell("t")) } else { cell("t") + dots })),
       cell("p")))
 }
 

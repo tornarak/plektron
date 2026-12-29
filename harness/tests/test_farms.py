@@ -238,12 +238,15 @@ def test_a_selection_comes_back_in_registry_order():
     assert F.select(["w-ocr", "w-ocr"], buildable_only=True) == ("w-ocr",)
 
 
-def test_a_bare_build_is_a_usage_error_not_a_build_of_everything():
-    """Rebuilding the blot tree repaints every page with a figure."""
-    r = subprocess.run(["uv", "run", "harness", "views", "build"],
-                       cwd=PROJECT, capture_output=True, text=True)
-    assert r.returncode == 2
-    assert "--all" in r.stderr
+def test_a_bare_build_is_a_usage_error_not_a_build_of_everything(capsys):
+    """Rebuilding the blot tree repaints every page with a figure. Not by way of `uv run`,
+    which in a worktree makes the environment it shares its own."""
+    try:
+        code = main(["views", "build", "--root", str(PROJECT)])
+    except SystemExit as e:
+        code = e.code
+    assert code == 2
+    assert "--all" in capsys.readouterr().err
 
 
 def test_check_gates_only_over_the_farms_it_was_asked_about(tmp_path):

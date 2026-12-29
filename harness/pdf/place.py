@@ -217,5 +217,6 @@ def place(ref: str, recs: list[dict], top: float,
     rule = None
     if notes:
         last = max(said, default=shape.head)
-        rule = last + .45 * (min(notes) - last)
+        # Clear of the letters over it, and of the accents under it.
+        rule = min(last + .45 * (min(notes) - last), max(min(notes) - shape.clear, last + 3))
     return Leaf(ref, out, x(left), x(right), rule, x, y, shape)
