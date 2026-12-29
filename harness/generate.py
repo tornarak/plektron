@@ -946,7 +946,7 @@ def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict,
         row = f"fig:{ref}/{index.removeprefix('fig:')}" if isinstance(index, str) else at
         e = (errata or {}).get((ref, row, form))
         if e is not None and rulings.corrects_native(e, form, form):
-            said = ruled(unicodedata.normalize("NFD", e.corrected), at)
+            said = ruled(unicodedata.normalize("NFD", e.word), at)
             if said is not None:
                 return said
         return ruled(form, at)
@@ -1242,12 +1242,14 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                 for a, b, *tags in references(full[:s] + e.corrected + full[end:])
                 if s <= a and b <= to], "")
             if tier1:
-                lang = lang_of(e.corrected, idx)
+                lang = lang_of(e.word, idx)
+                word, ending = corr[:len(e.word)], corr[len(e.word):]
                 if lang is None:
                     # An unruled word, asked about as any other is (`_tier1_spans`).
-                    corr = f"<foreign>{corr}</foreign>"
+                    corr = f"<foreign>{word}</foreign>{ending}"
                 elif lang[0] != rulings.NOT_FOREIGN:
-                    corr = f'<foreign xml:lang="{lang[0]}" resp="{lang[1]}">{corr}</foreign>'
+                    corr = (f'<foreign xml:lang="{lang[0]}" resp="{lang[1]}">{word}'
+                            f"</foreign>{ending}")
             spans.append((s, end, "<choice><sic>",
                           f'</sic><corr resp="{e.rank}">{corr}</corr></choice>'))
     return spans, applied, refused

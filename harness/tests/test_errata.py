@@ -6,6 +6,7 @@ it in `<corr>` at the row's rank, which `validate` re-derives.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -224,6 +225,30 @@ def test_a_misprint_is_in_the_language_of_its_correction(tmp_path, by, rank):
     ruled(tmp_path, "language", "Perruˊper | ckt", by=by)
     doc, _ = gen.build("1-021", tmp_path)
     assert f'<sic><foreign xml:lang="ckt" resp="{rank}"><seg resp="#gt">Perruˊner<' in doc
+    page = tmp_path / "tei" / "chukchi-1-021.xml"
+    page.parent.mkdir(exist_ok=True)
+    page.write_text(doc, encoding="utf-8")
+    ctx = {"page_ref": "1-021", "root": str(tmp_path)}
+    assert not [e for e in validate(page, ctx).errors if "Perru" in e or "foreign" in e]
+
+
+def test_a_corrected_words_prose_ending_is_not_part_of_it(tmp_path):
+    """`Ајӈан̀ва́т’а` for `Ајӈан̀ва́та` (*Materials*, 1-097): the ’ marks off a Russian ending
+    (here a Cyrillic а), in the correction as in any line."""
+    from harness.validate import validate
+    ids = _page(tmp_path, [("MainZone-P", lines_at(["the bird Perruˊmer is"]))])
+    (tmp_path / "config" / "marks.json").write_text(json.dumps(
+        {"contrasts": [], "_none": "a test's", "rare_max_pct": 1.0,
+         "min_types": 1, "stem_boundary": "’"}))
+    keying = tmp_path / "config" / "keying.json"
+    keying.write_text(json.dumps(
+        json.loads(keying.read_text()) | {"prose_alphabet": {"Cyrl": "а"}}))
+    _rule(tmp_path, ids[0], printed="Perruˊmer", corrected="Perruˊner’а", by="ed")
+    ruled(tmp_path, "language", "Perruˊner | ckt")
+    doc, _ = gen.build("1-021", tmp_path)
+    assert ('<choice><sic><foreign xml:lang="ckt" resp="#llm"><seg resp="#gt">Perruˊmer</seg>'
+            '</foreign></sic><corr resp="#gt"><foreign xml:lang="ckt" resp="#llm">Perruˊner'
+            '</foreign>’а</corr></choice>') in doc
     page = tmp_path / "tei" / "chukchi-1-021.xml"
     page.parent.mkdir(exist_ok=True)
     page.write_text(doc, encoding="utf-8")

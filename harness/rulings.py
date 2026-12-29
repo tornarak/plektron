@@ -135,6 +135,8 @@ class Erratum:
     status: str
     by: str
     note: str
+    #: `corrected` without the prose ending its text marks off (`marks.stem`).
+    word: str
 
     @property
     def rank(self) -> str:
@@ -156,8 +158,10 @@ def errata(root: Path = Path(".")) -> dict[tuple[str, str, str], Erratum]:
     a line corrected in `gt/ocr/` until it does not print the string leaves the row
     dead, which `ruling check` reports. The printed string must stand once on its line:
     twice, and the row could mean either."""
+    from .marks import stemmer
+    cut = stemmer(root)
     return {(ref_of_line(r["line"]), r["line"], r["printed"]):
-            Erratum(r["corrected"], status_of(r), r["by"], r["note"])
+            Erratum(r["corrected"], status_of(r), r["by"], r["note"], cut(r["corrected"]))
             for r in stored(root, "misprint")}
 
 

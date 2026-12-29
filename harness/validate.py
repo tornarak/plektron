@@ -1194,7 +1194,9 @@ def _lang_claim_rank(el, name, span, resp, ctx, idx: dict, r: Report) -> None:
     if sic is not None and "".join(sic.itertext()).strip() == "".join(el.itertext()).strip():
         for corr in sic.itersiblings():
             if isinstance(corr.tag, str) and etree.QName(corr).localname == "corr":
-                form = unicodedata.normalize("NFD", "".join(corr.itertext())).strip()
+                word = corr.find(f"{{{TEI_NS}}}foreign")
+                form = unicodedata.normalize(
+                    "NFD", "".join((corr if word is None else word).itertext())).strip()
     if resp == RULED:
         if alias_langs(idx).get(form) != lang:
             r.errors.append(
