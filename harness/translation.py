@@ -29,6 +29,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections.abc import Set
 from functools import lru_cache
 from pathlib import Path
 
@@ -57,7 +58,7 @@ _NOT_SOURCE = {"note", "label"}
 _RULED_HEADS = {"heading", "title"}
 
 
-def _is_source(el) -> bool:
+def is_source(el) -> bool:
     name = _local(el)
     if name == "label":
         return el.get("type") in _RULED_HEADS
@@ -180,7 +181,7 @@ def mentions(el) -> list[dict]:
                         "ref": e.get("ref"), "resp": e.get("resp") or ""})
             return
         for kid in e:
-            if isinstance(kid.tag, str) and _is_source(kid):
+            if isinstance(kid.tag, str) and is_source(kid):
                 walk(kid, False)
 
     walk(el, True)
@@ -196,16 +197,16 @@ def _local(el) -> str:
 
 def _walk(el, top: bool = True, erratum: str = "corr"):
     """The text of `el`, an erratum read as its correction (`erratum="sic"`: as the
-    print), leaving out what is not source (`_is_source`) and every comment,
+    print), leaving out what is not source (`is_source`) and every comment,
     tails kept. Comments are skipped by hand: `itertext` would read the
     generator's questions to the reviewer as part of the prose."""
-    if el.text and (top or _is_source(el)):
+    if el.text and (top or is_source(el)):
         yield el.text
     other = "sic" if erratum == "corr" else "corr"
     for kid in el:
         if _local(kid) == other and _local(el) == "choice":
             continue
-        if isinstance(kid.tag, str) and _is_source(kid):
+        if isinstance(kid.tag, str) and is_source(kid):
             yield from _walk(kid, False, erratum)
         if kid.tail:
             yield kid.tail
@@ -238,7 +239,8 @@ def key(el) -> str:
     return digest(text) if text else ""
 
 
-def _kind(el) -> str:
+def kind(el) -> str:
+    """What a unit is: `commentary`, `footnote`, a patch's own element, `quote` or `p`."""
     name = _local(el)
     if name == "note":
         return "commentary" if el.get("type") == "commentary" else "footnote"
@@ -255,10 +257,12 @@ def blocks(page: Path) -> list:
     `<note>`, and a closer's `<signed>` and `<dateline>`, which a patch sets
     where the band was a paragraph and keep the digest it had as one. Whether one
     is a *unit* is `units`' question."""
-    root = etree.parse(str(page)).getroot()
-    body = root.find(f".//{{{TEI_NS}}}body")
-    if body is None:
-        return []
+    body = etree.parse(str(page)).getroot().find(f".//{{{TEI_NS}}}body")
+    return [] if body is None else blocks_of(body)
+
+
+def blocks_of(body) -> list:
+    """`blocks`, of a page read already."""
     els = list(body.iter(*(f"{{{TEI_NS}}}{n}" for n in
                            ("p", "note", "signed", "dateline", *PATCH_UNITS))))
     return [el for el in els if not holds_unit(el)]
@@ -420,7 +424,7 @@ def units(root: Path, ref: str, page: Path | None = None) -> list[dict]:
                   if n not in ruled and n not in _not_native(root)]
         if not _has_prose(text, native):
             continue
-        out.append({"src": key(el), "kind": _kind(el),
+        out.append({"src": key(el), "kind": kind(el),
                     "text": source_lines(el), "printed": source_lines(el, "sic"),
                     "native": native,
                     "mentions": [m["printed"] for m in mentions(el)]})
@@ -675,6 +679,40 @@ def check(root: Path, ref: str, data: dict | None = None) -> dict:
                 row["errors"].append(f"unit {src}: a note's [[{t}]] resolves to "
                                      "nothing in the entity store")
     return row
+
+
+def paragraphs(en: str, of: str) -> list[str]:
+    """The paragraphs a unit's English is set in (`PARA`), each `reflowed`: a lone line break in prose is the
+    print's line end, copied, and is a space. Verse keeps them, and so does a footnote, where
+    Bogoras prints a document line for line (1-048)."""
+    return [reflowed(p, of) for p in en.split(PARA)]
+
+
+def reflowed(en: str, of: str) -> str:
+    return re.sub(r"[ \t]*\n[ \t]*", " ", en) if of == "p" else en
+
+
+def forms_of(el, native: Set[str], stem, plain) -> dict[str, str]:
+    """`form -> language tag`, the native forms of block `el` as its English carries them
+    (the stem before `’`, which the gate holds the English to, or without its Russian case),
+    longest first. A nested note is a unit of its own and is left to it."""
+    from .langs import is_tier1
+    from .ns import XML_LANG
+    out: dict[str, str] = {}
+    for f in el.iter(f"{{{TEI_NS}}}foreign"):
+        if not is_tier1(f.get(XML_LANG), native):
+            continue
+        a, nested = f.getparent(), False
+        while a is not None and a is not el:
+            nested = nested or _local(a) == "note"
+            a = a.getparent()
+        if nested:
+            continue
+        s = stem(unicodedata.normalize("NFD", "".join(f.itertext())).strip())
+        for form in (s, plain(s)):
+            if form:
+                out.setdefault(form, f.get(XML_LANG))
+    return dict(sorted(out.items(), key=lambda x: -len(x[0])))
 
 
 def text_of(doc: dict) -> str:

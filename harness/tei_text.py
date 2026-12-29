@@ -7,6 +7,16 @@ from __future__ import annotations
 
 from lxml import etree
 
+#: A block's translation in the joined book, `<seg type="translation">`, and the `@rend` of
+#: a block that wants one and has none (`tei_english`).
+TRANSLATION = "translation"
+UNTRANSLATED = "untranslated"
+
+
+def is_translation(el) -> bool:
+    return (isinstance(el.tag, str) and etree.QName(el).localname == "seg"
+            and el.get("type") == TRANSLATION)
+
 
 def reads(el) -> str:
     """An element's text as the edition reads it: a misprint's `<sic>` left out."""

@@ -12,7 +12,7 @@ figure is `figures.resolve_figures`. Where two of them do not meet, nothing is g
 the pages stand as they are and `Book.problems` says so.
 
 **The page file is not touched, and this file is never read back**: it is made whole on
-every run. The *Materials*' English is not in it.
+every run.
 
     leaf       a scan, its blocks and its footnotes, ids and targets written
     join       the leaves' blocks in one stream, every page turn closed
@@ -20,6 +20,7 @@ every run. The *Materials*' English is not in it.
     lists      the printed lists, out of their stores
     records    the entities the text names
     lexicon    the native words it sets
+    english    its translation, beside each block (`tei_english`)
     annotated  the editor's notices and supplements
     build      the whole document, with the header and the entity records
 """
@@ -45,6 +46,7 @@ from . import (
     geo,
     pictures,
     targets,
+    tei_english,
 )
 from .layout import lang as prose_lang
 from .layout import site_base, stem
@@ -52,7 +54,7 @@ from .ns import TEI_NS
 from .refs import norm_ref
 from .seam import NOT_FLOW, UNITS
 from .state import MILESTONE_UNITS, load_toc
-from .tei_text import reads
+from .tei_text import TRANSLATION, is_translation, reads
 from .validate import CORPUS_HEADER
 
 _T = f"{{{TEI_NS}}}"
@@ -190,7 +192,8 @@ def _uncut(ref: str, cut: str) -> dict:
                    "the word"}
 
 
-def _splice(a, b, floats: list, cut: str, ref: str, problems: list[dict]) -> None:
+def _splice(a, b, floats: list, cut: str, ref: str, problems: list[dict],
+            english=None) -> None:
     """Join `b`, the next page's half, onto `a`, with what stood between them."""
     if _name(a) in UNITS:
         ua, ub = _unit(a, last=True), _unit(b, last=False)
@@ -198,7 +201,7 @@ def _splice(a, b, floats: list, cut: str, ref: str, problems: list[dict]) -> Non
               and (ua.get("part") in ("I", "M") and ub.get("part") in ("F", "M")
                    or ua.get("next") and ua.get("next") == f"#{ub.get(_ID)}"))
         if on:
-            _splice(ua, ub, floats, cut, ref, problems)
+            _splice(ua, ub, floats, cut, ref, problems, english)
             b.remove(ub)
         else:
             _append(a, floats, None)
@@ -216,6 +219,8 @@ def _splice(a, b, floats: list, cut: str, ref: str, problems: list[dict]) -> Non
     for kid in list(b):
         a.append(kid)
     _carry(a, b)
+    if english is not None:
+        english.join(a, b, targets.leaf_id(ref))
 
 
 def _carry(a, b) -> None:
@@ -244,7 +249,7 @@ def _held(el) -> bool:
             and not el.get("resp"))
 
 
-def join(leaves: list[Leaf], problems: list[dict]) -> list:
+def join(leaves: list[Leaf], problems: list[dict], english=None) -> list:
     """The leaves' blocks as one stream. What stood between the halves of a paragraph (a
     page mark, a plate's leaf, a figure) stands inside it, where the page turned."""
     stream: list = []
@@ -262,7 +267,7 @@ def join(leaves: list[Leaf], problems: list[dict]) -> list:
             if (_runs_in(first, running)
                     and not any(_name(f) == "milestone" for f in since + floats)):
                 del stream[len(stream) - len(since):]
-                _splice(running, first, since + floats, leaf.cut, leaf.ref, problems)
+                _splice(running, first, since + floats, leaf.cut, leaf.ref, problems, english)
                 stream.extend(leaf.blocks[lead + 1:])
                 joined = True
             else:
@@ -444,6 +449,7 @@ class _Pages:
         from .text import book
         from .zones import LEAF_KINDS, load_splits
         self.root, self.store, self.problems = root, store, problems
+        self.english = tei_english.English(root, problems)
         self.to = targets.of(root)
         self.text = book(root)
         self.read_pages = frozenset(self.text.refs)
@@ -464,6 +470,7 @@ class _Pages:
         etree.strip_tags(body, etree.Comment, etree.ProcessingInstruction)
         self.pictures(ref, body)
         self.references(ref, body)
+        self.english.read(ref, body)
         for el in body.iter(etree.Element):
             # A path in the repository, which the file does not come with.
             if (el.get("source") or "").startswith("patches/"):
@@ -496,6 +503,7 @@ class _Pages:
             _append(self.last_note, [], el.text)
             for kid in list(el):
                 self.last_note.append(kid)
+            self.english.join(self.last_note, el)
             return
         el.set(_ID, targets.note_id(leaf.ref, n or f"u{len(leaf.notes) + 1}"))
         el.set("corresp", f"#{targets.leaf_id(leaf.ref)}")
@@ -935,8 +943,9 @@ def _words(text, root: Path, rows: dict) -> dict[str, _Set]:
         if _name(el) == "pb":
             leaf = el.get(_ID) or ""
             continue
-        if next(el.iterancestors(_T + "sic"), None) is not None:
-            continue
+        if next(el.iterancestors(_T + "sic"), None) is not None or any(
+                map(is_translation, el.iterancestors())):
+            continue                    # the book sets no word in its translation
         form, lang = _reads(el), el.get(_LANG)
         if _name(el) == "phr":
             row = rows.get(form)
@@ -1435,6 +1444,7 @@ def _leaves(root: Path, problems: list[dict]) -> list[str]:
 
 def build(root: Path, tick: Callable | None = None) -> Book:
     """The whole book, made from the stores as they stand."""
+    from .edition_ui import inline_html
     from .parallel import ptrack
     from .text import held as text_held
     root = Path(root)
@@ -1446,7 +1456,7 @@ def build(root: Path, tick: Callable | None = None) -> Book:
     level, lang = pages.to.level, prose_lang(root)
     notes = [n for leaf in leaves for n in leaf.notes]
     opens = _front_parts(root, toc, leaves)
-    front, body = divide(join(leaves, problems), toc, level, lang, opens)
+    front, body = divide(join(leaves, problems, pages.english), toc, level, lang, opens)
     text = _make("text", lang=pages.lang or lang)
     if len(front):
         text.append(front)
@@ -1460,6 +1470,7 @@ def build(root: Path, tick: Callable | None = None) -> Book:
                            set(text.xpath("//@xml:id")))
         at = next((p for p in front if p.get(_ID) == targets.leaf_id(run["refs"][0])), None)
         front.insert(0 if at is None else front.index(at) + 1, listed)
+    pages.english.lay(text, toc, lang)
     doc = etree.Element(_T + "TEI", nsmap={None: TEI_NS})
     doc.append(_header(root))
     notes_on = annotations.renderable(annotations.load(root))
@@ -1467,10 +1478,12 @@ def build(root: Path, tick: Callable | None = None) -> Book:
     for el in text.xpath("//*[@ref]"):
         for i in el.get("ref").split():
             named.setdefault(i, " ".join("".join(el.itertext()).split()))
-    named = _annotated(notes_on) | cited | named
+    named = _annotated(notes_on) | pages.english.names() | cited | named
     stand, held = records(named, root, store, pages.site, problems)
     if stand is not None:
         doc.append(stand)
+    pages.english.fill(lambda words: _blocks(
+        f"<p>{inline_html(words, store)}</p>", held, stem(root)))
     words = lexicon_div(text, root, store, held, problems)
     doc.append(text)
     extra = annotations_div(doc, root, notes_on, store, held, pages.site, problems)
@@ -1480,15 +1493,17 @@ def build(root: Path, tick: Callable | None = None) -> Book:
         text.append(back)
     _point_words(doc)
     _drop_dangling(doc, problems)
+    english = f"ancestor::t:seg[@type='{TRANSLATION}']"
     count = lambda path: int(doc.xpath(f"count({path})", namespaces={"t": TEI_NS}))
     return Book(doc, problems, {
         "leaves": count("//t:text//t:pb"), "divisions": count("//t:text/*[not(self::t:back)]//t:div"),
         "notes": len(notes), "figures": count("//t:text//t:figure"),
-        "references": count("//t:text//t:ref[not(ancestor::t:sic)]"),
-        "resolved": count("//t:text//t:ref[@target]"),
+        "references": count(f"//t:text//t:ref[not(ancestor::t:sic) and not({english})]"),
+        "resolved": count(f"//t:text//t:ref[@target and not({english})]"),
         "records": count("//t:standOff/*/*"),
         "words": count("//t:back//t:entry"),
         "annotations": len(notes_on),
+        **({"translated": pages.english.count} if pages.english.kept else {}),
         "listed": sum(count(f"//t:text/t:front/t:div[@type='{t}']/*/*[not(self::t:pb)]")
                       for t in LISTS.values())})
 
@@ -1511,7 +1526,7 @@ def spaced(el) -> Iterator[str]:
     inline = {"pb", "ref", "rs", "name", "foreign", "seg", "hi", "label", "unclear",
               "sic", "corr", "choice", "gloss", "term", "bibl", "title", "supplied",
               "date", "num", "q", "persName", "placeName", "orig", "reg", "emph", "phr"}
-    gap = "" if _name(el) in inline else " "
+    gap = "" if _name(el) in inline and not is_translation(el) else " "
     yield gap + (el.text or "")
     for kid in el:
         if isinstance(kid.tag, str):

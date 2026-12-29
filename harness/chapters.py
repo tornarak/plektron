@@ -118,7 +118,7 @@ def title(e: dict) -> str:
     return f"{number}. {e.get('title') or ''}" if number else e.get("title", "")
 
 
-def _titles(e: dict, lang: str) -> tuple[str, str]:
+def titles(e: dict, lang: str) -> tuple[str, str]:
     """A run's `(title, title_en)` as listed: numbered, and filled where the print
     gives none (`shown`). The ToC's English is the edition's translation (`#llm`)."""
     d = shown(e, lang)
@@ -268,7 +268,7 @@ def neighbours(root: Path, cid: str) -> tuple[dict | None, dict | None]:
     prose = lang(Path(root))
     order = [{"id": e["id"], "url": url(e), "heading": heading(e),
               # The ToC's English where it has one, numbered as the run's is.
-              **dict(zip(("title", "title_en"), _titles(e, prose), strict=True))}
+              **dict(zip(("title", "title_en"), titles(e, prose), strict=True))}
              for e in _in_toc(Path(root))]
     at = next((i for i, e in enumerate(order) if e["id"] == cid), None)
     if at is None:
@@ -354,7 +354,7 @@ def derive(root: Path = Path(".")) -> tuple[list[dict], list[dict]]:
                         "detail": f"opens on {head['ref']} with {nxt['id']} straight "
                                   "after it, so no text is this chapter's"})
                     continue
-        title, title_en = _titles(e, prose)
+        title, title_en = titles(e, prose)
         runs.append({
             "id": e["id"],
             "kind": KIND,

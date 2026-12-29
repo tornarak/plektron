@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 from lxml import etree
 
-from harness import schema, tei_book
+from harness import schema, tei_book, tei_english
 from harness.ns import TEI_NS
 from harness.tei_book import LISTS as _LISTS
 from harness.tests.test_generate import ruled
@@ -318,7 +318,9 @@ def test_no_word_of_any_page_is_lost_or_said_twice(built):
         body = etree.parse(str(p)).find(f".//{{{TEI_NS}}}body")
         etree.strip_tags(body, etree.Comment)
         pages.update("".join(tei_book.spaced(body)).split())
-    text = copy.deepcopy(got.doc.find(f"{{{TEI_NS}}}text"))
+    text = copy.deepcopy(tei_english.one(got.doc, "ru").find(f"{{{TEI_NS}}}text"))
+    for el in text.xpath("//t:note[@type='editorial']", namespaces=NS):
+        tei_book.remove(el)                     # the editor's words, on no page
     for el in text.xpath("//t:head[@type='supplied'] | //t:div[@type='contents'] | //t:back",
                          namespaces=NS):
         tei_book.remove(el)

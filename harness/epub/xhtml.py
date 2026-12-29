@@ -22,6 +22,7 @@ from lxml import etree
 
 from .. import langs, targets
 from ..ns import TEI_NS, XML_ID, XML_LANG
+from ..tei_text import UNTRANSLATED, is_translation
 
 _T = f"{{{TEI_NS}}}"
 XHTML = "http://www.w3.org/1999/xhtml"
@@ -62,6 +63,8 @@ class Part:
     title: str
     el: etree._Element
     kind: str
+    #: The language it is written in, where that is not the book's: the edition's own pages.
+    lang: str = ""
 
 
 def name_of(el) -> str:
@@ -128,9 +131,10 @@ def _part(div) -> Part:
 
 
 def plain(el) -> str:
-    """An element's words with no note marks, and of a misprint the correction."""
+    """An element's words with no note marks, and of a misprint the correction. A
+    heading's English goes after it."""
     def walk(e) -> Iterator[str]:
-        yield e.text or ""
+        yield (" / " if is_translation(e) else "") + (e.text or "")
         for k in e:
             if name_of(k) and name_of(k) not in ("sic", "note", "figure") and not (
                     name_of(k) == "ref" and k.get("type") == "note"):
@@ -243,7 +247,8 @@ class Page:
     def inline(self, el) -> str:
         """An element's words and what its children are set as. A comment is a question to
         whoever works on the page, and is not the reader's."""
-        out = [escape(el.text or "", quote=False)]
+        out = [made("[Not translated] ") * (UNTRANSLATED in (el.get("rend") or "").split()),
+               escape(el.text or "", quote=False)]
         for k in el:
             if isinstance(k.tag, str):
                 out.append(self.set(k))
@@ -344,8 +349,8 @@ def render(part: Part, places: Places) -> etree._Element:
     foot = f'<section class="misprints">{"".join(page.lettered)}</section>' * bool(
         page.lettered)
     return etree.fromstring(
-        f'<html xmlns="{XHTML}" xmlns:epub="{OPS}" lang="{places.lang}" '
-        f'xml:lang="{places.lang}"><head><title>{escape(part.title)}</title>'
+        f'<html xmlns="{XHTML}" xmlns:epub="{OPS}" lang="{part.lang or places.lang}" '
+        f'xml:lang="{part.lang or places.lang}"><head><title>{escape(part.title)}</title>'
         f'<link rel="stylesheet" type="text/css" href="{CSS}"/></head>'
         f"<body>{body}{foot}</body></html>")
 
@@ -431,7 +436,10 @@ def _choice(page: Page, el) -> str:
 
 
 def _seg(page: Page, el) -> str:
-    """A line the print sets the other way round with the next, in the reading order."""
+    """A line the print sets the other way round with the next, in the reading order; or a
+    block's translation."""
+    if is_translation(el):
+        return _translation(page, el)
     other = page.swaps.get(el.get(XML_ID) or "")
     if other is None:
         return page.inline(el)
@@ -444,6 +452,21 @@ def _seg(page: Page, el) -> str:
     return page.inline(other) + page.letter(
         lambda _: '<span class="made">The print sets these two lines the other way round: '
                   f"“{opening(el)} …” above “{opening(other)} …”</span>")
+
+
+def _translation(page: Page, el) -> str:
+    """The English of a block, a paragraph below it. A heading's stands in the heading."""
+    if page.in_head or name_of(el.getparent()) == "ref":
+        return f"<span{attrs(el, 'english')}>{page.inline(el)}</span>"
+    held: list[str] = []
+    body = page.within(el, held=held)
+    return page.block(f"<p{attrs(el, 'english')}>{body}</p>{''.join(held)}")
+
+
+def _lb(page: Page, el) -> str:
+    """A line's end. One with a number is the count the print sets beside its prose, which
+    ends no line here."""
+    return "" if el.get("n") else "<br/>"
 
 
 def _pb(page: Page, el) -> str:
@@ -489,11 +512,18 @@ def _p(page: Page, el) -> str:
     return page.holding("p", el, attrs(el, el.get("rend") or ""))
 
 
+#: Whose a short note in the text is, which it opens with.
+_SHORT = {"translator": "Translator’s note: ", "editorial": "Editor’s note: "}
+
+
 def _note(page: Page, el) -> str:
     """The book's own notes: a footnote, at its chapter's end, or one of the *Materials*'
     commentary, where the book sets it."""
     if el.get("type") in ("notice", "supplement"):
         return _annotation(page, el)
+    if el.get("type") in _SHORT:
+        return page.block(f'<p{attrs(el, "inote")}>{made(_SHORT[el.get("type")])}'
+                          f'{page.within(el, held=None)}</p>')
     if el.get("type") == "commentary":
         return page.holding("p", el, attrs(el, "commentary"))
     if el.get("place") != "bottom":
@@ -517,8 +547,9 @@ def _gap(page: Page, el) -> str:
     n, unit = el.get("quantity") or "", el.get("unit") or "line"
     lines = f"{n} printed {unit}{'' if n == '1' else 's'}" if n else "Printed text"
     tag = "p" if page.held is None else "span"
+    after = " " if tag == "span" and (el.tail or "")[:1].strip() else ""
     return (f'<{tag} class="gap made">[{escape(lines)} '
-            f'{escape(el.get("reason") or "omitted")} here]</{tag}>')
+            f'{escape(el.get("reason") or "omitted")} here]</{tag}>{after}')
 
 
 def picture_name(url: str) -> str:
@@ -813,11 +844,11 @@ RULES: dict[str, Callable[[Page, etree._Element], str]] = {
     **dict.fromkeys(("rs", "name"), _named),
     "foreign": _foreign, "ref": _ref, "hi": _hi, "choice": _choice, "seg": _seg,
     "pb": _pb, "label": _label, "bibl": _bibl, "gap": _gap,
-    "lb": lambda page, el: "<br/>",
+    "lb": _lb, "q": lambda page, el: f"“{page.inline(el)}”",
     "emph": lambda page, el: f"<em>{page.inline(el)}</em>",
     **dict.fromkeys(("code", "gi"), lambda page, el: f"<code>{page.inline(el)}</code>"),
     "unclear": _span("unclear"), "supplied": _span("supplied"), "speaker": _span("speaker"),
-    "listTranspose": _nothing, "entry": _entry,
+    "listTranspose": _nothing, "anchor": _nothing, "entry": _entry,
     **dict.fromkeys(("listPerson", "listOrg", "listPlace", "listBibl", "listEvent"), _records),
     "div": _div, "head": _head, "p": _p, "note": _note, "figure": _figure,
     "list": _list, "table": _table, "sp": _sp,

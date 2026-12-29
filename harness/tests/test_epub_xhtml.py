@@ -306,7 +306,7 @@ def _words(el) -> str:
     """The page's words but for what the converter set there itself."""
     if "made" in (el.get("class") or "").split():
         return ""
-    gap = " " if etree.QName(el).localname in _BLOCK else ""
+    gap = " " * (etree.QName(el).localname in _BLOCK or el.get("class") == "english")
     return (gap + (el.text or "") + "".join(_words(k) + (k.tail or "") for k in el) + gap)
 
 
@@ -323,6 +323,13 @@ def test_no_word_of_the_book_is_lost_or_said_twice(name):
             sic.tail = " "
         for sic in part.el.iterchildren(T + "sic"):
             sic.tag = T + "p"
+        for note in part.el.xpath(".//t:note[@type='translator' or @type='editorial']",
+                                  namespaces={"t": TEI_NS}):     # below its paragraph
+            tei_book.remove(note)
+            note.tail = None
+            part.el.append(note)
+        for q in part.el.iter(T + "q"):
+            q.text, q.tail = f"“{q.text}", f"”{q.tail or ''}"
         for work in part.el.iterfind(f".//{T}item/{T}bibl"):    # each a paragraph
             work.tail = " "
         want = Counter("".join(tei_book.spaced(part.el)).split())

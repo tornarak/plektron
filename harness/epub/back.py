@@ -16,6 +16,7 @@ from lxml import etree
 
 from .. import addresses
 from ..ns import TEI_NS, XML_ID, XML_LANG
+from ..tei_text import is_translation
 from .xhtml import Known, Part, Unknown, name_of, plain
 
 _T = f"{{{TEI_NS}}}"
@@ -100,7 +101,7 @@ def mentions(doc) -> dict[str, list[str]]:
                 return
             if el.get("place") == "bottom":
                 on = (el.get("corresp") or "").removeprefix("#leaf-")
-        elif name == "sic":
+        elif name == "sic" or is_translation(el):      # its own words named it already
             return
         said = [el.get("ref", "").replace(":", ".", 1)]
         if name in ("foreign", "name", "term", "phr", "item"):
