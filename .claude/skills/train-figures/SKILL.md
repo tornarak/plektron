@@ -63,7 +63,7 @@ holds an empty ALTO. `assemble` synthesizes the
 empty region sets into `train/` and nowhere else.
 
 > **A negative is a keyed *text* page whose ink verdict is `clean`, with no
-> `gt/fig/` file.** The ink check is the witness: every band of ink accounted for
+> figure boxes in `gt/fig/` or `llm/fig/`.** The ink check is the witness: every band of ink accounted for
 > by text zones alone, so there is nothing left for a figure to be.
 
 Both qualifiers are load-bearing, and both have live instances here:

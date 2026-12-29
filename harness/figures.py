@@ -514,11 +514,13 @@ def negative_refs(root: Path = Path(".")) -> dict[str, list[str]]:
     """Pages witnessed to have no figures, and the ones nothing can say about.
 
     A negative is **a keyed, non-exempt page whose ink check is clean, with no ink
-    exemptions and no `gt/fig/` file**:
+    exemptions and no figure boxes, the editor's or a model's**:
 
     - *keyed and non-exempt*: an exempt page has no zones, so the ink check never ran
       over it, and exempt pages are plates, where figures live. (An exempt plate with a
       `gt/fig/` file is an ordinary positive.)
+    - *no figure boxes*: the ink check masks them, a model's in `llm/fig/` as well, so a
+      page with a picture reads clean too.
     - *ink check clean*: the witness. Text zones account for every band of ink, so
       nothing is left for a figure to be.
     - *no ink exemptions*: a band ruled `not_type` reads clean while hiding exactly the
@@ -534,7 +536,7 @@ def negative_refs(root: Path = Path(".")) -> dict[str, list[str]]:
     splits = zn.load_splits(root)
     negative, unknown = [], []
     for ref in zn.zone_refs(root):
-        if zn.is_exempt(ref, root, splits) or alto_for(ref, root).exists():
+        if zn.is_exempt(ref, root, splits) or page_alto(ref, root).exists():
             continue
         # None for a stale or absent verdict. A page with ink exemptions is `ruled`, not
         # `clean`, which is the no-exemptions clause.

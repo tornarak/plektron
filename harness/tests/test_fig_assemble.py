@@ -153,6 +153,39 @@ def test_a_clean_page_is_a_negative(tmp_path):
     assert F.negative_refs(tmp_path)["negative"] == ["1-021"]
 
 
+def test_a_picture_only_a_model_boxed_is_no_negative(tmp_path):
+    """The ink check masks `llm/fig/`'s boxes too, so such a page reads clean."""
+    write_scan(tmp_path, "1-021", size=(2824, 3897))
+    zn.save_zones("1-021", [{"label": "MainZone-P", "x0": 300, "y0": 600,
+                             "x1": 2100, "y1": 900}], tmp_path)
+    F.save_figs("1-021", [_box(G, 400, 1000, 2200, 2500)], tmp_path)
+    gt, llm = F.alto_for("1-021", tmp_path), F.alto_for("1-021", tmp_path, "llm/fig")
+    llm.parent.mkdir(parents=True)
+    gt.rename(llm)
+    zn.record_ink("1-021", {"ink_checked": True, "warnings": [],
+                            "uncovered": []}, tmp_path)
+    assert F.negative_refs(tmp_path) == {"negative": [], "unknown": []}
+    F.set_none("1-021", tmp_path)                # the editor: no picture here
+    zn.record_ink("1-021", {"ink_checked": True, "warnings": [],
+                            "uncovered": []}, tmp_path)
+    assert F.negative_refs(tmp_path)["negative"] == ["1-021"]
+
+
+def test_a_changed_picture_box_makes_the_ink_verdict_unknown(tmp_path):
+    """The check masks the page's figure boxes, so its answer hangs on them."""
+    write_scan(tmp_path, "1-021", size=(2824, 3897))
+    zn.save_zones("1-021", [{"label": "MainZone-P", "x0": 300, "y0": 600,
+                             "x1": 2100, "y1": 900}], tmp_path)
+    clean = {"ink_checked": True, "warnings": [], "uncovered": []}
+    zn.record_ink("1-021", clean, tmp_path)
+    assert zn.cached_ink("1-021", tmp_path)
+    F.save_figs("1-021", [_box(G, 400, 1000, 2200, 2500)], tmp_path)
+    assert zn.cached_ink("1-021", tmp_path) is None
+    zn.record_ink("1-021", clean, tmp_path)
+    F.alto_for("1-021", tmp_path).unlink()
+    assert zn.cached_ink("1-021", tmp_path) is None
+
+
 def test_an_exempt_page_is_never_a_negative(tmp_path):
     """The ink check never runs over a plate, so it witnesses nothing."""
     write_scan(tmp_path, "1-021", size=(2824, 3897))

@@ -871,14 +871,15 @@ def load_ink_exempt(root: Path = Path(".")) -> dict[str, list[dict]]:
 
 
 def ink_stamp(ref: str, root: Path = Path(".")) -> list[int]:
-    """The mtimes a cached ink verdict is valid for: this page's zones and the exemption
-    ledger, the two files that can change the answer.
+    """The mtimes a cached ink verdict is valid for: this page's zones, the exemption
+    ledger and the page's figure boxes, the three files that can change the answer.
 
     `mtime_ns`, not `mtime`: an integer compares exactly through JSON, and two saves a few
     milliseconds apart have to be distinguishable.
     """
+    from .figures import page_alto
     out = []
-    for p in (alto_for(ref, root), zone_dir(root) / INK_EXEMPT_JSON):
+    for p in (alto_for(ref, root), zone_dir(root) / INK_EXEMPT_JSON, page_alto(ref, root)):
         try:
             out.append(p.stat().st_mtime_ns)
         except OSError:
@@ -958,8 +959,8 @@ def _write_ink_cache(data: dict[str, dict], root: Path) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     doc = {"_about": ("Derived and disposable: the uncovered-ink verdict for each "
                       "page, cached because it is the one check that reads the "
-                      "raster. `stamp` is the mtime of the page's ALTO and of "
-                      "_ink_exempt.json; an entry whose stamp no longer matches is "
+                      "raster. `stamp` is the mtimes of the page's ALTO, of "
+                      "_ink_exempt.json and of its figure boxes; an entry whose stamp no longer matches is "
                       "unknown, not stale-but-usable. Delete this file freely — "
                       "keying refills it.")}
     doc.update({k: data[k] for k in sorted(data, key=parse_ref)})

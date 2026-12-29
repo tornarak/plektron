@@ -35,8 +35,8 @@ this one opens the raster and costs ~0.20 s, which over a 122-page itinerary is 
 of a minute before the table appears. But the editor **already runs the check** on every
 page it opens and every page it saves, and so does `harness zones check --ink` — the answer
 was being computed and thrown away. It now lands in `gt/zones/_ink_cache.json`
-(derived, gitignored), stamped with the mtimes of the page's ALTO and of
-`_ink_exempt.json`, the two files that can change it.
+(derived, gitignored), stamped with the mtimes of the page's ALTO, of
+`_ink_exempt.json` and of its figure boxes, the three files that can change it.
 
 Two properties follow, and the second is the point. An entry whose stamp no longer
 matches is **unknown, not stale-but-usable** — a verdict about the page as it was two
