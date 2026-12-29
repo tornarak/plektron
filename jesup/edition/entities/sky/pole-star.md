@@ -25,6 +25,7 @@
 | {Unp-e'n~er} | ckt | yes | | | |
 | polar star | en | yes | | model:claude-opus-5-6/reads | mz |
 | Motionless Star | en | yes | | model:claude-opus-5-6/reads | mz |
+| {ae_1lka'p-an~a'i} | kpy | yes | Koryak, “nailed star” | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

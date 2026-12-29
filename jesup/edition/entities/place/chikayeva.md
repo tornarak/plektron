@@ -12,11 +12,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Chikayeva | | yes | |
-| Chikayevo | | yes | |
-| {Chika'yeva} | ckt | yes | the borrowed name given back in Bogoras's notation |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Chikayeva | | yes | | | |
+| Chikayevo | | yes | | | |
+| {Chika'yeva} | ckt | yes | the borrowed name given back in Bogoras's notation | | |
+| Chikayloa | | yes | only on chukchi-2-094 | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

@@ -11,9 +11,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Olutora | | yes | almost always attributive — "the Olutora Koryak" |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Olutora | | yes | almost always attributive — "the Olutora Koryak" | | |
+| Alutora | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

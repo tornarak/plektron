@@ -16,9 +16,10 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Sredne-Kolymsk | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Sredne-Kolymsk | | yes | | | |
+| Kolymsk | | no | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

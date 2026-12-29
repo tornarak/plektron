@@ -14,6 +14,12 @@
 |---|---|---|---|
 | {chukchi-materials:Nomva'an} | ckt | yes | |
 
+## aliases: chukchi
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Omva'an} | ckt | yes | the same hero stops the ice of the same river in both books | model:claude-opus-5-6/reads | mz |
+
 ## gloss
 
 A river the book names in connection with a hero of the war tales, and does not place

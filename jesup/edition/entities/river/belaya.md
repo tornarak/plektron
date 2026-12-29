@@ -17,6 +17,7 @@
 | White River | | yes | | | |
 | Бѣла рѣка | ru | yes | | | |
 | White Rivers | en | yes | | model:claude-opus-5-6/reads | mz |
+| Бѣлая рѣка | ru | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

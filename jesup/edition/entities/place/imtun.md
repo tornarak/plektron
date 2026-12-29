@@ -12,10 +12,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {I'mtun} | ckt | yes | |
-| {I'mtuk} | ypk | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {I'mtun} | ckt | yes | | | |
+| {I'mtuk} | ypk | yes | | | |
+| {I'wtun} | ypk | yes | beside {Wute'en} on chukchi-2-129, as {I'mtun} is on chukchi-1-051 | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

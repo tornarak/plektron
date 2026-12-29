@@ -17,10 +17,15 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Orion | en | yes | |
-| {Rulte'nnin} | ckt | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Orion | en | yes | | | |
+| {Rulte'nnin} | ckt | yes | | | |
+| {Rul.te'yet} | kpy | yes | Koryak | model:claude-opus-5-6/reads | mz |
+| {Rul.te'yeli_n} | kpy | yes | Koryak | model:claude-opus-5-6/reads | mz |
+| {Yulta'yat} | kpy | yes | Koryak | model:claude-opus-5-6/reads | mz |
+| {Wol.va'ki_-r-imti'li_n} | kpy | yes | Koryak, “Crosswise-bow-carrier” | model:claude-opus-5-6/reads | mz |
+| {Ulveiyinitilae_1n} | kpy | yes | Koryak, from Jochelson | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

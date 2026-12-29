@@ -20,6 +20,7 @@
 | Nishne-Kolymsk | | yes | | | |
 | Нижнеколымск | ru | no | the modern spelling; not printed in the book | | |
 | {Umeke't-wui'wun} | ckt | yes | | model:claude-opus-5-6/reads | mz |
+| Dog Fortress | | yes | a name some documents give the town | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 
