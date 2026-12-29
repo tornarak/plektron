@@ -385,3 +385,48 @@ def test_a_string_twice_in_a_caption_is_refused(tmp_path):
     at = _captioned(tmp_path, "1-021", "Fig. 1. Teh sled and Teh dog.")
     row = {"line": at, "printed": "Teh", "corrected": "The"}
     assert "2 times" in misplaced(tmp_path, "misprint", row)
+
+
+def _linked(tmp_path, lines, printed, corrected, *aliases, lang="ckt"):
+    from harness.tests.test_entities import entry
+    from harness.validate import validate
+    ids = _page(tmp_path, [("MainZone-P", lines_at(lines))])
+    _rule(tmp_path, ids[0], printed=printed, corrected=corrected, by="ed")
+    for ident, form, auto in aliases:
+        entry(tmp_path, ident, aliases=[(form, auto, lang)])
+    doc, _ = gen.build("1-021", tmp_path)
+    page = tmp_path / "tei" / "chukchi-1-021.xml"
+    page.parent.mkdir(exist_ok=True)
+    page.write_text(doc, encoding="utf-8")
+    ctx = {"page_ref": "1-021", "root": str(tmp_path)}
+    assert not [e for e in validate(page, ctx).errors if "<name" in e or "<rs" in e]
+    return doc
+
+
+def test_a_corrected_name_links_to_its_entry(tmp_path):
+    """`Ceˊčin` for `Čeˊčin` (1-042): the reader is shown the correction, so it is a name."""
+    doc = _linked(tmp_path, ["in Perruˊner they live"], "Perruˊner", "Perruˊper",
+                  ("place:perruper", "Perruˊper", "yes"))
+    assert ('<corr resp="#gt"><name type="toponym" ref="place:perruper" resp="#mz">'
+            '<foreign xml:lang="ckt" resp="#mz">Perruˊper</foreign></name></corr>') in doc
+
+
+def test_a_corrected_english_name_links_too(tmp_path):
+    doc = _linked(tmp_path, ["on the Kolymna they live"], "Kolymna", "Kolyma",
+                  ("river:kolyma", "Kolyma", "yes"), lang="en")
+    assert ('<corr resp="#gt"><name type="hydronym" ref="river:kolyma" resp="#mz">Kolyma'
+            '</name></corr>') in doc
+
+
+def test_part_of_a_longer_name_put_right_is_not_the_shorter_one(tmp_path):
+    """`Kolymna Bay` is not on the river."""
+    doc = _linked(tmp_path, ["on Kolymna Bay they live"], "Kolymna", "Kolyma",
+                  ("river:kolyma", "Kolyma", "yes"), ("water:kolyma-bay", "Kolyma Bay", "yes"),
+                  lang="en")
+    assert "river:kolyma" not in doc
+
+
+def test_a_corrected_name_does_not_spend_a_second_link_on_a_page(tmp_path):
+    doc = _linked(tmp_path, ["the Kolyma and the Kolymna"], "Kolymna", "Kolyma",
+                  ("river:kolyma", "Kolyma", "once"), lang="en")
+    assert doc.count("river:kolyma") == 1

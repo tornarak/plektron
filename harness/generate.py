@@ -1129,6 +1129,16 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     return tier1, links, candidates
 
 
+def _names_in(text: str, start: int, end: int, ents: dict, autos: dict,
+              once: set[str]) -> list[tuple]:
+    """The links a rule sets on the names standing whole between two places of a text. Read
+    in all of it, so part of a longer name is not the shorter one."""
+    from .entities import link_owner, link_tags, match, rank_of, rule_links
+    here = [h for h in match(text, ents) if start <= h["start"] and h["end"] <= end]
+    return [(h["start"], h["end"], *link_tags(link_owner(h, autos), resp=rank_of([h])))
+            for h in rule_links(here, autos, once)]
+
+
 def _asks(hit: dict) -> str:
     """Why a rule may not say which entry a candidate names, or `""` where it only waits for
     the entry to be approved."""
@@ -1225,13 +1235,15 @@ def _line_marks(lines: list[int], offsets: list[int], margins: dict, checked: fr
 
 def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                   by_index: dict[int, dict], page_errata: dict, others: list,
-                  lang_of, references=lambda _: []) -> tuple[list, list, dict]:
+                  lang_of, references=lambda _: [], names=lambda *_: []
+                  ) -> tuple[list, list, dict]:
     """The `<choice>` each `rulings/misprint` row sets over its printed string:
     `(spans, the key each applies, {key: why refused})`.
 
     **The print stays, in `<sic>`, and keeps every span the rule set inside it.** The
-    correction is the row's, at its rank, and a cross-reference it sets right is marked in
-    it too (`references`, asked of the block as corrected): a link follows the correction.
+    correction is the row's, at its rank, and a cross-reference or a name it sets right is
+    marked in it too (`references`, `names`, asked of the block as corrected): a link
+    follows the correction.
     Refused where the string touches a Tier-1
     form, unless the editor corrects that one word whole (`rulings.corrects_native`); where
     it does not stand exactly once on its line; or where a span the rule set crosses its
@@ -1272,19 +1284,19 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                 continue
             applied.append(key)
             to = s + len(e.corrected)
-            corr = _emit(e.corrected, [
-                (a - s, b - s, *tags)
-                for a, b, *tags in references(full[:s] + e.corrected + full[end:])
-                if s <= a and b <= to], "")
-            if tier1:
-                lang = lang_of(e.word, idx)
-                word, ending = corr[:len(e.word)], corr[len(e.word):]
-                if lang is None:
-                    # An unruled word, asked about as any other is (`_tier1_spans`).
-                    corr = f"<foreign>{word}</foreign>{ending}"
-                elif lang[0] != rulings.NOT_FOREIGN:
-                    corr = (f'<foreign xml:lang="{lang[0]}" resp="{lang[1]}">{word}'
-                            f"</foreign>{ending}")
+            whole = full[:s] + e.corrected + full[end:]
+            # A name's link goes round the word it is, and the correction may stand in one.
+            marks = [] if any(o[0] <= s and end <= o[1] and o[:2] != (s, end)
+                              and "ref=" in o[2] for o in others) else names(whole, s, to)
+            if tier1 and (lang := lang_of(e.word, idx)) is None:
+                # An unruled word, asked about as any other is (`_tier1_spans`).
+                marks.append((s, s + len(e.word), "<foreign>", "</foreign>"))
+            elif tier1 and lang[0] != rulings.NOT_FOREIGN:
+                marks.append((s, s + len(e.word), f'<foreign xml:lang="{lang[0]}" '
+                              f'resp="{lang[1]}">', "</foreign>"))
+            corr = _emit(e.corrected, [(a - s, b - s, *tags)
+                                       for a, b, *tags in [*marks, *references(whole)]
+                                       if s <= a and b <= to], "")
             spans.append((s, end, "<choice><sic>",
                           f'</sic><corr resp="{e.rank}">{corr}</corr></choice>'))
     return spans, applied, refused
@@ -1576,8 +1588,9 @@ def build(ref: str, root: Path = Path("."),
         rest = (heads or []) + spans + links + references(full)
         # First in the list, so a correction over exactly a link contains it (`_emit`
         # keeps list order among spans of one extent).
-        fixes, done, refused = _errata_spans(rows, offsets, by_index,
-                                             page_errata, rest, lang_of, references)
+        fixes, done, refused = _errata_spans(
+            rows, offsets, by_index, page_errata, rest, lang_of, references,
+            lambda text, s, to: _names_in(text, s, to, ents, autos, once))
         rep["errata"] += len(done)
         if consulted is not None:
             consulted.errata.update(done)
