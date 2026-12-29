@@ -431,3 +431,17 @@ def test_a_corrected_name_does_not_spend_a_second_link_on_a_page(tmp_path):
     doc = _linked(tmp_path, ["the Kolyma and the Kolymna"], "Kolymna", "Kolyma",
                   ("river:kolyma", "Kolyma", "once"), lang="en")
     assert doc.count("river:kolyma") == 1
+
+
+def test_a_name_in_the_print_of_a_misprint_is_no_link(tmp_path):
+    """`чуванцами` for `чукчами` (*Materials*, 1-041) says nothing of the Chuvantzy."""
+    doc = _linked(tmp_path, ["on the Anadyr they live"], "Anadyr", "Kolyma",
+                  ("river:kolyma", "Kolyma", "yes"), ("river:anadyr", "Anadyr", "yes"), lang="en")
+    assert "<sic>Anadyr</sic>" in doc and doc.count("river:kolyma") == 1
+
+
+def test_the_pages_one_link_is_the_corrections(tmp_path):
+    """`N. Dyachkoff` for `G. Dyachkoff` (2-014): the print took it."""
+    doc = _linked(tmp_path, ["and N. Kolyma"], "N. Kolyma", "G. Kolyma",
+                  ("river:kolyma", "Kolyma", "once"), lang="en")
+    assert "<sic>N. Kolyma</sic>" in doc and doc.count("river:kolyma") == 1

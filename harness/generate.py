@@ -1008,7 +1008,8 @@ def _cited_owner(h: dict, full: str, sigla: list[dict], store: dict,
 
 def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
                   sigla: list[dict], store: dict, pats: Patterns, once: set[str],
-                  ruled=None, verdicts: dict | None = None
+                  ruled=None, verdicts: dict | None = None,
+                  misprints: list[tuple[int, int]] | None = None
                   ) -> tuple[list[tuple], list[tuple], list[dict]]:
     """Trigger hits over the block: the ones a rule may link, and the ones it may not.
 
@@ -1043,6 +1044,9 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     nothing else. Its extent is the question no rule can answer, and a ruling
     naming an entry there is refused, the hit left asking. `verdicts` collects
     each ruling's key: `None` applied, else why not.
+
+    **A name wholly inside a misprint's print is no link** (`misprints`, their extents): the
+    reader is shown the correction, and that is what links (`_errata_spans`).
     """
     from .entities import link_owner, link_tags, match, rank_of, rule_links
 
@@ -1054,7 +1058,8 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
     hits = [h if h.get("core", (h["start"],))[0] == h["start"]
             or not any(s[0] < h["core"][0] and h["start"] < s[1] for s in taken)
             else dict(h, start=h["core"][0], text=full[h["core"][0]:h["end"]])
-            for h in match(full, ents)]
+            for h in match(full, ents)
+            if not any(a <= h["start"] and h["end"] <= b for a, b in misprints or ())]
     # A citation resolves a contested surname before the card does, and is left out of
     # `rule_links` so it does not spend the card's one link: `Boas, p. 569` is the book,
     # and the bare `Boas` two lines on still gets the card.
@@ -1240,7 +1245,8 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
     """The `<choice>` each `rulings/misprint` row sets over its printed string:
     `(spans, the key each applies, {key: why refused})`.
 
-    **The print stays, in `<sic>`, and keeps every span the rule set inside it.** The
+    **The print stays, in `<sic>`, and keeps every span the rule set inside it**, but for
+    a name's link, which is the correction's (`_entity_spans`). The
     correction is the row's, at its rank, and a cross-reference or a name it sets right is
     marked in it too (`references`, `names`, asked of the block as corrected): a link
     follows the correction.
@@ -1556,9 +1562,14 @@ def build(ref: str, root: Path = Path("."),
             o = page_occurrences.get(key)
             return (key, o) if o is not None else None
 
+        misprints = [(at + text.index(p), at + text.index(p) + len(p))
+                     for (ln, text), at in zip(rows, offsets, strict=True)
+                     for _, line, p in page_errata
+                     if by_index[ln].get("line_id") == line and text.count(p) == 1]
         verdicts: dict = {}
         spans, links, cands = _entity_spans(full, spans, ents, autos,
-                                            sigla, store, pats, once, ruled, verdicts)
+                                            sigla, store, pats, once, ruled, verdicts,
+                                            misprints)
         for c in cands:
             i = bisect.bisect_right(offsets, c["start"]) - 1
             c["line"] = by_index[rows[i][0]].get("line_id") or f"#{rows[i][0]}"

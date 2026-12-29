@@ -262,6 +262,8 @@ and takes a printed line break for a space.
 - **A native spelling links by enclosing the form**, never by reaching into it: where the
   two coincide, or the spelling holds the whole form with plain words round it (`Kuluˊči Bay`).
   One that covers part of a form is a question.
+- **A misprinted name links in its correction**, which is what a reader is shown, and nothing
+  inside the print does: «чуванцами» for «чукчами» says nothing of the Chuvantzy.
 
 ```xml
 <name type="toponym" ref="place:anadyr" resp="#mz"><foreign xml:lang="ckt" resp="#mz"><seg resp="#gt">Veᵋñ</seg></foreign></name>
