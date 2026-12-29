@@ -1605,9 +1605,12 @@ def build(ref: str, root: Path = Path("."),
             start = h.get("core", (h["start"],))[0]
             i = bisect.bisect_right(offsets, start) - 1
             line = by_index[rows[i][0]].get("line_id") or f"#{rows[i][0]}"
-            key = (ref, line, rulings.occurrence_form(full[start:h["end"]]))
-            o = page_occurrences.get(key)
-            return (key, o) if o is not None else None
+            form = full[start:h["end"]]
+            for key in ((ref, line, rulings.nth_form(form, full[offsets[i]:start])),
+                        (ref, line, rulings.occurrence_form(form))):
+                if (o := page_occurrences.get(key)) is not None:
+                    return key, o
+            return None
 
         misprints = [(at + text.index(p), at + text.index(p) + len(p))
                      for (ln, text), at in zip(rows, offsets, strict=True)

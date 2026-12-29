@@ -179,6 +179,7 @@ class Place(NamedTuple):
     words: str                      # the whole words they stand in
     onto: str                       # the page they run over onto, `""` where they do not
     on_line: str                    # as much of them, and what follows, as is on that line
+    above: str = ""                 # what that line prints before them
 
 
 def letters(text: str) -> str:
@@ -269,13 +270,15 @@ def find(root: Path, ref: str, quote: str, before: str = "", after: str = "",
                 if best is None or like > best[0]:
                     best = like, p, i, j
                     row, end = (p["at"][bisect_right(lines, k)] for k in (i, j - 1))
-                    line = " ".join(p["words"][i:lines[bisect_right(lines, i)]])
+                    n = bisect_right(lines, i)
+                    line = " ".join(p["words"][i:lines[n]])
+                    above = " ".join(p["words"][lines[n - 1] if n else 0:i])
             at = text.find(want, at + 1)
     if best is None:
         return None
     _, p, i, j = best
     return Place(ref, _line_id(root, ref, row[1]), row[1], " ".join(p["words"][i:j]),
-                 end[0] if end[0] != ref else "", line)
+                 end[0] if end[0] != ref else "", line, above)
 
 
 def lost(root: Path, issue: dict, book: Book | None = None) -> bool:
@@ -509,6 +512,7 @@ def _misreading(root: Path, x: dict, reads: str, by: str, commit: bool) -> set[s
 def _name_in(root: Path, x: dict, names: list[dict]) -> tuple[Place, str]:
     """Where the one name that links stands in the words chosen, and the name: a ruling is of
     a name, and the words are often wider."""
+    from .rulings import nth_form
     quote = x["quote"]
     if len(names) != 1:
         raise IssueError(f"{quote!r} links nothing" if not names else
@@ -519,6 +523,8 @@ def _name_in(root: Path, x: dict, names: list[dict]) -> tuple[Place, str]:
     at = find(root, x["ref"], name, f"{x['before']} {quote[:start]}", f"{quote[end:]} {x['after']}")
     if at is None:
         raise IssueError(f"{x['ref']} no longer says {name!r}: look at it again")
+    if f"{at.above} {at.on_line}".count(name) > 1:
+        name = nth_form(name, at.above)     # the others on the line are not this one
     return at, name
 
 

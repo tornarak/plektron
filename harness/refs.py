@@ -25,6 +25,9 @@ FILE_REF_RE = re.compile(r"(?:^|-)(\d+-\d+)$")
 #: The ref inside a line's `@ID` (`mz_1-048_l12`).
 LINE_REF_RE = re.compile(r"(?<!\d)\d-\d{3}(?!\d)")
 
+#: Which of the copies of a name one line prints is meant: `Cape Alutorsky#1` (`1-359`).
+NTH = re.compile(r"#[1-9]\d*$")
+
 # **Where a folio may be printed, in the order it is looked for**, most trusted first:
 #
 #   RunningTitleZone  the ordinary page: the folio bare beside the head.

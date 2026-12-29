@@ -221,6 +221,12 @@ def occurrence_form(text: str) -> str:
     return unicodedata.normalize("NFD", " ".join(text.split()))
 
 
+def nth_form(form: str, before: str) -> str:
+    """`form` as a row of this one copy names it, `before` being what its line prints first."""
+    form = occurrence_form(form)
+    return f"{form}#{occurrence_form(before).count(form) + 1}"
+
+
 def occurrences(root: Path = Path(".")) -> dict[tuple[str, str, str], Occurrence]:
     """`{(ref, line @ID, form): Occurrence}` from `rulings/entity_link`. A form that
     starts on one line and runs onto the next is keyed by the line it starts on."""

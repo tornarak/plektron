@@ -286,6 +286,18 @@ def test_another_entrys_name_is_sent_here_on_its_line_alone(heard):
         heard / "tei" / "chukchi-1-022.xml").read_text(encoding="utf-8")
 
 
+def test_of_a_name_its_line_prints_twice_the_one_chosen_is_sent(heard):
+    """`Cape Alutorsky; and the real Cape Alutorsky` (1-359)."""
+    stores(heard, "1-022", [("MainZone-P", lines_at(["A man heard; the real man heard, too."]))])
+    generate("1-022", heard)
+    I.file(heard, "words", "1-022", "the first", "ed", quote="A man heard", after="the real",
+           reads="event:thaw", kind="link")
+    I.accept(heard, 1, "ed", here=True)
+    got = (heard / "tei/chukchi-1-022.xml").read_text(encoding="utf-8")
+    assert '<rs ref="event:thaw" resp="#gt">man heard</rs>; the real <rs ref="event:hearing"' in got
+    assert [r["form"] for r in db.stored(heard, "entity_link")] == ["man heard#1"]
+
+
 def test_the_one_name_in_wider_words_may_be_sent_there_alone(heard):
     """`settled at Cape Olutorsky`: a spelling of nothing, with a name in it."""
     filed(heard, "and the man heard it", reads="event:thaw", kind="link")

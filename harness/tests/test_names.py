@@ -142,6 +142,14 @@ def test_every_ruling_on_a_place_can_be_named_on_its_line(root):
     assert bad == []
 
 
+def test_a_name_may_say_which_copy_on_its_line_it_is():
+    line, native = "mz_1-359_l77", nfd("Čauˊču#2")
+    assert on_line(CHUKCHEE, "1-359", line, "{Cape Alutorsky#1}") == "Cape Alutorsky#1"
+    assert key_of(native, CHUKCHEE) == key_of(nfd("Čauˊču"), CHUKCHEE) + "#2"
+    with pytest.raises(Unnamed):
+        on_line(CHUKCHEE, "1-359", line, "{Cape Nowhere#1}")
+
+
 # ------------------------------------------------------------------ prose
 
 LINES = ["the word Kuluˊči and Kereˊtkun’s net", "with ñ, by Nordenskiöld"]

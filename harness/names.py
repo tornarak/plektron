@@ -37,7 +37,7 @@ from . import keying, layout
 from .detectors import EDGE_PUNCT
 from .kept import gathered
 from .marks import MARK_TOKENS, form_from_key, handle_key, handle_table, reduction
-from .refs import norm_ref
+from .refs import NTH, norm_ref
 
 #: Russian prose, the letters dropped in 1918 included.
 _RU = "абвгдежзиклмнопрстуфхцчшщъыьэюяіѣѳѵ"
@@ -152,7 +152,15 @@ def ordinary(text: str, root: Path) -> bool:
 def key_of(form: str, root: Path) -> str:
     """The name of a form: its key, or itself where it is ordinary letters no key spells
     (`don’t`). `""` where it can have none."""
-    return _script(root).key(_nfd(form))
+    form, nth = _nth(_nfd(form))
+    key = _script(root).key(form)
+    return key and key + nth
+
+
+def _nth(name: str) -> tuple[str, str]:
+    """A name, and which copy of it on its line is meant (`refs.NTH`)."""
+    at = NTH.search(name)
+    return (name[:at.start()], at[0]) if at else (name, "")
 
 
 def _names(form: str, root: Path) -> set[str]:
@@ -352,9 +360,9 @@ def on_line(root: Path, ref: str, line: str, name: str, printed: bool = False) -
     `fig:` (`fig:2-030/002`, or `fig:002` on a page in hand). A run of words may go on past the line. `printed` reads a corrected word as the
     print has it."""
     from .text import book
-    b, whole = book(root), _unbraced(name)
+    b, (whole, nth) = book(root), _nth(_unbraced(name))
     # One no key spells (`kin-ĭ-g’un`) is typed whole, and only as this line prints it.
-    name = whole if whole and not key_of(whole, root) else _bare(name, root)
+    name = whole if whole and not key_of(whole, root) else _bare(whole, root)
     ref = norm_ref(ref.removeprefix(layout.stem(root) + "-"))
     if line.startswith("fig:"):
         cap = b.captions(ref).get(line.removeprefix("fig:").rpartition("/")[2])
@@ -376,7 +384,7 @@ def on_line(root: Path, ref: str, line: str, name: str, printed: bool = False) -
                  if name in _names(f, root)}
     else:
         forms = {f for i in here for f in _match(texts, i, parts, root)}
-    return _one(name, forms, f"on {ref} {line}")
+    return _one(name, forms, f"on {ref} {line}") + nth
 
 
 def anywhere(root: Path, name: str) -> str:

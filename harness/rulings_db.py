@@ -108,7 +108,8 @@ inside a longer native name. `form` is as the page sets it, on the line it start
 `entity` is the entry the occurrence names, or `none`. An entry links at the row's rank
 (`#llm` proposed, `#gt` ratified); `none` leaves the word bare. A form inside a longer
 native name takes `none` only. With `line` blank the row is for the whole book, and says of a
-name no entry has that it needs none."""),
+name no entry has that it needs none. A name its line prints twice is ruled for one of them as
+`NAME#1` or `NAME#2`."""),
     "misprint": Table(("line", "printed"), ("corrected",), """\
 # The source's own errors, corrected
 

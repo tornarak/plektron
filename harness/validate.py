@@ -899,10 +899,10 @@ def _rule_entities(root, q, ctx, r: Report, store: dict, idx: dict):
     # names no page, which leaves those links checked for resolution only.
     occurrence_rows = None
     if ctx and ctx.get("page_ref"):
-        from .refs import norm_ref
+        from .refs import NTH, norm_ref
         from .rulings import occurrence_form, occurrences
         page = norm_ref(ctx["page_ref"])
-        occurrence_rows = {(f, o.entity, o.rank) for (rf, _, f), o in occurrences(
+        occurrence_rows = {(NTH.sub("", f), o.entity, o.rank) for (rf, _, f), o in occurrences(
             Path(ctx.get("root") or ".")).items() if rf == page}
     # The `once` forms this page has already spent its rule-link on. This checks the *count*
     # (two `#mz` links on one form), not that the link sits on the first occurrence.
