@@ -28,6 +28,7 @@ in the project environment: `uv run python tools/entity_images.py`.
 
     tools/entity_images.py               report: what would change, and why
     tools/entity_images.py --commit      write the ledger
+    tools/entity_images.py --only taxon:ursus   of these entries alone
     tools/entity_images.py --keep        fetch the EPUB's copies of what the ledger names
 """
 from __future__ import annotations
@@ -227,6 +228,17 @@ def sweep(store: dict, prior: dict, items: dict, info: dict,
     return new, rows
 
 
+def merged(new: dict, prior: dict, some: list[dict], store: dict, others: list[dict]) -> dict:
+    """The ledger after a run over `some` entries of the store: their rows are `new`'s and
+    every other is as it was, but for a file nothing shows any more."""
+    asked = {pictures.qid(r) for r in some}
+    p18 = {**{q: f for q, f in prior["p18"].items() if q not in asked}, **new["p18"]}
+    shown = {*p18.values(), *(r["image"][8:] for r in [*store.values(), *others]
+                              if r["image"].startswith("commons:"))}
+    files = {**prior["files"], **new["files"]}
+    return {"p18": p18, "files": {f: row for f, row in files.items() if f in shown}}
+
+
 def _fetch(url: str):
     """One picture, paced, under a client name that says nothing of whose it is."""
     import requests
@@ -276,6 +288,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="write edition/entity-images.json")
     ap.add_argument("--keep", action="store_true",
                     help="fetch the copies an EPUB is made with, and nothing else")
+    ap.add_argument("--only", action="append", metavar="ENTRY", default=[],
+                    help="ask about this entry, and leave the rest of the ledger as it is; "
+                         "repeatable")
     a = ap.parse_args(argv)
     if a.keep:
         got, failed = keep(a.root)
@@ -283,10 +298,14 @@ def main(argv: list[str] | None = None) -> int:
               *failed, sep="\n")
         return 1 if failed else 0
 
-    store = load(a.root)
+    whole = store = load(a.root)
+    if gone := [i for i in a.only if i not in whole]:
+        ap.error(f"no such entry: {', '.join(gone)}")
     prior = pictures.load(a.root)
     today = datetime.date.today().isoformat()
-    others = pictures.elsewhere(a.root)
+    everywhere = others = pictures.elsewhere(a.root)
+    if a.only:
+        store, others = {i: whole[i] for i in a.only}, []
     qids = sorted({pictures.qid(r) for r in store.values()
                    if r["class"] in pictures.IMAGE_CLASSES
                    and not r["image"] and pictures.qid(r)})
@@ -301,6 +320,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  {len(keys)} files on Commons …", file=sys.stderr)
     info = imageinfo(sorted(keys), today)
     new, rows = sweep(store, prior, items, info, others)
+    if a.only:
+        new = merged(new, prior, list(store.values()), whole, everywhere)
 
     for r in rows:
         if r["mark"] == " " and not r["note"]:

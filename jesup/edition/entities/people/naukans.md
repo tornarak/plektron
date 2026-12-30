@@ -8,6 +8,8 @@
 - geo: place:uelen
 - link: wikipedia:Naukan_people
 - link: wikidata:Q4833495
+- image: commons:Наукан 1927.jpg
+- image-caption: Naukan, their village, in 1927.
 
 ## aliases
 

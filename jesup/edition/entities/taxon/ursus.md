@@ -5,6 +5,8 @@
 - part-of: taxon:carnivora
 - link: wikidata:Q243359
 - link: wikipedia:Ursus_(mammal)
+- image: commons:Mama bear with sockeye pink salmon catch at Kamchatka in Russia's Far East on a sunny morning (53166909975).jpg
+- image-caption: A brown bear on Kamchatka.
 
 ## aliases
 

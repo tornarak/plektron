@@ -446,3 +446,22 @@ def test_a_kept_files_path_stays_inside_the_workspace():
 ])
 def test_commons_author_is_said_as_a_name(said, credit):
     assert pictures.author(said) == credit
+
+
+def test_a_run_over_some_entries_leaves_the_rows_of_the_rest():
+    from tools.entity_images import merged
+    rec = lambda i, q="", image="": {"id": i, "class": "taxon", "image": image,
+                                     "links": [f"wikidata:{q}"] if q else []}
+    row = lambda s: {"sha1": s}
+    prior = {"p18": {"Q1": "Black.jpg", "Q2": "Fox.jpg", "Q3": "Shared.jpg"},
+             "files": {"Black.jpg": row("b"), "Fox.jpg": row("f"), "Shared.jpg": row("s")}}
+    store = {r["id"]: r for r in (rec("taxon:bear", "Q1", "commons:Brown.jpg"),
+                                  rec("taxon:fox", "Q2"), rec("taxon:hare", "Q3"),
+                                  rec("taxon:new", "Q4"))}
+    asked = {"p18": {}, "files": {"Brown.jpg": row("n")}}
+    got = merged(asked, prior, [store["taxon:bear"]], store, [])
+    assert got["p18"] == {"Q2": "Fox.jpg", "Q3": "Shared.jpg"}
+    assert set(got["files"]) == {"Brown.jpg", "Fox.jpg", "Shared.jpg"}      # nobody shows Black
+    kept = merged({"p18": {}, "files": {}}, prior, [store["taxon:bear"]], store,
+                  [{"id": "ed:note", "image": "commons:Black.jpg"}])
+    assert "Black.jpg" in kept["files"]

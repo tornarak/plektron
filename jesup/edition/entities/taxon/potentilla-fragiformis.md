@@ -4,6 +4,7 @@
 - review: ed
 - part-of: taxon:plantae
 - link: wikidata:Q6083582
+- image: none
 
 ## aliases
 

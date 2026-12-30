@@ -5,6 +5,8 @@
 - part-of: taxon:mammalia
 - link: wikidata:Q22724
 - link: wikipedia:Ovis
+- image: commons:Ovis nivicola 258067468 (cropped and zoomed).jpg
+- image-caption: A snow sheep.
 
 ## aliases
 

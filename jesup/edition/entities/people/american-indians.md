@@ -4,6 +4,8 @@
 - review: ed
 - link: wikidata:Q36747
 - link: wikipedia:Indigenous_peoples_of_the_Americas
+- image: commons:Edward Sheriff Curtis, 1914 – Arrivée en canot pour fêter un mariage Kwakiutl.jpg
+- image-caption: Kwakiutl of British Columbia arriving by canoe for a wedding, 1914.
 
 ## aliases
 

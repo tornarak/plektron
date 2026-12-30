@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import shutil
+import unicodedata
 
 import pytest
 
@@ -170,6 +171,16 @@ def test_the_web_view_writes_keys(root):
     p = root / "edition/entities/place/uelen.md"
     assert "— {Uwe'len}\n" in p.read_text() and "| {Uwe'len} | | no | |" in p.read_text()
     assert "- by: ed\n- review: ed\n" in p.read_text(), "the editor's own needs no approval"
+
+
+def test_a_pictures_file_is_named_as_it_is_and_its_caption_is_text(root, capsys):
+    """A title on Commons is somebody else's: `Arrivée en canot.jpg`."""
+    def said(image: str, caption: str) -> str:
+        entry(root, "people:x", extra=f"- image: commons:{image}\n- image-caption: {caption}\n")
+        run(root, "entity", "check", "--json")
+        return nfd(capsys.readouterr().out.encode().decode())
+    assert "is typed" not in said("Arrivée en canot.jpg", "By canoe.")
+    assert "Arrivée is typed" in unicodedata.normalize("NFC", said("Boat.jpg", "Arrivée."))
 
 
 @pytest.mark.parametrize("group", ["entity", "annotation"])

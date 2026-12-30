@@ -2511,6 +2511,9 @@ free use", which a caption naming the author and linking the licence is known to
 refused file is reported and left off. `entity check` tests every row by the same pattern, so
 it catches a row edited by hand and nothing more.
 
+**`--only taxon:ursus`**, as often as wanted, asks about those entries and leaves the rest of the
+ledger as it is; without it every entry is asked about again.
+
 **A failed lookup keeps the row it had**: `+` new, `~` changed, `-` dropped, `=` unchanged, `!`
 failed. What no check here can see is a file changed on Commons since the last run.
 

@@ -742,10 +742,12 @@ def read(text: str, root: Path, store: str, where: str = "") -> str:
 
 def loose(text: str, root: Path, store: str, where: str = "") -> list[str]:
     """What a hand-edited file may not hold outside braces, by line: a rare form, and a key.
-    A word a book prints and no key spells (`séance`) stands as printed."""
+    A word a book prints and no key spells (`séance`) stands as printed; so does the title of
+    a picture's file."""
     home = _once(layout.store_text, root, store)
     return [f"{where}:{i}: {why}"
             for i, line in enumerate(_nfd(text).split("\n"), 1)
+            if not line.startswith("- image: ")
             for typed in (_NAME.sub("\0", line),)
             for why in (*(() if typed.isascii() else _typed_in(typed, home)),
                         *_bare_keys(typed, home, ""))]

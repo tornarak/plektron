@@ -5,6 +5,8 @@
 - part-of: taxon:mammalia
 - link: wikidata:Q10850
 - link: wikipedia:Rodent
+- image: commons:Myodes rutilus 129175593.jpg
+- image-caption: A northern red-backed vole.
 
 ## aliases
 
