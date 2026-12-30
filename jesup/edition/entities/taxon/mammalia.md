@@ -18,4 +18,4 @@
 
 ## gloss
 
-A rank the corpus never prints, carrying one English form that names no clade.
+The mammals. The book itself never uses the rank.

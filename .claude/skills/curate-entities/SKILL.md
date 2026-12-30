@@ -97,7 +97,9 @@ and `entity open` lists what the entries still lack.
   find them all.
 - **A group above a species earns an entry** only where it holds two or more entries, or the
   book names the group itself (`Gadi`, "various species of Gadi", chukchi-1-191).
-- **A paragraph opening `**Open:`** is a decision the editor still owes, and is the one thing a
-  gloss may say about the work rather than the thing. Otherwise it is for a reader: no
-  history of the entry, no command, no reason for a ruling the reader never sees. What a
+- **A gloss is for a reader, whole** (the editor, 2026-12-30): what the thing is and what the
+  book says of it. No history of the entry, no command, nothing of where it is filed, what has
+  an entry or a link and what has none, or how its map was framed. That a point or an
+  identification is uncertain is said plainly, as of the place. A decision the editor still
+  owes is an issue on the entry (`issue new place:SLUG`), never a paragraph of it. What a
   reader would trip on, such as a lichen filed under no kingdom, is said and not explained.

@@ -20,9 +20,8 @@
 
 ## gloss
 
-The racial type, never the Caucasus: all three occurrences stand for Europeans in
-general, and the book has no occasion to mention the mountains or the peoples who
-live in them.
+The racial type, and not the peoples of the Caucasus, whom the book never mentions: all
+three occurrences stand for Europeans in general.
 
 Bogoras uses it as his baseline of comparison in chapter II, and each time to
 narrow a difference his readers would have assumed — Chukchee eyes are straight
@@ -31,5 +30,4 @@ it to a different use, reaching for the scarcity of "blood really Russian and
 Caucasian" to explain why marriages between Russians and Chukchee on the Kolyma
 are childless.
 
-What the category is worth, and what this edition does and does not claim by
-recording it, is [[people:physical-anthropology]].
+On what the category is worth, see [[people:physical-anthropology]].

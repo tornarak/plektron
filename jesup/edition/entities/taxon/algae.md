@@ -23,4 +23,4 @@
 share no common ancestor to the exclusion of land plants, and the brown algae are
 not close to either of the others.
 
-The page says "several kinds" and names none, so no species hangs from this.
+The page says "several kinds" and names none.

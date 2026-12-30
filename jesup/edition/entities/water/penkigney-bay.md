@@ -26,6 +26,6 @@
 chukchi-1-044, where Bogdanovitch reports "good grass on the mountain-slopes around
 Konyam Bay".
 
-"Konyam Bay" is **[[person:nordenskiold]]'s own rendering**, given to the bay
-during the *Vega*'s passage and carried into English from there — which is why
-it appears on no Russian map and why the gazetteers are silent on it.
+"Konyam Bay" is **[[person:nordenskiold]]'s own rendering**, given to the bay during the
+*Vega*'s passage and carried into English from there — which is why it appears on no
+Russian map.

@@ -25,7 +25,7 @@
 
 ## gloss
 
-Chegitun, one of the Chukotsky District's abolished villages: its people were
-moved to [[place:inchoun]], by 1957 at the earliest. The district's list gives its
-Yupik name as Sahtuq, Bogoras's {C^a'xtuk}. Not located on the atlas: no source here
-gives its position.
+Chegitun, one of the Chukotsky District's abolished villages: its people were moved to
+[[place:inchoun]], by 1957 at the earliest. The district's list gives its Yupik name as
+Sahtuq, Bogoras's {C^a'xtuk}. It is not on the map, since its exact position is
+uncertain.

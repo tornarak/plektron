@@ -17,6 +17,4 @@
 
 ## gloss
 
-A root, with [[taxon:plantae]] and [[taxon:fungi]]. **None of the three is printed
-anywhere in the book**, and neither is any rank between them and the genera. They are here to give the species and genera a shape, under
-names a reader recognizes.
+The animals. The book itself never uses the rank.

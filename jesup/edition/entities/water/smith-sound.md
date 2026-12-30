@@ -19,5 +19,6 @@
 
 ## gloss
 
-Greenland. Comparative only: the Eskimo of Smith Sound are
-[[source:kroeber-1899]]'s, cited at chukchi-1-358 against a Chukchee ivory carving.
+In Greenland. The Eskimo of Smith Sound come into the book by way of
+[[source:kroeber-1899]], cited at chukchi-1-358 for comparison with a Chukchee ivory
+carving.

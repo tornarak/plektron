@@ -27,6 +27,5 @@
 The river chukchi-1-359’s footnote 1 calls the proper Хатырка, east of
 [[place:khatyrka]]. {Hati_'ykan} and {Hati_'rkan} are its Kerek names.
 
-**The river and the village share a name and are two entries**, which is the
-footnote’s own point: the Russians apply Хатырка to both. The village's point is
-at the mouth.
+The Russians call the village, [[place:khatyrka]], by the same name, as the footnote
+says.

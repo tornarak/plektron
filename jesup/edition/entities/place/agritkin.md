@@ -19,4 +19,4 @@
 ## gloss
 
 Bogoras gives {A'g.ri_tki_n} as the name of the town on the spit; modern charts call it
-"Mechigmen".
+"Megchigmen".

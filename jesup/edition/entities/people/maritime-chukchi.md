@@ -77,14 +77,20 @@ Pacific coast “between the mouth of the [[river:anadyr]] and Indian Point”
 same page that the material life of the two coastal peoples is largely one
 subject, which is why his account treats them together.
 
-**Membership is read off the gazetteer's Chukchee blocks, chukchi-1-048 to chukchi-1-053, not off
-the names**: several of the villages here carry Eskimo names in a stretch Bogoras
-assigns to the Chukchee.
+The villages named here are those Bogoras's list gives to the Chukchee (chukchi-1-048 to
+chukchi-1-053). Several carry Eskimo names.
 
-**Two are named here and by a Yupik division both**, because Bogoras says so:
-[[place:tkachen]] is "Chukchee and {Ai'wan}, half and half", and of
-[[place:uelen]] "half of the people are Chukchee, and half {No_'o_kali_t} Eskimo".
+**Two are shared with the Yupik**: [[place:tkachen]] is "Chukchee and {Ai'wan}, half and
+half", and of [[place:uelen]] "half of the people are Chukchee, and half {No_'o_kali_t}
+Eskimo".
 
-**Villages with no entry yet:** {Ala'yon}, {Ilhi'nin}, {C^e'win}, {I'e_1c^en}, {Iqa:'lurun}, {Ne'te-ke'n~ic^vun}, {Nat-e_nmi_ta'hi_n}, {Imi_'le_}, {Ma:'e_1mi-pi'lhi_n}, {Te'pqa:n}, {Palo'nnan}, {Velka:'l-ti_nu'p}, {Ne's*qa_qa:i}, {Irg.ue_1nnu'p}, {Yi_'nr^i_li_n}, {Pi'lhi_n}, {Nota'-ti_'mli_n}, {Ree_1n}, {Ya'qan}. Bogoras's map (chukchi-1-361) has the full list of villages, those of the Chukchee Peninsula on an inset.
+**Other villages in his list:** {Ala'yon}, {Ilhi'nin}, {C^e'win}, {I'e_1c^en},
+{Iqa:'lurun}, {Ne'te-ke'n~ic^vun}, {Nat-e_nmi_ta'hi_n}, {Imi_'le_},
+{Ma:'e_1mi-pi'lhi_n}, {Te'pqa:n}, {Palo'nnan}, {Velka:'l-ti_nu'p}, {Ne's*qa_qa:i},
+{Irg.ue_1nnu'p}, {Yi_'nr^i_li_n}, {Pi'lhi_n}, {Nota'-ti_'mli_n}, {Ree_1n}, {Ya'qan}. His
+map (chukchi-1-361) shows them all, those of the Chukchee Peninsula on an inset.
 
-**Two names are printed twice, once on each coast, and only one village of each pair has an entry.** {Nute'-pi_'nmi_n} has 2 houses in the Pacific list (chukchi-1-052), which is not linked, and 4 in the Arctic list (chukchi-1-053), which is [[place:nutepelmen]]. {e_nmi_ta'hi_n} has 6 houses in the Pacific list, which is [[place:dezhnyovo]], and 3 in the Arctic list (chukchi-1-053), which is not.
+**Two names are printed twice, once on each coast.** {Nute'-pi_'nmi_n} has 2 houses in
+the Pacific list (chukchi-1-052) and 4 in the Arctic list (chukchi-1-053), which is
+[[place:nutepelmen]]. {e_nmi_ta'hi_n} has 6 houses in the Pacific list, which is
+[[place:dezhnyovo]], and 3 in the Arctic list (chukchi-1-053).

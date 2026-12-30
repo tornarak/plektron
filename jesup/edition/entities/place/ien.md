@@ -19,4 +19,4 @@
 
 ## gloss
 
-In Providence Bay; Bogoras does not say where on it. Probably shuttered by the Soviets.
+In Providence Bay; Bogoras does not say where on it.

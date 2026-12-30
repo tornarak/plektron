@@ -25,8 +25,8 @@
 
 ## gloss
 
-Waldemar Bogoras (Владимир Богораз, 1865–1936), the author. Exiled to the Kolyma
-in 1890, he worked among the [[people:chukchi]] from 1890 to 1898 under the
-[[event:sibiryakoff-expedition]] and again in 1900–01 as part of the
-[[event:jesup-expedition]]. Where the body cites “Bogoras” it is citing his
-earlier publications, listed in Authorities Quoted.
+Waldemar Bogoras (Владимир Богораз, 1865–1936), the author. Exiled to the Kolyma in
+1890, he worked among the [[people:chukchi]] until 1898, from 1895 under the
+[[event:sibiryakoff-expedition]], and again in 1900–01 as part of the
+[[event:jesup-expedition]]. Where the book cites “Bogoras” it means his earlier
+publications, listed in Authorities Quoted.

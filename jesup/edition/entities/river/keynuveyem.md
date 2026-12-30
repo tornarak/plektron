@@ -23,7 +23,7 @@
 
 ## gloss
 
-Attested by Bogoras's map: a tiny rivulet in the Kolyma basin, very close to the
-coast, that does not seem to exist any more. chukchi-1-359 lists it under "The Lower
-Kolyma" as {Kei'n~u-we'em} / Медвѣжья рѣка, with footnote 3: "Chukchee. The meaning
-is the same as in Russian" — bear, in both.
+A tiny rivulet in the Kolyma basin, very close to the coast, on Bogoras's map; it does
+not seem to exist any more. chukchi-1-359 lists it under "The Lower Kolyma" as
+{Kei'n~u-we'em} / Медвѣжья рѣка, with footnote 3: "Chukchee. The meaning is the same as
+in Russian" — bear, in both.

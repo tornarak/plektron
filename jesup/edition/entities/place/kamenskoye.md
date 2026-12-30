@@ -24,7 +24,7 @@
 
 ## gloss
 
-A Koryak village on the Penzhina above [[water:penzhina-bay]], at the head of
-the Sea of Okhotsk ([[water:okhotsk-sea]]); named with [[place:paren]] at
-chukchi-1-164 and on the bay at chukchi-2-047. Bogoras gives it under its Chukchee name
-{Vai'kenan} and under the Russian Каменское.
+A Koryak village on the Penzhina above [[water:penzhina-bay]], at the head of the
+[[water:okhotsk-sea]]; named with [[place:paren]] at chukchi-1-164 and on the bay at
+chukchi-2-047. Bogoras gives it under its Chukchee name {Vai'kenan} and under the
+Russian Каменское.

@@ -26,8 +26,5 @@
 ## gloss
 
 Trading post on Cape Chaplino inhabited by [[people:chukchi]] and [[people:yupik]].
-Important trading and whaling center.
-Dismantled and the natives resettled by the Soviets in the late 50s. The
-settlement has no article or Wikidata item of its own — only the resettlement,
-Novoye Chaplino, does — so the links here name **Cape Chaplino**, the landform
-it stood on.
+Important trading and whaling center. Dismantled and the natives resettled by the
+Soviets in the late 50s.

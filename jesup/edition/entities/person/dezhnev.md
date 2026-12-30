@@ -26,7 +26,7 @@
 
 ## gloss
 
-One man in the book's two spellings: *Deshneff* in a footnote of Part I
-(chukchi-1-038), and *Semen Deshnev* in Part III's seventeenth-century wars
-(chukchi-3-148 to chukchi-3-156), where one report has him founding the fortress
-of [[place:anadyrsk]]. The modern chart carries his name at [[place:dezhnyovo]].
+One man in the book's two spellings: *Deshneff* in a footnote of Part I (chukchi-1-038),
+and *Semen Deshnev* in Part III's seventeenth-century wars (chukchi-3-148 to
+chukchi-3-156), where one report has him founding the fortress of [[place:anadyrsk]].
+His name is on the modern map at [[place:dezhnyovo]].

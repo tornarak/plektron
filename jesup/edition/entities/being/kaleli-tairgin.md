@@ -37,5 +37,4 @@ lowers every recessive vowel in its word, i to e and e to a. The head noun
 {Tu'rkew} is recessive and leaves it alone. One word, harmonising to what it is
 attached to.
 
-The book names it under [[being:tairgin]], though the two are opposite processes;
-see that entry.
+The book names it under [[being:tairgin]], though the two are opposite processes.

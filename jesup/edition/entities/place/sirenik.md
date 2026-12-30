@@ -29,6 +29,5 @@ Eskimo village, which lies near Cape Ulakhpen" — {C^er.i'nak} being Sirenik. I
 people are named with those of [[place:chaplino]] and [[place:cape-chukotsky]]
 at chukchi-1-164.
 
-**Strictly the page distinguishes them** — a headland and a village *close by*,
-sharing one native name — and this entry does not, because Bogoras uses the cape
-throughout as the name of the locality.
+Strictly the cape and the village are two places *close by* each other, sharing one
+native name, but Bogoras uses the cape throughout as the name of the locality.

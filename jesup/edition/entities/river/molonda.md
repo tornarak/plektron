@@ -19,4 +19,9 @@
 
 ## gloss
 
-The Molongda (Молонгда) of modern maps, a right tributary of the Omolon, with the Oloi and the Oloichan. Bogoras's novel *Воскресшее племя* (1935) names the Molonda among the tributaries of a Yukaghir river, beside the Oloi; the book sets it near the southern border of the Chukchee country (chukchi-materials-1-031). The State Water Register's Моланджа (19010200112119000052074): 185 km, a basin of 4,490 km², entering the Omolon's right bank 608 km from its mouth.
+The Molongda (Молонгда) of modern maps, a right tributary of the Omolon, with the Oloi
+and the Oloichan. Bogoras's novel *Воскресшее племя* (1935) names the Molonda among the
+tributaries of a Yukaghir river, beside the Oloi; the book sets it near the southern
+border of the Chukchee country (chukchi-materials-1-031). The State Water Register has
+it as Моланджа: 185 km, a basin of 4,490 km², entering the Omolon's right bank 608 km
+from its mouth.

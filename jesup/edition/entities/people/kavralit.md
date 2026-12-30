@@ -26,7 +26,5 @@
 
 ## gloss
 
-**Coextensive with [[people:chukchi]] for the atlas's purposes**, so the map is
-drawn at the parent's extent rather than at a boundary nobody has drawn: the
-{kavra'li_t} are the itinerant traders of the Chukchee range, not a population of
+The itinerant traders of the Chukchee range, {kavra'li_t}, and not a population of any
 one part of it.

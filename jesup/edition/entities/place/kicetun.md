@@ -27,5 +27,5 @@ A village of the tale *The Chukchee* calls "Baby", «Малютка», Materials
 three wives; the Materials' note sets it beside Enurmin as likewise a coastal
 Chukchee settlement. The book does not locate it.
 
-**Open:** whether this is [[place:cheitun]] of the village register (chukchi-1-052), "Eskimo,
-{C^a'xtuk}", modern Chegitun. Nothing in either book says so.
+It may be [[place:cheitun]] of the village register (chukchi-1-052), "Eskimo,
+{C^a'xtuk}", modern Chegitun, though neither book says so.

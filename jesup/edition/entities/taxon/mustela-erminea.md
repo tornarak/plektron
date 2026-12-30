@@ -29,5 +29,5 @@
 
 **Trapped as vermin, invoked as a guardian.** The white winter coat, the speed, and the mouse-killing are all one animal.
 
-The book never sets *weasel*, and the binomial is not printed anywhere. The species
-is circumpolar, so the Asiatic mentions and the American ones need no split.
+The book never sets *weasel*, and the binomial is not printed anywhere. The species is
+circumpolar.

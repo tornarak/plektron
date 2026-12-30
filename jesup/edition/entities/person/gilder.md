@@ -20,6 +20,7 @@
 
 ## gloss
 
-**`Hilder` at chukchi-1-048 is read as this man**, with an *H* set for the *G*. The page
-names "Krause, Bogdanovitch, Hooper, and Hilder" as sources of its data. Authorities
-Quoted lists Gilder and no Hilder, and the name appears nowhere else in the book.
+The *Hilder* of chukchi-1-048, whom the page names with "Krause, Bogdanovitch, Hooper"
+as a source of its data, is taken to be this man, with an *H* set for the *G*.
+Authorities Quoted lists Gilder and no Hilder, and the name appears nowhere else in the
+book.

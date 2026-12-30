@@ -18,6 +18,5 @@
 
 ## gloss
 
-Variola. Bogoras gives no Chukchee name for it, so its place among the Beings is
-where the section's diseases are filed and not a claim about how this one was
-reckoned; [[being:syphilis]] is the one whose name says so outright.
+Variola. Bogoras gives no Chukchee name for it, and does not say whether it was reckoned
+a Being, as [[being:syphilis]] is by its very name.

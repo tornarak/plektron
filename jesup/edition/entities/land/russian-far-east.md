@@ -18,6 +18,4 @@
 
 ## gloss
 
-The outermost container in the atlas, and a frame rather than a boundary: for
-this edition's purposes it starts at **Baikal** and runs east. That is the
-editor's declaration, not a claim about where anyone else draws the region.
+As this edition uses the name, the country from Lake Baikal eastward.

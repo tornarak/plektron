@@ -21,5 +21,5 @@
 
 ## gloss
 
-**Filed under the region, not the Kolyma.** chukchi-1-359 lists it under "The Lower
-Kolyma", which is a *country*; the river drains to the East Siberian Sea on its own.
+chukchi-1-359 lists it under "The Lower Kolyma", which is the country and not the river:
+it flows into the East Siberian Sea on its own.

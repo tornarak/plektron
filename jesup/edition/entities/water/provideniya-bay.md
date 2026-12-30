@@ -22,4 +22,4 @@
 
 Бухта Провидения. The village [[place:ien]] stands on it (chukchi-1-051, chukchi-1-088).
 Bogoras notes at chukchi-1-051 that Gondatti "has confounded Providence Bay with
-[[place:tkachen]] Bay" — that is, with [[water:tkachen-bay]].
+[[water:tkachen-bay]]".

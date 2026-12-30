@@ -18,8 +18,7 @@
 
 ## gloss
 
-**This is the Arctic-coast one.** chukchi-1-052 lists two villages under that gloss —
-this one as {Ot-e_nmi_ta'hi_n}, "cliff's end of {U'ten}", in the stretch where "all the
-villages belong to the Chukchee tribe," and a Naukan one as bare {e_nmi_ta'hi_n} on
-the Pacific side, which is [[place:dezhnyovo]]. The `Ot-` prefix is the only
-thing in print that tells them apart.
+The village on the Arctic coast. chukchi-1-052 calls two villages "cliff's end": this
+one, {Ot-e_nmi_ta'hi_n}, "cliff's end of {U'ten}", in the stretch where "all the
+villages belong to the Chukchee tribe", and a Naukan one, {e_nmi_ta'hi_n} alone, on the
+Pacific side, which is [[place:dezhnyovo]].

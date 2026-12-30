@@ -412,8 +412,8 @@ serve` keeps: the comment flags on a page, an alias's mode, the linked/unlinked
 split on a mention, the `class:slug` and shape and authority keys, and an authority's
 `note`. The ratified pill is gone from both, a settled entry being the quiet state.
 **`entity check`'s `apparatus_mentions` is the store's half of this**, a worklist that
-never gates, and an `**Open:` paragraph is the one place a gloss may name the tooling:
-it is a question for an editor that has not been answered.
+never gates. A question for an editor that has not been answered is an issue on the entry,
+and no paragraph of its gloss.
 
 ### Pages that will never be prose
 

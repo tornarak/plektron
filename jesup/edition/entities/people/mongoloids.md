@@ -22,6 +22,5 @@ a face "strongly Mongolian in outline," which Bogoras reports as commoner among
 the women than the men (chukchi-1-056). The word is never a name for a group of people
 here — it modifies a nose or a profile.
 
-What the category is worth, and what this edition does and does not claim by
-recording it, is [[people:physical-anthropology]]. The [[people:mongols]] are a
-real people and a separate entry; the book spells both *Mongolian*.
+On what the category is worth, see [[people:physical-anthropology]]. The
+[[people:mongols]] are a real people; the book spells both *Mongolian*.

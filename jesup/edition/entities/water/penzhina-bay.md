@@ -22,10 +22,8 @@
 
 ## gloss
 
-Пенжинская губа, the northeast corner of the Sea of Okhotsk
-([[water:okhotsk-sea]]) — strictly the eastern arm of Shelikhov Gulf, with
-[[water:gizhiga-bay]] its western sibling and the Taygonos peninsula between
-them. The gulf itself has no entry: the book never names it. With
-[[water:korf-bay]] it bounds the
-[[land:parapolsky-dol]] (chukchi-1-035). [[place:kamenskoye]] is on it (chukchi-2-047). The
-river of the same name is not separately named in the book, so it has no entry.
+Пенжинская губа, the northeast corner of the [[water:okhotsk-sea]] — strictly the
+eastern arm of Shelikhov Gulf, with [[water:gizhiga-bay]] its western sibling and the
+Taygonos peninsula between them. The book never names the gulf. With [[water:korf-bay]]
+it bounds the [[land:parapolsky-dol]] (chukchi-1-035). [[place:kamenskoye]] is on it
+(chukchi-2-047).

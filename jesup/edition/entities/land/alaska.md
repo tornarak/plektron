@@ -36,11 +36,9 @@ derives the word from the Asiatic Eskimo {Ki='xmi}, an inhabitant of
 inhabitant of {Ki'hi}”. So the Chukchee name for a continent is built out of the
 name of the one cape of it they can see.
 
-**The name is wider than the entry.** The page says *American Continent*, not
-Alaska, but everything the book does with the word is Alaskan, and every {Ki_'i_mi_n} in
-the book is across the strait.
+The page says *American Continent*, not Alaska, but every {Ki_'i_mi_n} in the book is
+across the strait.
 
-**The map frames it on what the book names**: the strait shore from Cape Nome to
-Cape Prince of Wales, with King Island, St. Michael and Port Clarence, and Point
-Barrow six degrees north of any of them. The Alaska Bogoras writes about is the
-coast, not the interior.
+The Alaska Bogoras writes about is the coast, not the interior: the strait shore from
+Cape Nome to Cape Prince of Wales, with King Island, St. Michael and Port Clarence, and
+Point Barrow far to the north.

@@ -29,6 +29,6 @@ A lichen is a fungus in symbiosis with an alga, so the modern placement is under
 [[taxon:fungi]]; Bogoras's own century treated *Lichenes* as a group in its own
 right, and calls these mosses.
 
-Note that only two of the seven have a Latin name at all. The other five —
-{Qai-watta'pqai}, {Koihu'-watta'p}, {Mi_'rg.i_c^hi_n}, {Aio'pi_c^u-watta'p}, and the two
-colour varieties — are Chukchee folk taxa with no binomial in the print.
+Only two of the seven have a Latin name at all. The others — {Qai-watta'pqai},
+{Koihu'-watta'p}, {Mi_'rg.i_c^hi_n}, {Aio'pi_c^u-watta'p} and the colour varieties — are
+Chukchee folk kinds with none in the print.

@@ -30,8 +30,5 @@ Reindeer Chukchee and most Maritime families sacrifice at its first appearance.
 On both the Kolyma and the Anadyr Bogoras was told it was a forefather of the
 tribe.
 
-So the entry is the Western constellation Bogoras measures from, the same division
-[[sky:lynx]] records, where the constellation Lynx carries the Chukchee Elk-Hunter.
-
-The capitalized `Eagle` of chukchi-3-071's tale, who takes the Raven's wife, appears
-only there; this constellation stands for him.
+The Eagle is the Western constellation Bogoras describes this one by, as he does the
+Chukchee Elk-Hunter by [[sky:lynx]].

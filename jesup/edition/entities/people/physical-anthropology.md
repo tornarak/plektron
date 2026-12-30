@@ -14,20 +14,17 @@
 
 ## gloss
 
-**A holder for the book's racial vocabulary, not a people.** Chapter II opens on
-the physical type of the Chukchee and measures it against two categories the
-anthropometry of 1904 took as given: [[people:mongoloids]] and
-[[people:caucasoids]]. They are here because the book uses the words and a reader
-meeting them needs to know what they meant to the man writing, which is not what
-they sound like now.
+**The book's racial vocabulary.** Chapter II opens on the physical type of the Chukchee
+and measures it against two categories the anthropometry of 1904 took as given:
+[[people:mongoloids]] and [[people:caucasoids]]. What the words meant to the man writing
+is not what they sound like now.
 
-**They describe nothing.** Human variation is clinal — it grades continuously
-across geography and does not partition into types — and the racial taxonomy
-these terms belong to was abandoned by the discipline that produced them. Where
-the book says a face is "strongly Mongolian in outline" (chukchi-1-056) it is reaching
-for a type that was never there to reach for. Nothing in this edition treats these
-as classifications of anybody; they are read as period vocabulary, on the same
-footing as an obsolete binomial.
+**They describe nothing.** Human variation is clinal — it grades continuously across
+geography and does not partition into types — and the racial taxonomy these terms belong
+to was abandoned by the discipline that produced them. Where the book says a face is
+"strongly Mongolian in outline" (chukchi-1-056) it is reaching for a type that was never
+there to reach for. They are period vocabulary, on the same footing as an obsolete
+binomial.
 
 **The book these words appear in was written against them.** The
 [[event:jesup-expedition]] was designed and directed by [[person:boas]], whose
@@ -47,5 +44,5 @@ by "the exhaustion of vital force," with the scarcity of "blood really Russian
 and Caucasian" offered as the reason, and that is degeneration theory, not
 observation. The passage is worth reading as evidence about its author.
 
-The actual Mongols are [[people:mongols]], a different entry for a different
-thing that the book spells the same way.
+The people called the [[people:mongols]] are another matter, though the book spells them
+the same way.

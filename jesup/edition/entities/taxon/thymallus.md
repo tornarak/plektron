@@ -21,6 +21,5 @@
 
 ## gloss
 
-The graylings. The book's *Thymallus vulgaris* is the European grayling, but
-several kinds live in Siberia and the page does not say which this is, so the
-entry stops at the genus.
+The graylings. The book's *Thymallus vulgaris* is the European grayling, but several
+kinds live in Siberia and the page does not say which this is.

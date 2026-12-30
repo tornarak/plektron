@@ -19,5 +19,5 @@
 
 ## gloss
 
-The monkshoods, *Aconitum*. The entry stops at the genus because the book does,
-and *Aconita* is the print's form of the name.
+The monkshoods, *Aconitum*. The book names no species, and *Aconita* is its form of the
+name.

@@ -29,17 +29,6 @@ game". The lemming is doing one job in this book: it is the smallest quadruped
 a Chukchee reader would picture, and it is there to measure how small its owner
 is.
 
-**Why the entry stops at a subfamily.** *Lemming* names no clade. It is a grade
-spread across three tribes of Arvicolinae — Lemmini (*Lemmus*, *Myopus*,
-*Synaptomys*), Dicrostonychini (*Dicrostonyx*) and Lagurini — so even the tribe
-is too narrow to hold the English word. Chukotka has lemmings from two of those
-tribes at once, *Lemmus* and *Dicrostonyx torquatus*, and the two pages carry
-nothing that could separate them: no colour, no season, no burrow, no coat.
-Naming a genus here would be a claim about which lemming a storyteller had in
-mind, which is not a thing the text records. Arvicolinae is the smallest node
-that certainly contains it.
-
-Distinct from [[taxon:rodentia]]'s `mice`, which stops higher for the opposite
-reason — *mouse* in ordinary English is a grade of small rodent and gives up
-almost nothing, where *lemming* names a real recognisable group and giving that
-up would lose what the sentence is using.
+*Lemming* is the name of no one group: it covers several tribes of this subfamily, the
+voles' and lemmings'. Chukotka has lemmings of two of them, *Lemmus* and *Dicrostonyx
+torquatus*, and nothing on the two pages says which is meant.

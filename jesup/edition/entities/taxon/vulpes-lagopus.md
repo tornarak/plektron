@@ -44,9 +44,8 @@ lists is this animal.
 *Blue fox* is the same species, its blue morph, priced apart at the fairs
 (chukchi-1-078, chukchi-1-079, chukchi-2-109) and not a second kind.
 
-Filed under *Vulpes*: much of the older literature sets this animal as *Alopex
-lagopus*, and a reader who came looking under that genus will not find it. The
-book itself sets neither.
+Much of the older literature calls this animal *Alopex lagopus*. The book uses neither
+name.
 
 chukchi-1-179 is where the two foxes are named together, and [[taxon:vulpes-vulpes]] is
-the other; bare *fox* stays on [[taxon:vulpes]].
+the other.

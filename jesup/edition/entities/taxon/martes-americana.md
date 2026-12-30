@@ -30,8 +30,7 @@ two continents: the sable of [[taxon:martes-zibellina]] comes down the Kolyma, t
 one comes across from Alaska.
 
 Two mentions sit inside translated seventeenth-century Cossack reports and are not
-observations. chukchi-3-156 inventories the land across the strait as holding "sables and
-martens, foxes, polar foxes, wolves, wolverenes, polar bears, marine beavers
-(sea-otters)" — hearsay, and no sable lives there; the pair is Russian trade
-vocabulary rather than two identified animals. This entry claims the fur, not a
-range.
+observations. chukchi-3-156 inventories the land across the strait as holding "sables
+and martens, foxes, polar foxes, wolves, wolverenes, polar bears, marine beavers
+(sea-otters)" — hearsay, and no sable lives there; the pair is Russian trade vocabulary
+rather than two identified animals.

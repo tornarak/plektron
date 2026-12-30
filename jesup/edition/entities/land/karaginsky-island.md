@@ -23,6 +23,4 @@
 
 Остров Карагинский. "The Koryak village in [[water:karaginsky-gulf]] … lies on the
 mainland shore, opposite the large island Karagha" (chukchi-1-048) — the village, the
-bay and the island share the name, and only the bay and the island are
-separately entered. Named again at chukchi-1-160, where the page break falls between
-"Karagha" and "Island".
+bay and the island share the name. Named again at chukchi-1-160.

@@ -19,7 +19,5 @@
 
 ## gloss
 
-The footnote at chukchi-1-078 reads only "Catharine the Second", glossing the empress
-whose reign the page dates the founding of the Anui fair against. Identifying
-her with Catherine II of Russia (1729–1796) is the obvious reading, not the
-book's own statement.
+Catherine II of Russia (1729–1796), by whose reign the book dates the founding of the
+Anui fair. The footnote at chukchi-1-078 reads only "Catharine the Second".
