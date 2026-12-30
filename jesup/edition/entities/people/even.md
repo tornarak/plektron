@@ -22,11 +22,12 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| ламутъ | ru | yes | |
-| ламутскій | ru | yes | |
-| ламутски | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| ламутъ | ru | yes | | | |
+| ламутскій | ru | yes | | | |
+| ламутски | ru | yes | | | |
+| Ламутъ-тунгусъ | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 
