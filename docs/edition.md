@@ -827,10 +827,21 @@ row found by another spelling says which. It takes plain letters for the notatio
 Russian (`omnibar.found_by`).
 
 **A page fetches nothing for it.** `edition.js` holds the keys; `omnibar.js` and the list,
-`/places.json`, are fetched when it is first opened. The server builds the list once
-(`harness/web/omnibar.py`, kept as `mz/places.json`) and sends it compressed, and the browser
+`/places.json`, are fetched when it is first opened. The server builds each file once
+(`harness/web/omnibar.py`, kept in `mz/`) and sends it compressed, and the browser
 keeps its copy between pages and visits: the bar opens on that and asks behind it for a newer
 one, which is a 304 where there is none. It covers the book being read and no other.
+
+**Words in quotation marks are looked for in the text**, and the last row offers what was typed
+that way. The text is a second file, `/words.json`, fetched the first time: the passages
+`text grep` searches (`search.passages`), whole across a page turn, notes and captions with them,
+and a translated book's English (`omnibar.words`). Case does not count, nor which apostrophe is
+typed. A result opens at the words and the browser marks them (a text fragment, `pointed`); one
+that cannot goes to the page. The search page is still there, from the last row, for the first
+200 with the encyclopedia beside them. A published site has none, and has the bar.
+
+**A picture says its size** (`stores.crop`), so a page does not grow as its pictures arrive and
+move what a link led to.
 
 It does not open from a field somebody is typing in, nor over a scan. On a page that opens its
 links in a new tab, the issues page, so does it.

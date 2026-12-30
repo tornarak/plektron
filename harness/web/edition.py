@@ -117,16 +117,32 @@ def _ident(raw: str) -> str:
     return raw
 
 
-def _lightbox(ref: str, root: Path, base: str, caption: str = "") -> dict:
+def _lightbox(ref: str, root: Path, base: str) -> dict:
     """What a link needs to open this leaf in the lightbox, as `exempt.html` shows
     it: the editor's leaf where there is one, as its two layers where they are
     built, else the scan. `url` is the leaf's page, for a reader with no script."""
     master, layers = _leaf_urls(ref, root, base)
     full = master or f"{base}/page/{ref}.png"
-    return {"url": base + stores.page_names_of(root)[ref].url, "full": full,
+    name = stores.page_names_of(root)[ref]
+    return {"url": base + name.url, "full": full,
             "src": layers["lines"] if layers else full,
             "under": layers["colour"] if layers else "",
-            "caption": caption or stores.page_names_of(root)[ref].said}
+            "caption": name.said}
+
+
+def _bars_map(root: Path, base: str) -> dict | None:
+    """The bar's link to the book's map, or None. **Every page has it, so it asks nothing a
+    page would not**: where the leaf is shown is its run's to say, and what it is called is
+    the bar's own word."""
+    ref = next(iter(tei_html._sorted_refs(
+        [r for r, k in stores.leaf_kinds(root).items() if k == "map"])), None)
+    if ref is None:
+        return None
+    master, layers = _leaf_urls(ref, root, base)
+    full, run = master or f"{base}/page/{ref}.png", stores.run_for(root, ref)
+    at = f"{apparatus.run_url(run)}#{apparatus.anchor('leaf', ref)}" if run else f"/page/{ref}"
+    return {"url": base + at, "full": full, "src": layers["lines"] if layers else full,
+            "under": layers["colour"] if layers else "", "caption": "Map"}
 
 
 def _ctx(request: Request, **kw) -> dict:
@@ -153,9 +169,7 @@ def _ctx(request: Request, **kw) -> dict:
            # The header links two runs by id, where the tree declares them.
            "run_ids": {r.get("id") for r in stores.runs(_root(request))},
            # The book's own map, for the bar: the first leaf a human ruled one.
-           "map_leaf": next((_lightbox(r, _root(request), base, "Map")
-                             for r in tei_html._sorted_refs(
-               [r for r, k in stores.leaf_kinds(_root(request)).items() if k == "map"])), None),
+           "map_leaf": _bars_map(root, base),
            "work": work,
            # The tellers' page, on a text whose items name them.
            "has_tellers": (Path(root) / informants_store.PATH).exists(),
@@ -647,8 +661,8 @@ def _figures(ref: str, root, doc: dict, base: str = ui.BASE) -> list[dict]:
         parts = {p["zone_id"]: p for p in f.get("parts") or []}
         figs.append({
             "i": r["i"], "n": r["n"], "why": "",
-            "crops": [{"url": f"{base}/fig/{ref}/{F.zone_suffix(z)}.png",
-                       "width": (parts.get(z) or f).get("width_frac", 1.0)}
+            "crops": [stores.crop(ref, z, root, base)
+                      | {"width": (parts.get(z) or f).get("width_frac", 1.0)}
                       for z in f["zone_ids"]],
             "side": f.get("side", "full"),
             "width": f.get("width_frac", 1.0),
@@ -751,8 +765,7 @@ def _plates(ref: str, root, base: str = ui.BASE) -> list[dict]:
         "n": f["n"],
         "caption": marked.get(F.zone_suffix(f["caption_zone"]), "")
                    if f["caption_zone"] else "",
-        "crops": [f"{base}/fig/{ref}/{F.zone_suffix(z)}.png"
-                  for z in f["zone_ids"]],
+        "crops": [stores.crop(ref, z, root, base) for z in f["zone_ids"]],
     } for f in F.in_printed_order(figs)]
 
 
@@ -2806,6 +2819,12 @@ def _encyclopedia(request: Request, only: str | None = None):
 def places(request: Request):
     """Every place the omnibar goes to, a row each (`omnibar.places`)."""
     return omnibar.send(request, _root(request), "places")
+
+
+@router.get("/words.json")
+def words(request: Request):
+    """The text, for the omnibar to search (`omnibar.words`)."""
+    return omnibar.send(request, _root(request), "words")
 
 
 @router.get("/search")

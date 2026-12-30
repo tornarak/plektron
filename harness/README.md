@@ -788,6 +788,10 @@ through it, and `figures.zones` never does.
 are not text, which nothing else records (`recorded`, `record`). `apparatus.folio_index`
 joins them to the page's own.
 
+**`harness/web/omnibar.py`** — the two files the omnibar goes through, every place in a book and its
+words (`places`, `words`), each kept in `mz/` and sent once (`send`); `harness/web/static/js/omnibar.js` is
+the bar.
+
 **`page_names.py`** — what a leaf is called to a reader, `p. 28` or `Plate IX, facing p. 167`
 (`names`), and the pages authored prose cites by their scan, in those words (`Citer`).
 

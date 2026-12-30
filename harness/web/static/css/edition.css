@@ -806,7 +806,14 @@ button.speak:disabled { opacity:.4; cursor:not-allowed }
 .omni-about { flex:1 1 0; min-width:4rem; font-size:.85rem; overflow:hidden; white-space:nowrap;
   text-overflow:ellipsis }
 .omni-about:empty { min-width:0 }
+.omni-about mark { background:none; color:inherit; font-weight:700; text-decoration:underline;
+  text-underline-offset:.15em }
+/* The words a search led to, marked by the browser itself. */
+::target-text { background:var(--block); color:var(--on-block) }
 .omni-kind { flex:none; font-size:.85rem; font-variant-caps:all-small-caps; letter-spacing:.05em }
+.omni-kind:empty { display:none }
+/* On a phone a line is shorter than what stands before the words found. */
+@media (max-width:600px) { .omni-about:has(mark) { white-space:normal } }
 .omni-note { margin:0; padding:.35rem .8rem; border-top:1px solid var(--rule); font-size:.85rem;
   color:var(--dim) }
 .omni-note:empty { display:none }

@@ -57,6 +57,8 @@ def _href(root: Path, base: str, x: dict) -> str:
 
 def _shown(root: Path, base: str, rows: list[dict]) -> list[dict]:
     from .edition import _lightbox
+    if not rows:
+        return []
     called = stores.page_names_of(root)
     cite = stores.citer(root, base, lambda _: True)
 

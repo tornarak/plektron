@@ -72,7 +72,11 @@ def _walk(top: Path, skip: frozenset[str] = frozenset()) -> Iterator[Path]:
 def upstream(root: Path) -> Iterator[Path]:
     """Every path a build of this text could have read."""
     root = Path(root).resolve()
-    yield from _walk(root, _UNREAD)
+    # Not what the edition keeps for itself (`kept`): made of what is walked here, and
+    # written by any reader of it, a build among them.
+    kept = root / "mz"
+    yield from (p for p in _walk(root, _UNREAD)
+                if p != kept and not (p.parent == kept and p.suffix == ".json"))
     ws = layout.workspace_root(root)
     if ws is not None:
         siblings = {p.parent.name for p in ws.glob(f"*/{layout.PROJECT_JSON}")}

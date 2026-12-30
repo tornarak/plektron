@@ -70,8 +70,8 @@
   {% for p in l.plates %}
   <figure class='figure plate'>
     <div class='figure-plates'>
-    {% for src in p.crops %}
-      <a class='pic' href='{{ src }}' target='_blank' rel='noopener'><img src='{{ src }}' loading='lazy'
+    {% for c in p.crops %}
+      <a class='pic' href='{{ c.url }}' target='_blank' rel='noopener'><img src='{{ c.url }}' loading='lazy'{% if c.size %} width='{{ c.size[0] }}' height='{{ c.size[1] }}'{% endif %}
        alt='{% if p.n %}Figure {{ p.n }}{% else %}Figure{% endif %}'></a>
     {% endfor %}
     </div>

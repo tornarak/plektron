@@ -1,10 +1,14 @@
-/* The omnibar: type where to go. Fetched the first time it is opened (`edition.js`), and so is
-   its list of places, which the browser keeps: the bar opens on the copy it has and asks
-   behind it whether there is a newer one.
+/* The omnibar: type where to go, or in quotation marks what the book says. Fetched the first
+   time it is opened (`edition.js`), and so is its list of places; the text only when words are
+   searched for. The browser keeps both: the bar opens on the copy it has and asks behind it
+   whether there is a newer one.
 
-   A row is `[kind, said, note, url, found by]`, `harness/web/omnibar.py`'s. */
+   A place is `[kind, said, note, url, found by]`, and the text `{pages: [[said, url]], text:
+   [[passage, [at, page, …]]]}`, both `harness/web/omnibar.py`'s. */
 
-const SHOWN = 60;
+const SHOWN = 60, MORE = 200;
+/* The words shown each side of what was found. */
+const AROUND = 60;
 /* What may stand before a number or a name to ask for one kind of thing. */
 const ASKS = [
   [/^(?:pp?|pages?|folio)(?:\.\s*|\s+|(?=\d))(?=[\divxlc])/i, ['page']],
@@ -87,9 +91,47 @@ export function search(rows, typed) {
   return hits.map(h => h[4]);
 }
 
+// --- words in the text
+
+/* What is typed in quotation marks, or null. The closing one may still be to come. */
+export const quoted = typed => typed.trim().match(/^["“”]\s*(.*?)\s*["“”]?$/s)?.[1] ?? null;
+
+/* Every place the words stand, in the book's order: `{page, before, hit, after}`. Case does not
+   count, nor which apostrophe or quotation mark is typed. */
+export function find(book, words) {
+  const said = words.normalize('NFD').trim().split(/\s+/).join(' ');
+  if (said.length < 2) return [];
+  const re = new RegExp(said.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’]/g, "['’]").replace(/["“”]/g, '["“”]'), 'giu');
+  const out = [];
+  for (const [text, at] of book.text)
+    for (const m of text.matchAll(re)) {
+      let k = 0;
+      while (k + 2 < at.length && at[k + 2] <= m.index) k += 2;
+      out.push({page: book.pages[at[k + 1]], text, from: m.index, to: m.index + m[0].length,
+                start: at[k], end: at[k + 2] ?? text.length});
+    }
+  return out;
+}
+const before = h => { const s = h.text.slice(Math.max(0, h.from - AROUND), h.from); return h.from > AROUND ? '…' + s.slice(s.indexOf(' ') + 1) : s; };
+const after = h => { const s = h.text.slice(h.to, h.to + AROUND); return h.to + AROUND < h.text.length ? s.slice(0, s.lastIndexOf(' ')) + '…' : s; };
+/* The address of the words themselves, which a browser that can will scroll to and mark; one
+   that cannot goes to the page. Part of a word marks the whole of it, and a word or two each
+   side on the same page say which of several. */
+export function pointed(h) {
+  const letter = /[\p{L}\p{M}\p{N}ˊ˙]/u, safe = s => encodeURIComponent(s).replace(/-/g, '%2D');
+  let {from, to} = h;
+  while (from > h.start && letter.test(h.text[from - 1]) && letter.test(h.text[from])) from--;
+  while (to < h.end && letter.test(h.text[to]) && letter.test(h.text[to - 1])) to++;
+  if (to > h.end) return h.page[1];          // cut by a page turn
+  const some = (s, n) => { const w = s.trim().split(' '); return (n < 0 ? w.slice(n) : w.slice(0, n)).join(' '); };
+  const pre = some(h.text.slice(h.start, from), -2), post = some(h.text.slice(to, h.end), 2);
+  return `${h.page[1]}${h.page[1].includes('#') ? '' : '#'}:~:text=${letter.test(pre) ? safe(pre) + '-,' : ''}`
+    + `${safe(h.text.slice(from, to))}${letter.test(post) ? ',-' + safe(post) : ''}`;
+}
+
 // --- the bar itself
 
-let box, input, list, note, at = 0, shown = [], conf, rows = null, asked = 0;
+let box, input, list, note, at = 0, shown = [], conf, rows = null, book = null, most = SHOWN;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
 function make() {
@@ -102,11 +144,13 @@ function make() {
   note = el('p', 'omni-note'); note.setAttribute('role', 'status');
   box.append(input, list, note);
   document.body.append(box);
-  input.addEventListener('input', () => { at = 0; draw(); });
+  input.addEventListener('input', () => { at = 0; most = SHOWN; draw(); });
   box.addEventListener('keydown', keys);
   box.addEventListener('click', ev => {
     if (ev.target === box) return box.close();
-    if (ev.target.closest('a') && !newTab(ev)) box.close();
+    const i = [...list.children].indexOf(ev.target.closest('li'));
+    if (i < 0) return;
+    if (shown[i].act) { ev.preventDefault(); shown[i].act(); input.focus(); } else if (!newTab(ev)) box.close();
   });
 }
 
@@ -125,6 +169,7 @@ function keys(ev) {
     mark();
   } else if (ev.key === 'Enter' && shown[at]) {
     ev.preventDefault();
+    if (shown[at].act) return shown[at].act();
     const url = shown[at].href;
     box.close();
     if (newTab(ev)) window.open(url, '_blank');
@@ -139,31 +184,55 @@ function mark() {
   else input.removeAttribute('aria-activedescendant');
 }
 
-function line(kind, said, about, href) {
+/* A row: where it leads, or what it does here. */
+function line(kind, said, about, to) {
   const li = el('li'), a = el('a');
   li.id = `omni-${list.children.length}`; li.setAttribute('role', 'option');
-  a.href = href; a.tabIndex = -1;
-  a.append(el('span', 'omni-said', said), el('span', 'omni-about', about), el('span', 'omni-kind', kind));
+  const act = typeof to === 'function' ? to : null;
+  a.href = act ? '#' : to; a.tabIndex = -1;
+  const said2 = el('span', 'omni-about');
+  said2.append(...[about].flat());
+  a.append(el('span', 'omni-said', said), said2, el('span', 'omni-kind', kind));
   li.append(a);
   list.append(li);
-  shown.push({href: a.href});
-  return a;
+  shown.push({href: a.href, act});
+}
+const say = typed => () => { input.value = typed; at = 0; most = SHOWN; draw(); };
+
+/* The words asked for, a row a place. The text is fetched the first time. */
+function drawWords(q) {
+  if (!book) {
+    note.textContent = 'fetching the text…';
+    get(conf.words, () => { book = HAVE[conf.words]; draw(); }).then(b => { book = b; draw(); })
+      .catch(() => { note.textContent = 'the text could not be fetched'; });
+    return;
+  }
+  const hits = find(book, q);
+  for (const h of hits.slice(0, most)) {
+    const hit = el('mark', '', h.text.slice(h.from, h.to));
+    line('', h.page[0], [before(h), hit, after(h)], conf.base + pointed(h));
+  }
+  if (hits.length > most) line('more', `the next ${Math.min(MORE, hits.length - most)}`, '', () => { most += MORE; draw(true); });
+  if (hits.length && conf.search) line('search', 'as a page of its own', '', `${conf.search}?q=${encodeURIComponent(q)}`);
+  const n = new Set(hits.map(h => h.page)).size;
+  note.textContent = q.length < 2 ? '' : hits.length ? `${hits.length} on ${n} page${n === 1 ? '' : 's'}`
+    : 'the text does not say this';
 }
 
-function draw() {
-  const q = input.value.trim(), turn = ++asked;
+function draw(stay) {
+  const q = input.value.trim(), words = quoted(q), was = stay ? list.scrollTop : 0;
   list.replaceChildren(); shown = [];
+  if (words !== null) { drawWords(words); mark(); if (stay) list.scrollTop = was; return; }
   if (!rows) { note.textContent = 'fetching the list of places…'; return; }
   const code = q.match(/^\d-\d{3}$/);        // a scan's own number
   if (code) line('scan', q, '', `${conf.base}/page/${q}`);
   const hits = code ? [] : search(rows, q);
   for (const [kind, said, about, url] of hits.slice(0, SHOWN)) line(kind, said, about, conf.base + url);
-  if (q && conf.search) line('search', `“${q}” in the text`, '', `${conf.search}?q=${encodeURIComponent(q)}`);
-  note.textContent = !q ? 'p. 28 · fig 90 · ch 12 · a name · a word'
+  if (q && !code) line('search', `“${q}” in the text`, '', say(`“${q}”`));
+  note.textContent = !q ? 'p. 28 · fig 90 · ch 12 · a name · “words in the text”'
     : hits.length > SHOWN ? `the first ${SHOWN} of ${hits.length}`
     : hits.length || code ? '' : 'no place of that name';
   mark();
-  return turn;
 }
 
 export async function open(data) {

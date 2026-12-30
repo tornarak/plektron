@@ -532,6 +532,26 @@ def _captions_on(root: str, ref: str, _key: bytes) -> tuple:
     return tuple(c["text"] for c in book(Path(root)).captions(ref).values())
 
 
+@lru_cache(maxsize=4096)
+def _png_size(path: str, _mtime: int) -> tuple[int, int] | None:
+    with open(path, "rb") as f:
+        head = f.read(24)
+    return (int.from_bytes(head[16:20]), int.from_bytes(head[20:24])) \
+        if head[:4] == b"\x89PNG" else None
+
+
+def crop(ref: str, zone: str, root: Path, base: str) -> dict:
+    """One cut-out picture: its address, and the size a page keeps for it. Without one the
+    page grows as each arrives, and a link into it no longer stands where it led."""
+    key = figures.zone_suffix(zone)
+    path = figures.crop_source(ref, key, Path(root))[0]
+    try:
+        size = _png_size(str(path), path.stat().st_mtime_ns)
+    except OSError:                             # not cut yet: the route says so
+        size = None
+    return {"url": f"{base}/fig/{ref}/{key}.png", "size": size}
+
+
 def captions_html(ref: str, root: Path, base: str) -> dict[str, str]:
     """`{zone suffix: its caption}` on a leaf with no page, its native forms linked."""
     from ..generate import captions_marked

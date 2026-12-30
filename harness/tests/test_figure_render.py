@@ -415,3 +415,16 @@ def test_the_handle_index_runs_across_body_and_notes(tmp_path):
     ], notes=[_figref_at(1, "88")])
     assert "1-207/001.png" in got["html"] and "1-132" not in got["html"]
     assert "1-132/001.png" in got["notes"][0]["html"]
+
+
+def test_a_picture_keeps_its_room_before_it_arrives(tmp_path):
+    """A page that grew as its pictures came moved what a link had led to."""
+    from PIL import Image
+
+    from harness.web import stores
+    crops = tmp_path / "scans" / "fig-crops"
+    crops.mkdir(parents=True)
+    Image.new("L", (30, 20)).save(crops / "chukchi-1-086-001.png")
+    got = stores.crop("1-086", "fig_1-086_001", tmp_path, "/edition")
+    assert got == {"url": "/edition/fig/1-086/001.png", "size": (30, 20)}
+    assert stores.crop("1-086", "fig_1-086_002", tmp_path, "/edition")["size"] is None

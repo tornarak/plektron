@@ -76,6 +76,25 @@ def test_a_page_asks_for_nothing_of_the_bars_until_it_is_opened(book: Path):
 
 # --- what the bar makes of what is typed (`omnibar.js`) ----------------------------------
 
+def _js(tmp_path: Path, said: str, **given):
+    """What an expression over the bar's own functions gives."""
+    import shutil
+    import subprocess
+
+    from harness.web import STATIC
+    node = shutil.which("node") or shutil.which("bun")
+    if node is None:
+        pytest.skip("no JavaScript to run it with")
+    (tmp_path / "t.mjs").write_text(
+        f"import {{search, find, quoted, pointed}} from {json.dumps((STATIC / 'js/omnibar.js').as_uri())};\n"
+        + "".join(f"const {k} = {json.dumps(v)};\n" for k, v in given.items())
+        + f"console.log(JSON.stringify({said}));")
+    (tmp_path / "package.json").write_text('{"type": "module"}')
+    r = subprocess.run([node, str(tmp_path / "t.mjs")], capture_output=True, text=True, timeout=30)
+    assert r.stdout, r.stderr
+    return json.loads(r.stdout)
+
+
 ROWS = [["page", "p. 28", "I. Names", "/a", "28"], ["page", "p. 128", "V. Dogs", "/b", "128"],
         ["figure", "Fig. 28", "p. 110 · Groin-Protector", "/c", "28"],
         ["figure", "Fig. 280", "p. 610", "/d", "280"],
@@ -96,16 +115,38 @@ ROWS = [["page", "p. 28", "I. Names", "/a", "28"], ["page", "p. 128", "V. Dogs",
     ("reindeer", ["Reindeer Chukchi", "Lichenes"]), ("ideas rel", ["XII. Religious Ideas"]),
     ("nothing here", [])])
 def test_what_is_typed_finds(tmp_path: Path, typed: str, found: list[str]):
-    import shutil
-    import subprocess
+    assert _js(tmp_path, "search(ROWS, typed).map(r => r[1])", ROWS=ROWS, typed=typed) == found
 
-    from harness.web import STATIC
-    node = shutil.which("node") or shutil.which("bun")
-    if node is None:
-        pytest.skip("no JavaScript to run it with")
-    (tmp_path / "t.mjs").write_text(
-        f"import {{search}} from {json.dumps((STATIC / 'js/omnibar.js').as_uri())};\n"
-        f"console.log(JSON.stringify(search({json.dumps(ROWS)}, {json.dumps(typed)}).map(r => r[1])));")
-    (tmp_path / "package.json").write_text('{"type": "module"}')
-    r = subprocess.run([node, str(tmp_path / "t.mjs")], capture_output=True, text=True, timeout=30)
-    assert json.loads(r.stdout) == found, r.stderr
+
+BOOK = {"pages": [["p. 1", "/page/1"], ["p. 2", "/chapter/i#folio-2"]],
+        "text": [["The herd’s two white foxes, seen on the ice, ran.", [0, 0, 33, 1]]]}
+
+
+def test_words_in_quotation_marks_are_looked_for_in_the_text(tmp_path: Path):
+    said = _js(tmp_path, "['“white fox', '\"a b\"', ' “x” ', 'white'].map(quoted)")
+    assert said == ["white fox", "a b", "x", None]
+
+
+def test_the_words_are_found_where_they_stand(tmp_path: Path):
+    def on(words: str) -> list[str]:
+        return _js(tmp_path, "find(BOOK, words).map(h => h.page[0])", BOOK=BOOK, words=words)
+    assert on("WHITE  fox") == ["p. 1"] and on("herd's") == ["p. 1"]       # any apostrophe
+    assert on("the ice") == ["p. 2"] and on("the") == ["p. 1", "p. 2"]
+    assert on("black fox") == on("x") == []
+
+
+def test_a_result_leads_to_the_whole_word_among_its_neighbours(tmp_path: Path):
+    def to(words: str) -> str:
+        return _js(tmp_path, "pointed(find(BOOK, words)[0])", BOOK=BOOK, words=words)
+    assert to("the ice") == "/chapter/i#folio-2:~:text=on-,the%20ice,-%2C%20ran."
+    assert to("white fo") == "/page/1#:~:text=herd%E2%80%99s%20two-,white%20foxes,-%2C%20seen"
+    assert to("seen on") == "/page/1"           # the turn falls inside it
+
+
+def test_a_translated_books_english_is_searched_without_its_marks(book: Path):
+    _write(book, "edition/translations/chukchi-1-020.json", json.dumps({
+        "ref": "1-020", "resp": "#llm", "units": [
+            {"src": "a", "kind": "p", "en": "At the {{Анюйская|Anyui}} fair.⟦Tr. a note⟧\n\nThen."}]}))
+    got = omnibar.words(book)
+    (text, at), = [t for t in got["text"] if "Anyui" in t[0]]
+    assert text == "At the Anyui fair. Then." and got["pages"][at[1]][1] == "/page/1-020"

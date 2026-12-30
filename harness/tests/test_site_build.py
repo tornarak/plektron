@@ -484,3 +484,16 @@ def test_a_figure_whose_crop_is_upright_is_not_turned_again(repo, tmp_path):
         assert im.size == (640, 320)
 
 
+
+
+def test_what_the_edition_keeps_for_itself_makes_nothing_stale(tmp_path):
+    """`mz/words.json` is made of the stores and written by whoever reads the edition."""
+    from harness.web.site import upstream
+    for name in ("mz/words.json", "mz/ocr/a.xml", "edition/toc.json"):
+        p = tmp_path / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("{}")
+    seen = {p.relative_to(tmp_path).as_posix() for p in upstream(tmp_path)
+            if p.is_relative_to(tmp_path)}
+    assert {"mz/ocr/a.xml", "edition/toc.json"} <= seen
+    assert not {"mz", "mz/words.json"} & seen

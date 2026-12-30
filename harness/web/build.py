@@ -132,7 +132,7 @@ def _derived(tree, base: str) -> list[str]:
             if path.startswith(f"{base}/"):
                 out.append(addresses.partial(path, base))
         if "data-places" in a:                                  # `omnibar.js` `open`
-            out.append(a["data-places"])
+            out += [a["data-places"], a["data-words"]]
         if "data-atlas" in a:                                   # `map.js` `paint`
             out.append(a["data-atlas"])
         if "data-ent" in a and a["data-ent"]:

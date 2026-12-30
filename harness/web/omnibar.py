@@ -1,8 +1,9 @@
-"""What the omnibar goes through (`static/js/omnibar.js`): the places of a book, as one file.
+"""What the omnibar goes through (`static/js/omnibar.js`): the places of a book, and its words.
 
-`[kind, what it is called, what says which one, where it is, what it is found by]` a row. It is
+`places` is `[kind, what it is called, what says which one, where it is, what it is found by]` a
+row; `words` the text, a passage each, with the page every part of it is on. Each is one file,
 built once, kept in `mz/`, and built again when a store it is made of has changed; the browser
-keeps its copy too, so a page fetches nothing for it.
+keeps its copy too, so a page fetches nothing for them.
 
 **Found by plain letters**: `addresses.ascii_letters` reads the notation and the Russian, so
 `tannin` finds *Taˊn˙ñɪn*, and a title is found by either of its languages.
@@ -21,11 +22,13 @@ from typing import Any, NamedTuple
 
 from fastapi import Request, Response
 
-from .. import addresses, apparatus, chapters, folios, informants, layout
+from .. import addresses, apparatus, chapters, folios, informants, layout, search
 from ..entities import alias_index, disambiguations
 from ..kept import gathered
 from ..names import glance
+from ..refs import parse_ref
 from ..state import load_toc
+from ..translation import INLINE_NOTE, MARK
 from . import stores
 
 #: Two letters of the 1900 notation no address needs.
@@ -142,6 +145,42 @@ def places(root: Path) -> list[list[str]]:
     return rows
 
 
+def words(root: Path) -> dict[str, list]:
+    """The book's text as a reader has it, corrected, for the bar to search: `pages`, `[what it
+    is called, where it is]` each, and `text`, `[a passage, [at, page, at, page …]]`, a paragraph
+    whole across a page turn, a note or a caption. Of a translated book the English too."""
+    root = Path(root)
+    named = stores.page_names_of(root)
+    pages = {ref: i for i, ref in enumerate(r for r, n in named.items() if n.url)}
+    found: list[tuple[str, str, list[int]]] = []
+    for p in search.passages(root) if _keeps(root) else search._gathered(root):
+        text, at, on = "", [], ""
+        n = 0
+        for ref, _line, _rank, count in p["at"]:
+            if ref != on:
+                at += [len(text), pages.get(ref, -1)]
+                on = ref
+            text += "".join(w + " " for w in p["words"][n:n + count])
+            n += count
+        if -1 not in at[1::2]:
+            found.append((p["at"][0][0], text.rstrip(), at))
+    for path in stores._translation_files(root):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        ref = doc.get("ref")
+        if ref in pages:
+            found += [(ref, said, [0, pages[ref]]) for u in doc.get("units") or []
+                      if (said := _english(u.get("en") or ""))]
+    found.sort(key=lambda f: parse_ref(f[0]))
+    return {"pages": [[named[r].said, named[r].url] for r in pages],
+            "text": [[text, at] for _, text, at in found]}
+
+
+def _english(en: str) -> str:
+    """A block's English without the marks no reader sees (`english_text`)."""
+    en = MARK.sub(r"\2", INLINE_NOTE.sub("", unicodedata.normalize("NFD", en)))
+    return " ".join(en.split())
+
+
 # --------------------------------------------------------------------- one file, sent
 
 class Packed(NamedTuple):
@@ -150,10 +189,17 @@ class Packed(NamedTuple):
     small: bytes
 
 
+def _keeps(root: Path) -> bool:
+    """Has this tree a place for what is derived? One is not made for it: a new folder in a
+    text is a change to it, and its site would be built again."""
+    return (root / "mz").is_dir()
+
+
 def _key(root: Path) -> str:
     """The stores the places are made of beyond what `text.glance` tells, and this code, which
     `kept` does not watch."""
-    files = [*stores._runs_files(root), *stores._annotation_files(root), Path(__file__)]
+    files = [*stores._runs_files(root), *stores._annotation_files(root),
+             *stores._translation_files(root), Path(__file__)]
     return (stores.stamp(files) + stores._entity_key(root)
             + stores._meanings_key(root)).hex()
 
@@ -163,14 +209,14 @@ def _packed(root: str, name: str, seen: str, key: str) -> Packed:
     made = FILES[name]
     of: Any = gathered(Path(root), f"mz/{name}.json", seen, "harness.web.omnibar",
                        f"the omnibar's {name}", lambda: made(Path(root)), also=key) \
-        if (Path(root) / "mz").is_dir() else made(Path(root))
+        if _keeps(Path(root)) else made(Path(root))
     raw = json.dumps(of, ensure_ascii=False, separators=(",", ":")).encode()
     return Packed(hashlib.blake2b(raw, digest_size=12).hexdigest(), raw,
                   gzip.compress(raw, 6, mtime=0))
 
 
 #: The files the bar fetches, by the name each is served and kept under.
-FILES: dict[str, Callable[[Path], Any]] = {"places": places}
+FILES: dict[str, Callable[[Path], Any]] = {"places": places, "words": words}
 
 
 def send(request: Request, root: Path, name: str) -> Response:
