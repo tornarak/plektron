@@ -292,6 +292,7 @@ class Book:
             rows = [_tokens(f"fig:{suffix}:{k}", t) for k, t in enumerate(rec["lines"])]
             out.append({"kind": "caption", "label": "GraphicZone-FigDesc", "runs_on": False,
                         "zone": suffix, "rank": rec.get("resp", "#gt"),
+                        "numbers": rec.get("numbers", []),
                         "words": self._joined(rows)})
         return out
 

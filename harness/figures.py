@@ -1336,10 +1336,52 @@ def delete_figs(ref: str, root: Path = Path("."), commit: bool = False,
     return out
 
 
+#: A museum's catalogue number in a caption, whichever of its digits are read; and one the
+#: editor keyed without reading it (`keying_spec.md` §2.8).
+CATALOGUE_NUMBER = re.compile(r"[\d?]{2}/[\d?]{4}(?!\d)")
+UNREAD_NUMBER = "??/????"
+
+
+def catalogue_numbers(root: Path) -> dict[str, list[str]]:
+    """`{caption box: its catalogue numbers in order}`, as two models read them apart
+    (`llm/fig/_catalogue.json`). `{}` where the book has no such reading."""
+    p = Path(root) / "llm/fig" / "_catalogue.json"
+    return json.loads(p.read_text(encoding="utf-8"))["numbers"] if p.exists() else {}
+
+
+def _with_numbers(ref: str, out: dict[str, dict], root: Path) -> dict[str, dict]:
+    """The captions with the models' reading of each catalogue number the editor left
+    unread. One keyed in `gt/fig/` stands, and so does a caption that no longer holds as
+    many as were read. `numbers` says which are the models', by their place among them."""
+    read = catalogue_numbers(root)
+    for suffix, rec in out.items():
+        given = read.get(f"fig_{ref}_{suffix}", [])
+        if len(CATALOGUE_NUMBER.findall(rec["text"])) != len(given) or not given:
+            continue
+        at, ours = iter(enumerate(given)), []
+
+        def put(m: re.Match, at=at, ours=ours) -> str:
+            k, number = next(at)
+            if m[0] != UNREAD_NUMBER or number == UNREAD_NUMBER:
+                return m[0]
+            ours.append(k)
+            return number
+        lines = [CATALOGUE_NUMBER.sub(put, ln) for ln in rec["lines"]]
+        out[suffix] = rec | {"lines": lines, "text": " ".join(lines), "numbers": ours}
+    return out
+
+
 def _page_readings(ref: str, root: Path) -> dict[str, dict]:
-    """One page's captions, off the file `readings.fig_source` names. `{}` for a page with
-    none. A model's carry `resp`.
+    """One page's captions, off the file `readings.fig_source` names, with their catalogue
+    numbers. `{}` for a page with none. A model's carry `resp`.
+
+    **Never what the caption editor opens**: a save would make the models' digits the
+    editor's own.
     """
+    return _with_numbers(ref, _page_captions(ref, root), root)
+
+
+def _page_captions(ref: str, root: Path) -> dict[str, dict]:
     from .readings import GT_FIGS, LLM_FIGS, LLM_RANK, fig_source
     store = fig_source(ref, root)[0]
     out = _caption_text(ref, root, store)
@@ -1652,6 +1694,8 @@ def paired(ref: str, root: Path = Path("."),
             "caption_zone": cap["id"] if cap is not None else "",
             "caption": captions[suffix]["text"] if reading else "",
             "printed": captions[suffix]["printed"] if reading else "",
+            # Which of its catalogue numbers two models read, and not the editor.
+            "numbers": captions[suffix]["numbers"] if reading else [],
             # `#llm` where the box or the words are a model's.
             "resp": rank if rank != GT_RANK and zone_suffix(g["id"]) not in mine
             else (reading or {}).get("resp", GT_RANK),
@@ -1723,6 +1767,7 @@ def figure_boxes(ref: str, root: Path = Path("."),
             "caption": first["caption"],
             "printed": first["printed"],
             "resp": first["resp"],
+            "numbers": first["numbers"],
             "box": (min(p["hpos"] for p in pics),
                     min(p["vpos"] for p in pics),
                     max(p["hpos"] + p["width"] for p in pics),

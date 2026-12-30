@@ -184,8 +184,15 @@ def rights(book: dict) -> list:
     return out
 
 
-def _colophon(book: dict, address: str, modified: str, faces: str) -> Part:
-    return own_page("colophon", "Colophon", *about_the_file(address, modified), *rights(book),
+#: Said where a caption has one (`figures.catalogue_numbers`).
+NUMBERS = ("The numbers in the captions, as 70/7982, are the American Museum of Natural "
+           "History’s. The scan hardly holds them: language models read them, and a "
+           "question mark is a digit they could not make out.")
+
+
+def _colophon(book: dict, address: str, modified: str, faces: str, numbers: bool) -> Part:
+    return own_page("colophon", "Colophon", *about_the_file(address, modified),
+                    *([_make("p", NUMBERS)] if numbers else []), *rights(book),
                     _make("p", faces))
 
 
@@ -376,7 +383,8 @@ def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, mod
     own = {id(p) for p in parts if p.kind not in ("notice", "supplement")}
     parts = [title_page(book, address), *said_by, *parts, *back.entity_parts(doc, said, names),
              *back.lexicon_parts(doc, said, names), *([index] if index else []),
-             _colophon(book, address, modified, _charis())]
+             _colophon(book, address, modified, _charis(),
+                       numbers=next(doc.iter(_T + "num"), None) is not None)]
     for p in parts:
         p.lang = "" if id(p) in own else "en"
     places = xhtml.Places(parts, doc)

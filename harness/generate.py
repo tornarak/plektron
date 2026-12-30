@@ -246,7 +246,8 @@ def _figures_with_geometry(ref: str, root: Path,
             for k in u.get("keys") or []}
     return [{"n": f["n"], "caption": f["printed"], "y": y,
              "zone": f"fig:{zone_suffix(f['caption_zone'])}" if f["caption_zone"] else "",
-             "unnumbered": bool(none & set(crop_keys(f))), "resp": f["resp"]}
+             "unnumbered": bool(none & set(crop_keys(f))), "resp": f["resp"],
+             "numbers": f["numbers"]}
             for f, y in _abreast(figure_boxes(ref, root, all_readings))]
 
 
@@ -308,6 +309,10 @@ def _caption(f: dict, by_line: dict, native: frozenset[str], lang_of,
     `<figDesc>`."""
     rows = [(f["zone"], f["caption"])]
     spans = _tier1_spans(rows, by_line, [0], native, lang_of, f["resp"])
+    from .figures import CATALOGUE_NUMBER
+    spans += [(m.start(), m.end(), '<num resp="#llm">', "</num>")
+              for k, m in enumerate(CATALOGUE_NUMBER.finditer(f["caption"]))
+              if k in f["numbers"]]
     line = f"fig:{ref}/{f['zone'].removeprefix('fig:')}"
     fixes, done, refused = _errata_spans(rows, [0], {f["zone"]: {"line_id": line}},
                                          errata, spans, lang_of)
@@ -337,7 +342,8 @@ def captions_marked(ref: str, root: Path = Path("."),
     lang_of = _lang_resolver(ref, root, [], alias_index(load(root) if store is None else store),
                              consulted, errata=errata)
     phrases, patches = rulings.phrases(root), rulings.patches(root)
-    return {z: _caption({"zone": f"fig:{z}", "caption": c["printed"], "resp": c["rank"]},
+    return {z: _caption({"zone": f"fig:{z}", "caption": c["printed"], "resp": c["rank"],
+                         "numbers": c["numbers"]},
                         by_line, layout.native_langs(root), lang_of,
                         phrases, phrase_matcher(phrases), errata, ref, consulted, patches)
             for z, c in book(root).captions(ref).items()}

@@ -850,7 +850,7 @@ def _entry(page: Page, el) -> str:
 
 #: Element name to its rule: the whole of what this converter knows.
 RULES: dict[str, Callable[[Page, etree._Element], str]] = {
-    **dict.fromkeys(("phr", "sic", "corr", "term", "measure", "measureGrp", "title",
+    **dict.fromkeys(("phr", "sic", "corr", "term", "num", "measure", "measureGrp", "title",
                      "author", "date"), _through),
     **dict.fromkeys(("rs", "name"), _named),
     "foreign": _foreign, "ref": _ref, "hi": _hi, "choice": _choice, "seg": _seg,

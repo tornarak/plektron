@@ -84,11 +84,13 @@ def _shown(ref: str, root: Path, tmp: Path, pool: Executor) -> list[tuple[Shown,
             out.append((Shown(boxes[zone], turn=turn),
                         pool.submit(light, path, tmp / "crops", across, down)))
         # As printed: `figure_boxes` gives a caption with its misprints put right.
-        said = captions.get(figures.zone_suffix(fig["caption_zone"]), {}).get("lines")
+        caption = captions.get(figures.zone_suffix(fig["caption_zone"]), {})
+        said = caption.get("lines")
         if said and (box := boxes.get(fig["caption_zone"])):
             turn = (turns.get(fig["zone_ids"][0]) or 0) if box[3] > box[2] else 0
             picture = None
-            if any(UNREAD in line for line in said):
+            # A number the models read is set as the print has it, one figure over four.
+            if caption.get("numbers") or any(UNREAD in line for line in said):
                 picture = pool.submit(cut, raster_path(ref, root), box, turn,
                                       tmp / f"caption-{ref}-{fig['key']}.png")
             out.append((Shown(box, words=said, turn=turn), picture))

@@ -162,10 +162,10 @@ orthography, not sorts, and raise no keying question.
 ### 2.8 Museum catalogue numbers (SETTLED)
 
 Figure captions carry AMNH accession numbers set as stacked fractions. **Neither
-pass reads them: key the fixed literal `(??/????)`**, whatever the digits. The
-catalogue is a live external resource an annotation pass can query, where the
-number is checkable; a digit transcribed off a raster looks resolved and never
-gets looked up. *Attested:* `1-151` L37 — the denominator clips below the line box.
+pass reads them: key the fixed literal `(??/????)`**, whatever the digits: a reader
+of a whole page gives digits the scan does not hold. *Attested:* `1-151` L37 — the
+denominator clips below the line box. They are read by themselves, twice, and laid
+over the literal at `#llm` (`docs/decisions.md`, "A catalogue number is read twice").
 
 ### 2.9 Spacing before punctuation — English, not French (SETTLED, editor ruling)
 

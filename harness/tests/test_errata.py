@@ -423,6 +423,29 @@ def test_a_misprint_in_a_caption_is_set_beside_its_correction(tmp_path):
     assert [n["n"] for n in render(page, flags=False)["notes"]] == ["a", "b"]
 
 
+def test_two_models_reading_of_a_catalogue_number_is_theirs_on_the_page(tmp_path):
+    """`gt/fig/` keeps the placeholder the editor keyed, and the caption editor opens that."""
+    from harness import figures
+    from harness.text import Book
+    _page(tmp_path)
+    keyed = "Fig. 1, a (??/???? b), Lasso; b (70/1111), Pipe; c (??/????), Sled."
+    _captioned(tmp_path, "1-021", keyed)
+    store = tmp_path / "llm" / "fig" / "_catalogue.json"
+    store.parent.mkdir(parents=True)
+
+    def read(*numbers):
+        store.write_text(json.dumps({"numbers": {"fig_1-021_002": list(numbers)}}))
+        return Book(tmp_path).captions("1-021")["002"]
+    got = read("70/7?82", "60/9999", "??/????")
+    # The editor's own number stands, and one neither reader made anything of is left.
+    assert got["text"] == "Fig. 1, a (70/7?82 b), Lasso; b (70/1111), Pipe; c (??/????), Sled."
+    doc, _ = gen.build("1-021", tmp_path)
+    assert 'a (<num resp="#llm">70/7?82</num> b), Lasso; b (70/1111), Pipe' in doc
+    assert figures._caption_text("1-021", tmp_path, "gt/fig")["002"]["text"] == keyed
+    # Another count than was read is another caption.
+    assert read("70/7?82")["text"] == keyed
+
+
 def test_a_plates_misprint_is_said_under_its_caption(tmp_path):
     """A plate has no page, so no foot for the note to stand at."""
     from harness.web.stores import captions_html

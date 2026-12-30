@@ -2381,3 +2381,25 @@ separate word list would have been a second home for.
 **The context a translator was given could be the wrong page's.** `translation units` took a
 block's neighbour from the reading order, which lists a run of pages once: 183 of 451. Tales are
 walked over every page.
+
+## A catalogue number is read twice, and neither reader guesses (2026-12-30)
+
+The museum's numbers in *The Chukchee*'s captions stood as `(??/????)`, 448 of them, because
+a reader of a whole leaf invented them (above). The editor asked for them to be read. What
+had failed was the asking: one reader, a whole caption, no way to say a digit was unsure.
+
+Each number was cut out by itself off the bar of its fraction, checked against the letter
+printed before it, and shown at four times its size to two readers of different models, the
+second in shuffled order, each told to write `?` for a digit it could not tell from its
+lookalike. **A digit stands where both gave it.** Of 2,688 digits they agreed on 2,097, one
+or both declined 568, and where both answered they differed on 23, 17 of those a 6 against an
+8. 101 numbers came out whole, 174 lack one digit, 173 more. Two are not whole in the print
+(`1-201`, Fig. 80, *b*; `1-229`, Fig. 99, *d*).
+
+`llm/fig/_catalogue.json` holds them, by caption box, in the order the caption has them.
+`figures._with_numbers` lays them over the literal where a page is built, as
+`<num resp="#llm">`; **`gt/fig/` keeps the literal and the caption editor opens that**, so no
+save makes a model's digit the editor's, and a number the editor keys there wins. The PDF
+goes on showing such a caption as a picture of itself. `leaves.as_keyed` still turns a leaf
+reader's digits into `?`. The museum's catalogue would settle the rest, and turns away
+anything but a browser.

@@ -198,6 +198,15 @@ def test_a_crop_outside_the_picture_is_refused(tmp_path):
         _covered(tmp_path, (230, 40), crop=[0, 0, 401, 300])
 
 
+def test_the_colophon_says_what_a_museums_number_is_where_a_caption_has_one(picture):
+    said = lambda z: _said(_xml(z, "colophon.xhtml"))
+    assert "Museum of Natural History’s" not in said(_build(picture))
+    sled = '<p>a <num resp="#llm">70/?957</num> b</p>'
+    z = _build(picture, _book(SECTION + sled))
+    assert "a question mark is a digit they could not make out" in said(z)
+    assert "a 70/?957 b" in _said(_xml(z, "ch-i.xhtml"))
+
+
 def test_only_what_is_used_is_in_the_manifest(picture):
     z = _build(picture)
     opf = _xml(z, "package.opf")
