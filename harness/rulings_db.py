@@ -29,7 +29,6 @@ import re
 import shutil
 import subprocess
 import tempfile
-import threading
 import unicodedata
 from collections.abc import Iterable, Iterator
 from contextlib import AbstractContextManager, contextmanager
@@ -39,6 +38,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from . import layout, look
+from .kept import ONE_AT_A_TIME
 from .refs import ref_of_line
 from .rulings import BOOKWIDE, DIR, UNREAD, Malformed, check_row, clash, seen_by, stands
 from .while_held import WhileHeld
@@ -380,7 +380,7 @@ def _alone(root: Path) -> Iterator[Path]:
     d = home(root)
     if not _there(d):
         raise _none_at(d)
-    with _MINE:                                 # this process's threads, then every other's
+    with ONE_AT_A_TIME:                         # this process's threads, then every other's
         if d in _HOLDING:                       # a write reads the text, which reads rulings
             yield d
             return
@@ -398,7 +398,6 @@ def _none_at(d: Path) -> DbError:
                    "it in a clone, and makes it in a new workspace")
 
 
-_MINE = threading.RLock()
 _HOLDING: set[Path] = set()
 
 

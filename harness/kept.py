@@ -22,7 +22,7 @@ def gathered(root: Path, rel: str, seen: str, step: str, label: str,
     whatever `compute` reads that no text is built from. Whoever is given it may not change
     it: the process keeps it (`_HERE`)."""
     p = root / rel
-    with _GATHERING:        # who asks while it is being gathered waits for it
+    with ONE_AT_A_TIME:        # who asks while it is being gathered waits for it
         had = _HERE.get(p)
         if had is None or had["seen"] != (seen, also):
             had = _HERE[p] = _gathered(p, root, seen, step, label, compute, also, had) | {
@@ -37,8 +37,10 @@ def gathered(root: Path, rel: str, seen: str, step: str, label: str,
 _HERE: dict[Path, dict[str, Any]] = {}
 
 #: One gathering at a time in a process: a screen's many requests ask for the same thing, and
-#: one gathering may ask for another.
-_GATHERING = RLock()
+#: one gathering may ask for another. **The rulings database takes its turns by the same lock**
+#: (`rulings_db._alone`): a gathering reads rulings and a save gathers names, and with a lock
+#: each, two threads could wait for each other for good.
+ONE_AT_A_TIME = RLock()
 
 
 def _gathered(p: Path, root: Path, seen: str, step: str, label: str,
