@@ -14,6 +14,7 @@
 |---|---|---|---|---|---|
 | Trifonoff | | yes | | | |
 | Trifonov | | no | several priests have the name too | model:claude-opus-5-6/reads | mz |
+| Basile Trifonov | | no | the merchant of chukchi-3-173; on chukchi-3-194 a priest | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

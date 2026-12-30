@@ -15,10 +15,13 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {Pe'qul-n~ei} | ckt | yes | |
-| Чукотское нагорье | ru | no | the range's modern name; not printed in the book |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Pe'qul-n~ei} | ckt | yes | | | |
+| Чукотское нагорье | ru | no | the range's modern name; not printed in the book | | |
+| {Pe'qul-n~ei} Mountains | | yes | | model:claude-opus-5-6/reads | mz |
+| {Pe'kul-n~ei} Mountains | | yes | | model:claude-opus-5-6/reads | mz |
+| {Pe'qul-n~ei'} Mountains | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

@@ -21,6 +21,7 @@
 | Chaun country | | yes | | | |
 | Chaun tundra | | yes | | | |
 | {C^a'an} | ckt | yes | | model:claude-opus-5-6/reads | mz |
+| {C^a'wan} River | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

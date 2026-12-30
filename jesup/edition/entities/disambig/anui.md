@@ -11,6 +11,11 @@
 |---|---|
 | Anui | |
 | Anuis | |
+| Anui River | |
+| Anui Rivers | |
+| Upper Anui | |
+| Upper Anui River | |
+| Middle Anui | |
 
 ## gloss
 

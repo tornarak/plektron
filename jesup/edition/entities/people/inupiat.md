@@ -25,6 +25,7 @@
 | Inupiat | en | no | | | |
 | Alaskan Eskimo | en | yes | | | |
 | American-Eskimo | en | yes | | model:claude-opus-5-6/reads | mz |
+| Inuit | | no | what the American Eskimo call themselves, chukchi-1-040 | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

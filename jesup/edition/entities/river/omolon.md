@@ -16,6 +16,8 @@
 |---|---|---|---|---|---|
 | Omolon | | yes | | | |
 | Omolon River | en | yes | | model:claude-opus-5-6/reads | mz |
+| Middle Omolon | | yes | | model:claude-opus-5-6/reads | mz |
+| Upper Omolon | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

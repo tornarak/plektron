@@ -12,8 +12,13 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Central Eskimo | en | yes | |
-| Netchillirmiut | en | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Central Eskimo | en | yes | | | |
+| Netchillirmiut | en | yes | | | |
+| Iglulik Eskimo | | yes | | model:claude-opus-5-6/reads | mz |
+| Greenland Eskimo | | yes | | model:claude-opus-5-6/reads | mz |
 
+## gloss
+
+(unwritten)

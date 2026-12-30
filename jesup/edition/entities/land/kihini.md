@@ -12,8 +12,9 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {Kihi'ni} Island | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

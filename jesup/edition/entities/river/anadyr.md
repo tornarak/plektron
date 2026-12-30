@@ -14,12 +14,15 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Anadyr River | | yes | |
-| Anadyr | | once | |
-| Anadyr District | | yes | |
-| Anadyr country | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Anadyr River | | yes | | | |
+| Anadyr | | once | | | |
+| Anadyr District | | yes | | | |
+| Anadyr country | | yes | | | |
+| Middle Anadyr | | yes | | model:claude-opus-5-6/reads | mz |
+| Upper Anadyr | | yes | | model:claude-opus-5-6/reads | mz |
+| Upper Anadyr River | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

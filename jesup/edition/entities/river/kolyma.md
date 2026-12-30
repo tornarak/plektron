@@ -18,6 +18,11 @@
 |---|---|---|---|---|---|
 | Kolyma | | yes | | | |
 | Kolyma River | en | yes | | model:claude-opus-5-6/reads | mz |
+| Lower Kolyma | | yes | | model:claude-opus-5-6/reads | mz |
+| Middle Kolyma | | yes | | model:claude-opus-5-6/reads | mz |
+| Upper Kolyma | | yes | | model:claude-opus-5-6/reads | mz |
+| Lower Kolyma River | | yes | | model:claude-opus-5-6/reads | mz |
+| Kolyma country | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 

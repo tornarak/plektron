@@ -12,12 +12,13 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Pakhacha | | yes | |
-| {Poqa'c^} | ckt | yes | |
-| Poqach | | yes | |
-| Похача | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Pakhacha | | yes | | | |
+| {Poqa'c^} | ckt | yes | | | |
+| Poqach | | yes | | | |
+| Похача | ru | yes | | | |
+| {Poqa'c^} River | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

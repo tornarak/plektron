@@ -19,6 +19,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | {Omva'an} | ckt | yes | the same hero stops the ice of the same river in both books | model:claude-opus-5-6/reads | mz |
+| {Omva'an} River | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

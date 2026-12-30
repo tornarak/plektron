@@ -16,6 +16,7 @@
 |---|---|---|---|---|---|
 | Opuka | | yes | | | |
 | Opuka River | en | yes | | model:claude-opus-5-6/reads | mz |
+| River Opuka | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

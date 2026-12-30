@@ -12,10 +12,11 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| American Indians | | yes | |
-| Indians | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| American Indians | | yes | | | |
+| Indians | | yes | | | |
+| North American Indians | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi-materials
 
