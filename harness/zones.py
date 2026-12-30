@@ -1250,7 +1250,9 @@ def delete_zones(ref: str, root: Path = Path("."), commit: bool = False,
     """Un-key a page: remove its file and every mark that referred to it.
 
     For a page keyed in error, which `save_zones` cannot express, as it refuses an empty
-    text page. The marks go too, or `_train.lst` would name a file that does not exist.
+    text page. The marks go too, or `_train.lst` would name a file that does not exist;
+    **but a page held out stays held out** (`kept`), as one is that nobody has keyed yet, or
+    keyed again it would come back as a page to train on.
 
     `.prev` keeps the file one deep, the journal records the act, and `commit` is
     required.
@@ -1264,6 +1266,7 @@ def delete_zones(ref: str, root: Path = Path("."), commit: bool = False,
 
     out = {"ref": ref, "path": str(p), "exists": p.exists(),
            "zones": len(zones), "split": splits.get(ref) or "",
+           "kept": "eval" if splits.get(ref) == "eval" else "",
            "rule_exemptions": " ".join(rules),
            "ink_exemptions": len(ink_ex), "committed": commit}
     if not p.exists():
@@ -1275,8 +1278,10 @@ def delete_zones(ref: str, root: Path = Path("."), commit: bool = False,
 
     p.with_suffix(".xml.prev").write_bytes(p.read_bytes())
     p.unlink()
-    # Out of every list. `set_split` has no "unset", so they are rewritten without the ref.
+    # Out of every other list. `set_split` has no "unset", so they are rewritten without it.
     for which in SPLITS:
+        if which == out["kept"]:
+            continue
         q = _lst_path(root, which)
         entries = [e for e in _read_lst(q) if e != f"{stem_for(ref, root)}.xml"]
         write_atomic(q, "".join(e + "\n" for e in entries))

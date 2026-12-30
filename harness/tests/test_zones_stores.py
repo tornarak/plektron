@@ -651,7 +651,21 @@ def test_a_page_keyed_then_emptied_can_only_be_withdrawn(tmp_path):
     assert rep["zones"] == 1 and not zn.has_zones("1-048", tmp_path)
 
 
-def test_deleting_takes_the_marks_with_it(tmp_path):
+@pytest.mark.parametrize("mark, after", [("eval", "eval"), ("train", None)])
+def test_a_page_held_out_stays_held_out_when_it_is_deleted(tmp_path, mark, after):
+    """1-154 was held out when the installed model was scored, deleted, and keyed again: it
+    came back as a page to train on."""
+    make_scan(tmp_path, "1-048")
+    zones = [{"label": "MainZone-P", "x0": 700, "y0": 600, "x1": 2478, "y1": 900}]
+    zn.save_zones("1-048", zones, tmp_path, split=mark)
+    got = zn.delete_zones("1-048", tmp_path, commit=True)
+    assert zn.load_splits(tmp_path).get("1-048") == after
+    assert got["kept"] == (after or "")
+    zn.save_zones("1-048", zones, tmp_path)
+    assert zn.load_splits(tmp_path)["1-048"] == mark
+
+
+def test_deleting_takes_the_exemptions_with_it(tmp_path):
     make_scan(tmp_path, "1-048")
     zn.save_zones(
         "1-048",
@@ -662,7 +676,6 @@ def test_deleting_takes_the_marks_with_it(tmp_path):
     zn.set_exempt("1-048", ["title-first"], tmp_path)
     zn.set_ink_exempt("1-048", [{"y0": 10, "y1": 20, "note": "smudge"}], tmp_path)
     zn.delete_zones("1-048", tmp_path, commit=True)
-    assert zn.load_splits(tmp_path).get("1-048") is None
     assert zn.load_exempt(tmp_path).get("1-048") in (None, [])
     assert zn.load_ink_exempt(tmp_path).get("1-048") in (None, [])
 

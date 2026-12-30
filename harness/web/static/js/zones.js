@@ -1000,10 +1000,10 @@ window.addEventListener('keydown', async e => {
     }
     case 'delete_page': {
       if (!ST.keyed) { say('nothing keyed for this page', 'bad'); break; }
-      // This removes the page from the tracked store, with its split and every exemption,
+      // This removes the page from the tracked store, with every exemption,
       // so the ref has to be typed.
       const t = prompt(
-        `Un-key ${ST.ref}? This deletes it from gt/zones/ and drops its split and `
+        `Un-key ${ST.ref}? This deletes it from gt/zones/ and drops its `
         + `exemptions. Type the ref to confirm:`);
       if (t !== ST.ref) { say('not deleted', 'bad'); break; }
       const res = await post(B+'/delete', {ref: ST.ref});
@@ -1013,7 +1013,8 @@ window.addEventListener('keydown', async e => {
       if (ST.present) ST.present.gt = null;
       ST.paras_zones = null;
       renderStores();
-      S.zones = []; S.dirty = false; S.issues = []; S.split = 'train';
+      S.zones = []; S.dirty = false; S.issues = [];
+      S.split = res.kept || 'train';           // a page held out stays held out
       break;
     }
     case 'cycle_store':

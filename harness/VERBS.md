@@ -1023,7 +1023,7 @@ opinion of which pages are held out.
 ```
 
 ### zones delete REF [REF ...]
-**Does** un-keys a page — removes its file and every mark that referred to it. The one thing the store could not express, `save_zones` refusing an empty save.
+**Does** un-keys a page — removes its file and every mark that referred to it, but for `eval`: a page held out stays held out when it is keyed again (`kept`). The one thing the store could not express, `save_zones` refusing an empty save.
 **Reads** `gt/zones/` and its sidecars.
 **Writes** `gt/zones/` under `--commit`, keeping `.prev` and journalling the act.
 **Exit** always 0.
