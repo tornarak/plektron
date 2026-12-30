@@ -649,11 +649,14 @@ TRAIN_CMD = (
     "uv run ketos -s 42 -d {device} --workers {workers} train"
     " -f binary -u NFD{load}"
     " {work}/train.arrow -e {work}/eval.mft"
-    " -o {out} --augment -B {batch}{stop}"
+    " -o {out} --augment -B {batch}{rate}{stop}"
 )
 #: When a run ends. No `-N` beside `-q early`: kraken reads it only under `fixed`.
 STOP_EARLY = " -q early --min-epochs 10 --lag 5"
 STOP_FIXED = " -q fixed -N {epochs}"
+#: For going on from our own model. At kraken's 0.001 its score went up and down for ten
+#: epochs (run 2); at this it rose in the first and held (run 3). From CATMuS, kraken's.
+GO_ON_RATE = " -r 0.0001"
 TEST_CMD = (
     "uv run ketos -d {device} --workers {workers} test"
     " -f binary -u NFD -m {model} -e {work}/eval.mft"
@@ -822,6 +825,7 @@ def assemble(root: Path = Path("."), scratch: bool = False,
     (work / "eval.mft").write_text(f"{DATADIR}/eval.arrow\n", encoding="utf-8")
 
     device, workers = _runtime_flags()
+    rate = ""
     if scratch:
         load, base, why = "", "scratch (asked for)", (
             "random init on kraken's default recognition spec. Nothing is "
@@ -832,6 +836,7 @@ def assemble(root: Path = Path("."), scratch: bool = False,
                            "continuing this project's own recognizer; `union` "
                            "so a codepoint keyed since the last run is added "
                            "rather than the codec being refitted")
+        rate = GO_ON_RATE
     elif shared(root, DEFAULT_REC_MODEL).exists():
         load, base, why = (f" -i {shared_rel(root, DEFAULT_REC_MODEL)} --resize union",
                            DEFAULT_REC_MODEL,
@@ -880,7 +885,8 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         TEST_CMD.format(device=device, workers=workers, work=DATADIR,
                         model=shared_rel(root, baseline)),
         TRAIN_CMD.format(device=device, workers=workers, load=load,
-                         work=DATADIR, out=out_dir, batch=batch, stop=stop),
+                         work=DATADIR, out=out_dir, batch=batch,
+                         rate=rate, stop=stop),
         # A glob, because `ketos train` names its best checkpoint by its score,
         # `best_{val_metric:.4f}.safetensors`. It matches one file because every run has a
         # fresh directory (`train.next_run`).

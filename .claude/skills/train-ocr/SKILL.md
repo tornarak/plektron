@@ -20,34 +20,45 @@ over. A run holds the GPU for hours.
 
 ## Where things stand
 
-**Trained and installed**, `models/text-rec/text-rec.safetensors`, on 2026-12-28. Over the
-72 held-out pages, 197,780 characters:
+**Trained and installed**, `models/text-rec/text-rec.safetensors`, on 2026-12-30. Over the
+72 held-out pages, 197,779 characters, all three against the text as corrected by that day:
 
 | | wrong characters | right | words right |
 |---|---|---|---|
-| stock CATMuS | 2,053 | 98.96% | 96.02% |
-| installed | 183 | 99.91% | 99.67% |
+| stock CATMuS | 1,973 | 99.00% | 96.07% |
+| the model of 2026-12-28 | 99 | 99.95% | 99.74% |
+| installed | 77 | 99.96% | 99.80% |
 
-What it was trained for came back. How many of each it got wrong:
+How many of each they got wrong:
 
-| | stock | installed |
-|---|---|---|
-| `ˊ` | 346 | 0 |
-| `”` | 225 | 1 |
-| superscript numbers | 190 | 8 |
-| `ɪ` | 156 | 3 |
-| dot below | 56 | 5 |
-| caron | 49 | 2 |
-| Cyrillic | 32 | 4 |
-| Greek, 5 in all | 5 | 5 |
+| | stock | 2026-12-28 | installed |
+|---|---|---|---|
+| `ˊ` | 345 | 0 | 0 |
+| `”` | 225 | 1 | 1 |
+| superscript numbers | 190 | 6 | 4 |
+| `ɪ` | 155 | 2 | 1 |
+| dot below | 56 | 5 | 4 |
+| caron | 49 | 2 | 2 |
+| Cyrillic | 32 | 4 | 0 |
+| Greek, 5 in all | 5 | 5 | 5 |
+| comma, stop or colon added | 160, 154 of them stops | 5 | 6 |
+| comma, stop or colon lost or swapped | 23 | 8 | 2 |
 
-Two runs made it: three epochs on every training line, from CATMuS (99.87%), then ten from
-that checkpoint on `--right-lines 4000`, the fifth the best. The held-out pages chose the
-epoch too, so the score may flatter it a little.
+**The added marks matter most in a draft**: one in the right place looks right, and readers let
+CATMuS's through. Of the installed model's six, a second reading of the same lines gave five,
+and all five are specks on the scan, one of them just where a comma would stand; the model
+before it put a mark in the same five places. Only the sense of the sentence tells such a speck
+from a comma.
 
-Both scores are against the text as it stood that evening, which was itself wrong in places the
-model had right. Against the text as corrected since, the model has 99 characters wrong
-(99.95%); CATMuS was not counted again.
+Three runs made it: three epochs on every training line, from CATMuS; ten from that on
+`--right-lines 4000`, the fifth the best; two from that on every line of the corrected text,
+at a learning rate of 0.0001. The third gained most of what it did in its first epoch. At
+0.001 the second had gone up and down, so `assemble` names the lower rate for going on from
+our own model; the text and the choice of lines changed too, so the rate is not proved. The
+held-out pages chose the epoch, so the scores may flatter it a little.
+
+**A mark taken out is a line CATMuS often had right**, so `--right-lines` leaves most of those
+corrections out. To train on corrections, train on every line.
 
 `lines predict` reads with CATMuS unless `--rec-model` names this one. **Do not run it over
 *The Chukchee***: it would replace the drafts `--right-lines` chooses its lines by.
@@ -65,7 +76,8 @@ these pages from CATMuS and score the same 72.
 ## What it is good for beside a reader
 
 **A second witness, and it is wrong in other places.** On the 3,075 held-out lines both had
-read, against the corrected text (2026-12-28), the two are close:
+read, against the corrected text (2026-12-28), the two are close. The model in this section is
+that day's, not the one installed since:
 
 | | readers | model |
 |---|---|---|
@@ -262,6 +274,7 @@ environment. Re-verify after any upgrade; the CLI was reorganized across the
   from the best-scored `checkpoint_NN` and not from `checkpoint_abort`.
 - **To go on from a checkpoint**, convert it and name it after `-i` in command 4. `assemble`
   names the installed model there, or CATMuS where none is.
+- **Going on from the installed model, two epochs were enough**: the second scored as the first.
 - **For a short run, `--epochs N`** trains exactly N. Without it the run ends after `--lag` epochs
   with no better score, and `-N` does nothing under `-q early`.
 

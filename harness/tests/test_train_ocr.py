@@ -328,6 +328,18 @@ def test_an_installed_model_is_the_baseline_and_is_scored_before_training(root):
         assert scored < trained
 
 
+def test_only_going_on_from_our_own_model_lowers_the_learning_rate(root):
+    def trains(**kw):
+        return next(c for c in R.assemble(root, **kw)["commands"] if " train -f binary" in c)
+    for model, lowered in ((R.DEFAULT_REC_MODEL, False), (R.INSTALLED_MODEL, True)):
+        p = R.shared(root, model)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(b"")
+        assert f" -i {R.shared_rel(root, model)} " in trains()
+        assert (R.GO_ON_RATE in trains()) is lowered
+    assert " -r " not in trains(scratch=True)
+
+
 def test_epochs_fixes_the_length_and_early_stopping_names_no_limit(root):
     """kraken reads `-N` only under `-q fixed`; beside `early` it is a limit that is none."""
     def trains(**kw):

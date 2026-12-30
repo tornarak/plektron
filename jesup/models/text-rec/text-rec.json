@@ -2,13 +2,13 @@
   "text": "chukchi",
   "name": "text-rec",
   "model": "models/text-rec/text-rec.safetensors",
-  "installed_from": "train/text-rec/model/run-2/best_0.9991.safetensors",
-  "sha256": "e540e1fb47711005bad68b481d61138924f0c08fda60fe02c18e975470386ebf",
-  "base": "run-1 epoch 3 (645 pages, 26974 lines), itself from models/catmus-print-fondue-large.mlmodel",
-  "trained_on": "645 pages, 11874 lines (train assemble ocr --right-lines 4000)",
+  "installed_from": "train/text-rec/model/run-3/best_0.9996.safetensors",
+  "sha256": "bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e",
+  "base": "run-2 epoch 5 (sha256 e540e1fb47711005bad68b481d61138924f0c08fda60fe02c18e975470386ebf), itself from run-1 epoch 3 and that from models/catmus-print-fondue-large.mlmodel",
+  "trained_on": "645 pages, 26974 lines, two epochs at a learning rate of 0.0001 (train assemble ocr --epochs 2)",
   "kraken": "7.0.3",
   "score": {
-    "eval": {"pages": 72, "characters": 197780, "errors": 183, "accuracy": 99.91},
-    "eval, stock CATMuS": {"pages": 72, "characters": 197781, "errors": 2053, "accuracy": 98.96}
+    "eval": {"pages": 72, "characters": 197779, "errors": 77, "accuracy": 99.96},
+    "eval, the model before it": {"pages": 72, "characters": 197779, "errors": 99, "accuracy": 99.95}
   }
 }
