@@ -191,7 +191,8 @@ def run_queue(a) -> int:
     except Unready as e:
         raise click.ClickException(str(e)) from None
     click.echo("\n---\n".join(reading.prompts(a.list, refs, a.root)))
-    click.echo("\nSend each prompt, unedited, to one apparatus-reader, both at once; then "
+    click.echo("\nSend each prompt, unedited, to one apparatus-reader, the second about "
+               f"ten seconds after the first; then "
                f"`harness apparatus reconcile {a.list}`.", err=True)
     return 0
 

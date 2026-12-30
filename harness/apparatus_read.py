@@ -580,8 +580,11 @@ _WORD_LIKE = re.compile(r"[^\s,;:.()\[\]“”]+")
 
 def _right(e: dict, field: str):
     """A field as the book meant it, where the entry says it is misprinted there."""
-    printed, _, right = e.get("misprint", "").partition(" => ")
-    return right if right and printed == e[field] else e[field]
+    for one in e.get("misprint", "").split("; "):
+        printed, _, right = one.partition(" => ")
+        if right and printed == e[field]:
+            return right
+    return e[field]
 
 
 def _folio(v):

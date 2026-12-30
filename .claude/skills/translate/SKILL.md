@@ -5,7 +5,7 @@ description: Put a book whose prose is not English into English with models — 
 
 # Putting a book into English
 
-ROOT is the book, e.g. `jesup/bogoras-materials`; every command takes `--root ROOT`. The
+ROOT is the book, for example `jesup/bogoras-materials`; every command takes `--root ROOT`. The
 unit, its digest, its rank and its marks are `docs/multitext.md`, "The English translation".
 
     uv run harness translation open --all --root ROOT

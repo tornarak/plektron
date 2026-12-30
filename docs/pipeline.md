@@ -17,7 +17,7 @@ says what a change to that stage's result puts in doubt.
 |---|---|---|---|---|---|
 | 1. Cut the scans | the PDFs, the manifest | a raster a page, the photographs apart | type is a black-and-white layer; 300 dpi, or the manifest says | the manifest | everything |
 | 2. Leaves | rasters | each leaf's kind; boxes for pictures and captions; caption text; the raster with pictures painted out | pictures are rectangles; a caption is below or beside its picture | any leaf by hand; what two readers call a leaf differently, a photograph nobody boxed | 4 to 6 on that page |
-| 3. Apparatus | the scans, and from 2 which leaves are apparatus | what the book prints about itself: its Contents, list of illustrations, works cited, alphabet key | the lists are right about the book; one Contents covers it | reads them, or corrects what an agent read | 2 where the list of illustrations has a picture no leaf does; 6, 10 and 11 where the Contents changed; 9 where a work did |
+| 3. Apparatus | the scans, and from 2 which leaves are apparatus | what the book prints about itself: its Contents, list of illustrations, works cited, alphabet key | the lists are right about the book; one Contents covers it | rules each letter; what two readers make differently; approves each list | 2 where the list of illustrations has a picture no leaf does; 6, 10 and 11 where the Contents changed; 9 where a work did |
 | 4. Lines | painted rasters | line boxes with fixed ids; a rough reading | lines run straight across; the recognizer knows no notation | nothing | **every decision on that page**: they are keyed by line |
 | 5. Zones | painted rasters, lines | labelled bands | seven labels are enough; the page looks like *The Chukchee*'s, the only book the model has seen | corrects them, or lets them stand unreviewed | paragraphs, notes, block decisions |
 | 6. Reading | 2 to 5, the scan, a second witness if there is one | each line as printed, and beside it what only the page can tell: a misprint, a spelling that is meant, what the page says of a word | the notation is written down, every letter with a key | answers the lines two readers left in doubt; any new letter | every decision that saw the line |
@@ -48,7 +48,8 @@ book's `volume.md`. A stage whose assumption fails is changed, not worked around
 
 **By rule, the same either way**: `scans extract --all --rasters DIR`, `scans swap DIR --commit`,
 then `scans check --all`, and look at a
-few pages from each part. Nothing in it is a judgement. `docs/rasters.md`.
+few pages from each part. Nothing in it is a judgement. A DjVu is made into a PDF of its own layers
+first, `scans import-djvu`. `docs/rasters.md`.
 
 ### 2. Leaves
 
@@ -63,14 +64,19 @@ holds a page").
 
 ### 3. Apparatus
 
-**By hand**, for now: each list is keyed into its own file under `edition/`, off the leaf.
-**With agents** is not built, nor is a screen (plektron-v3i).
+**With agents** `/read-apparatus`: `apparatus queue` deals a list to two readers at once, neither
+seeing the other or any answer, and `apparatus accept` puts it in, a model's until `apparatus
+approve`; `apparatus doubts` is what the two make differently. **By hand** each list is keyed into its
+own file under `edition/`, off the leaf; a screen for it is not built (plektron-v3i).
+
+**Which character stands for a printed letter is the editor's**, whoever read the key: `apparatus
+letters` shows each beside the scan, and until all are ruled `reading queue` deals out no page.
 
 It needs the scans and which leaves are apparatus, so it can be done as soon as 2 is and beside 4
 and 5. Reading is the first to use it.
 
-- **The alphabet key** is what the notation is written down from, and that comes before anybody
-  reads a page (`edition/alphabet.json`; `config/keying.json`).
+- **The alphabet key** is what the notation is written down from (`edition/alphabet.json`;
+  `config/keying.json`, with `config/handle.json` for a letter that needs a key).
 - **The Contents** says where a reader is in the book, which lines are headings, what runs across
   a page turn, and which pages make one tale to translate (`edition/toc.json`).
 - **The list of illustrations** says how many pictures 2 should have found

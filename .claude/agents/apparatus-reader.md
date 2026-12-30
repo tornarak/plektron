@@ -40,7 +40,8 @@ leaf crop by crop with a little overlap, so no line falls between two.
   capital is a letter of its own** and is typed as one, `ᴀ ᴇ ɪ ʟ ᴜ`, with any dot under or over it.
   A native word is read mark by mark; its stress mark is `ˊ` (U+02CA).
 - **Never mend it.** Where the print is plainly wrong, type it as it is and add
-  `"misprint": "printed => right"` to the entry. That is the only way anyone will know.
+  `"misprint": "printed => right"` to the entry, the one word and no more, several parted by `; `.
+  That is the only way anyone will know.
 - **Leave out** the dots that lead to a page number, and the point after an entry's number.
 - An entry that runs over two printed lines is one entry; join a word broken at a line's end.
 - Page numbers are where a slip does most harm, and old figures are easily confused: `1` with `I`,
@@ -71,7 +72,7 @@ entry of several, `caption`, `page` (for a plate, the page it faces).
 - `title`: without the volume, the part, or the journal it came out in. `year`, as printed, a
   string, `"1834, 1835"` for several. `place`: `null` for an article in a journal that names none.
 - `cited_as`: the names the book says it is cited by, a list, **one for each volume**:
-  `[Cited, HALL, I, II]` is `["Hall, I", "Hall, II"]`.
+  `[Cited, HALL, I, II]` is `["Hall, I", "Hall, II"]`, and `[]` where it says none.
 - Roman numerals are typed in Latin letters whatever type they are set in.
 
 **`alphabet`**: one entry for each letter or mark the key explains.

@@ -29,20 +29,16 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 
 - **Leaves**, 2026-12-30: every leaf read by an agent, the fourteen it did not call text by a
   second or found to have no ink, and all 52 looked over on contact sheets. 38 pages of text,
-  1-013 to 1-050, and 1-007, the volume's Contents, made text on the editor's word. No picture
-  in the book.
+  1-013 to 1-050, and 1-007, the volume's Contents, made text on the editor's word. 1-051, an
+  empty sheet of the cover's paper, is a cover (the editor). No picture in the book.
+- **Second readings**: a quarter of the pages (`read_twice` 0.25, the editor), since one in twenty
+  comes to one or two in a book this short.
 
 - **Apparatus**, 2026-12-30: the Contents (1-011) and the note on letters (1-050), each read by
   two agents. The Contents' twenty entries are the same in both and were read against the scan;
-  it is in at `#llm`. The letters are in force. No list of illustrations, no works cited.
+  the editor approved it the same day. The letters are in force. No list of illustrations, no works cited.
 
 ## Waiting on the editor
-
-- Whether the Contents is approved (`apparatus approve contents`), and that the mark in "The
-  Shaman Aˊbla" is the stress mark.
-- `read_twice`: at 0.05 one or two pages of this book are read twice; 0.2 is proposed.
-
-- 1-051, an empty sheet of the cover's paper: one reader called it a cover, one a blank.
 
 - The bibliography in `tei/corpus-header.xml` is a model's reading of 1-005, 1-009 and 1-011.
 - What to call two languages the book names: "the so-called language of the to'rnaraks" (the

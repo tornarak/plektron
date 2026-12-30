@@ -400,11 +400,11 @@ def test_an_entry_with_no_number_is_counted_among_its_sisters(root):
 
 
 def test_a_misprint_goes_in_as_a_remark_and_the_page_as_it_should_be(root):
-    es = changed(2, page="402", misprint="402 => 420")
-    two(root, es)
-    A.accept("contents", root, commit=True)
-    e = store(root)["entries"][2]
-    assert (e["page_start"], e["misprint"]) == (420, "402 => 420")
+    for said in ("402 => 420", "Seawed => Seaweed; 402 => 420"):     # several are parted so
+        two(root, changed(2, page="402", misprint=said))
+        A.accept("contents", root, commit=True)
+        e = store(root)["entries"][2]
+        assert (e["page_start"], e["misprint"]) == (420, said)
 
 
 def test_what_the_editor_added_to_an_entry_outlives_another_accept(root):
