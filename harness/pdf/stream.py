@@ -146,7 +146,7 @@ class Text:
         if name == "head" or el.get("type") == "notes":
             self.titles.setdefault(self._leaf, []).append(_said(el))
         if name == "note":
-            if el.get("type") in ("notice", "supplement"):
+            if el.get("type") in ("notice", "supplement", "editorial"):
                 return
             if el.get("place") == "bottom":
                 note = (el.get("corresp") or "").removeprefix("#leaf-")

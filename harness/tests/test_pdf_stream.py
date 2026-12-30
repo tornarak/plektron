@@ -45,6 +45,11 @@ def test_a_word_broken_at_the_line_end_keeps_its_link_on_both_lines():
     assert _classes(b)[:7] == ["people"] * 6 + [""]
 
 
+def test_an_editors_note_inside_a_line_is_no_part_of_it():
+    t = _leaf('ab<note type="editorial"><q>ab</q> A slip of the press.</note> Son-in-law.')
+    assert "".join(c.ch for c in t.line("1-044", "ab Son-in-law.")) == "ab Son-in-law."
+
+
 def test_a_line_said_twice_takes_its_own_place():
     t = _leaf('See p. 9. <rs ref="people:koryak">Koryak</rs>. See p. 9. Koryak.')
     assert t.line("1-044", "See p. 9. Koryak.")[-2].cls == "people"
