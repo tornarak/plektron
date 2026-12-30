@@ -58,8 +58,9 @@ word for word; Sections II and III are told more freely.
   Warts, 83 Baby, 88 The Transformed Shaman, 93 The Happy Suitor, 94 The Bigamist,
   134 Elendi and his Sons, 135 {chukchi:Ta'lo}, the {chukchi:Ta'n*n~i_n} Nursling,
   140 Violent-One Murdered.
-- **A word Bogoras discusses as a word** (a note on the local term «зимушка») stays as
-  printed.
+- **A Russian word Bogoras discusses as a word** (a note on the local term «зимушка») is
+  romanized by the table and quoted: “zimushka.” With its stress printed it is Russian
+  still: `по́розъ`, “poroz.”
 
 ## References and marks
 

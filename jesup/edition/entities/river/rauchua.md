@@ -18,6 +18,12 @@
 | Baranikha | | yes | |
 | Large Baranikha River | | yes | |
 
+## aliases: chukchi-materials
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Баранихи | | yes | | model:claude-opus-5-6/reads | mz |
+
 ## gloss
 
 (unwritten)

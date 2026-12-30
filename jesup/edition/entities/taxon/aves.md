@@ -29,6 +29,7 @@
 | орломъ | ru | once | | | |
 | орлиный | ru | once | | model:claude-opus-5-6/reads | mz |
 | орлица | ru | once | | model:claude-opus-5-6/reads | mz |
+| орлу | ru | once | the dative | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 
