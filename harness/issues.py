@@ -184,6 +184,7 @@ class Place(NamedTuple):
     onto: str                       # the page they run over onto, `""` where they do not
     on_line: str                    # as much of them, and what follows, as is on that line
     above: str = ""                 # what that line prints before them
+    at: tuple = ()                  # the passage, by where it starts, and which of its words
 
 
 def letters(text: str) -> str:
@@ -242,10 +243,11 @@ class Book:
 
 
 def find(root: Path, ref: str, quote: str, before: str = "", after: str = "",
-         book: Book | None = None) -> Place | None:
+         book: Book | None = None, within: Place | None = None) -> Place | None:
     """Where on the page these words start. Where they stand more than once, a place that
     spells them so, whole, before one that does not, then the one with most of the same on
-    either side of it, and of two alike in that, the one with the same stops."""
+    either side of it, and of two alike in that, the one with the same stops. Only among the
+    words of a place found already, `within`."""
     want, left, right = letters(quote), letters(before)[::-1], letters(after)
     if not want:
         raise IssueError("choose at least one word")
@@ -268,7 +270,9 @@ def find(root: Path, ref: str, quote: str, before: str = "", after: str = "",
                     lines.append(k)
             i = bisect_right(starts, at) - 1
             j = bisect_right(starts, at + len(want) - 1)
-            if p["at"][bisect_right(lines, i)][0] == ref:
+            if p["at"][bisect_right(lines, i)][0] == ref and (
+                    within is None or within.at[0] == p["at"][0]
+                    and within.at[1] <= i and j <= within.at[2]):
                 here = " ".join(p["words"][i:j])
                 like = (_bare(here) == _bare(_nfd(quote)),
                         _alike(text[:at][::-1], left) + _alike(text[at + len(want):], right),
@@ -284,7 +288,7 @@ def find(root: Path, ref: str, quote: str, before: str = "", after: str = "",
         return None
     _, p, i, j = best
     return Place(ref, _line_id(root, ref, row[1]), row[1], " ".join(p["words"][i:j]),
-                 end[0] if end[0] != ref else "", line, above)
+                 end[0] if end[0] != ref else "", line, above, (p["at"][0], i, j))
 
 
 def lost(root: Path, issue: dict, book: Book | None = None) -> bool:
@@ -462,7 +466,7 @@ def _on_a_line(root: Path, x: dict, reads: str) -> tuple[Place, str, str]:
                 continue
             for ref in filter(None, (at.ref, at.onto)):
                 got = find(root, ref, some, " ".join([x["before"], *was[:h]]),
-                           " ".join([*was[len(was) - e:], x["after"]]))
+                           " ".join([*was[len(was) - e:], x["after"]]), within=at)
                 if got and _once(root, got, some):
                     return got, some, " ".join(now[h:len(now) - e])
     return at, x["quote"], reads

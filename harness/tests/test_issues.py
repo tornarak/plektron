@@ -72,6 +72,20 @@ def test_of_two_places_the_one_that_stands_in_the_same_words(book):
     assert first.index != second.index
 
 
+def test_the_fix_goes_where_the_words_were_chosen(book):
+    """1-281 of the *Materials* has one exchange twice, with its dash and without: looked for
+    by the changed word alone, the dash went to the first, which had it."""
+    from harness.doubts import page_line
+    stores(book, "1-021", [("MainZone-P", lines_at(
+        ["“Is it he?” — “Who else?” He went home.", "They met, and one more said, “Is it",
+         "he?” “Who else?” He went home."]))])
+    x = filed(book, "“Is it he?” “Who else?”", reads="“Is it he?” — “Who else?”",
+              kind="misreading")
+    I.accept(book, x["id"], "ed")
+    assert [page_line("1-021", i, book)["text"] for i in (0, 2)] == [
+        "“Is it he?” — “Who else?” He went home.", "he?” — “Who else?” He went home."]
+
+
 def test_a_stop_alone_tells_two_places_apart(book):
     comma, none = (I.find(book, "1-021", w) for w in ("dog barked,", "dog barked"))
     assert comma.index == 1 and none.index == 2
