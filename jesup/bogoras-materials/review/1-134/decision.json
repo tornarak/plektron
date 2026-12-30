@@ -1,7 +1,7 @@
 {
  "ref": "1-134",
  "proposal": "review/1-134/proposal.json",
- "saved_at": "2026-12-28T19:42:33-0500",
+ "saved_at": "2026-12-30T03:12:37-0500",
  "lines": {
   "0": {
    "text": "78 В. Г. БОГОРАЗЪ, I,12.",
@@ -32,13 +32,14 @@
    "edited": false
   },
   "12": {
-   "text": "русскомъ домѣ рэ́lкун — спальня.",
-   "edited": false
+   "text": "русскомъ домѣ рэ́lӄун — спальня.",
+   "edited": true,
+   "note": "the scan, after the page round; the editor, 2026-12-30"
   },
   "13": {
-   "text": "6 (стр. 20). коне́та пэ́нін тыlэ́lын, пэ́нін ӈэ́ўс̧ӄӓт вэlэркіlэ́lын. Фраза",
+   "text": "6 (стр. 20). коне́та пэ́нін тыlэ́lын, пэ́нін нэ́ўс̧ӄӓт вэlэркіlэ́lын. Фраза",
    "edited": true,
-   "note": "native word, twice; seen on the scan at 4x; the editor, 2026-12-28"
+   "note": "the scan, after the page round; the editor, 2026-12-30"
   },
   "15": {
    "text": "7 (стр. 25). ђо, јэ́ті? и т. д. представляетъ обмѣнъ вопросовъ и отвѣтовъ,",
@@ -54,9 +55,9 @@
    "edited": false
   },
   "23": {
-   "text": "тыlэ́ркын — «двигаться», точно также какъ черу́нэ̨ — «острога, крюкъ для дерганія",
+   "text": "тыlэ́ркын — «двигаться», точно также какъ черу́нэ — «острога, крюкъ для дерганія",
    "edited": true,
-   "note": "native word; seen on the scan at 4x; the editor, 2026-12-28"
+   "note": "the scan, after the page round; the editor, 2026-12-30"
   },
   "25": {
    "text": "9 (стр. 32). кӓттымӈыто́јђуун «вытащи кости». Обычный на сѣверѣ спо-",
@@ -83,6 +84,11 @@
    "text": "рыбы» отъ чэру́ркын — «лучить рыбу». Сравнить № 2, стр. 6.",
    "edited": true,
    "note": "native word; seen on the scan at 4x; the editor, 2026-12-28"
+  },
+  "19": {
+   "text": "«здравствуйте». Кромѣ того существуетъ еще слово торо́ма, т. е. ничто иное, какъ",
+   "edited": true,
+   "note": "the scan, after the page round; the editor, 2026-12-30"
   }
  }
 }

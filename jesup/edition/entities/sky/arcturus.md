@@ -15,6 +15,7 @@
 |---|---|---|---|
 | Арктуръ | ru | yes | |
 | {chukchi-materials:Ja'no_1t-l_0a'u~t} | ckt | yes | |
+| {chukchi-materials:Ja'no_1t-l_0a'ut} | ckt | yes | |
 
 ## aliases: chukchi
 

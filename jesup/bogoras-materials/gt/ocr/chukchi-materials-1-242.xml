@@ -195,13 +195,7 @@
             <Shape>
               <Polygon POINTS="1226 4140 4060 4140 4060 4241 1226 4241"/>
             </Shape>
-            <String CONTENT="въ пологу. Отецъ спрашиваетъ: «О чемъ же ты такъ печалишься?»" HPOS="1226" VPOS="4140" WIDTH="2834" HEIGHT="101"/>
-          </TextLine>
-          <TextLine ID="mz_1-242_l31" HPOS="4101" VPOS="4147" WIDTH="103" HEIGHT="42" BASELINE="4101 4188 4204 4188">
-            <Shape>
-              <Polygon POINTS="4101 4147 4204 4147 4204 4189 4101 4189"/>
-            </Shape>
-            <String CONTENT="—" HPOS="4101" VPOS="4147" WIDTH="103" HEIGHT="42"/>
+            <String CONTENT="въ пологу. Отецъ спрашиваетъ: «О чемъ же ты такъ печалишься?» —" HPOS="1226" VPOS="4140" WIDTH="2834" HEIGHT="101"/>
           </TextLine>
           <TextLine ID="mz_1-242_l32" HPOS="1224" VPOS="4274" WIDTH="2987" HEIGHT="98" BASELINE="1224 4372 4211 4372">
             <Shape>

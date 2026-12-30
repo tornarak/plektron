@@ -81,7 +81,7 @@
             <Shape>
               <Polygon POINTS="1171 1746 4063 1746 4063 1860 1171 1860"/>
             </Shape>
-            <String CONTENT="надо!» — «Черносережныя двѣ сестры (у меня), возьми за себя замужъ!»" HPOS="1171" VPOS="1746" WIDTH="2892" HEIGHT="114"/>
+            <String CONTENT="надо!» — «Черносережныя двѣ сестры (у меня), возьми за себя замужъ!» —" HPOS="1171" VPOS="1746" WIDTH="2892" HEIGHT="114"/>
           </TextLine>
           <TextLine ID="mz_1-218_l12" HPOS="1169" VPOS="1875" WIDTH="2997" HEIGHT="109" BASELINE="1169 1983 4166 1983">
             <Shape>
@@ -147,13 +147,7 @@
             <Shape>
               <Polygon POINTS="2158 3472 3119 3472 3119 3583 2158 3583"/>
             </Shape>
-            <String CONTENT="Тот-төмwа́ткен пы́ӈыl" HPOS="2158" VPOS="3472" WIDTH="961" HEIGHT="111"/>
-          </TextLine>
-          <TextLine ID="mz_1-218_l23" HPOS="3168" VPOS="3532" WIDTH="13" HEIGHT="50" BASELINE="3168 3582 3181 3582">
-            <Shape>
-              <Polygon POINTS="3168 3532 3181 3532 3181 3582 3168 3582"/>
-            </Shape>
-            <String CONTENT="." HPOS="3168" VPOS="3532" WIDTH="13" HEIGHT="50"/>
+            <String CONTENT="Тот-төмwа́ткен пы́ӈыl." HPOS="2158" VPOS="3472" WIDTH="961" HEIGHT="111"/>
           </TextLine>
           <TextLine ID="mz_1-218_l24" HPOS="1384" VPOS="3693" WIDTH="2785" HEIGHT="99" BASELINE="1384 3791 4169 3791">
             <Shape>

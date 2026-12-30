@@ -17,10 +17,11 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| эскимосскій | ru | yes | |
-| айванъ | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| эскимосскій | ru | yes | | | |
+| айванъ | ru | once | | | |
+| {chukchi-materials:A'i~vany} | | yes | the Materials' collective name for the peoples of Eskimo origin | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

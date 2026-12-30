@@ -10,9 +10,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Куча-женщина | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Куча-женщина | ru | yes | | | |
+| {chukchi-materials:Ku'c_1a-z_1ens_2ina} | ckt | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi
 

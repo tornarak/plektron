@@ -20,11 +20,12 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| оленный чукча | ru | yes | |
-| оленныхъ чукочъ | ru | yes | |
-| чаучу | ckt | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| оленный чукча | ru | yes | | | |
+| оленныхъ чукочъ | ru | yes | | | |
+| чаучу | ckt | yes | | | |
+| {chukchi-materials:c_1a'uc_1u} | | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

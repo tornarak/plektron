@@ -1,22 +1,29 @@
 {
  "ref": "1-049",
  "proposal": "review/1-049/proposal.json",
- "saved_at": "2026-11-16T05:22:44-0500",
+ "saved_at": "2026-12-30T03:12:37-0500",
  "lines": {
   "4": {
    "text": "ходахъ, предпринимавшихся казаками въ концѣ XVII-го и началѣ XVIII-го",
    "edited": false
   },
   "24": {
-   "text": "Оставшись Непок(о . . но) Неупустите . . . . . . . . . . . . . . . . . . . . . . . Ея"
+   "text": "Оставшись Непок(о . . но) Неупустите . . . . . . . . . . . . . . . . . . . . . . . Ея",
+   "edited": true
   },
   "32": {
    "text": "Чати; Ѡктября м҃ц дванадес дня 1791 года: Правленія Советникъ . . . Советникъ",
-   "edited": false,
+   "edited": true,
    "note": "The decree's date and signatures: Ѡ is the chancery capital О; м҃ц is мѣсяца («of the month») under a titlo (U+0483); дванадес, twelfth; the dot runs stand where signatures are omitted, keyed as printed."
   },
   "38": {
-   "text": "Секретарь Герасимъ Nекрасовъ."
+   "text": "Секретарь Герасимъ Nекрасовъ.",
+   "edited": true
+  },
+  "12": {
+   "text": "Даннымъ Делать Вамъ Вовсемъ Где-бы-то Нислучилось Всякое благодеяние Ивсе —",
+   "edited": true,
+   "note": "the scan, after the page round; the editor, 2026-12-30"
   }
  }
 }

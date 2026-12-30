@@ -1,7 +1,7 @@
 {
  "ref": "1-342",
  "proposal": "review/1-342/proposal.json",
- "saved_at": "2026-12-01T13:40:35-0500",
+ "saved_at": "2026-12-30T03:12:38-0500",
  "lines": {
   "20": {
    "text": "онъ — онъ зачѣмъ? Тоже идетъ на таньговъ! Катта́м ме́ркычірђын³)! Дѣй-",
@@ -19,7 +19,13 @@
   },
   "15": {
    "text": "«О», говоритъ, «папрасно! Куда мнѣ!» Домой вернулся. Пришелъ домой,",
+   "edited": true,
    "note": "keyed as the page prints it, a misprint; rulings/errata.md sets the correction (the editor, 2026-12-25)"
+  },
+  "25": {
+   "text": "Единственный сынъ пришелъ изъ стада, — у него только пять ученыхъ",
+   "edited": true,
+   "note": "the scan, after the page round; the editor, 2026-12-30"
   }
  }
 }

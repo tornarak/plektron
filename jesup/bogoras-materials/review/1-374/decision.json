@@ -1,7 +1,7 @@
 {
  "ref": "1-374",
  "proposal": "review/1-374/proposal.json",
- "saved_at": "2026-12-08T14:49:11-0500",
+ "saved_at": "2026-12-30T03:12:38-0500",
  "lines": {
   "33": {
    "text": "Записано отъ чукчанки Ане́ӄај на р. Россомашьей въ 1897 г.",
@@ -9,7 +9,13 @@
   },
   "9": {
    "text": "шеи, повѣсилъ на вѣтку, припалъ за деревомъ. Запѣлъ корень. Ну и поетъ",
+   "edited": true,
    "note": "a worn е: the bar is a hairline the bitonal scan drops, so keyed е on sense (the editor's ruling, 2026-12-08); found by the 2026-12-24 proofreading"
+  },
+  "13": {
+   "text": "посмотримъ!» — «Не надо», говоритъ старшая, «пойди лучше домой, а я",
+   "edited": true,
+   "note": "the scan, after the page round; the editor, 2026-12-30"
   }
  }
 }
