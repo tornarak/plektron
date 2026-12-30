@@ -365,6 +365,23 @@ def test_a_number_line_with_its_note_renders_as_the_printed_head(tmp_path):
     assert '<p class="src printed-head" lang="ru">145.<a class="noteref"' in html
 
 
+def test_a_note_on_a_number_line_is_marked_on_its_english_heading(tmp_path):
+    """The line is behind the toggle, so the heading carries the marker, and the way back."""
+    from harness import tei_html
+    p = tmp_path / "chukchi-1-444.xml"
+    p.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/>'
+                 '<text xml:lang="ru"><body><pb n="388"/>'
+                 '<milestone unit="section" n="n145" type="number" resp="#mz"/>'
+                 '<p>145.<ref type="note" n="1" resp="#mz">¹</ref>)</p>'
+                 '<note n="1" place="bottom">Примѣчаніе.</note></body></text></TEI>',
+                 encoding="utf-8")
+    titles = {"n145": {"number": "145", "title": "[x]", "title_en": "[untitled]"}}
+    html = tei_html.render(p, titles, translations={})["html"]
+    heading = html[html.index("<h2"):html.index("</h2>")]
+    assert 'id="ref-1"' in heading and 'href="#note-1"' in heading
+    assert html.count('id="ref-1"') == 1
+
+
 def test_a_number_line_is_not_used_where_the_title_joined(tmp_path):
     toc(tmp_path, [_entry("n4", nfd("Разсказъ."), 19, number="4")])
     doc, rep = _page(tmp_path, _blocks(

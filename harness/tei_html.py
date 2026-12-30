@@ -1110,8 +1110,7 @@ class Renderer:
         if self.translations is not None and _number_line(el):
             # A numbered text's number on its own line (`1.`): its English heading
             # prints the number already, so the line is set as the source behind
-            # the toggle, as the printed head line under that heading is. A note
-            # marker on the number (`1-444`'s `145.¹)`) stays, linked.
+            # the toggle, as the printed head line under that heading is.
             return f'<p class="src printed-head"{_lang_attr(_text_lang(el))}>{self.inline(el).strip()}</p>'
         rend = (el.get("rend") or "").split()
         if "attribution" in rend:
@@ -1467,8 +1466,12 @@ class Renderer:
         if (self.titles.get(n) or {}).get("title_en"):
             # A ToC that carries English heads its section in English, even where the page
             # prints a head: the printed line renders after it as the source (`el_p`),
-            # behind the reader's toggle.
-            return self.milestone_heading(el)
+            # behind the reader's toggle. A note marker the print sets on a number of its
+            # own line (`1-444`'s `145.¹)`) goes on the heading, where its reader sees it.
+            nxt = _block_after(el)
+            on = (nxt.iterchildren("{*}ref") if nxt is not None and self.translations is not None
+                  and _number_line(nxt) else ())
+            return self.milestone_heading(el, "".join(self.element(k) for k in on))
         if _leads_a_block(el):
             # The page prints this head itself (the generator's `<label>`), so this is
             # only an anchor. A block heading too would set the same heading twice.
