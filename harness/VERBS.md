@@ -1875,13 +1875,14 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 --root --json --toon --pager
 ```
 
-### ruling list TABLE
-**Does** this book's rows of one table, `row` being the name the other actions take.
+### ruling list [TABLE]
+**Does** this book's rows of one table, `row` being the name the other actions take. Without a TABLE, how many rows each table has by who made them (`by`) and who has read them over (`review`); one with none is not listed.
 **Reads** the database. **Writes** nothing. **Exit** 0.
 ```
 TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, reference_here, editorial_note, reference_pattern, doubt
 --review {mz,model,ed}  only the rows nobody has read over, a coordinator has, or the editor has ratified [all]
 --round ID              only the rows this round put in or changed [all]
+--books                 count every book of the workspace, each by itself; takes no TABLE [this one]
 --root --json --toon --pager
 ```
 

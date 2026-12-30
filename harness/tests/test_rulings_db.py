@@ -869,6 +869,21 @@ def test_a_review_is_the_highest_a_row_has_had_and_a_change_undoes_it(book, caps
     assert read("no'body") == 1
 
 
+def test_list_without_a_table_counts_the_rows_by_who_made_and_who_read_them(pair, capsys):
+    def counts(*argv) -> list:
+        capsys.readouterr()
+        assert run(pair[0], "list", *argv, "--json") == 0
+        return [tuple(r.values()) for r in json.loads(capsys.readouterr().out)]
+    assert add(pair[0], UWELEN, by="ed") == 0
+    assert right(pair[0], "ke'let") == 0
+    assert counts() == [("language", "ed", "ed", 1), ("language", A, "model:c", 1),
+                        ("language", A, "mz", 1), ("dictionary", A, "mz", 1)]
+    assert counts("--review", "mz") == [("language", A, "mz", 1), ("dictionary", A, "mz", 1)]
+    assert counts("--books") == [("chukchi", *r) for r in counts()] + [
+        ("second", "language", A, "mz", 2)]
+    assert run(pair[0], "list", "language", "--books") == 2
+
+
 def test_reading_over_leaves_the_page_as_it_was(book):
     page = book / "tei" / "chukchi-1-021.xml"
     build = lambda: (main(["tei", "generate", "1-021", "--root", str(book)]),

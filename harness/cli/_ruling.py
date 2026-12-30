@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import click
@@ -239,13 +240,17 @@ def register(cli):
     by(p)
     commit(p, "take them out")
 
-    p = action(g, "list", run_list, section="The database", help="this book's rows of one table")
-    arg(p, "table", type=_TABLES)
+    p = action(g, "list", run_list, section="The database",
+               help="this book's rows of one table; without a table, how many rows each has, by "
+               "who made them and who has read them over")
+    arg(p, "table", type=_TABLES, required=False)
     opt(p, "--review", type=click.Choice(("mz", "model", "ed")), default=None,
         help="only the rows nobody has read over, a coordinator has, or the editor has "
         "ratified [all]")
     opt(p, "--round", "round_", default="", metavar="ID",
         help="only the rows this round put in or changed [all]")
+    opt(p, "--books", is_flag=True,
+        help="count every book of the workspace, each by itself; takes no TABLE [this one]")
 
     p = action(g, "query", run_query, section="The database",
                help="one SQL `select` over the rulings of every book: a table as in `ruling "
@@ -334,12 +339,23 @@ def run_withdraw(a) -> int:
 
 
 def run_list(a) -> int:
-    rows = (db.in_round(a.root, a.round_).get(a.table, []) if a.round_
-            else db.read(a.root, a.table))
-    out(a, [{k: v for k, v in r.items() if k != "book"}
-            for r in db.named(a.root, a.table, [r for r in rows
-                                                if a.review in (
-                                                    None, r["review"].split(":")[0])])])
+    if a.table and a.books:
+        raise click.UsageError("--books counts every table: leave the TABLE out")
+
+    def rows(root: Path) -> dict[str, list[dict]]:
+        got = db.in_round(root, a.round_) if a.round_ else {
+            t: db.read(root, t) for t in ((a.table,) if a.table else db.TABLES)}
+        return {t: [r for r in rs if a.review in (None, r["review"].split(":")[0])]
+                for t, rs in got.items()}
+    if a.table:
+        out(a, [{k: v for k, v in r.items() if k != "book"}
+                for r in db.named(a.root, a.table, rows(a.root).get(a.table, []))])
+        return 0
+    out(a, [{**({"book": book} if a.books else {}), "table": t, "by": by, "review": read, "rows": n}
+            for book, root in (db.books(a.root) if a.books else {"": a.root}).items()
+            for t, rs in rows(root).items()
+            for (by, read), n in sorted(Counter((r["by"], r["review"]) for r in rs).items(),
+                                        key=lambda x: (-x[1], x[0]))])
     return 0
 
 
