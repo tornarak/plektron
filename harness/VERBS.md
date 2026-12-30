@@ -1021,8 +1021,8 @@ opinion of which pages are held out.
 ```
 
 ### zones paragraphs [REF ...]
-**Does** audits the paragraph-boundary rule both ways. `false_negative` is a recall figure; `false_positive` is a **worklist, not a precision figure**, since gt cannot arbitrate a rule that corrects it.
-**Reads** `gt/zones/`, `scans/w-figs-blotted/`, `config/zones.json`, `gt/zones/_para_exempt.json`.
+**Does** audits the paragraph-boundary rule both ways. `false_negative` is a recall figure; `false_positive` is a **worklist, not a precision figure**, since gt cannot arbitrate a rule that corrects it. Then `set_in`: the lines that stand in like a paragraph's first inside a zone or a note where the finished page opens nothing, by the boxes of the lines and no raster (`shortfalls.set_in`).
+**Reads** `gt/zones/`, `scans/w-figs-blotted/`, `config/zones.json`, `gt/zones/_para_exempt.json`; for `set_in`, the text and `tei/`.
 **Writes** —
 **Exit** always 0 — measurement.
 **Note** an aggregate, like `train diff zones`.
@@ -2540,11 +2540,11 @@ ID             the issue's number
 ```
 
 ### issue queue ROUND WHAT [PP-NNN ...]
-**Does** cut one of the lists over the book, or its pages, into batches for a new round of agents, and print the prompt to send to each. WHAT is `spelling`, the words no dictionary has and the native ones the text has in two spellings; `links`, every link by its entry; `pictures`, on sheets with their captions; or `pages`, cut where a section of the Contents opens. The lists go first: the readers of the pages are told not to look for what is on them.
+**Does** cut one of the lists over the book, or its pages, into batches for a new round of agents, and print the prompt to send to each. WHAT is `spelling`, the words no dictionary has and the native ones the text has in two spellings; `links`, every link by its entry; `names`, the links that stop short of a longer name, and the names that are a link elsewhere or an entry's title and stand on a page with no link to it; `pictures`, on sheets with their captions; or `pages`, cut where a section of the Contents opens. In a translated book `names` goes through the English, and `pages` has each paragraph's English under it. The lists go first: the readers of the pages are told not to look for what is on them.
 **Reads** the text, `tei/`, `edition/entities/`, `gt/fig/`, `.claude/skills/proofread-edition/dispatch.md`. **Writes** `review/_rounds/issues/ROUND/` and the round in the rulings database under `--commit`. **Exit** 1 where the round is queued already.
 ```
 ROUND            a name for the round, new to this book
-WHAT             spelling, links, pictures, pages
+WHAT             spelling, links, names, pictures, pages
 PP-NNN           page refs, any number
 --all            every page of the edition
 --by model:NAME  what the agents run on

@@ -2,8 +2,8 @@
 
 **What a list over the whole book can show is no page reader's to spot**: alone on its page a
 link to the wrong place reads well, and beside the entry's other links it does not. So a round
-is one of four things (`WHAT`): the spellings no dictionary has, every link by its entry, the
-pictures on sheets, or a run of pages read through, which goes last.
+is one of five things (`WHAT`): the spellings no dictionary has, every link by its entry, the
+names the links miss, the pictures on sheets, or a run of pages read through, which goes last.
 
 A round is kept and claimed as a round of rulings is (`rounds.py`), under a folder of its own,
 and a batch is a file to read (`FILES`). What came of it is in the issues, each naming its
@@ -14,6 +14,7 @@ from __future__ import annotations
 import random
 import re
 import shutil
+from collections import Counter
 from pathlib import Path
 
 from . import issues as I
@@ -30,15 +31,15 @@ DIR = Path("review/_rounds/issues")
 #: What an agent reads and writes, from the repo's root.
 FILES = Path("scratch/issues")
 #: `{what a round goes through: the agent it is for}`.
-WHAT = {"spelling": "list-reader", "links": "list-reader", "pictures": "list-reader",
-        "pages": "proofreader"}
+WHAT = {"spelling": "list-reader", "links": "list-reader", "names": "list-reader",
+        "pictures": "list-reader", "pages": "proofreader"}
 #: Words in a batch; pages, after which the next section opens a new one, and at most; and
 #: pictures on a sheet and in a batch.
 WORDS, PAGES, MOST, SHEET, PICTURES = 330, 10, 16, 12, 180
 #: Letters of links in a batch: a file an agent reads in a few goes.
 CHARS = 90_000
-#: How many of its places a word is given with.
-PLACES = 3
+#: How many of its places a word is given with; and a name the links miss.
+PLACES, MISSED = 3, 8
 
 NoRound = R.NoRound
 
@@ -174,6 +175,16 @@ def cut(root: Path, id_: str, what: str, refs: list[str], by: str, full: bool = 
                     b["asks"].append(ident)
                 b["links"].append(row)
                 b["letters"] += size
+    elif what == "names":
+        from .shortfalls import names
+        for r in names(root, refs, tick):
+            size = sum(len(text) for _, text in r["at"][:MISSED])
+            if not batches or batches[-1]["letters"] + size > CHARS:
+                batches.append({"asks": [], "names": [], "letters": 0})
+            b = batches[-1]
+            b["asks"].append(r["said"])
+            b["names"].append(r)
+            b["letters"] += size
     else:
         rows = pictures(root, refs)
         batches = [{"asks": [r["on"] for r in rows[i:i + PICTURES]],
@@ -341,6 +352,25 @@ def _links_file(root: Path, _round: dict, b: dict, _stem: str) -> tuple[str, lis
     return "\n".join(out) + "\n", []
 
 
+def _names_file(root: Path, round_: dict, b: dict, _stem: str) -> tuple[str, list[str]]:
+    out = [f"# {len(b['names'])} names the links miss\n",
+           f"Every entry there is: {_entries_file(root, round_['round'])}"]
+    says = {"short": "A link on part of a longer name", "bare": "A name with no link"}
+    now = ""
+    for r in b["names"]:
+        if r["kind"] != now:
+            now = r["kind"]
+            out.append(f"\n# {says[now]}\n")
+        n = r["places"]
+        out.append(keyed(f"## {r['said']}: {n} place{'s' * (n > 1)}, {', '.join(r['ids'])}"
+                         + (f"; a link {r['linked']} times" if now == "bare" else ""), root))
+        out += [keyed(f"- {where}: {text}", root) for where, text in r["at"][:MISSED]]
+        if n > MISSED:
+            rest = Counter(w for w, _ in r["at"][MISSED:])
+            out.append("- and on " + ", ".join(rest))
+    return "\n".join(out) + "\n", []
+
+
 def _pictures_file(root: Path, _round: dict, b: dict, stem: str) -> tuple[str, list[str]]:
     rows, out, look = b["pictures"], ["# Pictures and their captions\n"], []
     for n in range(0, len(rows), SHEET):
@@ -381,6 +411,7 @@ def _sheet(rows: list[dict], path: Path) -> None:
 
 
 _WRITTEN = {"pages": _pages_file, "spelling": _spelling_file, "links": _links_file,
+            "names": _names_file,
             "pictures": _pictures_file}
 
 

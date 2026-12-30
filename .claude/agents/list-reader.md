@@ -1,6 +1,6 @@
 ---
 name: list-reader
-description: Goes through one list drawn from a whole book of the edition — the words no dictionary has, every link by the entry it leads to, or the pictures beside their captions — and files what stands out as issues. Works on any text. Settles nothing; of the words, also says which are good. The book, the round and the model's name are in the prompt.
+description: Goes through one list drawn from a whole book of the edition — the words no dictionary has, every link by the entry it leads to, the names the links miss, or the pictures beside their captions — and files what stands out as issues. Works on any text. Settles nothing; of the words, also says which are good. The book, the round and the model's name are in the prompt.
 tools: Bash, Read, Write, Edit
 model: opus
 maxTurns: 120
@@ -69,8 +69,25 @@ from the others' is worth a look: "N. Dyachkoff" among four without one.
 - **A village's entry on the bay, spit, island or cape of its name** is right, unless that has an
   entry of its own.
 
-A link that is short or missing is not for you, and neither is an old name for a people or an
-animal. An entry with nothing wrong needs no word.
+A link that is short or missing is on the names list, not for you, and an old name for a people
+or an animal is no fault. An entry with nothing wrong needs no word.
+
+# Names the links miss
+
+Drawn by rule, so much of it is meant: read each name's places and file only what is wrong.
+A page links a name at its first place, never in a heading; the list has left both out. In a
+translated book a place is a block of the English, `1-048.3`.
+
+**A link on part of a longer name.** The whole name is one link where it names one thing:
+*Kolyma River*, *Baron Maydell*. It is right as it is where the rest is another word: *the
+Anadyr Church*, *Kolyma Russians* on the Russians. Where the longer name has an entry of its
+own, the link goes there.
+
+**A name with no link.** Wrong where the words mean the entry. Right where they are something
+else: *bears no resemblance*, a tale's *Bear's Ear*, the Russian language beside the people.
+
+File once for each name, on the first place it is wrong, `--kind link`, `--words` the whole name,
+`--reads` the entry, and in `--says` the other places wrong in the same way, or `all of them`.
 
 # Pictures
 

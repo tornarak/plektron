@@ -787,6 +787,12 @@ def run_paragraphs(a) -> int:
     out(a, summary)
     if rows:
         out(a, rows, "boundaries")
+    from ..issue_rounds import pages
+    from ..shortfalls import set_in
+    named = page_refs(a)
+    with progress("lines set in") as tick:
+        run_on = set_in(a.root, [r for r in pages(a.root) if not named or r in named], tick)
+    out(a, run_on, "set_in")
     return 0
 
 

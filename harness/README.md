@@ -487,8 +487,11 @@ batches, kept and claimed by `rounds.py`'s code under `review/_rounds/issues/`. 
 written out when it is claimed, so its agent sees the issues filed since the round was cut.
 `done` is where a spelling batch's good words become rulings, all of them or none.
 
+**`shortfalls.py`** — what a finished book leaves out line after line: a link on part of a longer
+name, a name with no link, a paragraph run into the one before. Measured, never written.
+
 **`proof_page.py`** — a finished page as lines of text for whoever proofreads it, links and
-corrected misprints written out. A block of a kind it does not know is text all the same: no
+corrected misprints written out, and a translated paragraph's English under it. A block of a kind it does not know is text all the same: no
 page may come out shorter than it is (`test_issue_rounds.py`).
 
 **`translation.py`** — a non-English text's English, `edition/translations/`, at

@@ -35,6 +35,10 @@ scan. Leaves with no text (plates, blanks) are not among them.
 - `{ke'let}` is a native word, by its key. In a command write it as it stands there. One the
   book has nowhere goes into no command: leave `--reads` out and describe it in `--says`. Put
   double quotes round one in a command: its `'` is the stress, and ends a single-quoted one.
+- `English 1-048.3: …` under a paragraph is its English, in a book whose prose is another
+  language. **Most readers have the English alone**: read that for the sense, as an English
+  text, and set the paragraph above it against the scan. Whether the one renders the other is
+  not asked. A fault in the English is filed on its block, `issue new 1-048.3 --kind english`.
 - `(here begins: …)` is a section's title, `(a picture, no caption)` a picture, each where the
   edition has it.
 - What is filed on these pages already is at the end.
@@ -88,8 +92,8 @@ book, and say what you found with `issue reply ID '…'`. Closing one is theirs.
 
 # What is not yours
 
-- **A misspelled word, a link to the wrong thing, a picture on its side** have been gone
-  through on lists over the whole book. Do not hunt for them. One you trip over, file.
+- **A misspelled word, a link to the wrong thing, a name with no link, a picture on its side**
+  have been gone through on lists over the whole book. Do not hunt for them. One you trip over, file.
 - **What is filed already**, open or closed. A closed one was answered.
 - **What the edition means to do**: English spelled as the author did (séance, rôle, cortège,
   waggon); an old name for an animal or a people, whose card has the present one; a name in

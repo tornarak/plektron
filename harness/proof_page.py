@@ -4,8 +4,11 @@ link's entry, each misprint's print and each native word's key written out.
     [Chukchee](people:chukchi)     a link, and where it leads
     the ⟦print: teh⟧               a misprint, corrected, and what is printed
     {ke'let}                       a native word, by its key
+    English 1-048.3: …             the block's English, in a book whose prose is another
+                                   language, under the name it goes by
 
-Read off `tei/`, which is what the edition is built from. Nothing is written.
+Read off `tei/`, which is what the edition is built from, and `edition/translations/`.
+Nothing is written.
 """
 from __future__ import annotations
 
@@ -91,11 +94,30 @@ def _titles(root: Path) -> dict[str, str]:
             } if p.exists() else {}
 
 
+def english(ref: str, root: Path) -> dict[str, tuple[str, str]]:
+    """`{a block's key: (the name it goes by, its English with the links it has)}`; empty for
+    a page nobody has translated."""
+    from . import translation as T
+    from .english import handle
+    said = T.lookup(root, ref)
+    at = body(ref, root) if said else None
+    if at is None:
+        return {}
+    to = {T.key(el): {m["printed"]: m["ref"] for m in T.mentions(el)} for el in T.blocks_of(at)}
+
+    def link(src: str):
+        return lambda m: f"[{m.group(2)}]({to[src][m.group(1)]})" \
+            if m.group(1) in to.get(src, {}) else m.group(2)
+    return {u["src"]: (handle(ref, n), " ".join(T.MARK.sub(link(u["src"]), said[u["src"]]).split()))
+            for n, u in enumerate(T.units(root, ref), 1) if u["src"] in said}
+
+
 def blocks(ref: str, root: Path) -> list[str]:
     """The page, a line a block. One that a page turn cuts says so, and what has no words on
     the page is said in brackets (`ASIDE`): a section's title, a picture with no caption."""
     at = body(ref, root)
-    out, titles = [], _titles(root)
+    from .translation import key
+    out, titles, en = [], _titles(root), english(ref, root)
     for el, line in _blocks(at) if at is not None else ():
         if not line:
             line = "(a picture, no caption)" if _name(el) == "figure" else \
@@ -108,6 +130,8 @@ def blocks(ref: str, root: Path) -> list[str]:
         on = part in ("I", "M") or bool(el.get("next"))
         out.append(keyed(("(goes on from the page before) " if since else "") + line
                          + (" (goes on over the page)" if on else ""), root))
+        if en and (got := en.get(key(el))):
+            out.append(keyed(f"English {got[0]}: {got[1]}", root))
     return out
 
 

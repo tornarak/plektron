@@ -15,11 +15,15 @@ first and are settled before the pages go out: the readers are given what is fil
 
 ## A round
 
-    uv run harness issue queue ROUND spelling|links|pictures|pages --all --by model:NAME --root ROOT
+    uv run harness issue queue ROUND spelling|links|names|pictures|pages --all --by model:NAME --root ROOT
 
 shows the batches; `--commit` keeps them and prints the prompt. Send as many agents as there are
 batches, each the prompt unedited. `pages` takes a run of pages as well as `--all`. If the agent
 type is not available, the session is older than its file: ask the editor to restart it.
+
+`zones paragraphs --all` gives one more list, `set_in`: the lines the print indents as a
+paragraph's first and the edition runs on. It is short and yours to go through: look at each on
+the scan, and file what is one as an issue, `--kind layout --reads '¶ first words'`.
 
     uv run harness issue reconcile ROUND --root ROOT
 
