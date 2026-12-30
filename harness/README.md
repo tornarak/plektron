@@ -1334,7 +1334,8 @@ function in `cards._ABOUT`.
 a `MainZone-Other` band's table, list, verse or dialogue, one TEI file per band,
 anchored like a block ruling. `splice` lays the generator's own marked-up band
 into the patch's elements and keeps none of the patch's characters, refusing
-(`Refused`) a patch whose text, whitespace aside, is not the band's in order, or
+(`Refused`) a patch whose text, whitespace aside, is not the band's in order (a line
+corrected since inside one cell is followed, `_followed`), or
 that would cut something the generator marked in two. `report` is `ruling patch`:
 drafts in `review/PP-NNN/patches/`, checked as the store checks them, installed
 with `--commit`.

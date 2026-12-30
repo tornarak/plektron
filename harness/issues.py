@@ -784,15 +784,24 @@ def _written(root: Path, id_: int, by: str, reads: str, kind: str, commit: bool,
     return x, FIXES[x["kind"]](root, x, x["reads"], by, commit)
 
 
+def _layout_refused(root: Path, ref: str) -> bool:
+    """Does the page, as just built, set a band plain because its patch no longer fits?"""
+    page = Path(root) / "tei" / f"{layout.stem_for(ref, root)}.xml"
+    return page.exists() and "<!-- patch refused" in page.read_text(encoding="utf-8")
+
+
 def _called_fixed(root: Path, x: dict, refs: set[str], pages: list[str], by: str) -> dict:
     if refs and not pages:
         # Written, and no page says otherwise than it did: nobody is told it is mended.
         said = f"{x['kind']}: {x['reads']} was written, and no page changed"
         return {"issue": reply(root, x["id"], said, by), "pages": []}
+    why = f"{x['kind']}: {x['reads']}"
+    if broke := [r for r in pages if _layout_refused(root, r)]:
+        why += f" (a layout on {' '.join(broke)} no longer fits its text: `ruling check`)"
     with db._alone(root):
         _write(root, [f"update `issue` set `kind` = {db._q(x['kind'])}, `reads` = "
                       f"{db._q(x['reads'])}, `state` = '{FIXED}', `why` = "
-                      f"{db._q(x['kind'] + ': ' + x['reads'])}, `closed_by` = {db._q(by)} "
+                      f"{db._q(why)}, `closed_by` = {db._q(by)} "
                       f"where book = {db._q(layout.stem(root))} and `id` = {x['id']};"],
                f"issue {x['id']}: {FIXED}", by)
     return {"issue": get(root, x["id"]), "pages": pages}

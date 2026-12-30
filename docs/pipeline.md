@@ -273,7 +273,8 @@ language ruling stands").
 **Structure no kind name carries is a patch.** A table, a list with headings
 inside it, verse or a dialogue is one TEI file per band in `tei/patches/`: a
 model reads the band's shape off the scan, and the generator lays its own
-marked-up text into it, refusing a patch whose text is not the band's — so a
+marked-up text into it, refusing a patch whose text is not the band's, but for a
+line corrected since inside one cell — so a
 patch adds structure and cannot change a word (`ruling patch`; the contract is
 `.claude/agents/structure-patcher.md`). A table is a reading, not a rule (the
 editor's ruling, 2026-12-18): `1-147`'s dog-call table has cells running over

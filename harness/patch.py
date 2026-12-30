@@ -9,7 +9,9 @@ Two refusals:
 
 - **The text must be the band's.** The patch's characters, whitespace aside, must be the
   generator's, in order. A patch cannot correct, supply, drop or reorder a word: a word
-  is `gt/ocr/`'s, an order is the column ruling's.
+  is `gt/ocr/`'s, an order is the column ruling's. **A line corrected since is followed**
+  (`_followed`): the generator, laying an installed patch, moves its boundaries with the
+  text, where it is plain which cell the correction is in. A draft must match to the letter.
 - **Nothing the generator marked may cross a boundary**: choosing which cell keeps a
   split link or form is a reading. But for a phrase of the dictionary (`<phr>`), which an
   interlinear gloss takes apart word by word: it is left unmarked there.
@@ -20,6 +22,7 @@ from __future__ import annotations
 
 import copy
 import unicodedata
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from lxml import etree
@@ -99,11 +102,62 @@ def _assign(slots, s: int, e: int) -> int:
     return -1
 
 
-def splice(patch: Patch, inner: str, indent: str = "      ", flat: bool = False) -> str:
+#: The least share of a patch's characters that must still stand in the band for its
+#: boundaries to be moved with the text: less is another text, not a corrected one.
+_SAME = 0.75
+
+
+def _followed(slots, have: str, want: str, breaks: set[int]) -> list | None:
+    """The slots of a patch written against `have`, over the band's text as it is now,
+    `want`; `None` where that is a guess. `breaks` are the places in `want` with whitespace
+    before them.
+
+    A correction inside a slot moves what follows. One that ends or begins at a boundary
+    belongs to the side it is printed against, which the whitespace tells; with none there,
+    or on both sides, it is refused, and so is a change that runs over a boundary or
+    empties a slot."""
+    ops = SequenceMatcher(None, have, want, autojunk=False).get_opcodes()
+    if sum(i2 - i1 for op, i1, i2, _, _ in ops if op == "equal") < _SAME * max(
+            len(have), len(want)):
+        return None
+    to = {0: 0, len(have): len(want)}
+    for b in {x for *_, s, e in slots for x in (s, e)} - set(to):
+        met = [o for o in ops if o[1] <= b <= o[2]]
+        changed = [o for o in met if o[0] != "equal"]
+        if not changed:
+            _, i1, _, j1, _ = met[0]
+            to[b] = j1 + b - i1
+            continue
+        if any(i1 < b < i2 for _, i1, i2, _, _ in changed):
+            return None
+        ends = {j for _, i1, i2, j1, j2 in changed
+                for j, at in ((j1, i1), (j2, i2)) if at == b} & breaks
+        if len(ends) != 1:
+            return None
+        to[b] = ends.pop()
+    if any(s < e and to[s] >= to[e] for *_, s, e in slots):
+        return None
+    return [(owner, which, to[s], to[e]) for owner, which, s, e in slots]
+
+
+def _breaks(text: str) -> set[int]:
+    """How much ink stands before each run of whitespace."""
+    out, at = set(), 0
+    for c in text:
+        if c.isspace():
+            out.add(at)
+        else:
+            at += 1
+    return out
+
+
+def splice(patch: Patch, inner: str, indent: str = "      ", flat: bool = False,
+           follow: bool = False) -> str:
     """The patch's elements with the generator's marked-up `inner` laid into
     them, each top-level element carrying the patch's rank (`@resp`) and its
     file (`@source`). Raises `Refused`. `flat` is a caption's: a `<figDesc>` takes a list
-    and no `<p>`, so a paragraph's words stand in it bare."""
+    and no `<p>`, so a paragraph's words stand in it bare. `follow` lets the band have been
+    corrected since the patch was written (`_followed`)."""
     gen = etree.fromstring(f'<p xmlns="{TEI_NS}">{inner}</p>')
     elements = [copy.deepcopy(e) for e in patch.elements]
     # Both sides counted in one form; the band's text is NFD already.
@@ -116,7 +170,10 @@ def splice(patch: Patch, inner: str, indent: str = "      ", flat: bool = False)
     have = "".join(c for c in _nfd("".join(
         (getattr(o, "text" if w == "text" else "tail") or "")
         for o, w, _, _ in slots)) if not c.isspace())
-    if want != have:
+    if want != have and follow and (
+            moved := _followed(slots, have, want, _breaks(_nfd(_text(gen))))):
+        slots = moved
+    elif want != have:
         i = next((i for i, (a, b) in enumerate(zip(want, have, strict=False)) if a != b),
                  min(len(want), len(have)))
         raise Refused(f"the patch's text is not the band's at ink {i}: band "

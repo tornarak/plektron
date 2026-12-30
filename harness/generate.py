@@ -280,7 +280,7 @@ def _laid(key: tuple[str, str, str], seen: str, inner: str,
         return "", ""
     rep = rep if rep is not None else {"patches": 0, "patches_refused": 0}
     try:
-        laid = splice(patch, inner, flat=flat)
+        laid = splice(patch, inner, flat=flat, follow=True)
     except Refused as e:
         rep["patches_refused"] += 1
         if consulted is not None:

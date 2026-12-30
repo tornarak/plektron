@@ -90,6 +90,40 @@ def test_a_patch_cannot_drop_or_reorder_text(body):
         splice(_patch(body), INNER)
 
 
+TABLE = ("<table><row><cell>Umiˊrit</cell><cell>Son-in-law’s father.</cell></row>"
+         "<row><cell>Ñeumiˊrit (“woman”)</cell><cell>Son-in-law’s mother.</cell></row></table>")
+BAND = "Umiˊrit Son-in-law’s father.\nÑeumiˊrit (“woman”) Son-in-law’s mother."
+
+
+@pytest.mark.parametrize("old,new,cells", [
+    ("Umiˊrit Son", "Umiˊret Son", ["Umiˊret", "Son-in-law’s father."]),       # inside a cell
+    ("father.", "father", ["Umiˊrit", "Son-in-law’s father"]),                 # off its end
+    ("Umiˊrit Son", "Umiˊrit, Son", ["Umiˊrit,", "Son-in-law’s father."]),     # onto its end
+    ("Umiˊrit Son", "Umiˊrit “Son", ["Umiˊrit", "“Son-in-law’s father."]),     # onto a start
+    ("father.", "father,", ["Umiˊrit", "Son-in-law’s father,"]),
+])
+def test_a_correction_inside_a_cell_keeps_the_layout(old, new, cells):
+    now = BAND.replace(old, new, 1)
+    assert now != BAND
+    out = splice(_patch(TABLE), now, follow=True)
+    assert "<row>" + "".join(f"<cell>{c}</cell>" for c in cells) + "</row>" in out
+    assert "<cell>Son-in-law’s mother.</cell>" in out
+    with pytest.raises(Refused):
+        splice(_patch(TABLE), now)
+
+
+@pytest.mark.parametrize("now", [
+    BAND.replace("Umiˊrit Son", "Umiˊrit x Son", 1),            # a word of either cell
+    BAND.replace("Umiˊrit Son", "UmiˊritxSon", 1),
+    BAND.replace("rit Son-in-law’s father", "father", 1),       # over a boundary
+    BAND.replace(" Son-in-law’s father.", "", 1),               # a cell emptied
+    "Another band altogether, of about as many words as the first.",
+])
+def test_a_correction_no_one_cell_holds_is_refused(now):
+    with pytest.raises(Refused, match="not the band's"):
+        splice(_patch(TABLE), now, follow=True)
+
+
 def test_a_link_cut_in_two_by_a_cell_is_refused():
     with pytest.raises(Refused, match="<rs> 'white fox' runs across"):
         splice(_patch("<table><row><cell>1. Teñ-uweˊlᴇ (“quite black”). 2. white</cell>"
@@ -155,13 +189,21 @@ def test_a_patched_band_is_its_structure_at_the_patchs_rank(tmp_path):
 
 def test_a_refused_patch_leaves_the_band_asking_and_says_why(tmp_path):
     a = _asked(tmp_path)
-    _file(tmp_path, a, DIALOGUE.replace("hole", "pit"))
+    _file(tmp_path, a, DIALOGUE.replace("What are you doing?</p></sp><sp><speaker>Raven.",
+                                       "What?</p></sp><sp><speaker>Bear."))
     doc, rep = gen.build("1-021", tmp_path)
     assert "unresolved zone" in doc and "patch refused" in doc
     assert rep["patches_refused"] == 1
     r = rulings.dead(tmp_path, ["1-021"])
     assert [(d["kind"], d["cost"]) for d in r["dead"]] == [("patch", "report")]
     assert "not the band's" in r["dead"][0]["why"]
+
+
+def test_a_line_corrected_since_keeps_its_layout(tmp_path):
+    a = _asked(tmp_path)
+    _file(tmp_path, a, DIALOGUE.replace("hole", "hule"))
+    doc, rep = gen.build("1-021", tmp_path)
+    assert "<p>I am digging a hole.</p>" in doc and rep["patches_refused"] == 0
 
 
 def test_a_recut_band_reaches_no_patch(tmp_path):
