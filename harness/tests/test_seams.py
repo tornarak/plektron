@@ -12,7 +12,7 @@ import pytest
 
 from harness import generate as gen
 from harness import rulings
-from harness.tests.test_generate import lines_at, ruled, stores
+from harness.tests.test_generate import entry, lines_at, ruled, stores
 
 PROSE = [("MainZone-P", lines_at(["The herd went on"]))]
 RUNS_IN = [("MainZone-Continued", lines_at(["over the tundra."]))]
@@ -185,3 +185,71 @@ def test_a_ruling_with_no_page_to_join_is_dead(tmp_path):
     _rule(tmp_path, "1-021", "continues")
     r = rulings.dead(tmp_path, ["1-021"])
     assert [(d["kind"], d["key"]) for d in r["dead"]] == [("page_join", "1-021")]
+
+
+# --- a name cut by the turn -------------------------------------------------------
+
+def _cut_name(tmp_path: Path, auto="once") -> tuple[str, str]:
+    """`white / fox` over the turn, where `fox` alone is another entry's."""
+    entry(tmp_path, "taxon:vulpes", canonical="Vulpes", aliases=[("fox", True)])
+    entry(tmp_path, "taxon:vulpes-lagopus", canonical="Vulpes lagopus",
+          aliases=[("white fox", auto)])
+    stores(tmp_path, "1-021", [("MainZone-P", lines_at(["They call it (“white"]))])
+    stores(tmp_path, "1-022", [("MainZone-Continued", lines_at(
+        ["fox”), and the white fox is", "a fox."]))])
+    return gen.build("1-021", tmp_path)[0], gen.build("1-022", tmp_path)[0]
+
+
+def test_a_name_cut_by_the_turn_links_both_halves_to_the_whole_names_entry(tmp_path):
+    _rule(tmp_path, "1-022", "continues")
+    before, after = _cut_name(tmp_path)
+    assert '(“<rs ref="taxon:vulpes-lagopus" resp="#mz">white</rs></p>' in before
+    assert '<rs ref="taxon:vulpes-lagopus" resp="#mz">fox</rs>”), and the white fox is' in after
+    assert 'a <rs ref="taxon:vulpes" resp="#mz">fox</rs>.' in after
+
+
+def test_a_word_cut_with_the_name_stands_whole_at_the_foot(tmp_path):
+    _rule(tmp_path, "1-022", "continues")
+    entry(tmp_path, "people:chukchi", canonical="Chukchi", aliases=[("Chukchee", "once")])
+    entry(tmp_path, "people:reindeer-chukchi", canonical="Reindeer Chukchi",
+          aliases=[("Reindeer Chukchee", "once")])
+    stores(tmp_path, "1-021", [("MainZone-P", lines_at(["at least, among the Rein-"]))])
+    stores(tmp_path, "1-022", [("MainZone-Continued", lines_at(["deer Chukchee, in all"]))])
+    ref = 'ref="people:reindeer-chukchi" resp="#mz"'
+    assert f"<rs {ref}>Reindeer</rs></p>" in gen.build("1-021", tmp_path)[0]
+    assert f"<rs {ref}>Chukchee</rs>, in all" in gen.build("1-022", tmp_path)[0]
+
+
+def test_a_name_is_not_joined_over_a_gap_nothing_runs_across(tmp_path):
+    _rule(tmp_path, "1-022", "fresh")
+    before, after = _cut_name(tmp_path)
+    assert "<rs" not in before
+    assert '<rs ref="taxon:vulpes" resp="#mz">fox</rs>”)' in after
+
+
+def test_a_ruling_on_the_half_outranks_the_name_over_the_turn(tmp_path):
+    from harness.lines import page_lines
+    _rule(tmp_path, "1-022", "continues")
+    _cut_name(tmp_path)
+    line = page_lines(tmp_path / "gt/ocr/chukchi-1-022.xml", tmp_path, "1-022")[0]["line_id"]
+    ruled(tmp_path, "entity_link", f"{line} | fox | taxon:vulpes", by="ed")
+    _, after = _cut_name(tmp_path)
+    assert '<rs ref="taxon:vulpes" resp="#gt">fox</rs>”)' in after
+
+
+@pytest.mark.parametrize("n,ref", [(0, "1-021"), (1, "1-022")])
+def test_the_gate_re_derives_a_half_and_refuses_it_once_the_gap_is_fresh(tmp_path, n, ref):
+    from harness.validate import validate
+    _rule(tmp_path, "1-022", "continues")
+    doc = _cut_name(tmp_path)[n]
+    out = tmp_path / "tei" / f"chukchi-{ref}.xml"
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    def errors(text: str) -> list[str]:
+        out.write_text(text, encoding="utf-8")
+        return [e for e in validate(out, {
+            "page_ref": ref, "root": str(tmp_path), "figures_on_page": [],
+            "ocr_lines": [], "toc_window": []}).errors if "ref=" in e]
+    assert not errors(doc)
+    _rule(tmp_path, "1-022", "fresh")
+    assert errors(doc)

@@ -219,6 +219,10 @@ every page. Two entities both claiming a form at `yes` or `once` is `entity chec
 **No rule links a name in a heading**, and a heading does not spend a `once` name's link: the
 first mention in the text has it. A ruling on the line (`entity_link`) still links there.
 
+**A name a page turn cuts** (`white / fox`) is matched over the turn where the paragraph runs on,
+and both halves link where the whole name does (`generate.turned_name`). A ruling on a half's
+own line outranks it.
+
 ### A contested form links to its disambiguation
 
 One statement is true of a form several approved entries claim, whichever the sentence means:

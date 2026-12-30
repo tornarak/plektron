@@ -165,6 +165,10 @@ class Book:
             if not is_exempt(nxt, self.root, self._splits):
                 return nxt if nxt in self._having else None
 
+    def before(self, ref: str) -> str | None:
+        """The page the text comes on from."""
+        return self._before.get(ref)
+
     @cached_property
     def _having(self) -> frozenset[str]:
         return frozenset(self.refs)
@@ -327,6 +331,12 @@ class Book:
                 out.append(b)
             before = b["kind"]
         return out
+
+    def ends(self, ref: str) -> tuple[dict | None, dict | None]:
+        """The first and last blocks of the page's running text, as printed: a word the
+        page turn cuts is whole at the foot of the first page."""
+        blocks = self._flow(self._printed(ref)[0])
+        return (blocks[0], blocks[-1]) if blocks else (None, None)
 
     def _turn(self, ref: str) -> tuple[dict, dict] | None:
         """The word broken between `ref` and the next page, as `(its first part, its

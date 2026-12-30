@@ -1080,11 +1080,61 @@ def _cited_owner(h: dict, full: str, sigla: list[dict], store: dict,
     return work if work and work in h["ids"] else None
 
 
+@dataclass(frozen=True)
+class TurnedName:
+    """A name begun at the foot of one page and ended at the head of the next."""
+    foot: str
+    head: str
+    form: str
+    owner: str
+    rank: str
+    once: bool
+
+
+#: How many words either side of a page turn a name may be looked for in.
+_TURN_WORDS = 8
+
+
+def turned_name(ref: str, text: Book, ents: dict, autos: dict) -> TurnedName | None:
+    """The name a rule links that runs from `ref` onto the next page, where the paragraph
+    does. A word the turn cuts belongs to the foot, as the page sets it. Not a contested
+    name: its card is linked where the name stands whole."""
+    nxt = text.next(ref)
+    if nxt is None or text.gap(nxt) != "continued":
+        return None
+    ends, opens = text.ends(ref)[1], text.ends(nxt)[0]
+    if not ends or not opens:
+        return None
+    foot = " ".join(w["text"] for w in ends["words"][-_TURN_WORDS:])
+    head = " ".join(w["text"] for w in opens["words"][:_TURN_WORDS])
+    for h in match(f"{foot} {head}", ents):
+        if h["start"] < len(foot) < h["end"] and len(h["ids"]) == 1 \
+                and (owner := link_owner(h, autos)):
+            return TurnedName(foot[h["start"]:], head[:h["end"] - len(foot) - 1], h["form"],
+                              owner, rank_of([h]), h["scope"] == "first")
+    return None
+
+
+def _half_spans(full: str, foot: TurnedName | None, head: TurnedName | None
+                ) -> list[tuple[int, int, TurnedName, bool]]:
+    """`(start, end, the name, whether this is its second half)` in a block that ends the
+    page (`foot`) or begins it (`head`)."""
+    def printed(half: str) -> str:
+        return r"\s+".join(re.escape(w) for w in half.split())
+    out = []
+    if head and (m := re.match(printed(head.head), full)):
+        out.append((m.start(), m.end(), head, True))
+    if foot and (m := re.search(printed(foot.foot) + "$", full)):
+        out.append((m.start(), m.end(), foot, False))
+    return out
+
+
 def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
                   sigla: list[dict], store: dict, pats: Patterns, once: set[str],
                   ruled=None, verdicts: dict | None = None,
                   misprints: list[tuple[int, int]] | None = None,
-                  headings: list[tuple[int, int]] | None = None
+                  headings: list[tuple[int, int]] | None = None,
+                  halves: list[tuple[int, int, TurnedName, bool]] | None = None
                   ) -> tuple[list[tuple], list[tuple], list[dict]]:
     """Trigger hits over the block: the ones a rule may link, and the ones it may not.
 
@@ -1125,6 +1175,10 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
 
     **No rule links a name in a heading** (`headings`, their extents), and it does not spend
     a `once` name's link, which is the first mention's in the text. A ruling still does.
+
+    **Half a name cut by a page turn links where the whole name does** (`halves`,
+    `turned_name`), and what the half alone would match is not asked about. A ruling on
+    the half's own line outranks it.
     """
     from .entities import rule_links
 
@@ -1138,6 +1192,16 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
             else dict(h, start=h["core"][0], text=full[h["core"][0]:h["end"]])
             for h in match(full, ents)
             if not any(a <= h["start"] and h["end"] <= b for a, b in misprints or ())]
+    for a, b, name, second in halves or ():
+        under = [h for h in hits if h["start"] < b and a < h["end"]]
+        if any(s[0] < b and a < s[1] for s in taken) or any(
+                h["start"] < a or b < h["end"] or (ruled is not None and ruled(h) is not None)
+                for h in under):
+            continue
+        hits = [h for h in hits if h not in under]
+        links.append((a, b, *link_tags(name.owner, resp=name.rank)))
+        if second and name.once:
+            once.add(name.form)
     # A citation resolves a contested surname before the card does, and is left out of
     # `rule_links` so it does not spend the card's one link: `Boas, p. 569` is the book,
     # and the bare `Boas` two lines on still gets the card.
@@ -1613,6 +1677,13 @@ def build(ref: str, root: Path = Path("."),
     lang_of = _lang_resolver(ref, root, recs, ents, consulted, sh.text, page_errata)
     page_transpositions = {k: v for k, v in sh.transpositions.items() if k[0] == ref}
     page_occurrences = {k: v for k, v in sh.occurrences.items() if k[0] == ref}
+    # The name each page turn cuts, and the line its half here stands on the edge of.
+    onto = turned_name(ref, sh.text, ents, autos)
+    back = sh.text.before(ref)
+    from_ = turned_name(back, sh.text, ents, autos) if back else None
+    first, last = sh.text.ends(ref) if onto or from_ else (None, None)
+    head_line = first["words"][0]["at"][0][0] if from_ and first else None
+    foot_line = last["words"][-1]["at"][0][0] if onto and last else None
     pending: list[dict] = []          # candidates, to be commented after the block
     # The hyphens the corpus could not account for, and the lines already set: a verdict
     # is commented after the block its line sits in, and at the foot where no block
@@ -1660,11 +1731,17 @@ def build(ref: str, root: Path = Path("."),
                      for (ln, text), at in zip(rows, offsets, strict=True)
                      for _, line, p in page_errata
                      if by_index[ln].get("line_id") == line and text.count(p) == 1]
+        def at_line(n: int) -> str:
+            return by_index[rows[n][0]].get("line_id") or ""
+
         verdicts: dict = {}
         headings = [(0, len(full))] if heading else [(s, e) for s, e, *_ in heads or ()]
         spans, links, cands = _entity_spans(full, spans, ents, autos,
                                             sigla, store, pats, once, ruled, verdicts,
-                                            misprints, headings)
+                                            misprints, headings, _half_spans(
+                                                full,
+                                                onto if at_line(-1) == foot_line else None,
+                                                from_ if at_line(0) == head_line else None))
         for c in cands:
             i = bisect.bisect_right(offsets, c["start"]) - 1
             c["line"] = by_index[rows[i][0]].get("line_id") or f"#{rows[i][0]}"

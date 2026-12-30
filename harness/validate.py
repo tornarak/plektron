@@ -904,6 +904,7 @@ def _rule_entities(root, q, ctx, r: Report, store: dict, idx: dict):
         page = norm_ref(ctx["page_ref"])
         occurrence_rows = {(NTH.sub("", f), o.entity, o.rank) for (rf, _, f), o in occurrences(
             Path(ctx.get("root") or ".")).items() if rf == page}
+    turned = _turned_names(ctx, idx, autos)
     # The `once` forms this page has already spent its rule-link on. This checks the *count*
     # (two `#mz` links on one form), not that the link sits on the first occurrence.
     spent: dict[str, str] = {}
@@ -992,6 +993,10 @@ def _rule_entities(root, q, ctx, r: Report, store: dict, idx: dict):
         elif resp in (PROPOSED, ADOPTED) and (
                 occurrence_rows is None or (occurrence_form(span), ref, resp) in occurrence_rows):
             pass            # a row of `rulings/entity_link` rules this form to this entry
+        elif (span, ref, resp) in turned:
+            ruled += resp == RULED      # half a name a page turn cuts, linked as the whole
+            if form := turned.pop((span, ref, resp)):
+                spent[form] = ref
         elif resp == ADOPTED:
             r.errors.append(
                 f"<{local} ref={ref!r} resp=\"{resp}\"> {span!r} does not "
@@ -1054,6 +1059,23 @@ def _rule_entities(root, q, ctx, r: Report, store: dict, idx: dict):
                     f"{rank}, as the entry's approval has it. Re-run `harness tei generate`")
 
     return names, untyped, refs, ruled
+
+
+def _turned_names(ctx, idx: dict, autos: dict) -> dict[tuple[str, str, str], str]:
+    """`{(half as printed, entry, rank): the `once` form it spends here, or ""}` for the
+    names a page turn cuts at this page's foot and head (`generate.turned_name`)."""
+    if not (ctx and ctx.get("page_ref")):
+        return {}
+    from .generate import turned_name
+    from .refs import norm_ref
+    from .text import book
+    text, page = book(Path(ctx.get("root") or ".")), norm_ref(ctx["page_ref"])
+    out = {}
+    if n := turned_name(page, text, idx, autos):
+        out[" ".join(n.foot.split()), n.owner, n.rank] = ""
+    if (back := text.before(page)) and (n := turned_name(back, text, idx, autos)):
+        out[" ".join(n.head.split()), n.owner, n.rank] = n.form if n.once else ""
+    return out
 
 
 def _matched_disambig(span: str, idx: dict) -> dict | None:
