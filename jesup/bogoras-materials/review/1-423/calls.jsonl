@@ -8,3 +8,5 @@
 {"action": "zoom", "zoom": 4, "only": "15@65", "images": 1, "reason": "blind witness j199"}
 {"action": "zoom", "zoom": 2, "only": "15", "images": 2, "reason": "blind witness whole lines"}
 {"action": "zoom", "zoom": 4, "only": "15@70", "images": 1, "reason": "blind witness spot check"}
+{"action": "zoom", "zoom": 2, "only": "10@55", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[10, 1841, 1883, 3121, 2039]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "33@85", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[33, 2831, 4773, 3654, 4931]], "reason": "a possible misprint, checked"}

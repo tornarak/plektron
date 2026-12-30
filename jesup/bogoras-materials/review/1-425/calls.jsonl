@@ -14,3 +14,5 @@
 {"action": "zoom", "zoom": 2, "only": "19,25", "images": 4, "reason": "blind witness whole lines"}
 {"action": "zoom", "zoom": 4, "only": "25@5", "images": 1, "reason": "blind witness spot check"}
 {"action": "zoom", "zoom": 2, "only": "28@30", "images": 1, "reason": "footnote 4 marker position"}
+{"action": "zoom", "zoom": 2, "only": "10,11", "images": 3, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[10, 893, 2293, 3239, 2462], [11, 673, 2474, 3676, 2651]], "reason": "names spelled the Russian way"}
+{"action": "zoom", "zoom": 2, "only": "8", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[8, 669, 1703, 3108, 1860]], "reason": "the informant's name, Чоно here, Чо́ӈо on 1-427"}

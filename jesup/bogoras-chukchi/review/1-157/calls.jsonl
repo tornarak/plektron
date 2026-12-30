@@ -5,3 +5,5 @@
 {"action": "zoom", "zoom": 2, "only": "16@90", "images": 1, "reason": "check stray mark after 'and' end of line 16"}
 {"action": "zoom", "zoom": 2, "only": "34@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[34, 530, 2620, 1206, 2698]], "reason": "is the stop after creep type or a speck"}
 {"action": "blind", "images": 1, "boxes": [["1-157", 34, 966, 2620, 1172, 2698, 4]], "labels": ["34@92"]}
+{"action": "zoom", "zoom": 2, "only": "35@0-24", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[35, 317, 2668, 987, 2756]], "reason": "issue 221: what the print has there"}
+{"action": "zoom", "zoom": 4, "only": "34@60-100", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[34, 847, 2620, 1206, 2698]], "reason": "issue 221: what is printed there"}

@@ -4,3 +4,5 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "19@0-80,22", "images": 2, "reason": "coordinator-check"}
 {"action": "zoom", "zoom": 4, "only": "20@32", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "20@10-80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[20, 666, 3829, 1754, 4000]], "reason": "the two assonant words of note 2"}
+{"action": "zoom", "zoom": 2, "only": "19@10-60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[19, 966, 3723, 2856, 3895]], "reason": "the assonant words of note 2, off by one line before"}

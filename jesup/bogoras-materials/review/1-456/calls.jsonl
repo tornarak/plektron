@@ -9,3 +9,6 @@
 {"action": "zoom", "zoom": 4, "only": "36@90", "images": 1, "reason": "ь or ъ, check a ъ call"}
 {"action": "zoom", "zoom": 4, "only": "2@61", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "16@96", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "14@75,11@30", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[11, 1674, 2037, 2954, 2194], [14, 3120, 2414, 4264, 2572]], "reason": "comma after the lasso; whether they sit or sleep"}
+{"action": "zoom", "zoom": 2, "only": "10@30,13@80", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[10, 1687, 1916, 2967, 2071], [13, 3273, 2294, 4272, 2450]], "reason": "whether they sit or sleep, and the comma after the lasso"}
+{"action": "zoom", "zoom": 2, "only": "13@60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[13, 2656, 2294, 3936, 2450]], "reason": "the end of the word for lasso, comma or none"}

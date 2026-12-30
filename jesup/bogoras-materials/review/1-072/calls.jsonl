@@ -4,3 +4,5 @@
 {"action": "zoom", "zoom": 2, "only": "14@50,20@85,21@60,27@50,28@20,28@50,37@85", "images": 3, "reason": "native forms, differ lines"}
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "14@35,28@12", "images": 1, "reason": "batch check: hand-keyed ђ/ӈ; acute in informant name vs 1-067"}
+{"action": "zoom", "zoom": 2, "only": "14@28", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[14, 1783, 2348, 3063, 2510]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "14@41", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[14, 2155, 2348, 3435, 2510]], "reason": "a possible misprint, checked"}

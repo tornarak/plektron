@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 2, "only": "28@27", "images": 1, "reason": "ь or ъ at word end"}
 {"action": "zoom", "zoom": 2, "only": "28@27", "images": 1, "reason": "ь or ъ at word end"}
 {"action": "zoom", "zoom": 2, "only": "28@27", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "22@95", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[22, 3601, 3496, 4279, 3658]], "reason": "a possible misprint, checked"}

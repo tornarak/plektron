@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 2, "only": "33", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[33, 304, 2433, 1790, 2505]], "reason": "the year 1859 against 1869 elsewhere"}
 {"action": "zoom", "zoom": 2, "only": "34@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[34, 1461, 2479, 2188, 2564]], "reason": "the year 1859 against 1869 elsewhere"}
 {"action": "blind", "images": 1, "boxes": [["3-173", 34, 1855, 2479, 2000, 2564, 4]], "labels": ["34@89"]}
+{"action": "zoom", "zoom": 2, "only": "34@57-85", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[34, 1337, 2479, 2007, 2564]], "reason": "issue 557: what the print has there"}

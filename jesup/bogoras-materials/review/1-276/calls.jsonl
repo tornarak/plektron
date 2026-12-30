@@ -17,3 +17,7 @@
 {"action": "zoom", "zoom": 2, "only": "19", "images": 2, "reason": "blind witness j100, whole line"}
 {"action": "zoom", "zoom": 4, "only": "19@97", "images": 1, "reason": "blind witness doubtful letter"}
 {"action": "zoom", "zoom": 2, "only": "19@94", "images": 1, "reason": "is a hyphen printed at the line end"}
+{"action": "zoom", "zoom": 2, "only": "14@0", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[14, 1070, 2678, 2350, 2850]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "13@60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[13, 2646, 2567, 3926, 2729]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "13@85", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[13, 3468, 2567, 4287, 2729]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "16,19,24", "images": 6, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[16, 1069, 2939, 4287, 3105], [19, 1077, 3323, 4321, 3480], [24, 1083, 3947, 4290, 4104]], "reason": "names spelled the Russian way"}

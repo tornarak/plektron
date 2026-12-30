@@ -17,3 +17,5 @@
 {"action": "zoom", "zoom": 4, "only": "16@60", "images": 1, "reason": "acute position in Qaqa"}
 {"action": "zoom", "zoom": 4, "only": "12@92", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "15@17", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "7@60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[7, 2636, 1314, 3916, 1514]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "7@73", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[7, 2965, 1314, 4245, 1514]], "reason": "a possible misprint, checked"}

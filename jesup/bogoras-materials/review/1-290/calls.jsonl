@@ -12,3 +12,4 @@
 {"action": "zoom", "zoom": 4, "only": "20@83", "images": 1, "reason": "blind witness j109"}
 {"action": "zoom", "zoom": 2, "only": "20", "images": 2, "reason": "blind witness j109, whole line"}
 {"action": "zoom", "zoom": 4, "only": "20@90", "images": 1, "reason": "blind witness doubtful letter"}
+{"action": "zoom", "zoom": 2, "only": "33@35,34@35,35@35,36@35", "images": 3, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[33, 1908, 4749, 3188, 4910], [34, 1908, 4820, 3188, 5008], [35, 1910, 5003, 3190, 5156], [36, 2049, 5197, 2719, 5354]], "reason": "a circumflex over the A of the snow-girl name"}

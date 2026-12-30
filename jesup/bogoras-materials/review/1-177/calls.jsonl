@@ -8,3 +8,4 @@
 {"action": "zoom", "zoom": 2, "only": "5", "images": 1, "reason": "coordinator-check"}
 {"action": "zoom", "zoom": 2, "only": "33,34,35", "images": 3, "reason": "lone 15 line"}
 {"action": "zoom", "zoom": 2, "only": "6", "images": 1, "reason": "column heads over the parallel texts"}
+{"action": "zoom", "zoom": 2, "only": "6@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[6, 2814, 1787, 3504, 1929]], "reason": "stop or comma at the end"}

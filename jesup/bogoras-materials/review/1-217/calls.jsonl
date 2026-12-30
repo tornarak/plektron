@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 2, "only": "11@50,5@85", "images": 1, "reason": "Куркыl in l11, Каӄӄеелын end"}
 {"action": "zoom", "zoom": 2, "only": "5@65,37@20", "images": 1, "reason": "coordinator check of hand-keyed forms"}
 {"action": "zoom", "zoom": 4, "only": "1@30", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "18", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[18, 526, 2872, 3736, 3024]], "reason": "dash before разсыпался"}

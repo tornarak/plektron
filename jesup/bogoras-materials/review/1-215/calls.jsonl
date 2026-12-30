@@ -19,3 +19,4 @@
 {"action": "zoom", "zoom": 4, "only": "13@74", "images": 2, "reason": "blind witness j071 spot"}
 {"action": "zoom", "zoom": 4, "only": "13@84", "images": 1, "reason": "blind witness recheck"}
 {"action": "zoom", "zoom": 2, "only": "13@75", "images": 1, "reason": "Схватилъ се or ее"}
+{"action": "zoom", "zoom": 2, "only": "39", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[39, 507, 5113, 3721, 5276]], "reason": "last letters of затопитъ"}

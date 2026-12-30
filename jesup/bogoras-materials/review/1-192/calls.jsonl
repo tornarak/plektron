@@ -5,3 +5,4 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "9@100,18@0,18@50,18@100,10@100,28@80,25@50", "images": 3, "reason": "native forms, differ lines"}
 {"action": "zoom", "zoom": 2, "only": "9@35,9@45", "images": 1, "reason": "Ајӈанват'а marks"}
+{"action": "zoom", "zoom": 2, "only": "24", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[24, 1279, 4353, 3313, 4501]], "reason": "stress marks on the teller's name and the place"}

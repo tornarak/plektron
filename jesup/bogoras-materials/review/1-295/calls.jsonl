@@ -12,3 +12,7 @@
 {"action": "zoom", "zoom": 4, "only": "15@91", "images": 1, "reason": "blind witness j111"}
 {"action": "zoom", "zoom": 4, "only": "17@9", "images": 1, "reason": "blind witness j112"}
 {"action": "zoom", "zoom": 2, "only": "15,17", "images": 3, "reason": "blind witness j111,j112, whole line"}
+{"action": "zoom", "zoom": 2, "only": "7@1", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[7, 501, 1530, 1781, 1688]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "8@1", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[8, 506, 1620, 1786, 1814]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "33@29", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[33, 860, 5551, 2140, 5713]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "29", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 733, 4343, 2688, 4503]], "reason": "first letter of the teller's name"}

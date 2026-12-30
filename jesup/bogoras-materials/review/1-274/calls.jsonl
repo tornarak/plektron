@@ -15,3 +15,5 @@
 {"action": "zoom", "zoom": 4, "only": "7@51", "images": 1, "reason": "blind witness j097"}
 {"action": "zoom", "zoom": 4, "only": "13@94", "images": 1, "reason": "blind witness j098"}
 {"action": "zoom", "zoom": 2, "only": "7,13", "images": 3, "reason": "blind witness j097,j098, whole line"}
+{"action": "zoom", "zoom": 2, "only": "26", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[26, 2219, 3768, 2462, 3855]], "reason": "colon after skazhet"}
+{"action": "zoom", "zoom": 2, "only": "27,28,29", "images": 6, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[27, 1112, 3750, 4320, 3903], [28, 1101, 3877, 4324, 4034], [29, 1107, 3999, 4321, 4158]], "reason": "colon after skazhet; dash after ognem"}

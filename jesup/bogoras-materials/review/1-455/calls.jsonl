@@ -8,3 +8,4 @@
 {"action": "zoom", "zoom": 4, "only": "3@32", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "7@7", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "35@73", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "18", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[18, 1479, 3176, 2731, 3336]], "reason": "names spelled the Russian way"}

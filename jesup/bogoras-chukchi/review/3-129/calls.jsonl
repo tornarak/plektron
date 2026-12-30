@@ -10,3 +10,5 @@
 {"action": "zoom", "zoom": 4, "only": "9@82,10@48,13@60,13@92,14@8", "images": 3, "reason": "dot below g in lignin x2, yeg, Tumg, alvalag"}
 {"action": "zoom", "zoom": 2, "only": "34@25,35@25", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[34, 474, 2474, 1754, 2566], [35, 481, 2536, 1761, 2619]], "reason": "comma or stop after interest"}
 {"action": "blind", "images": 1, "boxes": [["3-129", 35, 607, 2536, 821, 2619, 4]], "labels": ["35@17"]}
+{"action": "zoom", "zoom": 2, "only": "35@3-31", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[35, 349, 2536, 1629, 2619]], "reason": "issue 528: what the print has there"}
+{"action": "zoom", "zoom": 4, "only": "35@8-25", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[35, 481, 2536, 1091, 2619]], "reason": "issue 528: what is printed there"}

@@ -2,3 +2,6 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "9@30,9@50,9@95,5@10,5@60,13@20,13@85,23@60,25@5,25@40,27@10,30@95", "images": 6, "reason": "native form, differ lines, footnote marks, ь/ъ"}
 {"action": "zoom", "zoom": 4, "only": "21@35", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "31@55", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[31, 1987, 4562, 3190, 4713]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "31@52", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[31, 2103, 4562, 2713, 4713]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "31@58", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[31, 2227, 4562, 2562, 4713]], "reason": "a possible misprint, checked"}

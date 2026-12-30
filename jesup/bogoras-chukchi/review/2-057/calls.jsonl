@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "28", "images": 1, "reason": "review pass: Iutir-remkin"}
 {"action": "zoom", "zoom": 2, "only": "43", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 1119, 3021, 1552, 3092]], "reason": "the chapter number in note 2"}
 {"action": "blind", "images": 1, "boxes": [["2-057", 43, 1411, 3021, 1522, 3092, 4]], "labels": ["43@86"]}
+{"action": "zoom", "zoom": 2, "only": "43@38-66", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 1119, 3021, 1552, 3092]], "reason": "issue 330: what the print has there"}

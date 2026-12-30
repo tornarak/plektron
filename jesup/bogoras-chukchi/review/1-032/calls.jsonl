@@ -8,3 +8,4 @@
 {"action": "zoom", "zoom": 4, "only": "3@85-100", "images": 1, "reason": "confirm footnote marker glyph after 'next year'"}
 {"action": "zoom", "zoom": 2, "only": "17@20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[17, 732, 1648, 1402, 1724]], "reason": "one o or two before the stress"}
 {"action": "blind", "images": 1, "boxes": [["1-032", 17, 881, 1648, 1365, 1724, 2]], "labels": ["17@21"]}
+{"action": "zoom", "zoom": 2, "only": "17@5-45", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[17, 761, 1648, 2041, 1724]], "reason": "editor's issue"}

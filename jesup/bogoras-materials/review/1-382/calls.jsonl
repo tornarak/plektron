@@ -10,3 +10,6 @@
 {"action": "zoom", "zoom": 2, "only": "11@100,33@50,37@15,39@0,40@0", "images": 3, "reason": "footnote markers and Пришелъ Свояченица punctuation"}
 {"action": "zoom", "zoom": 2, "only": "11@35", "images": 1, "reason": "first footnote marker after тебя"}
 {"action": "zoom", "zoom": 2, "only": "31@92,32@5", "images": 1, "reason": "z or s in a broken word"}
+{"action": "zoom", "zoom": 2, "only": "37@25", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[37, 1515, 5167, 2795, 5327]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "11,33@25", "images": 3, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[11, 1066, 2039, 4274, 2196], [33, 1528, 4656, 2198, 4824]], "reason": "missing stop after note 1; accent on the last o of Kako"}
+{"action": "zoom", "zoom": 2, "only": "34@30", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[34, 1632, 4760, 2912, 4947]], "reason": "accent on the last o of Kako"}

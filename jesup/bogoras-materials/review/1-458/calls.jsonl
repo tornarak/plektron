@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 2, "only": "4@30,4@55,8@50,8@90,9@50,30@50,32@50", "images": 4, "reason": "native interjections, dash/quotes"}
 {"action": "zoom", "zoom": 4, "only": "1@58", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "9@7", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "13@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[13, 2344, 2198, 3624, 2353]], "reason": "comma between the two calls to the raven"}

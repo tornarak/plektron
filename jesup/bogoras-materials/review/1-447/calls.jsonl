@@ -14,3 +14,7 @@
 {"action": "zoom", "zoom": 2, "only": "6,9,36", "images": 4, "reason": "blind witness whole lines"}
 {"action": "zoom", "zoom": 4, "only": "36@93", "images": 1, "reason": "blind witness spot check"}
 {"action": "zoom", "zoom": 4, "only": "36@85", "images": 1, "reason": "Гижили or Гижиги at the end of footnote 3"}
+{"action": "zoom", "zoom": 2, "only": "27@72", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[27, 2441, 4350, 3686, 4514]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "1", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[1, 482, 738, 3687, 895]], "reason": "stress on the name"}
+{"action": "zoom", "zoom": 2, "only": "13", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[13, 487, 2248, 3700, 2403]], "reason": "stress on the name"}
+{"action": "zoom", "zoom": 2, "only": "34", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[34, 467, 5307, 2127, 5462]], "reason": "stress on the name"}

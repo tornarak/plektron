@@ -6,3 +6,7 @@
 {"action": "zoom", "zoom": 2, "only": "24@8,24@25", "images": 1, "reason": "Нырон at line 24 head"}
 {"action": "zoom", "zoom": 4, "only": "29@64", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "34", "images": 2, "reason": "blind witness whole lines"}
+{"action": "zoom", "zoom": 2, "only": "8@36", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[8, 1293, 1615, 2573, 1780]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "8@35", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[8, 1411, 1615, 2021, 1780]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "8@39", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[8, 1548, 1615, 2158, 1780]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "27", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[27, 1169, 4186, 3018, 4347]], "reason": "names spelled the Russian way"}

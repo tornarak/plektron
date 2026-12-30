@@ -11,3 +11,4 @@
 {"action": "zoom", "zoom": 2, "only": "29@25,33@90,37@40,46@50", "images": 2, "reason": "acute accents on Russian гатка, гатокъ, гатки, большее"}
 {"action": "zoom", "zoom": 4, "only": "33@45", "images": 1, "reason": "is there a printed stress mark on Однако"}
 {"action": "zoom", "zoom": 2, "only": "12@40", "images": 1, "reason": "ł-census-for-editor"}
+{"action": "zoom", "zoom": 2, "only": "3@20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[3, 776, 1000, 2056, 1142]], "reason": "is there a hook under the k of the whetstone-bag word"}

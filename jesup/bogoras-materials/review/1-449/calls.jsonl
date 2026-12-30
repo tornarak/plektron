@@ -2,3 +2,4 @@
 {"action": "numbered", "images": 1}
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "7@50,9@10,9@60,10@40,11@0,23@80,35@90,36@0,37@40,37@70,22@70,31@70", "images": 6, "reason": "ъ vs ь in verbs and names Энлэтвуть, щитъ"}
+{"action": "zoom", "zoom": 2, "only": "20", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[20, 472, 3532, 3691, 3692]], "reason": "stress on the name"}

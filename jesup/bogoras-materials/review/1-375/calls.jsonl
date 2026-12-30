@@ -6,3 +6,7 @@
 {"action": "zoom", "zoom": 4, "only": "34@38", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "9", "images": 2, "reason": "blind witness j159"}
 {"action": "zoom", "zoom": 4, "only": "9@17", "images": 1, "reason": "blind witness j159"}
+{"action": "zoom", "zoom": 2, "only": "17@76", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[17, 2531, 3260, 3658, 3416]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "31@43", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[31, 1464, 5003, 2744, 5161]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "17@87", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[17, 2893, 3260, 3658, 3416]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "9@20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[9, 748, 2247, 1418, 2420]], "reason": "last letter of govorit"}

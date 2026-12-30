@@ -9,3 +9,10 @@
 {"action": "zoom", "zoom": 2, "only": "15@59", "images": 1, "reason": "ь or ъ at word end"}
 {"action": "zoom", "zoom": 4, "only": "7@83", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "2", "images": 2, "reason": "blind witness whole lines"}
+{"action": "zoom", "zoom": 2, "only": "28@88", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[28, 3489, 3983, 4259, 4157]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "28@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[28, 3588, 3983, 4259, 4157]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "25@18", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[25, 1294, 3617, 2574, 3783]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "28@82", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[28, 3489, 3983, 4099, 4157]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "25@18", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[25, 1427, 3617, 2037, 3783]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "28@88", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[28, 3701, 3983, 4259, 4157]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "25@22", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[25, 1552, 3617, 2162, 3783]], "reason": "a possible misprint, checked"}

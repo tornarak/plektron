@@ -4,3 +4,5 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "3@15,4@80,30@80", "images": 2, "reason": "coordinator: first о of Төт-, hyphen in Кэ́ӈычвэў"}
 {"action": "zoom", "zoom": 4, "only": "9@27", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "2", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[2, 2518, 1691, 2881, 1849]], "reason": "first vowel of the heading of tale 49 against the other headings"}
+{"action": "zoom", "zoom": 2, "only": "3", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[3, 1483, 1867, 3923, 2033]], "reason": "first vowel of the heading of tale 49 against the other headings"}

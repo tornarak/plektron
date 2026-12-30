@@ -9,3 +9,6 @@
 {"action": "zoom", "zoom": 4, "only": "8@40", "images": 2, "reason": "mark over у in Энурмына: acute or speck"}
 {"action": "zoom", "zoom": 2, "only": "4@97,16@20,26@97", "images": 2, "reason": "й or ј in Эђэ́й"}
 {"action": "zoom", "zoom": 2, "only": "17@0-30,18@0-30", "images": 2, "reason": "proofread: period or comma, line break"}
+{"action": "zoom", "zoom": 2, "only": "36@25", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[36, 979, 4998, 2259, 5160]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "3,15,28,29", "images": 8, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[3, 512, 998, 3729, 1156], [15, 507, 2453, 3726, 2641], [28, 519, 4002, 3734, 4159], [29, 514, 4115, 3730, 4283]], "reason": "names spelled the Russian way"}
+{"action": "zoom", "zoom": 2, "only": "17@0,18@0,19@0,20@0", "images": 3, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[17, 512, 2740, 1182, 2901], [18, 512, 2829, 1792, 3025], [19, 512, 2962, 1792, 3159], [20, 509, 3119, 1789, 3281]], "reason": "stop or comma after Малютки"}

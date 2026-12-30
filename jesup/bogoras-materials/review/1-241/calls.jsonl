@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 2, "only": "39@20,39@60,6@30,6@70,3@30,3@80,2@50", "images": 3, "reason": "native line 39, quotes/dashes in 6, 3, differ lines"}
 {"action": "zoom", "zoom": 4, "only": "12@29", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "20@36", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "30@0-40,31@0-40", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[30, 501, 4381, 2391, 4532], [31, 497, 4465, 2387, 4658]], "reason": "is there a dash between set and set jego"}

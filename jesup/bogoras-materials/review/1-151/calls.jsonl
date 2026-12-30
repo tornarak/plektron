@@ -13,3 +13,5 @@
 {"action": "zoom", "zoom": 4, "only": "25@26", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "26@99", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "9@10", "images": 1, "reason": "epithet ӓ̂ӄӓ̀-тэі́н̀ӈыlын letters"}
+{"action": "zoom", "zoom": 2, "only": "9@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[9, 1754, 2032, 2527, 2194]], "reason": "closing mark after нападать"}
+{"action": "zoom", "zoom": 2, "only": "8@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[8, 2623, 1911, 3712, 2086]], "reason": "closing mark after нападать"}

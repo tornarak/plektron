@@ -18,3 +18,7 @@
 {"action": "zoom", "zoom": 4, "only": "22@31", "images": 1, "reason": "blind witness j046"}
 {"action": "zoom", "zoom": 2, "only": "22", "images": 2, "reason": "blind witness j046"}
 {"action": "zoom", "zoom": 2, "only": "22@30,19@85", "images": 1, "reason": "уцадутъ spelling; guillemet after праздникъ роговъ"}
+{"action": "zoom", "zoom": 2, "only": "38@85", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[38, 2908, 5464, 3743, 5627]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "5@30", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[5, 1163, 1166, 2443, 1310]], "reason": "which way the marks round топоръ point"}
+{"action": "zoom", "zoom": 2, "only": "4@30", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[4, 1329, 1025, 2609, 1213]], "reason": "which way the marks round топоръ point"}
+{"action": "zoom", "zoom": 2, "only": "19@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[19, 3062, 2690, 3755, 2852]], "reason": "is the quotation closed after роговъ"}

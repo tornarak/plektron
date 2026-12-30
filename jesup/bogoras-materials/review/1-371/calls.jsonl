@@ -13,3 +13,6 @@
 {"action": "zoom", "zoom": 4, "only": "3@98", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "26@29", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "39@75", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "28@15,30@70,31@40,32@30,32@50,34@20", "images": 4, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[28, 611, 4134, 1891, 4295], [30, 2342, 4397, 3622, 4561], [31, 1279, 4518, 2559, 4683], [32, 1111, 4647, 2391, 4804], [32, 1740, 4647, 3020, 4804], [34, 879, 4904, 2159, 5063]], "reason": "stop after a phrase, count of syllables, grave on a cry"}
+{"action": "zoom", "zoom": 2, "only": "30@45", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[30, 1492, 4397, 2772, 4561]], "reason": "count of syllables in the bear song"}
+{"action": "zoom", "zoom": 2, "only": "33@5", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[33, 723, 4784, 2003, 4957]], "reason": "letter with tail in the squirrel name"}

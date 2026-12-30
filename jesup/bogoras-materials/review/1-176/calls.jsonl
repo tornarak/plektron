@@ -8,3 +8,6 @@
 {"action": "zoom", "zoom": 2, "only": "46@55,46@70", "images": 1, "reason": "ны́мным accent"}
 {"action": "zoom", "zoom": 2, "only": "3@0-40,5@0-90,7@0-40,10@0-70,18@0-70,27@0-50,36@0-60,43@0-90", "images": 6, "reason": "coordinator-check"}
 {"action": "zoom", "zoom": 4, "only": "3@0-40", "images": 2, "reason": "editor note п/н on энэ́ӄӓј"}
+{"action": "zoom", "zoom": 2, "only": "18@24", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[18, 1690, 2531, 2360, 2691]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "36@28", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[36, 1776, 4527, 3056, 4694]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "6@60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[6, 1868, 1197, 2970, 1330]], "reason": "last letter of last, hard or soft sign"}

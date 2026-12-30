@@ -5,3 +5,6 @@
 {"action": "zoom", "zoom": 2, "only": "4@20,31@50", "images": 1, "reason": "coordinator: unzoomed doubt and dash"}
 {"action": "zoom", "zoom": 2, "only": "4@78,31@8", "images": 1, "reason": "coordinator: re-aim"}
 {"action": "zoom", "zoom": 4, "only": "4@90", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "24@48", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[24, 1700, 3673, 2310, 3836]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "24@54", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[24, 1856, 3673, 2466, 3836]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "29@55", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 1802, 4626, 3082, 4791]], "reason": "is there a dash between the two speeches"}

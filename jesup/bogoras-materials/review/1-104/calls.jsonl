@@ -20,3 +20,4 @@
 {"action": "zoom", "zoom": 4, "only": "14@29", "images": 1, "reason": "blind witness j040"}
 {"action": "zoom", "zoom": 2, "only": "14", "images": 1, "reason": "blind witness j040"}
 {"action": "zoom", "zoom": 2, "only": "14@20", "images": 1, "reason": "ио обычаю or по"}
+{"action": "zoom", "zoom": 2, "only": "18@25,19@25", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[18, 1595, 2689, 2875, 2834], [19, 1143, 2800, 1813, 2941]], "reason": "удалился or удалялся"}

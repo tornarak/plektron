@@ -15,3 +15,5 @@
 {"action": "zoom", "zoom": 2, "only": "7", "images": 2, "reason": "blind witness j108, whole line"}
 {"action": "zoom", "zoom": 4, "only": "7@97", "images": 1, "reason": "blind witness doubtful letter"}
 {"action": "zoom", "zoom": 2, "only": "7@94", "images": 1, "reason": "is a hyphen printed at the line end"}
+{"action": "zoom", "zoom": 2, "only": "29@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 2342, 4329, 3622, 4491]], "reason": "stop before a small letter after у моря"}
+{"action": "zoom", "zoom": 2, "only": "31@40", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[31, 2052, 4582, 3332, 4743]], "reason": "stop before a small letter after у моря"}

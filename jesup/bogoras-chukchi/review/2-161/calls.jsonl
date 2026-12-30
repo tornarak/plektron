@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 2, "only": "17,18", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[17, 361, 1476, 2239, 1561], [18, 363, 1544, 2245, 1627]], "reason": "a comma after former and a mark before faculties"}
 {"action": "zoom", "zoom": 2, "only": "16,19", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[16, 361, 1413, 2243, 1508], [19, 359, 1593, 2243, 1678]], "reason": "the comma after former and the mark before faculties"}
 {"action": "blind", "images": 1, "boxes": [["2-161", 16, 2007, 1413, 2211, 1508, 4], ["2-161", 19, 391, 1593, 615, 1678, 4]], "labels": ["16@95", "19@6"]}
+{"action": "zoom", "zoom": 2, "only": "19@0-20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[19, 359, 1593, 1639, 1678]], "reason": "issue 393: what the print has there"}

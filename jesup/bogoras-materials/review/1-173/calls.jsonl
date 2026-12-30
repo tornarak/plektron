@@ -7,3 +7,13 @@
 {"action": "zoom", "zoom": 4, "only": "38", "images": 4, "reason": "blind witness j056"}
 {"action": "zoom", "zoom": 2, "only": "38", "images": 2, "reason": "blind witness j056"}
 {"action": "zoom", "zoom": 4, "only": "38@93", "images": 1, "reason": "blind witness j056 spot"}
+{"action": "zoom", "zoom": 2, "only": "38", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[38, 545, 5526, 3752, 5680]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "38@85", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[38, 2935, 5526, 3605, 5680]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "38@97", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 3417, 5526, 3752, 5680]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "38@89", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 3210, 5526, 3752, 5680]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "38@94", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 3389, 5526, 3752, 5680]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "38@70", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 2622, 5526, 2957, 5680]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "38@90", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 3264, 5526, 3599, 5680]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "38@76", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 2811, 5526, 3421, 5680]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "38@64", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 2401, 5526, 3011, 5680]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "34@10,35@10", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[34, 535, 5020, 1205, 5177], [35, 535, 5151, 1815, 5305]], "reason": "closing quotation after meshok"}

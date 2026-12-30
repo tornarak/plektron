@@ -5,3 +5,8 @@
 {"action": "zoom", "zoom": 2, "only": "24@25,32@40,24@0", "images": 2, "reason": "footnote marks 4 and 5"}
 {"action": "zoom", "zoom": 2, "only": "12@40,14@30,14@75,6@0", "images": 3, "reason": "dash vs hyphen, stray T"}
 {"action": "zoom", "zoom": 4, "only": "27@42", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "35@5", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[35, 1095, 4978, 2375, 5127]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "35@0", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[35, 1095, 4978, 1705, 5127]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "35@6", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[35, 1120, 4978, 1730, 5127]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "35@9", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[35, 1205, 4978, 1815, 5127]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "37@0", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[37, 1307, 5184, 2139, 5347]], "reason": "last letter of note 2, t or n"}

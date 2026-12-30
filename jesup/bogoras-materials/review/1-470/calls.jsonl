@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "5@56", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "20@41", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "23@32", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "31@15,38@35,40@70", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[31, 1242, 4432, 2522, 4586], [38, 1881, 5313, 3161, 5464], [40, 2963, 5561, 4243, 5716]], "reason": "does the name Ranaurgin carry a stress here"}

@@ -3,3 +3,4 @@
 {"action": "numbered", "images": 1}
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "23@50,25@50,26@50,28@20,34@50", "images": 2, "reason": "differ lines: ъ/ь and hyphen"}
+{"action": "zoom", "zoom": 2, "only": "33@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[33, 3642, 4620, 4322, 4771]], "reason": "is there a space inside всеравно at the line end"}

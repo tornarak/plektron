@@ -9,3 +9,5 @@
 {"action": "zoom", "zoom": 4, "only": "10@17", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "17@99", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "35@9", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "7@45", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[7, 1679, 1624, 2289, 1782]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "29@12", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 697, 4627, 1977, 4787]], "reason": "a possible misprint, checked"}

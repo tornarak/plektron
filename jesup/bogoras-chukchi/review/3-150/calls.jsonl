@@ -9,3 +9,5 @@
 {"action": "blind", "images": 1, "boxes": [["3-150", 19, 502, 1591, 746, 1675, 4]], "labels": ["19@12"]}
 {"action": "zoom", "zoom": 2, "only": "19@10", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[19, 466, 1591, 1429, 1675]], "reason": "words the issues name"}
 {"action": "blind", "images": 1, "boxes": [["3-150", 42, 1077, 2998, 1413, 3075, 4]], "labels": ["42@18"]}
+{"action": "zoom", "zoom": 2, "only": "19@0-26", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[19, 466, 1591, 1429, 1675]], "reason": "issue 121: what the print has there"}
+{"action": "zoom", "zoom": 4, "only": "19@0-40", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[19, 466, 1591, 1076, 1675]], "reason": "issue 121: what is printed there"}

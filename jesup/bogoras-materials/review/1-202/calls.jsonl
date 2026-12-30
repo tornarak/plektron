@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 2, "only": "3@8,3@20", "images": 1, "reason": "left heading"}
 {"action": "zoom", "zoom": 2, "only": "3,11@30-80,22@40-100", "images": 2, "reason": "coordinator-check"}
 {"action": "zoom", "zoom": 4, "only": "29@96", "images": 1, "reason": "ь or ъ, sample"}
+{"action": "zoom", "zoom": 2, "only": "30@20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[30, 1504, 5397, 2784, 5563]], "reason": "a stress mark over the name"}

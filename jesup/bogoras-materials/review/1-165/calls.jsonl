@@ -13,3 +13,5 @@
 {"action": "zoom", "zoom": 2, "only": "30", "images": 2, "reason": "blind witness j052"}
 {"action": "zoom", "zoom": 4, "only": "30@38", "images": 1, "reason": "blind witness j052 spot"}
 {"action": "zoom", "zoom": 2, "only": "30@30", "images": 1, "reason": "храмымъ spelling"}
+{"action": "zoom", "zoom": 2, "only": "38@20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[38, 803, 5681, 1473, 5832]], "reason": "a mark under the k of the first native word"}
+{"action": "zoom", "zoom": 2, "only": "37@20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[37, 905, 5562, 2185, 5727]], "reason": "a mark under the k of the first native word; I was a line off"}

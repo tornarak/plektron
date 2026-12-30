@@ -16,3 +16,4 @@
 {"action": "zoom", "zoom": 2, "only": "27", "images": 1, "reason": "circumflex outside the inventory"}
 {"action": "zoom", "zoom": 2, "only": "27@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[27, 857, 2032, 2137, 2121]], "reason": "the vowel of the second Ya'tirgin"}
 {"action": "blind", "images": 1, "boxes": [["2-246", 43, 1699, 3017, 1933, 3096, 4]], "labels": ["43@91"]}
+{"action": "zoom", "zoom": 2, "only": "43@9-37", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 1461, 3017, 1967, 3096]], "reason": "issue 415: what the print has there"}

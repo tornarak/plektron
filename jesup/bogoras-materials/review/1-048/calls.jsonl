@@ -19,3 +19,5 @@
 {"action": "zoom", "zoom": 2, "only": "10@8", "images": 1, "reason": "is a breve printed over the last letter of нской"}
 {"action": "zoom", "zoom": 2, "only": "31@55", "images": 1, "reason": "whether the print sets Б or Е in ВБЛИ-"}
 {"action": "zoom", "zoom": 2, "only": "6,7,8@0", "images": 2, "reason": "the sideways number beside the certificate"}
+{"action": "zoom", "zoom": 2, "only": "7,8,9,10,11,12,13", "images": 5, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[7, 984, 2303, 1295, 2458], [8, 1040, 2395, 1295, 2458], [9, 1252, 1572, 3002, 1718], [10, 1250, 1658, 3002, 1826], [11, 1206, 1778, 3002, 1935], [12, 1248, 1895, 3002, 2045], [13, 1255, 2007, 3002, 2147]], "reason": "chaunskoi: и or й; circumflexed Russian words"}
+{"action": "zoom", "zoom": 2, "only": "10@20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[10, 1265, 1658, 2545, 1826]], "reason": "second half of chaunskoi: и or й"}

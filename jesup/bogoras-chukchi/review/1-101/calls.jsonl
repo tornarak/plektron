@@ -16,3 +16,5 @@
 {"action": "zoom", "zoom": 4, "only": "5@62,17@70,35@52", "images": 2, "reason": "check for dot-below on g in Ke'mgekem (L5), Kergi'pitku-qe'ñu (L17), ñêra'n-igri'm-qor (L35) — proposal check flags these as rare bare-g forms"}
 {"action": "zoom", "zoom": 4, "only": "5@8,17@56,35@30", "images": 2, "reason": "check for dot-below on g: Ke'mgekem (L5), Kergi'pitku (L17), ñêra'n-igri'm-qor (L35)"}
 {"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "43@20-60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 763, 2282, 2043, 2369]], "reason": "opening quote of a gloss"}
+{"action": "zoom", "zoom": 2, "only": "43@18", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 427, 2282, 1707, 2369]], "reason": "opening quote of a gloss"}

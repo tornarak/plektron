@@ -5,3 +5,10 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "11@0-60,13@0-30,16@0-50,20@40-100,21@0-25,24@0-70,26@0-40,27@0-70", "images": 5, "reason": "coordinator-check"}
 {"action": "zoom", "zoom": 4, "only": "11@37", "images": 1, "reason": "glyph key check"}
+{"action": "zoom", "zoom": 2, "only": "16", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[16, 1061, 2844, 4265, 3006]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "16@28", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[16, 1623, 2844, 2903, 3006]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "16@24", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[16, 1662, 2844, 2272, 3006]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "16@18", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[16, 1470, 2844, 1805, 3006]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "16@18", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[16, 1470, 2844, 1805, 3006]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "16@4", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[16, 1061, 2844, 1671, 3006]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "11@10-60,21@0-10,22@38-75", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[11, 1565, 2299, 3455, 2466], [21, 1051, 3422, 1721, 3573], [22, 2262, 3534, 3542, 3687]], "reason": "native words of notes 2 and 3 against the page"}

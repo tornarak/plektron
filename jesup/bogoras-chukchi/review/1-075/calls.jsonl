@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 2, "only": "29@97,6@95", "images": 1, "reason": "check trailing punctuation after 'adopted in' and stray mark after 'present day.'"}
 {"action": "zoom", "zoom": 2, "only": "6@40", "images": 1, "reason": "check stray dot mark near 'present day.' before On the American side"}
 {"action": "blind", "images": 1, "boxes": [["1-075", 36, 1541, 3086, 2198, 3181, 2]], "labels": ["36@96"]}
+{"action": "zoom", "zoom": 2, "only": "36@55-100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[36, 1351, 3086, 2198, 3181]], "reason": "editor's issue"}

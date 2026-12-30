@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "19@30,19@44", "images": 1, "reason": "native form Ајнанвата marks"}
 {"action": "zoom", "zoom": 2, "only": "26@40,34@50", "images": 1, "reason": "coordinator: замѣнъ, ellipsis spacing"}
 {"action": "zoom", "zoom": 4, "only": "20@87", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 4, "only": "19@45", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[19, 2336, 2886, 2946, 3044]], "reason": "a possible misprint, checked"}

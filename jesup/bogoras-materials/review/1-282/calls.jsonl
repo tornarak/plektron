@@ -8,3 +8,9 @@
 {"action": "zoom", "zoom": 4, "only": "27@58", "images": 1, "reason": "н/п in Нэпэ́н, re-aimed"}
 {"action": "zoom", "zoom": 2, "only": "27@30", "images": 1, "reason": "Нэпэ́н or Нэнэ́н"}
 {"action": "zoom", "zoom": 2, "only": "27@55", "images": 1, "reason": "Нэпэ́н or Нэнэ́н"}
+{"action": "zoom", "zoom": 2, "only": "28@75", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[28, 3108, 3876, 4276, 4035]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "27@60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[27, 2652, 3713, 3932, 3915]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "26@48", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[26, 2272, 3626, 3552, 3783]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "35@62", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[35, 2714, 4747, 3994, 4905]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "30", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[30, 1064, 4127, 4282, 4285]], "reason": "names spelled the Russian way"}
+{"action": "zoom", "zoom": 2, "only": "25@50,26@50,27@50,28@50", "images": 3, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[25, 2335, 3503, 3615, 3660], [26, 2337, 3626, 3617, 3783], [27, 2313, 3713, 3593, 3915], [28, 2325, 3876, 3605, 4035]], "reason": "whether the print has п or н in the call"}

@@ -10,3 +10,7 @@
 {"action": "zoom", "zoom": 4, "only": "28@7", "images": 1, "reason": "blind witness j122"}
 {"action": "zoom", "zoom": 2, "only": "1,28", "images": 4, "reason": "blind witness j121,j122, whole line"}
 {"action": "zoom", "zoom": 4, "only": "28@30", "images": 1, "reason": "blind witness doubtful letter"}
+{"action": "zoom", "zoom": 2, "only": "37@38", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[37, 1342, 5274, 2622, 5441]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "37@30", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[37, 1151, 5274, 1821, 5441]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "37@40", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[37, 1390, 5274, 2670, 5441]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "37@48", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[37, 1554, 5274, 2834, 5441]], "reason": "a possible misprint, checked"}

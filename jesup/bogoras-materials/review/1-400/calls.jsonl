@@ -21,3 +21,5 @@
 {"action": "zoom", "zoom": 4, "only": "31@91", "images": 1, "reason": "blind witness j177"}
 {"action": "zoom", "zoom": 4, "only": "12@23", "images": 1, "reason": "blind witness j172"}
 {"action": "zoom", "zoom": 2, "only": "18@94", "images": 1, "reason": "is a hyphen printed at the line end"}
+{"action": "zoom", "zoom": 2, "only": "2", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[2, 1030, 837, 4239, 997]], "reason": "comma or blot after nartu"}
+{"action": "zoom", "zoom": 2, "only": "1", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[1, 1023, 716, 4243, 872]], "reason": "comma or blot after nartu"}

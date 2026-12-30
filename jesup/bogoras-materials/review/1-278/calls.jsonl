@@ -11,3 +11,7 @@
 {"action": "zoom", "zoom": 4, "only": "30@60", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "33@31", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "36@93", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "40@44", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[40, 1961, 5638, 3241, 5800]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "40@52", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[40, 2152, 5638, 3432, 5800]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "40@42", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[40, 1933, 5638, 3213, 5800]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "10@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[10, 3608, 1767, 4300, 1925]], "reason": "dash before kamen"}

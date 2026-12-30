@@ -8,3 +8,5 @@
 {"action": "zoom", "zoom": 4, "only": "29@55", "images": 1, "reason": "check quote mark style around 'sink' - straight vs curly"}
 {"action": "zoom", "zoom": 4, "only": "27@72,27@100", "images": 1, "reason": "check stray marks near 'to' and 'under-' on line 27 - apostrophes or ink specks"}
 {"action": "blind", "images": 1, "boxes": [["2-175", 43, 520, 3045, 800, 3127, 4], ["2-175", 44, 1289, 3045, 1490, 3116, 4]], "labels": ["43@50", "44@68"]}
+{"action": "zoom", "zoom": 2, "only": "2", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[2, 341, 567, 2226, 652]], "reason": "is there a mark both recognizers read here"}
+{"action": "zoom", "zoom": 2, "only": "2@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[2, 933, 567, 2213, 652]], "reason": "a mark both recognizers read here"}

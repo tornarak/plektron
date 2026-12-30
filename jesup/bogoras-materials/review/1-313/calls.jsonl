@@ -10,3 +10,5 @@
 {"action": "zoom", "zoom": 4, "only": "9@77", "images": 1, "reason": "ь or ъ at word end, close"}
 {"action": "zoom", "zoom": 4, "only": "29@46", "images": 1, "reason": "ь or ъ at word end, close"}
 {"action": "zoom", "zoom": 4, "only": "36@31", "images": 1, "reason": "ь or ъ at word end, close"}
+{"action": "zoom", "zoom": 2, "only": "20@15", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[20, 609, 3142, 1889, 3298]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "10", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[10, 495, 1881, 3708, 2048]], "reason": "closing quotation mark after obognala"}

@@ -17,3 +17,5 @@
 {"action": "zoom", "zoom": 4, "only": "12@33", "images": 1, "reason": "blind witness j166"}
 {"action": "zoom", "zoom": 2, "only": "4@20,9@40", "images": 1, "reason": "убиваніс and никилѣ"}
 {"action": "zoom", "zoom": 2, "only": "12@35", "images": 1, "reason": "бѣдняжкатъ spelling"}
+{"action": "zoom", "zoom": 2, "only": "31", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[31, 1103, 4884, 4316, 5049]], "reason": "и or й at the end of дрессированій"}
+{"action": "zoom", "zoom": 2, "only": "34", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[34, 1319, 5284, 4312, 5426]], "reason": "и or й at the end of дрессированій"}

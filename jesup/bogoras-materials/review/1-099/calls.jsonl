@@ -19,3 +19,4 @@
 {"action": "zoom", "zoom": 4, "only": "35@41", "images": 1, "reason": "blind witness j038"}
 {"action": "zoom", "zoom": 2, "only": "35", "images": 2, "reason": "blind witness j038"}
 {"action": "zoom", "zoom": 2, "only": "35@45", "images": 1, "reason": "покинутыѳ final letter"}
+{"action": "zoom", "zoom": 2, "only": "26@95,38@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[26, 3042, 3486, 3712, 3641], [38, 1777, 4789, 3057, 4949]], "reason": "a capital or small first letter in my family; the particle after the comma"}

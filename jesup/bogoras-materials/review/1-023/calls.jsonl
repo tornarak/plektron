@@ -14,3 +14,5 @@
 {"action": "zoom", "zoom": 4, "only": "35@42", "images": 1, "reason": "blind witness j001"}
 {"action": "zoom", "zoom": 2, "only": "35", "images": 2, "reason": "blind witness j001"}
 {"action": "zoom", "zoom": 4, "only": "35@78", "images": 1, "reason": "blind witness j001"}
+{"action": "zoom", "zoom": 2, "only": "2@0,3@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[2, 398, 854, 1068, 1012], [3, 2609, 983, 3610, 1138]], "reason": "capital or small f opening the page"}
+{"action": "zoom", "zoom": 2, "only": "1@0,1@60", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[1, 403, 731, 1683, 884], [1, 1978, 731, 3258, 884]], "reason": "capital or small f opening the page"}

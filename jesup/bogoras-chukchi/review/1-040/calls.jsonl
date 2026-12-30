@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "1@0-100", "margins": true, "images": 1, "reason": "read folio digits clearly in RunningTitleZone, appears to show 1/20/0 split oddly"}
 {"action": "zoom", "zoom": 2, "only": "38@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 1240, 2880, 2518, 2958]], "reason": "comparetively or comparatively"}
 {"action": "blind", "images": 1, "boxes": [["1-040", 38, 1316, 2880, 1595, 2958, 4]], "labels": ["38@44"]}
+{"action": "zoom", "zoom": 2, "only": "38@40-75", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 1371, 2880, 2518, 2958]], "reason": "editor's issue"}

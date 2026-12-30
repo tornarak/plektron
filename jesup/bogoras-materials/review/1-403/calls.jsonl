@@ -11,3 +11,5 @@
 {"action": "zoom", "zoom": 4, "only": "1@11", "images": 1, "reason": "blind witness j178"}
 {"action": "zoom", "zoom": 2, "only": "38", "images": 2, "reason": "blind witness j179"}
 {"action": "zoom", "zoom": 4, "only": "38@26", "images": 1, "reason": "blind witness j179"}
+{"action": "zoom", "zoom": 2, "only": "30", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[30, 480, 4350, 3696, 4508]], "reason": "last letter of the verb after tolko"}
+{"action": "zoom", "zoom": 2, "only": "29", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 479, 4223, 3699, 4381]], "reason": "last letter of the verb after tolko"}

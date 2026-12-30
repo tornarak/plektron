@@ -16,3 +16,4 @@
 {"action": "zoom", "zoom": 4, "only": "23@33", "images": 1, "reason": "blind witness j195"}
 {"action": "zoom", "zoom": 2, "only": "9,23", "images": 3, "reason": "blind witness whole lines"}
 {"action": "zoom", "zoom": 4, "only": "9@82", "images": 1, "reason": "blind witness spot check"}
+{"action": "zoom", "zoom": 2, "only": "5@75,23@35", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[5, 2534, 1201, 3694, 1406], [23, 1282, 3518, 2562, 3660]], "reason": "comma before the dash; the open-water word"}

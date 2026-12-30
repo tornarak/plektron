@@ -25,3 +25,7 @@
 {"action": "zoom", "zoom": 2, "only": "5,30", "images": 3, "reason": "blind witness j106,j107, whole line"}
 {"action": "zoom", "zoom": 4, "only": "5@45", "images": 1, "reason": "blind witness doubtful letter"}
 {"action": "zoom", "zoom": 4, "only": "5@33", "images": 1, "reason": "blind witness doubtful letter"}
+{"action": "zoom", "zoom": 2, "only": "13@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[13, 2644, 2227, 3626, 2405]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "17@3", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[17, 416, 2735, 1696, 2902]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "5@35,6@35,7@35,8@35", "images": 3, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[5, 1207, 1238, 2487, 1404], [6, 1155, 1351, 2435, 1533], [7, 1158, 1446, 2438, 1650], [8, 1213, 1616, 1883, 1777]], "reason": "встѣчу or встрѣчу"}
+{"action": "zoom", "zoom": 2, "only": "13@75", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[13, 2476, 2227, 3626, 2405]], "reason": "opening quotation mark before А говорилъ"}

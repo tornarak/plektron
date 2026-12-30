@@ -11,3 +11,4 @@
 {"action": "zoom", "zoom": 4, "only": "31@57", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "19", "images": 2, "reason": "blind witness whole lines"}
 {"action": "zoom", "zoom": 4, "only": "19@9", "images": 1, "reason": "blind witness spot check"}
+{"action": "zoom", "zoom": 2, "only": "12,15", "images": 5, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[12, 1012, 1854, 4215, 2054], [15, 1008, 2269, 4217, 2426]], "reason": "names spelled the Russian way"}

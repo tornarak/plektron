@@ -10,3 +10,5 @@
 {"action": "zoom", "zoom": 4, "only": "23@50", "images": 1, "reason": "blind witness j103"}
 {"action": "zoom", "zoom": 2, "only": "23", "images": 2, "reason": "blind witness j103, whole line"}
 {"action": "zoom", "zoom": 4, "only": "23@50", "images": 1, "reason": "blind witness doubtful letter"}
+{"action": "zoom", "zoom": 2, "only": "20", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[20, 490, 3007, 3698, 3163]], "reason": "stress on chto"}
+{"action": "zoom", "zoom": 2, "only": "21@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[21, 3033, 3113, 3703, 3285]], "reason": "stress on chto"}

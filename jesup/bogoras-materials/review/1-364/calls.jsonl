@@ -13,3 +13,4 @@
 {"action": "zoom", "zoom": 2, "only": "5", "images": 2, "reason": "blind witness j151"}
 {"action": "zoom", "zoom": 4, "only": "5@73", "images": 1, "reason": "blind witness j151"}
 {"action": "zoom", "zoom": 4, "only": "5@62", "images": 2, "reason": "editor: first letter of the Raven's exclamation, Б or a native capital"}
+{"action": "zoom", "zoom": 2, "only": "19@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[19, 3562, 2871, 4288, 3037]], "reason": "stress on the exclamation"}

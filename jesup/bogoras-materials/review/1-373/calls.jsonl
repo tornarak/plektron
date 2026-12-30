@@ -5,3 +5,5 @@
 {"action": "zoom", "zoom": 2, "only": "17@100,5@0", "images": 1, "reason": "dash before по- at line 17 end; line 5 verb endings"}
 {"action": "zoom", "zoom": 4, "only": "27@76", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "35@19", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "27@39", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[27, 1341, 4435, 2621, 4597]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "20", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[20, 662, 3172, 2705, 3330]], "reason": "accent over the A of the informant Aivan"}

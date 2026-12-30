@@ -18,3 +18,4 @@
 {"action": "zoom", "zoom": 2, "only": "25", "images": 2, "reason": "blind witness whole lines"}
 {"action": "zoom", "zoom": 4, "only": "25@45,25@60", "images": 2, "reason": "blind witness spot check"}
 {"action": "zoom", "zoom": 2, "only": "24@92,25@5", "images": 1, "reason": "n or p at the head of a broken word"}
+{"action": "zoom", "zoom": 2, "only": "13@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[13, 2970, 2281, 3667, 2435]], "reason": "last letter of the numeral sixty"}

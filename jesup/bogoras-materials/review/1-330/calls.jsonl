@@ -16,3 +16,7 @@
 {"action": "zoom", "zoom": 2, "only": "11,17", "images": 3, "reason": "blind witness j132,j133, whole line"}
 {"action": "zoom", "zoom": 4, "only": "11@52", "images": 1, "reason": "blind witness doubtful letter"}
 {"action": "zoom", "zoom": 2, "only": "11@45", "images": 1, "reason": "правагѳ final letter"}
+{"action": "zoom", "zoom": 4, "only": "11@52", "images": 2, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[11, 2495, 1952, 3105, 2148]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "11@42", "images": 2, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[11, 2205, 1952, 2815, 2148]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "11@49", "images": 2, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[11, 2402, 1952, 3012, 2148]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "8", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[8, 1024, 1617, 4230, 1776]], "reason": "is there a stress on гаткой"}

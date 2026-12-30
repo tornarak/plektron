@@ -16,3 +16,4 @@
 {"action": "zoom", "zoom": 2, "only": "12@64", "images": 1, "reason": "ь or ъ at word end"}
 {"action": "zoom", "zoom": 2, "only": "15@10", "images": 1, "reason": "ь or ъ at word end"}
 {"action": "zoom", "zoom": 2, "only": "15@88", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "34", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[34, 1278, 4892, 4257, 5056]], "reason": "нарѣчій or нарѣчіи"}

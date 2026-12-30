@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 2, "only": "26@45", "images": 1, "reason": "proofread"}
 {"action": "zoom", "zoom": 2, "only": "26@15", "images": 1, "reason": "proofread"}
 {"action": "zoom", "zoom": 2, "only": "26", "images": 2, "reason": "blind witness whole lines"}
+{"action": "zoom", "zoom": 2, "only": "21", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[21, 1107, 3156, 4312, 3309]], "reason": "names spelled the Russian way"}

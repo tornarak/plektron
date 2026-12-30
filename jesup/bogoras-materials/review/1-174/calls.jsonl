@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "30@50,31@40,33@50,38@40,39@40,39@85,36@25", "images": 3, "reason": "differ lines, kukanika/kukashka"}
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "39", "images": 2, "reason": "coordinator-check"}
+{"action": "zoom", "zoom": 2, "only": "40@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[40, 3328, 5658, 3998, 5821]], "reason": "is there a stress on the garment word"}

@@ -12,3 +12,4 @@
 {"action": "zoom", "zoom": 4, "only": "10@20", "images": 1, "reason": "ь or ъ, sample"}
 {"action": "zoom", "zoom": 4, "only": "6@74", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "10@20", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "24@85-100,25@85-100,26@0-15", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[24, 2928, 3611, 3600, 3760], [25, 3073, 3729, 3747, 3885], [26, 540, 3857, 1820, 4014]], "reason": "is there a dash after nogoj at the line end"}

@@ -18,3 +18,5 @@
 {"action": "zoom", "zoom": 4, "only": "9@16", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "9@69", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "10@30", "images": 1, "reason": "is the last letter of просить ь or ъ"}
+{"action": "zoom", "zoom": 2, "only": "22@55,27@30", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[22, 1779, 3420, 3059, 3570], [27, 960, 4042, 2240, 4202]], "reason": "Pleiades word letter and Aldebaran without its hard sign"}
+{"action": "zoom", "zoom": 2, "only": "24@65", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[24, 2105, 3669, 3385, 3826]], "reason": "Aldebaran without its hard sign"}

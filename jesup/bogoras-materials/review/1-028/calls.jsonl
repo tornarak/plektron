@@ -15,3 +15,5 @@
 {"action": "zoom", "zoom": 2, "only": "26@33", "images": 1, "reason": "ь or ъ: перестають"}
 {"action": "zoom", "zoom": 4, "only": "33@25", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "35@99", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "33@85", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[33, 3340, 4851, 4244, 5019]], "reason": "which vowel of kamak carries the stress"}
+{"action": "zoom", "zoom": 2, "only": "32@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[32, 3359, 4773, 4335, 4935]], "reason": "which vowel of kamak carries the stress"}

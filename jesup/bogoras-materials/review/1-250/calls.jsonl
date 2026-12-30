@@ -13,3 +13,5 @@
 {"action": "zoom", "zoom": 4, "only": "34", "images": 4, "reason": "blind witness j082"}
 {"action": "zoom", "zoom": 2, "only": "34", "images": 2, "reason": "blind witness j082"}
 {"action": "zoom", "zoom": 4, "only": "34@72", "images": 1, "reason": "blind witness j082 spot"}
+{"action": "zoom", "zoom": 2, "only": "32", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[32, 1119, 5037, 4336, 5192]], "reason": "last letter of intonacii"}
+{"action": "zoom", "zoom": 2, "only": "35", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[35, 1113, 5529, 2028, 5664]], "reason": "last letter of intonacii"}

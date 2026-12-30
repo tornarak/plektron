@@ -14,3 +14,5 @@
 {"action": "zoom", "zoom": 4, "only": "19@33", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "23@62", "images": 1, "reason": "blind witness j099"}
 {"action": "zoom", "zoom": 2, "only": "23", "images": 2, "reason": "blind witness j099, whole line"}
+{"action": "zoom", "zoom": 2, "only": "37", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[37, 541, 5248, 3750, 5413]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "37@92", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[37, 3052, 5248, 3750, 5413]], "reason": "a possible misprint, checked"}

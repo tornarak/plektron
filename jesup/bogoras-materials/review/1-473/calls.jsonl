@@ -13,3 +13,10 @@
 {"action": "zoom", "zoom": 4, "only": "12@30", "images": 1, "reason": "blind witness spot check"}
 {"action": "zoom", "zoom": 2, "only": "13", "images": 2, "reason": "count dot row"}
 {"action": "zoom", "zoom": 2, "only": "12@92,13@5", "images": 1, "reason": "the broken name"}
+{"action": "zoom", "zoom": 2, "only": "12@40", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[12, 1413, 2148, 2693, 2303]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "12@28", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[12, 1034, 2148, 2314, 2303]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "12@32", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[12, 1332, 2148, 1942, 2303]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "12@38", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[12, 1513, 2148, 2123, 2303]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "12@32", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[12, 1332, 2148, 1942, 2303]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "1,12", "images": 4, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[1, 466, 776, 3672, 938], [12, 473, 2148, 3682, 2303]], "reason": "names spelled the Russian way"}
+{"action": "zoom", "zoom": 4, "only": "17@40", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[17, 1216, 2799, 1826, 2954]], "reason": "is the narrator name printed with a dieresis under its stress"}

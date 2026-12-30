@@ -15,3 +15,4 @@
 {"action": "zoom", "zoom": 4, "only": "46@80,45@30", "images": 1, "reason": "dot below g in gum, against plain g in follows on the line above"}
 {"action": "zoom", "zoom": 2, "only": "46", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[46, 781, 2873, 1841, 2956]], "reason": "does Mei have a mark after it"}
 {"action": "blind", "images": 1, "boxes": [["3-081", 46, 816, 2873, 1031, 2956, 4]], "labels": ["46@6"]}
+{"action": "zoom", "zoom": 2, "only": "19@41-69", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[19, 1070, 1423, 2264, 1504]], "reason": "issue 476: what the print has there"}

@@ -12,3 +12,9 @@
 {"action": "zoom", "zoom": 2, "only": "22", "images": 2, "reason": "blind witness j156"}
 {"action": "zoom", "zoom": 4, "only": "22@96", "images": 1, "reason": "blind witness j156"}
 {"action": "zoom", "zoom": 2, "only": "39@20-60", "images": 1, "reason": "х or ӄ in ха́јвє"}
+{"action": "zoom", "zoom": 2, "only": "26@60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[26, 2057, 3860, 3337, 4029]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "26@82", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[26, 2759, 3860, 3680, 4029]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "10@60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[10, 2040, 1867, 3320, 2026]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "11@0", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[11, 452, 1995, 1732, 2149]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "10@85", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[10, 2812, 1867, 3658, 2026]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "16@60,26@60,27@5,28@5,29@5", "images": 4, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[16, 2022, 2614, 3302, 2775], [26, 2057, 3860, 3337, 4029], [27, 458, 3992, 1738, 4148], [28, 464, 4116, 1744, 4271], [29, 466, 4206, 1746, 4408]], "reason": "stress, first letter of the eagle cry, count of syllables"}

@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 2, "only": "7@55-100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[7, 1548, 866, 2410, 952]], "reason": "semicolon or comma after blood-revenge"}
 {"action": "zoom", "zoom": 2, "only": "8@60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[8, 1315, 924, 2408, 1017]], "reason": "semicolon or comma after blood-revenge; aimed a line too high before"}
 {"action": "blind", "images": 1, "boxes": [["3-134", 4, 2166, 688, 2381, 773, 4], ["3-134", 8, 1444, 924, 2102, 1017, 2]], "labels": ["4@96", "8@67"]}
+{"action": "zoom", "zoom": 2, "only": "8@53-81", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[8, 1451, 924, 2408, 1017]], "reason": "issue 535: what the print has there"}

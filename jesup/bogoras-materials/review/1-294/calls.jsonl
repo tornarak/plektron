@@ -17,3 +17,4 @@
 {"action": "zoom", "zoom": 2, "only": "25", "images": 2, "reason": "blind witness j110, whole line"}
 {"action": "zoom", "zoom": 4, "only": "25@47", "images": 1, "reason": "blind witness doubtful letter"}
 {"action": "numbered", "images": 1}
+{"action": "zoom", "zoom": 2, "only": "25@40", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[25, 1995, 4077, 3275, 4235]], "reason": "a stop or a speck before мать"}

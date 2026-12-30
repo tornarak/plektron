@@ -9,3 +9,5 @@
 {"action": "zoom", "zoom": 2, "only": "9@100,36@100", "images": 1, "reason": "verify line-final comma is genuinely printed, not fabricated"}
 {"action": "zoom", "zoom": 2, "only": "41", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[41, 505, 3055, 2410, 3146]], "reason": "mark at the line end after leather: comma or blot"}
 {"action": "blind", "images": 1, "boxes": [["1-318", 41, 2172, 3055, 2379, 3146, 4]], "labels": ["41@94"]}
+{"action": "zoom", "zoom": 2, "only": "41@80-100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[41, 1731, 3055, 2410, 3146]], "reason": "issue 285: what the print has there"}
+{"action": "zoom", "zoom": 4, "only": "41@70-100", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[41, 1826, 3055, 2410, 3146]], "reason": "issue 285: what is printed there"}

@@ -8,3 +8,7 @@
 {"action": "zoom", "zoom": 2, "only": "1@88,2@18,18@78,19@25,19@40,20@82", "images": 3, "reason": "native place names with accents, line 1/2/18/19/20"}
 {"action": "zoom", "zoom": 4, "only": "23@45", "images": 1, "reason": "breve over ы in the ratified Ӈыро́н’а"}
 {"action": "zoom", "zoom": 2, "only": "15@95,16@5", "images": 1, "reason": "у огна spelling"}
+{"action": "zoom", "zoom": 2, "only": "18@69", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[18, 2355, 2952, 3635, 3106]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "20", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[20, 474, 3204, 3690, 3359]], "reason": "names spelled the Russian way"}
+{"action": "zoom", "zoom": 2, "only": "16", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[16, 475, 2698, 3692, 2854]], "reason": "огна or огня"}
+{"action": "zoom", "zoom": 2, "only": "18", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[18, 475, 2952, 3699, 3106]], "reason": "огна or огня"}

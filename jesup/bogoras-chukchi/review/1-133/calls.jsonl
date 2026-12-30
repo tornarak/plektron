@@ -10,3 +10,5 @@
 {"action": "zoom", "zoom": 4, "only": "25@10", "images": 1, "reason": "confirm footnote marker shape after Nordenskiold, superscript digit"}
 {"action": "zoom", "zoom": 4, "only": "25@21", "images": 1, "reason": "confirm footnote marker digit after Nordenskiold comma"}
 {"action": "zoom", "zoom": 4, "only": "30@100", "images": 1, "reason": "confirm whether line 30 ends with a comma after 'and'"}
+{"action": "zoom", "zoom": 2, "only": "24@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[24, 1512, 2014, 2189, 2098]], "reason": "is there a mark both recognizers read here"}
+{"action": "zoom", "zoom": 2, "only": "24@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[24, 1512, 2014, 2189, 2098]], "reason": "a mark both recognizers read here"}

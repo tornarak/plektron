@@ -13,3 +13,7 @@
 {"action": "zoom", "zoom": 4, "only": "30@82", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "35@37", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "16@40", "images": 1, "reason": "Муту́wђі or Муłу́wђі"}
+{"action": "zoom", "zoom": 2, "only": "15@0", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[15, 432, 2491, 1712, 2661]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "16@28", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[16, 1002, 2619, 2282, 2785]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "2@29", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[2, 1037, 871, 2317, 1033]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "26@95", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[26, 2954, 3627, 3649, 3787]], "reason": "a possible misprint, checked"}

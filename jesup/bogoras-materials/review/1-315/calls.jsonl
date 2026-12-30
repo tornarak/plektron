@@ -16,3 +16,7 @@
 {"action": "zoom", "zoom": 4, "only": "7@91", "images": 1, "reason": "blind witness j117"}
 {"action": "zoom", "zoom": 4, "only": "33@73", "images": 1, "reason": "blind witness j118"}
 {"action": "zoom", "zoom": 2, "only": "7,33", "images": 3, "reason": "blind witness j117,j118, whole line"}
+{"action": "zoom", "zoom": 2, "only": "31@90", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[31, 3044, 4919, 3725, 5084]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "22", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[22, 520, 3390, 3728, 3545]], "reason": "vowel of sovkoj or savkoj"}
+{"action": "zoom", "zoom": 2, "only": "7", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[7, 515, 1500, 3726, 1667]], "reason": "the first letter of Bo!"}
+{"action": "zoom", "zoom": 2, "only": "4", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[4, 512, 1125, 3719, 1281]], "reason": "case of the first letter of wago"}

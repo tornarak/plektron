@@ -9,3 +9,4 @@
 {"action": "zoom", "zoom": 4, "only": "37@40,38@42", "images": 2, "reason": "hooked glyph in the forms ӈэw, апајӈын"}
 {"action": "zoom", "zoom": 2, "only": "30@22,30@32,17@62", "images": 1, "reason": "чһ and Ӈ head"}
 {"action": "zoom", "zoom": 2, "only": "32", "images": 1, "reason": "нытва́ӄснат: с vs е"}
+{"action": "zoom", "zoom": 2, "only": "29@40", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 1495, 4634, 2775, 4779]], "reason": "cedilla under the letter s"}

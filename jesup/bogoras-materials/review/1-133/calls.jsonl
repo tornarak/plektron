@@ -6,3 +6,4 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "29@0", "images": 1, "reason": "footnote number"}
 {"action": "zoom", "zoom": 2, "only": "36@18,36@68", "images": 1, "reason": "coordinator: hand-keyed ђ"}
+{"action": "zoom", "zoom": 2, "only": "37@30,37@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[37, 536, 5668, 1048, 5793], [37, 536, 5668, 1048, 5793]], "reason": "native words in note 2"}

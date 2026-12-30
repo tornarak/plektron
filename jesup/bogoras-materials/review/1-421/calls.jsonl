@@ -11,3 +11,4 @@
 {"action": "zoom", "zoom": 2, "only": "31@10,31@40", "images": 1, "reason": "footnote 1 native form Нымытванноат, marks"}
 {"action": "zoom", "zoom": 2, "only": "23@0,17@50", "images": 1, "reason": "coordinator: ł vs ð against 1-044; unzoomed hyphen"}
 {"action": "zoom", "zoom": 2, "only": "23@8", "images": 1, "reason": "ł-census-for-editor"}
+{"action": "zoom", "zoom": 2, "only": "24", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[24, 459, 4118, 3663, 4273]], "reason": "на его or на него"}

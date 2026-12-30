@@ -4,3 +4,8 @@
 {"action": "zoom", "zoom": 2, "only": "16@50,17@50,18@50,18@80,22@50,35@10,35@50,35@90", "images": 3, "reason": "native forms and differ lines"}
 {"action": "zoom", "zoom": 2, "only": "17@100,18@10,22@22,19@8,23@75,24@70,26@12,28@30,32@25", "images": 4, "reason": "finite verb endings, acute on пампыч, убитъ/убить"}
 {"action": "zoom", "zoom": 4, "only": "35@88", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "36", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[36, 510, 5561, 3718, 5707]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "36@25", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[36, 961, 5561, 2241, 5707]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "36@14", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[36, 776, 5561, 1386, 5707]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "19@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[19, 2730, 3205, 3400, 3355]], "reason": "a mark under the k of the last native word"}
+{"action": "zoom", "zoom": 2, "only": "18@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[18, 2693, 3075, 3707, 3231]], "reason": "a mark under the k of the last native word; I was a line off"}

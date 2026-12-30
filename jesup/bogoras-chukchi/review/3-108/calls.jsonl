@@ -2,3 +2,4 @@
 {"action": "sheets", "only": "13-17,24-26,31-33,35-38,42", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "32", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[32, 563, 2359, 2445, 2443]], "reason": "the native term for the front house"}
 {"action": "zoom", "zoom": 2, "only": "43", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 1300, 3037, 1712, 3117]], "reason": "the page number in the note, 287 or 237"}
+{"action": "zoom", "zoom": 2, "only": "43@18-46", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 1300, 3037, 1712, 3117]], "reason": "issue 580: what the print has there"}

@@ -5,3 +5,7 @@
 {"action": "zoom", "zoom": 2, "only": "40@85,40@100", "images": 1, "reason": "line end hyphen/dash"}
 {"action": "zoom", "zoom": 2, "only": "37@92,40@92", "images": 1, "reason": "line-final dash after «Смотрѣлъ». and «Что-же?»"}
 {"action": "zoom", "zoom": 4, "only": "34@19", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "31@74", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[31, 2525, 4526, 3711, 4698]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "24@71", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[24, 2388, 3657, 3668, 3825]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "24@84", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[24, 2828, 3657, 3718, 3825]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "31@87", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[31, 2895, 4526, 3711, 4698]], "reason": "a possible misprint, checked"}

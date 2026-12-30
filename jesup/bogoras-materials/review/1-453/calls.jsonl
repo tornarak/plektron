@@ -17,3 +17,4 @@
 {"action": "zoom", "zoom": 2, "only": "29", "images": 2, "reason": "blind witness whole lines"}
 {"action": "zoom", "zoom": 4, "only": "29@70", "images": 1, "reason": "blind witness spot check"}
 {"action": "zoom", "zoom": 4, "only": "29@56", "images": 1, "reason": "blind witness spot check"}
+{"action": "zoom", "zoom": 2, "only": "7", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[7, 506, 1480, 3715, 1678]], "reason": "stress on the word"}

@@ -12,3 +12,4 @@
 {"action": "zoom", "zoom": 4, "only": "37@99", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "37@87", "images": 1, "reason": "ь or ъ, recrop"}
 {"action": "zoom", "zoom": 4, "only": "37@100", "images": 1, "reason": "ь or ъ, recrop"}
+{"action": "zoom", "zoom": 2, "only": "13", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[13, 519, 2219, 3729, 2418]], "reason": "first letter of the greeting"}

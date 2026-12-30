@@ -5,3 +5,6 @@
 {"action": "zoom", "zoom": 2, "only": "30@92,30@98", "images": 1, "reason": "check line-final word: 'thirties ot' vs 'of' at right edge, printer error or wear"}
 {"action": "blind", "images": 1, "boxes": [["3-164", 8, 1538, 924, 1841, 1013, 4], ["3-164", 30, 2276, 2246, 2359, 2330, 4]], "labels": ["8@60", "30@97"]}
 {"action": "zoom", "zoom": 2, "only": "8@60,30@97", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[8, 1267, 924, 2390, 1013], [30, 1698, 2246, 2390, 2330]], "reason": "words the issues name"}
+{"action": "zoom", "zoom": 2, "only": "30@69-97", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[30, 1698, 2246, 2390, 2330]], "reason": "issue 97: what the print has there"}
+{"action": "zoom", "zoom": 2, "only": "9@75-100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[9, 1711, 985, 2392, 1081]], "reason": "issue 90: what the print has there"}
+{"action": "zoom", "zoom": 4, "only": "8@45-75", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[8, 1311, 924, 2196, 1013]], "reason": "issue 90: what is printed there"}

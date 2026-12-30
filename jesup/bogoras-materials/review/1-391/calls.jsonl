@@ -15,3 +15,4 @@
 {"action": "zoom", "zoom": 4, "only": "13@38", "images": 1, "reason": "ь or ъ, recrop"}
 {"action": "zoom", "zoom": 2, "only": "24", "images": 2, "reason": "blind witness j167"}
 {"action": "zoom", "zoom": 4, "only": "24@44", "images": 2, "reason": "blind witness j167"}
+{"action": "zoom", "zoom": 2, "only": "21", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[21, 682, 3620, 3687, 3784]], "reason": "whether the river's name has an initial N"}

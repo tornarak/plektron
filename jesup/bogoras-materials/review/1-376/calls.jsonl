@@ -7,3 +7,8 @@
 {"action": "zoom", "zoom": 2, "only": "31", "images": 2, "reason": "blind witness j160"}
 {"action": "zoom", "zoom": 4, "only": "31@71", "images": 1, "reason": "blind witness j160"}
 {"action": "zoom", "zoom": 4, "only": "31@54", "images": 1, "reason": "blind witness j160"}
+{"action": "zoom", "zoom": 2, "only": "23@10", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[23, 1017, 3362, 2297, 3509]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "23@0", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[23, 1017, 3362, 1627, 3509]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "23@0", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[23, 1017, 3362, 1627, 3509]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "22@90", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[22, 3746, 3243, 4258, 3397]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "31", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[31, 1052, 4365, 4252, 4526]], "reason": "hyphen in iz-pod and p or n in vysunuli"}

@@ -5,3 +5,5 @@
 {"action": "zoom", "zoom": 2, "only": "1@30,4@25,7@22,11@50", "images": 2, "reason": "coordinator-check:hand-keyed-hooked-letters"}
 {"action": "zoom", "zoom": 2, "only": "11@8", "images": 1, "reason": "coordinator: Кэ́ј start of heading"}
 {"action": "zoom", "zoom": 4, "only": "26@98", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "7", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[7, 739, 1368, 3730, 1535]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "7@45", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[7, 1741, 1368, 3021, 1535]], "reason": "a possible misprint, checked"}

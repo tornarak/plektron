@@ -11,3 +11,5 @@
 {"action": "zoom", "zoom": 4, "only": "31@85", "images": 1, "reason": "blind witness j139"}
 {"action": "zoom", "zoom": 2, "only": "15,31", "images": 4, "reason": "blind witness j138,j139, whole line"}
 {"action": "zoom", "zoom": 4, "only": "15@28", "images": 1, "reason": "blind witness doubtful letter"}
+{"action": "zoom", "zoom": 2, "only": "19@33", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[19, 1743, 2713, 3023, 2899]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "40@17", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[40, 1347, 5397, 2627, 5562]], "reason": "a possible misprint, checked"}

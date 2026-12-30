@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "21@40,21@90,24@10,24@85,26@50,30@90", "images": 3, "reason": "ъ/ь endings, dashes, нашъ"}
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "35", "images": 1, "reason": "check the title's letters and accents against the proposal"}
+{"action": "zoom", "zoom": 2, "only": "26@85", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[26, 3453, 4507, 4274, 4669]], "reason": "eshche or eshe in the print"}

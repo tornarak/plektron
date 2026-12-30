@@ -3,3 +3,5 @@
 {"action": "zoom", "zoom": 2, "only": "40@72", "images": 1, "reason": "read ke'let form fully - apostrophe/stress mark shape"}
 {"action": "zoom", "zoom": 2, "only": "9@15,14@92", "images": 1, "reason": "two punctuation-shaped marks the reader dropped as blots; confirm they are not set type"}
 {"action": "zoom", "zoom": 2, "only": "40@66", "images": 1, "reason": "second pass: ke'let on 2-247"}
+{"action": "zoom", "zoom": 2, "only": "15@95", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[15, 1547, 1353, 2233, 1437]], "reason": "is there a mark both recognizers read here"}
+{"action": "zoom", "zoom": 2, "only": "15@96", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[15, 1547, 1353, 2233, 1437]], "reason": "a mark both recognizers read here"}

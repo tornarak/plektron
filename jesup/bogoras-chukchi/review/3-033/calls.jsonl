@@ -8,3 +8,4 @@
 {"action": "zoom", "zoom": 2, "only": "26", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[26, 399, 1786, 2287, 1870]], "reason": "the village is Eu nmum on the page scan, Eu nmun in the edition"}
 {"action": "zoom", "zoom": 2, "only": "33", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[33, 399, 2203, 2291, 2289]], "reason": "Noakum or Nokum"}
 {"action": "blind", "images": 1, "boxes": [["3-033", 26, 1811, 1786, 2118, 1870, 4]], "labels": ["26@84"]}
+{"action": "zoom", "zoom": 2, "only": "26@70-98", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[26, 1611, 1786, 2287, 1870]], "reason": "issue 438: what the print has there"}

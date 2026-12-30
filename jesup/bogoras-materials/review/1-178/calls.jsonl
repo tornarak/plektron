@@ -19,3 +19,9 @@
 {"action": "zoom", "zoom": 4, "only": "11@46", "images": 1, "reason": "blind witness j057 spot"}
 {"action": "zoom", "zoom": 4, "only": "19@78", "images": 1, "reason": "blind witness j058 spot"}
 {"action": "zoom", "zoom": 2, "only": "29", "images": 1, "reason": "column heads over the parallel texts"}
+{"action": "zoom", "zoom": 2, "only": "19", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[19, 1121, 3134, 4320, 3280]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "19@68", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[19, 2939, 3134, 4219, 3280]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "19@77", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[19, 3391, 3134, 4001, 3280]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "19@74", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[19, 3309, 3134, 3919, 3280]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "19@74", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[19, 3309, 3134, 3919, 3280]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "19@20", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[19, 1581, 3134, 2191, 3280]], "reason": "a possible misprint, checked"}

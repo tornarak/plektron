@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 2, "only": "16@45,35@30,35@0,3@50,12@10,32@0", "images": 3, "reason": "Бук accent; finite verb ъ/ь endings"}
 {"action": "zoom", "zoom": 2, "only": "11@100,11@85", "images": 1, "reason": "native exclamation at line end"}
 {"action": "zoom", "zoom": 2, "only": "11@95,19@70,34@8", "images": 2, "reason": "coordinator body check"}
+{"action": "zoom", "zoom": 2, "only": "12", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[12, 499, 2106, 3703, 2265]], "reason": "a dash after polog"}

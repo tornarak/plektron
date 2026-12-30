@@ -5,3 +5,6 @@
 {"action": "zoom", "zoom": 2, "only": "21@75", "images": 1, "reason": "Russian doubt: mark over припекѣ"}
 {"action": "zoom", "zoom": 4, "only": "36@69", "images": 1, "reason": "blind witness j028"}
 {"action": "zoom", "zoom": 2, "only": "36", "images": 2, "reason": "blind witness j028"}
+{"action": "zoom", "zoom": 2, "only": "35@75,36@75,37@75", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[35, 3148, 5276, 4314, 5436], [36, 3154, 5406, 4312, 5561], [37, 3132, 5516, 4314, 5682]], "reason": "reads но or по этой мѣрѣ"}
+{"action": "zoom", "zoom": 4, "only": "36@68", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[36, 3110, 5406, 3720, 5561]], "reason": "first letter of но or по, bar high and slanted"}
+{"action": "zoom", "zoom": 4, "only": "36@68", "images": 2, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["n"], "boxes": [[36, 3110, 5406, 3720, 5561]], "reason": "first letter of но or по against the key"}

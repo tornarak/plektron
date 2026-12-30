@@ -14,3 +14,5 @@
 {"action": "zoom", "zoom": 4, "only": "42@62", "images": 1, "reason": "coordinator check: bare g in -iocgin"}
 {"action": "zoom", "zoom": 2, "only": "24@65", "images": 1, "reason": "vioces spelling"}
 {"action": "zoom", "zoom": 2, "only": "16,17", "images": 1, "reason": "Peˊqul-ñeiˊ: is the final stress printed"}
+{"action": "zoom", "zoom": 2, "only": "24@60-100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[24, 1397, 1879, 2169, 1978]], "reason": "vioces or voices"}
+{"action": "zoom", "zoom": 2, "only": "24@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[24, 887, 1879, 2167, 1978]], "reason": "vioces or voices"}

@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 4, "only": "19@42", "images": 1, "reason": "isolate Vesn word alone to identify the raised mark before n"}
 {"action": "zoom", "zoom": 2, "only": "38@0,39@0,40@0", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 490, 2850, 1770, 2927], [39, 492, 2906, 1162, 2990], [40, 488, 2960, 1768, 3049]], "reason": "is the comma after Yakut a comma or a speck"}
 {"action": "blind", "images": 1, "boxes": [["1-230", 39, 526, 2906, 713, 2990, 4]], "labels": ["39@4"]}
+{"action": "zoom", "zoom": 2, "only": "39@2-30", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[39, 492, 2906, 1162, 2990]], "reason": "issue 213: what the print has there"}

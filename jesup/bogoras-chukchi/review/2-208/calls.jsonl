@@ -14,3 +14,4 @@
 {"action": "blind", "images": 1, "boxes": [["2-208", 11, 328, 1086, 672, 1179, 4]], "labels": ["11@8"]}
 {"action": "zoom", "zoom": 2, "only": "43", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 1203, 2988, 1569, 3065]], "reason": "Ibid without its stop"}
 {"action": "blind", "images": 1, "boxes": [["2-208", 43, 1242, 2988, 1534, 3065, 4]], "labels": ["43@32"]}
+{"action": "zoom", "zoom": 2, "only": "11@0-22", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[11, 292, 1086, 1572, 1179]], "reason": "issue 127: what the print has there"}

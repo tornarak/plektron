@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 4, "only": "27@85", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "3", "images": 2, "reason": "does the section number print a full stop the keying lacks"}
 {"action": "zoom", "zoom": 2, "only": "2", "images": 1, "reason": "does the section number print a full stop the keying lacks"}
+{"action": "zoom", "zoom": 2, "only": "3", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[3, 1239, 1976, 4238, 2137]], "reason": "names spelled the Russian way"}

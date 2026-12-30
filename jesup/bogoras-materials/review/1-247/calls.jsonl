@@ -43,3 +43,4 @@
 {"action": "zoom", "zoom": 4, "only": "9@91", "images": 1, "reason": "blind witness j080 spot"}
 {"action": "zoom", "zoom": 4, "only": "30@92", "images": 1, "reason": "blind witness j081 spot"}
 {"action": "zoom", "zoom": 2, "only": "9@100", "images": 1, "reason": "blind witness j080 tail"}
+{"action": "zoom", "zoom": 2, "only": "2", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[2, 536, 851, 3738, 1013]], "reason": "is the first letter of Bu the hooked native one"}

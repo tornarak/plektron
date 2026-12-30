@@ -8,3 +8,4 @@
 {"action": "zoom", "zoom": 2, "only": "22", "images": 2, "reason": "blind witness whole lines"}
 {"action": "zoom", "zoom": 4, "only": "22@20", "images": 1, "reason": "blind witness spot check"}
 {"action": "zoom", "zoom": 4, "only": "22@10", "images": 1, "reason": "blind witness spot check"}
+{"action": "zoom", "zoom": 2, "only": "22@15", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[22, 635, 3890, 1915, 4042]], "reason": "a possible misprint, checked"}

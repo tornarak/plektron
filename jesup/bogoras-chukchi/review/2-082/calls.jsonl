@@ -8,3 +8,4 @@
 {"action": "zoom", "zoom": 2, "only": "42", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[42, 310, 2976, 2186, 3057]], "reason": "the mark after wrapped: comma, stop or speck"}
 {"action": "zoom", "zoom": 2, "only": "41", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[41, 310, 2907, 2188, 2998]], "reason": "the mark after wrapped: comma, stop or speck"}
 {"action": "zoom", "zoom": 2, "only": "41@20,41@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[41, 350, 2907, 1630, 2998], [41, 889, 2907, 2169, 2998]], "reason": "settling an issue"}
+{"action": "zoom", "zoom": 2, "only": "41@29-57", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[41, 780, 2907, 2060, 2998]], "reason": "issue 359: what the print has there"}

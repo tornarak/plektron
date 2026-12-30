@@ -4,3 +4,6 @@
 {"action": "zoom", "zoom": 2, "only": "14@25-50", "images": 1, "reason": "coordinator: ӄ against ђ initials"}
 {"action": "zoom", "zoom": 2, "only": "5@100", "images": 1, "reason": "coordinator: е or с in сдѣлаетъ"}
 {"action": "zoom", "zoom": 2, "only": "1", "images": 2, "reason": "blind witness whole lines"}
+{"action": "zoom", "zoom": 2, "only": "8@12", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[8, 1324, 1661, 2604, 1814]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "14@40", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[14, 1960, 2482, 3240, 2640]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "8@0", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[8, 1299, 1661, 2579, 1814]], "reason": "a possible misprint, checked"}

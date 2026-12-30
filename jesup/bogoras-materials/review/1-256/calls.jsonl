@@ -7,3 +7,5 @@
 {"action": "zoom", "zoom": 2, "only": "1@50", "images": 1, "reason": "line 1 duplicate of 77?"}
 {"action": "zoom", "zoom": 2, "only": "34@0-35", "images": 1, "reason": "ђѵмы́wміткін: acute on ы or і"}
 {"action": "zoom", "zoom": 2, "only": "36@0-25", "images": 1, "reason": "hand-keyed ђрэ́п"}
+{"action": "zoom", "zoom": 2, "only": "29@85", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 3482, 4656, 4318, 4829]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "29@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 3635, 4656, 4318, 4829]], "reason": "a possible misprint, checked"}

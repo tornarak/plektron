@@ -10,3 +10,4 @@
 {"action": "zoom", "zoom": 4, "only": "8@99", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "32@39", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "31@92,32@5", "images": 1, "reason": "soft or hard sign ending a broken word"}
+{"action": "zoom", "zoom": 2, "only": "17", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[17, 1106, 3010, 4314, 3165]], "reason": "mark on the word"}

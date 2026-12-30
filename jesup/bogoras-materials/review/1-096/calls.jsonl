@@ -19,3 +19,4 @@
 {"action": "zoom", "zoom": 4, "only": "37@65", "images": 1, "reason": "blind witness j037"}
 {"action": "zoom", "zoom": 2, "only": "25", "images": 2, "reason": "blind witness j036"}
 {"action": "zoom", "zoom": 2, "only": "37", "images": 2, "reason": "blind witness j037"}
+{"action": "zoom", "zoom": 2, "only": "24@95,25@5", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[24, 3636, 3619, 4313, 3773], [25, 1108, 3727, 2388, 3895]], "reason": "the last letter of the name Are-nukvat"}

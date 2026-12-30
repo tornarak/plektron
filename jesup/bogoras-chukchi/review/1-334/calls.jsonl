@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "12@60,12@75", "images": 1, "reason": "check punctuation after 'women' in line 12 — comma or period before 'embellish'"}
 {"action": "zoom", "zoom": 2, "only": "12", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[12, 680, 1297, 2456, 1405]], "reason": "is the mark after women a comma, a stop or a speck"}
 {"action": "blind", "images": 1, "boxes": [["1-334", 12, 1786, 1297, 1958, 1405, 4]], "labels": ["12@64"]}
+{"action": "zoom", "zoom": 2, "only": "12@62-90", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[12, 1694, 1297, 2364, 1405]], "reason": "issue 292: what the print has there"}

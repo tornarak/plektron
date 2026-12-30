@@ -16,3 +16,4 @@
 {"action": "zoom", "zoom": 2, "only": "16@82", "images": 1, "reason": "ь or ъ at word end"}
 {"action": "zoom", "zoom": 4, "only": "18@78", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "20@85", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "20@30,22@25,14@30,15@5,16@20", "images": 3, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[14, 1702, 3045, 2982, 3192], [15, 1086, 3155, 1756, 3305], [16, 1503, 3277, 2783, 3438], [20, 1868, 3724, 2538, 3889], [22, 1718, 3956, 2998, 4119]], "reason": "native words of the notes set against the page"}

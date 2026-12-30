@@ -5,3 +5,6 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "20@42,20@55", "images": 1, "reason": "native name Ајӈанвата marks"}
 {"action": "zoom", "zoom": 2, "only": "30@20", "images": 1, "reason": "coordinator: попокальгынъ vs 1-062 попокаlђын"}
+{"action": "zoom", "zoom": 4, "only": "20@60", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[20, 2733, 3036, 3343, 3194]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "30", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[30, 1073, 4489, 4288, 4648]], "reason": "names spelled the Russian way"}
+{"action": "zoom", "zoom": 2, "only": "30@0", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[30, 1073, 4489, 2353, 4648]], "reason": "opening quote mark: low double or low single"}

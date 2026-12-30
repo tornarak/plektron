@@ -4,3 +4,6 @@
 {"action": "zoom", "zoom": 2, "only": "3@22,20@75,28@62", "images": 2, "reason": "line 3 acute on Эђэј; line 20 end of Lólђыlын; line 28 initial of Lólђыlын"}
 {"action": "zoom", "zoom": 2, "only": "25@38", "images": 1, "reason": "accent on Ка́ко"}
 {"action": "zoom", "zoom": 2, "only": "3@30,31@50", "images": 1, "reason": "coordinator: ј vs й against 1-298 Эђэ́й"}
+{"action": "zoom", "zoom": 2, "only": "35@72", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[35, 3000, 4891, 4233, 5045]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "20@88", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[20, 3485, 3009, 4229, 3171]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "5", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[5, 1026, 1117, 4238, 1283]], "reason": "stress on Мыткакай"}

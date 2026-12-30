@@ -8,3 +8,5 @@
 {"action": "zoom", "zoom": 2, "only": "18@100,26@100", "images": 1, "reason": "verify trailing comma after 'charms' and after 'thinner skins' - flagged as possible fabrication"}
 {"action": "zoom", "zoom": 2, "only": "38", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 989, 3060, 1491, 3167]], "reason": "is the figure letter c or e, and does the note end in a comma"}
 {"action": "blind", "images": 1, "boxes": [["2-100", 38, 1226, 3060, 1459, 3167, 4], ["2-100", 38, 1148, 3060, 1459, 3167, 4]], "labels": ["38@93", "38@64"]}
+{"action": "zoom", "zoom": 2, "only": "38@19-47", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 989, 3060, 1491, 3167]], "reason": "issue 375: what the print has there"}
+{"action": "zoom", "zoom": 4, "only": "38@25-45", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 997, 3060, 1491, 3167]], "reason": "issue 375: what is printed there"}

@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 2, "only": "3@50,3@85,7@75,18@100,19@50,31@70,4@50", "images": 3, "reason": "native form line 3, footnote marks, ь/ъ, folio"}
 {"action": "zoom", "zoom": 4, "only": "22@45", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "11", "images": 2, "reason": "blind witness whole lines"}
+{"action": "zoom", "zoom": 2, "only": "14", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[14, 459, 2794, 3670, 2968]], "reason": "stress on the name"}

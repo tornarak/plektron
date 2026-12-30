@@ -14,3 +14,5 @@
 {"action": "zoom", "zoom": 2, "only": "44", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[44, 314, 2891, 2193, 2973]], "reason": "a comma after the closing quote"}
 {"action": "blind", "images": 1, "boxes": [["3-092", 42, 1177, 2809, 1494, 2878, 4], ["3-092", 44, 349, 2891, 525, 2973, 4]], "labels": ["42@53", "44@5"]}
 {"action": "zoom", "zoom": 2, "only": "42@53", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[42, 973, 2809, 2193, 2878]], "reason": "settling an issue"}
+{"action": "zoom", "zoom": 2, "only": "42@59-87", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[42, 1333, 2809, 2193, 2878]], "reason": "issue 462: what the print has there"}
+{"action": "zoom", "zoom": 2, "only": "44@0-18", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[44, 314, 2891, 1594, 2973]], "reason": "issue 467: what the print has there"}

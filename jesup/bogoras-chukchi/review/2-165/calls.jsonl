@@ -7,3 +7,4 @@
 {"action": "blind", "images": 1, "boxes": [["2-165", 6, 1817, 790, 2098, 883, 4]], "labels": ["6@83"]}
 {"action": "zoom", "zoom": 2, "only": "42", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[42, 468, 3025, 2175, 3120]], "reason": "the stops of note 2"}
 {"action": "blind", "images": 1, "boxes": [["2-165", 42, 1309, 3025, 1974, 3120, 2]], "labels": ["42@70"]}
+{"action": "zoom", "zoom": 2, "only": "6@69-97", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[6, 1552, 790, 2253, 883]], "reason": "issue 128: what the print has there"}

@@ -11,3 +11,4 @@
 {"action": "zoom", "zoom": 4, "only": "14@91", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "28@59", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "29@85", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "26@5-35", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[26, 1398, 4497, 2678, 4662]], "reason": "whether the word for pike, made of the word for fish, has the macron too"}

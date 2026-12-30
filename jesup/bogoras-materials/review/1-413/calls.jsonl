@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 2, "only": "25@8", "images": 1, "reason": "proofread"}
 {"action": "zoom", "zoom": 2, "only": "25", "images": 2, "reason": "blind witness j190"}
 {"action": "zoom", "zoom": 4, "only": "25@4", "images": 1, "reason": "blind witness j190"}
+{"action": "zoom", "zoom": 2, "only": "12", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[12, 470, 2145, 3689, 2297]], "reason": "говорятъ or говоритъ"}

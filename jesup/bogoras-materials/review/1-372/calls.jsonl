@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 2, "only": "18@4", "images": 1, "reason": "ь or ъ at word end"}
 {"action": "zoom", "zoom": 2, "only": "18@4", "images": 1, "reason": "ь or ъ at word end"}
 {"action": "zoom", "zoom": 4, "only": "19@62", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "6@30,34@100,35@5", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[6, 1624, 1363, 2904, 1523], [34, 3537, 4868, 4227, 5028], [35, 1022, 4984, 2302, 5150]], "reason": "stress on the exclamation"}

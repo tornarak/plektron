@@ -10,3 +10,4 @@
 {"action": "zoom", "zoom": 4, "only": "40@25", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "40@76", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "23@40", "images": 1, "reason": "А́мђынто or А́йђынто"}
+{"action": "zoom", "zoom": 2, "only": "23@45", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[23, 1632, 3534, 2912, 3699]], "reason": "a possible misprint, checked"}

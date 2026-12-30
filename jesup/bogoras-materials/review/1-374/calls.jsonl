@@ -6,3 +6,6 @@
 {"action": "zoom", "zoom": 2, "only": "9", "images": 2, "reason": "blind witness j158"}
 {"action": "zoom", "zoom": 4, "only": "9@96", "images": 1, "reason": "blind witness j158"}
 {"action": "zoom", "zoom": 4, "only": "9@13", "images": 1, "reason": "blind witness j158"}
+{"action": "zoom", "zoom": 2, "only": "18@85", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[18, 3433, 2749, 4273, 2899]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "18@63", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[18, 2753, 2749, 4033, 2899]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "29@90", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 3550, 4126, 4254, 4280]], "reason": "a possible misprint, checked"}

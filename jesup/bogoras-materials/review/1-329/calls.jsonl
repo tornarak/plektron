@@ -18,3 +18,4 @@
 {"action": "zoom", "zoom": 4, "only": "39@4", "images": 1, "reason": "blind witness j131"}
 {"action": "zoom", "zoom": 2, "only": "15,15,33,39", "images": 5, "reason": "blind witness j128,j129,j130,j131, whole line"}
 {"action": "zoom", "zoom": 4, "only": "15@55", "images": 1, "reason": "blind witness doubtful letter"}
+{"action": "zoom", "zoom": 2, "only": "14@92", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[14, 3021, 2128, 3696, 2284]], "reason": "a possible misprint, checked"}

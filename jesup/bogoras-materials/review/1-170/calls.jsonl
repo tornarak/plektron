@@ -9,3 +9,4 @@
 {"action": "zoom", "zoom": 4, "only": "27", "images": 4, "reason": "blind witness j054"}
 {"action": "zoom", "zoom": 2, "only": "27", "images": 2, "reason": "blind witness j054"}
 {"action": "zoom", "zoom": 4, "only": "27@94", "images": 1, "reason": "blind witness j054 spot"}
+{"action": "zoom", "zoom": 2, "only": "25@5", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[25, 1088, 3890, 1758, 4044]], "reason": "p or n in the first word"}

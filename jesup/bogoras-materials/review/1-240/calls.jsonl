@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 2, "only": "15@50,27,33@25", "images": 2, "reason": "coordinator check of hand-keyed forms"}
 {"action": "zoom", "zoom": 2, "only": "15@45", "images": 1, "reason": "check: вађо́"}
 {"action": "zoom", "zoom": 4, "only": "30@36", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "29,30", "images": 4, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 1143, 4472, 4349, 4637], [30, 1142, 4601, 4350, 4768]], "reason": "names spelled the Russian way"}

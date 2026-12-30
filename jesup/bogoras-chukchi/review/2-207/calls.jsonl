@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 4, "only": "41@50", "images": 1, "reason": "loanword mark check"}
 {"action": "blind", "images": 1, "boxes": [["2-207", 21, 1326, 1693, 1979, 1782, 2]], "labels": ["21@70"]}
 {"action": "blind", "images": 1, "boxes": [["2-207", 26, 1188, 1995, 1495, 2078, 4]], "labels": ["26@51"]}
+{"action": "zoom", "zoom": 2, "only": "26@20-48", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[26, 634, 1995, 1914, 2078]], "reason": "issue 409: what the print has there"}

@@ -9,3 +9,5 @@
 {"action": "zoom", "zoom": 4, "only": "30@39", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "30@30", "images": 1, "reason": "check translator-flagged misprint"}
 {"action": "zoom", "zoom": 4, "only": "30@38", "images": 1, "reason": "ь or ъ ending восемдесят-"}
+{"action": "zoom", "zoom": 2, "only": "29@30", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 1711, 4176, 2991, 4335]], "reason": "last letter of the numeral eighty"}
+{"action": "zoom", "zoom": 2, "only": "30@30", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[30, 1702, 4306, 2982, 4456]], "reason": "last letter of the numeral eighty"}

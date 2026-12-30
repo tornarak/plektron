@@ -14,3 +14,13 @@
 {"action": "zoom", "zoom": 2, "only": "33", "images": 2, "reason": "blind witness j069"}
 {"action": "zoom", "zoom": 4, "only": "33@97", "images": 1, "reason": "blind witness j069 spot"}
 {"action": "zoom", "zoom": 4, "only": "33@55", "images": 1, "reason": "blind witness recheck"}
+{"action": "zoom", "zoom": 2, "only": "33", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[33, 531, 5587, 3743, 5736]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "33@92", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[33, 3073, 5587, 3743, 5736]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "33@98", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[33, 3403, 5587, 3743, 5736]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "33@93", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[33, 3351, 5587, 3686, 5736]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "33@93", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[33, 3351, 5587, 3686, 5736]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "33@24", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[33, 1119, 5587, 1729, 5736]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "33@47", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[33, 1870, 5587, 2480, 5736]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "33@28", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[33, 1248, 5587, 1858, 5736]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "33@34", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[33, 1429, 5587, 2039, 5736]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "33@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[33, 3073, 5587, 3743, 5736]], "reason": "last word: is the first letter n or p"}

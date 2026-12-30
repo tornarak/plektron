@@ -20,3 +20,4 @@
 {"action": "zoom", "zoom": 4, "only": "24@32", "images": 1, "reason": "blind witness recheck"}
 {"action": "zoom", "zoom": 4, "only": "24@38", "images": 1, "reason": "blind witness j068 word"}
 {"action": "zoom", "zoom": 2, "only": "24@50", "images": 1, "reason": "dash spacing"}
+{"action": "zoom", "zoom": 2, "only": "13,16", "images": 3, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[13, 1328, 2506, 4316, 2668], [16, 2209, 3340, 3208, 3507]], "reason": "stop after heading 44; bracket closed at note 3"}

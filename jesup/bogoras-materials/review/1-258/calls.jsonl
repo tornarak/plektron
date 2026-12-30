@@ -6,3 +6,7 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "37@30,39@25,40@40,41@40", "images": 2, "reason": "coordinator: footnote native names"}
 {"action": "zoom", "zoom": 4, "only": "16@15", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "18@72", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[18, 3032, 2787, 4274, 2944]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "26@44", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[26, 2145, 3773, 3425, 3945]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "18@85", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[18, 3453, 2787, 4274, 2944]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "26@57", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[26, 2531, 3773, 3811, 3945]], "reason": "a possible misprint, checked"}

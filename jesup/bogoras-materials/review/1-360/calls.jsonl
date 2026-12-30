@@ -9,3 +9,4 @@
 {"action": "zoom", "zoom": 2, "only": "11", "images": 1, "reason": "dot over Э in Э̇мэмку́тѣ; the name recurs 20 times"}
 {"action": "zoom", "zoom": 2, "only": "11@60,12@15,22@80", "images": 2, "reason": "Эмэмкут on 1-360 at the к"}
 {"action": "zoom", "zoom": 4, "only": "9@50", "images": 1, "reason": "editor re-look: Ајнан̀ва́т vs Ајӈан̀ва́т on 14 pages"}
+{"action": "zoom", "zoom": 2, "only": "11,12", "images": 3, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[11, 1659, 2204, 3692, 2370], [12, 1283, 2395, 4266, 2576]], "reason": "names spelled the Russian way"}

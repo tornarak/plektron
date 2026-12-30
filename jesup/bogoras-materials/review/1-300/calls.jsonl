@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 2, "only": "4@0,2@52,26@25,26@50", "images": 3, "reason": "dash vs hyphen"}
 {"action": "zoom", "zoom": 2, "only": "5@90", "images": 1, "reason": "line-final comma"}
 {"action": "zoom", "zoom": 2, "only": "9@10,37@12", "images": 1, "reason": "coordinator: hand-keyed Һэ́ічэмэ, вэ́эмін"}
+{"action": "zoom", "zoom": 2, "only": "29@40", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 2073, 4547, 3353, 4705]], "reason": "a dash before берегись"}

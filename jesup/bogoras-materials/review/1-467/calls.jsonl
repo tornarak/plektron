@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 2, "only": "3@50,7@50,11@50,13@50,25@50,29@50,34@50,1@30", "images": 4, "reason": "native forms, differ lines, Baal, dashes"}
 {"action": "zoom", "zoom": 2, "only": "29@25,11@25,13@5", "images": 2, "reason": "differ: comma after оленяхъ, однаго, гналось"}
 {"action": "zoom", "zoom": 4, "only": "29@39", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "27@70,28@15,33@55", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[27, 2076, 4400, 2870, 4561], [28, 830, 4612, 2110, 4779], [33, 1932, 5224, 2602, 5401]], "reason": "does the name Ranaurgin carry a stress here"}

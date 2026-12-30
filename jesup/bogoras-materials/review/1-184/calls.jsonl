@@ -13,3 +13,5 @@
 {"action": "zoom", "zoom": 4, "only": "21", "images": 4, "reason": "blind witness j062"}
 {"action": "zoom", "zoom": 2, "only": "21", "images": 1, "reason": "blind witness j062"}
 {"action": "zoom", "zoom": 4, "only": "21@49", "images": 1, "reason": "blind witness j062 spot"}
+{"action": "zoom", "zoom": 2, "only": "4", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[4, 1318, 1175, 3355, 1322]], "reason": "names spelled the Russian way"}
+{"action": "zoom", "zoom": 2, "only": "5@55-100,11@0-45,12@20-100,13@0-40,15@5-40,17@10-40,19@10-100,23@10-45", "images": 7, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[5, 2846, 1409, 4319, 1572], [11, 1115, 2424, 3005, 2575], [12, 1754, 2535, 4324, 2680], [13, 1113, 2647, 3003, 2785], [15, 1263, 2857, 2543, 3000], [17, 1431, 3050, 2711, 3208], [19, 1267, 3283, 2868, 3425], [23, 1126, 3771, 2170, 3900]], "reason": "native words of the notes, since marks were dropped on 1-182"}

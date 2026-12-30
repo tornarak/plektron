@@ -8,3 +8,7 @@
 {"action": "zoom", "zoom": 4, "only": "11@7", "images": 1, "reason": "ь or ъ, sample"}
 {"action": "zoom", "zoom": 4, "only": "11@7", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "13@9", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "20@65", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[20, 2818, 3157, 4098, 3314]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "6@38", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[6, 1931, 1401, 3211, 1576]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "36", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[36, 1293, 5666, 1947, 5811]], "reason": "ъ or ь in утесь"}
+{"action": "zoom", "zoom": 2, "only": "34", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[34, 1071, 5323, 4281, 5477]], "reason": "ъ or ь in утесь"}

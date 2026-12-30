@@ -2,3 +2,6 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "39@0,39@50,39@100,1@50,7@70,9@85", "images": 3, "reason": "native footnote; Russian differs"}
 {"action": "zoom", "zoom": 2, "only": "7@35", "images": 1, "reason": "footnote mark"}
+{"action": "zoom", "zoom": 2, "only": "32@40", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[32, 1463, 4634, 2743, 4795]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "32@19", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[32, 784, 4634, 2064, 4795]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "2", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[2, 492, 836, 3706, 1026]], "reason": "stress mark over the o of Како"}

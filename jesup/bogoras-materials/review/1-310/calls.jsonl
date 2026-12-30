@@ -3,3 +3,5 @@
 {"action": "zoom", "zoom": 4, "only": "38@4,38@16,38@28,41@15,41@30", "images": 6, "reason": "ӄ/ђ, ӈ, caron on р, ј vs і in појӄ"}
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "14@55", "images": 1, "reason": "coordinator: а́ј ваlкоl and its footnote mark"}
+{"action": "zoom", "zoom": 2, "only": "13", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[13, 1103, 2132, 4301, 2286]], "reason": "native word divided in two"}
+{"action": "zoom", "zoom": 2, "only": "14", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[14, 1100, 2254, 4306, 2413]], "reason": "native word divided in two"}

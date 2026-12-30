@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 2, "only": "10@92", "images": 1, "reason": "closing quote character after walrus-heads, single vs double curly"}
 {"action": "zoom", "zoom": 2, "only": "35@0", "images": 1, "reason": "confirm Ankudinov vs Ankudinoy spelling"}
 {"action": "blind", "images": 1, "boxes": [["3-148", 45, 524, 2998, 741, 3071, 4]], "labels": ["45@6"]}
+{"action": "zoom", "zoom": 2, "only": "45@0-20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[45, 489, 2998, 1769, 3071]], "reason": "issue 529: what the print has there"}

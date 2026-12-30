@@ -4,3 +4,7 @@
 {"action": "zoom", "zoom": 2, "only": "34@0,23@50", "images": 1, "reason": "dje vs qa in interjection, against Meemdjyn"}
 {"action": "zoom", "zoom": 4, "only": "22@60", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "37@30", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "19@47", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[19, 2296, 2925, 3576, 3087]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "23@18", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[23, 1378, 3435, 2658, 3592]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "23@31", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[23, 1795, 3435, 3075, 3592]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "19@60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[19, 2710, 2925, 3990, 3087]], "reason": "a possible misprint, checked"}

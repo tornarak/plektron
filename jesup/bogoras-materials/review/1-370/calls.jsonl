@@ -15,3 +15,6 @@
 {"action": "zoom", "zoom": 4, "only": "5@82", "images": 1, "reason": "blind witness j157"}
 {"action": "zoom", "zoom": 2, "only": "27@100,28@0", "images": 1, "reason": "hyphen after ђоон at line end"}
 {"action": "zoom", "zoom": 2, "only": "27@100,28@0", "images": 1, "reason": "line-end hyphen after ђоон"}
+{"action": "zoom", "zoom": 2, "only": "39@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[39, 1377, 5488, 2047, 5645]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "23@12", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[23, 1091, 3352, 2371, 3513]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "22", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[22, 1051, 3232, 4265, 3389]], "reason": "names spelled the Russian way"}

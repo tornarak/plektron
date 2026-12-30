@@ -12,3 +12,4 @@
 {"action": "zoom", "zoom": 2, "only": "12@10,12@30", "images": 1, "reason": "low quote before Кто, single or double"}
 {"action": "zoom", "zoom": 2, "only": "11@80,11@95", "images": 2, "reason": "low quote before Кто at line end"}
 {"action": "zoom", "zoom": 4, "only": "20@9", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "6@20", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[6, 713, 1287, 1993, 1443]], "reason": "last letter of the word"}

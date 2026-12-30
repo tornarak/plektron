@@ -14,3 +14,5 @@
 {"action": "zoom", "zoom": 2, "only": "6@85,18@45,19@75", "images": 2, "reason": "proofread"}
 {"action": "zoom", "zoom": 2, "only": "10@75", "images": 1, "reason": "proofread"}
 {"action": "zoom", "zoom": 2, "only": "6,10,18,19", "images": 5, "reason": "blind witness whole lines"}
+{"action": "zoom", "zoom": 2, "only": "30@5", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[30, 1115, 5039, 2395, 5213]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "25", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[25, 1316, 4415, 4324, 4585]], "reason": "stress on the word"}

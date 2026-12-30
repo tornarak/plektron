@@ -11,3 +11,4 @@
 {"action": "zoom", "zoom": 4, "only": "2", "images": 2, "reason": "va'i_rgi_t: dot below the g, against 'graphite'/'coming' on the next line"}
 {"action": "zoom", "zoom": 4, "only": "2@85,3@5", "images": 1, "reason": "the contested g of va'i_rgi_t beside the g of 'graphite' on the next line"}
 {"action": "blind", "images": 1, "boxes": [["2-094", 15, 1541, 1341, 1824, 1435, 4]], "labels": ["15@19"]}
+{"action": "zoom", "zoom": 2, "only": "15@4-32", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[15, 1504, 1341, 2174, 1435]], "reason": "issue 99: what the print has there"}

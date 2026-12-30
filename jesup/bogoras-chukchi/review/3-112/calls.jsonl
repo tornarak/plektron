@@ -12,3 +12,5 @@
 {"action": "zoom", "zoom": 4, "only": "10", "images": 2, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[10, 458, 1022, 2338, 1114]], "reason": "a dot joined to the last n of the native word, as n with raised dot"}
 {"action": "zoom", "zoom": 4, "only": "37", "images": 2, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[37, 573, 2641, 2338, 2730]], "reason": "the raised dot in Tannit to compare with line 10"}
 {"action": "blind", "images": 1, "boxes": [["3-112", 10, 1775, 1022, 2308, 1114, 2]], "labels": ["10@84"]}
+{"action": "zoom", "zoom": 2, "only": "10@60-88", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[10, 1426, 1022, 2338, 1114]], "reason": "issue 531: what the print has there"}
+{"action": "zoom", "zoom": 4, "only": "10@62-80", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[10, 1592, 1022, 2202, 1114]], "reason": "issue 531: what is printed there"}

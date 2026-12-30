@@ -5,3 +5,8 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "3@0-40,5@80-100,13", "images": 2, "reason": "coordinator-check"}
 {"action": "zoom", "zoom": 2, "only": "6@15", "images": 1, "reason": "check: е́wђанте"}
+{"action": "zoom", "zoom": 2, "only": "29", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 1073, 4991, 4278, 5153]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "29@35", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 1852, 4991, 3132, 5153]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "29@40", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[29, 2169, 4991, 2779, 5153]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "29@24", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[29, 1675, 4991, 2285, 5153]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 4, "only": "29@32", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[29, 1896, 4991, 2506, 5153]], "reason": "a possible misprint, checked"}

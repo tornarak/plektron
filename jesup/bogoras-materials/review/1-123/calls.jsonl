@@ -11,3 +11,4 @@
 {"action": "zoom", "zoom": 4, "only": "11@56", "images": 1, "reason": "ь or ъ, sample"}
 {"action": "zoom", "zoom": 4, "only": "40@38", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "44@8", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "29@90", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 1829, 3831, 2513, 3978]], "reason": "the last word of note 8, Russian dialect marked as native"}

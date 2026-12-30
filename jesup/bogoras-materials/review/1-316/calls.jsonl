@@ -9,3 +9,4 @@
 {"action": "zoom", "zoom": 4, "only": "11@82", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "35@64", "images": 1, "reason": "blind witness j119"}
 {"action": "zoom", "zoom": 2, "only": "35", "images": 2, "reason": "blind witness j119, whole line"}
+{"action": "zoom", "zoom": 2, "only": "18@21", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[18, 1367, 2727, 2647, 2889]], "reason": "a possible misprint, checked"}

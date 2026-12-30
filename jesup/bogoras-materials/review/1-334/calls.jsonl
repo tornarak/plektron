@@ -11,3 +11,4 @@
 {"action": "zoom", "zoom": 4, "only": "29@48", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "1@96", "images": 1, "reason": "blind witness j136"}
 {"action": "zoom", "zoom": 2, "only": "1", "images": 2, "reason": "blind witness j136, whole line"}
+{"action": "zoom", "zoom": 2, "only": "8", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[8, 1031, 1565, 4235, 1732]], "reason": "dash after the comma"}

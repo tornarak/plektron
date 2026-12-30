@@ -4,3 +4,5 @@
 {"action": "zoom", "zoom": 4, "only": "4@73", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "6@33", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "18@40", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "36@85", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[36, 1198, 5152, 1885, 5303]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "36@100", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[36, 1198, 5152, 1885, 5303]], "reason": "comma or worn stop at the end of the closing line"}
