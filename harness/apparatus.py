@@ -410,7 +410,14 @@ def check(root: Path = Path(".")) -> dict:
     rows: list[dict] = []
     leaf_rows: list[dict] = []
     idx = folio_index(root)
-    toc_ids = {e["id"] for e in load_toc(root) if e.get("id")}
+    toc = load_toc(root)
+    toc_ids = {e["id"] for e in toc if e.get("id")}
+    for e in toc:
+        for field in ("title_en", "remark_en"):
+            if "'" in (e.get(field) or ""):
+                errors.append({"run": "", "rule": "straight-apostrophe",
+                               "detail": f"{e.get('id')} {field}: {e[field]}",
+                               "why": "English on a page takes ’, as print does"})
     # Which run each Contents entry is, declared or derived. Two runs for one entry fail:
     # the listing could put its sections under only one of them.
     toc_claimed: dict[str, str] = {}

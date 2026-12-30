@@ -734,6 +734,15 @@ def test_a_toc_id_must_name_an_entry(tmp_path: Path):
     assert "unknown-toc-id" in rules
 
 
+def test_an_english_title_takes_no_straight_apostrophe(tmp_path: Path):
+    from harness import apparatus
+    for title, wrong in (("The Sun's wife", True), ("The Sun’s wife", False)):
+        _write(tmp_path, "edition/toc.json", json.dumps({"entries": [
+            {"id": "n1", "level": 1, "number": "1", "title": "Сказка", "title_en": title}]}))
+        rules = {e["rule"] for e in apparatus.check(tmp_path)["errors"]}
+        assert ("straight-apostrophe" in rules) is wrong
+
+
 def test_one_entry_is_one_run(tmp_path: Path):
     from harness import apparatus
     _contents_with_front_matter(tmp_path, second=True)
