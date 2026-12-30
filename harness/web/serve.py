@@ -15,7 +15,7 @@ from pathlib import Path
 
 import uvicorn
 
-from . import Sessions, create_app, load_editors
+from . import Sessions, load_editors
 
 HOST = "127.0.0.1"
 
@@ -37,11 +37,13 @@ def bind(port: int) -> socket.socket:
     return s
 
 
-def url_for(editor: str, path: str = "", port: int | None = None) -> str:
-    """An editor's address. `port` overrides the registered default, and must be passed
-    wherever `--port` moved the bind."""
+def url_for(editor: str, path: str = "", port: int | None = None,
+            root: Path = Path(".")) -> str:
+    """An editor's address for a book. `port` overrides the registered default, and must be
+    passed wherever `--port` moved the bind."""
+    from .shelf import address
     ed = load_editors()[editor]
-    return f"http://{HOST}:{port or ed.port}/{ed.name}{path or ed.home}"
+    return f"http://{HOST}:{port or ed.port}{address(editor, root)}{path or ed.home}"
 
 
 def handoff(editor: str, session: dict, open_at: str = "",
@@ -52,8 +54,8 @@ def handoff(editor: str, session: dict, open_at: str = "",
     that does not answer as ours returns None too, and the bind then fails with a real
     error.
 
-    **A server for another text exits 2 here**, naming both roots, since a failed bind
-    would only complain about the port.
+    **A server that will not have this text exits 2 here**, naming both roots, since a
+    failed bind would only complain about the port.
     """
     ed = load_editors().get(editor)
     if ed is None:
@@ -96,8 +98,9 @@ def serve(editor: str, root: Path = Path("."), sessions: Sessions | None = None,
     redirected to a file, where Python block-buffers, and the URL would sit in the buffer
     until the process exits.
     """
+    from .shelf import Shelf
     sessions = sessions or Sessions(root=Path(root))
-    app = create_app(root, sessions, editor=editor)
+    app = Shelf(root, sessions, editor=editor)
 
     # From the registry, so a port we do not serve is never grabbed.
     want = {name: (ports or {}).get(name, ed.port)
@@ -117,8 +120,8 @@ def serve(editor: str, root: Path = Path("."), sessions: Sessions | None = None,
             sys.stdout.reconfigure(line_buffering=True)
         except (AttributeError, ValueError):  # not a real stream (captured in tests)
             pass
-        app.state.ports = dict(want)
-        here = url_for(editor, open_at, port=want.get(editor))
+        app.ports.update(want)
+        here = url_for(editor, open_at, port=want.get(editor), root=root)
         for line in banner or [f"{editor}: {here}"]:
             print(line)
 
@@ -126,7 +129,7 @@ def serve(editor: str, root: Path = Path("."), sessions: Sessions | None = None,
                                 lifespan="on")
         server = uvicorn.Server(config)
         # `POST /stop` reaches for this to set `should_exit`.
-        app.state.server = server
+        app.server = server
 
         if open_browser:
             webbrowser.open(here)

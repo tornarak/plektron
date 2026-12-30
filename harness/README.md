@@ -1079,11 +1079,19 @@ store *mechanism* is shared and lives here — band-scoped, reason-required,
 midpoint-matched — with `zones.py` calling it for its own directory; what differs
 is only which question the file answers, which is what each file's `_about` says.
 
-**`web/`** — the web layer: one FastAPI app, one process, one socket per editor.
+**`web/`** — the web layer: one process, one FastAPI app a book, one socket per editor.
 The browser tools were hand-rolled `http.server` handlers with their
 HTML in f-strings and their CSS and JS in Python string constants; they are one
 app with templates (`harness/web/templates/`), static files (`harness/web/static/`) and declared
-request bodies. Four things in it are load-bearing:
+request bodies. Five things in it are load-bearing:
+
+  * **`shelf.py` hands each request to the book its path names**, at the address the public
+    site has it (`layout.site_base`), making that book's app when it is first asked for. Two
+    books have pages of the same number, so a save goes by the address and by nothing else;
+    `X-Book`, which a page's saves carry, refuses one that has reached the wrong book.
+    `/edition/…`, the old address, redirects to the book the server was started on. The
+    editors have that book alone. `create_app` by itself is one book, at `/edition`, which is
+    what most tests stand on.
 
   * **Endpoints are declared `def`, not `async def`.** Every handler body here
     blocks — lxml parses a page, PIL opens a raster, the zones segmenter runs a

@@ -87,6 +87,12 @@ def _static(request: Request) -> bool:
     return bool(getattr(request.app.state, "static", False))
 
 
+def _edits(request: Request) -> bool:
+    """Whether the editors on the other ports have this book: they have only the one the
+    server was started on (`shelf`)."""
+    return getattr(request.app.state, "edits", True)
+
+
 def _partial(request: Request) -> bool:
     """Whether the card was asked for bare, as the stack and a preview want it.
 
@@ -180,6 +186,7 @@ def _ctx(request: Request, **kw) -> dict:
            "home": getattr(request.app.state, "home", None),
            **kw}
     out["state"] = {"base": base, "assets": assets, "static": _static(request),
+                    **({} if _static(request) else {"edits": _edits(request)}),
                     **(kw.get("state") or {})}
     return out
 
@@ -2962,6 +2969,9 @@ def lexicon_speech(request: Request, name: str):
 def edit_english(request: Request, ref: str, src: str):
     """A block's English on the editor's screen, which this process serves on another port."""
     from . import EDITORS
+    if not _edits(request):
+        raise HTTPException(404, f"the editors are serving another book: "
+                                 f"`harness translation edit --root {_root(request)}`")
     at = (getattr(request.app.state, "ports", None) or {}).get("english", EDITORS["english"].port)
     return RedirectResponse(f"http://127.0.0.1:{at}/english/blocks?refs={norm_ref(ref)}#{src}")
 

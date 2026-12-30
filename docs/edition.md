@@ -48,7 +48,8 @@ must not live only in its directory name**. In TEI it is a private-URI prefix, o
 `entities.ENTITY_CLASSES`.
 
 **An identity is not an address.** The view serves `person:jochelson` at
-`/edition/entity/person/jochelson`, and `/edition/entity/person` is that class's page: a colon
+`/edition/entity/person/jochelson`, and `/edition/entity/person` is that class's page (`/edition`
+stands in this document for a book's own address, `/jesup/bogoras-chukchi`: `harness/web/shelf.py`): a colon
 is unusable in a file name on NTFS and in an EPUB, and a relative `href="person:x"` is read as
 a URI scheme. Every address is lowercase `[a-z0-9._/-]` and is written by
 `harness/addresses.py` alone; templates call it, and scripts read it off the page or out of

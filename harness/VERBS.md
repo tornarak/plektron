@@ -236,9 +236,11 @@ A flag whose scope is narrower than its action says so in its entry here:
 `zones check --ink` is a sweep flag, `--lines` a single-page one.
 
 **The browser tools share one server.** `reading edit`, `zones edit`, `leaf edit`, `ruling edit`, `translation edit` and `edition serve` are one process on six ports, 8731 to 8736, so `--port` names an editor's
-door onto it. A second invocation for the same text joins the
-running server, prints `(joined the running server)` and opens a tab; for another
-text it exits 2 naming both roots. **A leftover process holds every port, not just
+door onto it. A second invocation joins the
+running server, prints `(joined the running server)` and opens a tab. **The reading view has
+every book of the workspace**, each at its public address (`/jesup/bogoras-chukchi/page/28`),
+and `--root` says which one opens; the editors have the book the server was started on, and for
+another exit 2 naming both roots, as everything does for a book of another workspace. **A leftover process holds every port, not just
 its own**, and the refusal says which editor is holding it. `harness/README.md` has
 how it is built.
 
@@ -2375,7 +2377,7 @@ was read from are three stores, and the point of the view is that they are in on
 place.
 
 ### edition serve
-**Does** open the reading view on 127.0.0.1 — the edition's TEI in a main column, a stack of entity, note, map and scan cards beside it, plus the encyclopedia, its audit queue, and `/atlas`: the `within:` hierarchy as a navigable tree with each node drawn inside its parent's extent. Shows every page `tei generate` has built into `tei/`; what is still unsettled inside a page is marked span by span, on its `@resp`. An entry's card has `approve`, and `edit`, a form for its name, class, address, spellings, what it is inside, position and description, with `delete` where nothing names it. Words chosen on a page, and the ⚑ on a picture, a card, a leaf or a note of the editor's, file an issue; those open on what is in view are marked in the text and listed beside it, and `/issues` lists the book's (`issue`). What is saved there is the editor's and approved, written without `--commit`; nothing is written that `entity check` would refuse, and the pages it changes are built again and listed. Blocks until the page or ctrl-c stops it.
+**Does** open the reading view of every book in the workspace on 127.0.0.1, at the `--root` one — the edition's TEI in a main column, a stack of entity, note, map and scan cards beside it, plus the encyclopedia, its audit queue, and `/atlas`: the `within:` hierarchy as a navigable tree with each node drawn inside its parent's extent. Shows every page `tei generate` has built into `tei/`; what is still unsettled inside a page is marked span by span, on its `@resp`. An entry's card has `approve`, and `edit`, a form for its name, class, address, spellings, what it is inside, position and description, with `delete` where nothing names it. Words chosen on a page, and the ⚑ on a picture, a card, a leaf or a note of the editor's, file an issue; those open on what is in view are marked in the text and listed beside it, and `/issues` lists the book's (`issue`). What is saved there is the editor's and approved, written without `--commit`; nothing is written that `entity check` would refuse, and the pages it changes are built again and listed. Blocks until the page or ctrl-c stops it.
 **Reads** `tei/`, `edition/entities/`, `edition/geo/`, `scans/`. **Writes** the issues, and what accepting one writes (`issue answer`); `edition/entities/` on an explicit click, what names an entry whose address is changed (`entity rename`), and the pages behind it. **Exit** 0.
 **Note** the atlas is **scoped to located subtrees** — a root is an entity with no `within:` that has somewhere to put on a map, itself or below it — otherwise every person and source in the store is an atlas root. A node with no `geo:` is framed by the union of what lies beneath it, and the map says so: no source draws a boundary for Chukotka, and a frame is a viewport rather than a claim.
 ```

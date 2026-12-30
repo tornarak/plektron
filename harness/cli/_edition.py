@@ -232,7 +232,7 @@ def run_serve(a) -> int:
         return 0
 
     counts = f"  {len(tei_html.readable(a.root))} page(s)"
-    banner = [f"edition: {web.url_for('edition', port=a.port)}",
+    banner = [f"edition: {web.url_for('edition', port=a.port, root=a.root)}",
               f"{counts}, {len(load(a.root))} entities",
               # Probed once at startup, so a host without espeak-ng says so here.
               f"  speech: {speech.probe()}",

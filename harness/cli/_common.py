@@ -542,7 +542,7 @@ def sit_down(editor: str, a, session: dict, path: str, what: str,
         webbrowser.open(joined)
         return 0
     web.serve(editor, a.root, Sessions(root=a.root, by_editor={editor: session}),
-              banner=[f"{what} -> {web.url_for(editor, path=path, port=a.port)}   "
+              banner=[f"{what} -> {web.url_for(editor, path=path, port=a.port, root=a.root)}   "
                       "(saved as you go; Done when finished)", *(more or ())],
               open_at=path, ports={editor: a.port} if a.port else None)
     return 0

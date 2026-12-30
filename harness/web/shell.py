@@ -35,18 +35,24 @@ def set_session(editor: str, body: Session, request: Request) -> dict:
     if editor not in EDITORS:
         raise HTTPException(404, f"no editor {editor!r} — have "
                                  f"{', '.join(sorted(EDITORS)) or '(none)'}")
-    # **A session for another text is refused, never adopted.** One process serves one
-    # root: joined, an editor for one text would walk the other's pages and save into the
-    # wrong `gt/`, and nothing on the page would say so.
-    mine = Path(request.app.state.root).resolve()
-    if body.root and Path(body.root).resolve() != mine:
-        raise HTTPException(409, f"this server serves {mine}, not "
-                                 f"{Path(body.root).resolve()}")
-    request.app.state.sessions.set(editor, body.session)
+    # **A session for a text not served here is refused, never adopted**: joined, an editor
+    # for one text would walk the other's pages and save into the wrong `gt/`, and nothing on
+    # the page would say so. The reading view has every book of the workspace, each at its
+    # own address; an editor has the first alone.
+    from .shelf import address
+    app, shelf = request.app, getattr(request.app.state, "shelf", None)
+    mine = Path(app.state.root).resolve()
+    asked = Path(body.root).resolve() if body.root else mine
+    if asked != mine:
+        if shelf is None or editor != "edition" or shelf.root(asked) is None:
+            raise HTTPException(409, f"this server serves {mine}, not {asked}")
+        app = shelf.app(asked)
+    app.state.sessions.set(editor, body.session)
     ed = EDITORS[editor]
     # `open_at` is editor-relative, as it is in `url_for`; the prefix is added here.
+    prefix = address(editor, asked) if shelf else f"/{ed.name}"
     return {"ok": True, "editor": editor, "port": ed.port,
-            "open": f"/{ed.name}{body.open_at or ed.home}"}
+            "open": f"{prefix}{body.open_at or ed.home}"}
 
 
 @router.post("/stop")
@@ -55,10 +61,16 @@ def stop(request: Request) -> dict:
 
     uvicorn's loop notices `should_exit` on its next pass, so the response goes out first.
     """
-    server = request.app.state.server
+    stop_server(request)
+    return {"ok": True}
+
+
+def stop_server(request: Request) -> None:
+    """The one process, whichever book the page asking is of."""
+    state = request.app.state
+    server = getattr(state, "shelf", state).server
     if server is not None:
         server.should_exit = True
-    return {"ok": True}
 
 
 @router.get("/")

@@ -1,4 +1,4 @@
-"""The web layer: one app, one process, one socket per editor.
+"""The web layer: one process, one app a book (`shelf`), one socket per editor.
 
 The browser tools live here: the reading view (`edition serve`) and the editors
 (`leaf edit`, `zones edit`, `reading edit`, `ruling edit`).
@@ -143,8 +143,10 @@ class Sessions:
 
 
 def create_app(root: Path = Path("."), sessions: Sessions | None = None,
-               editor: str = "harness") -> FastAPI:
-    """The whole app. `editor` only names the tool on the error page."""
+               editor: str = "harness", base: str | None = None) -> FastAPI:
+    """The whole app for one book. `editor` only names the tool on the error page; `base` is
+    where the reading view is mounted, `/edition` unless `shelf.Shelf` gives the book's own
+    address."""
     app = FastAPI(
         title="plektron",
         # No docs endpoints: this is a loopback editorial tool, not an API.
@@ -153,11 +155,13 @@ def create_app(root: Path = Path("."), sessions: Sessions | None = None,
     app.state.root = Path(root)
     app.state.book = book_id(root)  # what a page's saves say they are of
     app.state.sessions = sessions or Sessions(root=Path(root))
-    app.state.server = None  # set by serve(), read by POST /stop
+    app.state.server = None  # a lone app's; `shelf.Shelf` has the process's own
     # Which editor this process was started for, and which ports it actually
     # bound. `GET /` needs both to send a bare root to the right front door.
     app.state.editor = editor
     app.state.ports = {}
+    if base is not None:
+        app.state.base = base
 
     app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
 
@@ -167,7 +171,8 @@ def create_app(root: Path = Path("."), sessions: Sessions | None = None,
     app.include_router(shell_router)
     for ed in EDITORS.values():
         if ed.router is not None:
-            app.include_router(ed.router, prefix=f"/{ed.name}")
+            app.include_router(ed.router, prefix=base if base is not None
+                               and ed.name == "edition" else f"/{ed.name}")
 
     _install_port_scope(app)
     _install_same_book(app)
