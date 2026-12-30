@@ -1295,6 +1295,11 @@ Never written into the store it describes — `write_mets` requires the output
 directory — because both stores that ever held a committed manifest went stale
 under it, `gt/ocr/METS.xml` reaching 20 files against a store of 663.
 
+**`djvu.py`** — a DjVu's layers as a PDF, which `scans extract` then cuts like any other:
+`leaves` reads each page's size off `djvudump`, `kind` says which of its layers holds anything
+and refuses a page where both do, `convert` writes the PDF. The driver is `harness scans
+import-djvu`.
+
 **`scans.py`** — the raster substrate: `extract` **cuts** each page's bitonal master
 and its photographs out of the PDFs' own MRC layers, never renders, and refuses,
 by name, a page whose layers do not fit the measured geometry; `info`, `census`,

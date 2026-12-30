@@ -67,6 +67,19 @@ clamped and every one of them in `mz/`. `data/_migrated.json` is the receipt, an
 exists because part 2's dimensions are identical before and after — no size check
 can tell "correctly untouched" from "not yet reached".
 
+## A source that is a DjVu
+
+Five volumes of the series are DjVus here (Koryak II, *The Eskimo of Siberia*, Yukaghir I–III). A
+DjVu page is the same thing in another wrapper: a one-bit type layer over a background picture.
+`harness scans import-djvu FILE --out PDF` puts those layers into a PDF, and everything after it
+is as for any book. The type layer comes over pixel for pixel, a leaf that is only a picture at
+the picture's own size (and so belongs in `masterless`), and the digitizer's hidden text with it.
+The PDF goes under `scratch/`, with a link to it in the text's `pdfs/`, as the others are.
+
+**A page with both type and a picture is refused.** The file does not say which part of the
+background is the photograph, and a page with the two flattened together would look like a sound
+one. The first book with such pages has to settle it.
+
 ## The tools/ scripts
 
 `tools/` is where work against something outside the repository lives — the

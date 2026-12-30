@@ -334,6 +334,17 @@ against itself. `audit` re-reads the PDFs and makes a fuss if one changed.
 **Note** the `render` field is a **historical** number: the size poppler produced, recorded so that a store's old coordinates can still be recognised. It is not master + offset — that arithmetic misses by the right-hand margin — and it is read, never computed.
 **Note** **`--jobs` is processes, not threads**: a `pymupdf.Document` is not safe across threads.
 
+### scans import-djvu FILE
+**Does** makes a PDF of a DjVu's own layers, which `scans extract` then cuts like any other: the type layer pixel for pixel at one bit, a leaf that is only a picture at the picture's own size, a blank as an empty type layer, and the hidden text the digitizer's OCR left. `docs/rasters.md` says why it is a PDF.
+**Reads** `FILE`, through djvulibre's `ddjvu`, `djvused` and `djvudump`. **Writes** the PDF named. **Exit** 0 clean · 1 a page has both type and a picture, every such page named and nothing written, or the PDF is there already.
+```
+--out PDF  the PDF to write
+--force    write over a PDF that is there [off]
+--root --json --toon --pager
+```
+**Emits** `import_djvu` (`pages`, and how many are `type`, `picture`, `blank`) and `pages`, one row each. The `picture` ones are what `project.json`'s `masterless` must name.
+**Note** the PDF's subject names the DjVu and its sha256, and two runs give one file, so the digest every raster records stands for the DjVu too.
+
 ### scans swap DIR
 **Does** install a cut tree, and move everything keyed to its geometry with it: the six coordinate stores translated, the band ledgers y-shifted, the ink cache dropped, the painted farms and the review working set discarded. Reports by default; the report is the per-page shift between the two manifests, what each store would do, and what would be discarded.
 **Reads** `DIR/`, `DIR/pdf_images.json`, `data/pdf_images.json`, the stores. **Writes** on `--commit`: `scans/`, the stores, `data/pdf_images.json`, `data/_migrated.json`. **Exit** 0 clean · 1 refused, nothing moved.

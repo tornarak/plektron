@@ -56,6 +56,17 @@ def register(cli):
              "would silently drop the 800 pages it did not walk")
     add_jobs(p, processes=True)
 
+    p = action(g, "import-djvu", run_import_djvu, section="Building the tree",
+               help="make a PDF of a DjVu's own layers, for `scans extract` to cut: the "
+               "type pixel for pixel, a leaf that is only a picture at the picture's own "
+               "size, and the hidden text. Lists what each page is; the picture leaves go "
+               "in the manifest's `masterless`. Exit 1, with nothing written, if a page "
+               "has both type and a picture"
+               "\n\nFILE: the DjVu.")
+    arg(p, "file", metavar="FILE", nargs=1, required=True)
+    opt(p, "--out", metavar="PDF", required=True, help="the PDF to write")
+    opt(p, "--force", is_flag=True, help="write over a PDF that is there")
+
     p = action(g, "swap", run_swap, section="Building the tree",
                help="install a cut tree, and move everything keyed to its "
                "geometry with it. **The rasters are the cheap half** — they are "
@@ -164,6 +175,20 @@ def run_extract(a) -> int:
     return verdict(a, 1 if bad else 0,
                    "a page was refused rather than turned into something "
                    "plausible" if bad else "every page read")
+
+
+def run_import_djvu(a) -> int:
+    from .. import djvu
+    to = Path(a.out)
+    if to.exists() and not a.force:
+        raise ValueError(f"{to} is there already, and rasters may be cut from it: --force "
+                         "writes over it")
+    with render.progress("import-djvu") as tick:
+        rows = djvu.convert(Path(a.file), to, tick)
+    out(a, {"pdf": str(to), "pages": len(rows),
+            **{k: sum(r["kind"] == k for r in rows) for k in djvu.KINDS}}, name="import_djvu")
+    out(a, rows, name="pages", heading=True)
+    return 0
 
 
 def run_swap(a) -> int:
