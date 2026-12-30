@@ -1265,7 +1265,11 @@ def _entity_spans(full: str, taken: list[tuple], ents: dict, autos: dict,
                 links.append((h["start"], h["end"], *link_tags(owner, resp=resp)))
                 continue
         if not owner:
-            candidates.append(h)
+            # A Russian spelling is reached in small letters too, for the adjectives made of
+            # names. A word that means other things is no name in those («носъ», a nose).
+            if h["auto"] or h["hyphenated"] or not (
+                    h["form"][:1].isupper() and h["text"][:1].islower()):
+                candidates.append(h)
             continue
         if rule is not None and verdicts is not None:
             verdicts[rule[0]] = None
@@ -2067,6 +2071,7 @@ def build(ref: str, root: Path = Path("."),
     #: `{printed number: index in body}` of each block that is a number and nothing
     #: else (`17.`): a numbered text's opening line, where its title did not join.
     number_lines: dict[str, int] = {}
+    numbers: dict[str, tuple] = {}      # the same line, by the band it is
     pairs = list(zip(bands, buckets[:-1], strict=True))
     absorbed: set[int] = set()
 
@@ -2229,6 +2234,7 @@ def build(ref: str, root: Path = Path("."),
                 # Where this page's number line stands, in case its title does
                 # not join (`number_openers` below decides after the walk).
                 number_lines.setdefault(m.group(1), len(body))
+                numbers.setdefault(m.group(1), key)
             # Rendered once: `rendered` records the lines it sets and the
             # candidates it finds, so the splice and the fallback share it.
             inner = rendered(rows, heads=heads)
@@ -2281,6 +2287,16 @@ def build(ref: str, root: Path = Path("."),
     # Russian title the ToC matched (1-185 to 1-198); a milestone at the title would leave
     # all of those to the text before. The slot it leaves is emptied, not deleted, so
     # every index keeps its meaning.
+    # Either way the Contents say what the line is, and nobody is asked: the comment over it
+    # is emptied.
+    for n in {str(e.get("number") or "") for e in [*joined.values(), *missing.values()]
+              } & {*number_lines}:
+        if (body[number_lines[n]] or "").lstrip().startswith("<!-- unresolved zone"):
+            body[number_lines[n]] = ""
+            rep["unresolved"] -= 1
+            if consulted is not None:
+                consulted.asked[:] = [a for a in consulted.asked
+                                      if (a["ref"], a["first"], a["last"]) != numbers[n]]
     moved = []
     for mline, e in joined.items():
         at = number_lines.get(str(e.get("number") or ""))
@@ -2293,7 +2309,7 @@ def build(ref: str, root: Path = Path("."),
             for e in missing.values() if (n := str(e.get("number") or "")) in number_lines)],
             key=lambda p: -p[1]):
         body.insert(at, mline)
-    body[:] = [b for b in body if b is not None]
+    body[:] = [b for b in body if b]
     # `type="number"` records how a number-placed one was placed: the page's own
     # lines carry the title the ToC's did not match, so the view heads it with the
     # number alone (`tei_html.milestone_heading`).

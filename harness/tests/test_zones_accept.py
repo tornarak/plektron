@@ -411,6 +411,17 @@ def test_how_a_page_opens_is_measured_as_it_goes_in_and_again_as_it_changes(line
     assert _opens(lined) == ("no witness", True)
 
 
+def test_what_runs_on_below_the_line_naming_a_tales_teller_is_measured(lined, monkeypatch):
+    """1-067: the tale's source stands at the head of the page and its Russian goes on under
+    it. A new paragraph under a heading says nothing of the page before."""
+    monkeypatch.setattr(Z.zmod, "_para_ink", _ink_of_scan)
+    for below, opens in (("MainZone-Continued", "flush to the measure"),
+                         ("MainZone-P", "no witness")):
+        write_zones(lined, LREF, [("MainZone-Other", 100, 280), (below, 280, 1000)],
+                    x0=50, x1=1150)
+        assert Z.zmod.page_opens(LREF, lined)["opens"] == opens
+
+
 def test_saving_a_page_measures_how_it_opens(lined, monkeypatch):
     from harness import zones_ui
     from harness.zones_config import load_config

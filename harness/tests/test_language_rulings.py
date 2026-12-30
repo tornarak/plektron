@@ -254,6 +254,19 @@ def test_pending_asks_about_a_corrected_misprint_as_the_word_it_should_be(tmp_pa
     assert [w["form"] for w in pending(tmp_path)] == [nfd("Uweˊlɪn")]
 
 
+def test_pending_asks_about_a_corrected_word_and_not_what_is_beside_it(tmp_path):
+    """A mark the correction adds, and a Russian ending after its ’, are no part of the word."""
+    stores(tmp_path, "1-021", BLOCKS)
+    (tmp_path / "config" / "marks.json").write_text(json.dumps(
+        {"contrasts": [], "_none": "a test's", "rare_max_pct": 1.0,
+         "min_types": 1, "stem_boundary": "’"}))
+    keying = tmp_path / "config" / "keying.json"
+    keying.write_text(json.dumps(
+        json.loads(keying.read_text()) | {"prose_alphabet": {"Cyrl": "а"}}))
+    ruled(tmp_path, "misprint", "mz_1-021_l1_1 | Uweˊlen | «Uweˊlɪn’а", by="ed")
+    assert [w["form"] for w in pending(tmp_path)] == [nfd("Uweˊlɪn")]
+
+
 def test_pending_skips_a_form_an_alias_gives_a_language(tmp_path):
     """The entry says what it is."""
     stores(tmp_path, "1-021", BLOCKS)

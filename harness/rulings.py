@@ -934,8 +934,12 @@ def compound_candidates(root: Path, refs: list[str], tick=None) -> list[dict]:
     `{form, count, english, refs}`."""
     from .context import tier1_terms
     from .detectors import _base_lexicon
+    from .langs import is_tier1
+    from .layout import native_langs
 
-    lex, ruled = _base_lexicon(root), compounds(root)
+    lex, native, langs = _base_lexicon(root), native_langs(root), languages(root)
+    ruled = {*compounds(root), *(f for f, (code, _) in langs.items()
+                                 if not any(is_tier1(c, native) for c in code.split()))}
     acc: dict[str, dict] = {}
     for done, ref in enumerate(refs, 1):
         if tick is not None:
@@ -1084,9 +1088,10 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
     from . import keying
     from .apparatus import folio_index, folio_of
     from .context import tier1_terms
-    from .detectors import bears_inventory, tier2
+    from .detectors import EDGE_PUNCT, bears_inventory, tier2
     from .layout import stem_for
     from .lines import page_lines
+    from .marks import stemmer
     from .readings import text_source
     from .state import load_toc, toc_containing
     from .text import book
@@ -1095,7 +1100,7 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
     titles = {e["id"]: e["title"] for e in toc}
     fidx = folio_index(root)
     fixed = {(r["line"], r["printed"]): r["corrected"] for r in stored(root, "misprint")}
-    sounds = keying.rules(root)
+    sounds, stem = keying.rules(root), stemmer(root)
     acc: dict[str, dict] = {}
     for done, ref in enumerate(refs, 1):
         if tick is not None:
@@ -1127,6 +1132,7 @@ def _occurrences(root: Path, refs: list[str], wanted, near: int,
             lid = rec.get("line_id") if rec else t["line"]
             on = lid if rec else f"fig:{ref}/{lid.removeprefix('fig:')}"
             if now := fixed.get((on, form)):
+                now = stem(now.strip(EDGE_PUNCT))
                 if tier2(now, sounds) or not bears_inventory(now, sounds):
                     continue
                 form = now

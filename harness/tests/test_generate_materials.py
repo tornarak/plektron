@@ -302,8 +302,19 @@ def test_a_text_opens_on_its_number_line_where_its_title_does_not_join(tmp_path)
         ("MainZone-P", ["Одинъ шаманъ."])))
     assert rep["milestones"] == 1 and rep["milestones_missing"] == 0
     assert doc.index('n="n4"') < doc.index("<p>4.</p>") < doc.index("<gap")
+    # What the number is, the Contents say; the title below it is asked about.
+    assert rep["unresolved"] == doc.count("unresolved zone") == 1
     # How it was placed is recorded, since it decides what heads the text.
     assert '<milestone unit="section" n="n4" type="number" resp="#mz"/>' in doc
+
+
+def test_a_number_the_contents_do_not_have_there_is_asked_about(tmp_path):
+    toc(tmp_path, [_entry("n4", nfd("Разсказъ."), 19, number="4")])
+    doc, rep = _page(tmp_path, _blocks(
+        ("RunningTitleZone", ["I,4. МАТЕРІАЛЫ. 19"]),
+        ("MainZone-Other", ["7."]),
+        ("MainZone-P", ["Одинъ шаманъ."])))
+    assert rep["unresolved"] == doc.count("unresolved zone") == 1
 
 
 def test_a_title_joined_below_its_number_line_opens_at_the_number(tmp_path):

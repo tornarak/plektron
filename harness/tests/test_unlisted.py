@@ -33,6 +33,15 @@ def test_a_name_marked_as_meaning_other_things_is_asked_about_on_its_line(tmp_pa
     assert Q.ask(tmp_path, [REF], ("which_entry",)) == {"which_entry": []}
 
 
+def test_a_word_in_small_letters_is_no_name_the_entry_writes_with_a_capital(tmp_path):
+    """«Носъ» is a cape and «носъ» a nose; a Russian spelling reaches both, for an adjective
+    made of a name is written small."""
+    entry(tmp_path, "land:cape", canonical="Cape", aliases=[(nfd("Носъ"), False, "ru")])
+    told(tmp_path, "Ушли на Носъ, далеко.", "Ударилъ его по носу, и ушелъ.")
+    got = Q.ask(tmp_path, [REF], ("which_entry",))["which_entry"]
+    assert [r["form"] for r in got] == [nfd("Носъ")]
+
+
 def test_a_name_only_waiting_for_its_entry_to_be_approved_is_not_asked(tmp_path):
     entry(tmp_path, "place:markova", review="mz", canonical="Markova",
           aliases=[("Markova", True)])

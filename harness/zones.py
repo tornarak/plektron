@@ -2466,8 +2466,9 @@ def page_opens(ref: str, root: Path = Path("."), cfg: dict | None = None,
     witness`. **It reads ink and is independent of the zone label**; `label_says` is
     reported beside it for comparison, and neither may be derived from the other.
 
-    The band is the first flow band in reading order. `MainZone-Other` there is a heading,
-    a table or verse, and the answer is `no witness`.
+    The band is the first flow band in reading order. Where that is a `MainZone-Other`,
+    a heading, a table or verse, it is the next band labeled as running on (1-067 of the
+    *Materials* names the tale's teller above it), and with none the answer is `no witness`.
 
     The line is the band's first *real* row. `_ink_lines`' floors pass a sliver of
     descender from the paragraph above (`1-075`, 6 px), so a leading row under half
@@ -2501,15 +2502,17 @@ def page_opens(ref: str, root: Path = Path("."), cfg: dict | None = None,
     row = {"ref": ref, "opens": "no witness", "label": "", "label_says": None,
            "indent": None, "y": None, "welded": False}
     for zi, z in enumerate(zones):
-        if z["label"] not in FLOW_LABELS:
+        if z["label"] not in FLOW_LABELS or row["label"] and z["label"] == "MainZone-Other":
             continue
         rows = [r for r in by_zone[zi] if r[1] - r[0] >= med / 2]
         if not rows:
             continue
+        if row["label"] and z["label"] != "MainZone-Continued":
+            return row
         row["label"] = z["label"]
         row["label_says"] = LABEL_OPENS.get(z["label"])
         if z["label"] == "MainZone-Other":
-            return row
+            continue
         y0, y1, left, _right = rows[0]
         left += _speck_lead(mask[y0:y1, z["x0"]:z["x1"]])
         if z["label"] == "MainZone-Quote" and len(rows) > 1:

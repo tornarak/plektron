@@ -1632,6 +1632,14 @@ def test_a_compound_half_in_english_is_cut_to_its_native_form(tmp_path):
     assert not rulings.compound_candidates(tmp_path, ["1-021"])
 
 
+def test_a_word_ruled_to_be_in_no_native_language_is_no_half_english_compound(tmp_path):
+    """`II-ой` (*Materials*, 1-133) is a Russian ordinal."""
+    from harness import rulings
+    page(tmp_path, "1-021", [("MainZone-P", lines_at([nfd("the keˊlᴇ-husband")]))])
+    ruled(tmp_path, "language", "keˊlᴇ-husband | ru")
+    assert not rulings.compound_candidates(tmp_path, ["1-021"])
+
+
 def test_the_lexicons_corpus_walk_cuts_what_the_page_cuts(tmp_path):
     """`tier1_terms` and the lexicon's walk (`marks.stemmer`) share one cut,
     `marks.prose_cut`."""
