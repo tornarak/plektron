@@ -749,6 +749,11 @@ milestone stands on to the leaf before the next one's, so a plate or blank betwe
 them is in the chapter because the binding put it there. The last chapter of a part
 ends at the part's last text leaf, and no chapter crosses a part.
 
+**Leaves that are no chapter's are named by the editor**, in `edition/runs.json`'s
+`text_runs`: `{id, title, refs, under}`. They are served as a chapter is, stand in the
+Contents where the binding has them, and come off the chapter before them. *The Chukchee*'s
+folded map and the note on its names are such a run, after the last chapter of Part 1.
+
 **Read from the pages in `tei/`.** Where a chapter is, is a fact about the text;
 whether a reader may see a leaf of it is the view's question, and the view
 answers it leaf by leaf: a leaf with no page is a **gap**, said in place with its

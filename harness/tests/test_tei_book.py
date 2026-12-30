@@ -189,6 +189,18 @@ def _divided_from(xml: str, opens: dict):
     return tei_book.divide(list(_el(xml)), TOC, 1, "en", opens)
 
 
+def test_leaves_with_a_page_of_their_own_after_a_chapter_are_no_part_of_it():
+    front, body = _divided_from(
+        '<milestone unit="chapter" n="chI"/><milestone unit="section" n="chI.1"/><p>a</p>'
+        '<pb xml:id="leaf-1-359"/><p>names</p><pb xml:id="leaf-1-361"/>'
+        '<milestone unit="chapter" n="chII"/><p>b</p>',
+        {"leaf-1-359": {"id": "map", "title": "Map"}})
+    assert not len(front)
+    assert [(d.get(XML_ID), d.get("type")) for d in body] == [
+        ("chI", "chapter"), ("map", "section"), ("chII", "chapter")]
+    assert _said(body[1]) == "Map names" and "names" not in _said(body[0])
+
+
 def test_the_contents_nests_the_divisions():
     front, body = _divided(
         '<pb/><p>before</p><milestone unit="chapter" n="chI"/>'

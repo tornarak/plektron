@@ -361,7 +361,7 @@ def divide(items: list, toc: list[dict], level: int, lang: str = "en",
     The Contents nests them. A division no page opens, over ones that are opened, is made
     for them (the 1900 *Materials*' Sections). What comes before the first milestone is
     the front matter, unless there is none and it is all the text; `opens` is `{leaf id: {id, title}}` for a part of it that begins on
-    that leaf and no milestone opens.
+    that leaf and no milestone opens, or, after a chapter, for leaves that are none of its.
 
     **A heading is said once.** The page's own lines are the `<head>` where it sets one;
     one run into its paragraph stays there as `<label>`; a page that prints neither gets
@@ -388,12 +388,16 @@ def divide(items: list, toc: list[dict], level: int, lang: str = "en",
     loose = None                                  # front matter under no ToC entry
     for i, el in enumerate(items):
         if _name(el) != "milestone":
-            if here is front or loose is not None:
-                if (e := (opens or {}).get(el.get(_ID) or "")) is not None:
+            e = (opens or {}).get(el.get(_ID) or "")
+            if here is front or loose is not None or e is not None:
+                if e is not None:
                     by_id.setdefault(e["id"], e)
                     lines, run_in = _as_heads(items, i + 1)
-                    here = loose = open_div(e["id"], front, not (lines or run_in))
-                    loose.set("type", "introduction")
+                    into = body if len(body) else front
+                    here = loose = open_div(e["id"], into, not (lines or run_in))
+                    if into is front:
+                        loose.set("type", "introduction")
+                    stack.clear()
                     for p in lines:
                         _to_head(p)
                 elif here is front and _name(el) not in ("pb", "figure", "gap"):
@@ -1456,7 +1460,7 @@ def _drop_dangling(doc, problems: list[dict]) -> None:
 
 
 def _front_parts(root: Path, toc: list[dict], leaves: list[Leaf]) -> dict[str, dict]:
-    """`{leaf id: {id, title}}`: where each piece of front matter begins, by the editor's
+    """`{leaf id: {id, title}}`: where each piece no milestone opens begins, by the editor's
     declaration (`edition/runs.json` `text_runs`), else by the page the Contents gives
     it."""
     by_id = {e["id"]: e for e in toc if e.get("id")}

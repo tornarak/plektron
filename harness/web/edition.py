@@ -755,6 +755,15 @@ def _plates(ref: str, root, base: str = ui.BASE) -> list[dict]:
     } for f in F.in_printed_order(figs)]
 
 
+def _whole(ref: str, root: Path, base: str) -> dict:
+    """What `_chapter.html`'s `whole` shows a leaf by: the scan, or the editor's version."""
+    url, layers = _leaf_urls(ref, root, base)
+    return {"ref": ref, "scan": f"{base}/page/{ref}.png",
+            "leaf_kind": tei_html.leaf_kind(ref, root),
+            "editor_leaf": ui.leaf_source(ref, root)[1] == "ed",
+            "leaf_url": url, "leaf_layers": layers}
+
+
 def _exempt_page(request: Request, ref: str, root):
     """A page a human ruled not a text page, shown as what it actually is.
 
@@ -765,7 +774,6 @@ def _exempt_page(request: Request, ref: str, root):
     """
     kind = tei_html.leaf_kind(ref, root)
     plates = _plates(ref, root, _base(request))
-    leaf_url, layer_urls = _leaf_urls(ref, root, _base(request))
 
     refs = _listing(request)
     i = refs.index(ref) if ref in refs else -1
@@ -787,8 +795,7 @@ def _exempt_page(request: Request, ref: str, root):
             # unmarked.
             toc_panel=_toc_panel(root, [stores.folio_by_ref(root).get(ref)],
                                  base=_base(request)),
-            editor_leaf=ui.leaf_source(ref, root)[1] == "ed",
-            leaf_url=leaf_url, leaf_layers=layer_urls,
+            whole=_whole(ref, root, _base(request)),
             state={"ref": ref},
             prev=refs[i - 1] if i > 0 else "",
             next=refs[i + 1] if 0 <= i < len(refs) - 1 else "",
@@ -1267,7 +1274,7 @@ def _chapter_leaves(request: Request, run: dict, root: Path) -> list[dict]:
                                         if next_ch["id"] in served else "")
                     rec["other_title"] = next_ch.get("title_en") or next_ch["title"]
         elif path is None and ref in exempt:
-            rec.update(kind="exempt", leaf_kind=tei_html.leaf_kind(ref, root),
+            rec.update(_whole(ref, root, base), kind="exempt",
                        plates=_plates(ref, root, base))
             folio = apparatus.folio_of(ref, index)
         else:

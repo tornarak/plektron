@@ -31,7 +31,40 @@
 </div>
 {% endmacro %}
 
-{# A leaf a human ruled not text — a plate, a blank — with its pictures. #}
+{# A leaf itself, for one with no picture boxed on it. #}
+{% macro whole(l) %}
+{# An editor's own version of the leaf wins here and only here: `zones.scan_for` must never
+   consult it. It is a made artefact, not evidence, so it is labelled as one and all
+   three addresses are given: the layers shown, built by rule; the master somebody
+   vouched for; the unchanged scan. #}
+{% if l.editor_leaf %}
+<p class='draft-note'><span class='draft-tag' title='worked on by hand{% if l.leaf_layers %}, shown as two layers built from the full-resolution master{% endif %}; the raw scan is unchanged'>editor's version</span>
+{%- if l.leaf_layers %} · <a href='{{ l.leaf_url }}' target='_blank' rel='noopener'>master</a>{% endif %}
+· <a href='{{ l.scan }}' target='_blank' rel='noopener'>raw scan</a></p>
+{% endif %}
+{# A master is 21 MB, so where the split exists the page stacks its two layers, linework
+   over colour (`tools/build_leaf_layers.py`). Both halves or neither
+   (`edition_ui.leaf_layers`): half a pair renders without erroring and still looks like
+   the map. #}
+{% if l.leaf_layers %}
+{# One anchor for the pair, to the master: neither layer is the artefact. #}
+<article class='whole-scan leaf-mrc'><a class='pic' href='{{ l.leaf_url }}'
+   target='_blank' rel='noopener'>
+  <img src='{{ l.leaf_layers.colour }}' alt='' aria-hidden='true'>
+  <img src='{{ l.leaf_layers.lines }}' alt='leaf {{ l.ref }}'></a>
+</article>
+{% else %}
+{# `blank-leaf` is a width, and nothing else. #}
+{% set src = l.leaf_url if l.editor_leaf else l.scan %}
+<article class='whole-scan{{ " blank-leaf" if l.leaf_kind == "blank" else "" }}'>
+  <a class='pic' href='{{ src }}' target='_blank' rel='noopener'><img
+    src='{{ src }}' alt='scan {{ l.ref }}'></a>
+</article>
+{% endif %}
+{% endmacro %}
+
+{# A leaf a human ruled not text — a plate, a blank — with its pictures; a map
+   is the leaf. #}
 {% macro exempt(l) %}
 <div class='leaf-exempt'>{{ leafmark(l) }}
 {% if l.plates %}
@@ -46,6 +79,8 @@
     {% if p.caption %}<figcaption>{{ p.caption|safe }}</figcaption>{% endif %}
   </figure>
   {% endfor %}
+{% elif l.leaf_kind == 'map' %}
+{{ whole(l) }}
 {# A blank says nothing; its mark in the margin still reaches the scan. #}
 {% elif l.leaf_kind != 'blank' %}
   <p class='leaf-gap'><span class='leaf-tag'>{{ l.leaf_kind or 'not a text page' }}</span>

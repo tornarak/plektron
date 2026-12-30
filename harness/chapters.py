@@ -299,10 +299,14 @@ def derive(root: Path = Path(".")) -> tuple[list[dict], list[dict]]:
     chapters = _in_toc(root)
     sources = _sources(root)
     found = milestones(root, sources)
+    own = declared(root)
+    named = {ref for r in own for ref in r["refs"]}
     # The last leaf of each part that holds any text. The part's last chapter ends there:
     # what follows is the binding's (blanks, the back cover).
     last: dict[int, int] = {}
     for ref in sources:
+        if ref in named:
+            continue
         part, idx = parse_ref(ref)
         last[part] = max(last.get(part, 0), idx)
 
@@ -345,8 +349,10 @@ def derive(root: Path = Path(".")) -> tuple[list[dict], list[dict]]:
                 # A title page before the next opener is the next division's, not this
                 # chapter's tail (1-213, `Отдѣлъ II.`), so covers and blanks at the end
                 # come off the span; the index lists them with the division they open.
+                # So do leaves the editor has given a page of their own.
                 while (not tail_shared and end > start
-                       and splits.get(f"{part}-{end:03d}") in ("cover", "blank")):
+                       and ((ref := f"{part}-{end:03d}") in named
+                            or splits.get(ref) in ("cover", "blank"))):
                     end -= 1
                 if end < start:
                     problems.append({
@@ -368,7 +374,7 @@ def derive(root: Path = Path(".")) -> tuple[list[dict], list[dict]]:
             "head_shared": head["shared"],
             "tail_shared": tail_shared,
         })
-    return declared(root) + runs, problems
+    return own + runs, problems
 
 
 def declared(root: Path) -> list[dict]:
@@ -377,8 +383,9 @@ def declared(root: Path) -> list[dict]:
     **For the text no milestone can open**: front matter sits at ToC level 0,
     which produces no milestone by design, and Salemann's foreword in the 1900
     *Materials* is in no ToC at all. So its leaves are named, and it serves as a chapter
-    does. `title` is what the page prints (empty where it prints none), `title_en` the
-    English the run is listed by.
+    does; no chapter claims them. `title` is what the page prints (empty where it prints
+    none), `title_en` the English the run is listed by, `under` the first half of its
+    address, `front` unless it says otherwise.
     """
     import json
     p = Path(root) / "edition" / "runs.json"
@@ -393,7 +400,7 @@ def declared(root: Path) -> list[dict]:
                     "title_en": title_en,
                     "refs": [norm_ref(x) for x in r.get("refs") or []],
                     "toc_id": r.get("toc_id") or "",
-                    "slug": f"front/{slugify(title_en or title)}",
+                    "slug": f"{r.get('under') or 'front'}/{slugify(title_en or title)}",
                     "head_shared": False, "tail_shared": False})
     return out
 

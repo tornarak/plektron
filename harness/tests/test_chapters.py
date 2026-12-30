@@ -115,6 +115,27 @@ def test_the_last_chapter_of_a_part_ends_at_its_last_text_leaf(tmp_path):
     assert runs[1]["refs"] == ["2-003"]
 
 
+def test_leaves_the_editor_gives_a_page_of_their_own_are_no_chapters(tmp_path):
+    """The Chukchee's map and its note, after the last chapter of Part 1; and one between
+    two chapters."""
+    _toc(tmp_path, "chI", "chII", "chIII")
+    page(tmp_path, "1-003", _opens("chI"))
+    page(tmp_path, "1-004", '<pb n="2"/><p>A note.</p>')
+    page(tmp_path, "1-005", _opens("chII"))
+    page(tmp_path, "1-006", '<pb n="4"/><p>Another.</p>')
+    page(tmp_path, "2-003", _opens("chIII"))
+    (tmp_path / "edition" / "runs.json").write_text(json.dumps({"runs": [], "text_runs": [
+        {"id": "note", "title": "Note", "refs": ["1-004"], "under": "part-1"},
+        {"id": "map", "title": "Map", "refs": ["1-006", "1-007"], "under": "part-1"}]}),
+        encoding="utf-8")
+    runs, problems = chapters.derive(tmp_path)
+    assert problems == []
+    assert {r["id"]: r["refs"] for r in runs} == {
+        "note": ["1-004"], "map": ["1-006", "1-007"],
+        "chI": ["1-003"], "chII": ["1-005"], "chIII": ["2-003"]}
+    assert runs[1]["slug"] == "part-1/map"
+
+
 def test_a_draft_opener_counts_and_the_signed_page_wins(tmp_path):
     _toc(tmp_path, "chI", "chII")
     draft(tmp_path, "1-003", _opens("chI"))
@@ -231,6 +252,20 @@ def test_a_run_with_a_declared_picture_is_headed_by_it(tmp_path, client):
     assert "/cover/chi-640.jpg" in one
     two = c.get("/edition/chapter/ii/chapter-ii").text
     assert "run-picture" not in two
+
+
+def test_a_map_in_a_run_is_shown_where_it_falls(tmp_path, client):
+    """Its own address leads into the run, so nowhere else would show it."""
+    _toc(tmp_path, "chI")
+    page(tmp_path, "1-003", _opens("chI"))
+    page(tmp_path, "1-004", '<pb/><p>Names.</p>')
+    _exempt(tmp_path, "1-005", kind="map")
+    (tmp_path / "edition" / "runs.json").write_text(json.dumps({"runs": [], "text_runs": [
+        {"id": "map", "title": "Map", "refs": ["1-004", "1-005"], "under": "part-1"}]}),
+        encoding="utf-8")
+    r = client().get("/edition/page/1-005")
+    assert r.url.path == "/edition/chapter/part-1/map"
+    assert "whole-scan" in r.text and "/edition/page/1-005.png" in r.text
 
 
 def test_a_leaf_redirects_into_its_chapter(tmp_path, client):
