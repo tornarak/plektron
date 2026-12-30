@@ -17,7 +17,7 @@ conditions.
 | in the store | source | licence |
 |---|---|---|
 | `langarea/*.json` | Glottography `asher2007world`, "Traditional speaker areas derived from Asher & Moseley 2007" | **CC BY 4.0 — attribution required** |
-| `watershed/*.json` | Global Watersheds (mghydro.com), over MERIT-Hydro and HydroSHEDS | **CC BY-NC 4.0 or ODbL 1.0 — see below, and it is a live question** |
+| `watershed/*.json` | Global Watersheds (mghydro.com), over MERIT-Hydro and HydroSHEDS | **ODbL 1.0**, and so are the files here |
 | `base/*.json` | Natural Earth 1:50m `land` and `lakes`, with 1:10m grafted in over the book's own coast | public domain |
 | `region/*.json` `marine/*.json` | Natural Earth 1:10m `geography_regions_polys` and `geography_marine_polys` | public domain |
 | `region/ipekut.json` `region/kihini.json` `marine/gizhiga-bay.json` `marine/penzhina-bay.json` | **the editor**, traced in QGIS | this edition's |
@@ -97,35 +97,28 @@ on it and an inferred premise would make that account fluent nonsense. What
 *is* established, and is enough for the check, is that the tool declares the
 fallback per basin and this store records the declaration.
 
-#### The licence is a live question, not a settled row
+#### The licence: ODbL 1.0
 
-**MERIT Hydro is dual-licensed CC BY-NC 4.0 *or* ODbL 1.0** — and both branches
-have teeth for a published edition:
+**The editor's choice, 2026-12-30.** MERIT Hydro is offered under CC BY-NC 4.0 *or* ODbL 1.0,
+and this edition takes the second: the first would forbid commercial use to anyone who copies
+the shapes, where the rest of what the edition adds is free to all who credit it.
 
     Yamazaki, D., Ikeshima, D., Sosa, J., Bates, P. D., Allen, G. H., &
     Pavelsky, T. M. (2019). MERIT Hydro: A high-resolution global hydrography
     map based on latest topography datasets. Water Resources Research, 55,
     5053–5073. https://doi.org/10.1029/2019WR024873
 
-- **CC BY-NC 4.0** forbids commercial use. This edition is not commercial, but
-  the licence travels with the shapes to anyone who clones the repository.
-- **ODbL 1.0** is share-alike on the *database*: a derivative database must be
-  offered under ODbL, and `edition/geo/watershed/` is a derivative database.
-  A rendered map is a "Produced Work" and needs only the notice.
+What follows from it:
+
+- **`edition/geo/watershed/` is a derivative database, so it is offered under ODbL 1.0**
+  (https://opendatacommons.org/licenses/odbl/1-0/), and not under the CC BY of the rest of the
+  edition. Whoever passes on a changed copy of it does so under ODbL too.
+- A map drawn from it is a "Produced Work" and owes only the notice, which each book's header
+  gives and the site shows under its sources.
 
 HydroSHEDS states no single licence — "all data products come with specific
 license terms, specified on the product pages and technical documentation" —
 and asks for `Source: [page title], [url] downloaded on [date] © HydroSHEDS`.
-
-**So this row is unfinished, and it is the only place in this repository where
-the obligation is heavier than the content.** Three things want deciding, by a
-human, before the atlas is published anywhere but a loopback port: which of the
-two MERIT branches this edition takes; whether `edition/geo/watershed/` therefore
-has to carry ODbL rather than the corpus's CC BY; and whether the basins should
-be re-derived from a single, plainly-licensed source instead. Nothing here is
-blocked in the meantime — the server is loopback and the repository is not a
-distribution — but a rights statement that quietly said "CC BY" over these
-files would be a claim this project has no basis for.
 
 ### Natural Earth
 
@@ -321,8 +314,8 @@ maritime gazetteer is very nearly all **C-8**.
 
 The second of the two cross-references behind every hand-located point: 36
 entity records name it. **Whether that extraction is substantial enough to
-engage ODbL's share-alike term is unsettled**, and it is the same question the
-watersheds raise from the other branch of the same licence. Not answered here.
+engage ODbL's share-alike term is unsettled**. The river basins are under it by the
+editor's choice; for these points nobody has decided. Not answered here.
 
     Wikidata — https://www.wikidata.org/  ·  CC0 1.0, no attribution required
 
