@@ -425,6 +425,36 @@ def test_a_picture_keeps_its_room_before_it_arrives(tmp_path):
     crops = tmp_path / "scans" / "fig-crops"
     crops.mkdir(parents=True)
     Image.new("L", (30, 20)).save(crops / "chukchi-1-086-001.png")
-    got = stores.crop("1-086", "fig_1-086_001", tmp_path, "/edition")
-    assert got == {"url": "/edition/fig/1-086/001.png", "size": (30, 20)}
-    assert stores.crop("1-086", "fig_1-086_002", tmp_path, "/edition")["size"] is None
+    got = stores.crop("1-086", "fig_1-086_001", tmp_path, "/edition", {"n": "2"})
+    assert got == {"url": "/edition/fig/1-086/001.png", "size": (30, 20), "alt": "Figure 2"}
+    assert stores.crop("1-086", "fig_1-086_002", tmp_path, "/edition", {"n": "2"})["size"] is None
+
+
+# -- what a picture is said to show --------------------------------------------
+
+def _alts(html: str) -> list[tuple[str, str]]:
+    from lxml import html as H
+    return [(i.get("alt"), i.get("data-name")) for i in H.fromstring(html).iter("img")]
+
+
+def test_a_described_picture_says_so_and_another_its_caption(tmp_path):
+    from harness.tests.test_generate import ruled
+    from harness.web import stores
+    f = {"n": "2", "caption": "Fig. 2. Boats."}
+    crop = lambda key, f=f: stores.crop("1-086", f"fig_1-086_{key}", tmp_path, "/edition", f)
+    assert crop("001")["alt"] == "Fig. 2. Boats."
+    assert crop("001", {"n": "2", "caption": ""})["alt"] == "Figure 2"
+    assert crop("001", {"n": None, "caption": ""})["alt"] == "Figure"
+    ruled(tmp_path, "picture_text", 'fig:chukchi-1-086/001 | A "bow" & <arrow>. | ',
+          "fig:chukchi-1-086/003 | A tree. | A tree of five names.")
+    assert [crop(k)["alt"] for k in ("001", "002", "003")] == [
+        'A "bow" & <arrow>.', "Fig. 2. Boats.", "A tree of five names."]
+    # The row is changed: nothing is served from before it.
+    ruled(tmp_path, "picture_text", "fig:chukchi-1-086/001 | A bow. | ")
+    assert crop("001")["alt"] == "A bow."
+
+
+def test_the_description_reaches_the_page_whole_and_the_lightbox_keeps_the_name():
+    row = _fig_row()
+    row["crops"][0]["alt"] = 'A "bow" & <arrow>, the man\'s.'
+    assert _alts(_served(_rendered(), [row])) == [('A "bow" & <arrow>, the man\'s.', "Figure 2")]

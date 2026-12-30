@@ -56,6 +56,8 @@ class Shown:
     picture: str = ""
     words: Sequence[str] = ()
     turn: int = 0
+    #: What a picture shows, for a reader who cannot see it.
+    alt: str = ""
 
 
 Runs = list[list]
@@ -239,7 +241,7 @@ def _shown(ref: str, text: Text, one: Shown, x, y, scale: float) -> dict:
     turn = {"turn": -one.turn}
     if one.picture:
         return _round(x=x0, y=y0, w=w, h=h) | turn | {
-            "picture": one.picture, "alt": " ".join(one.words)}
+            "picture": one.picture, "alt": one.alt or " ".join(one.words)}
     # The box is drawn close round the ink, and a caption of one line may need a little more.
     more = 3 if len(one.words) == 1 else 0
     return _round(x=x0 - more, y=y0, w=w + 2 * more, h=h) | turn | {

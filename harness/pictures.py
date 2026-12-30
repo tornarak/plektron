@@ -28,7 +28,7 @@ looked at it. An `image:` line in the entity file is an editor's choice and over
 **The ledger is keyed by Wikidata and by Commons, never by entity id**, which `entity
 rename` changes and a QID or a file title survives.
 
-Imports only `layout` and a leaf at the top, to stay out of any import cycle: the stores'
+Imports only `layout` and leaves at the top, to stay out of any import cycle: the stores'
 checks and the card all read it.
 """
 from __future__ import annotations
@@ -39,6 +39,7 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import quote
 
+from . import picture_text
 from .layout import PROJECT_JSON, shared, site_base, stem, workspace_texts
 from .picture_names import FIELDS, KINDS, problems, record, split
 
@@ -252,9 +253,11 @@ def at(pic: dict | None, root: Path, served: str, widths: tuple[int, int],
     """`resolve`'s answer with its addresses and what is said of it filled in: `thumb` and
     `full`, one served here as `SERVED-WIDTH.jpg` at the two `widths`; for a figure or a
     leaf its `page`, where the book shows it, and the book's caption; and `credit`, what
-    the link to `page` says. `base` is the served text's own."""
+    the link to `page` says; and `alt`, what it shows, blank where nobody has said. `base` is the served text's own."""
     if pic is None:
         return None
+    said = picture_text.said(root).get(pic["image"])
+    pic = pic | {"alt": said.full if said else ""}
     if not pic.get("local"):
         return pic | {"credit": "Wikimedia Commons", "artist": author(pic["artist"])}
     out = pic | {"thumb": f"{served}-{widths[0]}.jpg", "full": f"{served}-{widths[1]}.jpg",

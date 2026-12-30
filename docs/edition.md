@@ -2483,6 +2483,13 @@ one, and stands upright by the turn its box records, which no record repeats. `e
 and `annotation check` refuse a figure no box is drawn for; `site build` refuses a cover with
 no picture behind it. `harness/pictures.py` is the whole of it.
 
+**What a picture shows, for a reader who cannot see it, is `rulings/picture_text`'s**
+(`docs/apparatus.md`), by the same name, and is the `alt` wherever the picture stands. With no
+row a figure says its caption and an entry's picture the entry's name. **It is never set on the
+page**: the lightbox shows the caption, or for a figure with none its `data-name`, "Figure 3". A
+card that a reference opens has the figure's label there still, over its caption. An entry's map
+says what it is and what that is in, by rule (`entities.map_text`).
+
 ### Pictures from Commons: `tools/entity_images.py`
 
 A `taxon:`, `person:`, `people:`, `place:`, `land:`, `water:`, `river:` or `sky:` entry that

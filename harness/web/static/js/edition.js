@@ -846,7 +846,7 @@ function paintLightbox() {
     const it = lb_items[lb_i];
     lightbox_img.referrerPolicy = it.referrer || '';
     lightbox_img.src = it.src;
-    lightbox_img.alt = it.caption || '';
+    lightbox_img.alt = it.alt || it.caption || '';
     /* A leaf delivered as a Mixed Raster pair is *one* picture in two files, and must
        never be shown as one layer: the map without its names, or without its ethnic
        areas, still looks like the map. `edition_ui.leaf_layers` refuses a half pair on
@@ -936,7 +936,8 @@ function captionOf(img) {
         const both = [h, m].filter(Boolean).join(' — ');
         if (both) return both;
     }
-    return img.alt?.trim() || '';
+    // What a picture shows is read out and never shown, so its name goes first.
+    return (img.dataset.name || img.alt || '').trim();
 }
 
 /* Every picture the one clicked belongs with, in page order: a card's, a plate block's,
@@ -976,6 +977,7 @@ function lbItems(imgs) {
                page, where the licence is stated. */
             full: i.closest('a.pic')?.href || null,
             caption: captionOf(i),
+            alt: i.alt,
             /* The card hotlinks without a referrer, and so does this. */
             referrer: i.referrerPolicy || '',
         };

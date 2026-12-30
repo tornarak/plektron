@@ -151,13 +151,14 @@ def test_an_entity_previews_its_map_else_its_picture_else_nothing(repo, monkeypa
     from harness.web import edition
     root = repo / ONE
     rec = {"id": "place:x", "canonical": "X", "class": "place", "image": "none",
-           "links": []}
-    monkeypatch.setattr(edition.stores, "load", lambda _r: {"place:x": rec})
+           "links": [], "within": "land:y", "part_of": ""}
+    land = {"id": "land:y", "canonical": "Y", "class": "land", "within": "", "part_of": ""}
+    monkeypatch.setattr(edition.stores, "load", lambda _r: {"place:x": rec, "land:y": land})
     monkeypatch.setattr(edition.stores, "map_svgs", lambda _r: {})
     assert edition._entity_preview(root, rec) is None
     monkeypatch.setattr(edition.stores, "map_svgs", lambda _r: {"place:x": "<svg/>"})
     assert edition._entity_preview(root, rec) == {"src": "/map/place/x.png",
-                                                 "alt": "X, on the map"}
+                                                 "alt": "X, within Y"}
 
     def missing(_r):
         raise edition.mapshots.Unavailable("no node")

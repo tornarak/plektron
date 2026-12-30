@@ -9,6 +9,7 @@
    The empty `doc-pagebreak` (DPUB-ARIA), labelled with the folio, is what an EPUB page
    list points at and a screen reader announces. Its own element, because the role is a
    separator and may not hold links; only where a folio is known. #}
+{% import "edition/_figure.html" as figure %}
 {% macro leafmark(l) -%}
 <span class='leaf-at'>{% if l.folio %}<span role='doc-pagebreak' id='{{ l.folio_anchor }}'
    aria-label='{{ l.folio }}'></span>{% endif
@@ -71,8 +72,7 @@
   <figure class='figure plate'>
     <div class='figure-plates'>
     {% for c in p.crops %}
-      <a class='pic' href='{{ c.url }}' target='_blank' rel='noopener'><img src='{{ c.url }}' loading='lazy'{% if c.size %} width='{{ c.size[0] }}' height='{{ c.size[1] }}'{% endif %}
-       alt='{% if p.n %}Figure {{ p.n }}{% else %}Figure{% endif %}'></a>
+      {{ figure.crop(c, p.n) }}
     {% endfor %}
     </div>
     {% if p.caption %}<figcaption>{{ p.caption|safe }}</figcaption>{% endif %}

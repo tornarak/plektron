@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pymupdf
 
-from .. import figures, layout, lines, readings, tei_book, tei_english, translation
+from .. import figures, layout, lines, picture_text, readings, tei_book, tei_english, translation
 from ..epub import package, xhtml
 from ..epub.make import address, modified, pictures
 from ..lines import raster_path
@@ -71,6 +71,7 @@ def _shown(ref: str, root: Path, tmp: Path, pool: Executor) -> list[tuple[Shown,
     boxes = {z["id"]: (z["hpos"], z["vpos"], z["width"], z["height"])
              for z in figures.page_zones(ref, root)}
     captions = figures.readings_for(ref, root)
+    described = picture_text.said(root)
     out = []
     for fig in figures.figure_boxes(ref, root):
         for zone in fig["zone_ids"]:
@@ -81,7 +82,8 @@ def _shown(ref: str, root: Path, tmp: Path, pool: Executor) -> list[tuple[Shown,
                                  "(`views build fig-crops`)")
             turn = turns.get(zone) or 0
             across, down = boxes[zone][2:][::-1 if turn in (90, 270) else 1]
-            out.append((Shown(boxes[zone], turn=turn),
+            said = described.get(picture_text.figure(root, ref, key))
+            out.append((Shown(boxes[zone], turn=turn, alt=said.full if said else fig["caption"]),
                         pool.submit(light, path, tmp / "crops", across, down)))
         # As printed: `figure_boxes` gives a caption with its misprints put right.
         caption = captions.get(figures.zone_suffix(fig["caption_zone"]), {})

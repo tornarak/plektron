@@ -27,6 +27,7 @@ from .. import (
     geo,
     lookup,
     page_names,
+    picture_text,
     pictures,
     tei_html,
 )
@@ -555,8 +556,9 @@ def _png_size(path: str, _mtime: int) -> tuple[int, int] | None:
         if head[:4] == b"\x89PNG" else None
 
 
-def crop(ref: str, zone: str, root: Path, base: str) -> dict:
-    """One cut-out picture: its address, and the size a page keeps for it. Without one the
+def crop(ref: str, zone: str, root: Path, base: str, fig: dict) -> dict:
+    """One cut-out picture of `fig`: its address, what it shows for a reader who cannot see it,
+    or its caption where nobody has said, and the size a page keeps for it. Without one the
     page grows as each arrives, and a link into it no longer stands where it led."""
     key = figures.zone_suffix(zone)
     path = figures.crop_source(ref, key, Path(root))[0]
@@ -564,7 +566,10 @@ def crop(ref: str, zone: str, root: Path, base: str) -> dict:
         size = _png_size(str(path), path.stat().st_mtime_ns)
     except OSError:                             # not cut yet: the route says so
         size = None
-    return {"url": f"{base}/fig/{ref}/{key}.png", "size": size}
+    said = picture_text.said(root).get(picture_text.figure(root, ref, key))
+    name = f"Figure {fig['n']}" if fig.get("n") else "Figure"
+    return {"url": f"{base}/fig/{ref}/{key}.png", "size": size,
+            "alt": said.full if said else fig.get("caption") or name}
 
 
 def captions_html(ref: str, root: Path, base: str) -> dict[str, str]:
@@ -641,6 +646,7 @@ def _joined_key(root: Path) -> bytes:
         _entity_key(root), _meanings_key(root), _native_key(root),
         _keyed(root, ANNDIR, _annotation_files(root)),
         _ruled(root, "figure_number", "reference_here", "editorial_note"),
+        *(_ruled(t, "picture_text") for t in workspace_texts(root)),
         stamp(_translation_files(root)),
         stamp([Path(root) / CORPUS_HEADER, *_runs_files(root),
                # Another book's too: an entry may show one of its figures.

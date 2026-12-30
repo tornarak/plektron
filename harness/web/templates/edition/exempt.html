@@ -18,6 +18,7 @@
 {% endmacro %}
 
 {% import "edition/_chapter.html" as pieces %}
+{% import "edition/_figure.html" as figure %}
 {% block main %}
 {% include "edition/_sidebar.html" %}
 {# Wider than the reading measure: a page to look at rather than read. #}
@@ -39,8 +40,7 @@
        takes a plain click on `a.pic` to the lightbox. #}
     <div class='figure-plates'>
     {% for c in p.crops %}
-      <a class='pic' href='{{ c.url }}' target='_blank' rel='noopener'><img src='{{ c.url }}' loading='lazy'{% if c.size %} width='{{ c.size[0] }}' height='{{ c.size[1] }}'{% endif %}
-       alt='{% if p.n %}Figure {{ p.n }}{% else %}Figure{% endif %}'></a>
+      {{ figure.crop(c, p.n) }}
     {% endfor %}
     </div>
     {% if p.caption %}<figcaption>{{ p.caption|safe }}</figcaption>{% endif %}

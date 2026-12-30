@@ -522,7 +522,7 @@ def preview(root: Path, toc_id: str = "") -> dict | None:
     """A view's link-preview picture for `meta.head`: the chapter's, else the text's."""
     for tid in ((toc_id, "") if toc_id else ("",)):
         if pic := declared(root, "", tid):
-            return {"src": pic["full"], "alt": pic["caption"]}
+            return {"src": pic["full"], "alt": pic["alt"] or pic["caption"]}
     return None
 
 
@@ -595,7 +595,7 @@ def _entity_preview(root: Path, rec: dict | None) -> dict | None:
     if got := map_preview(root, rec["id"]):
         return got
     pic = _picture(root, rec, "")
-    return {"src": pic["full"], "alt": rec["canonical"]} if pic else None
+    return {"src": pic["full"], "alt": pic["alt"] or rec["canonical"]} if pic else None
 
 
 def map_preview(root: Path, ident: str) -> dict | None:
@@ -607,7 +607,7 @@ def map_preview(root: Path, ident: str) -> dict | None:
     except mapshots.Unavailable:
         return None
     return {"src": f"/{addresses.map_preview(ident)}",
-            "alt": f"{stores.load(root)[ident]['canonical']}, on the map"} if drawn else None
+            "alt": entities.map_text(ident, stores.load(root))} if drawn else None
 
 
 @router.get("/map/{cls}/{slug}.png")
@@ -664,7 +664,7 @@ def _figures(ref: str, root, doc: dict, base: str = ui.BASE) -> list[dict]:
         parts = {p["zone_id"]: p for p in f.get("parts") or []}
         figs.append({
             "i": r["i"], "n": r["n"], "why": "",
-            "crops": [stores.crop(ref, z, root, base)
+            "crops": [stores.crop(ref, z, root, base, f)
                       | {"width": (parts.get(z) or f).get("width_frac", 1.0)}
                       for z in f["zone_ids"]],
             "side": f.get("side", "full"),
@@ -768,7 +768,7 @@ def _plates(ref: str, root, base: str = ui.BASE) -> list[dict]:
         "n": f["n"],
         "caption": marked.get(F.zone_suffix(f["caption_zone"]), "")
                    if f["caption_zone"] else "",
-        "crops": [stores.crop(ref, z, root, base) for z in f["zone_ids"]],
+        "crops": [stores.crop(ref, z, root, base, f) for z in f["zone_ids"]],
     } for f in F.in_printed_order(figs)]
 
 

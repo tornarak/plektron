@@ -9,6 +9,14 @@
 
    Nothing in this file is marked safe except `body`, which is `tei_html`'s own output. #}
 
+{# One cut-out picture, in an anchor to its file, which `edition.js` opens in the lightbox. Its
+   `alt` is what it shows; `data-name` is what the lightbox calls one that has no caption. #}
+{% macro crop(c, n, style='') -%}
+{%- set name = 'Figure ' ~ n if n else 'Figure' -%}
+<a class='pic' href='{{ c.url }}' target='_blank' rel='noopener'><img src='{{ c.url }}' loading='lazy'{% if c.size %} width='{{ c.size[0] }}' height='{{ c.size[1] }}'{% endif %}
+ alt='{{ (c.alt or name) | e }}' data-name='{{ name }}'{% if style %} style='{{ style }}'{% endif %}></a>
+{%- endmacro %}
+
 {# The opening tag and the pictures under it, in place of the bare
    `<figure class="figure" data-figure=… data-i=…>` the renderer wrote; `n` and `i` come
    off that tag and not out of the record. A figure can have several pictures under its
@@ -37,10 +45,7 @@
 {# Each picture at its own width, or the group's would stretch the narrow ones. `block`
    is the block's share of the measure, so a part's share of the *block* is the ratio of
    the two. #}
-<a class='pic' href='{{ c.url }}' target='_blank' rel='noopener'><img src='{{ c.url }}' loading='lazy'{% if c.size %} width='{{ c.size[0] }}' height='{{ c.size[1] }}'{% endif %}
- alt='{% if f.n %}Figure {{ f.n }}{% else %}Figure{% endif %}'
- {%- if block > 0 and c.width < block %}
- style='width:{{ ((c.width / block) * 100) | round | int }}%'{% endif %}></a>
+{{ crop(c, f.n, 'width:%d%%' % (((c.width / block) * 100) | round | int) if block > 0 and c.width < block else '') }}
 {%- endfor %}
 </div>
 {%- endif %}

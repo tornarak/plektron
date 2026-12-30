@@ -330,3 +330,29 @@ def test_a_run_of_words_in_capitals_is_in_small_ones():
     runs = _materials("<p>Сеи ЕЯ ИМПЕРАТОРСКАГО указъ XVII ВѢКА А Я ЧЕСТВА</p>",
                       "Сеи ЕЯ ИМПЕРАТОРСКАГО указъ XVII ВѢКА А Я ЧЕСТВА")[0]
     assert _faced(runs, "sc") == ["я", "мператорскаго", "ества"]
+
+
+def test_a_picture_says_what_it_shows():
+    one, = _leaf("x", _recs("x"), shown=[Shown((400, 900, 1000, 500), "a.png", alt="A sledge.")]
+                 )["shown"]
+    assert one["alt"] == "A sledge."
+
+
+def test_a_leafs_picture_has_its_description_else_its_caption(tmp_path, monkeypatch):
+    from harness.pdf import make
+    from harness.tests.test_generate import ruled
+    fig = {"caption": "Fig. 2. Boats.", "caption_zone": "", "zone_ids": ["fig_x_001", "fig_x_002"],
+           "key": "001"}
+    crop = tmp_path / "a.png"
+    crop.write_bytes(b"")
+    for name, got in (("turns", {}), ("page_zones", [
+            {"id": z, "hpos": 0, "vpos": 0, "width": 9, "height": 9} for z in fig["zone_ids"]]),
+                      ("readings_for", {}), ("figure_boxes", [fig]), ("crop_source", (crop, ""))):
+        monkeypatch.setattr(make.figures, name, lambda *_, got=got: got)
+    monkeypatch.setattr(make.readings, "fig_source", lambda *_: (crop, ""))
+    ruled(tmp_path, "picture_text", "fig:chukchi-1-086/001 | A tree. | A tree of five names.")
+
+    class Pool:
+        submit = staticmethod(lambda *_: None)
+    assert [s.alt for s, _ in make._shown("1-086", tmp_path, tmp_path, Pool)] == [
+        "A tree of five names.", "Fig. 2. Boats."]

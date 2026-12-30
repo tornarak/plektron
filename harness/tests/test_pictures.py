@@ -205,6 +205,17 @@ def test_the_picture_links_its_file_page_and_carries_the_lightbox_size(tmp_path)
     assert "class='pic'" in head and f"href='{_row()['page']}'" in head
 
 
+def test_an_entrys_picture_says_what_it_shows_else_the_entrys_name(tmp_path):
+    from harness.tests.test_generate import ruled
+    entry(tmp_path, "taxon:wolf", canonical="Wolf", extra="- link: wikidata:Q1\n")
+    _ledger(tmp_path, {"Q1": "W.jpg"}, {"W.jpg": _row()})
+    alt = lambda: _client(tmp_path).get("/edition/partial/entity/taxon/wolf").text.split(
+        "<figure class='entity-img'>")[1].split("alt='")[1].split("'")[0]
+    assert alt() == "Wolf"
+    ruled(tmp_path, "picture_text", "commons:W.jpg | A grey wolf lying down. | ")
+    assert alt() == "A grey wolf lying down."
+
+
 def test_an_editors_pick_does_not_say_via_wikidata(tmp_path):
     entry(tmp_path, "taxon:wolf", extra="- image: commons:W.jpg\n")
     _ledger(tmp_path, {}, {"W.jpg": _row()})
