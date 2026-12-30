@@ -770,7 +770,7 @@ def _made(name: str, root: Path) -> dict:
     if wrong:
         raise ValueError(f"{p} was changed by hand where the readings now say otherwise: "
                          f"{'; '.join(wrong)}. Put the one or the other right")
-    return out
+    return {k: out[k] for k in dict.fromkeys((*new, *out)) if k in out}    # in one order always
 
 
 def _served(name: str, root: Path) -> tuple[dict | None, str]:

@@ -650,3 +650,14 @@ def test_two_front_pages_of_one_title(root):
 def test_a_list_nobody_has_read_is_not_sound(root, capsys):
     assert main(["apparatus", "check", "contents", "--root", str(root)]) == 1
     assert "not been read" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("name,es,f", [
+    ("contents", None, "toc.json"), ("illustrations", [picture("1")], "loi.json"),
+    ("works", [work("Ann Hall", "1870")], "authorities.json")])
+def test_accepting_twice_changes_nothing(root, name, es, f):
+    two(root, es, name=name, refs=REFS if es is None else ["1-011"])
+    A.accept(name, root, commit=True)
+    was = (root / "edition" / f).read_bytes()
+    A.accept(name, root, commit=True)
+    assert (root / "edition" / f).read_bytes() == was

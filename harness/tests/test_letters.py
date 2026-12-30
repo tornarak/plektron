@@ -317,3 +317,14 @@ def test_a_dozen_new_letters_all_find_a_key(root):  # noqa: F811
     assert accept(root) == 0
     t = marks.handle_table(root).tokens
     assert len({t[e["printed"]] for e in new}) == 12
+
+
+def test_accepting_the_letters_twice_changes_nothing(root):  # noqa: F811
+    read(root, ASPIRATE, VELAR)
+    rule(root, "1")
+    rule(root, "2")
+    files = [root / "edition/alphabet.json", root / "config/keying.json", root / "config/handle.json"]
+    accept(root)
+    was = [f.read_bytes() for f in files]
+    accept(root)
+    assert [f.read_bytes() for f in files] == was

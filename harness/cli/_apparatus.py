@@ -66,7 +66,7 @@ def register(cli):
                "its leaves as one document where they are all apparatus. An open question "
                "holds nothing. Report by default. Exit 1 without two sound readings, or over "
                "a store that is the editor's"
-               "\n\nLIST: contents, illustrations or works.")
+               "\n\nLIST: contents, illustrations, works or alphabet.")
     arg(p, "list", metavar="LIST", type=LIST)
     opt(p, "--commit", is_flag=True, help="write it; report otherwise")
 
@@ -101,7 +101,7 @@ def register(cli):
     p = action(g, "approve", run_approve, section="Reading a list",
                help="the editor's yes to a whole list: it is a model's no longer. Exit 1 "
                "while anything is asked"
-               "\n\nLIST: contents, illustrations or works.")
+               "\n\nLIST: contents, illustrations, works or alphabet.")
     arg(p, "list", metavar="LIST", type=LIST)
     opt(p, "--commit", is_flag=True, help="write it; report otherwise")
 
