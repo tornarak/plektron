@@ -90,6 +90,16 @@ def _slug(root: Path) -> str:
     return re.sub(r"[/_]", "-", str(project(root)))
 
 
+def _outputs(d: Path) -> list[Path]:
+    """The `*.output` files of a task directory whose transcript is still there. The links
+    outlive what they point at: Claude Code clears old transcripts and leaves them."""
+    return [f for f in d.glob("*.output") if f.exists()]
+
+
+def _newest(d: Path) -> float:
+    return max((f.stat().st_mtime for f in _outputs(d)), default=0)
+
+
 def find_tasks(root: Path, tasks: Path | None = None) -> list[Path]:
     """Every task-transcript directory for `root`'s project, newest last.
 
@@ -100,7 +110,7 @@ def find_tasks(root: Path, tasks: Path | None = None) -> list[Path]:
         if not tasks.is_dir():
             raise FileNotFoundError(f"no such directory: {tasks}")
         return [tasks]
-    cands = [(max((f.stat().st_mtime for f in d.glob("*.output")), default=0), d)
+    cands = [(_newest(d), d)
              for d in Path("/tmp").glob(f"claude-*/{_slug(root)}/*/tasks")]
     live = sorted((m, d) for m, d in cands if m)
     if not live:
@@ -165,7 +175,9 @@ def _read(path: Path) -> tuple[list[dict], dict]:
     by_id: dict[str, dict] = {}
     order: list[str] = []
     meta: dict = {"pre": []}
-    with path.open() as fh:
+    # A shell command's output lies beside the transcripts, and may be cut inside a letter:
+    # it holds no request, and must not stop the report.
+    with path.open(encoding="utf-8", errors="replace") as fh:
         for line in fh:
             # Three fields are worth parsing a line for: the usage block, a user turn,
             # and a tool result. `"role":"user"` matches only while the runtime writes
@@ -335,7 +347,16 @@ def _transcripts(d: Path) -> list[Path]:
     `subagents/agent-<id>.jsonl`; a Workflow run leaves only the latter, under
     `subagents/workflows/<run>/`, with no link in `tasks/`. Same bytes, one parser.
     """
-    return sorted([*d.glob("*.output"), *d.glob("agent-*.jsonl")])
+    return sorted([*_outputs(d), *d.glob("agent-*.jsonl")])
+
+
+def gone(dirs: list[Path], agents: list[dict], session: str | None = None) -> int:
+    """How many agents in scope have lost their transcript, so that a total never passes for
+    the whole. Under a session, those of its own directory, which is named by its id."""
+    ours = {a["sid"] for a in agents}
+    return sum(not f.exists() for d in dirs
+               if session is None or d.parent.name.startswith(session) or d.parent.name in ours
+               for f in d.glob("*.output"))
 
 
 def _ident(path: Path) -> str:
@@ -478,12 +499,12 @@ def elsewhere(root: Path, dirs: list[Path], tasks: Path | None = None,
     for d in find_tasks(root, None):
         if d.resolve() in scoped:
             continue
-        age = now - max((f.stat().st_mtime for f in d.glob("*.output")), default=0)
+        age = now - _newest(d)
         if age <= window:
             # `d.parent.name` is the session id, which is exactly what
             # `--session` matches on by prefix.
             out.append({"session": d.parent.name[:8], "quiet_for_s": int(age),
-                        "agents": len(list(d.glob("*.output")))})
+                        "agents": len(_outputs(d))})
     return sorted(out, key=lambda r: r["quiet_for_s"])
 
 
@@ -495,13 +516,17 @@ def find_transcripts(root: Path, idents: list[str],
     matches nothing raises: a typo must not read as an agent that never ran.
     """
     found: dict[str, Path] = {}
-    for d in find_tasks(root, tasks):
+    dirs = find_tasks(root, tasks)
+    for d in dirs:
         for f in _transcripts(d):
             for ident in idents:
                 if _ident(f).startswith(ident):
                     found[_ident(f)] = f
     if missing := [i for i in idents
                    if not any(s.startswith(i) for s in found)]:
+        if lost := [i for i in missing if any(f.is_symlink() for d in dirs
+                                              for f in d.glob(f"{i}*.output"))]:
+            raise ValueError(f"{', '.join(lost)} ran, and its transcript has been cleaned away")
         raise ValueError(f"no transcript for {', '.join(missing)} — "
                          "`agents usage` lists the ids this project has")
     return [found[k] for k in sorted(found)]

@@ -20,6 +20,7 @@ from ..usage import (
     cost,
     elsewhere,
     find_transcripts,
+    gone,
     in_cohort,
     preamble,
     project,
@@ -130,7 +131,8 @@ def run_usage(a) -> int:
              "session": ", ".join(named) or "—",
              "sessions": len(named),
              "types": ", ".join(sorted({x["type"] for x in agents if x["type"]})) or "—",
-             "agents": len(agents)}], name="scope")
+             "agents": len(agents),
+             "gone": gone(dirs, agents, a.session)}], name="scope")
     if others := elsewhere(a.root, dirs, Path(a.tasks) if a.tasks else None):
         out(a, others, name="also_dispatching", heading=True)
     out(a, rows(agents), name="agents", heading=True)

@@ -735,3 +735,48 @@ def test_a_session_that_gains_its_slug_midway_is_one_session(tmp_path):
     assert {a["session"] for a in agents} == {"noble-popping-gray"}
     _, by_slug = usage.batch(tmp_path, tmp_path, session="noble")
     assert len(by_slug) == 2
+
+
+# --- a transcript its session has lost ----------------------------------------
+
+def _dead(d, name: str) -> None:
+    """A link in `tasks/` whose transcript has been cleaned away."""
+    (d / f"{name}.output").symlink_to(d / "cleaned" / f"agent-{name}.jsonl")
+
+
+def test_a_dead_link_does_not_stop_the_report(tmp_path):
+    _transcript(tmp_path, "alive", [(0, 100)])
+    _dead(tmp_path, "lost")
+    dirs, agents = usage.batch(tmp_path, tmp_path)
+    assert len(agents) == 1
+    assert usage.gone(dirs, agents) == 1                 # and it is counted, not hidden
+    assert usage.gone(dirs, agents, session="another") == 0
+
+
+def test_a_session_whose_every_transcript_is_gone_is_not_the_newest(tmp_path, monkeypatch):
+    root = tmp_path / "p"
+    (root / ".git").mkdir(parents=True)
+    old, new = (tmp_path / "tmp/claude-1" / _slug(root) / s / "tasks" for s in ("old", "new"))
+    for d in (old, new):
+        d.mkdir(parents=True)
+    _transcript(old, "alive", [(0, 100)])
+    _dead(new, "lost")
+    real = usage.Path
+    monkeypatch.setattr(usage, "Path", lambda *a: real(tmp_path / "tmp") if a == ("/tmp",)
+                        else real(*a))
+    assert usage.find_tasks(root) == [old]
+    assert usage.elsewhere(root, []) == [] or usage.elsewhere(root, [])[0]["agents"] == 1
+
+
+def test_a_lost_agent_asked_for_by_name_says_so(tmp_path):
+    _transcript(tmp_path, "alive", [(0, 100)])
+    _dead(tmp_path, "lost")
+    with pytest.raises(ValueError, match="lost.*cleaned away"):
+        find_transcripts(tmp_path, ["lost"], tmp_path)
+
+
+def test_a_shells_output_beside_the_transcripts_is_passed_over(tmp_path):
+    """A background command's output lies in the same directory, and may be cut mid-letter."""
+    _transcript(tmp_path, "alive", [(0, 100)])
+    (tmp_path / "shell.output").write_bytes("Наволок".encode()[:-1] + b"\n{\"type\": 1}\n")
+    assert len(usage.batch(tmp_path, tmp_path)[1]) == 1
