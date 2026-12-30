@@ -42,7 +42,7 @@ MARK_TABLES = ("mark_license", "orthographic_bases")
 #: scripts are never Tier-1, and the prose alphabet a token's notation is measured
 #: against. Keyed by name or by ISO 15924 code, from the closed sets below.
 RULE_TABLES = ("detectors", "tier2_scripts", "prose_alphabet", "folds",
-               "script_folds", "numeral_folds")
+               "script_folds", "numeral_folds", "part_initial")
 TABLES = CHAR_TABLES + SEQ_TABLES + MARK_TABLES + RULE_TABLES
 
 #: The Roman numeral letters, Unicode's Latin: a fact, not a ruling.
@@ -103,6 +103,9 @@ class Rules:
     #: `{letter: roman}` — the other scripts' lookalikes of a Roman numeral letter.
     #: A word that is all numeral letters once folded is a numeral, keyed Latin.
     numeral_folds: dict[str, str] = field(default_factory=dict)
+    #: `{letter: why}` — a letter a native word has only at its start, or at the start of a
+    #: part after a hyphen. Anywhere else is a question (`misplaced`), never a correction.
+    part_initial: dict[str, str] = field(default_factory=dict)
     #: `{key path: tier}` — which layer set each leaf. For reports, never logic.
     origin: dict = field(default_factory=dict, compare=False, repr=False)
 
@@ -111,6 +114,11 @@ class Rules:
         if detector not in DETECTORS:
             raise KeyError(detector)
         return detector in self.detectors
+
+    def misplaced(self, word: str) -> list[str]:
+        """Why each letter of `part_initial` that stands inside a part of `word` is odd."""
+        return [why for c, why in self.part_initial.items()
+                if any(c in part.lower()[1:] for part in word.strip().split("-"))]
 
     def tier2(self, token: str) -> bool:
         """Is `token` in a script this text never transcribes as Tier-1?
@@ -340,6 +348,10 @@ def _check(merged: dict, origin: dict, why: dict, where: str) -> None:
             raise KeyingError(f"{where}: numeral_folds[{src!r}] = {dst!r}; a fold maps "
                               f"one non-Latin letter to a Roman numeral letter "
                               f"({''.join(sorted(ROMAN))})")
+    for c, said in merged["part_initial"].items():
+        if not (len(c) == 1 and c.isalpha() and c == c.lower() and str(said).strip()):
+            raise KeyingError(f"{where}: part_initial[{c!r}] = {said!r}; it is one small "
+                              "letter, and what is wrong where it stands inside a word")
     for m, bases in merged["orthographic_bases"].items():
         lic = merged["mark_license"].get(m)
         if lic is not None and not set(bases) <= set(lic):
@@ -416,6 +428,7 @@ def _rules(root: str, _stamp: tuple, own: bool) -> Rules:
         script_folds={k: {"pairs": dict(v["pairs"]), "keep": v["keep"]}
                       for k, v in merged["script_folds"].items()},
         numeral_folds=dict(merged["numeral_folds"]),
+        part_initial=dict(merged["part_initial"]),
         origin=dict(origin),
     )
 

@@ -736,7 +736,9 @@ as. Each side is a letter, or a letter and its marks, in NFD, so `ď` (d + U+030
 folds to one `ð`. The 1900 text's, each with its capital: `қ`→`ӄ`, `ң`→`ӈ`,
 `ә`→`э`, the palochka `ӏ`→`l`, `ď`→`ð`, `ę`→`є` and Latin `ä`→Cyrillic `ӓ`. Two more fold by
 context: `script_folds` turns a Latin letter inside a Cyrillic word into the Cyrillic one of its
-shape, all but `l` and `w`, and `numeral_folds` sets the `І` and `Х` of a Roman numeral in Latin.
+shape, all but `l` and `w`, and `numeral_folds` sets the `І` and `Х` of a Roman numeral in Latin. `part_initial` names a letter
+a native word has only at its start or after a hyphen (ъ); `tei validate` lists one standing
+anywhere else, unless it is the print's in a corrected misprint.
 Each fold is an identity, so only the editor's ruling may add one. It takes the longest key
 first, and it never chains or lands on a lookalike trap. It is applied wherever text enters
 a store: `lines import` (and its producer records the folds), `reading witness` for

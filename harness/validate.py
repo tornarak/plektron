@@ -1404,6 +1404,9 @@ def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
                     r.worklist.append(
                         f"[{lang}] <{etree.QName(el).localname}> "
                         f"{rules.lookalike_greps[ch_]} in {own_text.strip()[:40]!r}")
+            if next(el.iterancestors(f"{{{TEI_NS}}}sic"), None) is None:
+                r.worklist += [f"[{lang}] {why} in {own_text.strip()[:40]!r}"
+                               for why in rules.misplaced(own_text) if not as_ruled]
             for seq, msg in rules.lookalike_seq_greps.items():
                 if seq in own_text:
                     r.worklist.append(

@@ -10,7 +10,7 @@ gets typed for stress U+02CA. A merged table would get one of the two wrong.
 """
 import unicodedata
 
-from conftest import jesup_rules
+from conftest import JESUP_KEYING, jesup_rules
 
 from harness.validate import FORBIDDEN_PROSE
 
@@ -186,3 +186,24 @@ def test_a_spelling_ruled_as_printed_is_not_asked_about_there(tmp_path):
     assert len(asked()) == 2
     ruled(tmp_path, "as_printed", f"mz_3-071_l1 | {odd}", note="Nelson")
     assert len(asked()) == 3
+
+
+def test_a_letter_out_of_its_place_is_asked_about_once_it_is_not_the_prints(tmp_path):
+    """ъ inside a word of the *Materials* (1-098): a corrected misprint has been answered."""
+    import json
+
+    from harness.validate import validate
+    cfg = tmp_path / "config" / "keying.json"
+    rules = json.loads(JESUP_KEYING.read_text(encoding="utf-8"))
+    cfg.parent.mkdir(exist_ok=True)
+    cfg.write_text(json.dumps(rules | {"part_initial": {"x": "x inside"}}), encoding="utf-8")
+    native = '<foreign xml:lang="ckt" resp="#ed">{}</foreign>'.format
+    page = tmp_path / "p.xml"
+    page.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><p>'
+                    f'{native("xona")} <choice><sic>{native("lenx")}</sic><corr resp="#ed">'
+                    f'{native("lenki")}</corr></choice> {native("menx")}</p></body></text></TEI>',
+                    encoding="utf-8")
+    ctx = {"page_ref": "3-070", "root": str(tmp_path), "ocr_lines": [], "toc_window": [],
+           "figures_on_page": []}
+    assert [w for w in validate(page, ctx).worklist if "x inside" in w] == [
+        "[ckt] x inside in 'menx'"]

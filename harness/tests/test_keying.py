@@ -353,3 +353,13 @@ def test_the_chukchee_has_no_word_folds():
 ])
 def test_what_the_word_fold_declines_is_named(tmp_path, given, left):
     assert _word_folds(tmp_path).unfolded_latin(nfd("NFD", given)) == left
+
+
+def test_a_letter_that_only_opens_a_word_is_odd_inside_one(tmp_path):
+    t = _ws(tmp_path, {"part_initial": {"ъ": "ъ inside"}, "_why": {"part_initial.ъ": "1-098"}})
+    r = keying.rules(t)
+    assert r.misplaced("lӓlє́н̀къ") == r.misplaced("мэ́-ечъ") == ["ъ inside"]
+    assert r.misplaced("ъмыlо́") == r.misplaced("ва́-Ъмыlо́") == r.misplaced("ӄо́ра") == []
+    with pytest.raises(keying.KeyingError, match="one small letter"):
+        keying.rules(_ws(tmp_path / "b", {"part_initial": {"Ъ": "x"},
+                                          "_why": {"part_initial.Ъ": "x"}}))
