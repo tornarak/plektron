@@ -330,7 +330,7 @@ return {show(name) {
   const PREVIEWED = 'a[data-ref], a.lex[data-key], a.fig[data-fig]';
 
   /* The map's own tree, where a preview would cover the map the hover is already
-     lighting; and a `map` link, whose answer is the pane and which has no fragment. */
+     lighting; and an entry's map button, whose answer is the pane and which has no fragment. */
   function unpreviewed(a) {
     /* Nor in the modal, which is above whatever would float. */
     return !!a.closest('.map-tree, #modal') || a.classList.contains('mapref');

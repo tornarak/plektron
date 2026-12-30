@@ -374,6 +374,15 @@ def link_button(row: str, assets: str = ASSETS) -> str:
             f"<img src='{assets}/site/{icon}.svg' alt=''></a>")
 
 
+def map_button(ident: str, base: str, assets: str = ASSETS) -> str:
+    """The button that puts an entry on the map or takes it off, beside its name. `map.js`
+    answers `a.mapref`; the address is the entry's own, for a page without the script."""
+    said = "show on the map, or take it off"
+    return (f"<a class='btn mark mapref' data-ref='{escape(ident)}' "
+            f"href='{base}/{escape(addresses.entity(ident))}' title='{said}' "
+            f"aria-label='{said}'><img src='{assets}/site/map.svg' alt=''></a>")
+
+
 def link_html(row: str, assets: str = ASSETS) -> str:
     """One `link:` row as an outbound link in a new tab, with its site's mark where there
     is one. A row of unknown kind is printed as text."""

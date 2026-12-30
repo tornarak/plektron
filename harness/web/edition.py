@@ -2048,6 +2048,7 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
     words = [{"id": i, "title": c["title"] or c["forms"][0]["form"]}
              for i, c in sorted(stores.cards(root).items())
              if ident in c["members"]]
+    located = bool(geo.located(ident, store, root))
     return {
         "rec": {**rec, "aliases": aliases},
         "ident": ident,
@@ -2057,13 +2058,14 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
         "links": [_text_link_html(ln, root) if ln.startswith(f"{intertext.KIND}:")
                   else ui.link_html(ln, assets) for ln in rec["links"]
                   if not ui.link_button(ln)],
-        # Wikipedia first, however the file has them.
-        "marks": [b for ln in sorted(rec["links"], key=lambda ln: "wikipedia" not in ln)
-                  if (b := ui.link_button(ln, assets))],
+        # The map, then Wikipedia, however the file has the links.
+        "marks": ([ui.map_button(ident, base, assets)] if located else [])
+                 + [b for ln in sorted(rec["links"], key=lambda ln: "wikipedia" not in ln)
+                    if (b := ui.link_button(ln, assets))],
         "image": _picture(root, rec, base),
         "contested": [{"id": c, "canonical": store[c]["canonical"]} for c in contested],
         "words": words,
-        "located": bool(geo.located(ident, store, root)),
+        "located": located,
         "props": ui.property_rows(rec, store, root),
         # Where the entry sits in its own class, never the atlas's tree
         # (`entities.kin_parent`).

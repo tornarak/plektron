@@ -81,7 +81,7 @@ def test_a_static_page_speaks_to_a_reader(tree, tmp_path):
     leaf = (site / "page" / "1-021" / "index.html").read_text(encoding="utf-8")
     assert "entity candidate" not in leaf and 'class="flag' not in leaf
     card = (site / "entity" / "place" / "markova" / "index.html").read_text(encoding="utf-8")
-    assert "<code>place:markova</code>" not in card
+    assert "<code>place:markova</code>" not in card and "<div class='meta'></div>" not in card
     assert ">auto<" not in card and "linked</span>" not in card
     for f in site.rglob("*.html"):
         assert not READER_FORBIDDEN.search(f.read_text(encoding="utf-8")), f

@@ -1,7 +1,8 @@
 # Site marks
 
 `plektron.svg` and `favicon.ico` are this project's own: the logo on the landing
-page and the icon of every reading page.
+page and the icon of every reading page. `map.svg` is too: the folded sheet on the button
+that puts an entry on the map.
 
 The rest are third-party logos, used as link marks on outbound references in the
 reading view. Not this project's work and not under its licence.

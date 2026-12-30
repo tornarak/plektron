@@ -643,12 +643,14 @@ html.show-source .commentary .tr > .src { display:block }
 /* `h1` on a card that is a page of its own (`card.html`), `h4` in the stack. */
 .card :is(h1,h4) { margin:0 0 .3rem; font-size:.9rem; font-family:inherit }
 .card h1 { font-size:1.1rem }
-/* Another site's mark on a button beside the name. The marks are drawn for light paper, so the
-   button is light in both themes. */
-.btn.mark { display:inline-flex; padding:.12rem .3rem; margin-left:.35em; vertical-align:-.2em;
-  line-height:1; text-decoration:none; background:#faf6ea }
+/* The square buttons beside the name: the map, and other sites by their marks. They stay
+   together where a long name wraps. The marks are drawn for light paper, so the buttons are
+   light in both themes. */
+.marks { display:inline-flex; gap:.3rem; vertical-align:middle }
+.btn.mark { display:flex; align-items:center; justify-content:center; box-sizing:border-box;
+  width:1.5rem; height:1.5rem; padding:0; background:#faf6ea }
 .btn.mark:hover { border-color:var(--accent) }
-.btn.mark img { height:.85rem; width:auto }
+.btn.mark img { width:1.1rem; height:1.1rem; object-fit:contain }
 .card h5 { margin:0 0 .3rem; font-size:.9rem; font-family:inherit }
 .card .meta { color:var(--dim); font-size:.75rem; margin-bottom:.4rem }
 /* Breadcrumbs above a card's name, one line per index page that holds it
@@ -698,9 +700,6 @@ a.lex { --link:var(--lex); color:var(--link); text-decoration:none;
   border-bottom:1px dotted var(--link); font-style:italic }
 a.lex:hover { border-bottom-style:solid;
   background:color-mix(in srgb,var(--link) 8%,transparent) }
-/* A card's "map" control: the accent, whatever family its `data-ref` names. */
-a.mapref { --link:var(--accent); color:var(--link); text-decoration:none;
-  border-bottom:1px dotted var(--link) }
 table.props { font-size:.75rem; margin:.4rem 0; border-collapse:collapse }
 table.props th { text-align:right; color:var(--dim); font-weight:400;
   padding:.1rem .5rem .1rem 0; border:none; vertical-align:top;

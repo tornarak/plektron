@@ -1368,8 +1368,8 @@ composes the entry and the pane rather than putting the map inside the card.
 Both a preview and a card in the stack are read *while* the pane is showing the
 geography, and the same hover that floats the preview is lighting the shape up
 over there — a second copy inside the card would answer a question nothing was
-asking, at a map render per hover. A `map` link floats no preview at all: its
-answer is the pane.
+asking, at a map render per hover. The map button beside an entry's
+name floats no preview at all: its answer is the pane.
 
 None of it is apparatus: reader view hides `.flag` and flattens `.unsettled`,
 because those are the edition talking about itself, and a preview, a highlight

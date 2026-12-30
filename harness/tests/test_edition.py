@@ -1615,6 +1615,11 @@ def test_the_properties_block_shows_the_geography(tmp_path):
     c = TestClient(create_app(tmp_path, Sessions(root=tmp_path), editor="edition"))
     got = c.get("/edition/partial/entity/place/x").text
     assert "within" in got and "66.0000, 170.0000" in got
+    # The map button stands in the heading, with the class and the ref `map.js` reads.
+    head = got.split("</h4>")[0]
+    assert "class='btn mark mapref' data-ref='place:x'" in head
+    assert "href='/edition/entity/place/x'" in head and "aria-label='show on the map" in head
+    assert "<div class='meta'><code>place:x</code></div>" in got
     # The inverse, on the parent's card.
     assert "contains" in c.get("/edition/partial/entity/place/y").text
 
