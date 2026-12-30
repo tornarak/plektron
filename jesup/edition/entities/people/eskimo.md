@@ -21,7 +21,6 @@
 |---|---|---|---|
 | эскимосскій | ru | yes | |
 | айванъ | ru | once | |
-| {chukchi-materials:A'jval_1an} | ckt | yes | |
 
 ## gloss
 
