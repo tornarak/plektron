@@ -41,7 +41,8 @@ scaled down, so **take every coordinate from the ruler**, never from the image a
      page number do not make it a text page
    - `map`: a map leaf
    - `blank`: nothing printed, or a stray mark
-   - `cover`: a cover or its inside, a title page, a printer's imprint, a library's or a
+   - `cover`: a cover or its inside, printed on or not (an empty sheet of the cover's own
+     tinted paper), a title page or half title, a printer's imprint, a library's or a
      scanner's leaf. Nothing on a cover or a blank is boxed
    - `apparatus`: contents, a list of authorities or abbreviations, a list of plates or
      illustrations, plate explanations, errata, advertisements: matter about the book
@@ -49,7 +50,7 @@ scaled down, so **take every coordinate from the ruler**, never from the image a
    A leaf that is not `text` drops out of the book's text when a second reader agrees, and
    no human need see it first. Where it carries running prose, it is `text`.
    **`folio`**: on a leaf that is not `text`, the page number printed on it, `"90"` or `"VI"`,
-   usually beside the running title or at the foot. A full-page picture often has one. Leave the
+   usually beside the running title or at the foot, there often in brackets, which are left out. A full-page picture often has one. Leave the
    field out where none is printed: never work one out from the pages round it, and a small
    figure at the foot of a first page may be the printer's sheet mark, which is a note.
 2. **`pictures`**: a box round each photograph, drawing or diagram, with the lettering that

@@ -49,12 +49,18 @@ or after them. A leaf they have marked done is refused to the queue.
 
 1. A failing verdict is the agent's to fix only while it is running; afterwards delete the
    file and queue the leaf again.
-2. **Read a few verdicts against the scan yourself**, and every row of `leaf doubts`.
+2. **Read a few verdicts against the scan yourself**, and every row of `leaf doubts`. A short
+   book is looked at whole, `leaf sheet --all`: the share read twice at random (`read_twice`,
+   one leaf in twenty) comes to one or two of fifty, and says nothing of how good the rest is.
 3. Once the text is in, `apparatus runs` warns of page numbers no leaf answers to. Look at the
    leaves between their neighbours: `leaf answer PP-NNN --folio N`, with `--unprinted` where the
    leaf counts and prints nothing.
 4. A caption's text cannot be corrected in `zones edit`, only in `leaf edit` or by
    `leaf answer --item N --text`.
+
+**A book from a DjVu** (`docs/rasters.md`) goes through as any other. The one tried so far,
+52 leaves, has no pictures: no leaf that sets a photograph beside type has come out of a DjVu
+yet, and `scans import-djvu` refuses one.
 
 **A book that comes as flat scans** has no photographs to propose from and no bitonal
 layer; `.claude/skills/train-figures/SKILL.md` says what is kept for it.

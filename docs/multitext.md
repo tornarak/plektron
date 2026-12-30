@@ -1,8 +1,9 @@
 # More than one text
 
-The workspace `jesup/` holds two texts now: *The Chukchee* (`bogoras-chukchee/`,
-stem `chukchi`) and Bogoras's 1900 Kolyma *Materials* (`bogoras-materials/`, stem
-`chukchi-materials`). The plumbing that composes a text over its workspace —
+The workspace `jesup/` holds three texts: *The Chukchee* (`bogoras-chukchee/`,
+stem `chukchi`), Bogoras's 1900 Kolyma *Materials* (`bogoras-materials/`, stem
+`chukchi-materials`) and his *The Eskimo of Siberia*, 1913 (`bogoras-eskimo/`, stem `eskimo`),
+which is in progress: how far it has got is its `volume.md`'s. The plumbing that composes a text over its workspace —
 `layout.shared`, per-text ratification, stem-qualified citations, `site build` —
 is `layout.py`'s and `docs/edition.md`'s. This file owns what a second text
 added.

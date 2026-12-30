@@ -1,0 +1,1000 @@
+{
+ "_about": "Derived but tracked, on edition/geo/'s precedent: pdfs/ are symlinks outside the repository, so a clone cannot rebuild this. Built by `harness scans extract --all --commit`. Per page: `master` is the full-page image scans/ is cut from, `offset` is the integer shift from the legacy pdftoppm render space into master space (master = render - offset), and `images` are the embedded photographs with `rect` in MASTER pixels, rounded outward. `rendered: true` marks the three masterless RGB pages, which are rasterised at 300 dpi as before and do not move. `_sources` digests the PDFs these pages were cut from, and `harness scans check` re-reads them: a source that changed underneath this file is a finding, not a silence.",
+ "_sources": {
+  "1": {
+   "file": "bogoras-eskimo-of-siberia.pdf",
+   "sha256": "57ac42068e38031b2d5ffb02a80c647778e69eb92edaa497f5c2ed2a32e75a71",
+   "bytes": 7696346,
+   "pages": 52
+  }
+ },
+ "_dpi": 300,
+ "1-001": {
+  "master": {
+   "w": 850,
+   "h": 1175,
+   "bpc": 8,
+   "cs": "ICCBased(RGB,Artifex Software sRGB ICC Profile)",
+   "xref": 5,
+   "rendered": true
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-002": {
+  "master": {
+   "w": 850,
+   "h": 1175,
+   "bpc": 8,
+   "cs": "ICCBased(RGB,Artifex Software sRGB ICC Profile)",
+   "xref": 18,
+   "rendered": true
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-003": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 23,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-004": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 30,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-005": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 34,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-006": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 30,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-007": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 41,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-008": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 30,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-009": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 48,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-010": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 30,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-011": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 55,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-012": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 30,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-013": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 62,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-014": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 67,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-015": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 72,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-016": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 77,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-017": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 82,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-018": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 87,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-019": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 92,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-020": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 97,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-021": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 102,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-022": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 107,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-023": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 112,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-024": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 117,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-025": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 122,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-026": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 127,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-027": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 132,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-028": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 137,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-029": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 142,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-030": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 147,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-031": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 152,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-032": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 157,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-033": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 162,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-034": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 167,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-035": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 172,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-036": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 177,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-037": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 182,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-038": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 187,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-039": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 192,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-040": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 197,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-041": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 202,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-042": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 207,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-043": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 212,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-044": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 217,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-045": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 222,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-046": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 227,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-047": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 232,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-048": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 237,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-049": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 242,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-050": {
+  "master": {
+   "w": 2550,
+   "h": 3525,
+   "bpc": 1,
+   "cs": "ICCBased(Gray,Artifex Software sGray ICC Profile)",
+   "xref": 247,
+   "rendered": false
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-051": {
+  "master": {
+   "w": 850,
+   "h": 1175,
+   "bpc": 8,
+   "cs": "ICCBased(RGB,Artifex Software sRGB ICC Profile)",
+   "xref": 18,
+   "rendered": true
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ },
+ "1-052": {
+  "master": {
+   "w": 850,
+   "h": 1175,
+   "bpc": 8,
+   "cs": "ICCBased(RGB,Artifex Software sRGB ICC Profile)",
+   "xref": 18,
+   "rendered": true
+  },
+  "offset": [
+   0,
+   0
+  ],
+  "render": [
+   2550,
+   3525
+  ],
+  "images": []
+ }
+}

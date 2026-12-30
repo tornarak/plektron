@@ -37,7 +37,7 @@ finished book's pages changed because of this work.
 | leaves | what |
 |---|---|
 | 1, 2, 51, 52 | covers and flyleaves: a photograph of the whole leaf, no type layer |
-| 3, 5, 7, 9 | half title, two title pages, the volume's Contents (three parts, this one the third) |
+| 3, 5, 7, 9 | half title, the volume's title page, its Contents (three parts, this one the third), this part's temporary title page |
 | 11 | this part's own title and Contents, p. [417] |
 | 4, 6, 8, 10, 12 | blank |
 | 13–30 | I. Folk-Tales, pp. 419–436, in English |
@@ -166,8 +166,8 @@ waits**.
 
 **In this book:**
 
-- `toc.json` is this part's Contents, leaf 11. Leaf 9 lists the volume's three parts and is read
-  as ordinary text, like the title pages.
+- `toc.json` is this part's Contents, leaf 11. Leaf 7 lists the volume's three parts and is read
+  as ordinary text.
 - The note on p. 456 goes into `alphabet.json` with no run of its own, and its leaf stays a page
   of the text. A list on part of a leaf is stored and never served apart.
 - `alphabet.json` holds what p. 456 prints and no more: the letters it adds, and that the rest

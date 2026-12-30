@@ -73,11 +73,11 @@
 }
 ```
 
-- [ ] **Step 3:** Write `tei/corpus-header.xml` on *The Chukchee*'s pattern, its bibliography read off leaves 1-005, 1-007 and 1-011 and marked `#llm`. `uv run harness tei header --root jesup/bogoras-eskimo` exits 0; `uv run pytest harness/tests/test_tier1_scope.py harness/tests/test_corpus_header.py` passes.
+- [ ] **Step 3:** Write `tei/corpus-header.xml` on *The Chukchee*'s pattern, its bibliography read off leaves 1-005, 1-009 and 1-011 and marked `#llm`. `uv run harness tei header --root jesup/bogoras-eskimo` exits 0; `uv run pytest harness/tests/test_tier1_scope.py harness/tests/test_corpus_header.py` passes.
 - [ ] **Step 4:** `scans extract --all --rasters DIR --commit`, `scans swap DIR --commit`, `scans check --all`, with `--root jesup/bogoras-eskimo`. Expected: 52 pages, 0 refused, check exits 0. Open 1-011, 1-031, 1-047 and 1-050 beside the DjVu's own pages.
 - [ ] **Step 5:** Follow `/read-leaves` as it is written, noting each place it does not fit. Seven readers for 52 leaves, then the second readers.
-- [ ] **Step 6: Stop for the editor.** Bring `leaf doubts --all` and the contact sheet, each question with what you would answer. One is known: 1-009, the volume's Contents, is to be text, which the approved design says; record it with `leaf answer 1-009 --kind text --commit`. 1-011 is `apparatus`.
-- [ ] **Step 7:** Edit `/read-leaves`: what Step 5 found, and one line saying that no book has yet tried it on pictures from a DjVu. In the spec, take out "like the title pages": the leaf readers call a title page a cover, so it is shown and not read. Start `volume.md` with **The book**, **Stages** (with how many pages were opened) and **Waiting on the editor**.
+- [ ] **Step 6: Stop for the editor.** Bring `leaf doubts --all` and the contact sheet, each question with what you would answer. One is known: 1-007, the volume's Contents, is to be text, which the approved design says; record it with `leaf answer 1-007 --kind text --commit`. 1-011 is `apparatus`.
+- [ ] **Step 7:** Edit `/read-leaves`: what Step 5 found, and one line saying that no book has yet tried it on pictures from a DjVu. Start `volume.md` with **The book**, **Stages** (with how many pages were opened) and **Waiting on the editor**.
 - [ ] **Step 8:** Run the suite; commit.
 
 ### Task 3: Two blind readings of a printed list
