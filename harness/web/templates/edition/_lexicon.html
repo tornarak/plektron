@@ -62,7 +62,7 @@ class='pill proposed' title="the editor's note, not yet approved">proposed</span
 
 {% if pages %}
 <div class='meta'>on {% for r in pages %}<a
-href='{{ base }}/page/{{ r }}'>{{ r }}</a>{% if not loop.last %}, {% endif %}
+href='{{ base }}{{ pn[r].url }}' title='{{ pn[r].scan }}'>{{ pn[r].said }}</a>{% if not loop.last %}, {% endif %}
 {%- endfor %}</div>
 {% endif %}
 
@@ -70,7 +70,7 @@ href='{{ base }}/page/{{ r }}'>{{ r }}</a>{% if not loop.last %}, {% endif %}
 {% if lines %}
 <div class='meta'>printed on:</div>
 <ul class='lines'>{% for l in lines %}
-<li><a href='{{ base }}/page/{{ l.ref }}'>{{ l.ref }}</a>
+<li><a href='{{ base }}{{ pn[l.ref].url }}' title='{{ pn[l.ref].scan }}'>{{ pn[l.ref].said }}</a>
     <span>{{ l.text }}</span></li>
 {% endfor %}</ul>
 {% endif %}

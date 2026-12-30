@@ -534,7 +534,7 @@ def test_an_unapproved_note_is_llm_and_an_approved_one_ed(native, status, resp):
     e = _entry(native, OWNERS)
     note = e.find("t:note", NS)
     assert (note.get("type"), note.get("resp")) == ("editor", resp)
-    assert _said(note) == "Said of many (1-021)."
+    assert _said(note) == "Said of many (p. 1)."
     assert note.find(".//t:ref", NS).get("target") == "#leaf-1-021"
 
 
@@ -640,7 +640,7 @@ def test_a_scan_named_bare_in_an_annotation_is_a_reference_to_its_leaf(annotated
               summary="So he says (1-021), and not (1-999).")
     doc = _whole(annotated).doc
     refs = doc.xpath("//t:div[@type='summary']//t:ref", namespaces=NS)
-    assert [(r.get("target"), r.text) for r in refs] == [("#leaf-1-021", "1-021")]
+    assert [(r.get("target"), r.text) for r in refs] == [("#leaf-1-021", "p. 1")]
 
 
 def test_a_range_of_pages_in_an_annotation_is_not_a_scan(annotated):

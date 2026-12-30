@@ -4,8 +4,7 @@
 
 {# The page mark, set inline exactly where the leaf turns and drawn in the right margin.
    Every redirect into the chapter lands on it, so it must be emitted for every leaf,
-   text or not. The printed folio where one is known, else the scan ref; neither is
-   derivable from the other, so the title names both.
+   text or not: its page number, else what the leaf is called (`page_names`).
 
    The empty `doc-pagebreak` (DPUB-ARIA), labelled with the folio, is what an EPUB page
    list points at and a screen reader announces. Its own element, because the role is a
@@ -14,8 +13,8 @@
 <span class='leaf-at'>{% if l.folio %}<span role='doc-pagebreak' id='{{ l.folio_anchor }}'
    aria-label='{{ l.folio }}'></span>{% endif
    %}<a class='leaf-mark' id='{{ l.anchor }}' href='#{{ l.anchor }}'
-   title='leaf {{ l.ref }}{% if l.folio %}, folio {{ l.folio }}{% endif %}'>[{{ l.folio or l.ref }}]</a><a class='leaf-scan' data-scan='{{ l.ref }}' href='{{ l.scan }}'
-   target='_blank' rel='noopener' title='scan of leaf {{ l.ref }}'>🗗</a></span>
+   title='{{ l.name.scan }}'>[{{ l.name.n or l.name.said }}]</a><a class='leaf-scan' data-scan='{{ l.ref }}' href='{{ l.scan }}'
+   target='_blank' rel='noopener' title='the scan of {{ l.name.said }}'>🗗</a></span>
 {%- endmacro %}
 
 {# The part of a shared leaf that is the neighbouring chapter's: kept, greyed, and a link
@@ -51,14 +50,14 @@
 <article class='whole-scan leaf-mrc'><a class='pic' href='{{ l.leaf_url }}'
    target='_blank' rel='noopener'>
   <img src='{{ l.leaf_layers.colour }}' alt='' aria-hidden='true'>
-  <img src='{{ l.leaf_layers.lines }}' alt='leaf {{ l.ref }}'></a>
+  <img src='{{ l.leaf_layers.lines }}' alt='{{ l.name.said }}'></a>
 </article>
 {% else %}
 {# `blank-leaf` is a width, and nothing else. #}
 {% set src = l.leaf_url if l.editor_leaf else l.scan %}
 <article class='whole-scan{{ " blank-leaf" if l.leaf_kind == "blank" else "" }}'>
   <a class='pic' href='{{ src }}' target='_blank' rel='noopener'><img
-    src='{{ src }}' alt='scan {{ l.ref }}'></a>
+    src='{{ src }}' alt='the scan of {{ l.name.said }}'></a>
 </article>
 {% endif %}
 {% endmacro %}
@@ -84,18 +83,18 @@
 {# A blank says nothing; its mark in the margin still reaches the scan. #}
 {% elif l.leaf_kind != 'blank' %}
   <p class='leaf-gap'><span class='leaf-tag'>{{ l.leaf_kind or 'not a text page' }}</span>
-  <a href='{{ l.page_url }}'>leaf {{ l.ref }}</a></p>
+  <a href='{{ l.page_url }}'>{{ l.name.said }}</a></p>
 {% endif %}
 </div>
 {% endmacro %}
 
 {# A leaf with no text this sitting can show, said where it falls. #}
 {% macro gap(l) %}
-<p class='leaf-gap'>{{ leafmark(l) }}<span class='leaf-tag'>gap</span> Leaf {{ l.ref }}:
+<p class='leaf-gap'>{{ leafmark(l) }}<span class='leaf-tag'>gap</span> {{ l.name.said }}:
 {{ l.why }}. <a href='{{ l.scan }}' target='_blank' rel='noopener'>The scan</a>
 is all there is of it here.</p>
 {% endmacro %}
 
 {% macro broken(l) %}
-<p class='leaf-gap'>{{ leafmark(l) }}Leaf {{ l.ref }} will not render: {{ l.doc.why }}</p>
+<p class='leaf-gap'>{{ leafmark(l) }}{{ l.name.said }} will not render: {{ l.doc.why }}</p>
 {% endmacro %}

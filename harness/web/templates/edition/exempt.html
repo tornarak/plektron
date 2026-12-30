@@ -1,20 +1,19 @@
 {% extends "edition/base.html" %}
-{% block title %}{{ ref }} — {{ work.short }}{% endblock %}
+{% block title %}{{ pn[ref].said }} — {{ work.short }}{% endblock %}
 
 {% block btn_extra %}
     <button data-scan='{{ state.ref }}' title='Scan of this leaf'>🗗</button>
     <button data-toggle-class='reader' data-toggle-store='edition-reader' title='Reader View'>📕</button>
 {% endblock %}
 
-{# `page.html`'s row, with no folio branch: an exempt page has no TEI and so no `<pb>` to
-   have recorded one. #}
+{# `page.html`'s row. #}
 {% macro neighbours() %}
 <nav class='neighbours' aria-label='page'>
   <span>{% if prev %}<a class='page-prev'
-     href='{{ base }}/page/{{ prev }}'>← {{ prev }}</a>{% endif %}</span>
-  <span class='here'>{{ ref }}</span>
+     href='{{ base }}/page/{{ prev }}'>← {{ pn[prev].said }}</a>{% endif %}</span>
+  <span class='here' title='{{ pn[ref].scan }}'>{{ pn[ref].said }}</span>
   <span>{% if next %}<a class='page-next'
-     href='{{ base }}/page/{{ next }}'>{{ next }} →</a>{% endif %}</span>
+     href='{{ base }}/page/{{ next }}'>{{ pn[next].said }} →</a>{% endif %}</span>
 </nav>
 {% endmacro %}
 
@@ -23,13 +22,13 @@
 {% include "edition/_sidebar.html" %}
 {# Wider than the reading measure: a page to look at rather than read. #}
 <div id='primary' class='leaf-width'>
-<h1 class='visually-hidden'>{{ work.title }}, scan {{ ref }}{% if kind %}: {{ kind }}{% endif %}</h1>
+<h1 class='visually-hidden'>{{ work.title }}, {{ pn[ref].said }}</h1>
 {{ neighbours() }}
 
 {# Marked on the page and not only in the listing, which a URL typed straight in skips. It
    says exactly what the store says: the kind a human ruled, and the sentence
    `LEAF_NOTES` gives that kind. #}
-<p class='draft-note'><span class='draft-tag' title='scan {{ ref }} is not a page of text'>{{ kind or 'not a text page' }}</span>
+<p class='draft-note'><span class='draft-tag' title='{{ pn[ref].scan }}: not a page of text'>{{ kind or 'not a text page' }}</span>
 {%- if kind_note %} — {{ kind_note }}{% endif %}</p>
 
 {% if plates %}

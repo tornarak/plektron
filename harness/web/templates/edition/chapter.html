@@ -11,10 +11,10 @@
 {% macro neighbours() %}
 <nav class='neighbours' aria-label='page'>
   <span>{% if prev %}<a class='page-prev'
-     href='{{ base }}/page/{{ prev }}'>← {{ prev }}</a>{% endif %}</span>
-  <span class='here'>{{ run.refs | first }}{% if run.refs | length > 1 %} — {{ run.refs | last }}{% endif %}</span>
+     href='{{ base }}/page/{{ prev }}'>← {{ pn[prev].said }}</a>{% endif %}</span>
+  <span class='here'>{{ pn.span(run.refs) }}</span>
   <span>{% if next %}<a class='page-next'
-     href='{{ base }}/page/{{ next }}'>{{ next }} →</a>{% endif %}</span>
+     href='{{ base }}/page/{{ next }}'>{{ pn[next].said }} →</a>{% endif %}</span>
 </nav>
 {% endmacro %}
 
@@ -58,8 +58,7 @@
 <section id='foot' role='doc-endnotes' aria-label='Notes'>
 {% for g in notes %}
 <div class='foot-leaf'>
-  <a class='foot-page' href='#leaf-{{ g.ref }}'>{% if g.folio %}p. {{ g.folio
-    }}{% else %}{{ g.ref }}{% endif %}</a>
+  <a class='foot-page' href='#leaf-{{ g.ref }}'>{{ pn[g.ref].said }}</a>
   <ol>
   {% for n in g.notes %}
   <li id='note-{{ g.ref }}-{{ n.n }}' data-n='{{ n.n }}'><a

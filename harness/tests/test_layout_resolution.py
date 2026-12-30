@@ -13,7 +13,6 @@ from harness.entities import alias_index, auto_forms, load, rank_of
 from harness.entity_file import approve_text
 from harness.layout import (
     ProjectError,
-    bare_own_citations,
     citation_errors,
     dpi,
     lang,
@@ -132,12 +131,6 @@ def test_a_citation_in_a_shared_store_names_a_book_a_text_declares(tmp_path):
     assert "no text here declares" in citation_errors("see yukaghir-1-044", text)[0]
     # Neither a URL's digits nor a printed date is a page.
     assert citation_errors("https://x.org/a/1-044 in 1904-1907", text) == []
-
-
-def test_a_reader_sees_the_served_texts_citations_bare_and_anothers_whole():
-    got = bare_own_citations("chukchi-1-044 and chukchi-mythology-1-044, koryak-2-010",
-                             "chukchi")
-    assert got == "1-044 and chukchi-mythology-1-044, koryak-2-010"
 
 
 def test_two_texts_sharing_a_stem_are_found(tmp_path):

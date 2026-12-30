@@ -23,12 +23,11 @@
     class='page-no'>{{ n.page_start }}</span>{% endif %}
 {%- endmacro %}
 
-{# Where a row is: the folio where one is known, with the scan as its title, else the scan.
+{# Where a row is: its page number, else what the leaf is called.
    A row is located by its first leaf, as a Contents entry is. #}
-{% macro at(ref, url, folio=None) -%}
-  <span class='ol-at'>{% if folio %}<a class='page-no' href='{{ url }}'
-    title='scan {{ ref }}'>{{ folio }}</a>{% else %}<a class='ref'
-    href='{{ url }}'>{{ ref }}</a>{% endif %}</span>
+{% macro at(ref, url) -%}
+  <span class='ol-at'><a class='{{ "page-no" if pn[ref].n else "ref" }}' href='{{ url }}'
+    title='{{ pn[ref].scan }}'>{{ pn[ref].n or pn[ref].said }}</a></span>
 {%- endmacro %}
 
 {# A division's sections, all of them, nested as the Contents nests them. #}
@@ -77,31 +76,30 @@
       and row.run.title_en != row.run.title %}<span lang='en' title='{{ row.run.title
       }}'>{{ row.run.title_en }}</span>{% else %}{{ row.run.title }}{% endif %}</a>{% endfor %}
     {% if row.status %}<span class='draft-tag'>{{ row.status }}</span>{% endif %}
-    {{ at(row.ref, row.url, row.folio) }}
+    {{ at(row.ref, row.url) }}
     {% for n in row.nodes %}{{ sections(n.children) }}{% endfor %}
   </li>
 {% elif row.kind == 'covers' %}
   <li class='ol-covers' data-lightbox-group>
     {% for c in row.leaves %}<a class='ol-thumb ol-thumb-cover' {{ lightbox(c.lightbox) }} href='{{ c.url }}'><img
-      src='{{ c.thumb }}' loading='lazy' alt='cover, scan {{ c.ref }}'><span
-      class='ref'>{{ c.ref }}</span></a>
+      src='{{ c.thumb }}' loading='lazy' alt='{{ pn[c.ref].said }}'></a>
     {% endfor %}
   </li>
 {% elif row.kind == 'leaf' %}
   <li class='ol-leaf'>
     {% for n in row.nodes %}{{ division(n, row.url) }}{% endfor %}
     <span class='leaf-tag'>{{ row.leaf_kind }}</span>
-    {{ at(row.ref, row.url, row.folio) }}
+    {{ at(row.ref, row.url) }}
     {% for n in row.nodes %}{{ sections(n.children) }}{% endfor %}
     {% if row.thumb %}<a class='ol-thumb ol-thumb-{{ row.leaf_kind }}'{% if row.lightbox
       %} {{ lightbox(row.lightbox) }}{% endif %} href='{{ row.url }}'><img
-      src='{{ row.thumb }}' loading='lazy' alt='{{ row.leaf_kind }}, scan {{ row.ref }}'></a>{% endif %}
+      src='{{ row.thumb }}' loading='lazy' alt='{{ pn[row.ref].said }}'></a>{% endif %}
   </li>
 {% elif row.kind == 'page' %}
   <li class='ol-page'>
     {% for n in row.nodes %}{{ division(n, row.url) }}{% endfor %}
     {% if row.status %}<span class='draft-tag'>{{ row.status }}</span>{% endif %}
-    {% with l = row.leaves[0] %}{{ at(l.ref, l.url, l.folio) }}{% endwith %}
+    {% with l = row.leaves[0] %}{{ at(l.ref, l.url) }}{% endwith %}
     {% for n in row.nodes %}{{ sections(n.children) }}{% endfor %}
   </li>
 {% elif row.kind == 'toc' %}

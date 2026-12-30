@@ -270,7 +270,7 @@ def test_a_map_in_a_run_is_shown_where_it_falls(tmp_path, client):
     r = client().get("/edition/page/1-005")
     assert r.url.path == "/edition/chapter/part-1/map"
     assert "whole-scan" in r.text and "/edition/page/1-005.png" in r.text
-    assert ">1-005</span>" in r.text and "Names." not in r.text
+    assert ">Map</span>" in r.text and "Names." not in r.text
 
 
 def test_a_leaf_redirects_into_its_chapter(tmp_path, client):
@@ -515,8 +515,9 @@ def test_sweeps_over_the_text_reach_the_inside_of_a_chapter(tmp_path, client):
     page(tmp_path, "1-004", '<pb n="2"/><p>walrus at '
                             '<rs ref="place:markova" resp="#mz">Markova</rs>.</p>')
     c = client()
-    assert "/edition/page/1-004" in c.get("/edition/search?q=walrus").text
-    assert "/page/1-004" in c.get("/edition/entity/place/markova").text
+    at = "/edition/chapter/i/chapter-i#folio-2' title='scan 1-004'>p. 2</a>"
+    assert at in c.get("/edition/search?q=walrus").text
+    assert at in c.get("/edition/entity/place/markova").text
 
 
 def test_the_index_counts_leaves_and_not_the_listing(tmp_path, client):
@@ -744,9 +745,9 @@ def test_covers_share_a_row_across_a_blank_and_not_across_a_part(tmp_path, clien
     _exempt(tmp_path, "1-002", kind="blank")
     page(tmp_path, "1-004", _opens("chI"))
     body = client().get("/edition/").text
-    first = _li(body, ">1-001<")
-    assert first.startswith("<li class='ol-covers'") and ">1-003<" in first
-    assert ">2-001<" in _li(body, "/thumb/2-001.jpg") and ">2-001<" not in first
+    first = _li(body, "thumb/1-001.jpg")
+    assert first.startswith("<li class='ol-covers'") and "thumb/1-003.jpg" in first
+    assert "thumb/2-001.jpg" in _li(body, "/thumb/2-001.jpg") and ">2-001<" not in first
     assert "src='/edition/thumb/1-003.jpg'" in first
     # Each opens its scan over the page, and the row is one set to walk.
     assert "data-lightbox-group" in first
@@ -766,7 +767,7 @@ def test_the_map_is_a_picture_on_its_row(tmp_path, client):
     _toc(tmp_path, "chI")
     page(tmp_path, "1-003", _opens("chI"))
     _exempt(tmp_path, "1-005", kind="map")
-    row = _li(client().get("/edition/").text, ">1-005<")
+    row = _li(client().get("/edition/").text, "thumb/1-005.jpg")
     assert "ol-thumb-map" in row and "/edition/thumb/1-005.jpg" in row
 
 

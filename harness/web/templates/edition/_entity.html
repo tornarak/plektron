@@ -69,7 +69,7 @@
 {# One line: the newline a wrap would put here lands in the rendered text. #}
 <div class='meta' title='{{ mentions.total }} time(s), on {{ mentions.pages }} of the {{ mentions.swept }} page(s) available'>on {{ mentions.pages }} page(s):</div>
 <ul class='lines'>{% for m in mentions.rows %}
-<li><a href='{{ base }}/page/{{ m.ref }}'>{{ m.ref }}</a>
+<li><a href='{{ base }}{{ pn[m.ref].url }}' title='{{ pn[m.ref].scan }}'>{{ pn[m.ref].said }}</a>
     {%- if not static %}
     {%- if m.linked %} <span class='dim'>{{ m.linked }} linked</span>{% endif %}
     {%- if m.unlinked %} <span class='dim'>{{ m.unlinked }} unlinked</span>{% endif %}

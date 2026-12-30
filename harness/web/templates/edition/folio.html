@@ -2,26 +2,26 @@
 {% block title %}{{ asked }} — {{ work.short }}{% endblock %}
 
 {# The locator's two misses. `nearest`: no page records this folio, and a ref must never be
-   interpolated from the neighbours. `candidates`: two pages claim one folio at the same
-   rank, which is a finding and not a tie to break, so both are shown and neither is
+   interpolated from the neighbours. `candidates`: two parts of the front matter each have
+   the number, or two pages claim one at the same rank; both are shown and neither is
    followed. #}
 {% block main %}
 <div id='primary'>
 <h1 class='view-title'>{{ asked }}</h1>
 
 {% if candidates %}
-<p class='draft-note'><span class='draft-tag' title='nothing here can say which is right'>disagreement</span> — more than one page records {{ asked }}</p>
+<p>More than one page is {{ asked }}:</p>
 <ul>{% for c in candidates %}<li><a href='{{ base }}{{ c.url }}{% if c.anchor
-  %}#{{ c.anchor }}{% endif %}'>{{ c.ref }}</a>{% if not static %} — {{ c.witness }}{% endif %}</li>{% endfor %}</ul>
+  %}#{{ c.anchor }}{% endif %}' title='{{ pn[c.ref].scan }}'>{{ pn[c.ref].said }}</a>{% if not static %} — {{ c.witness }}{% endif %}</li>{% endfor %}</ul>
 
 {% elif nearest %}
-<p title='a scan&#39;s number and the printed folio are separate, so a folio is known only where a page says what page it is'>No page records {{ asked }}. The nearest that do:</p>
+<p>This book has no {{ asked }}. The nearest:</p>
 <ul class='nearest'>{% for n in nearest %}<li><a href='{{ base }}{{ n.url }}{% if n.anchor
-  %}#{{ n.anchor }}{% endif %}'>folio {{ n.folio }}</a> — {{ n.ref }}
+  %}#{{ n.anchor }}{% endif %}' title='{{ pn[n.ref].scan }}'>{{ pn[n.ref].said }}</a>
   {% if not static %}<span class='witness'>({{ n.witness }})</span>{% endif %}</li>{% endfor %}</ul>
 
 {% else %}
-<p>{{ why or "No page records " ~ asked ~ "." }}</p>
+<p>{{ why or "This book has no " ~ asked ~ "." }}</p>
 {% endif %}
 
 <p><a href='{{ base }}/'>← the edition</a></p>

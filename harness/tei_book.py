@@ -45,6 +45,7 @@ from . import (
     figures,
     folios,
     geo,
+    page_names,
     pictures,
     targets,
     tei_english,
@@ -634,37 +635,34 @@ _FROM_HTML = {"p": "p", "ul": "list", "li": "item", "blockquote": "quote", "stro
               "em": "hi", "code": "code", "h5": "label", "h6": "label"}
 
 
-def _never(_ref: str) -> bool:
-    return False
+def _citer(root: Path, bare: Callable[[str], bool] | None = None) -> page_names.Citer:
+    """The pages authored prose cites, as references to this book's leaves. A page of another
+    book is named and leads nowhere: this file does not hold it. `bare` says where `1-044`
+    alone means a page of this one, which a store the workspace shares never does."""
+    from .web import stores
+    cite = stores.citer(root, "", bare)
+    find = cite.books
+
+    def book(name: str) -> page_names.Book | None:
+        got = find(name)
+        return got and got._replace(link=lambda ref, _: (
+            f"#{targets.leaf_id(ref)}" if name == cite.own else ""))
+    cite.books = book
+    return cite
 
 
-def _blocks(html: str, held: set[str], own: str, bare: Callable[[str], bool] = _never) -> list:
-    """The editor's prose, as the reading view sets it (`edition_ui.gloss_html`), in TEI.
-
-    A scan cited with its book's name is a reference to its leaf. **One cited bare
-    (`1-044`) is one only where `bare` says so**: a store the workspace shares does not say
-    which book it means."""
+def _blocks(html: str, held: set[str]) -> list:
+    """The editor's prose, as the reading view sets it (`edition_ui.gloss_html`), in TEI."""
     from lxml import html as LH
-    # After "p." or "pp." the same figures are a range of pages.
-    cited = re.compile(r"(?<![\w-])(?<!\bp\.)(?<!\bpp\.)(?<!\bp\.\s)(?<!\bpp\.\s)"
-                       rf"({re.escape(own)}-)?(\d-\d{{3}})(?![\w-])")
 
     def words(into, text: str | None) -> None:
-        at = 0
-        text = text or ""
-        for m in cited.finditer(text):
-            if not (m[1] or bare(m[2])):
-                continue
-            _say(into, text[at:m.start()])
-            into.append(_make("ref", m[2], target=f"#{targets.leaf_id(m[2])}"))
-            at = m.end()
-        _say(into, text[at:])
+        _say(into, text or "")
 
     def turn(node, into) -> None:
         if node.tag == "a":
             ident, href = node.get("data-ref"), node.get("href") or ""
             aim = (f"#{targets.entity_id(ident)}" if ident in held else
-                   href if not ident and href.startswith("http") else "")
+                   href if not ident and href.startswith(("http", "#leaf-")) else "")
             el = (_make("ref", target=aim) if aim else
                   _make("foreign", lang=node.get("lang")) if node.get("lang") else
                   _make("seg"))
@@ -689,11 +687,10 @@ def _blocks(html: str, held: set[str], own: str, bare: Callable[[str], bool] = _
     return list(out)
 
 
-def _note(text: str, store: dict, held: set[str], own: str,
-          bare: Callable[[str], bool] = _never, **attrs):
+def _note(text: str, store: dict, held: set[str], cite: page_names.Citer, **attrs):
     from .edition_ui import gloss_html
     out = _make("note", **attrs)
-    out.extend(_blocks(gloss_html(text, store), held, own, bare))
+    out.extend(_blocks(gloss_html(text, store, cite=cite), held))
     return out
 
 
@@ -792,7 +789,7 @@ def _shown(rec: dict, store: dict, root: Path, ledger: dict, site: str, rank: st
     return out
 
 
-def _record(rec: dict, store: dict, held: set[str], own: str, works: dict[str, dict],
+def _record(rec: dict, store: dict, held: set[str], own: str, cite: page_names.Citer, works: dict[str, dict],
             shown: Callable[[dict, str], list]):
     """One entity's record: its name, the forms this book has for it, what the edition
     says of it, where it is, what it belongs to, who else describes it, and what its card
@@ -822,7 +819,7 @@ def _record(rec: dict, store: dict, held: set[str], own: str, works: dict[str, d
                               target=f"#{targets.entity_id(rec[what])}"))
             el.append(note)
     if rec["gloss"].strip() and rec["gloss"].strip() != entities.UNWRITTEN:
-        el.append(_note(rec["gloss"], store, held, own, type="gloss"))
+        el.append(_note(rec["gloss"], store, held, cite, type="gloss"))
     from .edition_ui import LINK_KINDS
     for link in rec["links"]:
         kind, _, rest = link.partition(":")
@@ -837,7 +834,7 @@ def _record(rec: dict, store: dict, held: set[str], own: str, works: dict[str, d
     return el
 
 
-def _word(card: dict, store: dict, held: set[str], own: str, authored: dict):
+def _word(card: dict, store: dict, held: set[str], cite: page_names.Citer, authored: dict):
     """A form more than one entity claims: the word, and what it may mean."""
     el = _make("item", id=targets.entity_id(card["id"]), resp="#mz")
     title = (authored or {}).get("title") or " / ".join(card["forms"])
@@ -848,7 +845,7 @@ def _word(card: dict, store: dict, held: set[str], own: str, authored: dict):
         item.append(_make("ref", store[i]["canonical"], target=f"#{targets.entity_id(i)}"))
         members.append(item)
     if authored and authored.get("gloss", "").strip() not in ("", entities.UNWRITTEN):
-        el.append(_note(authored["gloss"], store, held, own, type="gloss"))
+        el.append(_note(authored["gloss"], store, held, cite, type="gloss"))
     el.append(members)
     return el
 
@@ -884,7 +881,7 @@ def records(named: dict[str, str], root: Path, store: dict, site: str,
             problems.append({"page": "", "what": i, "why": "the encyclopedia has no entry"})
     if not held:
         return None, held
-    cards, own = entities.cards(root), stem(root)
+    cards, own, cite = entities.cards(root), stem(root), _citer(root)
     works = {w["key"]: w for w in apparatus.bibliography(root)}
     ledger = pictures.load(root)
     shown = lambda rec, rank: _shown(rec, store, root, ledger, site, rank)
@@ -895,8 +892,8 @@ def records(named: dict[str, str], root: Path, store: dict, site: str,
             continue
         box = _make(_RECORDS.get(cls, _PLAIN)[0], type=cls)
         for i in mine:
-            box.append(_word(words[i], store, held, own, cards.get(i) or {})
-                       if i in words else _record(store[i], store, held, own, works, shown))
+            box.append(_word(words[i], store, held, cite, cards.get(i) or {})
+                       if i in words else _record(store[i], store, held, own, cite, works, shown))
             box[-1].tail = "\n"
         box.tail = "\n"
         out.append(box)
@@ -1005,7 +1002,7 @@ def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[di
         if not words[form].langs and form in ruled:
             lang, status = ruled[form]
             words[form].langs[tei_lang(lang)] = LANG_RANK[status]
-    index, own = entities.alias_index(store), stem(root)
+    index = entities.alias_index(store)
 
     def linked(el, said: str, form: str):
         """`said` in `el`, each native word of it that has an entry pointed there."""
@@ -1060,8 +1057,8 @@ def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[di
         if note := said["remark"]:
             # Bare, a scan is this book's where the word stands on it.
             on = words[form].leaves
-            el.append(_note(note["text"], store, held, own,
-                            lambda ref: targets.leaf_id(ref) in on,
+            el.append(_note(note["text"], store, held,
+                            _citer(root, lambda ref: targets.leaf_id(ref) in on),
                             type="editor", resp="#ed" if note["approved"] else "#llm"))
         el.tail = "\n"
         return el
@@ -1105,9 +1102,9 @@ def annotations_div(doc, root: Path, notes: dict[str, dict], store: dict, held: 
     from .edition_ui import ANNOTATION_IMAGE_WIDTHS, gloss_html, inline_html
     if not notes:
         return None
-    ids, own = {e.get(_ID): e for e in doc.iter(etree.Element) if e.get(_ID)}, stem(root)
+    ids = {e.get(_ID): e for e in doc.iter(etree.Element) if e.get(_ID)}
     ledger = pictures.load(root)
-    here = lambda ref: targets.leaf_id(ref) in ids
+    cite = _citer(root, lambda ref: targets.leaf_id(ref) in ids)
     aim = {"page": targets.leaf_id, "entity": targets.entity_id, "toc": str}
     out = _make("div", type="annotations", id="annotations")
     out.append(_make("head", "Notices and supplements"))
@@ -1118,15 +1115,15 @@ def annotations_div(doc, root: Path, notes: dict[str, dict], store: dict, held: 
         for part, text in _prose(rec).items():
             if text.strip():
                 box = _make("div", type=part)
-                box.extend(_blocks(gloss_html(text, store), held, own, here))
+                box.extend(_blocks(gloss_html(text, store, cite=cite), held))
                 div.append(box)
         if rec["links"]:
             box, rows = _make("div", type="links"), _make("list", type="links")
             for r in rec["links"]:
-                said = f", {inline_html(r['note'], store)}" if r["note"] else ""
+                said = f", {inline_html(r['note'], store, cite=cite)}" if r["note"] else ""
                 item, = _blocks(f'<li><a href="{escape(r["url"])}">'
                                 f'{inline_html(r["title"], store)}</a>{said}</li>',
-                                held, own, here)
+                                held)
                 rows.append(item)
             box.append(rows)
             div.append(box)
@@ -1544,7 +1541,7 @@ def build(root: Path, tick: Callable | None = None) -> Book:
     if stand is not None:
         doc.append(stand)
     pages.english.fill(lambda words: _blocks(
-        f"<p>{inline_html(words, store)}</p>", held, stem(root)))
+        f"<p>{inline_html(words, store)}</p>", held))
     words = lexicon_div(text, root, store, held, problems)
     doc.append(text)
     extra = annotations_div(doc, root, notes_on, store, held, pages.site, problems)

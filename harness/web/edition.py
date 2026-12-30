@@ -116,7 +116,7 @@ def _ident(raw: str) -> str:
     return raw
 
 
-def _lightbox(ref: str, kind: str, root: Path, base: str) -> dict:
+def _lightbox(ref: str, root: Path, base: str, caption: str = "") -> dict:
     """What a link needs to open this leaf in the lightbox, as `exempt.html` shows
     it: the editor's leaf where there is one, as its two layers where they are
     built, else the scan. `url` is the leaf's page, for a reader with no script."""
@@ -125,7 +125,7 @@ def _lightbox(ref: str, kind: str, root: Path, base: str) -> dict:
     return {"url": f"{base}/page/{ref}", "full": full,
             "src": layers["lines"] if layers else full,
             "under": layers["colour"] if layers else "",
-            "caption": f"{kind}, scan {ref}"}
+            "caption": caption or stores.page_names_of(root)[ref].said}
 
 
 def _ctx(request: Request, **kw) -> dict:
@@ -152,7 +152,7 @@ def _ctx(request: Request, **kw) -> dict:
            # The header links two runs by id, where the tree declares them.
            "run_ids": {r.get("id") for r in stores.runs(_root(request))},
            # The book's own map, for the bar: the first leaf a human ruled one.
-           "map_leaf": next((_lightbox(r, "map", _root(request), base)
+           "map_leaf": next((_lightbox(r, _root(request), base, "Map")
                              for r in tei_html._sorted_refs(
                [r for r, k in stores.leaf_kinds(_root(request)).items() if k == "map"])), None),
            "work": work,
@@ -335,7 +335,7 @@ def _outline(request: Request) -> list[dict]:
             if kind == "blank" and not here:
                 continue
             thumb = f"{base}/thumb/{ref}.jpg" if kind in ui.THUMBS else ""
-            shown = _lightbox(ref, kind, root, base) if thumb else None
+            shown = _lightbox(ref, root, base) if thumb else None
             if kind == "cover" and not here:
                 # **A division's title page comes after its heading** (`Отдѣлъ II.`,
                 # 1-213), so the headings due at the next text leaf go out before the
@@ -758,7 +758,8 @@ def _plates(ref: str, root, base: str = ui.BASE) -> list[dict]:
 def _whole(ref: str, root: Path, base: str) -> dict:
     """What `_chapter.html`'s `whole` shows a leaf by: the scan, or the editor's version."""
     url, layers = _leaf_urls(ref, root, base)
-    return {"ref": ref, "scan": f"{base}/page/{ref}.png",
+    return {"ref": ref, "name": stores.page_names_of(root)[ref],
+            "scan": f"{base}/page/{ref}.png",
             "leaf_kind": tei_html.leaf_kind(ref, root),
             "editor_leaf": ui.leaf_source(ref, root)[1] == "ed",
             "leaf_url": url, "leaf_layers": layers}
@@ -777,8 +778,7 @@ def _exempt_page(request: Request, ref: str, root):
 
     refs = _listing(request)
     i = refs.index(ref) if ref in refs else -1
-    # No folio: an exempt page has no TEI and so no `<pb>` that recorded one.
-    here = ref
+    said = stores.page_names_of(root)[ref].said
     return templates.TemplateResponse(
         request,
         "edition/exempt.html",
@@ -787,10 +787,10 @@ def _exempt_page(request: Request, ref: str, root):
             ref=ref,
             kind=kind,
             kind_note=LEAF_NOTES.get(kind, ""),
-            meta={"title": f"{ref} — {stores.work(root)['title']}",
+            meta={"title": f"{said} — {stores.work(root)['title']}",
                   "description": LEAF_NOTES.get(kind, "")},
             plates=plates,
-            here=here,
+            here=said,
             # The index usually says nothing about the leaf, and the Contents renders
             # unmarked.
             toc_panel=_toc_panel(root, [stores.folio_by_ref(root).get(ref)],
@@ -1237,11 +1237,11 @@ def _chapter_leaves(request: Request, run: dict, root: Path) -> list[dict]:
     before, after = chapters.neighbours(root, run["id"])
     prev_ch = before if run.get("head_shared") else None
     next_ch = after if run.get("tail_shared") else None
-    index = stores.folio_index(root)
+    index, called = stores.folio_index(root), stores.page_names_of(root)
     exempt = set(stores.exempt(root))
     out = []
     for k, ref in enumerate(refs):
-        rec = {"ref": ref, "anchor": apparatus.anchor("leaf", ref),
+        rec = {"ref": ref, "name": called[ref], "anchor": apparatus.anchor("leaf", ref),
                "scan": f"{base}/page/{ref}.png", "page_url": f"{base}/page/{ref}",
                "rank": ""}
         path, rank = tei_html.page_source(ref, root)
@@ -1474,7 +1474,8 @@ def around(ref: str, root: Path, base: str) -> str:
         if path is None:
             continue
         doc = stores.render(path, root, base, flags=False)
-        leaves.append({"kind": "text", "ref": r, "folio": doc.get("folio"),
+        leaves.append({"kind": "text", "ref": r, "name": stores.page_names_of(root)[r],
+                       "folio": doc.get("folio"),
                        "doc": _hang_pictures(doc, _figures(r, root, doc, base), [])})
     notes = "".join(f"<li>{n['html']}</li>" for x in leaves if x["ref"] == ref
                     for n in x["doc"].get("notes") or [])
@@ -1651,7 +1652,7 @@ def folio(request: Request, n: int):
     """A printed folio, resolved to wherever the corpus says it is."""
     root = _root(request)
     out = apparatus.locate(root, folio=n, **_located(request))
-    return _resolved(request, out) or _refusal(request, out, f"folio {n}")
+    return _resolved(request, out) or _refusal(request, out, f"page {n}")
 
 
 @router.get("/chapter/{roman}")
@@ -1828,9 +1829,7 @@ def page(request: Request, ref: str):
         doc["html"], has_h1 = _view_h1(doc["html"])
     refs = _listing(request)
     i = refs.index(ref) if ref in refs else -1
-    # `PP-NNN (folio)`: neither is derivable from the other. No folio prints none, not a
-    # dash, which would look like missing data.
-    here = ref + (f" ({doc['folio']})" if doc.get("folio") else "")
+    said = stores.page_names_of(root)[ref].said
     state = {"ref": ref}
     return templates.TemplateResponse(
         request,
@@ -1840,15 +1839,13 @@ def page(request: Request, ref: str):
             ref=ref,
             doc=doc,
             has_h1=has_h1,
-            here=here,
+            here=said,
             state=state,
             rank=rank,
-            meta={"title": f"{ref} — {stores.work(root)['title']}", "kind": "article",
+            meta={"title": f"{said} — {stores.work(root)['title']}", "kind": "article",
                   "image": preview(root),
                   "description": M.first_paragraph(doc.get("html") or ""),
-                  "cite": {"title": f"{stores.work(root)['title']}, "
-                                    + (f"p. {doc['folio']}" if doc.get("folio")
-                                       else f"scan {ref}"),
+                  "cite": {"title": f"{stores.work(root)['title']}, {said}",
                            "refs": [ref], "folios": [doc.get("folio")]}},
             pane=True,
             notices=leaf["notices"],
@@ -1899,8 +1896,10 @@ def _leaf_doc(path: Path, ref: str, root: Path, place: bool = True,
     anns = annots.for_page(ann_store, ref, opened + sorted(marked))
     store = stores.load(root)
     ledger = stores.picture_ledger(root)
-    notices = ui.annotation_blocks(anns["top"], store, root, ledger, base)
-    supplements = ui.annotation_blocks(anns["bottom"], store, root, ledger, base)
+    notices = ui.annotation_blocks(anns["top"], store, root, ledger, base,
+                                   stores.citer(root, base, lambda _: True))
+    supplements = ui.annotation_blocks(anns["bottom"], store, root, ledger, base,
+                                       stores.citer(root, base, lambda _: True))
     if place:
         html, notices, supplements = _place_annotations(
             doc["html"], notices, supplements, root, opened=opened)
@@ -1997,6 +1996,7 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
     # holds the form**: an alias the corpus never attests (`Vanker`; `kavraˊlɪn` where
     # the page sets `Kavraˊlɪn`) has no card.
     held, native = stores.lexicon_addresses(root), layout.native_langs(root)
+    cite = stores.citer(root, base)
 
     def lex(t: dict) -> str:
         if not langs.is_tier1(t["lang"], native):
@@ -2005,7 +2005,7 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
         return form if held.get(addresses.form_hash(form)) == form else ""
 
     aliases = [
-        {**t, "note_html": ui.inline_html(t["note"], store, base, layout.stem(root)),
+        {**t, "note_html": ui.inline_html(t["note"], store, base, cite),
          "lang_name": langs.name(t["lang"]) if t["lang"] else "",
          "lex": lex(t)}
         for t in rec["aliases"]
@@ -2019,7 +2019,7 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
         "ident": ident,
         "base": base,
         "gloss": ("" if rec["gloss"] == UNWRITTEN else
-                  ui.gloss_html(rec["gloss"], store, base, layout.stem(root))),
+                  ui.gloss_html(rec["gloss"], store, base, cite)),
         "links": [_text_link_html(ln, root) if ln.startswith(f"{intertext.KIND}:")
                   else ui.link_html(ln, assets) for ln in rec["links"]],
         "image": _picture(root, rec, base),
@@ -2038,8 +2038,10 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
 
 def _ann_ctx(anns: dict, store: dict, root: Path, base: str = ui.BASE) -> dict:
     ledger = stores.picture_ledger(root)
-    return {"notices": ui.annotation_blocks(anns["top"], store, root, ledger, base),
-            "supplements": ui.annotation_blocks(anns["bottom"], store, root, ledger, base)}
+    return {"notices": ui.annotation_blocks(anns["top"], store, root, ledger, base,
+                                   stores.citer(root, base, lambda _: True)),
+            "supplements": ui.annotation_blocks(anns["bottom"], store, root, ledger, base,
+                                       stores.citer(root, base, lambda _: True))}
 
 
 @router.get("/entity/{cls}/{slug}")
@@ -2103,11 +2105,12 @@ def _disambig_card(request: Request, ident: str, root: Path):
     base = _base(request)
     store = stores.load(root)
     held = disambiguations(alias_index(store)).get(ident)
+    cite = stores.citer(root, base)
     # The editor's account of the word, and the senses in its order, primary first, where
     # a card file gives them (`entities.parse_card`).
     card = stores.cards(root).get(ident)
     lore = ("" if not card or card["gloss"] == UNWRITTEN else
-            ui.gloss_html(card["gloss"], store, base, layout.stem(root)))
+            ui.gloss_html(card["gloss"], store, base, cite))
     members = []
     for i in card_members(card, held["ids"]) if held else []:
         rec = store[i]
@@ -2115,7 +2118,7 @@ def _disambig_card(request: Request, ident: str, root: Path):
         members.append({
             "id": i, "canonical": rec["canonical"], "cls": rec["class"],
             "gloss": ("" if rec["gloss"] == UNWRITTEN else
-                      ui.gloss_html(first, store, base, layout.stem(root)))})
+                      ui.gloss_html(first, store, base, cite))})
     title = (card and card["title"]) or (held["forms"][0] if held else ident)
     ctx = {"held": held, "ident": ident, "title": title, "members": members,
            "lore": lore, "drafted": bool(card) and not entities.approved(card),
@@ -2303,8 +2306,8 @@ def _attached_rows(rec: dict, root: Path, located: dict,
     rows = []
     for t in rec["attaches"]:
         if t["kind"] == "page":
-            rows.append({"label": t["value"], "why": "page",
-                         "url": f"{base}/page/{t['value']}"})
+            leaf = stores.page_names_of(root)[t["value"]]
+            rows.append({"label": leaf.said, "why": "page", "url": base + leaf.url})
         elif t["kind"] == "entity":
             ent = store.get(t["value"])
             rows.append({"label": ent["canonical"] if ent else t["value"],
@@ -2353,11 +2356,12 @@ def annotation_card(request: Request, cls: str, slug: str):
                                for r in rec["links"]]}
     store = stores.load(root)
     base = _base(request)
+    cite = stores.citer(root, base, lambda _: True)
     ctx = {"rec": rec, "ident": ident, "base": base,
            "summary_html": ui.gloss_html(
-               annots.expand_links(rec["summary"], rec["links"]), store, base)
+               annots.expand_links(rec["summary"], rec["links"]), store, base, cite)
            if rec else "",
-           "full_html": ui.annotation_full_html(rec, store, base) if rec else "",
+           "full_html": ui.annotation_full_html(rec, store, base, cite) if rec else "",
            "image": ui.annotation_picture(
                rec, root, stores.picture_ledger(root), base) if rec else None,
            "attached": _attached_rows(rec, root, _located(request), base)
@@ -2511,7 +2515,8 @@ def lexicon_card(request: Request, name: str):
         "pages": sorted({r for r, _la in attested}),
         "lines": _printed_lines(native, form),
         "ipa": _ipa_ctx(form) if form else None,
-        "note": (ui.gloss_html(said["remark"]["text"], stores.load(root), _base(request))
+        "note": (ui.gloss_html(said["remark"]["text"], stores.load(root), _base(request),
+                               stores.citer(root, _base(request), {r for r, _ in attested}.__contains__))
                  if said["remark"] else ""),
         "names": _named(root, form, _base(request)),
         **said,

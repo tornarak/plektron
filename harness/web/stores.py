@@ -8,7 +8,7 @@ name every file that can change the answer (`test_stores_keys.py`).
 """
 from __future__ import annotations
 
-from collections.abc import Collection
+from collections.abc import Callable, Collection
 from functools import cache, lru_cache
 from html import escape
 from pathlib import Path
@@ -25,12 +25,23 @@ from .. import (
     folios,
     geo,
     lookup,
+    page_names,
     pictures,
     tei_html,
 )
 from .. import edition_ui as ui
 from ..edition_ui import BASE
-from ..layout import PROJECT_JSON, image, page_files, shared, stem_for, workspace_texts
+from ..kept import gathered
+from ..layout import (
+    PROJECT_JSON,
+    image,
+    page_files,
+    shared,
+    site_base,
+    stem,
+    stem_for,
+    workspace_texts,
+)
 from ..ns import TEI_NS
 from ..refs import norm_ref
 from ..state import load_toc
@@ -382,6 +393,45 @@ def served_folios(root: Path) -> dict:
     return _served_folios(str(root), stamp(
         _readable_files(root) + _gt_ocr_files(root) + _runs_files(root)
         + _split_files(root) + folios.files(root)))
+
+
+@lru_cache(maxsize=MAXSIZE)
+def _page_names(root: str, key: bytes, seen: str) -> page_names.Names:
+    r = Path(root)
+
+    def made() -> page_names.Names:
+        shown = {*readable(r), *exempt(r), *(norm_ref(x) for run in runs(r) for x in run["refs"])}
+        return page_names.names(r, folio_index(r), runs(r), served=shown.__contains__)
+    if not (r / "mz").is_dir():         # a tree that keeps nothing derived
+        return made()
+    # On disk, so the first page after a start does not wait for it.
+    return page_names.Names({ref: page_names.Name(*n) for ref, n in gathered(
+        r, "mz/page_names.json", seen, "harness.page_names", "what each leaf is called",
+        made, also=key.hex()).items()})
+
+
+def page_names_of(root: Path) -> page_names.Names:
+    """What each leaf is called to a reader, and where it is shown. Every page asks, so the
+    text's own stores are told by `text.glance` and not read: digesting each page's lines
+    was 50 ms a request."""
+    from ..names import glance
+    return _page_names(str(root), stamp(_runs_files(root)), glance(root))
+
+
+def citer(root: Path, base: str, bare: Callable[[str], bool] | None = None) -> page_names.Citer:
+    """Page numbers for the scans authored prose cites, as the reader of this book is told
+    them. `bare` says where `1-044` alone means a page of it: in its own notes."""
+    root = Path(root)
+
+    def book(name: str) -> page_names.Book | None:
+        t = root if name == stem(root) else next(
+            (t for t in workspace_texts(root) if stem(t) == name), None)
+        if t is None:
+            return None
+        at = base if name == stem(root) else site_base(t)
+        return page_names.Book(work(t)["short"], page_names_of(t),
+                               lambda _, n: at + n.url if n.url else "")
+    return page_names.Citer(stem(root), book, bare)
 
 
 @lru_cache(maxsize=MAXSIZE)

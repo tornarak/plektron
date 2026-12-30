@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections.abc import Callable
 from functools import lru_cache
 from html import escape
 from io import BytesIO
@@ -39,7 +40,7 @@ from .entities import (
     tree_parent,
 )
 from .entity_file import approve_text
-from .layout import bare_own_citations, stem_for
+from .layout import stem_for
 
 # `scan_for` is re-exported: this module's callers name it here.
 from .paths import scan_for  # noqa: F401
@@ -270,7 +271,8 @@ def _link_html(m: re.Match, base: str = BASE) -> str:
             f'rel="noopener noreferrer">{label}</a>')
 
 
-def inline_html(text: str, store: dict, base: str = BASE, own: str = "") -> str:
+def inline_html(text: str, store: dict, base: str = BASE,
+                cite: Callable[[str], str] | None = None) -> str:
     """One line of authored text: escaped, then the small markup a gloss may use.
 
     `[[…]]`, `[text](url)`, `**strong**`, `*em*` and `` `code` ``. No block elements: this
@@ -278,9 +280,11 @@ def inline_html(text: str, store: dict, base: str = BASE, own: str = "") -> str:
 
     **Escaped first, then a closed set of rules**, so a store value cannot smuggle markup
     in. `**strong**` before `*em*`, or the em rule would eat the first asterisk of each
-    pair.
+    pair. `cite` puts page numbers for the scans the prose cites (`page_names.Citer`).
     """
-    out = escape(bare_own_citations(text, own) if own else text)
+    out = escape(text)
+    if cite is not None:
+        out = cite(out)
     out = WIKILINK.sub(lambda m: _entity_link(m.group(1), store, base), out)
     out = _LINK.sub(lambda m: _link_html(m, base), out)
     out = _CODE.sub(r"<code>\1</code>", out)
@@ -297,7 +301,8 @@ def _entity_link(ident: str, store: dict, base: str = BASE) -> str:
     )
 
 
-def gloss_html(text: str, store: dict, base: str = BASE, own: str = "") -> str:
+def gloss_html(text: str, store: dict, base: str = BASE,
+               cite: Callable[[str], str] | None = None) -> str:
     """An entity's gloss as HTML: paragraphs, `- ` bullets, `> ` quotations and `###`
     headings, each around `inline_html`, which escapes first.
 
@@ -322,7 +327,7 @@ def gloss_html(text: str, store: dict, base: str = BASE, own: str = "") -> str:
                     # A continuation line belongs to the item above it.
                     items[-1] += " " + line.strip()
             out.append("<ul>" + "".join(
-                f"<li>{inline_html(i, store, base, own)}</li>" for i in items) + "</ul>")
+                f"<li>{inline_html(i, store, base, cite)}</li>" for i in items) + "</ul>")
         elif _QUOTE.match(lines[0].strip()):
             # Decided on the first line, as a list is. A line without the `>` continues
             # the quotation; a bare `>` separates paragraphs inside it.
@@ -339,21 +344,21 @@ def gloss_html(text: str, store: dict, base: str = BASE, own: str = "") -> str:
             if cur:
                 paras.append(cur)
             out.append("<blockquote>" + "".join(
-                f"<p>{inline_html(' '.join(p), store, base, own)}</p>"
+                f"<p>{inline_html(' '.join(p), store, base, cite)}</p>"
                 for p in paras) + "</blockquote>")
         elif m := _HEADING.match(lines[0].strip()):
             # From `h5`, because the card's title is an `h4`.
             tag = "h5" if len(m.group(1)) == 3 else "h6"
             body = " ".join(x.strip() for x in lines[1:] if x.strip())
-            out.append(f"<{tag}>{inline_html(m.group(2), store, base, own)}</{tag}>")
+            out.append(f"<{tag}>{inline_html(m.group(2), store, base, cite)}</{tag}>")
             if body:
-                out.append(f"<p>{inline_html(body, store, base, own)}</p>")
+                out.append(f"<p>{inline_html(body, store, base, cite)}</p>")
         else:
             # **Joined into one line before the inline rules run**: their patterns exclude
             # `\n`, so a span that wrapped would not match and its asterisks would be
             # served as text.
             out.append(f"<p>{inline_html(' '.join(
-                x.strip() for x in lines if x.strip()), store, base, own)}</p>")
+                x.strip() for x in lines if x.strip()), store, base, cite)}</p>")
     return "".join(out)
 
 
@@ -564,7 +569,7 @@ def _authority_rows(key: str, root: Path) -> list[dict]:
             # Printed wins: `year` is for sorting, and flattens `1834, 1835, 1836`.
             v = f"{got['year_printed']} — as printed"
         if field == "ref" and got.get("folio"):
-            v = f"{v} (folio {got['folio']})"
+            v = f"p. {got['folio']}"
         # `note` is the bibliography's working notebook: `edition serve` shows it and a
         # static site does not.
         rows.append({"kind": "plain", "label": label, "value": str(v),
@@ -888,7 +893,7 @@ def annotation_picture(rec: dict, root: Path, ledger: dict, base: str = BASE) ->
 
 
 def annotation_blocks(recs: list[dict], store: dict, root: Path, ledger: dict,
-                      base: str = BASE) -> list[dict]:
+                      base: str = BASE, cite: Callable[[str], str] | None = None) -> list[dict]:
     """Annotation records → what a template prints.
 
     **The link aliases are expanded before `gloss_html` sees the text**, so
@@ -909,7 +914,7 @@ def annotation_blocks(recs: list[dict], store: dict, root: Path, ledger: dict,
             "url": f"{base}/{addresses.annotation(rec['id'])}",
             "image": annotation_picture(rec, root, ledger, base),
             "summary_html": gloss_html(
-                ann.expand_links(rec["summary"], rows), store, base),
+                ann.expand_links(rec["summary"], rows), store, base, cite),
             # `embed` is None unless the row's URL is a YouTube one.
             "links": [r | {"embed": youtube_embed(r["url"])} for r in rows],
             "has_full": bool(rec.get("full", "").strip()),
@@ -921,11 +926,12 @@ def annotation_blocks(recs: list[dict], store: dict, root: Path, ledger: dict,
     return out
 
 
-def annotation_full_html(rec: dict, store: dict, base: str = BASE) -> str:
+def annotation_full_html(rec: dict, store: dict, base: str = BASE,
+                         cite: Callable[[str], str] | None = None) -> str:
     """The long text, by the same route as the summary."""
     from . import annotations as ann
     return gloss_html(ann.expand_links(rec.get("full", ""), rec.get("links", [])),
-                      store, base)
+                      store, base, cite)
 
 
 #: An element `tei_html.el_milestone` or `milestone_heading` emits: the legacy

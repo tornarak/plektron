@@ -504,12 +504,6 @@ def citation_errors(text: str, root: Path) -> list[str]:
     return out
 
 
-def bare_own_citations(text: str, own: str) -> str:
-    """The served text's citations as its reader knows them: `chukchi-1-044` -> `1-044`.
-    Another book's keep their stem."""
-    return CITED_REF_RE.sub(lambda m: m[2] if m[1] == own else m[0], text)
-
-
 def texts(repo: Path) -> list[Path]:
     """Every text's stores under `repo`, in path order."""
     return sorted(p.parent for p in Path(repo).glob(f"*/*/{PROJECT_JSON}"))

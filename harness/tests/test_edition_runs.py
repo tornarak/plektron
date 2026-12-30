@@ -151,13 +151,12 @@ def test_the_span_is_one_list_across_its_leaves(book: Path):
 
 def test_a_leaf_mark_shows_the_printed_folio_where_the_store_records_one(
         book: Path):
-    """The front matter's roman folios are in `source.printed_folios`; they are not
-    keys into the arabic folio index."""
+    """The front matter's roman folios are in `source.printed_folios`."""
     doc = json.loads((book / "edition" / "loi.json").read_text())
     doc["source"]["printed_folios"] = ["xii", "xiii", "xiv"]
     _write(book, "edition/loi.json", json.dumps(doc))
     t = _app(book).get("/edition/run/illustrations").text
-    assert ">xii</a>" in t and ">xiv</a>" in t
+    assert ">XII</a>" in t and ">XIV</a>" in t
 
 
 def test_a_mismatched_printed_folio_list_falls_back(book: Path):
@@ -167,8 +166,8 @@ def test_a_mismatched_printed_folio_list_falls_back(book: Path):
     doc["source"]["printed_folios"] = ["xii", "xiii"]      # 2 against 3 refs
     _write(book, "edition/loi.json", json.dumps(doc))
     t = _app(book).get("/edition/run/illustrations").text
-    assert ">xii</a>" not in t
-    assert ">1-014</a>" in t
+    assert ">XII</a>" not in t
+    assert "title='scan 1-014'>List of Illustrations</a>" in t
 
 
 # --------------------------------------------------------------- the listing
@@ -483,7 +482,7 @@ def test_a_folio_on_a_page_this_view_refuses_is_neither_linked_nor_followed(
 def test_an_unwitnessed_folio_refuses_rather_than_guessing(book: Path):
     r = _app(book, follow=False).get("/edition/folio/700")
     assert r.status_code == 404
-    assert "No page records folio 700" in r.text
+    assert "This book has no page 700" in r.text
 
 
 def test_a_toc_id_resolves_through_its_page_start(tmp_path: Path):

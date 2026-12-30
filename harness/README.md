@@ -788,6 +788,9 @@ through it, and `figures.zones` never does.
 are not text, which nothing else records (`recorded`, `record`). `apparatus.folio_index`
 joins them to the page's own.
 
+**`page_names.py`** — what a leaf is called to a reader, `p. 28` or `Plate IX, facing p. 167`
+(`names`), and the pages authored prose cites by their scan, in those words (`Citer`).
+
 **`leaves.py`** — what is on each leaf, before anything is read: the leaf pass's grid,
 the gate on its verdicts, and what takes one into `llm/fig/` (`accept`). A reader's boxes and
 captions stand at once; its *kind* takes a second witness (`agents_say`). `asked` is what is

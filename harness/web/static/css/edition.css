@@ -726,7 +726,7 @@ a.maplink:hover { color:var(--accent); border-bottom-color:var(--accent) }
 ul.lines { list-style:none; margin:.2rem 0 .4rem; padding-left:0;
   font-size:.85rem }
 ul.lines li { margin:.1rem 0 }
-ul.lines a { font-family:ui-monospace,monospace; font-size:.8rem;
+ul.lines a { font-size:.85rem; white-space:nowrap;
   margin-right:.4rem }
 ul.lines mark { margin: 0 .4rem; }
 .ipa { display:flex; align-items:center; gap:.45rem; margin:.5rem 0 .3rem }

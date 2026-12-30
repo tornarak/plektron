@@ -1292,7 +1292,7 @@ def test_several_mentions_on_one_page_are_one_row_with_a_count(server):
 
     assert "4 time(s), on 2 of the 2 page(s)" in body
     assert "3 unlinked" in body
-    assert body.count(">1-030</a>") == 1
+    assert body.count("title='scan 1-030'>p. 2</a>") == 1
 
 
 # ------------------------------------------------- the card's own tree
@@ -2028,6 +2028,7 @@ def test_a_commentary_note_the_turn_cut_is_one_note_again():
     a paragraph."""
     from lxml import html as LH
 
+    from harness.page_names import Name
     from harness.web import edition
 
     def note(cls, label, en, src):
@@ -2041,7 +2042,7 @@ def test_a_commentary_note_the_turn_cut_is_one_note_again():
     edition._join_translated(a, b, '<span class="leaf-at">[2]</span>')
     assert [s.text_content() for s in a.iter("span") if s.get("class") in ("en", "src")] \
         == ["are called[2] the rest, but", "называются[2] остальные, но"]
-    leaves = [{"kind": "text", "ref": r, "doc": {"ok": True, "html": h}}
+    leaves = [{"kind": "text", "ref": r, "name": Name("", r, r, ""), "doc": {"ok": True, "html": h}}
               for r, h in (("1-083", '<div class="commentary"><span class="tr">'
                             '<span class="en">x</span><span class="src">y</span></span></div>'),
                            ("1-084", '<div class="tr"><p class="opens-continued en">z</p>'

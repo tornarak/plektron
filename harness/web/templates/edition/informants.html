@@ -19,7 +19,7 @@
   <td>{% if i.url %}<a href='{{ i.url }}'>{{ i.title }}</a>{% else %}{{ i.title }}{% endif %}</td>
   <td>{% if i.place_url %}<a href='{{ i.place_url }}'>{{ i.place }}</a>{% else %}{{ i.place }}{% endif %}</td>
   <td>{{ i.when }}</td>
-  <td>{% if i.ref %}<a href='{{ base }}/page/{{ i.ref }}'>{{ i.ref }}</a>{% endif %}</td>
+  <td>{% if i.ref %}<a href='{{ base }}{{ pn[i.ref].url }}' title='{{ pn[i.ref].scan }}'>{{ pn[i.ref].n or pn[i.ref].said }}</a>{% endif %}</td>
 </tr>
 {% endfor %}
 </table>

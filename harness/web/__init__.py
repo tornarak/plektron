@@ -28,15 +28,36 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from .. import addresses
+from .. import addresses, page_names
 from . import errors
 
 HERE = Path(__file__).parent
 STATIC = HERE / "static"
 TEMPLATES = HERE / "templates"
 
+
+class _PageNames:
+    """`pn[ref]` in a template: what a leaf is called to a reader (`page_names.Name`), looked
+    up only where a template asks. A macro another template imports sees no context, so its
+    rows carry their own `name`."""
+
+    def __init__(self, state: Any):
+        self.state = state
+        self.names: Any = None
+
+    def __getitem__(self, ref: str) -> Any:
+        if self.names is None:
+            from . import stores
+            self.names = stores.page_names_of(Path(self.state.root))
+        return self.names[ref]
+
+    def span(self, refs: list[str]) -> str:
+        return page_names.span([self[r] for r in refs])
+
+
 # `autoescape` is on by default for `.html`.
-templates = Jinja2Templates(directory=str(TEMPLATES))
+templates = Jinja2Templates(directory=str(TEMPLATES), context_processors=[
+    lambda request: {"pn": _PageNames(request.app.state)}])
 # **A template names a thing by its identity and asks for its address**:
 # `{{ base }}/{{ addr.entity(id) }}`, never `{{ base }}/entity/{{ id }}`.
 # `harness/addresses.py` is the one writer of addresses.

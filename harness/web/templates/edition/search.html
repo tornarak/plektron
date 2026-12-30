@@ -20,7 +20,7 @@
 <h3>The text</h3>
 <table class='hits'>
 {% for h in hits %}
-<tr><td><a href='{{ base }}/page/{{ h.ref }}'>{{ h.ref }}</a></td>
+<tr><td><a href='{{ base }}{{ pn[h.ref].url }}' title='{{ pn[h.ref].scan }}'>{{ pn[h.ref].said }}</a></td>
     <td class='before'>…{{ h.before }}</td>
     <td><mark>{{ h.match }}</mark></td>
     <td>{{ h.after }}…</td></tr>

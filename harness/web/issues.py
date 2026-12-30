@@ -12,6 +12,7 @@ from urllib.parse import urlencode
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 from fastapi.responses import HTMLResponse
+from markupsafe import Markup, escape
 from pydantic import BaseModel
 
 from .. import addresses, apparatus, issue_looks
@@ -56,13 +57,21 @@ def _href(root: Path, base: str, x: dict) -> str:
 
 def _shown(root: Path, base: str, rows: list[dict]) -> list[dict]:
     from .edition import _lightbox
+    called = stores.page_names_of(root)
+    cite = stores.citer(root, base, lambda _: True)
+
+    def said(text: str) -> Markup:
+        """What somebody wrote, the scans it names as their pages."""
+        return Markup(cite(str(escape(text or ""))))
     return [{**x, "href": _href(root, base, x), "called": STATES[x["state"]],
              "live": x["state"] in (I.OPEN, I.YOURS), "warns": I.warns(root, x),
              # A yes to it writes something: it may be ticked with others.
              "whole": x["state"] in (I.OPEN, I.YOURS) and x["kind"] in I.FIXES
              and bool(x["reads"]),
-             "page": f"{base}/page/{x['ref']}" if x["ref"] else "",
-             "leaf": _lightbox(x["ref"], "the page", root, base) if x["ref"] else None,
+             "page": base + called[x["ref"]].url if x["ref"] else "",
+             "name": called[x["ref"]], "says": said(x["says"]), "why": said(x["why"]),
+             "notes": [{**n, "text": said(n["text"])} for n in x["notes"]],
+             "leaf": _lightbox(x["ref"], root, base) if x["ref"] else None,
              "scan": f"{base}/issue/scan/{x['id']}.png?" + urlencode(
                  {"kind": x["kind"], "reads": x["reads"]}),
              # Whoever accepts one may say it is of another kind, where its place allows.

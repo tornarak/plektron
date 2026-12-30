@@ -150,7 +150,8 @@ for the page an entry came from: the card derives every page it is on, and `enti
 
 **A citation names its book.** The entries live in the workspace, so a page cited in a
 description or a note is `chukchi-1-044`, the text's stem and then the ref; `entity check`
-refuses a bare one and a stem no text declares. A reader of that text sees `1-044`.
+refuses a bare one and a stem no text declares. A reader sees `p. 24`,
+linked, or *The Chukchee*, p. 24 in another book (below, "What a leaf is called").
 
 ### An alias says what language it is a name in
 
@@ -796,6 +797,20 @@ printed superscript, adjudicated inventory, and the book numbers from 1 on every
 page, so a running number would either rewrite the glyph or have the text say ¹
 where the list says 14. The leaf's ref is folded into each note's ids, which is
 what keeps two note 1s apart in one document.
+
+### What a leaf is called
+
+**A reader is never shown a scan's code.** `page_names.names` turns every leaf of a book into
+words, once, and everything goes by it: `p. 28`; `p. VI (Introduction)` where two parts of the
+front matter have the number; `Plate IX, facing p. 167`; `back of Plate IX`; a run's title where
+its page has no number; else what the leaf is and which page it follows. The code is in the
+tooltip, which also says where the page does not print its number. No brackets mark that: the
+book prints its own chapter openings as `[11]`, and the margins here bracket every number.
+
+**Authored prose keeps the code**, which is exact and which `entity check` can hold to a page:
+`page_names.Citer` puts the words in as it is rendered, pages cited together said together
+(`pp. 28–33`). A template asks `pn[ref]`; a macro another template imports sees no context, so
+its rows carry their own `name`. `stores.page_names_of` keeps the table in `mz/page_names.json`.
 
 ### The folio index, and its four witnesses
 
