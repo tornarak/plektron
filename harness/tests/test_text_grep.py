@@ -12,6 +12,7 @@ from conftest import write_captions, write_project
 
 from harness import search
 from harness.cli import build_parser, main
+from harness.layout import stem, texts
 from harness.tests.test_figure_pairing import _fig_alto
 from harness.tests.test_generate import lines_at, ruled, stores
 from harness.text import book
@@ -204,7 +205,9 @@ def run(*argv):
 
 def test_it_searches_every_book_from_the_repos_root(monkeypatch):
     monkeypatch.chdir(REPO)
-    assert {s["book"] for s in run("zzzznotthere")["scope"]} == {"chukchi", "chukchi-materials"}
+    books = {stem(t) for t in texts(REPO)}
+    assert {"chukchi", "chukchi-materials"} <= books
+    assert {s["book"] for s in run("zzzznotthere")["scope"]} == books
     one = run("zzzznotthere", "--root", "jesup/bogoras-chukchee")
     assert [s["book"] for s in one["scope"]] == ["chukchi"]
 

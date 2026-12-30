@@ -101,7 +101,8 @@ def chart(root: Path = Path(".")) -> dict:
     rows = []
     for i, s in enumerate(store.get("sorts", []), 1):
         key = _nfd(s["sort"])
-        out, grade, alt = rules.get(key, ("", "", ""))
+        # A book whose own key gives a letter another sound says so by `ipa: false`.
+        out, grade, alt = rules.get(key, ("", "", "")) if s.get("ipa") else ("", "", "")
         phoneme, note = modern.get(key, ("", ""))
         rows.append({
             "sort": s["sort"],

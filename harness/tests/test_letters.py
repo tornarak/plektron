@@ -1,0 +1,169 @@
+"""The letters a book's key explains: nothing is in force until the editor has ruled each."""
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from harness import alphabet, keying
+from harness import apparatus_read as A
+from harness import letters as L
+from harness.cli import main
+from harness.dispatch import Unready, queue_refs
+from harness.tests.test_apparatus_read import draft, letter, put
+from harness.tests.test_apparatus_read import root as root  # noqa: F401
+
+ASPIRATE = letter("‘", "U+2018", gloss="aspiration")
+SOFT = letter("·", "U+00B7", gloss="palatalization")
+VELAR = letter("ṛ", "U+0072", "U+0323")
+LONG = letter("ï", "U+0069", "U+0308", gloss="long glide ie")
+PLAIN = letter("f", "U+0066", gloss="bilabial")
+SAYS = [{"ref": "1-011", "text": "Sounds are rendered as in my Texts."}]
+
+
+def read(root, *es, second=None):
+    """The key as both readers have it."""
+    for f in A.STORES:
+        (root / "edition" / f).unlink(missing_ok=True)
+    A.draft_path("works", root).unlink(missing_ok=True)
+    put(root, draft(es, "alphabet", ["1-011"], says=SAYS))
+    put(root, draft(second or es, "alphabet", ["1-011"], says=SAYS), second=True)
+
+
+def rule(root, item, *more):
+    return main(["apparatus", "answer", "alphabet", item, *more, "--commit", "--root", str(root)])
+
+
+def accept(root):
+    return main(["apparatus", "accept", "alphabet", "--commit", "--root", str(root)])
+
+
+def test_a_letter_the_workspace_calls_a_slip_is_a_letter_here(root):  # noqa: F811
+    ws = keying.workspace_rules(root)
+    assert "‘" in ws.tier1_traps and "·" in ws.lookalikes          # what it is there
+    got = L.notation([ASPIRATE, SOFT], root)
+    assert got["inventory"] == {"‘": "LEFT SINGLE QUOTATION MARK", "·": "MIDDLE DOT"}
+    held = {t: {c for c, v in got.get(t, {}).items() if "_delete" in v}
+            for t in ("lookalikes", "tier1_traps", "lookalike_chars", "lookalike_greps")}
+    assert held == {"lookalikes": {"·"}, "tier1_traps": {"‘", "·"}, "lookalike_chars": {"·"},
+                    "lookalike_greps": {"‘", "·"}}
+
+
+def test_a_marked_letter(root):  # noqa: F811
+    assert L.notation([VELAR], root) == {}
+    got = L.notation([LONG], root)
+    assert set(got) == {"orthographic_bases", "_why"}
+    assert set(got["orthographic_bases"]["\u0308"]) == {"i"}
+    breve = letter("ă", "U+0061", "U+0306", gloss="short a")
+    assert set(L.notation([breve], root)["mark_license"]["\u0306"]) == {"a"}
+
+
+def test_a_plain_letter_changes_nothing(root):  # noqa: F811
+    assert L.notation([PLAIN], root) == {}
+
+
+def test_every_change_says_why_and_loads(root):  # noqa: F811
+    read(root, ASPIRATE, SOFT, VELAR, LONG, PLAIN)
+    for i in "12345":
+        assert rule(root, i) == 0
+    assert accept(root) == 0
+    doc = json.loads((root / "config/keying.json").read_text(encoding="utf-8"))
+    assert all("1-011" in w for w in doc["_why"].values())
+    assert "aspiration" in doc["_why"]["tier1_traps.‘"]
+    r = keying.rules(root)
+    assert {"‘", "·"} <= r.inventory and not {"‘", "·"} & (set(r.tier1_traps) | r.lookalikes)
+    assert "i" not in r.orthographic_bases["\u0308"]
+    assert keying.workspace_rules(root).tier1_traps["‘"] == "ˊ"     # the others keep theirs
+
+
+def test_nothing_is_in_force_until_every_letter_is_ruled(root, capsys):  # noqa: F811
+    read(root, ASPIRATE, SOFT, VELAR)
+    assert L.waiting(root) == ["‘", "·", "ṛ"]
+    rule(root, "1")
+    rule(root, "3")
+    assert L.waiting(root) == ["·"]
+    capsys.readouterr()
+    assert accept(root) == 1 and "·" in capsys.readouterr().err
+    assert not (root / "config/keying.json").exists()
+    assert not (root / "edition/alphabet.json").exists()
+
+
+def test_the_editor_gives_another_character(root):  # noqa: F811
+    read(root, ASPIRATE, letter("?", gloss="like Eng. u in hut"))
+    assert rule(root, "1", "--as", "U+02BB") == 0
+    assert rule(root, "2") != 0                              # nothing was proposed to say yes to
+    assert rule(root, "2", "--as", "U+1D1C") == 0
+    assert [(e["printed"], e["codepoints"]) for e in A.entries("alphabet", root)] == [
+        ("ʻ", ["U+02BB"]), ("ᴜ", ["U+1D1C"])]
+    assert rule(root, "1", "--as", "ʻ") != 0                 # a codepoint, never a glyph
+
+
+def test_a_letter_two_readers_make_differently_is_one_question(root):  # noqa: F811
+    other = letter("‘", "U+02BB", gloss="aspiration") | {"printed": "ʻ"}
+    read(root, ASPIRATE, PLAIN, second=[other, PLAIN])
+    rows = [r for r in A.asked("alphabet", root) if r["item"] == "1"]
+    assert [(r["field"], r["first"], r["second"]) for r in rows] == [
+        ("codepoints", "U+2018", "U+02BB")]
+    rule(root, "1", "--field", "codepoints", "--second")
+    assert A.entries("alphabet", root)[0]["printed"] == "ʻ" and L.waiting(root) == ["f"]
+
+
+def test_no_page_is_queued_meanwhile(root):  # noqa: F811
+    read(root, PLAIN)
+    with pytest.raises(Unready, match="harness apparatus letters"):
+        queue_refs(["1-011"], root)
+    rule(root, "1")
+    with pytest.raises(Unready, match="harness apparatus accept alphabet"):
+        queue_refs(["1-011"], root)
+    assert accept(root) == 0
+    with pytest.raises(Unready) as e:                        # now for want of its zones
+        queue_refs(["1-011"], root)
+    assert "apparatus" not in str(e.value) and "zone" in str(e.value)
+
+
+def test_a_book_with_no_key_read_waits_for_none(root):  # noqa: F811
+    assert L.waiting(root) == [] and L.unready(root) == ""
+
+
+def test_the_sheet(root):  # noqa: F811
+    read(root, ASPIRATE, VELAR, LONG, PLAIN)
+    page = L.sheet(root).read_text(encoding="utf-8")
+    assert page.count("data:image/png;base64,") == 4
+    for want in ("U+2018", "LEFT SINGLE QUOTATION MARK", "aspiration", "U+0323",
+                 "COMBINING DOT BELOW", "Sounds are rendered as in my Texts."):
+        assert want in page
+    said = [L.now(e["codepoints"], root) for e in (ASPIRATE, VELAR, LONG, PLAIN)]
+    assert "slip" in said[0] and "ˊ" in said[0]
+    assert "already" in said[1] and "European names" in said[2] and "plain" in said[3]
+
+
+def test_the_alphabet_store(root):  # noqa: F811
+    read(root, ASPIRATE, VELAR)
+    rule(root, "1")
+    rule(root, "2")
+    assert accept(root) == 0
+    doc = json.loads((root / "edition/alphabet.json").read_text(encoding="utf-8"))
+    assert [(s["sort"], s["codepoint"], s["ipa"], s["glosses"]) for s in doc["sorts"]] == [
+        ("‘", "U+2018", False, [{"key": "key", "text": "aspiration"}]),
+        ("ṛ", "U+0072 U+0323", False, [{"key": "key", "text": "velar r"}])]
+    assert doc["rules"] == [{"key": "key", "text": SAYS[0]["text"]}]
+    assert not (root / "edition/runs.json").exists()         # its leaf is a page of the text
+    # Another book's sound values are not this one's.
+    assert [s["ipa"] for s in alphabet.chart(root)["sorts"]] == ["", ""]
+
+
+def test_a_sort_the_store_gives_no_value_has_none_in_the_chart(root):  # noqa: F811
+    (root / "edition/alphabet.json").write_text(json.dumps({"sorts": [
+        {"sort": "q", "codepoint": "U+0071", "ipa": False, "glosses": []},
+        {"sort": "q", "codepoint": "U+0071", "ipa": True, "glosses": []}]}))
+    got = [s["ipa"] for s in alphabet.chart(root)["sorts"]]
+    assert got[0] == "" and got[1] != ""
+
+
+def test_a_notation_that_is_there_is_not_written_over(root, capsys):  # noqa: F811
+    read(root, ASPIRATE)
+    rule(root, "1")
+    mine = '{"inventory": {"ᴜ": "x"}, "_why": {"inventory.ᴜ": "1-011"}}'
+    (root / "config/keying.json").write_text(mine, encoding="utf-8")
+    assert accept(root) == 1 and "keying.json" in capsys.readouterr().err
+    assert (root / "config/keying.json").read_text(encoding="utf-8") == mine

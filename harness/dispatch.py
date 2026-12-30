@@ -525,6 +525,10 @@ def queue_refs(refs: list[str], root: Path = Path("."),
                 "with nothing able to say which one.")
         seen.add(r)
         ordered.append(r)
+    if track.name == READING.name:
+        from .letters import unready
+        if why := unready(root):
+            raise Unready(why)
     for r in ordered:
         track.build(r, root, note)
     q, c = queue_path(root, track), claims_dir(root, track)

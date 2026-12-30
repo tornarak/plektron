@@ -86,9 +86,17 @@ def register(cli):
     arg(p, "item", metavar="ITEM")
     opt(p, "--field", metavar="NAME", help="which field of the entry it is about")
     opt(p, "--value", metavar="TEXT", help="what the field says")
+    opt(p, "--as", "as_", metavar="U+XXXX[+U+XXXX]",
+        help="which character a letter of the alphabet is, by codepoint, a letter and its "
+             "marks each by itself")
     opt(p, "--second", is_flag=True, help="the second reader has the field right")
     opt(p, "--gone", is_flag=True, help="there is no such entry")
     opt(p, "--commit", is_flag=True, help="write it; report otherwise")
+
+    action(g, "letters", run_letters, section="Reading a list", pageable=False,
+           help="every letter the book's key explains, cut from the scan beside the character "
+           "proposed for it, what that character is to the workspace now, and whether the "
+           "editor has ruled it: a page, opened in the browser. `answer alphabet` rules one")
 
     p = action(g, "approve", run_approve, section="Reading a list",
                help="the editor's yes to a whole list: it is a model's no longer. Exit 1 "
@@ -237,10 +245,27 @@ def run_doubts(a) -> int:
 
 
 def run_answer(a) -> int:
-    if sum(map(bool, (a.value is not None, a.second, a.gone))) > 1:
-        raise click.UsageError("--value, --second and --gone each answer it: give one")
+    if sum(map(bool, (a.value is not None, a.as_, a.second, a.gone))) > 1:
+        raise click.UsageError("--value, --as, --second and --gone each answer it: give one")
+    if a.as_:
+        if a.list != "alphabet" or a.field:
+            raise click.UsageError("--as says which character a letter of the alphabet is")
+        a.field, a.value = "codepoints", a.as_
     out(a, reading.answer(a.list, a.item, a.root, field=a.field, value=a.value,
                           second=a.second, gone=a.gone, commit=a.commit))
+    return 0
+
+
+def run_letters(a) -> int:
+    import webbrowser
+
+    from .. import letters
+    p = letters.sheet(a.root)
+    left = letters.waiting(a.root)
+    webbrowser.open(p.resolve().as_uri())
+    click.echo(p)
+    click.echo(f"{len(left)} to rule: {' '.join(left)}" if left else "every letter is ruled",
+               err=True)
     return 0
 
 

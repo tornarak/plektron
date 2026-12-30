@@ -605,8 +605,8 @@ LIST     contents, illustrations, works, alphabet
 
 ### apparatus accept LIST
 **Does** puts a list both readers have read into the store the edition has for it, the first reading with the editor's answers laid over it, at `#llm` (`source.resp`). Where every leaf it stands on is ruled `apparatus`, declares the run that serves them as one document; a list on part of a page of text is stored and not served apart.
-**Reads** `review/_apparatus/`, the leaf lists, the store as it is. **Writes** under `--commit`, `edition/toc.json`, `loi.json` or `authorities.json`, and `edition/runs.json`.
-**Exit** 1 without two sound readings, or over a store that is not a model's; 0 otherwise.
+**Reads** `review/_apparatus/`, the leaf lists, the store as it is. **Writes** under `--commit`, `edition/toc.json`, `loi.json`, `authorities.json` or `alphabet.json`, and `edition/runs.json`; for the alphabet, what its letters change of the notation, `config/keying.json`.
+**Exit** 1 without two sound readings, over a store that is not a model's, or while a letter waits for the editor; 0 otherwise.
 ```
 LIST      contents, illustrations, works, alphabet
 --commit  write it; report otherwise [off]
@@ -630,12 +630,22 @@ LIST  contents, illustrations, works, alphabet
 LIST          contents, illustrations, works, alphabet
 --field NAME  which field of the entry
 --value TEXT  what it says; names a work is cited by are parted with `; `
+--as U+XXXX[+U+XXXX]  which character a letter of the alphabet is, by codepoint, a letter
+              and its marks each by itself
 --second      the second reader has it right
 --gone        there is no such entry
 --commit      write it; report otherwise [off]
 --root --json --toon --pager
 ```
 **Note** **a human's act and nobody else's.** It takes `accept` to carry it into the store.
+
+### apparatus letters
+**Does** every letter the book's key explains, on a page opened in the browser: cut from the scan where it stands, the character each reader proposes at a size to judge it, its codepoints and their names, what that character is to the workspace now, what the key says, and whether the editor has ruled it.
+**Reads** `review/_apparatus/`, `scans/`, `config/keying.json`. **Writes** `review/_apparatus/letters.html`. **Exit** 0.
+```
+--root --json --toon
+```
+**Note** **which character stands for a letter is the editor's**, one by one, two readers agreeing or not: `apparatus answer alphabet ITEM`, `--as` for another than was proposed. Until all are ruled and `apparatus accept alphabet` has put them in, `reading queue` deals out no page of the book.
 
 ### apparatus approve LIST
 **Does** the editor's yes to a whole list: takes `source.resp` off its store, so it is a model's no longer.

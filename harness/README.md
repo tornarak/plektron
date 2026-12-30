@@ -834,6 +834,11 @@ makes each a copy of the book holding the scans and no answer, `take` brings bot
 says where they part, `against_store` sets a reading beside the list a book has already.
 `accept` writes the edition's store off the first reading and the editor's answers (`asked`,
 `answer`), at `#llm` until `approve`. The driver is `harness apparatus`.
+
+**`letters.py`** — the letters a book's key explains: `sheet` shows each beside the character
+proposed, `waiting` which the editor has not ruled, `unready` why no page may be read yet
+(`dispatch.queue_refs` asks), `notation` what the ruled ones change of the workspace's keying
+rules.
 `docs/apparatus.md`, "Reading a printed list".
 
 **`leaves_twice.py`** — the leaves a second reader sees (`leaf twice`), in `twice`'s manner:

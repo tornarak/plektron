@@ -276,6 +276,10 @@ def _norm(v) -> str:
 
 
 def _key(name: str, e: dict) -> tuple[str, str]:
+    """An entry's number and what it says. Two readers may see one letter as two characters, so
+    a letter is known by what the key says of it, the character standing for its number."""
+    if name == "alphabet":
+        return _norm(e["printed"]), _norm(e["gloss"])
     return _norm(e.get("number")), _norm(e.get(SAYS[name]))
 
 
@@ -437,12 +441,33 @@ def _sound(name: str, root: Path) -> tuple[dict, dict]:
     return docs[0], docs[1]
 
 
+def ruled(said: dict) -> bool:
+    """Has the editor said which character a letter is?"""
+    return bool(said.get("right") or said.get("gone") or said.get("codepoints"))
+
+
+def _letters_asked(a: dict, b: dict, have: dict) -> list[dict]:
+    """A row for each letter not ruled, two readers agreeing or not."""
+    out = []
+    for i, j in pairs("alphabet", a["entries"], b["entries"]):
+        item = str(i + 1) if i is not None else f"+{j + 1}"
+        if not ruled(have.get(item, {})):
+            first, second = (_norm(d["entries"][k]["codepoints"]) if k is not None else ""
+                             for d, k in ((a, i), (b, j)))
+            out.append({"list": "alphabet", "item": item, "field": "codepoints",
+                        "first": first, "second": second, "why": "a letter to rule"})
+    return out
+
+
 def asked(name: str, root: Path = Path(".")) -> list[dict]:
     """What is still the editor's to say: `{list, item, field, first, second, why}`."""
     a, b = _sound(name, root)
-    have, out = answers(name, root), []
+    have = answers(name, root)
+    out = _letters_asked(a, b, have) if name == "alphabet" else []
     for row in differ(name, a, b):
         said = have.get(row["item"], {})
+        if name == "alphabet" and row["field"] in ("printed", "codepoints", "entry"):
+            continue                                            # a letter's own row asks it
         if not (said.get("right") or said.get("gone") or row["field"] in said):
             out.append({"list": name, **row, "why": "two readings"})
     if (a["notes"] or b["notes"]) and not have.get("notes"):
@@ -457,6 +482,11 @@ def _value(field: str, said: str):
         return int(said)
     if field == "cited_as":
         return [x.strip() for x in said.split("; ") if x.strip()]
+    if field == "codepoints":
+        codes = ["U+" + x.strip().upper().removeprefix("U+") for x in said.split("+U")]
+        if not all(_CODE.fullmatch(c) for c in codes):
+            raise ValueError(f"{said!r} is no codepoint: U+0072, or U+0072+U+0323")
+        return codes
     return said or None
 
 
@@ -492,11 +522,16 @@ def answer(name: str, item: str, root: Path = Path("."), field: str | None = Non
         if gone:
             said = {"gone": True}
         elif field is None:
+            if name == "alphabet" and item != "says" and not entry["codepoints"]:
+                raise ValueError(f"letter {item}: no character was proposed. Give it one: "
+                                 "--as U+XXXX")
             said = {"right": True}
         else:
             to = (other.get(field) if second else _value(field, value) if value is not None
                   else entry.get(field))
             said = {**have.get(item, {}), field: to}
+            if field == "codepoints":
+                said["printed"] = "".join(chr(int(c[2:], 16)) for c in to or ()) or "?"
             if item != "says":
                 left = {k: v for k, v in {**entry, **said}.items()
                         if v is not None or k in FIELDS[name]}
@@ -531,6 +566,7 @@ STORE = {
     "contents": ("toc.json", "entries", "title", "toc", "Contents"),
     "illustrations": ("loi.json", "figures", "caption", "loi", "List of Illustrations"),
     "works": ("authorities.json", "authorities", "printed", "authorities", "Authorities Quoted"),
+    "alphabet": ("alphabet.json", "sorts", "gloss", "alphabet", "Alphabet"),
 }
 _WORD_LIKE = re.compile(r"[^\s,;:.()\[\]“”]+")
 
@@ -620,7 +656,21 @@ def _works(es: list[dict], root: Path) -> dict:
     return {"authorities": out}
 
 
-_MAKE = {"contents": _toc, "illustrations": _loi, "works": _works}
+def _alphabet(es: list[dict], root: Path) -> dict:
+    """What the key prints and no more. No letter has a sound value of its own here: another
+    book's is not this one's, and turning a gloss into a symbol is a judgement."""
+    doc = load("alphabet", root)
+    says = (answers("alphabet", root).get("says") or {}).get("text") or doc["says"]
+    return {
+        "keys": [{"id": "key", "what": "the key the book prints", "ref": doc["refs"][0]}],
+        "grids": {},
+        "sorts": [{"sort": e["printed"], "codepoint": " ".join(e["codepoints"]), "ref": e["ref"],
+                   "ipa": False, "glosses": [{"key": "key", "text": e["gloss"]}]} for e in es],
+        "rules": [{"key": "key", "text": s["text"]} for s in says],
+        "notes": []}
+
+
+_MAKE = {"contents": _toc, "illustrations": _loi, "works": _works, "alphabet": _alphabet}
 
 
 def _made(name: str, root: Path) -> dict:
@@ -632,7 +682,7 @@ def _made(name: str, root: Path) -> dict:
     if was and not ((was.get("source") or {}).get("resp")):
         raise ValueError(f"{p} is the editor's, and no reading is written over it")
     new = _MAKE[name](entries(name, root), Path(root))
-    ident = "id" if name == "contents" else "key"
+    ident = {"contents": "id", "alphabet": "sort"}.get(name, "key")
     had = {e[ident]: e for e in was.get(key) or () if e.get(ident)}
     if had:
         new[key] = [{**{k: v for k, v in had.get(e[ident], {}).items() if k not in e}, **e}
@@ -660,14 +710,33 @@ def _write(p: Path, doc) -> None:
     write_atomic(p, json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
 
 
+def _keying(root: Path) -> dict:
+    """The notation the ruled letters make, or a refusal while one is not ruled."""
+    from . import letters
+    if left := letters.waiting(root):
+        raise ValueError(f"alphabet: {len(left)} letters wait for the editor: {' '.join(left)}. "
+                         "`harness apparatus letters` shows them")
+    new = letters.notation(entries("alphabet", root), root)
+    p = root / "config" / "keying.json"
+    if new and p.exists():
+        was = json.loads(p.read_text(encoding="utf-8"))
+        if {k: v for k, v in was.items() if k != "_about"} != new:
+            raise ValueError(f"{p} is there already and says otherwise. Put these letters into "
+                             "it by hand, or delete it and accept again")
+    return {"_about": "This book's own keying rules, laid over the workspace's by "
+                      "harness/keying.py: the letters its key adds, as the editor ruled them "
+                      "(`harness apparatus accept alphabet`).", **new} if new else {}
+
+
 def accept(name: str, root: Path = Path("."), commit: bool = False) -> dict:
     """The list into its store, a model's until the editor approves it."""
     root = Path(root)
-    if name not in STORE:
-        raise ValueError(f"{name}: goes in once its letters are ruled")
+    keyed = _keying(root) if name == "alphabet" else None
     left, doc = len(asked(name, root)), _made(name, root)
     run, why = _served(name, root)
     if commit:
+        if keyed:
+            _write(root / "config" / "keying.json", keyed)
         _write(root / "edition" / STORE[name][0], doc)
         if run:
             p = root / "edition" / "runs.json"
