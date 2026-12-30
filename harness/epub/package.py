@@ -271,7 +271,7 @@ def _nav(parts: list[Part], places: xhtml.Places, title: str) -> bytes:
             f'<html xmlns="{xhtml.XHTML}" xmlns:epub="{xhtml.OPS}" lang="en" xml:lang="en">'
             f"<head><title>{escape(title)}</title>"
             f'<link rel="stylesheet" type="text/css" href="{xhtml.CSS}"/></head><body>'
-            f'<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>{toc}</ol></nav>{pages}'
+            f'<nav epub:type="toc" role="doc-toc" id="toc"><h1>Contents</h1><ol>{toc}</ol></nav>{pages}'
             f'<nav epub:type="landmarks" id="landmarks" hidden="hidden"><h2>Landmarks</h2>'
             f"<ol>{marks}</ol></nav></body></html>\n").encode()
 

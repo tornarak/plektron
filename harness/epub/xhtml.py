@@ -327,12 +327,16 @@ class Page:
 _WORDS = re.compile(r"\S")
 
 
+#: A language's code to BCP 47, which takes the one of two letters where there is one.
+_TAGS = {"ipk": "ik"}
+
+
 def attrs(el, cls: str = "") -> str:
     """An element's `id`, class and language."""
     out = f' id="{escape(el.get(XML_ID))}"' if el.get(XML_ID) else ""
     if cls := " ".join(cls.split()):
         out += f' class="{cls}"'
-    if lang := el.get(XML_LANG):
+    if lang := _TAGS.get(el.get(XML_LANG), el.get(XML_LANG)):
         out += f' lang="{escape(lang)}" xml:lang="{escape(lang)}"'
     return out
 
@@ -686,12 +690,14 @@ def _row(page: Page, el, lead: str = "") -> str:
             continue
         if name_of(k) != "cell":
             raise Unknown(f"no rule for <{name_of(k)}> in a row", k)
-        tag = "th" if heads or k.get("role") == "label" else "td"
+        # A corner with nothing in it heads nothing.
+        said = page.inline(k)
+        tag = "th" if (heads or k.get("role") == "label") and said.strip() else "td"
         span = "".join(f' {a}="{k.get(b)}"' for a, b in (("colspan", "cols"),
                                                          ("rowspan", "rows"))
                        if (k.get(b) or "").isdigit())
         scope = f' scope="{"col" if heads else "row"}"' * (tag == "th")
-        out += f"<{tag}{attrs(k, k.get('rend') or '')}{span}{scope}>{lead}{page.inline(k)}</{tag}>"
+        out += f"<{tag}{attrs(k, k.get('rend') or '')}{span}{scope}>{lead}{said}</{tag}>"
         lead = ""
     return f"<tr>{out}</tr>"
 

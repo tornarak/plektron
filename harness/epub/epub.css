@@ -69,7 +69,7 @@ figcaption { font-size: .9em; margin: .4em 0; }
 table { border-collapse: collapse; font-size: .9em; margin: 0 auto; }
 caption { font-weight: bold; margin-bottom: .5em; }
 td, th { padding: .2em .6em; text-align: left; vertical-align: top; }
-thead th { border-bottom: 1px solid; }
+thead th, thead td { border-bottom: 1px solid; }
 td.indent { padding-left: 1.8em; }
 
 ul.list { list-style: none; padding-left: 1em; margin: .8em 0; }

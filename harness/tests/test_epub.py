@@ -97,6 +97,7 @@ def test_every_name_inside_is_safe(picture):
 def test_the_contents_nest_and_the_page_list_has_every_printed_number(picture):
     nav = _xml(_build(picture), "nav.xhtml")
     toc, = _all(nav, "//h:nav[@epub:type='toc']")
+    assert toc.get("role") == "doc-toc"
     # The chapter by the Contents' name for it, where its own heading has another.
     assert [_said(a) for a in _all(toc, "./h:ol/h:li/h:a")][:4] == [
         "Title page", "Contents", "I. Of names", "Notices and supplements"]

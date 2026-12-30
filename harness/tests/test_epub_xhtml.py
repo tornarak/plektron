@@ -16,7 +16,7 @@ from lxml import etree
 
 from harness import tei_book
 from harness.epub import xhtml
-from harness.ns import TEI_NS, XML_ID
+from harness.ns import TEI_NS, XML_ID, XML_LANG
 
 REPO = Path(__file__).resolve().parents[2]
 BOOKS = ("bogoras-chukchee", "bogoras-materials")
@@ -326,6 +326,21 @@ def test_a_picture_cut_in_two_can_be_pointed_at_by_either():
                  '<graphic xml:id="fig-1-044-002" url="https://x.example/fig/1-044/002.png"/>'
                  "</figure>")
     assert _all(page, "//h:img/@id") == ["fig-1-044-002"]
+
+
+def test_a_corner_with_nothing_in_it_heads_no_column():
+    page = _page('<table><row role="label"><cell/><cell>Male</cell></row>'
+                 "<row><cell>a</cell><cell>b</cell></row></table>")
+    corner, head = _all(page, "//h:thead/h:tr")[0]
+    assert (corner.tag, corner.get("scope")) == (f"{{{xhtml.XHTML}}}td", None)
+    assert (head.tag, head.get("scope")) == (f"{{{xhtml.XHTML}}}th", "col")
+
+
+def test_a_language_with_a_code_of_two_letters_goes_by_it():
+    """BCP 47 has no `ipk`: an app would not know the word for I\u00f1upiaq."""
+    page = _page('<p><foreign xml:lang="ipk">a</foreign> <foreign xml:lang="ckt">b</foreign></p>')
+    assert [(e.get("lang"), e.get(XML_LANG)) for e in _all(page, "//h:p/h:*[@lang]")] == [
+        ("ik", "ik"), ("ckt", "ckt")]
 
 
 def test_a_page_mark_between_rows_or_items_goes_into_the_next():
