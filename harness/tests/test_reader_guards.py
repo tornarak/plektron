@@ -841,3 +841,41 @@ def test_an_issues_agent_writes_the_words_it_calls_good_and_nothing_else(issues_
 def test_a_reader_looks_the_apparatus_up_and_does_not_run_its_gates():
     allowed(GT_GUARD, "Bash", command="uv run harness apparatus authority Dall")
     blocked(GT_GUARD, "Bash", command="uv run harness apparatus runs")
+
+
+# --- apparatus-reader --------------------------------------------------------
+
+APPARATUS_GUARD = REPO / ".claude/hooks/apparatus-reader-guard.sh"
+COPY = REPO / "scratch/apparatus-contents-1/book/jesup/book"
+
+
+def test_an_apparatus_reader_looks_at_its_leaves_and_writes_its_draft():
+    allowed(APPARATUS_GUARD, "Bash", command=f"uv run harness leaf look 1-011 0,0,900,400 --root {COPY}")
+    allowed(APPARATUS_GUARD, "Bash", command=f"uv run harness apparatus check contents --root {COPY}")
+    for name in ("grid.png", "look.png"):
+        allowed(APPARATUS_GUARD, "Read", file_path=str(COPY / "review/1-011" / name))
+    for tool in ("Read", "Write"):
+        allowed(APPARATUS_GUARD, tool, file_path=str(COPY / "review/_apparatus/contents.json"))
+
+
+@pytest.mark.parametrize("cmd", [
+    f"uv run harness apparatus check contents --known --root {COPY}",
+    f"uv run harness apparatus toc Folk --root {COPY}",
+    f"uv run harness apparatus reconcile contents --root {COPY}",
+    f"uv run harness leaf answer 1-011 --kind text --commit --root {COPY}",
+    f"uv run harness apparatus check contents --root {COPY} | head",
+    "cat jesup/bogoras-chukchee/edition/toc.json",
+])
+def test_an_apparatus_reader_is_shown_no_answer(cmd):
+    blocked(APPARATUS_GUARD, "Bash", command=cmd)
+
+
+@pytest.mark.parametrize("path", [
+    "jesup/bogoras-chukchee/edition/toc.json", "jesup/bogoras-eskimo/review/_apparatus/contents.json",
+    "jesup/bogoras-eskimo/review/1-011/leaf.json", "docs/apparatus.md",
+    "scratch/apparatus-contents-1/book/jesup/book/review/_apparatus/contents_second.json",
+    "scratch/apparatus-contents-1/book/jesup/book/review/_apparatus/../../../../../x/contents.json",
+])
+def test_an_apparatus_reader_opens_and_writes_nothing_else(path):
+    for tool in ("Read", "Write"):
+        blocked(APPARATUS_GUARD, tool, file_path=str(REPO / path))

@@ -320,6 +320,8 @@ NO_ALL_OK = {
         "until then, so there is no corpus of them",
     ("leaf", "reconcile"):
         "reports on the refs of one batch, as `zones reconcile` does",
+    ("apparatus", "queue"):
+        "a list stands on the few leaves named; every leaf of a book is no list",
     ("lines", "crops"):
         "expensive in time and disk, and written per page by a pass working on "
         "that page; a corpus form is a great many bytes nobody asked for",

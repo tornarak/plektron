@@ -828,6 +828,14 @@ makes of it. Only what differs from the state it was opened on is the editor's, 
 leaf is marked done. Its routes are `harness/web/leaf.py`; the boxes are `harness/web/static/js/boxes.js`, which
 `zones edit` loads too.
 
+**`apparatus_read.py`** — a list the book prints about itself, read by two agents: `lay`
+makes each a copy of the book holding the scans and no answer, `take` brings both drafts home to
+`review/_apparatus/`, `issues` is a draft's gate, `differ` pairs the entries of two readings and
+says where they part, `against_store` sets a reading beside the list a book has already.
+`accept` writes the edition's store off the first reading and the editor's answers (`asked`,
+`answer`), at `#llm` until `approve`. The driver is `harness apparatus`.
+`docs/apparatus.md`, "Reading a printed list".
+
 **`leaves_twice.py`** — the leaves a second reader sees (`leaf twice`), in `twice`'s manner:
 which they are, the copy they are read in, and what the random ones say of the rest.
 

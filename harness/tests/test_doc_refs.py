@@ -48,6 +48,8 @@ DOCS = [
     "docs/rendition.md",
     "jesup/config/zoning.md",
     ".claude/agents/leaf-reader.md",
+    ".claude/agents/apparatus-reader.md",
+    ".claude/skills/read-apparatus/dispatch.md",
     ".claude/agents/materials-reader.md",
     ".claude/agents/english-editor.md",
     ".claude/agents/translator.md",
@@ -101,6 +103,10 @@ EXPECTED_ABSENT = {
     # An agent's own batch, in git-ignored scratch.
     "scratch/pages",
     "scratch/leaves",
+    # Two readers' copies, and what they made of a list, by the list's name.
+    "scratch/apparatus-LIST-1",
+    "review/_apparatus", "review/_apparatus/LIST.json",
+    "review/_apparatus/LIST_answers.json",
     "scratch/zones",
     "scratch/rulings/ROUND-layout-KK.md",
     "scratch/rulings/ROUND-word-KK.md",

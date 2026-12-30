@@ -668,6 +668,36 @@ canonicalization was made against the printed p. 10 key or inherited from whatev
 the recognizer emitted. If the latter, the OCR chose the orthography and the
 validator has been enforcing it.
 
+# Reading a printed list
+
+`harness apparatus queue LIST PP-NNN …` deals a list to two `apparatus-reader` agents, each in a
+copy of the book that holds no answer; `apparatus reconcile` brings back what they made of it. The
+pass is `/read-apparatus`; this is the shape of a draft, `review/_apparatus/LIST.json` and
+`LIST_second.json`:
+
+    {"list": "contents", "refs": ["1-011"], "entries": [ … ], "notes": [ … ]}
+
+| list | an entry, each value as printed |
+|---|---|
+| `contents` | `ref`, `level` (0 outside the numbered divisions, 1, 2 …), `number`, `title`, `page` |
+| `illustrations` | `ref`, `kind` (`figure`, `plate`), `number` (`2-4` for several), `caption`, `page` |
+| `works` | `ref`, `text` (the entry whole), and out of it `lang`, `author`, `title`, `year`, `place`, `cited_as` |
+| `alphabet` | `ref`, `printed`, `codepoints`, `gloss`, `box`; the draft also has `says`, each sentence of the key that explains no one letter |
+
+Any entry may have `misprint`, `printed => right`: a reader never mends the print, and the mark is
+what lets a page number stand out of order. Two readings are matched entry by entry
+(`apparatus_read.pairs`), so that one a reader left out is one difference and those after it still
+stand beside their own. Leaders, spacing and composed letters are no difference.
+
+**What goes in is the first reading**, with the editor's answers over it
+(`review/_apparatus/LIST_answers.json`, which names the two readings it answers and is refused
+against others). `apparatus accept` writes the store at `#llm`, in `source.resp`; `apparatus
+approve`, their yes to the whole, takes that off, and a store without it is theirs and is never
+written over. A Contents entry's id is its place: `front.…` for what stands before the numbered
+divisions, `secI`, `secI.1` by the printed numbers, or by its count among its sisters where none
+is printed. A list whose leaves are all `apparatus` is served as one document; one that shares a
+page with the text is stored and shown where it stands.
+
 # Authorities Quoted
 
 `edition/authorities.json` — the book's own bibliography, read from scans `1-023`…`1-029`

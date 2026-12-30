@@ -574,6 +574,78 @@ Authorities Quoted, the leaves its lists stand on, who told each tale. `toc`, `f
 anything, and no hit is a legitimate outcome. `runs` and `informants` are the gates on two
 of the stores.
 
+### apparatus queue LIST PP-NNN [PP-NNN ...]
+**Does** deals one printed list to two readers at once: `contents`, `illustrations`, `works` or `alphabet`, on every leaf it stands on. Each gets a copy of the book of their own, holding the scans, the settings and nothing anyone has made of the leaves, which are drawn there under a ruler. Prints the two prompts, for one `apparatus-reader` each.
+**Reads** `scans/`, `mz/fig/`, `.claude/skills/read-apparatus/dispatch.md`. **Writes** the copies, `scratch/apparatus-LIST-1/` and `-2/`. Never the book.
+**Exit** 1 where the list has been read already, is being read, or a leaf has no raster; 0 otherwise.
+```
+LIST  contents, illustrations, works, alphabet
+--root --json --toon --pager
+```
+**Note** **every list is read twice, none by sample.** There are few such leaves, and headings, page references and the notation all rest on them.
+
+### apparatus reconcile LIST
+**Does** how each reader stands, `read` or `being read` with what its draft still lacks. Once both are sound, brings them home and removes the copies.
+**Reads** the copies. **Writes** `review/_apparatus/LIST.json` and `LIST_second.json`, when both are in. **Exit** 0 both in · 1 one is out.
+```
+LIST  contents, illustrations, works, alphabet
+--root --json --toon --pager
+```
+
+### apparatus check [LIST]
+**Does** the gate on both readings of a list, or of every list read. An error: an entry that lacks a field or has one that is none, a leaf with no entry, a page that is no number or stands out of order with no `misprint` to say it is printed so. A warning: two entries of one title side by side, a figure listed that no leaf has or on a leaf and not listed.
+**Reads** `review/_apparatus/`, `scans/`; `gt/fig/`, `llm/fig/`. With `--known`, `edition/toc.json`, `loi.json`, `authorities.json`. **Writes** — **Exit** 0 clean · 1 an error.
+```
+LIST     contents, illustrations, works, alphabet
+--known  set each reading beside what edition/ holds of those leaves already, and gate
+         nothing [off]
+--root --json --toon --pager
+```
+**Note** `--known` is how the reader is tried on a book whose lists are known: `queue`, `reconcile`, `check --known`, and never `accept`.
+
+### apparatus accept LIST
+**Does** puts a list both readers have read into the store the edition has for it, the first reading with the editor's answers laid over it, at `#llm` (`source.resp`). Where every leaf it stands on is ruled `apparatus`, declares the run that serves them as one document; a list on part of a page of text is stored and not served apart.
+**Reads** `review/_apparatus/`, the leaf lists, the store as it is. **Writes** under `--commit`, `edition/toc.json`, `loi.json` or `authorities.json`, and `edition/runs.json`.
+**Exit** 1 without two sound readings, or over a store that is not a model's; 0 otherwise.
+```
+LIST      contents, illustrations, works, alphabet
+--commit  write it; report otherwise [off]
+--root --json --toon --pager
+```
+**Note** **an open question holds nothing**: the first reading stands, marked, until it is answered. Run again after an answer, it keeps what a store's entry has that a reading does not say, a title in English or a link.
+**Note** a misprinted page goes in as it should be, the print beside it in `misprint`.
+
+### apparatus doubts [LIST]
+**Does** what is still asked of the editor: every place two readings part, an entry only one has as one question, and the readers' notes. `item` is what `answer` takes: an entry's number in the first reading, or `+N`, its number in the second for one the first lacks.
+**Reads** `review/_apparatus/`. **Writes** — **Exit** 0; 2 where a list lacks two sound readings.
+```
+LIST  contents, illustrations, works, alphabet
+--root --json --toon --pager
+```
+
+### apparatus answer LIST ITEM
+**Does** the editor's word on one of them. With no flag the first reading is right, all of it, or the field named; a `+N` belongs in the list; `notes`, the notes are dealt with.
+**Reads** `review/_apparatus/`. **Writes** under `--commit`, `review/_apparatus/LIST_answers.json`, which holds which two readings it answers. **Exit** 0; 2 where there is no such entry or field, or the answer is none the field can hold.
+```
+LIST          contents, illustrations, works, alphabet
+--field NAME  which field of the entry
+--value TEXT  what it says; names a work is cited by are parted with `; `
+--second      the second reader has it right
+--gone        there is no such entry
+--commit      write it; report otherwise [off]
+--root --json --toon --pager
+```
+**Note** **a human's act and nobody else's.** It takes `accept` to carry it into the store.
+
+### apparatus approve LIST
+**Does** the editor's yes to a whole list: takes `source.resp` off its store, so it is a model's no longer.
+**Reads** `review/_apparatus/`, the store. **Writes** under `--commit`, the store. **Exit** 1 while anything is asked, or where the store is not what the readings and answers now make; 0 otherwise.
+```
+LIST      contents, illustrations, works, alphabet
+--commit  write it; report otherwise [off]
+--root --json --toon --pager
+```
+
 ### apparatus toc QUERY
 **Does** ToC entries whose title matches a heading read off the page (word-set match).
 **Reads** `edition/toc.json`. **Writes** — **Exit** 0.

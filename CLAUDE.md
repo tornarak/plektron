@@ -246,7 +246,7 @@ every byte of this file on every page.
 | `.claude/agents/translator.md`, `.claude/agents/english-editor.md` | putting a tale into English; editing that as an English text |
 | `.claude/skills/translate/` | sending both out, and reading the edits |
 | `config/translating.md` | how a book's English sounds and spells |
-| `.claude/agents/leaf-reader.md`, `.claude/skills/read-leaves/` | the first pass: each leaf's kind, pictures, captions; and its dispatch |
+| `.claude/skills/read-leaves/`, `.claude/skills/read-apparatus/` | each leaf's kind, pictures, captions; the lists the book prints of itself |
 | `.claude/agents/zones-reviewer.md` | the zone review contract, any text: edits against `mz/zones/` off the scan |
 | `.claude/skills/review-zones/` | dispatching zone reviewers and publishing their zones |
 | `config/zoning.md` | zoning conventions: the workspace's, then the text's; the review prompt carries both |
