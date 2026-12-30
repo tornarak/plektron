@@ -752,7 +752,8 @@ def of_book(root: Path, stem: str, table: str) -> list[dict]:
 
 def everywhere(root: Path, table: str) -> list[dict]:
     """Every book's rows of one table, each saying its `book`."""
-    return [r for (t, _), rows in _copy(root).rows.items() if t == table for r in rows]
+    return [{**r, "book": book} for (t, book), rows in _copy(root).rows.items() if t == table
+            for r in rows]
 
 
 def digest(root: Path, table: str) -> bytes:

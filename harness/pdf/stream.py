@@ -128,6 +128,8 @@ class Text:
             self._leaf = (el.get(XML_ID) or "").removeprefix("leaf-")
             self._body.setdefault(self._leaf, [])
             return
+        if name == "graphic":           # its `<desc>` is said of it, and printed nowhere
+            return
         if name in ("corr", "listTranspose"):
             # The leaf may turn inside a corrected word (`west|ward`, 1-075).
             for pb in el.iter(_T + "pb"):

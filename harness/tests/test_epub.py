@@ -412,11 +412,14 @@ def test_the_command_writes_the_file(offered, passes, tmp_path_factory):
     assert _cli(offered, "--out", str(out)) == 0 and out.exists()
 
 
-def test_the_covers_go_into_the_repositorys_scratch_by_themselves(offered, passes, monkeypatch):
+def test_the_covers_go_into_the_repositorys_scratch_by_themselves(offered, passes, monkeypatch,
+                                                                  request):
     drawn = b"a jpeg"
     monkeypatch.setattr(make, "cover", lambda root, book: drawn)
     assert make.cover_file(offered) is None and _cli(offered) == 0        # in no repository
     (offered.parent / ".git").mkdir()
+    # The folder is every later test's too, and one of them must be in no repository.
+    request.addfinalizer((offered.parent / ".git").rmdir)
     (offered.parent / "scratch").mkdir()
     alone = offered.parent / "scratch" / "chukchi-cover.jpg"
     assert _cli(offered, "--out", str(offered / "a.epub")) == 0 and not alone.exists()
@@ -725,3 +728,31 @@ def test_the_back_half_reads_no_store():
                 for n in [*(a.name for a in node.names), getattr(node, "module", "") or ""]
                 for part in n.split(".")}
         assert not said & {"entities", "lexicon", "annotations", "rulings", "layout", "web"}
+
+
+@pytest.mark.parametrize(("described", "unread", "claimed", "said"), [
+    (3, 1, False, "3 of 4 pictures have alternative text of their own; the rest are described by "
+                  "their captions alone."),
+    (4, 1, True, "Every picture has alternative text. 1 of the 4 descriptions was written by a "
+                 "language model and has not been checked by the editor."),
+    (4, 2, True, "Every picture has alternative text. 2 of the 4 descriptions were written by a "
+                 "language model and have not been checked by the editor."),
+    (4, 0, True, "Every picture has alternative text, checked by the editor.")])
+def test_the_file_claims_no_more_than_its_pictures_have(described, unread, claimed, said):
+    got = package.accessibility(described, unread, 4)
+    assert (("accessibilityFeature", "alternativeText") in got) is claimed
+    assert ("accessibilitySummary", said) in got
+
+
+def test_a_map_is_not_counted_among_the_pictures_described(picture):
+    doc = _book(SECTION)
+    graphic, = doc.iter(f"{{{TEI_NS}}}graphic")
+    graphic.append(etree.fromstring(
+        f'<desc xmlns="{TEI_NS}" type="alt" resp="#gt">Tents.</desc>'))
+    place, = doc.xpath("//*[@xml:id='place.markovo']")
+    place.append(etree.fromstring(
+        f'<note xmlns="{TEI_NS}" type="map" resp="#mz"><figure><graphic url="https://x.example/'
+        'map/place/markovo.png"/><p>Markovo, within Anadyr</p></figure></note>'))
+    opf = _xml(_build(picture, doc), "package.opf")
+    assert opf.xpath("//*[@property='schema:accessibilitySummary']/text()") == [
+        "Every picture has alternative text, checked by the editor."]

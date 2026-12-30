@@ -741,7 +741,45 @@ def test_a_place_the_atlas_draws_has_its_map_and_one_it_does_not_has_none(
     rank, url, said = _shown(annotated, "place.camp")["map"]
     assert (rank, said) == ("#mz", "The Camp, on the map")
     assert url.endswith("/map/place/camp.png")
+    _entity(annotated, "land:shore", "The Shore")
+    _fields(annotated, "place:camp", "- within: land:shore\n")
+    assert _shown(annotated, "place.camp")["map"][2] == "The Camp, within The Shore"
     assert _shown(annotated, "person.owner") == {}
+
+
+@pytest.mark.parametrize(("ident", "says"), [
+    ("place:uelen", "Uelen, within Chukchi Peninsula"),
+    ("people:naukans", "Naukans, within Siberian Yupik"),       # hung by `part-of:`
+    ("people:koryak", "Koryak, on the map"),
+    ("place:khatyrka", "Khatyrka, within Khatyrka (river)")])
+def test_a_map_says_what_it_shows_and_what_that_is_in(ident, says):
+    from harness import entities
+    assert entities.map_text(ident, entities.load(REPO / "jesup" / "bogoras-chukchee")) == says
+
+
+def _descs(el) -> list[tuple]:
+    return [(d.get("type"), d.get("resp"), d.text) for d in el.iter(f"{{{TEI_NS}}}desc")]
+
+
+def test_a_picture_carries_what_it_shows_at_its_rank(annotated):
+    from harness.tests.test_pictures import _ledger, _row
+    _ledger(annotated, {"Q1": "A.jpg"}, {"A.jpg": _row()})
+    _fields(annotated, "person:owner", "- link: wikidata:Q1\n")
+    ruled(annotated, "picture_text", "commons:A.jpg | A man in furs. | A man in furs, seated.")
+    rec, = _whole(annotated).doc.xpath("//t:standOff//*[@xml:id='person.owner']", namespaces=NS)
+    assert _descs(rec) == [("alt", "#llm", "A man in furs."),
+                           ("longer", "#llm", "A man in furs, seated.")]
+    ruled(annotated, "picture_text", "commons:A.jpg | A man in furs. | ", by="ed")
+    rec, = _whole(annotated).doc.xpath("//t:standOff//*[@xml:id='person.owner']", namespaces=NS)
+    assert _descs(rec) == [("alt", "#ed", "A man in furs.")]
+
+
+def test_each_box_of_a_figure_has_its_own_description(native):
+    from harness.picture_text import Said
+    pages = tei_book._Pages(native, {}, [])
+    pages.described = {"fig:chukchi-1-021/001": Said("A bow.", "", "#llm")}
+    assert _descs(pages.graphic("1-021", "001")) == [("alt", "#llm", "A bow.")]
+    assert _descs(pages.graphic("1-021", "002")) == []
 
 
 def test_a_map_that_would_show_no_land_or_land_as_sea_is_left_out_of_a_book():

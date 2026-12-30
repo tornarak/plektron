@@ -392,6 +392,8 @@ def test_no_word_of_the_book_is_lost_or_said_twice(name):
         for head in part.el.xpath(".//t:figure[@type='plate'][.//t:figDesc]/t:head",
                                   namespaces={"t": TEI_NS}):    # its captions say it
             tei_book.remove(head)
+        for desc in list(part.el.iter(T + "desc")):       # said of a picture, and not shown
+            tei_book.remove(desc)
         for work in part.el.iterfind(f".//{T}item/{T}bibl"):    # each a paragraph
             work.tail = " "
         want = Counter("".join(tei_book.spaced(part.el)).split())
@@ -411,3 +413,17 @@ def test_every_link_lands_and_no_id_is_said_twice(name):
     split = {(a.partition("#")[0] or f, a.partition("#")[2]) for f, a in links}
     assert sorted((f, i) for f, i in split if f in pages and i not in ids[f]) == []
     assert {f for f, _ in split} - set(pages) <= {"entities-person.xhtml", "lexicon.xhtml"}
+
+
+def _desc(alt: str, resp: str = "#llm", longer: str = "") -> str:
+    more = f'<desc type="longer" resp="{resp}">{longer}</desc>' if longer else ""
+    return f'<desc type="alt" resp="{resp}">{alt}</desc>{more}'
+
+
+def test_a_described_picture_says_what_it_shows_and_its_neighbour_the_caption():
+    page = _page('<figure xml:id="fig-1-044-001"><figDesc>Fig. 3. Boats.</figDesc>'
+                 '<graphic url="https://x.example/fig/1-044/001.png">'
+                 f'{_desc("A &quot;bow&quot; &amp; &lt;arrow&gt;.", longer="A bow and an arrow, side by side.")}'
+                 '</graphic><graphic url="https://x.example/fig/1-044/002.png"/></figure>')
+    assert _all(page, "//h:img/@alt") == ['A "bow" & <arrow>.', "Fig. 3. Boats."]
+    assert _said(_all(page, "//h:figure")[0]) == "Fig. 3. Boats."

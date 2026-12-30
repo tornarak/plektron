@@ -661,6 +661,17 @@ def tree_parent(rec: dict) -> str:
     return rec["part_of"] if rec["class"] == "people" else ""
 
 
+def map_text(ident: str, store: dict) -> str:
+    """What the picture of an entry's map says to a reader who cannot see it: the thing, and
+    what it is in, which is what the map is framed on."""
+    rec = store[ident]
+    up = store.get(tree_parent(rec))
+    if up is None:
+        return f"{rec['canonical']}, on the map"
+    same = f" ({up['class']})" if up["canonical"] == rec["canonical"] else ""
+    return f"{rec['canonical']}, within {up['canonical']}{same}"
+
+
 def kin_parent(rec: dict, store: dict) -> str:
     """The parent of this entity **within its own class** — `part-of:` first.
 

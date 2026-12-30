@@ -47,6 +47,7 @@ from . import (
     folios,
     geo,
     page_names,
+    picture_text,
     pictures,
     targets,
     tei_english,
@@ -474,6 +475,7 @@ class _Pages:
         self.text = book(root)
         self.read_pages = frozenset(self.text.refs)
         self.site = origin(root) + site_base(root)
+        self.described = picture_text.said(root)
         self.plates = {h["ref"]: n for n, h in self.to.by_plate.items()}
         self.source = lambda ref: tei_html.page_source(ref, root)[0]
         self.folios = folios.recorded(root)
@@ -535,7 +537,8 @@ class _Pages:
         self.last_note = el
 
     def graphic(self, ref: str, key: str):
-        return _make("graphic", url=f"{self.site}/fig/{ref}/{key}.png")
+        return _graphic(f"{self.site}/fig/{ref}/{key}.png",
+                        self.described.get(picture_text.figure(self.root, ref, key)))
 
     def pictures(self, ref: str, body) -> None:
         figs = list(body.iter(_T + "figure"))
@@ -797,18 +800,28 @@ def map_shows(ident: str, store: dict, root: Path) -> bool:
         for ring in geo.rings(land) for x, y, *_ in ring)
 
 
-def _figure(url: str, *credit):
+def _graphic(url: str, said: picture_text.Said | None = None):
+    """A picture, with what it shows where that has been said, at its rank."""
+    out = _make("graphic", url=url)
+    if said:
+        out.append(_make("desc", said.alt, type="alt", resp=said.rank))
+        if said.longer:
+            out.append(_make("desc", said.longer, type="longer", resp=said.rank))
+    return out
+
+
+def _figure(graphic, *credit):
     fig, says = _make("figure"), _make("p")
-    fig.append(_make("graphic", url=url))
+    fig.append(graphic)
     for bit in credit:
         _say(says, bit) if isinstance(bit, str) else says.append(bit)
     fig.append(says)
     return fig
 
 
-def _shows(kind: str, rank: str, url: str, *credit):
+def _shows(kind: str, rank: str, graphic, *credit):
     out = _make("note", type=kind, resp=rank)
-    out.append(_figure(url, *credit))
+    out.append(_figure(graphic, *credit))
     return out
 
 
@@ -836,7 +849,8 @@ def _credit(pic: dict) -> list:
             "" if pic["source"] == "editor" else ", via Wikidata"]
 
 
-def _shown(rec: dict, store: dict, root: Path, ledger: dict, site: str, rank: str) -> list:
+def _shown(rec: dict, store: dict, root: Path, ledger: dict, site: str, rank: str,
+           described: dict[str, picture_text.Said]) -> list:
     """What the entry's card shows: its picture, with what is owed for it, and its map. A
     picture reached through Wikidata is a rule's pick; one the entry names is as sure as
     the entry (`rank`)."""
@@ -845,10 +859,10 @@ def _shown(rec: dict, store: dict, root: Path, ledger: dict, site: str, rank: st
     if pic := _placed(rec, root, ledger, site, addresses.entity(rec["id"]),
                       ENTITY_IMAGE_WIDTHS):
         out.append(_shows("picture", rank if pic["source"] == "editor" else "#mz",
-                          pic["full"], *_credit(pic)))
+                          _graphic(pic["full"], described.get(pic["image"])), *_credit(pic)))
     if map_shows(rec["id"], store, root):
-        out.append(_shows("map", "#mz", f"{site}/{addresses.map_preview(rec['id'])}",
-                          f"{rec['canonical']}, on the map"))
+        out.append(_shows("map", "#mz", _graphic(f"{site}/{addresses.map_preview(rec['id'])}"),
+                          entities.map_text(rec["id"], store)))
     return out
 
 
@@ -947,7 +961,8 @@ def records(named: dict[str, str], root: Path, store: dict, site: str,
     cards, own, cite = entities.cards(root), stem(root), _citer(root)
     works = {w["key"]: w for w in apparatus.bibliography(root)}
     ledger = pictures.load(root)
-    shown = lambda rec, rank: _shown(rec, store, root, ledger, site, rank)
+    described = picture_text.said(root)
+    shown = lambda rec, rank: _shown(rec, store, root, ledger, site, rank, described)
     out = _make("standOff")
     for cls in entities.ENTITY_CLASSES:
         mine = sorted(i for i in held if i.split(":")[0] == cls)
@@ -1166,7 +1181,7 @@ def annotations_div(doc, root: Path, notes: dict[str, dict], store: dict, held: 
     if not notes:
         return None
     ids = {e.get(_ID): e for e in doc.iter(etree.Element) if e.get(_ID)}
-    ledger = pictures.load(root)
+    ledger, described = pictures.load(root), picture_text.said(root)
     cite = _citer(root, lambda ref: targets.leaf_id(ref) in ids)
     aim = {"page": targets.leaf_id, "entity": targets.entity_id, "toc": str}
     out = _make("div", type="annotations", id="annotations")
@@ -1193,7 +1208,8 @@ def annotations_div(doc, root: Path, notes: dict[str, dict], store: dict, held: 
         if rec["image"] and (pic := _placed(
                 pictures.of(rec), root, ledger, site, addresses.annotation(ident),
                 ANNOTATION_IMAGE_WIDTHS)):
-            div.append(_figure(pic["full"], *_credit(pic)))
+            div.append(_figure(_graphic(pic["full"], described.get(pic["image"])),
+                               *_credit(pic)))
         div.tail = "\n"
         out.append(div)
         for t in rec["attaches"]:

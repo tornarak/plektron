@@ -25,6 +25,7 @@ from lxml import etree
 
 from .. import langs, targets
 from ..ns import TEI_NS, XML_ID, XML_LANG
+from ..picture_names import ALT
 from ..tei_text import UNTRANSLATED, is_translation
 
 _T = f"{{{TEI_NS}}}"
@@ -139,7 +140,7 @@ def plain(el) -> str:
     def walk(e) -> Iterator[str]:
         yield (" / " if is_translation(e) else "") + (e.text or "")
         for k in e:
-            if name_of(k) and name_of(k) not in ("sic", "note", "figure") and not (
+            if name_of(k) and name_of(k) not in ("sic", "note", "figure", "desc") and not (
                     name_of(k) == "ref" and k.get("type") == "note"):
                 yield from walk(k)
             yield k.tail or ""
@@ -590,8 +591,10 @@ def picture_name(url: str) -> str:
     return "img/" + re.sub(r"[^a-z0-9_-]", "-", stem) + ".jpg"
 
 
-#: The most a picture's alternative text runs to: Kindle's limit.
-ALT = 140
+def described(graphic) -> str:
+    """What a picture shows, where somebody has said (`picture_text`)."""
+    return next((k.text or "" for k in graphic.iterchildren(_T + "desc")
+                 if k.get("type") == "alt"), "")
 
 
 def _figure(page: Page, el) -> str:
@@ -605,7 +608,7 @@ def _figure(page: Page, el) -> str:
     for k in _kids(el):
         if name_of(k) == "graphic":
             images.append(f'<img{attrs(k)} src="{escape(picture_name(k.get("url")))}" '
-                          f'alt="{escape(short)}"/>')
+                          f'alt="{escape(described(k) or short)}"/>')
         elif name_of(k) in ("head", "figDesc", "p"):
             held: list[str] = []
             said.append(page.within(k, held=held) + "".join(held))
@@ -803,7 +806,7 @@ def _shown(page: Page, note, name: str) -> str:
     fig, = _kids(note)
     graphic, says = _kids(fig)
     chart = note.get("type") == "map"
-    alt = " ".join((plain(says) if chart else name).split())
+    alt = described(graphic) or " ".join((plain(says) if chart else name).split())
     credit = "" if chart else f"<figcaption>{page.inline(says)}</figcaption>"
     return (f'<figure class="{"map" if chart else "portrait"}">'
             f'<img src="{escape(picture_name(graphic.get("url")))}" alt="{escape(alt)}"/>'

@@ -291,8 +291,36 @@ def filed_as(book: dict, text: str) -> str:
     return f"{short} (Translated)" if text == "en" else f"{book['printed']} (Annotated)"
 
 
+def accessibility(described: int, unread: int, shown: int) -> list[tuple[str, str]]:
+    """What the file says of its pictures' alternative text: `described` of the `shown` have
+    their own, and `unread` of those the editor has not checked. **It claims no more.**"""
+    if described < shown:
+        return [("accessibilitySummary",
+                 f"{described} of {shown} pictures have alternative text of their own; the rest "
+                 "are described by their captions alone.")]
+    checked = "Every picture has alternative text, checked by the editor."
+    was, has = ("was", "has") if unread == 1 else ("were", "have")
+    return [("accessibilityFeature", "alternativeText"), ("accessibilitySummary", (
+        f"Every picture has alternative text. {unread} of the {shown} descriptions {was} "
+        f"written by a language model and {has} not been checked by the editor."
+        if unread else checked))]
+
+
+def _described(parts: list[Part]) -> tuple[int, int, int]:
+    """`accessibility`'s counts, each picture once. An entry's map says what it is by rule and
+    is none of them."""
+    ranks: dict[str, str] = {}
+    for part in parts:
+        for g in part.el.iter(_T + "graphic"):
+            holder = g.getparent().getparent()
+            if holder is None or holder.get("type") != "map":
+                ranks[g.get("url")] = next(
+                    (d.get("resp") for d in g.iterchildren(_T + "desc")), "")
+    return (sum(map(bool, ranks.values())), sum(r == "#llm" for r in ranks.values()), len(ranks))
+
+
 def _opf(book: dict, spine: list[str], files: list[str], address: str, modified: str,
-         paged: bool, text: str = "") -> bytes:
+         paged: bool, text: str = "", pictured: tuple[int, int, int] = (0, 0, 0)) -> bytes:
     e = lambda s: escape(s, quote=False)
     ident = uuid.uuid5(uuid.NAMESPACE_URL, address + (f"#{text}" if text else ""))
     printed = ". ".join(filter(None, (book["printed"], book["series"], book["imprint"])))
@@ -339,8 +367,7 @@ def _opf(book: dict, spine: list[str], files: list[str], address: str, modified:
                  *((("accessibilityFeature", "pageNavigation"),
                     ("accessibilityFeature", "pageBreakMarkers")) if paged else ()),
                  ("accessibilityHazard", "none"),
-                 ("accessibilitySummary", "Pictures are described by their printed captions "
-                                          "alone."))) ]
+                 *(accessibility(*pictured) if pictured[2] else ())))]
     props = {"nav.xhtml": ' properties="nav"', "img/cover.jpg": ' properties="cover-image"'}
     # An id may not hold a slash; the files at the top keep their names as ids.
     items = "".join(
@@ -436,7 +463,8 @@ def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, mod
     files["fonts/ofl.txt"] = (_HERE / "fonts" / "OFL.txt").read_bytes()
     files |= _pictures(parts, pictures)
     paged = any(pb.get("n") for p in parts for pb in p.el.iter(_T + "pb"))
-    opf = _opf(book, spine, list(files), address, modified, paged, text)
+    opf = _opf(book, spine, list(files), address, modified, paged, text,
+               _described(parts))
     return _zip({"META-INF/container.xml": _CONTAINER, "epub/package.opf": opf,
                  **{f"epub/{name}": data for name, data in files.items()}})
 
