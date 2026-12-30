@@ -1,17 +1,17 @@
-// The cover of an EPUB, one page of 700 by 1050 points. `cover.json` says what is on it:
+// The cover of an EPUB, one page of 700 by 1120 points. `cover.json` says what is on it:
 // `names`, `author`, `sub`, `series`, `ground` and `ink` (its two colours), how tall the
 // picture stands, and what share of that its upper edge fades over.
 #let book = json("cover.json")
 #let ground = rgb(book.ground)
 #let ink = rgb(book.ink)
 
-#set page(width: 700pt, height: 1050pt, margin: 0pt, fill: ground)
+#set page(width: 700pt, height: 1120pt, margin: 0pt, fill: ground)
 #set text(font: "C059", fill: ink, hyphenate: false)
 #set par(leading: .32em, justify: false)
 
 // The picture across the foot, and its upper edge drawn out into the ground.
 #place(bottom, image("picture.png", width: 700pt))
-#place(top, dy: 1050pt - book.tall * 1pt - 1pt, rect(
+#place(top, dy: 1120pt - book.tall * 1pt - 1pt, rect(
   width: 700pt, height: book.tall * book.fade * 1pt, stroke: none,
   fill: gradient.linear(angle: 90deg, (ground, 0%), (ground.transparentize(35%), 40%),
                         (ground.transparentize(100%), 100%))))

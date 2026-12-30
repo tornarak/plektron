@@ -158,6 +158,10 @@ def run_epub(a) -> int:
             path = Path(a.out) if a.out else a.root / "tei" / make.file_name(a.root, text)
             write_atomic(path, data)
             rows.append({"file": str(path), **counts})
+            alone = None if a.out else make.cover_file(a.root, text)
+            if alone and (jpeg := package.cover_of(data)):
+                write_atomic(alone, jpeg)
+                rows[-1]["cover"] = str(alone)
     except ValueError as e:
         print(e, file=sys.stderr)
         return 1

@@ -148,20 +148,28 @@ def test_what_a_library_shows_of_the_file(picture):
 
 
 @pytest.mark.parametrize(("text", "title"), [
-    ("en", "Materials"), ("ru", "Матеріалы"), ("ru-en", "Materials (Russian and English)")])
+    ("en", "Materials (Translated)"), ("ru", "Матеріалы (Annotated)"),
+    ("ru-en", "Materials, Russian and English (Translated)")])
 def test_each_of_three_files_has_a_title_of_its_own(text, title):
     book = {"names": ["Матеріалы", "Materials"], "langs": ["ru", "en"][: 1 + ("-" in text)],
             "short": "Materials", "printed": "Матеріалы"}
     assert package.filed_as(book, text) == title
 
 
-def test_a_cover_is_the_first_page_and_the_covers_picture(picture):
+def test_a_cover_is_declared_and_is_on_no_page(picture):
+    """Kindle shows the declared one, and a page of it is a second."""
     z = _build(picture, cover=package.jpeg(picture))
     with Image.open(io.BytesIO(z.read("epub/img/cover.jpg"))) as im:
         assert im.size == (1200, 600)
     opf = _xml(z, "package.opf")
     assert opf.xpath("//*[@properties='cover-image']/@href") == ["img/cover.jpg"]
-    assert opf.xpath("//*[local-name()='itemref']/@idref")[0] == "cover.xhtml"
+    assert opf.xpath("//*[local-name()='itemref']/@idref")[0] == "title.xhtml"
+    assert "epub/cover.xhtml" not in z.namelist()
+    assert b"cover" not in z.read("epub/nav.xhtml")
+
+
+def test_a_cover_is_the_size_a_shop_asks_for(tmp_path):
+    assert _covered(tmp_path, (230, 40)).size == (1600, 2560)
 
 
 def _covered(tmp_path: Path, shades: tuple[int, int], crop=None, **said) -> Image.Image:
@@ -176,11 +184,11 @@ def _covered(tmp_path: Path, shades: tuple[int, int], crop=None, **said) -> Imag
 
 def test_a_covers_ground_is_paper_under_a_pale_sky_and_ink_under_a_dark_one(tmp_path):
     pale, dark = (_covered(tmp_path, s).convert("L") for s in ((230, 40), (20, 220)))
-    assert pale.size == dark.size == (1400, 2100)
+    assert pale.size == dark.size == (1600, 2560)
     assert pale.getpixel((5, 5)) > 200 > 50 > dark.getpixel((5, 5))
     # The title stands on the ground, and the picture runs to the foot.
-    assert min(pale.crop((110, 120, 1290, 700)).tobytes()) < 60
-    assert pale.getpixel((700, 2090)) < 60 < 200 < dark.getpixel((700, 2090))
+    assert min(pale.crop((126, 137, 1474, 800)).tobytes()) < 60
+    assert pale.getpixel((800, 2550)) < 60 < 200 < dark.getpixel((800, 2550))
 
 
 def test_a_covers_paper_and_ink_are_the_reading_views():
@@ -193,8 +201,8 @@ def test_a_long_title_and_its_english_stay_above_the_picture(tmp_path):
     long = "Матеріалы по изученію чукотскаго языка и фольклора, собранные въ Колымскомъ округѣ"
     im = _covered(tmp_path, (230, 40), names=[long, "Chukchee Materials"], tongue="ru",
                   langs=["ru", "en"], series="A series").convert("L")
-    assert min(im.crop((0, 900, 1400, 1000)).tobytes()) > 200      # clear under the words
-    assert min(im.crop((1300, 0, 1400, 1000)).tobytes()) > 200     # and at their right
+    assert min(im.crop((0, 1029, 1600, 1143)).tobytes()) > 200      # clear under the words
+    assert min(im.crop((1486, 0, 1600, 1143)).tobytes()) > 200     # and at their right
 
 
 def test_a_cover_has_a_title_for_each_language_of_the_file(tmp_path):
@@ -404,6 +412,17 @@ def test_the_command_writes_the_file(offered, passes, tmp_path_factory):
     assert _cli(offered, "--out", str(out)) == 0 and out.exists()
 
 
+def test_the_covers_go_into_the_repositorys_scratch_by_themselves(offered, passes, monkeypatch):
+    drawn = b"a jpeg"
+    monkeypatch.setattr(make, "cover", lambda root, book: drawn)
+    assert make.cover_file(offered) is None and _cli(offered) == 0        # in no repository
+    (offered.parent / ".git").mkdir()
+    (offered.parent / "scratch").mkdir()
+    alone = offered.parent / "scratch" / "chukchi-cover.jpg"
+    assert _cli(offered, "--out", str(offered / "a.epub")) == 0 and not alone.exists()
+    assert _cli(offered) == 0 and alone.read_bytes() == drawn
+
+
 def test_the_command_lists_what_the_book_left_and_says_when_it_is_too_big(
         offered, passes, monkeypatch, capsys):
     from harness.tests.test_tei_book import _annotate
@@ -544,12 +563,12 @@ def test_another_cover_is_in_the_next_download(offered, passes):
     _project.cache_clear()
     (offered / "art").mkdir()
     site, shown = _site(offered), []
-    for grey in (60, 200):
-        Image.linear_gradient("L").point(lambda v, g=grey: (v + g) // 2).save(offered / "art" / "c.png")
+    for turned in (0, 180):              # a lighter one is no other: the cover evens its tones
+        Image.linear_gradient("L").rotate(turned).save(offered / "art" / "c.png")
         with zipfile.ZipFile(io.BytesIO(site.get("/edition/chukchi.epub").content)) as z:
             shown.append(z.read("epub/img/cover.jpg"))
     assert shown[0] != shown[1]
-    assert {Image.open(io.BytesIO(c)).size for c in shown} == {(1400, 2100)}
+    assert {Image.open(io.BytesIO(c)).size for c in shown} == {(1600, 2560)}
 
 
 def test_a_static_build_writes_the_epub_as_a_file(offered, passes, tmp_path_factory):

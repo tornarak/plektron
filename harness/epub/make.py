@@ -60,6 +60,14 @@ def file_name(root: Path, text: str = "") -> str:
     return f"{layout.stem(root)}{f'-{text}' if text else ''}.epub"
 
 
+def cover_file(root: Path, text: str = "") -> Path | None:
+    """Where a file's cover goes by itself, which a shop asks for beside the book: the
+    repository's `scratch/`. None where the text is in no repository with one."""
+    held = next((p / "scratch" for p in Path(root).resolve().parents
+                 if (p / ".git").exists() and (p / "scratch").is_dir()), None)
+    return held and held / f"{Path(file_name(root, text)).stem}-cover.jpg"
+
+
 def address(root: Path) -> str:
     """Where the text is published."""
     return tei_book.origin(root) + layout.site_base(root)

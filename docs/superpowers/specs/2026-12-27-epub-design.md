@@ -62,7 +62,8 @@ is made from, so what it lacks every export lacks.
 
 - The `#llm` tag stays on each lexicon reading, as on the site.
 - What a word means in the *Materials* is not in *The Chukchee*'s file: the file is one book.
-- The cover is the picture the text's manifest names for the site.
+- The cover is drawn round the picture the text's manifest names for the site. It is declared
+  and is no page of the book, or Kindle shows it twice (2026-12-30).
 - Two builds of the same stores at one commit are byte-identical: the file's date is the
   commit's. The rulings are in no commit, so a ruling changes the file and not its date.
 - Your essays cite scans (`2-003`), which a reader of the EPUB cannot look up. They link, and

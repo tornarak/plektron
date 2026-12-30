@@ -25,7 +25,9 @@ section > p.headed, h1 + p.headed, h2 + p.headed, h3 + p.headed, h4 + p.headed {
   text-indent: 1.2em; }
 blockquote { margin: 1em 1.5em; }
 
-a { color: #076b28; text-decoration: none; }
+/* Underlined too: a colour alone says nothing on a grey screen or to some eyes. */
+a { color: #076b28; text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: .15em; }
 a.person, a.people { color: #076b28; }
 a.place, a.land { color: #a04200; }
 a.water, a.river { color: #0853a0; }
@@ -34,7 +36,7 @@ a.being, a.event, a.sky, a.institution, a.source { color: #8f2496; }
 a.disambig { color: #463b28; }
 a.word { color: #b8104e; }
 a.xref { color: inherit; }
-a.xref, a.ext, .made a, a.made { text-decoration: underline; }
+sup a { text-decoration: none; }
 a.back { text-decoration: none; }
 sup { line-height: 0; font-size: .75em; }
 
@@ -96,9 +98,7 @@ p.see { text-indent: 0; margin: .8em 0; font-size: .9em; }
 .also, .pages, .see, .at, .within, .part-of, .lang, .ipa { font-size: .92em; }
 .rank { font-size: .75em; border: 1px solid; border-radius: .3em; padding: 0 .3em; }
 
-section.title, body.cover { text-align: center; }
-body.cover { margin: 0; }
-body.cover img { max-height: 100vh; }
+section.title { text-align: center; }
 section.title h1 { font-size: 2em; text-align: center; margin-top: 3em; }
 section.title p { margin: .6em 0; text-indent: 0; }
 .title .author { font-size: 1.2em; }

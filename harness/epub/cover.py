@@ -21,8 +21,8 @@ PAPER, INK = "#eee8d5", "#16140f"
 #: The share of the picture its upper edge fades over: a sky is paper already, and what
 #: stands against it stays whole.
 FADES = {PAPER: .1, INK: .34}
-#: The page in points (`cover.typ`), and its pixels to one.
-WIDE, HIGH, SCALE = 700, 1050, 2
+#: The page in points (`cover.typ`), and its pixels to one: 1600 by 2560, what a shop asks for.
+WIDE, HIGH, SCALE = 700, 1120, 16 / 7
 #: The most of the page's height the picture may stand to.
 MOST = .56
 _HERE = Path(__file__).parent
@@ -47,7 +47,7 @@ def _toned(source: Path, crop: list[int] | None):
             im = im.crop((0, 0, im.width, most))
         im = ImageOps.autocontrast(im, cutoff=.5)
         sky = ImageStat.Stat(im.crop((0, 0, im.width, max(1, im.height // 5)))).mean[0]
-        im = im.resize((WIDE * SCALE, round(im.height * WIDE * SCALE / im.width)),
+        im = im.resize((round(WIDE * SCALE), round(im.height * WIDE * SCALE / im.width)),
                        Image.Resampling.LANCZOS)
         return ImageOps.colorize(im, INK, PAPER), PAPER if sky > 127 else INK
 

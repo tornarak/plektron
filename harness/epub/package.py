@@ -202,14 +202,6 @@ def _colophon(book: dict, address: str, modified: str, faces: str, numbers: bool
                     _make("p", faces))
 
 
-def _cover_page(title: str) -> bytes:
-    return (f'<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n'
-            f'<html xmlns="{xhtml.XHTML}" xmlns:epub="{xhtml.OPS}"><head><title>Cover</title>'
-            f'<link rel="stylesheet" type="text/css" href="{xhtml.CSS}"/></head>'
-            f'<body class="cover"><section epub:type="cover"><img src="img/cover.jpg" '
-            f'alt="Cover of {escape(title)}"/></section></body></html>\n').encode()
-
-
 # ------------------------------------------------------------------- the contents, pages
 
 
@@ -249,7 +241,7 @@ _GROUPS = {"notice": "Notices and supplements", "supplement": "Notices and suppl
            "entities": "Encyclopedia", "lexicon": "Lexicon"}
 
 
-def _nav(parts: list[Part], places: xhtml.Places, title: str, cover: bool) -> bytes:
+def _nav(parts: list[Part], places: xhtml.Places, title: str) -> bytes:
     """The contents, as the book's own nests; the printed page numbers; where things are."""
     under = _nested(next((p for p in parts if p.kind == "contents"), None), places)
     rows, group = [], {}
@@ -271,7 +263,6 @@ def _nav(parts: list[Part], places: xhtml.Places, title: str, cover: bool) -> by
                       for k in ("chapter", "contents"))
     marks = "".join(
         f'<li><a epub:type="{kind}" href="{href}">{words}</a></li>' for kind, href, words in (
-            ("cover", "cover.xhtml" if cover else "", "Cover"),
             ("titlepage", "title.xhtml", "Title page"), ("toc", printed, "Contents"),
             ("bodymatter", first, "The text")) if href)
     pages = (f'<nav epub:type="page-list" id="pages" hidden="hidden"><h2>Pages</h2>'
@@ -291,10 +282,13 @@ _HOLDS = {"en": "This file has the English.", "own": "This file has the text as 
 
 
 def filed_as(book: dict, text: str) -> str:
-    """What a library lists the file by: a title each, and none of the length a page gives two."""
+    """What a library lists the file by: a title each, and none of the length a page gives two.
+    **It ends on what the edition adds**, in the one form Kindle takes for a book that is in
+    the public domain."""
+    short = book["short"] or book["printed"]
     if "-" in text:
-        return f"{book['short'] or book['printed']} ({' and '.join(map(langs.name, book['langs']))})"
-    return book["short"] or book["printed"] if text == "en" else book["printed"]
+        return f"{short}, {' and '.join(map(langs.name, book['langs']))} (Translated)"
+    return f"{short} (Translated)" if text == "en" else f"{book['printed']} (Annotated)"
 
 
 def _opf(book: dict, spine: list[str], files: list[str], address: str, modified: str,
@@ -395,6 +389,12 @@ def _pictures(parts: list[Part],
                         strict=True))
 
 
+def cover_of(data: bytes) -> bytes | None:
+    """The cover in a finished EPUB, a JPEG."""
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        return z.read("epub/img/cover.jpg") if "epub/img/cover.jpg" in z.namelist() else None
+
+
 def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, modified: str,
           cover: bytes | None = None, text: str = "",
           translators: list[str] | None = None,
@@ -426,9 +426,9 @@ def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, mod
              for p in parts}
     spine = list(files)
     if cover is not None:
-        spine.insert(0, "cover.xhtml")
-        files |= {"cover.xhtml": _cover_page(book["title"]), "img/cover.jpg": cover}
-    files["nav.xhtml"] = _nav(parts, places, book["title"], cover is not None)
+        # Declared and on no page: a reader app shows it, and Kindle would show it twice.
+        files["img/cover.jpg"] = cover
+    files["nav.xhtml"] = _nav(parts, places, book["title"])
     files[xhtml.CSS] = (_HERE / xhtml.CSS).read_bytes()
     for face in FONTS:
         files[f"fonts/charissil-{face.lower()}.ttf"] = (
