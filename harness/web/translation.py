@@ -18,10 +18,9 @@ from pydantic import BaseModel
 from .. import english, english_rounds, english_words, translation
 from .. import review as rv
 from ..refs import norm_ref
-from . import EDITORS, Editor, register, templates
+from . import Editor, base_of, register, screen, templates
 from .errors import fetched
 
-BASE = "/english"
 SOME = 12
 #: What asks something of the editor, before what only waits to be read.
 ASKS = ("missing", "changed", "name", "doubt", "source", "yours")
@@ -72,7 +71,7 @@ def blocks(request: Request, refs: str = ""):
     s, named = request.app.state.sessions.get("english"), _refs(request, refs)
     return templates.TemplateResponse(request, "translation/blocks.html", {
         **rv.entry_context(_root(request), s.get("font"), s.get("font_size"), None),
-        "base": BASE, "static": "/static", "refs": named, "kinds": CALLED,
+        "base": base_of(request, "english"), "static": "/static", "refs": named, "kinds": CALLED,
         "show": (s.get("kinds") or [""])[0] if not refs else ""})
 
 
@@ -90,13 +89,7 @@ def cards(request: Request, refs: str = "", kind: str = "", start: int = 0):
     known = english_words.rows(root)
     return templates.TemplateResponse(request, "translation/cards.html", {
         "cards": [_card(root, r["at"], known) for r in rows[start:start + SOME]],
-        "base": BASE, "reading": _at(request, "review") + "/review"})
-
-
-def _at(request: Request, name: str) -> str:
-    """Another screen of this process, on its own port."""
-    ports = getattr(request.app.state, "ports", None) or {}
-    return f"http://127.0.0.1:{ports.get(name, EDITORS[name].port)}"
+        "base": base_of(request, "english"), "reading": screen(request, "review")})
 
 
 def _card(root: Path, at: str, known: dict) -> dict:

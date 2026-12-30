@@ -21,7 +21,7 @@
 {% if rows %}<ul class='issues'>{% for x in rows %}{{ one.item(x, true, true, put) }}{% endfor %}</ul>
 <div class='issues-all'><button data-ticked>accept the ticked</button>
   <button data-tick='all'>tick all</button> <button data-tick='none'>tick none</button>
-  {% if put %}<button data-done title='stop the server'>done</button>{% endif %}
+  {% if put %}<button data-done title='end this sitting'>done</button>{% endif %}
   <span class='issues-said' role='status'></span></div>
 {% else %}<p>None. To file one, select words on a page of the book, or press ⚑ on a picture, a card or a note of the editor's.</p>{% endif %}
 </div>

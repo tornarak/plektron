@@ -258,10 +258,11 @@ async function done() {
   try {
     saveAll(); await queue;
     const left = all('.ln').filter(unsaved);
-    if (left.length) { goto(left[0], 'center'); say(`not stopped: ${name(left[0])} is not saved`, 'bad'); b.disabled = false; return; }
-    await fetch('/stop', {method: 'POST'});
+    if (left.length) { goto(left[0], 'center'); say(`not done: ${name(left[0])} is not saved`, 'bad'); b.disabled = false; return; }
+    await fetch('/stop', {method: 'POST',
+      headers: {'X-Book': document.documentElement.dataset.book || ''}});
     if (fin) fin.disabled = true;
-    say('saved and stopped: you can close this tab', 'ok');
+    say('saved: you can close this tab', 'ok');
     return;
   } catch (e) { say(e.message, 'bad'); }
   b.disabled = false;

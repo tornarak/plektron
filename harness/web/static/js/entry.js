@@ -85,7 +85,7 @@ async function send(f, what, body, done) {
 }
 
 // A text put into English: each block opens on the screen its English is done on.
-for (const x of STATE.edits === false ? [] : document.querySelectorAll('[data-en]')) {
+for (const x of document.querySelectorAll('[data-en]')) {
   const a = document.createElement('a');
   a.className = 'edit-en'; a.href = `${B}/edit-english/${x.dataset.en}`; a.target = '_blank';
   a.textContent = 'edit'; a.title = 'edit this block\'s English';

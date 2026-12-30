@@ -222,7 +222,7 @@ def run_serve(a) -> int:
 
     # The four tools share a process, so if one is already up this hands it the
     # session and opens a tab rather than failing on a held port.
-    joined = web.handoff("edition", {}, port=a.port, root=a.root)
+    joined = web.handoff("edition", {}, port=a.port, root=a.root, stay=True)
     if joined:
         print(f"edition -> {joined}   (joined the running server)")
         if not a.no_open:
@@ -239,5 +239,5 @@ def run_serve(a) -> int:
               "  ctrl-c to stop"]
     web.serve("edition", a.root, Sessions(root=a.root), banner=banner,
               open_browser=not a.no_open,
-              ports={"edition": a.port} if a.port else None)
+              ports={"edition": a.port} if a.port else None, stay=True)
     return 0

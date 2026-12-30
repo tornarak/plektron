@@ -16,11 +16,10 @@ from pydantic import BaseModel, Field
 from .. import review as rv
 from ..paths import crops_dir
 from ..refs import norm_ref
-from . import Editor, register, templates
+from . import Editor, base_of, register, templates
 from .errors import fetched
 from .files import send_file
 
-BASE = "/review"
 #: A line the coordinator wants the editor to look at (`reading edit --issues`): a question
 #: like the agents' own.
 LOOK = "to look at"
@@ -51,8 +50,9 @@ def _page(ref: str, root: Path) -> dict:
         raise HTTPException(404, str(e)) from None
 
 
-def _drawn(got: dict, root: Path, only: set[int] | None = None) -> list[dict]:
-    return rv.line_blocks(got["ref"], got["lines"], got["store"], root, f"{BASE}/crop", only)
+def _drawn(request: Request, got: dict, only: set[int] | None = None) -> list[dict]:
+    return rv.line_blocks(got["ref"], got["lines"], got["store"], _root(request),
+                          f"{base_of(request, 'review')}/crop", only)
 
 
 def _shown(request: Request, name: str, **ctx):
@@ -64,7 +64,7 @@ def _shown(request: Request, name: str, **ctx):
             "after": next((r for r in pages if at and r > at), "")}
     return templates.TemplateResponse(request, f"review/{name}.html", {
         **rv.entry_context(root, s.get("font"), s.get("font_size"), s.get("box_lines")),
-        "base": BASE, "static": "/static", "pages": pages, "near": near,
+        "base": base_of(request, "review"), "static": "/static", "pages": pages, "near": near,
         "kinds": (*doubts.ASKS, LOOK), **ctx})
 
 
@@ -102,7 +102,7 @@ def page_questions(request: Request, ref: str):
     only = set(look) if look else {x["index"] for x in got["lines"]
                                    if any(not q["said"] for q in x["asks"])}
     return templates.TemplateResponse(request, "review/lines.html", {
-        "blocks": _drawn(got, root, only), "base": BASE})
+        "blocks": _drawn(request, got, only), "base": base_of(request, "review")})
 
 
 @router.get("/natives/{ref}")
@@ -125,7 +125,7 @@ def forms(request: Request, ref: str, line: int, form: str = "", other: str = ""
         if "passages" not in s:
             s["passages"] = search.passages(root)
     return templates.TemplateResponse(request, "review/forms.html", {
-        "forms": search.standing(s["passages"], [form, other], (r, line)), "base": BASE,
+        "forms": search.standing(s["passages"], [form, other], (r, line)), "base": base_of(request, "review"),
         "show": show, "first": 5, "most": 30})
 
 
@@ -133,7 +133,7 @@ def forms(request: Request, ref: str, line: int, form: str = "", other: str = ""
 def whole_page(request: Request, ref: str):
     r, root = _ref(ref), _root(request)
     got = _page(r, root)
-    return _shown(request, "page", ref=r, page=got, blocks=_drawn(got, root))
+    return _shown(request, "page", ref=r, page=got, blocks=_drawn(request, got))
 
 
 @router.get("/crop/{ref}/{name}")

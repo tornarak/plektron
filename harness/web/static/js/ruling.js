@@ -164,11 +164,12 @@ async function done() {
     const left = all('.card').filter(unsaved);
     if (!left.length) {
       stopped = true;
-      await fetch('/stop', {method: 'POST'});
-      say('saved and stopped: you can close this tab', 'ok');
+      await fetch('/stop', {method: 'POST',
+        headers: {'X-Book': document.documentElement.dataset.book || ''}});
+      say('saved: you can close this tab', 'ok');
       return;
     }
-    goto(left[0], 'center'); say(`not stopped: ${name(left[0])} is not saved`, 'bad');
+    goto(left[0], 'center'); say(`not done: ${name(left[0])} is not saved`, 'bad');
   } catch (e) { say(e.message, 'bad'); }
   b.disabled = false;
 }

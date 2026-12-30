@@ -7,11 +7,13 @@ from one book to another is written to (`layout.site_base`), so such a link work
 
 **The path alone says which book a save goes to.** Two books have pages of the same number,
 so no request may fall to a default: a path that names no book is one of the process's own
-(`SHARED_PREFIXES`), an editor's, or an old address of the reading view, which is answered
+(`SHARED_PREFIXES`, `FRONT`) or an old address, `/edition/…` or `/zones/…`, which is answered
 with a redirect to the book this server was started on. `X-Book`, which a page's saves
 carry, is the second lock (`_install_same_book`).
 
-**The editors still serve the first book alone**, at `/zones`, `/review` and the rest.
+**An editor is under the book's address, on its own port**: `/jesup/bogoras-chukchi/zones/`,
+where `base_of` finds the book in the request's `root_path`. Each book has its own `Sessions`,
+so two can be worked on side by side.
 """
 from __future__ import annotations
 
@@ -31,9 +33,9 @@ from starlette.responses import (
 )
 
 from .. import layout
-from . import EDITORS, STATIC, Sessions, create_app, port_editor
+from . import EDITORS, STATIC, Sessions, book_id, create_app, port_editor
 
-#: The one that has every book.
+#: The reading view, which has a book's address to itself; an editor's is under it.
 READING = "edition"
 #: The addresses of the server's own, beside the books'.
 FRONT = ("/", "/books.json", "/favicon.ico")
@@ -41,7 +43,7 @@ FRONT = ("/", "/books.json", "/favicon.ico")
 
 def address(editor: str, root: Path) -> str:
     """Where an editor's own paths start for a book."""
-    return layout.site_base(root) if editor == READING else f"/{editor}"
+    return layout.site_base(root) + ("" if editor == READING else f"/{editor}")
 
 
 class Shelf:
@@ -51,6 +53,9 @@ class Shelf:
         #: The ports bound and the uvicorn server, which `serve()` fills in.
         self.ports: dict[str, int] = {}
         self.server: uvicorn.Server | None = None
+        #: Whether `edition serve` was run, and who has sat down to edit what (`done`).
+        self.stays = False
+        self._sittings: set[tuple[str, Path]] = set()
         self._apps: dict[Path, Any] = {}
         self._making = Lock()
         self.app(self.first, sessions)
@@ -71,15 +76,30 @@ class Shelf:
                 app = create_app(root, sessions, editor=self.editor, base=layout.site_base(root))
                 app.state.shelf = self
                 app.state.ports = self.ports
-                app.state.edits = root == self.first
                 app.state.home, app.state.books = "/", "/books.json"
                 self._apps[root] = app
             return self._apps[root]
 
-    def _named(self, path: str) -> Path | None:
-        """The book a path names."""
+    def _named(self, path: str) -> tuple[str, Path] | None:
+        """The book a path names, and its address."""
         parts, books = path.split("/"), self.books()
-        return next((r for n in (3, 2) if (r := books.get("/".join(parts[:n])))), None)
+        return next(((base, books[base]) for n in (3, 2)
+                     if (base := "/".join(parts[:n])) in books), None)
+
+    def sit(self, editor: str, root: Path, stay: bool = False) -> None:
+        """Somebody has sat down to an editor with a book, or with `stay` opened the
+        reading view, which is no sitting and which no Done ends."""
+        if stay:
+            self.stays = True
+        else:
+            self._sittings.add((editor, Path(root).resolve()))
+
+    def done(self, editor: str, root: Path) -> None:
+        """A sitting is over. The server goes with the last one, unless `edition serve` was
+        run, on this server or joining it. A tab closed without Done still counts."""
+        self._sittings.discard((editor, Path(root).resolve()))
+        if self.server is not None and not self._sittings and not self.stays:
+            self.server.should_exit = True
 
     def _front(self, path: str) -> Response:
         """What belongs to no one book: the page that lists them, which is the public site's
@@ -101,33 +121,47 @@ class Shelf:
                              for base, root, w in works], headers={"cache-control": "no-cache"})
 
     async def __call__(self, scope, receive, send) -> None:
+        await (await self._answer(scope))(scope, receive, send)
+
+    async def _answer(self, scope):
+        """The app or the response a request is for. **Each port answers for one editor**, so
+        the port says which and the path says which book."""
         first = self.app(self.first)
         if scope["type"] != "http":
-            return await first(scope, receive, send)
-        path = scope["path"]
-        port = (scope.get("server") or (None, None))[1]
+            return first
+        path, port = scope["path"], (scope.get("server") or (None, None))[1]
         owner = port_editor(first, port) or self.editor
-        reads = owner == READING or owner not in EDITORS
-        named = self._named(path)
-        if named is not None:
-            if not reads:
-                return await _refused(owner, port, self.ports)(scope, receive, send)
-            return await self.app(named)(scope, receive, send)
-        at = path.removeprefix(f"/{READING}")
-        if reads and path in FRONT:
-            return await (await run_in_threadpool(self._front, path))(scope, receive, send)
-        if reads and at != path and at[:1] in ("", "/"):
+        if owner not in EDITORS:
+            owner = READING
+        if (named := self._named(path)) is not None:
+            base, root = named
+            if owner == READING:
+                return self.app(root)
+            asked = path[len(base):].split("/")[1:2]
+            if asked != [owner]:
+                return _refused(asked[0] if asked and asked[0] in EDITORS else READING, owner,
+                                port, self.ports)
+            # The book's address, which the editor's routes do not know they are under.
+            scope["root_path"] = base
+            return self.app(root)
+        if path == "/stop":
+            said = dict(scope["headers"]).get(b"x-book", b"").decode("latin-1")
+            return self.app(next((r for r in self.books().values() if book_id(r) == said),
+                                 self.first))
+        if owner == READING and path in FRONT:
+            return await run_in_threadpool(self._front, path)
+        rest = path.removeprefix(f"/{owner}")
+        if rest != path and rest[:1] in ("", "/"):
             # 307: a save from a tab older than this server is still a save, which the
             # book it now reaches takes or refuses by its `X-Book`.
             query = scope.get("query_string", b"").decode("latin-1")
-            to = quote(address(READING, self.first) + (at or "/"), safe="/%:@~!$&'()*+,;=")
-            return await RedirectResponse(to + (f"?{query}" if query else ""), status_code=307)(
-                scope, receive, send)
-        return await first(scope, receive, send)
+            to = quote(address(owner, self.first) + (rest or "/"), safe="/%:@~!$&'()*+,;=")
+            return RedirectResponse(to + (f"?{query}" if query else ""), status_code=307)
+        return first
 
 
-def _refused(owner: str, port: int | None, ports: dict[str, int]) -> JSONResponse:
-    at = ports.get(READING, EDITORS[READING].port)
+def _refused(asked: str, owner: str, port: int | None, ports: dict[str, int]) -> JSONResponse:
+    at = ports.get(asked, EDITORS[asked].port)
     return JSONResponse(
-        {"error": f"{READING} is served on port {at}, not {port}. Every editor answers on "
+        {"error": f"{asked} is served on port {at}, not {port}. Every editor answers on "
                   f"its own port only — this one is {owner}'s."}, status_code=404)

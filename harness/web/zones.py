@@ -15,11 +15,10 @@ from .. import zones_config as zc
 from .. import zones_hand as hand
 from .. import zones_ui as ui
 from ..refs import norm_ref
-from . import Editor, register, templates
+from . import Editor, base_of, register, templates
 from .errors import fetched
 from .files import send_file
 
-BASE = "/zones"
 PORT = 8732
 router = APIRouter()
 
@@ -56,7 +55,7 @@ def page(request: Request, ref: str = "", nudge: int = 0,
     ctx = ui.page_context(_ref(ref or s.get("start", "")), _root(request),
                           _cfg(request), nudge,
                           s.get("itinerary") or [], s.get("itinerary_name") or "",
-                          store, base=BASE, pin=pin)
+                          store, base=base_of(request, "zones"), pin=pin)
     return templates.TemplateResponse(request, "zones/page.html", ctx)
 
 
@@ -65,7 +64,7 @@ def worklist(request: Request, ref: str = "", scope: str = "stores"):
     s = _session(request)
     ctx = ui.list_context(_root(request), _cfg(request),
                           s.get("itinerary"), s.get("itinerary_name") or "",
-                          ref, scope, base=BASE)
+                          ref, scope, base=base_of(request, "zones"))
     return templates.TemplateResponse(request, "zones/list.html", ctx)
 
 
@@ -226,8 +225,8 @@ def delete(request: Request, body: Delete):
 @router.post("/done")
 @fetched
 def done(request: Request):
-    from .shell import stop_server
-    stop_server(request)
+    from .shell import end_sitting
+    end_sitting(request, "zones")
     return {}
 
 

@@ -1086,9 +1086,9 @@ right on this page?`) || '').trim();
 
 async function done() {
   try { if (S.dirty || S.figsDirty) await save(); } catch (err) {
-    say('not saved — not stopping: ' + err.message, 'bad'); return; }
+    say('not saved: ' + err.message, 'bad'); return; }
   await post(B+'/done', {});
-  say('server stopped — you can close this tab', 'ok');
+  say('you can close this tab', 'ok');
 }
 
 img.addEventListener('load', centreColumn);

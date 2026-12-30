@@ -468,8 +468,9 @@ if (ALL) {
     if (!t) return;
     if (t.dataset.tick) { ticks().forEach(x => { x.checked = t.dataset.tick === 'all'; }); return count(); }
     if ('done' in t.dataset) {
-      await fetch('/stop', {method: 'POST'}).catch(() => {});
-      said.textContent = 'stopped: you can close this tab';
+      await fetch('/stop', {method: 'POST',
+        headers: {'X-Book': document.documentElement.dataset.book || ''}}).catch(() => {});
+      said.textContent = 'you can close this tab';
       return;
     }
     const some = ticks().filter(x => x.checked);

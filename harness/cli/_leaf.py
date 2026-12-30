@@ -378,7 +378,7 @@ def run_edit(a) -> int:
         return 0
     web.serve("leaf", a.root, Sessions(root=a.root, by_editor={"leaf": session}),
               banner=[f"leaf edit, {len(session['queue'])} leaves -> "
-                      f"{web.url_for('leaf', home, port=a.port)}   (ctrl-c when done)"],
+                      f"{web.url_for('leaf', home, port=a.port, root=a.root)}   (ctrl-c when done)"],
               open_at=home, ports={"leaf": a.port} if a.port else None)
     return 0
 

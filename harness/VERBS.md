@@ -237,10 +237,12 @@ A flag whose scope is narrower than its action says so in its entry here:
 
 **The browser tools share one server.** `reading edit`, `zones edit`, `leaf edit`, `ruling edit`, `translation edit` and `edition serve` are one process on six ports, 8731 to 8736, so `--port` names an editor's
 door onto it. A second invocation joins the
-running server, prints `(joined the running server)` and opens a tab. **The reading view has
-every book of the workspace**, each at its public address (`/jesup/bogoras-chukchi/page/28`),
-and `--root` says which one opens; the editors have the book the server was started on, and for
-another exit 2 naming both roots, as everything does for a book of another workspace. **A leftover process holds every port, not just
+running server, prints `(joined the running server)` and opens a tab. **It has every
+book of the workspace**, each at its public address (`/jesup/bogoras-chukchi/page/28`,
+`/jesup/bogoras-chukchi/zones/`), and `--root` says which one opens; for a book of another
+workspace it exits 2 naming both roots. **Done ends that sitting**, one book in one editor, and
+the last sitting ended stops the server, unless `edition serve` was run, on it or joining it:
+then ctrl-c does. A tab closed without Done still counts as a sitting. **A leftover process holds every port, not just
 its own**, and the refusal says which editor is holding it. `harness/README.md` has
 how it is built.
 
@@ -1521,7 +1523,7 @@ LINE                             the line's index
 **Reads** `gt/ocr/`, else `llm/ocr/`, else `review/PP-NNN/proposal.json` over `mz/ocr/`; `review/PP-NNN/decision.json`, `rulings/misprint`, `rulings/as_printed`, `scans/`. **Writes** as each line is saved: for a page in the text, what `reading answer` writes; for one that is not, `decision.json` alone, until it is finished. **Finish page** writes `gt/ocr/` and takes the page out of `llm/ocr/`.
 **Exit** 2 for a page with no lines (`lines predict` finds them), or a listed line that is not there.
 **Note** **under each question, how the rest of the book spells the forms it is between** (`search.standing`): how often each stands as a whole word off this line, on how many pages, and the first few places with what is round them, checked pages first; a place already ruled a misprint says so. They stand open for a native word or a doubtful letter and folded for the rest, and follow a correction typed in the box. The book is gathered once, when the screen opens, so an answer given since does not show there. These, and what each native word is against the corpus, come in after the lines: at once out of `mz/text.json` and `mz/native.json`, and in a few seconds where the text has changed since those were kept.
-**Note** **Done** saves what is typed and stops the server; it stays where a line could not be saved.
+**Note** **Done** saves what is typed and ends the sitting; it stays where a line could not be saved.
 **Note** **by key**: up and down move from line to line; Enter takes the line as it reads and goes on; `alt-j` and `alt-k` give the first and the second of the two answers offered; `ctrl-s` saves what is typed; `alt-o` goes to the whole page and back; `alt-l` dismisses a misprint; Escape takes away a misprint box opened by mistake. Choosing an answer saves it. **Enter never answers a misprint**, except from the box its correction is typed in: the keys stay on the line until one of the two is chosen.
 **Note** **each line is saved by itself, and is refused where its text has changed since it was drawn**: a browser that refills its boxes by position after a crash puts one line's text in another's.
 **Note** **a line whose reading is saved is the editor's and no other line is.** An answer about a misprint alone leaves the line whose it was. An answered question stays in view until the page is loaded again, and can be changed. A misprint the editor has ruled on shows whenever its page is open whole, on checked text too.
@@ -2377,7 +2379,7 @@ was read from are three stores, and the point of the view is that they are in on
 place.
 
 ### edition serve
-**Does** open the reading view of every book in the workspace on 127.0.0.1, at the `--root` one — the edition's TEI in a main column, a stack of entity, note, map and scan cards beside it, plus the encyclopedia, its audit queue, and `/atlas`: the `within:` hierarchy as a navigable tree with each node drawn inside its parent's extent. Shows every page `tei generate` has built into `tei/`; what is still unsettled inside a page is marked span by span, on its `@resp`. An entry's card has `approve`, and `edit`, a form for its name, class, address, spellings, what it is inside, position and description, with `delete` where nothing names it. Words chosen on a page, and the ⚑ on a picture, a card, a leaf or a note of the editor's, file an issue; those open on what is in view are marked in the text and listed beside it, and `/issues` lists the book's (`issue`). What is saved there is the editor's and approved, written without `--commit`; nothing is written that `entity check` would refuse, and the pages it changes are built again and listed. Blocks until the page or ctrl-c stops it.
+**Does** open the reading view of every book in the workspace on 127.0.0.1, at the `--root` one — the edition's TEI in a main column, a stack of entity, note, map and scan cards beside it, plus the encyclopedia, its audit queue, and `/atlas`: the `within:` hierarchy as a navigable tree with each node drawn inside its parent's extent. Shows every page `tei generate` has built into `tei/`; what is still unsettled inside a page is marked span by span, on its `@resp`. An entry's card has `approve`, and `edit`, a form for its name, class, address, spellings, what it is inside, position and description, with `delete` where nothing names it. Words chosen on a page, and the ⚑ on a picture, a card, a leaf or a note of the editor's, file an issue; those open on what is in view are marked in the text and listed beside it, and `/issues` lists the book's (`issue`). What is saved there is the editor's and approved, written without `--commit`; nothing is written that `entity check` would refuse, and the pages it changes are built again and listed. Blocks until ctrl-c stops it.
 **Reads** `tei/`, `edition/entities/`, `edition/geo/`, `scans/`. **Writes** the issues, and what accepting one writes (`issue answer`); `edition/entities/` on an explicit click, what names an entry whose address is changed (`entity rename`), and the pages behind it. **Exit** 0.
 **Note** the atlas is **scoped to located subtrees** — a root is an entity with no `within:` that has somewhere to put on a map, itself or below it — otherwise every person and source in the store is an atlas root. A node with no `geo:` is framed by the union of what lies beneath it, and the map says so: no source draws a boundary for Chukotka, and a frame is a viewport rather than a claim.
 ```

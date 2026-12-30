@@ -1088,10 +1088,13 @@ request bodies. Five things in it are load-bearing:
   * **`shelf.py` hands each request to the book its path names**, at the address the public
     site has it (`layout.site_base`), making that book's app when it is first asked for. Two
     books have pages of the same number, so a save goes by the address and by nothing else;
-    `X-Book`, which a page's saves carry, refuses one that has reached the wrong book.
+    `X-Book`, which a page's saves carry, refuses one that has reached the wrong book. The
+    port says which editor and the path says which book: `/jesup/bogoras-chukchi/zones/` on
+    8732. An editor asks `base_of` for its own address and `screen` for another editor's, and
+    writes neither.
     `/` is the public site's front page, with every book on it (`site.landing_html`).
-    `/edition/…`, the old address, redirects to the book the server was started on. The
-    editors have that book alone. `create_app` by itself is one book, at `/edition`, which is
+    `/edition/…` and `/zones/…`, the old addresses, redirect to the book the server was
+    started on. `Shelf.done` is what Done means. `create_app` by itself is one book, at `/edition`, which is
     what most tests stand on.
 
   * **Endpoints are declared `def`, not `async def`.** Every handler body here

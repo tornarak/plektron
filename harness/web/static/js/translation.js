@@ -103,10 +103,11 @@ async function done() {
   b.disabled = true;
   saveAll(); await queue;
   const left = cards().filter(unsaved);
-  if (left.length) { goto(left[0]); say(`not stopped: ${left[0].dataset.at} is not saved`, 'bad'); b.disabled = false; return; }
+  if (left.length) { goto(left[0]); say(`not done: ${left[0].dataset.at} is not saved`, 'bad'); b.disabled = false; return; }
   stopped = true;
-  await fetch('/stop', {method: 'POST'}).catch(() => {});
-  say('saved and stopped: you can close this tab', 'ok');
+  await fetch('/stop', {method: 'POST',
+    headers: {'X-Book': document.documentElement.dataset.book || ''}}).catch(() => {});
+  say('saved: you can close this tab', 'ok');
 }
 
 // --- drawing the blocks in

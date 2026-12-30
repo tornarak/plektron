@@ -23,6 +23,8 @@ class Session(BaseModel):
     session: dict = Field(default_factory=dict)
     open_at: str = ""
     root: str = ""
+    #: `edition serve`, which no Done ends.
+    stay: bool = False
 
 
 @router.post("/session/{editor}")
@@ -37,17 +39,18 @@ def set_session(editor: str, body: Session, request: Request) -> dict:
                                  f"{', '.join(sorted(EDITORS)) or '(none)'}")
     # **A session for a text not served here is refused, never adopted**: joined, an editor
     # for one text would walk the other's pages and save into the wrong `gt/`, and nothing on
-    # the page would say so. The reading view has every book of the workspace, each at its
-    # own address; an editor has the first alone.
+    # the page would say so. Every book of the workspace is, each at its own address.
     from .shelf import address
     app, shelf = request.app, getattr(request.app.state, "shelf", None)
     mine = Path(app.state.root).resolve()
     asked = Path(body.root).resolve() if body.root else mine
     if asked != mine:
-        if shelf is None or editor != "edition" or shelf.root(asked) is None:
+        if shelf is None or shelf.root(asked) is None:
             raise HTTPException(409, f"this server serves {mine}, not {asked}")
         app = shelf.app(asked)
     app.state.sessions.set(editor, body.session)
+    if shelf is not None:
+        shelf.sit(editor, asked, body.stay)
     ed = EDITORS[editor]
     # `open_at` is editor-relative, as it is in `url_for`; the prefix is added here.
     prefix = address(editor, asked) if shelf else f"/{ed.name}"
@@ -57,20 +60,21 @@ def set_session(editor: str, body: Session, request: Request) -> dict:
 
 @router.post("/stop")
 def stop(request: Request) -> dict:
-    """Shut the server down from the page.
-
-    uvicorn's loop notices `should_exit` on its next pass, so the response goes out first.
-    """
-    stop_server(request)
+    """Done, on the page of whichever editor owns the port it was pressed on."""
+    port = (request.scope.get("server") or (None, None))[1]
+    end_sitting(request, port_editor(request.app, port) or request.app.state.editor)
     return {"ok": True}
 
 
-def stop_server(request: Request) -> None:
-    """The one process, whichever book the page asking is of."""
+def end_sitting(request: Request, editor: str) -> None:
+    """End this book's sitting in this editor, and with the last of them the server
+    (`Shelf.done`); a lone app has one. uvicorn's loop notices `should_exit` on its next
+    pass, so the response goes out first."""
     state = request.app.state
-    server = getattr(state, "shelf", state).server
-    if server is not None:
-        server.should_exit = True
+    if hasattr(state, "shelf"):
+        state.shelf.done(editor, state.root)
+    elif state.server is not None:
+        state.server.should_exit = True
 
 
 @router.get("/")

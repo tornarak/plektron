@@ -394,7 +394,7 @@ def run_edit(a) -> int:
         return 0
 
     banner = [f"zones {start} -> "
-              f"{web.url_for('zones', f'/?ref={start}', port=a.port)}"
+              f"{web.url_for('zones', f'/?ref={start}', port=a.port, root=a.root)}"
               "   (Done button on the page, or ctrl-c)"]
     if itin:
         with progress("counting the itinerary") as tick:

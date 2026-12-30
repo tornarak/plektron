@@ -19,10 +19,9 @@ from .. import review as rv
 from ..cards import DOUBT, LISTS, Sitting
 from ..entities import load
 from ..refs import ref_of_line
-from . import EDITORS, Editor, register, templates
+from . import Editor, base_of, register, screen, templates
 from .errors import fetched
 
-BASE = "/ruling"
 #: How many questions are drawn at a time.
 SOME = 15
 router = APIRouter()
@@ -46,21 +45,15 @@ def _sitting(request: Request) -> Sitting:
     return s["sitting"]
 
 
-def _reading(request: Request) -> str:
-    """Where the reading screen is, which the same process serves on its own port."""
-    at = (getattr(request.app.state, "ports", None) or {}).get("review", EDITORS["review"].port)
-    return f"http://127.0.0.1:{at}/review"
-
-
 @router.get("/questions")
 def questions(request: Request):
     s, got = _session(request), _sitting(request)
     return templates.TemplateResponse(request, "ruling/questions.html", {
         **rv.entry_context(_root(request), s.get("font"), s.get("font_size"), None),
-        "base": BASE, "static": "/static", "lists": {k: LISTS[k] for k in got.kinds},
+        "base": base_of(request, "ruling"), "static": "/static", "lists": {k: LISTS[k] for k in got.kinds},
         "refs": got.refs, "entries": sorted((i, r["canonical"]) for i, r in load(
             _root(request)).items()) if "no_entry" in got.kinds or DOUBT in got.kinds else [],
-        "reading": _reading(request)})
+        "reading": screen(request, "review")})
 
 
 @router.get("/counts")
@@ -76,7 +69,7 @@ def cards(request: Request, kind: str, start: int = 0):
     if kind not in got.kinds:
         raise HTTPException(404, f"no list {kind!r}")
     return templates.TemplateResponse(request, "ruling/cards.html", {
-        "cards": got.cards(kind, start, SOME), "base": BASE, "reading": _reading(request)})
+        "cards": got.cards(kind, start, SOME), "base": base_of(request, "ruling"), "reading": screen(request, "review")})
 
 
 @router.get("/forms")
@@ -90,7 +83,7 @@ def forms(request: Request, form: str = "", other: str = "", ref: str = "", line
             s["passages"] = search.passages(_root(request))
     return templates.TemplateResponse(request, "review/forms.html", {
         "forms": search.standing(s["passages"], [form, other], (ref, line)),
-        "base": _reading(request), "show": False, "first": 5, "most": 30})
+        "base": screen(request, "review"), "show": False, "first": 5, "most": 30})
 
 
 @router.get("/strip/{first}/{last}")

@@ -194,7 +194,7 @@ def test_every_save_says_which_book_its_page_is_of():
     silent = [f"{p.name}: {post[:60]}"
               for p in [*STATIC.glob("js/*.js"), *TEMPLATES.rglob("*.html")]
               for post in re.findall(r"fetch\(.*?method: 'POST'.*?\);", p.read_text(), re.S)
-              if "'/stop'" not in post and "'X-Book': " not in post]
+              if "'X-Book': " not in post]
     assert silent == []
 
 

@@ -47,8 +47,10 @@ def url_for(editor: str, path: str = "", port: int | None = None,
 
 
 def handoff(editor: str, session: dict, open_at: str = "",
-            port: int | None = None, root: Path | None = None) -> str | None:
-    """Give a running server this invocation's work; return the URL, or None.
+            port: int | None = None, root: Path | None = None,
+            stay: bool = False) -> str | None:
+    """Give a running server this invocation's work; return the URL, or None. `stay` keeps it
+    up whatever Done is pressed.
 
     None is the caller's signal to start the process itself. A port held by something
     that does not answer as ours returns None too, and the bind then fails with a real
@@ -63,7 +65,7 @@ def handoff(editor: str, session: dict, open_at: str = "",
     # The port actually asked for, not the registered default.
     at = port or ed.port
     body = json.dumps({"session": session, "open_at": open_at,
-                       "root": str(Path(root).resolve()) if root else ""}
+                       "root": str(Path(root).resolve()) if root else "", "stay": stay}
                       ).encode("utf-8")
     req = urllib.request.Request(
         f"http://{HOST}:{at}/session/{editor}", data=body,
@@ -91,7 +93,8 @@ def handoff(editor: str, session: dict, open_at: str = "",
 
 def serve(editor: str, root: Path = Path("."), sessions: Sessions | None = None,
           banner: list[str] | None = None, open_browser: bool = True,
-          open_at: str = "", ports: dict[str, int] | None = None) -> None:
+          open_at: str = "", ports: dict[str, int] | None = None,
+          stay: bool = False) -> None:
     """Bind every registered editor's port and serve them all from one process.
 
     **`banner` is printed line-buffered**: these are usually backgrounded with stdout
@@ -101,6 +104,7 @@ def serve(editor: str, root: Path = Path("."), sessions: Sessions | None = None,
     from .shelf import Shelf
     sessions = sessions or Sessions(root=Path(root))
     app = Shelf(root, sessions, editor=editor)
+    app.sit(editor, app.first, stay)
 
     # From the registry, so a port we do not serve is never grabbed.
     want = {name: (ports or {}).get(name, ed.port)
@@ -138,7 +142,7 @@ def serve(editor: str, root: Path = Path("."), sessions: Sessions | None = None,
         except KeyboardInterrupt:
             print("\nstopped")
         else:
-            print("done — server stopped from the page")
+            print("done — the last sitting was ended from its page")
     finally:
         for s in socks:
             s.close()

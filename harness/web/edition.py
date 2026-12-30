@@ -57,7 +57,7 @@ from ..folios import key as folio_key
 from ..refs import norm_ref, parse_ref
 from ..state import MILESTONE_UNITS, load_toc, toc_containing
 from ..validate import CORPUS_HEADER
-from . import Editor, issues, mapshots, omnibar, register, stores, templates
+from . import Editor, issues, mapshots, omnibar, register, screen, stores, templates
 from . import meta as M
 from .cache import frozen
 from .errors import fetched
@@ -85,12 +85,6 @@ def _static(request: Request) -> bool:
     """Whether this app is rendering a static build. A page then leaves out what only a
     live server answers: search, and the editor's writes."""
     return bool(getattr(request.app.state, "static", False))
-
-
-def _edits(request: Request) -> bool:
-    """Whether the editors on the other ports have this book: they have only the one the
-    server was started on (`shelf`)."""
-    return getattr(request.app.state, "edits", True)
 
 
 def _partial(request: Request) -> bool:
@@ -188,7 +182,6 @@ def _ctx(request: Request, **kw) -> dict:
            "books": getattr(request.app.state, "books", None),
            **kw}
     out["state"] = {"base": base, "assets": assets, "static": _static(request),
-                    **({} if _static(request) else {"edits": _edits(request)}),
                     **(kw.get("state") or {})}
     return out
 
@@ -2970,12 +2963,7 @@ def lexicon_speech(request: Request, name: str):
 @router.get("/edit-english/{ref}/{src}")
 def edit_english(request: Request, ref: str, src: str):
     """A block's English on the editor's screen, which this process serves on another port."""
-    from . import EDITORS
-    if not _edits(request):
-        raise HTTPException(404, f"the editors are serving another book: "
-                                 f"`harness translation edit --root {_root(request)}`")
-    at = (getattr(request.app.state, "ports", None) or {}).get("english", EDITORS["english"].port)
-    return RedirectResponse(f"http://127.0.0.1:{at}/english/blocks?refs={norm_ref(ref)}#{src}")
+    return RedirectResponse(f"{screen(request, 'english')}/blocks?refs={norm_ref(ref)}#{src}")
 
 
 class Ratify(BaseModel):

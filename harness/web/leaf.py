@@ -13,11 +13,10 @@ from .. import leaves_ui as ui
 from .. import zones_config as zc
 from ..paths import all_scans, scan_for
 from ..refs import norm_ref
-from . import Editor, register, templates
+from . import Editor, base_of, register, templates
 from .errors import fetched
 from .files import send_file
 
-BASE = "/leaf"
 router = APIRouter()
 #: Every kind and its key, the zone editor's letters and `t`.
 KINDS = [{"kind": k, "key": k[0]} for k in L.KINDS]
@@ -45,7 +44,7 @@ def _ref(request: Request, raw: str) -> str:
 @router.get("/")
 def sheet(request: Request):
     return templates.TemplateResponse(request, "leaf/sheet.html", {
-        "rows": ui.standing(_queue(request), _root(request)), "base": BASE, "kinds": KINDS})
+        "rows": ui.standing(_queue(request), _root(request)), "base": base_of(request, "leaf"), "kinds": KINDS})
 
 
 @router.get("/asked")
@@ -90,7 +89,7 @@ def page(request: Request, ref: str):
         raise HTTPException(404, f"no scan of {ref}") from None
     cfg = zc.load_config(root)
     return templates.TemplateResponse(request, "leaf/page.html", {
-        "st": st | ui.after(ref, _queue(request), root) | {"base": BASE},
+        "st": st | ui.after(ref, _queue(request), root) | {"base": base_of(request, "leaf")},
         "cfg": {"figures": cfg.get("figures") or {}, "actions": cfg.get("actions") or {},
                 "kinds": KINDS},
         "kinds": KINDS, "types": zc.fig_types(cfg)})

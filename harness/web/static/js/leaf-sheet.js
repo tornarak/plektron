@@ -137,7 +137,8 @@ document.querySelectorAll('#show button').forEach(b => b.addEventListener('click
   show = b.dataset.show; sessionStorage.setItem('leafShow', show); draw();
   const on = shown(); if (on.length) goto(on.includes(at) ? at : last = on[0]); }));
 document.getElementById('btndone').addEventListener('click', async () => {
-  await fetch('/stop', {method: 'POST'}); say('stopped — you can close this tab', 'ok'); });
+  await fetch('/stop', {method: 'POST',
+    headers: {'X-Book': document.documentElement.dataset.book || ''}}); say('you can close this tab', 'ok'); });
 window.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const el = e.target.closest ? e.target : document.body, stop = () => e.preventDefault();
