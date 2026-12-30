@@ -467,7 +467,7 @@ def test_an_underived_chapters_name_does_not_forward_to_itself(tmp_path, client)
     c = client()
     for name in ("i/chapter-i", "I"):
         r = c.get(f"/edition/chapter/{name}", follow_redirects=False)
-        assert r.headers["location"] == "/edition/page/1-003#i-chapter-i", name
+        assert r.headers["location"] == "/edition/page/1#i-chapter-i", name
 
 
 @pytest.mark.parametrize("name", ["IX", "ix/chapter-ix", "zz/nothing", "i-chapter-i", ""])
@@ -846,7 +846,7 @@ def test_a_page_joins_the_division_before_it(tmp_path, client):
     page(tmp_path, "1-023", '<pb n="3"/><p>x</p>')
     body = client().get("/edition/").text
     row = _li(body, "Intro<")
-    assert "href='/edition/page/1-021'" in row
+    assert "href='/edition/page/1'" in row
     assert body.count("<li class='ol-page'>") == 2
     # Located by its first leaf, as a Contents entry is: one number, not two.
     assert row.count("class='ol-at'") == 1 and "scan 1-022" not in body
@@ -891,7 +891,7 @@ def test_a_row_shows_its_folio_and_the_scan_only_where_none_is_known(tmp_path, c
     body = client().get("/edition/").text
     row = _li(body, "Chapter I<")
     assert "title='scan 1-003'>1</a>" in row and ">1-003<" not in row
-    assert ">1-002</a>" in _li(body, "/edition/page/1-002")
+    assert ">page before p. 1</a>" in _li(body, "/edition/page/1-002")
 
 
 

@@ -7,7 +7,9 @@ host will find it.
 **It crawls from `/`; the stores do not seed it.** It follows the hrefs, and the URLs the
 scripts build out of `data-` attributes (`_derived`). The stores are read only afterwards,
 to ask what was *not* reached: seeded from them, a site would publish an orphan and hide
-that nobody can find it. Nothing is kept for an old address.
+that nobody can find it. **Every page also answers at its number and its scan**, linked or
+not (`_doors`): `/page/28`, the address a reader types, and `/folio/28` and `/page/1-048`,
+those it has had.
 
 What gates — exit 1, one row each:
 
@@ -232,6 +234,14 @@ def _expected(root: Path, base: str) -> set[str]:
     return out
 
 
+def _doors(root: Path, base: str) -> list[str]:
+    """The addresses a page is known by that no link has to use."""
+    named = stores.page_names_of(root)
+    ns = {n.n.lower() for n in named.values() if n.n}
+    return sorted({f"{base}/page/{ref}" for ref, n in named.items() if n.url}
+                  | {f"{base}/{at}/{n}" for n in ns for at in ("page", "folio")})
+
+
 class _Fetched(NamedTuple):
     """One response, reduced to what the crawl acts on. Plain data, so a worker
     process can hand it back."""
@@ -252,7 +262,7 @@ def _fetch(client: TestClient, url: str, base: str) -> _Fetched:
     r = client.get(url, follow_redirects=False)
     ctype = r.headers.get("content-type", "")
     html = ctype.startswith("text/html")
-    if r.is_redirect:
+    if "location" in r.headers:         # not every 3xx: a number two pages share is a 300
         target = r.headers["location"]
         return _Fetched(True, ctype, _stub(target).encode(), [target], redirect=True)
     if r.status_code == 200 or (html and r.status_code in (300, 404)):
@@ -310,7 +320,7 @@ def build(root: Path, out: Path, base: str = "",
         if n == 1:
             with TestClient(site_app(root, base, home)) as client:
                 seen = _crawl(lambda urls: (_fetch(client, u, base) for u in urls),
-                              site, tick)
+                              site, tick, _doors(root, base))
         else:
             seen = _pooled(root, base, home, n, site, tick)
         # Not reached, as distinct from reached and refused: that row is written.
@@ -356,7 +366,7 @@ def _warm(root: Path) -> None:
                stores.heads, stores.folio_index, stores.folio_by_ref,
                stores.heading_urls, stores.native,
                stores.occurrences, stores.atlas, stores.mapshots,
-               stores.readable, stores.exempt, stores.leaf_kinds):
+               stores.readable, stores.exempt, stores.leaf_kinds, stores.page_names_of):
         try:
             fn(root)
         except Exception:      # noqa: BLE001 — see the docstring; not swallowed
@@ -395,15 +405,16 @@ def _pooled(root: Path, base: str, home: str | None, n: int, site: Site,
             size = max(1, min(32, len(urls) // (n * 4)))
             chunks = [urls[i:i + size] for i in range(0, len(urls), size)]
             return chain.from_iterable(pool.map(_work, chunks, buffersize=2 * n))
-        seen = _crawl(fetch, site, tick)
+        seen = _crawl(fetch, site, tick, _doors(Path(root), base))
     site.worker_log = parallel.worker_output(log_dir)
     return seen
 
 
-def _crawl(fetch, site: Site, tick) -> set[str]:
+def _crawl(fetch, site: Site, tick, doors: list[str] = ()) -> set[str]:
     """Breadth-first from the index over sorted links, writing as it goes.
     `fetch` maps a level's URLs to their `_Fetched`, lazily and in order.
-    Returns every URL it reached."""
+    `doors` are written after the rest, whether or not anything links to them. Returns every
+    URL it reached."""
     out, base = site.out, site.base
     assets = f"{base}/static/"
 
@@ -445,6 +456,10 @@ def _crawl(fetch, site: Site, tick) -> set[str]:
                 continue
             follow(url, f.links)
             _write(site, url, f, by_disk)
+        if not queue and doors:
+            queue.extend(sorted(set(doors) - seen))
+            seen |= set(doors)
+            doors = []
     return seen
 
 

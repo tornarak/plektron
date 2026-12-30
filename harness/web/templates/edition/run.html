@@ -8,10 +8,10 @@
 {% macro neighbours() %}
 <nav class='neighbours' aria-label='page'>
   <span>{% if prev %}<a class='page-prev'
-     href='{{ base }}/page/{{ prev }}'>← {{ pn[prev].said }}</a>{% endif %}</span>
+     href='{{ base }}{{ pn[prev].url }}'>← {{ pn[prev].said }}</a>{% endif %}</span>
   <span class='here'>{{ pn.span(run.refs) }}</span>
   <span>{% if next %}<a class='page-next'
-     href='{{ base }}/page/{{ next }}'>{{ pn[next].said }} →</a>{% endif %}</span>
+     href='{{ base }}{{ pn[next].url }}'>{{ pn[next].said }} →</a>{% endif %}</span>
 </nav>
 {% endmacro %}
 

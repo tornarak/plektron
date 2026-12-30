@@ -812,6 +812,11 @@ book prints its own chapter openings as `[11]`, and the margins here bracket eve
 (`pp. 28–33`). A template asks `pn[ref]`; a macro another template imports sees no context, so
 its rows carry their own `name`. `stores.page_names_of` keeps the table in `mz/page_names.json`.
 
+**A page's address is its number**: `/page/28`, `/page/vi` in either case, which leads into the
+run the page is in, or shows it where it is in none. `/folio/28` and `/page/1-048`, the addresses
+a page had first, still lead there, and a published site writes all three for every page, linked
+or not (`build._doors`). A number two pages have offers both.
+
 ### The folio index, and its four witnesses
 
 A scan index is not a folio and neither is derivable from the other, so a folio is

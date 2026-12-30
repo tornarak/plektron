@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from . import apparatus, folios
-from .layout import BARE_REF_RE, CITED_REF_RE
+from .layout import BARE_REF_RE, CITED_REF_RE, page_files, ref_of
 from .refs import norm_ref, parse_ref
 
 
@@ -77,6 +77,7 @@ def names(root: Path, index: dict | None = None, among: list[dict] | None = None
         except FileNotFoundError:               # a clone: `scans/` is not in git
             refs = []
         refs = sorted({*map(norm_ref, refs), *kinds, *number, *all_refs(root, "gt/ocr"),
+                       *(ref_of(p.stem, root) for p in page_files(root / "tei", ".xml", root)),
                        *(norm_ref(r) for run in among for r in run.get("refs") or [])},
                       key=parse_ref)
     held = {norm_ref(r): run for run in reversed(among) for r in run.get("refs") or []}
@@ -119,6 +120,8 @@ def names(root: Path, index: dict | None = None, among: list[dict] | None = None
         off = ref in own and not own[ref].printed
         place = apparatus._place(ref, root, among=[held[ref]] if ref in held else [])
         anchor = place["anchor"] and (apparatus.anchor("folio", k) if k else place["anchor"])
+        if k and not place["run"] and len({w["ref"] for w in index[k]}) == 1:
+            place["url"] = f"/page/{k}"         # a page of its own, at its own number
         out[ref] = Name(folios.shown(k) if k else "", said,
                         f"scan {ref}" + ("; the page does not print its number" if off else ""),
                         place["url"] + (f"#{anchor}" if anchor else "") if served(ref) else "")

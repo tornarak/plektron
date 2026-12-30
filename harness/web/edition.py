@@ -52,6 +52,7 @@ from ..entities import (
     disambiguations,
     split_id,
 )
+from ..folios import key as folio_key
 from ..refs import norm_ref, parse_ref
 from ..state import MILESTONE_UNITS, load_toc, toc_containing
 from ..validate import CORPUS_HEADER
@@ -122,7 +123,7 @@ def _lightbox(ref: str, root: Path, base: str, caption: str = "") -> dict:
     built, else the scan. `url` is the leaf's page, for a reader with no script."""
     master, layers = _leaf_urls(ref, root, base)
     full = master or f"{base}/page/{ref}.png"
-    return {"url": f"{base}/page/{ref}", "full": full,
+    return {"url": base + stores.page_names_of(root)[ref].url, "full": full,
             "src": layers["lines"] if layers else full,
             "under": layers["colour"] if layers else "",
             "caption": caption or stores.page_names_of(root)[ref].said}
@@ -144,11 +145,11 @@ def _ctx(request: Request, **kw) -> dict:
     nav = {"up": f"{base}/"}
     for rel in ("prev", "next"):
         if kw.get(rel):
-            nav[rel] = f"{base}/page/{kw[rel]}"
+            nav[rel] = base + stores.page_names_of(root)[kw[rel]].url
     m.setdefault("links", nav)
     out = {"base": base, "assets": assets, "here": "", "static": _static(request),
            "lang": layout.lang(root),
-           "meta": M.head(root, work, request.url.path, base, **m),
+           "meta": M.head(root, work, m.pop("path", request.url.path), base, **m),
            # The header links two runs by id, where the tree declares them.
            "run_ids": {r.get("id") for r in stores.runs(_root(request))},
            # The book's own map, for the bar: the first leaf a human ruled one.
@@ -248,7 +249,7 @@ def _outline(request: Request) -> list[dict]:
     heads_of = {ui.norm_ref(r["refs"][0]): r for r in every if r.get("refs")}
     kinds = stores.leaf_kinds(root)
     served = stores.served_folios(root)
-    folios = stores.folio_by_ref(root)
+    folios, called = stores.folio_by_ref(root), stores.page_names_of(root)
     tree = _run_level(_toc_tree(load_toc(root), root, served, base), root)
     by_toc = {r["toc_id"]: r for r in every if r.get("toc_id") and r.get("refs")}
 
@@ -331,7 +332,7 @@ def _outline(request: Request) -> list[dict]:
                          "folio": folios.get(ref),
                          "url": base + apparatus.run_url(run), "status": _status(run)})
         elif ref in kinds:
-            kind, url = kinds[ref], f"{base}/page/{ref}"
+            kind, url = kinds[ref], base + called[ref].url
             if kind == "blank" and not here:
                 continue
             thumb = f"{base}/thumb/{ref}.jpg" if kind in ui.THUMBS else ""
@@ -360,7 +361,7 @@ def _outline(request: Request) -> list[dict]:
                          "nodes": here, "url": url, "thumb": thumb,
                          "lightbox": shown})
         else:
-            leaf = {"ref": ref, "url": f"{base}/page/{ref}", "folio": folios.get(ref)}
+            leaf = {"ref": ref, "url": base + called[ref].url, "folio": folios.get(ref)}
             # No part heading opens a one-part text's outline, so a first page can
             # find no row before it.
             prev = rows[-1] if rows else {"kind": None}
@@ -778,7 +779,7 @@ def _exempt_page(request: Request, ref: str, root):
 
     refs = _listing(request)
     i = refs.index(ref) if ref in refs else -1
-    said = stores.page_names_of(root)[ref].said
+    said, _, at = stores.page_names_of(root)[ref][1:]
     return templates.TemplateResponse(
         request,
         "edition/exempt.html",
@@ -788,6 +789,7 @@ def _exempt_page(request: Request, ref: str, root):
             kind=kind,
             kind_note=LEAF_NOTES.get(kind, ""),
             meta={"title": f"{said} — {stores.work(root)['title']}",
+                  "path": _base(request) + at,
                   "description": LEAF_NOTES.get(kind, "")},
             plates=plates,
             here=said,
@@ -1624,6 +1626,8 @@ def _resolved(request: Request, out: dict) -> RedirectResponse | None:
     url = out.get("url")
     if not url:
         return None
+    if not out["run"]:                  # a page of its own goes by its number
+        url = stores.page_names_of(_root(request))[out["ref"]].url or url
     return RedirectResponse(_base(request) + url
                             + (f"#{out['anchor']}" if out["anchor"] else ""),
                             status_code=302)
@@ -1647,12 +1651,19 @@ def _refusal(request: Request, out: dict, asked: str):
         status_code=404 if not out.get("candidates") else 300)
 
 
+def _numbered(request: Request, n: str) -> dict:
+    """Where the page of this printed number is, `28` or `VI` in either case."""
+    key = folio_key(n)
+    if key is None:
+        raise HTTPException(404, f"{n!r} is no page number")
+    return apparatus.locate(_root(request), folio=key, **_located(request))
+
+
 @router.get("/folio/{n}")
-def folio(request: Request, n: int):
+def folio(request: Request, n: str):
     """A printed folio, resolved to wherever the corpus says it is."""
-    root = _root(request)
-    out = apparatus.locate(root, folio=n, **_located(request))
-    return _resolved(request, out) or _refusal(request, out, f"page {n}")
+    out = _numbered(request, n)
+    return _resolved(request, out) or _refusal(request, out, f"page {n.upper()}")
 
 
 @router.get("/chapter/{roman}")
@@ -1801,9 +1812,15 @@ def leaf_layer(request: Request, ref: str, name: str):
 
 @router.get("/page/{ref}")
 def page(request: Request, ref: str):
+    """A leaf by its printed number, `/page/28` or `/page/vi`, or by its scan, `/page/1-048`,
+    the address it had first. One in a run is shown there; another is served at both, and
+    says the number is its address."""
     root = _root(request)
     if not ui.REF_OK.match(ref):
-        raise HTTPException(404, f"{ref!r} is not a PP-NNN ref")
+        out = _numbered(request, ref)
+        if not out.get("url") or out["run"]:
+            return _resolved(request, out) or _refusal(request, out, f"page {ref.upper()}")
+        ref = out["ref"]
     # Every leaf of a run, the first included, is served by its run, at its own anchor.
     run = stores.run_for(root, ref)
     if run is not None:
@@ -1829,7 +1846,7 @@ def page(request: Request, ref: str):
         doc["html"], has_h1 = _view_h1(doc["html"])
     refs = _listing(request)
     i = refs.index(ref) if ref in refs else -1
-    said = stores.page_names_of(root)[ref].said
+    said, _, at = stores.page_names_of(root)[ref][1:]
     state = {"ref": ref}
     return templates.TemplateResponse(
         request,
@@ -1843,6 +1860,7 @@ def page(request: Request, ref: str):
             state=state,
             rank=rank,
             meta={"title": f"{said} — {stores.work(root)['title']}", "kind": "article",
+                  "path": _base(request) + at,
                   "image": preview(root),
                   "description": M.first_paragraph(doc.get("html") or ""),
                   "cite": {"title": f"{stores.work(root)['title']}, {said}",

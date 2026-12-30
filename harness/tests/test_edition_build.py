@@ -111,7 +111,7 @@ def test_a_link_with_no_file_behind_it_is_refused_and_names_who_links_it(
     (tree / "scans" / "chukchi-1-021.png").unlink()
     site = build(tree, tmp_path / "site")
     assert [(r["url"], r["from"]) for r in site.rows] == [
-        ("/page/1-021.png", ["/page/1-021"])]
+        ("/page/1-021.png", ["/page/1"])]
     assert "HTTP 404" in site.rows[0]["why"]
 
 
@@ -250,3 +250,21 @@ def test_a_build_writes_the_thumbnails_the_index_asks_for(tree, tmp_path):
     site = build(tree, tmp_path / "site", base="/bogoras")
     assert site.rows == []
     assert (tmp_path / "site" / "thumb" / "1-001.jpg").is_file()
+
+
+def test_every_page_answers_at_its_number_and_its_scan_linked_or_not(tree, tmp_path):
+    """And a number two pages have is a page that offers both, though it is a 3xx."""
+    from harness import folios
+    for ref, n in (("1-001", "vi"), ("1-002", "vi"), ("1-003", "90")):
+        (tree / "gt" / "zones").mkdir(parents=True, exist_ok=True)
+        with (tree / "gt" / "zones" / "_plate.lst").open("a") as f:
+            f.write(f"chukchi-{ref}.png\n")
+        folios.record(ref, n, True, tree)
+    site = build(tree, tmp_path / "site", base="/bogoras")
+    out = tmp_path / "site"
+    at = lambda name: (out / name / "index.html").read_text()
+    assert "/bogoras/page/90'" in at("folio/90")
+    assert "p. 90" in at("page/90") and "p. 90" in at("page/1-003")
+    assert "More than one page is page VI" in at("page/vi")
+    assert [r for r in site.rows if "/page/" in r["url"] and ".png" not in r["url"]
+            and "/thumb/" not in r["url"]] == []

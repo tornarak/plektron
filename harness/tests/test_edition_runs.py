@@ -476,7 +476,7 @@ def test_a_folio_on_a_page_this_view_refuses_is_neither_linked_nor_followed(
     draft(tmp_path, "1-040", "<pb n='20'/><p>generated</p>")
     open_ = _app(tmp_path, follow=False)
     assert "/edition/folio/20" in open_.get("/edition/run/authorities").text
-    assert open_.get("/edition/folio/20").headers["location"] == "/edition/page/1-040"
+    assert open_.get("/edition/folio/20").headers["location"] == "/edition/page/20"
 
 
 def test_an_unwitnessed_folio_refuses_rather_than_guessing(book: Path):
@@ -759,3 +759,31 @@ def test_an_authority_with_an_entry_links_as_an_entity(tmp_path: Path):
     assert "class='ent' data-ref='{{ e.entity_id }}'" in (
         Path(__file__).parent.parent / "web" / "templates" / "edition"
         / "_authorities.html").read_text(encoding="utf-8")
+
+
+# --- a page's address ---------------------------------------------------------------
+
+def test_a_page_answers_at_its_number_and_at_its_scan(book: Path):
+    """A leaf in no run is served at both, and says the number is its address."""
+    from harness import folios
+    folios.record("1-020", "90", True, book)
+    c = _app(book, follow=False)
+    by_number, by_scan = c.get("/edition/page/90"), c.get("/edition/page/1-020")
+    assert by_number.status_code == by_scan.status_code == 200
+    assert by_number.text == by_scan.text and "p. 90" in by_scan.text
+
+
+def test_a_roman_page_is_found_in_either_case(book: Path):
+    doc = json.loads((book / "edition" / "loi.json").read_text())
+    doc["source"]["printed_folios"] = ["xii", "xiii", "xiv"]
+    _write(book, "edition/loi.json", json.dumps(doc))
+    c = _app(book, follow=False)
+    for at in ("page/xii", "page/XII", "folio/xii"):
+        assert c.get(f"/edition/{at}").headers["location"] \
+            == "/edition/run/illustrations#folio-xii"
+
+
+def test_what_is_no_page_number_is_not_found(book: Path):
+    c = _app(book, follow=False)
+    assert "no page number" in c.get("/edition/page/xiiii").text
+    assert "This book has no page 700" in c.get("/edition/page/700").text
