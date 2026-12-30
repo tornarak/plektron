@@ -525,10 +525,14 @@ class _Pages:
         after them, and the print above. With none before it, it is a note of its own."""
         n = el.get("n")
         if not n and before is not None:
+            turn = targets.leaf_id(leaf.ref)
             _append(before, [], el.text)
+            # Paragraphs are not joined half to half, so the note says itself where it goes on.
+            if any(_name(k) == "p" for k in (*before, *el)):
+                before.append(_make("anchor", type="turn", corresp=f"#{turn}"))
             for kid in list(el):
                 before.append(kid)
-            self.english.join(before, el)
+            self.english.join(before, el, turn)
             return
         el.set(_ID, targets.note_id(leaf.ref, n or f"u{len(leaf.notes) + 1}"))
         el.set("corresp", f"#{targets.leaf_id(leaf.ref)}")

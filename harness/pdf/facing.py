@@ -150,7 +150,21 @@ def _carried(leaves: list) -> None:
 
 
 def _footnote(note):
-    """A footnote as a paragraph with its number."""
+    """A footnote as a paragraph with its number; or, where a patch divides it into paragraphs
+    and tables, as a block of them, the number at the head of the first."""
+    if any(name_of(k) == "p" for k in note) and not (note.text or "").strip():
+        block, first = _make("ab", type="foot"), next(k for k in note if name_of(k))
+        if note.get(XML_ID):
+            block.set(XML_ID, note.get(XML_ID))
+        block.extend(list(note))
+        if name_of(first) != "p":
+            first = _make("p")
+            block.insert(0, first)
+        first.set("rend", "foot")
+        if note.get("n"):
+            first.insert(0, _make("label", f"{note.get('n')}."))
+            first[0].tail, first.text = " " + (first.text or "").lstrip(), None
+        return block
     p = _make("p", rend="foot")
     if note.get(XML_ID):
         p.set(XML_ID, note.get(XML_ID))

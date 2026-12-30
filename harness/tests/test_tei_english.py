@@ -130,6 +130,16 @@ def test_english_alone_keeps_the_page_marks_and_what_was_never_russian(russian):
     assert not any("\u0400" <= c <= "\u04ff" for c in body), body
 
 
+def test_a_footnote_run_over_says_in_english_where_the_page_turns(russian):
+    _file(russian, "1-022", TWO + '<note place="bottom">Общества.</note>')
+    _translate(russian, "1-022", ["home.", "The end.", "Of the Society."])
+    doc = tei_english.one(tei_book.build(russian).doc, "en")
+    note, = doc.xpath("//t:note[@place='bottom']", namespaces=NS)
+    turn, = note.iter(f"{{{TEI_NS}}}anchor")
+    assert turn.get("corresp") == "#leaf-1-022" and turn.tail.strip() == "Of the Society."
+    assert _said(note) == "Proceedings. Of the Society."
+
+
 def test_what_stands_at_a_page_turn_stands_there_in_the_english(russian):
     """The untranscribed text at the head of each page, and a plate bound between two."""
     _file(russian, "1-022", '<pb n="2"/><gap reason="not transcribed" quantity="3"/>'

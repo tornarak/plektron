@@ -263,7 +263,7 @@
     if t == "tr" {
       // The names of columns the edition has not the words of.
       let cells = n.k.filter(k => type(k) != str)
-      return block(width: 100%, above: .9em, below: .9em, grid(columns: (1fr,) * cells.len(), align: center,
+      return block(width: 100%, above: .9em, below: .9em, grid(columns: (1fr,) * cells.len(), column-gutter: 1em, align: center + top,
         ..cells.map(k => text(size: .94em, k.k.map(node.with(kind, entry)).join()))))
     }
     if t in ("h1", "h2", "h3", "h4") {

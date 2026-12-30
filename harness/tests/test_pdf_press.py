@@ -526,6 +526,16 @@ def test_the_names_of_two_columns_stand_side_by_side(typeset):
     assert at["In the other."].x0 - at["In the one."].x1 > 40
 
 
+def test_two_columns_of_a_document_keep_apart(typeset):
+    leaf = _english([("p", "Before.", None)])
+    cell = [{"t": "td", "c": [], "k": [f"{w} " * n]} for w, n in (("one", 60), ("two", 90))]
+    leaf["node"]["k"].append({"t": "div", "c": ["foot"], "k": [{"t": "tr", "c": [], "k": cell}]})
+    with pymupdf.open(stream=typeset(_book(leaf)).pdf) as doc:
+        left, right = (doc[2].search_for(w) for w in ("one", "two"))
+    assert min(r.x0 for r in right) - max(r.x1 for r in left) > 8
+    assert abs(min(r.y0 for r in right) - min(r.y0 for r in left)) < .5
+
+
 def test_no_word_of_the_books_name_is_broken(typeset):
     made = _book(_leaf("1-044", _line("a", how="")))
     long = "Materials for the Study of the Chukchi Language and Folklore, Collected in the Kolyma District"

@@ -579,6 +579,15 @@ def test_a_note_run_over_joins_the_page_befores_last_note(native):
                          f"note-{ref}-1": own}
 
 
+def test_a_divided_note_run_over_says_where_the_page_turns(native):
+    """`1-048` of the *Materials*: paragraphs, with nothing to join a half onto."""
+    _page(native, '<p>a</p><note n="1" place="bottom"><p>The ticket.</p></note>')
+    _page(native, '<p>b</p><note place="bottom"><p>The decree.</p></note>', "1-022")
+    note, = _whole(native).doc.xpath("//t:text//t:note[@place='bottom']", namespaces=NS)
+    assert [(etree.QName(k).localname, k.get("corresp")) for k in note] == [
+        ("p", None), ("anchor", "#leaf-1-022"), ("p", None)]
+
+
 def _entity(root: Path, ident: str, title: str, alias: str = "") -> None:
     cls, slug = ident.split(":")
     row = f"| {alias} | | yes | |\n" if alias else ""

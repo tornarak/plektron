@@ -145,6 +145,28 @@ def test_a_footnote_that_runs_over_the_page_does_so_in_english():
     assert words(pages["1-002"]) == ["Two.", "The second."]
 
 
+def test_a_footnote_a_patch_divides_keeps_its_paragraphs_and_its_table_at_the_foot():
+    """1-048: a ticket in columns, and a decree that goes on over the page."""
+    note = ('<note place="bottom" n="1" xml:id="note-1-001-1" corresp="#leaf-1-001"><p>Two papers.</p>'
+            '<table><head>I. Ticket.</head><row><cell>No. 37</cell><cell>The bearer.</cell></row>'
+            '</table><p>II.</p><anchor type="turn" corresp="#leaf-1-002"/><p>The decree.</p></note>')
+    pages = facing.pages(_doc(f'<div><pb xml:id="leaf-1-001"/><p>One.</p>{note}'
+                              '<pb xml:id="leaf-1-002"/><p>Two.</p></div>'), known=set())
+    assert words(pages["1-001"]) == ["One.", "1. Two papers.", "I. Ticket.", "No. 37",
+                                     "The bearer.", "II."]
+    assert words(pages["1-002"]) == ["Two.", "The decree."]
+    for ref, n in (("1-001", 2), ("1-002", 2)):
+        kids = pages[ref]["k"]
+        assert len(kids) == n and ["foot" in k["c"] for k in kids] == [False, True]
+        assert all(k["t"] != "p" or not any(isinstance(x, dict) and x["t"] in ("p", "div")
+                                            for x in k["k"]) for k in _nodes(pages[ref]))
+    assert _all(pages["1-001"], "id") == ["en.note-1-001-1"]
+
+
+def _nodes(node):
+    return [node] + [x for k in node["k"] if isinstance(k, dict) for x in _nodes(k)]
+
+
 def test_headings_alike_are_level_where_the_english_has_one_more():
     """1-172 and 1-127: a line over two columns, or a number."""
     def page(*heads):
