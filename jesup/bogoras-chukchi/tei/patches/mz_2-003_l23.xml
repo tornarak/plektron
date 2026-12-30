@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_2-003_l23…mz_2-003_l37 on 2-003. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 2-003` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-003" first="mz_2-003_l23" last="mz_2-003_l37" seen="0736cfff78" status="proposed" by="model:claude-opus-5-6" note="two paragraphs, the second set in">
+  <p>The material presented in this chapter was collected principally from shamans, and aged people versed
+in “old tidings” (teleˊnkin pɪˊñɪltê), as the Chukchee call everything relating to their mythology or history.
+These data were supplemented from their folk-tales, to which, in many cases, no specific references can be given,
+since the larger part of them are not yet published. The tales, however, were used only so far as they yielded
+new details regarding the characters and mythical beings known to the Chukchee. Stories like those about the
+creation of the world and the part that the raven and other birds and animals played in it will be treated
+separately.</p>
+  <p>The Chukchee conception of various supernatural beings treated of in this chapter is illustrated by a
+number of pencil-sketches which I requested several natives in various parts of the country to make for me.
+It seemed to me that graphic representation of things previously described merely in words would add new
+details which otherwise would be out of the reach of the investigator. Care was taken, in comparing details
+given by different men, to eliminate those differing from the general character of the description. Nevertheless,
+the sketches remain individual, and they are of scientific value only so far as they help to an understanding of
+the forms which present themselves to the mind of the Chukchee. I shall speak of them again when referring
+to Chukchee art; but I take up a few of them here to illustrate the religious ideas of the people.</p>
+</patch>

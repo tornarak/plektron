@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_3-146_l5…mz_3-146_l45 on 3-146. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 3-146` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-146" first="mz_3-146_l5" last="mz_3-146_l45" seen="d62fefa4ea" status="proposed" by="model:claude-opus-5-6" note="a paragraph, then works 1 to 17, each its title over the English; the list goes on in the note of 3-147">
+  <p>The historical sketch contained in this chapter is based on data collected by the author in the Archives
+of Sredne-Kolymsk, Nishne-Kolymsk, Markova on the Anadyr, also extracted from old documents of the same
+provenience, which are in the possession of the author. Besides the sources enumerated in the list of authorities
+(p. 3), several other works and editions of documents have been used. Almost all of them are Russian,
+and their titles are given with English translation.</p>
+  <list>
+    <item><p>1. Историческіе Акты, собранные и издаииые Археографической Коммисіей, III, IV, V.</p><p>Historical Acts, collected and edited by the Archeographical Commission, III, IV, V (cited Acts, III, IV, V).</p></item>
+    <item><p>2. Дополненія къ Историческимъ Актамъ, собранныя и изданныя Археографической Коммисіей, III, IV, V.</p><p>Supplements to the Historical Acts, collected and edited by the Archeographical Commission, III, IV, V
+(cited Supplements, III, IV, V).</p></item>
+    <item><p>3. Памятники Сибирской Исторіи XVIII Вѣка, I, II.</p><p>Monuments of the History of Siberia in the XVIII Century, I, II (cited Monuments, I, II).</p></item>
+    <item><p>4. Сводъ Законовъ Россійской Имперіи. Изданія 1857, 1876, 1892, 1899.</p><p>Code of Laws of the Russian Empire. Editions 1857, 1876, 1892, 1899.</p></item>
+    <item><p>5. Сенатскій Архивъ, Томъ II.</p><p>Archive of the Senate, Vol. II.</p></item>
+    <item><p>6. Дополненія къ Твореніямъ Святыхъ Отцовъ, Части 9, 11. (Москва, 1850-52).</p><p>Supplements to the Works of the Holy Fathers, Parts 9, 11 (Moscow, 1850-52).</p></item>
+    <item><p>7. Русскій Паломникъ 1887.</p><p>Russian Pilgrim (monthly), 1887.</p></item>
+    <item><p>8. Словцовъ, П. Историческое Обозрѣніе Сибири, С-Петербургъ, 1886.</p><p>Slovtzov, P. Historical Survey of Siberia, St. Petersburg, 1886 (cited Slovtzov).</p></item>
+    <item><p>9. Сѣверный Архивъ, 1825.</p><p>North Archive (periodical), 1825.</p></item>
+    <item><p>10. Журналъ Министерства Народнаго Просвѣщенія, 1890.</p><p>Journal of the Department of Education (monthly), 1890.</p></item>
+    <item><p>11. Собраніе сочиненій изъ мѣсяцеслововъ различныхъ лѣтъ, С-Петербургъ, 1790.</p><p>Collection of Papers selected from Monthly Records of Various Years, St. Petersburg, 1790.</p></item>
+    <item>12. Fischer, Johann Eberhard, Sibirische Geschichte, I, II, St. Petersburg, 1768.</item>
+    <item>13. Müller, G. F. Description of the Siberian Kingdom, St. Petersburg, 1750.</item>
+    <item><p>14. Приклонскій, В. Л. Хроника Якутской Области, составленная по оффиціальнымъ и историческимъ даннымъ,
+Красноярскъ, 1896.</p><p>Priklonsky, V. L. Chronicle of the Country of Yakutsk, arranged from Official and Historical Data, Krasnoyarsk,
+1896.</p></item>
+    <item><p>15. Щегловъ, И. В. Хронологическій перечень Важнѣйшихъ Данныхъ изъ исторіи Сибири, Иркутскъ, 1883.</p><p>Shcheglov, I. V. Chronological List of the Most Important Data of the History of Siberia, Irkutsk, 1883
+(cited Shcheglov).</p></item>
+    <item><p>16. Андріевичъ, В. К. Исторія Сибири, I, II, С-Петербургъ, 1889.</p><p>Andriyevich, V. K. History of Siberia, I, II, St. Petersburg, 1889 (cited Andriyevich).</p></item>
+    <item><p>17. Титовъ, А. Сибирь въ XVII Вѣкѣ, Москва, 1890.</p><p>Titov, A. Siberia in the XVII Century, Moscow, 1890.</p></item>
+  </list>
+</patch>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_3-147_l26…mz_3-147_l39 on 3-147. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 3-147` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-147" first="mz_3-147_l26" last="mz_3-147_l39" seen="1669428221" status="proposed" by="model:claude-opus-5-6" note="works 18 to 21 of the list the note of 3-146 begins, then a closing line">
+  <list>
+    <item><p>18. Маныкинъ-Невструевъ, А. И. Завоеватели Восточной Сибири, Якутскіе Казаки, Москва, 1883.</p><p>Manykin-Nevstruyev, A. I. Cossacks of Yakutsk, Conquerors of East Siberia, Moscow, 1883.</p></item>
+    <item><p>19. Историческая Записка о Чукотскомъ народѣ (Вѣстникъ Императорскаго Русскаго Географическаго
+Общества, 1856, V).</p><p>Historical Sketch of the Chukchee People (in Messenger of the Imperial Russian Geographical Society, 1856, V.).</p></item>
+    <item><p>20. Карта Чукотской земли, составлена Плениснеромъ (Записки Гидрографическаго Департамента Морского
+Министерства 1852, Часть X).</p><p>The Chart of the Chukchee Land, projected by Plenisner (in Memoirs of the Hydrographical Department,
+1852, Part X).</p></item>
+    <item><p>21. Барамыгинъ, М. Путевой Журналъ во время поѣздки въ Анюйскую Крѣпость (Записки Сибирскаго
+Отдѣла Императорскаго Русскаго Географическаго Общества, 57, кн. 4).</p><p>Baramygin, M. Diary of the Voyage to Anui Fair, 1855 (in Memoirs of the Siberian Section of the Imperial
+Russian Geographical Society, 57, Vol. 4).</p></item>
+  </list>
+  <p>For other authorities see references in the text.</p>
+</patch>

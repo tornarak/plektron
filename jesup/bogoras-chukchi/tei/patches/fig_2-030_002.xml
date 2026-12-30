@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band fig_2-030_002…fig_2-030_002 on 2-030. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 2-030` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-030" first="fig_2-030_002" last="fig_2-030_002" seen="eff36a90ad" status="proposed" by="model:claude-opus-5-6" note="the caption, then the key to the figure, set in two columns, an entry to a direction">
+  <p>Fig. 213. Directions of the Compass.</p>
+  <list>
+    <item>tiˊrkɪ-reˊiᵋ or têrk-amêčaˊtyêᵋ (“sun has come in” or “sun has gone out of sight”).</item>
+    <item>aᵋčoˊpta (“it is still day”).</item>
+    <item>em-g̣îˊthilɪ-neˊlyi (“twilight has come”).</item>
+    <item>g̣itg̣iluweˊtyiᵋ (“twilight has become narrow”).</item>
+    <item>g̣êˊthêlu-waiñeˊeᵋ (“twilight has been extinguished”).</item>
+    <item>aiˊvêčha (“in the evening”) or tun-nɪkiruˊiᵋ (“night recently came”).</item>
+    <item>em-g̣ɪnuˊn-nɪkiˊtä neˊlyiᵋ (“midnight has come”).</item>
+    <item>em-g̣ɪnuˊn-nɪkiˊtä halaˊêᵋ (“midnight has passed by”).</item>
+    <item>eimeˊwkwiᵋ (“[dawn] has approached”).</item>
+    <item>ɪˊprɪñg̣êᵋ (“[light] has burst forth”).</item>
+    <item>tñeˊiᵋ (“it has dawned”) or tñaˊɪrg̣ɪn (“morning-dawn”).</item>
+    <item>totɪntoˊêᵋ (“darkness has gone”).</item>
+    <item>tañ-ɪrg̣ɪroˊêᵋ (“it has well dawned”).</item>
+    <item>tirk-iiniˊɪᵋ (“sun has risen”).</item>
+    <item>têˊrkɪ-g̣ɪrg̣olaˊtyêᵋ (“sun has ascended”).</item>
+    <item>tiˊrkɪ-keulkeˊtyiᵋ (“sun has climbed [towards the top]”).</item>
+    <item>am-gɪnoˊt-aᵋloˊwtɪ tɪleˊhtɪ neˊlyiᵋ (“to the mid-day it has gradually approached”).</item>
+    <item>am-gɪnoˊt-aᵋloˊ neˊlyiᵋ (“mid-day has come”).</item>
+    <item>am-gɪnoˊt-aᵋloˊ halaˊêᵋ (“mid-day has passed by”).</item>
+    <item>t-arkɪčhaweˊtɪ neˊlyɪᵋ (“sun descending has come”).</item>
+    <item>t-arkɪčhaˊwkwê or tirk-iwtɪtviˊiᵋ (“sun has descended” or “sun has become low”).</item>
+  </list>
+</patch>

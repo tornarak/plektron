@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_2-004_l35…mz_2-004_l46 on 2-004. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 2-004` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-004" first="mz_2-004_l35" last="mz_2-004_l46" seen="eb0e8f0b32" status="proposed" by="model:claude-opus-5-6" note="three paragraphs, each set in">
+  <p>Daniel G. Brinton says, “To the mind of the savage, whatever displayed movement, emitted sound or odor,
+or by its defined limits and form indicated unity, was to him a manifestation in personality of that impersonal
+spiritual Power of which he felt himself but one of the expressions. All other expressions shared his powers,
+and did not in essence differ from him. The brute, the plant, the stone, the wandering orbs of night, the
+howling wind, the crackling fire, the towering hill, — all were his fell-creatures, inspired by the same life as
+himself, drawing it from the same universal font of life” (Religions of Primitive Peoples, p. 136).</p>
+  <p>This — if we except the “impersonal spiritual Power” and the “universal font of life,” which seem to be
+rather too abstract for the lowest stage of primitive religious thought — is nearly what was said above.</p>
+  <p>Andrew Lang says still more definitely, “The savage draws no hard line between himself and the things
+in the world he regards himself as literally akin to, — animals and plants and heavenly bodies. He attributes
+sex and procreative powers even to stones and rocks, and human feelings to sun and moon and stars and wind,
+no less than to beasts, birds, and fishes” (Myth, Ritual, and Religion, I, p. 47).</p>
+</patch>

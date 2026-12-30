@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_2-018_l35…mz_2-018_l47 on 2-018. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 2-018` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-018" first="mz_2-018_l35" last="mz_2-018_l47" seen="0a8b794a8f" status="proposed" by="model:claude-opus-5-6" note="two paragraphs, the second set in">
+  <p>The ideas of the Chukchee about the country of the Sun Chief present many peculiarities. Among
+others I will mention the belief, current among the Reindeer and the Maritime people, as to the use to which
+are put the tributes in peltry coming to the Sun Chief from arctic Siberia. In the country of the Sun Chief
+there is supposed to exist a great hole, from which boiling water continually flows, forming a whirlpool, and
+threatening to submerge the whole world. The “spirit” of the whirlpool has to be propitiated with sacrifice of
+peltries thrown into the water. The best combination is white and red foxes in equal numbers. When the
+latter are deficient, the whirlpool turns angrily, refusing to accept the sacrifice. Therefore, when peltries are
+scarce, the Sun Chief has to give, for those lacking, an equal number of cossack children. Besides this, every
+tenth year he must throw in either two black foxes or his eldest son.</p>
+  <p>This is the only explanation that the mind of the Chukchee was able to work out in accounting for the
+exceeding greed of the Russians in acquiring the smaller peltries, which, from the Arctic point of view, are
+much inferior to the common fawn-skins. The legend probably originated in certain Russian folk-stories heard
+from the cossacks or Russianized natives.</p>
+</patch>
