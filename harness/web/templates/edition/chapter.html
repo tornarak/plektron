@@ -12,7 +12,7 @@
 <nav class='neighbours' aria-label='page'>
   <span>{% if prev %}<a class='page-prev'
      href='{{ base }}/page/{{ prev }}'>← {{ prev }}</a>{% endif %}</span>
-  <span class='here'>{{ run.refs | first }} — {{ run.refs | last }}</span>
+  <span class='here'>{{ run.refs | first }}{% if run.refs | length > 1 %} — {{ run.refs | last }}{% endif %}</span>
   <span>{% if next %}<a class='page-next'
      href='{{ base }}/page/{{ next }}'>{{ next }} →</a>{% endif %}</span>
 </nav>
@@ -44,7 +44,8 @@
 {# The chapter's own notices and its pages', each once. One keyed to a section is already in
    `body` (`edition._place_annotations`). #}
 {{ ann.blocks(notices) }}
-{% if not placed and store_has_toc %}{{ ann.unplaced() }}{% endif %}
+{# A run in no list of the Contents is in no section, so no notice is missing. #}
+{% if not placed and store_has_toc and run.toc_id %}{{ ann.unplaced() }}{% endif %}
 
 {# One text, assembled in `edition._chapter_body`, which says why there. #}
 <article class='run run-chapter'>

@@ -1471,7 +1471,11 @@ def _front_parts(root: Path, toc: list[dict], leaves: list[Leaf]) -> dict[str, d
                 folios.setdefault(b.get("n"), []).append(b.get(_ID))
     out = {at[0]: e for e in toc if (e.get("level") or 0) == 0 and e.get("id")
            and len(at := folios.get(str(e.get("page_start")), [])) == 1}
+    # A leaf that is only a picture, the folded map, would head an empty division.
+    text = {leaf.ref for leaf in leaves if len(leaf.blocks) > 1}
     for r in chapters.declared(root):
+        if r["refs"][0] not in text:
+            continue
         out[targets.leaf_id(r["refs"][0])] = (
             by_id.get(r["toc_id"]) or {"id": r["id"], "title": r["title"]})
     return out

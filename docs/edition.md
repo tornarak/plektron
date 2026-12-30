@@ -752,7 +752,8 @@ ends at the part's last text leaf, and no chapter crosses a part.
 **Leaves that are no chapter's are named by the editor**, in `edition/runs.json`'s
 `text_runs`: `{id, title, refs, under}`. They are served as a chapter is, stand in the
 Contents where the binding has them, and come off the chapter before them. *The Chukchee*'s
-folded map and the note on its names are such a run, after the last chapter of Part 1.
+folded map and the note on its names are two such runs, after the last chapter of Part 1.
+A leaf with no text opens no division of the one-file edition.
 
 **Read from the pages in `tei/`.** Where a chapter is, is a fact about the text;
 whether a reader may see a leaf of it is the view's question, and the view

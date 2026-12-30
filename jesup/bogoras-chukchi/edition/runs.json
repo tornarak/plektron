@@ -11,9 +11,11 @@
   "_note": "Chapters are runs too, with their spans derived from edition/toc.json and the chapter milestones in the text (harness/chapters.py) rather than declared here. Nothing that consumes a run may care which of the two it got; see docs/edition.md.",
   "_text_runs": "Runs of text no milestone opens (harness/chapters.py `declared`): served as a chapter is, and no chapter's.",
   "text_runs": [
-    {"id": "map", "title": "Map and Explanatory Note", "under": "part-1",
-     "refs": ["1-359", "1-360", "1-361"],
-     "_why": "The folded map of the present distribution of tribes and the note on its names, bound after the last chapter of Part 1 and in no list of the printed Contents (the editor, 2026-12-29)."}
+    {"id": "place-names", "title": "Place Names", "under": "part-1",
+     "refs": ["1-359", "1-360"],
+     "_why": "The map's explanatory note, lists of its names with their Russian equivalents: bound after the last chapter of Part 1, and in no list of the printed Contents (the editor, 2026-12-29)."},
+    {"id": "map", "title": "Map", "under": "part-1", "refs": ["1-361"],
+     "_why": "The folded map of the present distribution of tribes, apart from its note so that whoever opens it sees it first (the editor, 2026-12-29)."}
   ],
   "runs": [
     {

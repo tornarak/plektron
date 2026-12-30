@@ -556,7 +556,8 @@ def check(root: Path = Path(".")) -> dict:
             if r in claimed:
                 errors.append({"run": rid, "rule": "overlapping-runs",
                                "detail": f"{r} is also in {claimed[r]}"})
-        if run["toc_id"] in toc_claimed:
+        # A run in no list of the Contents names no entry, and two may.
+        if run["toc_id"] and run["toc_id"] in toc_claimed:
             errors.append({"run": rid, "rule": "duplicate-toc-id",
                            "detail": f"{run['toc_id']!r} is also "
                                      f"{toc_claimed[run['toc_id']]}'s"})

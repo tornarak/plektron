@@ -261,11 +261,16 @@ def test_a_map_in_a_run_is_shown_where_it_falls(tmp_path, client):
     page(tmp_path, "1-004", '<pb/><p>Names.</p>')
     _exempt(tmp_path, "1-005", kind="map")
     (tmp_path / "edition" / "runs.json").write_text(json.dumps({"runs": [], "text_runs": [
-        {"id": "map", "title": "Map", "refs": ["1-004", "1-005"], "under": "part-1"}]}),
+        {"id": "names", "title": "Place Names", "refs": ["1-004"], "under": "part-1"},
+        {"id": "map", "title": "Map", "refs": ["1-005"], "under": "part-1"}]}),
         encoding="utf-8")
+    # Neither is in the printed Contents, which is no clash.
+    assert not [e for e in apparatus.check(tmp_path)["errors"]
+                if e["rule"] == "duplicate-toc-id"]
     r = client().get("/edition/page/1-005")
     assert r.url.path == "/edition/chapter/part-1/map"
     assert "whole-scan" in r.text and "/edition/page/1-005.png" in r.text
+    assert ">1-005</span>" in r.text and "Names." not in r.text
 
 
 def test_a_leaf_redirects_into_its_chapter(tmp_path, client):
