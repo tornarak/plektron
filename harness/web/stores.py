@@ -47,7 +47,7 @@ from ..refs import norm_ref
 from ..state import load_toc
 from ..validate import CORPUS_HEADER
 from . import mapshots as _maps
-from .cache import MAXSIZE, file_digest, listing, stamp
+from .cache import MAXSIZE, digest, file_digest, listing, stamp
 
 
 @listing
@@ -898,10 +898,15 @@ def lexicon_addresses(root: Path) -> dict[str, str]:
 
 
 @lru_cache(maxsize=MAXSIZE)
-def _occurrences(root: str, _key: bytes, _ekey: bytes) -> dict:
+def _spellings(root: str, _key: bytes) -> bytes:
+    store = load(Path(root))
+    return digest(repr((sorted(store), sorted(entities.alias_index(store).items()))).encode())
+
+
+@lru_cache(maxsize=MAXSIZE)
+def _occurrences(root: str, _key: bytes, _spelt: bytes) -> dict:
     r = Path(root)
-    return entities.occurrences(sorted(entities.load(r)), tei_html.readable(r),
-                                entities.load(r), r)
+    return entities.occurrences(sorted(load(r)), tei_html.readable(r), load(r), r)
 
 
 def occurrences(root: Path) -> dict:
@@ -909,10 +914,11 @@ def occurrences(root: Path) -> dict:
     store: a sweep per entity would make any listing quadratic.
 
     The route narrows it per request to pages the view serves. Keyed on the pages and on
-    the alias table the sweep matches with.
+    the alias table the sweep matches with, not the entries' files: the card opens after
+    every save, and most change no spelling.
     """
     return _occurrences(str(root), stamp(_readable_files(root)),
-                        _entity_key(root))
+                        _spellings(str(root), _entity_key(root)))
 
 
 @lru_cache(maxsize=MAXSIZE)

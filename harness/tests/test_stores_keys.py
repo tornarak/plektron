@@ -572,3 +572,25 @@ def test_the_indexes_the_first_page_asks_outlive_the_process(tmp_path, monkeypat
     write(tmp_path / "gt" / "fig" / "chukchi-1-207.xml", "<alto/>")
     write(tmp_path / "gt" / "ocr" / "chukchi-1-044.xml", "<alto/>")
     assert asked() == first and made == [[1, 1], [1, 1], [1, 1]]
+
+
+def test_mentions_are_looked_for_again_when_a_spelling_changes_and_not_a_description(
+        tmp_path, monkeypatch):
+    """An entry's card opens after each save, and every page was read again for it."""
+    from harness import entities as E
+    from harness.tests.test_entities import entry
+    tei(tmp_path, "1-021", "<p>They reached Markova and Anadyrsk.</p>")
+    entry(tmp_path, "place:markova", canonical="Markova", aliases=[("Markova", True)])
+    swept, real = [], E.occurrences
+    monkeypatch.setattr(E, "occurrences", lambda *a, **k: swept.append(1) or real(*a, **k))
+
+    def found():
+        return [r["match"] for r in stores.occurrences(tmp_path)["place:markova"]["unlinked"]]
+    assert found() == ["Markova"]
+    entry(tmp_path, "place:markova", canonical="Markova", aliases=[("Markova", True)],
+          gloss="A village.")
+    assert found() == ["Markova"] and len(swept) == 1
+    entry(tmp_path, "place:markova", canonical="Markova", aliases=[("Anadyrsk", True)])
+    assert found() == ["Anadyrsk"]
+    entry(tmp_path, "place:other", canonical="Other")
+    assert "place:other" in stores.occurrences(tmp_path)

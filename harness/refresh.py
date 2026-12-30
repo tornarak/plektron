@@ -61,7 +61,7 @@ def _seen(rec: dict) -> dict:
 
 def rebuild(root: Path, ids: set[str], before: dict, after: dict) -> list[str]:
     """Rebuild the pages an entry's change reaches: this book's that have a name of `ids`, as
-    it was or as it is, and any book's that link one. None where the change is one no page is
+    it was or as it is, and any book's that link one; no page, where the change is one none is
     built of (`UNSEEN`). Returns those that changed or could not be rebuilt, another book's
     with its stem."""
     from .entities import naming
