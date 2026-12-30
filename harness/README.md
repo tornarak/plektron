@@ -454,6 +454,10 @@ that changes only what no page is built of builds none** (`UNSEEN`: the descript
 is, its pictures); a field the builder comes to read must leave that list, which
 `test_entity_edit.py` holds it to.
 
+**`picture_text.py`** — what each picture shows, for a reader who cannot see it: the rows of
+`rulings/picture_text` in every book of the workspace, this one's first, and the rows whose
+picture is gone (`docs/apparatus.md`).
+
 **`pictures.py`** — the one way a picture is named, wherever the edition hangs one: a
 cover, a chapter's head, an entry, an annotation (`docs/edition.md`, "Pictures"). Every
 reader of an `image` field goes through it, the EPUB and the joined book too; the grammar

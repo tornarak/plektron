@@ -185,6 +185,17 @@ the table against `gt/fig/` on every run, for the reason `#gt` and `#mz` are
 re-derived: the patch's whole licence is that a human looked at that leaf, so it
 must fail rather than go stale when the leaf is re-boxed.
 
+### `rulings/picture_text`: what a picture shows
+
+What a reader who cannot see a picture is told of it, a row for each picture by the name every
+picture goes by (`fig:chukchi-3-006/001`, `commons:Franzboas.jpg`), so that one row serves a
+figure, the entry that shows it and the other book's pages. `alt` is at most 140 letters,
+Kindle's limit; `longer` is for a diagram or a map that needs more, and the website and the PDF
+give it instead. It does not repeat the caption, which is read out beside it. **It is the
+edition's words and no page file has it**: the joined book, the website and the PDF each ask
+`harness/picture_text.py`, so a new row puts no page out of date. A Commons picture that no entry
+shows any more leaves its row dead, and `ruling check` says so.
+
 ### The source's own segmentation, which is a fourth kind of evidence
 
 The scans are MRC-layered — a bitonal master plus separate embedded JPEGs — so the

@@ -18,6 +18,9 @@ KINDS = {
 #: The three fields, as a file spells them, and the key a parsed record has each under.
 FIELDS = {"image": "image", "image-source": "image_source", "image-caption": "image_caption"}
 
+#: The most letters a picture's alternative text runs to: Kindle's limit.
+ALT = 140
+
 
 def file_key(title: str) -> str:
     """A Commons title as the ledger keys it: NFD, underscores, first letter up.

@@ -1704,7 +1704,7 @@ The rulings database, one for the workspace, in its `rulings/` (`harness/rulings
 every judgement about a book that `tei generate` joins, the book in every key, and the
 rounds of agents. Its tables: `language`, `dictionary`, `language_here`, `compound`,
 `entity_link`, `misprint`, `line_swap`, `band`, `hyphen`, `page_join`, `note_runover`,
-`as_printed`, `figure_number`, `reference_here`, `editorial_note`, `reference_pattern`, and `doubt`, which is
+`as_printed`, `figure_number`, `reference_here`, `editorial_note`, `reference_pattern`, `picture_text`, and `doubt`, which is
 a question for the editor and no ruling; what each says is `ruling about`. This reference writes a table as `rulings/language`.
 **Everything reads the database**, in one query a run: a build keeps the rulings it started
 with, whoever writes meanwhile. Where there is no database everything that needs one stops.
@@ -1832,7 +1832,7 @@ With `--answers`, takes in the coordinator's file, all of it or none:
 **Note** **a page turn has three answers**, for two questions: does the element run across, and does its unit, a quotation's paragraph, a list's item, a table's row? `continues` is yes to both, `resumes` yes and no, `fresh` no. It overrides what the page's own signs say, so a model's wants a note.
 **Note** **two swapped lines are two consecutive lines of one block**, `first` the one the print sets above. The page keeps the print's order and states the reading order beside it (`<listTranspose>`).
 ```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, reference_here, editorial_note, reference_pattern, doubt
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, reference_here, editorial_note, reference_pattern, picture_text, doubt
 --set COLUMN=VALUE  what a column should say; may be given several times. `ruling about TABLE` lists them [as it stands]
 --note TEXT         kept with the row [as it stands]
 --dismiss           take away what is doubted of it, and rule nothing
@@ -1931,7 +1931,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Does** says what a table's rows judge and what each column holds; every table without one named.
 **Reads** nothing. **Writes** —. **Exit** 0.
 ```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, reference_here, editorial_note, reference_pattern, doubt
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, reference_here, editorial_note, reference_pattern, picture_text, doubt
 --root --json --toon --pager
 ```
 
@@ -1961,7 +1961,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Does** takes rows out, so that their questions are asked again; the log keeps them. A ratified row goes only `--by ed`, and a word only with the spellings that name it.
 **Reads** the database. **Writes** it, with `--commit`. **Exit** 0; 1 where any row is refused or not there, and then none is taken out.
 ```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, reference_here, editorial_note, reference_pattern, doubt
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, reference_here, editorial_note, reference_pattern, picture_text, doubt
 --by WHO  whose rows these are: `model:NAME`, or `ed` for the editor's own, which a dispatched agent never gives (required)
 --commit  take them out; report otherwise
 --root --json --toon --pager
@@ -1971,7 +1971,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Does** this book's rows of one table, `row` being the name the other actions take. Without a TABLE, how many rows each table has by who made them (`by`) and who has read them over (`review`); one with none is not listed.
 **Reads** the database. **Writes** nothing. **Exit** 0.
 ```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, reference_here, editorial_note, reference_pattern, doubt
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, reference_here, editorial_note, reference_pattern, picture_text, doubt
 --review {mz,model,ed}  only the rows nobody has read over, a coordinator has, or the editor has ratified [all]
 --round ID              only the rows this round put in or changed [all]
 --books                 count every book of the workspace, each by itself; takes no TABLE [this one]
@@ -1989,7 +1989,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Does** everything one row has said, oldest first: when, what was done, the answer, who made it, and the commit's message.
 **Reads** the database's history, which is this machine's alone. **Writes** nothing. **Exit** 0; 2 where there is and was no such row.
 ```
-TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, reference_here, editorial_note, reference_pattern, doubt
+TABLE  language, dictionary, language_here, compound, entity_link, misprint, line_swap, band, hyphen, page_join, note_runover, as_printed, figure_number, reference_here, editorial_note, reference_pattern, picture_text, doubt
 --root --json --toon --pager
 ```
 

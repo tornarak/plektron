@@ -44,6 +44,7 @@ from statistics import median
 from typing import NamedTuple
 
 from .langs import LANGS
+from .picture_names import ALT, image_value
 from .reference_patterns import Patterns, compiled, incomplete, why_not
 from .refs import NTH, norm_ref, ref_of_line
 from .tags import tidy
@@ -636,6 +637,20 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
                      "that is doubted")
         if not r["note"]:
             raise no("a doubt says why, for the editor")
+    elif table == "picture_text":
+        try:
+            picture = image_value(r["picture"])
+        except ValueError as e:
+            raise no(str(e)) from e
+        if picture == "none":
+            raise no("`none` names no picture")
+        if not r["alt"]:
+            raise no("alt is required")
+        letters = [len(unicodedata.normalize("NFC", r[c])) for c in ("alt", "longer")]
+        if letters[0] > ALT:
+            raise no(f"alt is {letters[0]} letters, and Kindle takes {ALT}")
+        if r["longer"] and letters[1] <= letters[0]:
+            raise no("longer is no longer than alt: leave it blank")
     elif table in ("as_printed", "figure_number", "editorial_note", "reference_here"):
         if "page" in r:
             try:
@@ -1461,7 +1476,8 @@ DEAD_COSTS = {"hyphen": "report", "note_runover": "report", "language": "report"
               "page_join": "report", "patch": "report", "misprint": "error",
               "entity_link": "report", "line_swap": "error",
               "as_printed": "report", "figure_number": "error",
-              "reference_here": "error", "editorial_note": "report"}
+              "reference_here": "error", "editorial_note": "report",
+              "picture_text": "report"}
 
 
 @_sweep
@@ -1660,6 +1676,10 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
     rows += [{"kind": "figure_number", "key": f"{b['ref']} {b['box']}",
               "cost": DEAD_COSTS["figure_number"], "why": b["rule"]}
              for b in check_number_patches(root)]
+    from . import picture_text
+    rows += [{"kind": "picture_text", "key": b["picture"],
+              "cost": DEAD_COSTS["picture_text"], "why": b["why"]}
+             for b in picture_text.unreached(root)]
     ruled_references = references_here(root)
     rows += [{"kind": "reference_here", "key": " ".join(k),
               "cost": DEAD_COSTS["reference_here"],
@@ -1692,7 +1712,8 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
               "line_swap": len(ruled_transpositions), "as_printed": len(odd),
               "figure_number": len(stored(root, "figure_number")),
               "reference_here": len(ruled_references),
-              "editorial_note": len(stored(root, "editorial_note"))}
+              "editorial_note": len(stored(root, "editorial_note")),
+              "picture_text": len(stored(root, "picture_text"))}
     summary = {k: f"{n - len({r['key'] for r in rows if r['kind'] == k})}/{n} live"
                for k, n in counts.items()}
     return {"summary": summary, "dead": rows, "moved": moved, "unbuilt": unbuilt,

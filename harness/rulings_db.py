@@ -39,6 +39,7 @@ from typing import NamedTuple
 
 from . import layout, look
 from .kept import ONE_AT_A_TIME
+from .picture_names import image_value
 from .refs import ref_of_line
 from .rulings import BOOKWIDE, DIR, UNREAD, Malformed, check_row, clash, seen_by, stands
 from .while_held import WhileHeld
@@ -54,6 +55,11 @@ FINGERPRINTED = ("page_join", "line_swap", "note_runover")
 SEEN = (*FINGERPRINTED, "entity_link")
 #: The one table that is a question and no ruling: nothing is built from it.
 DOUBT = "doubt"
+#: What no page file is built from: a picture and its text are put to a page as it is served
+#: or bound (`picture_text`).
+OFF_THE_PAGE = ("picture_text",)
+#: The tables made since there were databases: one without gets each with its first row.
+_SINCE = (DOUBT, "picture_text")
 #: The key columns that say where a row stands, not what.
 _PLACES = ("line", "first", "second", "last", "page", "box", "src")
 
@@ -230,6 +236,16 @@ lists them (`NAMES`). `pattern` is a regular expression, matched as Python's `re
 has all its rows or none, so a new kind goes in as one batch. In a batch's table a `|` inside
 a pattern is written `\\|`. After a change, `tei generate --all` puts it on the pages. What a
 pattern finds is marked `#mz`, whoever made the row."""),
+    "picture_text": Table(("picture",), ("alt", "longer"), """\
+# What each picture shows, for a reader who cannot see it
+
+`picture` is named as every picture is: `fig:chukchi-3-006/001`, a figure in several boxes
+having a row for each; `commons:Franzboas.jpg`; `file:edition/images/…`. `alt` is at most 140
+letters, Kindle's limit: what is there to be seen, and what the caption, which is read out
+too, leaves out. `longer` is blank but for a diagram, a map or a table drawn as a picture that
+140 letters cannot hold; the website and the PDF give it in place of `alt`. A name, a use or a
+material comes from the caption or the entry alone, and a native word as its key. A row serves
+every book of the workspace, and a book's own comes first."""),
     DOUBT: Table(("about", "named", "answer"), (), """\
 # What is left for the editor
 
@@ -639,13 +655,13 @@ def _take(d: Path) -> Copy:
         try:
             got = ask(asked)
         except DbError:
-            # One made before there were doubts has none, and gets the table with its first;
-            # so with a column.
+            # One made before a table of `_SINCE` gets it with its first row; so with a
+            # column.
             has = _has(d)
             late |= {(t, c) for t, c, *_ in _ADDED if c not in has.get(t, {c})}
-            if DOUBT not in has:
-                asked.remove(DOUBT)
-            elif not late:
+            made_since = [t for t in _SINCE if t not in has]
+            asked = [t for t in asked if t not in made_since]
+            if not (made_since or late):
                 raise
             got = ask(asked)
     except DbError as e:
@@ -732,6 +748,11 @@ def root_of(root: Path, stem: str) -> Path:
 def of_book(root: Path, stem: str, table: str) -> list[dict]:
     """Another book's rows of one table, by its stem."""
     return _copy(root).of(table, stem)
+
+
+def everywhere(root: Path, table: str) -> list[dict]:
+    """Every book's rows of one table, each saying its `book`."""
+    return [r for (t, _), rows in _copy(root).rows.items() if t == table for r in rows]
 
 
 def digest(root: Path, table: str) -> bytes:
@@ -884,7 +905,7 @@ def _parse(root: Path, paths: list[Path], reading: bool, but: str) -> tuple[dict
                         bad.append(why)
                 except ValueError as e:
                     bad.append(str(e))
-                for c in ("gloss", "description", "remark", "note"):
+                for c in ("gloss", "description", "remark", "alt", "longer", "note"):
                     if c in r and table != "editorial_note":
                         e = expand(r[c], root)
                         bad += [f"{c}: {w}" for w in e.refused]
@@ -916,6 +937,8 @@ def name_forms(root: Path, table: str, r: dict) -> None:
     if "form" in r:
         r["form"] = (on_line(root, page, r["line"], r["form"]) if page
                      else form(root, r["form"]))
+    if table == "picture_text":
+        r["picture"] = image_value(r["picture"])
     if table == "dictionary" and r.get("word"):
         r["word"] = form(root, r["word"])
     if table == "dictionary" and r.get("same_as"):
@@ -995,6 +1018,10 @@ def misplaced(root: Path, table: str, r: dict) -> str:
     if (table == "as_printed" or (table == "entity_link" and not r["line"])) \
             and not stands(root, r["line"], r["form"]):
         return f"{r['line'] or 'the book'} does not print {r['form']}"
+    if table == "picture_text":
+        from .pictures import missing
+        if why := missing(r["picture"], root):
+            return why
     if table == "figure_number":
         from .figures import crop_keys, figure_boxes
         if r["box"] not in {k for f in figure_boxes(r["page"], root) for k in crop_keys(f)}:

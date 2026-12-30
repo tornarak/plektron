@@ -218,7 +218,7 @@ def resolve(rec: dict, ledger: dict) -> dict | None:
     row = ledger["files"].get(f)
     if not row:
         return None
-    return {**row, "file": f, "kind": "commons", "source": source, "caption": caption,
+    return {**row, "file": f, "kind": "commons", "image": f"commons:{f}", "source": source, "caption": caption,
             "full": full_url(f)}
 
 

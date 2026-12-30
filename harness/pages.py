@@ -171,7 +171,8 @@ def _as_ruled(root: Path) -> dict[str, str]:
     patches = hashlib.sha256()
     for p in sorted((root / "tei" / "patches").glob("*.xml")):
         patches.update(p.name.encode() + p.read_bytes())
-    return {**{t: rulings_db.digest(root, t).hex()[:16] for t in rulings_db.TABLES},
+    return {**{t: rulings_db.digest(root, t).hex()[:16] for t in rulings_db.TABLES
+               if t not in rulings_db.OFF_THE_PAGE},
             "patch": patches.hexdigest()[:16]}
 
 
