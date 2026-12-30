@@ -18,4 +18,4 @@
 
 ## gloss
 
-Located by the editor from Bogoras's gazetteer (chukchi-1-048 to chukchi-1-053), cross-referenced against Operational Navigation Charts and OpenStreetMap. Bogoras ("on the east point of the same spit"). spit name attested by ONC.
+Bogoras puts it "on the east point of the same spit".

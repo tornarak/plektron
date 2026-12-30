@@ -267,6 +267,18 @@ def test_a_heading_run_into_its_paragraph_stays_in_it_and_is_not_said_twice():
     assert div.find("t:p/t:label", NS) is not None
 
 
+def test_two_headings_run_into_one_paragraph_are_neither_said_twice():
+    """`WARS. Seventeenth Century Wars. — Soon after`: a section and its first subsection."""
+    two = ('<milestone unit="chapter" n="chI"/><milestone unit="section" n="chI.1"/>'
+           '<milestone unit="subsection" n="chI.2"/><p>{}<label>Of Men.</label> — It is</p>')
+    toc = [*TOC[:3], {"id": "chI.2", "level": 3, "chapter": "I", "title": "Of Men"}, TOC[3]]
+    _, body = _divided(two.format("<label>THE NAME.</label> "), toc)
+    outer = body[0].find("t:div", NS)
+    assert outer.find("t:head", NS) is None and _said(outer) == "THE NAME. Of Men. — It is"
+    _, body = _divided(two.format(""), toc)              # the page prints the inner alone
+    assert _said(body[0].find("t:div", NS)) == "The Name Of Men. — It is"
+
+
 def test_a_heading_on_a_line_of_its_own_is_the_head():
     _, body = _divided('<milestone unit="chapter" n="chII"/>'
                        '<p><label>TRADE.</label><ref type="note" n="1">¹</ref></p><p>b</p>')
@@ -873,6 +885,17 @@ def test_an_authority_is_what_the_page_prints_in_its_language(listed):
         ("ru", "entry", _nfd("Г. Сарычевъ. Путешествіе.")),
         ("en", "translation", "[G. SARYTCHEFF. Journey.]")]
     assert _said(div.find("t:p", NS)) == "For other authorities see references in the text."
+
+
+def test_a_misprint_in_a_printed_work_has_its_correction(listed):
+    p = listed / "edition" / "authorities.json"
+    store = json.loads(p.read_text(encoding="utf-8"))
+    store["authorities"][0]["printed"][0]["misprints"] = [["Путешествіе", "Путешествія"]]
+    p.write_text(json.dumps(store, ensure_ascii=False), encoding="utf-8")
+    item = _list_div(_whole(listed).doc, "authorities").find("t:list/t:item", NS)
+    choice, = item.iterfind("t:bibl/t:choice", NS)
+    assert [_said(k) for k in choice] == [_nfd("Путешествіе"), _nfd("Путешествія")]
+    assert choice.find("t:corr", NS).get("resp") == "#llm" and choice.tail == "."
 
 
 def test_a_work_cited_has_its_full_title(listed):

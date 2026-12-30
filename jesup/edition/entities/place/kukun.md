@@ -18,8 +18,7 @@
 
 ## gloss
 
-Located by the editor from Bogoras's gazetteer (chukchi-1-048 to chukchi-1-053), traced in QGIS.
-Bogoras only. chukchi-1-052: 1 house, "all the other inhabitants have become
+chukchi-1-052: 1 house, "all the other inhabitants have become
 reindeer-breeders", against the Register's 3. Bogoras notes at chukchi-1-048 that
 Krause "evidently confounds the small village {Ku'kun} with the larger
 {Lu'e_1ren}", reversing the two house-counts — so a source naming this place with

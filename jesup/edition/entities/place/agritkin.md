@@ -18,4 +18,5 @@
 
 ## gloss
 
-Located by the editor from Bogoras's gazetteer (chukchi-1-048 to chukchi-1-053), cross-referenced against Operational Navigation Charts and OpenStreetMap. Bogoras + ONC; ONC names this "Mechigmen", bogoras says "{A'g.ri_tki_n}" is the name of the town on the spit.
+Bogoras gives {A'g.ri_tki_n} as the name of the town on the spit; modern charts call it
+"Mechigmen".

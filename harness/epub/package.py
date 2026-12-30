@@ -166,10 +166,7 @@ def about_the_file(address: str, modified: str) -> list:
         + ". It is kept up at ")
     made.append(_make("ref", address, target=address))
     made[0].tail = "."
-    return [made, _make(
-        "p", "A reading marked #llm was made by a language model, and no person has "
-             "checked it. A pronunciation marked “imputed” is worked out by rule "
-             "from the book’s account of its own letters: nobody recorded it.")]
+    return [made, _make("p", back.MARKS)]
 
 
 def rights(book: dict) -> list:

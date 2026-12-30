@@ -17,8 +17,7 @@
 
 ## gloss
 
-Located by the editor from Bogoras's gazetteer (chukchi-1-048 to chukchi-1-053), traced in QGIS.
-Bogoras only. chukchi-1-052: "on an island of the same name: 3 houses (not mentioned in
+chukchi-1-052: "on an island of the same name: 3 houses (not mentioned in
 the Register)"; chukchi-1-048 puts it "on its outward northwestern shore" of
 [[land:kihini]]. Named again at chukchi-1-160 beside [[place:yergin]].
 

@@ -22,7 +22,7 @@
 "{e_nmi_ta'hi_n} ('cliff's end'): 6 houses (Register, 8 houses, 42 inhabitants). The
 people are {No_'o_kali_t} Eskimo" (chukchi-1-052) — one of the two villages on that page
 Bogoras assigns to the [[people:naukans]], the other being [[place:naukan]]
-itself. Located by the editor on Bogoras's own map, and corresponds to the
+itself. It corresponds to the
 Soviet village of Dezhnyovo, whose name this entry takes since the settlement
 outlived the book under it.
 

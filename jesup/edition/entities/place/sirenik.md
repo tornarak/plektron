@@ -22,10 +22,6 @@
 
 ## gloss
 
-Located by the editor from Bogoras's gazetteer (chukchi-1-048 to chukchi-1-053),
-cross-referenced against Operational Navigation Charts and OpenStreetMap.
-Bogoras + ONC + OSM (latter two as "sirenik").
-
 **Cape Ulakhpen is the same place.** The cape lies northwest of [[water:penkigney-bay]] (chukchi-1-040); chukchi-1-034
 says the natives call it {Wute'en}, "the same name as the village close by"; and
 chukchi-1-051 gives that village as "{Wute'en} or {Wu'turen} (Eskimo, {C^er.i'nak}), the first

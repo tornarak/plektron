@@ -14,7 +14,10 @@
     {% if e %}
     <div class='authority-body'>
       {% for b in e.printed %}<p class='printed'
-        lang='{{ b.lang or "en" }}'>{{ b.text }}</p>{% endfor %}
+        lang='{{ b.lang or "en" }}'>{{ b.text }}</p>{%
+        for sic, corr in b.misprints or [] %}<p class='parsed'>Misprinted: <span class='sic'
+        lang='{{ b.lang or "en" }}'>{{ sic }}</span>, for <span
+        lang='{{ b.lang or "en" }}'>{{ corr }}</span></p>{% endfor %}{% endfor %}
       <p class='parsed'>{% if e.entity %}<a class='ent' data-ref='{{ e.entity_id }}'
         href='{{ e.entity }}'>{{ e.key }}</a>{% else %}{{ e.key }}{% endif %}{%
         if e.author %} · {{ e.author }}{% endif %}{%

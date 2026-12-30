@@ -19,6 +19,5 @@
 
 ## gloss
 
-Located by the editor from Bogoras's gazetteer (chukchi-1-048 to chukchi-1-053), traced in QGIS.
-Bogoras only. chukchi-1-052: 4 houses, against the Register's 2 (17 inhabitants) and
+chukchi-1-052: 4 houses, against the Register's 2 (17 inhabitants) and
 Nordquist's 5.

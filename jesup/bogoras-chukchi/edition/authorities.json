@@ -196,7 +196,7 @@
       ],
       "author": "Gavriil Sarychev",
       "author_printed": "named",
-      "title": "Путешествіе флота капитана Сарычева по Сѣверо-Востооной части Сибири, Ледовитому Морю и Восточному Океану, впродолженіе восьми лѣтъ при Географической, Астрономической и Морской экспедиціи, ывшей подъ начальствомъ флота капитана Биллингса съ 1785 по 1793 годъ",
+      "title": "Путешествіе флота капитана Сарычева по Сѣверо-Восточной части Сибири, Ледовитому Морю и Восточному Океану, впродолженіе восьми лѣтъ при Географической, Астрономической и Морской экспедиціи, бывшей подъ начальствомъ флота капитана Биллингса съ 1785 по 1793 годъ",
       "title_en": "Journey in the North-Eastern Part of Siberia, the Arctic Sea, and the East Ocean during eight years with the Geographical, Astronomical, and Naval Expedition, under the Command of Captain Billings, from 1785 till 1793",
       "lang": "ru",
       "year": 1802,
@@ -211,7 +211,8 @@
           "folio": "3",
           "lang": "ru",
           "kind": "entry",
-          "text": "Г. Сарычевъ. Путешествіе флота капитана Сарычева по Сѣверо-Востооной части Сибири, Ледовитому Морю и Восточному Океану, впродолженіе восьми лѣтъ при Географической, Астрономической и Морской экспедиціи, ывшей подъ начальствомъ флота капитана Биллингса съ 1785 по 1793 годъ. Томъ II. С.-Петербургъ, 1802."
+          "text": "Г. Сарычевъ. Путешествіе флота капитана Сарычева по Сѣверо-Востооной части Сибири, Ледовитому Морю и Восточному Океану, впродолженіе восьми лѣтъ при Географической, Астрономической и Морской экспедиціи, ывшей подъ начальствомъ флота капитана Биллингса съ 1785 по 1793 годъ. Томъ II. С.-Петербургъ, 1802.",
+          "misprints": [["Востооной", "Восточной"], ["ывшей", "бывшей"]]
         },
         {
           "ref": "1-023",
@@ -221,7 +222,7 @@
           "text": "[G. SARYTCHEFF. Journey in the North-Eastern Part of Siberia, the Arctic Sea, and the East Ocean during eight years with the Geographical, Astronomical, and Naval Expedition, under the Command of Captain Billings, from 1785 till 1793. Vol. II. St. Petersburg, 1802.]"
         }
       ],
-      "note": "MISPRINT (two, both recorded as printed): 'Сѣверо-Востооной' for Сѣверо-Восточной, and 'ывшей' for бывшей. The English block renders both correctly, so the print itself supplies the correction.",
+      "note": "MISPRINT (two, kept in `printed` and corrected beside it): 'Сѣверо-Востооной' for Сѣверо-Восточной, and 'ывшей' for бывшей. The English block renders both correctly, so the print itself supplies the correction.",
       "doi": null,
       "url": {
         "url": "https://archive.org/details/puteshestvie_flota_kapitana_sarycheva",
@@ -1219,7 +1220,7 @@
       "cited_as": [],
       "author": "Frans Reinhold Kjellman",
       "author_printed": "named",
-      "title": "Om Tschuktschernas hushallväxter",
+      "title": "Om Tschuktschernas hushållsväxter",
       "title_en": null,
       "lang": "sv",
       "year": 1882,
@@ -1234,10 +1235,11 @@
           "folio": "6",
           "lang": "sv",
           "kind": "entry",
-          "text": "F. R. KJELLMANN. Om Tschuktschernas hushallväxter, Vol. I, pp. 353-372."
+          "text": "F. R. KJELLMANN. Om Tschuktschernas hushallväxter, Vol. I, pp. 353-372.",
+          "misprints": [["hushallväxter", "hushållsväxter"]]
         }
       ],
-      "note": "MISPRINT, recorded as printed: 'hushallväxter' for hushållsväxter, and the surname is KJELLMANN where the botanist signs Kjellman.",
+      "note": "MISPRINT, kept in `printed` and corrected beside it: 'hushallväxter' for hushållsväxter, and the surname is KJELLMANN where the botanist signs Kjellman.",
       "doi": null,
       "url": null
     },
@@ -1303,7 +1305,7 @@
       "cited_as": [],
       "author": "Oscar Nordquist",
       "author_printed": "rule",
-      "title": "Bidrag till kännedomen on Tschuktscherna",
+      "title": "Bidrag till kännedomen om Tschuktscherna",
       "title_en": null,
       "lang": "sv",
       "year": 1882,
@@ -1318,10 +1320,11 @@
           "folio": "6",
           "lang": "sv",
           "kind": "entry",
-          "text": "Bidrag till kännedomen on Tschuktscherna, Vol. II, pp. 227-246."
+          "text": "Bidrag till kännedomen on Tschuktscherna, Vol. II, pp. 227-246.",
+          "misprints": [["on", "om"]]
         }
       ],
-      "note": "MISPRINT, recorded as printed: 'on' for om.",
+      "note": "MISPRINT, kept in `printed` and corrected beside it: 'on' for om.",
       "doi": null,
       "url": null
     },

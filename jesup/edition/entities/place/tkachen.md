@@ -19,4 +19,4 @@
 
 ## gloss
 
-Located by the editor on Bogoras's own map, which puts the settlement on the **west coast** of [[water:tkachen-bay]]. Bogoras only; though ONC confirms the bay name.
+Bogoras's own map puts the settlement on the **west coast** of [[water:tkachen-bay]].

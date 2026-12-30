@@ -341,6 +341,17 @@ def _as_heads(items: list, at: int) -> tuple[list, bool]:
     return lines, False
 
 
+def _run_in_below(items: list, at: int, title: str) -> bool:
+    """Does the page print `title` run into the paragraph a smaller heading opens on, ahead of
+    that one? `WARS. Seventeenth Century Wars. — Soon after` is the paragraph of both."""
+    from .tei_html import _front_labels
+    said = lambda s: " ".join(s.split()).rstrip(".").casefold()
+    below = next((el for el in items[at:] if _name(el) != "milestone"), None)
+    return (below is not None and items[at] is not below and _name(below) == "p"
+            and _front_labels(below) > 1
+            and said("".join(below.find(_T + "label").itertext())) == said(title))
+
+
 def _to_head(p) -> None:
     """A printed heading's paragraph as a `<head>`, its label's words its own."""
     p.tag = _T + "head"
@@ -429,6 +440,8 @@ def divide(items: list, toc: list[dict], level: int, lang: str = "en",
             outer = open_div(up, outer, True)
             stack.append((up, outer))
         lines, run_in = _as_heads(items, i + 1)
+        run_in = run_in or _run_in_below(items, i + 1, _title(by_id[ident], lang)
+                                         if ident in by_id else "")
         here = open_div(ident, outer, not (lines or run_in))
         stack.append((ident, here))
         for p in lines:
@@ -1260,11 +1273,23 @@ def _illustration(e: dict, to: targets.Targets, ids: set[str], problems: list[di
 
 
 def _authority(e: dict, entry: str):
-    """One work of Authorities Quoted, as the page prints it, once a language."""
+    """One work of Authorities Quoted, as the page prints it, once a language, with the
+    correction of each word it misprints (`misprints`)."""
     item = _make("item", id=targets.authority_id(e["key"]),
                  corresp=f"#{targets.entity_id(entry)}" if entry else "")
     for b in e["printed"]:
-        item.append(_make("bibl", _nfd(b["text"]), type=b["kind"], lang=b["lang"]))
+        bibl = _make("bibl", type=b["kind"], lang=b["lang"])
+        rest = _nfd(b["text"])
+        for sic, corr in b.get("misprints", ()):          # in the order they stand
+            before, found, rest = rest.partition(_nfd(sic))
+            if not found:
+                raise ValueError(f"{e['key']}: no {sic!r} is printed there, or not in order")
+            choice = _make("choice")
+            choice.extend((_make("sic", _nfd(sic)), _make("corr", _nfd(corr), resp="#llm")))
+            _say(bibl, before)
+            bibl.append(choice)
+        _say(bibl, rest)
+        item.append(bibl)
     return item
 
 

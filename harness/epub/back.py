@@ -217,6 +217,13 @@ def _read_backwards(entries: dict[str, etree._Element]) -> None:
         entries[to].append(xr)
 
 
+#: What the marks on a reading mean: at the lexicon's head, where nearly all of them are, and
+#: in the colophon.
+MARKS = ("A reading marked #llm was made by a language model, and no person has "
+         "checked it. A pronunciation marked “imputed” is worked out by rule "
+         "from the book’s account of its own letters: nobody recorded it.")
+
+
 def lexicon_parts(doc, said: dict[str, list[str]], names: dict[str, str],
                   limit: int = LIMIT) -> list[Part]:
     """The lexicon, cut between entries where a file has grown to `limit`."""
@@ -244,6 +251,8 @@ def lexicon_parts(doc, said: dict[str, list[str]], names: dict[str, str],
             title += f", {span}"
         div = _make("div", type="lexicon", id="lexicon" if n == 1 else f"lexicon-{n}")
         div.append(_make("head", title))
+        if n == 1:
+            div.append(_make("p", MARKS))
         div.extend(cut)
         out.append(Part(f"lexicon-{n}.xhtml", title, div, "lexicon"))
     return out

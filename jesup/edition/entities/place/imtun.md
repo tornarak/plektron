@@ -20,4 +20,4 @@
 
 ## gloss
 
-Located by the editor from Bogoras's gazetteer (chukchi-1-048 to chukchi-1-053), cross-referenced against Operational Navigation Charts and OpenStreetMap. Bogoras-only; but OSM + ONC attest "lake imtuk" which contains this point.
+Modern maps have a Lake Imtuk here.

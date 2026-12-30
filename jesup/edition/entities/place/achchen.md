@@ -20,4 +20,4 @@
 
 ## gloss
 
-Located by the editor from Bogoras's gazetteer (chukchi-1-048 to chukchi-1-053), cross-referenced against Operational Navigation Charts and OpenStreetMap. Bogoras + ONC (as "achchen") + OSM (no point, but "lake achchen"). The outside link is to the lagoon of the same name.
+The outside link is to the lagoon of the same name.

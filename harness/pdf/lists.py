@@ -56,7 +56,8 @@ def _words(s: str) -> str:
 
 
 def _plain(el) -> str:
-    return _words("".join(el.itertext()))
+    """An element's words as the page prints them, a misprint's correction left out."""
+    return _words("".join(el.xpath(".//text()[not(ancestor::*[local-name()='corr'])]")))
 
 
 def _entry(target: str, number: str, title: str, page: str, deep: int) -> dict:
