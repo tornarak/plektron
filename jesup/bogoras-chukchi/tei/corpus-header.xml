@@ -496,6 +496,27 @@
     </appInfo>
   </encodingDesc>
   <profileDesc>
+    <!-- What a library or a shop shows of the edition: the EPUB's description and subjects. -->
+    <abstract>
+      <p>Waldemar Bogoras knew the Chukchee of northeastern Siberia from the years 1890 to 1898,
+        which he spent in the Kolyma district, and from the Jesup North Pacific Expedition of
+        1900-01. This is his account of them: their reindeer and their hunting at sea, their
+        houses, tools and dress, their religion and shamans, their families, trade and laws, and
+        their wars with the Cossacks. Brill printed it at Leiden in three parts, 1904-1909.</p>
+      <p>The edition gives the text as printed, with its pictures and page numbers, and adds an
+        encyclopedia of the people, places, animals and spirits it names, a lexicon of its native
+        words, maps, and notes by the editor.</p>
+    </abstract>
+    <textClass>
+      <keywords>
+        <term>Chukchi (Asian people)</term>
+        <term>Ethnology</term>
+        <term>Siberia</term>
+        <term>Shamanism</term>
+        <term>Reindeer herding</term>
+        <term>Arctic peoples</term>
+      </keywords>
+    </textClass>
     <langUsage>
       <!--
         The Tier-1 languages are what @resp is for: a query over the corpus for a

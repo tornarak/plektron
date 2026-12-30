@@ -131,6 +131,30 @@ def test_a_picture_that_is_not_there_is_refused_by_name(tmp_path):
             _build(path)
 
 
+def test_what_a_library_shows_of_the_file(picture):
+    """Calibre sets a subtitle in the title, and shows no date, series or blurb it is not given."""
+    doc = _book(SECTION)
+    doc.find("{*}teiHeader").append(etree.fromstring(
+        f'<profileDesc xmlns="{TEI_NS}"><abstract><p>Of the people.</p><p>With maps.</p></abstract>'
+        '<textClass><keywords><term>Siberia</term><term>Shamanism</term></keywords></textClass>'
+        '</profileDesc>'))
+    opf = _xml(_build(picture, doc), "package.opf")
+    said = lambda name: [e.text for e in opf.iter(f"{{*}}{name}")]
+    assert said("description") == ["Of the people.\n\nWith maps."]
+    assert said("subject") == ["Siberia", "Shamanism"] and said("date") == [WHEN[:10]]
+    kinds = {e.get("refines"): e.text for e in opf.iter("{*}meta")
+             if e.get("property") == "title-type"}
+    assert kinds == {"#title": "main", "#edition": "edition"}
+
+
+@pytest.mark.parametrize(("text", "title"), [
+    ("en", "Materials"), ("ru", "Матеріалы"), ("ru-en", "Materials (Russian and English)")])
+def test_each_of_three_files_has_a_title_of_its_own(text, title):
+    book = {"names": ["Матеріалы", "Materials"], "langs": ["ru", "en"][: 1 + ("-" in text)],
+            "short": "Materials", "printed": "Матеріалы"}
+    assert package.filed_as(book, text) == title
+
+
 def test_a_cover_is_the_first_page_and_the_covers_picture(picture):
     z = _build(picture, cover=package.jpeg(picture))
     with Image.open(io.BytesIO(z.read("epub/img/cover.jpg"))) as im:

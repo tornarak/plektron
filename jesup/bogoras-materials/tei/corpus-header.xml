@@ -186,6 +186,24 @@
     </editorialDecl>
   </encodingDesc>
   <profileDesc>
+    <!-- What a library or a shop shows of the edition: the EPUB's description and subjects. -->
+    <abstract>
+      <p>Tales and other texts that Waldemar Bogoras took down among the Chukchee of the Kolyma
+        district, published by the Imperial Academy of Sciences at St. Petersburg in 1900, with
+        his notes. He printed the first forty-eight in Chukchi as well as Russian; that Chukchi
+        is not transcribed here yet.</p>
+      <p>The edition has an English translation, made by language models, an encyclopedia of the
+        people, places, animals and spirits the texts name, and maps.</p>
+    </abstract>
+    <textClass>
+      <keywords>
+        <term>Chukchi (Asian people)</term>
+        <term>Folklore</term>
+        <term>Tales</term>
+        <term>Siberia</term>
+        <term>Shamanism</term>
+      </keywords>
+    </textClass>
     <langUsage>
       <language ident="ru" usage="90">Russian, in pre-1918 orthography — the text
         as printed.</language>

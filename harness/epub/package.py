@@ -22,6 +22,7 @@ from pathlib import Path
 
 from lxml import etree
 
+from .. import langs
 from ..ns import TEI_NS, XML_ID, XML_LANG
 from . import back, xhtml
 from .xhtml import Part, plain
@@ -95,7 +96,7 @@ def about(doc, text: str = "") -> dict:
     sub = titles.get("sub", "")
     return {
         "title": " / ".join(filter(None, names)) if both else names[0] or main,
-        "names": list(filter(None, names)) or [main], "printed": main,
+        "names": list(filter(None, names)) or [main], "printed": main, "short": short,
         "sub": sub.removesuffix(_WITH) if text and text != "en" and not both else sub,
         "author": _words(author),
         "filed": (f"{_words(surname)}, {_words(forename)}"
@@ -105,6 +106,11 @@ def about(doc, text: str = "") -> dict:
         "series": ", ".join(_words(k) for k in series
                             if xhtml.name_of(k) in ("title", "biblScope"))
         if series is not None else "",
+        "set": (_words(series.find(f"{_T}title")), series.find(f"{_T}biblScope").get("n") or "")
+        if series is not None and series.find(f"{_T}biblScope") is not None else ("", ""),
+        "about": [_words(p) for p in head.iterfind(f"{_T}profileDesc/{_T}abstract/{_T}p")],
+        "subjects": [_words(t) for t in head.iter(_T + "term")
+                     if xhtml.name_of(t.getparent()) == "keywords"],
         "imprint": ", ".join(_words(k) for k in imprint
                              if xhtml.name_of(k) in ("pubPlace", "date"))
         if imprint is not None else "",
@@ -279,6 +285,18 @@ def _nav(parts: list[Part], places: xhtml.Places, title: str, cover: bool) -> by
             f"<ol>{marks}</ol></nav></body></html>\n").encode()
 
 
+#: What each of a translated text's files holds, at the end of what is said of it.
+_HOLDS = {"en": "This file has the English.", "own": "This file has the text as printed.",
+          "both": "This file has the text as printed, with the English under each paragraph."}
+
+
+def filed_as(book: dict, text: str) -> str:
+    """What a library lists the file by: a title each, and none of the length a page gives two."""
+    if "-" in text:
+        return f"{book['short'] or book['printed']} ({' and '.join(map(langs.name, book['langs']))})"
+    return book["short"] or book["printed"] if text == "en" else book["printed"]
+
+
 def _opf(book: dict, spine: list[str], files: list[str], address: str, modified: str,
          paged: bool, text: str = "") -> bytes:
     e = lambda s: escape(s, quote=False)
@@ -286,16 +304,31 @@ def _opf(book: dict, spine: list[str], files: list[str], address: str, modified:
     printed = ". ".join(filter(None, (book["printed"], book["series"], book["imprint"])))
     meta = [
         f'<dc:identifier id="id">urn:uuid:{ident}</dc:identifier>',
-        f'<dc:title id="title">{e(book["title"])}</dc:title>',
+        f'<dc:title id="title">{e(filed_as(book, text))}</dc:title>',
         '<meta refines="#title" property="title-type">main</meta>']
     if book["sub"]:
-        meta += [f'<dc:title id="sub">{e(book["sub"])}</dc:title>',
-                 '<meta refines="#sub" property="title-type">subtitle</meta>']
+        # Not `subtitle`, which reader apps set in the title.
+        meta += [f'<dc:title id="edition">{e(book["sub"])}</dc:title>',
+                 '<meta refines="#edition" property="title-type">edition</meta>']
     meta += [f"<dc:language>{e(x)}</dc:language>" for x in book["langs"]]
     if book["author"]:
         meta += [f'<dc:creator id="author">{e(book["author"])}</dc:creator>',
                  '<meta refines="#author" property="role" scheme="marc:relators">aut</meta>',
                  f'<meta refines="#author" property="file-as">{e(book["filed"])}</meta>']
+    if book["editor"]:
+        meta += [f'<dc:contributor id="editor">{e(book["editor"])}</dc:contributor>',
+                 '<meta refines="#editor" property="role" scheme="marc:relators">edt</meta>']
+    name, number = book["set"]
+    if name and number:
+        meta += [f'<meta property="belongs-to-collection" id="set">{e(name)}</meta>',
+                 '<meta refines="#set" property="collection-type">series</meta>',
+                 f'<meta refines="#set" property="group-position">{e(number)}</meta>']
+    if not modified.startswith("1980"):
+        meta.append(f"<dc:date>{modified[:10]}</dc:date>")
+    if about := book["about"]:
+        holds = _HOLDS["both" if "-" in text else text if text == "en" else "own"] if text else ""
+        meta.append(f"<dc:description>{e('\n\n'.join(filter(None, (*about, holds))))}</dc:description>")
+    meta += [f"<dc:subject>{e(s)}</dc:subject>" for s in book["subjects"]]
     if book["publisher"]:
         meta.append(f'<dc:publisher>{e(book["publisher"])}</dc:publisher>')
     if book["rights"]:
@@ -374,8 +407,7 @@ def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, mod
     doc = copy.deepcopy(doc)
     book = about(doc, text)
     parts = xhtml.split(doc)
-    for part in parts:
-        back.place_annotations(part, doc)
+    back.place_annotations(parts, doc)
     said = back.mentions(doc) if said is None else said
     names = xhtml.leaf_names(doc)
     index = back.place_index(doc, said, names)
