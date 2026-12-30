@@ -2053,7 +2053,11 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
         "gloss": ("" if rec["gloss"] == UNWRITTEN else
                   ui.gloss_html(rec["gloss"], store, base, cite)),
         "links": [_text_link_html(ln, root) if ln.startswith(f"{intertext.KIND}:")
-                  else ui.link_html(ln, assets) for ln in rec["links"]],
+                  else ui.link_html(ln, assets) for ln in rec["links"]
+                  if not ui.link_button(ln)],
+        # Wikipedia first, however the file has them.
+        "marks": [b for ln in sorted(rec["links"], key=lambda ln: "wikipedia" not in ln)
+                  if (b := ui.link_button(ln, assets))],
         "image": _picture(root, rec, base),
         "contested": [{"id": c, "canonical": store[c]["canonical"]} for c in contested],
         "words": words,

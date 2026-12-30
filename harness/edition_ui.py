@@ -362,6 +362,18 @@ def gloss_html(text: str, store: dict, base: str = BASE,
     return "".join(out)
 
 
+def link_button(row: str, assets: str = ASSETS) -> str:
+    """A `link:` row to a site with a mark of its own, as the mark on a button beside the
+    entry's name; `""` for any other row, which is `link_html`'s."""
+    kind, _, rest = row.partition(":")
+    fmt, label, icon = LINK_KINDS.get(kind, ("", "", ""))
+    if not icon:
+        return ""
+    return (f"<a class='btn mark' href='{escape(fmt.format(rest))}' target='_blank' "
+            f"rel='noopener noreferrer' title='{escape(label)}' aria-label='{escape(label)}'>"
+            f"<img src='{assets}/site/{icon}.svg' alt=''></a>")
+
+
 def link_html(row: str, assets: str = ASSETS) -> str:
     """One `link:` row as an outbound link in a new tab, with its site's mark where there
     is one. A row of unknown kind is printed as text."""

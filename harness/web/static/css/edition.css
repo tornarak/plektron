@@ -643,6 +643,12 @@ html.show-source .commentary .tr > .src { display:block }
 /* `h1` on a card that is a page of its own (`card.html`), `h4` in the stack. */
 .card :is(h1,h4) { margin:0 0 .3rem; font-size:.9rem; font-family:inherit }
 .card h1 { font-size:1.1rem }
+/* Another site's mark on a button beside the name. The marks are drawn for light paper, so the
+   button is light in both themes. */
+.btn.mark { display:inline-flex; padding:.12rem .3rem; margin-left:.35em; vertical-align:-.2em;
+  line-height:1; text-decoration:none; background:#faf6ea }
+.btn.mark:hover { border-color:var(--accent) }
+.btn.mark img { height:.85rem; width:auto }
 .card h5 { margin:0 0 .3rem; font-size:.9rem; font-family:inherit }
 .card .meta { color:var(--dim); font-size:.75rem; margin-bottom:.4rem }
 /* Breadcrumbs above a card's name, one line per index page that holds it

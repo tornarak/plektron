@@ -293,7 +293,7 @@ function flags() {
   for (const c of document.querySelectorAll('#stack > .card')) {
     const m = (c.dataset.id || '').match(/^(ent|lex):(.+)$/s);
     if (m) flag(c.querySelector('.tools'), {on: m[1] === 'ent' ? 'entry' : 'word', target: m[2],
-      kind: 'card', called: m[2]}, 'prepend');
+      kind: 'card', called: m[2]});
   }
 }
 const STACK = document.getElementById('stack');

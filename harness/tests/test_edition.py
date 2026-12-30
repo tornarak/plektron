@@ -2064,3 +2064,10 @@ def test_a_words_card_links_the_words_its_meaning_names_and_says_its_languages(s
     assert re.search(rf"a bay by <a class='tier1 lex'\s+data-key='{to}'\s+href='[^']+'>{to}</a>’s spit",
                      card)
     assert "Chukchi" in card and "Koryak" in card and "several" not in card
+
+
+def test_a_site_with_a_mark_is_a_button_and_the_rest_are_lines():
+    got = edition_ui.link_button("wikidata:Q10443")
+    assert "href='https://www.wikidata.org/wiki/Q10443'" in got and "aria-label='Wikidata'" in got
+    assert "/site/wikidata.svg" in got and 'target="_blank"' in got.replace("'", '"')
+    assert edition_ui.link_button("geonames:12") == edition_ui.link_button("doi:1/x") == ""
