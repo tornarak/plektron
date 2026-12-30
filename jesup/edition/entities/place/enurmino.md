@@ -24,7 +24,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Энурмынъ | ru | yes | | | |
-| {chukchi-materials:E_1nu'rmynq} | ckt | yes | | model:sonnet-5-6 | model:opus-5-6 |
+| {chukchi-materials:E_1nu'rmynq} | ru | yes | | model:sonnet-5-6 | model:opus-5-6 |
 
 ## gloss
 

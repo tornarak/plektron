@@ -9,6 +9,7 @@
   <Tags>
     <OtherTag ID="BT1" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
     <OtherTag ID="BT2" LABEL="MarginTextZone-Notes" DESCRIPTION="block type MarginTextZone-Notes"/>
+    <OtherTag ID="BT3" LABEL="QuireMarksZone" DESCRIPTION="block type QuireMarksZone"/>
   </Tags>
   <Layout>
     <Page WIDTH="4608" HEIGHT="6960" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
@@ -26,6 +27,11 @@
         <TextBlock HPOS="480" VPOS="5339" WIDTH="3035" HEIGHT="338" ID="mz_1-015_003" TAGREFS="BT2">
           <Shape>
             <Polygon POINTS="480 5339 3515 5339 3515 5677 480 5677"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="480" VPOS="5682" WIDTH="3035" HEIGHT="68" ID="mz_1-015_004" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="480 5682 3515 5682 3515 5750 480 5750"/>
           </Shape>
         </TextBlock>
       </PrintSpace>

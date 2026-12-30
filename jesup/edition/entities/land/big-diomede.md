@@ -13,7 +13,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-| {chukchi-materials:Ime_1'line_3} | ckt | yes | |
+| {chukchi-materials:Ime_1'line_3} | ru | yes | |
 
 ## gloss
 
