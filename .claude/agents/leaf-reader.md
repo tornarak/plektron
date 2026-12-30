@@ -48,6 +48,10 @@ scaled down, so **take every coordinate from the ruler**, never from the image a
 
    A leaf that is not `text` drops out of the book's text when a second reader agrees, and
    no human need see it first. Where it carries running prose, it is `text`.
+   **`folio`**: on a leaf that is not `text`, the page number printed on it, `"90"` or `"VI"`,
+   usually beside the running title or at the foot. A full-page picture often has one. Leave the
+   field out where none is printed: never work one out from the pages round it, and a small
+   figure at the foot of a first page may be the printer's sheet mark, which is a note.
 2. **`pictures`**: a box round each photograph, drawing or diagram, with the lettering that
    belongs inside it. A tree or chart drawn with rules and braces is a picture, whatever the
    book calls it; rows and columns of type are a table and are not.
@@ -82,7 +86,7 @@ caption off such a crop, never off the whole leaf.
 `ROOT/review/PP-NNN/leaf.json`, with the Write tool, `boxes_sha256` as `claim` printed it:
 
 ```json
-{"ref": "1-001", "kind": "text", "boxes_sha256": "…",
+{"ref": "1-001", "kind": "plate", "folio": "90", "boxes_sha256": "…",
  "pictures": [{"keep": "P1"}, {"box": [400, 510, 1300, 1870]}],
  "captions": [{"of": [1], "box": [410, 420, 1290, 480],
                "lines": ["Fig. 12 (??/????). Snow-Shovel. Length, 104 cm."]}],

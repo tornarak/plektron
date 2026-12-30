@@ -797,25 +797,35 @@ page, so a running number would either rewrite the glyph or have the text say ¹
 where the list says 14. The leaf's ref is folded into each note's ids, which is
 what keeps two note 1s apart in one document.
 
-### The folio index, and its three witnesses
+### The folio index, and its four witnesses
 
 A scan index is not a folio and neither is derivable from the other, so a folio is
-known only where a page said what page it is. Three witnesses say so, ranked, and
+known only where a page said what page it is. Four witnesses say so, ranked, and
 the index is re-derived on every call and never persisted — which is what makes
-the two lower ranks admissible at all: they assert nothing on their own authority
+the lower ranks admissible at all: they assert nothing on their own authority
 and fail rather than go stale.
 
 | rank | witness | what it is |
 |---|---|---|
-| 1 | `tei` | the generated `<pb n>`, taken from `context._running_title`: one witness with rank 3, not two |
-| 2 | `apparatus` | a store's own `ref`/`folio` pair, from `authorities.json` or `alphabet.json` |
-| 3 | `running-title` | `context._running_title` over `gt/ocr/` |
+| 1 | `tei` | the generated `<pb n>`, taken from `context._running_title`: one witness with rank 4, not two |
+| 2 | `apparatus` | a store's own `ref`/`folio` pair, from `authorities.json` or `alphabet.json`, or its `printed_folios` |
+| 3 | `leaf` | the number recorded for a leaf that is not text, `gt/zones/_folios.json` or an agent's in `llm/zones/` (`folios.py`) |
+| 4 | `running-title` | `context._running_title` over `gt/ocr/` |
 
 **Rank resolves; it does not silence.** The redirect follows the strongest
 witness; two refs claiming one folio *at the same rank* is a refusal showing both,
 not a tie to break; a weaker witness contradicting a stronger one is reported by
 `apparatus runs` rather than dropped, since that is usually a misread running title
 and is worth seeing. `apparatus runs` counts what is witnessed.
+
+**A full-page figure counts in the numbering, and nobody reads its running title**: nine of *The
+Chukchee*'s folios led nowhere until `leaf answer --folio` recorded them. `--unprinted` is for a
+leaf that counts and prints nothing, a part's title page. `apparatus runs` warns of every number
+between the first on file and the last that no leaf answers to (`folio-missing`).
+
+**A roman folio is keyed as a small-letter numeral, an arabic one as a whole number**
+(`folios.key`), and two parts of the front matter may each have it: the *Materials* count the
+Contents and the Introduction apart, so VI is two pages and the locator offers both.
 
 **Which witness a store supplies had to be declared and could not be guessed, and
 this is the correction worth keeping.** The apparatus stores carry a `folio` beside a `ref`, and

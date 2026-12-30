@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 from . import figures as F
+from . import folios
 from . import leaves as L
 from . import zones as zmod
 from . import zones_config as zc
@@ -69,8 +70,12 @@ def state(ref: str, root: Path) -> dict:
     out = {"ref": ref, "page": {"w": w, "h": h}, **now, "saved": saved, "read": read,
            "wrong": rec["errors"] if leaf_path(ref, root).exists() else [],
            "figs": figs, "asked": L.asked(ref, root), "fig_exempt": exempt}
+    known, said = L.numbered(ref, root), folios.recorded(root).get(ref)
+    # `known` is a number the page or a printed list has already, which is not this one's to set.
+    out["folio"] = {"n": known or (folios.shown(said.n) if said else ""),
+                    "printed": not said or said.printed, "known": bool(known)}
     out["mark"] = hashlib.sha256(json.dumps(
-        [out[k] for k in ("kind", "by", "saved", "read", "figs", "asked", "fig_exempt")],
+        [out[k] for k in ("kind", "by", "saved", "read", "figs", "asked", "fig_exempt", "folio")],
         sort_keys=True).encode()).hexdigest()[:16]
     out["findings"] = findings(ref, root) if saved else []
     return out
@@ -86,7 +91,7 @@ def findings(ref: str, root: Path) -> list[dict]:
 
 def save(body: dict, root: Path) -> dict:
     """Take what the page says of a leaf, all or none: `{ref, mark, whole, kind, figs, right,
-    dismissed, notes, fig_exempt, sure}`. `figs` are the boxes as they stand now, `right` the
+    dismissed, notes, fig_exempt, folio, sure}`. `figs` are the boxes as they stand now, `right` the
     numbers of those the editor has looked at and left, `dismissed` boxes they say hold
     nothing. With `whole`, the leaf is done and all of it theirs.
 
@@ -103,6 +108,11 @@ def save(body: dict, root: Path) -> dict:
         raise ValueError(f"{kind!r} is no kind of leaf")
     if whole and kind == "blank" and figs:
         raise ValueError(f"{ref}: a blank leaf holds no picture")
+    number = body.get("folio") or {}
+    renumber = bool(number) and not was["folio"]["known"] and (
+        (number["n"].strip(), number["printed"]) != (was["folio"]["n"], was["folio"]["printed"]))
+    if renumber:
+        L.answer_folio(ref, number["n"].strip(), number["printed"], root)
     new_kind = kind != was["kind"] or (whole and was["by"] != "editor")
     if new_kind and not body.get("sure"):
         lost = sum(r["dropped"] for r in L.answer_kind([ref], kind, root))
@@ -131,6 +141,8 @@ def save(body: dict, root: Path) -> dict:
         for n, a in enumerate(boxed, 1):
             stale = L.answer(ref, **a, root=root, commit=True,
                              redo=n == len(boxed)).get("read off the old picture", "")
+    if renumber:
+        L.answer_folio(ref, number["n"].strip(), number["printed"], root, commit=True)
     if exempt is not None and exempt != was["fig_exempt"]:
         F.set_rule_exempt(ref, exempt, root)
     done = standing([ref], root)[0]["done"]

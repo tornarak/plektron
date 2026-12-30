@@ -186,3 +186,34 @@ def test_the_arrows_walk_the_contact_sheet():
                        capture_output=True, text=True, timeout=30)
     assert r.returncode == 0, r.stderr
     assert json.loads(r.stdout) == list(goes.values())
+
+
+def test_a_leaf_out_of_the_text_takes_its_page_number(root):
+    from harness import folios
+    ui.save(_body(root, kind="plate", whole=True, folio={"n": "90", "printed": True}), root)
+    assert folios.recorded(root)[REF] == (90, True, "#gt")
+    assert ui.state(REF, root)["folio"] == {"n": "90", "printed": True, "known": False}
+    with pytest.raises(ValueError, match="no page number"):
+        ui.save(_body(root, folio={"n": "p. 90", "printed": True}), root)
+    ui.save(_body(root, folio={"n": "", "printed": True}), root)
+    assert REF not in folios.recorded(root)
+
+
+def test_a_readers_page_number_goes_in_unreviewed_where_the_leaf_is_no_text(root):
+    from harness import folios
+    _verdict(root, folio="VI")
+    L.accept(REF, root, commit=True)
+    assert folios.recorded(root) == {}                      # a page of text says its own
+    zones.mark([REF], "plate", root, commit=True)
+    L.accept(REF, root, commit=True)
+    assert folios.recorded(root)[REF] == ("vi", True, "#llm")
+    _verdict(root, folio="six")
+    assert "folio is the page number" in L.issues(REF, root)["errors"][0]
+
+
+def test_a_number_the_page_already_has_is_not_recorded_again(root):
+    p = root / "tei" / f"chukchi-{REF}.xml"
+    p.parent.mkdir(exist_ok=True)
+    p.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><pb n="12"/></body></text></TEI>')
+    with pytest.raises(ValueError, match="numbered already: 12"):
+        L.answer_folio(REF, "13", True, root)

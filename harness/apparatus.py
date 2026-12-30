@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import authorities, figrefs, targets
+from . import authorities, figrefs, folios, targets
 from .layout import page_files, ref_of, stem, stem_for
 from .paths import all_scans
 from .refs import norm_ref, parse_ref
@@ -47,7 +47,7 @@ ANCHOR_KINDS = ("leaf", "folio", "toc")
 
 #: Folio witnesses, strongest first; the rank is the index. The redirect follows the
 #: strongest, and `apparatus runs` reports a weaker one that contradicts it.
-WITNESSES = ("tei", "apparatus", "running-title")
+WITNESSES = ("tei", "apparatus", "leaf", "running-title")
 
 
 def anchor(kind: str, key) -> str:
@@ -195,31 +195,34 @@ def _as_folio(v) -> int | None:
     return int(s) if s.isdigit() else None
 
 
-def folio_index(root: Path = Path(".")) -> dict[int, list[dict]]:
-    """`{folio: [{"ref", "witness"}, …]}`, strongest witness first.
+def folio_index(root: Path = Path(".")) -> dict[folios.Key, list[dict]]:
+    """`{folio: [{"ref", "witness"}, …]}`, strongest witness first. A folio is a whole number,
+    or a roman numeral in small letters (`folios.key`), which two parts of a book's front
+    matter may each have (`collides`).
 
-    Re-derived on every call from three witnesses and never persisted, which is what makes
+    Re-derived on every call from four witnesses and never persisted, which is what makes
     the lower ranks admissible.
 
       1. `tei`            the generated `<pb n>`. `tei generate` takes it from
-                          `context._running_title`, so it and witness 3 are one
+                          `context._running_title`, so it and witness 4 are one
                           witness, not two.
-      2. `apparatus`      a store's own `ref`/`folio` pair, read off the scan by a
-                          human while keying the store.
-      3. `running-title`  `context._running_title` over `gt/ocr/`, which lifts the
+      2. `apparatus`      a store's own `ref`/`folio` pair, or its `printed_folios`,
+                          read off the scan by a human while keying the store.
+      3. `leaf`           the number recorded for a leaf that is not text (`folios.py`).
+      4. `running-title`  `context._running_title` over `gt/ocr/`, which lifts the
                           folio out of the head line or the quire marks.
 
-    Witness 3 costs one ALTO parse per keyed page; a server caches it (`web/stores.py`).
+    Witness 4 costs one ALTO parse per keyed page; a server caches it (`web/stores.py`).
     """
     from .context import _running_title
     from .lines import page_lines
     from .paths import all_refs
 
-    out: dict[int, list[dict]] = {}
-    seen: set[tuple[int, str]] = set()
+    out: dict[folios.Key, list[dict]] = {}
+    seen: set[tuple[folios.Key, str]] = set()
 
     def add(folio, ref, witness):
-        f = _as_folio(folio)
+        f = folios.key(folio)
         if f is None:
             return
         ref = norm_ref(ref)
@@ -233,14 +236,21 @@ def folio_index(root: Path = Path(".")) -> dict[int, list[dict]]:
     for p in sorted(page_files(Path(root) / "tei", ".xml", root)):
         facts = _tei_facts(p)
         if facts is not None:
-            add(facts.get("folio"), ref_of(p.stem, root), "tei")
+            add(facts.get("n"), ref_of(p.stem, root), "tei")
 
     for run in load_runs(root):
-        if not (KINDS.get(run.get("kind")) or {}).get("folio_of_leaf"):
+        if not run.get("source"):
             continue
-        for e in store_for(run, root)["entries"]:
-            if e.get("ref"):
-                add(e.get("folio"), e["ref"], "apparatus")
+        store = store_for(run, root)
+        for ref, n in printed_folios(store["source"]).items():
+            add(n, ref, "apparatus")
+        if (KINDS.get(run.get("kind")) or {}).get("folio_of_leaf"):
+            for e in store["entries"]:
+                if e.get("ref"):
+                    add(e.get("folio"), e["ref"], "apparatus")
+
+    for ref, said in folios.recorded(root).items():
+        add(said.n, ref, "leaf")
 
     for ref in all_refs(root, "gt/ocr"):
         path = Path(root) / "gt/ocr" / f"{stem_for(ref, root)}.xml"
@@ -259,6 +269,23 @@ def folio_index(root: Path = Path(".")) -> dict[int, list[dict]]:
 
 
 # ---------------------------------------------------------------- the locator
+
+
+def printed_folios(source: dict) -> dict[str, str]:
+    """`{ref: the number its store has for it}`, for a list whose leaves are not text. Only
+    where there is one a leaf, a leaf that prints none having ""."""
+    refs, said = source.get("refs") or [], source.get("printed_folios") or []
+    return {norm_ref(r): n for r, n in zip(refs, said, strict=True)
+            if n} if len(refs) == len(said) else {}
+
+
+def collides(folio: folios.Key, top: list[dict], root: Path, among: list[dict]) -> bool:
+    """Do these leaves, of one rank, claim one number wrongly? A roman one may stand in each
+    of two parts of the front matter: the 1900 *Materials* number the Contents and the
+    Introduction apart."""
+    if len(top) < 2 or isinstance(folio, int):
+        return len(top) > 1
+    return len({(run_for(w["ref"], root, among=among) or {}).get("id") for w in top}) < len(top)
 
 
 def _page_url(ref: str) -> str:
@@ -321,7 +348,7 @@ def _heading(toc_id: str, entry: dict, root: Path, among: list[dict],
 
 
 def locate(root: Path = Path("."), *, ref: str | None = None,
-           folio: int | None = None, toc_id: str | None = None,
+           folio: folios.Key | None = None, toc_id: str | None = None,
            index: dict | None = None, span: int = 8,
            among: list[dict] | None = None, heads: dict | None = None,
            frags: dict[str, str] | None = None) -> dict:
@@ -375,8 +402,10 @@ def locate(root: Path = Path("."), *, ref: str | None = None,
     if not top:
         near = sorted(
             ({"folio": f, **_place(ws[0]["ref"], root, ws[0]["witness"], among)}
-             for f, ws in idx.items() if abs(f - folio) <= span),
-            key=lambda r: (abs(r["folio"] - folio), r["folio"]))
+             for f, ws in idx.items() if isinstance(f, int) is isinstance(folio, int)
+             and abs(folios.value(f) - folios.value(folio)) <= span),
+            key=lambda r: (abs(folios.value(r["folio"]) - folios.value(folio)),
+                           folios.value(r["folio"])))
         return {"nearest": near, "folio": folio}
 
     if len(top) > 1:
@@ -522,17 +551,26 @@ def check(root: Path = Path(".")) -> dict:
                 "entries": sum(1 for e in store["entries"]
                                if e.get("ref") and norm_ref(e["ref"]) == r)})
 
-    for f, ws in sorted(idx.items()):
-        top = [w for w in ws if w["witness"] == ws[0]["witness"]]
+    if gone := folios.missing(idx):
+        warnings.append({
+            "run": "", "rule": "folio-missing",
+            "detail": f"no leaf answers to {folios.spans(gone)}: a page not read yet, or a "
+                      "leaf that is not text, whose number `leaf answer PP-NNN --folio` "
+                      "records"})
+    among = runs(root)
+    for f, ws in sorted(idx.items(), key=lambda kv: folios.order(kv[0])):
+        top = targets.at_folio(idx, f)
+        if len({w["ref"] for w in top}) > 1 and not collides(f, top, root, among):
+            continue
         if len(top) > 1:
             errors.append({
                 "run": "", "rule": "folio-collision",
-                "detail": f"folio {f}: {', '.join(w['ref'] for w in top)} "
+                "detail": f"folio {folios.shown(f)}: {', '.join(w['ref'] for w in top)} "
                           f"all claim it as {ws[0]['witness']}"})
         elif len({w["ref"] for w in ws}) > 1:
             warnings.append({
                 "run": "", "rule": "folio-disagreement",
-                "detail": f"folio {f}: "
+                "detail": f"folio {folios.shown(f)}: "
                           + ", ".join(f"{w['ref']} ({w['witness']})" for w in ws)})
 
     # **The other direction.** `apparatus` says this leaf's content is held parsed, and the
@@ -598,7 +636,7 @@ def check(root: Path = Path(".")) -> dict:
 ASPECT_TOL = 0.005
 
 
-def folio_of(ref: str, index: dict) -> int | None:
+def folio_of(ref: str, index: dict) -> folios.Key | None:
     """The folio this leaf is recorded at, by whatever names it. None where
     nothing does, which for the front matter is most leaves."""
     ref = norm_ref(ref)

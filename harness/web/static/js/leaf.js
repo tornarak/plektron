@@ -12,7 +12,10 @@ S.figCur = 'GraphicZone';
 let zoom = 0;
 const CAPTION = 'GraphicZone-FigDesc';
 
-const dirty = () => S.figsDirty || S.kind !== ST.kind || S.right.size > 0
+const folioN = document.getElementById('folio-n'), folioOff = document.getElementById('folio-off');
+const folio = () => ({n: folioN.value.trim(), printed: !folioOff.checked});
+const renumbered = () => folio().n !== ST.folio.n || (!!folio().n && folio().printed !== ST.folio.printed);
+const dirty = () => renumbered() || S.figsDirty || S.kind !== ST.kind || S.right.size > 0
   || S.dismissed.length > 0 || S.notes || S.exempted;
 
 function render() {
@@ -159,7 +162,8 @@ async function save(whole, sure) {
     figs: S.figs.map(f => ({id: f.id || '', label: f.label, x0: Math.round(f.x0),
       y0: Math.round(f.y0), x1: Math.round(f.x1), y1: Math.round(f.y1),
       lines: f.lines || [], turn: f.turn ?? null})),
-    right: Array.from(S.right), dismissed: S.dismissed, notes: S.notes, fig_exempt: S.figExempt});
+    right: Array.from(S.right), dismissed: S.dismissed, notes: S.notes, fig_exempt: S.figExempt,
+    folio: folio()});
   if (res.ask) return confirm(res.ask) ? save(whole, true) : false;
   S.saved = res;
   return true;
@@ -199,6 +203,7 @@ document.querySelectorAll('.kind').forEach(b =>
   b.addEventListener('click', () => { S.kind = b.dataset.kind; render(); }));
 document.querySelectorAll('.tk').forEach(el =>
   el.addEventListener('click', () => { S.figCur = el.dataset.label; S.figPending = null; render(); }));
+[folioN, folioOff].forEach(el => el.addEventListener('input', render));
 document.getElementById('btnsave').addEventListener('click', only);
 document.getElementById('btnwhole').addEventListener('click', whole);
 document.getElementById('all').addEventListener('click', e => { e.preventDefault(); go(sheet); });

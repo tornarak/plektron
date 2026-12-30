@@ -26,7 +26,7 @@ import unicodedata
 from pathlib import Path
 
 from . import figures as F
-from . import provenance
+from . import folios, provenance
 from . import zones as zmod
 from .layout import px, stem_for
 from .paths import all_refs, all_scans, leaf_path, review_dir, scan_for
@@ -188,12 +188,15 @@ def issues(ref: str, root: Path = Path("."), name: str = "leaf.json") -> dict:
         err("not an object")
         return out
     out["verdict"] = v
-    if extra := set(v) - {"ref", "kind", "boxes_sha256", "pictures", "captions", "notes"}:
+    if extra := set(v) - {"ref", "kind", "boxes_sha256", "folio", "pictures", "captions",
+                         "notes"}:
         err(f"unknown field(s): {', '.join(sorted(extra))}")
     if v.get("ref") != ref:
         err(f"names {v.get('ref')!r}")
     if v.get("kind") not in KINDS:
         err(f"kind must be one of {', '.join(KINDS)}, not {v.get('kind')!r}")
+    if v.get("folio") and folios.key(v["folio"]) is None:
+        err(f"folio is the page number the leaf prints, 90 or VI, not {v['folio']!r}")
     if v.get("boxes_sha256") != boxes_sha(ref, root):
         err("stale: `boxes_sha256` is not the digest of the boxes mz/fig/ holds now")
         return out
@@ -431,6 +434,34 @@ def answer_kind(refs: list[str], kind: str, root: Path = Path("."),
     return [{"ref": r, "was": was.get(r, ""), "now": "text", "dropped": 0} for r in refs]
 
 
+def answer_folio(ref: str, n: str, printed: bool, root: Path = Path("."),
+                 commit: bool = False) -> dict:
+    """The editor's word on a leaf's page number, `""` that it has none on file. Refused for
+    a leaf something else already numbers: a number has one home."""
+    ref = norm_ref(ref)
+    was = folios.recorded(root).get(ref)
+    if n and folios.key(n) is None:
+        raise ValueError(f"{n!r} is no page number: 90, or VI")
+    if n and (other := numbered(ref, root)):
+        raise ValueError(f"{ref} is numbered already: {other}")
+    if commit:
+        folios.record(ref, n, printed, root)
+    return {"ref": ref, "was": folios.shown(was.n) if was else "",
+            "now": folios.shown(folios.key(n) or "") if n else "none",
+            "printed": printed if n else ""}
+
+
+def numbered(ref: str, root: Path) -> str:
+    """The number the page itself, or a printed list's store, gives this leaf; or ""."""
+    from . import apparatus
+    from .state import _tei_facts
+    facts = _tei_facts(Path(root) / "tei" / f"{stem_for(ref, root)}.xml") or {}
+    if facts.get("n"):
+        return facts["n"]
+    return next((n for run in apparatus.load_runs(root) for r, n in apparatus.printed_folios(
+        apparatus.store_for(run, root)["source"]).items() if r == ref), "")
+
+
 def answer(ref: str, item: str, root: Path = Path("."), box: list[int] | None = None,
            lines: list[str] | None = None, turn: int | None = None, gone: bool = False,
            commit: bool = False, redo: bool = True) -> dict:
@@ -578,6 +609,10 @@ def accept(ref: str, root: Path = Path("."), commit: bool = False) -> dict:
         return row
     if own != kind:
         zmod.set_agents_kinds({ref: "" if kind == "text" else kind}, root)
+    # A page of text says its own number, off its running title.
+    out_of_text = row["kind"] != "text" and not numbered(ref, root)
+    folios.record(ref, rec["verdict"].get("folio") if out_of_text else None, True, root,
+                  folios.AGENTS)
     was, new = drawn(ref, root), not F.accepted(ref, root)
     if _lay(ref, root, rec, blocks) or new:
         row["read off the old picture"] = redraw(ref, root, was)

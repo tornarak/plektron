@@ -129,6 +129,11 @@ class Box(BaseModel):
     turn: int | None = None
 
 
+class Number(BaseModel):
+    n: str
+    printed: bool = True
+
+
 class Dismissed(BaseModel):
     picture: bool
     box: list[int]
@@ -145,6 +150,7 @@ class Save(BaseModel):
     dismissed: list[Dismissed] = Field(default_factory=list)
     notes: bool = False
     fig_exempt: dict[str, str] = Field(default_factory=dict)
+    folio: Number | None = None
     sure: bool = False
 
 

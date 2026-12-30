@@ -784,6 +784,10 @@ Every reader of a *page's* text goes through `text_source`; every *corpus* count
 `fig_source` for its figures: `figures.page_zones`, `page_alto` and `page_refs` read
 through it, and `figures.zones` never does.
 
+**`folios.py`** — a page number: how one is looked up (`key`), and the numbers of leaves that
+are not text, which nothing else records (`recorded`, `record`). `apparatus.folio_index`
+joins them to the page's own.
+
 **`leaves.py`** — what is on each leaf, before anything is read: the leaf pass's grid,
 the gate on its verdicts, and what takes one into `llm/fig/` (`accept`). A reader's boxes and
 captions stand at once; its *kind* takes a second witness (`agents_say`). `asked` is what is

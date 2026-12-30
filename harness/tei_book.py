@@ -43,6 +43,7 @@ from . import (
     entities,
     figrefs,
     figures,
+    folios,
     geo,
     pictures,
     targets,
@@ -460,6 +461,7 @@ class _Pages:
         self.site = origin(root) + site_base(root)
         self.plates = {h["ref"]: n for n, h in self.to.by_plate.items()}
         self.source = lambda ref: tei_html.page_source(ref, root)[0]
+        self.folios = folios.recorded(root)
         self.kinds = {r: k for r, k in load_splits(root).items() if k in LEAF_KINDS}
         self.lang = ""
         self.last_note = None
@@ -560,6 +562,8 @@ class _Pages:
         from .generate import captions_marked
         kind = self.kinds.get(ref, "")
         pb = _make("pb", id=targets.leaf_id(ref), type=kind)
+        if (said := self.folios.get(ref)) and said.printed:
+            pb.set("n", folios.shown(said.n))
         if not kind:
             return Leaf(ref, [pb, _make("gap", reason="not transcribed", unit="page")])
         figs = figures.in_printed_order(list(self.to.figures_on(ref)))

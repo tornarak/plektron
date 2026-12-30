@@ -33,5 +33,7 @@ body:has(#leaves) #bar{position:sticky;height:auto;padding:6px 12px;gap:6px 12px
 .ask p{margin:0 0 5px;overflow-wrap:anywhere}
 .ask button{margin-right:6px}
 .none{margin:0;color:var(--dim)}
+#folio{display:flex;gap:10px;align-items:center}
+#folio input[size]{width:5em}
 #wrong .iss{padding:6px 8px;margin-top:6px;border-top:0}
 #wrong button{margin-left:8px}

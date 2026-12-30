@@ -182,10 +182,13 @@ class Targets:
         return (plate_id(n) if kind == "plate" else figure_id(got["pairs"][0])), ""
 
 
-def at_folio(index: dict, n: int) -> list[dict]:
+def at_folio(index: dict, n: int | str) -> list[dict]:
     """The folio index's witnesses for page `n` at the strongest rank it has there. More
-    than one is two leaves with equal claim."""
+    than one is two leaves with equal claim. Of a roman number, every leaf that has it: two
+    parts of the front matter may each count their own."""
     hits = index.get(n) or []
+    if isinstance(n, str):
+        return hits
     return [w for w in hits if w["witness"] == hits[0]["witness"]]
 
 

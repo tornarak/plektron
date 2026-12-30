@@ -99,13 +99,17 @@ def register(cli):
 
     p = action(g, "answer", run_answer, section="The editor's",
                help="the editor's word on one thing: what leaves are (--kind), that a leaf "
-               "has no picture (--no-pictures), or one picture or caption by its number "
-               "(--item), the rest of the leaf left as it was. With none of the three it "
+               "has no picture (--no-pictures), its page number (--folio), or one picture or caption by its number "
+               "(--item), the rest of the leaf left as it was. With none of these it "
                "lists the leaf's pictures and captions with their numbers. With --item and nothing else, it is right as it stands. Report by "
                "default")
     refs_arg(p, extra="; more than one only with --kind")
     opt(p, "--kind", type=click.Choice(leaves.KINDS), help="what these leaves are")
     opt(p, "--no-pictures", is_flag=True, help="there is no picture on this leaf")
+    opt(p, "--folio", metavar="N", help="the page number of a leaf that is not text, 90 or "
+        "VI; `none` takes it out. A page of text says its own")
+    opt(p, "--unprinted", is_flag=True, help="with --folio: the leaf counts in the numbering "
+        "and does not print its number")
     opt(p, "--item", metavar="N", help="a picture's or caption's number; `+picture` or "
         "`+caption` for one nobody boxed; `notes`, the reader's notes are dealt with")
     opt(p, "--box", metavar="X0,Y0,X1,Y1", help="where it is, in page pixels")
@@ -397,20 +401,29 @@ def run_doubts(a) -> int:
 def run_answer(a) -> int:
     from ..refs import norm_ref
     said = [n for n, v in (("--kind", a.kind), ("--no-pictures", a.no_pictures),
-                           ("--item", a.item)) if v]
+                           ("--folio", a.folio), ("--item", a.item)) if v]
     if len(said) > 1:
-        raise click.UsageError("say one thing: --kind, --no-pictures or --item")
+        raise click.UsageError("say one thing: --kind, --no-pictures, --folio or --item")
     if (a.box or a.text or a.turn is not None or a.gone) and not a.item:
         raise click.UsageError("--box, --text, --turn and --gone say what --item is")
+    if a.unprinted and not a.folio:
+        raise click.UsageError("--unprinted says how --folio stands")
     refs = page_refs(a)
     if len(refs) > 1 and not a.kind:
         raise click.UsageError("one leaf at a time, but for --kind")
     if not said:
         if a.commit:
-            raise click.UsageError("--commit what? Say --kind, --no-pictures or --item")
+            raise click.UsageError("--commit what? Say --kind, --no-pictures, --folio or --item")
         out(a, [_item(refs[0], b) for b in leaves.items(refs[0], a.root)], "items")
     elif a.kind:
         out(a, leaves.answer_kind(refs, a.kind, a.root, a.commit), "answer")
+    elif a.folio:
+        try:
+            said = leaves.answer_folio(refs[0], "" if a.folio == "none" else a.folio,
+                                       not a.unprinted, a.root, a.commit)
+        except ValueError as e:
+            raise click.ClickException(str(e)) from None
+        out(a, [said], "answer")
     elif a.no_pictures:
         ref = norm_ref(refs[0])
         off = leaves.save(ref, [], a.root) if a.commit else ""

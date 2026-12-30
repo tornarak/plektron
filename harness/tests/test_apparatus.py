@@ -444,3 +444,55 @@ def test_an_entry_outside_every_run_is_kept_and_renders_nowhere(book: Path):
     assert not [e for e in A.check(book)["errors"]
                 if e["rule"] in ("span-disagreement", "unwitnessed-leaf")]
     assert A.entries_for("3-146", book) == []
+
+
+# --- numbers of leaves that are not text (`folios.py`) --------------------------------
+
+def test_a_page_number_is_looked_up_however_it_is_written():
+    from harness import folios
+    assert [folios.key(v) for v in (28, "28", "VI", "[vi]", " xii ")] == [28, 28, "vi", "vi", "xii"]
+    assert [folios.key(v) for v in (None, "", 0, "0", "iiii", "vx", "p. 3", "٣")] == [None] * 8
+    assert [folios.value(folios.key(folios.roman(n))) for n in range(1, 60)] == [*range(1, 60)]
+
+
+def test_the_missing_numbers_are_listed_from_the_first_on_file():
+    from harness import folios
+    assert folios.missing([1, 2, 5, 7, "v", "vii"]) == ["vi", 3, 4, 6]
+    assert folios.spans(["vi", 3, 4, 6]) == "VI, 3–4, 6"
+    assert folios.missing([]) == []
+
+
+def test_a_leaf_that_is_not_text_is_found_by_the_number_recorded_for_it(tmp_path):
+    from harness import apparatus, folios
+    folios.record("1-005", "90", True, tmp_path)
+    folios.record("1-006", "vi", False, tmp_path, folios.AGENTS)
+    index = apparatus.folio_index(tmp_path)
+    assert index[90] == [{"ref": "1-005", "witness": "leaf"}]
+    assert index["vi"] == [{"ref": "1-006", "witness": "leaf"}]
+    assert apparatus.locate(tmp_path, folio="vi")["ref"] == "1-006"
+    assert folios.recorded(tmp_path)["1-006"] == ("vi", False, "#llm")
+    folios.record("1-005", None, True, tmp_path)
+    assert 90 not in apparatus.folio_index(tmp_path)
+
+
+def test_the_editors_number_stands_before_an_agents(tmp_path):
+    from harness import folios
+    folios.record("1-005", "91", True, tmp_path, folios.AGENTS)
+    folios.record("1-005", "90", True, tmp_path)
+    assert folios.recorded(tmp_path)["1-005"] == (90, True, "#gt")
+
+
+def test_two_leaves_may_share_a_roman_number_only_in_two_parts_of_the_book(tmp_path):
+    from harness import apparatus
+    top = [{"ref": "1-005", "witness": "leaf"}, {"ref": "1-009", "witness": "leaf"}]
+    parts = [{"id": "foreword", "refs": ["1-005"]}, {"id": "introduction", "refs": ["1-009"]}]
+    assert not apparatus.collides("vi", top, tmp_path, parts)
+    assert apparatus.collides("vi", top, tmp_path, [{"id": "one", "refs": ["1-005", "1-009"]}])
+    assert apparatus.collides(6, top, tmp_path, parts)
+
+
+def test_a_roman_number_two_parts_have_offers_both(tmp_path):
+    from harness import apparatus
+    index = {"vi": [{"ref": "1-005", "witness": "tei"}, {"ref": "1-009", "witness": "leaf"}]}
+    got = apparatus.locate(tmp_path, folio="vi", index=index, among=[])
+    assert [c["ref"] for c in got["candidates"]] == ["1-005", "1-009"]

@@ -69,6 +69,7 @@ def _facts_of(tei_path: Path, _mtime: int, _size: int) -> dict | None:
     n = pb.get("n")
     return {
         "folio": int(n) if n is not None and n.isdigit() else None,
+        "n": n,
         "folio_raw": n,
         "milestones": [ms.get("n") for ms in tree.iter(f"{{{TEI_NS}}}milestone")
                        if ms.get("n")],
@@ -393,8 +394,9 @@ def toc_starts(toc: list[dict], folio: int | None) -> list[dict]:
                   key=lambda e: (e.get("level") or 0, e.get("id") or ""))
 
 
-def toc_containing(toc: list[dict], folio: int | None) -> list[str]:
-    """The ToC ids open at a printed folio, shallowest first. `[]` for None.
+def toc_containing(toc: list[dict], folio: int | str | None) -> list[str]:
+    """The ToC ids open at a printed folio, shallowest first. `[]` for None, and for a roman
+    one: the Contents counts in arabic.
 
     **This witness is the printed Contents and nothing else.** `page_start` is monotonic
     down the list, so this folds the entries that start at or before the folio, as
@@ -408,7 +410,7 @@ def toc_containing(toc: list[dict], folio: int | None) -> list[str]:
     Level 0 is folded as level 1: left at its own level, the front matter's Alphabet
     would stay open under every chapter that follows it.
     """
-    if folio is None:
+    if not isinstance(folio, int):
         return []
     open_h: dict[int, str] = {}
     for e in toc:

@@ -22,6 +22,7 @@ from .. import (
     chapters,
     entities,
     figures,
+    folios,
     geo,
     lookup,
     pictures,
@@ -353,9 +354,9 @@ def _folio_index(root: str, _key: bytes) -> dict:
 
 
 def folio_index(root: Path) -> dict:
-    """The folio witnesses, keyed on all three witnesses' stores."""
+    """The folio witnesses, keyed on every witness's store."""
     return _folio_index(str(root), stamp(
-        _tei_files(root) + _gt_ocr_files(root) + _runs_files(root)))
+        _tei_files(root) + _gt_ocr_files(root) + _runs_files(root) + folios.files(root)))
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -380,7 +381,7 @@ def served_folios(root: Path) -> dict:
     """
     return _served_folios(str(root), stamp(
         _readable_files(root) + _gt_ocr_files(root) + _runs_files(root)
-        + _split_files(root)))
+        + _split_files(root) + folios.files(root)))
 
 
 @lru_cache(maxsize=MAXSIZE)

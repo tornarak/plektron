@@ -87,7 +87,7 @@ must swap whole.
 A page file is `<stem>-PP-NNN.*`: one kebab-case stem per text (`chukchi`,
 `chukchi-mythology`, `koryak`), declared in `project.json`. NNN is a *scan
 index*, not a printed folio. Part 1 runs 001–362, part 2 001–268, part 3
-001–202; the printed folio runs continuously 1–732 across the volume, with
+001–202; the printed folio runs continuously 1–733 across the volume, with
 plates and front matter unpaginated. **Neither is derivable from the other**, so
 a bare page number names no page and the harness rejects one. The folio is known
 only where a transcribed page recorded one, and propagates via the seam ledger

@@ -22,6 +22,11 @@
 <div id='panel'>
 <h4>this leaf is</h4>
 <div id='kinds'>{% for k in kinds %}<button class='kind' data-kind='{{ k.kind }}'>{{ k.kind }}<kbd>{{ k.key }}</kbd></button>{% endfor %}</div>
+<h4>page number</h4>
+<div id='folio'><input id='folio-n' size='6' value='{{ st.folio.n }}' aria-label='page number'
+{%- if st.folio.known %} disabled title='the page, or its printed list, has it on file already'{% endif %}>
+<label><input type='checkbox' id='folio-off'{% if not st.folio.printed %} checked{% endif
+%}{% if st.folio.known %} disabled{% endif %}> not printed on it</label></div>
 <div id='wrong'></div>
 <div id='asked'></div>
 <h4>pictures and captions</h4>
