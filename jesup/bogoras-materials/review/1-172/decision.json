@@ -1,7 +1,7 @@
 {
  "ref": "1-172",
  "proposal": "review/1-172/proposal.json",
- "saved_at": "2026-11-21T06:34:57-0500",
+ "saved_at": "2026-12-30T10:31:31-0500",
  "lines": {
   "2": {
    "text": "3 (стр. 4). ва́ыркар «маховая сажень» есть единственная мѣра протя-",
@@ -20,9 +20,9 @@
    "edited": true
   },
   "16": {
-   "text": "7 (стр. 30). тенте́нђѵну ныпыlыlэ́тӄін вэ́эм «по льду сбѣгаетъ потокъ».",
-   "edited": false,
-   "note": "fine"
+   "text": "7 (стр. 30). тепте́нђѵпу ныпыlыlэ́тӄін вэ́эм «по льду сбѣгаетъ потокъ».",
+   "edited": true,
+   "note": "A worn п or н, settled by the dictionaries of 1937 and 1957 at the editor’s word, 2026-12-30."
   },
   "23": {
    "text": "Ја́јваlӄај-lѵ́мӈыl.",
@@ -30,10 +30,12 @@
    "note": "fine"
   },
   "11": {
-   "text": "чаетъ перехватъ ступни, также особый скре́бокъ, которымъ охотникъ за тюленями"
+   "text": "чаетъ перехватъ ступни, также особый скре́бокъ, которымъ охотникъ за тюленями",
+   "edited": true
   },
   "25": {
    "text": "Въ женскомъ произношеніи. Въ мужскомъ произношеніи.",
+   "edited": false,
    "note": "the column heads over the two pronunciations; the line was in the DiscardZone band of the untranscribed native text until the editor gave it a band of its own (2026-12-25)"
   }
  }

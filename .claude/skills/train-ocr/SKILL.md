@@ -72,7 +72,9 @@ part. Look at each on the scan. Over the *Materials* (2026-12-30) it listed 1,66
 - **Eight were Russian**: a printed stress, and the hyphen at the foot of a page.
 - **An `ө` it reads as `о` may be one with its bar worn off**: at 4x a trace of the bar is left,
   and three such were the model's mistake.
-- `п` for `н` in a native word shows nothing by itself: 46 were left unlooked at.
+- **`п` for `н` in a native word**: 48 were looked at and five were wrong. Where the bar is worn
+  off, the dictionaries of 1937 and 1957 (`scratch/chukchi/*-md/entries/`) say which it is, by the
+  word, its root or its ending, the scan having the last word on a bar that is there.
 
 A corrected native word leaves its rulings and its paragraph's English behind: move the rows to
 the new spelling, withdraw the old, and refile the English (`ruling check`,
