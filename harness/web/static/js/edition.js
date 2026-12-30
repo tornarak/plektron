@@ -332,7 +332,8 @@ return {show(name) {
   /* The map's own tree, where a preview would cover the map the hover is already
      lighting; and a `map` link, whose answer is the pane and which has no fragment. */
   function unpreviewed(a) {
-    return !!a.closest('.map-tree') || a.classList.contains('mapref');
+    /* Nor in the modal, which is above whatever would float. */
+    return !!a.closest('.map-tree, #modal') || a.classList.contains('mapref');
   }
 
   /* `link` is the one the pointer is asking about, `owner` the one the box on
@@ -671,6 +672,7 @@ const openEntity = (ref, href) =>
    pane and this one the stack, and neither reaches into the other's DOM. `figureCard` is
    for the preview section above, which looks it up at hover time. */
 window.EDITION = {openEntity: (ref, href) => openEntity(ref, href),
+                  openCard: href => openModal(window.CARDS.partialOf(href), href),
                   figureCard: (p, l, c) => figureCard(p, l, c)};
 
 /* A recording, played where it is cited: the one outbound address the stack holds. The
@@ -1073,7 +1075,7 @@ document.addEventListener('click', ev => {
   }
   /* `data-modal` is a fragment to show over the page. */
   const modalLink = ev.target.closest('a[data-modal]');
-  if (modalLink) { ev.preventDefault(); openModal(modalLink); return; }
+  if (modalLink) { ev.preventDefault(); openModal(modalLink.dataset.modal, modalLink.href); return; }
   /* A picture on the page. Bound to its `a.pic` and not the <figure>, so a click on the
      caption selects text. The href is the original, which a modified click opens. */
   const pic = ev.target.closest('a.pic')?.querySelector('img:last-child');
@@ -1083,33 +1085,55 @@ document.addEventListener('click', ev => {
   }
 });
 
-/* One `<dialog>`, for whatever a `data-modal` link names. A fragment that will not load
-   sends the reader to the link's own page, which says the same thing. */
-let modal = null;
-async function openModal(link) {
+/* One `<dialog>`, for whatever a `data-modal` link names and for a card the omnibar opens. A
+   fragment that will not load sends the reader to its own page, which says the same thing.
+   `trail` is the cards gone through in it, the last the one shown. */
+let modal = null, trail = [];
+async function openModal(src, href, on = []) {
   let html;
   try {
-    const r = await fetch(link.dataset.modal);
+    const r = await fetch(src);
     if (!r.ok) throw new Error(r.status);
     html = await r.text();
   } catch {
-    window.location = link.href;
+    window.location = href;
     return;
   }
   if (!modal) {
     modal = document.createElement('dialog');
     modal.id = 'modal';
-    modal.innerHTML = `<button class="modal-close" title="close (Esc)"
-      aria-label="close">×</button><div class="modal-body"></div>`;
+    modal.innerHTML = `<div class="modal-tools"><button class="modal-back" title="the card before"
+      aria-label="back">←</button><a class="modal-page">open its page</a><button class="modal-close"
+      title="close (Esc)" aria-label="close">×</button></div><div class="modal-body body" tabindex="-1"></div>`;
     /* The dialog has no padding of its own, so a click whose target is the dialog
        itself landed on the backdrop. */
     modal.addEventListener('click', ev => {
-      if (ev.target === modal || ev.target.closest('.modal-close')) modal.close();
+      if (ev.target === modal || ev.target.closest('.modal-close')) return modal.close();
+      if (ev.target.closest('.modal-back')) {
+        const [src, href] = trail.at(-2);
+        return openModal(src, href, trail.slice(0, -2));
+      }
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      /* Another card opens in the window's own place. Whatever else a link or a picture in it
+         does, it does on the page, which the window would be in front of. */
+      const a = ev.target.closest('a, [data-scan]');
+      if (!a || !trail.length) return;
+      if (a.matches('a.ent, a.lex')) {
+        ev.preventDefault(); ev.stopPropagation();
+        openModal(window.CARDS.partialOf(a.href), a.href, trail);
+      } else if (!a.matches('.out')) modal.close();
     });
     document.body.append(modal);
   }
   modal.querySelector('.modal-body').innerHTML = html;
-  modal.showModal();
+  const card = src === window.CARDS.partialOf(href);      // the Key is a page of the book
+  trail = card ? [...on, [src, href]] : [];
+  modal.querySelector('.modal-back').hidden = trail.length < 2;
+  modal.querySelector('.modal-page').hidden = !card;
+  modal.querySelector('.modal-page').href = href;
+  modal.classList.toggle('one-card', card);
+  if (!modal.open) modal.showModal();
+  modal.querySelector('.modal-body').focus();          // to read, and not on its first button
   modal.scrollTop = 0;
 }
 
@@ -1123,7 +1147,9 @@ OMNI?.addEventListener('click', omnibar);
 document.addEventListener('keydown', ev => {
     const asked = ev.key == '/' ? !ev.ctrlKey && !ev.altKey && !ev.metaKey
       : ev.key.toLowerCase() == 'k' && (ev.ctrlKey || ev.metaKey) && !ev.altKey && !ev.shiftKey;
-    if (!asked || !OMNI || typing(ev) || lightboxOpen() || document.querySelector('dialog[open]')) return;
+    if (!asked || !OMNI || typing(ev) || lightboxOpen()) return;
+    modal?.close();                          // from a card to the next
+    if (document.querySelector('dialog[open]')) return;
     ev.preventDefault();
     omnibar();
 });

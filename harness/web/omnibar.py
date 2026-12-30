@@ -63,6 +63,40 @@ def _title(e: dict) -> str:
     return e.get("title_en") or e.get("title") or ""
 
 
+def _passages(root: Path) -> list[dict]:
+    return search.passages(root) if _keeps(root) else search._gathered(root)
+
+
+def opens(root: Path) -> dict[str, str]:
+    """`{ref: how the leaf begins}`: its first words, after `…` where they go on from the page
+    before; of a leaf of pictures the first caption; of a translated page the English."""
+    top: dict[str, tuple[tuple[bool, int], str]] = {}
+    for p in _passages(root):
+        n = 0
+        for i, (ref, line, _rank, count) in enumerate(p["at"]):
+            # A caption's line is its picture's box, and says less than the text does.
+            at = (False, line) if isinstance(line, int) else (True, i)
+            if ref not in top or at < top[ref][0]:
+                here = sum(c for r, _, _, c in p["at"][i:] if r == ref)
+                said = " ".join(p["words"][n:n + min(here, SAID)])
+                top[ref] = at, ("…" if i and at[0] is False else "") + said
+            n += count
+    out = {ref: _cut(said) for ref, (_, said) in top.items()}
+    for doc in _translated(root):
+        prose = [u for u in doc["units"] if u.get("en")]
+        first = next((u for u in prose if u.get("kind") not in ("footnote", "commentary")),
+                     prose[0] if prose else None)
+        if first:
+            out[doc["ref"]] = _cut(_english(first["en"]))
+    return out
+
+
+def _translated(root: Path) -> list[dict]:
+    """The pages that have English, as the store has them."""
+    docs = [json.loads(p.read_text(encoding="utf-8")) for p in stores._translation_files(root)]
+    return [d for d in docs if d.get("ref") and d.get("units")]
+
+
 def places(root: Path) -> list[list[str]]:
     """Every place in the book a reader may ask for by name or number."""
     names, runs = stores.page_names_of(root), stores.runs(root)
@@ -72,15 +106,20 @@ def places(root: Path) -> list[list[str]]:
         if url:
             rows.append([kind, said, note, url, found_by(said, *by)])
 
-    # The pages, by number; a plate by its own.
+    # The pages, by number; a plate by its own; and every one by its scan, which is all that
+    # tells one cover or blank from another.
     held = {ref: run for run in reversed(runs) for ref in run["refs"]}
+    begins = opens(root)
+    also = lambda ref, said: " · ".join(s for s in (said, begins.get(ref, "")) if s)
     for ref, n in names.items():
         run = held.get(ref)
         if n.n:
-            row("page", n.said, _title(run) if run else "", n.url, n.n)
+            row("page", n.said, also(ref, _title(run) if run else ""), n.url, n.n, ref)
         elif n.said.startswith("Plate "):
             plate, _, facing = n.said.partition(", ")
-            row("plate", plate, facing, n.url, plate.removeprefix("Plate "))
+            row("plate", plate, also(ref, facing), n.url, plate.removeprefix("Plate "), ref)
+        elif not run or n.said != _title(run):      # the map, which is a page of the book below
+            row("leaf", n.said, begins.get(ref, ""), n.url, ref)
 
     # The Contents: what is read as one page, what holds several, and the sections of one.
     at, level = stores.heading_urls(root), chapters.level(root)
@@ -117,7 +156,8 @@ def places(root: Path) -> list[list[str]]:
     for r in runs:                      # the lists and the texts nothing in the Contents opens
         if not r.get("toc_id"):
             row("page of the book", "Contents" if r.get("kind") == "toc" else _title(r), "",
-                apparatus.run_url(r), r.get("title") or "")
+                apparatus.run_url(r), r.get("title") or "",
+                *(ref for ref in r["refs"] if not names[ref].n and names[ref].said == _title(r)))
     fixed = [("Encyclopedia", "/entities"), ("Lexicon", "/lexicon"), ("Atlas", "/atlas"),
              ("Notices and supplements", "/annotations")]
     if (Path(root) / informants.PATH).exists():
@@ -153,7 +193,7 @@ def words(root: Path) -> dict[str, list]:
     named = stores.page_names_of(root)
     pages = {ref: i for i, ref in enumerate(r for r, n in named.items() if n.url)}
     found: list[tuple[str, str, list[int]]] = []
-    for p in search.passages(root) if _keeps(root) else search._gathered(root):
+    for p in _passages(root):
         text, at, on = "", [], ""
         n = 0
         for ref, _line, _rank, count in p["at"]:
@@ -164,11 +204,10 @@ def words(root: Path) -> dict[str, list]:
             n += count
         if -1 not in at[1::2]:
             found.append((p["at"][0][0], text.rstrip(), at))
-    for path in stores._translation_files(root):
-        doc = json.loads(path.read_text(encoding="utf-8"))
-        ref = doc.get("ref")
+    for doc in _translated(root):
+        ref = doc["ref"]
         if ref in pages:
-            found += [(ref, said, [0, pages[ref]]) for u in doc.get("units") or []
+            found += [(ref, said, [0, pages[ref]]) for u in doc["units"]
                       if (said := _english(u.get("en") or ""))]
     found.sort(key=lambda f: parse_ref(f[0]))
     return {"pages": [[named[r].said, named[r].url] for r in pages],
@@ -189,6 +228,11 @@ class Packed(NamedTuple):
     small: bytes
 
 
+#: This code as it was started with, not as the file now is: a server left running while it is
+#: changed would keep what the old makes under the new one's name.
+_CODE = hashlib.blake2b(Path(__file__).read_bytes(), digest_size=8).digest()
+
+
 def _keeps(root: Path) -> bool:
     """Has this tree a place for what is derived? One is not made for it: a new folder in a
     text is a change to it, and its site would be built again."""
@@ -196,11 +240,11 @@ def _keeps(root: Path) -> bool:
 
 
 def _key(root: Path) -> str:
-    """The stores the places are made of beyond what `text.glance` tells, and this code, which
+    """The stores the files are made of beyond what `text.glance` tells, and this code, which
     `kept` does not watch."""
     files = [*stores._runs_files(root), *stores._annotation_files(root),
-             *stores._translation_files(root), Path(__file__)]
-    return (stores.stamp(files) + stores._entity_key(root)
+             *stores._translation_files(root)]
+    return (_CODE + stores.stamp(files) + stores._entity_key(root)
             + stores._meanings_key(root)).hex()
 
 

@@ -36,6 +36,13 @@ def test_a_page_is_there_by_its_number_and_a_list_by_its_name(rows):
     assert _of(rows, "page of the edition")["Lexicon"][3] == "/lexicon"
 
 
+def test_every_leaf_is_there_by_its_scan(rows):
+    """A cover or a blank has no other number."""
+    by = {code: r for r in rows for code in r[4].split("\n") if code.startswith("1-0")}
+    assert by["1-020"][1] == "p. 90"
+    assert by["1-013"][0] == "leaf" and by["1-013"][3] == "/page/1-013"
+
+
 def test_what_the_text_does_not_open_is_no_place(rows):
     """Chapter II is in the Contents, and no page here has its heading."""
     assert "II. Trade" not in _of(rows, "chapter")
@@ -95,7 +102,9 @@ def _js(tmp_path: Path, said: str, **given):
     return json.loads(r.stdout)
 
 
-ROWS = [["page", "p. 28", "I. Names", "/a", "28"], ["page", "p. 128", "V. Dogs", "/b", "128"],
+ROWS = [["page", "p. 28", "I. Names", "/a", "28\n1-048"],
+        ["page", "p. 128", "V. Dogs", "/b", "128\n1-169"],
+        ["leaf", "blank after p. 28", "", "/l", "1-050"], ["plate", "Plate I", "facing p. 29", "/m", "i\n1-049"],
         ["figure", "Fig. 28", "p. 110 · Groin-Protector", "/c", "28"],
         ["figure", "Fig. 280", "p. 610", "/d", "280"],
         ["chapter", "XII. Religious Ideas", "", "/e", "xii\n12\nreligious ideas"],
@@ -113,7 +122,8 @@ ROWS = [["page", "p. 28", "I. Names", "/a", "28"], ["page", "p. 128", "V. Dogs",
     ("xii", ["Plate XII", "XII. Religious Ideas", "XIII. Charms"]),
     ("tannin", ["Taˊn˙ñɪn", "Koryak"]), ("Taˊn", ["Taˊn˙ñɪn", "Koryak"]),
     ("reindeer", ["Reindeer Chukchi", "Lichenes"]), ("ideas rel", ["XII. Religious Ideas"]),
-    ("nothing here", [])])
+    ("1-04", ["p. 28", "Plate I"]), ("1-050", ["blank after p. 28"]), ("scan 1-169", ["p. 128"]),
+    ("2-", []), ("blank", ["blank after p. 28"]), ("nothing here", [])])
 def test_what_is_typed_finds(tmp_path: Path, typed: str, found: list[str]):
     assert _js(tmp_path, "search(ROWS, typed).map(r => r[1])", ROWS=ROWS, typed=typed) == found
 
@@ -150,3 +160,36 @@ def test_a_translated_books_english_is_searched_without_its_marks(book: Path):
     got = omnibar.words(book)
     (text, at), = [t for t in got["text"] if "Anyui" in t[0]]
     assert text == "At the Anyui fair. Then." and got["pages"][at[1]][1] == "/page/1-020"
+
+
+def test_a_page_says_how_it_begins(tmp_path: Path, monkeypatch):
+    """The text before a caption, and `…` where it goes on from the page before."""
+    monkeypatch.setattr(omnibar, "_passages", lambda root: [
+        {"words": "The herd ran on over the ice".split(),
+         "at": [["1-001", 9, "gt", 4], ["1-002", 3, "gt", 3]]},
+        {"words": "A new paragraph.".split(), "at": [["1-002", 7, "gt", 3]]},
+        {"words": "Fig. 1. Sledge.".split(), "at": [["1-002", "fig:002", "gt", 3]]},
+        {"words": "Fig. 2. Dog.".split(), "at": [["1-003", "fig:002", "gt", 3]]}])
+    assert omnibar.opens(tmp_path) == {
+        "1-001": "The herd ran on", "1-002": "…over the ice", "1-003": "Fig. 2. Dog."}
+
+
+def test_a_translated_page_begins_in_english(book: Path):
+    _write(book, "edition/translations/chukchi-1-020.json", json.dumps({
+        "ref": "1-020", "resp": "#llm", "units": [
+            {"src": "n", "kind": "footnote", "en": "A note."},
+            {"src": "a", "kind": "p", "en": "At the {{Анюйская|Anyui}} fair."}]}))
+    assert omnibar.opens(book)["1-020"] == "At the Anyui fair."
+
+
+def test_every_card_the_bar_opens_is_on_a_published_site(book: Path, tmp_path_factory):
+    """It fetches a card's fragment, which a host has only where the build wrote it."""
+    from harness.tests.test_entities import entry
+    from harness.web.build import build
+    entry(book, "place:anadyr", canonical="Anadyr", aliases=[("Anadyr", True)])
+    out = tmp_path_factory.mktemp("site") / "site"
+    build(book, out)
+    cards = [r[3] for r in json.loads((out / "places.json").read_text())
+             if r[3].startswith(("/entity/", "/lexicon/"))]
+    assert "/entity/place/anadyr" in cards
+    assert [u for u in cards if not (out / "partial" / u[1:] / "index.html").is_file()] == []

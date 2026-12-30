@@ -22,7 +22,7 @@ const ASKS = [
 const FIRST = ['page', 'figure', 'plate', 'chapter', 'part', 'text'];
 const NUMBER = new Set(FIRST);
 const ORDER = ['chapter', 'part', 'text', 'page of the book', 'page of the edition', 'several meanings'];
-const LAST = ['section', 'figure', 'word', 'page', 'plate'];
+const LAST = ['section', 'figure', 'word', 'page', 'plate', 'leaf'];
 
 const HAVE = {};
 /* A file, from the browser's own store at once where it is there, and `fresh` called with a
@@ -71,7 +71,16 @@ function rank(row, tokens, whole, number) {
 }
 const place = (list, k) => { const i = list.indexOf(k); return i < 0 ? list.length : i; };
 
+/* A scan's own number, `1-048`, as far as it is typed; or null. */
+const scan = q => q.match(/^(?:scan\s+)?(\d-\d{0,3})$/i)?.[1] ?? null;
+const SCAN = /^\d-\d{3}$/;
+
 export function search(rows, typed) {
+  const code = scan(typed.trim());
+  if (code) return rows.flatMap(r => {
+    const own = r[4].split('\n').find(l => SCAN.test(l));
+    return own?.startsWith(code) ? [[own, [r[0], r[1], [`scan ${own}`, r[2]].filter(Boolean).join(' · '), r[3], r[4]]]] : [];
+  }).sort((a, b) => a[0] < b[0] ? -1 : 1).map(x => x[1]);
   let q = typed.trim(), kinds = null;
   for (const [re, ks] of ASKS) if (re.test(q)) { q = q.replace(re, ''); kinds = ks; break; }
   const whole = plain(q);
@@ -82,7 +91,7 @@ export function search(rows, typed) {
     if (kinds && !kinds.includes(row[0])) return;
     const [r, other] = rank(row, tokens, whole, number);
     // A number is asked for whole: 28 is not Fig. 280.
-    if (r === 9 || (digits && r > (NUMBER.has(row[0]) ? 1.5 : 3.5))) return;
+    if (r === 9 || (digits && r > (NUMBER.has(row[0]) || row[0] === 'leaf' ? 1.5 : 3.5))) return;
     const by = r === 0 ? place(FIRST, row[0]) : place(ORDER, row[0]) + (LAST.includes(row[0]) ? 10 + place(LAST, row[0]) : 0);
     // A row nothing else is said of says what it was found by: Koryak, for “tannin”.
     hits.push([r, by, row[1].length, i, other && !row[2] ? [row[0], row[1], `“${other}”`, row[3], row[4]] : row]);
@@ -150,12 +159,16 @@ function make() {
     if (ev.target === box) return box.close();
     const i = [...list.children].indexOf(ev.target.closest('li'));
     if (i < 0) return;
-    if (shown[i].act) { ev.preventDefault(); shown[i].act(); input.focus(); } else if (!newTab(ev)) box.close();
+    const held = ev.ctrlKey || ev.metaKey || ev.shiftKey;
+    if (shown[i].card && !held) { ev.preventDefault(); box.close(); shown[i].card(); }
+    else if (shown[i].act) { ev.preventDefault(); shown[i].act(); input.focus(); } else if (!newTab(ev)) box.close();
   });
 }
 
 /* On a page that opens its links in a new tab, so does the bar: what is typed there would go. */
 const apart = () => !!document.querySelector('base[target="_blank"]');
+/* An entry or a word is a card, shown over the page rather than gone to. */
+const CARD = /^\/(?:entity\/[^/]+|lexicon)\/[^/]+$/;
 const newTab = ev => ev.ctrlKey || ev.metaKey || ev.button === 1 || apart();
 
 function keys(ev) {
@@ -172,6 +185,7 @@ function keys(ev) {
     if (shown[at].act) return shown[at].act();
     const url = shown[at].href;
     box.close();
+    if (shown[at].card && !ev.ctrlKey && !ev.metaKey) return shown[at].card();
     if (newTab(ev)) window.open(url, '_blank');
     else location.href = url;
   }
@@ -195,7 +209,8 @@ function line(kind, said, about, to) {
   a.append(el('span', 'omni-said', said), said2, el('span', 'omni-kind', kind));
   li.append(a);
   list.append(li);
-  shown.push({href: a.href, act});
+  const card = !act && CARD.test(to.slice(conf.base.length)) && window.EDITION?.openCard;
+  shown.push({href: a.href, act, card: card && (() => card(a.href))});
 }
 const say = typed => () => { input.value = typed; at = 0; most = SHOWN; draw(); };
 
@@ -224,14 +239,12 @@ function draw(stay) {
   list.replaceChildren(); shown = [];
   if (words !== null) { drawWords(words); mark(); if (stay) list.scrollTop = was; return; }
   if (!rows) { note.textContent = 'fetching the list of places…'; return; }
-  const code = q.match(/^\d-\d{3}$/);        // a scan's own number
-  if (code) line('scan', q, '', `${conf.base}/page/${q}`);
-  const hits = code ? [] : search(rows, q);
+  const code = scan(q), hits = search(rows, q);
   for (const [kind, said, about, url] of hits.slice(0, SHOWN)) line(kind, said, about, conf.base + url);
   if (q && !code) line('search', `“${q}” in the text`, '', say(`“${q}”`));
-  note.textContent = !q ? 'p. 28 · fig 90 · ch 12 · a name · “words in the text”'
+  note.textContent = !q ? 'p. 28 · fig 90 · ch 12 · scan 1-048 · a name · “words in the text”'
     : hits.length > SHOWN ? `the first ${SHOWN} of ${hits.length}`
-    : hits.length || code ? '' : 'no place of that name';
+    : hits.length ? '' : code ? 'no scan of that number' : 'no place of that name';
   mark();
 }
 

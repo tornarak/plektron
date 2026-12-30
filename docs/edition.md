@@ -821,7 +821,8 @@ or not (`build._doors`). A number two pages have offers both.
 
 `/`, Ctrl-K or the field in the bar opens it over any page: type a page (`28`, `p 28`, `vi`), a
 chapter (`ch 12` or `xii`), a figure or plate, a tale by number, a section, an entry by any of
-its spellings, a word, or one of the edition's own pages. An exact number comes first, a page
+its spellings, a word, one of the edition's own pages, or a scan (`1-05`, as far as it is typed), which is all
+that tells one cover or blank from another. An exact number comes first, a page
 before a figure before a plate before a chapter; then names that begin with what was typed. A
 row found by another spelling says which. It takes plain letters for the notation and the
 Russian (`omnibar.found_by`).
@@ -842,6 +843,14 @@ that cannot goes to the page. The search page is still there, from the last row,
 
 **A picture says its size** (`stores.crop`), so a page does not grow as its pictures arrive and
 move what a link led to.
+
+**An entry or a word opens as its card, over the page** (`EDITION.openCard`, the window the Key
+opens in): the reader stays where they were. Another entry followed in it takes its place, with a
+way back; a page, a picture or the map closes it first, since it would stand in front. Ctrl-Enter,
+and *open its page*, go to the page itself; `/` goes back to the bar.
+
+**A page's row says how the page begins** (`omnibar.opens`): its first words, after `…` where they
+go on from the page before; a plate's caption; of a translated page the English.
 
 It does not open from a field somebody is typing in, nor over a scan. On a page that opens its
 links in a new tab, the issues page, so does it.

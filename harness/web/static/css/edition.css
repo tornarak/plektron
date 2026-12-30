@@ -813,7 +813,10 @@ button.speak:disabled { opacity:.4; cursor:not-allowed }
 .omni-kind { flex:none; font-size:.85rem; font-variant-caps:all-small-caps; letter-spacing:.05em }
 .omni-kind:empty { display:none }
 /* On a phone a line is shorter than what stands before the words found. */
-@media (max-width:600px) { .omni-about:has(mark) { white-space:normal } }
+@media (max-width:600px) {
+  .omni-about { white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2 }
+  .omni-about:has(mark) { -webkit-line-clamp:none }
+}
 .omni-note { margin:0; padding:.35rem .8rem; border-top:1px solid var(--rule); font-size:.85rem;
   color:var(--dim) }
 .omni-note:empty { display:none }
@@ -1130,10 +1133,17 @@ html.copying .leaf-at { display:none }
 #modal { width:min(60rem, calc(100vw - 2rem)); max-height:calc(100dvh - 3rem);
   padding:0; border:1px solid var(--fg); background:var(--bg);
   color:var(--fg) }
+#modal.one-card { width:min(46rem, calc(100vw - 2rem)); background:var(--card) }
+#modal.one-card .modal-tools { background:var(--card) }
+#modal .modal-body { outline:none }
+#modal .modal-body > :is(h1,h3,h4):first-child { margin-top:0 }
 #modal::backdrop { background:rgba(1,1,1,.4) }
-#modal .modal-close { position:sticky; top:.5rem; float:right; margin:.5rem .5rem 0 0;
-  font-size:1.1rem; line-height:1; padding:.2rem .45rem; cursor:pointer }
-#modal .modal-body { padding:.8rem 1.2rem 1.2rem }
+#modal .modal-tools { position:sticky; top:0; z-index:1; display:flex; gap:.6rem; align-items:center;
+  justify-content:flex-end; padding:.5rem .5rem 0; background:var(--bg); font-size:.85rem }
+#modal .modal-tools button { font-size:1.1rem; line-height:1; padding:.2rem .45rem; cursor:pointer }
+#modal .modal-back { margin-inline-end:auto }
+#modal .modal-tools [hidden] { display:none }
+#modal .modal-body { padding:.2rem 1.2rem 1.2rem }
 #modal .modal-body h3 { margin-top:0 }
 .outline .draft-tag { margin-left:.4rem }
 .outline .leaf-tag { margin-left:.4rem }
