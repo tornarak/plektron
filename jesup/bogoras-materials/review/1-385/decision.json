@@ -1,7 +1,7 @@
 {
  "ref": "1-385",
  "proposal": "review/1-385/proposal.json",
- "saved_at": "2026-12-08T15:37:31-0500",
+ "saved_at": "2026-12-30T09:30:11-0500",
  "lines": {
   "2": {
    "text": "На́рђынен-ӓ̂́ттwэт. Судно На́рђынен’а.",
@@ -27,8 +27,9 @@
    "note": "ditto"
   },
   "35": {
-   "text": "«судно» и wє́т̀һаў «слово».",
-   "edited": false
+   "text": "«судно» и wе́т̀һаў «слово».",
+   "edited": true,
+   "note": "Off the scan, 2026-12-30: the recognizer read it so and the editor agreed."
   }
  }
 }

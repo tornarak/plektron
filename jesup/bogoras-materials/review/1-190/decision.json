@@ -1,20 +1,21 @@
 {
  "ref": "1-190",
  "proposal": "review/1-190/proposal.json",
- "saved_at": "2026-12-28T19:42:33-0500",
+ "saved_at": "2026-12-30T09:29:48-0500",
  "lines": {
   "11": {
-   "text": "2 (стр. 4). ва́єӈӄач ӄӓну́р јє́јекык рыма́ђты «по эту сторону какъ-бы",
-   "edited": false
+   "text": "2 (стр. 4). ва́єӈӄач ӄӓну́р јє́јєкык рыма́ђты «по эту сторону какъ-бы",
+   "edited": true,
+   "note": "Off the scan, 2026-12-30: the recognizer read it so and the editor agreed."
   },
   "13": {
    "text": "ва́єӈӄач означаетъ нахожденіе ближе чего нибудь, а рыма́ђты — дальше чего",
    "edited": false
   },
   "16": {
-   "text": "наго предѣла; но јє́јекыђ рыма́ђты есть обыкновенный терминъ для обозначенія",
+   "text": "наго предѣла; но јє́јєкыђ рыма́ђты есть обыкновенный терминъ для обозначенія",
    "edited": true,
-   "note": "н with its bar worn away; п on this line keeps its top; seen on the scan at 4x; the editor, 2026-12-28"
+   "note": "Off the scan, 2026-12-30: the recognizer read it so and the editor agreed."
   },
   "20": {
    "text": "ностей о двухъ старушкахъ заговоровъ Ку́чӓ-ӈэ́ўт и Ра́ўчһа-ӈа́ўт или Ра́ўчһа",
@@ -39,9 +40,9 @@
    "edited": false
   },
   "27": {
-   "text": "5 (стр. 28). є́рђін ӈє́lђычһын ӄӓну́р «ихъ ремни какъ будто». Въ составѣ",
-   "edited": false,
-   "note": "fine"
+   "text": "5 (стр. 28). є́рђін ӈе́lђычһын ӄӓну́р «ихъ ремни какъ будто». Въ составѣ",
+   "edited": true,
+   "note": "Off the scan, 2026-12-30: the recognizer read it so and the editor agreed."
   }
  }
 }
