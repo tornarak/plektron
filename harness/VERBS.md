@@ -605,14 +605,16 @@ LIST     contents, illustrations, works, alphabet
 
 ### apparatus accept LIST
 **Does** puts a list both readers have read into the store the edition has for it, the first reading with the editor's answers laid over it, at `#llm` (`source.resp`). Where every leaf it stands on is ruled `apparatus`, declares the run that serves them as one document; a list on part of a page of text is stored and not served apart.
-**Reads** `review/_apparatus/`, the leaf lists, the store as it is. **Writes** under `--commit`, `edition/toc.json`, `loi.json`, `authorities.json` or `alphabet.json`, and `edition/runs.json`; for the alphabet, what its letters change of the notation, `config/keying.json`, and `config/handle.json` where one has no key.
+**Reads** `review/_apparatus/`, the leaf lists, the store as it is. **Writes** under `--commit`, `edition/toc.json`, `loi.json`, `authorities.json` or `alphabet.json`, `edition/runs.json`, and `LIST_made.json` beside the readings; for the alphabet, what its letters change of the notation, `config/keying.json`, and `config/handle.json` where one has no key.
 **Exit** 1 without two sound readings, over a store that is not a model's, or while a letter waits for the editor; 0 otherwise.
 ```
 LIST      contents, illustrations, works, alphabet
 --commit  write it; report otherwise [off]
 --root --json --toon --pager
 ```
-**Note** **an open question holds nothing**: the first reading stands, marked, until it is answered. Run again after an answer, it keeps what a store's entry has that a reading does not say, a title in English or a link.
+**Note** **an open question holds nothing**: the first reading stands, marked, until it is answered.
+**Note** **run again, it keeps what a person has put into the file since**, a title in English, a link, a remark. What it wrote is kept beside the readings, `LIST_made.json`, so that the two can be told apart; where a person and the readings now say different things of one field it is refused, naming it. A store this command did not make is never written over, whatever its rank.
+**Note** the letters are tried whole on a copy of the settings before anything is written: one that could have no key, or that the book would not load with, is refused.
 **Note** a misprinted page goes in as it should be, the print beside it in `misprint`.
 
 ### apparatus doubts [LIST]
@@ -624,7 +626,7 @@ LIST  contents, illustrations, works, alphabet
 ```
 
 ### apparatus answer LIST ITEM
-**Does** the editor's word on one of them. With no flag the first reading is right, all of it, or the field named; a `+N` belongs in the list; `notes`, the notes are dealt with.
+**Does** the editor's word on one of them. With no flag the first reading is right, all of it but what is answered already, or the field named; a `+N` belongs in the list; `notes`, the notes are dealt with. A later answer takes the place of an earlier one. A letter ruled right is that alone, and no word on what the key says of it.
 **Reads** `review/_apparatus/`. **Writes** under `--commit`, `review/_apparatus/LIST_answers.json`, which holds which two readings it answers. **Exit** 0; 2 where there is no such entry or field, or the answer is none the field can hold.
 ```
 LIST          contents, illustrations, works, alphabet

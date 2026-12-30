@@ -692,8 +692,10 @@ stand beside their own. Leaders, spacing and composed letters are no difference.
 **What goes in is the first reading**, with the editor's answers over it
 (`review/_apparatus/LIST_answers.json`, which names the two readings it answers and is refused
 against others). `apparatus accept` writes the store at `#llm`, in `source.resp`; `apparatus
-approve`, their yes to the whole, takes that off, and a store without it is theirs and is never
-written over. A Contents entry's id is its place: `front.…` for what stands before the numbered
+approve`, their yes to the whole, takes that off. **Nobody's work is written over**: a store without
+that mark is the editor's, one `accept` did not make is somebody's, and into one it did make it
+lays its new reading three ways (`harness/three_way.py`) between what it wrote last
+(`LIST_made.json`), what the file says now and what the readings now make. A Contents entry's id is its place: `front.…` for what stands before the numbered
 divisions, `secI`, `secI.1` by the printed numbers, or by its count among its sisters where none
 is printed. A list whose leaves are all `apparatus` is served as one document; one that shares a
 page with the text is stored and shown where it stands.

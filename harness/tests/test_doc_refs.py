@@ -106,7 +106,7 @@ EXPECTED_ABSENT = {
     # Two readers' copies, and what they made of a list, by the list's name.
     "scratch/apparatus-LIST-1",
     "review/_apparatus", "review/_apparatus/LIST.json",
-    "review/_apparatus/LIST_answers.json", "review/_apparatus/letters.html",
+    "review/_apparatus/LIST_answers.json", "review/_apparatus/LIST_made.json", "review/_apparatus/letters.html",
     "scratch/zones",
     "scratch/rulings/ROUND-layout-KK.md",
     "scratch/rulings/ROUND-word-KK.md",

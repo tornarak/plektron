@@ -835,6 +835,10 @@ says where they part, `against_store` sets a reading beside the list a book has 
 `accept` writes the edition's store off the first reading and the editor's answers (`asked`,
 `answer`), at `#llm` until `approve`. The driver is `harness apparatus`.
 
+**`three_way.py`** — `merge`: a file a command writes and a person edits, written again with both
+keeping their own, a contradiction named and not settled. `apparatus_read` lays the stores and a
+book's notation by it.
+
 **`letters.py`** — the letters a book's key explains: `sheet` shows each beside the character
 proposed, `waiting` which the editor has not ruled, `unready` why no page may be read yet
 (`dispatch.queue_refs` asks), `notation` what the ruled ones change of the workspace's keying

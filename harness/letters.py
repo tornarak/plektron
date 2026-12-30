@@ -16,6 +16,8 @@ import html
 import io
 import json
 import re
+import shutil
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -56,11 +58,21 @@ def waiting(root: Path = Path(".")) -> list[str]:
 def unready(root: Path = Path(".")) -> str:
     """Why no page of the book may be read yet, or nothing: a key was read and its letters are
     not in force."""
-    if A.load(NAME, root) is None or (Path(root) / "edition" / A.STORE[NAME][0]).exists():
+    if A.load(NAME, root) is None:
         return ""
-    if left := waiting(root):
+    try:
+        left, ruled = waiting(root), A.entries(NAME, root)
+    except ValueError as e:                 # one reading, or answers to another
+        return str(e)
+    if left:
         return (f"{len(left)} of the letters the book's key explains wait for the editor "
                 f"({' '.join(left)}). `harness apparatus letters` shows them")
+    p = Path(root) / "edition" / A.STORE[NAME][0]
+    stored = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    if stored and (not (stored.get("source") or {}).get("resp")
+                   or [s["codepoint"] for s in stored["sorts"]]
+                   == [" ".join(e["codepoints"]) for e in ruled]):
+        return ""
     return ("the book's letters are ruled and not in force. `harness apparatus accept "
             f"{NAME} --commit` puts them in")
 
@@ -118,7 +130,8 @@ def notation(rows: list[dict], root: Path = Path("."),
                     because=because)
     own = {c for e in rows for c in chars(e["codepoints"])}
     for c, to in (instead or {}).items():
-        if c.isascii() or c in own or ws.tier1_traps.get(c) == to:
+        # One that is a letter of the notation, here or in every book, is never a slip.
+        if c.isascii() or c in own or c in ws.inventory or ws.tier1_traps.get(c) == to:
             continue
         because = f"read by one reader for {to}, which the editor ruled"
         put("tier1_traps", c, value=to, because=because)
@@ -136,7 +149,7 @@ def keys(rows: list[dict], root: Path = Path(".")) -> dict:
     letter and `_`, as the others' are; any other's is the first letter of what the key says of
     it, and a digit. The editor may put a better one in the file."""
     from .layout import shared
-    from .marks import HANDLE
+    from .marks import HANDLE, MARK_TOKENS
     doc = json.loads(shared(Path(root), HANDLE).read_text(encoding="utf-8"))
     ws, tokens, new = keying.workspace_rules(root), dict(doc["tokens"]), {}
     for e in rows:
@@ -144,16 +157,53 @@ def keys(rows: list[dict], root: Path = Path(".")) -> dict:
             if c.isascii() or c in tokens or c in ws.inventory:
                 continue
             small = re.fullmatch(r"LATIN LETTER SMALL CAPITAL ([A-Z])", unicodedata.name(c, ""))
-            stem = (small[1] if small else next(iter(re.findall(r"[A-Za-z]", e["gloss"] or "")),
-                                                "x")).lower()
-            free = [f"{stem}_", *(f"{stem}_{n}" for n in range(1, 10))][0 if small else 1:]
-            tokens[c] = new[c] = next(t for t in free if t not in tokens.values())
+            if unicodedata.category(c).startswith("M"):
+                free = list(MARK_TOKENS)
+            else:
+                stems = dict.fromkeys(re.findall(r"[a-z]", (e["gloss"] or "").lower()
+                                                 + "abcdefghijklmnopqrstuvwxyz"))
+                free = [f"{small[1].lower()}_"] if small else []
+                free += [f"{x}_{n}" for x in stems for n in range(1, 10)]
+            tokens[c] = new[c] = next((t for t in free if t not in tokens.values()), "")
+            if not new[c]:
+                raise ValueError(
+                    f"U+{ord(c):04X} {unicodedata.name(c, '')} can have no key: a mark's is one "
+                    f"character, and all of {MARK_TOKENS} are taken. The keys need another "
+                    "(marks.MARK_TOKENS) before this mark goes in; nothing is written")
     if not new:
         return {}
     return {**doc, "_about": "The lexicon key of this book: the workspace's table whole "
                              "(jesup/config/handle.json has what each part means), with a token "
                              f"for the letters its own key adds: {' '.join(new)}.",
             "tokens": tokens}
+
+
+def loads(root: Path, keyed: dict, table: dict) -> None:
+    """Refuse a notation the book, and so every book beside it, would not load with: it is
+    tried whole on a copy of the settings before a file is written."""
+    from .layout import workspace_root
+    from .marks import handle_table
+    root = Path(root).resolve()
+    ws = workspace_root(root)
+    with tempfile.TemporaryDirectory() as d:
+        book = Path(d) / "ws" / root.name
+        book.mkdir(parents=True)
+        if ws:
+            shutil.copyfile(Path(ws) / "workspace.json", book.parent / "workspace.json")
+            shutil.copytree(Path(ws) / "config", book.parent / "config")
+        shutil.copyfile(root / "project.json", book / "project.json")
+        if (root / "config").exists():
+            shutil.copytree(root / "config", book / "config")
+        (book / "config").mkdir(exist_ok=True)
+        for name, doc in (("keying.json", keyed), ("handle.json", table)):
+            if doc:
+                (book / "config" / name).write_text(json.dumps(doc), encoding="utf-8")
+        try:
+            keying.rules(book)
+            handle_table(book)
+        except ValueError as e:
+            raise ValueError(f"the letters cannot go in, and nothing is written: "
+                             f"{str(e).replace(d + '/', '')}") from None
 
 
 def now(codes: list[str], root: Path = Path(".")) -> str:

@@ -29,6 +29,7 @@ from .langs import is_known
 from .layout import repo_root, workspace_root
 from .paths import review_dir, scan_for
 from .refs import norm_ref
+from .three_way import merge
 
 LISTS = ("contents", "illustrations", "works", "alphabet")
 FIELDS = {
@@ -475,7 +476,9 @@ def asked(name: str, root: Path = Path(".")) -> list[dict]:
         said = have.get(row["item"], {})
         if name == "alphabet" and row["field"] in ("printed", "codepoints", "entry"):
             continue                                            # a letter's own row asks it
-        if not (said.get("right") or said.get("gone") or row["field"] in said):
+        # A letter ruled right is that, and no word on what the key says of it.
+        right = said.get("right") and (name != "alphabet" or row["item"] == "says")
+        if not (right or said.get("gone") or row["field"] in said):
             out.append({"list": name, **row, "why": "two readings"})
     if (a["notes"] or b["notes"]) and not have.get("notes"):
         out.append({"list": name, "item": "notes", "field": "", "first": " / ".join(a["notes"]),
@@ -490,7 +493,7 @@ def _value(field: str, said: str):
     if field == "cited_as":
         return [x.strip() for x in said.split("; ") if x.strip()]
     if field == "codepoints":
-        codes = ["U+" + x.strip().upper().removeprefix("U+") for x in said.split("+U")]
+        codes = [x.strip().upper() for x in re.split(r"\+(?=\s*[Uu]\+)", said)]
         if not all(_CODE.fullmatch(c) for c in codes):
             raise ValueError(f"{said!r} is no codepoint: U+0072, or U+0072+U+0323")
         return codes
@@ -526,22 +529,26 @@ def answer(name: str, item: str, root: Path = Path("."), field: str | None = Non
             raise ValueError("say which field: --field")
         if field is not None and field not in (*entry, *FIELDS[name], "misprint"):
             raise ValueError(f"an entry of {name} has no `{field}`: {', '.join(FIELDS[name])}")
+        # What was answered before of the entry stands, but that it is not there.
+        before = {k: v for k, v in have.get(item, {}).items() if k != "gone"}
         if gone:
             said = {"gone": True}
         elif field is None:
             if name == "alphabet" and item != "says" and not entry["codepoints"]:
                 raise ValueError(f"letter {item}: no character was proposed. Give it one: "
                                  "--as U+XXXX")
-            said = {"right": True}
+            said = {**before, "right": True}
         else:
             to = (other.get(field) if second else _value(field, value) if value is not None
                   else entry.get(field))
-            said = {**have.get(item, {}), field: to}
+            if item == "says" and isinstance(to, str):
+                to = [{"ref": a["refs"][0], "text": to}]
+            said = {**before, field: to}
             if field == "codepoints":
                 said["printed"] = "".join(chr(int(c[2:], 16)) for c in to or ()) or "?"
             if item != "says":
                 left = {k: v for k, v in {**entry, **said}.items()
-                        if v is not None or k in FIELDS[name]}
+                        if k != "right" and (v is not None or k in FIELDS[name])}
                 if wrong := _wrong(name, left, doc["refs"], Path(root)):
                     raise ValueError(f"entry {item}: {'; '.join(wrong)}")
     if commit:
@@ -613,6 +620,11 @@ def _toc(es: list[dict], root: Path) -> dict:
         if "misprint" in e:
             row["misprint"] = e["misprint"]
         out.append(row)
+    seen: dict[str, int] = {}
+    for row in out:                     # two prefaces have no number to tell them apart by
+        if row["level"] == 0:
+            seen[row["id"]] = n = seen.get(row["id"], 0) + 1
+            row["id"] += f"-{n}" if n > 1 else ""
     if twice := sorted({r["id"] for r in out if [x["id"] for x in out].count(r["id"]) > 1}):
         raise ValueError(f"two entries would both be {', '.join(twice)}: look at their numbers")
     return {"entries": out}
@@ -689,23 +701,76 @@ def _alphabet(es: list[dict], root: Path) -> dict:
 _MAKE = {"contents": _toc, "illustrations": _loi, "works": _works, "alphabet": _alphabet}
 
 
-def _made(name: str, root: Path) -> dict:
-    """The store as it would stand, what is in it already kept where a reading has nothing
-    to say of it: a title in English, a link."""
-    f, key, ranked, _kind, title = STORE[name]
-    p = Path(root) / "edition" / f
-    was = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-    if was and not ((was.get("source") or {}).get("resp")):
-        raise ValueError(f"{p} is the editor's, and no reading is written over it")
-    new = _MAKE[name](entries(name, root), Path(root))
-    ident = {"contents": "id", "alphabet": "sort"}.get(name, "key")
-    had = {e[ident]: e for e in was.get(key) or () if e.get(ident)}
-    if had:
-        new[key] = [{**{k: v for k, v in had.get(e[ident], {}).items() if k not in e}, **e}
-                    for e in new[key]]
+#: The lists of entries each store keeps.
+_LISTS = {"contents": ("entries",), "illustrations": ("figures", "plates"),
+          "works": ("authorities",), "alphabet": ("sorts",)}
+
+
+def made_path(name: str, root: Path = Path(".")) -> Path:
+    """What `accept` wrote the last time, by which what a person has done to a store since is
+    known from what a reading said."""
+    return Path(root) / DIR / f"{name}_made.json"
+
+
+def _json(p: Path) -> dict:
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def _raw(name: str, root: Path) -> dict:
+    """The store as the readings and the answers make it, and nothing else."""
+    _f, _key_, ranked, _kind, title = STORE[name]
     source = {"what": f"{title}, read off the leaves", "read_from": "the scans, by two readers",
               "refs": load(name, root)["refs"], "resp": {ranked: "#llm"}}
-    return {"source": source, **new}
+    return {"source": source, **_MAKE[name](entries(name, root), Path(root))}
+
+
+def _as_entry(name: str, row: dict) -> dict:
+    """A stored entry as `pairs` knows one, by its number and what it says."""
+    if name == "alphabet":
+        return {"printed": row.get("sort"), "gloss": next(iter(row.get("glosses") or [{}])).get("text")}
+    if name == "works":
+        return {"text": next(iter(row.get("printed") or [{}])).get("text")}
+    number = row.get("number") or (_run(row["numbers"]) if row.get("numbers") else None)
+    return {"number": number, SAYS[name]: row.get(SAYS[name])}
+
+
+def _made(name: str, root: Path) -> dict:
+    """The store as it would stand: `_raw`, with what a person has put into the file since it
+    was last written. Refused where nobody can say whose a thing is."""
+    p = Path(root) / "edition" / STORE[name][0]
+    now, new = _json(p), _raw(name, root)
+    if not now:
+        return new
+    if not (isinstance(now, dict) and (now.get("source") or {}).get("resp")):
+        raise ValueError(f"{p} is the editor's, and no reading is written over it")
+    made = _json(made_path(name, root)).get("store")
+    if not made:
+        raise ValueError(f"{p} was not made by `harness apparatus accept`, and is not written over")
+    lists, wrong = _LISTS[name], []
+    out, conflicts = merge(*({k: v for k, v in d.items() if k not in lists}
+                             for d in (made, now, new)))
+    wrong += conflicts
+    for key in lists:
+        was, is_, to = (d.get(key) or [] for d in (made, now, new))
+        if len(was) != len(is_):
+            raise ValueError(f"{p}: entries were put in or taken out of `{key}` by hand. Say it "
+                             f"with `harness apparatus answer {name}`, which keeps it, and put "
+                             "the file back")
+        out[key] = list(to)
+        for i, j in pairs(name, [_as_entry(name, r) for r in was], [_as_entry(name, r) for r in to]):
+            if i is None or was[i] == is_[i]:
+                continue
+            at = _as_entry(name, was[i])
+            called = _norm(at.get(SAYS[name]) or at.get("printed"))[:60]
+            if j is None:
+                wrong.append(f"{called!r}, which goes, and was added to by hand")
+                continue
+            out[key][j], bad = merge(was[i], is_[i], to[j])
+            wrong += [f"{called!r}: {b}" for b in bad]
+    if wrong:
+        raise ValueError(f"{p} was changed by hand where the readings now say otherwise: "
+                         f"{'; '.join(wrong)}. Put the one or the other right")
+    return out
 
 
 def _served(name: str, root: Path) -> tuple[dict | None, str]:
@@ -726,33 +791,35 @@ def _write(p: Path, doc) -> None:
     write_atomic(p, json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
 
 
-def _keying(root: Path) -> dict:
-    """The notation the ruled letters make, or a refusal while one is not ruled."""
+def _notation(root: Path) -> tuple[dict, dict, dict]:
+    """What the ruled letters put in force: the book's `keying.json`, its `handle.json` where a
+    letter needs a key, and the notation by itself. Refused while a letter is not ruled, where
+    the file says otherwise, and where the book would not load with them."""
     from . import letters
     if left := letters.waiting(root):
         raise ValueError(f"alphabet: {len(left)} letters wait for the editor: {' '.join(left)}. "
                          "`harness apparatus letters` shows them")
-    new = letters.notation(entries("alphabet", root), root, letters.turned_down(root))
+    rows = entries("alphabet", root)
+    new = letters.notation(rows, root, letters.turned_down(root))
     p = root / "config" / "keying.json"
-    if new and p.exists():
-        was = json.loads(p.read_text(encoding="utf-8"))
-        if {k: v for k, v in was.items() if k != "_about"} != new:
-            raise ValueError(f"{p} is there already and says otherwise. Put these letters into "
-                             "it by hand, or delete it and accept again")
-    return {"_about": "This book's own keying rules, laid over the workspace's by "
-                      "harness/keying.py: the letters its key adds, as the editor ruled them "
-                      "(`harness apparatus accept alphabet`).", **new} if new else {}
-
-
-def _handles(root: Path) -> dict:
-    from . import letters
-    return letters.keys(entries("alphabet", root), root)
+    was = _json(p)
+    keyed, wrong = merge(_json(made_path("alphabet", root)).get("keying") or {}, was, new)
+    if wrong:
+        raise ValueError(f"{p} says otherwise of {', '.join(wrong)}. Put the one or the other "
+                         "right: the letter's ruling, or the file")
+    table = letters.keys(rows, root)
+    letters.loads(root, keyed, table)
+    if keyed and "_about" not in keyed:
+        keyed = {"_about": "This book's own keying rules, laid over the workspace's by "
+                           "harness/keying.py: the letters its key adds, as the editor ruled "
+                           "them (`harness apparatus accept alphabet`).", **keyed}
+    return (keyed if keyed != was else {}), table, new
 
 
 def accept(name: str, root: Path = Path("."), commit: bool = False) -> dict:
     """The list into its store, a model's until the editor approves it."""
     root = Path(root)
-    keyed, table = (_keying(root), _handles(root)) if name == "alphabet" else ({}, {})
+    keyed, table, letters_ = _notation(root) if name == "alphabet" else ({}, {}, {})
     left, doc = len(asked(name, root)), _made(name, root)
     run, why = _served(name, root)
     if commit:
@@ -762,12 +829,19 @@ def accept(name: str, root: Path = Path("."), commit: bool = False) -> dict:
         if keyed:
             _write(root / "config" / "keying.json", keyed)
         _write(root / "edition" / STORE[name][0], doc)
+        _write(made_path(name, root), {"store": _raw(name, root),
+                                       **({"keying": letters_} if letters_ else {})})
         if run:
             p = root / "edition" / "runs.json"
-            runs = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {
+            runs = _json(p) or {
                 "_about": "Spans of leaves the edition serves as one document. The shape is "
                           "jesup/bogoras-chukchee/edition/runs.json's `_shape`."}
-            runs["runs"] = [r for r in runs.get("runs") or () if r["id"] != run["id"]] + [run]
+            had = runs.setdefault("runs", [])
+            old = next((r for r in had if r["id"] == run["id"]), None)
+            if old is None:
+                had.append(run)
+            else:                       # its title and its place in the listing are the editor's
+                old |= {k: run[k] for k in ("kind", "refs", "source")}
             _write(p, runs)
     n = len(entries(name, root))
     return {"list": name, "entries": n, "asked": left, "run": run["id"] if run else why}

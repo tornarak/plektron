@@ -222,6 +222,8 @@ def run_check(a) -> int:
             rows += [{"list": n, "reader": who, "kind": k, "what": w}
                      for k in ("errors", "warnings") for w in said[k]]
     out(a, rows)
+    if a.list and not any(reading.load(a.list, a.root, s) for s in (False, True)):
+        return verdict(a, 1, f"{a.list} has not been read")
     return verdict(a, 1 if bad else 0, f"{bad} error(s)" if bad else
                    "sound" if names else "no list has been read")
 

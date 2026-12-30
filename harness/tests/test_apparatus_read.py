@@ -542,3 +542,111 @@ def test_the_commands(root, capsys):
     assert main(["apparatus", "approve", "contents", "--commit", *at]) == 0
     doc = store(root)
     assert doc["entries"][1]["page_start"] == 420 and "resp" not in doc["source"]
+
+
+# --- nobody's work is written over ---------------------------------------------
+
+def edit(root, f, change):
+    doc = store(root, f)
+    change(doc)
+    (root / "edition" / f).write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+
+
+def test_a_store_no_reading_made_is_left_alone(root):
+    """A list a model read before this command existed says so itself, and is no less somebody's."""
+    two(root)
+    mine = {"source": {"resp": {"title": "#llm"}, "caveats": ["one"]}, "entries": [{"id": "x"}]}
+    (root / "edition/toc.json").write_text(json.dumps(mine))
+    with pytest.raises(ValueError, match="not made by"):
+        A.accept("contents", root, commit=True)
+    assert store(root) == mine
+
+
+def test_what_is_added_to_a_work_outlives_another_accept(root):
+    two(root, [work("Ann Hall", "1870"), work("Paul Orr", "1871")], name="works", refs=["1-011"])
+    A.accept("works", root, commit=True)
+    more = {"title_en": "In English", "url": {"url": "https://a"}, "doi": {"url": "https://b"},
+            "note": "seen"}
+    edit(root, "authorities.json", lambda d: (d["authorities"][1].update(more),
+                                              d["source"].update(caveats=["mine"]),
+                                              d.update(closing="x")))
+    A.accept("works", root, commit=True)
+    doc = store(root, "authorities.json")
+    assert {k: doc["authorities"][1][k] for k in more} == more
+    assert doc["source"]["caveats"] == ["mine"] and doc["closing"] == "x"
+
+
+def test_what_is_added_to_an_illustration_outlives_another_accept(root):
+    two(root, [picture("1"), picture("2", "A Bowl")], name="illustrations", refs=["1-011"])
+    A.accept("illustrations", root, commit=True)
+    edit(root, "loi.json", lambda d: d["figures"][1].update(remark="mine"))
+    A.accept("illustrations", root, commit=True)
+    assert [f.get("remark") for f in store(root, "loi.json")["figures"]] == [None, "mine"]
+
+
+def test_an_addition_stays_with_its_entry_when_one_before_it_goes(root):
+    es = [entry("I", "Tales", "1", level=1), entry(None, "Raven", "2"), entry(None, "Whale", "3"),
+          entry(None, "Seal", "4", "1-012")]
+    two(root, es)
+    A.accept("contents", root, commit=True)
+    edit(root, "toc.json", lambda d: [e.update(title_en=e["title"] + "!") for e in d["entries"][2:]])
+    A.answer("contents", "2", root, gone=True, commit=True)
+    A.accept("contents", root, commit=True)
+    assert [(e["title"], e.get("title_en")) for e in store(root)["entries"]] == [
+        ("Tales", None), ("Whale", "Whale!"), ("Seal", "Seal!")]
+
+
+@pytest.mark.parametrize("change,say", [
+    (lambda d: d["entries"].pop(1), "by hand"),
+    (lambda d: d["entries"][1].update(page_start=421), "page_start")])
+def test_a_hand_change_the_readings_contradict_is_refused(root, change, say):
+    two(root, b=changed(1, page="420"))
+    A.accept("contents", root, commit=True)
+    edit(root, "toc.json", change)
+    was = store(root)
+    A.answer("contents", "2", root, field="page", value="420", commit=True)
+    with pytest.raises(ValueError, match=say):
+        A.accept("contents", root, commit=True)
+    assert store(root) == was
+
+
+def test_a_runs_own_title_and_place_are_kept(root):
+    two(root)
+    apparatus_leaves(root, *REFS)
+    A.accept("contents", root, commit=True)
+    edit(root, "runs.json", lambda d: d["runs"][0].update(title="Оглавленіе", under="x"))
+    A.accept("contents", root, commit=True)
+    (run,) = store(root, "runs.json")["runs"]
+    assert (run["title"], run["under"]) == ("Оглавленіе", "x")
+
+
+# --- an answer is kept, and can be changed --------------------------------------
+
+def test_a_bare_answer_keeps_the_ones_before_it(root):
+    two(root, b=changed(1, page="420", title="The Dead Brid"))
+    A.answer("contents", "2", root, field="title", second=True, commit=True)
+    A.answer("contents", "2", root, commit=True)
+    e = A.entries("contents", root)[1]
+    assert (e["title"], e["page"]) == ("The Dead Brid", "419")
+
+
+def test_the_editor_may_think_again(root):
+    two(root, b=changed(1, page="420"))
+    A.answer("contents", "2", root, commit=True)
+    A.answer("contents", "2", root, field="page", value="420", commit=True)
+    assert A.entries("contents", root)[1]["page"] == "420"
+    A.answer("contents", "2", root, gone=True, commit=True)
+    assert len(A.entries("contents", root)) == 5
+    A.answer("contents", "2", root, field="page", value="419", commit=True)
+    assert A.entries("contents", root)[1]["page"] == "419"
+
+
+def test_two_front_pages_of_one_title(root):
+    two(root, [entry(None, "Preface", "iii", level=0), entry(None, "Preface", "v", "1-012", level=0)])
+    A.accept("contents", root, commit=True)
+    assert [e["id"] for e in store(root)["entries"]] == ["front.preface", "front.preface-2"]
+
+
+def test_a_list_nobody_has_read_is_not_sound(root, capsys):
+    assert main(["apparatus", "check", "contents", "--root", str(root)]) == 1
+    assert "not been read" in capsys.readouterr().out

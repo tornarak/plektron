@@ -160,12 +160,12 @@ def test_a_sort_the_store_gives_no_value_has_none_in_the_chart(root):  # noqa: F
     assert got[0] == "" and got[1] != ""
 
 
-def test_a_notation_that_is_there_is_not_written_over(root, capsys):  # noqa: F811
+def test_a_notation_that_says_otherwise_is_not_written_over(root, capsys):  # noqa: F811
     read(root, ASPIRATE)
     rule(root, "1")
-    mine = '{"inventory": {"ᴜ": "x"}, "_why": {"inventory.ᴜ": "1-011"}}'
+    mine = '{"tier1_traps": {"‘": "ʻ"}, "_why": {"tier1_traps.‘": "1-011"}}'
     (root / "config/keying.json").write_text(mine, encoding="utf-8")
-    assert accept(root) == 1 and "keying.json" in capsys.readouterr().err
+    assert accept(root) == 1 and "tier1_traps" in capsys.readouterr().err
     assert (root / "config/keying.json").read_text(encoding="utf-8") == mine
 
 
@@ -221,3 +221,99 @@ def test_accepting_letters_leaves_the_other_books_loading(root):  # noqa: F811
     assert accept(root) == 0
     for book in (root, sister):
         assert keying.rules(book) and marks.handle_table(book)
+
+
+def sister_of(root):
+    from conftest import write_project
+    sister = write_project(root.parent / "sister")
+    for f in ("keying.json", "keyboard.json", "handle.json"):
+        (sister / "config" / f).unlink()
+    return sister
+
+
+def test_a_mark_no_key_can_name_is_refused_before_anything_is_written(root, capsys):  # noqa: F811
+    from harness import marks
+    sister = sister_of(root)
+    read(root, letter("å", "U+0061", "U+030A", gloss="open o"))
+    rule(root, "1")
+    capsys.readouterr()
+    assert accept(root) == 1 and "U+030A" in capsys.readouterr().err
+    assert not (root / "config/keying.json").exists() and not (root / "config/handle.json").exists()
+    assert not (root / "edition/alphabet.json").exists()
+    assert marks.handle_table(root) and marks.handle_table(sister)
+
+
+def test_a_letter_of_the_notation_never_becomes_a_slip(root):  # noqa: F811
+    read(root, SOFT, second=[letter("˙", "U+02D9", gloss="palatalization")])
+    rule(root, "1")                                          # the first's, U+00B7
+    assert accept(root) == 0
+    r = keying.rules(root)
+    assert "·" in r.inventory and "˙" in r.inventory and "˙" not in r.tier1_traps
+
+
+def test_a_letter_and_its_mark_can_be_given_by_codepoint(root):  # noqa: F811
+    read(root, letter("r", "U+0072"))
+    assert rule(root, "1", "--as", "U+0072+U+0323") == 0
+    assert A.entries("alphabet", root)[0]["codepoints"] == ["U+0072", "U+0323"]
+
+
+def test_ruling_a_letter_does_not_settle_what_the_key_says_of_it(root):  # noqa: F811
+    read(root, VELAR, second=[VELAR | {"gloss": "velar R"}])
+    rule(root, "1")
+    assert [(r["item"], r["field"]) for r in A.asked("alphabet", root)] == [("1", "gloss")]
+
+
+def test_a_letter_ruled_again_is_not_in_force_until_accepted(root):  # noqa: F811
+    read(root, ASPIRATE, PLAIN)
+    rule(root, "1")
+    rule(root, "2")
+    assert accept(root) == 0 and L.unready(root) == ""
+    rule(root, "1", "--as", "U+02BB")
+    assert "accept alphabet" in L.unready(root)
+    assert accept(root) == 0 and L.unready(root) == ""
+    r = keying.rules(root)                                   # and the first ruling leaves nothing
+    assert "ʻ" in r.inventory and "‘" not in r.inventory and r.tier1_traps["‘"] == "ʻ"
+
+
+def test_a_key_read_again_stops_the_book_again(root):  # noqa: F811
+    read(root, PLAIN)
+    rule(root, "1")
+    assert accept(root) == 0
+    for s in (False, True):
+        put(root, draft([PLAIN, VELAR], "alphabet", ["1-011"], says=SAYS), second=s)
+    A.answers_path("alphabet", root).unlink()
+    assert L.unready(root) != ""
+    with pytest.raises(Unready):
+        queue_refs(["1-011"], root)
+
+
+def test_a_notation_with_rulings_of_its_own_takes_the_letters_in(root):  # noqa: F811
+    read(root, ASPIRATE)
+    rule(root, "1")
+    mine = {"inventory": {"ᵘ": "x"}, "_why": {"inventory.ᵘ": "1-011"}}
+    (root / "config/keying.json").write_text(json.dumps(mine), encoding="utf-8")
+    table = json.loads((root.parent / "config/handle.json").read_text(encoding="utf-8"))
+    table["tokens"]["ᵘ"] = "u_1"
+    (root / "config/handle.json").write_text(json.dumps(table), encoding="utf-8")
+    assert accept(root) == 0
+    assert {"ᵘ", "‘"} <= keying.rules(root).inventory and L.unready(root) == ""
+
+
+def test_what_the_key_says_can_be_put_right(root):  # noqa: F811
+    read(root, PLAIN)
+    rule(root, "1")
+    assert rule(root, "says", "--field", "text", "--value", "As in my Texts.") == 0
+    assert accept(root) == 0
+    doc = json.loads((root / "edition/alphabet.json").read_text(encoding="utf-8"))
+    assert [r["text"] for r in doc["rules"]] == ["As in my Texts."]
+
+
+def test_a_dozen_new_letters_all_find_a_key(root):  # noqa: F811
+    from harness import marks
+    new = [letter(c, f"U+{ord(c):04X}", gloss="like it") for c in "ɓɗɠɦɬɮɱɲɳɸɹɻ"]
+    read(root, *new)
+    for i in range(1, 13):
+        rule(root, str(i))
+    assert accept(root) == 0
+    t = marks.handle_table(root).tokens
+    assert len({t[e["printed"]] for e in new}) == 12

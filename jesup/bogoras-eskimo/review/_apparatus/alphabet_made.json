@@ -1,0 +1,197 @@
+{
+  "store": {
+    "source": {
+      "what": "Alphabet, read off the leaves",
+      "read_from": "the scans, by two readers",
+      "refs": [
+        "1-050"
+      ],
+      "resp": {
+        "gloss": "#llm"
+      }
+    },
+    "keys": [
+      {
+        "id": "key",
+        "what": "the key the book prints",
+        "ref": "1-050"
+      }
+    ],
+    "grids": {},
+    "sorts": [
+      {
+        "sort": "ï",
+        "codepoint": "U+0069 U+0308",
+        "ref": "1-050",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "long glide ie"
+          }
+        ]
+      },
+      {
+        "sort": "ᴜ",
+        "codepoint": "U+1D1C",
+        "ref": "1-050",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "like Eng. u in hut"
+          }
+        ]
+      },
+      {
+        "sort": "f",
+        "codepoint": "U+0066",
+        "ref": "1-050",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "bilabial"
+          }
+        ]
+      },
+      {
+        "sort": "v",
+        "codepoint": "U+0076",
+        "ref": "1-050",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "bilabial"
+          }
+        ]
+      },
+      {
+        "sort": "z",
+        "codepoint": "U+007A",
+        "ref": "1-050",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "sonant of s"
+          }
+        ]
+      },
+      {
+        "sort": "c",
+        "codepoint": "U+0063",
+        "ref": "1-050",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "like Eng. sh"
+          }
+        ]
+      },
+      {
+        "sort": "x",
+        "codepoint": "U+0078",
+        "ref": "1-050",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "velar fricative"
+          }
+        ]
+      },
+      {
+        "sort": "ṛ",
+        "codepoint": "U+0072 U+0323",
+        "ref": "1-050",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "velar r"
+          }
+        ]
+      },
+      {
+        "sort": "ʻ",
+        "codepoint": "U+02BB",
+        "ref": "1-050",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "aspiration"
+          }
+        ]
+      },
+      {
+        "sort": "˙",
+        "codepoint": "U+02D9",
+        "ref": "1-050",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "palatalization"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "key",
+        "text": "Sounds are rendered according to the same system as that applied in my Chukchee Texts, published in this series."
+      }
+    ],
+    "notes": []
+  },
+  "keying": {
+    "orthographic_bases": {
+      "̈": {
+        "i": {
+          "_delete": "a letter of this notation"
+        }
+      }
+    },
+    "inventory": {
+      "ᴜ": "LATIN LETTER SMALL CAPITAL U",
+      "ʻ": "MODIFIER LETTER TURNED COMMA"
+    },
+    "lookalikes": {
+      "ʻ": {
+        "_delete": "a letter of this notation"
+      }
+    },
+    "tier1_traps": {
+      "ʻ": {
+        "_delete": "a letter of this notation"
+      },
+      "‘": "ʻ"
+    },
+    "lookalike_chars": {
+      "ʻ": {
+        "_delete": "a letter of this notation"
+      }
+    },
+    "lookalike_greps": {
+      "ʻ": {
+        "_delete": "a letter of this notation"
+      },
+      "‘": "U+2018 traps U+02BB"
+    },
+    "_why": {
+      "orthographic_bases.̈.i": "1-050: \"long glide ie\", ruled by the editor",
+      "inventory.ᴜ": "1-050: \"like Eng. u in hut\", ruled by the editor",
+      "inventory.ʻ": "1-050: \"aspiration\", ruled by the editor",
+      "lookalikes.ʻ": "1-050: \"aspiration\", ruled by the editor",
+      "tier1_traps.ʻ": "1-050: \"aspiration\", ruled by the editor",
+      "lookalike_chars.ʻ": "1-050: \"aspiration\", ruled by the editor",
+      "lookalike_greps.ʻ": "1-050: \"aspiration\", ruled by the editor",
+      "tier1_traps.‘": "read by one reader for ʻ, which the editor ruled",
+      "lookalike_greps.‘": "read by one reader for ʻ, which the editor ruled"
+    }
+  }
+}
