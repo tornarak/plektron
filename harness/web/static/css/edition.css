@@ -1049,6 +1049,8 @@ html.copying .leaf-at { display:none }
 /* The numeral hangs in a gutter of its own, next in from the leaf mark's, so the titles
    line up. */
 .run .toc li { padding-left:6.9rem }
+/* An erratum's letter hangs outside the column, so the page number keeps its line. */
+.run .toc .erratum-ref { position:absolute; left:100%; margin-left:.2rem }
 .run .toc-num { position:absolute; left:2.9rem; width:3.6rem; text-align:right;
   color:var(--dim); font-variant-numeric:tabular-nums }
 /* The depths, each a step in from the last. Qualified by `li`, or `.run .toc li` above

@@ -3,8 +3,12 @@
 
    The title and `page_start` are one target through the folio index, and both are plain
    where no page witnesses that folio. The title is drawn as text, the number being the
-   visible affordance. No dot leaders, which are typesetting rather than text. #}
+   visible affordance. No dot leaders, which are typesetting rather than text.
+
+   A number the store corrects (`page_printed`, what the print has) is an erratum, marked and
+   given at the foot as one in the text is (`tei_html.el_choice`). #}
 {% import "edition/_bilingual.html" as bi %}
+{% set errata = items | map(attribute='entry') | select | selectattr('page_printed', 'defined') | list %}
 <ul class='toc'>
 {% for it in items %}
   <li class='toc-l{{ it.entry.level or 0 if it.entry else 0 }}{{
@@ -23,7 +27,18 @@
       href='{{ it.entry.folio_url }}'>{{ it.entry.page_start }}</a>{%
       elif it.entry.page_start %}<span
       class='page-no'>{{ it.entry.page_start }}</span>{% endif %}
+    {%- if it.entry in errata %}{% set n = 'abcdefghijklmnopqrstuvwxyz'[errata.index(it.entry)]
+      %}<sup class='erratum-ref'><a class='noteref' id='ref-{{ n }}' href='#note-{{ n }}'
+      data-note='{{ n }}' role='doc-noteref'>{{ n }}</a></sup>{% endif %}
     {% endif %}
   </li>
 {% endfor %}
 </ul>
+{% if errata %}
+<section id='foot' role='doc-endnotes' aria-label='Notes'><ol>
+{% for e in errata %}{% set n = 'abcdefghijklmnopqrstuvwxyz'[loop.index0] %}
+  <li id='note-{{ n }}'><a href='#ref-{{ n }}' role='doc-backlink'>{{ n }}</a>
+    Printed: <span class='sic'>{{ e.page_printed }}</span></li>
+{% endfor %}
+</ol></section>
+{% endif %}

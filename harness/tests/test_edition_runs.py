@@ -434,6 +434,22 @@ def test_a_toc_entry_is_addressable_by_its_own_id(tmp_path: Path):
     assert "id='toc-chI'" in t and "id='toc-front.introductory'" in t
 
 
+def test_a_page_number_the_contents_misprint_is_an_erratum(tmp_path: Path):
+    """The list gives the page the heading stands on, and its foot what the print has."""
+    _write(tmp_path, "edition/toc.json", json.dumps({
+        "source": {"refs": ["1-007"]},
+        "entries": [{"level": 1, "number": "I", "title": "Names", "page_start": 11,
+                     "page_printed": 17, "id": "chI", "ref": "1-007"}]}))
+    _write(tmp_path, "edition/runs.json", json.dumps({"runs": [{
+        "id": "contents", "kind": "toc", "title": "Contents",
+        "refs": ["1-007"], "source": "edition/toc.json"}]}))
+    _exempt(tmp_path, "1-007")
+    _scan(tmp_path, "1-007")
+    t = _app(tmp_path).get("/edition/run/contents").text
+    assert ">11</span><sup class='erratum-ref'><a class='noteref' id='ref-a'" in t
+    assert "Printed: <span class='sic'>17</span>" in t
+
+
 # ------------------------------------------------------- folio and toc routes
 
 
