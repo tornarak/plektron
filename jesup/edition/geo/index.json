@@ -1320,6 +1320,28 @@
    ]
   },
   {
+   "id": "watershed:velikaya-or-big-river",
+   "kind": "watershed",
+   "name": "velikaya-or-big-river",
+   "area_km2": 32000.0,
+   "source": "mghydro",
+   "precision": "high",
+   "message": " Delineated a watershed of 32,000 km² (12,000 sq. miles) with an outlet near coordinates: 64.605, 176.224.",
+   "wid": "Pdd103605fb79",
+   "retrieved": "2026-12-30T00:18:25.588Z",
+   "rivers_kept": 115,
+   "rivers_total": 380,
+   "sorder_floor": 4,
+   "file": "watershed/velikaya-or-big-river.json",
+   "points": 808,
+   "bounds": [
+    170.76,
+    62.27,
+    177.483,
+    64.685
+   ]
+  },
+  {
    "id": "watershed:yana",
    "kind": "watershed",
    "name": "yana",

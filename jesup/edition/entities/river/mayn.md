@@ -20,5 +20,5 @@
 
 ## gloss
 
-The Anadyr's largest tributary, joining it from the south. Bogoras's Big River is
-another, the [[river:velikaya]].
+The Anadyr's largest tributary, joining it from the south. Its name is Chukchee for
+"big", but Bogoras's Big River is another, the [[river:velikaya]].

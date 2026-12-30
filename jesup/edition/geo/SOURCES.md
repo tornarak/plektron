@@ -74,7 +74,7 @@ a name on it.
     Matt Heberger (matt@mghydro.com), © 2022; the tool is open source.
     Delineated from MERIT-Hydro (2021) and HydroSHEDS (2013).
 
-37 basins in `scratch/watersheds/` as of 2026-12-18, delineated interactively — one file per
+39 basins in `scratch/watersheds/` as of 2026-12-29, delineated interactively — one file per
 outlet, each carrying its own `wid`, `area_km2` and `retrieved` timestamp, and
 several carrying the tool's own message about reverting to low-precision mode
 above 50,000 km². Those properties are preserved into `index.json`, so every
