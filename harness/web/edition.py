@@ -184,6 +184,8 @@ def _ctx(request: Request, **kw) -> dict:
            "translators": stores.translators(root),
            # The landing page above this text, on a site that has one.
            "home": getattr(request.app.state, "home", None),
+           # The list of the other books, for the omnibar, where a server has them (`shelf`).
+           "books": getattr(request.app.state, "books", None),
            **kw}
     out["state"] = {"base": base, "assets": assets, "static": _static(request),
                     **({} if _static(request) else {"edits": _edits(request)}),

@@ -89,7 +89,8 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;
     <button id='omni' title='Go to a page, chapter, figure, name or word, or search ( / or Ctrl-K )'
       data-script='{{ assets }}/js/omnibar.js' data-places='{{ base }}/places.json'
       data-words='{{ base }}/words.json' data-base='{{ base }}'
-      {%- if not static %} data-search='{{ base }}/search'{% endif %}>go to… <kbd>/</kbd></button>
+      {%- if not static %} data-search='{{ base }}/search'{% endif %}
+      {%- if books %} data-books='{{ books }}'{% endif %}>go to… <kbd>/</kbd></button>
     <span class='location'>{{ here }}</span>
     {# Shows what pressing it will do; which glyph is the stylesheet's, since with
        no stored choice only the system's preference knows the theme. #}

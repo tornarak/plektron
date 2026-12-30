@@ -21,13 +21,22 @@ from typing import Any
 from urllib.parse import quote
 
 import uvicorn
-from starlette.responses import JSONResponse, RedirectResponse
+from starlette.concurrency import run_in_threadpool
+from starlette.responses import (
+    FileResponse,
+    HTMLResponse,
+    JSONResponse,
+    RedirectResponse,
+    Response,
+)
 
 from .. import layout
-from . import EDITORS, Sessions, create_app, port_editor
+from . import EDITORS, STATIC, Sessions, create_app, port_editor
 
 #: The one that has every book.
 READING = "edition"
+#: The addresses of the server's own, beside the books'.
+FRONT = ("/", "/books.json", "/favicon.ico")
 
 
 def address(editor: str, root: Path) -> str:
@@ -63,6 +72,7 @@ class Shelf:
                 app.state.shelf = self
                 app.state.ports = self.ports
                 app.state.edits = root == self.first
+                app.state.home, app.state.books = "/", "/books.json"
                 self._apps[root] = app
             return self._apps[root]
 
@@ -70,6 +80,25 @@ class Shelf:
         """The book a path names."""
         parts, books = path.split("/"), self.books()
         return next((r for n in (3, 2) if (r := books.get("/".join(parts[:n])))), None)
+
+    def _front(self, path: str) -> Response:
+        """What belongs to no one book: the page that lists them, which is the public site's
+        (`site.landing_html`), and their rows for the omnibar."""
+        from . import omnibar, stores
+        from .site import landing_html
+        if path == "/favicon.ico":
+            return FileResponse(STATIC / "site" / "favicon.ico")
+        books = self.books()
+        if path == "/":
+            return HTMLResponse(landing_html(layout.repo_root(), list(books.values())),
+                                headers={"cache-control": "no-cache"})
+        works = [(base, root, stores.work(root)) for base, root in books.items()]
+        # By the name its own pages have at the top, then its title where that is another.
+        return JSONResponse([["book", w["short"], " · ".join(
+                                  x for x in (w["title"] if w["title"] != w["short"] else "",
+                                              w["date"]) if x), f"{base}/",
+                              omnibar.found_by(w["short"], w["title"], root.name)]
+                             for base, root, w in works], headers={"cache-control": "no-cache"})
 
     async def __call__(self, scope, receive, send) -> None:
         first = self.app(self.first)
@@ -85,7 +114,9 @@ class Shelf:
                 return await _refused(owner, port, self.ports)(scope, receive, send)
             return await self.app(named)(scope, receive, send)
         at = path.removeprefix(f"/{READING}")
-        if reads and (path == "/" or (at != path and at[:1] in ("", "/"))):
+        if reads and path in FRONT:
+            return await (await run_in_threadpool(self._front, path))(scope, receive, send)
+        if reads and at != path and at[:1] in ("", "/"):
             # 307: a save from a tab older than this server is still a save, which the
             # book it now reaches takes or refuses by its `X-Book`.
             query = scope.get("query_string", b"").decode("latin-1")

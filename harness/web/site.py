@@ -183,7 +183,8 @@ def _withdraw(out: Path, keep: set[Path], rep: SiteReport) -> None:
 
 
 def _workspace_title(ws: Path) -> str:
-    rec = json.loads((ws / layout.WORKSPACE_JSON).read_text(encoding="utf-8"))
+    p = ws / layout.WORKSPACE_JSON
+    rec = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
     return rec.get("title") or ws.name
 
 
@@ -256,35 +257,33 @@ def _sitemaps(out: Path, published: list[Path]) -> None:
         + f"\nSitemap: {root_url[0]}//{root_url[2]}/sitemap.xml\n", encoding="utf-8")
 
 
-def _landing(repo: Path, out: Path, published: list[Path]) -> None:
-    """The landing page, its assets and the sitemaps. Rewritten every run, since the
-    counts on it change without any text needing a rebuild.
+def landing_html(repo: Path, texts: list[Path]) -> str:
+    """The page that lists these texts by workspace: the public ones for a build, and every
+    one of the workspace for the live server (`shelf`), where one that is not public says so.
 
-    A text's picture is the one its own build wrote (`edition.cover`)."""
+    A text's picture is the one it serves itself (`edition.cover`)."""
     from .edition import declared
 
     prose = Path(repo) / LANDING_PROSE
     if not prose.is_file():
         raise ValueError(f"{prose}: the landing page's prose is not there")
-    # Nothing writes this folder, but the site root is never cleared, so one left by an
-    # older build would go on being uploaded.
-    shutil.rmtree(out / "static" / "covers", ignore_errors=True)
     groups: dict[Path, dict] = {}
-    for root in published:
-        ws = layout.workspace_root(root)
-        assert ws is not None             # `build_site` refused any other
+    for root in texts:
+        # `build_site` refuses one in no workspace; the live server may have it alone.
+        ws = layout.workspace_root(root) or root
         pages = tei_html.readable(root)
         groups.setdefault(ws, {"title": _workspace_title(ws), "texts": []})["texts"].append({
             "image": declared(root, layout.site_base(root)),
             "url": layout.site_base(root) + "/",
             "work": stores.work(root),
             "pages": len(pages),
+            "public": bool(layout.publish(root)),
         })
     text = prose.read_text(encoding="utf-8")
     # The site's address, where every published text's header agrees on one.
-    origins = {stores.work(r)["origin"] for r in published} - {""}
+    origins = {stores.work(r)["origin"] for r in texts} - {""}
     origin = origins.pop() if len(origins) == 1 else ""
-    pictured = next((p for r in published
+    pictured = next((p for r in texts
                      if (p := declared(r, layout.site_base(r)))), None)
     site_meta = {
         "description": meta.clip(meta.lead(meta.first_paragraph(text))),
@@ -294,9 +293,18 @@ def _landing(repo: Path, out: Path, published: list[Path]) -> None:
         "image_alt": pictured["caption"] if pictured else "",
         "site_name": meta.SITE_NAME,
     }
-    html = templates.env.get_template("site/index.html").render(
+    return templates.env.get_template("site/index.html").render(
         prose=text, meta=site_meta,
         workspaces=[groups[ws] for ws in sorted(groups)])
+
+
+def _landing(repo: Path, out: Path, published: list[Path]) -> None:
+    """The landing page, its assets and the sitemaps. Rewritten every run, since the
+    counts on it change without any text needing a rebuild."""
+    html = landing_html(repo, published)
+    # Nothing writes this folder, but the site root is never cleared, so one left by an
+    # older build would go on being uploaded.
+    shutil.rmtree(out / "static" / "covers", ignore_errors=True)
     (out / "index.html").write_text(html, encoding="utf-8")
     (out / "404.html").write_text(templates.env.get_template("site/404.html").render(),
                                   encoding="utf-8")

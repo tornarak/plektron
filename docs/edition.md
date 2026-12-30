@@ -833,7 +833,8 @@ Russian (`omnibar.found_by`).
 `/places.json`, are fetched when it is first opened. The server builds each file once
 (`harness/web/omnibar.py`, kept in `mz/`) and sends it compressed, and the browser
 keeps its copy between pages and visits: the bar opens on that and asks behind it for a newer
-one, which is a 304 where there is none. It covers the book being read and no other.
+one, which is a 304 where there is none. It covers the book being read and no other, but where a
+server has several it lists the rest by name (`/books.json`, `harness/web/shelf.py`).
 
 **Words in quotation marks are looked for in the text**, and the last row offers what was typed
 that way. The text is a second file, `/words.json`, fetched the first time: the passages

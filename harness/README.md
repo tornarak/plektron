@@ -1089,6 +1089,7 @@ request bodies. Five things in it are load-bearing:
     site has it (`layout.site_base`), making that book's app when it is first asked for. Two
     books have pages of the same number, so a save goes by the address and by nothing else;
     `X-Book`, which a page's saves carry, refuses one that has reached the wrong book.
+    `/` is the public site's front page, with every book on it (`site.landing_html`).
     `/edition/…`, the old address, redirects to the book the server was started on. The
     editors have that book alone. `create_app` by itself is one book, at `/edition`, which is
     what most tests stand on.

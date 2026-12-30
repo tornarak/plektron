@@ -10,6 +10,7 @@ import pytest
 from starlette.testclient import TestClient
 
 from harness import issues as I
+from harness import layout
 from harness.generate import generate
 from harness.layout import site_base
 from harness.tests.test_issues import book  # noqa: F401
@@ -86,14 +87,13 @@ def test_each_page_names_its_own_book_and_no_other_address(two, shelf):
             assert "/edition/" not in r.text.replace("/js/edition", ""), path
             assert book_id(b) in r.text or "<html" not in r.text
             theirs = {m for m in re.findall(r"""(?:href|src)=["'](/[^"'?#]*)""", r.text)
-                      if not m.startswith((base, "/static/"))}
+                      if m != "/" and not m.startswith((base, "/static/"))}
             assert not theirs, (path, theirs)
 
 
 def test_an_old_address_leads_to_the_book_the_server_was_started_on(two, shelf):
     c, base = at(shelf), site_base(two[0])
-    for old, new in (("/edition/page/1-021?x=a%20b", "/page/1-021?x=a%20b"), ("/edition", "/"),
-                     ("/", "/")):
+    for old, new in (("/edition/page/1-021?x=a%20b", "/page/1-021?x=a%20b"), ("/edition", "/")):
         r = c.get(old, follow_redirects=False)
         assert (r.status_code, r.headers["location"]) == (307, base + new)
 
@@ -163,3 +163,33 @@ def test_every_link_from_one_book_to_the_other_leads_somewhere(two, shelf):
                     asked += 1
                     assert c.get(link).status_code == 200, (to, link)
     assert asked, "the two books here link to nothing in each other"
+
+
+def test_the_front_page_has_every_book_and_says_which_is_not_public(two, shelf):
+    one, other = two
+    said = json.loads((one / "project.json").read_text())
+    (one / "project.json").write_text(json.dumps(said | {"publish": "edition"}))
+    layout._project.cache_clear()
+    c = at(shelf)
+    text = c.get("/").text
+    shown = {b: text[text.index(f'href="{site_base(b)}/"'):][:900].partition("</li>")[0] for b in two}
+    assert "not on the public site" in shown[other] and "not on the public" not in shown[one]
+    assert "<h1>" in text
+    for to in re.findall(r"""(?:href|src)=["'](/[^"']+)""", text):
+        assert c.get(to).status_code == 200, to
+
+
+def test_a_page_leads_to_the_front_page_and_the_bar_to_the_other_books(two, shelf):
+    c = at(shelf)
+    for b in two:
+        text = c.get(site_base(b) + "/").text
+        assert "<a href='/'>all editions</a>" in text and "data-books='/books.json'" in text
+    rows = c.get("/books.json").json()
+    assert [r[3] for r in rows] == [site_base(b) + "/" for b in two]
+    assert all(r[0] == "book" for r in rows)
+
+
+def test_a_books_own_list_does_not_name_the_others(two, shelf):
+    """The public site's list is that file, and must not change with a sibling."""
+    rows = at(shelf).get(site_base(two[0]) + "/places.json").json()
+    assert not [r for r in rows if r[0] == "book"]

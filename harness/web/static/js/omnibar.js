@@ -4,7 +4,8 @@
    whether there is a newer one.
 
    A place is `[kind, said, note, url, found by]`, and the text `{pages: [[said, url]], text:
-   [[passage, [at, page, …]]]}`, both `harness/web/omnibar.py`'s. */
+   [[passage, [at, page, …]]]}`, both `harness/web/omnibar.py`'s. A book is a place too, its url
+   whole, from a list of its own (`harness/web/shelf.py`). */
 
 const SHOWN = 60, MORE = 200;
 /* The words shown each side of what was found. */
@@ -21,7 +22,7 @@ const ASKS = [
 /* An exact number is a page before a figure, a figure before a plate or a chapter. */
 const FIRST = ['page', 'figure', 'plate', 'chapter', 'part', 'text'];
 const NUMBER = new Set(FIRST);
-const ORDER = ['chapter', 'part', 'text', 'page of the book', 'page of the edition', 'several meanings'];
+const ORDER = ['book', 'chapter', 'part', 'text', 'page of the book', 'page of the edition', 'several meanings'];
 const LAST = ['section', 'figure', 'word', 'page', 'plate', 'leaf'];
 
 const HAVE = {};
@@ -88,12 +89,14 @@ export function search(rows, typed) {
   let q = typed.trim(), kinds = null;
   for (const [re, ks] of ASKS) if (re.test(q)) { q = q.replace(re, ''); kinds = ks; break; }
   const whole = plain(q);
-  if (!whole) return rows.filter(r => r[0].startsWith('page of') || (kinds || ['chapter', 'part']).includes(r[0]));
+  if (!whole) return rows.filter(r => r[0].startsWith('page of') || (!kinds && r[0] === 'book') || (kinds || ['chapter', 'part']).includes(r[0]));
   const tokens = whole.split(' '), hits = [], digits = /^\d+$/.test(whole);
   const number = digits || /^[ivxlc]+$/.test(whole);
   rows.forEach((row, i) => {
     if (kinds && !kinds.includes(row[0])) return;
-    const [r, other] = rank(row, tokens, whole, number);
+    let [r, other] = rank(row, tokens, whole, number);
+    // Another book stands before all but an exact name: “materials” is it, “chukchee” the people.
+    if (row[0] === 'book' && r < 9) r = Math.min(r, 1.9);
     // A number is asked for whole: 28 is not Fig. 280.
     if (r === 9 || (digits && r > (NUMBER.has(row[0]) || row[0] === 'leaf' ? 1.5 : 3.5))) return;
     const by = r === 0 ? place(FIRST, row[0]) : place(ORDER, row[0]) + (LAST.includes(row[0]) ? 10 + place(LAST, row[0]) : 0);
@@ -144,7 +147,7 @@ export function pointed(h) {
 
 // --- the bar itself
 
-let box, input, list, note, at = 0, shown = [], conf, rows = null, book = null, most = SHOWN;
+let box, input, list, note, at = 0, shown = [], conf, rows = null, others = [], book = null, most = SHOWN;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
 function make() {
@@ -243,8 +246,8 @@ function draw(stay) {
   list.replaceChildren(); shown = [];
   if (words !== null) { drawWords(words); mark(); if (stay) list.scrollTop = was; return; }
   if (!rows) { note.textContent = 'fetching the list of places…'; return; }
-  const code = scan(q), hits = search(rows, q);
-  for (const [kind, said, about, url] of hits.slice(0, SHOWN)) line(kind, said, about, conf.base + url);
+  const code = scan(q), hits = search([...rows, ...others], q);
+  for (const [kind, said, about, url] of hits.slice(0, SHOWN)) line(kind, said, about, kind === 'book' ? url : conf.base + url);
   if (q && !code) line('search', `“${q}” in the text`, '', say(`“${q}”`));
   note.textContent = !q ? 'p. 28 · fig 90 · ch 12 · scan 1-048 · a name · “words in the text”'
     : hits.length > SHOWN ? `the first ${SHOWN} of ${hits.length}`
@@ -259,6 +262,9 @@ export async function open(data) {
   box.showModal();
   input.select();
   draw();
+  // The other books of a server that has them; one that has none says nothing of it.
+  if (conf.books && !others.length) fetch(conf.books).then(r => r.json()).then(all => {
+    others = all.filter(r => r[3] !== conf.base + '/'); draw(true); }).catch(() => {});
   try { rows = await get(conf.places, () => { rows = HAVE[conf.places]; draw(); }); } catch {
     note.textContent = 'the list of places could not be fetched'; return; }
   draw();

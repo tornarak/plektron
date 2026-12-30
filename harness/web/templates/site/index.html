@@ -43,7 +43,7 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;}catch(e){}
       <a class="text-title" href="{{ t.url }}">{{ t.work.title }}</a>
       {% if t.work.author or t.work.date %}<span class="text-by">{{ t.work.author }}{%
         if t.work.author and t.work.date %}, {% endif %}{{ t.work.date }}</span>{% endif %}
-      <span class="text-state">{{ t.pages }} page{{ '' if t.pages == 1 else 's' }}</span>
+      <span class="text-state">{{ t.pages }} page{{ '' if t.pages == 1 else 's' }}{% if not t.public %} · not on the public site{% endif %}</span>
       </div>
     </li>
   {% endfor %}
