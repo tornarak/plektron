@@ -509,7 +509,11 @@ def _p(page: Page, el) -> str:
         tag = f"h{min(page.level(el) + 1, 6)}"
         marks = "".join(page.set(k) for k in _kids(el) if k is not label)
         return marks + page.holding(tag, label, attrs(el, f"block {label.get('type') or ''}"))
-    return page.holding("p", el, attrs(el, el.get("rend") or ""))
+    opens = next((k for k in _kids(el) if name_of(k) != "pb"), None)
+    words = (el.text or "") + "".join(k.tail or "" for k in el[:el.index(opens)]) \
+        if opens is not None else ""
+    headed = opens is not None and name_of(opens) == "label" and not words.strip()
+    return page.holding("p", el, attrs(el, f"{el.get('rend') or ''} {'headed' * headed}"))
 
 
 #: Whose a short note in the text is, which it opens with.

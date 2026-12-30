@@ -20,6 +20,9 @@ h3, h4, h5, h6 { font-size: 1.05em; margin: 1.3em 0 .5em; }
 p { margin: 0; text-indent: 1.2em; }
 h1 + p, h2 + p, h3 + p, h4 + p, section > p:first-child, blockquote > p:first-child,
 li > p, aside p, td p, .entry p, .title p, .colophon p { text-indent: 0; }
+/* A heading run into its paragraph has no space over it, so the paragraph is indented. */
+section > p.headed, h1 + p.headed, h2 + p.headed, h3 + p.headed, h4 + p.headed {
+  text-indent: 1.2em; }
 blockquote { margin: 1em 1.5em; }
 
 a { color: #076b28; text-decoration: none; }

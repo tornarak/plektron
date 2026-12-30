@@ -248,11 +248,19 @@ def test_a_range_of_pages_is_not_taken_for_a_scan():
 # ------------------------------------------------------------------------ the blocks
 
 
+def test_a_paragraph_a_run_in_heading_opens_is_classed_past_a_page_mark():
+    """What indents it as any other: it opens a section that has no heading to stand under."""
+    page = _page('<p><pb xml:id="leaf-1-045" n="17"/><label>NAMES.</label> — The name.</p>'
+                 '<p>Some <label>NAMES.</label> in it.</p><p>He came.</p>')
+    assert [p.get("class") for p in _all(page, "//h:p")] == ["headed", None, None]
+
+
 def test_a_run_in_heading_stays_in_its_paragraph():
     page = _page('<div type="section" xml:id="chI.1"><p><label>NAMES.</label> — The name.'
                  '</p><p><label type="heading">II.</label></p></div>')
     p, = _all(page, "//h:p")
     assert _said(p) == "NAMES. — The name." and p[0].get("class") == "runin"
+    assert p.get("class") == "headed"
     assert [_said(h) for h in _all(page, "//h:h2")] == ["II."]
 
 
