@@ -817,6 +817,24 @@ run the page is in, or shows it where it is in none. `/folio/28` and `/page/1-04
 a page had first, still lead there, and a published site writes all three for every page, linked
 or not (`build._doors`). A number two pages have offers both.
 
+### The omnibar
+
+`/`, Ctrl-K or the field in the bar opens it over any page: type a page (`28`, `p 28`, `vi`), a
+chapter (`ch 12` or `xii`), a figure or plate, a tale by number, a section, an entry by any of
+its spellings, a word, or one of the edition's own pages. An exact number comes first, a page
+before a figure before a plate before a chapter; then names that begin with what was typed. A
+row found by another spelling says which. It takes plain letters for the notation and the
+Russian (`omnibar.found_by`).
+
+**A page fetches nothing for it.** `edition.js` holds the keys; `omnibar.js` and the list,
+`/places.json`, are fetched when it is first opened. The server builds the list once
+(`harness/web/omnibar.py`, kept as `mz/places.json`) and sends it compressed, and the browser
+keeps its copy between pages and visits: the bar opens on that and asks behind it for a newer
+one, which is a 304 where there is none. It covers the book being read and no other.
+
+It does not open from a field somebody is typing in, nor over a scan. On a page that opens its
+links in a new tab, the issues page, so does it.
+
 ### The folio index, and its four witnesses
 
 A scan index is not a folio and neither is derivable from the other, so a folio is
@@ -1504,8 +1522,8 @@ for the live server too, so the two cannot drift into two URL schemes:
   `?partial=1`, because a host ignores the query. An image or a sound carries its
   file's own extension (`/leaf/1-361.png`, `/leaf/1-361/colour.jpg`,
   `/lexicon/…/speech.wav`), because a host types a file by its name.
-- **`app.state.static` drops what only a server answers**: the search form and
-  the buttons on an entry's card. Search is a lacuna for now. The map is not among them: it
+- **`app.state.static` drops what only a server answers**: the search page and
+  the buttons on an entry's card. The omnibar is on both. The map is not among them: it
   is composed in the page, so the build writes `/geo/atlas.json` and every shape
   it names, at the address the file's `files` map records, and no map at all.
 

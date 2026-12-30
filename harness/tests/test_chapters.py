@@ -807,7 +807,8 @@ def test_every_page_loads_the_one_script_and_no_other_of_the_readers(tmp_path, c
                 "/edition/annotations", "/edition/page/1-050", "/edition/chapter/i/chapter-i"):
         body = c.get(url).text
         assert body.count("js/edition.js") == 1, url
-        scripts = set(re.findall(r"js/(\w+)\.js", body))
+        # The omnibar is named, for when it is asked for, and not loaded.
+        scripts = set(re.findall(r"<script[^>]* src=\"[^\"]*js/(\w+)\.js", body))
         assert scripts <= {"edition", "entry", "issues"}, (url, scripts)
 
 

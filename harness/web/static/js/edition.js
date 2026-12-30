@@ -1113,6 +1113,21 @@ async function openModal(link) {
   modal.scrollTop = 0;
 }
 
+/* **The omnibar**, fetched with its list of places the first time it is asked for, so a page
+   costs nothing for having it. Not over a scan or a window, nor from a field somebody is
+   typing in. */
+const OMNI = document.getElementById('omni');
+const typing = ev => ev.target.closest?.('input, textarea, select, [contenteditable]');
+const omnibar = () => import(OMNI.dataset.script).then(m => m.open(OMNI.dataset));
+OMNI?.addEventListener('click', omnibar);
+document.addEventListener('keydown', ev => {
+    const asked = ev.key == '/' ? !ev.ctrlKey && !ev.altKey && !ev.metaKey
+      : ev.key.toLowerCase() == 'k' && (ev.ctrlKey || ev.metaKey) && !ev.altKey && !ev.shiftKey;
+    if (!asked || !OMNI || typing(ev) || lightboxOpen() || document.querySelector('dialog[open]')) return;
+    ev.preventDefault();
+    omnibar();
+});
+
 /* By class and not by id: the neighbour block is rendered at both ends of the page, with
    the same hrefs. */
 let prev = document.querySelector("a.page-prev");

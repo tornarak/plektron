@@ -84,14 +84,11 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;
   </span>
   {# `here` is the ref and the printed folio on a page view and a count elsewhere. #}
   <span class='bar-right'>
-    {# Not in a static build: a host serves files, and a query is not one. No inline style
-       on the form, which would outrank the stylesheet's mobile rule. #}
-    {% if not static %}
-    <form target="_blank" action='{{ base }}/search' role='search'>
-      <label class='visually-hidden' for='bar-q'>Search the edition</label>
-      <input id='bar-q' type='search' name='q' placeholder='search'>
-    </form>
-    {% endif %}
+    {# The omnibar (`omnibar.js`), which goes anywhere in the book and searches it. The page
+       fetches neither it nor its list until it is opened. #}
+    <button id='omni' title='Go to a page, chapter, figure, name or word, or search ( / or Ctrl-K )'
+      data-script='{{ assets }}/js/omnibar.js' data-places='{{ base }}/places.json' data-base='{{ base }}'
+      {%- if not static %} data-search='{{ base }}/search'{% endif %}>go to… <kbd>/</kbd></button>
     <span class='location'>{{ here }}</span>
     {# Shows what pressing it will do; which glyph is the stylesheet's, since with
        no stored choice only the system's preference knows the theme. #}

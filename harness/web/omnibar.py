@@ -1,0 +1,186 @@
+"""What the omnibar goes through (`static/js/omnibar.js`): the places of a book, as one file.
+
+`[kind, what it is called, what says which one, where it is, what it is found by]` a row. It is
+built once, kept in `mz/`, and built again when a store it is made of has changed; the browser
+keeps its copy too, so a page fetches nothing for it.
+
+**Found by plain letters**: `addresses.ascii_letters` reads the notation and the Russian, so
+`tannin` finds *Taˊn˙ñɪn*, and a title is found by either of its languages.
+"""
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import re
+import unicodedata
+from collections.abc import Callable
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, NamedTuple
+
+from fastapi import Request, Response
+
+from .. import addresses, apparatus, chapters, folios, informants, layout
+from ..entities import alias_index, disambiguations
+from ..kept import gathered
+from ..names import glance
+from ..state import load_toc
+from . import stores
+
+#: Two letters of the 1900 notation no address needs.
+_LETTERS = str.maketrans({"ӄ": "q", "ӈ": "n", "Ӄ": "Q", "Ӈ": "N"})
+#: The number a caption opens with, which the row says already.
+_NUMBERED = re.compile(r"^Figs?\. [\d\w, -]*(?:\([^)]*\))?[.,]\s*")
+#: How much of a caption or a meaning a row says.
+SAID = 90
+
+
+def found_by(said: str, *texts: str) -> str:
+    """What a row is looked for in beside its own name, a line each: every text in plain
+    letters, and one in another alphabet as it is written too. The bar has the name."""
+    out: dict[str, None] = {}
+    texts = said, *texts
+    for t in texts:
+        t = " ".join(unicodedata.normalize("NFD", t or "").lower().split())
+        plain = " ".join(addresses.ascii_letters(t.translate(_LETTERS)).split())
+        out[plain] = None
+        if any("\u0400" <= c <= "\u04ff" for c in t):
+            out["".join(c for c in t if not unicodedata.combining(c))] = None
+    out.pop(said.lower(), None)
+    return "\n".join(k for k in out if k)
+
+
+def _cut(text: str) -> str:
+    text = " ".join((text or "").split())
+    return text if len(text) <= SAID else text[:SAID].rsplit(" ", 1)[0] + "…"
+
+
+def _title(e: dict) -> str:
+    return e.get("title_en") or e.get("title") or ""
+
+
+def places(root: Path) -> list[list[str]]:
+    """Every place in the book a reader may ask for by name or number."""
+    names, runs = stores.page_names_of(root), stores.runs(root)
+    rows: list[list[str]] = []
+
+    def row(kind: str, said: str, note: str, url: str, *by: str) -> None:
+        if url:
+            rows.append([kind, said, note, url, found_by(said, *by)])
+
+    # The pages, by number; a plate by its own.
+    held = {ref: run for run in reversed(runs) for ref in run["refs"]}
+    for ref, n in names.items():
+        run = held.get(ref)
+        if n.n:
+            row("page", n.said, _title(run) if run else "", n.url, n.n)
+        elif n.said.startswith("Plate "):
+            plate, _, facing = n.said.partition(", ")
+            row("plate", plate, facing, n.url, plate.removeprefix("Plate "))
+
+    # The Contents: what is read as one page, what holds several, and the sections of one.
+    at, level = stores.heading_urls(root), chapters.level(root)
+    opened = {r["toc_id"]: r for r in runs if r.get("toc_id")}
+    under: dict[int, str] = {}
+    for e in load_toc(root):
+        # The front matter stands beside the chapters and holds none of them.
+        e, deep = chapters.shown(e), max(e.get("level") or 0, 1)
+        n = str(e.get("number") or "")
+        said = f"{n}. {_title(e)}" if n else _title(e)
+        if not e.get("id"):
+            continue
+        kind = ("part" if not e.get("level") or deep < level else "section" if deep > level
+                else "chapter" if level == 1 else "text")
+        note = next((under[d] for d in sorted(under, reverse=True) if d < deep), "")
+        run = opened.get(e["id"])
+        # A chapter is asked for in either numbering, and the alphabet as the bar calls it.
+        number = folios.key(n)
+        row(kind, said, note, apparatus.run_url(run) if run else at.get(e["id"], ""), n,
+            str(folios.value(number)) if number else "", _title(e), e.get("title") or "",
+            "Key" if run and run.get("kind") == "alphabet" else "")
+        under = {d: s for d, s in under.items() if d < deep} | {deep: said}
+
+    # The figures that have a number of their own: on a plate they start again at 1.
+    for n, hits in stores.by_number(root).items():
+        hits = [h for h in hits if not names[h["ref"]].said.startswith("Plate ")]
+        if len(hits) == 1:
+            ref = hits[0]["ref"]
+            caption = next((_NUMBERED.sub("", f["caption"]) for f in stores.figure_boxes(ref, root)
+                            if f["key"] == hits[0]["key"]), "")
+            row("figure", f"Fig. {n}", f"{names[ref].said} · {_cut(caption)}", names[ref].url,
+                str(n), caption)
+
+    for r in runs:                      # the lists and the texts nothing in the Contents opens
+        if not r.get("toc_id"):
+            row("page of the book", "Contents" if r.get("kind") == "toc" else _title(r), "",
+                apparatus.run_url(r), r.get("title") or "")
+    fixed = [("Encyclopedia", "/entities"), ("Lexicon", "/lexicon"), ("Atlas", "/atlas"),
+             ("Notices and supplements", "/annotations")]
+    if (Path(root) / informants.PATH).exists():
+        fixed.append(("Tellers", "/informants"))
+    for said, url in fixed:
+        row("page of the edition", said, "", url)
+    for ident, note in stores.annotations(root).items():
+        row(note["class"], note["title"], "", f"/{addresses.annotation(ident)}")
+
+    store, stem = stores.load(root), layout.stem(root)
+    for ident, rec in store.items():
+        row(rec["class"], rec["canonical"], "", f"/{addresses.entity(ident)}",
+            *(a["form"] for a in rec["aliases"] if a["text"] in ("", stem)))
+    for ident, card in disambiguations(alias_index(store)).items():
+        row("several meanings", " / ".join(card["forms"]),
+            ", ".join(store[i]["canonical"] for i in card["ids"]),
+            f"/{addresses.entity(ident)}", *card["forms"])
+
+    from .edition import _forms
+    means = stores.dictionary(root)
+    for f in _forms(root):
+        m = means.get(f["form"])
+        row("word", f["form"], _cut(m.gloss or m.description) if m else "",
+            f"/{addresses.lexicon(f['form'])}")
+    return rows
+
+
+# --------------------------------------------------------------------- one file, sent
+
+class Packed(NamedTuple):
+    tag: str
+    raw: bytes
+    small: bytes
+
+
+def _key(root: Path) -> str:
+    """The stores the places are made of beyond what `text.glance` tells, and this code, which
+    `kept` does not watch."""
+    files = [*stores._runs_files(root), *stores._annotation_files(root), Path(__file__)]
+    return (stores.stamp(files) + stores._entity_key(root)
+            + stores._meanings_key(root)).hex()
+
+
+@lru_cache(maxsize=8)
+def _packed(root: str, name: str, seen: str, key: str) -> Packed:
+    made = FILES[name]
+    of: Any = gathered(Path(root), f"mz/{name}.json", seen, "harness.web.omnibar",
+                       f"the omnibar's {name}", lambda: made(Path(root)), also=key) \
+        if (Path(root) / "mz").is_dir() else made(Path(root))
+    raw = json.dumps(of, ensure_ascii=False, separators=(",", ":")).encode()
+    return Packed(hashlib.blake2b(raw, digest_size=12).hexdigest(), raw,
+                  gzip.compress(raw, 6, mtime=0))
+
+
+#: The files the bar fetches, by the name each is served and kept under.
+FILES: dict[str, Callable[[Path], Any]] = {"places": places}
+
+
+def send(request: Request, root: Path, name: str) -> Response:
+    """The file, or a 304 where the browser's copy is this one."""
+    root = Path(root).resolve()
+    p = _packed(str(root), name, glance(root), _key(root))
+    head = {"etag": f'"{p.tag}"', "cache-control": "no-cache", "vary": "accept-encoding"}
+    if f'"{p.tag}"' in request.headers.get("if-none-match", "").replace("W/", ""):
+        return Response(status_code=304, headers=head)
+    if "gzip" in request.headers.get("accept-encoding", ""):
+        return Response(p.small, media_type="application/json",
+                        headers=head | {"content-encoding": "gzip"})
+    return Response(p.raw, media_type="application/json", headers=head)

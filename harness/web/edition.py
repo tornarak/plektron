@@ -56,7 +56,7 @@ from ..folios import key as folio_key
 from ..refs import norm_ref, parse_ref
 from ..state import MILESTONE_UNITS, load_toc, toc_containing
 from ..validate import CORPUS_HEADER
-from . import Editor, issues, mapshots, register, stores, templates
+from . import Editor, issues, mapshots, omnibar, register, stores, templates
 from . import meta as M
 from .cache import frozen
 from .errors import fetched
@@ -2800,6 +2800,12 @@ def _encyclopedia(request: Request, only: str | None = None):
             meta=meta,
         ),
     )
+
+
+@router.get("/places.json")
+def places(request: Request):
+    """Every place the omnibar goes to, a row each (`omnibar.places`)."""
+    return omnibar.send(request, _root(request), "places")
 
 
 @router.get("/search")

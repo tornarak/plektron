@@ -274,7 +274,7 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
   #bar [data-theme-toggle] { position:absolute; top:.3rem; right:.9rem }
   #bar .bar-right { flex:1 1 0; flex-wrap:wrap; gap:.4rem .75rem;
     justify-content:flex-start }
-  #bar .bar-right form { flex:1 1 6rem; display:flex }
+  #bar .bar-right #omni { flex:1 1 6rem; min-width:0 }
   #bar .bar-right input { width:100% }
 }
 /* --- the text --- */
@@ -783,10 +783,33 @@ a.node:hover { border-bottom-color:var(--link) }
 button.speak { padding:.1rem .4rem; line-height:1.2 }
 button.speak:disabled { opacity:.4; cursor:not-allowed }
 
-#bar form input{font:inherit;padding:.2rem .4rem;border:1px solid var(--on-board);
-                background:var(--card);color:var(--fg);
-                /* `type=search` would otherwise take the platform's own field. */
-                appearance:none;-webkit-appearance:none}
+#omni { font:inherit; color:var(--dim); background:var(--card); border:1px solid var(--on-board);
+  padding:.2rem .5rem; min-width:10rem; text-align:start; cursor:pointer }
+#omni kbd { float:right; font:inherit; font-size:.8em; border:1px solid var(--rule);
+  padding:0 .35em; margin-inline-start:1rem }
+/* The omnibar: a field and what it finds, a row each. Names are the book's text, so no small
+   capitals; the kind is ours. */
+#omnibar { width:min(44rem, calc(100vw - 1.5rem)); max-height:min(36rem, calc(100dvh - 2rem));
+  margin:max(1rem, 10dvh) auto auto; padding:0; border:1px solid var(--fg); background:var(--card);
+  color:var(--fg); box-shadow:0 .4rem 1.6rem rgba(0,0,0,.35); overflow:hidden }
+#omnibar[open] { display:flex; flex-direction:column }
+#omnibar::backdrop { background:rgba(1,1,1,.4) }
+#omnibar input { font:inherit; font-size:1.15rem; padding:.6rem .8rem; border:0; flex:none;
+  border-bottom:1px solid var(--rule); background:var(--card); color:var(--fg); outline:none }
+#omnibar input::placeholder { color:var(--dim); opacity:1 }
+#omnibar ul { list-style:none; margin:0; padding:.25rem 0; overflow-y:auto; overscroll-behavior:contain }
+#omnibar li a { display:flex; gap:.8rem; align-items:baseline; padding:.22rem .8rem;
+  color:inherit; text-decoration:none }
+#omnibar li[aria-selected=true] a { background:var(--block); color:var(--on-block) }
+#omnibar li:not([aria-selected=true]) a:hover { background:var(--bg) }
+.omni-said { flex:0 1 auto; font-weight:600 }
+.omni-about { flex:1 1 0; min-width:4rem; font-size:.85rem; overflow:hidden; white-space:nowrap;
+  text-overflow:ellipsis }
+.omni-about:empty { min-width:0 }
+.omni-kind { flex:none; font-size:.85rem; font-variant-caps:all-small-caps; letter-spacing:.05em }
+.omni-note { margin:0; padding:.35rem .8rem; border-top:1px solid var(--rule); font-size:.85rem;
+  color:var(--dim) }
+.omni-note:empty { display:none }
 /* The scan/reader controls above the card stack. */
 #bar2{display:flex;gap:.4rem;margin-bottom:.6rem}
 /* Previous/next, at both ends of the text. */

@@ -131,6 +131,8 @@ def _derived(tree, base: str) -> list[str]:
             path = urlsplit(a.get("href", "")).path
             if path.startswith(f"{base}/"):
                 out.append(addresses.partial(path, base))
+        if "data-places" in a:                                  # `omnibar.js` `open`
+            out.append(a["data-places"])
         if "data-atlas" in a:                                   # `map.js` `paint`
             out.append(a["data-atlas"])
         if "data-ent" in a and a["data-ent"]:
