@@ -801,13 +801,21 @@ def in_short(row: Meaning) -> str:
     description. Its card has the rest.
     Empty for one that only says whose word it is."""
     if english := _ENGLISH.match(row.description):
-        return english.group()
+        return re.sub('"([^"]*)"', r"“\1”", english.group())
     if row.there and row.there.means:
         return row.there.means
-    if row.gloss:
+    # A Russian gloss is the page's own, and the description is what says it in English.
+    if row.gloss and not (row.description and re.search("[а-я]", row.gloss)):
         return in_quotes(row.gloss)
-    return "" if row.description.startswith("a word of ") else re.split(
-        "[;:]", row.description)[0]
+    if row.description.startswith("a word of "):
+        return ""
+    # As far as the first stop that is in no bracket or quotation.
+    for m in re.finditer("[;:]", row.description):
+        head = row.description[:m.start()]
+        if all(head.count(a) == head.count(b) for a, b in ("()", "“”")) \
+                and head.count('"') % 2 == 0:
+            return head
+    return row.description
 
 
 def gloss_line(rows: dict[str, Meaning], row: Meaning) -> str:

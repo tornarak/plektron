@@ -749,8 +749,17 @@ ul.tree .on-the-way > a.node, ul.tree .on-the-way > .pill, ul.tree .on-the-way >
 ul.tree .on-the-way > a.cls-link, ul.tree .on-the-way > code.cls { color:var(--dim); font-weight:400; opacity:.75 }
 ul.tree .on-the-way > a.cls-link code.cls { color:inherit; font-weight:400 }
 /* The spelling a row was found by, where it is not the one it goes by. */
-ul.tree a.node[data-by]::after { content:"  “" attr(data-by) "”"; font-weight:400; font-size:.85rem;
+ul.tree a:is(.node,.lex)[data-by]::after { content:"  “" attr(data-by) "”"; font-weight:400; font-size:.85rem;
   color:var(--dim) }
+/* The glossary: the word, what it means, and its other forms, quieter. */
+.glossary .means { margin-left:.35rem }
+.glossary .others { font-size:.85rem; color:var(--dim); margin-left:.5rem }
+.glossary .others a.lex { border-bottom-color:transparent }
+.glossary .others a.lex:hover { border-bottom-color:currentColor }
+.glossary .letter > b { color:var(--dim) }
+.glossary .w { padding-left:1.8rem; text-indent:-1.2rem }
+.glossary .pill { text-indent:0 }
+ul.tree .on-the-way > b { font-weight:400; opacity:.75 }
 .may-mean { font-size:.85rem; color:var(--dim); margin-left:.4rem }
 /* --- a tree of records ---
  *

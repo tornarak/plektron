@@ -1791,13 +1791,13 @@ def test_a_tier1_alias_links_to_its_card_only_where_the_lexicon_holds_it(server)
         unicodedata.normalize("NFD", "kavraˊlɪn") in card
 
 
-def test_the_index_links_the_address_and_shows_the_key(server):
-    """The handle key is what a reader types into `reading lookup`; it opens nothing."""
+def test_the_index_links_the_address_and_the_tooltip_has_the_key(server):
+    """The handle key is what an editor types into `reading lookup`; it opens nothing."""
     base, root = server
     _gt(root, "1-042", ["south of Kuluˊči Bay lies the"])
     got = get(base + "/lexicon")
     assert f"href='{base}{lex('Kuluˊči')}'" in got
-    assert "Kulu&#39;c^i" in got or "Kulu'c^i" in got
+    assert "title='typed Kulu&#39;c^i'" in got
     assert _client().get(base + "/partial/lexicon/Kulu'c^i").status_code == 404
 
 
@@ -1824,15 +1824,14 @@ def test_forms_differing_only_in_case_have_two_lowercase_addresses(server):
     assert unicodedata.normalize("NFD", "aiˊwan") in get(base + "/partial" + low)
 
 
-def test_the_index_lists_every_language_and_the_unjudged(server):
-    """Every Tier-1 code, whether or not it holds anything."""
+def test_the_index_lists_the_unjudged_and_no_language_without_a_word(server):
     base, root = server
     _gt(root, "1-042", ["south of Kuluˊči Bay lies the"])
     got = get(base + "/lexicon")
     # The names carry apostrophes, and the page is autoescaped.
     for code, name in langs.LANGS.items():
         if langs.is_tier1(code, native_langs(root)):
-            assert escape(name) in got
+            assert escape(name) not in got.split("glossary")[1]
     assert "unassigned" in got.lower()
     assert unicodedata.normalize("NFD", "Kuluˊči") in got
 
@@ -1893,8 +1892,8 @@ def test_a_plural_says_of_which_word_and_what_that_means(server):
 @pytest.mark.parametrize("gloss, description, says", [
     ("master", "the principal man of a camp", "“master”"),
     ("“spirits” … monster", "on the Pacific side", "“spirits” … monster"),
-    ("бурый медвѣдь", '"brown bear"; in the tales a woman\'s suitor', '"brown bear"'),
-    ("духъ", '"spirit", "ghost"; it kills', '"spirit", "ghost"'),
+    ("бурый медвѣдь", '"brown bear"; in the tales a woman\'s suitor', "“brown bear”"),
+    ("духъ", '"spirit", "ghost"; it kills', "“spirit”, “ghost”"),
     ("", "a man’s name: the hero of a tale", "a man’s name"),
     ("", "a word of taˊn˙ñɪn vaˊɪrg̣ɪn", "")])
 def test_what_a_plurals_word_means_is_said_shortly(gloss, description, says):

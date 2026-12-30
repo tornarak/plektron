@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import re
 from html import escape
+from itertools import groupby
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
@@ -2413,30 +2414,78 @@ def annotation_card(request: Request, cls: str, slug: str):
 
 @router.get("/lexicon")
 def lexicon_index(request: Request):
-    """Every attested Tier-1 form, grouped by the language its pages set.
-
-    A form's language is a row in `rulings/language`, which `tei generate` joins into
-    every page; a form no row rules sits in the last branch, which is the language
-    worklist. Every Tier-1 code appears whether or not it holds anything.
-    """
+    """The words of the book, grouped by the language its pages set, a glossary (`_glossary`)."""
     root = _root(request)
-    native = layout.native_langs(root)
     forms = _forms(root)
-    groups = [{"lang": lang,
-               "name": langs.LANGS.get(lang) or "unassigned",
-               "rows": [r for r in forms if r["lang"] == lang]}
-              for lang in [*(c for c in langs.LANGS if langs.is_tier1(c, native)), ""]]
-    written = sum(1 for r in forms if r["note"])
+    groups = _glossary(root, forms)
+    words = sum(g["count"] for g in groups)
     return templates.TemplateResponse(
         request,
         "edition/lexicon.html",
         _ctx(request, groups=groups, pane=True, side_fixed=True,
-             here=f"{len(forms)} forms · {written} with an editor's note",
+             here=f"{words} words · {len(forms)} forms",
              meta={"title": f"Lexicon — {stores.work(root)['title']}",
-                   "description": f"Every native form printed in "
-                                  f"{stores.work(root)['title']}: {len(forms)} forms, "
-                                  f"{written} with an editor's note."}),
+                   "description": f"The native words printed in "
+                                  f"{stores.work(root)['title']}, and what they mean: "
+                                  f"{words} words in {len(forms)} forms."}),
     )
+
+
+#: A branch this long is divided by letter.
+_BY_LETTER = 60
+
+
+def _glossary(root: Path, forms: list[dict]) -> list[dict]:
+    """`[{name, count, letters: [{letter, words}]}]`, a language each, the empty ones left out.
+    A word is `{form, means, within, others, …}`: `others` its other spellings, its plural and
+    the like, as the dictionary files them, which have no row of their own; `within` the phrase
+    it is only ever part of; `names` the entries it names, where nothing says what it means. In
+    the order of its plain letters.
+
+    A form's language is a row in `rulings/language`, which `tei generate` joins into every
+    page; one no row rules is in the last branch, the language worklist."""
+    from ..entities import match, matcher
+    from ..rulings import in_short, meaning
+    store = stores.load(root)
+    index = alias_index(store)
+    made = matcher(index)
+
+    def names(form: str) -> list[dict]:
+        """The entries a word is a name of, for one the dictionary says nothing of."""
+        ids = next((h["ids"] for h in match(form, index, made)
+                    if h["start"] == 0 and h["end"] == len(form)), [])
+        return [{"id": i, "title": store[i]["canonical"], "cls": store[i]["class"]} for i in ids]
+    rows, native = stores.dictionary(root), layout.native_langs(root)
+    here = {f["form"]: f for f in forms}
+    heads: dict[str, list[dict]] = {}
+    for f in forms:
+        row = rows.get(f["form"])
+        # A spelling of a word no page here has is a word of its own.
+        head = row.word if row and row.word in here else f["form"]
+        others = heads.setdefault(head, [])
+        if head != f["form"]:
+            others.append(f | {"tags": row.tags})
+    of: dict[str, list[dict]] = {}
+    for form, others in heads.items():
+        f, said = here[form], meaning(rows, form)
+        means = in_short(said) if said else ""
+        within = said.description.removeprefix("a word of ") if said and not means else ""
+        of.setdefault(f["lang"], []).append(f | {
+            "means": means, "within": within,
+            "names": [] if means or within else names(form), "plain": addresses.sort_key(form),
+            "others": [{"tags": t, "forms": list(of_it)} for t, of_it in groupby(
+                sorted(others, key=lambda o: (o["tags"], addresses.sort_key(o["form"]))),
+                key=lambda o: o["tags"])]})
+    out = []
+    for lang in [*(c for c in langs.LANGS if langs.is_tier1(c, native)), ""]:
+        if not (words := sorted(of.get(lang, []), key=lambda w: (w["plain"], w["form"]))):
+            continue
+        letters = [{"letter": "", "words": words}] if len(words) < _BY_LETTER else [
+            {"letter": k, "words": list(ws)}
+            for k, ws in groupby(words, key=lambda w: w["plain"][:1].upper() or "–")]
+        out.append({"name": langs.LANGS.get(lang) or "unassigned", "count": len(words),
+                    "letters": letters})
+    return out
 
 
 def _forms(root: Path) -> list[dict]:

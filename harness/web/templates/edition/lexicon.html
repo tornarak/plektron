@@ -1,37 +1,39 @@
 {% extends "edition/base.html" %}
 {% block title %}Lexicon — {{ work.short }}{% endblock %}
 
+{# A glossary: a word, what it means in short, and its other spellings and forms after it. A
+   language to a branch, and a letter where the branch is long; a form no ruling in
+   `rulings/language` covers must still show, under *unassigned*, the last. How it is typed
+   is in the tooltip, the editor's; the rest is on its card. #}
+{% macro link(form, lang, key='') %}<a class='tier1 lex'{% if lang %} lang='{{ lang }}'{% endif %} data-key='{{ form }}'{% if key and not static %} title='typed {{ key }}'{% endif %}
+  href='{{ base }}/{{ addr.lexicon(form) }}'>{{ form }}</a>{% endmacro %}
+{% macro word(w) %}
+<li class='w'>{{ link(w.form, w.lang, w.key) }}
+  {%- if w.means %} <span class='means'>{{ w.means }}</span>
+  {%- elif w.within %} <span class='means dim'>in <span class='tier1'>{{ w.within }}</span></span>
+  {%- elif w.names %} <span class='means'>{% for n in w.names %}<a class='ent node' data-ref='{{ n.id }}'
+    href='{{ base }}/{{ addr.entity(n.id) }}'>{{ n.title }}</a> <span class='pill'>{{ n.cls }}</span>{{ " or " if not loop.last }}{% endfor %}</span>{% endif %}
+  {%- if w.others %} <span class='others'>{% for o in w.others %}{% if o.tags %}{{ o.tags }} {% endif
+    %}{% for f in o.forms %}{{ link(f.form, f.lang, f.key) }}{{ ", " if not loop.last }}{% endfor
+    %}{{ "; " if not loop.last }}{% endfor %}</span>{% endif %}
+  {%- if w.langs | length > 1 %} <span class='pill'>read as {{ w.langs | join(", ") }}</span>{% endif %}
+  {%- if w.proposed and not static %} <span class='pill'>proposed</span>{% endif %}</li>
+{% endmacro %}
 {% block main %}
 {% include "edition/_sidebar.html" %}
 <div id='primary'>
 <h1 class='visually-hidden'>Lexicon</h1>
-{# A tree over the language. A form no ruling in `rulings/language` covers must still
-   show, under *unassigned*, the last branch. #}
-<ul class='tree'>
+{% include "edition/_filter.html" %}
+<ul class='tree glossary'>
 {% for g in groups %}
-<li><code class='cls{{ " empty" if not g.rows }}'>{{ g.name }}</code>
-    <span class='dim'>({{ g.rows | length }})</span>
-{%- if g.rows %}
-<ul>{% for r in g.rows %}
-<li><a class='tier1 lex'{% if r.lang %} lang='{{ r.lang }}'{% endif %}
-       data-key='{{ r.form }}'
-       href='{{ base }}/{{ addr.lexicon(r.form) }}'>{{ r.form }}</a>
-{#- The typeable key, which `reading lookup` finds a form by; it is not the address. A form
-    the handle key cannot spell, Cyrillic mostly, has none, and the row says so. #}
-    {% if r.key %}<code class='dim'>{{ r.key }}</code>
-    {%- else %}<span class='dim' title='no typeable key: this form carries a
-character outside the notation'>—</span>{% endif %}
-    <span class='dim'>{{ r.count }}×</span>
-    {%- if r.langs | length > 1 %}
-    <span class='pill unsettled'>read as {{ r.langs | join(", ") }}</span>
-    {%- endif %}
-    {%- if r.proposed %}<span class='pill proposed'>proposed</span>{% endif %}
-</li>
-{% endfor %}</ul>
-{%- endif %}
-</li>
+<li><code class='cls'>{{ g.name }}</code> <span class='dim'>({{ g.count }})</span>
+<ul>{% for l in g.letters %}{% if l.letter %}<li class='letter'><b>{{ l.letter }}</b>
+<ul>{% for w in l.words %}{{ word(w) }}{% endfor %}</ul></li>
+{% else %}{% for w in l.words %}{{ word(w) }}{% endfor %}{% endif %}{% endfor %}</ul></li>
 {% endfor %}
 </ul>
+<p class='meta'>What a word means here is a model's reading of the book, which nobody has checked. A
+word's card has the whole of it, and every page the word is on.</p>
 </div>
 {% endblock %}
 

@@ -2258,11 +2258,17 @@ class-as-directory layout exists to avoid. Worse, the obvious check cannot see
 it: "the heading's form re-keys to the filename" passes on *both* of a colliding
 pair while only one file can exist.
 
-### The index is grouped by language, unruled forms included
+### The index is a glossary, grouped by language, unruled forms included
 
-`/lexicon` is a tree over the book's native languages (`native_langs`) plus an **unassigned** branch,
-every code shown whether or not it holds anything — the class tree's reasoning,
-that a vocabulary listing only its populated half misrepresents its own size.
+`/lexicon` is a word to a row (`edition._glossary`): the word, what it means in short
+(`rulings.in_short`: the English, whichever cell has it), and after it its other spellings, its
+plural and the like, as the dictionary files them, which have no row of their own. A word that is
+only ever part of a phrase says which; one the dictionary says nothing of, and an entry has for a
+name, says whose. In the order of plain letters (`addresses.sort_key`), a long language divided by
+them, with the encyclopedia's filter over it. How a form is typed is in its tooltip and how often
+it is printed is not said.
+
+A branch for each of the book's native languages that has a word, plus an **unassigned** branch.
 *Unassigned* holds the forms no page sets with a language, which a tree over only
 the assigned forms would hide; `ruling open --kind word` is their worklist.
 

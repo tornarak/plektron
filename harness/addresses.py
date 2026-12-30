@@ -141,6 +141,18 @@ def ascii_letters(text: str) -> str:
     return "".join(c for c in nfd if unicodedata.category(c) not in _DROPPED)
 
 
+def sort_key(form: str) -> str:
+    """Where a word stands in a list: its plain letters, whatever it opens with (`-lqäl`)."""
+    return re.sub(r"[^a-z]", "", ascii_letters(form.translate(ALSO_PLAIN)).lower())
+
+
+#: The letters of the 1900 notation no address has (`_STEM_LETTERS` is frozen), as somebody
+#: looking for a word would type them: for a list's order and a search.
+ALSO_PLAIN = str.maketrans({k: v for a, b in (
+    ("ӄ", "q"), ("ӈ", "n"), ("ђ", "g"), ("ј", "i"), ("һ", "h"), ("ө", "o"), ("є", "e"),
+    ("ł", "l"), ("ð", "d")) for k, v in ((a, b), (a.upper(), b.upper()))})
+
+
 def stem(form: str) -> str:
     """The legible part of a lexicon address: `yɪrkaˊᵋ-laˊul` → `yirka-laul`. Empty
     where nothing of the form survives (`□□`, two unread glyphs), and then the

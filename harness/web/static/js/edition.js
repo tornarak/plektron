@@ -1160,8 +1160,10 @@ document.addEventListener('keydown', ev => {
 const FILTER = document.getElementById('tree-filter');
 if (FILTER) {
   const rows = [...document.querySelectorAll('#primary ul.tree li')].map(li => {
-    const a = li.querySelector(':scope > a.node');
-    return {li, a, up: li.parentElement.closest('li'),
+    const a = li.querySelector(':scope > a.node, :scope > a.lex');
+    /* A word's other forms are found by their own spellings too. */
+    const at = a ? [a, ...li.querySelectorAll(':scope > .others > a')].map(x => x.pathname.slice(STATE.base.length)) : [];
+    return {li, a, at, up: li.parentElement.closest('li'),
             says: a ? [...li.children].filter(k => k.tagName != 'UL').map(k => k.textContent).join(' ') : ''};
   });
   const all = rows.filter(r => r.a).length;
@@ -1173,7 +1175,7 @@ if (FILTER) {
     for (const r of rows.toReversed()) {            // what is held before what holds it
       let by = '';
       const hit = !words.length || (r.a && (has(bar ? bar.plain(r.says) : r.says.toLowerCase())
-        || !!(by = (spelt.get(r.a.pathname.slice(STATE.base.length)) || []).filter(has)
+        || !!(by = r.at.flatMap(x => spelt.get(x) || []).filter(has)
           .sort((a, b) => a.length - b.length)[0])));
       r.li.hidden = !hit && !holding.has(r.li);
       r.li.classList.toggle('on-the-way', !hit && holding.has(r.li));

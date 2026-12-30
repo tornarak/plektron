@@ -27,12 +27,11 @@ from ..entities import alias_index, disambiguations
 from ..kept import gathered
 from ..names import glance
 from ..refs import parse_ref
+from ..rulings import in_short, meaning
 from ..state import load_toc
 from ..translation import INLINE_NOTE, MARK
 from . import stores
 
-#: Two letters of the 1900 notation no address needs.
-_LETTERS = str.maketrans({"ӄ": "q", "ӈ": "n", "Ӄ": "Q", "Ӈ": "N"})
 #: The number a caption opens with, which the row says already.
 _NUMBERED = re.compile(r"^Figs?\. [\d\w, -]*(?:\([^)]*\))?[.,]\s*")
 #: How much of a caption or a meaning a row says.
@@ -46,7 +45,7 @@ def found_by(said: str, *texts: str) -> str:
     texts = said, *texts
     for t in texts:
         t = " ".join(unicodedata.normalize("NFD", t or "").lower().split())
-        plain = " ".join(addresses.ascii_letters(t.translate(_LETTERS)).split())
+        plain = " ".join(addresses.ascii_letters(t.translate(addresses.ALSO_PLAIN)).split())
         out[plain] = None
         if any("\u0400" <= c <= "\u04ff" for c in t):
             out["".join(c for c in t if not unicodedata.combining(c))] = None
@@ -179,8 +178,8 @@ def places(root: Path) -> list[list[str]]:
     from .edition import _forms
     means = stores.dictionary(root)
     for f in _forms(root):
-        m = means.get(f["form"])
-        row("word", f["form"], _cut(m.gloss or m.description) if m else "",
+        m = meaning(means, f["form"])
+        row("word", f["form"], _cut(in_short(m)) if m else "",
             f"/{addresses.lexicon(f['form'])}")
     return rows
 
