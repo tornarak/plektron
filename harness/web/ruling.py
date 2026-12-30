@@ -86,6 +86,20 @@ def forms(request: Request, form: str = "", other: str = "", ref: str = "", line
         "base": screen(request, "review"), "show": False, "first": 5, "most": 30})
 
 
+@router.get("/picture")
+def picture(request: Request, name: str):
+    """A picture of the book or the edition, at a size to look at."""
+    from ..epub.package import jpeg
+    from ..picture_names import image_value
+    from ..picture_text import Hung
+    from ..rounds import LOOK
+    try:
+        path = Hung(_root(request)).about(image_value(name))["look"]
+        return Response(jpeg(path, side=LOOK), media_type="image/jpeg")
+    except (ValueError, OSError, AttributeError):          # no picture, or a file that is none
+        raise HTTPException(404, f"no picture {name}") from None
+
+
 @router.get("/strip/{first}/{last}")
 def strip(request: Request, first: str, last: str):
     """The scan from one line to another."""

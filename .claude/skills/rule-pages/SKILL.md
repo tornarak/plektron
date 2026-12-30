@@ -1,6 +1,6 @@
 ---
 name: rule-pages
-description: Settle what a book's pages leave open once their text is in — what each native word is and means, which line-end hyphens belong, what an unlabelled band is, what runs across a page turn. Dispatches layout-agent and word-agent over a run of pages, reads every row they write, and brings the editor what is left. Use after pages are accepted, when `ruling open` lists anything, or on /rule-pages.
+description: Settle what a book's pages leave open once their text is in — what each native word is and means, which line-end hyphens belong, what an unlabelled band is, what runs across a page turn. Dispatches layout-agent and word-agent over a run of pages, reads every row they write, and brings the editor what is left. Also picture-agent, which says what each picture shows, as alternative text. Use after pages are accepted, when `ruling open` lists anything, or on /rule-pages.
 ---
 
 # Rule what the pages leave open
@@ -68,6 +68,19 @@ pages and validate them.
 has a random share of the words ruled again by an agent that sees nothing of the first
 ruling. Run it when a round is finished, send its prompt, and run it again when they are done.
 It says how many errors get past you, and stops nothing.
+
+## Say what each picture shows
+
+    uv run harness ruling queue ROUND --all --agent picture --what "…" --by model:NAME --root ROOT
+
+deals out every picture nobody has described, the book's figures and what its entries show, to
+`picture-agent`s (`.claude/agents/picture-agent.md`). It waits for nothing but the figures and
+their captions. **Send two first, and read all they write beside the pictures** (the claim's
+copies are in `scratch/rulings/`), before you send the rest. `ruling review` hands you the rows
+as it does any other. What goes wrong is a thing named that nobody could make out, a caption said
+again, parts in another order than the caption's, and a use or a people guessed at. The other
+book then asks only for what is still undescribed. The words go out unread by the editor, and the
+EPUB says so; `ruling edit --kind picture_text` puts each to them beside its picture.
 
 ## What is left
 

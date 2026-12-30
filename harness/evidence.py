@@ -4,6 +4,7 @@ over a line is whole and a corrected misprint reads as corrected."""
 from __future__ import annotations
 
 import re
+from functools import cached_property
 from pathlib import Path
 
 from .refs import ref_of_line
@@ -22,6 +23,12 @@ class Book:
         self._lines: dict[str, list[dict]] = {}
         self._words = None
         self._called: dict[str, list[dict]] | None = None
+
+    @cached_property
+    def hung(self):
+        """What there is to say of the pictures (`picture_text.Hung`)."""
+        from .picture_text import Hung
+        return Hung(self.root)
 
     def lines(self, ref: str) -> list[dict]:
         if ref not in self._lines:
@@ -154,6 +161,10 @@ def of(book: Book, table: str, r: dict) -> list[str]:
             said.insert(0, f"{r['same_as']}, " + next((_at(h) for h in Book(
                 root_of(book.root, stem)).standing(form, 1)), "which its book does not print"))
         return list(dict.fromkeys(said))[:most]
+    if table == "picture_text":
+        a = book.hung.about(r["picture"])
+        return [f"{a['ref'] or a['entry']}: {a['caption'] or a['gloss'] or 'no caption'}",
+                f"the picture: {a['look'] or 'not here'}"]
     if table == "hyphen":
         return [_at(h) for h in book.standing(r["word"])] + book.halves(r["word"])
     if table == "band":

@@ -677,6 +677,25 @@ def test_only_the_layout_agent_looks_at_a_zoom():
 
 # --- the two agents of a book's English --------------------------------------------------
 
+PICTURE = (RULINGS_GUARD, "picture")
+
+
+def test_a_picture_agent_looks_at_its_pictures_and_files_its_rows():
+    allowed(PICTURE, "Bash", command=f"uv run harness ruling claim p1 picture {ROOT}")
+    allowed(PICTURE, "Bash", command="uv run harness ruling add scratch/rulings/p1-picture-01.md "
+                                     f"--by model:x --round p1 --commit {ROOT}")
+    allowed(PICTURE, "Read", file_path=str(REPO / "scratch/rulings/p1-picture-01-03.jpg"))
+    allowed(PICTURE, "Write", file_path="scratch/rulings/p1-picture-01.md")
+    for cmd in ("uv run harness ruling add scratch/rulings/p1-picture-01.md --by ed --commit",
+                "uv run harness reading zoom 3-109 49", "uv run harness ruling change x.md"):
+        blocked(PICTURE, "Bash", command=f"{cmd} {ROOT}")
+    for p in ("jesup/bogoras-chukchee/scans/chukchi-1-031.png",
+              "jesup/bogoras-chukchee/gt/ocr/chukchi-1-031.xml",
+              "scratch/rulings/../../jesup/a.jpg"):
+        blocked(PICTURE, "Read", file_path=p)
+    blocked((RULINGS_GUARD, "word"), "Read", file_path="scratch/rulings/p1-picture-01-03.jpg")
+
+
 ENGLISH_GUARD = REPO / ".claude/hooks/english-guard.sh"
 TRANSLATOR, EDITOR = (ENGLISH_GUARD, "translator"), (ENGLISH_GUARD, "english-editor")
 MATERIALS = "--root jesup/bogoras-materials"

@@ -22,7 +22,8 @@ DOUBT = "doubt"
 LISTS = {DOUBT: "doubts", "word": "words", "band": "blocks", "page_join": "page turns",
          "note_runover": "notes running over", "compound": "part-native words",
          "hyphen": "hyphens", "which_entry": "names that mean several things",
-         "no_entry": "names with no entry", "spelling": "odd spellings"}
+         "no_entry": "names with no entry", "spelling": "odd spellings",
+         "picture_text": "pictures"}
 _KINDS = {"p": "paragraph", "quote": "quotation", "paraphrase": "another author, in his words",
           "heading": "heading", "title": "title of the text", "attribution": "who told it"}
 _TURNS = {"continues": "runs straight on", "resumes": "runs on, at a new paragraph or item",
@@ -34,7 +35,8 @@ BOXES = {"lang": "language", "word": "a spelling or form of", "tags": "tags",
          "description": "what it is", "remark": "a longer note, for its card", "corrected": "should be",
          "entity": "entry", "entry": "its entry", "auto": "links", "name": "a new one is called",
          "inside": "inside, or part of",
-         "part": "not native", "says": "the note", "number": "figure", "pattern": "pattern"}
+         "part": "not native", "says": "the note", "number": "figure", "pattern": "pattern",
+         "alt": "what it shows", "longer": "all of it, for a diagram"}
 #: How the lines of a new spelling link (`entities.AUTO_VALUES`).
 _LINKS = {"yes": "everywhere", "once": "once a page", "no": "ask on each line"}
 #: What a dictionary row holds where the book says nothing of its word.
@@ -64,6 +66,8 @@ class Sitting:
         taken = {(q["table"], q["row"]) for q in self.lists.get(DOUBT, ())}
         words = {row for t, row in taken if t in ("language", "dictionary")}
         try:
+            if "picture_text" in self.kinds:
+                self._undecided()
             for kind, rows in Q.arriving(self.root, self.refs or Q.pages(self.root),
                                          tuple(k for k in self.kinds if k != DOUBT)):
                 table = Q.KINDS[kind].table
@@ -80,6 +84,17 @@ class Sitting:
             with self._said:
                 self.failed = f"{type(e).__name__}: {e}"
                 self._said.notify_all()
+
+    def _undecided(self) -> None:
+        """What a model says a picture shows, which nothing on the page marks as a model's, is
+        put to the editor along with the pictures nobody has described."""
+        rows = [{"table": "picture_text", "row": r["picture"], "asked": None, "said": [],
+                 "stands": r} for r in db.stored(self.root, "picture_text")
+                if r["review"] != "ed"
+                and (not self.refs or _page_of({"row": r["picture"]}) in self.refs)]
+        with self._said:
+            self.lists.setdefault("picture_text", []).extend(rows)
+            self._said.notify_all()
 
     def counts(self, known: str = "", wait: float = 25) -> dict:
         """How many questions each list has, once there is more to say than `known`, which is
@@ -120,6 +135,8 @@ class Sitting:
 
 def _page_of(q: dict) -> str:
     """The page a row is about, where it is about one."""
+    if m := re.match(r"fig:.+-(\d+-\d{3})/", q["row"]):
+        return m[1]
     first = q["row"].split("/")[0]
     return ref_of_line(first) or (first if re.fullmatch(r"\d+-\d{3}", first) else "")
 
@@ -178,7 +195,7 @@ def _stands(row: dict | None) -> dict | None:
 def settable_of(row: dict) -> list[str]:
     return [c for c in row if c not in ("book", "by", "review", "seen", "note", "form", "line",
                                         "first", "last", "second", "page", "printed", "box",
-                                        "src", "after", "kind", "name") or (
+                                        "src", "after", "kind", "name", "picture") or (
                                             c == "kind" and "first" in row)]
 
 
@@ -452,6 +469,14 @@ def _hyphen(book: Book, table: str, row: dict, asked: dict | None, out: dict) ->
                        {"label": f"yes: {word}", "table": table, "set": {"ruling": "keep"}}]
 
 
+def _picture(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> None:
+    a = asked or book.hung.about(row["picture"])
+    out |= {"asks": "what does it show, for a reader who cannot see it?", "ref": a["ref"],
+            "picture": row["picture"], "boxes": _boxes(table, row, ("alt", "longer"))}
+    out["facts"] += [s for s in (a["caption"] and f"The caption: {a['caption']}",
+                                 a["entry"] and f"On {a['entry']}: {a['gloss']}") if s]
+
+
 def _other(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> None:
     """A row of a table nothing is asked of here, which somebody doubts."""
     from .evidence import of
@@ -464,4 +489,5 @@ def _other(book: Book, table: str, row: dict, asked: dict | None, out: dict) -> 
 
 _ABOUT = {"language": _word, "dictionary": _word, "language_here": _here, "misprint": _here,
           "entity_link": _named, "as_printed": _spelling, "band": _band, "page_join": _turn,
-          "note_runover": _runover, "compound": _compound, "hyphen": _hyphen}
+          "note_runover": _runover, "compound": _compound, "hyphen": _hyphen,
+          "picture_text": _picture}

@@ -102,14 +102,14 @@ def of(rec: dict) -> dict:
 def elsewhere(root: Path) -> list[dict]:
     """Every picture of the workspace that is no entry's: each text's cover, chapters and
     annotations. The ledger is shared, so what it must hold is asked of all of them."""
+    return [r for t in workspace_texts(root) if (t / PROJECT_JSON).exists() for r in hung(t)]
+
+
+def hung(root: Path) -> list[dict]:
+    """The pictures of one text that are no entry's."""
     from . import annotations, layout
-    out = []
-    for t in workspace_texts(root):
-        if not (t / PROJECT_JSON).exists():
-            continue
-        out += [r for r in (layout.image(t),) if r] + list(chapters(t).values())
-        out += [of(r) for r in annotations.load(t).values() if r["image"]]
-    return out
+    return [*(r for r in (layout.image(root),) if r), *chapters(root).values(),
+            *(of(r) for r in annotations.load(root).values() if r["image"])]
 
 
 def _in_a_book(image: str, root: Path) -> tuple[str, Path | None, str, str] | None:

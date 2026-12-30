@@ -36,11 +36,14 @@ KINDS = {
                                                 "no rule can say"),
     "no_entry": Kind("entity_link", "entry", "what entry a name should have, or that it needs "
                                              "none"),
+    "picture_text": Kind("picture_text", "picture", "what a picture shows, for a reader who "
+                                                    "cannot see it"),
 }
 #: Which kinds one reading of the pages answers.
 _TOGETHER = {"built": ("band", "page_join", "note_runover", "which_entry"),
              "compound": ("compound",), "word": ("word",), "hyphen": ("hyphen",),
-             "spelling": ("spelling",), "no_entry": ("no_entry",)}
+             "spelling": ("spelling",), "no_entry": ("no_entry",),
+             "picture_text": ("picture_text",)}
 #: Fewer pages than this are asked in this process: starting another costs more.
 _APART = 40
 
@@ -107,7 +110,8 @@ def _asked(job: tuple) -> dict[str, list[dict]]:
         if what == "built":
             return _built(root, refs, kinds)
         return {what: {"compound": _compounds, "word": _words, "hyphen": _hyphens,
-                       "spelling": _spellings, "no_entry": _no_entry}[what](root, refs)}
+                       "spelling": _spellings, "no_entry": _no_entry,
+                       "picture_text": _pictures}[what](root, refs)}
 
 
 def _built(root: Path, refs: list[str], kinds: tuple[str, ...]) -> dict[str, list[dict]]:
@@ -195,6 +199,13 @@ def _no_entry(root: Path, refs: list[str]) -> list[dict]:
             for r in unlisted(root, refs)]
 
 
+def _pictures(root: Path, refs: list[str]) -> list[dict]:
+    """What the entries show stands on no page, so it is asked with the whole book."""
+    from .picture_text import undescribed
+    return [{**q, "look": str(q["look"] or "")}
+            for q in undescribed(root, refs, {*pages(root)} <= {*refs})]
+
+
 def pages(root: Path) -> list[str]:
     """Every page a question can stand on: those with a text, and the plates, whose captions
     hold native words too."""
@@ -269,6 +280,10 @@ def full(kind: str, rows: list[dict], root: Path) -> list[dict]:
     if kind in ("no_entry", "which_entry"):
         from .entity_batch import handed
         return handed(root, kind, rows)
+    if kind == "picture_text":
+        from .names import keyed
+        return [{**r, **{c: keyed(r[c], root) for c in ("caption", "entry", "gloss")}}
+                for r in rows]
     if kind != "word":
         return [short(kind, r, root) for r in rows]
     from .evidence import Book

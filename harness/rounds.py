@@ -24,6 +24,8 @@ WORDS, PAGES = 20, 20
 #: And no more than this of evidence, so that one print of a batch is read whole: what an
 #: agent is shown of a command ends at some 30,000 bytes, and a Cyrillic letter is two.
 BYTES = 24_000
+#: The longer side of the copy of a picture an agent looks at, in pixels.
+LOOK = 1200
 
 
 class NoRound(ValueError):
@@ -139,6 +141,12 @@ def _entries(root: Path, asked: dict[str, list[dict]]) -> list[dict[str, list[di
     return out
 
 
+def _pictures(root: Path, asked: dict[str, list[dict]]) -> list[dict[str, list[dict]]]:
+    """The picture agent's batches, in the book's order."""
+    rows = Q.full("picture_text", asked["picture_text"], root)
+    return [{"picture_text": rows[i:i + WORDS]} for i in range(0, len(rows), WORDS)]
+
+
 def cut(root: Path, id_: str, refs: list[str], by: str, tick=None,
         only: set[str] | None = None, agents: tuple[str, ...] = ("layout", "word")) -> dict:
     """The round's batches as they would be dealt out to `agents`, writing nothing. `only` is
@@ -148,17 +156,21 @@ def cut(root: Path, id_: str, refs: list[str], by: str, tick=None,
     if only is not None:
         asked["word"] = [r for r in asked["word"] if r["form"] in only]
     asked = {**dict.fromkeys(Q.KINDS, []), **asked}
+    # Nobody says what a picture shows who has not seen it.
+    away = [r["row"] for r in asked["picture_text"] if not r["look"]]
+    asked["picture_text"] = [r for r in asked["picture_text"] if r["look"]]
     taken = elsewhere(root, id_)
     skipped = {k: [r for r in rows if (k, r["row"]) in taken] for k, rows in asked.items()}
     asked = {k: [r for r in rows if (k, r["row"]) not in taken] for k, rows in asked.items()}
     batches = []
-    for agent, deal in (("layout", _pages), ("word", _words), ("entry", _entries)):
+    for agent, deal in (("layout", _pages), ("word", _words), ("entry", _entries),
+                        ("picture", _pictures)):
         for n, given in enumerate(deal(root, asked), 1):
             batches.append({
                 "id": f"{agent}-{n:02}", "agent": agent, "questions": given,
                 "asks": {k: [_row(root, k, r) for r in rows]
                          for k, rows in given.items()}})
-    return {"round": id_, "by": by, "refs": refs, "batches": batches,
+    return {"round": id_, "by": by, "refs": refs, "batches": batches, "not_here": away,
             "elsewhere": sum(map(len, skipped.values()))}
 
 
@@ -183,8 +195,24 @@ def claim(root: Path, id_: str, agent: str) -> dict | None:
     round_ = load(root, id_)
     for b in round_["batches"]:
         if b["agent"] == agent and take(folder(root, id_) / "claims" / b["id"]):
+            if rows := b["questions"].get("picture_text"):
+                b = {**b, "questions": {"picture_text": _copies(id_, b["id"], rows)}}
             return {**b, "round": id_, "by": round_["by"], "file": str(file_of(id_, b["id"]))}
     return None
+
+
+def _copies(id_: str, batch: str, rows: list[dict]) -> list[dict]:
+    """Each picture's `look` made a copy beside the batch, of a size to look at and with a name
+    that says it is a picture, which a kept file of Commons' has not."""
+    from .epub.package import jpeg
+    BATCHES.mkdir(parents=True, exist_ok=True)
+    out = []
+    for n, r in enumerate(rows, 1):
+        at = file_of(id_, batch).with_suffix("").absolute()
+        at = at.with_name(f"{at.name}-{n:02}.jpg")
+        at.write_bytes(jpeg(Path(r["look"]), side=LOOK))
+        out.append({**r, "look": str(at)})
+    return out
 
 
 def batch_of(root: Path, id_: str, paths: list[Path]) -> dict | None:

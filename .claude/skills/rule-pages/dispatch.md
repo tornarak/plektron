@@ -20,3 +20,9 @@ Say which entry each name in one batch of this book belongs to, as your instruct
 
     uv run harness ruling claim {round} entry --root {root}
 <!-- /CLAIM:entry -->
+
+<!-- CLAIM:picture -->
+Say what each picture of one batch shows, for a reader who cannot see it, as your instructions say. The book's root is `{root}`, the round `{round}`, and you write your rows as `{by}`. Take your batch once, first of all:
+
+    uv run harness ruling claim {round} picture --root {root}
+<!-- /CLAIM:picture -->

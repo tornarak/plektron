@@ -17,7 +17,8 @@
 {% macro calls(said) %}{% for x in said %}<button type=button data-call="{{ x.text }}">“{{ x.text }}”</button> {% for ref, line in x.at[:3] %}<a href="{{ reading }}/page/{{ ref }}{% if line is number %}#l-{{ ref }}-{{ line }}{% endif %}" target=_blank>{{ ref }}</a>{{ ' ' if not loop.last }}{% endfor %}{{ ' · ' if not loop.last }}{% endfor %}{% endmacro %}
 {% if c.called %}<div class=called>the book calls it: {{ calls(c.called) }}</div>{% endif %}
 {% for x in c.phrases or () %}<div class=called>the phrase <b>{{ x.form }}</b> is “{{ x.text }}” <a href="{{ reading }}/page/{{ x.at[0][0] }}" target=_blank>{{ x.at[0][0] }}</a></div>{% endfor %}
-{% for s in c.strips %}<img class=crop loading=lazy src="{{ base }}/strip/{{ s }}" alt="scan">
+{% if c.picture %}<img class=crop loading=lazy src="{{ base }}/picture?name={{ c.picture | urlencode }}" alt="the picture">
+{% endif %}{% for s in c.strips %}<img class=crop loading=lazy src="{{ base }}/strip/{{ s }}" alt="scan">
 {% endfor %}
 {% for e in c.entries or () %}<div class=fact><b>{{ e.name }}</b> <code>{{ e.id }}</code>{% if e.is %}: {{ e.is }}{% endif %}</div>
 {% endfor %}

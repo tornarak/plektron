@@ -1740,35 +1740,36 @@ first one's database.
 | `spelling` | whether a word no dictionary and no store has is what the book prints. No agent is sent these | `as_printed` |
 | `which_entry` | which entry a name means on its line, where no rule may say: its spelling is marked as meaning other things too, several entries have it, it is part of a longer native name, or the print sets a hyphen the entry has not. `entries` are the ones it could be | `entity_link` |
 | `no_entry` | what entry a name should have that none covers in this book: a capital that opens no sentence, on a word the book never prints small, or several together; a Latin name of two words; a spelling an entry has for another book alone; a word the dictionary calls a place, a people, an animal or a plant, or whose meaning is an entry's name. `why` says which rule found it (`text`, `latin`, `other book`, `dictionary`), `entries` the ones it may belong to, `spellings` its other forms | an entry's file; or `entity_link` with no line, `none`: it needs no entry, in the whole book |
+| `picture_text` | what a picture nobody has described shows, for a reader who cannot see it: each box of a figure on these pages, and with `--all` each picture an entry, an annotation, a chapter or a cover has | `rulings/picture_text` |
 
 **Reads** every store `tei generate` reads, the book's text and captions, `review/PP-NNN/proposal.json`, and for `hyphen` every text of the workspace. **Writes** —. **Exit** 0.
 **Note** **each list is asked again on every run**, of the generator or of the detector whose question it is, so an answered question is gone from it and nothing keeps a second record. A band the ToC or a ruling resolved is not here; a turn is `generate.seam_verdict` answering "unsettled". **By word, because the question is the word's**: a spelling is asked about under its word, and a word whose dictionary row says, in its `note` alone, that the book says nothing of it is not asked about again unless a page's reader noted something.
 **Note** **what finds a name misses those spelled like any other word**: a man called Wolf, or the wolverene. A name ruled to need no entry stops counting once an entry has it, and `ruling check` lists the row as dead.
 **Note** **a flag is not a verdict.** Chukchee has `ran` ("house"), `not` ("land"), `Ot`, `kama`: of the first 39 compounds listed 12 were half English. For a hyphen, a set word (`новорожденный`) is weaker evidence than a free formation (`ново-надѣтой`), and where the books set both the hyphen stays as printed (the editor, 2026-12-26).
 ```
---kind {band,page_join,note_runover,compound,word,hyphen,spelling,which_entry,no_entry}  list the questions of this kind, each by the name its answer goes by [counts]
+--kind {band,page_join,note_runover,compound,word,hyphen,spelling,which_entry,no_entry,picture_text}  list the questions of this kind, each by the name its answer goes by [counts]
 --all  every page with a text, and every leaf with a caption
 --root --json --toon --pager
 ```
 
 ### ruling queue ROUND [REF ...]
-**Does** cuts the open questions of these pages into batches for a new round of agents, and prints on stderr the prompt to send to each, one text for every agent of a kind. A `layout` batch is a run of about 20 pages, never parted at a turn that is asked about; a `word` batch is at most 20 words with every line each stands on, the hyphens shared out among them; an `entry` batch is at most 20 names, those that may be one thing kept together, each with every line it stands on, and lines whose name several entries have. All are kept short enough to be printed whole, but for a name with very many lines.
+**Does** cuts the open questions of these pages into batches for a new round of agents, and prints on stderr the prompt to send to each, one text for every agent of a kind. A `layout` batch is a run of about 20 pages, never parted at a turn that is asked about; a `word` batch is at most 20 words with every line each stands on, the hyphens shared out among them; an `entry` batch is at most 20 names, those that may be one thing kept together, each with every line it stands on, and lines whose name several entries have; a `picture` batch is at most 20 pictures, and one with no file here is dealt to nobody and named on stderr. All are kept short enough to be printed whole, but for a name with very many lines.
 **Reads** what `ruling open` reads. **Writes** with `--commit`: `review/_rounds/ROUND/`, ignored, and the round in the database. **Exit** 0; 1 where the round is queued already.
 **Note** **the batches are kept as they were cut**, so an agent may start at any time and has the questions it was meant to have. A question that another round has waiting or out is left to it, and counted on stderr. Any number of rounds may run at once.
 ```
 --what TEXT  what the round is sent to do (required)
---agent {layout,word,entry}  which agents the round is for; may be given twice. `entry` goes after `word`, since it starts from what a word is said to mean, and is told on stderr how many have no meaning yet [layout and word]
+--agent {layout,word,entry,picture}  which agents the round is for; may be given twice. `entry` goes after `word`, since it starts from what a word is said to mean, and is told on stderr how many have no meaning yet; `picture` says what each picture shows, those of the entries too with `--all` [layout and word]
 --by WHO     what the agents run on, `model:NAME` (required)
 --all        every page with a text, and every leaf with a caption
 --commit     open the round and queue it; report otherwise
 --root --json --toon --pager
 ```
 
-### ruling claim ROUND {layout|word|entry}
-**Does** takes the round's next batch, for the agent that runs it, and prints it whole: the file its rows are written in, the command that puts them in the database, and its questions, by kind. Every native form is named by its key.
-**Reads** and **Writes** `review/_rounds/ROUND/`. **Exit** 0; 1 where every batch is taken.
+### ruling claim ROUND {layout|word|entry|picture}
+**Does** takes the round's next batch, for the agent that runs it, and prints it whole: the file its rows are written in, the command that puts them in the database, and its questions, by kind. Every native form is named by its key. A picture's `look` is a copy to open, 1200 pixels at most.
+**Reads** `review/_rounds/ROUND/`. **Writes** the claim there, and those copies in `scratch/rulings/`. **Exit** 0; 1 where every batch is taken.
 ```
-AGENT  layout, word, entry
+AGENT  layout, word, entry, picture
 --root --json --toon --pager
 ```
 
@@ -1869,7 +1870,7 @@ TABLE  language, dictionary, language_here, compound, entity_link, misprint, lin
 **Note** a table, a list, verse or a dialogue is `ruling patch`'s, and a word misread or a note's lost marker is `reading edit`'s: the question says so.
 ```
 --all            every page, as with none named
---kind {doubt,word,band,page_join,note_runover,compound,hyphen,which_entry,no_entry,spelling}  this list alone [every one]
+--kind {doubt,word,band,page_join,note_runover,compound,hyphen,which_entry,no_entry,spelling,picture_text}  this list alone [every one]
 --port N         this page's door onto the shared server [8735]
 --font NAME      font of the boxes, before the standing fallbacks [Brill]
 --font-size PX   size of their text [24]

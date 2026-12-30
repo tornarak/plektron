@@ -33,7 +33,7 @@ from ._common import (
     with_key,
 )
 
-AGENTS = ("layout", "word", "entry")
+AGENTS = ("layout", "word", "entry", "picture")
 _TABLES = click.Choice(tuple(db.TABLES))
 
 
@@ -51,7 +51,8 @@ def register(cli):
                help="what the text leaves open for a ruling, counted by kind: what an "
                "unlabelled block is, what runs across a page turn, which note runs over, "
                "which half of a compound is English, what a native word is and means, whether "
-               "a line-end hyphen belongs, and which words no dictionary has. With --kind, "
+               "a line-end hyphen belongs, which words no dictionary has, and what a picture nobody "
+               "has described shows. With --kind, "
                "those questions; and what is doubted, and what nobody has read over. Always "
                "exits 0")
     refs_arg(p, all_="every page with a text, and every leaf with a caption")
@@ -69,7 +70,8 @@ def register(cli):
     opt(p, "--what", required=True, metavar="TEXT", help="what the round is sent to do")
     opt(p, "--agent", "agents", type=click.Choice(AGENTS), multiple=True,
         help="which agents the round is for; may be given twice. `entry` goes after `word`, "
-        "since it starts from what a word is said to mean [layout and word]")
+        "since it starts from what a word is said to mean; `picture` says what each picture "
+        "shows, those of the entries too with --all [layout and word]")
     by(p)
     commit(p, "open the round and queue it")
 
@@ -432,6 +434,9 @@ def run_queue(a) -> int:
                   file=sys.stderr)
         if got["elsewhere"]:
             print(f"{got['elsewhere']} question(s) another round has out", file=sys.stderr)
+        if got["not_here"]:
+            print(f"{len(got['not_here'])} picture(s) with no file here, dealt to nobody: "
+                  f"{', '.join(got['not_here'])}", file=sys.stderr)
         if not a.commit or not got["batches"]:
             return 0
         _new_round(a, True, what=a.what)

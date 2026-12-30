@@ -1,6 +1,6 @@
 #!/bin/bash
 # PreToolUse guard for the agents that write rulings off the text: `layout`, `word` and
-# `entry`, named by the first argument. Frontmatter hook, so nothing here constrains any other session.
+# `entry`, and `picture`, named by the first argument. Frontmatter hook, so nothing here constrains any other session.
 #
 #   1. THE BASH SURFACE IS AN ALLOWLIST, its own batch and what reads the text.
 #      One plain command.
@@ -11,7 +11,8 @@
 #      change` is the word agent's to try and the session's to write.
 #   4. A MODEL NAMES ITSELF. The database reads `--by ed` as the editor's yes.
 #   5. THE TEXT IS READ THROUGH ITS VERBS, with the errata in, and the scan only as the
-#      pictures `reading zoom` cuts, which are the layout agent's alone.
+#      pictures `reading zoom` cuts, which are the layout agent's alone, and the copies a
+#      claim makes for the picture agent.
 #
 #   6. THE ENTRY AGENT KEEPS TO THE WORKSPACE IT CLAIMED IN: its first `ruling claim` says
 #      which, and another copy's entries would answer its questions for it.
@@ -36,7 +37,9 @@ case "$WHO" in
           SAID='text show|grep, reading lookup, entity list|show, ruling claim|add|change|query|about|list, verbs show' ;;
   entry)  VERBS='(text (show|grep)|reading lookup|apparatus authority|entity (list|show|add)|ruling (claim|query|about|list)|verbs show)'
           SAID='text show|grep, reading lookup, apparatus authority, entity list|show|add, ruling claim|query|about|list, verbs show' ;;
-  *) echo "Blocked: this guard is called as 'rulings-agent-guard.sh layout', '… word' or '… entry'." >&2; exit 2 ;;
+  picture) VERBS='(text (show|grep)|ruling (claim|add|about|list)|verbs show)'
+          SAID='text show|grep, ruling claim|add|about|list, verbs show' ;;
+  *) echo "Blocked: this guard is called as 'rulings-agent-guard.sh layout', '… word', '… entry' or '… picture'." >&2; exit 2 ;;
 esac
 ADDS='ruling add'; [ "$WHO" = entry ] && ADDS='entity add'
 
@@ -49,6 +52,7 @@ case "$TOOL" in
     P=$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // empty')
     case "$P" in *..*) ;;
       */scratch/rulings/*.md|scratch/rulings/*.md) allow "rulings agent reading its batch" ;;
+      */scratch/rulings/*.jpg|scratch/rulings/*.jpg) [ "$WHO" = picture ] && allow "picture agent looking at a picture" ;;
       */edition/entities/*.md)
         [ "$WHO" = word ] && allow "word agent reading an entity"
         if [ "$WHO" = entry ] && [ -s "$WS" ]; then
