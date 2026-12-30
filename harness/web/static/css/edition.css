@@ -744,13 +744,16 @@ ul.tree > li { border-left:none; padding-left:0 }
   background:var(--card); border:1px solid var(--rule) }
 .tree-filter span { font-size:.85rem; color:var(--dim); white-space:nowrap }
 ul.tree li[hidden] { display:none }
-/* An index and its cards stand together in the middle, however wide the window: a list of
-   names is narrow, and the text's own measure would leave the cards far off. */
+/* An index and its cards fill the window between them. Its rows are short, so they run in
+   as many columns as there is room for, a branch at a time. */
 @media (min-width:881px) {
-  main.cols:has(.tree-filter) { justify-content:center; column-gap:1rem }
-  main.cols:has(.tree-filter) #primary { flex:0 1 30rem; margin:1rem 0 }
-  main.cols:has(.glossary) #primary { flex-basis:38rem }
-  main.cols:has(.tree-filter) #secondary { flex:0 0 24rem; max-width:24rem }
+  main.cols:has(.tree-filter) { padding:0 1.5rem; column-gap:1rem }
+  main.cols:has(.tree-filter) #primary { flex:1 1 0; max-width:none; margin:1rem 0; padding:0 }
+  main.cols:has(.tree-filter) #secondary { flex:0 0 clamp(22rem, 28vw, 34rem); max-width:none }
+  main.cols:has(.tree-filter) ul.tree > li > ul:not(:has(> .letter)),
+  .glossary .letter > ul { columns:22rem; column-gap:1.5rem }
+  ul.tree li:not(:has(li)), .glossary .w { break-inside:avoid }
+  ul.tree > li > ul > li:first-child { margin-top:0 }
 }
 /* What holds a match and is none: there to say where the match is. */
 ul.tree .on-the-way > a.node, ul.tree .on-the-way > .pill, ul.tree .on-the-way > .may-mean,
@@ -761,11 +764,14 @@ ul.tree a:is(.node,.lex)[data-by]::after { content:"  “" attr(data-by) "”"; 
   color:var(--dim) }
 /* The glossary: the word, what it means, and its other forms, quieter. */
 .glossary .means { margin-left:.35rem }
-.glossary .others { font-size:.85rem; color:var(--dim); margin-left:.5rem }
+.glossary .others { font-size:.85rem; color:var(--dim); text-indent:-.8rem; padding-left:0 }
 .glossary .others a.lex { border-bottom-color:transparent }
 .glossary .others a.lex:hover { border-bottom-color:currentColor }
-.glossary .letter > b { color:var(--dim) }
-.glossary .w { padding-left:1.8rem; text-indent:-1.2rem }
+/* A dictionary's page and no tree: its headings stand at the edge with its words. */
+ul.tree.glossary ul, ul.tree.glossary li { padding-left:0; border-left:0 }
+.glossary + p { margin-top:1.2rem; text-indent:0 }
+.glossary .letter > b { display:block; margin:.7rem 0 .1rem; font-size:1.1rem }
+ul.tree.glossary .w { margin:0; padding:.1rem 0 .1rem 2rem; text-indent:-2rem }
 .glossary .pill { text-indent:0 }
 ul.tree .on-the-way > b { font-weight:400; opacity:.75 }
 .may-mean { font-size:.85rem; color:var(--dim); margin-left:.4rem }

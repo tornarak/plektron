@@ -30,7 +30,7 @@ data-key='{{ to }}' href='{{ base }}/{{ addr.lexicon(to) }}'>{{ text }}</a>{% el
 {# The entries the form names, as the encyclopedia's alias table says (`_named`). #}
 {% if names %}
 <div class='meta'>names {% for n in names %}<a class='rs ent' data-ref='{{ n.id }}'
-href='{{ n.url }}'>{{ n.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</div>
+href='{{ n.url }}'>{{ n.title }}</a>{% if n.cls == "disambiguation" %} (disambiguation){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</div>
 {% endif %}
 {% if word and not tags %}
 <div class='meta'>another spelling of <a class='tier1 lex' data-key='{{ word }}'

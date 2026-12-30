@@ -2436,43 +2436,51 @@ _BY_LETTER = 60
 
 
 def _glossary(root: Path, forms: list[dict]) -> list[dict]:
-    """`[{name, count, letters: [{letter, words}]}]`, a language each, the empty ones left out.
+    """`[{name, count, letters: [{letter, words}]}]`, a language each, the empty ones left out,
+    with the words of several in a branch of their own, each saying which (`tongues`).
     A word is `{form, means, within, others, …}`: `others` its other spellings, its plural and
     the like, as the dictionary files them, which have no row of their own; `within` the phrase
     it is only ever part of; `names` the entries it names, where nothing says what it means. In
     the order of its plain letters.
 
-    A form's language is a row in `rulings/language`, which `tei generate` joins into every
-    page; one no row rules is in the last branch, the language worklist."""
-    from ..entities import match, matcher
-    from ..rulings import in_short, meaning
-    store = stores.load(root)
-    index = alias_index(store)
-    made = matcher(index)
-
-    def names(form: str) -> list[dict]:
-        """The entries a word is a name of, for one the dictionary says nothing of."""
-        ids = next((h["ids"] for h in match(form, index, made)
-                    if h["start"] == 0 and h["end"] == len(form)), [])
-        return [{"id": i, "title": store[i]["canonical"], "cls": store[i]["class"]} for i in ids]
+    One nobody has said the language of is in the last branch, the language worklist."""
+    from ..entities import matcher
+    from ..rulings import SEVERAL, in_short, meaning
+    made = matcher(alias_index(stores.load(root)))
     rows, native = stores.dictionary(root), layout.native_langs(root)
     here = {f["form"]: f for f in forms}
+    cases: dict[str, list[str]] = {}
+    for form in sorted(here.keys() | rows.keys(), reverse=True):    # the small letters first
+        cases.setdefault(form.casefold(), []).append(form)
+
+    def filed(form: str) -> tuple[str, str]:
+        """The word a form goes under, and what it is of it. Of two that differ in a capital
+        one goes under the other where they are said to mean the same, or only one is said
+        to mean anything."""
+        row = rows.get(form)
+        twin = next((t for t in cases[form.casefold()] if t in rows and (
+            row is None or (t in here and rows[t][1:5] == row[1:5]))), form)
+        row = rows.get(twin)
+        word = row.word if row and row.word else twin
+        # A spelling of a word no page here has is a word of its own.
+        return (word, row.tags if row else "") if word in here else (form, "")
     heads: dict[str, list[dict]] = {}
     for f in forms:
-        row = rows.get(f["form"])
-        # A spelling of a word no page here has is a word of its own.
-        head = row.word if row and row.word in here else f["form"]
+        head, tags = filed(f["form"])
         others = heads.setdefault(head, [])
         if head != f["form"]:
-            others.append(f | {"tags": row.tags})
+            others.append(f | {"tags": tags})
     of: dict[str, list[dict]] = {}
     for form, others in heads.items():
         f, said = here[form], meaning(rows, form)
         means = in_short(said) if said else ""
         within = said.description.removeprefix("a word of ") if said and not means else ""
-        of.setdefault(f["lang"], []).append(f | {
+        lang = SEVERAL if len(f["langs"]) > 1 else "".join(f["langs"])
+        of.setdefault(lang, []).append(f | {
             "means": means, "within": within,
-            "names": [] if means or within else names(form), "plain": addresses.sort_key(form),
+            "tongues": [langs.LANGS[c].split(" (")[0] for c in f["langs"]
+                        if len(f["langs"]) > 1],
+            "names": [] if means or within else _named(root, form, "", made), "plain": addresses.sort_key(form),
             "others": [{"tags": t, "forms": list(of_it)} for t, of_it in groupby(
                 sorted(others, key=lambda o: (o["tags"], addresses.sort_key(o["form"]))),
                 key=lambda o: o["tags"])]})
@@ -2489,31 +2497,32 @@ def _glossary(root: Path, forms: list[dict]) -> list[dict]:
 
 
 def _forms(root: Path) -> list[dict]:
-    """The lexicon's population: every form `gt/ocr/` attests, in one list.
+    """The lexicon's population, in one list: every form `gt/ocr/` attests, and every one a
+    page sets as native that no glyph gave away (`inuk`), but for a misprint the page corrects.
 
-    The forms and their counts come from adjudicated ground truth, the language and
-    attesting pages from `tei/` where a `rulings/language` row rules one, the longer note,
-    which few have, from the dictionary.
+    `langs` is every language the form is of, by the pages and the rulings
+    (`word_cards.tongues`), and empty where nobody has said.
     """
+    from ..word_cards import tongues
     attested = stores.attestations(root)
     rows = stores.dictionary(root)
     prose = stores.not_native(root)
+    ruled = stores.languages(root)
+    found = {lookup.norm_form(f["form"]): f for f in _attested_forms(stores.native(root))}
     out = []
-    for f in _attested_forms(stores.native(root)):
-        form = lookup.norm_form(f["form"])
-        if form in prose and form not in attested:
-            continue                  # ruled prose, German, Russian: not native
-        langs = sorted({lang for _ref, lang in attested.get(form, [])})
+    for form in [*found, *sorted(attested.keys() - found.keys() - stores.misprints(root))]:
+        said = {lang for _ref, lang in attested.get(form, [])}
+        # A line's words are cut at their hyphens, and a suffix is printed with one: `-lqäl`.
+        if not said and (form in prose or f"-{form}" in attested):
+            continue
+        f = found.get(form) or {"key": "", "count": len(attested[form])}
         row = rows.get(form)
         noted = bool(row and row.remark)
         out.append({
             "form": form,
             "key": f["key"] or "",
             "count": f["count"],
-            # Blank, never a pick, where no row rules the form or the pages set one string
-            # as two languages; `langs` shows the disagreement.
-            "lang": langs[0] if len(langs) == 1 else "",
-            "langs": langs,
+            "langs": tongues(said or ruled.get(form, "").split(), ruled.get(form, "")),
             "note": noted,
             "proposed": noted and not row.approved,
         })
@@ -2627,20 +2636,29 @@ def lexicon_card(request: Request, name: str):
     )
 
 
-def _named(root, form: str, base: str) -> list[dict]:
-    """The entries the encyclopedia says this form names, as `{id, title, url}`.
+def _named(root, form: str, base: str, made=None) -> list[dict]:
+    """The entry the encyclopedia says this form names, as `[{id, title, cls, url}]`, or [].
 
     The claim is the alias table's, read by `entities.match` over the form alone, so the
     case ladder that reaches `Kavraˊlɪn` from the row `kavraˊlɪn` on a page reaches it
-    here too. A contested form lists every claimant; nothing is chosen among them.
+    here too. A form several claim leads where it does on a page, to their disambiguation;
+    all of them are given only where there is none. `made` is `entities.matcher`'s, for a
+    caller with many forms.
     """
-    from ..entities import alias_index, match
+    from ..entities import match
     store = stores.load(root)
-    hits = [h for h in match(form, alias_index(store))
-            if h["start"] == 0 and h["end"] == len(form)]
-    ids = hits[0]["ids"] if hits else []
-    return [{"id": i, "title": (store.get(i) or {}).get("canonical") or i,
-             "url": f"{base}/{addresses.entity(i)}"} for i in ids]
+    index = alias_index(store)
+    hit = next((h for h in match(form, index, made)
+                if h["start"] == 0 and h["end"] == len(form)), None)
+    if hit is None:
+        return []
+    if len(hit["ids"]) > 1 and (ident := hit["disambig"]):
+        card, held = stores.cards(root).get(ident), disambiguations(index).get(ident)
+        title = (card and card["title"]) or (held["forms"][0] if held else form)
+        return [{"id": ident, "title": title, "cls": "disambiguation",
+                 "url": f"{base}/{addresses.entity(ident)}"}]
+    return [{"id": i, "title": store[i]["canonical"], "cls": store[i]["class"],
+             "url": f"{base}/{addresses.entity(i)}"} for i in hit["ids"]]
 
 
 def _native_form(native: dict, form: str) -> dict | None:
@@ -2710,11 +2728,8 @@ def atlas(request: Request):
     root = _root(request)
     store = stores.load(root)
     kids = geo.children(store)
-    roots = sorted(
-        r["id"]
-        for r in store.values()
-        if not entities.tree_parent(r) and geo.located(r["id"], store, root)
-    )
+    roots = [r["id"] for r in sorted(store.values(), key=entities.title_order)
+             if not entities.tree_parent(r) and geo.located(r["id"], store, root)]
 
     def node(ident: str) -> dict:
         rec = store[ident]
@@ -2796,17 +2811,18 @@ def _encyclopedia(request: Request, only: str | None = None):
 
     def node(ident: str, cls: str) -> dict:
         return {"rec": store[ident],
-                "kids": [node(k, cls) for k in sorted(kids.get(ident, []))
+                "kids": [node(k, cls) for k in kids.get(ident, [])
                          if store[k]["class"] == cls]}
 
     groups = []
     for cls in ENTITY_CLASSES if only is None else (only,):
         if cls == DISAMBIG:
             continue   # derived from the others' claims; no entry to list
-        here = [r["id"] for r in store.values() if r["class"] == cls]
+        here = [r["id"] for r in sorted(store.values(), key=entities.title_order)
+                if r["class"] == cls]
         tops = [i for i in here if not entities.kin_parent(store[i], store)]
         groups.append({"cls": cls, "count": len(here),
-                       "nodes": [node(i, cls) for i in sorted(tops)]})
+                       "nodes": [node(i, cls) for i in tops]})
     # The disambiguations, derived from the claims, a row a card: its title, its forms,
     # its members in reading order, and whether it has the editor's account of its word
     # yet (`entities.parse_card`).
@@ -2822,7 +2838,7 @@ def _encyclopedia(request: Request, only: str | None = None):
                             for i in card_members(card, d["ids"]) if i in store],
                 "account": "" if not card or card["gloss"] == UNWRITTEN else
                            "approved" if entities.approved(card) else "proposed"})
-        disambigs.sort(key=lambda r: r["title"].casefold())
+        disambigs.sort(key=lambda r: addresses.sort_key(r["title"]))
     title = stores.work(root)["title"]
     if only is None:
         here = f"{rep['entities']} entries · {rep['unapproved']} awaiting review"

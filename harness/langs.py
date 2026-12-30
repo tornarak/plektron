@@ -61,7 +61,7 @@ LANGS: dict[str, str] = {
     # Tier-1 in every book, because
     # the form is still in its notation.
     "und": "undetermined",
-    "mul": "shared by the region's languages",
+    "mul": "multiple languages",
 }
 
 #: The two answers that are no language, so on no book's lists. Always Tier-1.

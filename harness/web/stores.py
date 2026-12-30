@@ -805,14 +805,14 @@ def _meanings_key(root: Path) -> bytes:
 
 
 def languages(root: Path) -> dict[str, str]:
-    """The language codes each form is ruled to be of (`rulings.languages`)."""
-    return _languages(str(root), _ruled(root, "language"))
+    """The language codes each form is ruled to be of (`rulings.languages_of`)."""
+    return _languages(str(root), _ruled(root, "language") + _ruled(root, "language_here"))
 
 
 @lru_cache(maxsize=4)
 def _languages(root: str, _key: bytes) -> dict[str, str]:
-    from ..rulings import languages as read
-    return {form: codes for form, (codes, _status) in read(Path(root)).items()}
+    from ..rulings import languages_of
+    return languages_of(Path(root))
 
 
 def dictionary(root: Path) -> dict:
@@ -904,9 +904,10 @@ def occurrences(root: Path) -> dict:
 
 
 @lru_cache(maxsize=MAXSIZE)
-def _attestations(root: str, _key: bytes) -> dict:
+def _attestations(root: str, _key: bytes) -> tuple[dict, frozenset[str]]:
     """`{form: [(ref, lang), …]}` over every page in `tei/`, in one sweep: a sweep per
-    form would make an index quadratic."""
+    form would make an index quadratic. With it, the forms that are only ever a misprint
+    the page corrects."""
     from lxml import etree
 
     from ..langs import is_tier1
@@ -915,6 +916,7 @@ def _attestations(root: str, _key: bytes) -> dict:
     native = native_langs(Path(root))
 
     out: dict[str, list[tuple[str, str]]] = {}
+    stands: set[str] = set()
     for ref in tei_html.readable(Path(root)):
         try:
             doc = etree.parse(str(tei_html.page_path(ref, Path(root)))).getroot()
@@ -928,15 +930,22 @@ def _attestations(root: str, _key: bytes) -> dict:
             if not is_tier1(lang, native):
                 continue
             text = lookup.norm_form("".join(el.itertext()))
+            if text not in stands and next(el.iterancestors("{*}sic"), None) is None:
+                stands.add(text)
             if (text, lang) in seen or not text:
                 continue
             seen.add((text, lang))
             out.setdefault(text, []).append((ref, lang))
-    return out
+    return out, frozenset(out.keys() - stands)
 
 
 def attestations(root: Path) -> dict:
-    return _attestations(str(root), stamp(_tei_files(root)))
+    return _attestations(str(root), stamp(_tei_files(root)))[0]
+
+
+def misprints(root: Path) -> frozenset[str]:
+    """The forms every page that has them corrects."""
+    return _attestations(str(root), stamp(_tei_files(root)))[1]
 
 
 #: The expensive one: `search` renders every page in `tei/` for every query. `render`

@@ -7,8 +7,8 @@ from harness.rulings import Meaning, There, in_short
 from harness.web import edition, stores
 
 
-def _form(form: str, lang: str = "ckt") -> dict:
-    return {"form": form, "key": "", "count": 1, "lang": lang, "langs": [lang], "note": False,
+def _form(form: str, langs: str = "ckt") -> dict:
+    return {"form": form, "key": "", "count": 1, "langs": langs.split(), "note": False,
             "proposed": False}
 
 
@@ -57,6 +57,54 @@ def test_words_stand_in_the_order_of_their_plain_letters_and_no_language_is_empt
     assert list(_words(got["Chukchi"])) == ["Aˊčon", "äˊlo", "-lqäl", "ñaˊw"]
 
 
+def test_a_word_of_several_languages_says_which_and_a_call_of_none_does_not(glossary):
+    got = glossary([_form("veˊqän", "ckt kpy"), _form("Hē", "mul"), _form("ran", "")])
+    assert list(got) == ["multiple languages", "unassigned"]
+    assert {f: w["tongues"] for f, w in _words(got["multiple languages"]).items()} == {
+        "veˊqän": ["Chukchi", "Koryak"], "Hē": []}
+
+
+def test_two_that_differ_in_a_capital_are_one_row_unless_they_mean_different_things(glossary):
+    got = glossary([_form(f) for f in ("Ho", "ho", "Taˊn˙ñɪtan", "Taˊn˙ñɪn", "Aiˊwan", "aiˊwan")],
+                   _m("Ho", gloss="Go ahead!"), _m("ho", gloss="Go ahead!"),
+                   _m("Taˊn˙ñɪn", gloss="foreigner"), _m("taˊn˙ñɪtan", "Taˊn˙ñɪn"),
+                   _m("Aiˊwan", gloss="Eskimo"), _m("aiˊwan", gloss="a relative"))
+    assert {f: [o["form"] for g in w["others"] for o in g["forms"]]
+            for f, w in _words(got["Chukchi"]).items()} == {
+        "ho": ["Ho"], "Taˊn˙ñɪn": ["Taˊn˙ñɪtan"], "Aiˊwan": [], "aiˊwan": []}
+
+
+def test_a_word_several_entries_claim_leads_to_their_disambiguation(tmp_path, monkeypatch):
+    from harness import entities
+    monkeypatch.setattr(stores, "load", lambda root: {})
+    monkeypatch.setattr(stores, "cards", lambda root: {})
+    monkeypatch.setattr(edition, "alias_index", lambda store: {})
+    monkeypatch.setattr(edition, "disambiguations", lambda index: {})
+    monkeypatch.setattr(entities, "match", lambda form, index, made=None: [
+        {"start": 0, "end": len(form), "ids": ["people:a", "people:b"], "disambig": "disambig:x"}])
+    got, = edition._named(tmp_path, "Aiˊwan", "/b")
+    assert (got["id"], got["cls"], got["url"]) == (
+        "disambig:x", "disambiguation", "/b/entity/disambig/x")
+
+
+def test_the_list_has_what_the_pages_set_as_native(tmp_path, monkeypatch):
+    """A suffix with its hyphen, a word no glyph gives away, no misprint a page corrects, and
+    the languages a line's ruling says."""
+    monkeypatch.setattr(edition, "_attested_forms", lambda native: [
+        {"form": "lqäl", "key": "lqa:l", "count": 1}, {"form": "taˊn", "key": "ta'n", "count": 2}])
+    for name, value in {"native": {}, "dictionary": {}, "not_native": frozenset(),
+                        "languages": {"taˊn": "ckt kpy"}, "misprints": frozenset({"tan"}),
+                        "attestations": {"-lqäl": [("1-001", "ckt")], "inuk": [("1-002", "ipk")],
+                                         "tan": [("1-001", "ckt")],
+                                         "taˊn": [("1-001", "ckt"), ("1-002", "mul")]}}.items():
+        monkeypatch.setattr(stores, name, lambda root, v=value: v)
+    norm = edition.lookup.norm_form
+    monkeypatch.setattr(edition.lookup, "norm_form", lambda f: f)
+    assert {f["form"]: f["langs"] for f in edition._forms(tmp_path)} == {
+        "-lqäl": ["ckt"], "inuk": ["ipk"], "taˊn": ["ckt", "kpy"]}
+    assert norm("taˊn")
+
+
 def test_a_long_branch_is_divided_by_letter(glossary):
     got = glossary([_form(f"{a}{n}") for a in "ab" for n in map(chr, range(97, 97 + 26))]
                    + [_form(f"ђ{n}") for n in map(chr, range(97, 97 + 12))])
@@ -68,6 +116,8 @@ def test_a_long_branch_is_divided_by_letter(glossary):
     (_m("x", gloss="ругательство", description="a curse; coarse"), "a curse"),
     (_m("x", gloss="Разсѣшна"), "“Разсѣшна”"),
     (_m("x", gloss="owner", description="of a herd"), "“owner”"),
+    (_m("x", description="interjection: a dog-driving call; said twice"),
+     "interjection: a dog-driving call"),
     (_m("x", description="a reply (“no; not I”); said by women"), "a reply (“no; not I”)"),
     (_m("x", there=There("chukchi", "The Chukchee", "y", "“buck”")), "“buck”")])
 def test_a_meaning_in_short_is_english_and_whole(row, said):
@@ -80,3 +130,16 @@ def test_the_page_is_a_glossary_with_the_filter(tmp_path, monkeypatch):
     page = _app(tmp_path).get("/edition/lexicon").text
     assert "id='tree-filter'" in page and "1 words · 1 forms" in page
     assert "A'c^on" not in page and "1×" not in page
+
+
+def test_entries_are_listed_by_title_and_people_by_surname():
+    from harness.entities import children, title_order
+    def rec(ident, title, within=""):
+        return {"id": ident, "class": ident.split(":")[0], "canonical": title, "within": within,
+                "part_of": ""}
+    rows = [rec("sky:a", "Wagoner"), rec("sky:z", "Čeiˊtun"), rec("person:boas", "Franz Boas"),
+            rec("person:adler", "Bruno Adler")]
+    assert [r["id"] for r in sorted(rows, key=title_order)] == [
+        "person:adler", "person:boas", "sky:z", "sky:a"]
+    kids = [rec("land:p", "P"), rec("river:a", "Zeta", "land:p"), rec("water:z", "Alpha", "land:p")]
+    assert children({r["id"]: r for r in kids})["land:p"] == ["water:z", "river:a"]

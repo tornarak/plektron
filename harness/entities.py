@@ -37,6 +37,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import entity_variants, langs, names, picture_names, pictures, russian
+from .addresses import sort_key
 from .chapters import slugify
 from .geo import index as geo_index
 from .langs import ALIAS_LANGS, is_known
@@ -676,6 +677,13 @@ def kin_parent(rec: dict, store: dict) -> str:
     return ""
 
 
+def title_order(rec: dict) -> tuple[str, str]:
+    """Where an entry stands in a list a reader sees: by its title's plain letters. **A person
+    by surname**, which is what their identity is made of."""
+    title = rec["id"].partition(":")[2] if rec["class"] == "person" else rec["canonical"]
+    return sort_key(title), rec["id"]
+
+
 def kin_children(store: dict) -> dict[str, list[str]]:
     """`kin_parent` inverted — parent id to the ids directly under it, always within one
     class. The class index and an entry's own card both draw this tree."""
@@ -685,7 +693,7 @@ def kin_children(store: dict) -> dict[str, list[str]]:
         if up:
             kids.setdefault(up, []).append(rec["id"])
     for v in kids.values():
-        v.sort()
+        v.sort(key=lambda i: title_order(store[i]))
     return kids
 
 
@@ -702,7 +710,7 @@ def children(store: dict) -> dict[str, list[str]]:
         if up:
             kids.setdefault(up, []).append(rec["id"])
     for v in kids.values():
-        v.sort()
+        v.sort(key=lambda i: title_order(store[i]))
     return kids
 
 

@@ -1,23 +1,22 @@
 {% extends "edition/base.html" %}
 {% block title %}Lexicon — {{ work.short }}{% endblock %}
 
-{# A glossary: a word, what it means in short, and its other spellings and forms after it. A
-   language to a branch, and a letter where the branch is long; a form no ruling in
-   `rulings/language` covers must still show, under *unassigned*, the last. How it is typed
+{# A glossary: a word, what it means in short, and its other spellings and forms under it. A
+   language to a branch, and a letter where the branch is long; a form nobody has
+   said the language of must still show, under *unassigned*, the last. How it is typed
    is in the tooltip, the editor's; the rest is on its card. #}
-{% macro link(form, lang, key='') %}<a class='tier1 lex'{% if lang %} lang='{{ lang }}'{% endif %} data-key='{{ form }}'{% if key and not static %} title='typed {{ key }}'{% endif %}
-  href='{{ base }}/{{ addr.lexicon(form) }}'>{{ form }}</a>{% endmacro %}
+{% macro link(f) %}<a class='tier1 lex'{% if f.langs | length == 1 %} lang='{{ f.langs[0] }}'{% endif %} data-key='{{ f.form }}'{% if f.key and not static %} title='typed {{ f.key }}'{% endif %}
+  href='{{ base }}/{{ addr.lexicon(f.form) }}'>{{ f.form }}</a>{% endmacro %}
 {% macro word(w) %}
-<li class='w'>{{ link(w.form, w.lang, w.key) }}
+<li class='w'>{{ link(w) }}
+  {%- if w.tongues %} <span class='pill'>{{ w.tongues | join(", ") }}</span>{% endif %}
   {%- if w.means %} <span class='means'>{{ w.means }}</span>
   {%- elif w.within %} <span class='means dim'>in <span class='tier1'>{{ w.within }}</span></span>
   {%- elif w.names %} <span class='means'>{% for n in w.names %}<a class='ent node' data-ref='{{ n.id }}'
     href='{{ base }}/{{ addr.entity(n.id) }}'>{{ n.title }}</a> <span class='pill'>{{ n.cls }}</span>{{ " or " if not loop.last }}{% endfor %}</span>{% endif %}
-  {%- if w.others %} <span class='others'>{% for o in w.others %}{% if o.tags %}{{ o.tags }} {% endif
-    %}{% for f in o.forms %}{{ link(f.form, f.lang, f.key) }}{{ ", " if not loop.last }}{% endfor
-    %}{{ "; " if not loop.last }}{% endfor %}</span>{% endif %}
-  {%- if w.langs | length > 1 %} <span class='pill'>read as {{ w.langs | join(", ") }}</span>{% endif %}
-  {%- if w.proposed and not static %} <span class='pill'>proposed</span>{% endif %}</li>
+  {%- if w.proposed and not static %} <span class='pill'>proposed</span>{% endif %}
+  {%- for o in w.others %}
+  <div class='others'>{% if o.tags %}{{ o.tags }} {% endif %}{% for f in o.forms %}{{ link(f) }}{{ ", " if not loop.last }}{% endfor %}</div>{% endfor %}</li>
 {% endmacro %}
 {% block main %}
 {% include "edition/_sidebar.html" %}

@@ -69,7 +69,8 @@ and rulings of every book.
 
 **A title is the modern name first and the book's second**, where a second witness gives the
 modern one: a linked article, a shape in `edition/geo/`, or the editor. `person:bogoras` keeps
-the name on the book's own title page.
+the name on the book's own title page. **Lists of entries go by the title**
+(`entities.title_order`), and people by surname.
 
 ### The classes
 
@@ -2261,20 +2262,23 @@ pair while only one file can exist.
 ### The index is a glossary, grouped by language, unruled forms included
 
 `/lexicon` is a word to a row (`edition._glossary`): the word, what it means in short
-(`rulings.in_short`: the English, whichever cell has it), and after it its other spellings, its
-plural and the like, as the dictionary files them, which have no row of their own. A word that is
-only ever part of a phrase says which; one the dictionary says nothing of, and an entry has for a
-name, says whose. In the order of plain letters (`addresses.sort_key`), a long language divided by
-them, with the encyclopedia's filter over it. How a form is typed is in its tooltip and how often
-it is printed is not said.
+(`rulings.in_short`: the English, whichever cell has it), and under it its other spellings, its
+plural and the like, as the dictionary files them, which have no row of their own. Two that differ
+in a capital are one row where they are said to mean the same, or only one of them is said to mean
+anything. A word that is only ever part of a phrase says which; one the dictionary says nothing of,
+and an entry has for a name, leads to the entry, or to the disambiguation where several claim it,
+as it does on a page. In the order of plain letters (`addresses.sort_key`), a long language divided
+by them, with the encyclopedia's filter over it. How a form is typed is in its tooltip and how
+often it is printed is not said.
 
-A branch for each of the book's native languages that has a word, plus an **unassigned** branch.
-*Unassigned* holds the forms no page sets with a language, which a tree over only
-the assigned forms would hide; `ruling open --kind word` is their worklist.
+What it lists is every form the text's glyphs give away and every one a page sets as native that
+they do not (`inuk`); a suffix with its hyphen; no misprint a page corrects.
 
-A form two pages set in two different languages is listed under neither, and
-carries a pill saying so. The corpus disagreeing with itself is a
-finding, not something for the index to settle.
+A heading for each of the book's native languages that has a word. **A word of several is under
+*multiple languages* and says which**, by the rulings on the form and on single lines together
+(`rulings.languages_of`), whichever of them a page's one tag could hold; a call that is no one
+language's says none. *Unassigned* holds the words nobody has said the language of, which would
+otherwise be hidden; `ruling open --kind word` is their worklist.
 
 ## The pronunciation on that card, and why it may be there
 

@@ -795,6 +795,10 @@ def _said(row: Meaning) -> str:
 _ENGLISH = re.compile(r'"[^"]+"(?:, "[^"]+")*')
 
 
+#: What a description may open with that says nothing without what follows it.
+_KINDS = frozenset({"interjection", "onomatopoeia", "vocable"})
+
+
 def in_short(row: Meaning) -> str:
     """What a word means, for a bracket after its name: the gloss, in English where the
     description opens with that or another book has the word, else the head of the
@@ -813,7 +817,7 @@ def in_short(row: Meaning) -> str:
     for m in re.finditer("[;:]", row.description):
         head = row.description[:m.start()]
         if all(head.count(a) == head.count(b) for a, b in ("()", "“”")) \
-                and head.count('"') % 2 == 0:
+                and head.count('"') % 2 == 0 and head not in _KINDS:
             return head
     return row.description
 
@@ -856,6 +860,16 @@ def languages_here(root: Path = Path(".")) -> dict[tuple[str, str], tuple[str, s
     line apart from its own row. An `@ID` says its page and is the book's only one."""
     return {(r["line"], r["form"]): (r["lang"], status_of(r))
             for r in stored(root, "language_here")}
+
+
+def languages_of(root: Path = Path(".")) -> dict[str, str]:
+    """`{form: codes}`: every language a form is ruled to be of, by its own row or on any one
+    line (`taˊn˙ñɪt`, which only lines rule). What a page's `mul` stands for."""
+    out: dict[str, list[str]] = {}
+    for form, lang in [*((f, v[0]) for f, v in languages(root).items()),
+                       *((f, v[0]) for (_line, f), v in languages_here(root).items())]:
+        out.setdefault(form, []).extend(lang.split())
+    return {f: " ".join(dict.fromkeys(codes)) for f, codes in out.items()}
 
 
 def is_phrase(form: str) -> bool:
