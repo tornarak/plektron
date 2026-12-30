@@ -41,7 +41,8 @@ At most **140 letters**, spaces counted: one plain sentence, or two short ones, 
   Where there are too many, say what they share and how they differ.
 - **A name, a use, a material, a place only from the caption or the entry.** What you cannot
   make out you name by its shape: `a flat oval object with two holes`. A guess reads as a fact.
-- **People by what they wear, hold and do**, and how many there are. A man, a woman or a child
+- **People by what they wear, hold and do**, and how many only where each is plain to see: a
+  huddle, or figures against a dark wall, are `a group` or `several people`. A man, a woman or a child
   where that is plain, else a person. Say nothing of their people, their mood or their
   character, and never put a name to a face the caption or the entry does not name.
 - **A body, a corpse or a wound** is said plainly, in as few words as anything else.
@@ -65,6 +66,8 @@ all of it in order, in sentences. Give the words in it as they are printed. The 
   Child-in-law's parents to Daughter-in-law and Son-in-law.
 
 **Say what is drawn and not what it should be**: "neither joined to anything" is the drawing.
+**Where you cannot follow how things are joined, leave `longer` blank** and say so in `note`. A best
+reading of a tangle sounds as sure as a plain one.
 
 # Your rows
 
