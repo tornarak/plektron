@@ -89,6 +89,8 @@ aside .whole { margin-top: .4em; }
 .rank { font-size: .75em; border: 1px solid; border-radius: .3em; padding: 0 .3em; }
 
 section.title, body.cover { text-align: center; }
+body.cover { margin: 0; }
+body.cover img { max-height: 100vh; }
 section.title h1 { font-size: 2em; text-align: center; margin-top: 3em; }
 section.title p { margin: .6em 0; text-indent: 0; }
 .title .author { font-size: 1.2em; }

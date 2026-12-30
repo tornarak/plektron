@@ -170,6 +170,15 @@ def _project(path: str) -> dict:
             picture_names.record(rec["image"], "`image`")
         except ValueError as e:
             raise ProjectError(f"{p}: {e}") from None
+    if "cover" in rec:
+        crop = rec["cover"].get("crop") if isinstance(rec["cover"], dict) else None
+        if not (isinstance(crop, list) and len(crop) == 4 and set(rec["cover"]) == {"crop"}
+                and all(type(n) is int and n >= 0 for n in crop)
+                and crop[0] < crop[2] and crop[1] < crop[3]):
+            raise ProjectError(f"{p}: `cover` is {{\"crop\": [left, top, right, foot]}}, in "
+                               f"the pixels of the text's `image`; got {rec['cover']!r}")
+        if "image" not in rec:
+            raise ProjectError(f"{p}: `cover` cuts the text's `image`, and it names none")
     if not isinstance(rec.get("hyphen_leads", False), bool):
         raise ProjectError(f"{p}: `hyphen_leads` is true or false, or absent; "
                            f"got {rec['hyphen_leads']!r}")
@@ -531,6 +540,12 @@ def image(root: Path) -> dict | None:
     (`picture_names.record`). An editor's choice, never inferred."""
     given = project(root).get("image")
     return picture_names.record(given, "`image`") if given else None
+
+
+def cover_crop(root: Path) -> list[int] | None:
+    """The part of `image` an EPUB's cover shows, `[left, top, right, foot]`: the whole of it
+    where the manifest does not say."""
+    return project(root).get("cover", {}).get("crop")
 
 
 def site_base(root: Path) -> str:

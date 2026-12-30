@@ -15,7 +15,7 @@ from lxml import etree
 from PIL import Image
 
 from harness import addresses, tei_book
-from harness.epub import make, package
+from harness.epub import cover, make, package
 from harness.ns import TEI_NS
 from harness.tests import test_epub_back as back
 from harness.tests.test_epub_xhtml import _all, _said
@@ -138,6 +138,64 @@ def test_a_cover_is_the_first_page_and_the_covers_picture(picture):
     opf = _xml(z, "package.opf")
     assert opf.xpath("//*[@properties='cover-image']/@href") == ["img/cover.jpg"]
     assert opf.xpath("//*[local-name()='itemref']/@idref")[0] == "cover.xhtml"
+
+
+def _covered(tmp_path: Path, shades: tuple[int, int], crop=None, **said) -> Image.Image:
+    """The cover round a picture of one shade over another."""
+    im = Image.new("L", (400, 300), shades[1])
+    im.paste(shades[0], (0, 0, 400, 150))
+    im.save(tmp_path / "p.png")
+    book = {"names": ["The Chukchee"], "langs": ["en"], "tongue": "en", "sub": "an edition",
+            "author": "Waldemar Bogoras", "series": ""} | said
+    return Image.open(io.BytesIO(cover.draw(make.compiler(), book, tmp_path / "p.png", crop)))
+
+
+def test_a_covers_ground_is_paper_under_a_pale_sky_and_ink_under_a_dark_one(tmp_path):
+    pale, dark = (_covered(tmp_path, s).convert("L") for s in ((230, 40), (20, 220)))
+    assert pale.size == dark.size == (1400, 2100)
+    assert pale.getpixel((5, 5)) > 200 > 50 > dark.getpixel((5, 5))
+    # The title stands on the ground, and the picture runs to the foot.
+    assert min(pale.crop((110, 120, 1290, 700)).tobytes()) < 60
+    assert pale.getpixel((700, 2090)) < 60 < 200 < dark.getpixel((700, 2090))
+
+
+def test_a_covers_paper_and_ink_are_the_reading_views():
+    css = (Path(cover.__file__).parents[1] / "web/static/css/edition.css").read_text()
+    light = css[:css.index("prefers-color-scheme: dark")]
+    assert f"--bg:{cover.PAPER}; --fg:{cover.INK};" in light
+
+
+def test_a_long_title_and_its_english_stay_above_the_picture(tmp_path):
+    long = "Матеріалы по изученію чукотскаго языка и фольклора, собранные въ Колымскомъ округѣ"
+    im = _covered(tmp_path, (230, 40), names=[long, "Chukchee Materials"], tongue="ru",
+                  langs=["ru", "en"], series="A series").convert("L")
+    assert min(im.crop((0, 900, 1400, 1000)).tobytes()) > 200      # clear under the words
+    assert min(im.crop((1300, 0, 1400, 1000)).tobytes()) > 200     # and at their right
+
+
+def test_a_cover_has_a_title_for_each_language_of_the_file(tmp_path):
+    """The English file's title page gives the printed title too, and its cover does not."""
+    shown = lambda *names, langs: _covered(tmp_path, (230, 40), names=list(names),
+                                           langs=langs, tongue="ru").tobytes()
+    english = shown("Chukchee Materials", langs=["en"])
+    assert shown("Chukchee Materials", "Матеріалы", langs=["en"]) == english
+    assert shown("Матеріалы", "Chukchee Materials", langs=["ru", "en"]) != shown(
+        "Матеріалы", langs=["ru"])
+
+
+def test_a_cover_whose_typeface_is_not_there_is_refused(tmp_path, monkeypatch):
+    here = tmp_path / "epub"
+    here.mkdir()
+    (here / "cover.typ").write_text((cover._HERE / "cover.typ").read_text())
+    monkeypatch.setattr(cover, "_HERE", here)
+    with pytest.raises(ValueError, match="unknown font family"):
+        _covered(tmp_path, (230, 40))
+
+
+def test_a_crop_outside_the_picture_is_refused(tmp_path):
+    _covered(tmp_path, (230, 40), crop=[0, 0, 400, 300])
+    with pytest.raises(ValueError, match="not inside the picture"):
+        _covered(tmp_path, (230, 40), crop=[0, 0, 401, 300])
 
 
 def test_only_what_is_used_is_in_the_manifest(picture):
@@ -452,12 +510,13 @@ def test_another_cover_is_in_the_next_download(offered, passes):
     from harness.layout import _project
     _project.cache_clear()
     (offered / "art").mkdir()
-    site, sizes = _site(offered), []
-    for side in (10, 20):
-        Image.new("L", (side, side)).save(offered / "art" / "c.png")
+    site, shown = _site(offered), []
+    for grey in (60, 200):
+        Image.linear_gradient("L").point(lambda v, g=grey: (v + g) // 2).save(offered / "art" / "c.png")
         with zipfile.ZipFile(io.BytesIO(site.get("/edition/chukchi.epub").content)) as z:
-            sizes.append(Image.open(io.BytesIO(z.read("epub/img/cover.jpg"))).width)
-    assert sizes == [10, 20]
+            shown.append(z.read("epub/img/cover.jpg"))
+    assert shown[0] != shown[1]
+    assert {Image.open(io.BytesIO(c)).size for c in shown} == {(1400, 2100)}
 
 
 def test_a_static_build_writes_the_epub_as_a_file(offered, passes, tmp_path_factory):
@@ -607,7 +666,7 @@ def test_the_site_offers_all_three(translated, passes):
 def test_the_back_half_reads_no_store():
     """What the EPUB says is what the TEI says: only `make` knows the text's folder."""
     here = Path(package.__file__).parent
-    for name in ("xhtml", "back", "package"):
+    for name in ("xhtml", "back", "package", "cover"):
         said = {part for node in ast.walk(ast.parse((here / f"{name}.py").read_text()))
                 if isinstance(node, ast.Import | ast.ImportFrom)
                 and getattr(node, "module", "") != "__future__"

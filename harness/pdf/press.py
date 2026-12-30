@@ -17,18 +17,11 @@ from pathlib import Path
 
 import pymupdf
 
-from ..epub.make import Unequipped
+from ..epub.make import Unequipped, compiler
 from .stream import GAPS
 
 NO_FONT = ("the Brill typeface is not installed, and the PDF is set in nothing else: get it "
            "from brill.com/brill-typeface, which gives it for use where nothing is sold")
-def compiler():
-    """Typst, which is a Python package here."""
-    try:
-        import typst
-    except ImportError:
-        raise Unequipped("Typst, which sets the PDF, is not installed: `uv sync`") from None
-    return typst
 
 
 def font(face: str = "Brill") -> Path:

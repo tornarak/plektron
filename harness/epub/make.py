@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 from .. import layout, tei_book, tei_english, translation
 from . import back, package
+from . import cover as cover_page
 
 #: For a text in no repository: a fixed date, and never the build's.
 NO_DATE = "1980-01-01T00:00:00Z"
@@ -25,6 +26,16 @@ NO_CHECKER = ("EPUBCheck is not installed, and no EPUB is written unchecked: set
 class Unequipped(ValueError):
     """The machine lacks a tool the EPUB is made with. No store's doing, so installing the
     tool is all that changes it."""
+
+
+def compiler():
+    """Typst, which is a Python package here."""
+    try:
+        import typst
+    except ImportError:
+        raise Unequipped("Typst, which sets the PDF and an EPUB's cover, is not installed: "
+                         "`uv sync`") from None
+    return typst
 
 
 def modified(root: Path) -> str:
@@ -85,15 +96,16 @@ def pictures(root: Path) -> Callable[[str], Path | bytes | None]:
     return find
 
 
-def cover(root: Path) -> bytes | None:
-    """The picture the manifest names for the text, as its page on the site has it."""
+def cover(root: Path, book: dict) -> bytes | None:
+    """The cover drawn for `book` (`package.about`) round the picture the manifest names for
+    the text, cut to the manifest's `cover`; None where it names none."""
     from .. import pictures as pics
     path = pics.held(layout.image(root), root)
     if path is None:
         return None
     if not path.is_file():
         raise ValueError(f"the cover, {path}, is not there")
-    return package.jpeg(path)
+    return cover_page.draw(compiler(), book, path, layout.cover_crop(root))
 
 
 def ready(root: Path, texts_: tuple[str, ...]) -> None:
@@ -103,6 +115,8 @@ def ready(root: Path, texts_: tuple[str, ...]) -> None:
                          f"{', '.join(filter(None, texts(root))) or 'one, in its own words'}")
     if package.checker() is None:
         raise Unequipped(NO_CHECKER)
+    if layout.image(root):
+        compiler()
 
 
 def make(root: Path, tick: Callable | None = None,
@@ -120,7 +134,7 @@ def make(root: Path, tick: Callable | None = None,
     doc = tei_english.one(book.doc, text) if text else book.doc
     by = translation.disclaimer_models(root) if "en" in text.split("-") else None
     data = package.build(doc, pictures(root), address=address(root), modified=modified(root),
-                         cover=cover(root), text=text, translators=by,
+                         cover=cover(root, package.about(doc, text)), text=text, translators=by,
                          said=back.mentions(book.doc) if text else None)
     if faults := package.check(data):
         raise ValueError("EPUBCheck refuses it:\n" + "\n".join(faults[:20]) + (

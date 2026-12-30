@@ -22,6 +22,7 @@ so the first text's manifest needed no edit. `layout._project` checks them all.
 | `omit` | none | leaves the *digitizer* added, never cut |
 | `masterless` | none | leaves taken at their own size; the copy's, not the digitizer's |
 | `image` | no picture | the editor's picture for the text, on the landing page, its index and link previews. An object of the fields every picture has: `image`, `image-source`, `image-caption` (`docs/edition.md`, "Pictures") |
+| `cover` | the whole of `image` | the part of `image` an EPUB's cover shows, `{"crop": [left, top, right, foot]}` in its pixels: a scan's margin or a negative's edge is left out (`harness/epub/cover.py`) |
 | `epub` | false | the text's site offers an EPUB of it, or three where it keeps a translation. `edition epub` makes them either way |
 | `pdf` | false | a PDF is made of the text, paged as the print is (`edition pdf`); the site does not offer it. True for *The Chukchee*'s shape, or an object of what differs from it (`harness/pdf/shape.py`): its page, sizes, typeface, running heads, title leaves |
 | `publish` | not published | the public site includes the text (`docs/edition.md`, "The public site is those builds under one page") |

@@ -897,9 +897,11 @@ It decides nothing: where two pages do not meet it leaves them and says so in
 **`epub/`** — the joined book as an EPUB (`edition epub`; the site's `/STEM.epub`, or three for a translated text).
 `xhtml.py` cuts it into parts and sets each as XHTML, `back.py` makes the entries, the
 lexicon and the place index, and `package.py` the contents, the file and EPUBCheck's
-verdict. **Those three are given the document and import no store** (`test_epub.py`);
+verdict; `cover.py` draws the cover round the text's picture, set by Typst (`cover.typ`) in
+the Century of `cover-fonts/`.
+**Those four are given what they set and import no store** (`test_epub.py`);
 `make.py` alone knows the text's folder: which EPUBs it has (`texts`), and the pictures, the
-maps, the cover and the date.
+maps, the cover's picture and the date.
 
 **`pdf/`** — the joined book as a PDF, paged as the print is (`edition pdf`). `place.py`
 says where each printed line stands, off `gt/ocr/`; `stream.py` finds its words, links and

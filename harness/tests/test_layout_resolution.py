@@ -244,6 +244,20 @@ def test_a_threshold_keeps_its_physical_size_at_another_resolution(tmp_path):
     assert px(root, 6) == 12
 
 
+def test_a_covers_crop_is_four_pixels_of_the_picture_the_text_names(tmp_path):
+    from harness.layout import cover_crop
+    image = {"image": "file:art/c.png", "image-caption": "x",
+             "image-source": "https://a.example/c"}
+    assert cover_crop(_manifest(tmp_path / "none", image=image)) is None
+    assert cover_crop(_manifest(tmp_path / "m", image=image,
+                                cover={"crop": [1, 2, 30, 40]})) == [1, 2, 30, 40]
+    for i, bad in enumerate(([1, 2, 30], [30, 2, 1, 40], [1, 2, 30, "40"])):
+        with pytest.raises(ProjectError, match="crop"):
+            project(_manifest(tmp_path / f"x{i}", image=image, cover={"crop": bad}))
+    with pytest.raises(ProjectError, match="names none"):
+        project(_manifest(tmp_path / "bare", cover={"crop": [1, 2, 30, 40]}))
+
+
 def test_a_witness_pdf_is_declared_under_its_own_folder_and_is_not_a_part(tmp_path):
     """Under `pdfs/witness/`, because `scans` substring-matches part names over
     `pdfs/*.pdf`, and a witness named like the master would be cut into `scans/`."""
