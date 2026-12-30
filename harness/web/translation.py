@@ -36,9 +36,15 @@ def _root(request: Request) -> Path:
     return Path(request.app.state.root)
 
 
+def _session(request: Request) -> dict:
+    """What the screen was opened with, and its lists: kept too where `edition serve` runs it
+    and nobody sat down to it, since every opening lists afresh (`blocks`)."""
+    return request.app.state.sessions.by_editor.setdefault("english", {})
+
+
 def _refs(request: Request, asked: str) -> tuple[str, ...]:
     """The pages a request is about: those named in it, else those the screen was opened on."""
-    named = asked.split() or (request.app.state.sessions.get("english").get("refs") or [])
+    named = asked.split() or (_session(request).get("refs") or [])
     try:
         return tuple(norm_ref(r) for r in named)
     except ValueError as e:
@@ -46,29 +52,36 @@ def _refs(request: Request, asked: str) -> tuple[str, ...]:
 
 
 def _rows(request: Request, refs: tuple[str, ...]) -> list[dict]:
-    """`[{at, kinds}]`, listed once for as long as the screen is open: named pages whole and
-    in order, else every block with something open, a question before what waits to be read."""
-    s, root = request.app.state.sessions.get("english"), _root(request)
+    """`[{at, kinds}]`, listed once an opening (`blocks`), so that what is saved does not move
+    the rest: named pages whole and in order, else every block with something open, a question
+    before what waits to be read."""
+    s, root = _session(request), _root(request)
     with _LISTING:
         lists = s.setdefault("lists", {})
         if refs not in lists:
             out: list[dict] = []
             for ref in refs or english_rounds.pages(root):
+                kinds: dict[str, list[str]] = {}
+                if refs:
+                    kinds = {english.handle(ref, n): [] for n in range(
+                        1, len(translation.units(root, ref)) + 1)}
                 open_ = english_rounds.of_page(root, ref)
-                for n in range(1, len(translation.units(root, ref)) + 1):
-                    at = english.handle(ref, n)
-                    kinds = [k for k in KINDS if any(r["at"] == at for r in open_[k])]
-                    if refs or kinds:
-                        out.append({"at": at, "kinds": kinds})
+                for k in KINDS:
+                    for at in dict.fromkeys(r["at"] for r in open_[k]):
+                        kinds.setdefault(at, []).append(k)
+                out += [{"at": at, "kinds": kinds[at]} for at in sorted(
+                    kinds, key=lambda at: int(at.rpartition(".")[2]))]
             if not refs:
                 out.sort(key=lambda r: not set(r["kinds"]) & set(ASKS))
             lists[refs] = out
-    return lists[refs]
+        return lists[refs]
 
 
 @router.get("/blocks")
 def blocks(request: Request, refs: str = ""):
-    s, named = request.app.state.sessions.get("english"), _refs(request, refs)
+    s, named = _session(request), _refs(request, refs)
+    with _LISTING:
+        s.get("lists", {}).pop(named, None)
     return templates.TemplateResponse(request, "translation/blocks.html", {
         **rv.entry_context(_root(request), s.get("font"), s.get("font_size"), None),
         "base": base_of(request, "english"), "static": "/static", "refs": named, "kinds": CALLED,

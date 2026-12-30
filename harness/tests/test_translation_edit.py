@@ -105,3 +105,27 @@ def test_a_block_is_found_on_the_scan_by_its_lines(done, monkeypatch):  # noqa: 
     # A letter the page has otherwise does not lose the block.
     assert find("Идетъ она по берегу\nкъ морю.") == ("l2", "l3")
     assert find("диво!") == ("l1", "l1") and find("нѣтъ его") is None
+
+
+def test_a_book_opened_with_no_pages_named_is_listed_once_an_opening(done, monkeypatch):  # noqa: F811
+    """Under `edition serve` nobody has sat down to the English, and each scroll listed the
+    whole book again. Opened again, the list is as the book now stands."""
+    from harness import english_rounds
+    screen = TestClient(create_app(done, Sessions(root=done), editor="english"),
+                        base_url=AT, headers={"X-Requested-With": "fetch"})
+    listed, real = [], english_rounds.of_page
+    monkeypatch.setattr(english_rounds, "of_page",
+                        lambda root, ref: listed.append(ref) or real(root, ref))
+    screen.get("/english/blocks")
+    was = screen.get("/english/counts").json()
+    rows = screen.get("/english/cards").text
+    screen.get("/english/cards", params={"start": 12})
+    assert was["all"] == was["kinds"]["unedited"] == len(srcs(done)) == rows.count("data-src=")
+    assert listed == english_rounds.pages(done)
+
+    src = srcs(done)[0]
+    assert save(screen, src, en="Hm¹.")["errors"] == []
+    assert "Hm¹." in screen.get("/english/cards").text          # the list stands, the card is new
+    screen.get("/english/blocks")
+    now = screen.get("/english/counts").json()
+    assert now["all"] == was["all"] - 1 and src not in screen.get("/english/cards").text
