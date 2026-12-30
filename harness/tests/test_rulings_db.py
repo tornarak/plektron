@@ -373,6 +373,89 @@ def test_a_ruling_whose_text_has_moved_is_listed_until_it_is_made_again(two):
     assert moved() == []
 
 
+# --- a link, and the entries there were when it was ruled --------------------------------
+
+KELET = "| line | form | entity | note |\n| mz_1-021_l1_2 | {ke'let} | none | |"
+
+
+def asked_again(root: Path) -> list[tuple[str, str]]:
+    return [(m["key"].split()[-1], m["seen"]) for m in
+            rulings.dead(root, ["1-020", "1-021"])["moved"] if m["kind"] == "entity_link"]
+
+
+def test_a_link_is_listed_when_an_entry_is_made_that_its_word_could_mean(two):
+    """The village on 1-053, ruled `none` because it had no entry."""
+    entry(two, "being:kele", aliases=[("keˊlet", False)])
+    assert add(two, KELET) == 0
+    assert one(two, "entity_link")["seen"] == "being:kele" and asked_again(two) == []
+    entry(two, "people:others", aliases=[("Uweˊlen", True)])             # another word's
+    assert asked_again(two) == []
+    entry(two, "place:kelet", aliases=[("keˊlet", False)], review="mz")  # nobody's read it
+    assert asked_again(two) == [(nfd("keˊlet"), "being:kele -> being:kele place:kelet")]
+    assert run(two, "check") == 0                                       # it only reports
+    assert add(two, KELET, by="model:b") == 0 and asked_again(two)      # no new answer
+    assert run(two, "change", batch(two, KELET), "--by", "model:b", "--commit") == 0
+    assert asked_again(two) == []
+
+
+def test_a_link_ruled_where_no_entry_had_the_word_is_listed_too(two):
+    assert add(two, KELET) == 0
+    assert one(two, "entity_link")["seen"] == "none"
+    entry(two, "place:kelet", aliases=[("keˊlet", False)])
+    assert asked_again(two) == [(nfd("keˊlet"), "none -> place:kelet")]
+    # The editor's yes to it as it stands is an answer given now.
+    assert run(two, "answer", "entity_link", "mz_1-021_l1_2/ke'let", "--commit") == 0
+    assert asked_again(two) == [] and one(two, "entity_link")["by"] == A
+
+
+def test_an_entry_gone_renamed_or_named_by_the_link_is_no_news(two):
+    entry(two, "being:kele", aliases=[("keˊlet", False)])
+    entry(two, "place:kelet", aliases=[("keˊlet", False)])
+    named = entry(two, "people:spirits", aliases=[("X", False)])
+    assert add(two, KELET.replace("none", "people:spirits")) == 0
+    named.unlink()
+    entry(two, "people:spirits", aliases=[("X", False), ("keˊlet", False)])
+    assert asked_again(two) == []                       # what it names has the word now
+    (two / "edition/entities/place/kelet.md").unlink()
+    assert asked_again(two) == []
+    (two / "edition/entities/being/kele.md").unlink()
+    entry(two, "being:spirit", aliases=[("keˊlet", False)])
+    assert db.renamed(two, "being:kele", "being:spirit") == 0           # no link names it
+    assert one(two, "entity_link")["seen"] == "being:spirit place:kelet"
+    assert asked_again(two) == []
+
+
+def test_a_name_that_needs_no_entry_is_dead_once_it_has_one_and_not_moved(two):
+    assert add(two, "| line | form | entity | note |\n| | Toy | none | a dog |") == 0
+    assert one(two, "entity_link")["seen"] == ""
+    entry(two, "taxon:dog", aliases=[("Toy", True)])
+    assert asked_again(two) == []
+    assert [d["key"] for d in rulings.dead(two, ["1-020", "1-021"])["dead"]] == ["/Toy"]
+
+
+def test_an_older_databases_links_are_given_the_entries_of_today(two):
+    """Once, and nothing else of any row is touched."""
+    entry(two, "being:kele", aliases=[("keˊlet", False)])
+    assert add(two, KELET, "| line | form | entity | note |\n| | Toy | none | a dog |") == 0
+    now, d = db.read(two, "entity_link"), db.home(two)
+    older = "alter table entity_link drop column seen; call dolt_commit('-Am', 'as it was');"
+    has = lambda: "seen" in db._has(d)["entity_link"]
+    db._sql(d, older)
+    assert [r["seen"] for r in db.read(two, "entity_link")] == ["", ""]
+    assert asked_again(two) == []                       # nothing is known of then
+    assert db.ratify(two, "entity_link", ["/Toy"])["committed"] and not has()
+    assert run(two, "create", "--commit") == 0
+    was = [{**r, "review": "ed"} if r["form"] == "Toy" else r for r in now]
+    assert db.read(two, "entity_link") == was
+    said = lambda: db.log(two, "entity_link", "mz_1-021_l1_2/ke'let")
+    before = said()
+    assert run(two, "create", "--commit") == 0 and said() == before
+    db._sql(d, older)                                   # or with the first link written
+    assert add(two, KELET.replace("l1_2", "l1_3")) == 0
+    assert has() and [r["seen"] for r in db.read(two, "entity_link")] == [
+        "", "being:kele", "being:kele"]
+
+
 def test_the_editors_single_rulings_go_in_at_once(two, capsys):
     """A misprint, a page turn and a swap of lines: the row, ratified."""
     teh = lambda to, *more: run(two, "answer", "misprint", "1-020/teh", "--set",

@@ -35,9 +35,9 @@ from __future__ import annotations
 import re
 import unicodedata
 from bisect import bisect_right
-from collections.abc import Sequence, Set
+from collections.abc import Callable, Sequence, Set
 from dataclasses import dataclass, field
-from functools import wraps
+from functools import cache, wraps
 from itertools import pairwise
 from pathlib import Path
 from statistics import median
@@ -45,7 +45,7 @@ from typing import NamedTuple
 
 from .langs import LANGS
 from .reference_patterns import Patterns, compiled, incomplete, why_not
-from .refs import norm_ref, ref_of_line
+from .refs import NTH, norm_ref, ref_of_line
 from .tags import tidy
 
 #: The workspace's directory the database is in.
@@ -341,6 +341,21 @@ def seen_now(root: Path, table: str, row: dict) -> str:
     pages = {r for i in ids if (r := ref_of_line(i)) in b.refs}
     text = {r["line_id"]: r.get("text") or "" for p in pages for r in b.lines(p)}
     return band_seen([(i, text[i]) for i in ids]) if set(ids) <= set(text) else ""
+
+
+def seen_by(root: Path) -> Callable[[str, dict], str]:
+    """What the `seen` of a row is now, for every table whose `seen` the harness fills. The
+    encyclopedia is read once, and only for a link: the entries its form could mean (`none`
+    where it has none), blank for a name ruled for the whole book, which is dead once an
+    entry has it."""
+    from .entities import could_mean
+    meant_by = cache(lambda: could_mean(root))
+
+    def seen(table: str, r: dict) -> str:
+        if table != "entity_link":
+            return seen_now(root, table, r)
+        return " ".join(meant_by()(NTH.sub("", r["form"]))) or "none" if r["line"] else ""
+    return seen
 
 
 def as_printed(root: Path = Path(".")) -> dict[tuple[str, str], str]:
@@ -1660,6 +1675,14 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
                 moved.append({"kind": table, "key": " ".join(key(table, r)),
                               "ruled": r.get("ruling", ""), "status": status_of(r),
                               "seen": f"{r['seen']} -> {now}"})
+    seen, gone = seen_by(root), {r["key"] for r in rows if r["kind"] == "entity_link"}
+    for r in stored(root, "entity_link"):
+        where = f"{ref_of_line(r['line'])} {r['line']} {r['form']}"
+        if r["seen"] and where not in gone and (
+                {*(now := seen("entity_link", r)).split()}
+                - {*r["seen"].split(), r["entity"], "none"}):
+            moved.append({"kind": "entity_link", "key": where, "ruled": r["entity"],
+                          "status": status_of(r), "seen": f"{r['seen']} -> {now}"})
     counts = {"hyphen": len(_hyphen_table(root)), "note_runover": len(note_runovers(root)),
               "language": len(languages(root)),
               "language_here": len(languages_here(root)),

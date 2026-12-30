@@ -798,6 +798,15 @@ def alias_index(store: dict[str, dict]) -> dict[str, list[dict]]:
     return idx
 
 
+def could_mean(root: Path) -> Callable[[str], list[str]]:
+    """What a page's spelling could mean: every entry with a name it reaches, approved or
+    not, as the encyclopedia stands now, which is read once."""
+    idx = alias_index(load(root))
+    _, variants, dehyphenated = matcher(idx)
+    return lambda form: sorted({c["id"] for f in variants.get(form) or dehyphenated.get(
+        form.replace("-", ""), ()) for c in idx[f]})
+
+
 def pointing(ident: str, root: Path) -> list[str]:
     """What names an entry by its id, each said in a few words: other entries, word cards,
     notes, and rulings of any book. While there is any, the entry cannot go."""

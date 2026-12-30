@@ -40,7 +40,7 @@ from typing import NamedTuple
 
 from . import layout, look
 from .refs import ref_of_line
-from .rulings import BOOKWIDE, DIR, UNREAD, Malformed, check_row, clash, seen_now, stands
+from .rulings import BOOKWIDE, DIR, UNREAD, Malformed, check_row, clash, seen_by, stands
 from .while_held import WhileHeld
 
 #: Who may make a row; one from before the database may be `unrecorded` (`rulings.MADE_BY`).
@@ -49,6 +49,9 @@ MAKER = re.compile(r"ed|model:[^\s:|]+")
 #: that `ruling check` lists one whose text has changed since. A `band` keeps its own, which
 #: whoever ruled it was shown (`ruling open --kind band`).
 FINGERPRINTED = ("page_join", "line_swap", "note_runover")
+#: The tables whose `seen` the harness fills in: those, and a link's, the entries its form
+#: could mean when it was ruled (`rulings.seen_by`).
+SEEN = (*FINGERPRINTED, "entity_link")
 #: The one table that is a question and no ruling: nothing is built from it.
 DOUBT = "doubt"
 #: The key columns that say where a row stands, not what.
@@ -100,7 +103,7 @@ entity alias's language."""),
 `part` is the piece of a printed compound that is not native, a hyphen-joined prefix or
 suffix; the page, the language rulings and the lexicon see the rest. `none` records a
 compound read as wholly native, so it is not asked about again. Moves no rank."""),
-    "entity_link": Table(("line", "form"), ("entity",), """\
+    "entity_link": Table(("line", "form"), ("entity", "seen"), """\
 # What one occurrence of an entity's form means
 
 Where no rule may say: the alias is `auto: no`, several entries claim it, or the form stands
@@ -109,7 +112,8 @@ inside a longer native name. `form` is as the page sets it, on the line it start
 (`#llm` proposed, `#gt` ratified); `none` leaves the word bare. A form inside a longer
 native name takes `none` only. With `line` blank the row is for the whole book, and says of a
 name no entry has that it needs none. A name its line prints twice is ruled for one of them as
-`NAME#1` or `NAME#2`."""),
+`NAME#1` or `NAME#2`. `seen` is the entries the form could mean as ruled, `none` where no entry
+had it: `ruling check` lists the row once another has."""),
     "misprint": Table(("line", "printed"), ("corrected",), """\
 # The source's own errors, corrected
 
@@ -259,7 +263,7 @@ _CHANGED = "review in place of status: who has read each row over"
 #: database without one is read as saying nothing there, and gets it with the first row that
 #: does.
 _ADDED = (("dictionary", "tags", "word", 255), ("dictionary", "same_as", "tags", 255),
-          ("dictionary", "remark", "description", 4000))
+          ("dictionary", "remark", "description", 4000), ("entity_link", "seen", "entity", 4000))
 
 
 def _bring_up(d: Path) -> None:
@@ -285,6 +289,20 @@ def _bring_up(d: Path) -> None:
         if t in has and c not in has[t]:
             _sql(d, f"alter table `{t}` add column `{c}` varchar({most}) not null default '' "
                     f"after `{after}`; call dolt_commit('-Am', {_q(f'{t}: a column for {c}')});")
+
+
+def _fill_seen(root: Path, d: Path) -> None:
+    """Give each link from before its `seen` was kept the entries its form could mean now.
+    The caller holds the database."""
+    rows = _sql(d, "select book, line, form from entity_link where line <> '' and seen = '';")
+    sql = []
+    for book, at in books(root).items() if rows else ():
+        seen = seen_by(at)
+        sql += [f"update entity_link set seen = {_q(seen('entity_link', r))} "
+                f"where {_where('entity_link', r)};" for r in rows if r["book"] == book]
+    if sql:
+        _sql(d, _commit(sql, "entity_link: what each could mean, by the entries of today",
+                        "harness"))
 
 
 def _has(d: Path) -> dict[str, set[str]]:
@@ -474,6 +492,7 @@ def create(root: Path, empty: bool = False) -> str:
         _sql(d, issues.SCHEMA)
         if _sql(d, "select table_name from dolt_status;"):
             _sql(d, "call dolt_commit('-Am', 'tables');")
+        _fill_seen(root, d)
     return how
 
 
@@ -784,7 +803,7 @@ def query(root: Path, sql: str) -> list[dict]:
 def _asked(table: str) -> tuple[str, ...]:
     """The answer columns whoever rules fills in; the rest the harness does."""
     return tuple(c for c in TABLES[table].answer
-                 if c != "seen" or table not in FINGERPRINTED)
+                 if c != "seen" or table not in SEEN)
 
 
 def _which(cols: tuple[str, ...]) -> str:
@@ -1098,7 +1117,7 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
     book, review_ = layout.stem(root), by if read or by == "ed" else UNREAD
     rep: dict = {"new": 0, "changed": 0, "same": 0, "errors": [], "elsewhere": [],
                  "committed": False}
-    errors, sql = rep["errors"], []
+    errors, sql, seen = rep["errors"], [], seen_by(root)
     with _alone(root) as d:
         c = _fresh(d)
         if round_ and round_ not in {r["id"] for r in c.rounds}:
@@ -1128,8 +1147,8 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
                        "by": by, "review": review_}
                 if was:                              # a hyphen's word in other capitals
                     new |= {c: was[c] for c in TABLES[t].key}
-                if t in FINGERPRINTED:
-                    new["seen"] = seen_now(root, t, new)
+                if t in SEEN:
+                    new["seen"] = seen(t, new)
                 if why := _bad_row(t, new) or _unlisted(t, new, root):
                     errors.append(f"{what}: {why}")
                     continue
@@ -1195,6 +1214,8 @@ def write(root: Path, rows: dict[str, list[dict]], by: str, round_: str = "",
             sql += _insert(t, new, late) + [_update(t, r, late) for r in old]
         if commit and sql and not errors and more:
             _bring_up(d)
+            if "entity_link.seen" in more:
+                _fill_seen(root, d)
         if commit and sql and not errors and c.lacks & {*asked}:
             _sql(d, _schema())
         if new_forms := [k[0] for k, there in touched.get("language", {}).items() if not there]:
@@ -1331,15 +1352,22 @@ def _update(table: str, r: dict, late: frozenset[str] = frozenset()) -> str:
 
 
 def renamed(root: Path, old: str, new: str) -> int:
-    """Each ruling, of any book, that names an entry by its identity now names it `new`. Whose
-    it is and who has read it stay, since the answer does."""
+    """Each ruling, of any book, that names an entry by its identity now names it `new`, in
+    its `seen` too. Whose it is and who has read it stay, since the answer does. How many
+    rule for it."""
     if not _there(home(root)):
         return 0
     with _alone(root) as d:
-        n = sum(r["entity"] == old for b in books(root) for r in _fresh(d).of("entity_link", b))
-        if n:
-            _sql(d, _commit([f"update `entity_link` set `entity` = {_q(new)} "
-                             f"where `entity` = {_q(old)};"], f"{old} is {new}", "ed"))
+        c = _fresh(d)
+        rows = [r for b in books(root) for r in c.of("entity_link", b)]
+        n = sum(r["entity"] == old for r in rows)
+        now = [{**r, "entity": new if r["entity"] == old else r["entity"],
+                "seen": " ".join(sorted(new if i == old else i for i in r["seen"].split()))}
+               for r in rows if old in (r["entity"], *r["seen"].split())]
+        if now:
+            late = _late(c, "entity_link", now)
+            _sql(d, _commit([_update("entity_link", r, late) for r in now],
+                            f"{old} is {new}", "ed"))
             _reread(d)
     return n
 
@@ -1368,12 +1396,15 @@ def _settled(c: Copy, root: Path, ruled: set[tuple[str, str]]) -> list[str]:
 
 
 def ratify(root: Path, table: str, names: list[str], commit: bool = True) -> dict:
-    """The editor's yes to rows as they stand; who proposed each stays."""
+    """The editor's yes to rows as they stand, and to what `seen` keeps as it is now; who
+    proposed each stays."""
+    seen = seen_by(root)
     with _alone(root) as d:
         c = _fresh(d)
         rows, errors = _named(c, root, table, names)
         doubts = _settled(c, root, {(table, row_name(root, table, r)) for r in rows})
-        rows = [{**r, "review": "ed"} for r in rows if r["review"] != "ed"]
+        rows = [new for r in rows if (new := {**r, "review": "ed", **(
+            {"seen": seen(table, r) or r["seen"]} if table in SEEN and r["seen"] else {})}) != r]
         done = bool(commit and (rows or doubts) and not errors)
         if done:
             _sql(d, _commit([*doubts, *(_update(table, r, _late(c, table, rows)) for r in rows)],

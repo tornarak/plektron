@@ -208,15 +208,15 @@ def _generate(a) -> int:
 
 
 def dead_and_moved(a, r: dict) -> None:
-    """The rulings no page reached, and those whose text has changed since."""
-    if r["dead"]:
-        # A row names its anchor in `key`; the form in it, where it has one, comes last.
-        from ..names import key_of
-        forms = {"language": 1, "language_here": 2, "entity_link": 3}
-        out(a, [{**d, "names": key_of(d["key"].split(" ", forms[d["kind"]] - 1)[-1], a.root)
-                 if d["kind"] in forms else ""} for d in r["dead"]], "dead", heading=True)
-    if r["moved"]:
-        out(a, r["moved"], "moved", heading=True)
+    """The rulings no page reached, and those whose text, or the entries a link's word could
+    mean, have changed since."""
+    from ..names import key_of
+    # A row names its anchor in `key`; the form in it, where it has one, comes last.
+    forms = {"language": 1, "language_here": 2, "entity_link": 3}
+    for name in ("dead", "moved"):
+        if r[name]:
+            out(a, [{**d, "names": key_of(d["key"].split(" ", forms[d["kind"]] - 1)[-1], a.root)
+                     if d["kind"] in forms else ""} for d in r[name]], name, heading=True)
 
 
 def run_validate(a) -> int:
