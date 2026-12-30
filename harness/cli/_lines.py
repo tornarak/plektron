@@ -351,7 +351,7 @@ def run_assemble(a) -> int:
     from ..recognize import assemble
     with progress("assembling") as tick:
         rep = assemble(a.root, scratch=a.scratch, batch=a.batch,
-                       right_lines=a.right_lines, tick=tick)
+                       right_lines=a.right_lines, epochs=a.epochs, tick=tick)
     cmds = rep.pop("commands")
     out(a, rep)
     # Printed apart from the row so the block can be copied whole. Reported, never run: see

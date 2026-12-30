@@ -7,7 +7,7 @@ description: Fine-tune, evaluate and install the text recognizer from gt/ocr/, a
 
     uv run harness train remark-eval ocr --commit   mint or extend the split
     uv run harness train assemble ocr               lay out train/text-rec/data/, report five commands
-    <the five reported invocations>                 compile ×2, train, test ×2; the user's terminal
+    <the five reported invocations>                 compile ×2, test, train, test; the user's terminal
     <copy the checkpoint into models/>              no `train install ocr` yet — see below
 
 `train-zones` is the eldest sibling and most of its judgement carries. What
@@ -110,7 +110,7 @@ The stock recognizer is not bad — it is **narrowly** bad, in four ways, all of
 them systematic and all of them things a fine-tune fixes.
 
 A 3-page smoke test against `catmus-print-fondue-large` (91 lines, 6 024
-characters — **not** the baseline; that is reported command 5, over the whole
+characters — **not** the baseline; that is reported command 3, over the whole
 eval set) came back at 97.92% character accuracy, and its confusion table is the
 argument for the whole track:
 
@@ -238,7 +238,7 @@ environment. Re-verify after any upgrade; the CLI was reorganized across the
   dewarps 30 000 line polygons every epoch. `ketos compile` pays that once.
 - **`-B 8` is a starting point, not a measurement**, and is the first thing to
   lower if the run runs out of VRAM.
-- **The trained model's filename carries its own score**, so command 4 names it
+- **The trained model's filename carries its own score**, so command 5 names it
   with a glob: `ketos train` converts its best checkpoint to
   `best_{val_metric}.safetensors` and the name is not knowable until the run
   ends. Inside a fresh per-run directory the glob matches exactly one file —
@@ -257,21 +257,23 @@ environment. Re-verify after any upgrade; the CLI was reorganized across the
 - **Turn off sleep.** A segmenter run stopped part way as the machine slept and woke.
 - **More `--workers` do not help** where the GPU is already busy; nor does unused video memory
   mean it is idle.
-- **A run stopped by hand leaves checkpoints and no `best_*.safetensors`**, so commands 4 and
-  after find nothing. `uv run ketos convert -o NAME.safetensors checkpoint_NN-….ckpt` makes one,
+- **A run stopped by hand leaves checkpoints and no `best_*.safetensors`**, so command 5
+  finds nothing. `uv run ketos convert -o NAME.safetensors checkpoint_NN-….ckpt` makes one,
   from the best-scored `checkpoint_NN` and not from `checkpoint_abort`.
-- **To go on from a checkpoint**, convert it and name it after `-i` in command 3. `assemble`
+- **To go on from a checkpoint**, convert it and name it after `-i` in command 4. `assemble`
   names the installed model there, or CATMuS where none is.
-- **`-N` does nothing under `-q early`**: the run ends after `--lag` epochs with no better score.
+- **For a short run, `--epochs N`** trains exactly N. Without it the run ends after `--lag` epochs
+  with no better score, and `-N` does nothing under `-q early`.
 
 ## Reading the result
 
 **The baseline is reported with the run and is not optional.** `assemble` emits
-a `ketos test` for the fine-tune *and* one for `catmus-print-fondue-large`, over
-the same eval manifest by the same command. A CER for a new model is not a
-result on its own; it is a result against what the corpus is read with today,
-taken the same way. Do not compare against the 97.92% above — that is three
-pages.
+a `ketos test` for the new model *and*, before the training, one for the model it
+has to beat: the installed one, or `catmus-print-fondue-large` where none is
+installed. Both are over the same eval manifest by the same command. A CER for a
+new model is not a result on its own, and the installed model's recorded score
+will not do instead: the held-out text has been corrected since. Do not compare
+against the 97.92% above — that is three pages.
 
 **Read the confusion table, not just the headline.** A recognizer can gain a
 point of character accuracy while getting worse at the four classes in "Why this

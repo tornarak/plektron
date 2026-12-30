@@ -79,6 +79,9 @@ def register(cli):
         help="ocr only: train on every line the machine's draft in mz/ocr/ got "
              "wrong and on N of those it got right, not on every line [every "
              "line]. The held-out pages stay whole")
+    opt(p, "--epochs", type=click.IntRange(min=1), default=None, metavar="N",
+        help="ocr only: train for exactly N epochs in the reported command "
+             "[until 5 in a row score no better, and 10 at least]")
 
     p = action(g, "install", run_install, pageable=False,
                help="score a checkpoint, **refuse a permuted class map**, then "
@@ -218,7 +221,8 @@ def run_remark_eval(a) -> int:
 
 def run_assemble(a) -> int:
     _track_only(a, {"batch": ("--batch", "ocr"),
-                    "right_lines": ("--right-lines", "ocr")})
+                    "right_lines": ("--right-lines", "ocr"),
+                    "epochs": ("--epochs", "ocr")})
     a = _fill(a, batch=T.BATCH)
     if a.track == "zones":
         from ._zones import run_assemble as delegate

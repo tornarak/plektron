@@ -102,6 +102,8 @@ def test_a_track_outside_the_pool_is_a_usage_error():
     ["train", "assemble", "fig", "--batch", "8"],
     ["train", "assemble", "zones", "--right-lines", "0"],
     ["train", "assemble", "fig", "--right-lines", "0"],
+    ["train", "assemble", "zones", "--epochs", "2"],
+    ["train", "assemble", "fig", "--epochs", "2"],
     ["train", "score", "fig", "--model", "x.safetensors"],
     ["train", "score", "fig", "--decode", "raw"],
     ["train", "score", "fig", "--jobs", "2"],

@@ -312,6 +312,30 @@ def test_the_baseline_is_reported_beside_the_finetune(root):
     assert re.sub(r"-m \S+", "-m M", a) == re.sub(r"-m \S+", "-m M", b)
 
 
+def test_an_installed_model_is_the_baseline_and_is_scored_before_training(root):
+    """The question is then whether the new one beats the one in use, not the stock one."""
+    mine = R.shared(root, R.INSTALLED_MODEL)
+    mine.parent.mkdir(parents=True, exist_ok=True)
+    mine.write_bytes(b"")
+    for scratch in (False, True):
+        rep = R.assemble(root, scratch=scratch)
+        assert rep["baseline"] == R.INSTALLED_MODEL
+        cmds = rep["commands"]
+        assert R.DEFAULT_REC_MODEL not in "\n".join(cmds)
+        scored = next(i for i, c in enumerate(cmds)
+                      if " test " in c and R.INSTALLED_MODEL in c)
+        trained = next(i for i, c in enumerate(cmds) if " train -f binary" in c)
+        assert scored < trained
+
+
+def test_epochs_fixes_the_length_and_early_stopping_names_no_limit(root):
+    """kraken reads `-N` only under `-q fixed`; beside `early` it is a limit that is none."""
+    def trains(**kw):
+        return next(c for c in R.assemble(root, **kw)["commands"] if " train -f binary" in c)
+    assert trains(epochs=2).endswith(" -q fixed -N 2")
+    assert "-q early" in trains() and " -N " not in trains()
+
+
 def test_a_workspace_model_is_named_from_the_directory_the_commands_run_in(tmp_path):
     """The stock model is the workspace's, and the commands run in the text's directory."""
     (tmp_path / "workspace.json").write_text("{}", encoding="utf-8")

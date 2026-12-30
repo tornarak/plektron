@@ -649,9 +649,11 @@ TRAIN_CMD = (
     "uv run ketos -s 42 -d {device} --workers {workers} train"
     " -f binary -u NFD{load}"
     " {work}/train.arrow -e {work}/eval.mft"
-    " -o {out} --augment -B {batch}"
-    " -q early -N 100 --min-epochs 10 --lag 5"
+    " -o {out} --augment -B {batch}{stop}"
 )
+#: When a run ends. No `-N` beside `-q early`: kraken reads it only under `fixed`.
+STOP_EARLY = " -q early --min-epochs 10 --lag 5"
+STOP_FIXED = " -q fixed -N {epochs}"
 TEST_CMD = (
     "uv run ketos -d {device} --workers {workers} test"
     " -f binary -u NFD -m {model} -e {work}/eval.mft"
@@ -716,8 +718,11 @@ def _write_without(src: Path, dst: Path, ids: set[str]) -> None:
 
 
 def assemble(root: Path = Path("."), scratch: bool = False,
-             batch: int = 8, right_lines: int | None = None, tick=None) -> dict:
+             batch: int = 8, right_lines: int | None = None,
+             epochs: int | None = None, tick=None) -> dict:
     """Lay out `train/text-rec/data/` for `ketos`, and report the invocations.
+
+    `epochs` is exactly how many to train for; `None` stops when the score does.
 
     **`right_lines` trains on what the draft got wrong**: every line whose `mz/ocr/`
     reading is not the text, and that many of the rest, so that plain English is still
@@ -838,6 +843,11 @@ def assemble(root: Path = Path("."), scratch: bool = False,
             f"no {DEFAULT_REC_MODEL} and nothing installed, so the reported "
             "command trains from random init — pass --scratch to mean that")
 
+    # What the new model has to beat: the one in use.
+    baseline = (INSTALLED_MODEL if shared(root, INSTALLED_MODEL).exists()
+                else DEFAULT_REC_MODEL)
+    stop = STOP_EARLY if epochs is None else STOP_FIXED.format(epochs=epochs)
+
     out_dir = f"{RUNDIR}/{train.next_run(train.OCR, root)}"
     rep = {
         "dir": str(work),
@@ -851,6 +861,7 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         "missing_blot": " ".join(missing),
         "base": base,
         "base_why": why,
+        "baseline": baseline,
         "raster": "scans/w-figs-blotted/ — what `lines predict` reads",
         "note": ("flags verified against `ketos --help` and kraken 7.0.3's own "
                  "source, not against a tutorial: -s/-d/--workers are "
@@ -864,17 +875,17 @@ def assemble(root: Path = Path("."), scratch: bool = False,
     rep["commands"] = [
         COMPILE_CMD.format(work=DATADIR, split="train"),
         COMPILE_CMD.format(work=DATADIR, split="eval"),
+        # Scored again on every run, and not read off its manifest: the held-out text is
+        # corrected between runs, and a score against the old text compares with nothing.
+        TEST_CMD.format(device=device, workers=workers, work=DATADIR,
+                        model=shared_rel(root, baseline)),
         TRAIN_CMD.format(device=device, workers=workers, load=load,
-                         work=DATADIR, out=out_dir, batch=batch),
+                         work=DATADIR, out=out_dir, batch=batch, stop=stop),
         # A glob, because `ketos train` names its best checkpoint by its score,
         # `best_{val_metric:.4f}.safetensors`. It matches one file because every run has a
         # fresh directory (`train.next_run`).
         TEST_CMD.format(device=device, workers=workers, work=DATADIR,
                         model=f"{out_dir}/best_*.safetensors"),
-        # The stock model over the same held-out pages by the same command: a CER for the
-        # fine-tune means nothing without it.
-        TEST_CMD.format(device=device, workers=workers, work=DATADIR,
-                        model=shared_rel(root, DEFAULT_REC_MODEL)),
     ]
     if unmarked:
         rep["note"] += (f" {len(unmarked)} keyed pages carry no split mark and "
