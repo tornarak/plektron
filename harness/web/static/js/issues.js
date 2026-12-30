@@ -266,14 +266,14 @@ HERE.addEventListener('click', () => {
 });
 
 /* A button on what is not words. */
-function flag(to, about, put = 'append') {
+function flag(to, about, before = null) {
   if (!to || to.querySelector(':scope > .issue-flag')) return;
   const b = document.createElement('button');
   b.className = 'issue-flag';
   b.textContent = '⚑';
   b.title = 'say what is wrong with this';
   b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); open(about); });
-  to[put](b);
+  to.insertBefore(b, before);
 }
 function flags() {
   for (const f of PRIMARY.querySelectorAll('figure.figure')) {
@@ -293,7 +293,7 @@ function flags() {
   for (const c of document.querySelectorAll('#stack > .card')) {
     const m = (c.dataset.id || '').match(/^(ent|lex):(.+)$/s);
     if (m) flag(c.querySelector('.tools'), {on: m[1] === 'ent' ? 'entry' : 'word', target: m[2],
-      kind: 'card', called: m[2]});
+      kind: 'card', called: m[2]}, c.querySelector('[data-act=close]'));
   }
 }
 const STACK = document.getElementById('stack');
