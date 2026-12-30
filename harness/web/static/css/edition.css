@@ -737,6 +737,21 @@ ul.tree a.ent, .ent-tree a.node { font-weight:600 }
 ul.tree li { margin:.15rem 0; border-left:1px solid var(--rule);
   padding-left:.6rem }
 ul.tree > li { border-left:none; padding-left:0 }
+/* The filter over a tree, in reach however far down it a reader is. */
+.tree-filter { position:sticky; top:0; z-index:2; display:flex; gap:.8rem; align-items:baseline;
+  margin:0 0 .8rem; padding:.5rem 0; background:var(--bg) var(--grain) }
+.tree-filter input { font:inherit; flex:0 1 20rem; min-width:0; padding:.2rem .5rem; color:var(--fg);
+  background:var(--card); border:1px solid var(--rule) }
+.tree-filter span { font-size:.85rem; color:var(--dim); white-space:nowrap }
+ul.tree li[hidden] { display:none }
+/* What holds a match and is none: there to say where the match is. */
+ul.tree .on-the-way > a.node, ul.tree .on-the-way > .pill, ul.tree .on-the-way > .may-mean,
+ul.tree .on-the-way > a.cls-link, ul.tree .on-the-way > code.cls { color:var(--dim); font-weight:400; opacity:.75 }
+ul.tree .on-the-way > a.cls-link code.cls { color:inherit; font-weight:400 }
+/* The spelling a row was found by, where it is not the one it goes by. */
+ul.tree a.node[data-by]::after { content:"  “" attr(data-by) "”"; font-weight:400; font-size:.85rem;
+  color:var(--dim) }
+.may-mean { font-size:.85rem; color:var(--dim); margin-left:.4rem }
 /* --- a tree of records ---
  *
  * The one shape both drawn trees share: the map's legend under the picture
@@ -772,6 +787,7 @@ ul.tree > li { border-left:none; padding-left:0 }
 /* A class heading in the encyclopedia tree. A class nothing is filed under is dimmed
    rather than dropped. */
 ul.tree code.cls { font-family:var(--ui); font-size:1.1rem; font-weight:700; color:var(--fg) }
+ul.tree > li + li, ul.tree + ul.tree { margin-top:.6rem }
 ul.tree code.cls.empty { color:var(--dim) }
 /* A tree's node link takes its family colour off `data-ref`, so it declares no `--link`
    of its own (the family table above says why). */

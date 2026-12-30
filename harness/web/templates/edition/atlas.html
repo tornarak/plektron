@@ -23,6 +23,7 @@
 {% include "edition/_sidebar.html" %}
 <div id='primary'>
 <h1 class='visually-hidden'>Atlas</h1>
+{% include "edition/_filter.html" %}
 <ul class='tree atlas-tree'>
 {% for g in groups %}
 {# An anchor per class: an entry card's atlas trail links here (`entity_trails`). #}
@@ -33,7 +34,7 @@
 </ul>
 {% if gaps %}
 <div class='card'><h4>what no source draws</h4>
-<ul class='meta'>{% for g in gaps %}<li>{{ g }}</li>{% endfor %}</ul></div>
+<ul class='meta'>{% for g in gaps %}<li><b>{{ g.sought }}</b>. {{ g.why }}</li>{% endfor %}</ul></div>
 {% endif %}
 </div>
 {% endblock %}

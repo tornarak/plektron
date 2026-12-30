@@ -2735,8 +2735,7 @@ def _encyclopedia(request: Request, only: str | None = None):
     names the parent.
 
     Classes stand in `ENTITY_CLASSES`' authored order, every class whether or not it
-    holds anything. Proposed first within each level: no rule links an unaudited entry,
-    so it is what wants reading first.
+    holds anything, and entries by their addresses, a person by surname.
     """
     root = _root(request)
     store = stores.load(root)
@@ -2746,12 +2745,9 @@ def _encyclopedia(request: Request, only: str | None = None):
     # people:yupik`, and belongs under the second here.
     kids = entities.kin_children(store)
 
-    def rank(ident: str) -> tuple:
-        return (entities.approved(store[ident]), ident)
-
     def node(ident: str, cls: str) -> dict:
         return {"rec": store[ident],
-                "kids": [node(k, cls) for k in sorted(kids.get(ident, []), key=rank)
+                "kids": [node(k, cls) for k in sorted(kids.get(ident, []))
                          if store[k]["class"] == cls]}
 
     groups = []
@@ -2761,7 +2757,7 @@ def _encyclopedia(request: Request, only: str | None = None):
         here = [r["id"] for r in store.values() if r["class"] == cls]
         tops = [i for i in here if not entities.kin_parent(store[i], store)]
         groups.append({"cls": cls, "count": len(here),
-                       "nodes": [node(i, cls) for i in sorted(tops, key=rank)]})
+                       "nodes": [node(i, cls) for i in sorted(tops)]})
     # The disambiguations, derived from the claims, a row a card: its title, its forms,
     # its members in reading order, and whether it has the editor's account of its word
     # yet (`entities.parse_card`).

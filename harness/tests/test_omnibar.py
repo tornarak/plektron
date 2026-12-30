@@ -93,7 +93,7 @@ def _js(tmp_path: Path, said: str, **given):
     if node is None:
         pytest.skip("no JavaScript to run it with")
     (tmp_path / "t.mjs").write_text(
-        f"import {{search, find, quoted, pointed}} from {json.dumps((STATIC / 'js/omnibar.js').as_uri())};\n"
+        f"import {{search, find, quoted, pointed, plain}} from {json.dumps((STATIC / 'js/omnibar.js').as_uri())};\n"
         + "".join(f"const {k} = {json.dumps(v)};\n" for k, v in given.items())
         + f"console.log(JSON.stringify({said}));")
     (tmp_path / "package.json").write_text('{"type": "module"}')
@@ -193,3 +193,26 @@ def test_every_card_the_bar_opens_is_on_a_published_site(book: Path, tmp_path_fa
              if r[3].startswith(("/entity/", "/lexicon/"))]
     assert "/entity/place/anadyr" in cards
     assert [u for u in cards if not (out / "partial" / u[1:] / "index.html").is_file()] == []
+
+
+# --- the trees, and the filter over them (`edition.js`) ------------------------------------
+
+def test_the_encyclopedia_is_names_and_the_two_trees_have_the_filter(book: Path):
+    from harness.tests.test_entities import entry
+    entry(book, "person:boas", canonical="Franz Boas", aliases=[("Boas", True)])
+    entry(book, "person:adler", canonical="Bruno Adler", review="mz")
+    c = _app(book)
+    page = c.get("/edition/entities").text
+    assert "alias(es)" not in page and page.count("id='tree-filter'") == 1
+    assert "id='tree-filter'" in c.get("/edition/atlas").text
+    # By address, an entry nobody has approved in its place and saying so.
+    assert page.index("Bruno Adler") < page.index("Franz Boas")
+    assert "Bruno Adler</a> <span class='pill'>proposed</span>" in page
+
+
+def test_the_bar_and_the_server_read_plain_letters_alike(tmp_path: Path):
+    """A spelling the bar shows as another is one it could not see was the same."""
+    from harness.addresses import ascii_letters
+    words = ["Taˊn˙ñɪn", "keˊlᴇ", "ᴇʟuˊê", "Ñaw-yêᵋˊlhɪ", "tɵˊmg̣ɪn", "Iñupiat", "Nordenskiöld"]
+    said = _js(tmp_path, "words.map(plain)", words=words)
+    assert said == [ascii_letters(w).lower() for w in words]

@@ -11,17 +11,18 @@
 <ul>{% for e in problems %}<li>{{ e }}</li>{% endfor %}</ul></div>
 {% endif %}
 {# A tree over the class, then over `entities.kin_parent` inside it: `part-of:` leads, not
-   the atlas's edge. #}
+   the atlas's edge. Set as the atlas is, a name and no more: what an entry has is on its card,
+   and `proposed`, the editor's to look at, is found by the filter. #}
 {% macro node(n) %}
-<li><a class='ent' data-ref='{{ n.rec.id }}'
+<li><a class='ent node' data-ref='{{ n.rec.id }}'
        href='{{ base }}/{{ addr.entity(n.rec.id) }}'>{{ n.rec.canonical }}</a>
-    {% if n.rec.review != 'ed' %}<span class='pill proposed'>proposed</span>{% endif %}
-    {% if not static %}<span class='dim'>{{ n.rec.aliases | length }} alias(es)</span>{% endif %}
+    {%- if n.rec.review != 'ed' %} <span class='pill'>proposed</span>{% endif %}
 {%- if n.kids %}
 <ul>{% for k in n.kids %}{{ node(k) }}{% endfor %}</ul>
 {%- endif %}
 </li>
 {% endmacro %}
+{% include "edition/_filter.html" %}
 {% if not disambig_only %}
 <ul class='tree'>
 {% for g in groups %}
@@ -40,20 +41,17 @@
 {% endif %}
 {% if disambigs is defined and (disambigs or disambig_only) and (disambig_only or not one_class) %}
 {# The cards a contested name links to, derived from the claims: a row a card, its forms,
-   its members (the ranked first), and whether it has an account yet. The rows with none
-   are the editor's worklist. #}
+   its members (the ranked first). A row with no account yet is the editor's worklist. #}
 <ul class='tree disambigs' id='disambig'>
 <li>{% if disambig_only %}<code class='cls'>disambig</code>{% else %}<a class='cls-link'
     href='{{ base }}/{{ addr.entity_class("disambig") }}'><code class='cls'>disambig</code></a>{% endif %}
     <span class='dim'>({{ disambigs | length }})</span>
 <ul>
 {% for d in disambigs %}
-<li><a class='ent' data-ref='{{ d.id }}' href='{{ base }}/{{ addr.entity(d.id) }}'>{{ d.title }}</a>
-  {% if d.account == 'proposed' %}<span class='pill proposed'>proposed account</span>
-  {%- elif not d.account and not static %}<span class='dim'>no account</span>{% endif %}
-  {% if d.forms | length > 1 %}<span class='dim'>{{ d.forms | join(', ') }}</span>{% endif %}
-  <div class='dim'>{% for m in d.members %}<a class='ent' data-ref='{{ m.id }}'
-    href='{{ base }}/{{ addr.entity(m.id) }}'>{{ m.canonical }}</a>{{ ', ' if not loop.last }}{% endfor %}</div></li>
+<li><a class='ent node' data-ref='{{ d.id }}' href='{{ base }}/{{ addr.entity(d.id) }}'>{{ d.title }}</a>
+  <span class='may-mean'>{% for m in d.members %}{{ m.canonical }}{{ ', ' if not loop.last }}{% endfor %}</span>
+  {%- if d.account == 'proposed' %} <span class='pill'>proposed</span>
+  {%- elif not d.account and not static %} <span class='pill'>no account</span>{% endif %}</li>
 {% endfor %}
 </ul></li>
 </ul>

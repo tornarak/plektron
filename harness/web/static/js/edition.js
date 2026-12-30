@@ -1154,6 +1154,46 @@ document.addEventListener('keydown', ev => {
     omnibar();
 });
 
+/* **The filter over the encyclopedia and the atlas.** A row stays where its name, one of its
+   spellings or what the row says of it has what is typed; what holds such a row stays too, and
+   is grey. The spellings are the omnibar's list, fetched when the field is first gone to. */
+const FILTER = document.getElementById('tree-filter');
+if (FILTER) {
+  const rows = [...document.querySelectorAll('#primary ul.tree li')].map(li => {
+    const a = li.querySelector(':scope > a.node');
+    return {li, a, up: li.parentElement.closest('li'),
+            says: a ? [...li.children].filter(k => k.tagName != 'UL').map(k => k.textContent).join(' ') : ''};
+  });
+  const all = rows.filter(r => r.a).length;
+  let bar = null, spelt = new Map();
+  const draw = () => {
+    const words = (bar ? bar.plain(FILTER.value) : FILTER.value.toLowerCase().trim()).split(/\s+/).filter(Boolean);
+    const has = line => words.every(w => line.includes(w)), holding = new Set();
+    let n = 0;
+    for (const r of rows.toReversed()) {            // what is held before what holds it
+      let by = '';
+      const hit = !words.length || (r.a && (has(bar ? bar.plain(r.says) : r.says.toLowerCase())
+        || !!(by = (spelt.get(r.a.pathname.slice(STATE.base.length)) || []).filter(has)
+          .sort((a, b) => a.length - b.length)[0])));
+      r.li.hidden = !hit && !holding.has(r.li);
+      r.li.classList.toggle('on-the-way', !hit && holding.has(r.li));
+      if (!r.li.hidden) holding.add(r.up);
+      if (!r.a) continue;
+      if (hit) n += 1;
+      if (hit && by) r.a.dataset.by = by; else delete r.a.dataset.by;
+    }
+    FILTER.nextElementSibling.textContent = words.length ? `${n} of ${all}` : '';
+  };
+  FILTER.addEventListener('input', draw);
+  FILTER.addEventListener('focus', async () => {
+    const m = await import(OMNI.dataset.script);
+    spelt = await m.spellings(OMNI.dataset);
+    bar = m;
+    draw();
+  }, {once: true});
+  if (FILTER.value) FILTER.focus();                 // a page gone back to keeps what was typed
+}
+
 /* By class and not by id: the neighbour block is rendered at both ends of the page, with
    the same hrefs. */
 let prev = document.querySelector("a.page-prev");

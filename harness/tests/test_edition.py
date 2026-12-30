@@ -1461,13 +1461,13 @@ def test_the_encyclopedia_is_a_tree_over_the_whole_class_vocabulary(server):
     assert "(1)" in body and "(0)" in body
 
 
-def test_the_encyclopedia_puts_proposed_entries_first(server):
-    """Within a class."""
+def test_an_unapproved_entry_stands_in_its_place_and_says_so(server):
+    """The filter finds them all by the word."""
     base, root = server
     entry(root, "place:anadyrsk", review="ed", aliases=[("Anadyrsk", True)])
     body = get(base + "/entities")
-    assert body.index("place:markova") < body.index("place:anadyrsk")
-    assert "awaiting review" in body
+    assert body.index("place:anadyrsk") < body.index("place:markova")
+    assert body.count("<span class='pill'>proposed</span>") == 1 and "awaiting review" in body
 
 
 def test_the_encyclopedia_nests_a_people_inside_a_people(server):
@@ -1944,7 +1944,7 @@ def test_a_disambiguation_card_lists_the_claimants(tmp_path):
     listed = c.get("/edition/entity/disambig")
     assert listed.status_code == 200
     assert "data-ref='disambig:eskimo'" in listed.text and "no account" in listed.text
-    assert "people:yupik" in listed.text
+    assert "Eskimo, Yupik" in listed.text or "Yupik, Eskimo" in listed.text
     assert "data-ref='disambig:eskimo'" in c.get("/edition/entities").text
 
 

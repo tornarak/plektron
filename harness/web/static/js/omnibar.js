@@ -45,8 +45,12 @@ async function get(url, fresh) {
   return HAVE[url];
 }
 
+/* What each place is found by beside its name, by its address: for a filter over a tree. */
+export const spellings = async conf => new Map((await get(conf.places)).map(r => [r[3], r[4].split('\n')]));
+
 /* As the server reads a word in plain letters. */
-const plain = s => s.normalize('NFD').replace(/[\p{M}\p{Lm}˙ˊˋ]/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const PLAIN = {ɪ: 'i', ᴇ: 'e', ᴀ: 'a', ʟ: 'l', ɵ: 'o'};
+export const plain = s => s.normalize('NFD').replace(/[ɪᴇᴀʟɵ]/g, c => PLAIN[c]).replace(/[\p{M}\p{Lm}˙ˊˋ]/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
 /* What each row is looked for in: its name, as it is and in plain letters, then the rest. */
 const LINES = new WeakMap();

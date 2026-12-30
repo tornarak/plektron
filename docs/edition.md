@@ -1400,6 +1400,16 @@ sits at the top of its own class and its card names the parent. Every class
 appears, including the ones nothing is filed under: a list of only the populated
 ones would show half the vocabulary while looking complete.
 
+**It is set as the atlas is, a name to a row**: what an entry has is on its card. An entry nobody
+has approved stands in its place and says *proposed*, a word's row names what it may mean.
+
+**Both trees have a filter over them** (`_filter.html`, `edition.js`). A row stays where its name,
+one of its spellings or what the row says of it has every word typed, anywhere in it; what holds
+such a row stays too, grey; the rest goes, what stands under a match included unless it matches.
+So `proposed` is the editor's worklist, and `river` on the atlas its rivers. Plain letters do, and
+a row found by another spelling says which. The spellings are the omnibar's `/places.json`,
+fetched when the field is first gone to.
+
 **And a card carries the same tree, narrowed to one entry** —
 `edition_ui.kin_tree`, rendered by `_kin.html` between the property rows and the
 forms. The `part-of:` row above it names the parent and can say nothing about the
