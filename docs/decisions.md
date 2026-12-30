@@ -1500,7 +1500,7 @@ variant whose claimants one source form already carried still printed `Eagle` an
 row however many cases it can be spelled in.
 
 **Minting the three entries settled it, and the arithmetic is the check.**
-`being:raven`, `sky:eagle` (Aquila, which 2-033 measures the Chukchee asterism
+`being:raven`, `sky:aquila` (the Eagle, which 2-033 measures the Chukchee asterism
 out of) and `sky:lynx` (2-036's "the Elk-Hunter (Lynx)"), each claiming its
 capitalized form at `auto: no`. `taxon:corvus-corax` fell from 81 links to **30**
 and `taxon:lynx-lynx` from 6 to **3** — in both cases exactly the count they held

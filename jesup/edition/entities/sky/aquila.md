@@ -1,4 +1,4 @@
-# sky:eagle — Eagle
+# sky:aquila — Aquila
 
 - by: unrecorded
 - review: ed

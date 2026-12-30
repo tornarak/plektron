@@ -1,4 +1,4 @@
-# sky:auriga — Wagoner
+# sky:auriga — Auriga
 
 - by: unrecorded
 - review: ed

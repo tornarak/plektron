@@ -1,4 +1,4 @@
-# sky:dolphin — Dolphin
+# sky:delphinus — Delphinus
 
 - by: unrecorded
 - review: ed
@@ -7,6 +7,7 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Dolphin | en | no | the constellation; the animal is dolphin |
 
 ## aliases: chukchi
 

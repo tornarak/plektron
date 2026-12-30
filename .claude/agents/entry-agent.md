@@ -119,6 +119,9 @@ hyphens. **Pick the class with care**; it is in the address of every link.
   (*eagle* is a spelling of `taxon:aves`); where the kind is not certain, stop at the genus,
   and let the description say so. No entry for a genus the book only prints inside a
   species' name.
+- **`sky:` is under the name astronomers use now**, `sky:auriga`, *Auriga*, and the book's own
+  word is its spelling: *Wagoner*. A star or group with an everyday English name keeps that:
+  *Milky Way*, *Pole Star*.
 - **`source:` is the author and the year**, `source:crantz-1820`, and its `authority` is
   the key `apparatus authority NAME --root ROOT` prints, blank where that knows no such work, or says the
   book has no `authorities.json`: your root is right, the book has no bibliography.

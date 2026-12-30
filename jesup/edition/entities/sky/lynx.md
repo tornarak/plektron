@@ -24,7 +24,7 @@ The Western constellation, used as a bearing for a Chukchee one: chukchi-2-036 n
 sledge", and chukchi-2-013 notes that one of its reindeer-drivers carries the same name
 as the cat's-cradle figure "Mouse-Driver". The Chukchee constellation is the
 Elk-Hunter and this is the parenthesis Bogoras glosses it with, the same
-arrangement as [[sky:eagle]].
+arrangement as [[sky:aquila]].
 
 All three capitalized `Lynx` in the book are this, and none is the animal;
 lowercase `lynx` is the animal, [[taxon:lynx-lynx]].
