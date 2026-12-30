@@ -24,11 +24,12 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Чаунъ | ru | yes | |
-| чаунскій | ru | yes | |
-| за-чаунскій | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Чаунъ | ru | yes | | | |
+| чаунскій | ru | yes | | | |
+| за-чаунскій | ru | yes | | | |
+| чаунскои | ru | yes | the ticket of 1789 has it so | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

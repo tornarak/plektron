@@ -13,7 +13,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | Ueber die Sprache der Tschuktschen | de | yes | |
-| {=Mémoires} de l’{=Académie} {=Impériale} des Sciences de St.-{=Pétersbourg}. VII-e {=Série}. Tome III, №10 | | yes | the journal issue it was printed in, which the book cites in its place |
+| {=Mémoires} de l’{=Académie} {=Impériale} des Sciences de St.-{=Pétersbourg}. VII-e {=Série}. Tome III, № 10 | | yes | the journal issue it was printed in, which the book cites in its place |
 
 ## gloss
 
