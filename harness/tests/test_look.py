@@ -113,3 +113,33 @@ def test_a_server_does_not_gather_again_what_newer_code_has_written(tmp_path, mo
     monkeypatch.setattr(text, "_stamp", lambda root: "t2")
     ask("moved")                                        # the text did change
     assert len(runs) == 2
+
+
+def test_what_a_server_has_it_keeps_while_the_text_is_as_it_was(tmp_path, monkeypatch):
+    """Every save of an entry moves the glance, and the text hardly ever: what was gathered is
+    then the same object, not read off the disk again, whoever has written it since."""
+    from harness import text
+    stamp = ["t"]
+    monkeypatch.setattr(text, "_stamp", lambda root: stamp[0])
+    runs = []
+
+    def ask(seen, also=""):
+        return kept.gathered(tmp_path, "k.json", seen, "test", "t",
+                             lambda: runs.append(1) or [len(runs)], also=also)
+    had = ask("g")
+    (tmp_path / "k.json").write_text("{}")
+    assert ask("moved") is had and ask("again") is had
+    stamp[0] = "t2"
+    assert ask("again") is had                          # a glance vouches for the text
+    assert ask("g3") == [2]                             # it did change
+    assert ask("g3", also="x") == [3]                   # and so did what is read beside it
+
+
+def test_what_is_gathered_again_and_comes_out_the_same_is_the_same_object(tmp_path, monkeypatch):
+    """A new name in an entry has the words listed again, and all but never adds one: what was
+    worked out from the list still stands."""
+    from harness import text
+    monkeypatch.setattr(text, "_stamp", lambda root: "t")
+    had, again = (kept.gathered(tmp_path, "k.json", "g", "test", "t", lambda: {"a": [1]}, also=x)
+                  for x in "xy")
+    assert again is had

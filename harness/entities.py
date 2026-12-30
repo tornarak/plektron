@@ -1499,6 +1499,7 @@ def naming(ids, refs, store: dict, root: Path = Path(".")) -> list[str]:
 
     ids = set(ids)
     wanted = {f: c for f, c in alias_index(store).items() if any(x["id"] in ids for x in c)}
+    made = matcher(wanted)
 
     def text(el, leave: str) -> str:
         out = [el.text or ""]
@@ -1517,7 +1518,7 @@ def naming(ids, refs, store: dict, root: Path = Path(".")) -> list[str]:
         except (OSError, etree.XMLSyntaxError):
             return False
         return body is not None and any(
-            match(_by_line(unicodedata.normalize("NFD", text(body, leave))), wanted)
+            match(_by_line(unicodedata.normalize("NFD", text(body, leave))), wanted, made)
             for leave in ("corr", "sic"))
 
     return [r for r in refs if has(r)] if wanted else []

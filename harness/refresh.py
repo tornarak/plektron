@@ -49,15 +49,28 @@ def behind(ref: str, root: Path, shared: gen.Stores) -> list[tuple[str, str, int
     return [(words, to, n) for (words, to), n in lacks.items()]
 
 
+#: What no page is built of, in an entry or a spelling of one: its card alone shows it.
+UNSEEN = frozenset({"gloss", "within", "part_of", "geo", "frame", "links", "image",
+                    "image_source", "image_caption", "by", "note"})
+
+
+def _seen(rec: dict) -> dict:
+    out = {k: v for k, v in rec.items() if k not in UNSEEN}
+    return out | {"aliases": [_seen(t) for t in out["aliases"]]} if "aliases" in out else out
+
+
 def rebuild(root: Path, ids: set[str], before: dict, after: dict) -> list[str]:
     """Rebuild the pages an entry's change reaches: this book's that have a name of `ids`, as
-    it was or as it is, and any book's that link one. Returns those that changed or could
-    not be rebuilt, another book's with its stem."""
+    it was or as it is, and any book's that link one. None where the change is one no page is
+    built of (`UNSEEN`). Returns those that changed or could not be rebuilt, another book's
+    with its stem."""
     from .entities import naming
     from .entity_edit import linking
     from .layout import stem
     from .tei_html import readable
 
+    if all(i in before and i in after and _seen(before[i]) == _seen(after[i]) for i in ids):
+        return []
     root = Path(root)
     pages = readable(root)
     want = dict.fromkeys((root, ref) for store in (before, after)
@@ -69,7 +82,8 @@ def rebuild(root: Path, ids: set[str], before: dict, after: dict) -> list[str]:
     out = []
     for book, ref in want:
         try:
-            shared.setdefault(book, gen.stores(book))
+            if book not in shared:
+                shared[book] = gen.stores(book)
             changed = gen.generate(ref, book, shared[book])["written"]
         except gen.Unready:
             changed = True

@@ -496,11 +496,12 @@ def workspace_stems(root: Path) -> list[str]:
 
 def citation_errors(text: str, root: Path) -> list[str]:
     """What is wrong with the page citations in a shared store's prose."""
-    known = set(workspace_stems(root))
+    cited = CITED_REF_RE.findall(text)
+    known = set(workspace_stems(root)) if cited else ()
     out = [f"{ref} is bare: in a shared store a citation names its book, as "
            f"`{stem(root)}-{ref}`" for ref in BARE_REF_RE.findall(text)]
     out += [f"{s}-{ref} names `{s}`, which no text here declares"
-            for s, ref in CITED_REF_RE.findall(text) if s not in known]
+            for s, ref in cited if s not in known]
     return out
 
 

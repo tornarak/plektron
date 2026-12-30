@@ -21,19 +21,20 @@ def gathered(root: Path, rel: str, seen: str, step: str, label: str,
     still holds if the text it was gathered from does, and the code. `also` stands for
     whatever `compute` reads that no text is built from. Whoever is given it may not change
     it: the process keeps it (`_HERE`)."""
-    from .text import _stamp
     p = root / rel
     with _GATHERING:        # who asks while it is being gathered waits for it
-        if (had := _HERE.get(p)) is None or had[0] != (seen, also):
-            had = _HERE[p] = (seen, also), _gathered(p, root, seen, step, label, compute,
-                                                     also, _stamp)
-        return had[1]
+        had = _HERE.get(p)
+        if had is None or had["seen"] != (seen, also):
+            had = _HERE[p] = _gathered(p, root, seen, step, label, compute, also, had) | {
+                "seen": (seen, also)}
+        return had["of"]
 
 
-#: `{file: ((its glance, its also), what it holds)}`, as this process last had it. A server
-#: goes by the code it was started with: going by the file, it gathered the whole book again
-#: whenever a command of newer code had written it, and the command again after it.
-_HERE: dict[Path, tuple[tuple[str, str], Any]] = {}
+#: `{file: what it holds, and the glance and the `also` it was last good for}`, as this
+#: process last had it. A server goes by the code it was started with: going by the file, it
+#: gathered the whole book again whenever a command of newer code had written it, and the
+#: command again after it.
+_HERE: dict[Path, dict[str, Any]] = {}
 
 #: One gathering at a time in a process: a screen's many requests ask for the same thing, and
 #: one gathering may ask for another.
@@ -41,21 +42,31 @@ _GATHERING = RLock()
 
 
 def _gathered(p: Path, root: Path, seen: str, step: str, label: str,
-              compute: Callable[[], Any], also: str, _stamp: Callable) -> Any:
-    try:
-        rec = json.loads(p.read_text(encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError):
-        rec = {}
+              compute: Callable[[], Any], also: str, had: dict | None) -> dict:
+    from .text import _stamp
+    rec = had or _read(p)
     code = _code() + also
-    if (rec.get("glance"), rec.get("code")) != (seen, code):
-        if (now := _stamp(root), code) != (rec.get("text"), rec.get("code")):
-            with look():
-                rec = {"of": compute()}
-        rec = {"by": provenance.encode(provenance.Producer(
-                   step=step, label=label, kind="rule", version=provenance.SCHEMA)),
-               "glance": seen, "text": now, "code": code, "of": rec["of"]}
-        write_atomic(p, json.dumps(rec, ensure_ascii=False) + "\n")
-    return rec["of"]
+    if (rec.get("glance"), rec.get("code")) == (seen, code):
+        return rec
+    if (now := _stamp(root), code) == (rec.get("text"), rec.get("code")):
+        if rec is had:
+            return rec                  # and the file is as good as it was
+    else:
+        with look():
+            of = compute()
+        rec = {"of": had["of"] if had and had["of"] == of else of}
+    rec = {"by": provenance.encode(provenance.Producer(
+               step=step, label=label, kind="rule", version=provenance.SCHEMA)),
+           "glance": seen, "text": now, "code": code, "of": rec["of"]}
+    write_atomic(p, json.dumps(rec, ensure_ascii=False) + "\n")
+    return rec
+
+
+def _read(p: Path) -> dict:
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
 
 
 @lru_cache(maxsize=1)

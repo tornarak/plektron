@@ -8,7 +8,7 @@ import pytest
 from harness import annotations, detectors, entities, layout, names, text
 from harness.tests.conftest import write_png, write_project
 from harness.tests.test_entities import entry
-from harness.tests.test_generate import lines_at, stores
+from harness.tests.test_generate import lines_at, ruled, stores
 from harness.tests.test_names import REF, nfd, small
 
 STORE = "edition/entities"
@@ -145,3 +145,22 @@ def test_the_words_are_gathered_once_for_every_process(root, monkeypatch):
     names._KEPT.clear()
     monkeypatch.setattr(names, "_gathered", lambda r: pytest.fail("gathered again"))
     assert entities.load(root)["place:uelen"]["canonical"] == nfd("Uweˊlen")
+
+
+def test_a_correction_reaches_the_words_a_server_has_already_gathered(root):
+    """The words are listed once a book, which is kept when only a correction is made."""
+    line = text.book(root).lines(REF)[0]["line_id"]
+    assert names.every(root, "They came") == {"They came"}
+    ruled(root, "misprint", f"{line} | came | go", by="ed")
+    assert names.every(root, "They go") == {"They go"} and not names.every(root, "They came")
+
+
+def test_a_name_added_to_an_entry_cuts_no_page_into_words_again(root, monkeypatch):
+    """It may close a hyphen, and never says where a word ends: the editor waited ten seconds
+    for the whole of two books at each new spelling."""
+    text.book(root).page(REF)
+    cut, whole = [], text.Book._cut
+    monkeypatch.setattr(text.Book, "_cut", lambda self, ref: cut.append(ref) or whole(self, ref))
+    entry(root, "place:kolymsk", canonical="Kolymsk")
+    b = text.book(root)
+    assert b.page(REF) and "kolymsk" in b.words and cut == []

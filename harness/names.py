@@ -175,7 +175,8 @@ def _pieces(word: str, root: Path) -> set[str]:
     return _script(root).pieces(word)
 
 
-_KEPT: dict[Path, tuple[str, dict[str, set[str]]]] = {}
+#: `{root: (the glance they were last good for, what `gathered` gave, the words)}`.
+_KEPT: dict[Path, tuple[str, dict, dict[str, set[str]]]] = {}
 _LOOKED: ContextVar[dict[tuple, Any] | None] = ContextVar("_LOOKED", default=None)
 
 
@@ -217,11 +218,11 @@ def _vocabulary(root: Path) -> dict[str, set[str]]:
     root = _whole(root)
     seen = glance(root)
     if (had := _KEPT.get(root)) and had[0] == seen:
-        return had[1]
+        return had[2]
     of = gathered(root, WORDS, seen, "harness.names", "the book's words by name",
                   lambda: {n: sorted(f) for n, f in sorted(_gathered(root).items())})
-    words = {n: set(f) for n, f in of.items()}
-    _KEPT[root] = seen, words
+    words = had[2] if had and had[1] is of else {n: set(f) for n, f in of.items()}
+    _KEPT[root] = seen, of, words
     return words
 
 
@@ -461,14 +462,21 @@ def _bared(form: str, root: Path) -> str:
             ).casefold()
 
 
-@lru_cache(maxsize=4)
-def _reduced(root: Path, _seen: str) -> dict[str, dict[str, str]]:
-    """`{bare letters: {key: form}}` over the book's forms in the notation."""
+_REDUCED: dict[Path, tuple[dict, dict[str, dict[str, str]]]] = {}
+
+
+def _reduced(root: Path) -> dict[str, dict[str, str]]:
+    """`{bare letters: {key: form}}` over the book's forms in the notation, for as long as
+    the words are the same ones."""
+    words = _vocabulary(root)
+    if (had := _REDUCED.get(root)) and had[0] is words:
+        return had[1]
     out: dict[str, dict[str, str]] = {}
-    for n, forms in _vocabulary(root).items():
+    for n, forms in words.items():
         for f in forms:
             if n.isascii() and not ordinary(f, root):
                 out.setdefault(_bared(f, root), {})[n] = f
+    _REDUCED[root] = words, out
     return out
 
 
@@ -489,7 +497,7 @@ def _near(word: str, root: Path, old: frozenset[str] = frozenset()) -> str:
         n, f = hit
         return f != word, sum(a.isupper() != b.isupper()
                               for a, b in zip(letters(n), as_written, strict=False))
-    got = [(n, f) for n, f in _reduced(_whole(root), glance(root)).get(want, {}).items()
+    got = [(n, f) for n, f in _reduced(_whole(root)).get(want, {}).items()
            if f not in old]
     return min(got, key=far)[0] if got else ""
 

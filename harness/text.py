@@ -106,6 +106,7 @@ class Book:
         self.bands = lru_cache(maxsize=None)(lambda ref: _bands(ref, self.root))
         self.gap = lru_cache(maxsize=None)(
             lambda ref: seam_verdict(ref, self.root, self)[0])
+        self._made = frozenset(self.__dict__)
 
     @property
     def languages(self) -> dict[str, tuple[str, str]]:
@@ -123,12 +124,18 @@ class Book:
             out.setdefault(key[0], []).append((key, e))
         return out
 
+    #: What is worked out later from the pages as they are cut, and from nothing after.
+    _CUT = frozenset({"_made", "opens", "flow", "refs", "_splits", "_having", "_before",
+                      "census", "stem"})
+
     def recorrected(self) -> Book:
-        """The same book under the misprints as they are now ruled: what was cut into words
-        stays cut, since a correction is made on the words (`_correct`)."""
+        """The same book under the misprints as they are now ruled and the names entries now
+        have: what was cut into words stays cut, since a correction is made on the words
+        (`_correct`) and a name only closes a hyphen (`_decide`). Whatever else was worked out
+        of it, here or by another module, is worked out again."""
         new = copy(self)
+        new.__dict__ = {k: v for k, v in self.__dict__.items() if k in self._made | self._CUT}
         new.errata = new._errata()
-        new.__dict__.pop("everything", None)        # the one thing kept that is corrected
         return new
 
     @cached_property
@@ -737,13 +744,14 @@ def _languages_here(root: Path, _seen: bytes) -> dict[tuple[str, str], tuple[str
 
 
 def _stamps(root: Path) -> tuple[str, str]:
-    """The state of all a text is built from: its files, the rulings it is cut by and the
-    entity store's plain names; and apart from them what its corrections are made by."""
+    """The state of all a text is built from: its files and the rulings it is cut by; and
+    apart from them what is done to the words after, the corrections and the entity store's
+    plain names, which may close a hyphen."""
     plain = sorted(f for f, (lang, _) in _languages(
         root, rulings_db.digest(root, "language")).items() if lang == rulings.NOT_FOREIGN)
-    return (_digest((_files(root), [rulings_db.digest(root, t) for t in CUT_BY],
-                     _names_digest(frozenset(written_names(root))))),
-            _digest((rulings_db.digest(root, "misprint"), plain)))
+    return (_digest((_files(root), [rulings_db.digest(root, t) for t in CUT_BY])),
+            _digest((rulings_db.digest(root, "misprint"), plain,
+                     _names_digest(frozenset(written_names(root))))))
 
 
 def _stamp(root: Path) -> str:
@@ -790,7 +798,7 @@ def held() -> Iterator[None]:
 
 def book(root: Path = Path(".")) -> Book:
     """The root's `Book`, built once and again when what it reads has changed: all of it, or
-    its corrections alone where nothing else has."""
+    from its words on where nothing before them has."""
     root = Path(root).resolve()
 
     def built() -> Book:

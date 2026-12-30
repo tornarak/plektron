@@ -141,3 +141,45 @@ def test_the_rulings_follow_a_rename_and_hold_a_delete(tmp_path):
     assert "error" not in saved(root, "place:uwelen", slug="uelen")
     r, = db.read(root, "entity_link")
     assert (r["entity"], r["by"], r["review"]) == ("place:uelen", "model:a", "mz")
+
+
+def test_a_save_reads_the_stores_once_however_many_pages_it_reaches(book, monkeypatch):
+    """Read again for each page, an entry named all through the book took minutes to save."""
+    from harness import generate as gen
+    for ref in ("1-022", "1-023"):
+        stores(book, ref, [("MainZone-P", lines_at([nfd("Markova again.")]))])
+        generate(ref, book)
+    read, real = [], gen.stores
+    monkeypatch.setattr(gen, "stores", lambda root: read.append(root) or real(root))
+    assert saved(book, spellings=[])["pages"] == [REF, "1-022", "1-023"]
+    assert len(read) == 1
+
+
+def test_a_save_that_changes_no_link_builds_no_page(book, monkeypatch):
+    saved(book)                                          # approved, which a link does show
+    from harness import generate as gen
+    built, real = [], gen.generate
+    monkeypatch.setattr(gen, "generate", lambda ref, *a, **k: built.append(ref) or real(ref, *a, **k))
+    assert saved(book, description="A town.", inside="land:chukotka",
+                 position="64.68 170.41")["pages"] == [] and built == []
+    assert E.load(book)["place:markova"]["gloss"] == "A town."
+    saved(book, name="Markovo")
+    assert built == [REF]
+
+
+def test_a_page_is_built_of_no_field_a_save_may_change_without_building_it(book, monkeypatch):
+    from harness import generate as gen
+    from harness.refresh import UNSEEN
+
+    class Entry(dict):
+        def __getitem__(self, k):
+            assert k not in UNSEEN, k
+            return super().__getitem__(k)
+
+        def get(self, k, default=None):
+            return self[k] if k in self else default
+    real, rec = E.load, E.load(book)["place:markova"]
+    assert UNSEEN <= {*rec, *rec["aliases"][0]}
+    monkeypatch.setattr(gen, "load", lambda root: {
+        i: Entry(r, aliases=[Entry(t) for t in r["aliases"]]) for i, r in real(root).items()})
+    assert gen.build(REF, book, gen.stores(book))[0] == page(book)

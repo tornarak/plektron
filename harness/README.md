@@ -448,7 +448,11 @@ and each regenerates every page that names the old one.
 validate`'s `out-of-date` rule, which says how old a page is and never whether it is right,
 the two being one builder's work. `refresh_pages` rebuilds every page whose text has a name
 of the entities given (`entities.naming`) and returns those that changed: `entity alias`,
-`entity approve` and an approval in the reading view all go through it.
+`entity approve` and an approval in the reading view all go through it. `rebuild` is a saved
+form's, a rename's and a deletion's: the pages naming the entry as it was or as it is. **A save
+that changes only what no page is built of builds none** (`UNSEEN`: the description, where it
+is, its pictures); a field the builder comes to read must leave that list, which
+`test_entity_edit.py` holds it to.
 
 **`pictures.py`** — the one way a picture is named, wherever the edition hangs one: a
 cover, a chapter's head, an entry, an annotation (`docs/edition.md`, "Pictures"). Every
@@ -653,7 +657,9 @@ report-only, because it is a human ruling.
 
 **`text.py`** — the one text of a book, built from the lines: `Book(root).page(ref)`,
 and `unaccounted`, the check that puts it back together. The page is built from it;
-`docs/text.md` says what still joins for itself.
+`docs/text.md` says what still joins for itself. A book outlives a misprint ruled and a name
+added to an entry (`recorrected`): its lines stay cut, and what was worked out of its words
+is worked out again.
 
 **`search.py`** — the search over that text, and over the lines as printed (`text grep`).
 
