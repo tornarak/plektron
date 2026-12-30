@@ -579,8 +579,8 @@ def test_the_help_the_reference_and_the_pipeline_go_step_by_step_in_one_order():
         assert f"| {step} | {', '.join(f'`{g}`' for g in gs)} |" in text
     pipeline = (VERBS_MD.parent.parent / "docs/pipeline.md").read_text(encoding="utf-8")
     stages = re.findall(r"(?m)^### (\d+)\. (.+)$", pipeline)
-    assert [int(n) for n, _ in stages] == list(range(1, 12))
-    assert [int(s.split(".")[0]) for s, _ in STEPS[:-1]] == list(range(1, 12))
+    assert [int(n) for n, _ in stages] == list(range(1, 13))
+    assert [int(s.split(".")[0]) for s, _ in STEPS[:-1]] == list(range(1, 13))
     for n, _ in stages:                      # each opens with what to run
         body = pipeline.split(f"\n### {n}. ")[1].split("\n### ")[0]
         assert re.search(r"\*\*(By hand|By rule|With agents|The machine first)", body[:260]), n

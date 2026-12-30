@@ -53,12 +53,13 @@ numbers are its.
 |---|---|---|---|
 | 2 | what each leaf is; pictures, captions | `/read-leaves`, or by hand `leaf edit` | OCR and zoning read a raster with the pictures painted out |
 | 2 | the painted raster | `views build w-figs-blotted` | everything after reads it |
-| 3, 4 | lines and bands | `lines predict`, `zones predict` | a zone reviewer works against both |
-| 4 | zones | `/review-zones` | zone labels are the page's paragraphs |
-| 5 | the text | `/rebuild-groundtruth`, or the text's own reader | a line's zone tells the reader what it is |
-| 9 | the page | `tei generate` | by rule, from every store; it lists what changed and checks what it built |
-| 7 | words, bands, page turns; tables | `/rule-pages`, `ruling patch` | they judge what the text says |
-| 8 | the people, places and things it names | `/curate-entities` | an entry links every page that prints its name |
+| 3 | the apparatus: Contents, list of illustrations, works cited, alphabet key | by hand, into `edition/` | the notation is written down from the key; readers are told where they are by the Contents; the list says how many pictures there are |
+| 4, 5 | lines and bands | `lines predict`, `zones predict` | a zone reviewer works against both |
+| 5 | zones | `/review-zones` | zone labels are the page's paragraphs |
+| 6 | the text | `/rebuild-groundtruth`, or the text's own reader | a line's zone tells the reader what it is |
+| 10 | the page | `tei generate` | by rule, from every store; it lists what changed and checks what it built |
+| 8 | words, bands, page turns; tables | `/rule-pages`, `ruling patch` | they judge what the text says |
+| 9 | the people, places and things it names | `/curate-entities` | an entry links every page that prints its name |
 
 **Line-end hyphens, once the text is keyed.** `ruling open --all --kind hyphen` lists the words no rule
 settled, each half looked up in every book, and the word agent rules them: `close` where the books

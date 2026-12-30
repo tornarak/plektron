@@ -3,10 +3,10 @@
 The process, stage by stage, as it should be; what is not built yet is in
 `docs/superpowers/specs/2026-12-26-process-and-rulings-design.md`. The per-pass rules live
 in the skills. Under the table is the design reasoning behind the stages that are built. A
-text whose PDFs carry their own OCR layer enters at stage 3's result by `harness lines import`
+text whose PDFs carry their own OCR layer enters at stage 4's result by `harness lines import`
 instead; that, and everything else a second text added, is `docs/multitext.md`'s.
 
-Each stage reads what the stages above it made; 5, 6 and 7 are the one loop. The commands of
+Each stage reads what the stages above it made; 6, 7 and 8 are the one loop. The commands of
 each are its own groups, in the same order in `harness --help` and `harness/VERBS.md`, and
 each stage below opens with what to run: **by hand**, for a person with no model, and **with
 agents**, for a session that sends them out. Either can take any page from the other, and a
@@ -16,25 +16,26 @@ says what a change to that stage's result puts in doubt.
 | stage | needs | makes | takes for granted | the editor | look again |
 |---|---|---|---|---|---|
 | 1. Cut the scans | the PDFs, the manifest | a raster a page, the photographs apart | type is a black-and-white layer; 300 dpi, or the manifest says | the manifest | everything |
-| 2. Leaves | rasters | each leaf's kind; boxes for pictures and captions; caption text; the raster with pictures painted out | pictures are rectangles; a caption is below or beside its picture | any leaf by hand; what two readers call a leaf differently, a photograph nobody boxed | 3 to 5 on that page |
-| 3. Lines | painted rasters | line boxes with fixed ids; a rough reading | lines run straight across; the recognizer knows no notation | nothing | **every decision on that page**: they are keyed by line |
-| 4. Zones | painted rasters, lines | labelled bands | seven labels are enough; the page looks like *The Chukchee*'s, the only book the model has seen | corrects them, or lets them stand unreviewed | paragraphs, notes, block decisions |
-| 5. Reading | 2 to 4, the scan, a second witness if there is one | each line as printed, and beside it what only the page can tell: a misprint, a spelling that is meant, what the page says of a word | the notation is written down, every letter with a key | answers the lines two readers left in doubt; any new letter | every decision that saw the line |
-| 6. The text | 5, and every decision in 7 that bears on how it reads | one text a book, and its keys | notes are at the foot under raised marks; the page number is in the running title | hyphens nothing settles; misprints | 7 to 10 where a word changed |
-| 7. Rulings | 6, the scan | rows: languages, meanings, which entity a name is, bands, page joins | native forms can be told by their notation; the languages are on our list | ratifies, or leaves proposed | 6 for its page and the pages beside it; for a word decided everywhere, each page that has it |
-| 8. Entries | 6 and 7 | an entry for each person, place, people, creature and work the book names; a note on a word; a notice over a passage | a spelling means one thing wherever it stands, unless its entry says otherwise | ratifies each | 7 where a name now has two owners; 9 on every page that has it |
-| 9. The page | 6, 7 and 8 | the TEI, by rule | nothing new: it only joins | nothing | 10 and 11 |
-| 10. English | 9, if the book is not in English | the translation, block by block | the block is the unit | reads it, or leaves it marked as a model's | 11 |
-| 11. The edition | 8, 9 and 10 | the reading view, the book in one file, the public site | nothing new: it only shows | reads it | nothing |
+| 2. Leaves | rasters | each leaf's kind; boxes for pictures and captions; caption text; the raster with pictures painted out | pictures are rectangles; a caption is below or beside its picture | any leaf by hand; what two readers call a leaf differently, a photograph nobody boxed | 4 to 6 on that page |
+| 3. Apparatus | the scans, and from 2 which leaves are apparatus | what the book prints about itself: its Contents, list of illustrations, works cited, alphabet key | the lists are right about the book; one Contents covers it | reads them, or corrects what an agent read | 2 where the list of illustrations has a picture no leaf does; 6, 10 and 11 where the Contents changed; 9 where a work did |
+| 4. Lines | painted rasters | line boxes with fixed ids; a rough reading | lines run straight across; the recognizer knows no notation | nothing | **every decision on that page**: they are keyed by line |
+| 5. Zones | painted rasters, lines | labelled bands | seven labels are enough; the page looks like *The Chukchee*'s, the only book the model has seen | corrects them, or lets them stand unreviewed | paragraphs, notes, block decisions |
+| 6. Reading | 2 to 5, the scan, a second witness if there is one | each line as printed, and beside it what only the page can tell: a misprint, a spelling that is meant, what the page says of a word | the notation is written down, every letter with a key | answers the lines two readers left in doubt; any new letter | every decision that saw the line |
+| 7. The text | 6, and every decision in 8 that bears on how it reads | one text a book, and its keys | notes are at the foot under raised marks; the page number is in the running title | hyphens nothing settles; misprints | 8 to 11 where a word changed |
+| 8. Rulings | 7, the scan | rows: languages, meanings, which entity a name is, bands, page joins | native forms can be told by their notation; the languages are on our list | ratifies, or leaves proposed | 7 for its page and the pages beside it; for a word decided everywhere, each page that has it |
+| 9. Entries | 7 and 8 | an entry for each person, place, people, creature and work the book names; a note on a word; a notice over a passage | a spelling means one thing wherever it stands, unless its entry says otherwise | ratifies each | 8 where a name now has two owners; 10 on every page that has it |
+| 10. The page | 7, 8 and 9 | the TEI, by rule | nothing new: it only joins | nothing | 11 and 12 |
+| 11. English | 10, if the book is not in English | the translation, block by block | the block is the unit | reads it, or leaves it marked as a model's | 12 |
+| 12. The edition | 9, 10 and 11 | the reading view, the book in one file, the public site | nothing new: it only shows | reads it | nothing |
 
-**5, 6 and 7 go round.** The words of an accepted page are what the next reader looks up,
+**6, 7 and 8 go round.** The words of an accepted page are what the next reader looks up,
 and what is settled about a word is shown to them. A page join, a hyphen, a misprint, a run-over note, a band or a
 language can change how the text reads, and the text is what the next decision is made on.
 The text is built by rule, so going round costs a rebuild and no reading.
 
 Training a model is beside the stages, not one of them (`harness train`, the `/train-…`
 skills). So are the commands that serve any stage: `corpus state`, which says how far each
-page has got and what to run next, `apparatus`, `views`, `agents` and `verbs`.
+page has got and what to run next, `views`, `agents` and `verbs`.
 
 **Between stages:** some pages are opened beside the scan, by the stage's own rules in
 `/take-on-a-volume`. **For a new book, "takes for granted" is the checklist**: each entry is
@@ -60,7 +61,32 @@ and captions stand unreviewed; a leaf leaves the text when two of them, or the e
 is not text (`docs/decisions.md`, "A leaf leaves the text on two witnesses, and no question
 holds a page").
 
-### 3. Lines
+### 3. Apparatus
+
+**By hand**, for now: each list is keyed into its own file under `edition/`, off the leaf.
+**With agents** is not built, nor is a screen (plektron-v3i).
+
+It needs the scans and which leaves are apparatus, so it can be done as soon as 2 is and beside 4
+and 5. Reading is the first to use it.
+
+- **The alphabet key** is what the notation is written down from, and that comes before anybody
+  reads a page (`edition/alphabet.json`; `config/keying.json`).
+- **The Contents** says where a reader is in the book, which lines are headings, what runs across
+  a page turn, and which pages make one tale to translate (`edition/toc.json`).
+- **The list of illustrations** says how many pictures 2 should have found
+  (`edition/loi.json`).
+- **The works cited** are what a citation links to, and each is an entry
+  (`edition/authorities.json`).
+- **Which leaves each list stands on** is declared in `edition/runs.json`, and `apparatus runs` is
+  the gate.
+
+It is no part of 2: that asks the same few things of every leaf, and this reads a few leaves
+closely for something true of the whole book. **Two lists come later**: who told each tale stands
+at the end of each, so it is read out of the text (`edition/informants.json`, `apparatus
+informants`), and the picture that stands for a chapter is the edition's.
+`docs/apparatus.md` owns the stores.
+
+### 4. Lines
 
 **The machine first**: `lines predict`, with `zones predict` beside it. Then its lines and its
 zones are put right together, since the fault that needs a line cut is seen while zoning.
@@ -161,7 +187,7 @@ that asymmetry is the whole reason for the rule. Many on an ordinary text page
 means the artwork was mis-zoned or a zone is missing — the same finding `zones
 check --ink` reaches from the other side.
 
-### 4. Zones
+### 5. Zones
 
 **By hand** `zones edit`: with no page named it opens on what is asked, or, with nothing asked,
 on the pages nobody has finished; saving a page makes all of it the editor's. **With agents**
@@ -177,7 +203,7 @@ regions carry semantic value**, which is the difference from the old pipeline: a
 small set of declared types, a vertical partition of a measured column. The LADaS regions
 they replaced had none and existed only to impose a reading order.
 
-### 5. Reading
+### 6. Reading
 
 **By hand** `reading edit PP-NNN`, every line beside its cut of the scan, from the recognizer's
 draft or from any later state of it; a page finished there is checked text, in `gt/ocr/`.
@@ -200,12 +226,12 @@ Nobody need go through a page. The reasoning is
 By either road, `lines strokes` then lists the dashes and stress marks the scan has and the text
 lacks.
 
-### 6. The text
+### 7. The text
 
 **By rule, the same either way**: it is built from the lines each time it is read. `text show`
 is a page of it, `text grep` searches every book's, `text check` is its gate. `docs/text.md`.
 
-### 7. Rulings
+### 8. Rulings
 
 **By hand** `ruling edit`: every open question of the pages named, one after another.
 **With agents** `/rule-pages`: `ruling queue`, `ruling review`, `ruling twice`, over the lists
@@ -289,7 +315,7 @@ that is a name, a figure reference scoped to the wrong plate, an English OCR
 slip — is found only by a worklist built for it (`docs/decisions.md`, the same
 entry).
 
-### 8. Entries
+### 9. Entries
 
 **It starts from the words**: what the dictionary says a name is decides which entry it has.
 
@@ -318,7 +344,7 @@ locate`'s, off `tools/gazetteer.py`; a picture `tools/entity_images.py`'s.
 
 **Not built**: the published indices, of places and of species, and the link to D-PLACE.
 
-### 9. The page
+### 10. The page
 
 **By rule, the same either way**: `tei generate`. It builds each page from the text, the
 zones and the rulings, says which lines changed, and checks what it built; each finding
@@ -341,7 +367,7 @@ comment naming the question (`ruling open`).
 pages whose zones record exactly that, would be a second answer nothing downstream could
 weigh against the first. `zones paragraphs` asks that of the zones, before the page.
 
-### 10. English
+### 11. English
 
 **With agents** `/translate`: `translator` agents put whole tales into English, `english-editor`
 agents then edit each as an English text, and a coordinator reads every edited tale beside its
@@ -355,7 +381,7 @@ made it, who edited it and who read that over; all of it is `#llm`. How a book s
 `config/translating.md`, and the English of a word that comes back through it a row of the
 dictionary. `docs/multitext.md`, "The English translation", owns the design.
 
-### 11. The edition
+### 12. The edition
 
 **By rule, the same either way**: `edition serve` to read it, `tei book` for the one file,
 `site build` for the public site.

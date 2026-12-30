@@ -177,16 +177,17 @@ def _namespace(ctx, group_name: str, action_name: str, kw: dict, anywhere: bool 
 STEPS = (
     ("1. Scans", ("scans",)),
     ("2. Leaves", ("leaf",)),
-    ("3. Lines", ("lines",)),
-    ("4. Zones", ("zones",)),
-    ("5. Reading", ("reading",)),
-    ("6. The text", ("text",)),
-    ("7. Rulings", ("ruling",)),
-    ("8. Entries", ("entity", "annotation", "geo")),
-    ("9. The page", ("tei",)),
-    ("10. English", ("translation",)),
-    ("11. The edition", ("edition", "issue", "site")),
-    ("At any step", ("corpus", "apparatus", "views", "train", "agents", "verbs")),
+    ("3. Apparatus", ("apparatus",)),
+    ("4. Lines", ("lines",)),
+    ("5. Zones", ("zones",)),
+    ("6. Reading", ("reading",)),
+    ("7. The text", ("text",)),
+    ("8. Rulings", ("ruling",)),
+    ("9. Entries", ("entity", "annotation", "geo")),
+    ("10. The page", ("tei",)),
+    ("11. English", ("translation",)),
+    ("12. The edition", ("edition", "issue", "site")),
+    ("At any step", ("corpus", "views", "train", "agents", "verbs")),
 )
 
 

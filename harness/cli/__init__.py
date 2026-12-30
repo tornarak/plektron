@@ -79,7 +79,7 @@ from ._common import (
 )
 
 #: In the order of the process (`STEPS`).
-GROUPS = (_scans, _leaf, _lines, _zones, _reading, _text, _ruling, _entity, _annotation, _geo, _tei, _translation, _edition, _issue, _site, _corpus, _apparatus, _views, _train, _agents, _verbs)
+GROUPS = (_scans, _leaf, _apparatus, _lines, _zones, _reading, _text, _ruling, _entity, _annotation, _geo, _tei, _translation, _edition, _issue, _site, _corpus, _views, _train, _agents, _verbs)
 
 
 def build_parser() -> click.Group:
