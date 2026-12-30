@@ -15,8 +15,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import authorities, figrefs, folios, targets
-from .layout import page_files, ref_of, stem, stem_for
+from . import authorities, figrefs, folios, look, targets
+from .layout import page_files, ref_of, stem
 from .paths import all_scans
 from .refs import norm_ref, parse_ref
 from .state import _tei_facts, load_toc
@@ -212,11 +212,12 @@ def folio_index(root: Path = Path(".")) -> dict[folios.Key, list[dict]]:
       4. `running-title`  `context._running_title` over `gt/ocr/`, which lifts the
                           folio out of the head line or the quire marks.
 
-    Witness 4 costs one ALTO parse per keyed page; a server caches it (`web/stores.py`).
+    Witness 4 costs one ALTO parse per keyed page, unless the text has been built; a server
+    keeps the index (`web/stores.py`).
     """
     from .context import _running_title
-    from .lines import page_lines
     from .paths import all_refs
+    from .text import book
 
     out: dict[folios.Key, list[dict]] = {}
     seen: set[tuple[folios.Key, str]] = set()
@@ -252,10 +253,11 @@ def folio_index(root: Path = Path(".")) -> dict[folios.Key, list[dict]]:
     for ref, said in folios.recorded(root).items():
         add(said.n, ref, "leaf")
 
-    for ref in all_refs(root, "gt/ocr"):
-        path = Path(root) / "gt/ocr" / f"{stem_for(ref, root)}.xml"
+    refs = all_refs(root, "gt/ocr")
+    lines = book(root).lines if refs else None
+    for ref in refs:
         try:
-            rt = _running_title(page_lines(path, Path(root), ref=ref), ref, Path(root))
+            rt = _running_title(lines(ref), ref, Path(root))
         except Exception:
             # A page whose ALTO will not parse is `ocr check`'s finding, and has no
             # witness here.
@@ -317,6 +319,11 @@ def _place(ref: str, root: Path, witness: str = "",
             "ref": ref, "run": run["id"], "witness": witness}
 
 
+def _toc(root: Path) -> dict[str, dict]:
+    """The Contents' entries by id. Every heading of a page's contents panel asks."""
+    return look.once(("toc", root), lambda: {e.get("id"): e for e in load_toc(root)})
+
+
 def _heading(toc_id: str, entry: dict, root: Path, among: list[dict],
              heads: dict, frags: dict[str, str]) -> dict | None:
     """Where the milestone for this heading stands, or None if not exactly once.
@@ -331,7 +338,7 @@ def _heading(toc_id: str, entry: dict, root: Path, among: list[dict],
         return None
     ref = occ[0]["ref"]
     holding = [r for r in among if ref in [norm_ref(x) for x in r.get("refs") or []]]
-    by_id = {e.get("id"): e for e in load_toc(root)}
+    by_id = _toc(root)
     # **The run this heading opens, first**, then the one sharing its chapter. Where every
     # text is a run of its own (the 1900 *Materials*), two runs on one leaf share a
     # chapter, and the chapter test alone would take the wrong one (1-395).
@@ -377,8 +384,7 @@ def locate(root: Path = Path("."), *, ref: str | None = None,
         return _place(ref, root, among=among)
 
     if toc_id is not None:
-        toc = load_toc(root)
-        entry = next((e for e in toc if e.get("id") == toc_id), None)
+        entry = _toc(root).get(toc_id)
         if entry is None:
             return {"nearest": [], "why": f"no ToC entry has id {toc_id!r}"}
         # **The milestone first**: it is the heading itself, not the top of its leaf. The
@@ -387,7 +393,7 @@ def locate(root: Path = Path("."), *, ref: str | None = None,
         if heads is None:
             heads = chapters.milestones(root)
         if frags is None:
-            frags = chapters.fragments(toc)[0]
+            frags = chapters.fragments(load_toc(root))[0]
         placed = _heading(toc_id, entry, root, among, heads, frags)
         if placed is not None:
             return placed

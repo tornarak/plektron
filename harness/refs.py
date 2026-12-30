@@ -16,6 +16,7 @@ a page belongs to `paths.py`; anything that assembles a page's context, to `cont
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 
 REF_RE = re.compile(r"^(\d+)-(\d+)$")
 
@@ -73,6 +74,7 @@ def ref_of_line(line: str) -> str:
     return m.group() if m else ""
 
 
+@lru_cache(maxsize=4096)
 def norm_ref(ref: str) -> str:
     """Canonical ref spelling, matching the filenames: part bare, index to 3."""
     part, idx = parse_ref(ref)

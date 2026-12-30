@@ -11,6 +11,7 @@ from typing import Any
 
 from . import provenance
 from .atomic import write_atomic
+from .look import look
 
 
 def gathered(root: Path, rel: str, seen: str, step: str, label: str,
@@ -48,7 +49,8 @@ def _gathered(p: Path, root: Path, seen: str, step: str, label: str,
     code = _code() + also
     if (rec.get("glance"), rec.get("code")) != (seen, code):
         if (now := _stamp(root), code) != (rec.get("text"), rec.get("code")):
-            rec = {"of": compute()}
+            with look():
+                rec = {"of": compute()}
         rec = {"by": provenance.encode(provenance.Producer(
                    step=step, label=label, kind="rule", version=provenance.SCHEMA)),
                "glance": seen, "text": now, "code": code, "of": rec["of"]}

@@ -91,6 +91,7 @@ EXPECTED_ABSENT = {
     "llm/fig",
     # Derived stores, regenerable and gitignored.
     "tei/.rulings.json",
+    *(f"mz/{n}.json" for n in ("census", "page_names", "folios", "plates", "figures")),
     "scans/chukchi-PP-NNN.png",
     "gt/fig/chukchi-PP-NNN.xml",
     "ocr/chukchi-PP-NNN.xml",

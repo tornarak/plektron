@@ -15,6 +15,7 @@ import re
 from itertools import pairwise
 from pathlib import Path
 
+from .look import once
 from .refs import norm_ref, parse_ref
 
 CONFIG = "config/zones.json"
@@ -316,8 +317,13 @@ def generate_rules(root: Path = Path(".")) -> dict:
     """The text's `generate` block, checked, over `GENERATE_DEFAULTS` key by key.
 
     Read from the raw composition rather than `load_config`, so that what only wants a
-    folio (`context._running_title`) does not fail on the editor's vocabulary check.
+    folio (`context._running_title`) does not fail on the editor's vocabulary check. Every
+    page asks, so once in a look: whoever is given it may not change it.
     """
+    return once(("generate_rules", root), lambda: _generate_rules(root))
+
+
+def _generate_rules(root: Path) -> dict:
     try:
         cfg = raw_config(root)
     except ConfigError:

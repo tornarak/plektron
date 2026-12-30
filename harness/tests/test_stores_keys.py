@@ -543,3 +543,32 @@ def test_native_notices_the_fold_table(tmp_path, monkeypatch):
          ("config/marks.json",
           lambda: write(tmp_path / CONFIG,
                         json.dumps({"contrasts": ["˙"]}))))
+
+
+def test_the_indexes_the_first_page_asks_outlive_the_process(tmp_path, monkeypatch):
+    """Each is gathered from the whole book, and a server just started waited for them all.
+    What is on disk is as good as the files it was gathered from, like what is in memory."""
+    from harness import kept
+    write(tmp_path / "project.json", json.dumps({"stem": "chukchi", "parts": []}))
+    (tmp_path / "mz").mkdir()
+    folios, plates, numbers = [], [], []
+    monkeypatch.setattr("harness.apparatus.folio_index", lambda root: folios.append(1) or {
+        28: [{"ref": "1-044", "witness": "tei"}], "vi": [{"ref": "1-006", "witness": "tei"}]})
+    monkeypatch.setattr("harness.figures.by_plate", lambda rows, root: plates.append(1) or {
+        "IX": {"ref": "1-203", "keys": ["001"]}})
+    monkeypatch.setattr("harness.figures.by_number", lambda root: numbers.append(1) or {
+        "87": [{"ref": "1-207", "key": "001", "keys": ["001"]}]})
+    made = [folios, plates, numbers]
+
+    def asked():
+        for f in (stores._folio_index, stores._by_plate, stores._by_number):
+            f.cache_clear()
+        kept._HERE.clear()                              # as a process just started
+        return (stores.folio_index(tmp_path), stores.by_plate(tmp_path, {}),
+                stores.by_number(tmp_path))
+    first = asked()
+    assert list(first[0]) == [28, "vi"]
+    assert asked() == first and made == [[1], [1], [1]]
+    write(tmp_path / "gt" / "fig" / "chukchi-1-207.xml", "<alto/>")
+    write(tmp_path / "gt" / "ocr" / "chukchi-1-044.xml", "<alto/>")
+    assert asked() == first and made == [[1, 1], [1, 1], [1, 1]]

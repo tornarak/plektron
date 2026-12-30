@@ -359,9 +359,23 @@ def run_store(root: Path, run: dict) -> dict:
                       stamp([Path(root) / src] if src else []))
 
 
+def _on_disk(root: Path, name: str, what: str, key: bytes, made: Callable[[], dict]) -> dict:
+    """`made()`, gathered from the whole book, kept in `mz/` under the key its cache here has,
+    so that the first page after a start does not wait for it. JSON: a dict's keys come back
+    strings."""
+    if not (root / "mz").is_dir():         # a tree that keeps nothing derived
+        return made()
+    from ..names import glance
+    return gathered(root, f"mz/{name}.json", glance(root), f"harness.{name}", what, made,
+                    also=key.hex())
+
+
 @lru_cache(maxsize=MAXSIZE)
-def _folio_index(root: str, _key: bytes) -> dict:
-    return apparatus.folio_index(Path(root))
+def _folio_index(root: str, key: bytes) -> dict:
+    r = Path(root)
+    return {folios.key(f): ws for f, ws in _on_disk(
+        r, "folios", "the page numbers and the leaves that have them", key,
+        lambda: apparatus.folio_index(r)).items()}
 
 
 def folio_index(root: Path) -> dict:
@@ -396,18 +410,14 @@ def served_folios(root: Path) -> dict:
 
 
 @lru_cache(maxsize=MAXSIZE)
-def _page_names(root: str, key: bytes, seen: str) -> page_names.Names:
+def _page_names(root: str, key: bytes, _seen: str) -> page_names.Names:
     r = Path(root)
 
     def made() -> page_names.Names:
         shown = {*readable(r), *exempt(r), *(norm_ref(x) for run in runs(r) for x in run["refs"])}
         return page_names.names(r, folio_index(r), runs(r), served=shown.__contains__)
-    if not (r / "mz").is_dir():         # a tree that keeps nothing derived
-        return made()
-    # On disk, so the first page after a start does not wait for it.
-    return page_names.Names({ref: page_names.Name(*n) for ref, n in gathered(
-        r, "mz/page_names.json", seen, "harness.page_names", "what each leaf is called",
-        made, also=key.hex()).items()})
+    return page_names.Names({ref: page_names.Name(*n) for ref, n in _on_disk(
+        r, "page_names", "what each leaf is called", key, made).items()})
 
 
 def page_names_of(root: Path) -> page_names.Names:
@@ -485,11 +495,12 @@ def alphabet_chart(root: Path) -> dict:
 
 
 @lru_cache(maxsize=MAXSIZE)
-def _by_plate(root: str, rid: str, _key: bytes) -> dict:
+def _by_plate(root: str, rid: str, key: bytes) -> dict:
     run = next((r for r in apparatus.load_runs(Path(root)) if r.get("id") == rid), None)
     doc = apparatus.store_for(run or {}, Path(root))
-    return figures.by_plate([e for e in doc["entries"]
-                             if e.get("kind") == "plate"], Path(root))
+    return _on_disk(Path(root), "plates", "the leaf each plate is on", key + rid.encode(),
+                    lambda: figures.by_plate([e for e in doc["entries"]
+                                              if e.get("kind") == "plate"], Path(root)))
 
 
 def by_plate(root: Path, run: dict) -> dict:
@@ -502,8 +513,9 @@ def by_plate(root: Path, run: dict) -> dict:
 
 
 @lru_cache(maxsize=MAXSIZE)
-def _by_number(root: str, _key: bytes) -> dict:
-    return figures.by_number(Path(root))
+def _by_number(root: str, key: bytes) -> dict:
+    return _on_disk(Path(root), "figures", "the boxes each figure number names", key,
+                    lambda: figures.by_number(Path(root)))
 
 
 def by_number(root: Path) -> dict:

@@ -277,7 +277,11 @@
 # every page: a rule's output over tracked stores, rebuilt when they change.
 /*/mz/names.json
 /*/mz/text.json
+/*/mz/census.json
 /*/mz/native.json
 /*/mz/page_names.json
+/*/mz/folios.json
+/*/mz/plates.json
+/*/mz/figures.json
 /*/mz/places.json
 /*/mz/words.json

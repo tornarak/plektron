@@ -62,6 +62,7 @@ from .generate import (
     margin_numbers,
     seam_verdict,
 )
+from .kept import gathered
 from .layout import hyphen_leads, stem_for
 from .lines import page_lines
 from .readings import text_refs, text_source, zone_source
@@ -82,6 +83,9 @@ def _tokens(line: str, text: str, at: int = 0) -> list[dict]:
 
 class Book:
     """A text's stores, read once, and its pages as they are asked for."""
+
+    #: What `_stamps` said its pages are cut from when `book` built it; "" where nothing did.
+    cut_from = ""
 
     def __init__(self, root: Path):
         self.root = Path(root)
@@ -360,7 +364,17 @@ class Book:
     def census(self) -> dict[str, tuple[int, frozenset[str]]]:
         """`{form: (how often, up to two pages)}` over the words no line end or page turn
         cut: how the book spells a word where nothing forced its hand. **Checked pages
-        only**, and a caption is no part of it."""
+        only**, and a caption is no part of it. On disk, since one hyphen in one caption asks
+        it, and under the state this book was built from, which the stores may have left."""
+        if not self.cut_from:
+            return self._count()
+        return {form: (n, frozenset(refs)) for form, (n, refs) in gathered(
+            self.root, "mz/census.json", glance(self.root), "harness.text",
+            "how often the book spells each word",
+            lambda: {form: [n, sorted(refs)] for form, (n, refs) in self._count().items()},
+            also=self.cut_from).items()}
+
+    def _count(self) -> dict[str, tuple[int, frozenset[str]]]:
         out: dict[str, tuple[int, frozenset[str]]] = {}
         halves = {id(w) for r in self.refs if (t := self.turn(r)) for w in t}
         for ref in self.refs:
@@ -785,6 +799,7 @@ def book(root: Path = Path(".")) -> Book:
         if had is None or had[0] != now:
             had = _BOOKS[str(root)] = now, (
                 had[1].recorrected() if had and had[0][0] == now[0] else Book(root))
+            had[1].cut_from = now[0]
         return had[1]
     return _once(root, built)
 

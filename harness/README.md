@@ -41,6 +41,8 @@ the project's rules, `CLAUDE.md` governs; for the character inventory,
 | `mz/page-img/` | what a leaf is *delivered* as — an anti-aliased linework PNG over a colour JPEG at a third scale, Mixed Raster Content. Derived and gitignored, `tei/`'s pages' disposition; `edition_ui.leaf_layers` returns both or neither | `tools/build_leaf_layers.py` |
 | `mz/names.json` | the words of the book's text by key, so that loading a file that names one need not read every page (`names.py`). Derived, ignored | whatever reads a key first |
 | `mz/text.json` | the book's text by passage, so that a search need not build it (`search.py`). Derived, ignored | `text grep` |
+| `mz/census.json` | how often the book spells each word, which settles a line-end hyphen, so that one caption need not wait for every page (`text.Book.census`). Derived, ignored | whatever joins a broken word first |
+| `mz/page_names.json`, `mz/folios.json`, `mz/plates.json`, `mz/figures.json` | what each leaf is called, the leaves that have each page number, where each plate and each numbered figure is, so that the first page of the reading view does not wait for them (`stores._on_disk`). Derived, ignored | the reading view |
 | `mz/native.json` | every native word of the text with the line it stands on, checked pages and unchecked apart, so that a lookup need not read every page (`detectors.native_corpus_context`). Derived, ignored | `reading lookup`, `reading edit`, whatever asks how a word is spelled |
 | `edition/geo/` | the compiled shape store the atlas draws: watersheds, language areas, coastline, `+ index.json SOURCES.md`. **Derived but tracked** — its sources are outside the repository, so a clone cannot rebuild it | `tools/build_geo.py --commit` |
 | `data/pdf_images.json` | the source PDFs' own embedded-image geometry: each page's master, the photographs on it, the shift from the legacy render space, and `_sources`, which digests the PDFs themselves. **Derived but tracked**, `edition/geo/`'s split and for its reason. The one witness to a figure's place that no person and no model produced | `scans extract --all --commit` |
@@ -656,7 +658,9 @@ and `unaccounted`, the check that puts it back together. The page is built from 
 **`search.py`** — the search over that text, and over the lines as printed (`text grep`).
 
 **`kept.py`** — what is gathered from the whole of a text (`mz/names.json`,
-`mz/text.json`, `mz/native.json`), kept on disk until the text or the code changes.
+`mz/text.json`, `mz/native.json`, `mz/census.json` and the reading view's indexes), kept on
+disk until the text or the code changes. Whatever a gathering reads beside the text is the
+caller's to name, in `also`.
 
 **`hyphens.py`** — the evidence for a line-end hyphen nobody has ruled: how the
 workspace's books print the word's two halves elsewhere (`ruling open --kind hyphen`).

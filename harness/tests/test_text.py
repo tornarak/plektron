@@ -381,3 +381,43 @@ def test_what_is_gathered_is_gathered_once_however_many_ask(tmp_path, monkeypatc
         got = list(pool.map(lambda _: kept.gathered(tmp_path, "k.json", "g", "s", "l", compute),
                             range(16)))
     assert got == [["x"]] * 16 and len(ran) == 1
+
+
+def test_how_the_book_spells_its_words_outlives_the_process(tmp_path, monkeypatch):
+    """One hyphen in one caption asks it of every page, so a page of the reading view waited
+    for the whole book after each start."""
+    from harness import text
+    stores(tmp_path, "1-047", [("MainZone-P", lines_at(["the reindeer ran home."]))])
+    _page(tmp_path, ["they drove the rein-", "deer away."])
+    first = text.book(tmp_path).census
+    assert first["reindeer"] == (1, frozenset({"1-047"}))
+
+    counted, real = [], Book._count
+    monkeypatch.setattr(Book, "_count", lambda self: counted.append(1) or real(self))
+    _forget(monkeypatch)
+    assert text.book(tmp_path).census == first and counted == []
+
+    # A page read again, and then a ruling on where a word ends: each is counted afresh.
+    stores(tmp_path, "1-047", [("MainZone-P", lines_at(["the walrus swam home."]))])
+    assert "reindeer" not in text.book(tmp_path).census and len(counted) == 1
+    ruled(tmp_path, "hyphen", "rein-deer | keep", by="ed")
+    assert text.book(tmp_path).census and len(counted) == 2
+
+
+def test_a_book_opened_before_a_page_changed_leaves_no_old_count_behind(tmp_path, monkeypatch):
+    """A long run holds its book. What it counts is kept as that book's, not as today's."""
+    from harness import text
+    _page(tmp_path, ["the reindeer ran home."])
+    old = text.book(tmp_path)
+    old.lines(REF)
+    stores(tmp_path, REF, [("MainZone-P", lines_at(["the walrus swam home."]))])
+    assert "reindeer" in old.census
+    _forget(monkeypatch)
+    assert "walrus" in text.book(tmp_path).census
+
+
+def _forget(monkeypatch):
+    """As a process just started: nothing kept but on disk."""
+    from harness import kept, text
+    monkeypatch.setattr(text, "_BOOKS", {})
+    monkeypatch.setattr(kept, "_HERE", {})
