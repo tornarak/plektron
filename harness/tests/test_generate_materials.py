@@ -256,6 +256,16 @@ def test_a_margin_number_off_the_fives_is_taken_on_its_overhang(tmp_path):
         2: ("12", "ваго народа спутникъ")}
 
 
+def test_a_page_set_askew_is_measured_beside_the_number(tmp_path):
+    """1-192: the lower half of the column stands 55 px right of the upper, whose edge a
+    number in the lower half's margin does not overhang."""
+    rec, x0, measure = _margin_page(tmp_path)
+    recs = [*(rec(i, "full line here", x0) for i in range(4)),
+            rec(4, "full line here", x0 + 55), rec(5, "5 опухоль трижды", x0 - 10, measure + 65),
+            rec(6, "много спустя", x0 + 55), rec(7, "10 сына принесла", x0 + 55)]
+    assert gen.margin_numbers(recs, tmp_path, "1-192") == {5: ("5", "опухоль трижды")}
+
+
 def test_a_number_keyed_as_its_own_line_numbers_the_line_it_overlaps(tmp_path):
     """1-177's `15`, raised between two lines in the right margin: the line its box
     overlaps more takes the number, and the number leaves the prose."""

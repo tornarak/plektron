@@ -1587,6 +1587,9 @@ def margin_numbers(recs: list[dict], root: Path, ref: str) -> dict[int, tuple[st
     out: dict[int, tuple[str, str]] = {}
     body = [r for r in recs if (r.get("zone") or "").startswith("MainZone")
             and r.get("hpos") is not None]
+    # Where the page is askew, the edge of the lines above and below is the nearer witness.
+    beside = {b["index"]: min(int(a["hpos"]), int(c["hpos"]))
+              for a, b, c in zip(body, body[1:], body[2:], strict=False)}
     lone = []
     for r in body:
         text = r.get("text") or ""
@@ -1596,7 +1599,7 @@ def margin_numbers(recs: list[dict], root: Path, ref: str) -> dict[int, tuple[st
             lone.append(r)      # wholly outside the column
         elif len(toks) < 2:
             continue
-        elif toks[0].isdigit() and left <= x0 - pad:
+        elif toks[0].isdigit() and left <= max(x0, beside.get(r["index"], x0)) - pad:
             out[r["index"]] = (toks[0], text.lstrip()[len(toks[0]):].lstrip())
         elif toks[-1].isdigit() and right >= x0 + measure + pad:
             out[r["index"]] = (toks[-1], text.rstrip()[:-len(toks[-1])].rstrip())
