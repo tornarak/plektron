@@ -2111,6 +2111,20 @@ database is this machine's alone; the last files are in git's history, at `24214
 checked), and a page join, a swapped pair and a note running over now keep a fingerprint of
 the lines they were ruled on, as a band did. The rows from before have none.
 
+**A ruling on a word of a line keeps none** (`entity_link`, `language_here`, `as_printed`,
+`misprint`; 2026-12-30). It dies with its word, and `ruling check` says so; the question was a
+correction elsewhere on its line. 507 lines had been corrected since the database began, and 43
+such rows stood on one of them still: 30 misprints written along with the correction, 7 others,
+and 6 links. All 43 were right. A fingerprint would have asked for each to be looked at again, for
+nothing. What it would catch is a second copy of the word arriving on the line, before one ruled
+by number (`NAME#1`); there were five such rows, and it had not happened.
+
+**Nor does a figure's number**, keyed by its box. A box keeps its id however it is redrawn, and a
+row whose box is gone fails the check. Two things pass unseen: a box moved to another picture, and
+the last box of a leaf deleted in one save and a new one drawn in the next, which takes its id.
+A fingerprint of the box would ask after every nudge of an edge as well, for 18 rows on 11
+leaves, none of them redrawn since the rows went into the database.
+
 **The conversion was proved row by row**: all 4,238 old rows were made again out of the new
 ones and compared, and both books' pages were built from each. They differ in eighteen
 rulings of the editor's that had stood as a model's. Hyphens and runovers had never said who
