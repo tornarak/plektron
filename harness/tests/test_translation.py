@@ -386,6 +386,26 @@ def test_a_table_cell_is_a_unit_of_its_own(tmp_path):
     assert '<span class="src" lang="ru">' + nfd("Въ женскомъ") in html
 
 
+def test_a_note_a_patch_divides_is_its_parts(tmp_path):
+    """As `1-048`'s, two documents quoted in one footnote: a table under its title, and text."""
+    page = text(tmp_path, PAGE.replace("</body>", (
+        '<note n="9" place="bottom" resp="#llm" source="patches/x.xml">'
+        f'<table><head>{nfd("Билетъ.")}</head><row><cell>{nfd("Объявителю сего.")}</cell></row>'
+        f'</table><p>{nfd("Дать Вамъ указъ.")}</p></note></body>')))
+    units = [u for u in translation.units(tmp_path, "1-061")
+             if u["text"] in map(nfd, ("Билетъ.", "Объявителю сего.", "Дать Вамъ указъ."))]
+    assert [u["kind"] for u in units] == ["head", "cell", "p"]
+    assert not any(nfd("Билетъ.") in u["text"] and u["kind"] == "footnote"
+                   for u in translation.units(tmp_path, "1-061"))
+    store(tmp_path, [{"src": u["src"], "kind": u["kind"], "en": en}
+                     for u, en in zip(units, ("Ticket.", "To the bearer.", "To give You."),
+                                      strict=True)])
+    note = tei_html.render(page, translations=translation.lookup(tmp_path, "1-061")
+                           )["notes"][-1]["html"]
+    assert "untranslated" not in note
+    assert "<caption>" in note and ">Ticket." in note and ">To give You." in note
+
+
 def test_the_english_sets_a_chukchi_forms_counterpart_once_a_page(tmp_path):
     """The counterpart is the form's spelling in the other text: plain where that text
     prints it, `cf.` where it prints only a near form, `*` where it is imputed."""

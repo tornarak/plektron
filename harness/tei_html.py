@@ -1042,7 +1042,7 @@ class Renderer:
         # never number it, or it reads as a note of its own.
         i = len(self.notes) + 1
         self.notes.append({"n": el.get("n") or "", "i": i, "html": self._patched(
-            el, self._noted(el, self.translated(el, self.inline(el))))})
+            el, self.patch_unit(el, self.inline(el)))})
         return ""
 
     @staticmethod
@@ -1188,7 +1188,7 @@ class Renderer:
                 f'{head}{self._noted(el, self.translated(el, body))}</div>')
 
     def patch_unit(self, el, html: str) -> str:
-        """A structure patch's cell, item, head or verse line, with its English
+        """A structure patch's cell, item, head or verse line, or a footnote, with its English
         where the text keeps one (`translation.PATCH_UNITS`). One that holds
         another is a container and sets its parts' English, not its own."""
         from .translation import holds_unit
@@ -1580,7 +1580,7 @@ class Renderer:
                 continue
             name = etree.QName(k).localname
             if name == "head":
-                head.append(f"<caption>{self.inline(k)}</caption>")
+                head.append(f"<caption>{self.patch_unit(k, self.inline(k))}</caption>")
             elif name == "row":
                 rows.append((k.get("role") == "label", self.element(k)))
             else:

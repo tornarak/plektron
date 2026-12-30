@@ -276,8 +276,12 @@ PATCH_UNITS = ("cell", "item", "head", "l")
 
 
 def holds_unit(el) -> bool:
-    """Is `el` a patch element holding another (an item with a nested list)? Then
-    it is a container, and its text is its parts', not a unit of its own."""
+    """Is `el` a patch element holding another (an item with a nested list), or a note a
+    patch divides (`1-048`'s two documents)? Then it is a container, and its text is its
+    parts', not a unit of its own."""
+    if _local(el) == "note":
+        return not any((t or "").strip() for t in (el.text, *(k.tail for k in el))) and any(
+            _local(d) in ("p", *PATCH_UNITS) for d in el.iterdescendants())
     return _local(el) in PATCH_UNITS and any(
         _local(d) in PATCH_UNITS for d in el.iterdescendants())
 
