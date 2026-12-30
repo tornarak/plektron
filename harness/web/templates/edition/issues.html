@@ -2,10 +2,14 @@
 {% extends "edition/base.html" %}
 {% import "edition/_issue.html" as one %}
 {% block title %}Issues — {{ work.short }}{% endblock %}
+{# Every link here opens beside the list and never in its place: the list is slow to load, and
+   holds ticks and half-written answers. #}
+{% block head %}{{ super() }}<base target='_blank'>
+{% endblock %}
 {% block main %}
 <div id='primary' class='issues-page'>
 <h1>Issues</h1>
-{% if not put %}<form class='issues-by' method='get'>
+{% if not put %}<form class='issues-by' method='get' target='_self'>
   <label>Show <select name='state'>{% for k, v in show.items() %}<option value='{{ k }}'{% if k == asked.state %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
   <label>Kind <select name='kind'><option value=''>any</option>{% for k in kinds %}<option value='{{ k }}'{% if k == asked.kind %} selected{% endif %}>{{ "not sure" if k == "unsure" else k }}</option>{% endfor %}</select></label>
   <label>Filed by <select name='by'><option value=''>anyone</option>

@@ -8,6 +8,7 @@
 .issue { padding:.55rem 0; border-top:1px solid var(--rule); font-family:var(--ui) }
 .issue.at { background:color-mix(in srgb, var(--warn) 14%, transparent) }
 .issue-head { font-size:.85em }
+.issue-scan { margin-left:.25em; text-decoration:none }
 .issue-state { font-weight:600 }
 .issue-again { background:var(--warn); color:var(--bg); padding:0 .35em; font-weight:600 }
 .issue-quote { font-family:var(--text); font-weight:600 }

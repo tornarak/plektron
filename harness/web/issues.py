@@ -61,6 +61,7 @@ def _shown(root: Path, base: str, rows: list[dict]) -> list[dict]:
              # A yes to it writes something: it may be ticked with others.
              "whole": x["state"] in (I.OPEN, I.YOURS) and x["kind"] in I.FIXES
              and bool(x["reads"]),
+             "page": f"{base}/page/{x['ref']}" if x["ref"] else "",
              "leaf": _lightbox(x["ref"], "the page", root, base) if x["ref"] else None,
              "scan": f"{base}/issue/scan/{x['id']}.png?" + urlencode(
                  {"kind": x["kind"], "reads": x["reads"]}),

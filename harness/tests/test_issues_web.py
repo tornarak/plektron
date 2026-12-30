@@ -40,7 +40,11 @@ def test_an_issue_shows_its_line_of_the_scan(book):  # noqa: F811
     assert "src='/edition/issue/scan/1.png?kind=unsure" in c.get(
         "/edition/partial/issues", params={"refs": "1-021"}).text
     assert "scan/2.png" not in c.get("/edition/issues").text
-    assert "data-lightbox='/edition/page/1-021.png'" in c.get("/edition/issues").text
+    listed = c.get("/edition/issues").text
+    assert "data-lightbox='/edition/page/1-021.png'" in listed
+    assert "<a href='/edition/page/1-021' target='_blank'" in listed
+    # Nothing on the list may leave it: it is slow to load and holds unsent answers.
+    assert "<base target='_blank'>" in listed.split("</head>")[0]
     text = c.get("/edition/partial/around/1-021")
     assert text.status_code == 200 and "went there with them" in text.text
     assert c.get("/edition/partial/around/1-022").status_code == 404
