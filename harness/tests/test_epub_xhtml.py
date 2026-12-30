@@ -301,6 +301,15 @@ def test_an_editors_note_opens_on_the_words_it_is_about_and_a_colon():
     assert _said(_all(page, "//h:p")[1]) == "Editor’s note: “in 1882”: The print has 1822."
 
 
+def test_a_long_caption_is_cut_in_the_alternative_text_and_whole_below():
+    said = "Fig. 3. " + "Boat of skin. " * 20
+    page = _page(f'<figure xml:id="fig-1-044-001"><figDesc>{said}</figDesc>'
+                 '<graphic url="https://x.example/a/b/fig/1-044/001.png"/></figure>')
+    alt, = _all(page, "//h:img/@alt")
+    assert len(alt) <= 140 and alt.startswith("Fig. 3. Boat") and alt.endswith("…")
+    assert _said(_all(page, "//h:figcaption")[0]) == said.strip()
+
+
 def test_a_picture_in_a_paragraph_stands_below_it():
     page = _page('<p>he<figure xml:id="fig-1-044-001" n="3"><figDesc>Fig. 3. Boat.</figDesc>'
                  '<graphic url="https://x.example/a/b/fig/1-044/001.png"/></figure>re</p>')

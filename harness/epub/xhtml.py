@@ -14,6 +14,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import re
+import textwrap
 import unicodedata
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
@@ -589,16 +590,22 @@ def picture_name(url: str) -> str:
     return "img/" + re.sub(r"[^a-z0-9_-]", "-", stem) + ".jpg"
 
 
+#: The most a picture's alternative text runs to: Kindle's limit.
+ALT = 140
+
+
 def _figure(page: Page, el) -> str:
     """A picture and its caption, or a plate and its pictures."""
     images, said, inner = [], [], []
     was, page.held = page.held, None
     caption = " ".join(" ".join(plain(k) for k in _kids(el)
                                 if name_of(k) in ("head", "figDesc", "p")).split())
+    # The caption is under it whole, and a screen reader reads both.
+    short = textwrap.shorten(caption, ALT, placeholder=" …") or "A picture with no caption"
     for k in _kids(el):
         if name_of(k) == "graphic":
             images.append(f'<img{attrs(k)} src="{escape(picture_name(k.get("url")))}" '
-                          f'alt="{escape(caption or "A picture with no caption")}"/>')
+                          f'alt="{escape(short)}"/>')
         elif name_of(k) in ("head", "figDesc", "p"):
             held: list[str] = []
             said.append(page.within(k, held=held) + "".join(held))
