@@ -209,3 +209,12 @@ def test_a_word_is_ruled_twice_by_an_agent_that_sees_nothing_of_the_first(
     assert run(book, "answer", "language", "Uwe'len", "--set", "lang=ypk", "--commit") == 0
     got = said(capsys, book, "twice")["out"]
     assert (got["open"], got["wrong"], got["to_rule"]) == (0, 1, 0)
+
+
+def test_a_batch_is_no_longer_than_an_agent_is_shown_of_it(tmp_path, monkeypatch):
+    """Measured in bytes: 16 words of the *Materials*, 22,000 letters of Cyrillic, printed 31
+    KB, and an agent saw one of them."""
+    monkeypatch.setattr(R.Q, "full", lambda kind, rows, root: rows)
+    words = [{"key": f"w{i}", "lines": "ы" * 3000} for i in range(12)]
+    got = R._words(tmp_path, {"word": words, "hyphen": []})
+    assert [len(b["word"]) for b in got] == [3, 3, 3, 3]

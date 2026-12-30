@@ -21,8 +21,9 @@ DIR = Path("review/_rounds")
 BATCHES = Path("scratch/rulings")
 #: At most this many words in a batch, and about this many pages in a run of pages.
 WORDS, PAGES = 20, 20
-#: And no more than this of evidence, so that one print of a batch is read whole.
-CHARS = 24_000
+#: And no more than this of evidence, so that one print of a batch is read whole: what an
+#: agent is shown of a command ends at some 30,000 bytes, and a Cyrillic letter is two.
+BYTES = 24_000
 
 
 class NoRound(ValueError):
@@ -73,7 +74,7 @@ def _row(root: Path, kind: str, q: dict) -> str:
 
 
 def _size(rows: list[dict]) -> int:
-    return len(json.dumps(rows, ensure_ascii=False))
+    return len(json.dumps(rows, ensure_ascii=False).encode())
 
 
 def _words(root: Path, asked: dict[str, list[dict]]) -> list[dict[str, list[dict]]]:
@@ -82,7 +83,7 @@ def _words(root: Path, asked: dict[str, list[dict]]) -> list[dict[str, list[dict
     words = Q.full("word", asked["word"], root)
     runs: list[list[dict]] = []
     for w in words:
-        if not runs or len(runs[-1]) >= WORDS or _size([*runs[-1], w]) > CHARS:
+        if not runs or len(runs[-1]) >= WORDS or _size([*runs[-1], w]) > BYTES:
             runs.append([])
         runs[-1].append(w)
     hyphens = Q.full("hyphen", asked["hyphen"], root)
@@ -108,7 +109,7 @@ def _pages(root: Path, asked: dict[str, list[dict]]) -> list[dict[str, list[dict
     n = 0
     for ref in refs:
         if not out or (ref not in tied
-                       and (n >= PAGES or _size([out[-1], by[ref]]) > CHARS)):
+                       and (n >= PAGES or _size([out[-1], by[ref]]) > BYTES)):
             out.append({})
             n = 0
         n += 1
@@ -132,7 +133,7 @@ def _entries(root: Path, asked: dict[str, list[dict]]) -> list[dict[str, list[di
         for i in range(0, len(group), WORDS):
             part = group[i:i + WORDS]
             if not out or sum(map(len, out[-1].values())) + len(part) > WORDS \
-                    or _size([out[-1], part]) > CHARS:
+                    or _size([out[-1], part]) > BYTES:
                 out.append({})
             out[-1].setdefault(kind, []).extend(part)
     return out
