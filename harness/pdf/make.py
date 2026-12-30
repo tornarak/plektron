@@ -146,6 +146,7 @@ def make(root: Path, tick: Callable | None = None,
     rows = {r["id"]: _row(r) for r in load_toc(root) if r.get("id") and r.get("ref")}
     for doc in (ours, english):
         _numbered(doc, root)
+        _said_in_full(doc)
     with tempfile.TemporaryDirectory(prefix="pdf-") as folder:
         tmp = Path(folder)
         with ThreadPoolExecutor() as pool:
@@ -196,6 +197,16 @@ def _numbered(doc, root: Path) -> None:
         folio = folios.get((pb.get(XML_ID) or "").removeprefix("leaf-"))
         if folio and not pb.get("n"):
             pb.set("n", str(folio))
+
+
+def _said_in_full(doc) -> None:
+    """Gives each picture its longer text for its `alt`, which is all the EPUB's pages take:
+    they are held to the length Kindle allows, and the PDF is not."""
+    desc = f"{{{TEI_NS}}}desc"
+    for graphic in doc.iter(f"{{{TEI_NS}}}graphic") if doc is not None else ():
+        said = {k.get("type"): k for k in graphic.iterchildren(desc)}
+        if {"alt", "longer"} <= said.keys():
+            said["alt"].text = said["longer"].text
 
 
 def _beside(root: Path) -> Callable[[str, str], str]:

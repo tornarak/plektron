@@ -251,6 +251,23 @@ def test_a_description_decodes_its_entities_once():
     assert got == "Its entities \u2014 people & places, rivers."
 
 
+def test_the_landing_says_what_a_cover_shows_else_its_caption(repo, monkeypatch):
+    from harness import picture_text
+    from harness.web.site import landing_html
+    root = repo / ONE
+    _header(root)
+    _declare_image(root, "one")
+
+    def alts() -> tuple[str, str]:
+        tree = LH.fromstring(landing_html(repo, [root]))
+        return (tree.find(".//figure[@class='text-cover']//img").get("alt"),
+                tree.find(".//meta[@property='og:image:alt']").get("content"))
+    assert alts() == ("A plate.", "A plate.")
+    monkeypatch.setattr(picture_text, "said", lambda _root: {
+        "fig:one-1-021/001": picture_text.Said("Two men.", "", "mz")})
+    assert alts() == ("Two men.", "Two men.")
+
+
 def test_the_landing_describes_itself_by_its_opening_claim():
     assert meta.lead("Editions of texts: the text, with its entities. More.") == (
         "Editions of texts.")

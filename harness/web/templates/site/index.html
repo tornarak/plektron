@@ -38,7 +38,7 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;}catch(e){}
   {% for t in ws.texts %}
     <li>
       {% if t.image %}<figure class="text-cover"><a href="{{ t.url }}"><img src="{{ t.image.thumb }}"
-        alt="{{ t.image.caption or t.work.title }}"></a><figcaption>{{ pic.credit(t.image) }}</figcaption></figure>{% endif %}
+        alt="{{ t.image.alt or t.image.caption or t.work.title }}"></a><figcaption>{{ pic.credit(t.image) }}</figcaption></figure>{% endif %}
       <div class="text-about">
       <a class="text-title" href="{{ t.url }}">{{ t.work.title }}</a>
       {% if t.work.author or t.work.date %}<span class="text-by">{{ t.work.author }}{%

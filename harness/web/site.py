@@ -301,7 +301,7 @@ def landing_html(repo: Path, texts: list[Path]) -> str:
         "canonical": f"{origin}/" if origin else "",
         "image": (("" if pictured["full"].startswith("http") else origin) + pictured["full"]
                   if origin and pictured else ""),
-        "image_alt": pictured["caption"] if pictured else "",
+        "image_alt": (pictured["alt"] or pictured["caption"]) if pictured else "",
         "site_name": meta.SITE_NAME,
     }
     return templates.env.get_template("site/index.html").render(

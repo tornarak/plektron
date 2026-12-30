@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 import pytest
-from lxml import html
+from lxml import etree, html
 
+from harness.epub import xhtml
+from harness.ns import TEI_NS
 from harness.pdf import own
+from harness.pdf.make import _said_in_full
 
 
 def _node(said: str, picture=None):
@@ -44,3 +47,13 @@ def test_a_link_says_where_and_what_kind():
 def test_a_picture_is_as_large_as_it_has_room_for(said, size, set_as):
     img, = _node(said, lambda src: (f"{src}.jpg", *size))["k"]
     assert img["src"] == "a.jpg" and (img["w"], img["h"]) == set_as
+
+
+def test_an_entrys_picture_says_the_longer_text_where_there_is_one():
+    """The EPUB's own pages, which these are, say `alt` alone."""
+    doc = etree.fromstring(
+        f'<TEI xmlns="{TEI_NS}"><graphic><desc type="alt">A map.</desc><desc type="longer">A map, '
+        'north up.</desc></graphic><graphic><desc type="alt">A bear.</desc></graphic></TEI>')
+    _said_in_full(doc)
+    assert [xhtml.described(g) for g in doc] == ["A map, north up.", "A bear."]
+    _said_in_full(None)                         # a book in one language has no English of it

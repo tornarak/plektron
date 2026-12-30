@@ -345,6 +345,8 @@ def test_no_word_of_any_page_is_lost_or_said_twice(built):
     text = copy.deepcopy(tei_english.one(got.doc, "ru").find(f"{{{TEI_NS}}}text"))
     for el in text.xpath("//t:note[@type='editorial']", namespaces=NS):
         tei_book.remove(el)                     # the editor's words, on no page
+    for el in text.xpath("//t:graphic/t:desc", namespaces=NS):
+        tei_book.remove(el)                     # what a picture shows, printed on none
     for el in text.xpath("//t:head[@type='supplied'] | //t:div[@type='contents'] | //t:back",
                          namespaces=NS):
         tei_book.remove(el)

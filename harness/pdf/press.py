@@ -59,7 +59,8 @@ def _strings(x) -> Iterator[str]:
     if isinstance(x, str):
         yield x
     elif isinstance(x, dict | list):
-        for v in x.values() if isinstance(x, dict) else x:
+        # `alt` is read out and never drawn.
+        for v in (v for k, v in x.items() if k != "alt") if isinstance(x, dict) else x:
             yield from _strings(v)
 
 

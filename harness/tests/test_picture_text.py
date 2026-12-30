@@ -75,6 +75,14 @@ def test_a_commons_title_is_one_name_however_it_is_spelled(book):
     assert one(book, "picture_text")["picture"] == "commons:Canis_lupus.jpg"
 
 
+def test_a_file_with_an_accent_in_its_name_can_be_read_over_and_ratified(book):
+    """`\u00e4` is a native vowel in a word, and a letter of the title in a file's name."""
+    name = "commons:Panoraaman\u00e4k\u00f6ala_(s\u00e4\u00e4t\u00f6).jpg"
+    assert add(book, said(name, "A church.")) == 0
+    assert run(book, "answer", "picture_text", name, "--commit") == 0
+    assert one(book, "picture_text")["review"] == "ed"
+
+
 @pytest.mark.parametrize("letter, count, goes", [("\u00e9", 140, True), ("e", 141, False)])
 def test_alt_stops_at_140(book, letter, count, goes):
     """Counted in letters as a reader counts them, though an accent is stored apart."""

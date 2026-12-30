@@ -315,6 +315,16 @@ def test_a_photograph_goes_in_as_it_is(typeset, tmp_path):
     assert len(made.pdf) - bare < size * 1.2
 
 
+def test_what_a_picture_shows_may_have_a_letter_the_typeface_lacks(typeset, tmp_path):
+    """It is read out and never drawn."""
+    Image.new("1", (400, 200)).save(tmp_path / "b.png")
+    shown = {"picture": "b.png", "alt": "A \u25b3 over a \u25cf.", "x": 200, "y": 300, "w": 200,
+             "h": 100, "turn": 0}
+    assert typeset(_book(_leaf("1-044", _line("x"), shown=[shown])), tmp_path).pdf
+    with pytest.raises(ValueError, match="no letter for \u25b3"):
+        typeset(_book(_leaf("1-044", _line("\u25b3"))), tmp_path)
+
+
 def test_a_caption_and_a_sideways_picture_stand_in_their_boxes(typeset, tmp_path):
     Image.new("1", (400, 200)).save(tmp_path / "b.png")
     turned = {"picture": "b.png", "alt": "", "x": 200, "y": 300, "w": 200, "h": 100, "turn": -90}

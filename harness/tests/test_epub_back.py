@@ -352,6 +352,8 @@ def test_the_whole_book_is_set_and_every_link_lands(name):
     for box in doc.find("t:standOff", NS):
         for geo in list(box.iter(T + "geo")):
             geo.text = ""
+        for longer in box.iterfind(".//t:desc[@type='longer']", NS):
+            longer.text = ""                    # an entry's picture says its `alt` alone here
         for ref in box.iter(T + "ref"):
             if xhtml.names_a_scan(ref):
                 ref.text = ""

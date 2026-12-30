@@ -1307,7 +1307,7 @@ def row_name(root: Path, table: str, r: dict) -> str:
         v = r[c]
         if c == "form":
             v = key_of(v, root) or v
-        elif c not in _PLACES:
+        elif c not in (*_PLACES, "picture"):       # a file's name, whatever its letters
             v = _unbraced(keyed(v, root))
         out.append(v)
     return "/".join(out)
