@@ -162,7 +162,7 @@ not a property of the verb.
 Threads on the raster sweeps — `zones check`, `zones doubts`, `zones paragraphs`, `zones opens`,
 `lines gaps`, `lines blot`, `views build`, `scans info`, `scans census`,
 `scans check` — where the per-page cost is a PNG decode and the
-inflate releases the GIL. **Processes** on the model sweeps — `lines predict`,
+inflate releases the GIL. **Processes** on the model sweeps — `lines predict`, `lines reread`,
 `train score`, `train install` — and on `scans extract`, `lines strokes`, `edition build` and
 `site build`, where the work is single-core CPU-bound inside scipy, shapely, mupdf
 or the renderer's own Python; the model sweeps cap on free VRAM as well as cores,
@@ -798,6 +798,22 @@ put new text on the same lines but never new lines.
 ```
 --all       every page with text
 --jobs N    worker processes; 1 runs serially and builds no pool [cores, capped]
+--root --json --toon --pager
+```
+
+### lines reread [REF ...]
+**Does** reads the text's own lines again with the recognizer trained on them and lists each word it reads otherwise, by `kind`, what a reader misses first: `native` (any difference in a native word), `stress`, `dash`, `stop`, `letter`, `space`, `case`, and `habit`, a pair of letters the model's manifest says it confuses in this print (`habits`). A count of each kind follows, and what was read.
+**Reads** the page's text (`gt/ocr/`, else `llm/ocr/`), `scans/w-figs-blotted/`, the model and its manifest and page lists, `review/PP-NNN/proposal.json` for the native words.
+**Writes** —
+**Exit** 0; 1 where there is no such model.
+**Note** a row is a place to look, never a correction: the scan says which is right. `split` is `eval` on a page the model never saw, `train` on one it learnt from, where it may have learnt the text's mistake with the rest.
+**Note** a page off a PDF's text layer has its lines fitted to their ink first, as they were for training (`linefit`). `no_outline` counts the lines that could not be, or that lie under another line's box, and were not read; `another_lines_ink` names those read as something else altogether, whose box is a line off.
+```
+--all             every page with text
+--kind {native,stress,dash,stop,letter,space,case,habit}  only this kind [every one]
+--rec-model PATH  recognition model [the book's own models/text-rec/, else the workspace's]
+--device DEV      torch device [auto]
+--jobs N          worker processes; 1 builds no pool [4 at most, capped by cores and free VRAM]
 --root --json --toon --pager
 ```
 

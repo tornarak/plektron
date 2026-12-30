@@ -224,7 +224,7 @@ Nobody need go through a page. The reasoning is
 `docs/superpowers/specs/2026-12-27-reading-and-rulings-design.md`.
 
 By either road, `lines strokes` then lists the dashes and stress marks the scan has and the text
-lacks.
+lacks, and `lines reread` the words that a recognizer trained on the book reads otherwise.
 
 ### 7. The text
 

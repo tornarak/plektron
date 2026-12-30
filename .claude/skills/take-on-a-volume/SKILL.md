@@ -69,7 +69,8 @@ before ruling. The editor gets the list with its evidence, glossed, not a bare g
 
 **Dashes and stress, once the text is keyed.** `lines strokes --all` lists the lines whose scan
 shows one the text lacks, which readers leave out unseen. Look at each on the scan. A native
-word is the editor's.
+word is the editor's. Where the book has a recognizer of its own (`/train-ocr`),
+`lines reread --all` lists every word the two read differently, and is asked the same way.
 
 Depart from it where the book gives a reason, and write the reason down.
 

@@ -41,6 +41,7 @@ from ..paths import (
 from ..recognize import DEFAULT_REC_MODEL, DEFAULT_SEG_MODEL
 from ..refs import norm_ref
 from ..render import progress
+from ..reread import KINDS as REREAD_KINDS
 from ._common import (
     action,
     add_jobs,
@@ -53,6 +54,7 @@ from ._common import (
     page_refs,
     refs_arg,
 )
+from ._zones import DEVICE_HELP
 
 STORE_HELP = ("which store to read: 'gt' is what a human has been through, 'mz' "
               "what the recognizer read")
@@ -221,6 +223,18 @@ def register(cli):
                      "marks over letters, than their text has: what every reader leaves out "
                      "unseen. Found by shape, so a line is a place to look, not a verdict"),
                  all_="every page with text")
+    add_jobs(p)
+
+    p = refs_arg(add("reread", help="the text's own lines read again by the recognizer "
+                     "trained on it, and each word it reads otherwise. A place to look, not "
+                     "a verdict. What a reader misses comes first: native words, stress, "
+                     "dashes, stops"),
+                 all_="every page with text")
+    opt(p, "--kind", type=click.Choice(REREAD_KINDS), default=None,
+        help="only this kind [every one]")
+    opt(p, "--rec-model", default=None, metavar="PATH",
+        help="recognition model [the book's own models/text-rec/, else the workspace's]")
+    opt(p, "--device", default="auto", help=DEVICE_HELP)
     add_jobs(p)
 
     p = add("split", help="part one line the segmenter ran across a gutter: "
@@ -574,6 +588,25 @@ def run_strokes(a) -> int:
             print(f"{m}: of {has} the text has, {got} were seen on the scan "
                   f"({got / has:.0%}); of those it lacks, about as many would be",
                   file=sys.stderr)
+    return 0
+
+
+def run_reread(a) -> int:
+    from ..readings import text_refs
+    from ..reread import KINDS, reread
+    with progress("reading again") as tick:
+        rep = reread(page_refs(a) or text_refs(a.root), Path(a.root), a.rec_model,
+                     a.device, a.jobs, tick=tick)
+    pages = rep.pop("pages")
+    rows = [{"ref": r["ref"], "line": r["line"], "kind": r["kind"], "text": r["text"],
+             "read": r["read"], "split": p["split"]} for p in pages for r in p["rows"]]
+    rows.sort(key=lambda r: KINDS.index(r["kind"]))      # stable: pages stay in order
+    out(a, [r for r in rows if a.kind in (None, r["kind"])], "differences")
+    out(a, [{"kind": k, "words": sum(r["kind"] == k for r in rows)} for k in KINDS], "kinds")
+    out(a, {**rep, "lines": sum(p["lines"] for p in pages),
+            "no_outline": sum(p["without"] for p in pages),
+            "another_lines_ink": " ".join(f"{p['ref']}:{i}" for p in pages
+                                          for i in p["astray"])}, "read")
     return 0
 
 

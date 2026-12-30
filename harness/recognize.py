@@ -733,6 +733,15 @@ def _write_without(src: Path, dst: Path, ids: set[str]) -> None:
 ASTRAY = 2.0
 
 
+def overlaid(line_id: str, box, said: list[tuple]) -> bool:
+    """Whether another line's box lies over this one's, as where a page head came in two:
+    `said` is `(id, box)` of every line with text."""
+    x0, y0, x1, y1 = box
+    return any(j != line_id and min(x1, b[2]) - max(x0, b[0]) > 0
+               and min(y1, b[3]) - max(y0, b[1]) > .4 * min(y1 - y0, b[3] - b[1])
+               for j, b in said)
+
+
 def _fit_page(job: tuple[str, str]) -> tuple[dict, list[tuple[str, str, str]]]:
     """A text layer's page with its lines fitted to the ink: `{id: Fit}` for those to train
     on, and `(id, why, text)` for those left out."""
@@ -753,19 +762,12 @@ def _fit_page(job: tuple[str, str]) -> tuple[dict, list[tuple[str, str, str]]]:
             s.get("CONTENT") or "" for s in tl.iter("{*}String")).strip()))
     fits = fit(ink, [box for _, box, _ in recs])
     said = [(i, b, t, f) for (i, b, t), f in zip(recs, fits, strict=True) if t]
-
-    def split(i: str, box) -> bool:
-        """Another line's box lies over this one's, as where a page head came in two."""
-        x0, y0, x1, y1 = box
-        return any(j != i and min(x1, b[2]) - max(x0, b[0]) > 0
-                   and min(y1, b[3]) - max(y0, b[1]) > .4 * min(y1 - y0, b[3] - b[1])
-                   for j, b, _, _ in said)
-
+    boxed = [(i, b) for i, b, _, _ in said]
     why: list[str | None] = []
     for i, box, text, line in said:
         off = None if line is None else astray(ink, line, text)
         why.append("no letters of its own" if line is None
-                   else "under another line's box" if split(i, box)
+                   else "under another line's box" if overlaid(i, box, boxed)
                    else "words not where the ink's are" if (off or 0) > ASTRAY
                    else "" if off is not None else None)
     # A line too short to tell stands or falls with those beside it: the boxes of a whole

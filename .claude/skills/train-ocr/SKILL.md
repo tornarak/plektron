@@ -63,6 +63,21 @@ corrections out. To train on corrections, train on every line.
 `lines predict` reads with CATMuS unless `--rec-model` names this one. **Do not run it over
 *The Chukchee***: it would replace the drafts `--right-lines` chooses its lines by.
 
+**Once a book has a model, `lines reread --all` sets it against the text** and lists where they
+part. Look at each on the scan. Over the *Materials* (2026-12-30) it listed 1,663 words; about
+130 were looked at and the text was wrong in 32, all but one on pages it was trained on:
+
+- **24 were native words**: a mark missing or on the letter beside, `є` for `е`, and one word
+  wrong the same way on five pages. Of the marks that stack (`̂́`) it often drops one itself.
+- **Eight were Russian**: a printed stress, and the hyphen at the foot of a page.
+- **An `ө` it reads as `о` may be one with its bar worn off**: at 4x a trace of the bar is left,
+  and three such were the model's mistake.
+- `п` for `н` in a native word shows nothing by itself: 46 were left unlooked at.
+
+A corrected native word leaves its rulings and its paragraph's English behind: move the rows to
+the new spelling, withdraw the old, and refile the English (`ruling check`,
+`translation open --kind changed`).
+
 ## When to train, on a new book
 
 **After about 100 checked pages, not at the end.** Checked means finished by the editor in
@@ -208,10 +223,17 @@ or dash outside the box. Trained on, that teaches a model to put stops where it 
 leaves out what does not suit: 1,193 of 15,746 lines on 2026-12-30, about half as page heads
 and notes. **Read `left_out.tsv`, and look at a sample of the outlines, before a first run.**
 
-- **What reads with such a model must be given lines cut the same way** (`linefit.fit`).
+- **What reads with such a model must be given lines cut the same way.** `lines reread` does;
   `lines predict` finds its own lines and does not.
-- **Nothing is installed for a second book yet**: `models/text-rec/` holds one model, the
-  workspace's, and putting another book's there replaces *The Chukchee*'s.
+- **A second book's model goes in its own `models/text-rec/`**, which that book finds before the
+  workspace's. In the workspace's it would replace *The Chukchee*'s.
+
+The *Materials*' own was installed on 2026-12-30: three epochs from *The Chukchee*'s, 18 minutes,
+236 of 89,176 characters wrong on its 45 held-out pages (99.74%). Of 475 of the notation's
+letters it had 473. No comma was added, and the three full stops added are specks. A third of
+its mistakes are `п` read as `н`, 82 of 1,912: the bar of the `п` is worn off in the print, so
+no training will bring it back. **Such a pair goes in the manifest's `habits`**, and
+`lines reread` lists it last, but never in a native word, where no sense shows which is meant.
 
 ## Two silent shrinks, and both have to be checked by hand
 

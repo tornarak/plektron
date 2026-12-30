@@ -1216,6 +1216,10 @@ explicitly open. The counts are `docs/apparatus.md`'s, which owns this store.
 and its text lacks, by shape (`lines strokes`). Its sizes are shares of a small letter's
 height, so type of another size needs no numbers of its own.
 
+**`reread.py`** — a text's own lines read again by the recognizer trained on it, and each
+word the two differ by (`lines reread`). It cuts the lines as `recognize.assemble` did for
+training, and writes nothing.
+
 **`marks.py`** — is a reading's character distribution plausible, before a human
 opens it. Four arms of unequal strength: `rare` (a form whose character the corpus
 almost never sets), `conflict` (one word spelled two ways against the store),

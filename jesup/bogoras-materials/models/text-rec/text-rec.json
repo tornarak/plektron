@@ -1,0 +1,14 @@
+{
+  "text": "chukchi-materials",
+  "name": "text-rec",
+  "model": "models/text-rec/text-rec.safetensors",
+  "installed_from": "train/text-rec/model/run-1/best_0.9974.safetensors",
+  "sha256": "5523de332c18deaac3d6ecd8cfb247a437c542b65d89f35e3d752b46c988bbaf",
+  "base": "The Chukchee's recognizer of 2026-12-30 (sha256 bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e)",
+  "trained_on": "406 pages, 13175 lines, three epochs at kraken's learning rate of 0.001, the lines fitted to their ink (linefit)",
+  "kraken": "7.0.3",
+  "score": {
+    "eval": {"pages": 45, "characters": 89176, "errors": 236, "accuracy": 99.74}
+  },
+  "habits": [["п", "н"]]
+}
