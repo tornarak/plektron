@@ -163,10 +163,10 @@ Threads on the raster sweeps — `zones check`, `zones doubts`, `zones paragraph
 `lines gaps`, `lines blot`, `views build`, `scans info`, `scans census`,
 `scans check` — where the per-page cost is a PNG decode and the
 inflate releases the GIL. **Processes** on the model sweeps — `lines predict`,
-`train score`, `train install` — and on `scans extract`, `edition build` and
+`train score`, `train install` — and on `scans extract`, `lines strokes`, `edition build` and
 `site build`, where the work is single-core CPU-bound inside scipy, shapely, mupdf
 or the renderer's own Python; the model sweeps cap on free VRAM as well as cores,
-`scans extract`, `edition build` and `site build` on cores alone.
+`scans extract`, `lines strokes`, `edition build` and `site build` on cores alone.
 On the two `train` actions the flag is **zones only**, since only that track
 segments a checkpoint in memory; naming it on another track exits 2.
 `--jobs 1` is the control arm everywhere and builds no pool at all.
@@ -723,6 +723,19 @@ put new text on the same lines but never new lines.
 --store {gt,mz}  which store to read [mz]
 --all       every page the store read holds
 --jobs N    worker threads; 1 runs serially and builds no pool [cores, capped]
+--root --json --toon --pager
+```
+
+### lines strokes [REF ...]
+**Does** lists the lines whose scan shows more dashes, or more stress marks over letters, than their text has. Readers leave both out unseen, since the words read well without them.
+**Reads** the page's text (`gt/ocr/`, else `llm/ocr/`), `scans/`, `gt/fig/` or `llm/fig/`, and the text's keying inventory.
+**Writes** —
+**Exit** always 0.
+**Note** by shape alone, so a line is a place to look: a broken letter or a speck is listed too. `near` is where along the line, estimated. Under the table it says how many of the strokes the text does have it saw on the scan, which is how much an empty list is worth.
+**Note** stress is looked for only where the inventory has U+0301, a mark over the letter. *The Chukchee* prints `ˊ` beside it, which no shape tells from a speck.
+```
+--all       every page with text
+--jobs N    worker processes; 1 runs serially and builds no pool [cores, capped]
 --root --json --toon --pager
 ```
 

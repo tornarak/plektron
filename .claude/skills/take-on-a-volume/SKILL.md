@@ -66,6 +66,10 @@ join the half on, `keep` where they hyphenate it, and **a tie keeps the print**.
 is no word at all may be a misread letter, or a speck taken for a hyphen: look at the scan
 before ruling. The editor gets the list with its evidence, glossed, not a bare guess.
 
+**Dashes and stress, once the text is keyed.** `lines strokes --all` lists the lines whose scan
+shows one the text lacks, which readers leave out unseen. Look at each on the scan. A native
+word is the editor's.
+
 Depart from it where the book gives a reason, and write the reason down.
 
 ## After every stage, look

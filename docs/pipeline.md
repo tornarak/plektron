@@ -197,6 +197,9 @@ agent's:
 Nobody need go through a page. The reasoning is
 `docs/superpowers/specs/2026-12-27-reading-and-rulings-design.md`.
 
+By either road, `lines strokes` then lists the dashes and stress marks the scan has and the text
+lacks.
+
 ### 6. The text
 
 **By rule, the same either way**: it is built from the lines each time it is read. `text show`

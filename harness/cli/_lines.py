@@ -217,6 +217,12 @@ def register(cli):
                    "sweep, at a raster read per page"))
     add_jobs(p)
 
+    p = refs_arg(add("strokes", help="lines whose scan shows more dashes, or more stress "
+                     "marks over letters, than their text has: what every reader leaves out "
+                     "unseen. Found by shape, so a line is a place to look, not a verdict"),
+                 all_="every page with text")
+    add_jobs(p)
+
     p = add("split", help="part one line the segmenter ran across a gutter: "
             "the left part keeps the line's identity, its box cut at --at; the right "
             "part becomes a line of its own. In the text its words divide at --before, "
@@ -544,6 +550,30 @@ def run_gaps(a) -> int:
                   for f in covered_faults(r, a.root, _store_dir(a))]
     if faults:
         out(a, {"covered_faults": faults}, "covered_faults")
+    return 0
+
+
+def _strokes(pages: list[tuple[str, Path]]) -> list[dict]:
+    from ..strokes import missing
+    return [missing(ref, root) for ref, root in pages]
+
+
+def run_strokes(a) -> int:
+    from ..parallel import pchunks
+    from ..readings import text_refs
+    refs = [(r, Path(a.root)) for r in page_refs(a) or text_refs(a.root)]
+    with progress("measuring ink") as tick:
+        done = [d for part in pchunks(_strokes, [refs[i:i + 8] for i in range(0, len(refs), 8)],
+                                      a.jobs, tick=tick and (lambda c, *n: tick(c[-1][0], *n)))
+                for d in part]
+    out(a, [r for d in done for r in d["rows"]])
+    # How well it sees this book's print, off the strokes the text does have.
+    for m in dict.fromkeys(m for d in done for m in d["seen"]):
+        has, got = (sum(d["seen"][m][i] for d in done if m in d["seen"]) for i in (0, 1))
+        if has:
+            print(f"{m}: of {has} the text has, {got} were seen on the scan "
+                  f"({got / has:.0%}); of those it lacks, about as many would be",
+                  file=sys.stderr)
     return 0
 
 

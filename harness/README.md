@@ -1205,6 +1205,10 @@ ranked and resolves nothing: sigla outnumber the names they share, so one answer
 would be manufactured, and no hit at all is legitimate because the list is
 explicitly open. The counts are `docs/apparatus.md`'s, which owns this store.
 
+**`strokes.py`** — the dashes, and the stress marks over letters, that a page's scan shows
+and its text lacks, by shape (`lines strokes`). Its sizes are shares of a small letter's
+height, so type of another size needs no numbers of its own.
+
 **`marks.py`** — is a reading's character distribution plausible, before a human
 opens it. Four arms of unequal strength: `rare` (a form whose character the corpus
 almost never sets), `conflict` (one word spelled two ways against the store),
