@@ -8,6 +8,7 @@ name every file that can change the answer (`test_stores_keys.py`).
 """
 from __future__ import annotations
 
+import json
 from collections.abc import Callable, Collection
 from functools import cache, lru_cache
 from html import escape
@@ -359,15 +360,17 @@ def run_store(root: Path, run: dict) -> dict:
                       stamp([Path(root) / src] if src else []))
 
 
-def _on_disk(root: Path, name: str, what: str, key: bytes, made: Callable[[], dict]) -> dict:
+def _on_disk(root: Path, name: str, what: str, key: bytes, made: Callable[[], dict],
+             of_text: bool = True) -> dict:
     """`made()`, gathered from the whole book, kept in `mz/` under the key its cache here has,
     so that the first page after a start does not wait for it. JSON: a dict's keys come back
-    strings."""
+    strings. `of_text` is off for what no word of the book has a part in, which then holds
+    whatever its text does."""
     if not (root / "mz").is_dir():         # a tree that keeps nothing derived
         return made()
     from ..names import glance
-    return gathered(root, f"mz/{name}.json", glance(root), f"harness.{name}", what, made,
-                    also=key.hex())
+    return gathered(root, f"mz/{name}.json", glance(root) if of_text else "no text",
+                    f"harness.{name}", what, made, also=key.hex())
 
 
 @lru_cache(maxsize=MAXSIZE)
@@ -904,9 +907,10 @@ def _spellings(root: str, _key: bytes) -> bytes:
 
 
 @lru_cache(maxsize=MAXSIZE)
-def _occurrences(root: str, _key: bytes, _spelt: bytes) -> dict:
+def _occurrences(root: str, key: bytes, spelt: bytes) -> dict:
     r = Path(root)
-    return entities.occurrences(sorted(load(r)), tei_html.readable(r), load(r), r)
+    return _on_disk(r, "mentions", "where each entry is named", key + spelt, lambda:
+                    entities.occurrences(sorted(load(r)), tei_html.readable(r), load(r), r))
 
 
 def occurrences(root: Path) -> dict:
@@ -1179,12 +1183,17 @@ def atlas(root: Path) -> dict:
 
 
 def _map_key(root: Path) -> bytes:
-    return _entity_key(root) + stamp(_geo_files(root) + list(_maps.CODE))
+    """What the maps are drawn from, and not the entries' files: a card opens after every
+    save, and most move nothing on a map."""
+    return digest(json.dumps(atlas(root), sort_keys=True).encode()) + stamp(
+        _geo_files(root) + list(_maps.CODE))
 
 
 @lru_cache(maxsize=MAXSIZE)
-def _map_svgs(root: str, _key: bytes) -> dict[str, str]:
-    return _maps.compose(Path(root), atlas(Path(root)))
+def _map_svgs(root: str, key: bytes) -> dict[str, str]:
+    r = Path(root)
+    return _on_disk(r, "maps", "each entry's map", key,
+                    lambda: _maps.compose(r, atlas(r)), of_text=False)
 
 
 def map_svgs(root: Path) -> dict[str, str]:

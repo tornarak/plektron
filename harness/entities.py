@@ -710,7 +710,8 @@ def children(store: dict) -> dict[str, list[str]]:
         if up:
             kids.setdefault(up, []).append(rec["id"])
     for v in kids.values():
-        v.sort(key=lambda i: title_order(store[i]))
+        if len(v) > 1:
+            v.sort(key=lambda i: title_order(store[i]))
     return kids
 
 
@@ -1546,6 +1547,7 @@ def occurrences(ids, refs, store: dict, root: Path = Path("."),
     idx = alias_index(store)
     # Only the named entities' forms, for speed.
     wanted = {f: c for f, c in idx.items() if any(x["id"] in set(ids) for x in c)}
+    made = matcher(wanted)
     out: dict[str, dict] = {i: {"linked": [], "unlinked": []} for i in ids}
 
     for ref in ptrack(refs, tick):
@@ -1575,7 +1577,7 @@ def occurrences(ids, refs, store: dict, root: Path = Path("."),
         # hyphen from the word's own. Only runs *within* a line collapse here; the windows
         # are flattened at the row, for display.
         sought, shown = map(_by_line, _unlinked_text(body))
-        for h in match(sought, wanted):
+        for h in match(sought, wanted, made):
             before, got, after = window(shown, h["start"], h["end"])
             for i in h["ids"]:
                 if i in out:

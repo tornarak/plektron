@@ -30,6 +30,7 @@ import hashlib
 import re
 import unicodedata
 from collections.abc import Iterable
+from functools import lru_cache
 
 #: Every path the edition writes, without its base. Lowercase, so no two can fold
 #: together on a case-insensitive disk; no `%`, so nothing needs encoding twice.
@@ -141,8 +142,10 @@ def ascii_letters(text: str) -> str:
     return "".join(c for c in nfd if unicodedata.category(c) not in _DROPPED)
 
 
+@lru_cache(maxsize=1 << 16)
 def sort_key(form: str) -> str:
-    """Where a word stands in a list: its plain letters, whatever it opens with (`-lqäl`)."""
+    """Where a word stands in a list: its plain letters, whatever it opens with (`-lqäl`).
+    Kept, since a map of the encyclopedia asked it of each title a thousand times."""
     return re.sub(r"[^a-z]", "", ascii_letters(form.translate(ALSO_PLAIN)).lower())
 
 

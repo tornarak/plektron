@@ -578,6 +578,7 @@ def test_mentions_are_looked_for_again_when_a_spelling_changes_and_not_a_descrip
         tmp_path, monkeypatch):
     """An entry's card opens after each save, and every page was read again for it."""
     from harness import entities as E
+    from harness import kept
     from harness.tests.test_entities import entry
     tei(tmp_path, "1-021", "<p>They reached Markova and Anadyrsk.</p>")
     entry(tmp_path, "place:markova", canonical="Markova", aliases=[("Markova", True)])
@@ -590,7 +591,36 @@ def test_mentions_are_looked_for_again_when_a_spelling_changes_and_not_a_descrip
     entry(tmp_path, "place:markova", canonical="Markova", aliases=[("Markova", True)],
           gloss="A village.")
     assert found() == ["Markova"] and len(swept) == 1
+    # A process just started has them from the disk, and only while the pages are the same.
+    (tmp_path / "mz").mkdir()
+    for n, text in ((2, "Markova and Anadyrsk"), (2, "Markova and Anadyrsk"), (3, "Anadyrsk by Markova")):
+        tei(tmp_path, "1-021", f"<p>They reached {text}.</p>")
+        stores._occurrences.cache_clear()
+        kept._HERE.clear()
+        assert found() == ["Markova"] and len(swept) == n
     entry(tmp_path, "place:markova", canonical="Markova", aliases=[("Anadyrsk", True)])
     assert found() == ["Anadyrsk"]
     entry(tmp_path, "place:other", canonical="Other")
     assert "place:other" in stores.occurrences(tmp_path)
+
+
+def test_the_maps_are_drawn_again_only_when_something_on_one_has_moved(tmp_path, monkeypatch):
+    """A card asks whether its entry has a map, and all 189 were drawn to say so: at each
+    start, and after each save."""
+    from harness import kept
+    from harness.tests.test_entities import entry
+    _geo(tmp_path, [])
+    (tmp_path / "mz").mkdir()
+    drawn = []
+    monkeypatch.setattr(stores._maps, "compose",
+                        lambda root, atlas: drawn.append(1) or {"place:markova": "<svg/>"})
+
+    def asked(**said):
+        entry(tmp_path, "place:markova", **{"canonical": "Markova"} | said)
+        stores._map_svgs.cache_clear()
+        kept._HERE.clear()                              # as a process just started
+        return stores.map_svgs(tmp_path)
+    assert asked() == asked() == asked(gloss="A village.") == {"place:markova": "<svg/>"}
+    assert len(drawn) == 1
+    asked(canonical="Markovo")
+    assert len(drawn) == 2
