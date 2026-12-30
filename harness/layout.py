@@ -549,7 +549,7 @@ def cover_crop(root: Path) -> list[int] | None:
 
 
 def site_base(root: Path) -> str:
-    """The path a text's site is served under, from its folders: `/jesup/bogoras-chukchi`."""
+    """The path a text's site is served under, from its folders: `/jesup/bogoras-chukchee`."""
     here = Path(root).resolve()
     ws = workspace_root(root)
     return f"/{ws.name}/{here.name}" if ws else f"/{here.name}"

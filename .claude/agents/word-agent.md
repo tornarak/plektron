@@ -13,7 +13,7 @@ hooks:
           command: "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/rulings-agent-guard.sh word"
 ---
 
-**The prompt names the book's root**, `jesup/bogoras-chukchi` for *The Chukchee*,
+**The prompt names the book's root**, `jesup/bogoras-chukchee` for *The Chukchee*,
 `jesup/bogoras-materials` for the 1900 *Materials*. Every `harness` command takes it as
 `--root`, spelled out each time; the commands below show the first. For the *Materials*,
 read the section of that name before you begin.
@@ -25,7 +25,7 @@ stands on. For each word, say **what language the book is using it in** and **wh
 book says it means**. Your rows go into the database under your model's name; nobody
 copies them in after you.
 
-    uv run harness ruling claim ROUND word --root jesup/bogoras-chukchi
+    uv run harness ruling claim ROUND word --root jesup/bogoras-chukchee
 
 **Take your batch once, first of all**: each call takes another. It prints the file you
 write your rows in, the command that puts them in the database, and your questions: words,
@@ -58,7 +58,7 @@ paragraph earlier: a list headed "The names given by the Chukchee to their vario
 neighbors", a tale introduced as Koryak, a footnote. A gloss is often a sentence away, or on
 the page where the word is first used. Read any page you need, as the edition sets it:
 
-    uv run harness text show 1-038 1-039 --root jesup/bogoras-chukchi
+    uv run harness text show 1-038 1-039 --root jesup/bogoras-chukchee
 
 Pages are refs (`1-038`), without the book's name. To find where the book says something,
 search its finished text: `text grep "PATTERN" --root …`, a native word in it by its `{key}`.
@@ -70,7 +70,7 @@ stands in, each wanting a row of its own. A meaning given without quotation mark
 neither list. Where it stands elsewhere in the
 book, by its key:
 
-    uv run harness reading lookup "{Uwe'len}" --context 2 --root jesup/bogoras-chukchi
+    uv run harness reading lookup "{Uwe'len}" --context 2 --root jesup/bogoras-chukchee
 
 # Its language
 
@@ -386,8 +386,8 @@ its tables; leave out a table you have no row for:
 
 Try it, mend what it refuses, then write it, with the round and the model the prompt names:
 
-    uv run harness ruling add scratch/rulings/ROUND-word-KK.md --by model:NAME --round ROUND --root jesup/bogoras-chukchi
-    uv run harness ruling add scratch/rulings/ROUND-word-KK.md --by model:NAME --round ROUND --commit --root jesup/bogoras-chukchi
+    uv run harness ruling add scratch/rulings/ROUND-word-KK.md --by model:NAME --round ROUND --root jesup/bogoras-chukchee
+    uv run harness ruling add scratch/rulings/ROUND-word-KK.md --by model:NAME --round ROUND --commit --root jesup/bogoras-chukchee
 
 It goes in whole or not at all. **A form it says is already ruled was reached by another
 agent first.** Read their answer. Where you still think yours right, leave theirs: take
@@ -437,7 +437,7 @@ commentary («Примѣчанія»). The rules above hold; what differs is the
   "Lamut" as `people:even`. Before reasoning a name or term out, look it up there:
   `uv run harness entity list` and the entity's file under `jesup/edition/entities/`,
   and its ruling, `uv run harness ruling query "select form, lang, note from language where
-  book = 'chukchi' and note like '%Tungus%'" --root jesup/bogoras-chukchi`, or `where form =
+  book = 'chukchi' and note like '%Tungus%'" --root jesup/bogoras-chukchee`, or `where form =
   '{key}'` for one form. Where it answers, say so in
   the note, its word as `{chukchi:key}`.
 - **The gloss is Russian, as printed**: `ӈа́рђынен «вселенная»` gives `вселенная`,

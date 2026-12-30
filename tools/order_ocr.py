@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Write each `gt/ocr/` page's reading order into the file, once.
 
-    uv run python tools/order_ocr.py --root jesup/bogoras-chukchi            # report
-    uv run python tools/order_ocr.py --root jesup/bogoras-chukchi --commit   # write
+    uv run python tools/order_ocr.py --root jesup/bogoras-chukchee            # report
+    uv run python tools/order_ocr.py --root jesup/bogoras-chukchee --commit   # write
 
 `lines.page_lines` used to derive every page's order on every read: row banding by
 geometry, then the column rulings (`gt/zones/_columns.json`), then the line moves

@@ -112,7 +112,7 @@ def test_every_pair_carries_its_attestation(tmp_path):
 
 
 def test_a_text_without_a_table_has_no_counterparts():
-    assert cp.table(MATERIALS.parent / "bogoras-chukchi") is None
+    assert cp.table(MATERIALS.parent / "bogoras-chukchee") is None
 
 
 def test_what_a_reader_was_shown_is_the_verbs_record(tmp_path):

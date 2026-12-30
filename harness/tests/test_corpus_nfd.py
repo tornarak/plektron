@@ -21,7 +21,7 @@ import pytest
 from harness.normalize import scan, scoped_files
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 
 @pytest.fixture(scope="module")

@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 WORKSPACE = PROJECT.parent
 SKILL = REPO / ".claude" / "skills" / "train-zones" / "SKILL.md"
 MANIFEST = WORKSPACE / "models" / "zones-seg" / "zones-seg.json"

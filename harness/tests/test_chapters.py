@@ -364,7 +364,7 @@ def test_every_heading_in_the_contents_slugs_to_a_safe_address():
     from pathlib import Path
 
     from harness import addresses
-    toc = Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchi" / "edition" / "toc.json"
+    toc = Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchee" / "edition" / "toc.json"
     titles = [e.get("title") or "" for e in json.loads(toc.read_text("utf-8"))["entries"]]
     assert titles and all(addresses.is_safe(chapters.slugify(t)) for t in titles)
 

@@ -15,7 +15,7 @@ import pytest
 from harness import edition_ui, entities, geo
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-PROJECT = ROOT / "jesup" / "bogoras-chukchi"
+PROJECT = ROOT / "jesup" / "bogoras-chukchee"
 WORKSPACE = PROJECT.parent
 built = pytest.mark.skipif(
     not (WORKSPACE / "edition" / "geo" / "index.json").exists(),

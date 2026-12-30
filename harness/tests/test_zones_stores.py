@@ -37,7 +37,7 @@ JS = "".join((Path(__file__).parent.parent / "web" / "static" / "js" / f"{n}.js"
              .read_text(encoding="utf-8") for n in ("boxes", "zones"))
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 # The shipped config: `min_zone_h_px` is what separates a zone from a sliver.
 CFG = zc.load_config(PROJECT)

@@ -66,7 +66,7 @@ A field that holds nothing but a form (`form`, `word`) takes the bare key, brace
 
 ### Task 0: The baseline
 
-- [ ] **Step 1:** `uv run harness tei generate --all --root jesup/bogoras-chukchi` and the same for `jesup/bogoras-materials`, at once.
+- [ ] **Step 1:** `uv run harness tei generate --all --root jesup/bogoras-chukchee` and the same for `jesup/bogoras-materials`, at once.
 - [ ] **Step 2:** `find jesup/*/tei -name '*.xml' | sort | xargs sha256sum > "$SCRATCH/tei-before.sha256"`, where `$SCRATCH` is the session's scratch folder, and note the line count. Every later comparison uses this file.
 
 ### Task 1: The stage table

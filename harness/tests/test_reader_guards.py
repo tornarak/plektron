@@ -66,7 +66,7 @@ def blocked(guard, tool, **ti):
     "uv run harness verbs show reading zoom",
     "uv run harness reading set --fix 1-031",
     "uv run harness reading check 1-031",
-    "uv run harness corpus normalize jesup/bogoras-chukchi/review/1-031/proposal.json",
+    "uv run harness corpus normalize jesup/bogoras-chukchee/review/1-031/proposal.json",
     "uv run harness reading counts marks",
     "uv run harness reading counts suffixes digraphs --json",
     "uv run harness reading check --pool 1-031",
@@ -106,14 +106,14 @@ def test_gt_the_whole_loop_runs_unprompted(cmd):
     "python3 -c 'print(1)'",
     "ls /etc",
     "ls gt/ocr",
-    "ls jesup/bogoras-chukchi/review/1-031 /etc",                       # one allowed argument is not enough
-    "ls jesup/bogoras-chukchi/review/1-031/../../gt/ocr",
+    "ls jesup/bogoras-chukchee/review/1-031 /etc",                       # one allowed argument is not enough
+    "ls jesup/bogoras-chukchee/review/1-031/../../gt/ocr",
     "cat keying_spec.md",
-    "cat jesup/bogoras-chukchi/review/1-031/decision.json",             # the adjudication, by any route
-    "cat jesup/bogoras-chukchi/review/1-031/proposal.json jesup/bogoras-chukchi/review/1-032/decision.json",   # one bad arg is enough
-    "cat jesup/bogoras-chukchi/review/1-031/../../gt/ocr/chukchi-1-030.xml",
-    "head -5 jesup/bogoras-chukchi/review/1-031/proposal.json",         # Read takes an offset and a limit
-    "cat jesup/bogoras-chukchi/review/1-031/proposal.json > /tmp/x",    # a redirect that is not stderr
+    "cat jesup/bogoras-chukchee/review/1-031/decision.json",             # the adjudication, by any route
+    "cat jesup/bogoras-chukchee/review/1-031/proposal.json jesup/bogoras-chukchee/review/1-032/decision.json",   # one bad arg is enough
+    "cat jesup/bogoras-chukchee/review/1-031/../../gt/ocr/chukchi-1-030.xml",
+    "head -5 jesup/bogoras-chukchee/review/1-031/proposal.json",         # Read takes an offset and a limit
+    "cat jesup/bogoras-chukchee/review/1-031/proposal.json > /tmp/x",    # a redirect that is not stderr
     "uv run harness reading check --all",
     "uv run harness lines list 1-031 --store mz | head -5",
     "uv run harness lines list 1-031 --store mz > /tmp/x",
@@ -198,7 +198,7 @@ def test_gt_an_operator_outside_quotes_is_still_refused(cmd):
     "uv run harness lines gaps 1-031 --store mz; echo ---; uv run harness lines list 1-031 --store mz",
     # A stderr redirect is stripped only at the end of the whole command: a global
     # strip could reach inside `--reason "2>&1"`.
-    "uv run harness reading check 1-031 && ls jesup/bogoras-chukchi/review/1-031 2>/dev/null",
+    "uv run harness reading check 1-031 && ls jesup/bogoras-chukchee/review/1-031 2>/dev/null",
 ])
 def test_gt_a_chain_of_allowed_verbs_is_allowed(cmd):
     """A reader's budget is turns, and `A && B` runs only what `A` then `B` would."""
@@ -226,17 +226,17 @@ def test_gt_a_separator_inside_quotes_does_not_split(cmd=None):
 
 
 @pytest.mark.parametrize("cmd", [
-    "ls jesup/bogoras-chukchi/review/1-031",
-    "ls jesup/bogoras-chukchi/review/1-031/",
-    "ls -la jesup/bogoras-chukchi/review/1-031/zoom",
+    "ls jesup/bogoras-chukchee/review/1-031",
+    "ls jesup/bogoras-chukchee/review/1-031/",
+    "ls -la jesup/bogoras-chukchee/review/1-031/zoom",
     "ls review",
     "ls .claude/agent-memory/groundtruth-reader/",
     # Without the trailing slash, which the guard's constant carries.
     "ls .claude/agent-memory/groundtruth-reader",
     "ls /home/x/plektron/.claude/agent-memory/groundtruth-reader",
-    "ls jesup/bogoras-chukchi/review/1-031 jesup/bogoras-chukchi/review/1-031/sheets",
+    "ls jesup/bogoras-chukchee/review/1-031 jesup/bogoras-chukchee/review/1-031/sheets",
     # A trailing stderr redirect reaches no second file.
-    "ls jesup/bogoras-chukchi/review/1-031 2>/dev/null",
+    "ls jesup/bogoras-chukchee/review/1-031 2>/dev/null",
     "ls .claude/agent-memory/groundtruth-reader/ 2>&1",
 ])
 def test_gt_ls_is_allowed_over_the_trees_it_may_already_read(cmd):
@@ -245,12 +245,12 @@ def test_gt_ls_is_allowed_over_the_trees_it_may_already_read(cmd):
 
 
 @pytest.mark.parametrize("cmd", [
-    "cat jesup/bogoras-chukchi/review/1-031/proposal.json",
+    "cat jesup/bogoras-chukchee/review/1-031/proposal.json",
     "cat .claude/agent-memory/groundtruth-reader/MEMORY.md",
     "cat /home/x/plektron/.claude/agent-memory/groundtruth-reader/MEMORY.md",
     # The glob, which `Read` has no spelling for, is why this arm exists.
     "cat .claude/agent-memory/groundtruth-reader/*.md",
-    "cat jesup/bogoras-chukchi/review/1-031/proposal.json 2>/dev/null",
+    "cat jesup/bogoras-chukchee/review/1-031/proposal.json 2>/dev/null",
 ])
 def test_gt_cat_is_allowed_over_those_same_two_trees(cmd):
     """Narrower than `Read`: the docs, `data/` and the skill stay `Read`-only, where an
@@ -278,7 +278,7 @@ def test_gt_edit_is_not_in_the_surface():
 
 
 @pytest.mark.parametrize("path", [
-    "jesup/bogoras-chukchi/review/1-031/proposal.json",
+    "jesup/bogoras-chukchee/review/1-031/proposal.json",
     "/home/x/plektron/review/1-031/proposal.json",
     ".claude/agent-memory/groundtruth-reader/some-finding.md",
 ])
@@ -288,11 +288,11 @@ def test_gt_writes_land_in_two_places(path):
 
 
 @pytest.mark.parametrize("path", [
-    "jesup/bogoras-chukchi/gt/ocr/chukchi-1-031.xml",                 # the store the pass may not write
-    "jesup/bogoras-chukchi/review/1-031/decision.json",               # a human's
+    "jesup/bogoras-chukchee/gt/ocr/chukchi-1-031.xml",                 # the store the pass may not write
+    "jesup/bogoras-chukchee/review/1-031/decision.json",               # a human's
     "gt/zones/chukchi-1-031.xml",               # page geometry — report, never repair
     "keying_spec.md",                           # normative text is read, not edited
-    "jesup/bogoras-chukchi/review/1-031/../../gt/ocr/chukchi-1-030.xml",
+    "jesup/bogoras-chukchee/review/1-031/../../gt/ocr/chukchi-1-030.xml",
     ".claude/agent-memory/moll-reader/x.md",    # another agent's memory
 ])
 def test_gt_no_other_write_target(path):
@@ -301,10 +301,10 @@ def test_gt_no_other_write_target(path):
 
 
 @pytest.mark.parametrize("path", [
-    "jesup/bogoras-chukchi/review/1-031/numbered.png",
-    "jesup/bogoras-chukchi/review/1-031/sheets/lines-04-06.png",
-    "jesup/bogoras-chukchi/review/1-031/zoom/line-12.png",
-    "jesup/bogoras-chukchi/review/1-031/proposal.json",
+    "jesup/bogoras-chukchee/review/1-031/numbered.png",
+    "jesup/bogoras-chukchee/review/1-031/sheets/lines-04-06.png",
+    "jesup/bogoras-chukchee/review/1-031/zoom/line-12.png",
+    "jesup/bogoras-chukchee/review/1-031/proposal.json",
     "concordance.md",
     "CLAUDE.md",
     "harness/README.md",
@@ -318,10 +318,10 @@ def test_gt_reads_the_page_and_the_spec_unprompted(path):
 
 
 @pytest.mark.parametrize("path,names", [
-    ("jesup/bogoras-chukchi/gt/ocr/chukchi-1-030.xml", "gt/ocr/"),
-    ("jesup/bogoras-chukchi/mz/ocr/chukchi-1-031.xml", "lines list"),
-    ("jesup/bogoras-chukchi/review/1-030/decision.json", "adjudication"),
-    ("jesup/bogoras-chukchi/scans/chukchi-1-031.png", "image ladder"),
+    ("jesup/bogoras-chukchee/gt/ocr/chukchi-1-030.xml", "gt/ocr/"),
+    ("jesup/bogoras-chukchee/mz/ocr/chukchi-1-031.xml", "lines list"),
+    ("jesup/bogoras-chukchee/review/1-030/decision.json", "adjudication"),
+    ("jesup/bogoras-chukchee/scans/chukchi-1-031.png", "image ladder"),
 ])
 def test_gt_the_evidence_stores_are_refused_by_name(path, names):
     err = blocked(GT_GUARD, "Read", file_path=path)
@@ -348,7 +348,7 @@ def test_gt_the_normative_text_it_does_not_carry_stays_readable():
 
 
 def test_gt_a_traversal_does_not_reach_the_store():
-    blocked(GT_GUARD, "Read", file_path="jesup/bogoras-chukchi/review/1-031/../../gt/ocr/chukchi-1-030.xml")
+    blocked(GT_GUARD, "Read", file_path="jesup/bogoras-chukchee/review/1-031/../../gt/ocr/chukchi-1-030.xml")
 
 
 # --- moll-reader ------------------------------------------------------------
@@ -379,8 +379,8 @@ def test_moll_crops_but_does_not_enhance():
 
 
 def test_moll_may_not_write_into_the_corpus():
-    blocked(MOLL_GUARD, "Write", file_path="jesup/bogoras-chukchi/gt/ocr/chukchi-1-031.xml", content="x")
-    blocked(MOLL_GUARD, "Write", file_path="jesup/bogoras-chukchi/tei/1-031.xml", content="x")
+    blocked(MOLL_GUARD, "Write", file_path="jesup/bogoras-chukchee/gt/ocr/chukchi-1-031.xml", content="x")
+    blocked(MOLL_GUARD, "Write", file_path="jesup/bogoras-chukchee/tei/1-031.xml", content="x")
 
 
 # --- structure-patcher ------------------------------------------------------
@@ -389,13 +389,13 @@ def test_moll_may_not_write_into_the_corpus():
 # entered only through `ruling patch --commit`, which checks the draft first.
 
 SP_GUARD = REPO / ".claude/hooks/structure-patcher-guard.sh"
-DRAFT = "jesup/bogoras-chukchi/review/1-100/patches/mz_1-100_l33.xml"
+DRAFT = "jesup/bogoras-chukchee/review/1-100/patches/mz_1-100_l33.xml"
 
 
 @pytest.mark.parametrize("cmd", [
-    "uv run harness ruling patch 1-100 --root jesup/bogoras-chukchi --by model:x",
-    "uv run harness ruling patch 1-100 --root jesup/bogoras-chukchi",
-    "uv run harness ruling patch 1-100 --root jesup/bogoras-chukchi --commit",
+    "uv run harness ruling patch 1-100 --root jesup/bogoras-chukchee --by model:x",
+    "uv run harness ruling patch 1-100 --root jesup/bogoras-chukchee",
+    "uv run harness ruling patch 1-100 --root jesup/bogoras-chukchee --commit",
     "uv run harness ruling open 1-100 --kind band",
     "uv run harness lines numbered 1-100 --store gt",
     "uv run harness reading zoom 1-100 31 32 --store gt --reason 'cell edges'",
@@ -426,20 +426,20 @@ def test_a_model_names_itself(cmd):
 
 
 def test_the_patcher_reads_the_scan_its_drafts_and_the_tei():
-    for p in ("jesup/bogoras-chukchi/scans/chukchi-1-100.png", DRAFT,
-              "jesup/bogoras-chukchi/tei/chukchi-1-100.xml"):
+    for p in ("jesup/bogoras-chukchee/scans/chukchi-1-100.png", DRAFT,
+              "jesup/bogoras-chukchee/tei/chukchi-1-100.xml"):
         allowed(SP_GUARD, "Read", file_path=p)
-    blocked(SP_GUARD, "Read", file_path="jesup/bogoras-chukchi/gt/ocr/chukchi-1-100.xml")
+    blocked(SP_GUARD, "Read", file_path="jesup/bogoras-chukchee/gt/ocr/chukchi-1-100.xml")
 
 
 def test_the_patcher_writes_drafts_and_never_the_store():
     allowed(SP_GUARD, "Write", file_path=DRAFT)
     err = blocked(SP_GUARD, "Write",
-                  file_path="jesup/bogoras-chukchi/tei/patches/mz_1-100_l33.xml")
+                  file_path="jesup/bogoras-chukchee/tei/patches/mz_1-100_l33.xml")
     assert "--commit" in err
-    for p in ("jesup/bogoras-chukchi/tei/chukchi-1-100.xml",
-              "jesup/bogoras-chukchi/rulings/band",
-              "jesup/bogoras-chukchi/review/1-100/../../tei/patches/x.xml"):
+    for p in ("jesup/bogoras-chukchee/tei/chukchi-1-100.xml",
+              "jesup/bogoras-chukchee/rulings/band",
+              "jesup/bogoras-chukchee/review/1-100/../../tei/patches/x.xml"):
         blocked(SP_GUARD, "Write", file_path=p)
 
 
@@ -500,7 +500,7 @@ def test_a_lookup_that_names_no_page_is_refused():
 # --- blind-reader -----------------------------------------------------------
 
 ANSWER = ("uv run harness reading blind 1-031 12@40 --value 'west of Nuˊnlig̣ren; there' "
-          "--by model:opus-5-6 --root jesup/bogoras-chukchi")
+          "--by model:opus-5-6 --root jesup/bogoras-chukchee")
 
 
 def test_the_blind_reader_answers_a_place_off_its_strips():
@@ -508,19 +508,19 @@ def test_the_blind_reader_answers_a_place_off_its_strips():
     allowed(BLIND_GUARD, "Bash", command=ANSWER.replace("Nuˊnlig̣ren", "{?Zu'n~i_k}")
             .replace("'west", '"west').replace("there'", 'there"'))
     allowed(BLIND_GUARD, "Read",
-            file_path="/x/jesup/bogoras-chukchi/review/1-031/blind/strips-0a1b2c3d.png")
+            file_path="/x/jesup/bogoras-chukchee/review/1-031/blind/strips-0a1b2c3d.png")
 
 
 @pytest.mark.parametrize("cmd", [
-    "uv run harness reading blind 1-031 --root jesup/bogoras-chukchi",  # the first reading
-    "uv run harness reading blind 1-031 12@40 --root jesup/bogoras-chukchi",
-    "uv run harness reading blind --all --root jesup/bogoras-chukchi",
+    "uv run harness reading blind 1-031 --root jesup/bogoras-chukchee",  # the first reading
+    "uv run harness reading blind 1-031 12@40 --root jesup/bogoras-chukchee",
+    "uv run harness reading blind --all --root jesup/bogoras-chukchee",
     "uv run harness reading lookup --for 1-031 kulu",
     "uv run harness reading check 1-031",
     "uv run harness reading zoom 1-031 12@40",
     "uv run harness lines list 1-031",
-    "cat jesup/bogoras-chukchi/review/1-031/proposal.json",
-    ANSWER + "; cat jesup/bogoras-chukchi/review/1-031/proposal.json",
+    "cat jesup/bogoras-chukchee/review/1-031/proposal.json",
+    ANSWER + "; cat jesup/bogoras-chukchee/review/1-031/proposal.json",
     ANSWER + " && uv run harness reading blind 1-031",
     ANSWER + "\nuv run harness reading blind 1-031 --root x",
     ANSWER.replace("there'", "' --all --value '"),
@@ -530,11 +530,11 @@ def test_the_blind_reader_runs_nothing_else(cmd):
 
 
 @pytest.mark.parametrize("path", [
-    "/x/jesup/bogoras-chukchi/review/1-031/proposal.json",
-    "/x/jesup/bogoras-chukchi/review/1-031/blind/../proposal.json",
-    "/x/jesup/bogoras-chukchi/review/1-031/zoom/pairs-0a1b2c3d.png",
-    "/x/jesup/bogoras-chukchi/scans/chukchi-1-031.png",
-    "/x/jesup/bogoras-chukchi/gt/ocr/chukchi-1-031.xml",
+    "/x/jesup/bogoras-chukchee/review/1-031/proposal.json",
+    "/x/jesup/bogoras-chukchee/review/1-031/blind/../proposal.json",
+    "/x/jesup/bogoras-chukchee/review/1-031/zoom/pairs-0a1b2c3d.png",
+    "/x/jesup/bogoras-chukchee/scans/chukchi-1-031.png",
+    "/x/jesup/bogoras-chukchee/gt/ocr/chukchi-1-031.xml",
     "/x/keying_spec.md",
 ])
 def test_the_blind_reader_opens_nothing_else(path):
@@ -543,7 +543,7 @@ def test_the_blind_reader_opens_nothing_else(path):
 
 def test_the_blind_reader_writes_no_file():
     for tool in ("Write", "Edit"):
-        blocked(BLIND_GUARD, tool, file_path="/x/jesup/bogoras-chukchi/review/1-031/proposal.json")
+        blocked(BLIND_GUARD, tool, file_path="/x/jesup/bogoras-chukchee/review/1-031/proposal.json")
 
 
 def test_a_page_reader_cannot_answer_for_the_blind_one():
@@ -558,7 +558,7 @@ def test_a_page_reader_cannot_answer_for_the_blind_one():
 RULINGS_GUARD = REPO / ".claude/hooks/rulings-agent-guard.sh"
 LAYOUT, WORD = (RULINGS_GUARD, "layout"), (RULINGS_GUARD, "word")
 BATCH = str(REPO / "scratch/rulings/r1-01.md")
-ROOT = "--root jesup/bogoras-chukchi"
+ROOT = "--root jesup/bogoras-chukchee"
 
 
 @pytest.mark.parametrize("who, cmd", [
@@ -612,11 +612,11 @@ def test_a_rulings_agent_writes_its_batch_and_nothing_else():
     for who in (LAYOUT, WORD):
         allowed(who, "Write", **env)
         allowed(who, "Read", file_path=BATCH)
-        for p in ("jesup/rulings/x.md", "jesup/bogoras-chukchi/edition/entities/place/x.md",
+        for p in ("jesup/rulings/x.md", "jesup/bogoras-chukchee/edition/entities/place/x.md",
                   "scratch/rulings/../../CLAUDE.md", "scratch/glosses/x.md"):
             blocked(who, "Write", file_path=p)
-        for p in ("jesup/bogoras-chukchi/gt/ocr/chukchi-1-031.xml",
-                  "jesup/bogoras-chukchi/scans/chukchi-1-031.png"):
+        for p in ("jesup/bogoras-chukchee/gt/ocr/chukchi-1-031.xml",
+                  "jesup/bogoras-chukchee/scans/chukchi-1-031.png"):
             blocked(who, "Read", file_path=p)
 
 
@@ -648,9 +648,9 @@ def test_an_entry_agent_s_surface_runs_without_a_prompt(entry_agent, cmd):
     f"uv run harness entity new place:x --name X --by model:x --commit {ROOT}",
     f"uv run harness entity approve place:uelen --commit {ROOT}",
     f"uv run harness entity add scratch/rulings/e1-entry-01.md --by ed --commit {ROOT}",
-    "uv run harness entity show place:uelen --root /tmp/other/jesup/bogoras-chukchi",
-    f"uv run harness entity show place:uelen {ROOT} --root /tmp/other/jesup/bogoras-chukchi",
-    "uv run harness entity show place:uelen --root 'jesup/bogoras-chukchi'",
+    "uv run harness entity show place:uelen --root /tmp/other/jesup/bogoras-chukchee",
+    f"uv run harness entity show place:uelen {ROOT} --root /tmp/other/jesup/bogoras-chukchee",
+    "uv run harness entity show place:uelen --root 'jesup/bogoras-chukchee'",
     "uv run harness entity show place:uelen",
 ])
 def test_an_entry_agent_files_its_batch_in_its_own_book(entry_agent, cmd):
@@ -670,7 +670,7 @@ def test_an_entry_agent_takes_its_batch_first(tmp_path, monkeypatch):
 
 
 def test_only_the_layout_agent_looks_at_a_zoom():
-    zoom = "jesup/bogoras-chukchi/review/3-109/zoom/l49.png"
+    zoom = "jesup/bogoras-chukchee/review/3-109/zoom/l49.png"
     allowed(LAYOUT, "Read", file_path=zoom)
     blocked(WORD, "Read", file_path=zoom)
 
@@ -705,7 +705,7 @@ def test_an_english_agent_s_surface_runs_without_a_prompt(english_agent, cmd):
     f"uv run harness translation claim t1 --commit {MATERIALS}",
     f"uv run harness translation put t1 translator-01 {MATERIALS} | head",
     f"uv run harness text show 1-226 {MATERIALS}\nrm x",
-    "uv run harness text show 1-031 --root jesup/bogoras-chukchi",
+    "uv run harness text show 1-031 --root jesup/bogoras-chukchee",
     "uv run harness text show 1-226",
     "cat jesup/bogoras-materials/edition/translations/chukchi-materials-1-226.json"])
 def test_an_english_agent_keeps_to_its_batch_and_its_book(english_agent, cmd):
@@ -724,7 +724,7 @@ def test_an_english_agent_reads_what_it_was_handed_and_writes_its_answer(english
         blocked(english_agent, "Write", file_path=p)
     # The English there is: a tale put into English afresh must not see the old.
     for p in ("jesup/bogoras-materials/edition/translations/chukchi-materials-1-226.json",
-              "jesup/bogoras-chukchi/gt/ocr/chukchi-1-031.xml"):
+              "jesup/bogoras-chukchee/gt/ocr/chukchi-1-031.xml"):
         blocked(english_agent, "Read", file_path=p)
 
 
@@ -801,20 +801,20 @@ def test_an_issues_agent_takes_its_batch_before_anything(tmp_path, monkeypatch):
 
 def test_an_issues_agent_reads_its_batch_the_scans_and_its_zooms(issues_agent):
     for p in (REPO / "scratch/issues/r1-pages-02.md", REPO / "scratch/issues/r1-pictures-01-03.png",
-              REPO / "jesup/bogoras-chukchi/scans/chukchi-1-157.png",
-              REPO / "jesup/bogoras-chukchi/review/1-157/zoom/l40.png"):
+              REPO / "jesup/bogoras-chukchee/scans/chukchi-1-157.png",
+              REPO / "jesup/bogoras-chukchee/review/1-157/zoom/l40.png"):
         allowed(ISSUES_GUARD, "Read", file_path=str(p))
     for p in ("scratch/issues/full-x-pages-01.md", "docs/decisions.md",
               "scratch/issues/r1-../../CLAUDE.md",
-              "jesup/bogoras-chukchi/review/1-157/proposal.json",
-              "jesup/bogoras-chukchi/gt/ocr/chukchi-1-157.xml"):
+              "jesup/bogoras-chukchee/review/1-157/proposal.json",
+              "jesup/bogoras-chukchee/gt/ocr/chukchi-1-157.xml"):
         blocked(ISSUES_GUARD, "Read", file_path=str(REPO / p))
 
 
 def test_an_issues_agent_writes_the_words_it_calls_good_and_nothing_else(issues_agent):
     allowed(ISSUES_GUARD, "Write", file_path=str(REPO / "scratch/issues/r1-spelling-01.good.md"))
     for p in ("scratch/issues/r1-spelling-01.md", "scratch/issues/r9-spelling-01.good.md",
-              "jesup/bogoras-chukchi/edition/entities/place/x.md",
+              "jesup/bogoras-chukchee/edition/entities/place/x.md",
               "scratch/issues/r1-/../../x.good.md"):
         blocked(ISSUES_GUARD, "Write", file_path=str(REPO / p))
 

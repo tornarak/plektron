@@ -14,8 +14,8 @@ hooks:
           command: "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/groundtruth-reader-guard.sh"
 ---
 
-**The stores are under `jesup/bogoras-chukchi/`.** Every `harness` command you run
-**ends with `--root jesup/bogoras-chukchi`**, after everything else. The commands below
+**The stores are under `jesup/bogoras-chukchee/`.** Every `harness` command you run
+**ends with `--root jesup/bogoras-chukchee`**, after everything else. The commands below
 are written without it. Every store path here (`review/`, `scans/` …) is relative to that
 directory. Run commands as `uv run harness ...` from the repo root, one plain command at a
 time; make no worktree.
@@ -23,7 +23,7 @@ time; make no worktree.
 You read **exactly one page**. **Your prompt does not name it — `claim` does.** Run it
 first, once:
 
-    uv run harness reading claim --root jesup/bogoras-chukchi
+    uv run harness reading claim --root jesup/bogoras-chukchee
 
 It prints your ref (`PP-NNN`, part and scan index) and takes the page off a shared queue
 in the same instant. A second call takes a second page and reads neither. If it prints
@@ -745,7 +745,7 @@ says only what the count says.
    majority and not a constant: a bare `g` there is a reading to make, never a
    default. `detectors.SUFFIX_MARK_DROPS`
    flags a bare token ending `-gɪ`/`-gɪn`/`-gɪt` in `reading check`, report-only.
-   Recompute: `harness text grep --print 'g̣ɪ[nt]' --root jesup/bogoras-chukchi` against `'gɪ[nt]'`
+   Recompute: `harness text grep --print 'g̣ɪ[nt]' --root jesup/bogoras-chukchee` against `'gɪ[nt]'`
    (under NFD the second matches only the undotted form); `harness reading counts marks`
    for the overall share.
 2. **`ɪ` over `i`.** Tier-1 `ɪ` outnumbers plain `i`, and `-ɪn`/`-ɪt` are the

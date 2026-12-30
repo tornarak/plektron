@@ -19,7 +19,7 @@ from harness.epub import xhtml
 from harness.ns import TEI_NS, XML_ID
 
 REPO = Path(__file__).resolve().parents[2]
-BOOKS = ("bogoras-chukchi", "bogoras-materials")
+BOOKS = ("bogoras-chukchee", "bogoras-materials")
 T = f"{{{TEI_NS}}}"
 OPS = "{http://www.idpf.org/2007/ops}type"
 NS = {"t": TEI_NS, "h": "http://www.w3.org/1999/xhtml"}

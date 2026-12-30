@@ -15,7 +15,7 @@ from pathlib import Path
 from harness.layout import BARE_REF_RE
 
 REPO = Path(__file__).resolve().parent.parent
-TEXT = REPO / "jesup" / "bogoras-chukchi"
+TEXT = REPO / "jesup" / "bogoras-chukchee"
 STORE = REPO / "jesup" / "edition" / "entities"
 
 

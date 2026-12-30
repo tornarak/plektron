@@ -41,7 +41,7 @@ JS = "".join((Path(__file__).parent.parent / "web" / "static" / "js" / f"{n}.js"
              .read_text(encoding="utf-8") for n in ("boxes", "zones"))
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 # The synthetic page's ink, and the column the anchor derives from it.
 INK0, INK1 = 739, 2489

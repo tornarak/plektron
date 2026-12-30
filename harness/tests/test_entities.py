@@ -11,7 +11,7 @@ from harness import entities as E
 from harness.entity_file import EntryFile, approve_text
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 
 def entry(root: Path, ident: str, *, review: str = "ed",

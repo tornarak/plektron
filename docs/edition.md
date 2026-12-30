@@ -49,7 +49,7 @@ must not live only in its directory name**. In TEI it is a private-URI prefix, o
 
 **An identity is not an address.** The view serves `person:jochelson` at
 `/edition/entity/person/jochelson`, and `/edition/entity/person` is that class's page (`/edition`
-stands in this document for a book's own address, `/jesup/bogoras-chukchi`: `harness/web/shelf.py`): a colon
+stands in this document for a book's own address, `/jesup/bogoras-chukchee`: `harness/web/shelf.py`): a colon
 is unusable in a file name on NTFS and in an EPUB, and a relative `href="person:x"` is read as
 a URI scheme. Every address is lowercase `[a-z0-9._/-]` and is written by
 `harness/addresses.py` alone; templates call it, and scripts read it off the page or out of
@@ -1538,7 +1538,7 @@ build leaves out, and a build with issues open is the same bytes as one with non
 ### The static build is the served output, written down
 
 `harness edition build OUT` writes the reading view as files a static host can
-serve under `/jesup/bogoras-chukchi`, the prefix its folders give it (`--base`
+serve under `/jesup/bogoras-chukchee`, the prefix its folders give it (`--base`
 overrides). `OUT` is that prefix's directory, so two texts can sit side by side (`harness/web/build.py`; flags in `VERBS.md`). **There is
 no second renderer.** The build mounts the same router `edition serve` does,
 asks it for each page through a `TestClient`, and writes the bytes it gets.

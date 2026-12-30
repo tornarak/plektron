@@ -47,7 +47,7 @@ CONSTRUCTS = [
 @pytest.fixture(scope="module")
 def real_root() -> Path:
     """The repo itself — the committed schema is the artifact under test."""
-    root = Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchi"
+    root = Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchee"
     if not (root.parent.parent / "data" / "tei_all.rng").exists():
         pytest.skip("committed schema absent")
     return root

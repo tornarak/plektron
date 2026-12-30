@@ -15,7 +15,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 WS = REPO / "jesup"
-P = WS / "bogoras-chukchi"
+P = WS / "bogoras-chukchee"
 STORES = ("edition/entities", "edition/geo", "edition/entity-images.json")
 MOVES = {"bogoras-seg": "zones-seg", "bogoras-fig": "fig-seg", "bogoras-ocr": "text-rec"}
 

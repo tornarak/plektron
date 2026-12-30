@@ -19,7 +19,7 @@ from harness import zones as zn
 from harness import zones_config as zc
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 # The synthetic page's ink runs here, so the anchor has something real to measure.
 # Corrected by the config's calibration pads, it yields the column below.

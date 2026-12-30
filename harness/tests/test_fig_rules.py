@@ -15,7 +15,7 @@ from harness import figures as F
 from harness import zones_config as zc
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 CFG = zc.load_config(PROJECT)
 
 G, D = F.GRAPHIC, F.FIGDESC

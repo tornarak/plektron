@@ -1,6 +1,6 @@
 # More than one text
 
-The workspace `jesup/` holds two texts now: *The Chukchee* (`bogoras-chukchi/`,
+The workspace `jesup/` holds two texts now: *The Chukchee* (`bogoras-chukchee/`,
 stem `chukchi`) and Bogoras's 1900 Kolyma *Materials* (`bogoras-materials/`, stem
 `chukchi-materials`). The plumbing that composes a text over its workspace —
 `layout.shared`, per-text ratification, stem-qualified citations, `site build` —

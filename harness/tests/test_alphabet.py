@@ -15,7 +15,7 @@ import pytest
 from harness import alphabet
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 
 def n(x):

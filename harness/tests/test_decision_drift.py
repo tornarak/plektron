@@ -19,7 +19,7 @@ from harness.paths import page_refs_under
 from harness.review import decision_drift, sync_decisions
 
 REPO = Path(__file__).resolve().parent.parent.parent
-TEXTS = [REPO / "jesup" / t for t in ("bogoras-chukchi", "bogoras-materials")]
+TEXTS = [REPO / "jesup" / t for t in ("bogoras-chukchee", "bogoras-materials")]
 NS = "http://www.loc.gov/standards/alto/ns-v4#"
 REF = "1-048"
 

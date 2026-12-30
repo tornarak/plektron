@@ -63,7 +63,7 @@ def test_named_nothing_outside_any_text_refuses_and_names_what_exists(
     bare.mkdir()
     (tmp_path / "project.json").unlink()
     monkeypatch.chdir(bare)
-    with pytest.raises(ProjectError, match="jesup/bogoras-chukchi"):
+    with pytest.raises(ProjectError, match="jesup/bogoras-chukchee"):
         project_root(None)
 
 
@@ -82,7 +82,7 @@ def test_the_cli_exits_2_outside_a_text_and_the_repo_groups_still_answer(capsys)
         assert "not inside a text" in capsys.readouterr().err
         assert cli.main(["verbs", "show", "tei generate"]) == 0
     finally:
-        os.chdir(repo_root() / "jesup" / "bogoras-chukchi")
+        os.chdir(repo_root() / "jesup" / "bogoras-chukchee")
 
 
 def test_verbs_reads_the_harness_reference_whatever_root_names(capsys):

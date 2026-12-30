@@ -21,7 +21,7 @@ from harness.tei_book import LISTS as _LISTS
 from harness.tests.test_generate import ruled
 
 REPO = Path(__file__).resolve().parents[2]
-BOOKS = ("bogoras-chukchi", "bogoras-materials")
+BOOKS = ("bogoras-chukchee", "bogoras-materials")
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 NS = {"t": TEI_NS}
@@ -746,7 +746,7 @@ def test_a_place_the_atlas_draws_has_its_map_and_one_it_does_not_has_none(
 
 def test_a_map_that_would_show_no_land_or_land_as_sea_is_left_out_of_a_book():
     from harness import entities
-    root = REPO / "jesup" / "bogoras-chukchi"
+    root = REPO / "jesup" / "bogoras-chukchee"
     store = entities.load(root)
     shows = lambda i: tei_book.map_shows(i, store, root)
     assert all(map(shows, ("land:chukotka", "river:anadyr", "place:uelen", "people:koryak",
@@ -762,7 +762,7 @@ def test_a_map_that_would_show_no_land_or_land_as_sea_is_left_out_of_a_book():
 def test_the_maps_the_book_names_are_the_ones_the_atlas_draws():
     from harness import entities
     from harness.web import stores
-    root = REPO / "jesup" / "bogoras-chukchi"
+    root = REPO / "jesup" / "bogoras-chukchee"
     store = entities.load(root)
     assert {i for i in store if tei_book.on_the_map(i, store, root)} == set(
         stores.map_svgs(root))

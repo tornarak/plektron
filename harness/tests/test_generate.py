@@ -20,7 +20,7 @@ ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
 
 #: The real repo, for the committed schema `data/tei_all.rng`.
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 # The real store's pixel scale. Bands share one x range, and are taller than
 # `min_zone_h_px` (30) so none is consolidated away.
@@ -1174,7 +1174,7 @@ def test_a_figure_locant_is_not_a_footnote_marker():
     ref = '<ref type="figure" n="155" resp="#mz">155</ref>'
     body = [f'      <p>They are long, thin tubes¹ (Fig. {ref}, d², '
             f'e¹), inside of which the needles sit; figured by Nelson.²</p>']
-    pats = patterns_of("bogoras-chukchi")
+    pats = patterns_of("bogoras-chukchee")
     assert gen._marker_sites(body, "¹", pats) == [(0, body[0].index("¹") + 1)], \
         "tubes¹ is the only ¹ that is not a locant"
     assert len(gen._marker_sites(body, "²", pats)) == 1, \
@@ -1186,7 +1186,7 @@ def test_a_locant_run_is_bounded_by_the_reference_that_produced_it():
     `\\b`."""
     ref = '<ref type="figure" n="53" resp="#mz">53</ref>'
     spans = gen._locant_spans(f'(Fig. {ref}, a, a narwhal) and a note¹',
-                              patterns_of("bogoras-chukchi"))
+                              patterns_of("bogoras-chukchee"))
     assert len(spans) == 1
     a, b = spans[0]
     assert f'(Fig. {ref}, a, a narwhal) and a note¹'[a:b] == ", a, a"

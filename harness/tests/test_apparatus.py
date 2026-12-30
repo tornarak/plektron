@@ -217,7 +217,7 @@ def test_an_unwitnessed_folio_is_contained_by_nothing():
 def test_toc_containing_reads_the_real_store():
     """The fold rests on `edition/toc.json` being ordered, with `page_start`
     monotonic."""
-    toc = state.load_toc(Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchi")
+    toc = state.load_toc(Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchee")
     assert len(toc) > 300, "the real store, not a fixture"
     levels = {e["id"]: max(e.get("level") or 0, 1) for e in toc if e.get("id")}
     for e in toc:

@@ -14,7 +14,7 @@ from harness.text import book
 
 REPO = Path(__file__).resolve().parents[2]
 MATERIALS = REPO / "jesup" / "bogoras-materials"
-CHUKCHEE = REPO / "jesup" / "bogoras-chukchi"
+CHUKCHEE = REPO / "jesup" / "bogoras-chukchee"
 REF = "1-048"
 
 

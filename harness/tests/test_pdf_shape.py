@@ -29,7 +29,7 @@ def test_a_setting_nobody_reads_is_refused():
         shape.of({"pgae": [1, 2]})
 
 
-@pytest.mark.parametrize("name", ["bogoras-chukchi", "bogoras-materials"])
+@pytest.mark.parametrize("name", ["bogoras-chukchee", "bogoras-materials"])
 def test_the_setting_of_each_text_is_read(name):
     assert shape.of(layout.pdf(layout.repo_root() / "jesup" / name))
 

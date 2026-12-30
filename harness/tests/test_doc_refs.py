@@ -13,7 +13,7 @@ import pytest
 from harness.rulings_db import TABLES
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 WORKSPACE = PROJECT.parent
 #: Every text in the workspace. A text-relative path need exist under only one:
 #: `edition/informants.json` belongs to a text of recorded folklore.

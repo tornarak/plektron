@@ -48,6 +48,6 @@ def test_a_line_that_does_not_say_its_page_raises(tmp_path):
 
 
 def test_the_repositorys_own_tables_load():
-    root = Path(__file__).resolve().parent.parent.parent / "jesup" / "bogoras-chukchi"
+    root = Path(__file__).resolve().parent.parent.parent / "jesup" / "bogoras-chukchee"
     assert len(rulings.hyphens(root)) > 0
     assert len(rulings.note_runovers(root)) == 4

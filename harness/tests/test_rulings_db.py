@@ -1024,7 +1024,7 @@ def test_another_books_references_need_only_its_rows(book):
 def test_a_live_pattern_survives_a_batch_file(book):
     """Every row of both books, through a file and the database and back."""
     from conftest import WORKSPACE
-    for name in ("bogoras-chukchi", "bogoras-materials"):
+    for name in ("bogoras-chukchee", "bogoras-materials"):
         live = db.read(WORKSPACE / name, "reference_pattern")
         assert live
         assert add(book, "\n".join(["| kind | name | pattern | note |", *(

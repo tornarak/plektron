@@ -360,7 +360,7 @@ def test_an_unnumbered_box_that_is_gone_fails_too(tmp_path):
 def test_the_repositorys_own_patches_hold():
     """Over the real store."""
     from harness import figures as F
-    root = Path(__file__).resolve().parent.parent.parent / "jesup" / "bogoras-chukchi"
+    root = Path(__file__).resolve().parent.parent.parent / "jesup" / "bogoras-chukchee"
     plates = F.plate_leaves(root)
     assert {p["n"] for p in F.number_patches(root) if p["ref"] not in plates} == {
         "1", "117", "239", "240", "292"}

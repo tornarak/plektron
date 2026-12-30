@@ -205,13 +205,13 @@ def run(*argv):
 def test_it_searches_every_book_from_the_repos_root(monkeypatch):
     monkeypatch.chdir(REPO)
     assert {s["book"] for s in run("zzzznotthere")["scope"]} == {"chukchi", "chukchi-materials"}
-    one = run("zzzznotthere", "--root", "jesup/bogoras-chukchi")
+    one = run("zzzznotthere", "--root", "jesup/bogoras-chukchee")
     assert [s["book"] for s in one["scope"]] == ["chukchi"]
 
 
 def test_named_pages_are_the_only_ones_searched(monkeypatch):
     monkeypatch.chdir(REPO)
-    got = run("the", "1-042", "--root", "jesup/bogoras-chukchi")
+    got = run("the", "1-042", "--root", "jesup/bogoras-chukchee")
     assert {r["page"] for r in got["matches"]} == {"1-042"}
     assert got["scope"][0]["pages"] == 1
 

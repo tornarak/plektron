@@ -26,7 +26,7 @@ def workspace(tmp_path):
     for r in (root, other):
         r.mkdir(parents=True)
         (r / "config").mkdir()
-        conf = "bogoras-materials" if r == root else "bogoras-chukchi"
+        conf = "bogoras-materials" if r == root else "bogoras-chukchee"
         for name in ("handle.json", "keying.json", "marks.json"):
             if (src := REPO / "jesup" / conf / "config" / name).exists():
                 (r / "config" / name).write_text(src.read_text())

@@ -22,7 +22,7 @@ from harness.zones_config import (
 )
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 
 def base_cfg() -> dict:

@@ -183,7 +183,7 @@ def create_app(root: Path = Path("."), sessions: Sessions | None = None,
 
 
 def base_of(request: Any, editor: str) -> str:
-    """Where an editor's own paths start for the book asked of: `/jesup/bogoras-chukchi/zones`,
+    """Where an editor's own paths start for the book asked of: `/jesup/bogoras-chukchee/zones`,
     or `/zones` in a lone app. The book's address is the request's `root_path` (`shelf`)."""
     return f"{request.scope.get('root_path', '')}/{editor}"
 

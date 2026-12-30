@@ -238,8 +238,8 @@ A flag whose scope is narrower than its action says so in its entry here:
 **The browser tools share one server.** `reading edit`, `zones edit`, `leaf edit`, `ruling edit`, `translation edit` and `edition serve` are one process on six ports, 8731 to 8736, so `--port` names an editor's
 door onto it. A second invocation joins the
 running server, prints `(joined the running server)` and opens a tab. **It has every
-book of the workspace**, each at its public address (`/jesup/bogoras-chukchi/page/28`,
-`/jesup/bogoras-chukchi/zones/`), and `--root` says which one opens; for a book of another
+book of the workspace**, each at its public address (`/jesup/bogoras-chukchee/page/28`,
+`/jesup/bogoras-chukchee/zones/`), and `--root` says which one opens; for a book of another
 workspace it exits 2 naming both roots. **Done ends that sitting**, one book in one editor, and
 the last sitting ended stops the server, unless `edition serve` was run, on it or joining it:
 then ctrl-c does. A tab closed without Done still counts as a sitting. **A leftover process holds every port, not just

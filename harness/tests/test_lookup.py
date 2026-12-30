@@ -32,7 +32,7 @@ def handle_key(token: str) -> str:
     return marks.handle_key(token, marks.handle_table(PROJECT))
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 
 def index(*a, **k):

@@ -24,7 +24,7 @@ from harness.proposal_check import (
 )
 
 REPO = Path(__file__).resolve().parents[2]
-CHUKCHEE = REPO / "jesup" / "bogoras-chukchi"
+CHUKCHEE = REPO / "jesup" / "bogoras-chukchee"
 MATERIALS = REPO / "jesup" / "bogoras-materials"
 CLOSE = "close to a word the book has"
 

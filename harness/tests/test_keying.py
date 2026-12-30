@@ -132,7 +132,7 @@ JESUP = Path(__file__).resolve().parents[2] / "jesup"
 def test_the_chukchee_adds_one_letter_to_the_workspace_rules():
     """The breve on `e`, a printer's error keyed as set (3-095). A second is a question
     for the editor."""
-    a = keying.rules(JESUP / "bogoras-chukchi")
+    a = keying.rules(JESUP / "bogoras-chukchee")
     assert {p for p, t in a.origin.items() if t != "workspace"} == {
         ("mark_license", BREVE, "e")}
     assert a.detectors == keying.DETECTORS - {"footnote_paren_opener"}
@@ -176,7 +176,7 @@ def test_a_rule_table_names_only_what_the_code_knows(tmp_path, table, entry):
 
 def test_an_unknown_detector_asked_for_is_a_bug_not_a_no():
     with pytest.raises(KeyError):
-        keying.rules(JESUP / "bogoras-chukchi").on("medial")
+        keying.rules(JESUP / "bogoras-chukchee").on("medial")
 
 
 @pytest.mark.parametrize("token,native", [
@@ -199,13 +199,13 @@ def test_the_1900_text_judges_a_cyrillic_token_by_its_glyphs(token, native):
 
 def test_the_chukchee_still_excludes_cyrillic_whole():
     from harness.detectors import tier2
-    a = keying.rules(JESUP / "bogoras-chukchi")
+    a = keying.rules(JESUP / "bogoras-chukchee")
     assert tier2("Ајңанват", a) and not tier2("Aiñanwaˊt", a)
 
 
 def test_a_book_that_prints_the_apostrophe_calls_a_straight_one_a_slip():
     from harness.detectors import apostrophe_flags
-    a = keying.rules(JESUP / "bogoras-chukchi")
+    a = keying.rules(JESUP / "bogoras-chukchee")
     b = keying.rules(JESUP / "bogoras-materials")
     assert [h["kind"] for h in apostrophe_flags("Ајңанват'омъ", b)] == ["prose"]
     assert b.tier1_traps["'"] == "’"
@@ -232,7 +232,7 @@ def test_a_fold_key_may_not_begin_with_a_mark(tmp_path):
     t = _ws(tmp_path, {"folds": {"̌": "x"}, "_why": {"folds.̌": "x"}})
     with pytest.raises(keying.KeyingError, match="a letter and its marks"):
         keying.rules(t)
-    assert keying.rules(JESUP / "bogoras-chukchi").folds == {}
+    assert keying.rules(JESUP / "bogoras-chukchee").folds == {}
 
 
 @pytest.mark.parametrize("folds", [{"қ": "ӄӄ"}, {"қ": "қ"}, {"қ": "ӄ", "ӄ": "к"},
@@ -340,7 +340,7 @@ def test_a_keep_that_the_pairs_fold_is_refused(tmp_path):
 
 
 def test_the_chukchee_has_no_word_folds():
-    r = keying.rules(JESUP / "bogoras-chukchi")
+    r = keying.rules(JESUP / "bogoras-chukchee")
     assert r.fold("Tоже IІІ") == "Tоже IІІ" and r.word_folds_record == ""
 
 

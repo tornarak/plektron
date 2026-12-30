@@ -21,7 +21,7 @@ def render_list_html(*a, **kw):
         **ui.list_context(*a, **kw), request=None)
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 
 def cfg():

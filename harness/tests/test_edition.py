@@ -1752,7 +1752,7 @@ def test_an_arbitrary_static_path_is_refused(server):
 # truth alone is enough for a card. An entry adds only what nothing derives.
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
 
 

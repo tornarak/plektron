@@ -156,7 +156,7 @@ def test_a_captions_line_said_twice_takes_its_own_place():
 
 
 def test_every_printed_line_is_in_the_book():
-    root = REPO / "jesup/bogoras-chukchi"
+    root = REPO / "jesup/bogoras-chukchee"
     if not (root / "tei/book.xml").exists():
         pytest.skip("the joined book is not generated here")
     text, lost, n = Text(etree.parse(root / "tei/book.xml").getroot()), [], 0

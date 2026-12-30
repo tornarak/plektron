@@ -10,7 +10,7 @@ import pytest
 from harness import addresses as A
 from harness import lookup
 
-TEXT = Path(__file__).resolve().parent.parent.parent / "jesup" / "bogoras-chukchi"
+TEXT = Path(__file__).resolve().parent.parent.parent / "jesup" / "bogoras-chukchee"
 
 
 def nfd(s: str) -> str:

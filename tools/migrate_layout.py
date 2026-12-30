@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""One-off: move the stores into `jesup/bogoras-chukchi/`. Reports; `--commit` writes.
+"""One-off: move the stores into `jesup/bogoras-chukchee/`. Reports; `--commit` writes.
 
 Kept as a record, like the other `migrate_*` tools. Three things a plain `git mv`
 would have broken, each checked after the move:
@@ -22,7 +22,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 WS = "jesup"
-DEST = f"{WS}/bogoras-chukchi"
+DEST = f"{WS}/bogoras-chukchee"
 #: Moved whole. `git mv` of a directory carries what it holds untracked as well.
 TRACKED = ("gt", "tei", "review", "edition", "config", "pdfs", "models", "project.json")
 UNTRACKED = ("mz", "scans", "train")

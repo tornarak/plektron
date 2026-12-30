@@ -22,7 +22,7 @@ from harness.entities import (
 from harness.figures import BLOCK_FIELDS, RECT_FIELDS, read_blocks, to_rect
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 
 # ------------------------------------------------------------------ entities

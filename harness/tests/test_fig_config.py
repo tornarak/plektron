@@ -14,7 +14,7 @@ from harness import zones_config as zc
 from harness.zones_config import ConfigError
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 
 def _write(root: Path, mutate) -> Path:

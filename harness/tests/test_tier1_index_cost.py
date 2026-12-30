@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
-PROJECT = Path(__file__).parent.parent.parent / "jesup" / "bogoras-chukchi"
+PROJECT = Path(__file__).parent.parent.parent / "jesup" / "bogoras-chukchee"
 
 
 @pytest.fixture

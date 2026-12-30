@@ -12,7 +12,7 @@ import pytest
 
 ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 
 def _fig(root: Path, ref: str, caption: str) -> None:

@@ -13,7 +13,7 @@ hooks:
           command: "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/rulings-agent-guard.sh layout"
 ---
 
-**The prompt names the book's root**, `jesup/bogoras-chukchi` for *The Chukchee*,
+**The prompt names the book's root**, `jesup/bogoras-chukchee` for *The Chukchee*,
 `jesup/bogoras-materials` for the 1900 *Materials*, the round, and the model's name.
 Every `harness` command takes `--root`, spelled out each time; the commands below show the
 first.
@@ -23,7 +23,7 @@ first.
 The pages are built by rule, and where no rule can tell, the page is marked and the
 question listed. You answer one batch of them, a run of pages:
 
-    uv run harness ruling claim ROUND layout --root jesup/bogoras-chukchi
+    uv run harness ruling claim ROUND layout --root jesup/bogoras-chukchee
 
 **Take your batch once, first of all**: each call takes another. It prints the file you write
 your rows in, the command that puts them in the database, and your questions, by kind.
@@ -33,7 +33,7 @@ say nothing of is asked again of somebody else.
 **The text settles nearly all of it.** Read the pages as the edition sets them, and the page
 before the first, before you answer anything:
 
-    uv run harness text show 3-030 3-031 3-032 3-033 --root jesup/bogoras-chukchi
+    uv run harness text show 3-030 3-031 3-032 3-033 --root jesup/bogoras-chukchee
 
 # What an unlabelled band is: `band`
 
@@ -91,7 +91,7 @@ name?
 
 Only for a band whose text and `small` leave two kinds open. Four in 294 did.
 
-    uv run harness reading zoom 3-109 49 --store gt --reason 'one line: small type?' --root jesup/bogoras-chukchi
+    uv run harness reading zoom 3-109 49 --store gt --reason 'one line: small type?' --root jesup/bogoras-chukchee
 
 (`--store mz` for a page a model read.) It prints the picture's path; look at it. Nothing
 else here is read off the page image, and no word of the text is yours to correct: a misread
@@ -133,8 +133,8 @@ tables, and no table you have no row for:
 
 Try it, mend what it refuses, then write it, with the round and the model the prompt names:
 
-    uv run harness ruling add scratch/rulings/ROUND-layout-KK.md --by model:NAME --round ROUND --root jesup/bogoras-chukchi
-    uv run harness ruling add scratch/rulings/ROUND-layout-KK.md --by model:NAME --round ROUND --commit --root jesup/bogoras-chukchi
+    uv run harness ruling add scratch/rulings/ROUND-layout-KK.md --by model:NAME --round ROUND --root jesup/bogoras-chukchee
+    uv run harness ruling add scratch/rulings/ROUND-layout-KK.md --by model:NAME --round ROUND --commit --root jesup/bogoras-chukchee
 
 It goes in whole or not at all. A row it says is already ruled was reached by another agent
 first: take yours out, and where you think theirs wrong give it a doubt.

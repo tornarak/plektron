@@ -46,7 +46,7 @@ def write_png(path: Path, size: tuple[int, int] = A4_300, mode: str = "L",
 
 #: The repo, and the one text in it the live-store tests read.
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 WORKSPACE = PROJECT.parent
 
 # Inside the text's stores, as a person runs the harness, so a default `root` and a
@@ -115,7 +115,7 @@ def jesup_rules():
     test of a pure function that is handed rules rather than a root."""
     from harness import keying
     return keying.workspace_rules(
-        Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchi")
+        Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchee")
 
 
 #: Whole-corpus `lookup.index` builds over `PROJECT` this session. The guard in

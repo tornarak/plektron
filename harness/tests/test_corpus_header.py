@@ -16,7 +16,7 @@ from harness.entities import ENTITY_CLASSES
 from harness.validate import CORPUS_HEADER, RESP_RANKS, check_corpus_header
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 TEI_NS = "http://www.tei-c.org/ns/1.0"
 
 # Derived, so a new rank or class does not fail the tests about licences.

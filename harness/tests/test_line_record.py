@@ -16,7 +16,7 @@ import pytest
 from harness.lines import LINE_FIELDS, LineRec, page_lines
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
 
 

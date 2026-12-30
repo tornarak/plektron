@@ -15,7 +15,7 @@ from harness.cli import main
 from harness.paths import all_refs
 
 REPO = Path(__file__).resolve().parent.parent.parent
-PROJECT = REPO / "jesup" / "bogoras-chukchi"
+PROJECT = REPO / "jesup" / "bogoras-chukchee"
 
 
 # ------------------------------------------------------------- the mechanics

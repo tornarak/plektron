@@ -2,7 +2,7 @@
 
 `Shelf` is the ASGI app `serve()` runs. It holds one `create_app` a book, made when the book
 is first asked for, and hands each request to the book its path names:
-`/jesup/bogoras-chukchi/page/28`. That is the address a public site has, and the one a link
+`/jesup/bogoras-chukchee/page/28`. That is the address a public site has, and the one a link
 from one book to another is written to (`layout.site_base`), so such a link works here too.
 
 **The path alone says which book a save goes to.** Two books have pages of the same number,
@@ -11,7 +11,7 @@ so no request may fall to a default: a path that names no book is one of the pro
 with a redirect to the book this server was started on. `X-Book`, which a page's saves
 carry, is the second lock (`_install_same_book`).
 
-**An editor is under the book's address, on its own port**: `/jesup/bogoras-chukchi/zones/`,
+**An editor is under the book's address, on its own port**: `/jesup/bogoras-chukchee/zones/`,
 where `base_of` finds the book in the request's `root_path`. Each book has its own `Sessions`,
 so two can be worked on side by side.
 """

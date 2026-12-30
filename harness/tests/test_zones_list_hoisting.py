@@ -14,7 +14,7 @@ from conftest import write_zone_config
 from harness import zones as zn
 
 ALTO_NS = "http://www.loc.gov/standards/alto/ns-v4#"
-PROJECT = Path(__file__).parent.parent.parent / "jesup" / "bogoras-chukchi"
+PROJECT = Path(__file__).parent.parent.parent / "jesup" / "bogoras-chukchee"
 
 
 @pytest.fixture

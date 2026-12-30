@@ -1109,7 +1109,7 @@ request bodies. Five things in it are load-bearing:
     site has it (`layout.site_base`), making that book's app when it is first asked for. Two
     books have pages of the same number, so a save goes by the address and by nothing else;
     `X-Book`, which a page's saves carry, refuses one that has reached the wrong book. The
-    port says which editor and the path says which book: `/jesup/bogoras-chukchi/zones/` on
+    port says which editor and the path says which book: `/jesup/bogoras-chukchee/zones/` on
     8732. An editor asks `base_of` for its own address and `screen` for another editor's, and
     writes neither.
     `/` is the public site's front page, with every book on it (`site.landing_html`).

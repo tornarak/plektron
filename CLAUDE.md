@@ -95,7 +95,7 @@ only where a transcribed page recorded one, and propagates via the seam ledger
 
 # Where things stand
 
-Layout of a text, `jesup/bogoras-chukchi/` (`project.json` marks one). The
+Layout of a text, `jesup/bogoras-chukchee/` (`project.json` marks one). The
 workspace `jesup/` holds `edition/{entities,geo,entity-images.json}` and
 `models/` by the same relative paths, read through `layout.shared`:
 

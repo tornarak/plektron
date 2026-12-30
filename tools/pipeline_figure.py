@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw `docs/pipeline.png`, the README's opening figure, from one page's own stores.
 
-    harness edition serve --no-open          # in jesup/bogoras-chukchi, left running
+    harness edition serve --no-open          # in jesup/bogoras-chukchee, left running
     uv run python tools/pipeline_figure.py   # writes docs/pipeline.png
 
 Every panel is read when it is drawn: the scan, the keyed zones, the machine's lines
@@ -28,7 +28,7 @@ from PIL import Image
 from harness import rulings
 
 REPO = Path(__file__).resolve().parent.parent
-TEXT = REPO / "jesup" / "bogoras-chukchi"
+TEXT = REPO / "jesup" / "bogoras-chukchee"
 STEM, REF = "chukchi-2-036", "2-036"
 #: The native form the picture follows from panel to panel, and the card left open.
 FORM, CARD = "milute\u02camk\u026an", "taxon:lepus"

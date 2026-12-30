@@ -11,7 +11,7 @@ from harness import marks
 
 REPO = Path(__file__).resolve().parents[2]
 MATERIALS = REPO / "jesup" / "bogoras-materials"
-CHUKCHEE = REPO / "jesup" / "bogoras-chukchi"
+CHUKCHEE = REPO / "jesup" / "bogoras-chukchee"
 
 
 def nfd(s: str) -> str:

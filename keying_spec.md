@@ -394,7 +394,7 @@ says only what the count says.
    majority and not a constant: a bare `g` there is a reading to make, never a
    default. `detectors.SUFFIX_MARK_DROPS`
    flags a bare token ending `-gɪ`/`-gɪn`/`-gɪt` in `reading check`, report-only.
-   Recompute: `harness text grep --print 'g̣ɪ[nt]' --root jesup/bogoras-chukchi` against `'gɪ[nt]'`
+   Recompute: `harness text grep --print 'g̣ɪ[nt]' --root jesup/bogoras-chukchee` against `'gɪ[nt]'`
    (under NFD the second matches only the undotted form); `harness reading counts marks`
    for the overall share.
 2. **`ɪ` over `i`.** Tier-1 `ɪ` outnumbers plain `i`, and `-ɪn`/`-ɪt` are the

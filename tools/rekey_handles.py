@@ -82,7 +82,7 @@ def _with_case(handle: str, key: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--root", type=Path, default=Path("jesup/bogoras-chukchi"))
+    ap.add_argument("--root", type=Path, default=Path("jesup/bogoras-chukchee"))
     ap.add_argument("--rev", required=True,
                     help="the commit whose key table the handles were typed in")
     ap.add_argument("--commit", action="store_true")

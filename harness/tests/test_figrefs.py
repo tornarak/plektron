@@ -11,7 +11,7 @@ from conftest import patterns_of
 from harness import figrefs
 
 #: The books' own patterns, off the live rulings.
-CHUKCHEE, MATERIALS = patterns_of("bogoras-chukchi"), patterns_of("bogoras-materials")
+CHUKCHEE, MATERIALS = patterns_of("bogoras-chukchee"), patterns_of("bogoras-materials")
 
 
 def foreign(before: str, names: set[str]) -> str:

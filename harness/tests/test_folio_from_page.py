@@ -162,7 +162,7 @@ def test_the_prediction_is_never_filled_from_the_page_itself(tmp_path):
 
     from harness import rulings_db
     from harness.context import build_context
-    text = Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchi"
+    text = Path(__file__).resolve().parents[2] / "jesup" / "bogoras-chukchee"
     if not (text / "scans").exists():
         pytest.skip("no scans in this checkout")
     space = tmp_path / "jesup"

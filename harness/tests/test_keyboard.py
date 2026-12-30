@@ -14,7 +14,7 @@ JESUP = Path(__file__).resolve().parents[2] / "jesup"
 
 def test_the_chukchee_types_the_layout_it_always_had():
     """Moved out of the code key for key: the bindings the editor learned survive."""
-    keys = keyboard(JESUP / "bogoras-chukchi")["keys"]
+    keys = keyboard(JESUP / "bogoras-chukchee")["keys"]
     assert keys["a"] == "ᴀ" and keys["'"] == "ˊ" and keys["R"] == "ř"
     assert keys["."] == "̣" and keys["="] == "̆"
     assert all(unicodedata.normalize("NFD", g) == g for g in keys.values())

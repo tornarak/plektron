@@ -12,7 +12,7 @@ from conftest import patterns_of
 
 from harness import citations
 
-CHUKCHEE = patterns_of("bogoras-chukchi")
+CHUKCHEE = patterns_of("bogoras-chukchee")
 
 #: A name with one work, one whose works are told apart by volume, and two by short title.
 ROWS = [
