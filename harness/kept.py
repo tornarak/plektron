@@ -18,12 +18,21 @@ def gathered(root: Path, rel: str, seen: str, step: str, label: str,
     """What `compute` gives, which JSON must hold, out of `root / rel` where that is still
     good. `seen` is `text.glance`, which settles most calls; where it has moved the file
     still holds if the text it was gathered from does, and the code. `also` stands for
-    whatever `compute` reads that no text is built from."""
+    whatever `compute` reads that no text is built from. Whoever is given it may not change
+    it: the process keeps it (`_HERE`)."""
     from .text import _stamp
     p = root / rel
     with _GATHERING:        # who asks while it is being gathered waits for it
-        return _gathered(p, root, seen, step, label, compute, also, _stamp)
+        if (had := _HERE.get(p)) is None or had[0] != (seen, also):
+            had = _HERE[p] = (seen, also), _gathered(p, root, seen, step, label, compute,
+                                                     also, _stamp)
+        return had[1]
 
+
+#: `{file: ((its glance, its also), what it holds)}`, as this process last had it. A server
+#: goes by the code it was started with: going by the file, it gathered the whole book again
+#: whenever a command of newer code had written it, and the command again after it.
+_HERE: dict[Path, tuple[tuple[str, str], Any]] = {}
 
 #: One gathering at a time in a process: a screen's many requests ask for the same thing, and
 #: one gathering may ask for another.

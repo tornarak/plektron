@@ -195,15 +195,18 @@ def _install_revalidate(app: FastAPI) -> None:
 
 
 def _install_one_look(app: FastAPI) -> None:
-    """A request that only reads asks once whether a book's text has changed: a page asks
-    the stores for the encyclopedia dozens of times (`names.one_look`)."""
+    """A request that only reads asks once whether a store has changed (`look.look`), and a
+    book's text (`names.one_look`): a page asks for the encyclopedia dozens of times. Any
+    other request may write, and no look keeps anything across it."""
+    from ..look import look, saving
     from ..names import one_look
 
     @app.middleware("http")
     async def _one_look(request, call_next):
         if request.method not in ("GET", "HEAD"):
-            return await call_next(request)
-        with one_look():
+            with saving():
+                return await call_next(request)
+        with look(), one_look():
             return await call_next(request)
 
 

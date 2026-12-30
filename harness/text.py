@@ -35,7 +35,7 @@ from functools import cached_property, lru_cache
 from pathlib import Path
 from typing import Any
 
-from . import keying, rulings, rulings_db
+from . import keying, look, rulings, rulings_db
 from .detectors import (
     _BREAK_HYPHEN,
     _BREAK_RANGE,
@@ -755,10 +755,10 @@ _HELD: WhileHeld[dict[object, Any]] = WhileHeld(dict)
 
 
 def _once[T](key: object, compute: Callable[[], T]) -> T:
-    """What `compute` gives, asked for once while `held()` is open."""
+    """What `compute` gives, asked for once while `held()` is open, or in one `look`."""
     kept = _HELD.kept
     if kept is None:
-        return compute()
+        return look.once(("text", key), compute)
     if key not in kept:
         kept[key] = compute()
     return kept[key]

@@ -65,6 +65,7 @@ if TYPE_CHECKING:
     from kraken.lib.vgsl import TorchVGSLModel
 from .atomic import tmp_for, write_atomic
 from .figures import page_alto, read_blocks, to_rect
+from .look import once
 from .ns import ALTO_NS
 from .parallel import gpu_workers, pmap, ptrack
 from .paths import scan_for  # re-exported; this module's callers name it here
@@ -550,8 +551,10 @@ def set_agents_kinds(mapping: dict[str, str], root: Path = Path(".")) -> None:
 def load_splits(root: Path = Path(".")) -> dict[str, str]:
     """`own_splits`, and under it each leaf that is out of the text on agents' word
     (`agents_kinds`): what builds, rasters or reads the book asks this."""
-    own = own_splits(root)
-    return agents_kinds(root, own) | own
+    def read() -> dict[str, str]:
+        own = own_splits(root)
+        return agents_kinds(root, own) | own
+    return dict(once(("splits", root), read))
 
 
 def is_exempt(ref: str, root: Path = Path("."),

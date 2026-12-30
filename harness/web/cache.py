@@ -12,6 +12,9 @@ costs about 22× that.
 
 Nothing here caches a write path, and nothing caches across processes.
 
+**A request that only reads digests each file once** (`harness/look.py`): affordable a
+call is not affordable four hundred thousand times a page.
+
 **A static build is the exception.** It is one snapshot by contract, and re-reading per
 request was most of its cost. Inside `frozen()` each file is digested once, each stamp
 folded once, and each `@listing` globbed once; on exit everything is forgotten.
@@ -25,6 +28,8 @@ from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+
+from ..look import once
 
 # Entries per reader. Above a whole book's ~730 pages, so a corpus sweep (`search`) does
 # not evict its own working set.
@@ -57,7 +62,7 @@ def frozen() -> Iterator[None]:
 
 def _memo(key, compute: Callable[[], Any]) -> Any:
     if _snapshot is None:
-        return compute()
+        return once(key, compute)
     try:
         return _snapshot[key]
     except KeyError:
@@ -66,7 +71,7 @@ def _memo(key, compute: Callable[[], Any]) -> Any:
 
 
 def listing(fn: Callable[..., list]) -> Callable[..., list]:
-    """A file-set listing, globbed once per snapshot and every call outside one.
+    """A file-set listing, globbed once per snapshot or look and every call outside one.
     Returns a copy, since callers concatenate onto what they are given."""
 
     @functools.wraps(fn)

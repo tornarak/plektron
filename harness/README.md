@@ -1226,6 +1226,11 @@ on `proposal.json` existing.
 threads: the rulings a run is pinned to (`rulings_db.pinned`) and the text it reads
 (`text.held`). Imports nothing from this package.
 
+**`look.py`** — what one request that only reads has found the stores to hold, asked for
+once: a page asked whether the encyclopedia had changed hundreds of times. A request's own,
+where `while_held` is the process's, and dropped at any save. A store read many times a page
+goes through `look.once`. Imports nothing from this package.
+
 **`mets.py`** — a METS manifest over any ALTO store, for eScriptorium import, and
 `ALTO_STORES`, the pool `corpus mets` accepts. **Imports nothing from this
 package**, like `ns.py` and `atomic.py`: a manifest is a function of a filename

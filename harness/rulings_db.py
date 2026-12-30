@@ -38,7 +38,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import NamedTuple
 
-from . import layout
+from . import layout, look
 from .refs import ref_of_line
 from .rulings import BOOKWIDE, DIR, UNREAD, Malformed, check_row, clash, seen_now, stands
 from .while_held import WhileHeld
@@ -339,7 +339,8 @@ def _top_of(top: Path) -> Path:
 
 
 def _top(root: Path) -> Path:
-    return _top_of((layout.workspace_root(root) or Path(root)).resolve())
+    return look.once(("top", root), lambda: _top_of(
+        (layout.workspace_root(root) or Path(root)).resolve()))
 
 
 def home(root: Path) -> Path:
@@ -664,7 +665,12 @@ def _absent(d: Path) -> Copy:
 
 
 def _copy(root: Path) -> Copy:
-    """The run's copy, taken again when the database has changed. Inside `pinned` it changes only by this process's own writes."""
+    """The run's copy, taken again when the database has changed. Inside `pinned` it changes
+    only by this process's own writes; in one `look` it is asked after once."""
+    return look.once(("rulings", root), lambda: _copy_now(root))
+
+
+def _copy_now(root: Path) -> Copy:
     d = home(root)
     if d in (_PINNED.kept or ()):
         return _COPIES[d]

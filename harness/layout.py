@@ -33,6 +33,7 @@ from pathlib import Path
 
 from . import picture_names
 from .langs import NOT_LANGUAGES, base, is_known
+from .look import once
 from .refs import REF_RE, norm_ref, parse_ref
 
 #: The name of the manifest, and of what makes a directory a text's.
@@ -179,9 +180,14 @@ def _project(path: str) -> dict:
 def project(root: Path) -> dict:
     """The manifest of the text whose stores sit at `root`. An absolute root is looked
     up as spelled, since this is asked per file name and resolving is slow. A relative one
-    means what the cwd makes it."""
+    means what the cwd makes it, and is resolved once a cwd."""
     root = Path(root)
-    return _project(str(root if root.is_absolute() else root.resolve()))
+    return _project(str(root) if root.is_absolute() else _resolved(str(root), os.getcwd()))
+
+
+@cache
+def _resolved(root: str, _cwd: str) -> str:
+    return str(Path(root).resolve())
 
 
 def stem(root: Path) -> str:
@@ -330,10 +336,8 @@ def project_root(given: Path | None) -> Path:
 
 def workspace_root(root: Path = Path(".")) -> Path | None:
     """The nearest ancestor holding a `workspace.json`, if the text is in one."""
-    for d in Path(root).resolve().parents:
-        if (d / WORKSPACE_JSON).is_file():
-            return d
-    return None
+    return once(("workspace", root), lambda: next(
+        (d for d in Path(root).resolve().parents if (d / WORKSPACE_JSON).is_file()), None))
 
 
 def shared(root: Path, rel: str | Path) -> Path:

@@ -944,7 +944,8 @@ encyclopedia — `entity_index` did it twice, once for `load` and once for
 `check` — and `search` re-rendered every page per query. Contents and
 not mtime, because these stores are edited underneath the running server and a
 timestamp key is not fine-grained enough to notice; the measurements are in that
-module.
+module. A request that only reads asks each file once (`harness/look.py`), and a save ends
+what it has kept.
 
 **Two columns, and the second holds one of two things.** The text, and beside it a
 sidebar holding **entities** — the map pane over the card stack described below —
