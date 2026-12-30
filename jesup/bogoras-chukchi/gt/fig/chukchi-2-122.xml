@@ -13,9 +13,9 @@
   <Layout>
     <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
       <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
-        <TextBlock HPOS="334" VPOS="752" WIDTH="1808" HEIGHT="532" ID="fig_2-122_001" TAGREFS="BT1">
+        <TextBlock HPOS="334" VPOS="768" WIDTH="1808" HEIGHT="516" ID="fig_2-122_001" TAGREFS="BT1">
           <Shape>
-            <Polygon POINTS="334 752 2142 752 2142 1284 334 1284"/>
+            <Polygon POINTS="334 768 2142 768 2142 1284 334 1284"/>
           </Shape>
         </TextBlock>
         <TextBlock HPOS="348" VPOS="1296" WIDTH="752" HEIGHT="673" ID="fig_2-122_002" TAGREFS="BT1">
@@ -27,7 +27,11 @@
           <Shape>
             <Polygon POINTS="354 1973 1100 1973 1100 2097 354 2097"/>
           </Shape>
-          <TextLine ID="fig_2-122_003_l1" HPOS="354" VPOS="1973" WIDTH="746" HEIGHT="124"><String CONTENT="Fig. 272 (??/????), a, Net for Ceremonial of"/><String CONTENT="Kereˊtkun (diam., 124 cm.); b, Image of Bird"/><String CONTENT="from Net (natural size)."/></TextLine>
+          <TextLine ID="fig_2-122_003_l1" HPOS="354" VPOS="1973" WIDTH="746" HEIGHT="124">
+            <String CONTENT="Fig. 272 (??/????), a, Net for Ceremonial of"/>
+            <String CONTENT="Kereˊtkun (diam., 124 cm.); b, Image of Bird"/>
+            <String CONTENT="from Net (natural size)."/>
+          </TextLine>
         </TextBlock>
       </PrintSpace>
     </Page>
