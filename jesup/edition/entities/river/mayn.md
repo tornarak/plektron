@@ -16,11 +16,9 @@
 |---|---|---|---|---|---|
 | {=Maiˊn} | | yes | | | |
 | Maïn | | yes | | | |
-| Большая рѣка | ru | yes | | | |
 | river Main | en | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 
-The Anadyr's largest tributary, joining it from the south. Bogoras names it
-three ways — the Chukchee {=Maiˊn}, the Russian Большая рѣка, and that translated
-as "Big River".
+The Anadyr's largest tributary, joining it from the south. Bogoras's Big River is
+another, the [[river:velikaya]].

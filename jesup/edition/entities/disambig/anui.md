@@ -10,6 +10,7 @@
 | form | lang |
 |---|---|
 | Anui | |
+| Anuis | |
 
 ## gloss
 

@@ -22,7 +22,7 @@
 ## gloss
 
 Aquila, named in the Western way and used as a bearing rather than as a
-constellation the Chukchee keep. chukchi-2-033: "The stars Altair and Tarared of the
+constellation the Chukchee keep. chukchi-2-033: "The stars Altair and Tarazed of the
 constellation Eagle are combined by the Chukchee into a separate constellation",
 which "is believed to usher in the light of the new year, because it begins to
 appear above the horizon at the time of the winter solstice", and to which the

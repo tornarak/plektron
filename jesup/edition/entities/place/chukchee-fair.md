@@ -39,5 +39,5 @@ open question — this entry reads it as the Opuka fair, and no page says so in
 those words.
 
 **"Chukchee fair" is not always this.** chukchi-1-078 uses
-the phrase of the Anui fair — "The Chukchee fair was held at Fort Anuisk" —
-which is [[place:ostrovnoye]], not this.
+the phrase of the Anui fair — "The Chukchee fair was held at irregular
+intervals, sometimes on the Dry Anui" — which is [[place:ostrovnoye]], not this.
