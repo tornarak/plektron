@@ -18,6 +18,9 @@ body.landing h2 { margin:2.5rem 0 1rem; padding-bottom:.25rem; font-size:1.75rem
                   font-weight:normal; border-bottom:1px solid var(--rule) }
 body.landing h1, body.landing h2 { text-align: center }
 body.landing a { color:var(--accent) }
+body.landing footer { margin-top:3rem; text-align:center }
+body.landing footer a { display:inline-block; color:var(--dim) }
+body.landing footer a:hover, body.landing footer a:focus-visible { color:var(--fg) }
 /* The sleeve's one red line, across the sheet's corner and behind nothing. */
 .red-line { position:absolute; top:0; right:0; width:min(11rem,30%); height:7rem;
             stroke:var(--sel); stroke-width:1.5; pointer-events:none }

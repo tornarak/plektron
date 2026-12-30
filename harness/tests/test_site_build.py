@@ -91,6 +91,7 @@ def test_both_texts_are_written_and_the_landing_page_links_both(repo, tmp_path):
     assert (tmp_path / "out" / "static" / "site" / "plektron.svg").is_file()
     assert (tmp_path / "out" / "favicon.ico").is_file()
     assert 'src="/static/site/plektron.svg"' in html
+    assert '<footer><a href="https://github.com/tornarak/plektron" target="_blank"' in html
     page = (tmp_path / "out" / ONE / "index.html").read_text(encoding="utf-8")
     assert f'href="/{ONE}/static/site/favicon.ico"' in page
     assert (tmp_path / "out" / ONE / "static" / "site" / "favicon.ico").is_file()
