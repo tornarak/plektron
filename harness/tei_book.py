@@ -490,9 +490,10 @@ class _Pages:
             self.problems.append({"page": ref, "what": "the page's opening word",
                                   "why": "the page has no lines and zones here, so a "
                                          "word the page turn cut is not marked"})
+        before = self.last_note
         for el in list(body):
             if _name(el) == "note":
-                self.note(leaf, el)
+                self.note(leaf, el, before)
             else:
                 leaf.blocks.append(el)
         pb = next((b for b in leaf.blocks if _name(b) == "pb"), None)
@@ -502,15 +503,16 @@ class _Pages:
         pb.set(_ID, targets.leaf_id(ref))
         return leaf
 
-    def note(self, leaf: Leaf, el) -> None:
-        """A note with no number is the rest of the last one, run over from the page
-        before; with none before it, it is a note of its own."""
+    def note(self, leaf: Leaf, el, before) -> None:
+        """A note with no number is the rest of `before`, the last note of the pages before
+        this one, wherever among this page's own notes it stands: the page's file has it
+        after them, and the print above. With none before it, it is a note of its own."""
         n = el.get("n")
-        if not n and self.last_note is not None:
-            _append(self.last_note, [], el.text)
+        if not n and before is not None:
+            _append(before, [], el.text)
             for kid in list(el):
-                self.last_note.append(kid)
-            self.english.join(self.last_note, el)
+                before.append(kid)
+            self.english.join(before, el)
             return
         el.set(_ID, targets.note_id(leaf.ref, n or f"u{len(leaf.notes) + 1}"))
         el.set("corresp", f"#{targets.leaf_id(leaf.ref)}")

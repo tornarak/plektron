@@ -548,6 +548,23 @@ def test_a_word_that_names_an_entry_points_at_its_record(native):
 # ------------------------------------------------------------- the editor's annotations
 
 
+def test_a_note_run_over_joins_the_page_befores_last_note(native):
+    """The print sets it above the page's own notes and `tei generate` below them (`2-039`,
+    `3-147`): either way it is the rest of the note the page before broke off."""
+    note = lambda n, said: f'<note{f' n="{n}"' if n else ""} place="bottom">{said}</note>'
+    for ref, foot in (("1-022", note("1", "Own.") + note("", "to Paren.")),
+                      ("1-023", note("", "<p>to Itkana.</p>") + note("1", "Mine."))):
+        _page(native, "<p>a</p>" + note("1", "First.") + note("2", "It belongs"))
+        _page(native, f"<p>b</p>{foot}", ref)
+        notes = {n.get(XML_ID): _said(n) for n in _whole(native).doc.xpath(
+            "//t:text//t:note[@place='bottom']", namespaces=NS)}
+        (native / "tei" / f"chukchi-{ref}.xml").unlink()
+        own = "Own." if ref == "1-022" else "Mine."
+        rest = "to Paren." if ref == "1-022" else "to Itkana."
+        assert notes == {"note-1-021-1": "First.", "note-1-021-2": f"It belongs {rest}",
+                         f"note-{ref}-1": own}
+
+
 def _entity(root: Path, ident: str, title: str, alias: str = "") -> None:
     cls, slug = ident.split(":")
     row = f"| {alias} | | yes | |\n" if alias else ""
