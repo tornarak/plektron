@@ -119,7 +119,7 @@
   "ъ": "ъ inside a native word, which has it only at its start or after a hyphen: ы misprinted, or a Russian ending run on"
  },
  "_why": {
-  "part_initial.ъ": "ъмыlо́, ъмычычо́ӈет open on it. The nine native words with it elsewhere were all misprints, corrected by the editor 2026-12-28: ы in lӓlє́н̀къ (1-098), ро́чэн̀къ (1-085), мэ́чєӈ̀къ (1-278), вірітыlэ́къ (1-100); a Russian ending run onto Ну́тэнут (1-291), Ӈа́рђынен (1-292) and three more.",
+  "part_initial.ъ": "ъмыlо́, ъмычычо́ӈет open on it. The nine native words with it elsewhere were all misprints, corrected by the editor 2026-12-28: ы in lӓlє́н̀къ (1-098), ро́чэн̀къ (1-085), мэ́чєӈ̀къ (1-278), вірітыlэ́къ (1-100); a Russian ending run onto Ну́тэнут (1-291), Ӈа́рђынен (1-292) and three more.",
   "script_folds.Cyrl.keep": "The notation's two Latin letters, which no Cyrillic letter shares a shape with in this face: the tall l (1-024 l20 \u043f\u044b\u0301\u04c8\u044bl\u0442\u0435) and w (1-024 l20 \u0422\u043e\u0442-\u0442\u04e9\u043cw\u0430\u0301\u0442\u043a\u0435\u043d). A word whose other Latin letters are all lookalikes keeps these.",
   "folds.ę": "The hook below є is ignored, ruled by the editor 2026-11-16: it is printed inconsistently and carries no discernible phonetic or semantic content (1-024 l34, 1-036 l12, 1-038 l19: the ratified Кэ́lє, 18 times on 7 pages, keyed plain). The layers read the hooked є as Latin e with an ogonek (Кślę, Кэлę).",
   "folds.Ę": "The capital of folds.ę, by the same ruling.",

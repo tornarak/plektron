@@ -57,7 +57,8 @@ from .proposal_check import key_order
 # The punctuation here and in the spec are the same list, and neither may narrow without
 # the other. A **run** of `!`/`?` must stay excluded: a caption writes an unknown figure
 # number as `(??/???? ??/????)`, where the space before each `??` is notation.
-_MULTI_SPACE = re.compile(r"(?<=\S) {2,}(?=\S)")
+#: Not the layout of a generated caption, which may open some spaces after its tag.
+_MULTI_SPACE = re.compile(r"(?<=\S)(?<!<figDesc>) {2,}(?=\S)")
 _SPACE_BEFORE_PUNCT = re.compile(r"[ \t]+([;:,]|[!?](?![!?]))")
 
 # A necessary condition for any spacing pattern here, in one pass and without lookaround,
@@ -214,8 +215,9 @@ def scoped_files(root: Path = Path("."), include_path_only: bool = False) -> lis
                                        and pat.startswith("edition/"))]:
         for p in sorted(base.glob(pat)):
             # A directory can hold both `mets.xml` and `METS.xml`; neither is corpus,
-            # and a manifest has no text to normalize.
-            if not p.is_file() or p.name.lower() == "mets.xml":
+            # and a manifest has no text to normalize. `tei/book.xml` is joined of the pages,
+            # which are read themselves, and of what the edition says in its own voice.
+            if not p.is_file() or p.name.lower() in ("mets.xml", "book.xml"):
                 continue
             try:
                 key = p.resolve()
@@ -499,6 +501,8 @@ def scan(root: Path = Path("."), paths: list[Path] | None = None,
         for lineno, (line, line_rules) in enumerate(
                 _with_table_rules(_mask_description(asked, p).splitlines(), rules, root),
                 start=1):
+            if '"title_en":' in line:    # the edition's own spelling: `Áttymlў`, `Ӈy̆rón`
+                continue
             for h in unlicensed_marks(line, line_rules):
                 unlicensed.append({"path": rel, "line": lineno, **h})
         for h in _spacing_hits(text, commentary=p.suffix == ".json"):
