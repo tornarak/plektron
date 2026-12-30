@@ -9,6 +9,7 @@ mistake would be invisible.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -263,6 +264,68 @@ def test_the_report_names_the_model_whose_mistakes_were_chosen(drafted):
     assert R.assemble(drafted, right_lines=0)["drafted_by"] == "models/some.mlmodel"
 
 
+# ------------------------------------------ a page off a PDF's text layer
+
+
+def _layered(root: Path, ref: str) -> None:
+    """Three lines of words in blocks of ink, the boxes a text layer's: the first stops short
+    of its dash, the second is right, the third stands on the second line's ink."""
+    import numpy as np
+    from PIL import Image
+    from test_linefit import set_line
+    texts = ["aaa aa aaaa —", "aa aaaaa aa aaa", "aaaaaa a a aaaa"]
+    p = write_page(root, ref, texts)
+    ink = np.zeros((800, 600), bool)
+    ends = [set_line(ink, t, 60, 200 + 100 * i) for i, t in enumerate(texts)]
+    blot = zn.blot_dir(root) / f"chukchi-{ref}.png"
+    blot.unlink()
+    Image.fromarray(~ink).save(blot)
+    from lxml import etree
+    tree = etree.parse(str(p))
+    for tl, (x1, foot) in zip(tree.iter("{*}TextLine"),
+                              [(ends[0] - 50, 200), (ends[1], 300), (ends[2], 305)],
+                              strict=True):
+        for k, v in (("HPOS", 58), ("VPOS", foot - 34), ("WIDTH", x1 - 58), ("HEIGHT", 42)):
+            tl.set(k, str(v))
+    step = ("harness: 1; kind: model; step: harness lines import; "
+            "label: text layer of the source PDF; version: v; model: a.pdf; sha256: abc")
+    p.write_text(etree.tostring(tree, encoding="unicode").replace(
+        "</Description>", f'<Processing ID="OCR_1"><processingStepSettings>{step}'
+        "</processingStepSettings></Processing></Description>"), encoding="utf-8")
+
+
+def test_a_text_layers_line_is_fitted_to_its_ink_in_the_copy_alone(tmp_path):
+    from lxml import etree
+    _layered(tmp_path, "1-021")
+    R.remark_eval(tmp_path, 0.0, commit=True)
+    store = R.alto_for("1-021", tmp_path, R.GTDIR)
+    before = store.read_bytes()
+    rep = R.assemble(tmp_path)
+    tls = {t.get("ID"): t for t in etree.parse(
+        str(tmp_path / R.DATADIR / "chukchi-1-021.xml")).iter("{*}TextLine")}
+    was = {t.get("ID"): t for t in etree.parse(str(store)).iter("{*}TextLine")}
+    assert int(tls["l1"].get("WIDTH")) >= int(was["l1"].get("WIDTH")) + 45
+    assert tls["l1"].get("BASELINE").split()[1] == "200"
+    assert store.read_bytes() == before
+    assert rep["fitted"] == rep["train_lines"]
+
+
+def test_a_box_on_another_lines_ink_does_not_train_and_is_named(tmp_path):
+    _layered(tmp_path, "1-021")
+    R.remark_eval(tmp_path, 0.0, commit=True)
+    rep = R.assemble(tmp_path)
+    assert "aaaaaa a a aaaa" not in _texts(tmp_path, "1-021")
+    left = (tmp_path / R.DATADIR / "left_out.tsv").read_text(encoding="utf-8")
+    assert "1-021\tl3\t" in left and rep["fit_left_out"] == len(left.splitlines()) - 1
+
+
+def test_a_page_with_outlines_of_its_own_is_linked_and_not_fitted(root):
+    R.remark_eval(root, 0.0, commit=True)
+    rep = R.assemble(root)
+    assert rep["fitted"] == 0
+    assert (root / R.DATADIR / "chukchi-1-021.xml").is_symlink()
+
+
 # ------------------------------------------------- the reported commands
 
 
@@ -328,13 +391,18 @@ def test_an_installed_model_is_the_baseline_and_is_scored_before_training(root):
         assert scored < trained
 
 
-def test_only_going_on_from_our_own_model_lowers_the_learning_rate(root):
+def test_only_going_on_with_the_same_book_lowers_the_learning_rate(root):
+    """Another book's letters are to be learnt, and the lower rate only settles."""
     def trains(**kw):
         return next(c for c in R.assemble(root, **kw)["commands"] if " train -f binary" in c)
-    for model, lowered in ((R.DEFAULT_REC_MODEL, False), (R.INSTALLED_MODEL, True)):
+    for model, taught, lowered in ((R.DEFAULT_REC_MODEL, "", False),
+                                   (R.INSTALLED_MODEL, "another-book", False),
+                                   (R.INSTALLED_MODEL, "chukchi", True)):
         p = R.shared(root, model)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(b"")
+        if taught:
+            p.with_suffix(".json").write_text(json.dumps({"text": taught}), encoding="utf-8")
         assert f" -i {R.shared_rel(root, model)} " in trains()
         assert (R.GO_ON_RATE in trains()) is lowered
     assert " -r " not in trains(scratch=True)

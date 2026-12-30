@@ -200,6 +200,19 @@ is about 12,000 lines and an epoch under half as long.
   with another recognizer they are different lines.
 - **`assemble` clears `train/text-rec/data/`, so never run it during a run.**
 
+## A book whose lines came off a PDF
+
+The *Materials*' boxes are the text layer's, and 263 of its lines had their final stop, comma
+or dash outside the box. Trained on, that teaches a model to put stops where it sees none. So
+`assemble` fits such lines to their ink in the copy it lays out (`VERBS.md` has the rules), and
+leaves out what does not suit: 1,193 of 15,746 lines on 2026-12-30, about half as page heads
+and notes. **Read `left_out.tsv`, and look at a sample of the outlines, before a first run.**
+
+- **What reads with such a model must be given lines cut the same way** (`linefit.fit`).
+  `lines predict` finds its own lines and does not.
+- **Nothing is installed for a second book yet**: `models/text-rec/` holds one model, the
+  workspace's, and putting another book's there replaces *The Chukchee*'s.
+
 ## Two silent shrinks, and both have to be checked by hand
 
 Neither fails. Both train on less than you think, which looks exactly like a

@@ -699,6 +699,11 @@ and reaches no sheet; the loader holds each cell to its ratified line (the glyph
 in the line's text, the crop inside its box) and aligns cells on a baseline
 measured off each line's ink.
 
+**`linefit.py`** — a line's outline and baseline from its ink, for pages whose boxes are a
+text layer's font metrics. `fit` takes every box of a page, textless ones too, and never
+the text, so a line can be cut the same for training and for reading; `astray` sets the
+text's spaces beside the ink's gaps, for training alone.
+
 **`recognize.py`** — a raster to text: `blla` baselines and CATMuS recognition over
 the blotted raster, written to `mz/ocr/` as bare lines, one unlabelled block a page
 (`flatten_page`). It reads no zone store: a line's zone is `page_lines`' to derive

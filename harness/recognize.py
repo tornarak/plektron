@@ -39,7 +39,7 @@ from . import paths as P
 from . import provenance, train
 from . import zones as Z
 from .atomic import tmp_for
-from .layout import page_files, ref_of, shared, shared_rel, stem_for
+from .layout import page_files, ref_of, shared, shared_rel, stem, stem_for
 from .parallel import capture_stderr as _capture_stderr
 from .parallel import failed, gpu_workers, worker_output
 from .refs import norm_ref, parse_ref
@@ -654,7 +654,7 @@ TRAIN_CMD = (
 #: When a run ends. No `-N` beside `-q early`: kraken reads it only under `fixed`.
 STOP_EARLY = " -q early --min-epochs 10 --lag 5"
 STOP_FIXED = " -q fixed -N {epochs}"
-#: For going on from our own model. At kraken's 0.001 its score went up and down for ten
+#: For going on from our own model on the book it learnt from. At kraken's 0.001 its score went up and down for ten
 #: epochs (run 2); at this it rose in the first and held (run 3). From CATMuS, kraken's.
 GO_ON_RATE = " -r 0.0001"
 TEST_CMD = (
@@ -665,6 +665,13 @@ TEST_CMD = (
 
 #: Fixed, so two runs of `assemble --right-lines N` lay out one training set.
 SAMPLE_SEED = 42
+
+
+def _taught_by(root: Path) -> str:
+    """The text the installed model was trained on last, as its manifest names it."""
+    import json
+    at = shared(root, INSTALLED_MODEL).with_suffix(".json")
+    return json.loads(at.read_text(encoding="utf-8")).get("text", "") if at.exists() else ""
 
 
 def _raw_lines(p: Path) -> dict[str, str]:
@@ -720,6 +727,79 @@ def _write_without(src: Path, dst: Path, ids: set[str]) -> None:
     tree.write(str(dst), encoding="UTF-8", xml_declaration=True)
 
 
+#: How many letters astray (`linefit.astray`) a line's words may lie from its ink and be
+#: trained on. Over the Materials the median is 0.3; every box known to be a line off is
+#: past 2, with 6% of the lines, most of them page heads whose text is in two boxes.
+ASTRAY = 2.0
+
+
+def _fit_page(job: tuple[str, str]) -> tuple[dict, list[tuple[str, str, str]]]:
+    """A text layer's page with its lines fitted to the ink: `{id: Fit}` for those to train
+    on, and `(id, why, text)` for those left out."""
+    from lxml import etree
+
+    from .figures import _scale_for
+    from .linefit import astray, fit
+    from .lines import ink_mask
+    xml, blot = job
+    tree = etree.parse(xml)
+    ink = ink_mask(blot)
+    if _scale_for(tree.find(".//{*}Page"), ink.shape[::-1]) != (1.0, 1.0):
+        raise ValueError(f"{xml}: not in its raster's own pixels")
+    recs = []
+    for tl in tree.iter("{*}TextLine"):
+        x, y, w, h = (int(float(tl.get(k))) for k in ("HPOS", "VPOS", "WIDTH", "HEIGHT"))
+        recs.append((tl.get("ID"), (x, y, x + w, y + h), " ".join(
+            s.get("CONTENT") or "" for s in tl.iter("{*}String")).strip()))
+    fits = fit(ink, [box for _, box, _ in recs])
+    said = [(i, b, t, f) for (i, b, t), f in zip(recs, fits, strict=True) if t]
+
+    def split(i: str, box) -> bool:
+        """Another line's box lies over this one's, as where a page head came in two."""
+        x0, y0, x1, y1 = box
+        return any(j != i and min(x1, b[2]) - max(x0, b[0]) > 0
+                   and min(y1, b[3]) - max(y0, b[1]) > .4 * min(y1 - y0, b[3] - b[1])
+                   for j, b, _, _ in said)
+
+    why: list[str | None] = []
+    for i, box, text, line in said:
+        off = None if line is None else astray(ink, line, text)
+        why.append("no letters of its own" if line is None
+                   else "under another line's box" if split(i, box)
+                   else "words not where the ink's are" if (off or 0) > ASTRAY
+                   else "" if off is not None else None)
+    # A line too short to tell stands or falls with those beside it: the boxes of a whole
+    # block of notes can be a line off together.
+    good, left = {}, []
+    for k, (i, _, text, line) in enumerate(said):
+        said_no = why[k] if why[k] is not None else next(
+            ("beside such a line" for n in (k - 1, k + 1) if 0 <= n < len(said)
+             and why[n] in ("no letters of its own", "words not where the ink's are")), "")
+        if said_no:
+            left.append((i, said_no, text))
+        else:
+            good[i] = line
+    return good, left
+
+
+def _write_fitted(src: Path, dst: Path, out: set[str], fits: dict) -> None:
+    """`_write_without`, with the lines' outlines and baselines as `fits` has them."""
+    from lxml import etree
+    _write_without(src, dst, out)
+    tree = etree.parse(str(dst))
+    for tl in tree.iter("{*}TextLine"):
+        line = fits.get(tl.get("ID"))
+        if line is None:
+            continue
+        x0, y0, x1, y1 = line.box
+        for k, v in (("HPOS", x0), ("VPOS", y0), ("WIDTH", x1 - x0), ("HEIGHT", y1 - y0)):
+            tl.set(k, str(v))
+        tl.set("BASELINE", " ".join(f"{x} {y}" for x, y in line.baseline))
+        tl.find("{*}Shape/{*}Polygon").set(
+            "POINTS", " ".join(f"{x} {y}" for x, y in line.points))
+    tree.write(str(dst), encoding="UTF-8", xml_declaration=True)
+
+
 def assemble(root: Path = Path("."), scratch: bool = False,
              batch: int = 8, right_lines: int | None = None,
              epochs: int | None = None, tick=None) -> dict:
@@ -749,9 +829,15 @@ def assemble(root: Path = Path("."), scratch: bool = False,
     Paths in the lists are **relative to the repo root and unresolved.** Resolving them
     follows the symlink back into `gt/ocr/` and compiles the store instead of the work
     directory.
+
+    **A page off a PDF's text layer is laid out with its lines fitted to the ink**
+    (`linefit`), as a copy: its own boxes are font metrics, and cut off final stops and
+    dashes. A line whose words do not suit its ink is in neither list, and `left_out.tsv`
+    beside the lists names it.
     """
     from .lines import page_lines
-    from .parallel import ptrack
+    from .parallel import pchunks, ptrack
+    from .textlayer import LABEL as TEXT_LAYER
     from .zones import _runtime_flags, blot_dir
 
     work = root / DATADIR
@@ -777,6 +863,14 @@ def assemble(root: Path = Path("."), scratch: bool = False,
             [r for r in refs if splits.get(r) == "train"
              and (blot_dir(root) / f"{stem_for(r, root)}.png").exists()],
             right_lines, root)
+    layered = [r for r in refs if r in splits
+               and (blot_dir(root) / f"{stem_for(r, root)}.png").exists()
+               and any(s.label == TEXT_LAYER
+                       for s in provenance.read_producers(alto_for(r, root, GTDIR)))]
+    fitted = dict(zip(layered, pchunks(
+        _fit_page, [(str(alto_for(r, root, GTDIR)),
+                     str(blot_dir(root) / f"{stem_for(r, root)}.png")) for r in layered],
+        tick=tick), strict=True))
 
     for ref in ptrack(refs, tick):
         split = splits.get(ref)
@@ -794,7 +888,8 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         #
         # **`src: "corr"` lines are counted apart and do not train**: added since and not
         # read yet, they are not in the ALTO `ketos compile` reads.
-        out = dropped.get(ref, set())
+        fits, astray = fitted.get(ref, ({}, []))
+        out = dropped.get(ref, set()) | {i for i, _, _ in astray}
         used = 0
         for rec in page_lines(alto_for(ref, root, GTDIR), root, ref):
             if rec.get("src") == "corr":
@@ -813,7 +908,9 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         if not img.exists():
             img.symlink_to(blot.resolve())
         xml = work / f"{name}.xml"
-        if out:
+        if fits:
+            _write_fitted(alto_for(ref, root, GTDIR), xml, out, fits)
+        elif out:
             _write_without(alto_for(ref, root, GTDIR), xml, out)
         elif not xml.exists():
             xml.symlink_to(alto_for(ref, root, GTDIR).resolve())
@@ -822,6 +919,10 @@ def assemble(root: Path = Path("."), scratch: bool = False,
     for split, names in listed.items():
         (work / f"{split}.lst").write_text(
             "".join(n + "\n" for n in sorted(names)), encoding="utf-8")
+    left = [(ref, *row) for ref, (_, rows) in fitted.items() for row in rows]
+    if fitted:
+        (work / "left_out.tsv").write_text("ref\tline\twhy\ttext\n" + "".join(
+            "\t".join(r) + "\n" for r in left), encoding="utf-8")
     (work / "eval.mft").write_text(f"{DATADIR}/eval.arrow\n", encoding="utf-8")
 
     device, workers = _runtime_flags()
@@ -836,7 +937,9 @@ def assemble(root: Path = Path("."), scratch: bool = False,
                            "continuing this project's own recognizer; `union` "
                            "so a codepoint keyed since the last run is added "
                            "rather than the codec being refitted")
-        rate = GO_ON_RATE
+        # Another book's letters are to be learnt, not settled.
+        if _taught_by(root) == stem(root):
+            rate = GO_ON_RATE
     elif shared(root, DEFAULT_REC_MODEL).exists():
         load, base, why = (f" -i {shared_rel(root, DEFAULT_REC_MODEL)} --resize union",
                            DEFAULT_REC_MODEL,
@@ -862,6 +965,8 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         "corrections_excluded": corrections,
         "right_left_out": sum(map(len, dropped.values())),
         "drafted_by": drafted_by,
+        "fitted": sum(len(g) for g, _ in fitted.values()),
+        "fit_left_out": len(left),
         "unmarked": " ".join(unmarked),
         "missing_blot": " ".join(missing),
         "base": base,
