@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The structure of band mz_3-081_l43…mz_3-081_l51 on 3-081. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 3-081` checks it, and with its commit flag installs it. -->
-<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-081" first="mz_3-081_l43" last="mz_3-081_l51" seen="b58aa71ebc" status="proposed" by="model:claude-opus-5-6" note="the greetings on a line of their own, each with its English under it, between two paragraphs">
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-081" first="mz_3-081_l43" last="mz_3-081_l51" seen="b58aa71ebc" status="ratified" by="model:claude-opus-5-6" note="the greetings on a line of their own, each with its English under it, between two paragraphs">
   <p>“Yeˊtti?” (“You came?”) “Tiyeˊttyäᵋq!” (“I came!”) are the usual greetings of the Chukchee, which are
 exchanged when a man enters the sleeping-room. Good manners require these short formulas to be pronounced.
 When the new-comer is still outside, and the master, sitting in the sleeping-room, hears him coming, the first

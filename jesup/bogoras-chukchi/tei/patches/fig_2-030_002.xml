@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The structure of band fig_2-030_002…fig_2-030_002 on 2-030. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 2-030` checks it, and with its commit flag installs it. -->
-<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-030" first="fig_2-030_002" last="fig_2-030_002" seen="eff36a90ad" status="proposed" by="model:claude-opus-5-6" note="the caption, then the key to the figure, set in two columns, an entry to a direction">
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-030" first="fig_2-030_002" last="fig_2-030_002" seen="eff36a90ad" status="ratified" by="model:claude-opus-5-6" note="the caption, then the key to the figure, set in two columns, an entry to a direction">
   <p>Fig. 213. Directions of the Compass.</p>
   <list>
     <item>tiˊrkɪ-reˊiᵋ or têrk-amêčaˊtyêᵋ (“sun has come in” or “sun has gone out of sight”).</item>

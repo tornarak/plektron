@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The structure of band mz_3-146_l5…mz_3-146_l45 on 3-146. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 3-146` checks it, and with its commit flag installs it. -->
-<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-146" first="mz_3-146_l5" last="mz_3-146_l45" seen="d62fefa4ea" status="proposed" by="model:claude-opus-5-6" note="a paragraph, then works 1 to 17, each its title over the English; the list goes on in the note of 3-147">
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-146" first="mz_3-146_l5" last="mz_3-146_l45" seen="d62fefa4ea" status="ratified" by="model:claude-opus-5-6" note="a paragraph, then works 1 to 17, each its title over the English; the list goes on in the note of 3-147">
   <p>The historical sketch contained in this chapter is based on data collected by the author in the Archives
 of Sredne-Kolymsk, Nishne-Kolymsk, Markova on the Anadyr, also extracted from old documents of the same
 provenience, which are in the possession of the author. Besides the sources enumerated in the list of authorities

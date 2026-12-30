@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The structure of band mz_2-004_l35…mz_2-004_l46 on 2-004. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 2-004` checks it, and with its commit flag installs it. -->
-<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-004" first="mz_2-004_l35" last="mz_2-004_l46" seen="eb0e8f0b32" status="proposed" by="model:claude-opus-5-6" note="three paragraphs, each set in">
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-004" first="mz_2-004_l35" last="mz_2-004_l46" seen="eb0e8f0b32" status="ratified" by="model:claude-opus-5-6" note="three paragraphs, each set in">
   <p>Daniel G. Brinton says, “To the mind of the savage, whatever displayed movement, emitted sound or odor,
 or by its defined limits and form indicated unity, was to him a manifestation in personality of that impersonal
 spiritual Power of which he felt himself but one of the expressions. All other expressions shared his powers,

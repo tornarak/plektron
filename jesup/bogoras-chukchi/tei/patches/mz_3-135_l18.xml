@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The structure of band mz_3-135_l18…mz_3-135_l19 on 3-135. Replace the <p> with what the scan sets — table, list, lg, sp, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness tei patch 3-135` checks it, and with its commit flag installs it. -->
-<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-135" first="mz_3-135_l18" last="mz_3-135_l19" seen="99485c1bf8" status="proposed" by="model:claude-opus-5-5" note="Interlinear incantation: the original line of four words, then the gloss line, each group set under its word; 'taˊn˙ñɪt big' is one group, printed under tan˙ñɪnaˊqut (w3).">
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="3-135" first="mz_3-135_l18" last="mz_3-135_l19" seen="99485c1bf8" status="ratified" by="model:claude-opus-5-5" note="Interlinear incantation: the original line of four words, then the gloss line, each group set under its word; 'taˊn˙ñɪt big' is one group, printed under tan˙ñɪnaˊqut (w3).">
   <lg type="interlinear">
     <l><seg xml:id="w1">“Yo,</seg> <seg xml:id="w2">yo,</seg> <seg xml:id="w3">tan˙ñɪnaˊqut</seg> <seg xml:id="w4">eˊmi?”</seg></l>
     <l><seg corresp="#w1">“Oh,</seg> <seg corresp="#w2">oh!</seg> <seg corresp="#w3">taˊn˙ñɪt big</seg> <seg corresp="#w4">where (are they)?”</seg></l>
