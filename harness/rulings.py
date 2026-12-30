@@ -382,8 +382,9 @@ def stands(root: Path, line: str, form: str) -> bool:
 #: beside them in `tei/`.
 PATCHES = "tei/patches"
 TEI_NS = "http://www.tei-c.org/ns/1.0"
-#: What a patch may set at its top. At least one must be structure: a band that is only
-#: a paragraph, a quotation or a heading is a `rulings/band` row. `closer` is what a preface
+#: What a patch may set at its top. At least one must be structure, or there must be
+#: several: a band that is only a paragraph, a quotation or a heading is a `rulings/band`
+#: row, and a footnote of one paragraph needs saying by nobody. `closer` is what a preface
 #: closes with, its `signed` name and `dateline` (`1-016`); it must end the page's body.
 PATCH_STRUCTURE = ("table", "list", "lg", "sp", "closer")
 PATCH_TOP = (*PATCH_STRUCTURE, "p", "quote")
@@ -490,9 +491,9 @@ def load_patch(path: Path, where: str) -> tuple[tuple[str, str, str], Patch]:
     if bad := [n for n in names if n not in PATCH_TOP]:
         raise Malformed(f"{where}: <{bad[0]}> at the top — one of "
                         f"{', '.join(PATCH_TOP)}")
-    if not any(n in PATCH_STRUCTURE for n in names):
+    if len(names) < 2 and not any(n in PATCH_STRUCTURE for n in names):
         raise Malformed(f"{where}: no {', '.join(PATCH_STRUCTURE)} — a band that "
-                        "is only paragraphs or quotations is a rulings/band row")
+                        "is only a paragraph or a quotation is a rulings/band row")
     for el in (e for k in els for e in k.iter()):
         if not isinstance(el.tag, str):
             continue
@@ -1379,6 +1380,9 @@ class Consulted:
     #: block ruling answered — what a patch for it is checked against
     #: (`ruling patch`).
     bands: dict[tuple[str, str, str], tuple[str, str]] = field(default_factory=dict)
+    #: The same of every footnote and caption, which ask nothing: a caption's anchor is
+    #: its box, `fig_2-030_002`, twice.
+    small: dict[tuple[str, str, str], tuple[str, str]] = field(default_factory=dict)
     #: `{ref, line, text}` for every foot-text the generator found no marker at the head
     #: of, by its first line: a note running over from the page before, or a marker lost.
     unmarked: list[dict] = field(default_factory=list)
@@ -1565,7 +1569,7 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
                          "why": "a rulings/band row rules this band"
                                 if key in ruled_blocks else
                                 "no MainZone-Other band runs from this line to that "
-                                "one; the band asks again"})
+                                "one, nor a footnote or caption; a band asks again"})
         elif used.patches[key] != p.seen:
             moved.append({"kind": "patch", "key": label, "ruled": p.source,
                           "status": p.status,

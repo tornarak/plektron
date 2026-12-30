@@ -270,9 +270,39 @@ def _abreast(figs: list[dict]) -> list[tuple[dict, int]]:
     return out
 
 
+def _laid(key: tuple[str, str, str], seen: str, inner: str,
+          patches: dict[tuple[str, str, str], rulings.Patch],
+          consulted: rulings.Consulted | None, rep: dict | None = None,
+          flat: bool = False) -> tuple[str, str]:
+    """`(the text in its patch's structure, why it was refused)`, both empty where no patch
+    is anchored there."""
+    if (patch := patches.get(key)) is None:
+        return "", ""
+    rep = rep if rep is not None else {"patches": 0, "patches_refused": 0}
+    try:
+        laid = splice(patch, inner, flat=flat)
+    except Refused as e:
+        rep["patches_refused"] += 1
+        if consulted is not None:
+            consulted.refused[key] = str(e)
+        return "", str(e)
+    rep["patches"] += 1
+    if consulted is not None:
+        consulted.patches[key] = seen
+    return laid, ""
+
+
+def _refused_comment(refusal: str, first: str, ref: str) -> str:
+    return (f'      <!-- patch refused, {comment_safe(refusal)} '
+            f'(tei/patches/{first}.xml): `harness ruling patch '
+            f'{ref}` with its by flag drafts it again to revise -->')
+
+
 def _caption(f: dict, by_line: dict, native: frozenset[str], lang_of,
              phrases: dict[str, tuple[str, str]], phrases_at: re.Pattern | None,
-             errata: dict, ref: str, consulted: rulings.Consulted | None) -> str:
+             errata: dict, ref: str, consulted: rulings.Consulted | None,
+             patches: dict[tuple[str, str, str], rulings.Patch],
+             rep: dict | None = None) -> str:
     """One caption's text with its native forms and its misprints marked, as the prose
     marks them. A phrase is counted as met and not marked: TEI takes no `<phr>` in a
     `<figDesc>`."""
@@ -286,7 +316,12 @@ def _caption(f: dict, by_line: dict, native: frozenset[str], lang_of,
                       _corrected(fixes, done, errata))
         consulted.errata.update(done)
         consulted.errata_refused.update(refused)
-    return _emit(f["caption"], fixes + spans, "")
+    said = _emit(f["caption"], fixes + spans, "")
+    box = f"fig_{ref}_{f['zone'].removeprefix('fig:')}"
+    seen = rulings.band_seen([(box, f["caption"])])
+    if consulted is not None:
+        consulted.small[(ref, box, box)] = (said, seen)
+    return _laid((ref, box, box), seen, said, patches, consulted, rep, flat=True)[0] or said
 
 
 def captions_marked(ref: str, root: Path = Path("."),
@@ -301,23 +336,23 @@ def captions_marked(ref: str, root: Path = Path("."),
     errata = {k: v for k, v in rulings.errata(root).items() if k[0] == ref}
     lang_of = _lang_resolver(ref, root, [], alias_index(load(root) if store is None else store),
                              consulted, errata=errata)
-    phrases = rulings.phrases(root)
+    phrases, patches = rulings.phrases(root), rulings.patches(root)
     return {z: _caption({"zone": f"fig:{z}", "caption": c["printed"], "resp": c["rank"]},
                         by_line, layout.native_langs(root), lang_of,
-                        phrases, phrase_matcher(phrases), errata, ref, consulted)
+                        phrases, phrase_matcher(phrases), errata, ref, consulted, patches)
             for z, c in book(root).captions(ref).items()}
 
 
 def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
                 pats: Patterns, paren: bool = False
-                ) -> tuple[int, int, list[tuple[str, str, int | None]]]:
+                ) -> tuple[int, int, list[tuple[str, str, list[tuple[int, str]]]]]:
     """Mark each printed footnote marker in the prose, and render the notes.
 
     Returns `(marked, refs, notes)` — how many distinct notes were referenced at
     least once, how many references were marked in all, and the notes themselves
-    as `(n attribute, rendered text, first line's index)` in printed order, for
-    the caller to emit at the foot. The index is what a ruling on a markerless
-    note is keyed by (`rulings.note_runovers`), through the line's ALTO `@ID`.
+    as `(n attribute, rendered text, its lines)` in printed order, for the caller to
+    emit at the foot. The first line is what a ruling on a markerless note is keyed by
+    (`rulings.note_runovers`), and the first and last what a patch is.
 
     **Nothing moves.** The note stays at the foot and the marker in the prose, with a
     `<ref resp="#mz">` over it. The note is never spliced in at its marker: `1-147` and
@@ -328,7 +363,7 @@ def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
     the exclusion. A note whose head carries no marker has no `@n`.
     """
     parts = _split_notes(rows, paren)
-    notes: list[tuple[str, str, int | None]] = []
+    notes: list[tuple[str, str, list[tuple[int, str]]]] = []
     edits: dict[int, list[tuple[int, int, str]]] = {}
     marked = refs = 0
     for marker, note_rows in parts:
@@ -341,12 +376,11 @@ def _mark_notes(body: list[str], rows: list[tuple[int, str]], rendered,
         elif marker and paren and (m := _PAREN_OPENER.match(text)) \
                 and NOTE_MARKERS[int(m.group(1))] == marker:
             text = text[m.end():].lstrip()
-        head = note_rows[0][0] if note_rows else None
         if not marker:
-            notes.append(("", text, head))
+            notes.append(("", text, note_rows))
             continue
         n = NOTE_N[marker]
-        notes.append((n, text, head))
+        notes.append((n, text, note_rows))
         sites = _marker_sites(body, marker, pats)
         if sites:
             marked += 1
@@ -1896,7 +1930,7 @@ def build(ref: str, root: Path = Path("."),
                 attr += f' resp="{f["resp"]}"'
             if f["caption"]:
                 said = _caption(f, by_line, native, lang_of, phrase_rows, phrases_at,
-                                page_errata, ref, consulted)
+                                page_errata, ref, consulted, patch_rulings, rep)
                 rep["errata"] += said.count("<choice>")
                 out.append(f'      <figure{attr}>\n'
                            f'        <figDesc>{said}</figDesc>\n'
@@ -2120,25 +2154,14 @@ def build(ref: str, root: Path = Path("."),
             inner = rendered(rows, heads=heads)
             if consulted is not None:
                 consulted.bands[key] = (inner, seen)
-            refusal = ""
-            if (patch := patch_rulings.get(key)) is not None:
-                # The band's structure, from `tei/patches/`, with the generator's own
-                # text laid into it. A refused splice leaves the band asking, with why.
-                try:
-                    spliced = splice(patch, inner)
-                except Refused as e:
-                    refusal = str(e)
-                    rep["patches_refused"] += 1
-                    if consulted is not None:
-                        consulted.refused[key] = refusal
-                else:
-                    if consulted is not None:
-                        consulted.patches[key] = seen
-                    rep["patches"] += 1
-                    body.extend(marks)
-                    body.append(spliced)
-                    flush_candidates()
-                    continue
+            # The band's structure, from `tei/patches/`, with the generator's own text laid
+            # into it. A refused splice leaves the band asking, with why.
+            laid, refusal = _laid(key, seen, inner, patch_rulings, consulted, rep)
+            if laid:
+                body.extend(marks)
+                body.append(laid)
+                flush_candidates()
+                continue
             rep["unresolved"] += 1
             if consulted is not None:
                 consulted.asked.append({
@@ -2153,9 +2176,7 @@ def build(ref: str, root: Path = Path("."),
                         'patch`). A milestone above it means the ToC recognized a '
                         'head at its front, and not that the whole block is one -->')
             if refusal:
-                body.append(f'      <!-- patch refused, {comment_safe(refusal)} '
-                            f'(tei/patches/{key[1]}.xml): `harness ruling patch '
-                            f'{ref}` with its by flag drafts it again to revise -->')
+                body.append(_refused_comment(refusal, key[1], ref))
             body.extend(marks)
             body.append(f'      <p>{inner}</p>')
         else:
@@ -2237,7 +2258,8 @@ def build(ref: str, root: Path = Path("."),
         rep["noterefs"] = refs
         line_ids = {r["index"]: r.get("line_id") for r in recs}
         runovers = sh.text.runovers
-        for n, text, head in made:
+        for n, text, note_rows in made:
+            head = note_rows[0][0] if note_rows else None
             if not n and (ref, line_ids.get(head)) in runovers:
                 # Ruled foot-text running over from the previous page.
                 rep["notes_ruled"] += 1
@@ -2255,6 +2277,14 @@ def build(ref: str, root: Path = Path("."),
                     'previous page — which the book does once or twice, and '
                     'which rulings/note_runover rules by its first line, '
                     f'{line_ids.get(head) or "#" + str(head)} -->')
+            if note_rows:
+                key, seen = block_anchor(ref, note_rows, by_index)
+                if consulted is not None:
+                    consulted.small[key] = (text, seen)
+                laid, refusal = _laid(key, seen, text, patch_rulings, consulted, rep)
+                if refusal:
+                    body.append(_refused_comment(refusal, key[1], ref))
+                text = f"\n{laid}\n      " if laid else text
             body.append(f'      <note{f' n="{n}"' if n else ""} '
                         f'place="bottom">{text}</note>')
         flush_candidates()

@@ -333,3 +333,82 @@ def test_a_closer_sets_the_signature_and_the_date_with_their_english(tmp_path):
     html = tei_html.render(p, flags=False, translations=en)["html"]
     assert '<div class="closer"><div class="signed"><div class="tr">' in html
     assert '<div class="dateline"><div class="tr"><p class="en" lang="en">May.</p>' in html
+
+
+# --- a footnote, and a caption ---------------------------------------------------
+
+NOTED = [("MainZone-P", lines_at(["A word.¹"])),
+         ("MarginTextZone-Notes", lines_at(
+             ["¹ The greetings are: —", "Mei — Wui!", "Then they enter."], 245))]
+
+
+def _note(tmp_path: Path) -> dict:
+    stores(tmp_path, "1-021", NOTED)
+    used, _ = rulings._consult(tmp_path, ["1-021"], None)
+    ((ref, first, last), (inner, seen)), = used.small.items()
+    assert inner.startswith("The greetings")
+    return {"ref": ref, "first": first, "last": last, "seen": seen}
+
+
+def test_a_footnote_takes_a_patch(tmp_path):
+    a = _note(tmp_path)
+    assert rulings.dead(tmp_path, ["1-021"])["summary"]["patch"] == "0/0 live"
+    _file(tmp_path, a, "<p>The greetings are: —</p><list><item>Mei — Wui!</item></list>"
+                       "<p>Then they enter.</p>")
+    doc, rep = gen.build("1-021", tmp_path)
+    note = etree.fromstring(doc.encode()).find(f".//{{{TEI}}}note")
+    assert note.get("n") == "1"
+    assert [etree.QName(k).localname for k in note] == ["p", "list", "p"]
+    assert rep["patches"] == 1 and rep["notes_anchored"] == 1
+    assert rulings.dead(tmp_path, ["1-021"])["summary"]["patch"] == "1/1 live"
+
+
+def test_a_footnote_of_two_paragraphs_is_a_patch_of_nothing_else(tmp_path):
+    a = _note(tmp_path)
+    _file(tmp_path, a, "<p>The greetings are: — Mei — Wui!</p><p>Then they enter.</p>")
+    assert gen.build("1-021", tmp_path)[1]["patches"] == 1
+
+
+def test_a_refused_patch_leaves_the_footnote_whole(tmp_path):
+    a = _note(tmp_path)
+    _file(tmp_path, a, "<p>The greetings are: —</p><p>Then they leave.</p>")
+    doc, rep = gen.build("1-021", tmp_path)
+    assert "patch refused" in doc and "Then they enter.</note>" in doc
+    assert rep["patches_refused"] == 1
+
+
+def test_a_footnote_is_drafted_only_where_it_is_asked_for(tmp_path):
+    a = _note(tmp_path)
+    assert report(tmp_path, ["1-021"], by="ed") == []
+    (row,) = report(tmp_path, ["1-021"], by="ed", at=(a["first"],))
+    assert row["draft"].endswith(f"{a['first']}.xml")
+    assert report(tmp_path, ["1-021"])[0]["first"] == a["first"], "and then listed"
+    with pytest.raises(ValueError, match="no note of these pages"):
+        report(tmp_path, ["1-021"], at=("mz_9",))
+
+
+def test_a_captions_paragraph_stands_bare():
+    out = splice(_patch("<p>Fig. 1. Winds.</p><list><item>a (north).</item></list>"),
+                 "Fig. 1. Winds. a (north).", flat=True)
+    assert out.split("\n")[0].strip() == "Fig. 1. Winds." and "<list resp=" in out
+
+
+def test_a_phrase_gives_way_to_an_interlinear_gloss():
+    out = splice(_patch('<lg><l><seg>tan</seg> <seg>eˊmi</seg></l></lg>'),
+                 '<phr xml:lang="ckt" resp="#llm"><foreign>tan</foreign> eˊmi</phr>')
+    assert "<phr" not in out and "<seg><foreign>tan</foreign></seg> <seg>eˊmi</seg>" in out
+
+
+def test_the_view_says_a_model_divided_the_footnote(tmp_path):
+    from harness import tei_html
+    a = _note(tmp_path)
+    body = "<p>The greetings are: — Mei — Wui!</p><p>Then they enter.</p>"
+    for status, by in (("proposed", "model:x"), ("ratified", "ed")):
+        _file(tmp_path, a, body, status=status, by=by)
+        doc = gen.build("1-021", tmp_path)[0]
+        p = tmp_path / "tei" / "chukchi-1-021.xml"
+        p.parent.mkdir(exist_ok=True)
+        p.write_text(doc, encoding="utf-8")
+        (note,) = tei_html.render(p)["notes"]
+        assert ("proposed-band" in note["html"]) == (status == "proposed")
+        assert note["html"].count("<p") == 2

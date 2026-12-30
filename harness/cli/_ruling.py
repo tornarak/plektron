@@ -181,13 +181,17 @@ def register(cli):
                "band's patch in tei/patches/ and whether the generator spliced it, "
                "and its draft in review/PP-NNN/patches/, checked the same way: it "
                "loads, and its text is the band's with nothing the generator marked "
-               "cut in two. --by writes a skeleton draft for each band with none; "
+               "cut in two. A footnote or a caption, most of which are one paragraph, "
+               "only where it has one of the two or --at names it. --by writes a skeleton draft for each band with none; "
                "--commit installs each draft that passes. Exit 1 on a refused draft"),
                all_="every page holding both gt/ocr/ and gt/zones/")
     opt(p, "--by", type=str, default=None, metavar="WHO",
         help="write a skeleton draft for each band holding neither a spliced "
              "patch nor a draft, as `ed` or `model:NAME` — a refused patch's file "
              "is copied for revision [none]")
+    opt(p, "--at", multiple=True, metavar="LINE",
+        help="a footnote too, by the @ID of its first line (`lines list`), or a caption, "
+             "by its box (fig_2-030_002). Repeatable [none]")
     opt(p, "--commit", is_flag=True,
         help="install each draft that passes into tei/patches/ and remove it "
              "from review/; a model's at proposed only")
@@ -580,8 +584,10 @@ def run_patch(a) -> int:
     refs = page_refs(a) or _generatable(a.root)
     try:
         with progress("reading bands") as tick:
-            rows = report(a.root, refs, by=a.by, commit=a.commit, tick=tick)
-    except Malformed as e:
+            rows = report(a.root, refs, by=a.by, commit=a.commit, tick=tick, at=a.at)
+    except ValueError as e:
+        if not isinstance(e, Malformed):
+            raise click.UsageError(str(e)) from e
         out(a, [{"error": str(e)}], "errors", heading=True)
         return verdict(a, 1, "a patch in tei/patches/ does not load")
     out(a, rows)

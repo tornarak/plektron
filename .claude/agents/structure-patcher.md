@@ -96,8 +96,13 @@ as a compositor set it.
   `<dateline>` (`1-016`). It must end the page, so the band must hold every
   line printed after it.
 - **`<p>` or `<quote>`** beside these, for a paragraph the band also holds. A band
-  that is only paragraphs or quotations is not a patch; report it, and the editor
+  that is one paragraph or quotation is not a patch; report it, and the editor
   rules it in `rulings/band`.
+
+**A footnote or a caption** is one paragraph unless a patch divides it: a second
+paragraph set in, a list, a table (`2-004`, `2-015`, `fig_2-030_002`). None is listed:
+draft it with `ruling patch PP-NNN --at` and the `@ID` of the note's first line, or the
+caption's box. The note's number is not in its text.
 
 **Never force a shape.** A band you cannot read as one of these stays unpatched,
 and your report says what it looks like. An unresolved band is honest; a wrong

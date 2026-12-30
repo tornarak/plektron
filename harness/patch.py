@@ -1,7 +1,7 @@
 """Splice a structure patch into the band the generator built.
 
-A patch (`rulings.patches`, `tei/patches/`) says where a `MainZone-Other` band's text
-breaks into rows and cells, items, lines or speeches. Its structure is kept, and **every
+A patch (`rulings.patches`, `tei/patches/`) says where the text of a `MainZone-Other` band,
+a footnote or a caption breaks into rows and cells, items, lines, speeches or paragraphs. Its structure is kept, and **every
 character of text in it is replaced by the generator's own**, markup included, cut at the
 patch's boundaries.
 
@@ -11,7 +11,8 @@ Two refusals:
   generator's, in order. A patch cannot correct, supply, drop or reorder a word: a word
   is `gt/ocr/`'s, an order is the column ruling's.
 - **Nothing the generator marked may cross a boundary**: choosing which cell keeps a
-  split link or form is a reading.
+  split link or form is a reading. But for a phrase of the dictionary (`<phr>`), which an
+  interlinear gloss takes apart word by word: it is left unmarked there.
 
 Note markers are wrapped later, by `generate._mark_notes`, in whatever cell they fall.
 """
@@ -98,10 +99,11 @@ def _assign(slots, s: int, e: int) -> int:
     return -1
 
 
-def splice(patch: Patch, inner: str, indent: str = "      ") -> str:
+def splice(patch: Patch, inner: str, indent: str = "      ", flat: bool = False) -> str:
     """The patch's elements with the generator's marked-up `inner` laid into
     them, each top-level element carrying the patch's rank (`@resp`) and its
-    file (`@source`). Raises `Refused`."""
+    file (`@source`). Raises `Refused`. `flat` is a caption's: a `<figDesc>` takes a list
+    and no `<p>`, so a paragraph's words stand in it bare."""
     gen = etree.fromstring(f'<p xmlns="{TEI_NS}">{inner}</p>')
     elements = [copy.deepcopy(e) for e in patch.elements]
     # Both sides counted in one form; the band's text is NFD already.
@@ -148,19 +150,25 @@ def splice(patch: Patch, inner: str, indent: str = "      ") -> str:
             place(_assign(slots, state["at"], state["at"] + 1), c)
             state["at"] += 1
 
-    text(gen.text or "")
-    for child in gen:
-        width = _ink(_text(child))
-        k = _assign(slots, state["at"], state["at"] + width)
-        if k < 0:
+    def lay(el) -> None:
+        text(el.text or "")
+        for child in el:
+            width = _ink(_text(child))
+            k = _assign(slots, state["at"], state["at"] + width)
             name = etree.QName(child).localname if isinstance(child.tag, str) else "comment"
-            raise Refused(f"<{name}> {' '.join(_text(child).split())!r} runs across "
-                          "a boundary of the patch's structure")
-        item = copy.deepcopy(child)
-        item.tail = None
-        place(k, item)
-        state["at"] += width
-        text(child.tail or "")
+            if k < 0 and name == "phr":
+                lay(child)
+            elif k < 0:
+                raise Refused(f"<{name}> {' '.join(_text(child).split())!r} runs across "
+                              "a boundary of the patch's structure")
+            else:
+                item = copy.deepcopy(child)
+                item.tail = None
+                place(k, item)
+                state["at"] += width
+            text(child.tail or "")
+
+    lay(gen)
 
     for (owner, which, a, b), items in zip(slots, fill, strict=True):
         old = (owner.text if which == "text" else owner.tail) or ""
@@ -206,10 +214,12 @@ def splice(patch: Patch, inner: str, indent: str = "      ") -> str:
     out = []
     for el in elements:
         el.tail = None
-        el.set("resp", patch.rank)
-        el.set("source", patch.source)
-        xml = etree.tostring(el, encoding="unicode")
-        out.append(indent + xml.replace(f' xmlns="{TEI_NS}"', "", 1))
+        bare = flat and etree.QName(el).localname == "p"
+        if not bare:
+            el.set("resp", patch.rank)
+            el.set("source", patch.source)
+        xml = etree.tostring(el, encoding="unicode").replace(f' xmlns="{TEI_NS}"', "", 1)
+        out.append(indent + (xml.partition(">")[2].rpartition("</")[0] if bare else xml))
     return "\n".join(out)
 
 
@@ -284,8 +294,10 @@ def _stale(path: Path, key: tuple[str, str, str], seen: str) -> tuple[str, bool]
 
 
 def report(root, refs: list[str], by: str | None = None, commit: bool = False,
-           tick=None) -> list[dict]:
-    """Every band on `refs` a patch could set: its patch and draft, each checked.
+           tick=None, at: tuple[str, ...] = ()) -> list[dict]:
+    """Every band on `refs` a patch could set: its patch and draft, each checked. A
+    footnote or a caption, most of which are one paragraph, only where it has one of the
+    two, or its anchor is named in `at`: a note's first line, a caption's box.
 
     `by` writes a skeleton draft for each band holding neither, or a refused
     patch's copy to revise; a bare skeleton the band has moved under is drafted
@@ -299,7 +311,12 @@ def report(root, refs: list[str], by: str | None = None, commit: bool = False,
     used, _ = _consult(root, refs, tick)
     store = patches(root)
     rows = []
-    for key, (inner, seen) in used.bands.items():
+    small = {k: v for k, v in used.small.items()
+             if k in store or k[1] in at or (draft_dir(k[0], root) / f"{k[1]}.xml").exists()}
+    if missing := sorted(set(at) - {k[1] for k in small}):
+        raise ValueError(f"{', '.join(missing)}: no note of these pages begins on that line, "
+                         "and no caption is in that box")
+    for key, (inner, seen) in (used.bands | small).items():
         ref, first, last = key
         installed = patch_dir(root) / f"{first}.xml"
         state = ("spliced" if key in used.patches else

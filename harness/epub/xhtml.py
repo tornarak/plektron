@@ -536,9 +536,19 @@ def _note(page: Page, el) -> str:
     # A reader app may show a "footnote" only when its mark is tapped, so one with no
     # mark is not called one.
     role = ' epub:type="footnote" role="doc-footnote"' * bool(marks)
+    number = f'<span class="made n">{escape(n)}.</span> '
+    if any(name_of(k) == "p" for k in _kids(el)) and not (el.text or "").strip():
+        # A note a patch divides: its paragraphs, lists and tables, as they come.
+        body = page.within(el, held=None).strip()
+        opens = re.match(r"<p\b[^>]*>", body)
+        body = (f"{opens[0]}{number}{body[opens.end():]}" if opens else
+                f"<p>{number}</p>{body}")
+        end = f" {back(marks)}" if marks else ""
+        body = f"{body[:-4]}{end}</p>" if body.endswith("</p>") else body + f"<p>{end}</p>" * bool(end)
+        return f'<aside{role}{attrs(el, "note")}>{body}</aside>'
     held: list[str] = []
     body = page.within(el, held=held)
-    return (f'<aside{role}{attrs(el, "note")}><p><span class="made n">{escape(n)}.</span> '
+    return (f'<aside{role}{attrs(el, "note")}><p>{number}'
             f'{body} {back(marks)}</p>{"".join(held)}</aside>')
 
 
@@ -573,7 +583,8 @@ def _figure(page: Page, el) -> str:
             images.append(f'<img{attrs(k)} src="{escape(picture_name(k.get("url")))}" '
                           f'alt="{escape(caption or "A picture with no caption")}"/>')
         elif name_of(k) in ("head", "figDesc", "p"):
-            said.append(page.within(k, held=[]))
+            held: list[str] = []
+            said.append(page.within(k, held=held) + "".join(held))
         else:
             inner.append(page.set(k))
     page.held = was

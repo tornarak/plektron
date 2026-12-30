@@ -155,6 +155,17 @@ def test_a_footnote_is_an_aside_and_links_back_to_each_of_its_marks():
     assert len({m.get("id") for m in marks}) == 2
 
 
+def test_a_note_in_parts_keeps_them_in_their_order():
+    mark = '<ref type="note" n="1" target="#note-1-044-1">¹</ref>'
+    page = _page(f'<p>a{mark}</p><note place="bottom" n="1" xml:id="note-1-044-1" '
+                 'corresp="#leaf-1-044"><p>As follows: —</p><list><item>Mei</item></list>'
+                 '<p>Then they enter.</p></note>')
+    aside, = _all(page, "//h:aside")
+    assert [etree.QName(k).localname for k in aside] == ["p", "ul", "p"]
+    assert "As follows" in "".join(aside[0].itertext()) and "1." in "".join(aside[0].itertext())
+    assert aside[2].find(".//{*}a") is not None, "the way back, at its end"
+
+
 def test_a_note_nothing_points_at_is_not_one_a_reader_app_may_hide():
     """Apple Books shows an `epub:type="footnote"` only when its mark is tapped."""
     aside, = _all(_page('<note place="bottom" xml:id="note-1-044-u1" corresp="#leaf-1-044">'

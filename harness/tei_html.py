@@ -1041,9 +1041,16 @@ class Renderer:
         # A note with no `@n` is foot-text running over from the page before (`3-045`):
         # never number it, or it reads as a note of its own.
         i = len(self.notes) + 1
-        self.notes.append({"n": el.get("n") or "", "i": i,
-                           "html": self._noted(el, self.translated(el, self.inline(el)))})
+        self.notes.append({"n": el.get("n") or "", "i": i, "html": self._patched(
+            el, self._noted(el, self.translated(el, self.inline(el))))})
         return ""
+
+    @staticmethod
+    def _patched(el, html: str) -> str:
+        """A footnote's or a caption's `html`, framed where a model's patch divides it."""
+        key = next((k for kid in el if isinstance(kid.tag, str) and (k := _proposed_band(kid))),
+                   "")
+        return _band_wrap(key, [html]) if key else html
 
     def el_figure(self, el) -> str:
         """A figure becomes a real block with its caption, and no geometry.
@@ -1063,7 +1070,8 @@ class Renderer:
         outside, self.in_figdesc = self.in_figdesc, True
         try:
             cap = (
-                "" if desc is None else f"<figcaption>{self.inline(desc)}</figcaption>"
+                "" if desc is None else
+                f"<figcaption>{self._patched(desc, self.inline(desc))}</figcaption>"
             )
         finally:
             self.in_figdesc = outside

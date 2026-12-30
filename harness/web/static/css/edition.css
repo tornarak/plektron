@@ -456,7 +456,9 @@ table.text th:empty { background:none; border-top-color:transparent;
    `flow-root` contains the floats, or a figure taller than the prose beside it hangs out
    of the article onto the footnotes. */
 article { display:flow-root }
-.figure { margin:1rem 0; cursor:pointer }
+/* One that floats beside nothing starts below any that do, or its picture is squeezed
+   between them (1-114's fig. 9). */
+.figure { margin:1rem 0; cursor:pointer; clear:both }
 .figure[data-float=left]  { float:left;  margin:.3rem 1.2rem .6rem 0; clear:both }
 .figure[data-float=right] { float:right; margin:.3rem 0 .6rem 1.2rem; clear:both }
 .figure-plates { display:flex; flex-direction:column; gap:.5rem; align-items:center }
@@ -507,6 +509,22 @@ a.pic img { cursor:pointer }
    read or a note runs on from the page before. */
 #foot li:target { background-color:color-mix(in srgb,var(--sel) 20%,transparent) }
 #foot ol { list-style:none; padding-left:0; margin:0 }
+/* A note of several paragraphs, a list or a table (`ruling patch`). Its first paragraph
+   runs on from the numeral. */
+#foot li > a + p, .card.notepop .note-n + p { display:inline }
+#foot .proposed-band { margin:.3rem 0 }
+#foot li p, .card.notepop .body p { margin:0; text-indent:1.4rem; text-align:left }
+/* An entry hangs, and so does the first of its paragraphs, its title; the English is
+   under that. */
+#foot li li { padding-block:0; margin:0 0 .35rem }
+#foot li li p, .card.notepop .body li p { text-indent:0 }
+#foot li li p:first-child, .card.notepop .body li p:first-child { text-indent:-1.5rem }
+#foot table.text, .card.notepop table.text { margin:.5rem auto; font-size:inherit }
+/* The key a caption goes on into (fig. 213), in the print's two columns. */
+.figure figcaption ul { columns:2; column-gap:2rem; text-align:left; max-width:44rem;
+  margin-inline:auto }
+.figure figcaption li { break-inside:avoid }
+@media (max-width:600px) { .figure figcaption ul { columns:1 } }
 /* --- apparatus, hidden in reader view --- */
 .flag { font-family:var(--ui); font-size:.7rem; color:var(--mark);
   border:1px solid var(--mark); padding:0 .25em;
