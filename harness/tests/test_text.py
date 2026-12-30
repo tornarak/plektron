@@ -84,6 +84,17 @@ def test_a_model_never_corrects_a_native_form(tmp_path):
     assert "qeˊlᴇ" in _words(page) and len(page["refused"]) == 1
 
 
+def test_a_word_ruled_not_native_is_corrected_with_its_ending(tmp_path):
+    """The ruling is on the word, `Hälfe`, and the line has it with an ending."""
+    book = _page(tmp_path, [nfd("saw Hälfe’s there.")])
+    line = book.lines(REF)[0]["line_id"]
+    ruled(tmp_path, "language", nfd("Hälfe | none"), by="ed")
+    ruled(tmp_path, "misprint", nfd(f"{line} | Hälfe’s | Hälfte’s"), by="ed")
+    page = Book(tmp_path).page(REF)
+    assert not page["refused"]
+    assert nfd("Hälfte’s") in _words(page)
+
+
 def test_the_check_sees_a_lost_a_doubled_and_a_changed_word(tmp_path):
     """Known-bad pages: a check that passes these would pass anything."""
     good = _page(tmp_path, ["saw the old man."]).page(REF)

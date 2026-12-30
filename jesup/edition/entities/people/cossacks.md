@@ -21,9 +21,11 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| казакъ | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| казакъ | ru | yes | | | |
+| казацкій | ru | yes | | model:claude-opus-5-6/reads | mz |
+| Казачей | ru | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

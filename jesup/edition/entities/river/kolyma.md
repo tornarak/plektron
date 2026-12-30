@@ -21,10 +21,13 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Колыма | ru | yes | |
-| Колымскомъ краѣ | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Колыма | ru | yes | | | |
+| Колымскомъ краѣ | ru | yes | | | |
+| колымскій | ru | yes | | model:claude-opus-5-6/reads | mz |
+| колымчане | ru | yes | | model:claude-opus-5-6/reads | mz |
+| колымчанъ | ru | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

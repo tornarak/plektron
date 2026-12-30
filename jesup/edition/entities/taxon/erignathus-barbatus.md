@@ -23,9 +23,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Phoca barbata | la | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Phoca barbata | la | yes | | | |
+| лахтачный | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

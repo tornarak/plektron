@@ -13,9 +13,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| соколъ | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| соколъ | ru | once | | | |
+| соколиный | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

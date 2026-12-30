@@ -30,6 +30,12 @@ def test_an_adjective_and_a_compound_decline_where_russian_declines_them():
     assert nfd("Анюйской крѣпости") in phrase
 
 
+def test_what_is_an_animal_s_keeps_its_soft_sign():
+    """«тюленій жиръ», seal fat: `ій`, then `ь` before every ending."""
+    got = russian.variants("тюленій")
+    assert {nfd(w) for w in ("тюленьяго", "тюленьей", "тюленьи", "Тюленьимъ")} <= {*got}
+
+
 def test_the_forms_a_first_draft_of_the_table_missed():
     # A noun in -ія is a noun, not an adjective's plural.
     assert {nfd("Академіи"), nfd("Академію")} <= set(russian.variants("Академія"))

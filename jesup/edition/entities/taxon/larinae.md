@@ -13,9 +13,11 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| чайка | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| чайка | ru | once | | | |
+| чаечій | ru | once | | model:claude-opus-5-6/reads | mz |
+| чаекъ | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi
 

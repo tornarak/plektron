@@ -22,9 +22,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| бѣлый медвѣдь | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| бѣлый медвѣдь | ru | yes | | | |
+| бѣлый медвѣдище | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

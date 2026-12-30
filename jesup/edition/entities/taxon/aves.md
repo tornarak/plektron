@@ -21,12 +21,14 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| орелъ | ru | once | |
-| орла | ru | once | |
-| орловъ | ru | once | |
-| орломъ | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| орелъ | ru | once | | | |
+| орла | ru | once | | | |
+| орловъ | ru | once | | | |
+| орломъ | ru | once | | | |
+| орлиный | ru | once | | model:claude-opus-5-6/reads | mz |
+| орлица | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

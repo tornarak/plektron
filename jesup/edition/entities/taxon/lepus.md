@@ -21,10 +21,13 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| заяцъ | ru | once | |
-| зайца | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| заяцъ | ru | once | | | |
+| зайца | ru | once | | | |
+| заячій | ru | once | | model:claude-opus-5-6/reads | mz |
+| зайчикъ | ru | once | | model:claude-opus-5-6/reads | mz |
+| зайцевъ | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

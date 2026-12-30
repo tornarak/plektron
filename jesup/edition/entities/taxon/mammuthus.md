@@ -13,9 +13,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| мамонтъ | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| мамонтъ | ru | yes | | | |
+| мамонтовый | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi
 

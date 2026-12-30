@@ -20,9 +20,13 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| собака | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| собака | ru | once | | | |
+| собачій | ru | once | | model:claude-opus-5-6/reads | mz |
+| песъ | ru | once | | model:claude-opus-5-6/reads | mz |
+| псѣ | ru | once | | model:claude-opus-5-6/reads | mz |
+| собачка | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

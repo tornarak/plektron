@@ -61,11 +61,16 @@ _E = ("е", "я", "ю", "емъ", "ѣ", "ей", "ямъ", "ями", "яхъ")
 _ADJ = ("ій", "ый", "ой", "ая", "яя", "ое", "ее", "ія", "ыя", "іе", "ые",
         "аго", "яго", "ому", "ему", "омъ", "емъ", "ую", "юю", "ымъ", "имъ", "ою", "ей",
         "ыми", "ими", "ыхъ", "ихъ")
+# What is an animal's or a people's, «тюленій жиръ» [seal fat], keeps a soft sign before
+# every ending but the first.
+_WHOSE = ("ій", "ья", "ье", "ьи", "ьяго", "ьему", "ьемъ", "ью", "ьею", "ьей", "ьимъ", "ьими",
+          "ьихъ")
 
 # Base-form ending → the endings its stem takes. Read longest first, so «-ій»
 # is an adjective before «-й» is a noun.
 _CLASSES: tuple[tuple[str, tuple[str, ...]], ...] = tuple(sorted(
-    [*((e, _ADJ) for e in ("ій", "ый", "ой", "ая", "яя", "ое", "ее")),
+    [("ій", (*_ADJ, *_WHOSE[1:])),
+     *((e, _ADJ) for e in ("ый", "ой", "ая", "яя", "ое", "ее")),
      ("ъ", _HARD), ("ь", _SOFT), ("й", _YOT), ("а", _A), ("я", _YA),
      ("о", _O), ("е", _E)],
     key=lambda c: -len(c[0])))

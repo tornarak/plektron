@@ -17,6 +17,12 @@
 |---|---|---|---|
 | Fuligula glacialis | la | yes | the long-tailed duck |
 
+## aliases: chukchi-materials
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| савка | ru | once | | model:claude-opus-5-6/reads | mz |
+
 ## gloss
 
 The long-tailed duck, *Clangula hyemalis*. The binomial the book sets is the

@@ -443,7 +443,8 @@ class Book:
         """Does the notation's own glyph test take this word for a native form, with no
         ruling in `rulings/language` that it is not one?"""
         form = token.strip(EDGE_PUNCT)
-        ruled = self.languages.get(form)
+        # A name is ruled without its Russian ending: `Kjelmann’у` by `Kjelmann`.
+        ruled = self.languages.get(form) or self.languages.get(self.stem(form))
         return (not tier2(form, self.rules) and bears_inventory(form, self.rules)
                 and not (ruled and ruled[0] == rulings.NOT_FOREIGN))
 

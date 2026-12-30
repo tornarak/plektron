@@ -20,9 +20,12 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| лисица | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| лисица | ru | once | | | |
+| лисій | ru | once | | model:claude-opus-5-6/reads | mz |
+| лисичка | ru | once | | model:claude-opus-5-6/reads | mz |
+| лисице | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

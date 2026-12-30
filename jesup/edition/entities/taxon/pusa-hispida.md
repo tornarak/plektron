@@ -23,9 +23,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| нерпа | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| нерпа | ru | yes | | | |
+| нерпичій | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

@@ -28,13 +28,15 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| чукча | ru | yes | |
-| чукчанка | ru | yes | |
-| чукотскій | ru | yes | |
-| чукочъ | ru | yes | |
-| чукотски | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| чукча | ru | yes | | | |
+| чукчанка | ru | yes | | | |
+| чукотскій | ru | yes | | | |
+| чукочъ | ru | yes | | | |
+| чукотски | ru | yes | | | |
+| Чукотскои | ru | yes | | model:claude-opus-5-6/reads | mz |
+| Чюкотскаго | ru | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

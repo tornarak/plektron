@@ -13,9 +13,12 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| паукъ | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| паукъ | ru | once | | | |
+| паучокъ | ru | once | | model:claude-opus-5-6/reads | mz |
+| паучекъ | ru | once | | model:claude-opus-5-6/reads | mz |
+| паучка | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi
 

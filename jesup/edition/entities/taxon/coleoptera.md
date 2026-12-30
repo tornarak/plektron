@@ -13,10 +13,16 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| жукъ | ru | once | |
-| coloeoptera | la | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| жукъ | ru | once | | | |
+| coloeoptera | la | yes | | | |
+| жучокъ | ru | once | | model:claude-opus-5-6/reads | mz |
+| жучекъ | ru | once | | model:claude-opus-5-6/reads | mz |
+| жучій | ru | once | | model:claude-opus-5-6/reads | mz |
+| жучкомъ | ru | once | | model:claude-opus-5-6/reads | mz |
+| жучище | ru | once | | model:claude-opus-5-6/reads | mz |
+| жучиная | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi
 

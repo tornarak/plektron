@@ -60,12 +60,13 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| приморскій чукча | ru | yes | |
-| сидячій чукча | ru | yes | |
-| анкалинъ | ru | yes | |
-| приморскихъ чукочъ | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| приморскій чукча | ru | yes | | | |
+| сидячій чукча | ru | yes | | | |
+| анкалинъ | ru | yes | | | |
+| приморскихъ чукочъ | ru | yes | | | |
+| носовые чукчи | ru | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

@@ -26,11 +26,15 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| гусь | ru | once | |
-| утка | ru | once | |
-| лебедь | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| гусь | ru | once | | | |
+| утка | ru | once | | | |
+| лебедь | ru | once | | | |
+| гусиный | ru | once | | model:claude-opus-5-6/reads | mz |
+| лебединый | ru | once | | model:claude-opus-5-6/reads | mz |
+| утокъ | ru | once | | model:claude-opus-5-6/reads | mz |
+| гусыней | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

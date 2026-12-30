@@ -21,9 +21,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| лось | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| лось | ru | yes | | | |
+| сохатый | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

@@ -20,9 +20,11 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| китъ | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| китъ | ru | once | | | |
+| китовый | ru | once | | model:claude-opus-5-6/reads | mz |
+| китище | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

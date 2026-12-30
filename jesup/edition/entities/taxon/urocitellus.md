@@ -22,10 +22,12 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Spermophylus Eversmanni | | yes | |
-| евражка | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Spermophylus Eversmanni | | yes | | | |
+| евражка | ru | yes | | | |
+| еврашка | ru | once | | model:claude-opus-5-6/reads | mz |
+| еврашечья | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

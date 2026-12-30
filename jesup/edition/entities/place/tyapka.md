@@ -10,9 +10,12 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Тяпка | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Тяпка | ru | yes | | | |
+| Тяпкинецъ | ru | yes | | model:claude-opus-5-6/reads | mz |
+| Тяпкинца | ru | yes | | model:claude-opus-5-6/reads | mz |
+| Тяпкинскій | ru | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

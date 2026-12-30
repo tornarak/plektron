@@ -21,11 +21,11 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Чукотскій носъ | ru | yes | |
-| Носъ | ru | no | |
-| Носу | ru | no | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Чукотскій носъ | ru | yes | | | |
+| Носъ | ru | no | | | |
+| Носу | ru | no | | | |
 
 ## gloss
 

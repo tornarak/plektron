@@ -20,9 +20,11 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| мышь | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| мышь | ru | once | | | |
+| мышиный | ru | once | | model:claude-opus-5-6/reads | mz |
+| мышка | ru | no | also «подъ мышкой», under the arm: ruled by line | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

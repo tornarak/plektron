@@ -24,13 +24,14 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| бѣлая лисица | ru | yes | |
-| песецъ | ru | once | |
-| песца | ru | once | |
-| песцовъ | ru | once | |
-| песцомъ | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| бѣлая лисица | ru | yes | | | |
+| песецъ | ru | once | | | |
+| песца | ru | once | | | |
+| песцовъ | ru | once | | | |
+| песцомъ | ru | once | | | |
+| песцовый | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

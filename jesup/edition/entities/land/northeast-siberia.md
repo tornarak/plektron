@@ -21,11 +21,13 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| сѣверо-восточная Сибирь | ru | yes | |
-| сѣверовостокъ Азіи | ru | yes | |
-| сѣверовостока | ru | no | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| сѣверо-восточная Сибирь | ru | yes | | | |
+| сѣверовостокъ Азіи | ru | yes | | | |
+| сѣверовостока | ru | no | | | |
+| сѣверовосточной Азіи | ru | yes | | model:claude-opus-5-6/reads | mz |
+| азіатскаго сѣверовостока | ru | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

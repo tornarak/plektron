@@ -24,9 +24,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Нижнеколымскъ | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Нижнеколымскъ | ru | yes | | | |
+| нижнеколымчане | ru | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

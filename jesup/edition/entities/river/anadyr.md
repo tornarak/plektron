@@ -23,10 +23,11 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Анадыръ | ru | yes | |
-| Анадырскій | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Анадыръ | ru | yes | | | |
+| Анадырскій | ru | yes | | | |
+| анадырщикъ | ru | yes | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

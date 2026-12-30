@@ -20,7 +20,7 @@
 | form | lang | auto | note |
 |---|---|---|---|
 | эскимосскій | ru | yes | |
-| айванъ | ru | no | |
+| айванъ | ru | once | |
 | {chukchi-materials:A'jval_1an} | ckt | yes | |
 
 ## gloss

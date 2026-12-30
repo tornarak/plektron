@@ -20,9 +20,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| горностай | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| горностай | ru | yes | | | |
+| горностаеву | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

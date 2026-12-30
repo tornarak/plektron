@@ -17,12 +17,16 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| корякъ | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| корякъ | ru | yes | | | |
+| коряцкій | ru | yes | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi
 
 | form | lang | auto | note |
 |---|---|---|---|
 
+## gloss
+
+(unwritten)

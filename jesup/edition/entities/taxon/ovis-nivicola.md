@@ -22,9 +22,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| баранъ | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| баранъ | ru | yes | | | |
+| бараньяго | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

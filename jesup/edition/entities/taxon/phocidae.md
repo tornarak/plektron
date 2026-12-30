@@ -20,9 +20,11 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| тюлень | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| тюлень | ru | once | | | |
+| тюленій | ru | once | | model:claude-opus-5-6/reads | mz |
+| тюленчикъ | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

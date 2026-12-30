@@ -20,9 +20,11 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| моржъ | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| моржъ | ru | once | | | |
+| моржовый | ru | once | | model:claude-opus-5-6/reads | mz |
+| моржеваго | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

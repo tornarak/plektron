@@ -24,6 +24,8 @@
 |---|---|---|---|---|---|
 | волкъ | ru | once | | | |
 | {chukchi-materials:ryg_1na'l_0g_1yn} | kpy | yes | “wolf”; a word the Chukchee take for Russian | model:sonnet-5-6 | model:opus-5-6 |
+| волчій | ru | once | | model:claude-opus-5-6/reads | mz |
+| волчище | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 

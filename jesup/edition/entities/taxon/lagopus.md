@@ -13,9 +13,11 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| куропатка | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| куропатка | ru | once | | | |
+| куропаточій | ru | once | | model:claude-opus-5-6/reads | mz |
+| куропатокъ | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## aliases: chukchi
 

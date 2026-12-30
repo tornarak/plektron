@@ -20,9 +20,13 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| рыба | ru | once | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| рыба | ru | once | | | |
+| рыбій | ru | once | | model:claude-opus-5-6/reads | mz |
+| рыбный | ru | once | | model:claude-opus-5-6/reads | mz |
+| рыбка | ru | once | | model:claude-opus-5-6/reads | mz |
+| рыбина | ru | once | | model:claude-opus-5-6/reads | mz |
 
 ## gloss
 
