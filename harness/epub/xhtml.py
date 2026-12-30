@@ -11,8 +11,10 @@ A rule takes the page being set and the element, and answers with markup.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import re
+import unicodedata
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from html import escape
@@ -431,8 +433,16 @@ def _choice(page: Page, el) -> str:
     if sic is None or corr is None or len(list(_kids(el))) != 2:
         raise Unknown("a <choice> that is not a misprint and its correction", el)
     printed = page.within(sic, flat=True, after=None)
-    return page.inline(corr) + page.letter(
-        lambda _: f'<span class="made">Printed: </span><span class="sic">{printed}</span>')
+    said = f'<span class="made">Printed: </span><span class="sic">{printed}</span>'
+    if _letters(sic) == _letters(corr):       # a stop or a quotation mark: show it both ways
+        right = page.within(corr, flat=True, after=None)
+        said += f'<span class="made"> Corrected: {right}</span>'
+    return page.inline(corr) + page.letter(lambda _: said)
+
+
+def _letters(el) -> str:
+    """The letters of `el`, their marks with them, and none of its stops and spaces."""
+    return "".join(c for c in plain(el) if unicodedata.category(c)[0] in "LMNS")
 
 
 def _seg(page: Page, el) -> str:
@@ -526,6 +536,9 @@ def _note(page: Page, el) -> str:
     if el.get("type") in ("notice", "supplement"):
         return _annotation(page, el)
     if el.get("type") in _SHORT:
+        if len(el) and name_of(el[0]) == "q" and (el[0].tail or "").startswith(" "):
+            el = copy.deepcopy(el)
+            el[0].tail = ":" + el[0].tail
         return page.block(f'<p{attrs(el, "inote")}>{made(_SHORT[el.get("type")])}'
                           f'{page.within(el, held=None)}</p>')
     if el.get("type") == "commentary":
@@ -592,6 +605,12 @@ def _figure(page: Page, el) -> str:
         else:
             inner.append(page.set(k))
     page.held = was
+    if el.get("type") == "plate" and el.get("n"):
+        # The Contents' title of a plate is its captions in a row: said once, by them.
+        if any(True for _ in el.iter(_T + "figDesc")):
+            said = []
+        number = f'<p class="plate-number made">Plate {escape(el.get("n"))}</p>'
+        images.insert(0, number)
     cap = f"<figcaption>{' '.join(said)}</figcaption>" * bool(said)
     body = [*images, cap, *inner]
     return page.block(f"<figure{attrs(el, el.get('type') or '')}>{''.join(body)}</figure>")
@@ -701,9 +720,12 @@ def _annotation(page: Page, el) -> str:
     """An editor's notice or supplement where it attaches (`back.place_annotations`): its
     title, its summary, and the way to the whole. Boxed, so it is not taken for the book."""
     kind = el.get("type")
+    if el.get("subtype") == "see":
+        there = page.link(etree.Element("x"), el.get("target"), "made", plain(el))
+        return page.block(f'<p class="see">See the editor’s {kind}, {there}.</p>')
     title, *summary = _kids(el)
     whole = page.link(etree.Element("x"), el.get("target"), "made", "Read more")
-    return (f'<aside class="{kind}"><p class="title">{page.inline(title)}</p>'
+    return (f'<aside{attrs(el, kind)}><p class="title">{page.inline(title)}</p>'
             f'{"".join(page.set(k) for k in summary)}<p class="whole">{whole}</p></aside>')
 
 

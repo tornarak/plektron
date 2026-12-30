@@ -35,7 +35,7 @@ is made from, so what it lacks every export lacks.
   its other spellings, the pages that name it. **A native word** opens its lexicon entry.
   Where a word has both, the entity wins. Words and names in a heading link nowhere.
 - **A notice stands above, a supplement below**, the narrowest division of the chapter it
-  attaches to, once a chapter: title, summary, and a link to the whole at the back. Films
+  attaches to, once in the book (2026-12-30; another section it attaches to points there): title, summary, and a link to the whole at the back. Films
   and music are web links.
 - **A place index**, alphabetical, spellings and pages, in place of the atlas.
 - **Charis SIL embedded** (OFL, whole, not subset). It lacks Greek and `□`, eight characters

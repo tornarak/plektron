@@ -45,38 +45,66 @@ def _make(name: str, text: str = "", **attrs):
 # --------------------------------------------------------------------- the editor's blocks
 
 
-def place_annotations(part: Part, doc) -> None:
-    """Set each notice and supplement that attaches somewhere in `part` into it, once: a
-    notice above and a supplement below the narrowest division it attaches to, or, where it
-    attaches to pages alone, the whole part."""
-    if part.kind in ("notice", "supplement"):
-        return
+def place_annotations(parts: list[Part], doc) -> None:
+    """Set each notice and supplement into the book once: a notice above and a supplement
+    below the narrowest division it attaches to, in the part with the most of them. A
+    division of another part it attaches to points there. One that attaches to pages
+    alone stands at the head or foot of the first part with one; beside a division, a page
+    says nothing: the site shows a page by itself, and a book is read through."""
     whole = Known("annotation", ((f"#{d.get(XML_ID)}", d) for d in doc.iter(_T + "div")
                                  if d.get("type") in ("notice", "supplement")))
-    spots: dict[str, list] = {}
-    for el in part.el.iter(_T + "div", _T + "pb"):
-        for ident in (el.get("ana") or "").split():
-            spots.setdefault(ident, []).append(el if name_of(el) == "div" else part.el)
-    for ident, divs in sorted(spots.items()):
+    spots: dict[str, list[tuple]] = {}
+    for part in parts:
+        if part.kind in ("notice", "supplement"):
+            continue
+        for el in part.el.iter(_T + "div", _T + "pb"):
+            for ident in (el.get("ana") or "").split():
+                spots.setdefault(ident, []).append((part, el))
+    for ident, at in sorted(spots.items()):
         src = whole[ident]
-        deep = {d: sum(1 for _ in d.iterancestors(_T + "div")) for d in divs}
-        home = max(divs, key=deep.get)                    # the first of those as narrow
-        note = _make("note", type=src.get("type"), target=ident)
-        note.append(copy.deepcopy(src.find(_T + "head")))
-        for box in src.iterfind(_T + "div"):
-            if box.get("type") == "summary":
-                note.extend(copy.deepcopy(k) for k in box)
-        note.tail = "\n"
-        kids = list(home)
-        if src.get("type") == "notice":
-            head = home.find(_T + "head")
-            at = kids.index(head) + 1 if head is not None else 0
-            while at < len(kids) and kids[at].get("type") == "notice":
-                at += 1
-        else:
-            at = next((i for i, k in enumerate(kids)
-                       if name_of(k) == "note" and k.get("place") == "bottom"), len(kids))
-        home.insert(at, note)
+        divs: dict[int, list] = {}
+        for part, el in at:
+            if name_of(el) == "div":
+                divs.setdefault(id(part), []).append(el)
+        if not divs:
+            _insert(at[0][0].el, _box(src, ident))
+            continue
+        # The first of those as narrow, and of the parts with as many.
+        narrow = [max(els, key=lambda d: sum(1 for _ in d.iterancestors(_T + "div")))
+                  for els in divs.values()]
+        most = max(range(len(narrow)), key=lambda i: len(list(divs.values())[i]))
+        for i, home in enumerate(narrow):
+            _insert(home, _box(src, ident) if i == most else _pointer(src, ident))
+
+
+def _box(src, ident: str):
+    note = _make("note", type=src.get("type"), target=ident, id=f"box.{ident[1:]}")
+    note.append(copy.deepcopy(src.find(_T + "head")))
+    for box in src.iterfind(_T + "div"):
+        if box.get("type") == "summary":
+            note.extend(copy.deepcopy(k) for k in box)
+    return note
+
+
+def _pointer(src, ident: str):
+    """`See the editor's supplement, War.`, to where that stands."""
+    return _make("note", plain(src.find(_T + "head")), type=src.get("type"), subtype="see",
+                 target=f"#box.{ident[1:]}")
+
+
+def _insert(home, note) -> None:
+    """A notice under the heading, after any there; a supplement above the footnotes."""
+    note.tail = "\n"
+    kids = list(home)
+    if note.get("type") == "notice":
+        head = home.find(_T + "head")
+        at = kids.index(head) + 1 if head is not None else 0
+        while at < len(kids) and kids[at].get("type") == "notice":
+            at += 1
+    else:
+        at = next((i for i, k in enumerate(kids)
+                   if name_of(k) == "note" and k.get("place") == "bottom"), len(kids))
+    home.insert(at, note)
 
 
 # ------------------------------------------------------------------------ where it is said

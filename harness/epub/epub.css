@@ -80,6 +80,9 @@ aside.notice, aside.supplement { border: 1px solid; border-left-width: 4px;
     padding: .6em .9em; margin: 1.2em 0; font-size: .92em; }
 aside .title { font-weight: bold; margin-bottom: .3em; }
 aside .whole { margin-top: .4em; }
+p.see { text-indent: 0; margin: 1em 0; font-size: .92em; }
+.plate-number { font-weight: bold; text-indent: 0; text-align: center;
+                break-after: avoid; page-break-after: avoid; }
 
 .entry { margin: 1em 0; }
 .entry h2 { font-size: 1.1em; margin: 1.2em 0 .2em; }

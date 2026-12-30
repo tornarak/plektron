@@ -74,8 +74,7 @@ def _doc(chapter: str, ana: str = ""):
 def _set(doc) -> dict[str, etree._Element]:
     """Every page of the book, as `package` will make them."""
     parts = xhtml.split(doc)
-    for part in parts:
-        back.place_annotations(part, doc)
+    back.place_annotations(parts, doc)
     names, said = xhtml.leaf_names(doc), back.mentions(doc)
     parts += [*back.entity_parts(doc, said, names), *back.lexicon_parts(doc, said, names),
               *filter(None, [back.place_index(doc, said, names)])]
@@ -93,8 +92,8 @@ def _by_id(page, ident: str):
 
 def _where(doc) -> dict[str, tuple]:
     """Each block set in the chapter: `(the division it is in, its place there)`."""
-    part = xhtml.split(doc)[0]
-    back.place_annotations(part, doc)
+    part, *_ = parts = xhtml.split(doc)
+    back.place_annotations(parts, doc)
     return {n.get("target"): (n.getparent().get(XML_ID), n.getparent().index(n),
                               len(n.getparent()))
             for n in part.el.iter(T + "note") if n.get("type") in ("notice", "supplement")}
@@ -119,6 +118,30 @@ def test_an_annotation_stands_once_a_chapter_however_often_it_attaches():
 def test_one_attached_to_a_page_alone_stands_at_the_chapters_top_or_foot():
     doc = _doc('<p>a<pb n="17" xml:id="leaf-1-045" ana="#notice.souls #supplement.war"/>b</p>')
     assert _where(doc) == {"#notice.souls": ("chI", 2, 5), "#supplement.war": ("chI", 4, 5)}
+
+
+def _chapters(*anas: str) -> dict[str, etree._Element]:
+    """A book of chapters I, II, …, each of one section with the `ana` given it."""
+    doc = _doc("<p>a</p>")
+    body = doc.find(f".//{T}body")
+    body[:] = [etree.fromstring(
+        f'<div xmlns="{TEI_NS}" xml:id="ch{n}" n="{n}" type="chapter"><head>{n}. Of it</head>'
+        f'<pb n="{n}" xml:id="leaf-1-04{3 + len(n)}"/>{ana}</div>') for n, ana in zip(("I", "II", "III"), anas, strict=False)]
+    return _set(doc)
+
+
+def test_a_box_stands_once_in_the_book_and_other_sections_it_attaches_to_point_at_it():
+    """A page of the site is met by itself; a book is read through."""
+    one = '<div type="section" xml:id="ch{}.{}" ana="#supplement.war"><p>a</p></div>'
+    pages = _chapters(one.format("I", 1), one.format("II", 1) + one.format("II", 2),
+                      '<p>c<pb n="9" xml:id="leaf-1-050" ana="#supplement.war"/>d</p>')
+    assert not _all(pages["ch-i.xhtml"], "//h:aside")
+    see, = _all(pages["ch-i.xhtml"], "//h:p[@class='see']")
+    assert _said(see) == "See the editor’s supplement, War."
+    assert _all(see, ".//h:a/@href") == ["ch-ii.xhtml#box.supplement.war"]
+    assert len(_all(pages["ch-ii.xhtml"], "//h:aside[@id='box.supplement.war']")) == 1
+    assert not _all(pages["ch-ii.xhtml"], "//h:p[@class='see']")
+    assert "War" not in _said(pages["ch-iii.xhtml"])
 
 
 def test_a_supplement_at_a_chapters_foot_stands_above_the_footnotes():
@@ -214,7 +237,7 @@ def test_a_mention_in_a_footnote_is_on_the_page_the_note_is_on():
                'xml:id="leaf-1-046"/><choice><sic><rs ref="person:pavlutsky">Q</rs></sic>'
                f'<corr>q</corr></choice><rs ref="source:sauer">S</rs></p>{FOOT}',
                ' ana="#notice.souls"')
-    back.place_annotations(xhtml.split(doc)[0], doc)
+    back.place_annotations(xhtml.split(doc), doc)
     assert back.mentions(doc) == {"person.pavlutsky": ["1-044"], "word-anqa-1": ["1-045"],
                                   "source.sauer": ["1-045", "1-046"]}
 

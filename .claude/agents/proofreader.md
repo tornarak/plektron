@@ -99,8 +99,8 @@ book, and say what you found with `issue reply ID '…'`. Closing one is theirs.
 - **What is filed already**, open or closed. A closed one was answered.
 - **What the edition means to do**: English spelled as the author did (séance, rôle, cortège,
   waggon); an old name for an animal or a people, whose card has the present one; a name in
-  two spellings; `(??/????)` for a number too small to read; dot leaders and the space before
-  `!` and `?` left out; an English compound that renders a native one word for word.
+  two spellings; `70/?957`, a museum's number with `?` for a digit too small to read, and
+  `(??/????)` for one with none; dot leaders and the space before `!` and `?` left out; an English compound that renders a native one word for word.
 - **The author's facts and style.** He may be wrong, and clumsy. A comma between a subject and
   its verb, or one left out round a phrase, is his way of writing; so is an odd turn of words.
 

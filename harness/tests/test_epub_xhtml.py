@@ -271,6 +271,36 @@ def test_a_plate_that_is_a_picture_and_holds_pictures_shows_them_all():
     assert _all(page, "//h:img/@src") == ["img/fig-1-044-001.jpg", "img/fig-1-044-002.jpg"]
 
 
+def test_a_plate_is_headed_by_its_number_and_its_titles_are_said_once():
+    page = _page('<figure type="plate" n="IV" xml:id="plate-IV"><head type="supplied">Herd; Corral'
+                 '</head><figure><figDesc>Fig. 1. Herd.</figDesc>'
+                 '<graphic url="https://x.example/a/fig/1-044/001.png"/></figure></figure>')
+    plate, = _all(page, "//h:figure[@id='plate-IV']")
+    assert _said(plate) == "Plate IVFig. 1. Herd."
+    assert plate[0].get("class") == "plate-number made"
+
+
+def test_a_plate_with_no_caption_keeps_its_title():
+    page = _page('<figure type="plate" n="V" xml:id="plate-V"><head type="supplied">Driving</head>'
+                 '<graphic url="https://x.example/a/fig/1-044/001.png"/></figure>')
+    assert _said(_all(page, "//h:figure")[0]) == "Plate VDriving"
+
+
+@pytest.mark.parametrize(("sic", "corr", "said"), [
+    ("wrod", "word", "Printed: wrod"),
+    ("and iron.", "and iron.”", "Printed: and iron. Corrected: and iron.”"),
+    ("Ceˊčin", "Čeˊčin", "Printed: Ceˊčin")])
+def test_a_correction_of_a_stop_shows_both(sic, corr, said):
+    page = _page(f"<p><choice><sic>{sic}</sic><corr>{corr}</corr></choice></p>")
+    assert said + " " in _said(_all(page, "//h:aside")[0]) + " "
+    assert ("Corrected" in said) == ("Corrected" in _said(_all(page, "//h:aside")[0]))
+
+
+def test_an_editors_note_opens_on_the_words_it_is_about_and_a_colon():
+    page = _page('<p>a</p><note type="editorial"><q>in 1882</q> The print has 1822.</note>')
+    assert _said(_all(page, "//h:p")[1]) == "Editor’s note: “in 1882”: The print has 1822."
+
+
 def test_a_picture_in_a_paragraph_stands_below_it():
     page = _page('<p>he<figure xml:id="fig-1-044-001" n="3"><figDesc>Fig. 3. Boat.</figDesc>'
                  '<graphic url="https://x.example/a/b/fig/1-044/001.png"/></figure>re</p>')
@@ -348,7 +378,11 @@ def test_no_word_of_the_book_is_lost_or_said_twice(name):
             note.tail = None
             part.el.append(note)
         for q in part.el.iter(T + "q"):
-            q.text, q.tail = f"“{q.text}", f"”{q.tail or ''}"
+            mine = q.getparent().get("type") == "editorial" and q is q.getparent()[0]
+            q.text, q.tail = f"“{q.text}", f"”{':' * mine}{q.tail or ''}"
+        for head in part.el.xpath(".//t:figure[@type='plate'][.//t:figDesc]/t:head",
+                                  namespaces={"t": TEI_NS}):    # its captions say it
+            tei_book.remove(head)
         for work in part.el.iterfind(f".//{T}item/{T}bibl"):    # each a paragraph
             work.tail = " "
         want = Counter("".join(tei_book.spaced(part.el)).split())
