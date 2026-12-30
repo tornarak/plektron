@@ -34,7 +34,7 @@ LISTS = ("contents", "illustrations", "works", "alphabet")
 FIELDS = {
     "contents": ("ref", "level", "number", "title", "page"),
     "illustrations": ("ref", "kind", "number", "caption", "page"),
-    "works": ("ref", "text", "lang", "author", "title", "year", "place", "cited_as"),
+    "works": ("ref", "text", "translation", "lang", "author", "title", "year", "place", "cited_as"),
     "alphabet": ("ref", "printed", "codepoints", "gloss", "box"),
 }
 #: What an entry says, which with its number is how two readings of it are matched.
@@ -52,6 +52,8 @@ MARKERS = ("<!-- prompt:begin -->", "<!-- prompt:end -->")
 _LEADERS = re.compile(r"(?:\s*\.){3,}\s*$")
 _CODE = re.compile(r"U\+([0-9A-F]{4,6})")
 _MISPRINT = re.compile(r".+ => .+", re.S)
+#: The long rule a list of works sets for the author of the entry above.
+_RULE = re.compile(r"^(\[?)\s*[—–-]{2,}[.,]?\s*")
 _NUMBERS = re.compile(r"(\d+)(?:\s*[-–]\s*(\d+))?")
 
 
@@ -374,11 +376,16 @@ def _stored(name: str, root: Path) -> list[dict]:
                  "page": e.get("folio") or e.get("opposite_folio")}
                 for e in (*(d.get("figures") or ()), *(d.get("plates") or ()))]
     if name == "works":
-        return [{"ref": e.get("ref"), "text": " ".join(p["text"] for p in e["printed"]
-                                                       if p["ref"] == e.get("ref")),
-                 "lang": e.get("lang"), "author": e.get("author"), "title": e.get("title"),
+        def said(e, kind):
+            # The store says of a rule that it was there, and leaves it out of the words.
+            rule = "——— " if e.get("author_printed") == "rule" else ""
+            return " ".join(re.sub(r"^(\[?)", rf"\1{rule}", p["text"]) for p in e["printed"]
+                            if p["kind"] == kind) or None
+        return [{"ref": e.get("ref"), "text": said(e, "entry"),
+                 "translation": said(e, "translation"), "lang": e.get("lang"), "author": e.get("author"), "title": e.get("title"),
                  "year": e.get("year"), "place": e.get("place"),
-                 "cited_as": [c["name"] for c in e.get("cited_as") or ()]}
+                 "cited_as": [", ".join(filter(None, (c["name"], c.get("volume"))))
+                              for c in e.get("cited_as") or ()]}
                 for e in doc("authorities.json").get("authorities") or ()]
     raise ValueError("an alphabet is set beside no store: its letters are the editor's to rule")
 
@@ -645,13 +652,19 @@ def _works(es: list[dict], root: Path) -> dict:
         seen[b] = seen.get(b, 0) + 1
         key = b + chr(ord("a") + seen[b] - 1) if bases.count(b) > 1 else b
         year = re.findall(r"\d{4}", e["year"] or "")
+        ruled_off = _RULE.match(e["text"])
+        printed = [{"ref": e["ref"], "folio": None, "lang": e["lang"], "kind": "entry",
+                    "text": _RULE.sub(r"\1", e["text"])}]
+        if e["translation"]:
+            printed.append({"ref": e["ref"], "folio": None, "lang": "en", "kind": "translation",
+                            "text": _RULE.sub(r"\1", e["translation"])})
         out.append({
             "key": key, "cited_as": [_cited(c) for c in e["cited_as"]], "author": e["author"],
-            "author_printed": "named" if e["author"] else None, "title": e["title"],
+            "author_printed": ("rule" if ruled_off else "named" if e["author"] else None),
+            "title": e["title"],
             "title_en": None, "lang": e["lang"], "year": int(year[0]) if year else None,
             "place": e["place"], "container": None, "in": None, "ref": e["ref"], "folio": None,
-            "printed": [{"ref": e["ref"], "folio": None, "lang": e["lang"], "kind": "entry",
-                         "text": e["text"]}],
+            "printed": printed,
             "note": e.get("misprint"), "doi": None, "url": None})
     return {"authorities": out}
 
@@ -716,7 +729,7 @@ def _keying(root: Path) -> dict:
     if left := letters.waiting(root):
         raise ValueError(f"alphabet: {len(left)} letters wait for the editor: {' '.join(left)}. "
                          "`harness apparatus letters` shows them")
-    new = letters.notation(entries("alphabet", root), root)
+    new = letters.notation(entries("alphabet", root), root, letters.turned_down(root))
     p = root / "config" / "keying.json"
     if new and p.exists():
         was = json.loads(p.read_text(encoding="utf-8"))
@@ -728,13 +741,21 @@ def _keying(root: Path) -> dict:
                       "(`harness apparatus accept alphabet`).", **new} if new else {}
 
 
+def _handles(root: Path) -> dict:
+    from . import letters
+    return letters.keys(entries("alphabet", root), root)
+
+
 def accept(name: str, root: Path = Path("."), commit: bool = False) -> dict:
     """The list into its store, a model's until the editor approves it."""
     root = Path(root)
-    keyed = _keying(root) if name == "alphabet" else None
+    keyed, table = (_keying(root), _handles(root)) if name == "alphabet" else ({}, {})
     left, doc = len(asked(name, root)), _made(name, root)
     run, why = _served(name, root)
     if commit:
+        # The keys first: a letter in the inventory with none stops every book's commands.
+        if table:
+            _write(root / "config" / "handle.json", table)
         if keyed:
             _write(root / "config" / "keying.json", keyed)
         _write(root / "edition" / STORE[name][0], doc)
@@ -745,7 +766,7 @@ def accept(name: str, root: Path = Path("."), commit: bool = False) -> dict:
                           "jesup/bogoras-chukchee/edition/runs.json's `_shape`."}
             runs["runs"] = [r for r in runs.get("runs") or () if r["id"] != run["id"]] + [run]
             _write(p, runs)
-    n = sum(len(v) for k, v in doc.items() if k != "source")
+    n = len(entries(name, root))
     return {"list": name, "entries": n, "asked": left, "run": run["id"] if run else why}
 
 
@@ -763,5 +784,4 @@ def approve(name: str, root: Path = Path("."), commit: bool = False) -> dict:
     del now["source"]["resp"]
     if commit:
         _write(p, now)
-    return {"list": name, "entries": sum(len(v) for k, v in now.items() if k != "source"),
-            "approved": True}
+    return {"list": name, "entries": len(entries(name, root)), "approved": True}

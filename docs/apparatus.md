@@ -681,7 +681,7 @@ pass is `/read-apparatus`; this is the shape of a draft, `review/_apparatus/LIST
 |---|---|
 | `contents` | `ref`, `level` (0 outside the numbered divisions, 1, 2 …), `number`, `title`, `page` |
 | `illustrations` | `ref`, `kind` (`figure`, `plate`), `number` (`2-4` for several), `caption`, `page` |
-| `works` | `ref`, `text` (the entry whole), and out of it `lang`, `author`, `title`, `year`, `place`, `cited_as` |
+| `works` | `ref`, `text` (the entry whole), `translation` (the book's own, printed under it), and out of them `lang`, `author`, `title`, `year`, `place`, `cited_as` |
 | `alphabet` | `ref`, `printed`, `codepoints`, `gloss`, `box`; the draft also has `says`, each sentence of the key that explains no one letter |
 
 Any entry may have `misprint`, `printed => right`: a reader never mends the print, and the mark is

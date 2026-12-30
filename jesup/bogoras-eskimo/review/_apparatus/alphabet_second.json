@@ -1,0 +1,20 @@
+{"list": "alphabet", "refs": ["1-050"],
+ "entries": [
+  {"ref": "1-050", "printed": "ï", "codepoints": ["U+0069", "U+0308"], "gloss": "long glide ie", "box": [1942, 1398, 1964, 1438]},
+  {"ref": "1-050", "printed": "ᴜ", "codepoints": ["U+1D1C"], "gloss": "like Eng. u in hut", "box": [468, 1450, 492, 1476]},
+  {"ref": "1-050", "printed": "f", "codepoints": ["U+0066"], "gloss": "bilabial", "box": [871, 1443, 895, 1489]},
+  {"ref": "1-050", "printed": "v", "codepoints": ["U+0076"], "gloss": "bilabial", "box": [928, 1450, 952, 1478]},
+  {"ref": "1-050", "printed": "z", "codepoints": ["U+007A"], "gloss": "sonant of s", "box": [1138, 1450, 1162, 1478]},
+  {"ref": "1-050", "printed": "c", "codepoints": ["U+0063"], "gloss": "like Eng. sh", "box": [1412, 1450, 1434, 1478]},
+  {"ref": "1-050", "printed": "x", "codepoints": ["U+0078"], "gloss": "velar fricative", "box": [1712, 1448, 1740, 1478]},
+  {"ref": "1-050", "printed": "ṛ", "codepoints": ["U+0072", "U+0323"], "gloss": "velar r", "box": [2030, 1448, 2058, 1490]},
+  {"ref": "1-050", "printed": "ʻ", "codepoints": ["U+02BB"], "gloss": "aspiration", "box": [466, 1492, 484, 1512]},
+  {"ref": "1-050", "printed": "˙", "codepoints": ["U+02D9"], "gloss": "palatalization", "box": [688, 1490, 708, 1510]}
+ ],
+ "says": [
+  {"ref": "1-050", "text": "Sounds are rendered according to the same system as that applied in my Chukchee Texts, published in this series."}
+ ],
+ "notes": [
+  "The palatalization mark is a raised round dot level with about the top of the small letters: proposed as U+02D9, but U+00B7 is the other candidate and its height on the leaf does not decide between them.",
+  "The aspiration mark is a turned comma (thick at the bottom, tail upward): proposed as U+02BB; U+2018 has the same shape."
+ ]}

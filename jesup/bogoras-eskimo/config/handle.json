@@ -1,0 +1,28 @@
+{
+  "_about": "The lexicon key of this book: the workspace's table whole (jesup/config/handle.json has what each part means), with a token for the letters its own key adds: ᴜ ʻ.",
+  "injective": true,
+  "_injective": "One token per codepoint, proved at load (marks._check_injective), so no two forms share a key and marks.form_from_key decodes one exactly. The ASCII letters stand for themselves; an atomic letter is its ASCII base and `_` (the small caps) or `_` and a digit (the superscripts); a mark is one character of marks.MARK_TOKENS.",
+  "passthrough": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-!",
+  "_passthrough": "The ASCII letters, which are the bases of every marked sort after NFD; U+002D, which joins compounds; and U+0021, the increased-articulation stress (§2.1). Nothing else: U+0027 is a Tier-1 trap for U+02CA (§3) and `'` in a key is the stress marker, so a form carrying a straight apostrophe is unkeyable rather than keyed as the stressed form it imitates. No digit, since the small caps' tokens end in a bare `_`.",
+  "tokens": {
+    "ˊ": "'",
+    "˙": "*",
+    "ɪ": "i_",
+    "ᴇ": "e_",
+    "ᴀ": "a_",
+    "ʟ": "l_",
+    "ɵ": "o_",
+    "ᵋ": "e_1",
+    "ᵉ": "e_2",
+    "̣": ".",
+    "̌": "^",
+    "̂": "+",
+    "̃": "~",
+    "̈": ":",
+    "̆": ")",
+    "̄": "=",
+    "ᴜ": "u_",
+    "ʻ": "a_1"
+  },
+  "_tokens": "A combining mark contributes only its marker: after NFD its base is already an ASCII letter and has passed through. An atomic letter contributes an ASCII base and a marker; ˊ and ˙ are marks that stand alone and so contribute no base."
+}

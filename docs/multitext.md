@@ -108,8 +108,9 @@ text's effective table and which tier set each entry.
 file: a letter the workspace took for a slip comes out of the tables that say so, a new one goes
 into the inventory, a base a mark was not licensed on gets it, and the key's own words are the
 attestation. Until then the draft stays in `review/`, since a file here binds at once, and no page
-is dealt to a reader. It does not write `config/handle.json`: a letter with no key there has to be
-given one before the pages are read.
+is dealt to a reader. It writes `config/handle.json` with it where a letter has no key there, the
+workspace's table whole and a token for each new letter, because **a letter in a text's inventory
+with no token stops the commands of every book in the workspace**, not of its own alone.
 
 There is no code layer beneath the workspace's. A notation held in code would be
 handed to every workspace, including one whose books were never printed in it,

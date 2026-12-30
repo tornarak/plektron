@@ -167,3 +167,57 @@ def test_a_notation_that_is_there_is_not_written_over(root, capsys):  # noqa: F8
     (root / "config/keying.json").write_text(mine, encoding="utf-8")
     assert accept(root) == 1 and "keying.json" in capsys.readouterr().err
     assert (root / "config/keying.json").read_text(encoding="utf-8") == mine
+
+
+def test_a_character_turned_down_is_a_slip_for_the_one_chosen(root):  # noqa: F811
+    other = letter("ʻ", "U+02BB", gloss="aspiration")
+    read(root, ASPIRATE, PLAIN, second=[other, PLAIN])
+    rule(root, "1", "--field", "codepoints", "--second")
+    rule(root, "2")
+    assert accept(root) == 0
+    r = keying.rules(root)
+    assert r.tier1_traps["‘"] == "ʻ" and "ʻ" not in r.tier1_traps
+    assert r.lookalike_greps["‘"] == "U+2018 traps U+02BB"
+    assert keying.workspace_rules(root).tier1_traps["‘"] == "ˊ"
+
+
+def test_accept_counts_the_letters(root, capsys):  # noqa: F811
+    read(root, ASPIRATE, PLAIN)
+    rule(root, "1")
+    rule(root, "2")
+    assert A.accept("alphabet", root)["entries"] == 2
+
+
+def test_a_new_letter_gets_a_key_with_it(root):  # noqa: F811
+    from harness import marks
+    small = letter("ᴜ", "U+1D1C", gloss="like Eng. u in hut")
+    other = letter("ʻ", "U+02BB", gloss="aspiration")
+    read(root, small, other, VELAR)
+    for i in "123":
+        rule(root, i)
+    assert accept(root) == 0
+    t = marks.handle_table(root)
+    assert (t.tokens["ᴜ"], t.tokens["ʻ"]) == ("u_", "a_1")
+    ws = json.loads((root.parent / "config/handle.json").read_text(encoding="utf-8"))
+    assert ws["tokens"].items() <= t.tokens.items() and "ᴜ" not in ws["tokens"]
+
+
+def test_letters_that_all_have_keys_leave_the_table_alone(root):  # noqa: F811
+    read(root, VELAR, PLAIN)
+    rule(root, "1")
+    rule(root, "2")
+    assert accept(root) == 0 and not (root / "config/handle.json").exists()
+
+
+def test_accepting_letters_leaves_the_other_books_loading(root):  # noqa: F811
+    from conftest import write_project
+
+    from harness import marks
+    sister = write_project(root.parent / "sister")
+    for f in ("keying.json", "keyboard.json", "handle.json"):
+        (sister / "config" / f).unlink()
+    read(root, letter("ᴜ", "U+1D1C", gloss="like Eng. u in hut"))
+    rule(root, "1")
+    assert accept(root) == 0
+    for book in (root, sister):
+        assert keying.rules(book) and marks.handle_table(book)

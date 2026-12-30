@@ -1,0 +1,17 @@
+{"list": "alphabet", "refs": ["1-050"],
+ "entries": [
+  {"ref": "1-050", "printed": "ï", "codepoints": ["U+0069", "U+0308"], "gloss": "long glide ie", "box": [1943, 1393, 1959, 1427]},
+  {"ref": "1-050", "printed": "ᴜ", "codepoints": ["U+1D1C"], "gloss": "like Eng. u in hut", "box": [465, 1454, 481, 1474]},
+  {"ref": "1-050", "printed": "f", "codepoints": ["U+0066"], "gloss": "bilabial", "box": [879, 1447, 897, 1483]},
+  {"ref": "1-050", "printed": "v", "codepoints": ["U+0076"], "gloss": "bilabial", "box": [921, 1457, 941, 1477]},
+  {"ref": "1-050", "printed": "z", "codepoints": ["U+007A"], "gloss": "sonant of s", "box": [1146, 1456, 1163, 1476]},
+  {"ref": "1-050", "printed": "c", "codepoints": ["U+0063"], "gloss": "like Eng. sh", "box": [1418, 1456, 1434, 1476]},
+  {"ref": "1-050", "printed": "x", "codepoints": ["U+0078"], "gloss": "velar fricative", "box": [1713, 1456, 1732, 1476]},
+  {"ref": "1-050", "printed": "ṛ", "codepoints": ["U+0072", "U+0323"], "gloss": "velar r", "box": [2042, 1455, 2061, 1489]},
+  {"ref": "1-050", "printed": "‘", "codepoints": ["U+2018"], "gloss": "aspiration", "box": [464, 1489, 475, 1506]},
+  {"ref": "1-050", "printed": "·", "codepoints": ["U+00B7"], "gloss": "palatalization", "box": [695, 1495, 703, 1504]}
+ ],
+ "says": [
+  {"ref": "1-050", "text": "Sounds are rendered according to the same system as that applied in my Chukchee Texts, published in this series."}
+ ],
+ "notes": []}

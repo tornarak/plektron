@@ -1,0 +1,149 @@
+{
+  "source": {
+    "what": "Alphabet, read off the leaves",
+    "read_from": "the scans, by two readers",
+    "refs": [
+      "1-050"
+    ],
+    "resp": {
+      "gloss": "#llm"
+    }
+  },
+  "keys": [
+    {
+      "id": "key",
+      "what": "the key the book prints",
+      "ref": "1-050"
+    }
+  ],
+  "grids": {},
+  "sorts": [
+    {
+      "sort": "ï",
+      "codepoint": "U+0069 U+0308",
+      "ref": "1-050",
+      "ipa": false,
+      "glosses": [
+        {
+          "key": "key",
+          "text": "long glide ie"
+        }
+      ]
+    },
+    {
+      "sort": "ᴜ",
+      "codepoint": "U+1D1C",
+      "ref": "1-050",
+      "ipa": false,
+      "glosses": [
+        {
+          "key": "key",
+          "text": "like Eng. u in hut"
+        }
+      ]
+    },
+    {
+      "sort": "f",
+      "codepoint": "U+0066",
+      "ref": "1-050",
+      "ipa": false,
+      "glosses": [
+        {
+          "key": "key",
+          "text": "bilabial"
+        }
+      ]
+    },
+    {
+      "sort": "v",
+      "codepoint": "U+0076",
+      "ref": "1-050",
+      "ipa": false,
+      "glosses": [
+        {
+          "key": "key",
+          "text": "bilabial"
+        }
+      ]
+    },
+    {
+      "sort": "z",
+      "codepoint": "U+007A",
+      "ref": "1-050",
+      "ipa": false,
+      "glosses": [
+        {
+          "key": "key",
+          "text": "sonant of s"
+        }
+      ]
+    },
+    {
+      "sort": "c",
+      "codepoint": "U+0063",
+      "ref": "1-050",
+      "ipa": false,
+      "glosses": [
+        {
+          "key": "key",
+          "text": "like Eng. sh"
+        }
+      ]
+    },
+    {
+      "sort": "x",
+      "codepoint": "U+0078",
+      "ref": "1-050",
+      "ipa": false,
+      "glosses": [
+        {
+          "key": "key",
+          "text": "velar fricative"
+        }
+      ]
+    },
+    {
+      "sort": "ṛ",
+      "codepoint": "U+0072 U+0323",
+      "ref": "1-050",
+      "ipa": false,
+      "glosses": [
+        {
+          "key": "key",
+          "text": "velar r"
+        }
+      ]
+    },
+    {
+      "sort": "ʻ",
+      "codepoint": "U+02BB",
+      "ref": "1-050",
+      "ipa": false,
+      "glosses": [
+        {
+          "key": "key",
+          "text": "aspiration"
+        }
+      ]
+    },
+    {
+      "sort": "˙",
+      "codepoint": "U+02D9",
+      "ref": "1-050",
+      "ipa": false,
+      "glosses": [
+        {
+          "key": "key",
+          "text": "palatalization"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "key": "key",
+      "text": "Sounds are rendered according to the same system as that applied in my Chukchee Texts, published in this series."
+    }
+  ],
+  "notes": []
+}

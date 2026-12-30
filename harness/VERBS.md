@@ -605,7 +605,7 @@ LIST     contents, illustrations, works, alphabet
 
 ### apparatus accept LIST
 **Does** puts a list both readers have read into the store the edition has for it, the first reading with the editor's answers laid over it, at `#llm` (`source.resp`). Where every leaf it stands on is ruled `apparatus`, declares the run that serves them as one document; a list on part of a page of text is stored and not served apart.
-**Reads** `review/_apparatus/`, the leaf lists, the store as it is. **Writes** under `--commit`, `edition/toc.json`, `loi.json`, `authorities.json` or `alphabet.json`, and `edition/runs.json`; for the alphabet, what its letters change of the notation, `config/keying.json`.
+**Reads** `review/_apparatus/`, the leaf lists, the store as it is. **Writes** under `--commit`, `edition/toc.json`, `loi.json`, `authorities.json` or `alphabet.json`, and `edition/runs.json`; for the alphabet, what its letters change of the notation, `config/keying.json`, and `config/handle.json` where one has no key.
 **Exit** 1 without two sound readings, over a store that is not a model's, or while a letter waits for the editor; 0 otherwise.
 ```
 LIST      contents, illustrations, works, alphabet

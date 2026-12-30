@@ -268,7 +268,8 @@ def test_a_work_against_its_store(root):
          "place": "London", "ref": "1-011",
          "printed": [{"ref": "1-011", "folio": "3", "lang": "en", "kind": "entry",
                       "text": printed}]}]}))
-    put(root, draft([{"ref": "1-011", "text": printed, "lang": "en", "author": "Martin Sauer",
+    put(root, draft([{"ref": "1-011", "text": printed, "translation": None, "lang": "en",
+                      "author": "Martin Sauer",
                       "title": "An Account", "year": "1802", "place": "London",
                       "cited_as": ["Sauer"]}], "works", ["1-011"]))
     assert A.issues("works", root)["errors"] == []
@@ -486,8 +487,8 @@ def test_the_illustrations_store(root):
 
 
 def work(author, year, title="A Book", cited=(), text=None):
-    return {"ref": "1-011", "text": text or f"{author}. {title}. {year}.", "lang": "en",
-            "author": author, "title": title, "year": year, "place": None,
+    return {"ref": "1-011", "text": text or f"{author}. {title}. {year}.", "translation": None,
+            "lang": "en", "author": author, "title": title, "year": year, "place": None,
             "cited_as": list(cited)}
 
 
@@ -508,6 +509,26 @@ def test_the_works_store(root):
     assert set(ws[0]) == live
     from harness import authorities
     assert authorities.search(ws, "Dall")[0]["key"] == "dall1870"
+
+
+def test_a_work_printed_twice_is_one_and_a_rule_is_the_author_above(root):
+    first = work("K. Neumann", "1871", "Обзоръ", ["Neumann, I", "Neumann, II"],
+                 "К. Нейманъ. Обзоръ. 1871.") | {
+        "lang": "ru", "translation": "[K. Neumann. A Survey. 1871.] [Cited, Neumann, I, II.]"}
+    second = work("K. Neumann", "1872", "Еще", text="——— Еще. 1872.") | {
+        "lang": "ru", "translation": "[——— More. 1872.]"}
+    two(root, [first, second], name="works", refs=["1-011"])
+    A.accept("works", root, commit=True)
+    one, two_ = store(root, "authorities.json")["authorities"]
+    assert [(p["kind"], p["lang"], p["text"]) for p in one["printed"]] == [
+        ("entry", "ru", "К. Нейманъ. Обзоръ. 1871."),
+        ("translation", "en", "[K. Neumann. A Survey. 1871.] [Cited, Neumann, I, II.]")]
+    assert [c["volume"] for c in one["cited_as"]] == ["I", "II"]
+    assert (one["author_printed"], two_["author_printed"]) == ("named", "rule")
+    assert two_["author"] == "K. Neumann" and [
+        p["text"] for p in two_["printed"]] == ["Еще. 1872.", "[More. 1872.]"]
+    # And read back out of the store it is the entry it was.
+    assert A.against_store("works", root) == []
 
 
 def test_the_commands(root, capsys):

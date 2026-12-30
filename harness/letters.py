@@ -14,6 +14,8 @@ from __future__ import annotations
 import base64
 import html
 import io
+import json
+import re
 import unicodedata
 from pathlib import Path
 
@@ -63,9 +65,25 @@ def unready(root: Path = Path(".")) -> str:
             f"{NAME} --commit` puts them in")
 
 
-def notation(rows: list[dict], root: Path = Path(".")) -> dict:
+def turned_down(root: Path = Path(".")) -> dict[str, str]:
+    """`{character: the one ruled in its place}`, for a character a reader proposed and the
+    editor did not take. What one reader saw there the next may type."""
+    a, b = A._sound(NAME, root)
+    have, out = A.answers(NAME, root), {}
+    for i, j in A.pairs(NAME, a["entries"], b["entries"]):
+        read = [d["entries"][k]["codepoints"] for d, k in ((a, i), (b, j)) if k is not None]
+        said = have.get(str(i + 1) if i is not None else f"+{j + 1}", {})
+        took = said.get("codepoints") or read[0]
+        for codes in read:
+            if len(codes) == len(took) == 1 and codes != took and not said.get("gone"):
+                out[chars(codes)] = chars(took)
+    return out
+
+
+def notation(rows: list[dict], root: Path = Path("."),
+             instead: dict[str, str] | None = None) -> dict:
     """The book's `config/keying.json` for these letters, laid over the workspace's; `{}` where
-    they change nothing."""
+    they change nothing. `instead` is `turned_down`'s."""
     ws, out, why = keying.workspace_rules(root), {}, {}
 
     def put(table: str, *path: str, value, because: str) -> None:
@@ -98,7 +116,44 @@ def notation(rows: list[dict], root: Path = Path(".")) -> dict:
             if c in ws.mark_license and base not in ws.mark_license[c]:
                 put("mark_license", c, base, value=f"{base}{c}, a letter of the key",
                     because=because)
+    own = {c for e in rows for c in chars(e["codepoints"])}
+    for c, to in (instead or {}).items():
+        if c.isascii() or c in own or ws.tier1_traps.get(c) == to:
+            continue
+        because = f"read by one reader for {to}, which the editor ruled"
+        put("tier1_traps", c, value=to, because=because)
+        put("lookalike_greps", c, value=f"U+{ord(c):04X} traps U+{ord(to):04X}", because=because)
     return {**out, "_why": why} if out else {}
+
+
+def keys(rows: list[dict], root: Path = Path(".")) -> dict:
+    """The book's `config/handle.json` where these letters need one: the workspace's table
+    whole, since that file is never read in part, and a token for each letter it lacks. `{}`
+    where every letter has its key.
+
+    **It goes in with the notation, never after**: a text whose inventory has a letter with no
+    token stops every command that reads the workspace's books. A small capital's token is its
+    letter and `_`, as the others' are; any other's is the first letter of what the key says of
+    it, and a digit. The editor may put a better one in the file."""
+    from .layout import shared
+    from .marks import HANDLE
+    doc = json.loads(shared(Path(root), HANDLE).read_text(encoding="utf-8"))
+    ws, tokens, new = keying.workspace_rules(root), dict(doc["tokens"]), {}
+    for e in rows:
+        for c in unicodedata.normalize("NFD", chars(e["codepoints"])):
+            if c.isascii() or c in tokens or c in ws.inventory:
+                continue
+            small = re.fullmatch(r"LATIN LETTER SMALL CAPITAL ([A-Z])", unicodedata.name(c, ""))
+            stem = (small[1] if small else next(iter(re.findall(r"[A-Za-z]", e["gloss"] or "")),
+                                                "x")).lower()
+            free = [f"{stem}_", *(f"{stem}_{n}" for n in range(1, 10))][0 if small else 1:]
+            tokens[c] = new[c] = next(t for t in free if t not in tokens.values())
+    if not new:
+        return {}
+    return {**doc, "_about": "The lexicon key of this book: the workspace's table whole "
+                             "(jesup/config/handle.json has what each part means), with a token "
+                             f"for the letters its own key adds: {' '.join(new)}.",
+            "tokens": tokens}
 
 
 def now(codes: list[str], root: Path = Path(".")) -> str:

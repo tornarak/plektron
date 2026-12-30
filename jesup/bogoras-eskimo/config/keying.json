@@ -1,0 +1,47 @@
+{
+  "_about": "This book's own keying rules, laid over the workspace's by harness/keying.py: the letters its key adds, as the editor ruled them (`harness apparatus accept alphabet`).",
+  "orthographic_bases": {
+    "̈": {
+      "i": {
+        "_delete": "a letter of this notation"
+      }
+    }
+  },
+  "inventory": {
+    "ᴜ": "LATIN LETTER SMALL CAPITAL U",
+    "ʻ": "MODIFIER LETTER TURNED COMMA"
+  },
+  "lookalikes": {
+    "ʻ": {
+      "_delete": "a letter of this notation"
+    }
+  },
+  "tier1_traps": {
+    "ʻ": {
+      "_delete": "a letter of this notation"
+    },
+    "‘": "ʻ"
+  },
+  "lookalike_chars": {
+    "ʻ": {
+      "_delete": "a letter of this notation"
+    }
+  },
+  "lookalike_greps": {
+    "ʻ": {
+      "_delete": "a letter of this notation"
+    },
+    "‘": "U+2018 traps U+02BB"
+  },
+  "_why": {
+    "orthographic_bases.̈.i": "1-050: \"long glide ie\", ruled by the editor",
+    "inventory.ᴜ": "1-050: \"like Eng. u in hut\", ruled by the editor",
+    "inventory.ʻ": "1-050: \"aspiration\", ruled by the editor",
+    "lookalikes.ʻ": "1-050: \"aspiration\", ruled by the editor",
+    "tier1_traps.ʻ": "1-050: \"aspiration\", ruled by the editor",
+    "lookalike_chars.ʻ": "1-050: \"aspiration\", ruled by the editor",
+    "lookalike_greps.ʻ": "1-050: \"aspiration\", ruled by the editor",
+    "tier1_traps.‘": "read by one reader for ʻ, which the editor ruled",
+    "lookalike_greps.‘": "read by one reader for ʻ, which the editor ruled"
+  }
+}

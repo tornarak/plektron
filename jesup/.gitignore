@@ -109,6 +109,9 @@
 # The leaf pass's pair, the same.
 /*/review/_leaf_queue.txt
 /*/review/_leaf_claims/
+# The page a book's letters are ruled from, drawn afresh by `apparatus letters`. The readings
+# and the answers beside it are tracked.
+/*/review/_apparatus/letters.html
 # The rounds of rulings, each its batches and who took which.
 /*/review/_rounds/
 # The retired collation pass's pair. Kept ignored so a stray file from an old

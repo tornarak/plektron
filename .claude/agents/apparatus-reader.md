@@ -29,14 +29,16 @@ top, y down the left). It reaches you scaled down, so use it only to see how the
 
     uv run harness leaf look PP-NNN X0,Y0,X1,Y1 --root ROOT
 
-prints the path of the crop. About 1200 by 500 pixels shows eight to ten lines well. Go down the
+prints the path of the crop, which is the same file every time: **make one crop, read it, then make
+the next**, never two at once. About 1200 by 500 pixels shows eight to ten lines well. Go down the
 leaf crop by crop with a little overlap, so no line falls between two.
 
 ## Type what is printed
 
-- **Exactly**: spelling, capitals, accents, punctuation inside a title. Small capitals are typed as
-  ordinary capitals and small letters. A native word is read mark by mark; its stress mark is `ˊ`
-  (U+02CA).
+- **Exactly**: spelling, capitals, accents, punctuation inside a title. A name or a title set in
+  small capitals is typed in ordinary capitals and small letters. **Inside a native word a small
+  capital is a letter of its own** and is typed as one, `ᴀ ᴇ ɪ ʟ ᴜ`, with any dot under or over it.
+  A native word is read mark by mark; its stress mark is `ˊ` (U+02CA).
 - **Never mend it.** Where the print is plainly wrong, type it as it is and add
   `"misprint": "printed => right"` to the entry. That is the only way anyone will know.
 - **Leave out** the dots that lead to a page number, and the point after an entry's number.
@@ -59,9 +61,18 @@ outside the numbered divisions, a preface or a list. `number` is a string as pri
 **`illustrations`**: `kind` (`"figure"` or `"plate"`), `number` as printed, with `"2-4"` for an
 entry of several, `caption`, `page` (for a plate, the page it faces).
 
-**`works`**: `text`, the entry whole as printed; then what it says, each taken from `text`:
-`lang` (the code of the title's language, `"en"`, `"de"`, `"ru"`), `author`, `title`, `year` (a
-string), `place`, and `cited_as`, the names the book says it is cited by, as a list.
+**`works`**: one entry for each work.
+- `text`: the entry whole as printed. `translation`: where the book prints the same work again in
+  another language under it, usually in brackets, that whole paragraph; it is no entry of its own,
+  and belongs to the entry above it even over a page turn.
+- `lang`: the code of the language of `text`, `"en"`, `"de"`, `"ru"`.
+- `author`, as `text` prints the name. A long rule in its place stands for the author of the entry
+  above: type the rule as `———` at the head of `text`, and give that author.
+- `title`: without the volume, the part, or the journal it came out in. `year`, as printed, a
+  string, `"1834, 1835"` for several. `place`: `null` for an article in a journal that names none.
+- `cited_as`: the names the book says it is cited by, a list, **one for each volume**:
+  `[Cited, HALL, I, II]` is `["Hall, I", "Hall, II"]`.
+- Roman numerals are typed in Latin letters whatever type they are set in.
 
 **`alphabet`**: one entry for each letter or mark the key explains.
 - `printed`: the letter, in the characters you propose for it; `codepoints`: the same as

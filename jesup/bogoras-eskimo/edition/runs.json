@@ -1,0 +1,14 @@
+{
+  "_about": "Spans of leaves the edition serves as one document. The shape is jesup/bogoras-chukchee/edition/runs.json's `_shape`.",
+  "runs": [
+    {
+      "id": "contents",
+      "kind": "toc",
+      "title": "Contents",
+      "refs": [
+        "1-011"
+      ],
+      "source": "edition/toc.json"
+    }
+  ]
+}
