@@ -27,6 +27,7 @@ every run.
 from __future__ import annotations
 
 import copy
+import math
 import re
 import unicodedata
 from collections.abc import Callable, Iterator
@@ -749,6 +750,53 @@ def on_the_map(ident: str, store: dict, root: Path) -> bool:
     return bool(geo.extent_of(ident, store, root) or store[ident]["frame"])
 
 
+#: More than these on one small picture are printed over each other.
+_NAMES_ON_A_MAP = 12
+#: `geomap.js`'s padding and least span, and a preview's shape (`mapshots`).
+_PAD, _LEAST, _ASPECT = 0.06, math.degrees(0.02), 1200 / 630
+
+
+def map_view(ident: str, store: dict, root: Path) -> tuple[float, float, float, float]:
+    """The longitudes and latitudes the picture of an entry's map takes in, west, south, east,
+    north: framed on what holds it, as `mapshot.mjs` frames it. The projection scales
+    longitude alone, so it is a box of them."""
+    rec = store[ident]
+    up = entities.tree_parent(rec)
+    w, s, e, n = (rec["frame"] or (geo.extent_of(up, store, root) if up else None)
+                  or geo.extent_of(ident, store, root))
+    lon, lat = (w + e) / 2, (s + n) / 2
+    shrink = math.cos(math.radians(lat))
+    wide, high = (max(span, _LEAST) * (1 + 2 * _PAD) for span in ((e - w) * shrink, n - s))
+    wide, high = max(wide, high * _ASPECT), max(high, wide / _ASPECT)
+    return lon - wide / shrink / 2, lat - high / 2, lon + wide / shrink / 2, lat + high / 2
+
+
+def map_shows(ident: str, store: dict, root: Path) -> bool:
+    """Is the picture of its map worth a place in a book? The atlas has the land round
+    Siberia and draws none beyond, so a map that reaches past it paints land as sea; and
+    one with neither a shore, a river nor an outline in it is a dot on blank paper. The site's
+    map can be moved, and read closer, where many names are printed over each other. **A
+    people with no area of its own** is framed on its parent's, which a picture leaves
+    unpainted."""
+    rec = store[ident]
+    if not on_the_map(ident, store, root):
+        return False
+    land = geo.shape("base:land", root)
+    west, south, east, _ = geo.bounds(land) or (0, 0, 0, 0)
+    w, s, e, n = map_view(ident, store, root)
+    if w < west or e > east or s < south or len(geo.geo_refs(rec)) > _NAMES_ON_A_MAP:
+        return False
+    below = geo.children(store).get(ident, [])
+    if rec["class"] == "people" and not (rec["geo"] or below):
+        return False
+    up = entities.tree_parent(rec)
+    drawn = [rec, *(store[k] for k in below), *([store[up]] if up and not rec["frame"] else [])]
+    x_edge, y_edge = (e - w) / 20, (n - s) / 20      # a shore in the corner tells nothing
+    return any(map(geo.geo_shapes, drawn)) or any(
+        w + x_edge < x < e - x_edge and s + y_edge < y < n - y_edge
+        for ring in geo.rings(land) for x, y, *_ in ring)
+
+
 def _figure(url: str, *credit):
     fig, says = _make("figure"), _make("p")
     fig.append(_make("graphic", url=url))
@@ -798,7 +846,7 @@ def _shown(rec: dict, store: dict, root: Path, ledger: dict, site: str, rank: st
                       ENTITY_IMAGE_WIDTHS):
         out.append(_shows("picture", rank if pic["source"] == "editor" else "#mz",
                           pic["full"], *_credit(pic)))
-    if on_the_map(rec["id"], store, root):
+    if map_shows(rec["id"], store, root):
         out.append(_shows("map", "#mz", f"{site}/{addresses.map_preview(rec['id'])}",
                           f"{rec['canonical']}, on the map"))
     return out

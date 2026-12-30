@@ -76,17 +76,19 @@ ul.list li { margin: .25em 0; }
 
 aside.note { font-size: .9em; margin: .5em 0; }
 section.misprints { margin-top: 1.5em; border-top: 1px solid; padding-top: .5em; }
-aside.notice, aside.supplement { border: 1px solid; border-left-width: 4px;
-    padding: .6em .9em; margin: 1.2em 0; font-size: .92em; }
-aside .title { font-weight: bold; margin-bottom: .3em; }
-aside .whole { margin-top: .4em; }
-p.see { text-indent: 0; margin: 1em 0; font-size: .92em; }
+p.see { text-indent: 0; margin: .8em 0; font-size: .9em; }
+.see .i { display: inline-block; width: 1.25em; line-height: 1.25em; border: 1px solid;
+          border-radius: 50%; text-align: center; font-style: italic; font-weight: bold;
+          font-size: .8em; color: #076b28; }
 .plate-number { font-weight: bold; text-indent: 0; text-align: center;
                 break-after: avoid; page-break-after: avoid; }
 
 .entry { margin: 1em 0; }
 .entry h2 { font-size: 1.1em; margin: 1.2em 0 .2em; }
 .entry p { margin: .15em 0; }
+.entry.word { margin: .35em 0; }
+.entry.word p { padding-left: 1.2em; text-indent: -1.2em; }
+.entry.word i { font-style: normal; }
 .entry figure { margin: .6em 0; text-align: left; }
 .entry img { max-height: 40vh; }
 .entry .portrait img { max-width: 60%; }

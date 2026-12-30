@@ -2,19 +2,18 @@
 where they attach, an entry for each thing and word the book names, and a place index.
 
 All of it is in the joined TEI already, at its back or beside it. This arranges it: it
-says of each entry which pages name it, and reads backwards what the TEI says one way (a
-plural names its word, and here the word names its plural). **It works in TEI**, on the
+says of each entry which pages name it, and files a word's spellings and forms under it. **It works in TEI**, on the
 one document, and `xhtml` sets the result; call these before `xhtml.Places` is made.
 """
 from __future__ import annotations
 
-import copy
 import re
+from collections import Counter
 from collections.abc import Iterator
 
 from lxml import etree
 
-from .. import addresses
+from .. import addresses, langs
 from ..ns import TEI_NS, XML_ID, XML_LANG
 from ..tei_text import is_translation
 from .xhtml import Known, Part, Unknown, name_of, plain
@@ -45,66 +44,35 @@ def _make(name: str, text: str = "", **attrs):
 # --------------------------------------------------------------------- the editor's blocks
 
 
-def place_annotations(parts: list[Part], doc) -> None:
-    """Set each notice and supplement into the book once: a notice above and a supplement
-    below the narrowest division it attaches to, in the part with the most of them. A
-    division of another part it attaches to points there. One that attaches to pages
-    alone stands at the head or foot of the first part with one; beside a division, a page
-    says nothing: the site shows a page by itself, and a book is read through."""
+def place_annotations(part: Part, doc) -> None:
+    """At the head of what an editor's notice or supplement attaches to in `part`, one line
+    that links to it, as the PDF has it in the margin: the whole is a page at the back. Where
+    it attaches to a division and to one inside it, the inner says so; where it attaches to
+    pages alone, the first division with one."""
+    if part.kind in ("notice", "supplement"):
+        return
     whole = Known("annotation", ((f"#{d.get(XML_ID)}", d) for d in doc.iter(_T + "div")
                                  if d.get("type") in ("notice", "supplement")))
-    spots: dict[str, list[tuple]] = {}
-    for part in parts:
-        if part.kind in ("notice", "supplement"):
-            continue
-        for el in part.el.iter(_T + "div", _T + "pb"):
-            for ident in (el.get("ana") or "").split():
-                spots.setdefault(ident, []).append((part, el))
+    spots: dict[str, list] = {}
+    for el in part.el.iter(_T + "div", _T + "pb"):
+        for ident in (el.get("ana") or "").split():
+            spots.setdefault(ident, []).append(el)
     for ident, at in sorted(spots.items()):
         src = whole[ident]
-        divs: dict[int, list] = {}
-        for part, el in at:
-            if name_of(el) == "div":
-                divs.setdefault(id(part), []).append(el)
-        if not divs:
-            _insert(at[0][0].el, _box(src, ident))
-            continue
-        # The first of those as narrow, and of the parts with as many.
-        narrow = [max(els, key=lambda d: sum(1 for _ in d.iterancestors(_T + "div")))
-                  for els in divs.values()]
-        most = max(range(len(narrow)), key=lambda i: len(list(divs.values())[i]))
-        for i, home in enumerate(narrow):
-            _insert(home, _box(src, ident) if i == most else _pointer(src, ident))
-
-
-def _box(src, ident: str):
-    note = _make("note", type=src.get("type"), target=ident, id=f"box.{ident[1:]}")
-    note.append(copy.deepcopy(src.find(_T + "head")))
-    for box in src.iterfind(_T + "div"):
-        if box.get("type") == "summary":
-            note.extend(copy.deepcopy(k) for k in box)
-    return note
-
-
-def _pointer(src, ident: str):
-    """`See the editor's supplement, War.`, to where that stands."""
-    return _make("note", plain(src.find(_T + "head")), type=src.get("type"), subtype="see",
-                 target=f"#box.{ident[1:]}")
-
-
-def _insert(home, note) -> None:
-    """A notice under the heading, after any there; a supplement above the footnotes."""
-    note.tail = "\n"
-    kids = list(home)
-    if note.get("type") == "notice":
-        head = home.find(_T + "head")
-        at = kids.index(head) + 1 if head is not None else 0
-        while at < len(kids) and kids[at].get("type") == "notice":
-            at += 1
-    else:
-        at = next((i for i, k in enumerate(kids)
-                   if name_of(k) == "note" and k.get("place") == "bottom"), len(kids))
-    home.insert(at, note)
+        homes = [d for d in at if name_of(d) == "div"] or [next(at[0].iterancestors(_T + "div"))]
+        outer = {a for d in homes for a in d.iterancestors(_T + "div")}
+        for home in homes:
+            if home in outer:
+                continue
+            note = _make("note", plain(src.find(_T + "head")), type=src.get("type"),
+                         target=ident)
+            note.tail = "\n"
+            kids = list(home)
+            heads = [i for i, k in enumerate(kids) if name_of(k) == "head"]
+            i = heads[0] + 1 if heads else 0
+            while i < len(kids) and kids[i].get("type") in ("notice", "supplement"):
+                i += 1
+            home.insert(i, note)
 
 
 # ------------------------------------------------------------------------ where it is said
@@ -194,6 +162,19 @@ def _named(el) -> str:
     return " ".join(plain(el[0]).split())
 
 
+#: What tells two places of one name apart.
+_KIND = {"place": "settlement", "land": "land", "river": "river", "water": "water"}
+
+
+def _apart(rows: list[tuple[etree._Element, str]]) -> None:
+    """Say of each reference whose words another of `rows` has too what kind of place it is.
+    A row is `(the reference, its entry's id)`."""
+    said = Counter(plain(ref) for ref, _ in rows)
+    for ref, ident in rows:
+        if said[plain(ref)] > 1 and (kind := _KIND.get(ident.split(".")[0])):
+            ref.tail = f" ({kind}){ref.tail or ''}"
+
+
 def entity_parts(doc, said: dict[str, list[str]], names: dict[str, str]) -> list[Part]:
     """The encyclopedia, a file a class, each filed by name. An entry says the pages that
     name it and the annotations about it."""
@@ -217,71 +198,159 @@ def entity_parts(doc, said: dict[str, list[str]], names: dict[str, str]) -> list
                 note.append(_make("ref", head, target=ident))
                 el.append(note)
             _add_pages(el, said, names)
+            if cls == "disambig":
+                _apart([(r, r.get("target")[1:]) for r in el.iterfind(f"{_T}list//{_T}ref")])
         box[:] = sorted(box, key=lambda el: _key(_named(el)))
         box.set(XML_ID, f"entities-{cls}")
         out.append(Part(f"entities-{cls}.xhtml", CLASSES.get(cls, cls), box, "entities"))
     return out
 
 
-def _read_backwards(entries: dict[str, etree._Element]) -> None:
-    """Give a word the spellings, the forms and the words that point at it."""
-    more: dict[tuple[str, str, str], list] = {}
-    for ident, el in entries.items():
-        for xr in el.iterfind(_T + "xr"):
+#: What a reading in the lexicon is, at its head: each one is, so none is marked.
+READINGS = ("What a word means here is a language model’s reading of the book, which nobody has "
+            "checked. A word’s other spellings and its forms are under it.")
+#: What the mark on a reading elsewhere means, in the colophon.
+MARKS = ("A reading marked #llm was made by a language model, and no person has checked it. "
+         "So was every meaning in the lexicon.")
+
+#: A language with this many words is divided by letter.
+_BY_LETTER = 60
+
+
+def _gram(el) -> str:
+    return " ".join(plain(g) for g in el.iter(_T + "gram"))
+
+
+def _filed(entries: dict[str, etree._Element]) -> dict[str, list[tuple[str, str]]]:
+    """`{a word's id: [(what of it, the id of a spelling or form)]}`, as the site's lexicon
+    files them (`edition._glossary`): a spelling, a plural and the like under their word, and
+    of two that differ in a capital, one under the other where they mean the same or only
+    one is said to mean anything."""
+    says = {i: "".join(etree.tostring(k, encoding="unicode", with_tail=False)
+                       for k in el if name_of(k) in ("sense", "gramGrp")
+                       or k.get("type") in ("form-of", "spelling-of"))
+            for i, el in entries.items()}
+    cases: dict[str, list[str]] = {}
+    for i in sorted(entries, key=lambda i: _named(entries[i][0]), reverse=True):  # small first
+        cases.setdefault(_named(entries[i][0]).casefold(), []).append(i)
+
+    def up(i: str) -> tuple[str, str]:
+        for xr in entries[i].iterfind(_T + "xr"):
             to = xr[0].get("target")[1:]
-            gram = " ".join(plain(g) for g in el.iter(_T + "gram"))
-            kind = {"spelling-of": "spellings", "form-of": "has-form",
-                    "in-phrase": "words"}.get(xr.get("type"))
-            if kind and to in entries:
-                more.setdefault((to, kind, gram if kind == "has-form" else ""), []).append(
-                    (ident, _named(el[0])))
-    for (to, kind, gram), refs in more.items():
-        xr = _make("xr", type=kind)
-        if gram:
-            xr.set("n", gram)
-        for i, (ident, form) in enumerate(refs):
-            xr.append(_make("ref", form, target=f"#{ident}"))
-            xr[-1].tail = ", " if i + 1 < len(refs) else None
-        entries[to].append(xr)
+            if xr.get("type") in ("form-of", "spelling-of") and to in entries and to != i:
+                return to, _gram(entries[i])
+        twins = cases[_named(entries[i][0]).casefold()]
+        same = [t for t in twins if says[t] and says[t] == says[i]] if says[i] else \
+            [t for t in twins if says[t]] or twins
+        return same[0], ""
+
+    out: dict[str, list[tuple[str, str]]] = {}
+    for i in entries:
+        at, gram, seen = i, "", {i}
+        while (more := up(at))[0] not in seen:
+            at, gram = more[0], gram or more[1]
+            seen.add(at)
+        if at == i:
+            out.setdefault(i, [])
+        else:
+            out.setdefault(at, []).append((gram, i))
+    return out
 
 
-#: What the marks on a reading mean: at the lexicon's head, where nearly all of them are, and
-#: in the colophon.
-MARKS = ("A reading marked #llm was made by a language model, and no person has "
-         "checked it. A pronunciation marked “imputed” is worked out by rule "
-         "from the book’s account of its own letters: nobody recorded it.")
+def _worded(entries: dict, ident: str, others: list[tuple[str, str]], said: dict,
+            names: dict) -> etree._Element:
+    """A word's entry with its spellings and forms in it, and the pages any of them is on."""
+    el = entries[ident]
+    means = el.find(_T + "sense") is not None
+    for k in list(el):
+        if name_of(k) == "xr" and (means or k.get("type") not in ("names", "in-phrase")):
+            el.remove(k)
+    for gloss in el.iterfind(f"{_T}sense/{_T}gloss"):      # the stop of the line it was in
+        gloss.text = re.sub("[.,;]”", "”", gloss.text or "")
+    for pron in el.iterfind(f"{_T}form/{_T}pron"):
+        pron.getparent().remove(pron)
+    groups: dict[str, list[str]] = {}
+    for gram, i in sorted(others, key=lambda o: o[0]):
+        groups.setdefault(gram, []).append(i)
+    for gram, ids in groups.items():
+        note = _make("note", type="others", n=gram)
+        for i in ids:
+            form = entries[i].find(f".//{_T}orth")
+            note.append(_make("seg", plain(form), id=i, lang=form.get(XML_LANG) or "und"))
+        el.append(note)
+    if leaves := sorted({x for i in (ident, *(i for _, i in others)) for x in said.get(i, ())}):
+        note = _make("note", type="pages")
+        note.extend(_pages(leaves, names))
+        el.append(note)
+    return el
+
+
+def _tongue(el) -> str:
+    """The language a word is filed under, by its code; of several, `mul`."""
+    has = {o.get(XML_LANG) or "und" for o in el.iter(_T + "orth")}
+    return has.pop() if len(has) == 1 else "mul"
 
 
 def lexicon_parts(doc, said: dict[str, list[str]], names: dict[str, str],
                   limit: int = LIMIT) -> list[Part]:
-    """The lexicon, cut between entries where a file has grown to `limit`."""
+    """The lexicon as the site has it: a language each, a letter where one has many words, a
+    word with its spellings and forms under it. A new file at a letter once one has grown to
+    `limit`, and after the book's main language."""
     lexicon = next((d for d in doc.iterfind(f"{_T}text/{_T}back/{_T}div")
                     if d.get("type") == "lexicon"), None)
     if lexicon is None:
         return []
     entries = {e.get(XML_ID): e for e in lexicon.iterfind(_T + "entry")}
-    _read_backwards(entries)
-    cuts: list[list] = [[]]
+    tongues: dict[str, list] = {}
+    filed = _filed(entries)
+    for ident in entries:
+        if ident in filed:
+            tongues.setdefault(_tongue(entries[ident]), []).append(ident)
+    order = [*langs.LANGS]
+    order.sort(key=lambda c: (c == "und", c == "mul"))
+    files: list[list[tuple[str, str, list]]] = [[]]
     size = 0
-    for el in entries.values():
-        _add_pages(el, said, names)
-        size += len(etree.tostring(el))
-        if size > limit and cuts[-1]:
-            cuts.append([])
-            size = len(etree.tostring(el))
-        cuts[-1].append(el)
+    for lang in sorted(tongues, key=lambda c: order.index(c) if c in order else -1):
+        letters: dict[str, list] = {}
+        for ident in tongues[lang]:
+            first = _key(_named(entries[ident][0]))[0][:1].upper() or "–"
+            letters.setdefault(first if len(tongues[lang]) >= _BY_LETTER else "", []).append(
+                _worded(entries, ident, filed[ident], said, names))
+        for letter, els in letters.items():
+            more = sum(len(etree.tostring(e)) for e in els)
+            first_lang = files[0] and files[0][0][0]
+            if files[-1] and (size + more > limit or (
+                    files[0][0][1] and files[-1][-1][0] == first_lang != lang)):
+                files.append([])
+                size = 0
+            files[-1].append((lang, letter, els))
+            size += more
+    name = plain(lexicon.find(_T + "head"))
     out = []
-    for n, cut in enumerate(cuts, 1):
-        ends = [m[1].upper() if (m := re.match(r"word-([a-zа-я])", e.get(XML_ID))) else ""
-                for e in (cut[0], cut[-1])] if cut else []
-        title = plain(lexicon.find(_T + "head"))
-        if len(cuts) > 1 and (span := "–".join(dict.fromkeys(filter(None, ends)))):
-            title += f", {span}"
+    for n, blocks in enumerate(files, 1):
+        title = name
+        if one := len(files) > 1 and blocks[0][1] and blocks[0][0] == files[0][0][0]:
+            span = "–".join(dict.fromkeys((blocks[0][1], blocks[-1][1])))
+            title += f": {langs.name(blocks[0][0])}, {span}"
+        elif len(files) > 1:
+            title += ": other languages" if n > 1 else ""
         div = _make("div", type="lexicon", id="lexicon" if n == 1 else f"lexicon-{n}")
         div.append(_make("head", title))
         if n == 1:
-            div.append(_make("p", MARKS))
-        div.extend(cut)
+            div.append(_make("p", READINGS))
+        into, last = div, None
+        for lang, letter, els in blocks:
+            if lang != last and not one:
+                into = _make("div", type="language")
+                into.append(_make("head", langs.name(lang)))
+                div.append(into)
+            last = lang
+            home = into
+            if letter:
+                home = _make("div", type="letter")
+                home.append(_make("head", letter))
+                into.append(home)
+            home.extend(els)
         out.append(Part(f"lexicon-{n}.xhtml", title, div, "lexicon"))
     return out
 
@@ -289,7 +358,7 @@ def lexicon_parts(doc, said: dict[str, list[str]], names: dict[str, str],
 def place_index(doc, said: dict[str, list[str]], names: dict[str, str]) -> Part | None:
     """Every place the book names, under every spelling it gives it, in place of the
     atlas."""
-    rows = []
+    rows, named = [], []
     for box in doc.iterfind(f"{_T}standOff/{_T}listPlace"):
         for el in box if box.get("type") in GEO else ():
             ident = el.get(XML_ID)
@@ -299,6 +368,7 @@ def place_index(doc, said: dict[str, list[str]], names: dict[str, str]) -> Part 
             item = _make("item")
             item.append(_make("ref", name, target=f"#{ident}"))
             item[0].tail = ", "
+            named.append((item[0], ident))
             item.extend(_pages(said[ident], names))
             rows.append((_key(name), item))
             for other in el.iterfind(_T + "placeName[@type='form']"):
@@ -311,6 +381,7 @@ def place_index(doc, said: dict[str, list[str]], names: dict[str, str]) -> Part 
                 rows.append((_key(plain(other)), item))
     if not rows:
         return None
+    _apart(named)
     out = _make("div", type="index", id="places")
     out.append(_make("head", "Index of places"))
     letter = None

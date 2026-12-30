@@ -407,7 +407,8 @@ def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, mod
     doc = copy.deepcopy(doc)
     book = about(doc, text)
     parts = xhtml.split(doc)
-    back.place_annotations(parts, doc)
+    for part in parts:
+        back.place_annotations(part, doc)
     said = back.mentions(doc) if said is None else said
     names = xhtml.leaf_names(doc)
     index = back.place_index(doc, said, names)

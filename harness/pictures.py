@@ -222,6 +222,31 @@ def resolve(rec: dict, ledger: dict) -> dict | None:
             "full": full_url(f)}
 
 
+#: A picture made of others names each file before its author.
+_FILE = re.compile(r"^.*?\.(?:jpe?g|png|svg|gif|tiff?): ?", re.I)
+
+
+def author(said: str) -> str:
+    """Commons' author field as a credit line: the name, without what its templates and
+    signatures leave round it. **Of a picture made of several, the first and "others"**: the
+    page the credit links has them all. The ledger keeps the field as it came."""
+    s = re.sub(r"No machine-readable author provided\. (\S+?)(?:~\w+)? assumed.*", r"\1", said)
+    s = re.sub(r"(?:Anonymous|Unknown author)(?=Unknown author)", "", s)
+    s = re.sub(r"https?://www\.flickr\.com/photos/([^/\s]+)/?", r"\1, Flickr", s)
+    s = re.sub(r"This image was created by user (.+?) at Mushroom Observer.*",
+               r"\1, Mushroom Observer", s)
+    s = re.sub(r"\s*\((?:talk|loading|https?:[^)]*|Telegram:[^)]*)\)", "", s)
+    s = re.sub(r"\s*\([^()]*\d{4}[^()]*\), photographe$", "", s)
+    s = re.sub(r"^\W*\?\?\s*", "", s).replace("Coadt", "Coast")
+    s = re.sub(r"^derivative work: ", "", s)
+    whole, s = s, re.sub(r"^creator of composite, |; original authors.*", "", _FILE.sub("", s, count=1))
+    s = re.split(r" \S*(?:_\S*|\.(?:jpe?g|png|svg)): | derivative work: ", s, flags=re.I)[0]
+    s = re.sub(r"^user:", "", s, flags=re.I)
+    if whole != s and re.search(r"\.(?:jpe?g|png|svg): |; original authors", whole, re.I):
+        s += " and others"
+    return s.strip().rstrip(",") or "Unknown author"
+
+
 def at(pic: dict | None, root: Path, served: str, widths: tuple[int, int],
        base: str = "") -> dict | None:
     """`resolve`'s answer with its addresses and what is said of it filled in: `thumb` and
@@ -231,7 +256,7 @@ def at(pic: dict | None, root: Path, served: str, widths: tuple[int, int],
     if pic is None:
         return None
     if not pic.get("local"):
-        return pic | {"credit": "Wikimedia Commons"}
+        return pic | {"credit": "Wikimedia Commons", "artist": author(pic["artist"])}
     out = pic | {"thumb": f"{served}-{widths[0]}.jpg", "full": f"{served}-{widths[1]}.jpg",
                  "credit": "source"}
     if (got := _in_a_book(pic["image"], root)) is None:

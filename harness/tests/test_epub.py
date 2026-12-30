@@ -501,7 +501,7 @@ def test_a_word_ruled_since_is_in_the_next_download(offered, passes):
     assert "a rich man" in get("lexicon-1.xhtml")
     assert b"a rich man" in site.get("/edition/chukchi.xml").content
     _annotate(offered, "notice:one", "toc:chI", summary="Said since.")
-    assert "Said since." in get("ch-i.xhtml")
+    assert "Notice: " in get("ch-i.xhtml") and "Said since." in get("notice.one.xhtml")
     ruled(offered, "dictionary", f"{OWNER} | | | | a rich man | | Noted since.")
     assert "Noted since." in get("lexicon-1.xhtml")
 

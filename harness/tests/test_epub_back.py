@@ -74,7 +74,8 @@ def _doc(chapter: str, ana: str = ""):
 def _set(doc) -> dict[str, etree._Element]:
     """Every page of the book, as `package` will make them."""
     parts = xhtml.split(doc)
-    back.place_annotations(parts, doc)
+    for part in parts:
+        back.place_annotations(part, doc)
     names, said = xhtml.leaf_names(doc), back.mentions(doc)
     parts += [*back.entity_parts(doc, said, names), *back.lexicon_parts(doc, said, names),
               *filter(None, [back.place_index(doc, said, names)])]
@@ -90,72 +91,41 @@ def _by_id(page, ident: str):
 # --------------------------------------------------------------------- the editor's blocks
 
 
-def _where(doc) -> dict[str, tuple]:
-    """Each block set in the chapter: `(the division it is in, its place there)`."""
-    part, *_ = parts = xhtml.split(doc)
-    back.place_annotations(parts, doc)
-    return {n.get("target"): (n.getparent().get(XML_ID), n.getparent().index(n),
-                              len(n.getparent()))
-            for n in part.el.iter(T + "note") if n.get("type") in ("notice", "supplement")}
+def _where(doc) -> list[tuple]:
+    """Each line set in the chapter: `(what it opens, the division it is in, its place there)`."""
+    part, *_ = xhtml.split(doc)
+    back.place_annotations(part, doc)
+    return [(n.get("target"), n.getparent().get(XML_ID), n.getparent().index(n))
+            for n in part.el.iter(T + "note") if n.get("type") in ("notice", "supplement")]
 
 
 SECTIONS = ('<div type="section" xml:id="chI.1"{}><p>a</p></div>'
             '<div type="section" xml:id="chI.2"{}><p>b</p><p>c</p></div>')
 
 
-def test_a_notice_opens_the_narrowest_section_it_attaches_to():
+def test_a_notice_and_a_supplement_head_the_narrowest_section_they_attach_to():
     doc = _doc(SECTIONS.format("", ' ana="#notice.souls #supplement.war"'),
                ' ana="#notice.souls"')
-    assert _where(doc) == {"#notice.souls": ("chI.2", 0, 4), "#supplement.war": ("chI.2", 3, 4)}
+    assert _where(doc) == [("#notice.souls", "chI.2", 0), ("#supplement.war", "chI.2", 1)]
 
 
-def test_an_annotation_stands_once_a_chapter_however_often_it_attaches():
+def test_each_section_one_attaches_to_has_it_and_no_page_beside_them():
     doc = _doc(SECTIONS.format(*[' ana="#notice.souls"'] * 2)
                + '<pb n="17" xml:id="leaf-1-045" ana="#notice.souls"/>')
-    assert _where(doc) == {"#notice.souls": ("chI.1", 0, 2)}
+    assert _where(doc) == [("#notice.souls", "chI.1", 0), ("#notice.souls", "chI.2", 0)]
 
 
-def test_one_attached_to_a_page_alone_stands_at_the_chapters_top_or_foot():
-    doc = _doc('<p>a<pb n="17" xml:id="leaf-1-045" ana="#notice.souls #supplement.war"/>b</p>')
-    assert _where(doc) == {"#notice.souls": ("chI", 2, 5), "#supplement.war": ("chI", 4, 5)}
+def test_one_attached_to_pages_alone_heads_the_section_of_the_first():
+    doc = _doc('<p>a<pb n="17" xml:id="leaf-1-045" ana="#notice.souls"/>b</p>')
+    assert _where(doc) == [("#notice.souls", "chI", 2)]             # the page mark, the head
 
 
-def _chapters(*anas: str) -> dict[str, etree._Element]:
-    """A book of chapters I, II, …, each of one section with the `ana` given it."""
-    doc = _doc("<p>a</p>")
-    body = doc.find(f".//{T}body")
-    body[:] = [etree.fromstring(
-        f'<div xmlns="{TEI_NS}" xml:id="ch{n}" n="{n}" type="chapter"><head>{n}. Of it</head>'
-        f'<pb n="{n}" xml:id="leaf-1-04{3 + len(n)}"/>{ana}</div>') for n, ana in zip(("I", "II", "III"), anas, strict=False)]
-    return _set(doc)
-
-
-def test_a_box_stands_once_in_the_book_and_other_sections_it_attaches_to_point_at_it():
-    """A page of the site is met by itself; a book is read through."""
-    one = '<div type="section" xml:id="ch{}.{}" ana="#supplement.war"><p>a</p></div>'
-    pages = _chapters(one.format("I", 1), one.format("II", 1) + one.format("II", 2),
-                      '<p>c<pb n="9" xml:id="leaf-1-050" ana="#supplement.war"/>d</p>')
-    assert not _all(pages["ch-i.xhtml"], "//h:aside")
-    see, = _all(pages["ch-i.xhtml"], "//h:p[@class='see']")
-    assert _said(see) == "See the editor’s supplement, War."
-    assert _all(see, ".//h:a/@href") == ["ch-ii.xhtml#box.supplement.war"]
-    assert len(_all(pages["ch-ii.xhtml"], "//h:aside[@id='box.supplement.war']")) == 1
-    assert not _all(pages["ch-ii.xhtml"], "//h:p[@class='see']")
-    assert "War" not in _said(pages["ch-iii.xhtml"])
-
-
-def test_a_supplement_at_a_chapters_foot_stands_above_the_footnotes():
-    doc = _doc(f'<p>a<pb n="17" xml:id="leaf-1-045"/>{MARK}</p>{FOOT}',
-               ' ana="#supplement.war"')
-    kids = [k.get("class") or k.tag.split("}")[1] for k in _all(
-        _set(doc)["ch-i.xhtml"], "//h:section[@id='chI']/*")]
-    assert kids == ["span", "h1", "p", "supplement", "note"]
-
-
-def test_a_block_is_title_summary_and_a_link_to_the_whole():
-    block, = _all(_set(_doc("<p>a</p>", ' ana="#notice.souls"'))["ch-i.xhtml"], "//h:aside")
-    assert [_said(k) for k in block] == ["Souls", "In short, souls.", "Read more"]
-    assert [a.get("href") for a in _all(block, ".//h:a")] == ["notice.souls.xhtml#notice.souls"]
+def test_it_is_a_line_that_links_to_the_whole_and_says_none_of_it():
+    page = _set(_doc("<p>a</p>", ' ana="#notice.souls"'))["ch-i.xhtml"]
+    line, = _all(page, "//h:p[@class='see made']")
+    assert _said(line) == "i Notice: Souls"
+    assert _all(line, ".//h:a/@href") == ["notice.souls.xhtml#notice.souls"]
+    assert "In short" not in _said(page)
 
 
 def test_each_annotation_is_a_page_of_its_own():
@@ -237,7 +207,8 @@ def test_a_mention_in_a_footnote_is_on_the_page_the_note_is_on():
                'xml:id="leaf-1-046"/><choice><sic><rs ref="person:pavlutsky">Q</rs></sic>'
                f'<corr>q</corr></choice><rs ref="source:sauer">S</rs></p>{FOOT}',
                ' ana="#notice.souls"')
-    back.place_annotations(xhtml.split(doc), doc)
+    for part in xhtml.split(doc):
+        back.place_annotations(part, doc)
     assert back.mentions(doc) == {"person.pavlutsky": ["1-044"], "word-anqa-1": ["1-045"],
                                   "source.sauer": ["1-045", "1-046"]}
 
@@ -289,47 +260,64 @@ def test_a_contested_name_says_what_it_may_mean(book):
     assert [_said(k) for k in entry] == ["Post", "Markovo"]
 
 
-def test_a_words_entry_lists_its_other_spellings_its_plural_its_phrases_and_pages(book):
-    lines = [_said(k) for k in _by_id(book["lexicon-1.xhtml"], "word-anqa-1")]
-    assert lines[:2] == ["aˊñqᴀ Chukchi [a] (imputed)", "“sea” #llm"]
-    assert set(lines[2:]) == {"plural: aˊñqᴀt", "Also spelled aˊnkᴀ", "In aˊñqᴀ vai",
-                              "As he says.", "Pages: 16"}
-    phrase = [_said(k) for k in _by_id(book["lexicon-1.xhtml"], "word-anqa-vai-4")]
-    assert "Its words: aˊñqᴀ" in phrase
+def test_a_word_has_its_spellings_and_forms_under_it_and_what_the_pages_say(book):
+    page = book["lexicon-1.xhtml"]
+    line, note = _by_id(page, "word-anqa-1")
+    assert _said(line) == "aˊñqᴀ “sea”; also aˊnkᴀ; plural aˊñqᴀt; 16"
+    assert _said(note) == "As he says."
+    assert _said(_by_id(page, "word-anka-3")) == "aˊnkᴀ"            # a link to it lands here
+    assert len(_all(page, "//h:div[@class='entry word']")) == 2
+    assert _said(_by_id(page, "word-anqa-vai-4")) == "aˊñqᴀ vai a sea"
+    assert "#llm" not in _said(page) and back.READINGS in _said(page)
 
 
-@pytest.mark.parametrize("resp, said", [("#llm", "yep Chukchi #llm [a] (imputed)"),
-                                        ("#gt", "yep Chukchi [a] (imputed)")])
-def test_an_unchecked_language_is_tagged_where_nothing_else_in_the_entry_is(resp, said):
+def _lexicon(*entries: str, limit: int = back.LIMIT) -> list:
     doc = _doc("<p>a</p>")
     lexicon, = doc.xpath("//t:div[@type='lexicon']", namespaces=NS)
-    lexicon.append(etree.fromstring(_entry("yep-5", "yep").replace(
-        "<entry", f'<entry xmlns="{TEI_NS}"').replace("#llm", resp)))
-    entry = _by_id(_set(doc)["lexicon-1.xhtml"], "word-yep-5")
-    assert [_said(k) for k in entry] == [said]
+    lexicon[1:] = [etree.fromstring(e.replace("<entry", f'<entry xmlns="{TEI_NS}"'))
+                   for e in entries]
+    return back.lexicon_parts(doc, {}, xhtml.leaf_names(doc), limit=limit)
 
 
-def test_an_unchecked_reading_carries_its_tag(book):
-    page = book["lexicon-1.xhtml"]
-    reads = lambda i: _said(_by_id(page, i)[1])
-    assert reads("word-anqat-2") == "plural of aˊñqᴀ, “sea” #llm"
-    assert reads("word-anka-3") == "another spelling of aˊñqᴀ #llm"
-    note, = _all(page, "//h:div[@class='editor']")
-    assert _said(note) == "As he says."                          # `#ed`, so no tag
+def _filed(part) -> dict[str, list[str]]:
+    return {e.find(f".//{T}orth").text: [s.text for s in e.iter(T + "seg")]
+            for e in part.el.iter(T + "entry")}
 
 
-def test_the_lexicon_is_cut_between_entries():
-    doc = _doc("<p>a</p>")
-    lexicon = doc.xpath("//t:div[@type='lexicon']", namespaces=NS)[0]
-    for n in range(40):
-        lexicon.append(copy.deepcopy(lexicon[1]))
-        lexicon[-1].set(XML_ID, f"word-b{n:02}-9")
-    names = xhtml.leaf_names(doc)
-    parts = back.lexicon_parts(doc, {}, names, limit=6000)
-    assert len(parts) > 2 and [p.name for p in parts[:2]] == ["lexicon-1.xhtml",
-                                                              "lexicon-2.xhtml"]
-    assert sum(len(p.el.findall("t:entry", NS)) for p in parts) == 44
-    assert parts[0].title == "Lexicon, A–B" and parts[-1].title == "Lexicon, B"
+def test_two_that_differ_in_a_capital_are_one_word_unless_they_mean_two_things():
+    says = '<sense resp="#llm"><gloss>“{}”</gloss></sense>'
+    part, = _lexicon(_entry("ho-1", "Ho"), _entry("ho-2", "ho"),
+                     _entry("ke-1", "Ke", says.format("left")), _entry("ke-2", "ke"),
+                     _entry("mra-1", "Mra", says.format("a man")),
+                     _entry("mra-2", "mra", says.format("right")))
+    assert _filed(part) == {"ho": ["Ho"], "Ke": ["ke"], "Mra": [], "mra": []}
+
+
+def test_a_gloss_is_quoted_without_the_stop_its_line_had():
+    part, = _lexicon(_entry("a-1", "aa", '<sense><gloss>“ship;” or “boat.”</gloss></sense>'))
+    assert part.el.find(f".//{T}gloss").text == "“ship” or “boat”"
+
+
+def test_two_places_of_one_name_say_which_each_is():
+    refs = [back._make("ref", n) for n in ("Kihini", "Kihini", "Anadyr")]
+    refs[0].tail = ", "
+    back._apart(list(zip(refs, ("place.kihini", "land.kihini", "river.anadyr"), strict=True)))
+    assert [r.tail for r in refs] == [" (settlement), ", " (land)", None]
+
+
+def test_a_spelling_of_a_spelling_is_under_the_word():
+    part, = _lexicon(_entry("a-1", "aa"), _entry("a-2", "ab", _xr("spelling-of", "a-1", "aa")),
+                     _entry("a-3", "ac", _xr("spelling-of", "a-2", "ab")))
+    assert _filed(part) == {"aa": ["ab", "ac"]}
+
+
+def test_a_long_language_is_cut_at_its_letters_and_the_short_ones_follow():
+    many = [_entry(f"{c}{n:02}-1", f"{c}{chr(97 + n)}") for c in "bdk" for n in range(25)]
+    parts = _lexicon(*many, _entry("z-9", "zz").replace('"ckt"', '"kpy"'), limit=5000)
+    assert [p.title for p in parts] == ["Lexicon: Chukchi, B", "Lexicon: Chukchi, D",
+                                        "Lexicon: Chukchi, K", "Lexicon: other languages"]
+    assert [p.name for p in parts[:2]] == ["lexicon-1.xhtml", "lexicon-2.xhtml"]
+    assert sum(len(list(p.el.iter(T + "entry"))) for p in parts) == 76
 
 
 def test_the_place_index_files_every_spelling(book):

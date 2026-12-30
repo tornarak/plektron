@@ -453,15 +453,18 @@ What the EPUB does with it (`harness/epub/`); a site offers the file where the t
 - **Nothing is lost in silence.** An element with no rule is refused by name, and so are a
   link that would not land and a picture that is not there.
 - **A file a chapter**, its footnotes at its end with a way back to each mark, its printed
-  page numbers where they fall and in the page list, its notices and supplements in brief
-  where they attach. Then each notice and supplement whole, on a page of its own; the
-  encyclopedia, an entry with its picture and its map; the lexicon; an index of places.
+  page numbers where they fall and in the page list, and a line where a notice or a supplement
+  attaches, which opens it. Then each notice and supplement whole, on a page of its own; the
+  encyclopedia, an entry with its picture and its map, but for a map that would show no land or
+  paint land as sea (`tei_book.map_shows`); the lexicon, a word with its spellings and forms
+  under it as on the site; an index of places.
 - **It carries the bytes**, being read with no network. A picture the site takes from
   Wikimedia Commons is a copy in `jesup/cache/commons/`, which git ignores:
   `tools/entity_images.py --keep` fetches those not there yet. The maps are painted as the
   site's previews are, which needs Node and a Chromium.
 - **A link's colour says what it leads to**, in the values of the site's light theme.
-- **A rank shows where it is `#llm`**, as on the site, and an imputed pronunciation says so.
+- **A rank shows where it is `#llm`**, as on the site, but in the lexicon, whose head says it
+  of every meaning.
 - **The same stores at one commit make the same bytes.** Its date is the last commit's.
 - **Charis SIL is embedded whole**, for the letters a reader's own faces lack. The few Greek
   letters of an etymology are not in it and fall to the reader's.

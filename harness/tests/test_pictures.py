@@ -413,3 +413,25 @@ def test_a_kept_file_needs_its_credit_and_its_bytes(tmp_path, extra, write, why)
 def test_a_kept_files_path_stays_inside_the_workspace():
     with pytest.raises(entities.Malformed):
         _parse("- image: file:../outside.jpg\n", "person:x")
+
+
+@pytest.mark.parametrize(("said", "credit"), [
+    ("Jane Doe", "Jane Doe"),
+    ("Dean Biggins (U.S. Fish and Wildlife Service)",
+     "Dean Biggins (U.S. Fish and Wildlife Service)"),
+    ("Unknown authorUnknown author", "Unknown author"),
+    ("AnonymousUnknown author", "Unknown author"),
+    ("", "Unknown author"),
+    ("No machine-readable author provided. Mohonu~commonswiki assumed (based on copyright "
+     "claims).", "Mohonu"),
+    ("https://www.flickr.com/photos/katakun/", "katakun, Flickr"),
+    ("Southern_cassowary.jpg: Frank Wouters of Antwerp, Belgium Head_Peacock.jpg: "
+     "http://commons.wikimedia.org/wiki/User:Jkather", "Frank Wouters of Antwerp, Belgium and others"),
+    ("File:Far Eastern (numbered).svg: NuclearVacuum derivative work: Seryo93",
+     "NuclearVacuum and others"),
+    ("creator of composite, User:Medeis; original authors, as credited: User:Panda3",
+     "Medeis and others"),
+    ("Martin Mecnarowski (http://www.photomecan.eu/)", "Martin Mecnarowski"),
+])
+def test_commons_author_is_said_as_a_name(said, credit):
+    assert pictures.author(said) == credit

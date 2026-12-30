@@ -731,7 +731,9 @@ def test_a_picture_an_editor_chose_is_the_editors(annotated):
     assert url.endswith("/entity/person/owner/image-1920.jpg")
 
 
-def test_a_place_the_atlas_draws_has_its_map_and_one_it_does_not_has_none(annotated):
+def test_a_place_the_atlas_draws_has_its_map_and_one_it_does_not_has_none(
+        annotated, monkeypatch):
+    monkeypatch.setattr(tei_book, "map_shows", tei_book.on_the_map)       # no land here
     _entity(annotated, "place:camp", "The Camp")
     _fields(annotated, "place:camp", "- geo: 64.5 177.5\n")
     _page(annotated, '<p><rs ref="place:camp" resp="#mz">x</rs> '
@@ -740,6 +742,20 @@ def test_a_place_the_atlas_draws_has_its_map_and_one_it_does_not_has_none(annota
     assert (rank, said) == ("#mz", "The Camp, on the map")
     assert url.endswith("/map/place/camp.png")
     assert _shown(annotated, "person.owner") == {}
+
+
+def test_a_map_that_would_show_no_land_or_land_as_sea_is_left_out_of_a_book():
+    from harness import entities
+    root = REPO / "jesup" / "bogoras-chukchi"
+    store = entities.load(root)
+    shows = lambda i: tei_book.map_shows(i, store, root)
+    assert all(map(shows, ("land:chukotka", "river:anadyr", "place:uelen", "people:koryak",
+                             "place:markovo")))
+    # Past the land the atlas has; a dot inland; a people drawn on its parent's area; and
+    # names over names.
+    assert not any(map(shows, ("place:st-petersburg", "water:smith-sound", "place:irkutsk",
+                               "land:alaska", "land:palpal", "people:chuvans",
+                               "people:reindeer-chukchi", "people:maritime-chukchi")))
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="the atlas is composed under Node")

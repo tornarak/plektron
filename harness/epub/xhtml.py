@@ -717,16 +717,12 @@ def _bibl(page: Page, el) -> str:
 
 
 def _annotation(page: Page, el) -> str:
-    """An editor's notice or supplement where it attaches (`back.place_annotations`): its
-    title, its summary, and the way to the whole. Boxed, so it is not taken for the book."""
-    kind = el.get("type")
-    if el.get("subtype") == "see":
-        there = page.link(etree.Element("x"), el.get("target"), "made", plain(el))
-        return page.block(f'<p class="see">See the editor’s {kind}, {there}.</p>')
-    title, *summary = _kids(el)
-    whole = page.link(etree.Element("x"), el.get("target"), "made", "Read more")
-    return (f'<aside{attrs(el, kind)}><p class="title">{page.inline(title)}</p>'
-            f'{"".join(page.set(k) for k in summary)}<p class="whole">{whole}</p></aside>')
+    """Where an editor's notice or supplement attaches (`back.place_annotations`): a line
+    with its name, which opens it."""
+    there = page.link(etree.Element("x"), el.get("target"), "made",
+                      f"{el.get('type').capitalize()}: {plain(el)}")
+    return page.block(f'<p class="see made"><span class="i" aria-hidden="true">i</span> '
+                      f"{there}</p>")
 
 
 def tag(el) -> str:
@@ -758,6 +754,9 @@ def _record(page: Page, el) -> str:
     """A thing's entry: its name, its other names, what the edition says of it, where the
     book names it, and who else describes it."""
     names = [k for k in _kids(el) if name_of(k) in _NAMES and k.get("type") in (None, "form")]
+    # A name kept as the text has it, cut before its bracket closes, is a link's and no name.
+    cut = [k for k in names[1:] if plain(k).count("(") != plain(k).count(")")]
+    names = [k for k in names if k not in cut]
     lines = [f"<h2>{_joined(page, names[:1])}{tag(el)}</h2>"]
     if names[1:]:
         lines.append(f'<p class="also">{made("Also ")}{_joined(page, names[1:])}</p>')
@@ -766,7 +765,7 @@ def _record(page: Page, el) -> str:
     see, shown = [], []
     for k in _kids(el):
         kind = k.get("type")
-        if k in names or (name_of(el) == "bibl" and name_of(k) in _OF_A_WORK):
+        if k in names or k in cut or (name_of(el) == "bibl" and name_of(k) in _OF_A_WORK):
             continue
         if name_of(k) == "location":
             lat, lon = map(float, "".join(k.itertext()).split())
@@ -820,9 +819,7 @@ def _work(page: Page, el) -> str:
 
 #: A line of an entry, by its note's or its reference's type: what is said before it.
 _LINES = {"within": "Within ", "part-of": "Part of ", "pages": "Pages: ",
-          "notice": "Notice: ", "supplement": "Supplement: ",
-          "spellings": "Also spelled ", "in-phrase": "In ", "words": "Its words: ",
-          "names": "Names "}
+          "notice": "Notice: ", "supplement": "Supplement: "}
 
 
 def _said(page: Page, el, before: str) -> str:
@@ -830,49 +827,38 @@ def _said(page: Page, el, before: str) -> str:
 
 
 def _entry(page: Page, el) -> str:
-    """A native word's entry: the word, then what the dictionary makes of it, with one tag
-    for the whole, since all of it is a model's until an editor rules, then the rest. Its
-    language, nearly always a model's too, has a tag only where nothing else shows one."""
-    found = lambda name, kind=None: [k for k in el.iter(_T + name) if k.get("type") == kind]
-    orth, sound, gram = found("orth"), found("pron"), found("gram")
-    said = [langs.name(o.get(XML_LANG)) for o in orth if o.get(XML_LANG) != "und"]
-    head = [f"<b{attrs(orth[0])}>{page.inline(orth[0])}</b>"]
-    if said:
-        head.append(f'<span class="lang">{escape(", ".join(said))}</span>')
-    if sound:
-        head.append(f'<span class="ipa">[{page.inline(sound[0])}]</span> {made("(imputed)")}')
-    of = found("xr", "form-of")
-    reads = [_joined(page, gram)
-             + (made(" of ") + _joined(page, list(_kids(of[0]))) if of else "")] * bool(gram)
-    reads += [made("another spelling of ") + page.inline(x) for x in found("xr", "spelling-of")]
-    reads += [_joined(page, list(_kids(s))) for s in el.iterchildren(_T + "sense")]
-    lines, together = [], {}
-    if reads:
-        unchecked = [k for k in (*gram, *of, *found("xr", "spelling-of"),
-                                 *el.iterchildren(_T + "sense")) if tag(k)]
-        lines.append(f'<p class="reads">{"; ".join(reads)}'
-                     f'{tag(unchecked[0]) if unchecked else ""}</p>')
+    """A native word's entry in the lexicon (`back.lexicon_parts`), one paragraph: the word,
+    what it means, its other spellings and its forms, and the pages it is on."""
+    orth, line = list(el.iter(_T + "orth")), []
+    head = f"<b{attrs(orth[0])}>{page.inline(orth[0])}</b> "
+    if len(orth) > 1:
+        tongues = (langs.name(o.get(XML_LANG)) for o in orth)
+        head += f'<span class="lang">{escape(", ".join(tongues))}</span> '
+    after, pointed = "", {}
     for k in _kids(el):
         kind = k.get("type")
-        if name_of(k) in ("form", "gramGrp", "sense") or kind in ("form-of", "spelling-of"):
+        if name_of(k) == "form" or name_of(k) == "gramGrp":
             continue
-        if kind == "editor":
-            lines.append(f'<div class="editor">{page.inline(k)}{tag(k)}</div>')
-        elif kind == "has-form":
-            lines.append(_said(page, k, f"{k.get('n')}: "))
-        elif kind in _LINES:
-            together.setdefault(kind, []).append(k)
+        if name_of(k) == "sense":
+            line.append(f'<span class="reads">{_joined(page, list(_kids(k)), " — ")}</span>')
+        elif name_of(k) == "xr" and kind in _POINTS:
+            pointed.setdefault(kind, []).append(page.inline(k))
+        elif kind == "others":
+            forms = ", ".join(f"<i{attrs(s)}>{page.inline(s)}</i>" for s in _kids(k))
+            line.append(f'<span class="others">{made((k.get("n") or "also") + " ")}{forms}</span>')
+        elif kind == "pages":
+            line.append(f'<span class="pages">{page.inline(k)}</span>')
+        elif kind == "editor":
+            after = f'<div class="editor">{page.inline(k)}{tag(k)}</div>'
         else:
             raise Unknown(f"no rule for <{name_of(k)}> of the type {kind} in an entry", k)
-    for kind, els in together.items():
-        rank = next((tag(k) for k in els if tag(k)), "")
-        lines.append(f'<p class="{kind}">{made(_LINES[kind])}'
-                     f'{", ".join(page.inline(k) for k in els)}{rank}</p>')
-    if said and not any(tag(k) for k in el.iterdescendants(etree.Element)
-                        if name_of(k) != "orth"):
-        head[1] += next((tag(o) for o in orth if tag(o)), "")
-    return f'<div{attrs(el, "entry")}><p>{" ".join(head)}</p>{"".join(lines)}</div>'
+    line[:0] = [f'<span class="{kind}">{made(_POINTS[kind])}{", ".join(to)}</span>'
+                 for kind, to in pointed.items()]
+    return f'<div{attrs(el, "entry word")}><p>{head}{"; ".join(line)}</p>{after}</div>'
 
+
+#: What a word with no meaning of its own points at, and what is said before it.
+_POINTS = {"names": "names ", "in-phrase": "in "}
 
 #: Element name to its rule: the whole of what this converter knows.
 RULES: dict[str, Callable[[Page, etree._Element], str]] = {
