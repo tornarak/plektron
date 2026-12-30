@@ -34,7 +34,7 @@ def register(cli):
 def run_build(a) -> int:
     from pathlib import Path
 
-    from ..web.site import build_site
+    from ..web.site import FREE_FILES, build_site, files_in
 
     with progress("building") as tick:
         rep = build_site(a.root, Path(a.out), force=a.force, jobs=a.jobs, tick=tick)
@@ -47,6 +47,10 @@ def run_build(a) -> int:
     print(f"{sum(r['state'] == 'built' for r in rep.rows)} built, "
           f"{sum(r['state'] == 'fresh' for r in rep.rows)} fresh, "
           f"{len(rep.refused)} refused, in {a.out}", file=sys.stderr)
+    n = files_in(Path(a.out))
+    print(f"{n:,} files: " + ("more than" if n > FREE_FILES else "room for "
+          f"{FREE_FILES - n:,} more of") + f" the {FREE_FILES:,} Cloudflare's free plan takes",
+          file=sys.stderr)
     for log in rep.worker_logs:
         print(f"{log['text']}: the workers wrote {log['stderr_lines']} line(s) to "
               f"stderr: {log['stderr_log']}", file=sys.stderr)

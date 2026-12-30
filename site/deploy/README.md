@@ -29,7 +29,8 @@ needs encoding.
 **Left out of the upload:** whatever `.assetsignore` names, which `site build`
 writes (`harness/web/site.py`).
 
-**Limits on the free plan:** 20,000 files per version, 25 MiB per file.
+**Limits on the free plan:** 20,000 files per version, 25 MiB per file. A paid plan takes
+100,000 files. `site build` ends by saying how many the site has.
 
 **Don't turn on** `cache` in `cloudflare.config.ts`: Workers Caching bills per
 request, and static requests are otherwise free.

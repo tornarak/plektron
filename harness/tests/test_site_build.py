@@ -96,6 +96,18 @@ def test_both_texts_are_written_and_the_landing_page_links_both(repo, tmp_path):
     assert (tmp_path / "out" / ONE / "static" / "site" / "favicon.ico").is_file()
 
 
+def test_a_build_says_how_near_the_hosts_limit_it_is(repo, tmp_path, capsys, monkeypatch):
+    from harness.cli import main
+    from harness.web import site
+    out = tmp_path / "site"
+    assert main(["site", "build", str(out), "--jobs", "1", "--root", str(repo)]) == 0
+    n = sum(p.is_file() for p in out.rglob("*"))
+    assert f"{n:,} files: room for {20_000 - n:,} more" in capsys.readouterr().err
+    monkeypatch.setattr(site, "FREE_FILES", 3)
+    assert main(["site", "build", str(out), "--jobs", "1", "--root", str(repo)]) == 0
+    assert "files: more than the 3 " in capsys.readouterr().err
+
+
 def test_a_text_links_back_to_the_landing_page_and_a_plain_build_does_not(repo, tmp_path):
     build_site(repo, tmp_path / "out", jobs=1)
     assert "all editions" in (tmp_path / "out" / ONE / "index.html").read_text("utf-8")

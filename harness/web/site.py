@@ -69,6 +69,17 @@ def _walk(top: Path, skip: frozenset[str] = frozenset()) -> Iterator[Path]:
         yield from (here / n for n in sorted(files))
 
 
+#: Files in one upload on Cloudflare's free plan; a paid one takes 100,000 (its Workers limits
+#: page, 2026-12-30). The two Jesup texts together were 17,587.
+FREE_FILES = 20_000
+
+
+def files_in(out: Path) -> int:
+    """How many files an upload of this site would send, or a few more: the marks a build
+    leaves for itself are counted."""
+    return sum(1 for p in out.rglob("*") if p.is_file())
+
+
 def upstream(root: Path) -> Iterator[Path]:
     """Every path a build of this text could have read."""
     root = Path(root).resolve()
