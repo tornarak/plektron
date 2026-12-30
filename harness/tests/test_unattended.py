@@ -290,7 +290,8 @@ def test_a_reading_with_a_printed_line_missing_is_not_accepted(tmp_path, capsys)
     """A line missing from the machine text and the reading alike shows only on the scan."""
     _reading(tmp_path)
     _printed(tmp_path, _line(900))
-    argv = ["reading", "accept", "--all", "--commit", "--root", str(tmp_path)]
+    argv = ["reading", "accept", "--all", "--commit", "--by", "model:a", "--root",
+                 str(tmp_path)]
     assert main(argv) == 1
     assert "y 900" in capsys.readouterr().out
     assert not (tmp_path / "llm/ocr/chukchi-1-060.xml").exists()
@@ -302,7 +303,8 @@ def test_a_reading_with_a_printed_line_missing_is_not_accepted(tmp_path, capsys)
 def test_dirt_and_the_leafs_edge_hold_no_page(tmp_path):
     _reading(tmp_path)
     _printed(tmp_path, (300, 900, 322, 922), (100, 3860, 1800, 3890))
-    assert main(["reading", "accept", "--all", "--commit", "--root", str(tmp_path)]) == 0
+    assert main(["reading", "accept", "--all", "--commit", "--by", "model:a", "--root",
+                 str(tmp_path)]) == 0
 
 
 def test_a_reading_with_no_scan_to_check_it_against_is_not_accepted(tmp_path):

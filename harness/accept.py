@@ -13,6 +13,7 @@ reader's name: no later pass opens the scan again to find it out.
 """
 from __future__ import annotations
 
+import json
 import unicodedata
 from collections.abc import Collection
 from pathlib import Path
@@ -43,6 +44,25 @@ def questions(ref: str, root: Path = Path("."), cohort: Collection[str] = (),
     ref = norm_ref(ref)
     return [q for q in check(proposal_path(ref, root), ref, root, cohort or {ref}, **indexes)
             if q.get("severity", DEFECT) == DEFECT]
+
+
+def signed(ref: str, root: Path = Path(".")) -> str:
+    """The model that made this page's reading, by its file; "" where it does not say."""
+    from .review import _read
+    p = proposal_path(ref, root)
+    return _read(p).get("by", "") if p.exists() else ""
+
+
+def sign(ref: str, root: Path, by: str) -> None:
+    """Write in the reading whose it is. The first name stands."""
+    from .proposal_check import _write_json
+    p = proposal_path(ref, root)
+    said = p.read_text(encoding="utf-8")
+    doc = json.loads(said)
+    if not doc.get("by"):
+        at = {k: v for k, v in doc.items() if k != "lines"}
+        _write_json(p, {**at, "by": by, "lines": doc["lines"]}, said,
+                    {"verb": "reading accept", "by": by})
 
 
 def accept(ref: str, root: Path = Path("."), store: str = "mz/ocr", commit: bool = False,

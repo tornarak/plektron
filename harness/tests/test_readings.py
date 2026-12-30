@@ -144,7 +144,7 @@ def test_a_sweep_reports_a_bad_page_and_lays_the_rest(tmp_path, capsys):
     p.write_text(json.dumps(doc), encoding="utf-8")
     argv = ["reading", "accept", "--all", "--root", str(tmp_path)]
     assert main(argv) == 1 and R.text_refs(tmp_path) == []      # a report writes nothing
-    assert main([*argv, "--commit"]) == 1
+    assert main([*argv, "--commit", "--by", "model:a"]) == 1
     assert R.text_refs(tmp_path) == [REF]
 
 
@@ -152,5 +152,6 @@ def test_named_pages_are_written_together_or_not_at_all(tmp_path):
     _page(tmp_path)
     _page(tmp_path, ref="1-061")
     _line_text(tmp_path, 1, "machine 1 of prose,", ref="1-061")
-    assert main(["reading", "accept", REF, "1-061", "--commit", "--root", str(tmp_path)]) == 1
+    assert main(["reading", "accept", REF, "1-061", "--commit", "--by", "model:a",
+                 "--root", str(tmp_path)]) == 1
     assert R.text_refs(tmp_path) == []

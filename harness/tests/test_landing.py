@@ -175,6 +175,22 @@ def test_the_command_asks_who_read_the_pages(root, capsys):
     assert db.read(root, "misprint")[0]["by"] == M
 
 
+def test_a_reading_names_the_model_that_made_it(root, capsys):
+    """1 of the 1,169 readings of the two books said whose it was."""
+    argv = ["reading", "accept", REF, "--root", str(root), "--commit"]
+    file = root / "review" / REF / "proposal.json"
+    lines = json.loads(file.read_text())["lines"]
+    assert main(argv) == 2 and "by" not in json.loads(file.read_text())
+    assert main([*argv, "--by", M]) == 0
+    assert json.loads(file.read_text()) == json.loads(file.read_text()) | {
+        "by": M, "lines": lines}
+    # Accepted again, it is still that model's: nobody signs another's reading.
+    assert main([*argv, "--by", M]) == 0
+    capsys.readouterr()
+    assert main([*argv, "--by", "model:other"]) == 1
+    assert M in capsys.readouterr().out and json.loads(file.read_text())["by"] == M
+
+
 def test_the_pages_images_go_with_it_and_the_strips_somebody_is_still_to_read_stay(root):
     say(root, 1, doubt={"plian": "smudged"})
     page = root / "review" / REF

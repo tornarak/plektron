@@ -546,8 +546,8 @@ def register(cli):
               "working images go: `reading calls --redraw` brings one back. Report by "
               "default"),
               all_="every page holding a proposal and no gt/ocr/ page"))
-    opt(p, "--by", default=None, metavar="model:NAME", help="who read these pages: the "
-        "maker of the rulings that go in. Needed with --commit where there are any")
+    opt(p, "--by", default=None, metavar="model:NAME", help="who read these pages, "
+        "kept in each reading and on the rulings that go in with it. Needed with --commit")
     opt(p, "--commit", is_flag=True, help="write llm/ocr/ and the rulings; report otherwise")
 
     p = _store(add("twice", help="the pages drawn to be read twice, by a second reader told "
@@ -882,7 +882,7 @@ def run_key(a) -> int:
 
 
 def run_accept(a) -> int:
-    from ..accept import accept, land, to_land, waiting
+    from ..accept import accept, land, sign, signed, to_land, waiting
     from ..doubts import unread
     from ..rulings_db import MAKER
 
@@ -903,22 +903,25 @@ def run_accept(a) -> int:
     with progress("checking") as tick:
         for r in ptrack(refs, tick):
             try:
+                if a.by and (whose := signed(r, a.root)) not in ("", a.by):
+                    raise ValueError(f"{r}: {whose} read this page, and its reading says so. "
+                                     f"Accept it --by {whose}")
                 ready.append((r, lay(r, False)))
             except (ValueError, OSError) as e:
                 refused.append({"ref": r, "why": str(e)})
     said = {r: sum(map(len, to_land(r, a.root, _store_dir(a))[0].values()))
             for r, _ in ready}
     write = a.commit and (not refused or a.all)
-    if write and any(said.values()) and not (a.by and a.by != "ed" and MAKER.fullmatch(a.by)):
-        raise click.UsageError(f"{sum(said.values())} ruling(s) go in with these pages: "
-                               "say who read them, --by model:NAME")
+    if write and ready and not (a.by and a.by != "ed" and MAKER.fullmatch(a.by)):
+        raise click.UsageError("say who read these pages, --by model:NAME")
     left = []
     if write:
         with progress("accepting") as tick:
             ready = [(r, lay(r, True)) for r, _ in ptrack(ready, tick)]
         for r, _ in ready:
+            sign(r, a.root, a.by)
             clean(r, a.root, keep=("blind",) if unread(r, a.root) else ())
-        if a.by:
+        if ready:
             left = land([r for r, _ in ready], a.root, a.by, _store_dir(a))["left"]
     if ready:
         out(a, [rep | {"read": len(rep["read"]), "answered": len(rep["answered"]),
