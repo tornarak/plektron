@@ -102,6 +102,15 @@ def test_a_misprint_is_shown_corrected_with_the_print_beside_it(book):  # noqa: 
     assert "the ⟦print: teh⟧" in given(book)[1]
 
 
+def test_a_native_word_with_no_mark_is_shown_as_one(book):  # noqa: F811
+    p = book / "tei" / "chukchi-1-021.xml"
+    p.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><pb n="9"/>'
+                 '<p>The stem <foreign xml:lang="ckt" resp="#ed">vel</foreign>, and '
+                 '<foreign xml:lang="ru" resp="#ed">ostavka</foreign> in Russian.</p>'
+                 '</body></text></TEI>', encoding="utf-8")
+    assert proof_page.blocks("1-021", book) == ["The stem {vel}, and ostavka in Russian."]
+
+
 def test_no_text_of_a_page_is_left_out_whatever_holds_it(book):  # noqa: F811
     p = book / "tei" / "chukchi-1-021.xml"
     p.write_text('<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><pb n="9"/><ab>'

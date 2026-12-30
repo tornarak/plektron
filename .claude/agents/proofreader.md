@@ -32,7 +32,9 @@ scan. Leaves with no text (plates, blanks) are not among them.
   that is. One to `disambig:…` leads to a card listing the entries that share the name, and is
   meant.
 - `the ⟦print: teh⟧` is a misprint corrected already: the edition's word, then the print's.
-- `{ke'let}` is a native word, by its key. In a command write it as it stands there. One the
+- `{ke'let}` is a word with a mark of the notation, by its key, or any other that the edition
+  marks as native. **Which language it is taken for is not shown**: a Russian word with its
+  stress printed stands so too, and is no fault. In a command write it as it stands there. One the
   book has nowhere goes into no command: leave `--reads` out and describe it in `--says`. Put
   double quotes round one in a command: its `'` is the stress, and ends a single-quoted one.
 - `English 1-048.3: …` under a paragraph is its English, in a book whose prose is another

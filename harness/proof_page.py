@@ -3,7 +3,8 @@ link's entry, each misprint's print and each native word's key written out.
 
     [Chukchee](people:chukchi)     a link, and where it leads
     the ⟦print: teh⟧               a misprint, corrected, and what is printed
-    {ke'let}                       a native word, by its key
+    {ke'let}                       a word with a mark of the notation, by its key; and any
+                                   other marked as native ({vel})
     English 1-048.3: …             the block's English, in a book whose prose is another
                                    language, under the name it goes by
 
@@ -18,7 +19,8 @@ from pathlib import Path
 
 from lxml import etree
 
-from .names import keyed
+from . import layout
+from .names import key_of, keyed
 from .ns import TEI_NS
 
 #: How a block of a kind begins. A block is whatever holds no other: a kind not here is one
@@ -26,7 +28,10 @@ from .ns import TEI_NS
 _BEGINS = {"quote": "> ", "head": "### ", "item": "- ", "l": "    ", "row": "| "}
 _INLINE = {"rs", "foreign", "seg", "name", "ref", "phr", "choice", "sic", "corr", "hi", "cell",
            "lb", "pb", "milestone", "label"}
+#: On a word marked as native that has no mark of the notation: its key.
+_KEY = "key"
 _ID = "{http://www.w3.org/XML/1998/namespace}id"
+_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 #: How a line begins that is no part of the page's running text.
 ASIDE = ("note ", "caption: ", "(here begins: ", "(a picture, ")
 
@@ -45,6 +50,8 @@ def _inline(el) -> str:
     text = _said(el)
     if el.get("ref") and text.strip():
         return f"[{text}]({el.get('ref')})"
+    if el.get(_KEY):
+        return f"{{{el.get(_KEY)}}}"
     if name == "cell":
         return f"{text} | "
     if name == "label":
@@ -126,6 +133,10 @@ def blocks(ref: str, root: Path) -> list[str]:
     at = body(ref, root)
     from .translation import key
     out, titles, en = [], _titles(root), english(ref, root)
+    for el in at.iter(f"{{{TEI_NS}}}foreign") if at is not None else ():
+        said = _said(el)
+        if el.get(_LANG) in layout.native_langs(root) and keyed(said, root) == said:
+            el.set(_KEY, key_of(said.strip(), root))
     for el, line in _blocks(at) if at is not None else ():
         if not line:
             line = "(a picture, no caption)" if _name(el) == "figure" else \
