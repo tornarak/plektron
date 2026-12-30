@@ -103,12 +103,20 @@ def english(ref: str, root: Path) -> dict[str, tuple[str, str]]:
     at = body(ref, root) if said else None
     if at is None:
         return {}
-    to = {T.key(el): {m["printed"]: m["ref"] for m in T.mentions(el)} for el in T.blocks_of(at)}
+    named = {T.key(el): T.mentions(el) for el in T.blocks_of(at)}
 
-    def link(src: str):
-        return lambda m: f"[{m.group(2)}]({to[src][m.group(1)]})" \
-            if m.group(1) in to.get(src, {}) else m.group(2)
-    return {u["src"]: (handle(ref, n), " ".join(T.MARK.sub(link(u["src"]), said[u["src"]]).split()))
+    def linked(src: str) -> str:
+        left = list(named.get(src, ()))
+
+        def link(m) -> str:
+            # A mark takes the first mention of its words still left (`english_text.pieces`).
+            hit = next((x for x in left if x["printed"] == " ".join(m[1].split())), None)
+            if hit is None:
+                return m[2]
+            left.remove(hit)
+            return f"[{m[2]}]({hit['ref']})"
+        return " ".join(T.MARK.sub(link, said[src]).split())
+    return {u["src"]: (handle(ref, n), linked(u["src"]))
             for n, u in enumerate(T.units(root, ref), 1) if u["src"] in said}
 
 

@@ -99,6 +99,16 @@ def test_a_translated_page_is_gone_through_in_its_english(root):
         "English 1-021.1: On the [Kolyma](river:kolyma) River."
 
 
+def test_two_marks_of_one_word_take_its_mentions_in_order(root):
+    page(root, "1-021", f"<p>Воронъ {link('taxon:ursus', 'онъ')} и {link('people:even', 'онъ')}.</p>")
+    el, = T.blocks(root / "tei" / "chukchi-1-021.xml")
+    (root / T.DIR).mkdir(parents=True)
+    T.path_for(root, "1-021").write_text(json.dumps({"ref": "1-021", "units": [
+        {"src": T.key(el), "kind": "p", "en": "{{онъ|One}} and {{онъ|another}}."}]}))
+    assert proof_page.blocks("1-021", root)[1] == \
+        "English 1-021.1: [One](taxon:ursus) and [another](people:even)."
+
+
 # --- a paragraph run on ---------------------------------------------------------------------
 
 ALTO = ('<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#"><Tags>'
