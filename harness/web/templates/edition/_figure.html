@@ -15,11 +15,17 @@
    one caption (`1-276`, fig. 140, a and b).
 
    `data-float-basis='geometry'`: the float reproduces where the box sat, which is
-   evidence for how the print wrapped and not a record of it. #}
+   evidence for how the print wrapped and not a record of it.
+
+   **A float is never narrower than a fifth of the measure**, so that the caption under a
+   tall thin picture (fig. 42, whose own is printed on its side) runs in lines and not a
+   word at a time. The picture keeps the width it was printed at. #}
 {% macro head(f, n, i) -%}
+{%- set floats = f.side and f.side != 'full' -%}
+{%- set block = [f.width, 0.2] | max if floats and f.width > 0 else f.width -%}
 <figure class='figure' data-figure='{{ n }}' data-i='{{ i }}'
- {%- if f.side and f.side != 'full' %} data-float='{{ f.side }}'
- data-float-basis='geometry' style='width:{{ (f.width * 100) | round | int }}%'
+ {%- if floats %} data-float='{{ f.side }}'
+ data-float-basis='geometry' style='width:{{ (block * 100) | round | int }}%'
  {%- endif %}>
 {%- if not f.crops %}
 {# Unresolved: say so, and never fall back to the next unused crop. A wrong picture under a
@@ -28,13 +34,13 @@
 {%- else %}
 <div class='figure-plates'>
 {%- for c in f.crops %}
-{# Each picture at its own width, or the group's would stretch the narrow ones. `f.width`
+{# Each picture at its own width, or the group's would stretch the narrow ones. `block`
    is the block's share of the measure, so a part's share of the *block* is the ratio of
    the two. #}
 <a class='pic' href='{{ c.url }}' target='_blank' rel='noopener'><img src='{{ c.url }}' loading='lazy'
  alt='{% if f.n %}Figure {{ f.n }}{% else %}Figure{% endif %}'
- {%- if f.width > 0 and c.width < f.width %}
- style='width:{{ ((c.width / f.width) * 100) | round | int }}%'{% endif %}></a>
+ {%- if block > 0 and c.width < block %}
+ style='width:{{ ((c.width / block) * 100) | round | int }}%'{% endif %}></a>
 {%- endfor %}
 </div>
 {%- endif %}

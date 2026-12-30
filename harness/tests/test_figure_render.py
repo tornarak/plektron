@@ -319,6 +319,13 @@ def test_each_picture_of_a_group_is_served_at_its_own_width(tmp_path):
     assert "width:71%" in got, "0.56/0.79 of the block"
 
 
+def test_a_thin_float_leaves_its_caption_room_and_keeps_its_picture_thin(tmp_path):
+    got = _served(_rendered(), [
+        _fig_row(crops=(("001", 0.1),), side="left", width=0.1)])
+    assert "style='width:20%'" in got.replace('"', "'"), "the block"
+    assert "style='width:50%'" in got.replace('"', "'"), "0.1/0.2 of the block"
+
+
 def test_an_unresolved_figure_is_served_as_a_gap(tmp_path):
     got = _served(_rendered(), [
         {"i": 0, "n": "2", "why": "no box in gt/fig/", "crops": []}])
