@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-318.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 5cc9aff4fcca2700; in.verdict: review/2-318/leaf.json; in.verdict_sha256: 094567e7bb93adaadc5326958a921f9361f766fdb21919f092d8d9f71364f390</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1285" VPOS="2325" WIDTH="1859" HEIGHT="1229" ID="fig_2-318_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1285 2325 3144 2325 3144 3554 1285 3554"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1380" VPOS="3565" WIDTH="1725" HEIGHT="185" ID="fig_2-318_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1380 3565 3105 3565 3105 3750 1380 3750"/>
+          </Shape>
+          <TextLine ID="fig_2-318_002_l1" HPOS="1380" VPOS="3565" WIDTH="1725" HEIGHT="185">
+            <String CONTENT="Fig. 168 (70/?028). Wood-Carving representing Drummer."/>
+            <String CONTENT="From Mikino. Height, 10.5 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

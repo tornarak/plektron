@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-137.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: c1468cfccf309978; in.verdict: review/1-137/leaf.json; in.verdict_sha256: 5c27b669d86f6d09ef335ca4465ec0f61fb763d6808cc413da00e33d4e220cfa</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1291" VPOS="852" WIDTH="3854" HEIGHT="2721" ID="fig_1-137_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1291 852 5145 852 5145 3573 1291 3573"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1970" VPOS="3590" WIDTH="2455" HEIGHT="115" ID="fig_1-137_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1970 3590 4425 3590 4425 3705 1970 3705"/>
+          </Shape>
+          <TextLine ID="fig_1-137_002_l1" HPOS="1970" VPOS="3590" WIDTH="2455" HEIGHT="115">
+            <String CONTENT="Fig. 1. Village Guardian, with Sacrificial Reindeer-Antlers."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1266" VPOS="3757" WIDTH="3879" HEIGHT="2731" ID="fig_1-137_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1266 3757 5145 3757 5145 6488 1266 6488"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2485" VPOS="6520" WIDTH="1410" HEIGHT="110" ID="fig_1-137_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2485 6520 3895 6520 3895 6630 2485 6630"/>
+          </Shape>
+          <TextLine ID="fig_1-137_004_l1" HPOS="2485" VPOS="6520" WIDTH="1410" HEIGHT="110">
+            <String CONTENT="Fig. 2. Disposition of After-Birth."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

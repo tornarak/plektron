@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-379.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: f034cfe9965d3098; in.verdict: review/2-379/leaf.json; in.verdict_sha256: 5644dc66647babff6f475c7aee494d7827923929716473c3adb71985ad382c9a</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="3385" VPOS="2826" WIDTH="1193" HEIGHT="1715" ID="fig_2-379_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3385 2826 4578 2826 4578 4541 3385 4541"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3280" VPOS="4585" WIDTH="1385" HEIGHT="190" ID="fig_2-379_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3280 4585 4665 4585 4665 4775 3280 4775"/>
+          </Shape>
+          <TextLine ID="fig_2-379_002_l1" HPOS="3280" VPOS="4585" WIDTH="1385" HEIGHT="190">
+            <String CONTENT="Fig. 233 (??/????). Kamchadal Coiled Basket."/>
+            <String CONTENT="Diameter, 15 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

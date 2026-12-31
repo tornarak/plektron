@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-321.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: c5afb084f4b0b265; in.verdict: review/2-321/leaf.json; in.verdict_sha256: 6bef32ee80012b6d3c8d4f9eb8953a1c0fb96cb374713ca0aae33cbbc50500d9</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1596" VPOS="2121" WIDTH="2730" HEIGHT="1104" ID="fig_2-321_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1596 2121 4326 2121 4326 3225 1596 3225"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1275" VPOS="3228" WIDTH="3345" HEIGHT="114" ID="fig_2-321_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1275 3228 4620 3228 4620 3342 1275 3342"/>
+          </Shape>
+          <TextLine ID="fig_2-321_002_l1" HPOS="1275" VPOS="3228" WIDTH="3345" HEIGHT="114">
+            <String CONTENT="Fig. 172. Ivory Carvings. a (??/????), Drummer (height, 6 cm.); b (??/????), Man and Reindeer (height, 4.5 cm.)."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3396" VPOS="4225" WIDTH="1278" HEIGHT="905" ID="fig_2-321_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3396 4225 4674 4225 4674 5130 3396 5130"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3372" VPOS="5155" WIDTH="1346" HEIGHT="260" ID="fig_2-321_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3372 5155 4718 5155 4718 5415 3372 5415"/>
+          </Shape>
+          <TextLine ID="fig_2-321_004_l1" HPOS="3372" VPOS="5155" WIDTH="1346" HEIGHT="260">
+            <String CONTENT="Fig. 173 (??/????). Wood-Carving repre-"/>
+            <String CONTENT="senting Captain of a Whaling-Vessel. From"/>
+            <String CONTENT="Itkana. Height, 9 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

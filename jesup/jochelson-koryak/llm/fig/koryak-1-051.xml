@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-051.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 04c2ecda72d62ad9; in.verdict: review/1-051/leaf.json; in.verdict_sha256: f3a56f559679a058197a449ddaeaa9c724a1328b18ca03becf01bb5070a9e46b</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1085" VPOS="1950" WIDTH="785" HEIGHT="2210" ID="fig_1-051_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1085 1950 1870 1950 1870 4160 1085 4160"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2220" VPOS="2550" WIDTH="1030" HEIGHT="1595" ID="fig_1-051_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2220 2550 3250 2550 3250 4145 2220 4145"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1370" VPOS="4330" WIDTH="2960" HEIGHT="1005" ID="fig_1-051_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1370 4330 4330 4330 4330 5335 1370 5335"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1135" VPOS="5335" WIDTH="3405" HEIGHT="185" ID="fig_1-051_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1135 5335 4540 5335 4540 5520 1135 5520"/>
+          </Shape>
+          <TextLine ID="fig_1-051_004_l1" HPOS="1135" VPOS="5335" WIDTH="3405" HEIGHT="185">
+            <String CONTENT="Fig. 2. Sacred Fire-making Implements of the Maritime Koryak. a, b (??/????, ??/???? a), Fire-Boards (length,"/>
+            <String CONTENT="42 cm., 25 cm.); c, d, e (??/???? a, b, c) Bow, Wooden Drill, and Stone Head-Piece (length of bow, 47 cm.)."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

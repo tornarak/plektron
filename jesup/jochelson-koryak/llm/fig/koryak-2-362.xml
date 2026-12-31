@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-362.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 30c99a492ca15956; in.verdict: review/2-362/leaf.json; in.verdict_sha256: d20c0bcc26cdb39947bc19a63bc07f5ef78fcedb5dae01d3e52dfe2cb80f08ef</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1354" VPOS="1959" WIDTH="3250" HEIGHT="708" ID="fig_2-362_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1354 1959 4604 1959 4604 2667 1354 2667"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1810" VPOS="2685" WIDTH="2330" HEIGHT="115" ID="fig_2-362_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1810 2685 4140 2685 4140 2800 1810 2800"/>
+          </Shape>
+          <TextLine ID="fig_2-362_002_l1" HPOS="1810" VPOS="2685" WIDTH="2330" HEIGHT="115">
+            <String CONTENT="Fig. 215 (??/????). Designs from the Lower Border of an Embroidered Coat."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="964" VPOS="3342" WIDTH="4033" HEIGHT="2498" ID="fig_2-362_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="964 3342 4997 3342 4997 5840 964 5840"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2335" VPOS="5870" WIDTH="1285" HEIGHT="110" ID="fig_2-362_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2335 5870 3620 5870 3620 5980 2335 5980"/>
+          </Shape>
+          <TextLine ID="fig_2-362_004_l1" HPOS="2335" VPOS="5870" WIDTH="1285" HEIGHT="110">
+            <String CONTENT="Fig. 216, a (??/????), b (??/????). Fur Coats."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

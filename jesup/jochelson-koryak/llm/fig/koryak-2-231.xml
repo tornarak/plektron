@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-231.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: cb05decd90bdab9e; in.verdict: review/2-231/leaf.json; in.verdict_sha256: c0a66394af2d6375813efe969c3202b21745a3df1a081e073c97261fe027a51f</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="2799" VPOS="2437" WIDTH="1859" HEIGHT="145" ID="fig_2-231_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2799 2437 4658 2437 4658 2582 2799 2582"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2810" VPOS="2630" WIDTH="1830" HEIGHT="175" ID="fig_2-231_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2810 2630 4640 2630 4640 2805 2810 2805"/>
+          </Shape>
+          <TextLine ID="fig_2-231_002_l1" HPOS="2810" VPOS="2630" WIDTH="1830" HEIGHT="175">
+            <String CONTENT="Fig. 110 (??/????). Bone Pick for extracting Shell-Fish from"/>
+            <String CONTENT="Shells. Length, 10 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

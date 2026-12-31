@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-059.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: ef95d32d459d3101; in.verdict: review/1-059/leaf.json; in.verdict_sha256: 390c19830fbced3a06e7ef1137f648e4cd7d6d994fef00c6c1451f0956a1229d</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1615" VPOS="1918" WIDTH="2903" HEIGHT="709" ID="fig_1-059_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1615 1918 4518 1918 4518 2627 1615 2627"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2030" VPOS="2680" WIDTH="2125" HEIGHT="115" ID="fig_1-059_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2030 2680 4155 2680 4155 2795 2030 2795"/>
+          </Shape>
+          <TextLine ID="fig_1-059_002_l1" HPOS="2030" VPOS="2680" WIDTH="2125" HEIGHT="115">
+            <String CONTENT="Fig. 8 (??/????). Snow-Beater serving as Guardian. Length, 54 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1539" VPOS="3583" WIDTH="3131" HEIGHT="1303" ID="fig_1-059_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1539 3583 4670 3583 4670 4886 1539 4886"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1985" VPOS="4888" WIDTH="2190" HEIGHT="120" ID="fig_1-059_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1985 4888 4175 4888 4175 5008 1985 5008"/>
+          </Shape>
+          <TextLine ID="fig_1-059_004_l1" HPOS="1985" VPOS="4888" WIDTH="2190" HEIGHT="120">
+            <String CONTENT="Fig. 9, a (??/????), b (??/????). Child’s Guardians. Length of a, 10 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

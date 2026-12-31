@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-121.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: f8a5c7ecf2021e1d; in.verdict: review/2-121/leaf.json; in.verdict_sha256: cef9d5553fdb472f92eb2cee621dedaa60105c1f96a7f6e4235196aff017e575</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="3354" VPOS="3999" WIDTH="1269" HEIGHT="1262" ID="fig_2-121_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3354 3999 4623 3999 4623 5261 3354 5261"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3265" VPOS="5320" WIDTH="1440" HEIGHT="205" ID="fig_2-121_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3265 5320 4705 5320 4705 5525 3265 5525"/>
+          </Shape>
+          <TextLine ID="fig_2-121_002_l1" HPOS="3265" VPOS="5320" WIDTH="1440" HEIGHT="205">
+            <String CONTENT="Fig. 63 (??/????). Vessel made of Seal-Skin."/>
+            <String CONTENT="Length, 15 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

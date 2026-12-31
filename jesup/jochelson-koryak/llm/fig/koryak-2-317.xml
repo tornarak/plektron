@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-317.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 7b899dfd36bf3a25; in.verdict: review/2-317/leaf.json; in.verdict_sha256: 5ba8f9392522a1f9e6c97a14262b01b78025583ad899e6e2d800d03288439f60</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1591" VPOS="3208" WIDTH="2633" HEIGHT="1513" ID="fig_2-317_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1591 3208 4224 3208 4224 4721 1591 4721"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1630" VPOS="4720" WIDTH="2675" HEIGHT="195" ID="fig_2-317_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1630 4720 4305 4720 4305 4915 1630 4915"/>
+          </Shape>
+          <TextLine ID="fig_2-317_002_l1" HPOS="1630" VPOS="4720" WIDTH="2675" HEIGHT="195">
+            <String CONTENT="Fig. 167, a (70/??2?), b (70/??0?), c (70/2??2). Wood-Carvings representing Wrestlers."/>
+            <String CONTENT="Length, 16 cm., 11.5 cm., 8.5 cm. a, b, From Big Itkana; c, From Paren."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-235.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: a50236ea98d04ba7; in.verdict: review/2-235/leaf.json; in.verdict_sha256: 0aaf7789c0fbebd97250255a5a57beb45bba4ea0236979e2170b9decb9e7e273</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="4098" VPOS="2442" WIDTH="753" HEIGHT="2844" ID="fig_2-235_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="4098 2442 4851 2442 4851 5286 4098 5286"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="984" VPOS="3411" WIDTH="2982" HEIGHT="1880" ID="fig_2-235_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="984 3411 3966 3411 3966 5291 984 5291"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1730" VPOS="5320" WIDTH="1530" HEIGHT="120" ID="fig_2-235_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1730 5320 3260 5320 3260 5440 1730 5440"/>
+          </Shape>
+          <TextLine ID="fig_2-235_003_l1" HPOS="1730" VPOS="5320" WIDTH="1530" HEIGHT="120">
+            <String CONTENT="Fig. 114 (??/????). Tobacco-Pipe. Length, 71 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3840" VPOS="5325" WIDTH="855" HEIGHT="285" ID="fig_2-235_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3840 5325 4695 5325 4695 5610 3840 5610"/>
+          </Shape>
+          <TextLine ID="fig_2-235_004_l1" HPOS="3840" VPOS="5325" WIDTH="855" HEIGHT="285">
+            <String CONTENT="Fig. 113, (??/????). Tobacco"/>
+            <String CONTENT="Mortar and Pestle."/>
+            <String CONTENT="Length of pestle, 103 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

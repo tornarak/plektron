@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-338.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 9de92ccfe8efe01f; in.verdict: review/2-338/leaf.json; in.verdict_sha256: 17158c19ee9b3dc45e7038c4852e09b645cd29248715149b78ca87e8f5c649bd</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1660" VPOS="2769" WIDTH="2599" HEIGHT="1167" ID="fig_2-338_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1660 2769 4259 2769 4259 3936 1660 3936"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1605" VPOS="3970" WIDTH="2730" HEIGHT="190" ID="fig_2-338_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1605 3970 4335 3970 4335 4160 1605 4160"/>
+          </Shape>
+          <TextLine ID="fig_2-338_002_l1" HPOS="1605" VPOS="3970" WIDTH="2730" HEIGHT="190">
+            <String CONTENT="Fig. 189, a (??/????), Skin-Scraper with Ornamented Handle (length, 46 cm.); b, Knife with"/>
+            <String CONTENT="Incised Designs (length, 37.5 cm.)."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

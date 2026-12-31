@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-135.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: bf38e348af7c0860; in.verdict: review/1-135/leaf.json; in.verdict_sha256: 8735e85b290ada29260b9bbfb6f88007cb8dcf4634c77a90b5717aa7b1287098</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1140" VPOS="954" WIDTH="3887" HEIGHT="2670" ID="fig_1-135_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1140 954 5027 954 5027 3624 1140 3624"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2190" VPOS="3662" WIDTH="1810" HEIGHT="120" ID="fig_1-135_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2190 3662 4000 3662 4000 3782 2190 3782"/>
+          </Shape>
+          <TextLine ID="fig_1-135_002_l1" HPOS="2190" VPOS="3662" WIDTH="1810" HEIGHT="120">
+            <String CONTENT="Fig. 1. Sacrificial Heads of Reindeer-Fawns."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1147" VPOS="3834" WIDTH="3896" HEIGHT="2831" ID="fig_1-135_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1147 3834 5043 3834 5043 6665 1147 6665"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2662" VPOS="6698" WIDTH="848" HEIGHT="114" ID="fig_1-135_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2662 6698 3510 6698 3510 6812 2662 6812"/>
+          </Shape>
+          <TextLine ID="fig_1-135_004_l1" HPOS="2662" VPOS="6698" WIDTH="848" HEIGHT="114">
+            <String CONTENT="Fig. 2. Sacred Hill."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

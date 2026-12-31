@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-266.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: de5efcf6c29910ef; in.verdict: review/2-266/leaf.json; in.verdict_sha256: 13e21a89fa77929e2bd706b89b6c348836cc966aad4f459418e518ead021a913</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1519" VPOS="2649" WIDTH="2983" HEIGHT="290" ID="fig_2-266_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1519 2649 4502 2649 4502 2939 1519 2939"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2165" VPOS="2985" WIDTH="1640" HEIGHT="125" ID="fig_2-266_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2165 2985 3805 2985 3805 3110 2165 3110"/>
+          </Shape>
+          <TextLine ID="fig_2-266_002_l1" HPOS="2165" VPOS="2985" WIDTH="1640" HEIGHT="125">
+            <String CONTENT="Fig. 131 (??/????). Man’s Chest-Yoke. Length, 53 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1222" VPOS="4446" WIDTH="3529" HEIGHT="786" ID="fig_2-266_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1222 4446 4751 4446 4751 5232 1222 5232"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2015" VPOS="5270" WIDTH="1890" HEIGHT="128" ID="fig_2-266_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2015 5270 3905 5270 3905 5398 2015 5398"/>
+          </Shape>
+          <TextLine ID="fig_2-266_004_l1" HPOS="2015" VPOS="5270" WIDTH="1890" HEIGHT="128">
+            <String CONTENT="Fig. 132 (??/????). Woman’s Carrying-Strap. Length, 108 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-158.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: c92cca9f935ac1c1; in.verdict: review/1-158/leaf.json; in.verdict_sha256: 859637647e577f3d8a4a4f71ef73cc1455390b79fcd1f88dc7ebbc59b8a552dc</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1684" VPOS="2581" WIDTH="3130" HEIGHT="1703" ID="fig_1-158_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1684 2581 4814 2581 4814 4284 1684 4284"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1600" VPOS="4310" WIDTH="3320" HEIGHT="130" ID="fig_1-158_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1600 4310 4920 4310 4920 4440 1600 4440"/>
+          </Shape>
+          <TextLine ID="fig_1-158_002_l1" HPOS="1600" VPOS="4310" WIDTH="3320" HEIGHT="130">
+            <String CONTENT="Fig. 56, a (??/????), b (??/????). Wooden Figures representing Female Ancestors. Length, 20.5 cm., 20 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

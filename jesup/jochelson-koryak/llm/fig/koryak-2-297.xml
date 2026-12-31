@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-297.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 9b2eb7d7d13d0295; in.verdict: review/2-297/leaf.json; in.verdict_sha256: a7eea74bdf5c98ac9bbdbf9f717f266e36126111144a85927115113d938a8a4a</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="2766" VPOS="2029" WIDTH="1844" HEIGHT="1042" ID="fig_2-297_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2766 2029 4610 2029 4610 3071 2766 3071"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2895" VPOS="3090" WIDTH="1530" HEIGHT="115" ID="fig_2-297_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2895 3090 4425 3090 4425 3205 2895 3205"/>
+          </Shape>
+          <TextLine ID="fig_2-297_002_l1" HPOS="2895" VPOS="3090" WIDTH="1530" HEIGHT="115">
+            <String CONTENT="Fig. 154 (??/????). Wooden Reel. Length, 29 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1408" VPOS="3939" WIDTH="2932" HEIGHT="1433" ID="fig_2-297_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1408 3939 4340 3939 4340 5372 1408 5372"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1820" VPOS="5380" WIDTH="2175" HEIGHT="125" ID="fig_2-297_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1820 5380 3995 5380 3995 5505 1820 5505"/>
+          </Shape>
+          <TextLine ID="fig_2-297_004_l1" HPOS="1820" VPOS="5380" WIDTH="2175" HEIGHT="125">
+            <String CONTENT="Fig. 155, a (??/????), b (??/????). Coiled Baskets. Height, 13 cm., 8 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

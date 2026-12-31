@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-062.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: df0c69397475ff09; in.verdict: review/1-062/leaf.json; in.verdict_sha256: 13ae21f4e08ee10653be2cdadbea0f7a25fde651b06c4a6c7045f0345f1605ba</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1525" VPOS="2255" WIDTH="2205" HEIGHT="2535" ID="fig_1-062_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1525 2255 3730 2255 3730 4790 1525 4790"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3985" VPOS="2560" WIDTH="920" HEIGHT="2180" ID="fig_1-062_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3985 2560 4905 2560 4905 4740 3985 4740"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3930" VPOS="4775" WIDTH="1075" HEIGHT="185" ID="fig_1-062_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3930 4775 5005 4775 5005 4960 3930 4960"/>
+          </Shape>
+          <TextLine ID="fig_1-062_003_l1" HPOS="3930" VPOS="4775" WIDTH="1075" HEIGHT="185">
+            <String CONTENT="Fig. 15 (??/????). Divining-Stone."/>
+            <String CONTENT="Total length, 28 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1465" VPOS="4840" WIDTH="2355" HEIGHT="125" ID="fig_1-062_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1465 4840 3820 4840 3820 4965 1465 4965"/>
+          </Shape>
+          <TextLine ID="fig_1-062_004_l1" HPOS="1465" VPOS="4840" WIDTH="2355" HEIGHT="125">
+            <String CONTENT="Fig. 14, a (??/????), b (??/????). Special House Guardians. Length, 25 cm., 27 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

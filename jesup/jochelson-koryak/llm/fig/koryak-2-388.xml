@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-388.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: b8db8c3324fb3e6b; in.verdict: review/2-388/leaf.json; in.verdict_sha256: ee651addd7d5ce162d1dbce6f5e9b2794767bea9ae869d6b8405943db355ba0e</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1299" VPOS="2823" WIDTH="890" HEIGHT="1017" ID="fig_2-388_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1299 2823 2189 2823 2189 3840 1299 3840"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1285" VPOS="3900" WIDTH="960" HEIGHT="190" ID="fig_2-388_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1285 3900 2245 3900 2245 4090 1285 4090"/>
+          </Shape>
+          <TextLine ID="fig_2-388_002_l1" HPOS="1285" VPOS="3900" WIDTH="960" HEIGHT="190">
+            <String CONTENT="Fig. 241 (??/????). Design from"/>
+            <String CONTENT="a Border of a Fur Rug."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

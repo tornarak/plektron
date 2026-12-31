@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-343.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: a0941de482f08bf4; in.verdict: review/2-343/leaf.json; in.verdict_sha256: 6552bf3b120d4703943a15a450cf02e42b2a95145e28aa4069ef92b2a7715d46</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1068" VPOS="2194" WIDTH="3684" HEIGHT="1531" ID="fig_2-343_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1068 2194 4752 2194 4752 3725 1068 3725"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1145" VPOS="3795" WIDTH="3540" HEIGHT="270" ID="fig_2-343_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1145 3795 4685 3795 4685 4065 1145 4065"/>
+          </Shape>
+          <TextLine ID="fig_2-343_002_l1" HPOS="1145" VPOS="3795" WIDTH="3540" HEIGHT="270">
+            <String CONTENT="Fig. 195, Knives and Lance-Heads with Engraved Designs. a (??/????), Koryak Knife (length, 29 cm.); b"/>
+            <String CONTENT="(??/????), Koryak Lance-Head (length, 45 cm.); c (??/????), Koryak Knife (length, 60 cm.); d (??/???), Lance-Head from the"/>
+            <String CONTENT="Amur River (length, 75 cm.)."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

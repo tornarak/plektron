@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-337.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 61dfcd4a3ec63f4e; in.verdict: review/2-337/leaf.json; in.verdict_sha256: dfd8e57e2069971a2f64df037abf09aaf5146f2a71da8cb50cffea1f47a6c5cf</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1417" VPOS="2292" WIDTH="3073" HEIGHT="2672" ID="fig_2-337_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1417 2292 4490 2292 4490 4964 1417 4964"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1665" VPOS="4965" WIDTH="2605" HEIGHT="200" ID="fig_2-337_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1665 4965 4270 4965 4270 5165 1665 5165"/>
+          </Shape>
+          <TextLine ID="fig_2-337_002_l1" HPOS="1665" VPOS="4965" WIDTH="2605" HEIGHT="200">
+            <String CONTENT="Fig. 188 (??/????). Carving-Knife with Sheath, Ivory Chain in Process of Manufacture,"/>
+            <String CONTENT="and Completed Chain. ¼ nat. size."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-100.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: e73d79ed26980a72; in.verdict: review/1-100/leaf.json; in.verdict_sha256: 5f9e7c45b7b35dff1b94b4f10fd7753b6c275aabc0d811de7497a213a948f58d</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1450" VPOS="1722" WIDTH="1051" HEIGHT="1419" ID="fig_1-100_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1450 1722 2501 1722 2501 3141 1450 3141"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1390" VPOS="3160" WIDTH="1180" HEIGHT="185" ID="fig_1-100_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1390 3160 2570 3160 2570 3345 1390 3345"/>
+          </Shape>
+          <TextLine ID="fig_1-100_002_l1" HPOS="1390" VPOS="3160" WIDTH="1180" HEIGHT="185">
+            <String CONTENT="Fig. 31. Shoulder-Blade of a Seal,"/>
+            <String CONTENT="used for Divination. (From a sketch.)"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-103.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: ab212da7f47a4df6; in.verdict: review/2-103/leaf.json; in.verdict_sha256: ad3d1ab9fc5756a1efac24f0ddabbb34530e24fb8992311dfb9e3ef51906e85b</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1375" VPOS="1189" WIDTH="3508" HEIGHT="2540" ID="fig_2-103_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1375 1189 4883 1189 4883 3729 1375 3729"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2515" VPOS="3805" WIDTH="1145" HEIGHT="110" ID="fig_2-103_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2515 3805 3660 3805 3660 3915 2515 3915"/>
+          </Shape>
+          <TextLine ID="fig_2-103_002_l1" HPOS="2515" VPOS="3805" WIDTH="1145" HEIGHT="110">
+            <String CONTENT="Fig. 1. View of Big Itkana."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1377" VPOS="3922" WIDTH="3516" HEIGHT="2678" ID="fig_2-103_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1377 3922 4893 3922 4893 6600 1377 6600"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2680" VPOS="6690" WIDTH="920" HEIGHT="110" ID="fig_2-103_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2680 6690 3600 6690 3600 6800 2680 6800"/>
+          </Shape>
+          <TextLine ID="fig_2-103_004_l1" HPOS="2680" VPOS="6690" WIDTH="920" HEIGHT="110">
+            <String CONTENT="Fig. 2. View of Kuel."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

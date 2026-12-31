@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-187.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: ebf76e7ac135d815; in.verdict: review/2-187/leaf.json; in.verdict_sha256: 81f1db6e769d80522f9255ac998f16b5303c7ac4bdf4ba67fb1b3f1c8ac09006</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1098" VPOS="3409" WIDTH="3648" HEIGHT="1813" ID="fig_2-187_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1098 3409 4746 3409 4746 5222 1098 5222"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1205" VPOS="5275" WIDTH="3440" HEIGHT="130" ID="fig_2-187_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1205 5275 4645 5275 4645 5405 1205 5405"/>
+          </Shape>
+          <TextLine ID="fig_2-187_002_l1" HPOS="1205" VPOS="5275" WIDTH="3440" HEIGHT="130">
+            <String CONTENT="Fig 83 (??/????). Kayak, Top and Side View. Length, 269 cm.; width, 75 cm.; height, 28 cm.; weight, 32 lbs."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

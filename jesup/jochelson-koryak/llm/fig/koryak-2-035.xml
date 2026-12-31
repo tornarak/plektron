@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-035.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 4f6a3d000e6a275b; in.verdict: review/2-035/leaf.json; in.verdict_sha256: c25df1682fe30ac0af8a84235dd83ea5f07702f9221d46b5dc751aa452febbdf</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="787" VPOS="1414" WIDTH="4508" HEIGHT="5462" ID="fig_2-035_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="787 1414 5295 1414 5295 6876 787 6876"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2625" VPOS="6935" WIDTH="915" HEIGHT="120" ID="fig_2-035_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2625 6935 3540 6935 3540 7055 2625 7055"/>
+          </Shape>
+          <TextLine ID="fig_2-035_002_l1" HPOS="2625" VPOS="6935" WIDTH="915" HEIGHT="120">
+            <String CONTENT="Koryak Boy and Girl."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

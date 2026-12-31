@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-353.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 6d5d3158db2f9497; in.verdict: review/2-353/leaf.json; in.verdict_sha256: ade2664e765cec934151bd351e02b5dc03058930af561fe56ac12587dac28516</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1369" VPOS="1843" WIDTH="3160" HEIGHT="2312" ID="fig_2-353_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1369 1843 4529 1843 4529 4155 1369 4155"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1280" VPOS="4205" WIDTH="3315" HEIGHT="195" ID="fig_2-353_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1280 4205 4595 4205 4595 4400 1280 4400"/>
+          </Shape>
+          <TextLine ID="fig_2-353_002_l1" HPOS="1280" VPOS="4205" WIDTH="3315" HEIGHT="195">
+            <String CONTENT="Fig. 203, a (??/????), Calico Pattern for Plant-Design b; b, A Copy of the Pattern; c, Border of Coat showing"/>
+            <String CONTENT="Application of Plant-Design."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1593" VPOS="5019" WIDTH="2703" HEIGHT="849" ID="fig_2-353_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1593 5019 4296 5019 4296 5868 1593 5868"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1955" VPOS="5880" WIDTH="1970" HEIGHT="125" ID="fig_2-353_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1955 5880 3925 5880 3925 6005 1955 6005"/>
+          </Shape>
+          <TextLine ID="fig_2-353_004_l1" HPOS="1955" VPOS="5880" WIDTH="1970" HEIGHT="125">
+            <String CONTENT="Fig. 204 (??/????). Skin-Mosaic Border of Coat. Width, 21 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

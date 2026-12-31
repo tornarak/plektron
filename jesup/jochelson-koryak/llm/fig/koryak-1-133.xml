@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-133.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: dec0d2541c40aebd; in.verdict: review/1-133/leaf.json; in.verdict_sha256: 175b284cfe486959790d0e152c88a440aa0b7c50f58ff25b64fe8a5fa4a7a9d1</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1129" VPOS="876" WIDTH="3910" HEIGHT="2789" ID="fig_1-133_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1129 876 5039 876 5039 3665 1129 3665"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2925" VPOS="3735" WIDTH="275" HEIGHT="110" ID="fig_1-133_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2925 3735 3200 3735 3200 3845 2925 3845"/>
+          </Shape>
+          <TextLine ID="fig_1-133_002_l1" HPOS="2925" VPOS="3735" WIDTH="275" HEIGHT="110">
+            <String CONTENT="Fig. 1."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1132" VPOS="3988" WIDTH="3928" HEIGHT="2827" ID="fig_1-133_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1132 3988 5060 3988 5060 6815 1132 6815"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2945" VPOS="6835" WIDTH="285" HEIGHT="115" ID="fig_1-133_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2945 6835 3230 6835 3230 6950 2945 6950"/>
+          </Shape>
+          <TextLine ID="fig_1-133_004_l1" HPOS="2945" VPOS="6835" WIDTH="285" HEIGHT="115">
+            <String CONTENT="Fig. 2."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2640" VPOS="6945" WIDTH="885" HEIGHT="120" ID="fig_1-133_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2640 6945 3525 6945 3525 7065 2640 7065"/>
+          </Shape>
+          <TextLine ID="fig_1-133_005_l1" HPOS="2640" VPOS="6945" WIDTH="885" HEIGHT="120">
+            <String CONTENT="Sacrifice of Reindeer."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

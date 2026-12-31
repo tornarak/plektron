@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-080.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 59591b520424277d; in.verdict: review/1-080/leaf.json; in.verdict_sha256: d1190784d3f3b5361038cbb55a62e5ae5ff7c92afc90ace5733601ef03520254</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1674" VPOS="1645" WIDTH="1436" HEIGHT="1919" ID="fig_1-080_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1674 1645 3110 1645 3110 3564 1674 3564"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1605" VPOS="3645" WIDTH="1545" HEIGHT="125" ID="fig_1-080_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1605 3645 3150 3645 3150 3770 1605 3770"/>
+          </Shape>
+          <TextLine ID="fig_1-080_002_l1" HPOS="1605" VPOS="3645" WIDTH="1545" HEIGHT="125">
+            <String CONTENT="Fig. 20 (??/????). Yukaghir Drum and Drum-Stick."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1639" VPOS="3874" WIDTH="1873" HEIGHT="2152" ID="fig_1-080_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1639 3874 3512 3874 3512 6026 1639 6026"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1870" VPOS="6065" WIDTH="1500" HEIGHT="110" ID="fig_1-080_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1870 6065 3370 6065 3370 6175 1870 6175"/>
+          </Shape>
+          <TextLine ID="fig_1-080_004_l1" HPOS="1870" VPOS="6065" WIDTH="1500" HEIGHT="110">
+            <String CONTENT="Fig. 21 (??/????). Yakut Drum and Drum-Stick."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

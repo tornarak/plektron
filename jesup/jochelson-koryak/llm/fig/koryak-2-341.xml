@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-341.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 1ca9b317afedf50f; in.verdict: review/2-341/leaf.json; in.verdict_sha256: 2a7460403fd6499f6fd92a749bbe277fb754b345befe41d0a26036de89ab8ffb</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="3740" VPOS="2200" WIDTH="650" HEIGHT="1600" ID="fig_2-341_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3740 2200 4390 2200 4390 3800 3740 3800"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1505" VPOS="2950" WIDTH="2005" HEIGHT="908" ID="fig_2-341_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1505 2950 3510 2950 3510 3858 1505 3858"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1575" VPOS="3862" WIDTH="2785" HEIGHT="116" ID="fig_2-341_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1575 3862 4360 3862 4360 3978 1575 3978"/>
+          </Shape>
+          <TextLine ID="fig_2-341_003_l1" HPOS="1575" VPOS="3862" WIDTH="2785" HEIGHT="116">
+            <String CONTENT="Fig. 192, a (??/????), b (??/????), c (??/????). Birch-Bark Boxes. Height, 6 cm., 7 cm., 14 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2705" VPOS="4445" WIDTH="1955" HEIGHT="965" ID="fig_2-341_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2705 4445 4660 4445 4660 5410 2705 5410"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2735" VPOS="5458" WIDTH="1770" HEIGHT="194" ID="fig_2-341_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2735 5458 4505 5458 4505 5652 2735 5652"/>
+          </Shape>
+          <TextLine ID="fig_2-341_005_l1" HPOS="2735" VPOS="5458" WIDTH="1770" HEIGHT="194">
+            <String CONTENT="Fig. 193, a (??/????), b (??/????). Knives with Incised Designs."/>
+            <String CONTENT="Length, 26 cm., 29 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

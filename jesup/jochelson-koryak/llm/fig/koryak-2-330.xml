@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-330.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: c9d60f6cdd0163be; in.verdict: review/2-330/leaf.json; in.verdict_sha256: 91a509ae2be4d0fd0d569708395d2ae53049ce43bacb363aec505ecf490afece</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1219" VPOS="2203" WIDTH="3419" HEIGHT="706" ID="fig_2-330_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1219 2203 4638 2203 4638 2909 1219 2909"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1285" VPOS="2910" WIDTH="3325" HEIGHT="120" ID="fig_2-330_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1285 2910 4610 2910 4610 3030 1285 3030"/>
+          </Shape>
+          <TextLine ID="fig_2-330_002_l1" HPOS="1285" VPOS="2910" WIDTH="3325" HEIGHT="120">
+            <String CONTENT="Fig. 180. Ivory Carvings. a (??/????), Boat (length, 8 cm.); b (??/????), Walrus and Hunters (length, 9.5 cm.)."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1576" VPOS="4545" WIDTH="2725" HEIGHT="656" ID="fig_2-330_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1576 4545 4301 4545 4301 5201 1576 5201"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1735" VPOS="5250" WIDTH="2420" HEIGHT="115" ID="fig_2-330_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1735 5250 4155 5250 4155 5365 1735 5365"/>
+          </Shape>
+          <TextLine ID="fig_2-330_004_l1" HPOS="1735" VPOS="5250" WIDTH="2420" HEIGHT="115">
+            <String CONTENT="Fig. 181 (??/????). Ivory Carving representing a Dog-Sledge Length, 21.5 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

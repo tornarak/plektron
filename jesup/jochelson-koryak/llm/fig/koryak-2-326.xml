@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-326.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 5e27863bca499555; in.verdict: review/2-326/leaf.json; in.verdict_sha256: d82e2a2a6a2538386ea6d8ca36b62765f8079ae9888f1dd44dd37e2ed5911772</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1534" VPOS="2440" WIDTH="2824" HEIGHT="983" ID="fig_2-326_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1534 2440 4358 2440 4358 3423 1534 3423"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1480" VPOS="3420" WIDTH="2945" HEIGHT="275" ID="fig_2-326_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1480 3420 4425 3420 4425 3695 1480 3695"/>
+          </Shape>
+          <TextLine ID="fig_2-326_002_l1" HPOS="1480" VPOS="3420" WIDTH="2945" HEIGHT="275">
+            <String CONTENT="Fig. 176. Ivory and Bone Carvings representing animals. a (??/????), Salmon (length,"/>
+            <String CONTENT="6.6 cm.); b (??/????), Fish (length, 5.6 cm.); c (??/????), Flounder (length, 3.5 cm.); d (??/????),"/>
+            <String CONTENT="Caterpillar (length. 4.7 cm.); e (??/????), Grasshopper (length, 4.2 cm.)."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

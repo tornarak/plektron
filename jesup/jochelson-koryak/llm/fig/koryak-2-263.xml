@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-263.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: e1f540f2927fd4b4; in.verdict: review/2-263/leaf.json; in.verdict_sha256: 575eabdcea17ac72d013a0e510d03f7215fde42f85f175331112ab2f7d9b0142</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="2436" VPOS="3934" WIDTH="2163" HEIGHT="1222" ID="fig_2-263_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2436 3934 4599 3934 4599 5156 2436 5156"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2910" VPOS="5180" WIDTH="1140" HEIGHT="115" ID="fig_2-263_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2910 5180 4050 5180 4050 5295 2910 5295"/>
+          </Shape>
+          <TextLine ID="fig_2-263_002_l1" HPOS="2910" VPOS="5180" WIDTH="1140" HEIGHT="115">
+            <String CONTENT="Fig. 129. Woman’s Hair-Ornament."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

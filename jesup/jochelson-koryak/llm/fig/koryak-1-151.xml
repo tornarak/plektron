@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-151.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 425b53b10996955e; in.verdict: review/1-151/leaf.json; in.verdict_sha256: 29ec7fba3ec792f3da07da4529f68cf63aaf88f4a3d76ac82a8f5ec1df036f68</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="3243" VPOS="2119" WIDTH="1535" HEIGHT="2665" ID="fig_1-151_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3243 2119 4778 2119 4778 4784 3243 4784"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1344" VPOS="2472" WIDTH="1343" HEIGHT="2007" ID="fig_1-151_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1344 2472 2687 2472 2687 4479 1344 4479"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1310" VPOS="4530" WIDTH="1370" HEIGHT="120" ID="fig_1-151_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1310 4530 2680 4530 2680 4650 1310 4650"/>
+          </Shape>
+          <TextLine ID="fig_1-151_003_l1" HPOS="1310" VPOS="4530" WIDTH="1370" HEIGHT="120">
+            <String CONTENT="Fig. 53 (70/?129 b). Woman’s Funeral Boot."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3385" VPOS="4780" WIDTH="1225" HEIGHT="115" ID="fig_1-151_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3385 4780 4610 4780 4610 4895 3385 4895"/>
+          </Shape>
+          <TextLine ID="fig_1-151_004_l1" HPOS="3385" VPOS="4780" WIDTH="1225" HEIGHT="115">
+            <String CONTENT="Fig. 55 (70/?95?). Child’s Funeral Cap."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1329" VPOS="4993" WIDTH="3486" HEIGHT="346" ID="fig_1-151_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1329 4993 4815 4993 4815 5339 1329 5339"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2260" VPOS="5355" WIDTH="1620" HEIGHT="120" ID="fig_1-151_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2260 5355 3880 5355 3880 5475 2260 5475"/>
+          </Shape>
+          <TextLine ID="fig_1-151_006_l1" HPOS="2260" VPOS="5355" WIDTH="1620" HEIGHT="120">
+            <String CONTENT="Fig. 54 (??/????). Woman’s Funeral Carrying-Strap."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

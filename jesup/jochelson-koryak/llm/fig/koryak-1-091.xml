@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-091.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 832893ee683c500c; in.verdict: review/1-091/leaf.json; in.verdict_sha256: 619af4fe7cbf9e84c5b740f219a26a5383839f26a33c53cdaed68bd17869f718</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1380" VPOS="2290" WIDTH="1720" HEIGHT="2735" ID="fig_1-091_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1380 2290 3100 2290 3100 5025 1380 5025"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3620" VPOS="2810" WIDTH="1140" HEIGHT="2210" ID="fig_1-091_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3620 2810 4760 2810 4760 5020 3620 5020"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1525" VPOS="5050" WIDTH="3120" HEIGHT="120" ID="fig_1-091_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1525 5050 4645 5050 4645 5170 1525 5170"/>
+          </Shape>
+          <TextLine ID="fig_1-091_003_l1" HPOS="1525" VPOS="5050" WIDTH="3120" HEIGHT="120">
+            <String CONTENT="Fig. 26, a (??/????), Doll representing Man in Dancing-Costume; b (??/????), Man’s Dancing-Trousers."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-253.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 657b12bdb0f602a4; in.verdict: review/2-253/leaf.json; in.verdict_sha256: 41af1e430292c3182c3e1de2bb86547afa46d2afe75059d6cadfb7c29efbaebe</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="3522" VPOS="2212" WIDTH="1058" HEIGHT="2713" ID="fig_2-253_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3522 2212 4580 2212 4580 4925 3522 4925"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2175" VPOS="2715" WIDTH="1195" HEIGHT="2215" ID="fig_2-253_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2175 2715 3370 2715 3370 4930 2175 4930"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2692" VPOS="4925" WIDTH="1363" HEIGHT="117" ID="fig_2-253_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2692 4925 4055 4925 4055 5042 2692 5042"/>
+          </Shape>
+          <TextLine ID="fig_2-253_003_l1" HPOS="2692" VPOS="4925" WIDTH="1363" HEIGHT="117">
+            <String CONTENT="Fig. 124, a (??/????), b (??/????). Winter Caps."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

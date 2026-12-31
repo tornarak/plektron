@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-285.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 8d3038b7eee4f5fd; in.verdict: review/2-285/leaf.json; in.verdict_sha256: 52fd6d7d760480cf46c5b067cec59e6db43af37efef194baf21b892085778262</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1548" VPOS="2757" WIDTH="275" HEIGHT="2579" ID="fig_2-285_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1548 2757 1823 2757 1823 5336 1548 5336"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2374" VPOS="2973" WIDTH="2123" HEIGHT="2334" ID="fig_2-285_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2374 2973 4497 2973 4497 5307 2374 5307"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2265" VPOS="5355" WIDTH="2420" HEIGHT="275" ID="fig_2-285_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2265 5355 4685 5355 4685 5630 2265 5630"/>
+          </Shape>
+          <TextLine ID="fig_2-285_003_l1" HPOS="2265" VPOS="5355" WIDTH="2420" HEIGHT="275">
+            <String CONTENT="Fig. 144. Iron Knives. a (??/????), Woman’s Knife (length, 28 cm.); b (??/????),"/>
+            <String CONTENT="Carving-Knife (length, 20 cm.); c (??/????), Straight Knife (length, 16 cm.);"/>
+            <String CONTENT="d (??/????), Crooked Knife (length, 23 cm.)."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1135" VPOS="5358" WIDTH="1040" HEIGHT="270" ID="fig_2-285_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1135 5358 2175 5358 2175 5628 1135 5628"/>
+          </Shape>
+          <TextLine ID="fig_2-285_004_l1" HPOS="1135" VPOS="5358" WIDTH="1040" HEIGHT="270">
+            <String CONTENT="Fig. 143 (??/????). Point of"/>
+            <String CONTENT="Spear. Length of point, 30 cm.;"/>
+            <String CONTENT="total length, 175 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-118.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 9327a25c78a21813; in.verdict: review/1-118/leaf.json; in.verdict_sha256: 639237a4cae3a5a67b1b573dfe7637aab439eb860c5d1cb4b37d35807f907508</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1378" VPOS="2400" WIDTH="1330" HEIGHT="2808" ID="fig_1-118_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1378 2400 2708 2400 2708 5208 1378 5208"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1455" VPOS="5215" WIDTH="1185" HEIGHT="185" ID="fig_1-118_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1455 5215 2640 5215 2640 5400 1455 5400"/>
+          </Shape>
+          <TextLine ID="fig_1-118_002_l1" HPOS="1455" VPOS="5215" WIDTH="1185" HEIGHT="185">
+            <String CONTENT="Fig. 38 (??/????). Leather Mask from"/>
+            <String CONTENT="Tilkhai River."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-349.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 731b4fec6c53e9a7; in.verdict: review/2-349/leaf.json; in.verdict_sha256: e92dc553a9fc4bbc5936de8465e0574a620cca93ec56696c59d22318dce62462</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1345" VPOS="2200" WIDTH="1085" HEIGHT="1230" ID="fig_2-349_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1345 2200 2430 2200 2430 3430 1345 3430"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2809" VPOS="2310" WIDTH="1918" HEIGHT="1169" ID="fig_2-349_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2809 2310 4727 2310 4727 3479 2809 3479"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1270" VPOS="3495" WIDTH="1290" HEIGHT="190" ID="fig_2-349_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1270 3495 2560 3495 2560 3685 1270 3685"/>
+          </Shape>
+          <TextLine ID="fig_2-349_003_l1" HPOS="1270" VPOS="3495" WIDTH="1290" HEIGHT="190">
+            <String CONTENT="Fig. 200, a (??/????), b (??/????). Designs"/>
+            <String CONTENT="in Appliqué-Work."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2950" VPOS="3500" WIDTH="1680" HEIGHT="190" ID="fig_2-349_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2950 3500 4630 3500 4630 3690 2950 3690"/>
+          </Shape>
+          <TextLine ID="fig_2-349_004_l1" HPOS="2950" VPOS="3500" WIDTH="1680" HEIGHT="190">
+            <String CONTENT="Fig. 201, a (??/????), b (??/????), c (??/????). Stamps. From"/>
+            <String CONTENT="Kamenskoye. Height, 7 cm., 6 cm., 11 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

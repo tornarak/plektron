@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-217.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 4ab4dbbdfbcbd0e5; in.verdict: review/2-217/leaf.json; in.verdict_sha256: 1c8950f1b029358a36c7c35bddecfd2a55ebb16c5455f7aca1387c69188f9042</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="2986" VPOS="2560" WIDTH="1619" HEIGHT="961" ID="fig_2-217_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2986 2560 4605 2560 4605 3521 2986 3521"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3045" VPOS="3535" WIDTH="1455" HEIGHT="200" ID="fig_2-217_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3045 3535 4500 3535 4500 3735 3045 3735"/>
+          </Shape>
+          <TextLine ID="fig_2-217_002_l1" HPOS="3045" VPOS="3535" WIDTH="1455" HEIGHT="200">
+            <String CONTENT="Fig. 100 (??/????). Lamp made of the Vertebra"/>
+            <String CONTENT="of a Whale. Length, 14 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

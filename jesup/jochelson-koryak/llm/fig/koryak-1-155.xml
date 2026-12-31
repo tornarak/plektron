@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-155.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 09e272f190c0b97e; in.verdict: review/1-155/leaf.json; in.verdict_sha256: 4fc1e189d3c96252398f99f130c6289591bcc89514c3ea2098eebda76f73c0b0</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1105" VPOS="945" WIDTH="3896" HEIGHT="2670" ID="fig_1-155_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1105 945 5001 945 5001 3615 1105 3615"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2420" VPOS="3645" WIDTH="1220" HEIGHT="110" ID="fig_1-155_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2420 3645 3640 3645 3640 3755 2420 3755"/>
+          </Shape>
+          <TextLine ID="fig_1-155_002_l1" HPOS="2420" VPOS="3645" WIDTH="1220" HEIGHT="110">
+            <String CONTENT="Fig. 1. Cremation of a Child."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1122" VPOS="3859" WIDTH="3905" HEIGHT="2687" ID="fig_1-155_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1122 3859 5027 3859 5027 6546 1122 6546"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2595" VPOS="6570" WIDTH="905" HEIGHT="105" ID="fig_1-155_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2595 6570 3500 6570 3500 6675 2595 6675"/>
+          </Shape>
+          <TextLine ID="fig_1-155_004_l1" HPOS="2595" VPOS="6570" WIDTH="905" HEIGHT="105">
+            <String CONTENT="Fig. 2. Funeral Pyre."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

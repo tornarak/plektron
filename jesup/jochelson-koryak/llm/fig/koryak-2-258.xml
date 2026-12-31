@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-258.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: d94b5d8952b82719; in.verdict: review/2-258/leaf.json; in.verdict_sha256: 71944f24cd02a69c23a59d5db41275a752c773d8d430cbf21779f6242c00414c</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="2662" VPOS="2272" WIDTH="944" HEIGHT="2807" ID="fig_2-258_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2662 2272 3606 2272 3606 5079 2662 5079"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1393" VPOS="2668" WIDTH="875" HEIGHT="2380" ID="fig_2-258_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1393 2668 2268 2668 2268 5048 1393 5048"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1455" VPOS="5080" WIDTH="790" HEIGHT="195" ID="fig_2-258_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1455 5080 2245 5080 2245 5275 1455 5275"/>
+          </Shape>
+          <TextLine ID="fig_2-258_003_l1" HPOS="1455" VPOS="5080" WIDTH="790" HEIGHT="195">
+            <String CONTENT="Fig. 126. Man’sSummer"/>
+            <String CONTENT="Trousers."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2630" VPOS="5080" WIDTH="995" HEIGHT="195" ID="fig_2-258_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2630 5080 3625 5080 3625 5275 2630 5275"/>
+          </Shape>
+          <TextLine ID="fig_2-258_004_l1" HPOS="2630" VPOS="5080" WIDTH="995" HEIGHT="195">
+            <String CONTENT="Fig. 127 (??/????). Man’s Water-"/>
+            <String CONTENT="proof Boot."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

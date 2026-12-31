@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-287.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 235525e0dd090a8e; in.verdict: review/2-287/leaf.json; in.verdict_sha256: 78d759da29f08baf9c20a1c92b432449bfefbd9e338d54dc4cbf0d6daaab9151</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="2494" VPOS="1846" WIDTH="2147" HEIGHT="2279" ID="fig_2-287_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2494 1846 4641 1846 4641 4125 2494 4125"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2515" VPOS="4140" WIDTH="1815" HEIGHT="190" ID="fig_2-287_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2515 4140 4330 4140 4330 4330 2515 4330"/>
+          </Shape>
+          <TextLine ID="fig_2-287_002_l1" HPOS="2515" VPOS="4140" WIDTH="1815" HEIGHT="190">
+            <String CONTENT="Fig. 145, a (??/????), Chisel (length, 25 cm.); b (??/????), Drill"/>
+            <String CONTENT="(length of drill, 30 cm.)."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2185" VPOS="4405" WIDTH="2464" HEIGHT="1087" ID="fig_2-287_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2185 4405 4649 4405 4649 5492 2185 5492"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2790" VPOS="5515" WIDTH="1260" HEIGHT="120" ID="fig_2-287_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2790 5515 4050 5515 4050 5635 2790 5635"/>
+          </Shape>
+          <TextLine ID="fig_2-287_004_l1" HPOS="2790" VPOS="5515" WIDTH="1260" HEIGHT="120">
+            <String CONTENT="Fig. 146 (70/?512). Saw. Length, 47 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

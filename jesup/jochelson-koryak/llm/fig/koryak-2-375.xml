@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-375.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 6368555bb3b4dbc2; in.verdict: review/2-375/leaf.json; in.verdict_sha256: 5b0a8420b481947bbda7e49847197e4485586d88fc10f09f70332e52a924fd9e</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1273" VPOS="2226" WIDTH="3086" HEIGHT="3165" ID="fig_2-375_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1273 2226 4359 2226 4359 5391 1273 5391"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1722" VPOS="5442" WIDTH="2393" HEIGHT="196" ID="fig_2-375_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1722 5442 4115 5442 4115 5638 1722 5638"/>
+          </Shape>
+          <TextLine ID="fig_2-375_002_l1" HPOS="1722" VPOS="5442" WIDTH="2393" HEIGHT="196">
+            <String CONTENT="Fig. 229, a (??/????), b (??/????), c (??/????). Twined Baskets. Maritime Koryak,"/>
+            <String CONTENT="North Kamchatka. Height, 27 cm., 11 cm., 47 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

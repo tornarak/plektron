@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-101.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 01eb55be2f294922; in.verdict: review/1-101/leaf.json; in.verdict_sha256: c2ac753a00a28da0a77937392f628cdbb5d33920d5b18f945f630909c1edb0b0</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1393" VPOS="886" WIDTH="3820" HEIGHT="2773" ID="fig_1-101_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1393 886 5213 886 5213 3659 1393 3659"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2250" VPOS="3700" WIDTH="2090" HEIGHT="140" ID="fig_1-101_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2250 3700 4340 3700 4340 3840 2250 3840"/>
+          </Shape>
+          <TextLine ID="fig_1-101_002_l1" HPOS="2250" VPOS="3700" WIDTH="2090" HEIGHT="140">
+            <String CONTENT="Fig. 1. Equipping the Whale for the Home Journey."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1401" VPOS="3909" WIDTH="3828" HEIGHT="2798" ID="fig_1-101_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1401 3909 5229 3909 5229 6707 1401 6707"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2840" VPOS="6745" WIDTH="860" HEIGHT="125" ID="fig_1-101_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2840 6745 3700 6745 3700 6870 2840 6870"/>
+          </Shape>
+          <TextLine ID="fig_1-101_004_l1" HPOS="2840" VPOS="6745" WIDTH="860" HEIGHT="125">
+            <String CONTENT="Fig. 2. Mask Dance."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

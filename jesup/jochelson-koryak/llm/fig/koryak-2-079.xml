@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-079.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 887bb78ce03e7685; in.verdict: review/2-079/leaf.json; in.verdict_sha256: 99d6a315b94806a96420ff9e433dba68ace2237ce089c7bebce1735faf8b4879</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1123" VPOS="922" WIDTH="3868" HEIGHT="2810" ID="fig_2-079_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1123 922 4991 922 4991 3732 1123 3732"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2230" VPOS="3805" WIDTH="1385" HEIGHT="115" ID="fig_2-079_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2230 3805 3615 3805 3615 3920 2230 3920"/>
+          </Shape>
+          <TextLine ID="fig_2-079_002_l1" HPOS="2230" VPOS="3805" WIDTH="1385" HEIGHT="115">
+            <String CONTENT="Fig. 1. Tent of Reindeer Koryak."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1104" VPOS="4000" WIDTH="3860" HEIGHT="2816" ID="fig_2-079_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1104 4000 4964 4000 4964 6816 1104 6816"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2140" VPOS="6895" WIDTH="1600" HEIGHT="110" ID="fig_2-079_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2140 6895 3740 6895 3740 7005 2140 7005"/>
+          </Shape>
+          <TextLine ID="fig_2-079_004_l1" HPOS="2140" VPOS="6895" WIDTH="1600" HEIGHT="110">
+            <String CONTENT="Fig. 2. Large Tent used during a Fair."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

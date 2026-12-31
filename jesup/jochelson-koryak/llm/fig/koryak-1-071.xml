@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-071.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 33a3b39021f3e1c7; in.verdict: review/1-071/leaf.json; in.verdict_sha256: 73bb10748a7284c24f63e61843b9b8e2afa4cf9ddf0fe1e9dc999ff83cea4c10</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1625" VPOS="1185" WIDTH="3555" HEIGHT="2655" ID="fig_1-071_001" TAGREFS="BT1" ROTATION="90">
+          <Shape>
+            <Polygon POINTS="1625 1185 5180 1185 5180 3840 1625 3840"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="5225" VPOS="2360" WIDTH="115" HEIGHT="285" ID="fig_1-071_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="5225 2360 5340 2360 5340 2645 5225 2645"/>
+          </Shape>
+          <TextLine ID="fig_1-071_002_l1" HPOS="5225" VPOS="2360" WIDTH="115" HEIGHT="285">
+            <String CONTENT="Fig. 1."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="5300" VPOS="3540" WIDTH="115" HEIGHT="835" ID="fig_1-071_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="5300 3540 5415 3540 5415 4375 5300 4375"/>
+          </Shape>
+          <TextLine ID="fig_1-071_003_l1" HPOS="5300" VPOS="3540" WIDTH="115" HEIGHT="835">
+            <String CONTENT="Performing Shamans."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1615" VPOS="4145" WIDTH="3555" HEIGHT="2630" ID="fig_1-071_004" TAGREFS="BT1" ROTATION="90">
+          <Shape>
+            <Polygon POINTS="1615 4145 5170 4145 5170 6775 1615 6775"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="5215" VPOS="5330" WIDTH="110" HEIGHT="285" ID="fig_1-071_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="5215 5330 5325 5330 5325 5615 5215 5615"/>
+          </Shape>
+          <TextLine ID="fig_1-071_005_l1" HPOS="5215" VPOS="5330" WIDTH="110" HEIGHT="285">
+            <String CONTENT="Fig. 2."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

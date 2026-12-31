@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-378.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: d09bf37005642d41; in.verdict: review/2-378/leaf.json; in.verdict_sha256: b802308cad2b227e2d95b799143f5dc6bda5159702800f13fd8350ace35c6593</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1260" VPOS="2560" WIDTH="1755" HEIGHT="2430" ID="fig_2-378_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1260 2560 3015 2560 3015 4990 1260 4990"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3255" VPOS="2885" WIDTH="1380" HEIGHT="2105" ID="fig_2-378_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3255 2885 4635 2885 4635 4990 3255 4990"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1200" VPOS="5000" WIDTH="1845" HEIGHT="265" ID="fig_2-378_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1200 5000 3045 5000 3045 5265 1200 5265"/>
+          </Shape>
+          <TextLine ID="fig_2-378_003_l1" HPOS="1200" VPOS="5000" WIDTH="1845" HEIGHT="265">
+            <String CONTENT="Fig. 231 (??/????). Coiled Basket with Designs made in"/>
+            <String CONTENT="Nettle-Fibre. Maritime Koryak, North Kamchatka. Greatest"/>
+            <String CONTENT="diameter, 22.5 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3190" VPOS="5010" WIDTH="1565" HEIGHT="195" ID="fig_2-378_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3190 5010 4755 5010 4755 5205 3190 5205"/>
+          </Shape>
+          <TextLine ID="fig_2-378_004_l1" HPOS="3190" VPOS="5010" WIDTH="1565" HEIGHT="195">
+            <String CONTENT="Fig. 232 (??/????). Coiled Basket. Maritime Koryak,"/>
+            <String CONTENT="North Kamchatka. Diameter, 17.5 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

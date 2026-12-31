@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-061.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: e2d92deb18ef6054; in.verdict: review/1-061/leaf.json; in.verdict_sha256: 042d589893d09ed10210cd8cd579745db5aa051c35d4a75ba2d99033708a3350</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="4468" VPOS="1546" WIDTH="196" HEIGHT="1832" ID="fig_1-061_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="4468 1546 4664 1546 4664 3378 4468 3378"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="4275" VPOS="1880" WIDTH="140" HEIGHT="1185" ID="fig_1-061_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="4275 1880 4415 1880 4415 3065 4275 3065"/>
+          </Shape>
+          <TextLine ID="fig_1-061_002_l1" HPOS="4275" VPOS="1880" WIDTH="140" HEIGHT="1185">
+            <String CONTENT="Fig. 11. Model of a House Ladder."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1453" VPOS="3531" WIDTH="2291" HEIGHT="159" ID="fig_1-061_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1453 3531 3744 3531 3744 3690 1453 3690"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3877" VPOS="3556" WIDTH="778" HEIGHT="2170" ID="fig_1-061_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3877 3556 4655 3556 4655 5726 3877 5726"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1755" VPOS="3715" WIDTH="1555" HEIGHT="115" ID="fig_1-061_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1755 3715 3310 3715 3310 3830 1755 3830"/>
+          </Shape>
+          <TextLine ID="fig_1-061_005_l1" HPOS="1755" VPOS="3715" WIDTH="1555" HEIGHT="115">
+            <String CONTENT="Fig. 12 (??/????). Sacred Arrow. Length, 66 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3815" VPOS="5765" WIDTH="940" HEIGHT="245" ID="fig_1-061_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3815 5765 4755 5765 4755 6010 3815 6010"/>
+          </Shape>
+          <TextLine ID="fig_1-061_006_l1" HPOS="3815" VPOS="5765" WIDTH="940" HEIGHT="245">
+            <String CONTENT="Fig. 13 (??/????). Woman’s"/>
+            <String CONTENT="Guardian. Length of doll,"/>
+            <String CONTENT="11 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

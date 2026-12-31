@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-267.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: df54993034ae2bcf; in.verdict: review/2-267/leaf.json; in.verdict_sha256: c9b91690151799e5ce2d5568740a2814984b3620f942d8a074be7bb21fb72630</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="934" VPOS="984" WIDTH="3839" HEIGHT="2721" ID="fig_2-267_001" TAGREFS="BT1" ROTATION="90">
+          <Shape>
+            <Polygon POINTS="934 984 4773 984 4773 3705 934 3705"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="4840" VPOS="1690" WIDTH="120" HEIGHT="1305" ID="fig_2-267_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="4840 1690 4960 1690 4960 2995 4840 2995"/>
+          </Shape>
+          <TextLine ID="fig_2-267_002_l1" HPOS="4840" VPOS="1690" WIDTH="120" HEIGHT="1305">
+            <String CONTENT="Fig. 2. Woman carrying Bucket."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="943" VPOS="4008" WIDTH="3835" HEIGHT="2715" ID="fig_2-267_003" TAGREFS="BT1" ROTATION="90">
+          <Shape>
+            <Polygon POINTS="943 4008 4778 4008 4778 6723 943 6723"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="4840" VPOS="4815" WIDTH="120" HEIGHT="1090" ID="fig_2-267_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="4840 4815 4960 4815 4960 5905 4840 5905"/>
+          </Shape>
+          <TextLine ID="fig_2-267_004_l1" HPOS="4840" VPOS="4815" WIDTH="120" HEIGHT="1090">
+            <String CONTENT="Fig. 1. Man carrying Bag."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

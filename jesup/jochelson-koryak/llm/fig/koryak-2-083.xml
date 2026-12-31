@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-083.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: ebb8e1eef44867f7; in.verdict: review/2-083/leaf.json; in.verdict_sha256: c575fdaa26f37ad1069bcb36459f610a54bca7a92680146c15c4eda37ead9923</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1333" VPOS="1477" WIDTH="3640" HEIGHT="4795" ID="fig_2-083_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1333 1477 4973 1477 4973 6272 1333 6272"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2490" VPOS="6370" WIDTH="1315" HEIGHT="110" ID="fig_2-083_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2490 6370 3805 6370 3805 6480 2490 6480"/>
+          </Shape>
+          <TextLine ID="fig_2-083_002_l1" HPOS="2490" VPOS="6370" WIDTH="1315" HEIGHT="110">
+            <String CONTENT="Interior of Subterranean House."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

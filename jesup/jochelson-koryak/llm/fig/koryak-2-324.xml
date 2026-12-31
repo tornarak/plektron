@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-324.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 67240731e23be4ff; in.verdict: review/2-324/leaf.json; in.verdict_sha256: 7233f50cc5b0fcddf58c99425179e857185e5094c88439083dd59698a73c92db</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1449" VPOS="2668" WIDTH="3098" HEIGHT="1888" ID="fig_2-324_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1449 2668 4547 2668 4547 4556 1449 4556"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1425" VPOS="4565" WIDTH="3175" HEIGHT="350" ID="fig_2-324_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1425 4565 4600 4565 4600 4915 1425 4915"/>
+          </Shape>
+          <TextLine ID="fig_2-324_002_l1" HPOS="1425" VPOS="4565" WIDTH="3175" HEIGHT="350">
+            <String CONTENT="Fig. 175. Ivory Carvings representing Animals. a, b, e, f, From Opuka; c, d, From Poqač."/>
+            <String CONTENT="a (??/????), Group of Sea-Lions (height, 3 cm.); b (??/????), Bear carrying a Fish (height, 4 cm.); c (??/????),"/>
+            <String CONTENT="Hare; d (??/????), Sea-Lion (height, 4.2 cm.); e (??/????), Young Mountain-Sheep (height, 3.7 cm.); f (??/????),"/>
+            <String CONTENT="Mountain-Sheep (height, 5 cm.)."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-175.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 95b4d6841833d5e6; in.verdict: review/2-175/leaf.json; in.verdict_sha256: 3134b71454a586d2729349d578fb387c3e7cf430fe39b3a9c1129e567cb0dfee</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="2665" VPOS="2345" WIDTH="2025" HEIGHT="1290" ID="fig_2-175_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2665 2345 4690 2345 4690 3635 2665 3635"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2725" VPOS="3700" WIDTH="1885" HEIGHT="200" ID="fig_2-175_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2725 3700 4610 3700 4610 3900 2725 3900"/>
+          </Shape>
+          <TextLine ID="fig_2-175_002_l1" HPOS="2725" VPOS="3700" WIDTH="1885" HEIGHT="200">
+            <String CONTENT="Fig. 71, a (??/????), b (??/????), Net-Measures; c, Netting-Needle."/>
+            <String CONTENT="½ nat. size."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1266" VPOS="4960" WIDTH="3495" HEIGHT="745" ID="fig_2-175_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1266 4960 4761 4960 4761 5705 1266 5705"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2295" VPOS="5745" WIDTH="1385" HEIGHT="120" ID="fig_2-175_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2295 5745 3680 5745 3680 5865 2295 5865"/>
+          </Shape>
+          <TextLine ID="fig_2-175_004_l1" HPOS="2295" VPOS="5745" WIDTH="1385" HEIGHT="120">
+            <String CONTENT="Fig. 72 (??/????). Fish-Club. Length, 45 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

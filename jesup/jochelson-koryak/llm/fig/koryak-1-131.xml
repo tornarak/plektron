@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-131.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 9beb8c0a2cad11e9; in.verdict: review/1-131/leaf.json; in.verdict_sha256: e0c100b3f175f0d203b8eff086c9026114640cee17321babfc43bb943bbcabab</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1324" VPOS="1122" WIDTH="3682" HEIGHT="2738" ID="fig_1-131_001" TAGREFS="BT1" ROTATION="90">
+          <Shape>
+            <Polygon POINTS="1324 1122 5006 1122 5006 3860 1324 3860"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="5060" VPOS="1810" WIDTH="120" HEIGHT="1495" ID="fig_1-131_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="5060 1810 5180 1810 5180 3305 5060 3305"/>
+          </Shape>
+          <TextLine ID="fig_1-131_002_l1" HPOS="5060" VPOS="1810" WIDTH="120" HEIGHT="1495">
+            <String CONTENT="Fig. 2. Sacrificial Reindeer-Antlers."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1312" VPOS="4078" WIDTH="3694" HEIGHT="2737" ID="fig_1-131_003" TAGREFS="BT1" ROTATION="90">
+          <Shape>
+            <Polygon POINTS="1312 4078 5006 4078 5006 6815 1312 6815"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="5035" VPOS="4505" WIDTH="120" HEIGHT="1895" ID="fig_1-131_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="5035 4505 5155 4505 5155 6400 5035 6400"/>
+          </Shape>
+          <TextLine ID="fig_1-131_004_l1" HPOS="5035" VPOS="4505" WIDTH="120" HEIGHT="1895">
+            <String CONTENT="Fig. 1. Village Guardian, with Sacrificed Dog."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-125.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 8693cb6c772aed02; in.verdict: review/2-125/leaf.json; in.verdict_sha256: d7ff536076580bae9424046a95866590e5b31db73464d33bdba9209d1e64f699</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="963" VPOS="1005" WIDTH="3813" HEIGHT="2598" ID="fig_2-125_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="963 1005 4776 1005 4776 3603 963 3603"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2265" VPOS="3740" WIDTH="1390" HEIGHT="115" ID="fig_2-125_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2265 3740 3655 3740 3655 3855 2265 3855"/>
+          </Shape>
+          <TextLine ID="fig_2-125_002_l1" HPOS="2265" VPOS="3740" WIDTH="1390" HEIGHT="115">
+            <String CONTENT="Fig. 1. Camp of Reindeer Koryak."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1113" VPOS="4006" WIDTH="3539" HEIGHT="2470" ID="fig_2-125_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1113 4006 4652 4006 4652 6476 1113 6476"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2350" VPOS="6600" WIDTH="1180" HEIGHT="110" ID="fig_2-125_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2350 6600 3530 6600 3530 6710 2350 6710"/>
+          </Shape>
+          <TextLine ID="fig_2-125_004_l1" HPOS="2350" VPOS="6600" WIDTH="1180" HEIGHT="110">
+            <String CONTENT="Fig. 2. Reindeer with Fawn."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

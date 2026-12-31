@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-185.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: c4306e6f62b37a0b; in.verdict: review/2-185/leaf.json; in.verdict_sha256: de1aa33aedc4409ee88cda8d76498a1ee698eeb27291aad2b4e440da6a97eef8</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1117" VPOS="1962" WIDTH="3634" HEIGHT="635" ID="fig_2-185_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1117 1962 4751 1962 4751 2597 1117 2597"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2150" VPOS="2640" WIDTH="1570" HEIGHT="115" ID="fig_2-185_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2150 2640 3720 2640 3720 2755 2150 2755"/>
+          </Shape>
+          <TextLine ID="fig_2-185_002_l1" HPOS="2150" VPOS="2640" WIDTH="1570" HEIGHT="115">
+            <String CONTENT="Fig. 81 (??/????). Model of Boat. Length, 105 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1413" VPOS="3322" WIDTH="3035" HEIGHT="596" ID="fig_2-185_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1413 3322 4448 3322 4448 3918 1413 3918"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2120" VPOS="3945" WIDTH="1595" HEIGHT="120" ID="fig_2-185_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2120 3945 3715 3945 3715 4065 2120 4065"/>
+          </Shape>
+          <TextLine ID="fig_2-185_004_l1" HPOS="2120" VPOS="3945" WIDTH="1595" HEIGHT="120">
+            <String CONTENT="Fig. 82. Details of Rowlock (from a model, ??/????)."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

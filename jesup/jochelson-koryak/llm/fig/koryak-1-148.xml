@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-148.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 0702fbce5147c350; in.verdict: review/1-148/leaf.json; in.verdict_sha256: 9fb696a1eae6e16fd9366e681ae3842cd09fa333eeb3a1b16ee7f000434b9854</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1134" VPOS="1177" WIDTH="1973" HEIGHT="2282" ID="fig_1-148_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1134 1177 3107 1177 3107 3459 1134 3459"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3153" VPOS="1224" WIDTH="2019" HEIGHT="2253" ID="fig_1-148_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3153 1224 5172 1224 5172 3477 3153 3477"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1290" VPOS="3495" WIDTH="1620" HEIGHT="125" ID="fig_1-148_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1290 3495 2910 3495 2910 3620 1290 3620"/>
+          </Shape>
+          <TextLine ID="fig_1-148_003_l1" HPOS="1290" VPOS="3495" WIDTH="1620" HEIGHT="125">
+            <String CONTENT="Fig. 43 (??/????). Man’s Funeral Coat, Front View."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3390" VPOS="3495" WIDTH="1620" HEIGHT="125" ID="fig_1-148_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3390 3495 5010 3495 5010 3620 3390 3620"/>
+          </Shape>
+          <TextLine ID="fig_1-148_004_l1" HPOS="3390" VPOS="3495" WIDTH="1620" HEIGHT="125">
+            <String CONTENT="Fig. 44 (??/????). Man’s Funeral Coat, Back View."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2568" VPOS="3654" WIDTH="2598" HEIGHT="1208" ID="fig_1-148_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2568 3654 5166 3654 5166 4862 2568 4862"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1128" VPOS="4233" WIDTH="1202" HEIGHT="2301" ID="fig_1-148_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1128 4233 2330 4233 2330 6534 1128 6534"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3185" VPOS="4875" WIDTH="1210" HEIGHT="120" ID="fig_1-148_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3185 4875 4395 4875 4395 4995 3185 4995"/>
+          </Shape>
+          <TextLine ID="fig_1-148_007_l1" HPOS="3185" VPOS="4875" WIDTH="1210" HEIGHT="120">
+            <String CONTENT="Fig. 46 (??/????). Man’s Funeral Belt."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2442" VPOS="4992" WIDTH="2690" HEIGHT="1643" ID="fig_1-148_008" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2442 4992 5132 4992 5132 6635 2442 6635"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1070" VPOS="6552" WIDTH="1322" HEIGHT="193" ID="fig_1-148_009" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1070 6552 2392 6552 2392 6745 1070 6745"/>
+          </Shape>
+          <TextLine ID="fig_1-148_009_l1" HPOS="1070" VPOS="6552" WIDTH="1322" HEIGHT="193">
+            <String CONTENT="Fig. 45 (??/????). Man’s Funeral Trousers"/>
+            <String CONTENT="Back View."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2740" VPOS="6630" WIDTH="2105" HEIGHT="125" ID="fig_1-148_010" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2740 6630 4845 6630 4845 6755 2740 6755"/>
+          </Shape>
+          <TextLine ID="fig_1-148_010_l1" HPOS="2740" VPOS="6630" WIDTH="2105" HEIGHT="125">
+            <String CONTENT="Fig. 47, a (??/???? a), b (??/???? a). Man’s Funeral Shoe and Mitten."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-057.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 2ee7d0d74caf7385; in.verdict: review/1-057/leaf.json; in.verdict_sha256: 6467f4a1f6fe0d875377bf8d2a435d0d85ea356c05a168647fdd2d1dec06b9d6</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1057" VPOS="1813" WIDTH="3428" HEIGHT="3583" ID="fig_1-057_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1057 1813 4485 1813 4485 5396 1057 5396"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1005" VPOS="5430" WIDTH="3515" HEIGHT="180" ID="fig_1-057_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1005 5430 4520 5430 4520 5610 1005 5610"/>
+          </Shape>
+          <TextLine ID="fig_1-057_002_l1" HPOS="1005" VPOS="5430" WIDTH="3515" HEIGHT="180">
+            <String CONTENT="Fig. 5. Guardians connected with Whale-Hunting. a-d (??/???? ??/???? ??/???? ??/????), from Kamenskoye (a, b, height,"/>
+            <String CONTENT="10 cm., 11 cm.; c, d, length of each, 12 cm.); e (??/????), from Talovka (length, 52 cm.)."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-125.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 6d66eabc0803be68; in.verdict: review/1-125/leaf.json; in.verdict_sha256: b9faa734bd131ee183de6fe7e0fc2c0bde50ef76ce44828da7a03fc1d5dbee7f</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1146" VPOS="1840" WIDTH="1464" HEIGHT="3422" ID="fig_1-125_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1146 1840 2610 1840 2610 5262 1146 5262"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2740" VPOS="1969" WIDTH="2248" HEIGHT="3532" ID="fig_1-125_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2740 1969 4988 1969 4988 5501 2740 5501"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1150" VPOS="5315" WIDTH="1445" HEIGHT="395" ID="fig_1-125_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1150 5315 2595 5315 2595 5710 1150 5710"/>
+          </Shape>
+          <TextLine ID="fig_1-125_003_l1" HPOS="1150" VPOS="5315" WIDTH="1445" HEIGHT="395">
+            <String CONTENT="Fig. 40. Koryak Sketch illustrating a Kala"/>
+            <String CONTENT="intercepting a Sacrifice. a, the Supreme Being,"/>
+            <String CONTENT="his wife, and souls hanging in the house; b,"/>
+            <String CONTENT="shaman beating drum, and dying patient; c,"/>
+            <String CONTENT="sacrifice of a dog; d, kala intercepting sacrifice."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2760" VPOS="5530" WIDTH="2200" HEIGHT="195" ID="fig_1-125_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2760 5530 4960 5530 4960 5725 2760 5725"/>
+          </Shape>
+          <TextLine ID="fig_1-125_004_l1" HPOS="2760" VPOS="5530" WIDTH="2200" HEIGHT="195">
+            <String CONTENT="Fig. 41. Koryak Sketch representing, a, Sacrifices reaching Heaven;"/>
+            <String CONTENT="b, Girl invoking Cloud-Man (see p. 26)."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

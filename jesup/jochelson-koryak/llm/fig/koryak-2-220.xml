@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-220.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: bbed550d7dc716c7; in.verdict: review/2-220/leaf.json; in.verdict_sha256: 078b7837c8747558a6224e5c48d59bbdd6f640ff9af837d74f93e82e6b6c7bf8</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1329" VPOS="2220" WIDTH="740" HEIGHT="1928" ID="fig_2-220_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1329 2220 2069 2220 2069 4148 1329 4148"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1345" VPOS="4160" WIDTH="710" HEIGHT="190" ID="fig_2-220_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1345 4160 2055 4160 2055 4350 1345 4350"/>
+          </Shape>
+          <TextLine ID="fig_2-220_002_l1" HPOS="1345" VPOS="4160" WIDTH="710" HEIGHT="190">
+            <String CONTENT="Fig. 104 (??/????). Skin"/>
+            <String CONTENT="Bucket."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

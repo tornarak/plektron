@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-221.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: c759a3c8e9576162; in.verdict: review/2-221/leaf.json; in.verdict_sha256: f6bdeb37b7e33bc474422c439f2f5523a464a872ba0a63044f3f1c970cfd135d</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1057" VPOS="979" WIDTH="3811" HEIGHT="2761" ID="fig_2-221_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1057 979 4868 979 4868 3740 1057 3740"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2355" VPOS="3840" WIDTH="1265" HEIGHT="110" ID="fig_2-221_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2355 3840 3620 3840 3620 3950 2355 3950"/>
+          </Shape>
+          <TextLine ID="fig_2-221_002_l1" HPOS="2355" VPOS="3840" WIDTH="1265" HEIGHT="110">
+            <String CONTENT="Fig. 1. Women drawing Water."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1137" VPOS="4134" WIDTH="3690" HEIGHT="2603" ID="fig_2-221_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1137 4134 4827 4134 4827 6737 1137 6737"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2380" VPOS="6820" WIDTH="1260" HEIGHT="105" ID="fig_2-221_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2380 6820 3640 6820 3640 6925 2380 6925"/>
+          </Shape>
+          <TextLine ID="fig_2-221_004_l1" HPOS="2380" VPOS="6820" WIDTH="1260" HEIGHT="105">
+            <String CONTENT="Fig. 2. Women cutting Salmon."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

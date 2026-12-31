@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-127.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 4853e404e7930a9b; in.verdict: review/1-127/leaf.json; in.verdict_sha256: b558880e8fc58f85dd622a18229e97339322f7a2ba8fc2af78e2da495ca6f370</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="889" VPOS="847" WIDTH="3884" HEIGHT="2809" ID="fig_1-127_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="889 847 4773 847 4773 3656 889 3656"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2600" VPOS="3725" WIDTH="290" HEIGHT="105" ID="fig_1-127_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2600 3725 2890 3725 2890 3830 2600 3830"/>
+          </Shape>
+          <TextLine ID="fig_1-127_002_l1" HPOS="2600" VPOS="3725" WIDTH="290" HEIGHT="105">
+            <String CONTENT="Fig. 1."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="871" VPOS="3898" WIDTH="3872" HEIGHT="2684" ID="fig_1-127_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="871 3898 4743 3898 4743 6582 871 6582"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2625" VPOS="6630" WIDTH="295" HEIGHT="115" ID="fig_1-127_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2625 6630 2920 6630 2920 6745 2625 6745"/>
+          </Shape>
+          <TextLine ID="fig_1-127_004_l1" HPOS="2625" VPOS="6630" WIDTH="295" HEIGHT="115">
+            <String CONTENT="Fig. 2."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1865" VPOS="6740" WIDTH="1750" HEIGHT="135" ID="fig_1-127_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1865 6740 3615 6740 3615 6875 1865 6875"/>
+          </Shape>
+          <TextLine ID="fig_1-127_005_l1" HPOS="1865" VPOS="6740" WIDTH="1750" HEIGHT="135">
+            <String CONTENT="Underground Houses, with Sacrificed Dogs."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

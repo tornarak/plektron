@@ -1,0 +1,3268 @@
+{
+  "store": {
+    "source": {
+      "what": "Authorities Quoted, read off the leaves",
+      "read_from": "the scans, by two readers",
+      "refs": [
+        "1-021",
+        "1-022",
+        "1-023",
+        "1-024",
+        "1-025",
+        "1-026",
+        "1-027",
+        "1-028",
+        "1-029"
+      ],
+      "resp": {
+        "printed": "#llm"
+      }
+    },
+    "authorities": [
+      {
+        "key": "steller1774",
+        "cited_as": [
+          {
+            "name": "Steller",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Georg Wilhelm Steller",
+        "author_printed": "named",
+        "title": "Beschreibung von dem Lande Kamtschatka",
+        "title_en": null,
+        "lang": "de",
+        "year": 1774,
+        "place": "Frankfurt und Leipzig",
+        "container": null,
+        "in": null,
+        "ref": "1-021",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "de",
+            "kind": "entry",
+            "text": "Georg Wilhelm Steller. Beschreibung von dem Lande Kamtschatka. Frankfurt und Leipzig, 1774. [Cited, Steller.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "krasheninnikov1819",
+        "cited_as": [
+          {
+            "name": "Krasheninnikoff",
+            "volume": "I",
+            "short_title": null
+          },
+          {
+            "name": "Krasheninnikoff",
+            "volume": "II",
+            "short_title": null
+          }
+        ],
+        "author": "С. Крашенинниковъ",
+        "author_printed": "named",
+        "title": "Описаніе земли Камчатки",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1819,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-021",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "С. Крашенинниковъ. Описаніе земли Камчатки. Томы I, II. С.-Петербургъ, 1819."
+          },
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[S. Krasheninnikoff. Description of the Land Kamchatka. Vols. I, II. St. Petersburg, 1819.] [Cited, Krasheninnikoff, I, II.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "parry1821",
+        "cited_as": [
+          {
+            "name": "Parry",
+            "volume": "I",
+            "short_title": null
+          }
+        ],
+        "author": "W. E. Parry",
+        "author_printed": "named",
+        "title": "Journal of a Voyage for the Discovery of a North-West Passage from the Atlantic to the Pacific in 1819-20",
+        "title_en": null,
+        "lang": "en",
+        "year": 1821,
+        "place": "London",
+        "container": null,
+        "in": null,
+        "ref": "1-021",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "W. E. Parry. Journal of a Voyage for the Discovery of a North-West Passage from the Atlantic to the Pacific in 1819-20. London, 1821. [Cited, Parry, I.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "parry1824",
+        "cited_as": [
+          {
+            "name": "Parry",
+            "volume": "II",
+            "short_title": null
+          }
+        ],
+        "author": "W. E. Parry",
+        "author_printed": "rule",
+        "title": "Journal of a Voyage for the Discovery of a North-West Passage from the Atlantic to the Pacific in 1821-23",
+        "title_en": null,
+        "lang": "en",
+        "year": 1824,
+        "place": "London",
+        "container": null,
+        "in": null,
+        "ref": "1-021",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Journal of a Voyage for the Discovery of a North-West Passage from the Atlantic to the Pacific in 1821-23. London, 1824. [Cited, Parry, II.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "schoolcraft1856",
+        "cited_as": [
+          {
+            "name": "Schoolcraft",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Henry R. Schoolcraft",
+        "author_printed": "named",
+        "title": "The Myths of Hiawatha and other Oral Legends, Mythologic and Allegoric, of the North American Indians",
+        "title_en": null,
+        "lang": "en",
+        "year": 1856,
+        "place": "Philadelphia",
+        "container": null,
+        "in": null,
+        "ref": "1-021",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Henry R. Schoolcraft. The Myths of Hiawatha and other Oral Legends, Mythologic and Allegoric, of the North American Indians. Philadelphia, 1856. [Cited, Schoolcraft.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "kennan1870",
+        "cited_as": [
+          {
+            "name": "Kennan",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "G. Kennan",
+        "author_printed": "named",
+        "title": "Tent-Life in Siberia, and Adventures among the Koriak and other Tribes in Kamtchatka and Northern Asia",
+        "title_en": null,
+        "lang": "en",
+        "year": 1870,
+        "place": "London",
+        "container": null,
+        "in": null,
+        "ref": "1-021",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "G. Kennan. Tent-Life in Siberia, and Adventures among the Koriak and other Tribes in Kamtchatka and Northern Asia. London, 1870. [Cited, Kennan.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "rink1875",
+        "cited_as": [
+          {
+            "name": "Rink",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "H. Rink",
+        "author_printed": "named",
+        "title": "Tales and Traditions of the Eskimo",
+        "title_en": null,
+        "lang": "en",
+        "year": 1875,
+        "place": "London",
+        "container": null,
+        "in": null,
+        "ref": "1-021",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "H. Rink. Tales and Traditions of the Eskimo. London, 1875. [Cited, Rink.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "finsch1879",
+        "cited_as": [
+          {
+            "name": "Finsch",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "O. Finsch",
+        "author_printed": "named",
+        "title": "Reise nach West-Sibirien im Jahre 1876",
+        "title_en": null,
+        "lang": "de",
+        "year": 1879,
+        "place": "Berlin",
+        "container": null,
+        "in": null,
+        "ref": "1-021",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "de",
+            "kind": "entry",
+            "text": "O. Finsch. Reise nach West-Sibirien im Jahre 1876. Berlin, 1879. [Cited, Finsch.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "dall1881",
+        "cited_as": [
+          {
+            "name": "Dall",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "W. H. Dall",
+        "author_printed": "named",
+        "title": "Masks, Labrets and Certain Aboriginal Customs, with an Inquiry into the Bearing of their Geographical Distribution",
+        "title_en": null,
+        "lang": "en",
+        "year": 1881,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-021",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "W. H. Dall. Masks, Labrets and Certain Aboriginal Customs, with an Inquiry into the Bearing of their Geographical Distribution (Third Annual Report of the Bureau of Ethnology, Washington, 1881-82). [Cited, Dall.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "khangalov1883",
+        "cited_as": [
+          {
+            "name": "Agapitoff and Khangaloff",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Агапитовъ и Хангаловъ",
+        "author_printed": "named",
+        "title": "Матеріялы по изученію шаманства въ Сибири. Шаманство бурятъ Иркутской губерніи",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1883,
+        "place": "Irkutsk",
+        "container": null,
+        "in": null,
+        "ref": "1-021",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Агапитовъ и Хангаловъ. Матеріялы по изученію шаманства въ Сибири. Шаманство бурятъ Иркутской губерніи. (Извѣстія Восточно-Сибирскаго Отдѣла Императорскаго Русскаго Географическаго Общества. Томъ XIV, №№ 1, 2.)"
+          },
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[Agapitoff and Khangaloff. Materials for a Study of the Shamanism of Siberia. The Shamanism of the Buryat of the Province Irkutsk. (Bulletins of the East Siberian Section of the Imperial Russian Geographical Society, Vol. XIV, Nos. 1, 2).] Irkutsk, 1883. [Cited, Agapitoff and Khangaloff.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "krause1885",
+        "cited_as": [
+          {
+            "name": "Krause",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Aurel Krause",
+        "author_printed": "named",
+        "title": "Die Tlinkit-Indianer. Ergebnisse einer Reise nach der Nordwestküste von Amerika und der Beringstrasse",
+        "title_en": null,
+        "lang": "de",
+        "year": 1885,
+        "place": "Jena",
+        "container": null,
+        "in": null,
+        "ref": "1-021",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "de",
+            "kind": "entry",
+            "text": "Aurel Krause. Die Tlinkit-Indianer. Ergebnisse einer Reise nach der Nordwestküste von Amerika und der Beringstrasse. Jena, 1885. [Cited, Krause.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "slovtsov1886",
+        "cited_as": [
+          {
+            "name": "Slovtzoff",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "П. Словцовъ",
+        "author_printed": "named",
+        "title": "Историческое Обозрѣніе Сибири",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1886,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-021",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "П. Словцовъ. Историческое Обозрѣніе Сибири. С.-Петербургъ, 1886 г."
+          },
+          {
+            "ref": "1-021",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[P. Slovtzoff. Historical Survey of Siberia. St. Petersburg, 1886.] [Cited, Slovtzoff.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "petitot1886",
+        "cited_as": [
+          {
+            "name": "Petitot",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Émile Petitot",
+        "author_printed": "named",
+        "title": "Traditions indiennes du Canada nord-ouest",
+        "title_en": null,
+        "lang": "fr",
+        "year": 1886,
+        "place": "Paris",
+        "container": null,
+        "in": null,
+        "ref": "1-022",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "fr",
+            "kind": "entry",
+            "text": "Émile Petitot. Traditions indiennes du Canada nord-ouest. Paris, 1886. [Cited, Petitot]."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "resin1888",
+        "cited_as": [
+          {
+            "name": "Resin",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "А. А. Ресинъ",
+        "author_printed": "named",
+        "title": "Очеркъ инородцевъ русскаго побережья Тихаго океана",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1888,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-022",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "А. А. Ресинъ. Очеркъ инородцевъ русскаго побережья Тихаго океана. (Въ Извѣстіяхъ Императорскаго Русскаго Географическаго Общества. Томъ XXIV, 1888 г., Вып. III, стр. 120-199.)"
+          },
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[A. A. Resin. Sketch of the Natives of the Russian Pacific Coast (Bulletins of the Imperial Russian Geographical Society, Vol. XXIV, 1888, Part III, pp. 120-199).] [Cited, Resin.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "zatopliaevym1889",
+        "cited_as": [
+          {
+            "name": "Khangaloff and Satoplaeff",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Н. М. Хангаловымъ и о. Н. Затопляевымъ",
+        "author_printed": "named",
+        "title": "Бурятскія сказки и повѣрья, собранныя Н. М. Хангаловымъ и о. Н. Затопляевымъ",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1889,
+        "place": "Иркутскъ",
+        "container": null,
+        "in": null,
+        "ref": "1-022",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Бурятскія сказки и повѣрья, собранныя Н. М. Хангаловымъ и о. Н. Затопляевымъ. (Записки Восточно-Сибирскаго Отдѣла Императорскаго Русскаго Географическаго Общества, по отдѣленію этнографіи. Томъ I, Выпускъ 1ый.) Иркутскъ, 1889 г."
+          },
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[Tales and Beliefs of the Buryat, collected by N. M. Khangaloff and Rev. N. Satoplaeff (Memoirs of the East Siberian Section of the Imperial Russian Geographical Society, Department of Ethnography, Vol. I, Part I). Irkutsk, 1889.] [Cited, Khangaloff and Satoplaeff.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "dorsey1889a",
+        "cited_as": [
+          {
+            "name": "Dorsey, Teton Folk-Lore",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "J. O. Dorsey",
+        "author_printed": "named",
+        "title": "Teton Folk-Lore",
+        "title_en": null,
+        "lang": "en",
+        "year": 1889,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-022",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "J. O. Dorsey. Teton Folk-Lore (American Anthropologist, Vol. II, 1889). [Cited, Dorsey, Teton Folk-Lore.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "dorsey1889b",
+        "cited_as": [
+          {
+            "name": "Dorsey",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "J. O. Dorsey",
+        "author_printed": "rule",
+        "title": "A study of Siouan Cults",
+        "title_en": null,
+        "lang": "en",
+        "year": 1889,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-022",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "A study of Siouan Cults (Eleventh Annual Report of the Bureau of Ethnology, Washington, 1889-90). [Cited, Dorsey.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "turner1889",
+        "cited_as": [
+          {
+            "name": "Turner",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "L. M. Turner",
+        "author_printed": "named",
+        "title": "Ethnology of the Ungava District, Hudson Bay Territory",
+        "title_en": null,
+        "lang": "en",
+        "year": 1889,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-022",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "L. M. Turner. Ethnology of the Ungava District, Hudson Bay Territory (Eleventh Annual Report of the Bureau of Ethnology, Washington, 1889-90). [Cited, Turner.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "dittmar1856",
+        "cited_as": [
+          {
+            "name": "Dittmar, Die Koräken",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "C. v. Dittmar",
+        "author_printed": "named",
+        "title": "Ueber die Koräken und die ihnen sehr nahe verwandten Tschuktschen",
+        "title_en": null,
+        "lang": "de",
+        "year": 1856,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-022",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "de",
+            "kind": "entry",
+            "text": "C. v. Dittmar. Ueber die Koräken und die ihnen sehr nahe verwandten Tschuktschen (Mélanges Russes tirés de Bulletin Historico-Philologique de l’Académie impériale des Sciences de St. Pétersbourg, Tome III, 1re Livraison, 1856). [Cited, Dittmar, Die Koräken.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "dittmar1890",
+        "cited_as": [
+          {
+            "name": "Dittmar, Reisen in Kamtschatka",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "C. v. Dittmar",
+        "author_printed": "rule",
+        "title": "Reisen und Aufenthalt in Kamtschatka in den Jahren 1851-1855",
+        "title_en": null,
+        "lang": "de",
+        "year": 1890,
+        "place": "St. Petersburg",
+        "container": null,
+        "in": null,
+        "ref": "1-022",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "de",
+            "kind": "entry",
+            "text": "Reisen und Aufenthalt in Kamtschatka in den Jahren 1851-1855, Erster Theil. St. Petersburg, 1890. [Cited, Dittmar, Reisen in Kamtschatka.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "khangalov1890",
+        "cited_as": [
+          {
+            "name": "Khangaloff",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "М. Н. Хангаловъ",
+        "author_printed": "named",
+        "title": "Новые матеріалы о шаманствѣ",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1890,
+        "place": "Иркутскъ",
+        "container": null,
+        "in": null,
+        "ref": "1-022",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "М. Н. Хангаловъ. Новые матеріалы о шаманствѣ. (Записки Восточно-Сибирскаго Отдѣла Императорскаго Русскаго Географическаго Общества. Томъ II, Выпускъ 1ый.) Иркутскъ, 1890 г."
+          },
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[M. N. Khangaloff. New Materials of Shamanism among the Buryat (Memoirs of the East Siberian Section of the Imperial Russian Geographical Society, Vol. II, Part I). Irkutsk, 1890. [Cited, Khangaloff.]"
+          }
+        ],
+        "note": "1890. => 1890.]",
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "khudiakov1890",
+        "cited_as": [
+          {
+            "name": "Khudyakoff",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "И. А. Худяковъ",
+        "author_printed": "named",
+        "title": "Верхоянскій Сборникъ. Якутскія сказки, пѣсни, загадки и пословицы, а также русскія сказки и пѣсни, записанныя въ Верхоянскомъ округѣ",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1890,
+        "place": "Иркутскъ",
+        "container": null,
+        "in": null,
+        "ref": "1-022",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "И. А. Худяковъ. Верхоянскій Сборникъ. Якутскія сказки, пѣсни, загадки и пословицы, а также русскія сказки и пѣсни, записанныя въ Верхоянскомъ округѣ. (Записки Восточно-Сибирскаго Отдѣла Императорскаго Русскаго Географическаго Общества. Томъ I, Вып. 3ій.) Иркутскъ, 1890 г."
+          },
+          {
+            "ref": "1-022",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[I. A. Khudyakoff. Werkhoyansk Collection of Yakut Tales, Songs, Riddles, Proverbs, and also of Russian Tales and Songs recorded in the Country of Werkhoyansk (Memoirs of the East Siberian Section of the Imperial Russian Geographical Society, Vol. I, Part III). Irkutsk, 1890.] [Cited, Khudyakoff.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "sobirateliami1890",
+        "cited_as": [
+          {
+            "name": "Traditions of the Buryat",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": null,
+        "author_printed": null,
+        "title": "Сказанія бурятъ, записанныя разными собирателями",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1890,
+        "place": "Иркутскъ",
+        "container": null,
+        "in": null,
+        "ref": "1-023",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Сказанія бурятъ, записанныя разными собирателями. (Записки Восточно-Сибирскаго Отдѣла Императорскаго Русскаго Географическаго Общества. Томъ I, Выпускъ 2ой.) Иркутскъ, 1890 г."
+          },
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[Traditions of the Buryat recorded by Different Collectors (Memoirs of the East Siberian Section of the Imperial Russian Geographical Society, Department of Ethnography, Vol. I, Part II). Irkutsk, 1890.] [Cited, Traditions of the Buryat.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "murdoch1888",
+        "cited_as": [
+          {
+            "name": "Murdoch, Anthropologist",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "John Murdoch",
+        "author_printed": "named",
+        "title": "On the Siberian Origin of some Customs of the Western Eskimo",
+        "title_en": null,
+        "lang": "en",
+        "year": 1888,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-023",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "John Murdoch. On the Siberian Origin of some Customs of the Western Eskimo (American Anthropologist, Vol. I, pp. 328-336). Washington, 1888. [Cited, Murdoch, Anthropologist.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "murdoch1890",
+        "cited_as": [
+          {
+            "name": "Murdoch, Eskimo Bows",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "John Murdoch",
+        "author_printed": "rule",
+        "title": "A Study of the Eskimo Bows in the U. S. National Museum",
+        "title_en": null,
+        "lang": "en",
+        "year": 1890,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-023",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "A Study of the Eskimo Bows in the U. S. National Museum (Report of the Smithsonian Institution, 1884, Part II, pp. 307-316). Washington, 1890. [Cited, Murdoch, Eskimo Bows.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "murdoch1892",
+        "cited_as": [
+          {
+            "name": "Murdoch",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "John Murdoch",
+        "author_printed": "rule",
+        "title": "Ethnological Results of the Point Barrow Expedition",
+        "title_en": null,
+        "lang": "en",
+        "year": 1892,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-023",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Ethnological Results of the Point Barrow Expedition (Ninth Annual Report of the Bureau of Ethnology, pp. 1-441). Washington, 1892. [Cited, Murdoch.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "shklovskii1892",
+        "cited_as": [],
+        "author": "И. Шкловскій",
+        "author_printed": "named",
+        "title": "Очерки крайняго Сѣверовостока",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1892,
+        "place": "Иркутскъ",
+        "container": null,
+        "in": null,
+        "ref": "1-023",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "И. Шкловскій. Очерки крайняго Сѣверовостока. Часть I. (Въ Запискахъ Восточно-Сибирскаго Отдѣла Императорскаго Русскаго Географическаго Общества. Томъ II, часть I.) Иркутскъ, 1892 г."
+          },
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[I. Schklowsky. Sketches of the Extreme North-East, Part I (Memoirs of the East Siberian Section of the Imperial Russian Geographical Society, Vol. II, Part I). Irkutsk, 1892.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "hitchcock1892a",
+        "cited_as": [],
+        "author": "Romyn Hitchcock",
+        "author_printed": "named",
+        "title": "The Ancient Pit-Dwellers of Yezo, Japan",
+        "title_en": null,
+        "lang": "en",
+        "year": 1892,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-023",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Romyn Hitchcock. The Ancient Pit-Dwellers of Yezo, Japan (Report of the U. S. National Museum for 1890, pp. 417-427). Washington, 1892."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "hitchcock1892b",
+        "cited_as": [],
+        "author": "Romyn Hitchcock",
+        "author_printed": "rule",
+        "title": "The Ainos of Yezo, Japan",
+        "title_en": null,
+        "lang": "en",
+        "year": 1892,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-023",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "The Ainos of Yezo, Japan (Report of the U. S. National Museum for 1890, pp. 429-502). Washington, 1892."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "mikhailovskii1892",
+        "cited_as": [
+          {
+            "name": "Mikhailovsky, Shamanism",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "В. М. Михайловскій",
+        "author_printed": "named",
+        "title": "Шаманство",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1892,
+        "place": "Москва",
+        "container": null,
+        "in": null,
+        "ref": "1-023",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "В. М. Михайловскій. Шаманство. (Сравнительно-этнографическіе очерки. Часть I.) Москва, 1892 г."
+          },
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[W. M. Mikhailovsky. Shamanism (Comparative Ethnographical Studies, Part I). Moscow, 1892.] [Cited, Mikhailovsky, Shamanism.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "potanin1883",
+        "cited_as": [
+          {
+            "name": "Potanin",
+            "volume": "II",
+            "short_title": null
+          },
+          {
+            "name": "Potanin",
+            "volume": "IV",
+            "short_title": null
+          }
+        ],
+        "author": "Г. Н. Потанинъ",
+        "author_printed": "named",
+        "title": "Очерки сѣверо-западной Монголіи",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1883,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-023",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Г. Н. Потанинъ. Очерки сѣверо-западной Монголіи. Выпуски II и IV. (Этнографическіе матеріалы.) С.-Петербургъ, 1883 г."
+          },
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[G. N. Potanin. Sketches of North-West Mongolia, Parts II and IV (Ethnographical Materials). St. Petersburg, 1883.] [Cited, Potanin, II, IV.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "potanin1893",
+        "cited_as": [
+          {
+            "name": "Potanin, Voyage of 1884-86",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Г. Н. Потанинъ",
+        "author_printed": "rule",
+        "title": "Путешествіе 1884-86 гг. Тангутско-Тибетская окраина Китая и центральной Монголіи",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1893,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-023",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Путешествіе 1884-86 гг. Тангутско-Тибетская окраина Китая и центральной Монголіи. Томы I и II. С.-Петербургъ. Императорское Русское Географическое Общество, 1893 г."
+          },
+          {
+            "ref": "1-023",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[G. N. Potanin. Voyage of 1884-86. The Tangut-Tibet Frontier Country of China and Central Mongolia, Vols. I, II. St. Petersburg, Imperial Russian Geographical Society, 1893.] [Cited, Potanin, Voyage of 1884-86.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "diachkov1893",
+        "cited_as": [
+          {
+            "name": "Dyachkoff",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Г. Дьячковъ",
+        "author_printed": "named",
+        "title": "Анадырскій край. Рукопись Жителя села Маркова",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1893,
+        "place": "Владивостокъ",
+        "container": null,
+        "in": null,
+        "ref": "1-024",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Г. Дьячковъ. Анадырскій край. Рукопись Жителя села Маркова. (Въ Запискахъ Общества Изученія Амурскаго Края.) Владивостокъ, 1893 г."
+          },
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[G. Dyachkoff. The Country of Anadyr. The Manuscript of the Inhabitant of the Village Markova (Memoirs of the Society for the Investigation of the Amur Country). Vladivostock, 1893.] [Cited, Dyachkoff.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "maidel1896",
+        "cited_as": [
+          {
+            "name": "Maydell",
+            "volume": "I",
+            "short_title": null
+          },
+          {
+            "name": "Maydell",
+            "volume": "II",
+            "short_title": null
+          }
+        ],
+        "author": "Баронъ Гергардъ Майдель",
+        "author_printed": "named",
+        "title": "Путешествіе по сѣверо-восточной части Якутской Области въ 1868-1870 годахъ",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1896,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-024",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Баронъ Гергардъ Майдель. Путешествіе по сѣверо-восточной части Якутской Области въ 1868-1870 годахъ. Томы I, II. С.-Петербургъ, 1896 г."
+          },
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[Baron Gerhard von Maydell. Travels in the North-Eastern Part of the Yakut Province in the years 1868-1870. Vols. I, II. St. Petersburg, 1896.] [Cited, Maydell, I, II.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "g1896",
+        "cited_as": [],
+        "author": null,
+        "author_printed": null,
+        "title": "Памятная книжка Якутской Области за 1896 г.",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1896,
+        "place": "Якутскъ",
+        "container": null,
+        "in": null,
+        "ref": "1-024",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Памятная книжка Якутской Области за 1896 г. Якутскъ."
+          },
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[Note-Book of the Yakutsk Province for 1896. Yakutsk.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "olsufev1896",
+        "cited_as": [],
+        "author": "А. В. Олсуфьевъ",
+        "author_printed": "named",
+        "title": "Общій очеркъ Анадырской Округи",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1896,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-024",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "А. В. Олсуфьевъ. Общій очеркъ Анадырской Округи. (Въ Запискахъ Приамурскаго Отдѣла Императорскаго Русскаго Географическаго Общества. Томъ II, Выпускъ I.) С.-Петербургъ, 1896 г."
+          },
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[A. V. Olsufyeff. A General Sketch of the Anadyr District (Memoirs of the Amur Section of the Imperial Russian Geographical Society, Vol. II, Part I). St. Petersburg, 1896.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "seroshevskii1896",
+        "cited_as": [
+          {
+            "name": "Sieroszevsky",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "В. Л. Сѣрошевскій",
+        "author_printed": "named",
+        "title": "Якуты. Опытъ этнографическаго изслѣдованія",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1896,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-024",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "В. Л. Сѣрошевскій. Якуты. Опытъ этнографическаго изслѣдованія. Изданіе Императорскаго Русскаго Географическаго Общества. Томъ I. С.-Петербургъ, 1896 г."
+          },
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[V. L. Sieroszevsky. The Yakut. An Ethnographical Study. Publication of the Imperial Russian Geographical Society, Vol. I. St. Petersburg, 1896.] [Cited, Sieroszevsky.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "mcguire1896",
+        "cited_as": [],
+        "author": "J. D. McGuire",
+        "author_printed": "named",
+        "title": "A Study of the Primitive Methods of Drilling",
+        "title_en": null,
+        "lang": "en",
+        "year": 1896,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-024",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "J. D. McGuire. A Study of the Primitive Methods of Drilling (Report of the U. S. National Museum for 1894, pp. 623-756). Washington, 1896."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "hoffman1897",
+        "cited_as": [],
+        "author": "W. J. Hoffman",
+        "author_printed": "named",
+        "title": "The Graphic Art of the Eskimo",
+        "title_en": null,
+        "lang": "en",
+        "year": 1897,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-024",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "W. J. Hoffman. The Graphic Art of the Eskimo (Report of the U. S. National Museum). Washington, 1897."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "culin1898",
+        "cited_as": [],
+        "author": "Stewart Culin",
+        "author_printed": "named",
+        "title": "Chess and Playing-Cards",
+        "title_en": null,
+        "lang": "en",
+        "year": 1898,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-024",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Stewart Culin. Chess and Playing-Cards (Report of the U. S. National Museum for 1896, pp. 665-942. Washington, 1898."
+          }
+        ],
+        "note": "665-942. => 665-942).",
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "wilson1898",
+        "cited_as": [],
+        "author": "Thomas Wilson",
+        "author_printed": "named",
+        "title": "Prehistoric Art; or the Origin of Art as manifested in the Works of Prehistoric Man",
+        "title_en": null,
+        "lang": "en",
+        "year": 1898,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-024",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Thomas Wilson. Prehistoric Art; or the Origin of Art as manifested in the Works of Prehistoric Man (Report of the U. S. National Museum). Washington, 1898."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "schrenck1887",
+        "cited_as": [
+          {
+            "name": "Schrenck",
+            "volume": "III",
+            "short_title": null
+          }
+        ],
+        "author": "L. V. Schrenck",
+        "author_printed": "named",
+        "title": "Reisen und Forschungen im Amur-Lande, Die Völker des Amur-Landes",
+        "title_en": null,
+        "lang": "de",
+        "year": 1887,
+        "place": "St. Petersburg",
+        "container": null,
+        "in": null,
+        "ref": "1-024",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "de",
+            "kind": "entry",
+            "text": "L. V. Schrenck. Reisen und Forschungen im Amur-Lande, Band III, Die Völker des Amur-Landes. St. Petersburg, 1887. (Published by the Imperial Academy of Sciences.) [Cited, Schrenck, III.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "shrenk1899",
+        "cited_as": [
+          {
+            "name": "Schrenck",
+            "volume": "II",
+            "short_title": null
+          }
+        ],
+        "author": "Л. Шренкъ",
+        "author_printed": "named",
+        "title": "Объ инородцахъ Амурскаго Края",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1899,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-024",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Л. Шренкъ. Объ инородцахъ Амурскаго Края. Изданіе Императорской Академіи Наукъ. Томъ II. С.-Петербургъ, 1899 г."
+          },
+          {
+            "ref": "1-024",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[L. Schrenck. The Natives of the Amur Country. Publication of the Imperial Academy of Sciences, Vol. II. St. Petersburg, 1899.] [Cited, Schrenck, II.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "nelson1899",
+        "cited_as": [
+          {
+            "name": "Nelson",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Edward William Nelson",
+        "author_printed": "named",
+        "title": "The Eskimo about Bering Strait",
+        "title_en": null,
+        "lang": "en",
+        "year": 1899,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-025",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Edward William Nelson. The Eskimo about Bering Strait (Eighteenth Annual Report of the Bureau of Ethnology, pp. 1-518). Washington, 1899. [Cited, Nelson.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "kroeber1899",
+        "cited_as": [
+          {
+            "name": "Kroeber",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "A. L. Kroeber",
+        "author_printed": "named",
+        "title": "The Eskimo of Smith Sound",
+        "title_en": null,
+        "lang": "en",
+        "year": 1899,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-025",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "A. L. Kroeber. The Eskimo of Smith Sound (Bulletin of the American Museum of Natural History, Vol. XII, 1899). [Cited, Kroeber.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "lang1899",
+        "cited_as": [
+          {
+            "name": "Lang I",
+            "volume": null,
+            "short_title": null
+          },
+          {
+            "name": "Lang II",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Andrew Lang",
+        "author_printed": "named",
+        "title": "Myth, Ritual and Religion",
+        "title_en": null,
+        "lang": "en",
+        "year": 1899,
+        "place": "London, New York and Bombay",
+        "container": null,
+        "in": null,
+        "ref": "1-025",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Andrew Lang. Myth, Ritual and Religion, Vols. I, II. London, New York and Bombay, 1899. [Cited, Lang I, II.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "pekarskii1899",
+        "cited_as": [
+          {
+            "name": "Pekarsky",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Е. К. Пекарскій",
+        "author_printed": "named",
+        "title": "Словарь Якутскаго языка",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1899,
+        "place": "Якутскъ",
+        "container": null,
+        "in": null,
+        "ref": "1-025",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Е. К. Пекарскій. Словарь Якутскаго языка. Вып. I. Изданія Якутской Экспедиціи, снаряженной на средства И. М. Сибирякова. (Восточно-Сибирскій Отдѣлъ Императорскаго Русскаго Географическаго Общества.) Якутскъ, 1899 г."
+          },
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[E. K. Pekarsky. Dictionary of the Yakut Language, Part I. Publications of the Yakut Expedition fitted out at the Expense of I. M. Sibiriakoff (East Siberian Section of the Imperial Russian Geographical Society). Yakutsk, 1899.] [Cited, Pekarsky.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "sliunin1900",
+        "cited_as": [
+          {
+            "name": "Slunin",
+            "volume": "I",
+            "short_title": null
+          },
+          {
+            "name": "Slunin",
+            "volume": "II",
+            "short_title": null
+          }
+        ],
+        "author": "Д-ръ Н. В. Слюнинъ",
+        "author_printed": "named",
+        "title": "Охотско-Камчатскій Край",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1900,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-025",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Д-ръ Н. В. Слюнинъ. Охотско-Камчатскій Край. Томы I, II. С.-Петербургъ, 1900 г."
+          },
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[N. V. Slunin. Country of Okhotsk and Kamchatka, Vols. I, II. St. Petersburg, 1900.] [Cited, Slunin, I, II.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "teit1900",
+        "cited_as": [
+          {
+            "name": "Teit",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "James Teit",
+        "author_printed": "named",
+        "title": "The Thompson Indians of British Columbia",
+        "title_en": null,
+        "lang": "en",
+        "year": 1900,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-025",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "James Teit. The Thompson Indians of British Columbia, edited by Franz Boas (Publications of the Jesup North Pacific Expedition, Vol. I, Part IV, April, 1900). [Cited, Teit.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "iokhelson1898a",
+        "cited_as": [],
+        "author": "В. И. Іохельсонъ",
+        "author_printed": "named",
+        "title": "По рѣкамъ Ясачной и Коркодону",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1898,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-025",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "В. И. Іохельсонъ. По рѣкамъ Ясачной и Коркодону. (Извѣстія Императорскаго Русскаго Географическаго Общества, 1898 г. Выпускъ III.)"
+          },
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[W. I. Jochelson. On the Rivers Yassachnaya and Korkodon (Bulletins of the Imperial Russian Geographical Society, 1898, Part III).]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "iokhelson1898b",
+        "cited_as": [],
+        "author": "В. И. Іохельсонъ",
+        "author_printed": "rule",
+        "title": "Очеркъ свѣропромышленности и торговли мѣхами въ Колымскомъ округѣ",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1898,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-025",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Очеркъ свѣропромышленности и торговли мѣхами въ Колымскомъ округѣ. С.-Петербургъ, 1898 г."
+          },
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[Sketch of the Hunting Pursuits and Peltry Trade in the Kolyma Country. St. Petersburg, 1898.]"
+          }
+        ],
+        "note": "свѣропромышленности => звѣропромышленности",
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "iokhelson1900a",
+        "cited_as": [
+          {
+            "name": "Jochelson, Yukaghir Materials",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "В. И. Іохельсонъ",
+        "author_printed": "rule",
+        "title": "Матеріалы по изученію Юкагирскаго языка и фольклора, собранные въ Колымскомъ округѣ",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1900,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-025",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Матеріалы по изученію Юкагирскаго языка и фольклора, собранные въ Колымскомъ округѣ. Изданіе Императорской Академіи Наукъ. С.-Петербургъ, 1900 г."
+          },
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[Materials for the Study of the Yukaghir Language and Folk-Lore, collected in the Kolyma District. Publication of the Imperial Academy of Sciences. St. Petersburg, 1900.] [Cited, Jochelson, Yukaghir Materials.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "iokhelson1900b",
+        "cited_as": [
+          {
+            "name": "Jochelson, Wandering Tribes",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "В. И. Іохельсонъ",
+        "author_printed": "rule",
+        "title": "Бродячіе роды тундры между рѣками Индигиркой и Колымой",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1900,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-025",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Бродячіе роды тундры между рѣками Индигиркой и Колымой. (Живая Старина. Журналъ Этнографическаго Отдѣла Императорскаго Русскаго Географическаго Общества. Вып. I-II). С.-Петербургъ, 1900 г."
+          },
+          {
+            "ref": "1-025",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[W. I. Jochelson. The Wandering Tribes of the Tundra between the Indighirka and Kolyma Rivers. (“The living old Times” Journal of the Ethnographical Department of the Imperial Russian Geographical Society, Parts I-II), St. Petersburg, 1900.] [Cited, Jochelson, Wandering Tribes.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "shternberg1893",
+        "cited_as": [
+          {
+            "name": "Sternberg",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Л. Я. Штернбергъ",
+        "author_printed": "named",
+        "title": "Гиляки острова Сахалинъ",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1893,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-026",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Л. Я. Штернбергъ. Гиляки острова Сахалинъ. (Этнографическое Обозрѣніе. Журналъ Этнограф. Отд. Императ. Общества Любителей Естествознанія, Этнографіи и Антропологіи въ Москвѣ. № 2. 1893 г.)."
+          },
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[L. J. Sternberg. The Gilyak of Saghalin Island. (Ethnographical Survey, Journal of the Ethnographical Section of the Imperial Society of the Friends of Natural History, Ethnography and Anthropology in Moscow, No. 2, 1893.] [Cited, Sternberg.]"
+          }
+        ],
+        "note": "1893.] => 1893.)]",
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "shternberg1900",
+        "cited_as": [
+          {
+            "name": "Sternberg, Gilyak Material",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Л. Я. Штернбергъ",
+        "author_printed": "rule",
+        "title": "Образцы матеріаловъ по изученію Гиляцкаго языка и фольклора",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1900,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-026",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Образцы матеріаловъ по изученію Гиляцкаго языка и фольклора. (Извѣстія Императорской Академіи Наукъ. С.-Петербургъ, Томъ XIII, № 4, 1900 г.)."
+          },
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[Examples of the Material for the Study of the Language and Folk-Lore of the Gilyak. (Bull. of the Imperial Academy of Sciences, St. Petersburg, Vol. XIII, No. 4, 1900.)] [Cited, Sternberg, Gilyak Material.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "hough1895",
+        "cited_as": [
+          {
+            "name": "Hough, Armour",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "W. Hough",
+        "author_printed": "named",
+        "title": "Primitive American Armour",
+        "title_en": null,
+        "lang": "en",
+        "year": 1895,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-026",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "W. Hough. Primitive American Armour (Report of the U. S. National Museum for 1890). Washington, 1895. [Cited, Hough, Armour.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "hough1898",
+        "cited_as": [
+          {
+            "name": "Hough, Lamp",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "W. Hough",
+        "author_printed": "rule",
+        "title": "The Lamp of the Eskimo",
+        "title_en": null,
+        "lang": "en",
+        "year": 1898,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-026",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "The Lamp of the Eskimo (Report of the U. S. National Museum for 1896). Washington, 1898. [Cited, Hough, Lamp.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "hough1892",
+        "cited_as": [
+          {
+            "name": "Hough, Fire-Making",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "W. Hough",
+        "author_printed": "rule",
+        "title": "The Methods of Fire-Making",
+        "title_en": null,
+        "lang": "en",
+        "year": 1892,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-026",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "The Methods of Fire-Making (Report of the U. S. National Museum for 1890). Washington, 1892. [Cited, Hough, Fire-Making.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "hough1902",
+        "cited_as": [],
+        "author": "W. Hough",
+        "author_printed": "rule",
+        "title": "The Development of Illumination",
+        "title_en": null,
+        "lang": "en",
+        "year": 1902,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-026",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "The Development of Illumination (Report of the Smithsonian Institution for 1901, pp. 493-500). Washington, 1902."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "jevons1902",
+        "cited_as": [
+          {
+            "name": "Jevons",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "F. B. Jevons",
+        "author_printed": "named",
+        "title": "An Introduction to the History of Religion",
+        "title_en": null,
+        "lang": "en",
+        "year": 1902,
+        "place": "London",
+        "container": null,
+        "in": null,
+        "ref": "1-026",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "F. B. Jevons. An Introduction to the History of Religion. London, 1902. [Cited, Jevons.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "boas1888",
+        "cited_as": [
+          {
+            "name": "Boas, Central Eskimo",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Franz Boas",
+        "author_printed": "named",
+        "title": "The Central Eskimo",
+        "title_en": null,
+        "lang": "en",
+        "year": 1888,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-026",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Franz Boas. The Central Eskimo (Sixth Annual Report of the Bureau of American Ethnology, pp. 399-669). Washington, 1888. [Cited, Boas, Central Eskimo.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "boas1895",
+        "cited_as": [
+          {
+            "name": "Boas, Indianische Sagen",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Franz Boas",
+        "author_printed": "rule",
+        "title": "Indianische Sagen von der Nord-Pacifischen Küste Amerikas",
+        "title_en": null,
+        "lang": "de",
+        "year": 1895,
+        "place": "Berlin",
+        "container": null,
+        "in": null,
+        "ref": "1-026",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "de",
+            "kind": "entry",
+            "text": "Indianische Sagen von der Nord-Pacifischen Küste Amerikas. Berlin, 1895. [Cited, Boas, Indianische Sagen.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "boas1896",
+        "cited_as": [],
+        "author": "Franz Boas",
+        "author_printed": "rule",
+        "title": "Traditions of the Ts’ᴇts’āˊut",
+        "title_en": null,
+        "lang": "en",
+        "year": 1896,
+        "place": "Cambridge, Mass.",
+        "container": null,
+        "in": null,
+        "ref": "1-026",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Traditions of the Ts’ᴇts’āˊut (Journal of American Folk-Lore, Vol. IX, pp. 257-268; Vol. X, pp. 35-48). Cambridge, Mass. 1896, 1897."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "boas1897a",
+        "cited_as": [],
+        "author": "Franz Boas",
+        "author_printed": "rule",
+        "title": "The Social Organization and the Secret Societies of the Kwakiutl Indians",
+        "title_en": null,
+        "lang": "en",
+        "year": 1897,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-026",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "The Social Organization and the Secret Societies of the Kwakiutl Indians (Report of the U. S. National Museum for 1895, pp. 311-737). Washington, 1897."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "boas1897b",
+        "cited_as": [
+          {
+            "name": "Boas, Mythology of the Navaho",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Franz Boas",
+        "author_printed": "rule",
+        "title": "Northern Elements in the Mythology of the Navaho",
+        "title_en": null,
+        "lang": "en",
+        "year": 1897,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-026",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-026",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Northern Elements in the Mythology of the Navaho (American Anthropologist, November, 1897). [Cited, Boas, Mythology of the Navaho.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "boas1898",
+        "cited_as": [
+          {
+            "name": "Boas, Bella Coola Indians",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Franz Boas",
+        "author_printed": "named",
+        "title": "The Mythology of the Bella Coola Indians",
+        "title_en": null,
+        "lang": "en",
+        "year": 1898,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Franz Boas. The Mythology of the Bella Coola Indians (Publications of the Jesup North Pacific Expedition, Vol. I, Part II, 1898). [Cited, Boas, Bella Coola Indians.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "boas1901a",
+        "cited_as": [
+          {
+            "name": "Boas, Baffin-Land Eskimo",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Franz Boas",
+        "author_printed": "rule",
+        "title": "The Eskimo of Baffin Land and Hudson Bay",
+        "title_en": null,
+        "lang": "en",
+        "year": 1901,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "The Eskimo of Baffin Land and Hudson Bay (Bulletin of the American Museum of Natural History, Vol. XV, Part I, 1901). [Cited, Boas, Baffin-Land Eskimo.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "boas1901b",
+        "cited_as": [
+          {
+            "name": "Boas, Kathlamet Texts",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Franz Boas",
+        "author_printed": "rule",
+        "title": "Kathlamet Texts",
+        "title_en": null,
+        "lang": "en",
+        "year": 1901,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Kathlamet Texts. Washington, 1901. [Cited, Boas, Kathlamet Texts.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "boas1902",
+        "cited_as": [],
+        "author": "Franz Boas",
+        "author_printed": "rule",
+        "title": "Tsimshian Texts",
+        "title_en": null,
+        "lang": "en",
+        "year": 1902,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Tsimshian Texts (Smithsonian Institution, Bureau of American Ethnology, Bulletin 27). Washington, 1902."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "mason1889",
+        "cited_as": [
+          {
+            "name": "Mason, Cradles",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "O. T. Mason",
+        "author_printed": "named",
+        "title": "Cradles of the American Aborigines",
+        "title_en": null,
+        "lang": "en",
+        "year": 1889,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "O. T. Mason. Cradles of the American Aborigines (Report of the U. S. National Museum for 1886-87, pp. 161-235). Washington, 1889. [Cited, Mason, Cradles.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "mason1890a",
+        "cited_as": [
+          {
+            "name": "Mason, Throwing-Sticks",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "O. T. Mason",
+        "author_printed": "rule",
+        "title": "Throwing-Sticks in the National Museum",
+        "title_en": null,
+        "lang": "en",
+        "year": 1890,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Throwing-Sticks in the National Museum (Report of the Smithsonian Institution, 1883-84, Part II, pp. 279-289). Washington, 1890. [Cited, Mason, Throwing-Sticks.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "mason1890b",
+        "cited_as": [
+          {
+            "name": "Mason, Basket-Work",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "O. T. Mason",
+        "author_printed": "rule",
+        "title": "Basket-Work of the North American Aborigines",
+        "title_en": null,
+        "lang": "en",
+        "year": 1890,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Basket-Work of the North American Aborigines (Report of the Smithsonian Institution, 1883-84, Part II, pp. 291-306). Washington, 1890. [Cited, Mason, Basket-Work.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "mason1892",
+        "cited_as": [
+          {
+            "name": "Mason, Woman’s Knife",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "O. T. Mason",
+        "author_printed": "rule",
+        "title": "The Ulu, or Woman’s Knife, of the Eskimo",
+        "title_en": null,
+        "lang": "en",
+        "year": 1892,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "The Ulu, or Woman’s Knife, of the Eskimo (Report of the U. S. National Museum for 1890). Washington, 1892. [Cited, Mason, Woman’s Knife."
+          }
+        ],
+        "note": "Knife. => Knife.]",
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "mason1893",
+        "cited_as": [],
+        "author": "O. T. Mason",
+        "author_printed": "rule",
+        "title": "The Human Beast of Burden",
+        "title_en": null,
+        "lang": "en",
+        "year": 1893,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "The Human Beast of Burden (Report of the U. S. National Museum, 1886-1887, pp. 237-295). Washington, 1893."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "mason1894",
+        "cited_as": [],
+        "author": "O. T. Mason",
+        "author_printed": "rule",
+        "title": "North American Bows, Arrows and Quivers",
+        "title_en": null,
+        "lang": "en",
+        "year": 1894,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "North American Bows, Arrows and Quivers (Smithsonian Report for 1893, pp. 631-679). Washington, 1894."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "mason1899",
+        "cited_as": [
+          {
+            "name": "Mason, Man’s Knife",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "O. T. Mason",
+        "author_printed": "rule",
+        "title": "The Man’s Knife among the North American Indians",
+        "title_en": null,
+        "lang": "en",
+        "year": 1899,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "The Man’s Knife among the North American Indians (Report of the U. S. National Museum for 1897, pp. 725-745). Washington, 1899. [Cited, Mason, Man’s Knife.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "mason1901",
+        "cited_as": [],
+        "author": "O. T. Mason",
+        "author_printed": "rule",
+        "title": "Pointed Bark Canoes of the Kutenai and Amur",
+        "title_en": null,
+        "lang": "en",
+        "year": 1901,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Pointed Bark Canoes of the Kutenai and Amur (Report of the U. S. National Museum for 1899, pp. 523-537). Washington, 1901."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "mason1902",
+        "cited_as": [
+          {
+            "name": "Mason, Traps",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "O. T. Mason",
+        "author_printed": "rule",
+        "title": "Traps of the American Indians",
+        "title_en": null,
+        "lang": "en",
+        "year": 1902,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Traps of the American Indians (Smithsonian Report for 1901, pp. 401-473). Washington, 1902. [Cited, Mason, Traps.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "jackson1900",
+        "cited_as": [
+          {
+            "name": "Jackson",
+            "volume": "I",
+            "short_title": null
+          }
+        ],
+        "author": "Sheldon Jackson",
+        "author_printed": "named",
+        "title": "Ninth Annual Report on Introduction of Domestic Reindeer into Alaska, 1899",
+        "title_en": null,
+        "lang": "en",
+        "year": 1900,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Sheldon Jackson, LL.D. Ninth Annual Report on Introduction of Domestic Reindeer into Alaska, 1899. Washington, 1900. [Cited, Jackson, I.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "jackson1902",
+        "cited_as": [
+          {
+            "name": "Jackson",
+            "volume": "II",
+            "short_title": null
+          }
+        ],
+        "author": "Sheldon Jackson",
+        "author_printed": "rule",
+        "title": "Eleventh Annual Report on Introduction of Domestic Reindeer into Alaska, 1901",
+        "title_en": null,
+        "lang": "en",
+        "year": 1902,
+        "place": "Washington",
+        "container": null,
+        "in": null,
+        "ref": "1-027",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-027",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Eleventh Annual Report on Introduction of Domestic Reindeer into Alaska, 1901. Washington, 1902. [Cited, Jackson, II.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "adler1901",
+        "cited_as": [
+          {
+            "name": "Adler",
+            "volume": "I",
+            "short_title": null
+          }
+        ],
+        "author": "Bruno Adler",
+        "author_printed": "named",
+        "title": "Der Nord Asiatische Pfeil",
+        "title_en": null,
+        "lang": "de",
+        "year": 1901,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-028",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "de",
+            "kind": "entry",
+            "text": "Bruno Adler. Der Nord Asiatische Pfeil (Internationales Archiv für Ethnographie, Supplement to Band XIV, 1901). [Cited, Adler, I.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "adler1902",
+        "cited_as": [
+          {
+            "name": "Adler",
+            "volume": "II",
+            "short_title": null
+          }
+        ],
+        "author": "Bruno Adler",
+        "author_printed": "rule",
+        "title": "Die Bogen Nord-Asiens",
+        "title_en": null,
+        "lang": "de",
+        "year": 1902,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-028",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "de",
+            "kind": "entry",
+            "text": "Die Bogen Nord-Asiens (Internationales Archiv für Ethnographie, Band XV, Heft I, 1902). [Cited, Adler, II.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "laufer1902",
+        "cited_as": [
+          {
+            "name": "Laufer",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Berthold Laufer",
+        "author_printed": "named",
+        "title": "The Decorative Art of the Amur Tribes",
+        "title_en": null,
+        "lang": "en",
+        "year": 1902,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-028",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Berthold Laufer. The Decorative Art of the Amur Tribes (Publications of the Jesup North Pacific Expedition, Vol. IV, Part I) 1902. [Cited, Laufer.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "troshchanskii1902",
+        "cited_as": [
+          {
+            "name": "Trostchansky",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "В. Ф. Трощанскій",
+        "author_printed": "named",
+        "title": "Эволюція „черной вѣры” (шаманства) у Якутовъ",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1902,
+        "place": "Казань",
+        "container": null,
+        "in": null,
+        "ref": "1-028",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "В. Ф. Трощанскій. Эволюція „черной вѣры” (шаманства) у Якутовъ. Казань, 1902 г."
+          },
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[V. F. Trostchansky. The Evolution of the “Black Faith” (Shamanism) of the Yakut. Kasan, 1902.] [Cited, Trostchansky.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "farrand1900",
+        "cited_as": [
+          {
+            "name": "Farrand, Chilcotin Indians",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Livingston Farrand",
+        "author_printed": "named",
+        "title": "Traditions of the Chilcotin Indians",
+        "title_en": null,
+        "lang": "en",
+        "year": 1900,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-028",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Livingston Farrand. Traditions of the Chilcotin Indians (Publications of the Jesup North Pacific Expedition, Vol. II, Part I) 1900. [Cited, Farrand, Chilcotin Indians.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "farrand1902",
+        "cited_as": [
+          {
+            "name": "Farrand, Quinault Indians",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "Livingston Farrand",
+        "author_printed": "rule",
+        "title": "Traditions of the Quinault Indians",
+        "title_en": null,
+        "lang": "en",
+        "year": 1902,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-028",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "Traditions of the Quinault Indians (Publications of the Jesup North Pacific Expedition, Vol. II, Part III) 1902. [Cited, Farrand, Quinault Indians.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "chapman1903",
+        "cited_as": [],
+        "author": "J. W. Chapman",
+        "author_printed": "named",
+        "title": "Athapascan Traditions",
+        "title_en": null,
+        "lang": "en",
+        "year": 1903,
+        "place": "Cambridge, Mass.",
+        "container": null,
+        "in": null,
+        "ref": "1-028",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "J. W. Chapman. Athapascan Traditions (Journal of American Folk-Lore, Vol. XVI, No. 62). Cambridge, Mass., 1903."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "allen1903",
+        "cited_as": [
+          {
+            "name": "Allen",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "J. A. Allen",
+        "author_printed": "named",
+        "title": "Report on the Mammals collected in Northeastern Siberia by the Jesup North Pacific Expedition",
+        "title_en": null,
+        "lang": "en",
+        "year": 1903,
+        "place": "New York",
+        "container": null,
+        "in": null,
+        "ref": "1-028",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "J. A. Allen. Report on the Mammals collected in Northeastern Siberia by the Jesup North Pacific Expedition (Bulletin of the American Museum of Natural History, Vol. XIX). New York, 1903. [Cited, Allen.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "account1903",
+        "cited_as": [],
+        "author": null,
+        "author_printed": null,
+        "title": "The Jesup North Pacific Expedition, Popular Account",
+        "title_en": null,
+        "lang": "en",
+        "year": 1903,
+        "place": "New York",
+        "container": null,
+        "in": null,
+        "ref": "1-028",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "The Jesup North Pacific Expedition, Popular Account. [The American Museum Journal, Vol. III, No. 5, October, 1903). New York, 1903."
+          }
+        ],
+        "note": "[The => (The",
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "patkanov1903",
+        "cited_as": [],
+        "author": "S. Patkanov",
+        "author_printed": "named",
+        "title": "Essai d’une Statistique et d’une géographie de peuples palaeasiatiques de la Sibérie",
+        "title_en": null,
+        "lang": "fr",
+        "year": 1903,
+        "place": "St. Pétersbourg",
+        "container": null,
+        "in": null,
+        "ref": "1-028",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "fr",
+            "kind": "entry",
+            "text": "S. Patkanov. Essai d’une Statistique et d’une géographie de peuples palaeasiatiques de la Sibérie, St. Pétersbourg, 1903."
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "bogoraz1899",
+        "cited_as": [
+          {
+            "name": "Bogoras, Brief Report",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "В. Г. Богоразъ",
+        "author_printed": "named",
+        "title": "Краткій отчетъ по изслѣдованію Чукочъ Колымскаго Округа",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1899,
+        "place": "Иркутскъ",
+        "container": null,
+        "in": null,
+        "ref": "1-028",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "В. Г. Богоразъ. Краткій отчетъ по изслѣдованію Чукочъ Колымскаго Округа. (Извѣстія Восточно-Сибирскаго Отдѣла Императорскаго Русскаго Географическаго Общества. Томъ XXX. Вып. I). Иркутскъ, 1899 г."
+          },
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[W. G. Bogoras. Brief Report on the Investigation of the Chukchee of the Kolyma District (Bulletin of the East Siberian Section of the Imperial Geographical Society, Vol. XXX, Part I). Irkutsk, 1899.] [Cited, Bogoras, Brief Report.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "bogoraz1900",
+        "cited_as": [
+          {
+            "name": "Bogoras, Chukchee Materials",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "В. Г. Богоразъ",
+        "author_printed": "rule",
+        "title": "Матеріалы по изученію Чукотскаго языка и фольклора, собранные въ Колымскомъ Округѣ",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1900,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-028",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "Матеріалы по изученію Чукотскаго языка и фольклора, собранные въ Колымскомъ Округѣ. Изданіе Императорской Академіи Наукъ. Вып. I. С.-Петербургъ, 1900 г."
+          },
+          {
+            "ref": "1-028",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[Materials for the Study of the Chukchee Language and Folk-Lore collected in the Kolyma District. Publication of the Imperial Academy of Sciences, Part I, St. Petersburg, 1900.] [Cited, Bogoras, Chukchee Materials.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "bogoraz1901",
+        "cited_as": [
+          {
+            "name": "Bogoras, Chukchee Material Life",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "В. Г. Богоразъ",
+        "author_printed": "named",
+        "title": "Очеркъ Матеріальнаго быта оленныхъ Чукчей, составленный на основаніи коллекцій Н. Л. Гондатти",
+        "title_en": null,
+        "lang": "ru",
+        "year": 1901,
+        "place": "С.-Петербургъ",
+        "container": null,
+        "in": null,
+        "ref": "1-029",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-029",
+            "folio": null,
+            "lang": "ru",
+            "kind": "entry",
+            "text": "В. Г. Богоразъ. Очеркъ Матеріальнаго быта оленныхъ Чукчей, составленный на основаніи коллекцій Н. Л. Гондатти. (Въ Сборникѣ Музея по Антропологіи и Этнографіи). С.-Петербургъ, 1901 г."
+          },
+          {
+            "ref": "1-029",
+            "folio": null,
+            "lang": "en",
+            "kind": "translation",
+            "text": "[W. G. Bogoras. Sketch of the Material Life of the Reindeer Chukchee, composed on the Basis of the Gondatti Collection deposited in the Ethnographical Museum of the Imperial Academy of Sciences (Publications of the Museum of Anthropology and Ethnography, St. Petersburg, 1901).] [Cited, Bogoras, Chukchee Material Life.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "bogoraz1902",
+        "cited_as": [
+          {
+            "name": "Bogoras, Anthropologist",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "В. Г. Богоразъ",
+        "author_printed": "rule",
+        "title": "The Folk-Lore of Northeastern Asia as compared with that of Northwestern America",
+        "title_en": null,
+        "lang": "en",
+        "year": 1902,
+        "place": null,
+        "container": null,
+        "in": null,
+        "ref": "1-029",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-029",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "The Folk-Lore of Northeastern Asia as compared with that of Northwestern America (American Anthropologist, Vol. IV, October-December, 1902). [Cited, Bogoras, Anthropologist.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      },
+      {
+        "key": "bogoraz1904",
+        "cited_as": [
+          {
+            "name": "Bogoras, Chukchee",
+            "volume": null,
+            "short_title": null
+          }
+        ],
+        "author": "В. Г. Богоразъ",
+        "author_printed": "rule",
+        "title": "The Chukchee",
+        "title_en": null,
+        "lang": "en",
+        "year": 1904,
+        "place": "Leiden",
+        "container": null,
+        "in": null,
+        "ref": "1-029",
+        "folio": null,
+        "printed": [
+          {
+            "ref": "1-029",
+            "folio": null,
+            "lang": "en",
+            "kind": "entry",
+            "text": "The Chukchee (Publications of the Jesup North Pacific Expedition, Vol. VII, Part I.) Leiden, 1904. [Cited, Bogoras, Chukchee.]"
+          }
+        ],
+        "note": null,
+        "doi": null,
+        "url": null
+      }
+    ]
+  }
+}

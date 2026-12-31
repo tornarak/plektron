@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-451.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 6783d9dc6bcaa387; in.verdict: review/2-451/leaf.json; in.verdict_sha256: 7878893694cf5330f1c69c8bedc25874eadf4d970774815e80e774f03be3f591</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1002" VPOS="1147" WIDTH="3681" HEIGHT="2623" ID="fig_2-451_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1002 1147 4683 1147 4683 3770 1002 3770"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2025" VPOS="3850" WIDTH="1605" HEIGHT="125" ID="fig_2-451_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2025 3850 3630 3850 3630 3975 2025 3975"/>
+          </Shape>
+          <TextLine ID="fig_2-451_002_l1" HPOS="2025" VPOS="3850" WIDTH="1605" HEIGHT="125">
+            <String CONTENT="Fig. 1. Dance of the Reindeer Koryak."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1006" VPOS="4086" WIDTH="3661" HEIGHT="2583" ID="fig_2-451_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1006 4086 4667 4086 4667 6669 1006 6669"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2145" VPOS="6758" WIDTH="1285" HEIGHT="122" ID="fig_2-451_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2145 6758 3430 6758 3430 6880 2145 6880"/>
+          </Shape>
+          <TextLine ID="fig_2-451_004_l1" HPOS="2145" VPOS="6758" WIDTH="1285" HEIGHT="122">
+            <String CONTENT="Fig. 2. Game of playing House."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

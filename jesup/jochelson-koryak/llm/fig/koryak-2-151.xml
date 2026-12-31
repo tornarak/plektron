@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-151.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: fde8a91736e1b22a; in.verdict: review/2-151/leaf.json; in.verdict_sha256: 789d1b5e35d82dcd57d8084177b511ed3a21f9f620b5746fd8866a12cea4ddcd</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1095" VPOS="1033" WIDTH="3815" HEIGHT="5567" ID="fig_2-151_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1095 1033 4910 1033 4910 6600 1095 6600"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2820" VPOS="6665" WIDTH="530" HEIGHT="110" ID="fig_2-151_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2820 6665 3350 6665 3350 6775 2820 6775"/>
+          </Shape>
+          <TextLine ID="fig_2-151_002_l1" HPOS="2820" VPOS="6665" WIDTH="530" HEIGHT="110">
+            <String CONTENT="Dog-Sledges."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

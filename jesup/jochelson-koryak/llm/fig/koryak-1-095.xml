@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-095.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 4457e39bac5301bc; in.verdict: review/1-095/leaf.json; in.verdict_sha256: 24e33082f614a5d7683324f0e108c79fa76757885e6bec9a835c67e194ed8fa7</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1381" VPOS="1032" WIDTH="3862" HEIGHT="2709" ID="fig_1-095_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1381 1032 5243 1032 5243 3741 1381 3741"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2675" VPOS="3820" WIDTH="1240" HEIGHT="120" ID="fig_1-095_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2675 3820 3915 3820 3915 3940 2675 3940"/>
+          </Shape>
+          <TextLine ID="fig_1-095_002_l1" HPOS="2675" VPOS="3820" WIDTH="1240" HEIGHT="120">
+            <String CONTENT="Fig. 1. Welcoming the Whale."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1381" VPOS="4008" WIDTH="3872" HEIGHT="2673" ID="fig_1-095_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1381 4008 5253 4008 5253 6681 1381 6681"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2730" VPOS="6725" WIDTH="1160" HEIGHT="120" ID="fig_1-095_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2730 6725 3890 6725 3890 6845 2730 6845"/>
+          </Shape>
+          <TextLine ID="fig_1-095_004_l1" HPOS="2730" VPOS="6725" WIDTH="1160" HEIGHT="120">
+            <String CONTENT="Fig. 2. Flensing the Whale."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

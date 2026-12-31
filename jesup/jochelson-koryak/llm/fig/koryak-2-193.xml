@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-193.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 29a3fdda1a2edd23; in.verdict: review/2-193/leaf.json; in.verdict_sha256: ab3615f1d5d1dfb367f1c388acaaec990a805943d290321c41c2cb2e2ad973b5</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="2470" VPOS="1936" WIDTH="2228" HEIGHT="761" ID="fig_2-193_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2470 1936 4698 1936 4698 2697 2470 2697"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2650" VPOS="2735" WIDTH="1840" HEIGHT="115" ID="fig_2-193_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2650 2735 4490 2735 4490 2850 2650 2850"/>
+          </Shape>
+          <TextLine ID="fig_2-193_002_l1" HPOS="2650" VPOS="2735" WIDTH="1840" HEIGHT="115">
+            <String CONTENT="Fig. 86 (??/????). Mallet for stunning Seals. Length, 52 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1339" VPOS="3385" WIDTH="3229" HEIGHT="1088" ID="fig_2-193_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1339 3385 4568 3385 4568 4473 1339 4473"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1390" VPOS="4485" WIDTH="3170" HEIGHT="270" ID="fig_2-193_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1390 4485 4560 4485 4560 4755 1390 4755"/>
+          </Shape>
+          <TextLine ID="fig_2-193_004_l1" HPOS="1390" VPOS="4485" WIDTH="3170" HEIGHT="270">
+            <String CONTENT="Fig. 87. Harpoon-Heads. a (??/????), Barbed bone harpoon (length of point, 16.5 cm.); b (??/????), Small"/>
+            <String CONTENT="barbed bone point (length of point, 5.8 cm.); c (??/????), Bone harpoon with iron blade and"/>
+            <String CONTENT="foreshaft (length of point, including foreshaft, 12 cm.)."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

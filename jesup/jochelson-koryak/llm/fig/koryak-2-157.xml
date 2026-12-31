@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-157.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 7adbfb6e1f508aac; in.verdict: review/2-157/leaf.json; in.verdict_sha256: 9260af7cf4bccea2bb1f36096806ad6c48b24d98bf4fc46487be4d47196cce86</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1191" VPOS="940" WIDTH="3764" HEIGHT="2746" ID="fig_2-157_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1191 940 4955 940 4955 3686 1191 3686"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2555" VPOS="3775" WIDTH="1010" HEIGHT="110" ID="fig_2-157_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2555 3775 3565 3775 3565 3885 2555 3885"/>
+          </Shape>
+          <TextLine ID="fig_2-157_002_l1" HPOS="2555" VPOS="3775" WIDTH="1010" HEIGHT="110">
+            <String CONTENT="Fig. 1. Feeding of Dogs."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1168" VPOS="4059" WIDTH="3805" HEIGHT="2693" ID="fig_2-157_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1168 4059 4973 4059 4973 6752 1168 6752"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2435" VPOS="6845" WIDTH="1270" HEIGHT="105" ID="fig_2-157_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2435 6845 3705 6845 3705 6950 2435 6950"/>
+          </Shape>
+          <TextLine ID="fig_2-157_004_l1" HPOS="2435" VPOS="6845" WIDTH="1270" HEIGHT="105">
+            <String CONTENT="Fig. 2. Fishing with Hand-Net."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

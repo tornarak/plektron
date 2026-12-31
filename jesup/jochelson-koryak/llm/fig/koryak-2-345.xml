@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-345.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 477ead1a66ddbe09; in.verdict: review/2-345/leaf.json; in.verdict_sha256: 2be4921f5841aa2d71b08a30fb357d1f075a096f481213cdbf0fc039e915c672</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="3666" VPOS="2551" WIDTH="990" HEIGHT="433" ID="fig_2-345_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3666 2551 4656 2551 4656 2984 3666 2984"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3765" VPOS="3030" WIDTH="775" HEIGHT="195" ID="fig_2-345_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3765 3030 4540 3030 4540 3225 3765 3225"/>
+          </Shape>
+          <TextLine ID="fig_2-345_002_l1" HPOS="3765" VPOS="3030" WIDTH="775" HEIGHT="195">
+            <String CONTENT="Fig. 197. Technique of"/>
+            <String CONTENT="Slit-Embroidery."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2785" VPOS="3605" WIDTH="1850" HEIGHT="2385" ID="fig_2-345_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2785 3605 4635 3605 4635 5990 2785 5990"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3115" VPOS="6010" WIDTH="1115" HEIGHT="125" ID="fig_2-345_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3115 6010 4230 6010 4230 6135 3115 6135"/>
+          </Shape>
+          <TextLine ID="fig_2-345_004_l1" HPOS="3115" VPOS="6010" WIDTH="1115" HEIGHT="125">
+            <String CONTENT="Fig. 198. Slit-Embroidery Designs."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

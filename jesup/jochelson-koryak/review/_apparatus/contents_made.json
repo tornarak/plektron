@@ -1,0 +1,2974 @@
+{
+  "store": {
+    "source": {
+      "what": "Contents, read off the leaves",
+      "read_from": "the scans, by two readers",
+      "refs": [
+        "1-007",
+        "1-008",
+        "1-009",
+        "1-010",
+        "1-011",
+        "1-012",
+        "1-013"
+      ],
+      "resp": {
+        "title": "#llm"
+      }
+    },
+    "entries": [
+      {
+        "level": 0,
+        "chapter": null,
+        "number": null,
+        "title": "Introductory",
+        "page_start": 1,
+        "id": "front.introductory",
+        "ref": "1-007"
+      },
+      {
+        "level": 0,
+        "chapter": null,
+        "number": null,
+        "title": "Authorities Quoted",
+        "page_start": 3,
+        "id": "front.authorities-quoted",
+        "ref": "1-007"
+      },
+      {
+        "level": 0,
+        "chapter": null,
+        "number": null,
+        "title": "Alphabet",
+        "page_start": 12,
+        "id": "front.alphabet",
+        "ref": "1-007"
+      },
+      {
+        "level": 1,
+        "chapter": "I",
+        "number": "I",
+        "title": "Religion and Myths",
+        "page_start": null,
+        "id": "secI",
+        "ref": "1-007"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "I",
+        "title": "Historical Remarks",
+        "page_start": 13,
+        "id": "secI.I",
+        "ref": "1-007"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "II",
+        "title": "Supernatural Beings",
+        "page_start": 17,
+        "id": "secI.II",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "The Transformer of the World and the Ancestor of the Koryak",
+        "page_start": 17,
+        "id": "secI.II.1",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "The Supreme Being",
+        "page_start": 23,
+        "id": "secI.II.2",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Malevolent Beings",
+        "page_start": 27,
+        "id": "secI.II.3",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "“Owners” and Other Supernatural Beings",
+        "page_start": 30,
+        "id": "secI.II.4",
+        "ref": "1-007"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "III",
+        "title": "Guardians and Charms",
+        "page_start": 32,
+        "id": "secI.III",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Sacred Implements for Fire-Making",
+        "page_start": 33,
+        "id": "secI.III.1",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "The Drum",
+        "page_start": 36,
+        "id": "secI.III.2",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Kamaks and Kalaks",
+        "page_start": 36,
+        "id": "secI.III.3",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "The Skin Boat and its Charms",
+        "page_start": 41,
+        "id": "secI.III.4",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Sacred Arrows",
+        "page_start": 43,
+        "id": "secI.III.5",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Special House-Guardians",
+        "page_start": 43,
+        "id": "secI.III.6",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Divining-Stones",
+        "page_start": 44,
+        "id": "secI.III.7",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Amulets",
+        "page_start": 44,
+        "id": "secI.III.8",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "General Remarks",
+        "page_start": 46,
+        "id": "secI.III.9",
+        "ref": "1-007"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "IV",
+        "title": "Shamanism and Incantations",
+        "page_start": 47,
+        "id": "secI.IV",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Shamanism",
+        "page_start": 47,
+        "id": "secI.IV.1",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "General Remarks",
+        "page_start": 47,
+        "id": "secI.IV.1.1",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "Professional Shamans",
+        "page_start": 47,
+        "id": "secI.IV.1.2",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "Family Shamanism",
+        "page_start": 54,
+        "id": "secI.IV.1.3",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Incantations",
+        "page_start": 59,
+        "id": "secI.IV.2",
+        "ref": "1-007"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "V",
+        "title": "Festivals and Sacrifices",
+        "page_start": 65,
+        "id": "secI.V",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Festivals of the Maritime Koryak",
+        "page_start": 65,
+        "id": "secI.V.1",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "The Whale Festival",
+        "page_start": 65,
+        "id": "secI.V.1.1",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "The Putting-away of the Skin Boat for the Winter",
+        "page_start": 78,
+        "id": "secI.V.1.2",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "The Launching of the Skin Boat",
+        "page_start": 79,
+        "id": "secI.V.1.3",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "The Wearing of Masks",
+        "page_start": 79,
+        "id": "secI.V.1.4",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Festivals of the Reindeer Koryak",
+        "page_start": 86,
+        "id": "secI.V.2",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "Ceremony on the Return of the Herd from Summer Pastures",
+        "page_start": 86,
+        "id": "secI.V.2.1",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "The Fawn Festival",
+        "page_start": 87,
+        "id": "secI.V.2.2",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "Other Festivals",
+        "page_start": 87,
+        "id": "secI.V.2.3",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "Races",
+        "page_start": 87,
+        "id": "secI.V.2.4",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "Festival of “Going around with the Drum”",
+        "page_start": 88,
+        "id": "secI.V.2.5",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Ceremonials Common to both Maritime and Reindeer Koryak",
+        "page_start": 88,
+        "id": "secI.V.3",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "The Bear Festival",
+        "page_start": 88,
+        "id": "secI.V.3.1",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "The Wolf Festival",
+        "page_start": 89,
+        "id": "secI.V.3.2",
+        "ref": "1-007"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "Practices in Connection with Fox-Hunting",
+        "page_start": 90,
+        "id": "secI.V.3.3",
+        "ref": "1-007"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Sacrifices",
+        "page_start": 90,
+        "id": "secI.V.4",
+        "ref": "1-008"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "Bloody Sacrifices",
+        "page_start": 92,
+        "id": "secI.V.4.1",
+        "ref": "1-008"
+      },
+      {
+        "level": 4,
+        "chapter": "I",
+        "number": null,
+        "title": "Bloodless Sacrifices",
+        "page_start": 97,
+        "id": "secI.V.4.2",
+        "ref": "1-008"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "VI",
+        "title": "Birth, Death, and Funerals",
+        "page_start": 100,
+        "id": "secI.VI",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Birth",
+        "page_start": 100,
+        "id": "secI.VI.1",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Death",
+        "page_start": 101,
+        "id": "secI.VI.2",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Funerals",
+        "page_start": 104,
+        "id": "secI.VI.3",
+        "ref": "1-008"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "VII",
+        "title": "General View of Nature",
+        "page_start": 115,
+        "id": "secI.VII",
+        "ref": "1-008"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "VIII",
+        "title": "Myths of the Reindeer Koryak of the Taigonos Peninsula",
+        "page_start": 125,
+        "id": "secI.VIII",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "1",
+        "title": "Sedge-Man’s Daughters",
+        "page_start": 125,
+        "id": "secI.VIII.1",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "2",
+        "title": "The Dogs of Creator",
+        "page_start": 127,
+        "id": "secI.VIII.2",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "3",
+        "title": "Emeˊmqut in Search of his Brother",
+        "page_start": 128,
+        "id": "secI.VIII.3",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "4",
+        "title": "Yiñeˊa-ñeˊut and the Cloud People",
+        "page_start": 130,
+        "id": "secI.VIII.4",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "5",
+        "title": "Emeˊmqut and Grass-Woman",
+        "page_start": 135,
+        "id": "secI.VIII.5",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "6",
+        "title": "Big-Raven’s War with the Chukchee",
+        "page_start": 136,
+        "id": "secI.VIII.6",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "7",
+        "title": "Creator, Mitiˊ, and their Dogs",
+        "page_start": 139,
+        "id": "secI.VIII.7",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "8",
+        "title": "Emeˊmqut’s Wife abducted by a Kala",
+        "page_start": 140,
+        "id": "secI.VIII.8",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "9",
+        "title": "How Universe makes Rain",
+        "page_start": 142,
+        "id": "secI.VIII.9",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "10",
+        "title": "Little-Bird-Man and Raven-Man",
+        "page_start": 143,
+        "id": "secI.VIII.10",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "11",
+        "title": "Emeˊmqut and Worm-Man",
+        "page_start": 145,
+        "id": "secI.VIII.11",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "12",
+        "title": "Emeˊmqut and Sun-Man’s Daughter",
+        "page_start": 146,
+        "id": "secI.VIII.12",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "13",
+        "title": "How Creator overcame the Kalau",
+        "page_start": 149,
+        "id": "secI.VIII.13",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "14",
+        "title": "How the Kalau ceased to be Cannibals",
+        "page_start": 150,
+        "id": "secI.VIII.14",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "15",
+        "title": "How Kĭluˊ killed the Kalau",
+        "page_start": 151,
+        "id": "secI.VIII.15",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "16",
+        "title": "How Yiñeˊa-ñeˊut was married to a Seal",
+        "page_start": 152,
+        "id": "secI.VIII.16",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "17",
+        "title": "How Emeˊmqut married his Sister",
+        "page_start": 154,
+        "id": "secI.VIII.17",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "18",
+        "title": "The Bear People",
+        "page_start": 156,
+        "id": "secI.VIII.18",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "19",
+        "title": "Yiñeˊa-ñeˊut and Sun-Man",
+        "page_start": 157,
+        "id": "secI.VIII.19",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "20",
+        "title": "Creator and Mitiˊ",
+        "page_start": 159,
+        "id": "secI.VIII.20",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "21",
+        "title": "How Emeˊmqut married Sun-Man’s Daughter",
+        "page_start": 162,
+        "id": "secI.VIII.21",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "22",
+        "title": "How Creator frightened the Kalau",
+        "page_start": 164,
+        "id": "secI.VIII.22",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "23",
+        "title": "How Creator went Sealing",
+        "page_start": 165,
+        "id": "secI.VIII.23",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "24",
+        "title": "One-who-paints-his-Belly and the Kala-Woman",
+        "page_start": 166,
+        "id": "secI.VIII.24",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "25",
+        "title": "How Mitiˊ played Tricks on her Husband",
+        "page_start": 168,
+        "id": "secI.VIII.25",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "26",
+        "title": "How the Reindeer-Breeders tried to take Creator’s Herd",
+        "page_start": 170,
+        "id": "secI.VIII.26",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "27",
+        "title": "Little-Bird-Man and the Kala-Woman",
+        "page_start": 171,
+        "id": "secI.VIII.27",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "28",
+        "title": "How Čan˙aˊvile went Fishing",
+        "page_start": 174,
+        "id": "secI.VIII.28",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "29",
+        "title": "How Moon-Woman revived Creator’s Son",
+        "page_start": 175,
+        "id": "secI.VIII.29",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "30",
+        "title": "How One-who-paints-his-Belly killed the Kalau",
+        "page_start": 177,
+        "id": "secI.VIII.30",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "31",
+        "title": "How Mitiˊ and Creator fooled Each Other",
+        "page_start": 178,
+        "id": "secI.VIII.31",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "32",
+        "title": "The Kala-Woman and the Mouse Children",
+        "page_start": 181,
+        "id": "secI.VIII.32",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "33",
+        "title": "How Yiñeˊa-ñeˊut married a Dog",
+        "page_start": 183,
+        "id": "secI.VIII.33",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "34",
+        "title": "How Creator stole Fish from the Reindeer-Breeders",
+        "page_start": 183,
+        "id": "secI.VIII.34",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "35",
+        "title": "How Creator ate the Winter Supply of Berries",
+        "page_start": 184,
+        "id": "secI.VIII.35",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "36",
+        "title": "Tricks of the Fox",
+        "page_start": 184,
+        "id": "secI.VIII.36",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "37",
+        "title": "Creator’s Fight with the Kalau",
+        "page_start": 185,
+        "id": "secI.VIII.37",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "38",
+        "title": "Emeˊmqut and the Wolves",
+        "page_start": 186,
+        "id": "secI.VIII.38",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "39",
+        "title": "How Emeˊmqut took a Kala’s Wives",
+        "page_start": 187,
+        "id": "secI.VIII.39",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "40",
+        "title": "The Wind People",
+        "page_start": 188,
+        "id": "secI.VIII.40",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "41",
+        "title": "Toˊleq the Fox",
+        "page_start": 188,
+        "id": "secI.VIII.41",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "42",
+        "title": "How Creator saved his People during a Famine",
+        "page_start": 190,
+        "id": "secI.VIII.42",
+        "ref": "1-008"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "43",
+        "title": "How the Dead punished some Noisy Boys",
+        "page_start": 191,
+        "id": "secI.VIII.43",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "44",
+        "title": "How Sculpin-Man ate his Companions",
+        "page_start": 192,
+        "id": "secI.VIII.44",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "45",
+        "title": "Yiñeˊa-ñeˊut’s Adventures and Creator’s Tricks",
+        "page_start": 193,
+        "id": "secI.VIII.45",
+        "ref": "1-009"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "IX",
+        "title": "Myths of the Maritime Koryak of the Western Shore of Penshina Bay",
+        "page_start": 197,
+        "id": "secI.IX",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "46",
+        "title": "The Daughter of Floating-Island",
+        "page_start": 197,
+        "id": "secI.IX.46",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "47",
+        "title": "How Gull-Man offered his Sister in Marriage",
+        "page_start": 198,
+        "id": "secI.IX.47",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "48",
+        "title": "The Stone-Hammer-Men",
+        "page_start": 200,
+        "id": "secI.IX.48",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "49",
+        "title": "The Ermine People",
+        "page_start": 203,
+        "id": "secI.IX.49",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "50",
+        "title": "Big-Kamak-who-turns-Himself-Inside-Out",
+        "page_start": 204,
+        "id": "secI.IX.50",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "51",
+        "title": "Big-Grandfather and the Kamaks",
+        "page_start": 206,
+        "id": "secI.IX.51",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "52",
+        "title": "The Shell People",
+        "page_start": 207,
+        "id": "secI.IX.52",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "53",
+        "title": "Emeˊmqut’s Marriage with Kĭluˊ and Grass-Woman",
+        "page_start": 209,
+        "id": "secI.IX.53",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "54",
+        "title": "Emeˊmqut’s Marriage with a Kamak Girl",
+        "page_start": 210,
+        "id": "secI.IX.54",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "55",
+        "title": "Ptarmigan-Man",
+        "page_start": 211,
+        "id": "secI.IX.55",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "56",
+        "title": "How the Kamak Woman caught Children",
+        "page_start": 212,
+        "id": "secI.IX.56",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "57",
+        "title": "The Old Woman and the Kamaks",
+        "page_start": 216,
+        "id": "secI.IX.57",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "58",
+        "title": "Yiñeˊa-ñeˊut’s Marriage with a Monster",
+        "page_start": 216,
+        "id": "secI.IX.58",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "59",
+        "title": "Contest between the Wives of Emeˊmqut and Envious-One",
+        "page_start": 217,
+        "id": "secI.IX.59",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "60",
+        "title": "Grass-Woman and Diarrhœa-Man",
+        "page_start": 218,
+        "id": "secI.IX.60",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "61",
+        "title": "Little-Charm-Man",
+        "page_start": 219,
+        "id": "secI.IX.61",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "62",
+        "title": "The Abduction of Emeˊmqut’s Sister by the Kamaks",
+        "page_start": 220,
+        "id": "secI.IX.62",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "63",
+        "title": "Ermine-Woman",
+        "page_start": 221,
+        "id": "secI.IX.63",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "64",
+        "title": "Yiñeˊa-ñeˊut and Mouse-Woman",
+        "page_start": 222,
+        "id": "secI.IX.64",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "65",
+        "title": "Big-Raven’s Visit to the Reindeer-Breeders",
+        "page_start": 224,
+        "id": "secI.IX.65",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "66",
+        "title": "Yiñeˊa-ñeˊut and Fog-Man",
+        "page_start": 225,
+        "id": "secI.IX.66",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "67",
+        "title": "How Triton-Man abducted Emeˊmqut’s Wife",
+        "page_start": 227,
+        "id": "secI.IX.67",
+        "ref": "1-009"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "X",
+        "title": "Myths of the Camps on the Palpal Mountain-Ridge",
+        "page_start": 231,
+        "id": "secI.X",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "68",
+        "title": "Big-Raven and Dog-Man",
+        "page_start": 231,
+        "id": "secI.X.68",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "69",
+        "title": "Big-Raven’s Daughters and the Wooden Whale",
+        "page_start": 232,
+        "id": "secI.X.69",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "70",
+        "title": "Big-Raven and Young-Kala",
+        "page_start": 232,
+        "id": "secI.X.70",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "71",
+        "title": "Emeˊmqut and Little-Charm-Man",
+        "page_start": 232,
+        "id": "secI.X.71",
+        "ref": "1-009"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "XI",
+        "title": "Tales of the Maritime Koryak of the Coast of Upper Penshina Bay",
+        "page_start": 234,
+        "id": "secI.XI",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "72",
+        "title": "Big-Raven and Hare",
+        "page_start": 234,
+        "id": "secI.XI.72",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "73",
+        "title": "How Big-Raven burnt up the Kamaks",
+        "page_start": 235,
+        "id": "secI.XI.73",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "74",
+        "title": "How Emeˊmqut killed the Kamaks",
+        "page_start": 236,
+        "id": "secI.XI.74",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "75",
+        "title": "Big-Light and the Kamaks",
+        "page_start": 237,
+        "id": "secI.XI.75",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "76",
+        "title": "Big-Raven and his Son Bear’s-Ear",
+        "page_start": 240,
+        "id": "secI.XI.76",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "77",
+        "title": "How Self-created kills his Father",
+        "page_start": 243,
+        "id": "secI.XI.77",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "78",
+        "title": "Big-Raven and the Kamaks",
+        "page_start": 244,
+        "id": "secI.XI.78",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "79",
+        "title": "Loˊčex the Cannibal",
+        "page_start": 246,
+        "id": "secI.XI.79",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "80",
+        "title": "Grebe-Man",
+        "page_start": 247,
+        "id": "secI.XI.80",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "81",
+        "title": "Cloud-Man’s Marriage with Yiñeˊa-ñeˊut",
+        "page_start": 248,
+        "id": "secI.XI.81",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "82",
+        "title": "Little-Bird-Man and Raven-Man",
+        "page_start": 250,
+        "id": "secI.XI.82",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "83",
+        "title": "Cloud-Man and Kĭluˊ",
+        "page_start": 253,
+        "id": "secI.XI.83",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "84",
+        "title": "Envious-One and the Wolves",
+        "page_start": 255,
+        "id": "secI.XI.84",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "85",
+        "title": "Emeˊmqut and Triton-Man",
+        "page_start": 258,
+        "id": "secI.XI.85",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "86",
+        "title": "Magpie-Man’s Marriage with Yiñeˊa-ñeˊut",
+        "page_start": 258,
+        "id": "secI.XI.86",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "87",
+        "title": "Emeˊmqut’s Marriage with the Daughter of Mountain-Sheep-Man",
+        "page_start": 259,
+        "id": "secI.XI.87",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "88",
+        "title": "Big-Raven and the Mice",
+        "page_start": 260,
+        "id": "secI.XI.88",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "89",
+        "title": "Emeˊmqut’s Whale Festival",
+        "page_start": 265,
+        "id": "secI.XI.89",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "90",
+        "title": "Hare and Fox",
+        "page_start": 266,
+        "id": "secI.XI.90",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "91",
+        "title": "Grass-Woman",
+        "page_start": 267,
+        "id": "secI.XI.91",
+        "ref": "1-009"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "92",
+        "title": "Raven-Man",
+        "page_start": 267,
+        "id": "secI.XI.92",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "93",
+        "title": "Čan˙aˊi-ñaˊut and Twilight-Man",
+        "page_start": 268,
+        "id": "secI.XI.93",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "94",
+        "title": "Fog-Man and Driftwood-Woman",
+        "page_start": 273,
+        "id": "secI.XI.94",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "95",
+        "title": "Big-Raven’s Journey to the Sky",
+        "page_start": 280,
+        "id": "secI.XI.95",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "96",
+        "title": "Big-Raven and Fox-Woman",
+        "page_start": 284,
+        "id": "secI.XI.96",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "97",
+        "title": "Mouse-Woman",
+        "page_start": 284,
+        "id": "secI.XI.97",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "98",
+        "title": "How a Small Kamak was transformed into a Harpoon-Line",
+        "page_start": 285,
+        "id": "secI.XI.98",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "99",
+        "title": "Gull-Woman and Cormorant-Woman",
+        "page_start": 287,
+        "id": "secI.XI.99",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "100",
+        "title": "Mitiˊ and Magpie-Man",
+        "page_start": 288,
+        "id": "secI.XI.100",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "101",
+        "title": "Emeˊmqut and Illaˊ",
+        "page_start": 289,
+        "id": "secI.XI.101",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "102",
+        "title": "Emeˊmqut and Kaˊla",
+        "page_start": 290,
+        "id": "secI.XI.102",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "103",
+        "title": "How Yiñeˊa-ñeˊut is swallowed by a Kamak",
+        "page_start": 291,
+        "id": "secI.XI.103",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "104",
+        "title": "Big-Raven and Fish-Woman",
+        "page_start": 292,
+        "id": "secI.XI.104",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "105",
+        "title": "The Kamak and his Wife",
+        "page_start": 293,
+        "id": "secI.XI.105",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "106",
+        "title": "Emeˊmqut and Fox-Woman",
+        "page_start": 294,
+        "id": "secI.XI.106",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "107",
+        "title": "Kĭluˊ and the Bumblebees",
+        "page_start": 294,
+        "id": "secI.XI.107",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "108",
+        "title": "How Emeˊmqut became a Cannibal",
+        "page_start": 295,
+        "id": "secI.XI.108",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "109",
+        "title": "Yiñeˊa-ñeˊut and Kĭluˊ’s Marriage with Fish-Men",
+        "page_start": 296,
+        "id": "secI.XI.109",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "110",
+        "title": "How Yiñeˊa-ñeˊut was taken to Lower Village",
+        "page_start": 297,
+        "id": "secI.XI.110",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "111",
+        "title": "Yiñeˊa-ñeˊut and Earth-Maker",
+        "page_start": 299,
+        "id": "secI.XI.111",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "112",
+        "title": "Gormandizer the Cannibal",
+        "page_start": 302,
+        "id": "secI.XI.112",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "113",
+        "title": "Transformation of River-Man into a Woman",
+        "page_start": 304,
+        "id": "secI.XI.113",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "114",
+        "title": "Yiñeˊa-ñeˊut and Cloud-Man",
+        "page_start": 305,
+        "id": "secI.XI.114",
+        "ref": "1-010"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "XII",
+        "title": "Tales of the Maritime Koryak of the East Coast of Penshina Bay",
+        "page_start": 309,
+        "id": "secI.XII",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "115",
+        "title": "Big-Raven and Wolf",
+        "page_start": 309,
+        "id": "secI.XII.115",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "116",
+        "title": "Emeˊmqut and White-Whale-Woman",
+        "page_start": 310,
+        "id": "secI.XII.116",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "117",
+        "title": "How Big-Raven created Rivers",
+        "page_start": 311,
+        "id": "secI.XII.117",
+        "ref": "1-010"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "XIII",
+        "title": "Tales of the Koryak of the Coast Villages on Bering Sea",
+        "page_start": 313,
+        "id": "secI.XIII",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "118",
+        "title": "Big-Raven and Wry-Mouth-Woman",
+        "page_start": 313,
+        "id": "secI.XIII.118",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "119",
+        "title": "Big-Raven and Fox",
+        "page_start": 315,
+        "id": "secI.XIII.119",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "120",
+        "title": "Big-Raven and the Stone-Pine Cone",
+        "page_start": 316,
+        "id": "secI.XIII.120",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "121",
+        "title": "Big-Raven and Excrement-Woman",
+        "page_start": 316,
+        "id": "secI.XIII.121",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "122",
+        "title": "Big-Raven, Fox, and Wolf",
+        "page_start": 317,
+        "id": "secI.XIII.122",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "123",
+        "title": "White-Whale-Man and Fox-Man",
+        "page_start": 318,
+        "id": "secI.XIII.123",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "124",
+        "title": "Big-Raven and the Hunchback Woman",
+        "page_start": 320,
+        "id": "secI.XIII.124",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "125",
+        "title": "How Big-Raven created a River",
+        "page_start": 320,
+        "id": "secI.XIII.125",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "126",
+        "title": "Raven and Wolf",
+        "page_start": 322,
+        "id": "secI.XIII.126",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "127",
+        "title": "How Big-Raven transformed himself into a Woman",
+        "page_start": 323,
+        "id": "secI.XIII.127",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "128",
+        "title": "Emeˊmqut and the Five-headed Kamak",
+        "page_start": 323,
+        "id": "secI.XIII.128",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "129",
+        "title": "How Yɪˊtčum bore Children",
+        "page_start": 324,
+        "id": "secI.XIII.129",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "130",
+        "title": "Big-Raven and the Mouse-Girls",
+        "page_start": 324,
+        "id": "secI.XIII.130",
+        "ref": "1-010"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "XIV",
+        "title": "Tales of the Kamchadal",
+        "page_start": 327,
+        "id": "secI.XIV",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "131",
+        "title": "Kutq and his Wife",
+        "page_start": 327,
+        "id": "secI.XIV.131",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "132",
+        "title": "The Thunder People and Raspberry",
+        "page_start": 333,
+        "id": "secI.XIV.132",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "133",
+        "title": "Kutq and his Sons-in-Law, the Winds",
+        "page_start": 333,
+        "id": "secI.XIV.133",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "134",
+        "title": "Big-Raven and Big-Crab",
+        "page_start": 334,
+        "id": "secI.XIV.134",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "135",
+        "title": "Sŭˊna-ñeˊut and her Goose-Husband",
+        "page_start": 335,
+        "id": "secI.XIV.135",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "136",
+        "title": "Raven’s Quest of a Bride for Emeˊmqut",
+        "page_start": 336,
+        "id": "secI.XIV.136",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "137",
+        "title": "Kutq’s Daughters",
+        "page_start": 337,
+        "id": "secI.XIV.137",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "138",
+        "title": "The Girls and the Bears",
+        "page_start": 338,
+        "id": "secI.XIV.138",
+        "ref": "1-010"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": "139",
+        "title": "How Kutq jumped into a Whale",
+        "page_start": 339,
+        "id": "secI.XIV.139",
+        "ref": "1-010"
+      },
+      {
+        "level": 2,
+        "chapter": "I",
+        "number": "XV",
+        "title": "Characteristics of Koryak Myths",
+        "page_start": 341,
+        "id": "secI.XV",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Comparison with Kamchadal Mythology",
+        "page_start": 341,
+        "id": "secI.XV.1",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Comparison with Chukchee Mythology",
+        "page_start": 342,
+        "id": "secI.XV.2",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Comparison with Yukaghir Mythology",
+        "page_start": 344,
+        "id": "secI.XV.3",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Comparison with Mongol-Turk Mythology",
+        "page_start": 344,
+        "id": "secI.XV.4",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Types of Koryak Tales",
+        "page_start": 352,
+        "id": "secI.XV.5",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "I",
+        "number": null,
+        "title": "Comparison of Koryak and American Mythologies",
+        "page_start": 354,
+        "id": "secI.XV.6",
+        "ref": "1-011"
+      },
+      {
+        "level": 0,
+        "chapter": null,
+        "number": null,
+        "title": "List of Episodes of Koryak Tales compared with Similar or Identical Elements of Other Mythologies",
+        "page_start": 363,
+        "id": "front.list-of-episodes-of-koryak-tales-compared-with-similar-or-identical-elements-of-other-mythologies",
+        "ref": "1-011"
+      },
+      {
+        "level": 1,
+        "chapter": "II",
+        "number": "II",
+        "title": "Material Culture and Social Organization",
+        "page_start": null,
+        "id": "secII",
+        "ref": "1-011"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "I",
+        "title": "The Country of the Koryak",
+        "page_start": 383,
+        "id": "secII.I",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Present and Former Extent of the Koryak Territory",
+        "page_start": 383,
+        "id": "secII.I.1",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Orography",
+        "page_start": 384,
+        "id": "secII.I.2",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Coasts",
+        "page_start": 387,
+        "id": "secII.I.3",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Rivers and Lakes",
+        "page_start": 388,
+        "id": "secII.I.4",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Climate",
+        "page_start": 390,
+        "id": "secII.I.5",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Vegetation",
+        "page_start": 399,
+        "id": "secII.I.6",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Fauna",
+        "page_start": 404,
+        "id": "secII.I.7",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Influence of Climatic Conditions upon Progress",
+        "page_start": 405,
+        "id": "secII.I.8",
+        "ref": "1-011"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "II",
+        "title": "The Koryak Tribe",
+        "page_start": 406,
+        "id": "secII.II",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "The Name “Koryak”",
+        "page_start": 406,
+        "id": "secII.II.1",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Physical Type",
+        "page_start": 408,
+        "id": "secII.II.2",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Mortality, Fecundity, and Extreme Age",
+        "page_start": 413,
+        "id": "secII.II.3",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "The Senses",
+        "page_start": 415,
+        "id": "secII.II.4",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Cleanliness",
+        "page_start": 416,
+        "id": "secII.II.5",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Diseases",
+        "page_start": 416,
+        "id": "secII.II.6",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Mental Traits",
+        "page_start": 420,
+        "id": "secII.II.7",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Numeration and Measures",
+        "page_start": 427,
+        "id": "secII.II.8",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Seasons",
+        "page_start": 428,
+        "id": "secII.II.9",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Language",
+        "page_start": 428,
+        "id": "secII.II.10",
+        "ref": "1-011"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "III",
+        "title": "Habitat and Villages",
+        "page_start": 431,
+        "id": "secII.III",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Wandering-Places of the Reindeer Koryak",
+        "page_start": 431,
+        "id": "secII.III.1",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Settlements of the Maritime Koryak",
+        "page_start": 436,
+        "id": "secII.III.2",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Estimate of the Number of Koryak",
+        "page_start": 445,
+        "id": "secII.III.3",
+        "ref": "1-011"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "IV",
+        "title": "Habitations",
+        "page_start": 447,
+        "id": "secII.IV",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Reindeer Koryak",
+        "page_start": 447,
+        "id": "secII.IV.1",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Maritime Koryak",
+        "page_start": 452,
+        "id": "secII.IV.2",
+        "ref": "1-011"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "V",
+        "title": "Reindeer-Breeding",
+        "page_start": 469,
+        "id": "secII.V",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "The Beginning of Reindeer-Breeding",
+        "page_start": 469,
+        "id": "secII.V.1",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Draught and Riding Reindeer",
+        "page_start": 475,
+        "id": "secII.V.2",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Races of Northern Reindeer",
+        "page_start": 477,
+        "id": "secII.V.3",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Degree of Domestication",
+        "page_start": 479,
+        "id": "secII.V.4",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Food of Reindeer",
+        "page_start": 483,
+        "id": "secII.V.5",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Sledge and Harness",
+        "page_start": 484,
+        "id": "secII.V.6",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Management of Reindeer-Herds",
+        "page_start": 488,
+        "id": "secII.V.7",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Comparative Remarks",
+        "page_start": 498,
+        "id": "secII.V.8",
+        "ref": "1-011"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "The Domestication of the Wild Reindeer",
+        "page_start": 498,
+        "id": "secII.V.9",
+        "ref": "1-011"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "VI",
+        "title": "Dog-Breeding",
+        "page_start": 502,
+        "id": "secII.VI",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "The Beginnings of Dog-Driving, and its Former and Present Extent",
+        "page_start": 502,
+        "id": "secII.VI.1",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Harness",
+        "page_start": 504,
+        "id": "secII.VI.2",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Methods of attaching Dogs to the Sledge",
+        "page_start": 509,
+        "id": "secII.VI.3",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "The Sledge",
+        "page_start": 510,
+        "id": "secII.VI.4",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Treatment of the Dog",
+        "page_start": 513,
+        "id": "secII.VI.5",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Various Uses of the Dog",
+        "page_start": 519,
+        "id": "secII.VI.6",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Character and Number of Dogs",
+        "page_start": 520,
+        "id": "secII.VI.7",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Efficiency of the Dog",
+        "page_start": 523,
+        "id": "secII.VI.8",
+        "ref": "1-012"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "VII",
+        "title": "Fishing, Hunting, and War",
+        "page_start": 525,
+        "id": "secII.VII",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Fishing",
+        "page_start": 525,
+        "id": "secII.VII.1",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Boats",
+        "page_start": 534,
+        "id": "secII.VII.2",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Hunting of Sea-Mammals",
+        "page_start": 541,
+        "id": "secII.VII.3",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Hunting of Land-Game",
+        "page_start": 553,
+        "id": "secII.VII.4",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "War",
+        "page_start": 558,
+        "id": "secII.VII.5",
+        "ref": "1-012"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "VIII",
+        "title": "Household Utensils and Food",
+        "page_start": 565,
+        "id": "secII.VIII",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Household Utensils",
+        "page_start": 565,
+        "id": "secII.VIII.1",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Animal Food",
+        "page_start": 572,
+        "id": "secII.VIII.2",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Vegetable Food",
+        "page_start": 577,
+        "id": "secII.VIII.3",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Narcotics and Stimulants",
+        "page_start": 580,
+        "id": "secII.VIII.4",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Meals",
+        "page_start": 584,
+        "id": "secII.VIII.5",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Management of Food-Supplies",
+        "page_start": 586,
+        "id": "secII.VIII.6",
+        "ref": "1-012"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "IX",
+        "title": "Clothing",
+        "page_start": 587,
+        "id": "secII.IX",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Winter Clothing of Men and Women",
+        "page_start": 587,
+        "id": "secII.IX.1",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Summer Clothing",
+        "page_start": 598,
+        "id": "secII.IX.2",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Children’s Clothing",
+        "page_start": 601,
+        "id": "secII.IX.3",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Coats with Tails",
+        "page_start": 602,
+        "id": "secII.IX.4",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Ornaments, Hair-Dressing, and Tattooing",
+        "page_start": 603,
+        "id": "secII.IX.5",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Snow-Goggles, Snow-Shoes, Staffs, and Ice-Creepers",
+        "page_start": 604,
+        "id": "secII.IX.6",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Yokes and Carrying-Straps",
+        "page_start": 605,
+        "id": "secII.IX.7",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Bags for keeping Clothing",
+        "page_start": 607,
+        "id": "secII.IX.8",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Belts",
+        "page_start": 607,
+        "id": "secII.IX.9",
+        "ref": "1-012"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "X",
+        "title": "Manufactures",
+        "page_start": 608,
+        "id": "secII.X",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Work in Stone",
+        "page_start": 608,
+        "id": "secII.X.1",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Work in Iron",
+        "page_start": 611,
+        "id": "secII.X.2",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Work in Copper, Brass, and Silver",
+        "page_start": 624,
+        "id": "secII.X.3",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Woman’s Tailor-Work",
+        "page_start": 627,
+        "id": "secII.X.4",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Dyes",
+        "page_start": 628,
+        "id": "secII.X.5",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Dressing of Skins and Cutting of Thongs",
+        "page_start": 629,
+        "id": "secII.X.6",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Basket-Work",
+        "page_start": 629,
+        "id": "secII.X.7",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Ancient Pottery",
+        "page_start": 637,
+        "id": "secII.X.8",
+        "ref": "1-012"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "XI",
+        "title": "Art",
+        "page_start": 646,
+        "id": "secII.XI",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Sculpture",
+        "page_start": 646,
+        "id": "secII.XI.1",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Engravings",
+        "page_start": 672,
+        "id": "secII.XI.2",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Ornamentation of Dress",
+        "page_start": 678,
+        "id": "secII.XI.3",
+        "ref": "1-012"
+      },
+      {
+        "level": 4,
+        "chapter": "II",
+        "number": null,
+        "title": "Technique of Ornamentation",
+        "page_start": 679,
+        "id": "secII.XI.3.1",
+        "ref": "1-012"
+      },
+      {
+        "level": 4,
+        "chapter": "II",
+        "number": null,
+        "title": "Designs",
+        "page_start": 683,
+        "id": "secII.XI.3.2",
+        "ref": "1-012"
+      },
+      {
+        "level": 4,
+        "chapter": "II",
+        "number": null,
+        "title": "Arrangement of Designs",
+        "page_start": 688,
+        "id": "secII.XI.3.3",
+        "ref": "1-012"
+      },
+      {
+        "level": 4,
+        "chapter": "II",
+        "number": null,
+        "title": "Rhythmic Repetition of Designs",
+        "page_start": 689,
+        "id": "secII.XI.3.4",
+        "ref": "1-012"
+      },
+      {
+        "level": 4,
+        "chapter": "II",
+        "number": null,
+        "title": "Description of Coats",
+        "page_start": 699,
+        "id": "secII.XI.3.5",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Decoration of Bags and Baskets",
+        "page_start": 707,
+        "id": "secII.XI.4",
+        "ref": "1-012"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Decoration of Rugs made of Reindeer-Skins",
+        "page_start": 712,
+        "id": "secII.XI.5",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Drawings",
+        "page_start": 723,
+        "id": "secII.XI.6",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Writing",
+        "page_start": 727,
+        "id": "secII.XI.7",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Geographical Maps",
+        "page_start": 732,
+        "id": "secII.XI.8",
+        "ref": "1-013"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "XII",
+        "title": "Family Life",
+        "page_start": 733,
+        "id": "secII.XII",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Relations of the Sexes",
+        "page_start": 733,
+        "id": "secII.XII.1",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Position of Girls prior to Marriage",
+        "page_start": 734,
+        "id": "secII.XII.2",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Prohibitions applying to Marriages between Relatives",
+        "page_start": 736,
+        "id": "secII.XII.3",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Courting and serving for a Bride",
+        "page_start": 739,
+        "id": "secII.XII.4",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Marriage",
+        "page_start": 741,
+        "id": "secII.XII.5",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Position of Women in the Family",
+        "page_start": 744,
+        "id": "secII.XII.6",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Form of Property",
+        "page_start": 746,
+        "id": "secII.XII.7",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Levirate",
+        "page_start": 748,
+        "id": "secII.XII.8",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Polygyny",
+        "page_start": 752,
+        "id": "secII.XII.9",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Polyandry",
+        "page_start": 755,
+        "id": "secII.XII.10",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Treatment of Children",
+        "page_start": 757,
+        "id": "secII.XII.11",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Treatment of Old People",
+        "page_start": 758,
+        "id": "secII.XII.12",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "The Killing of Old People",
+        "page_start": 759,
+        "id": "secII.XII.13",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Terms of Relationship",
+        "page_start": 759,
+        "id": "secII.XII.14",
+        "ref": "1-013"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "XIII",
+        "title": "Social Life",
+        "page_start": 761,
+        "id": "secII.XIII",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Ancient Forms of Social Life",
+        "page_start": 761,
+        "id": "secII.XIII.1",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Present Forms of Social Life",
+        "page_start": 766,
+        "id": "secII.XIII.2",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Vendetta",
+        "page_start": 771,
+        "id": "secII.XIII.3",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Trade",
+        "page_start": 774,
+        "id": "secII.XIII.4",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Exports",
+        "page_start": 774,
+        "id": "secII.XIII.5",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Routes",
+        "page_start": 778,
+        "id": "secII.XIII.6",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "Racing and Games",
+        "page_start": 780,
+        "id": "secII.XIII.7",
+        "ref": "1-013"
+      },
+      {
+        "level": 2,
+        "chapter": "II",
+        "number": "XIV",
+        "title": "History of the Contact of the Koryak with Russians, Americans, and Neighboring Peoples",
+        "page_start": 783,
+        "id": "secII.XIV",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "First Encounters of the Koryak with the Russians",
+        "page_start": 783,
+        "id": "secII.XIV.1",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "The Tribute",
+        "page_start": 796,
+        "id": "secII.XIV.2",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "The Present Relations of the Russians and the Koryak",
+        "page_start": 801,
+        "id": "secII.XIV.3",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "The Cultural Influence of the Russians on the Koryak",
+        "page_start": 804,
+        "id": "secII.XIV.4",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "The Missionaries",
+        "page_start": 807,
+        "id": "secII.XIV.5",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "The Americans",
+        "page_start": 808,
+        "id": "secII.XIV.6",
+        "ref": "1-013"
+      },
+      {
+        "level": 3,
+        "chapter": "II",
+        "number": null,
+        "title": "The Neighboring Peoples",
+        "page_start": 809,
+        "id": "secII.XIV.7",
+        "ref": "1-013"
+      }
+    ]
+  }
+}

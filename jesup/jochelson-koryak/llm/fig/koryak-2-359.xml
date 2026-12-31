@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-359.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 5c2e58cd7a909622; in.verdict: review/2-359/leaf.json; in.verdict_sha256: 6f46f5e31f5b8db420029d4cd571b22a68501e8ecd76451fd92c99c04d1d65e0</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1420" VPOS="1845" WIDTH="3050" HEIGHT="2475" ID="fig_2-359_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1420 1845 4470 1845 4470 4320 1420 4320"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2095" VPOS="4320" WIDTH="1620" HEIGHT="130" ID="fig_2-359_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2095 4320 3715 4320 3715 4450 2095 4450"/>
+          </Shape>
+          <TextLine ID="fig_2-359_002_l1" HPOS="2095" VPOS="4320" WIDTH="1620" HEIGHT="130">
+            <String CONTENT="Fig. 210 (70/????). Detail of Border of Funeral Coat."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="4100" VPOS="4320" WIDTH="320" HEIGHT="340" ID="fig_2-359_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="4100 4320 4420 4320 4420 4660 4100 4660"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1477" VPOS="5184" WIDTH="2969" HEIGHT="698" ID="fig_2-359_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1477 5184 4446 5184 4446 5882 1477 5882"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1555" VPOS="5915" WIDTH="2820" HEIGHT="125" ID="fig_2-359_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1555 5915 4375 5915 4375 6040 1555 6040"/>
+          </Shape>
+          <TextLine ID="fig_2-359_005_l1" HPOS="1555" VPOS="5915" WIDTH="2820" HEIGHT="125">
+            <String CONTENT="Fig. 211 (70/????). Part of Coat-Border made of Embroidery in Skin Mosaic. Width, 16 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

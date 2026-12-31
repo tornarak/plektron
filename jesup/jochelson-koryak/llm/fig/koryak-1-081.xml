@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-081.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: f4312233da39ee1e; in.verdict: review/1-081/leaf.json; in.verdict_sha256: 60510b01b8a39c1efc5e9c30f1c98dd791292904cc7a141e0060d43fda0ddec7</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="3965" VPOS="2665" WIDTH="715" HEIGHT="2505" ID="fig_1-081_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3965 2665 4680 2665 4680 5170 3965 5170"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1305" VPOS="3465" WIDTH="2055" HEIGHT="1665" ID="fig_1-081_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1305 3465 3360 3465 3360 5130 1305 5130"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1580" VPOS="5185" WIDTH="1560" HEIGHT="125" ID="fig_1-081_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1580 5185 3140 5185 3140 5310 1580 5310"/>
+          </Shape>
+          <TextLine ID="fig_1-081_003_l1" HPOS="1580" VPOS="5185" WIDTH="1560" HEIGHT="125">
+            <String CONTENT="Fig. 22 (??/????). Tungus Drum and Drum-Stick."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3845" VPOS="5195" WIDTH="940" HEIGHT="185" ID="fig_1-081_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3845 5195 4785 5195 4785 5380 3845 5380"/>
+          </Shape>
+          <TextLine ID="fig_1-081_004_l1" HPOS="3845" VPOS="5195" WIDTH="940" HEIGHT="185">
+            <String CONTENT="Fig. 23 (??/????). Eskimo Drum."/>
+            <String CONTENT="Diameter, 87 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

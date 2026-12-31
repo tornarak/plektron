@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-322.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 264dd21aa84eaddf; in.verdict: review/2-322/leaf.json; in.verdict_sha256: ccd80f64960f6f7099fe172fce527c661be594d24532c80bbac64fb403acd737</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1387" VPOS="2547" WIDTH="1319" HEIGHT="1346" ID="fig_2-322_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1387 2547 2706 2547 2706 3893 1387 3893"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1235" VPOS="3920" WIDTH="1520" HEIGHT="275" ID="fig_2-322_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1235 3920 2755 3920 2755 4195 1235 4195"/>
+          </Shape>
+          <TextLine ID="fig_2-322_002_l1" HPOS="1235" VPOS="3920" WIDTH="1520" HEIGHT="275">
+            <String CONTENT="Fig. 174. Ivory Carvings. a (70/????), Woman"/>
+            <String CONTENT="and Child (height, 2.5 cm.); b (70/????), Woman in"/>
+            <String CONTENT="Fur Dress (height, 6.5 cm.)."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

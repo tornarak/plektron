@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-182.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: c38834f4bbcf702f; in.verdict: review/2-182/leaf.json; in.verdict_sha256: ed176d52ed2db17f1f1be5b8f52f776c840840a7118582be2a0d94a1767429ce</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1326" VPOS="1849" WIDTH="1370" HEIGHT="2224" ID="fig_2-182_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1326 1849 2696 1849 2696 4073 1326 4073"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2944" VPOS="2617" WIDTH="658" HEIGHT="1442" ID="fig_2-182_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2944 2617 3602 2617 3602 4059 2944 4059"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1355" VPOS="4115" WIDTH="1280" HEIGHT="200" ID="fig_2-182_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1355 4115 2635 4115 2635 4315 1355 4315"/>
+          </Shape>
+          <TextLine ID="fig_2-182_003_l1" HPOS="1355" VPOS="4115" WIDTH="1280" HEIGHT="200">
+            <String CONTENT="Fig. 78 (70/????). Fishing-Tackle. Length"/>
+            <String CONTENT="of hook, 6.4 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2890" VPOS="4125" WIDTH="730" HEIGHT="280" ID="fig_2-182_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2890 4125 3620 4125 3620 4405 2890 4405"/>
+          </Shape>
+          <TextLine ID="fig_2-182_004_l1" HPOS="2890" VPOS="4125" WIDTH="730" HEIGHT="280">
+            <String CONTENT="Fig. 79 (70/????). Fish-"/>
+            <String CONTENT="Hook made of Iron."/>
+            <String CONTENT="Length, 12 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1231" VPOS="4860" WIDTH="3647" HEIGHT="671" ID="fig_2-182_005" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1231 4860 4878 4860 4878 5531 1231 5531"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1775" VPOS="5545" WIDTH="2535" HEIGHT="125" ID="fig_2-182_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1775 5545 4310 5545 4310 5670 1775 5670"/>
+          </Shape>
+          <TextLine ID="fig_2-182_006_l1" HPOS="1775" VPOS="5545" WIDTH="2535" HEIGHT="125">
+            <String CONTENT="Fig. 80. Frame of Boat (drawn from a model, 70/????). Length of model, 105 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

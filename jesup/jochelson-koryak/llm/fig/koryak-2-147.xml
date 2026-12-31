@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-147.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 0975a85ba205ab8b; in.verdict: review/2-147/leaf.json; in.verdict_sha256: e9171fac5ae59c57cb61224996029b151b16f10344a45dbd9137ad0fd7b3863b</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="2397" VPOS="1860" WIDTH="2276" HEIGHT="1293" ID="fig_2-147_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2397 1860 4673 1860 4673 3153 2397 3153"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2445" VPOS="3185" WIDTH="2125" HEIGHT="120" ID="fig_2-147_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2445 3185 4570 3185 4570 3305 2445 3305"/>
+          </Shape>
+          <TextLine ID="fig_2-147_002_l1" HPOS="2445" VPOS="3185" WIDTH="2125" HEIGHT="120">
+            <String CONTENT="Fig. 65. West Siberian Dog-Harness (from Nordenskiold, I, p. 353)."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1161" VPOS="4117" WIDTH="3618" HEIGHT="715" ID="fig_2-147_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1161 4117 4779 4117 4779 4832 1161 4832"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2270" VPOS="4855" WIDTH="1390" HEIGHT="125" ID="fig_2-147_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2270 4855 3660 4855 3660 4980 2270 4980"/>
+          </Shape>
+          <TextLine ID="fig_2-147_004_l1" HPOS="2270" VPOS="4855" WIDTH="1390" HEIGHT="125">
+            <String CONTENT="Fig. 66 (??/????). East Siberian Dog-Harness."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

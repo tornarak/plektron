@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-356.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: bad702d7a4348ca7; in.verdict: review/2-356/leaf.json; in.verdict_sha256: ef892b72925a8cb2febd5f0100290dd92887c65c1300d16c78e4088edb2509d2</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1738" VPOS="2089" WIDTH="2515" HEIGHT="328" ID="fig_2-356_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1738 2089 4253 2089 4253 2417 1738 2417"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1920" VPOS="2465" WIDTH="2145" HEIGHT="105" ID="fig_2-356_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1920 2465 4065 2465 4065 2570 1920 2570"/>
+          </Shape>
+          <TextLine ID="fig_2-356_002_l1" HPOS="1920" VPOS="2465" WIDTH="2145" HEIGHT="105">
+            <String CONTENT="Fig. 206 (??/????). Funeral Belt with Slit-Embroidery. Width, 4.5 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1630" VPOS="3465" WIDTH="2730" HEIGHT="790" ID="fig_2-356_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1630 3465 4360 3465 4360 4255 1630 4255"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1760" VPOS="4285" WIDTH="2475" HEIGHT="110" ID="fig_2-356_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1760 4285 4235 4285 4235 4395 1760 4395"/>
+          </Shape>
+          <TextLine ID="fig_2-356_004_l1" HPOS="1760" VPOS="4285" WIDTH="2475" HEIGHT="110">
+            <String CONTENT="Fig. 207 (??/????). Border of Funeral Coat with Slit-Embroidery. Width, 8.5 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

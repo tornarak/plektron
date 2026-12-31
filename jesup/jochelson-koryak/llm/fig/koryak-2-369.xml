@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-369.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 6397811a236c3544; in.verdict: review/2-369/leaf.json; in.verdict_sha256: 016688ee431e71a7f9e1ae8dbdbacf1f3e5b90857827b0a04fa53dfe2cdb604a</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1330" VPOS="2178" WIDTH="3278" HEIGHT="2043" ID="fig_2-369_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1330 2178 4608 2178 4608 4221 1330 4221"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1195" VPOS="4230" WIDTH="3560" HEIGHT="290" ID="fig_2-369_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1195 4230 4755 4230 4755 4520 1195 4520"/>
+          </Shape>
+          <TextLine ID="fig_2-369_002_l1" HPOS="1195" VPOS="4230" WIDTH="3560" HEIGHT="290">
+            <String CONTENT="Fig. 223 (70/??10). Details of Decoration on a Woman’s Funeral Coat. a, Slit-Embroidery in White on Black"/>
+            <String CONTENT="Background down the Front; b, Part of the Lower Border (the Middle of the Front of the Coat); c, Lower Part of"/>
+            <String CONTENT="the Border on the Left Side of the Back; d, Lower Part of the Border on the Right Side of the Back."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3697" VPOS="4927" WIDTH="977" HEIGHT="938" ID="fig_2-369_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3697 4927 4674 4927 4674 5865 3697 5865"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3590" VPOS="5905" WIDTH="1135" HEIGHT="190" ID="fig_2-369_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3590 5905 4725 5905 4725 6095 3590 6095"/>
+          </Shape>
+          <TextLine ID="fig_2-369_004_l1" HPOS="3590" VPOS="5905" WIDTH="1135" HEIGHT="190">
+            <String CONTENT="Fig. 224 (70/??10). Shoulder-Patch on"/>
+            <String CONTENT="Back of Woman’s Funeral Coat."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

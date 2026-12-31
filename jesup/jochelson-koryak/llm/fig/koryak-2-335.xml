@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-335.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 57b6e3b6b1e57e5d; in.verdict: review/2-335/leaf.json; in.verdict_sha256: e3aec93745fff064b6d7f8d74e834942215246c11f11856c0a88d07b20578566</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1315" VPOS="3030" WIDTH="1640" HEIGHT="1845" ID="fig_2-335_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1315 3030 2955 3030 2955 4875 1315 4875"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3105" VPOS="3685" WIDTH="1450" HEIGHT="1225" ID="fig_2-335_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3105 3685 4555 3685 4555 4910 3105 4910"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1695" VPOS="4905" WIDTH="2485" HEIGHT="125" ID="fig_2-335_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1695 4905 4180 4905 4180 5030 1695 5030"/>
+          </Shape>
+          <TextLine ID="fig_2-335_003_l1" HPOS="1695" VPOS="4905" WIDTH="2485" HEIGHT="125">
+            <String CONTENT="Fig. 186, a (??/????), b (??/????), c (??/????). Dolls. Height, 23 cm., 15.5 cm., 16 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

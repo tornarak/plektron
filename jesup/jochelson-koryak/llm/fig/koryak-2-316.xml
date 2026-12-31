@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-316.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: b5a525738f934f54; in.verdict: review/2-316/leaf.json; in.verdict_sha256: 010e7e1fb231934f3748c3b8a3c796733f8f64bef352b62bef211d4cbe80c34d</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1303" VPOS="3645" WIDTH="3344" HEIGHT="1256" ID="fig_2-316_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1303 3645 4647 3645 4647 4901 1303 4901"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1275" VPOS="4895" WIDTH="3445" HEIGHT="120" ID="fig_2-316_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1275 4895 4720 4895 4720 5015 1275 5015"/>
+          </Shape>
+          <TextLine ID="fig_2-316_002_l1" HPOS="1275" VPOS="4895" WIDTH="3445" HEIGHT="120">
+            <String CONTENT="Fig. 166, a (??/????), b (??/????). Wood-Carvings representing Wrestlers. From Mikino. Height, 7.5 cm., 14.5 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

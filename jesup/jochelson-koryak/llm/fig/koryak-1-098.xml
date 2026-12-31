@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-098.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 50f01effb153cb71; in.verdict: review/1-098/leaf.json; in.verdict_sha256: 9462f25995a240a20b2f401c8b475cadf988fecae934e2099a993488b616cb9b</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1479" VPOS="1950" WIDTH="2169" HEIGHT="1910" ID="fig_1-098_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1479 1950 3648 1950 3648 3860 1479 3860"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1468" VPOS="3875" WIDTH="2244" HEIGHT="253" ID="fig_1-098_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1468 3875 3712 3875 3712 4128 1468 4128"/>
+          </Shape>
+          <TextLine ID="fig_1-098_002_l1" HPOS="1468" VPOS="3875" WIDTH="2244" HEIGHT="253">
+            <String CONTENT="Fig. 30, a (??/????), b (??/????), c (??/????). Wooden Image of a Whale,"/>
+            <String CONTENT="and Sacrificial Cups used at the Whale Festival. Length, 21 cm.,"/>
+            <String CONTENT="17 cm., 8.5 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

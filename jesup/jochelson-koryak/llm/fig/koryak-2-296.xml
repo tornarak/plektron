@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-296.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 52579e52f16e890e; in.verdict: review/2-296/leaf.json; in.verdict_sha256: 062c0a48a95eb649a38b48cb61056a1b7a0a68ec37a9e21e43ebcbf8f39af390</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1250" VPOS="2055" WIDTH="1330" HEIGHT="2905" ID="fig_2-296_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1250 2055 2580 2055 2580 4960 1250 4960"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1222" VPOS="4970" WIDTH="1403" HEIGHT="350" ID="fig_2-296_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1222 4970 2625 4970 2625 5320 1222 5320"/>
+          </Shape>
+          <TextLine ID="fig_2-296_002_l1" HPOS="1222" VPOS="4970" WIDTH="1403" HEIGHT="350">
+            <String CONTENT="Fig. 153. Material for Basket-Work. a"/>
+            <String CONTENT="(??/????), Braid of Wild Rye (length, 72 cm.);"/>
+            <String CONTENT="b (??/????), Bundle of Willow-Herb (length,"/>
+            <String CONTENT="84 cm.)."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

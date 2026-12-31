@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-097.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: c4f78d7c23311648; in.verdict: review/1-097/leaf.json; in.verdict_sha256: 668e1abbed5944517804c121228ac21b936213fa427035087baef51985fc1d0e</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="3220" VPOS="3297" WIDTH="1474" HEIGHT="2004" ID="fig_1-097_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3220 3297 4694 3297 4694 5301 3220 5301"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3200" VPOS="5300" WIDTH="1555" HEIGHT="470" ID="fig_1-097_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3200 5300 4755 5300 4755 5770 3200 5770"/>
+          </Shape>
+          <TextLine ID="fig_1-097_002_l1" HPOS="3200" VPOS="5300" WIDTH="1555" HEIGHT="470">
+            <String CONTENT="Fig. 29. Plan of Underground House, illustrating"/>
+            <String CONTENT="the First Part of the Whale Festival. a, The"/>
+            <String CONTENT="Shrine; b, Lamps and women cooking; c, Men"/>
+            <String CONTENT="sitting; d, Children; e, Place in which the writer"/>
+            <String CONTENT="and his companions were seated; f, Fireplace;"/>
+            <String CONTENT="p, Posts; v, Porch."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

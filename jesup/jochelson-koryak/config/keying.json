@@ -1,0 +1,37 @@
+{
+  "_about": "This book's own keying rules, laid over the workspace's by harness/keying.py: the letters its key adds, as the editor ruled them (`harness apparatus accept alphabet`).",
+  "inventory": {
+    "ʻ": "MODIFIER LETTER TURNED COMMA"
+  },
+  "lookalikes": {
+    "ʻ": {
+      "_delete": "a letter of this notation"
+    }
+  },
+  "tier1_traps": {
+    "ʻ": {
+      "_delete": "a letter of this notation"
+    },
+    "‘": "ʻ"
+  },
+  "lookalike_chars": {
+    "ʻ": {
+      "_delete": "a letter of this notation"
+    }
+  },
+  "lookalike_greps": {
+    "ʻ": {
+      "_delete": "a letter of this notation"
+    },
+    "‘": "U+2018 traps U+02BB"
+  },
+  "_why": {
+    "inventory.ʻ": "1-030: \"have a spirant added (gehauchter Absatz of Sievers).\", ruled by the editor",
+    "lookalikes.ʻ": "1-030: \"have a spirant added (gehauchter Absatz of Sievers).\", ruled by the editor",
+    "tier1_traps.ʻ": "1-030: \"have a spirant added (gehauchter Absatz of Sievers).\", ruled by the editor",
+    "lookalike_chars.ʻ": "1-030: \"have a spirant added (gehauchter Absatz of Sievers).\", ruled by the editor",
+    "lookalike_greps.ʻ": "1-030: \"have a spirant added (gehauchter Absatz of Sievers).\", ruled by the editor",
+    "tier1_traps.‘": "read by one reader for ʻ, which the editor ruled",
+    "lookalike_greps.‘": "read by one reader for ʻ, which the editor ruled"
+  }
+}

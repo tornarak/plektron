@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-289.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 754ebc1d3375598a; in.verdict: review/2-289/leaf.json; in.verdict_sha256: aa04df742e812adc4adc94a2003a1555804c1d984a2e0832e7a30dc323e26bfc</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="4248" VPOS="2377" WIDTH="384" HEIGHT="2087" ID="fig_2-289_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="4248 2377 4632 2377 4632 4464 4248 4464"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3004" VPOS="2689" WIDTH="1132" HEIGHT="1727" ID="fig_2-289_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3004 2689 4136 2689 4136 4416 3004 4416"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1968" VPOS="3436" WIDTH="878" HEIGHT="965" ID="fig_2-289_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1968 3436 2846 3436 2846 4401 1968 4401"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1995" VPOS="4460" WIDTH="2545" HEIGHT="205" ID="fig_2-289_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1995 4460 4540 4460 4540 4665 1995 4665"/>
+          </Shape>
+          <TextLine ID="fig_2-289_004_l1" HPOS="1995" VPOS="4460" WIDTH="2545" HEIGHT="205">
+            <String CONTENT="Fig. 149, a (??/????), b (??/????), Brass Bracelets; c (??/????), Jew’s-Harp made of Brass;"/>
+            <String CONTENT="d (??/????), Needle-Case made of a Cartridge."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

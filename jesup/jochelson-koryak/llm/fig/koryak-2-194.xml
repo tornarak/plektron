@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-194.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 48dcfc8c6b1e0f69; in.verdict: review/2-194/leaf.json; in.verdict_sha256: c287173505ebd4e19c6dc3cdcd32cafdca4a027a39c9dceffb3341b1d4d230f5</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1270" VPOS="2185" WIDTH="3359" HEIGHT="826" ID="fig_2-194_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1270 2185 4629 2185 4629 3011 1270 3011"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1400" VPOS="3040" WIDTH="3185" HEIGHT="285" ID="fig_2-194_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1400 3040 4585 3040 4585 3325 1400 3325"/>
+          </Shape>
+          <TextLine ID="fig_2-194_002_l1" HPOS="1400" VPOS="3040" WIDTH="3185" HEIGHT="285">
+            <String CONTENT="Fig. 88. Harpoon-Heads. a (??/????), Imitation of whaler’s harpoon-head, of sheet-iron (length, 9.5 cm.);"/>
+            <String CONTENT="b (??/????), Point of bone, with iron blade (length, 15 cm.); c (??/????), Harpoon-"/>
+            <String CONTENT="point of iron (length, 9 cm.)."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1605" VPOS="4444" WIDTH="2652" HEIGHT="332" ID="fig_2-194_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1605 4444 4257 4444 4257 4776 1605 4776"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1475" VPOS="4780" WIDTH="2950" HEIGHT="185" ID="fig_2-194_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1475 4780 4425 4780 4425 4965 1475 4965"/>
+          </Shape>
+          <TextLine ID="fig_2-194_004_l1" HPOS="1475" VPOS="4780" WIDTH="2950" HEIGHT="185">
+            <String CONTENT="Fig. 89, a (??/????), Double-Pointed Arrow-Head made of Iron (length, 11 cm.); b (??/????), Lance-"/>
+            <String CONTENT="Head of Bone and Iron (length, 17 cm.)."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

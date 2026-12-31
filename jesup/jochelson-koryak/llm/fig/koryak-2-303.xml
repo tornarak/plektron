@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-303.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 2479625cfd8b1524; in.verdict: review/2-303/leaf.json; in.verdict_sha256: 79c7edbbd20a2e5635091a3e8f49e6aaa1b2879c40ee2d3c38258fc55981dfc9</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="3094" VPOS="2202" WIDTH="1502" HEIGHT="2393" ID="fig_2-303_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3094 2202 4596 2202 4596 4595 3094 4595"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3085" VPOS="4600" WIDTH="1495" HEIGHT="195" ID="fig_2-303_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3085 4600 4580 4600 4580 4795 3085 4795"/>
+          </Shape>
+          <TextLine ID="fig_2-303_002_l1" HPOS="3085" VPOS="4600" WIDTH="1495" HEIGHT="195">
+            <String CONTENT="Fig. 163 (??/????). Water-tight Basket. Northern"/>
+            <String CONTENT="Kamchatka. Height, 34 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-299.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: d2329ce1605d854a; in.verdict: review/2-299/leaf.json; in.verdict_sha256: ad9417c7206fc020b2f859fae6a873303155e9d619a5795e1dd7504e6ee3156c</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="2572" VPOS="1843" WIDTH="2111" HEIGHT="1354" ID="fig_2-299_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2572 1843 4683 1843 4683 3197 2572 3197"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2495" VPOS="3255" WIDTH="2180" HEIGHT="120" ID="fig_2-299_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2495 3255 4675 3255 4675 3375 2495 3375"/>
+          </Shape>
+          <TextLine ID="fig_2-299_002_l1" HPOS="2495" VPOS="3255" WIDTH="2180" HEIGHT="120">
+            <String CONTENT="Fig. 158 (70/????). Coiled Basket made of Willow-Roots. Width, 22 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1221" VPOS="3883" WIDTH="3443" HEIGHT="1835" ID="fig_2-299_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1221 3883 4664 3883 4664 5718 1221 5718"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1825" VPOS="5745" WIDTH="2220" HEIGHT="120" ID="fig_2-299_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1825 5745 4045 5745 4045 5865 1825 5865"/>
+          </Shape>
+          <TextLine ID="fig_2-299_004_l1" HPOS="1825" VPOS="5745" WIDTH="2220" HEIGHT="120">
+            <String CONTENT="Fig. 159 (70/????). Unfinished Bag of Nettle-Fibre. b, Detail of weaving."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

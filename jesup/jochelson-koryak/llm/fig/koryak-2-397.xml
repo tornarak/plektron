@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-397.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 0e87e083f0ccb670; in.verdict: review/2-397/leaf.json; in.verdict_sha256: 494e39e1a682dac3e2c2bc5f256790c29be718cd8304ef1bc1348cf8b7095761</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1237" VPOS="1429" WIDTH="3353" HEIGHT="4144" ID="fig_2-397_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1237 1429 4590 1429 4590 5573 1237 5573"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1240" VPOS="5605" WIDTH="3185" HEIGHT="860" ID="fig_2-397_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1240 5605 4425 5605 4425 6465 1240 6465"/>
+          </Shape>
+          <TextLine ID="fig_2-397_002_l1" HPOS="1240" VPOS="5605" WIDTH="3185" HEIGHT="860">
+            <String CONTENT="Fig. 251. Koryak Map."/>
+            <String CONTENT="1. Itkana Cape."/>
+            <String CONTENT="2. Paren River."/>
+            <String CONTENT="3. Paren (Poitın) Village."/>
+            <String CONTENT="4. Kuel Village."/>
+            <String CONTENT="5. Kuel River."/>
+            <String CONTENT="6. Tılqai River."/>
+            <String CONTENT="7. Tılqai winter settlement."/>
+            <String CONTENT="8. Mikino River."/>
+            <String CONTENT="9. Mikino Village."/>
+            <String CONTENT="10. Shestokova Village."/>
+            <String CONTENT="11. Shestokova or Egaˊč River."/>
+            <String CONTENT="12. Yagach Village."/>
+            <String CONTENT="13. Yarnochek Village."/>
+            <String CONTENT="14. Levatı Village."/>
+            <String CONTENT="15. Kamenskoye Village."/>
+            <String CONTENT="16. Penshina River."/>
+            <String CONTENT="17. Oklan River."/>
+            <String CONTENT="18. Talovka River."/>
+            <String CONTENT="19. Talovka Village."/>
+            <String CONTENT="20. Maˊmeč Village."/>
+            <String CONTENT="21. Maˊmeč Cape."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

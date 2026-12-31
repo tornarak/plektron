@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-357.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 95f0380dba02d956; in.verdict: review/2-357/leaf.json; in.verdict_sha256: 7471b7d140a01397cf0a44df35374c38ffd226f08cd23ef7be6c8730aca730ee</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1378" VPOS="3289" WIDTH="3146" HEIGHT="932" ID="fig_2-357_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1378 3289 4524 3289 4524 4221 1378 4221"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1730" VPOS="4245" WIDTH="2435" HEIGHT="130" ID="fig_2-357_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1730 4245 4165 4245 4165 4375 1730 4375"/>
+          </Shape>
+          <TextLine ID="fig_2-357_002_l1" HPOS="1730" VPOS="4245" WIDTH="2435" HEIGHT="130">
+            <String CONTENT="Fig. 208 (70/?599). Part of Border of Woman’s Dancing-Dress. Width, 17.5 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1167" VPOS="4993" WIDTH="3578" HEIGHT="814" ID="fig_2-357_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1167 4993 4745 4993 4745 5807 1167 5807"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1825" VPOS="5865" WIDTH="2250" HEIGHT="120" ID="fig_2-357_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1825 5865 4075 5865 4075 5985 1825 5985"/>
+          </Shape>
+          <TextLine ID="fig_2-357_004_l1" HPOS="1825" VPOS="5865" WIDTH="2250" HEIGHT="120">
+            <String CONTENT="Fig. 209 (??/????). Part of Border of Funeral Dress made of Skin Mosaic."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

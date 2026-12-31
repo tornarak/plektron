@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-079.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 4871b4822e67aea7; in.verdict: review/1-079/leaf.json; in.verdict_sha256: 27b85dc3dbda89db8f255ecaac6aaacb9fbc8325dc888d53c133c6a2f7ad45ff</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1207" VPOS="3016" WIDTH="3515" HEIGHT="1807" ID="fig_1-079_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1207 3016 4722 3016 4722 4823 1207 4823"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1710" VPOS="4835" WIDTH="2540" HEIGHT="135" ID="fig_1-079_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1710 4835 4250 4835 4250 4970 1710 4970"/>
+          </Shape>
+          <TextLine ID="fig_1-079_002_l1" HPOS="1710" VPOS="4835" WIDTH="2540" HEIGHT="135">
+            <String CONTENT="Fig. 19 (??/????). Koryak Drum. a, Outer Side; b, Inner Side and Drum-Stick."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

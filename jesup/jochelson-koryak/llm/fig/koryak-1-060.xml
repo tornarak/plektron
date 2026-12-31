@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-060.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: ad653fb0b44b13e7; in.verdict: review/1-060/leaf.json; in.verdict_sha256: 3d0c95272f925eee84810a51a892949558f78c8e14a3429980430d1d61b09f75</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1471" VPOS="2949" WIDTH="2107" HEIGHT="2169" ID="fig_1-060_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1471 2949 3578 2949 3578 5118 1471 5118"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1375" VPOS="5125" WIDTH="2195" HEIGHT="343" ID="fig_1-060_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1375 5125 3570 5125 3570 5468 1375 5468"/>
+          </Shape>
+          <TextLine ID="fig_1-060_002_l1" HPOS="1375" VPOS="5125" WIDTH="2195" HEIGHT="343">
+            <String CONTENT="Fig. 10. Guardians of the Skin Boat. a (??/????), Forked Alder-Twigs"/>
+            <String CONTENT="representing Guardians in Human Shape (length, 23 cm.); b (??/????),"/>
+            <String CONTENT="Attachment to the Prow, representing the Manager of the Boat (length,"/>
+            <String CONTENT="20 cm.)."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

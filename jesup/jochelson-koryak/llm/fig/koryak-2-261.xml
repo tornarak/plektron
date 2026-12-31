@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-261.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 877a5af2837eaee1; in.verdict: review/2-261/leaf.json; in.verdict_sha256: 3ea461c2fdf8de92f3dbf64cba848dcbd31327090e24dc7fdff0afa26a917b7e</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1066" VPOS="1203" WIDTH="3796" HEIGHT="2379" ID="fig_2-261_001" TAGREFS="BT1" ROTATION="90">
+          <Shape>
+            <Polygon POINTS="1066 1203 4862 1203 4862 3582 1066 3582"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="4920" VPOS="1980" WIDTH="130" HEIGHT="870" ID="fig_2-261_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="4920 1980 5050 1980 5050 2850 4920 2850"/>
+          </Shape>
+          <TextLine ID="fig_2-261_002_l1" HPOS="4920" VPOS="1980" WIDTH="130" HEIGHT="870">
+            <String CONTENT="Fig. 2. Koryak Girl."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1035" VPOS="3859" WIDTH="3842" HEIGHT="2747" ID="fig_2-261_003" TAGREFS="BT1" ROTATION="90">
+          <Shape>
+            <Polygon POINTS="1035 3859 4877 3859 4877 6606 1035 6606"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="4945" VPOS="4840" WIDTH="125" HEIGHT="845" ID="fig_2-261_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="4945 4840 5070 4840 5070 5685 4945 5685"/>
+          </Shape>
+          <TextLine ID="fig_2-261_004_l1" HPOS="4945" VPOS="4840" WIDTH="125" HEIGHT="845">
+            <String CONTENT="Fig. 1. Koryak Boy."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

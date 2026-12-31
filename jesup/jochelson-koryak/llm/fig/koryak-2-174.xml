@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-174.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: adefcf0b30709c18; in.verdict: review/2-174/leaf.json; in.verdict_sha256: a13e8e6168f20107722a0126e379734bda199096ad0010121c418a6f766575c7</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1269" VPOS="2722" WIDTH="1439" HEIGHT="2749" ID="fig_2-174_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1269 2722 2708 2722 2708 5471 1269 5471"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1298" VPOS="5470" WIDTH="1390" HEIGHT="412" ID="fig_2-174_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1298 5470 2688 5470 2688 5882 1298 5882"/>
+          </Shape>
+          <TextLine ID="fig_2-174_002_l1" HPOS="1298" VPOS="5470" WIDTH="1390" HEIGHT="412">
+            <String CONTENT="Fig. 70 (??/????). Outer End of Salmon-Net,"/>
+            <String CONTENT="with Swimmer and Sinker. Height of"/>
+            <String CONTENT="net, 180 cm.; diameter of sinker,"/>
+            <String CONTENT="14 cm.; length of swimmer,"/>
+            <String CONTENT="16.5 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

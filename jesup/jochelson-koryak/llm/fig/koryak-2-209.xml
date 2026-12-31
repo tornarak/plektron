@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-209.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 88483dbf9d04bf18; in.verdict: review/2-209/leaf.json; in.verdict_sha256: 50e7d1b9065ed65232757b0964563599de9f992be3a144dceb2ce4f79efedea6</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1038" VPOS="967" WIDTH="3794" HEIGHT="2714" ID="fig_2-209_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1038 967 4832 967 4832 3681 1038 3681"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2420" VPOS="3750" WIDTH="1065" HEIGHT="115" ID="fig_2-209_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2420 3750 3485 3750 3485 3865 2420 3865"/>
+          </Shape>
+          <TextLine ID="fig_2-209_002_l1" HPOS="2420" VPOS="3750" WIDTH="1065" HEIGHT="115">
+            <String CONTENT="Fig. 1. Koryak Warriors."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1053" VPOS="4104" WIDTH="3783" HEIGHT="2715" ID="fig_2-209_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1053 4104 4836 4104 4836 6819 1053 6819"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1905" VPOS="6890" WIDTH="2110" HEIGHT="125" ID="fig_2-209_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1905 6890 4015 6890 4015 7015 1905 7015"/>
+          </Shape>
+          <TextLine ID="fig_2-209_004_l1" HPOS="1905" VPOS="6890" WIDTH="2110" HEIGHT="125">
+            <String CONTENT="Fig. 2. Atykino Bay with Remains of Fortifications."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

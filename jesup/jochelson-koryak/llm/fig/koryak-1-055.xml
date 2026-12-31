@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-055.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness leaf accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness leaf accept; label: a model's verdict applied; version: 2; in.boxes_sha256: 226f8bc2b4194274; in.verdict: review/1-055/leaf.json; in.verdict_sha256: f62667e83ef124b4bbbd4a3b7f6725585c74b79e9966223afb5b63782e325914</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="3780" VPOS="2720" WIDTH="480" HEIGHT="625" ID="fig_1-055_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3780 2720 4260 2720 4260 3345 3780 3345"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2390" VPOS="3345" WIDTH="2135" HEIGHT="1820" ID="fig_1-055_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2390 3345 4525 3345 4525 5165 2390 5165"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2350" VPOS="5190" WIDTH="2100" HEIGHT="190" ID="fig_1-055_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2350 5190 4450 5190 4450 5380 2350 5380"/>
+          </Shape>
+          <TextLine ID="fig_1-055_003_l1" HPOS="2350" VPOS="5190" WIDTH="2100" HEIGHT="190">
+            <String CONTENT="Fig. 4. Guardian of the Village Big-Itkana, with Sacrificed Dog."/>
+            <String CONTENT="(From a photograph.)"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>
