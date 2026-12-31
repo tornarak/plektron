@@ -225,6 +225,19 @@ def test_front_matter_begins_where_the_editor_or_the_contents_says():
         ("foreword", "Foreword"), ("front.intro", "INTRO.")]
 
 
+def test_a_part_the_editor_calls_otherwise_than_its_page_has_both():
+    """The lists of the map's names are headed EXPLANATORY NOTE, which says nothing of what
+    they are; the editor lists them as Place Names."""
+    names = {"id": "place-names", "title": "Place Names", "called": True}
+    page = '<pb xml:id="leaf-1-359"/><p><label type="heading">{}</label></p><p>b</p>'
+    page += '<milestone unit="chapter" n="chI"/><p>c</p>'
+    front, _ = _divided_from(page.format("EXPLANATORY NOTE."), {"leaf-1-359": names})
+    assert [(h.get("type"), _said(h)) for h in front[0].findall("t:head", NS)] == [
+        ("supplied", "Place Names"), (None, "EXPLANATORY NOTE.")]
+    front, _ = _divided_from(page.format("PLACE NAMES."), {"leaf-1-359": names})
+    assert [_said(h) for h in front[0].findall("t:head", NS)] == ["PLACE NAMES."]
+
+
 def test_a_text_that_opens_no_heading_is_all_body():
     front, body = _divided("<p>a</p>")
     assert not len(front) and _said(body) == "a"

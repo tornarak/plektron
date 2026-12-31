@@ -14,3 +14,4 @@
 {"action": "zoom", "zoom": 2, "only": "9@25", "images": 1, "reason": "Н or Ӈ in Нарђынен"}
 {"action": "zoom", "zoom": 2, "only": "8@45", "images": 1, "reason": "разбѣжалси spelling"}
 {"action": "zoom", "zoom": 2, "only": "10@62", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[10, 2716, 1902, 3996, 2102]], "reason": "н or ӈ"}
+{"action": "zoom", "zoom": 2, "only": "3@20,9@25,10@60", "images": 3, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[3, 1372, 1021, 2652, 1221], [9, 1425, 1755, 2705, 1955], [10, 2637, 1902, 3917, 2102]], "reason": "Н or Ӈ"}

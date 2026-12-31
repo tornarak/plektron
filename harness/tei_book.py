@@ -380,7 +380,8 @@ def divide(items: list, toc: list[dict], level: int, lang: str = "en",
 
     **A heading is said once.** The page's own lines are the `<head>` where it sets one;
     one run into its paragraph stays there as `<label>`; a page that prints neither gets
-    the Contents' title, marked `SUPPLIED`.
+    the Contents' title, marked `SUPPLIED`. So does a part the editor `called` something
+    its page does not say, over the page's own heading.
     """
     by_id = {e["id"]: e for e in toc if e.get("id")}
     parents = chapters.parents(toc)
@@ -409,7 +410,9 @@ def divide(items: list, toc: list[dict], level: int, lang: str = "en",
                     by_id.setdefault(e["id"], e)
                     lines, run_in = _as_heads(items, i + 1)
                     into = body if len(body) else front
-                    here = loose = open_div(e["id"], into, not (lines or run_in))
+                    here = loose = open_div(e["id"], into, not (lines or run_in) or (
+                        "called" in e and _letters(e["title"]) not in {
+                            _letters(_reads(p)) for p in lines}))
                     if into is front:
                         loose.set("type", "introduction")
                     stack.clear()
@@ -988,6 +991,10 @@ def records(named: dict[str, str], root: Path, store: dict, site: str,
 _RANKS = ("#llm", "#mz", "#gt", "#ed")
 
 
+def _letters(title: str) -> str:
+    return "".join(c for c in title.casefold() if c.isalpha())
+
+
 def _reads(el) -> str:
     """A span's word as the edition reads it, single-spaced, a misprint's `<sic>` left out."""
     return _nfd(" ".join(reads(el).split()))
@@ -1279,7 +1286,7 @@ def _contents(toc: list[dict], title: str, lang: str, ids: set[str], marks: dict
                 box = _make("list")
                 into.append(box)
             into = box
-        item = _make("item")
+        item = _make("item", n=str(e.get("page_start") or ""))
         if e.get("id") in ids:
             item.append(_make("ref", _title(e, lang), target=f"#{e['id']}"))
         else:
@@ -1573,7 +1580,7 @@ def _front_parts(root: Path, toc: list[dict], leaves: list[Leaf]) -> dict[str, d
         if r["refs"][0] not in text:
             continue
         out[targets.leaf_id(r["refs"][0])] = (
-            by_id.get(r["toc_id"]) or {"id": r["id"], "title": r["title"]})
+            by_id.get(r["toc_id"]) or {"id": r["id"], "title": r["title"], "called": True})
     return out
 
 

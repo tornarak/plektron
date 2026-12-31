@@ -757,3 +757,64 @@ def test_a_map_is_not_counted_among_the_pictures_described(picture):
     opf = _xml(_build(picture, doc), "package.opf")
     assert opf.xpath("//*[@property='schema:accessibilitySummary']/text()") == [
         "Every picture has alternative text, checked by the editor."]
+
+
+# --- the Contents, as the website has them --------------------------------------------------
+
+def _outlined():
+    """A book in two parts, whose printed Contents leave out the list bound in the first."""
+    doc = _book(SECTION)
+    body = doc.find(f"{{{TEI_NS}}}text/{{{TEI_NS}}}body")
+    for xml in (
+            '<div type="section" xml:id="place-names"><pb xml:id="leaf-1-359"/>'
+            '<head type="supplied">Place Names</head><head>EXPLANATORY NOTE.</head><p>Names.</p></div>',
+            '<div type="chapter" n="II" xml:id="chII"><pb n="277" xml:id="leaf-2-012"/>'
+            "<head>II. Of beliefs</head><p>They.</p></div>"):
+        el = etree.fromstring(xml.replace(" ", f' xmlns="{TEI_NS}" ', 1))
+        body.append(el)
+    lst = doc.find(f".//{{{TEI_NS}}}div[@type='contents']/{{{TEI_NS}}}list")
+    lst.append(etree.fromstring(f'<item xmlns="{TEI_NS}"><ref target="#chII">II. Of beliefs</ref></item>'))
+    return doc
+
+
+def test_the_contents_have_the_parts_the_pages_and_what_the_printed_list_leaves_out(picture):
+    page = _xml(_build(picture, _outlined()), "contents.xhtml")
+    rows = [_said(li) for li in _all(page, "//h:section/h:ul/h:li")]
+    assert rows[:5] == ["Part 1", "I. Of names 16Of the people 16", "Place Names", "Part 2",
+                        "II. Of beliefs 277"]
+    link, = _all(page, "//h:a[.='Place Names']")
+    assert link.get("href") == "place-names.xhtml#place-names"
+
+
+def test_the_contents_end_on_what_the_edition_adds(picture):
+    page = _xml(_build(picture, _outlined()), "contents.xhtml")
+    rows = [_said(li) for li in _all(page, "//h:section/h:ul/h:li")]
+    assert rows[5:] == ["In this edition", "Notices and supplements", "Encyclopedia", "Lexicon"]
+    for a in _all(page, "//h:section/h:ul/h:li[position() > 6]//h:a"):
+        assert a.get("href").partition("#")[0].endswith(".xhtml")
+        assert a.get("class") == "xref"             # and not an address outside the book
+
+
+def test_the_page_the_printed_contents_give_goes_before_the_leafs_own(picture):
+    """The first page of a chapter prints no number, and the Contents give it one."""
+    doc = _outlined()
+    ref, = (r for r in doc.iter(f"{{{TEI_NS}}}ref") if r.get("target") == "#chII")
+    ref.getparent().set("n", "276")
+    assert "II. Of beliefs 276" in _said(_xml(_build(picture, doc), "contents.xhtml"))
+
+
+def test_a_printed_heading_stands_under_the_one_the_edition_gives(picture):
+    page = _xml(_build(picture, _outlined()), "place-names.xhtml")
+    assert [(h.tag.rpartition("}")[2], _said(h)) for h in _all(page, "//h:h1 | //h:h2")] == [
+        ("h1", "Place Names"), ("h2", "EXPLANATORY NOTE.")]
+
+
+def test_a_book_in_one_part_has_no_part_heading(picture):
+    page = _xml(_build(picture), "contents.xhtml")
+    assert "Part 1" not in _said(page)
+
+
+def test_the_menu_calls_a_list_what_the_edition_does(picture):
+    nav = _xml(_build(picture, _outlined()), "nav.xhtml")
+    toc, = _all(nav, "//h:nav[@epub:type='toc']")
+    assert "Place Names" in _said(toc) and "EXPLANATORY" not in _said(toc)

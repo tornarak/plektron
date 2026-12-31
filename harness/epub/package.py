@@ -24,7 +24,7 @@ from lxml import etree
 
 from .. import langs
 from ..ns import TEI_NS, XML_ID, XML_LANG
-from . import back, xhtml
+from . import back, contents, xhtml
 from .xhtml import Part, plain
 
 _T = f"{{{TEI_NS}}}"
@@ -210,7 +210,7 @@ def _tongue(places: xhtml.Places) -> str:
     return "" if places.lang == "en" else f' lang="{places.lang}" xml:lang="{places.lang}"'
 
 
-def _nested(contents, places: xhtml.Places) -> dict[str, tuple[str, str]]:
+def _nested(printed, places: xhtml.Places) -> dict[str, tuple[str, str]]:
     """`{a part's id: (the Contents' name for it, what it nests under it)}`, the second as
     a nav list."""
     tongue = _tongue(places)
@@ -227,18 +227,17 @@ def _nested(contents, places: xhtml.Places) -> dict[str, tuple[str, str]]:
             if target or under:           # a heading with nothing to open or to hold is none
                 out += f"<li>{link}{f'<ol>{under}</ol>' if under else ''}</li>"
         return out
-    if contents is None:
+    if printed is None:
         return {}
     return {ref.get("target")[1:]: (
                 " ".join(plain(ref).split()),
                 rows(sub) if (sub := item.find(_T + "list")) is not None else "")
-            for item in contents.el.iterfind(f"{_T}list/{_T}item")
+            for item in printed.el.iterfind(f"{_T}list/{_T}item")
             if (ref := item.find(_T + "ref")) is not None and ref.get("target")}
 
 
 #: The entry of the contents that files of a kind stand under.
-_GROUPS = {"notice": "Notices and supplements", "supplement": "Notices and supplements",
-           "entities": "Encyclopedia", "lexicon": "Lexicon"}
+_GROUPS = contents.ADDED
 
 
 def _nav(parts: list[Part], places: xhtml.Places, title: str) -> bytes:
@@ -447,6 +446,7 @@ def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, mod
                        numbers=next(doc.iter(_T + "num"), None) is not None)]
     for p in parts:
         p.lang = "" if id(p) in own else "en"
+    contents.complete(parts, doc)
     places = xhtml.Places(parts, doc)
     files = {p.name: etree.tostring(xhtml.render(p, places), encoding="utf-8",
                                     xml_declaration=True, doctype="<!DOCTYPE html>")

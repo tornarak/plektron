@@ -181,6 +181,7 @@ class Places:
         self.names = leaf_names(doc)
         self.marks: dict[str, list[str]] = {}
         self._file: dict[str, str] = {}
+        self.files = {part.name for part in parts}
         #: What a link to an entry is classed: by the kind of thing, or as a word.
         self.classes: dict[str, str] = {}
         for part in parts:
@@ -419,7 +420,8 @@ def _ref(page: Page, el) -> str:
         return page.link(el, target, "noteref",
                          more=' epub:type="noteref" role="doc-noteref"')
     entry = page.places.classes.get(target.removeprefix("#"))
-    return page.link(el, target, entry or ("xref" if target.startswith("#") else "ext"))
+    return page.link(el, target, entry or (
+        "xref" if target.startswith("#") or target in page.places.files else "ext"))
 
 
 def _hi(page: Page, el) -> str:
@@ -456,6 +458,8 @@ def _seg(page: Page, el) -> str:
     block's translation."""
     if is_translation(el):
         return _translation(page, el)
+    if el.get("type") == "page-no":                 # `contents.complete`'s
+        return f'<span class="page-no">{page.inline(el)}</span>'
     other = page.swaps.get(el.get(XML_ID) or "")
     if other is None:
         return page.inline(el)
@@ -509,7 +513,9 @@ def _div(page: Page, el) -> str:
 
 
 def _head(page: Page, el) -> str:
-    return page.holding(f"h{page.level(el)}", el, attrs(el))
+    # The page's own heading, under the one the edition gives the part.
+    under = any(h.get("type") == "supplied" for h in el.itersiblings(_T + "head", preceding=True))
+    return page.holding(f"h{min(page.level(el) + under, 6)}", el, attrs(el))
 
 
 def _only_label(p):
@@ -645,7 +651,7 @@ def _list(page: Page, el) -> str:
             if name == "item" and el.get("type") == "authorities" and k.get("corresp"):
                 more = " " + page.link(etree.Element("x"), k.get("corresp"), "made",
                                        "Full title, and where it is cited")
-            cls = "label" if name == "label" else ""
+            cls = "label" if name == "label" else k.get("type") or ""
             items.append([attrs(k, cls), lead + page.inline(k) + more])
             lead = ""
         else:

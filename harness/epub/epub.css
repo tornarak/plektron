@@ -75,6 +75,9 @@ td.indent { padding-left: 1.8em; }
 ul.list { list-style: none; padding-left: 1em; margin: .8em 0; }
 ul.list ul.list { margin: 0; }
 ul.list li { margin: .25em 0; }
+ul.list li { clear: right; }
+ul.list li.part { font-weight: bold; margin: 1.2em 0 .4em; }
+.page-no { float: right; margin-left: 1em; }
 
 aside.note { font-size: .9em; margin: .5em 0; }
 section.misprints { margin-top: 1.5em; border-top: 1px solid; padding-top: .5em; }

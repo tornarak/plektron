@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "34@94", "images": 1, "reason": "check: ӓ̂́ттwєт"}
 {"action": "zoom", "zoom": 4, "only": "16@25", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "2@15,30@60", "images": 2, "reason": "Н or Ӈ in Нарђынен"}
+{"action": "zoom", "zoom": 2, "only": "2@20,2@75,30@80", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[2, 1118, 1396, 1788, 1575], [2, 2204, 1396, 3041, 1575], [30, 2674, 4960, 3658, 5148]], "reason": "Н or Ӈ"}
