@@ -271,10 +271,10 @@ def kept(ref: str, root: Path) -> list[dict]:
         for form, why in {**(rec.get("as_printed") or {}), **(rec.get("doubt") or {})}.items():
             at = place(i, text, form)
             second = (rec.get("second") or {}).get(at.split("@")[1])
+            read = _stressed(second["read"]) if second else ""
             out.append({"ref": norm_ref(ref), "line": i, "place": at, "form": form, "why": why,
-                        "second": second["read"] if second else "",
-                        "agrees": _same(_whole(text, form), second["read"], root)
-                        if second else None})
+                        "second": read,
+                        "agrees": _same(_whole(text, form), read, root) if second else None})
     return out
 
 
@@ -301,6 +301,11 @@ def raised(ref: str, root: Path) -> list[dict]:
     return out
 
 
+def _stressed(read: str) -> str:
+    """A prime typed after a letter is the stress mark: no picture tells one from the other."""
+    return re.sub("(?<=[^\\W\\d_])([\u0300-\u036f]*)\u2032", "\\1\u02ca", _nfd(read))
+
+
 def _as_seen(read: str, root: Path) -> str:
     if re.search(r"\{(?!\?)", read):
         raise ValueError("write what the picture shows: a `{key}` is a word the book has, "
@@ -308,7 +313,7 @@ def _as_seen(read: str, root: Path) -> str:
     kr = rules(root)            # a codepoint no file may hold is a slip of the hand, not a reading
     for slip in kr.tier1_traps.keys() & kr.lookalike_chars.keys():
         read = read.replace(slip, kr.tier1_traps[slip])
-    return _value(read, "text", root)[0]
+    return _value(_stressed(read), "text", root)[0]
 
 
 def record(ref: str, root: Path, at: str, read: str, by: str) -> None:

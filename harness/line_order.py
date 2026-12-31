@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Collection
 from pathlib import Path
 
 from lxml import etree
@@ -76,17 +77,19 @@ def new_line(block, rec: dict, text: str):
     return tl
 
 
-def lay_out(tree, recs: list[dict], texts: dict[str, str] | None = None) -> list[str]:
+def lay_out(tree, recs: list[dict], texts: dict[str, str] | None = None,
+            dropped: Collection[str] = ()) -> list[str]:
     """Set the tree's lines in `recs`' order, in place, and return the `@ID`s in it.
 
     A record whose line the tree lacks (one a fix added) becomes a line of
-    its own, and one a fix gave another box takes it. A line of the tree that no record names is refused, never dropped. `texts`
+    its own, and one a fix gave another box takes it. A line of the tree that no record names
+    is refused, never dropped, unless a fix took it off the page (`dropped`). `texts`
     sets `CONTENT` by `@ID`; a line it does not name keeps its own.
     """
     block, lines = _block(tree)
     by_id = {tl.get("ID"): tl for tl in lines}
     named = {r["line_id"] for r in recs}
-    left = [i for i in by_id if i not in named]
+    left = [i for i in by_id if i not in named and i not in dropped]
     if left:
         raise ValueError(f"lines {left[:6]} are in the file and not in the order")
     texts = texts or {}

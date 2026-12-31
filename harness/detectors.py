@@ -665,8 +665,9 @@ SUPERSCRIPT_DIGITS = {"¹": 1, "²": 2, "³": 3,
                       "⁷": 7, "⁸": 8, "⁹": 9}
 # A line opening with a bare digit then a space: a footnote whose marker was keyed ASCII,
 # or a wrapped body line beginning with a numeral (`1-053`, "2 houses)."). Report-only.
-# Numbered lists do not match: the book sets them as digit + period.
-ASCII_FOOTNOTE_OPENER = re.compile(r"^([1-9])\s+(?=\S)")
+# Numbered lists do not match: the book sets them as digit + period. Nor does a song's
+# number in *The Eskimo of Siberia*, `1 (a).`, `2 (a-c) Sung by …`.
+ASCII_FOOTNOTE_OPENER = re.compile(r"^([1-9])\s+(?!\([a-z](?:(?:, |-)[a-z])*\))(?=\S)")
 # The 1900 *Materials*' note opener: a full-size digit and paren, `1) В. Г. …`,
 # against a raised reference `¹)` in the text. Only a text whose rules turn on
 # `footnote_paren_opener` counts it as a marker.

@@ -20,7 +20,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import keying
+from . import fixes, keying
 from .atomic import tmp_for
 from .line_order import lay_out, rekey
 from .lines import alto_for_lines, missing_print, page_lines
@@ -211,8 +211,8 @@ def _lay(ref: str, root: Path, store: str, commit: bool, to: str = LLM_STORE,
     keys = old, [r["line_id"] for r in recs]
     rekey(ref, root, *keys)
     tree = etree.parse(str(src))
-    lay_out(tree, recs,
-            {r["line_id"]: texts[r["index"]] for r in recs})
+    lay_out(tree, recs, {r["line_id"]: texts[r["index"]] for r in recs},
+            {i for row, i in fixes.hits(ref, root) if row["op"] == "drop"})
     target = root / to / stem
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = tmp_for(target)

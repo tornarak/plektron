@@ -13,7 +13,7 @@ from harness import fixes
 from harness.accept import _lay
 from harness.cli import main
 from harness.fixes import settle
-from harness.line_order import move_line
+from harness.line_order import lay_out, move_line
 from harness.lines import page_lines
 from harness.ns import ALTO_NS
 
@@ -169,6 +169,26 @@ def test_an_unread_pages_fixes_go_into_the_text_with_it(root):
         (0, 100, 200, 1100, "read 0"), (1, 100, 300, 600, "read 1"),
         (2, 600, 300, 1100, "read 2"), (3, 100, 400, 1100, "read 3")]
     assert [r["line_id"] for r in lines(root)] == [r["line_id"] for r in lines(root, "llm/ocr")]
+
+
+def test_a_line_dropped_before_the_reading_is_left_out_of_the_text(root):
+    x0, y0, x1, y1 = BOXES[0]
+    machine(root, [(x0, y0, x0 + 400, y1), (x0 + 410, y0, x1, y1), *BOXES[1:]])
+    row = {"page": list(SIZE), "note": "a second box on a word of line 0"}
+    fixes.change(REF, root, AGENT, add={**row, "op": "drop", "line": [x0 + 410, y0, x1, y1]})
+    fixes.change(REF, root, AGENT, add={**row, "op": "box", "line": [x0, y0, x0 + 400, y1],
+                                        "to": [x0, y0, x1, y1]})
+    accept(root)
+    assert shape(root, "llm/ocr") == [
+        (0, 100, 200, 1100, "read 0"), (1, 100, 300, 1100, "read 1"),
+        (2, 100, 400, 1100, "read 2")]
+
+
+def test_a_line_lost_with_no_fix_to_drop_it_still_stops_the_page(root):
+    recs = lines(root)
+    tree = etree.parse(str(root / f"mz/ocr/chukchi-{REF}.xml"))
+    with pytest.raises(ValueError, match="not in the order"):
+        lay_out(tree, recs[1:], dropped={recs[2]["line_id"]})
 
 
 def test_an_accepted_page_is_split_with_its_words_and_stays_so(root):

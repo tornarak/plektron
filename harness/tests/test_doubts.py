@@ -58,8 +58,9 @@ def test_a_doubt_goes_to_the_second_reader_and_to_the_editor_only_where_they_dif
         "2", "letters", "doubtful", "a doubtfui line", "or doubtfui")
 
 
-def test_a_stress_typed_as_its_lookalike_is_no_second_reading(root):
-    second(root, 2, "doubtful", "a do\u00b4ubtful line")
+@pytest.mark.parametrize("typed", ["\u00b4", "\u2032"])
+def test_a_stress_typed_as_its_lookalike_is_no_second_reading(root, typed):
+    second(root, 2, "doubtful", f"a do{typed}ubtful line")
     row, = asked(REF, root)
     assert row["second"] == "a do\u02caubtful line"
 

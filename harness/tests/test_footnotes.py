@@ -75,6 +75,14 @@ def test_wrapped_body_line_beginning_with_a_numeral_is_not_flagged():
     assert footnote_report(["2 houses)."])["ascii_openers"] == []
 
 
+def test_a_song_s_number_is_not_a_footnote_opener():
+    """*The Eskimo of Siberia* numbers its songs `1 (a).` and credits them `2 (a-c) Sung
+    by …`, on pages with footnotes. A note that opens with a bare digit is still caught."""
+    rep = footnote_report(["II. — SONGS.¹", "1 (a).", "2 (a-c) Sung by Čeˊlhat, an Asiatic",
+                           "6 (a, b) Sung by Apˊs˙iˊñak, an Asiatic", "1 (For explanation, see p. 456.)"])
+    assert [o["line"] for o in rep["ascii_openers"]] == [4]
+
+
 def test_a_bare_digit_before_the_first_superscript_is_not_flagged():
     """The test is reading order, not position on the page: some pages are half
     footnotes."""
