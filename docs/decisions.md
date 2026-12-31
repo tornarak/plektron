@@ -2460,7 +2460,40 @@ What went wrong in the setting up, each of it silent:
 model's dated name; none of these was accepted into the text. The blind readers stay on
 another model than the reader, since two of one model share what they cannot see.
 
-The scripts are a prototype, outside git; a verb for a batch and one for settling the
-differences wait on a second book. That is *The Eskimo of Siberia*, whose glossed half has
-`ʻ` and `ᴜ`, which no recognizer here can write, so there the second reading has to be a
-reader's and not the draft.
+The scripts are a prototype, outside git (`scratch/dsh/`); a verb for a batch and one for
+settling the differences wait on a book worth them. *The Eskimo of Siberia* was tried and is
+not one (below).
+
+## It cannot see a letter the recognizer does not know (2026-12-31)
+
+*The Eskimo of Siberia* prints *The Chukchee*'s letters and ten more. The recognizer trained on
+*The Chukchee* has no `ʻ` and no `ᴜ`, and wrote every `ï` as `i`. DeepSeek read four glossed
+pages twice from its drafts. The 38 Eskimo lines were scored against a model's reading of
+enlarged strips, and not the editor's:
+
+| | draft | first reading | second reading |
+|---|---|---|---|
+| words wrong, of 273 | 65 | 89 | 41 |
+| `ʻ` found, of 38 | 0 | 34 | 36 |
+| `ᴜ` found, of 6 | 0 | 6 | 0 |
+| `u` made `ᴜ` | 0 | 97 | 26 |
+| `ï` found, of 5 | 0 | 0 | 0 |
+
+The first reading had a false description of `ᴜ` from this side, and followed it. The second
+had a true one and the book's own printed key as a picture, and still guessed.
+
+**So the letters were asked about alone**: each word with a `u` cut out, three times its size,
+under a printed `u` and `ᴜ`. Of the 111 letters DeepSeek answered for before it was stopped, 60
+were right. Sonnet had 87 of 87, all six `ᴜ` among them, and declined three pictures that had
+been cut wrongly. On *The Chukchee* the recognizer had supplied the letters, which is why the
+want of sight had shown only on `3-135`.
+
+- **A cheap reader is for a book whose letters the recognizer already writes.** Before a batch,
+  cut out twenty of a new letter beside its lookalike and ask.
+- **Found where it was told to look is not seen.** `ʻ` came out right where the list of places
+  named it, and the places it missed in the first reading were ones the list had not.
+- **Two readers given one false rule are one witness.** The description of `ᴜ` would have gone to
+  the second reader as well. A few pages looked at on the scan is what caught it.
+- **A page's groundwork put in the first message saved nothing.** On `1-039` and `1-147` of *The
+  Chukchee*, three readings each way, it cost 35% and 84% more: the reader thought through the
+  whole page before its first look, and zoomed as often after. No gain in the text was seen.

@@ -60,6 +60,15 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   band. Nine pages were reviewed again by agents told nothing of the first
   review, and none came out different.
 
+- **Drafts made again**, 2026-12-30, with the recognizer trained on *The Chukchee*; every line
+  is where it was. It is close to right in the English and most of the Eskimo. It cannot write
+  `ʻ` or `ᴜ`, writes `ï` as `i`, and drops dots under `ṛ`.
+- **Reading**: a trial by a cheaper model on five pages was thrown away (`docs/decisions.md`, "It
+  cannot see a letter the recognizer does not know"). Claude reads this book, by `page-reader`;
+  no page is read yet. `config/reading.md` has the editor's rulings for readers, and
+  `config/places.json` what the drafts get wrong. After the reading: list the words with two
+  stress marks, and the long ones with none (the editor).
+
 ## Waiting on the editor
 
 - The bibliography in `tei/corpus-header.xml` is a model's reading of 1-005, 1-009 and 1-011.
