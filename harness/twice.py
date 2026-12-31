@@ -11,6 +11,10 @@ many is the book's (`read_twice` in its manifest).
 **The second reader works in a copy of the book** (`lay`): links to everything the book
 has, but for the pages drawn, whose readings, text and rulings are left out. Every command
 takes a root and works there as it does here.
+
+**A third reading** is asked for, never drawn: every page read twice, in the same kind of
+copy. It is set beside the text as the editor left it, and not beside the first reading, so
+what the second round settled is not asked again.
 """
 from __future__ import annotations
 
@@ -28,7 +32,9 @@ from .refs import norm_ref
 
 #: Under `review/PP-NNN/`: the second reading, a proposal like the first.
 SECOND = "second.json"
-#: At the copy's top: the pages it was laid out for, each with a digest of its first reading.
+#: Each later reading by its number.
+NTH = {2: SECOND, 3: "third.json"}
+#: At the copy's top: which reading it is for, and its pages, each with a digest of its first.
 PAGES = "pages.json"
 #: What of a drawn page's `review/` directory is no part of its reading.
 _BEFORE = ("leaf.json", "leaf_second.json", "leaf_answers.json", "zones.json",
@@ -36,15 +42,18 @@ _BEFORE = ("leaf.json", "leaf_second.json", "leaf_answers.json", "zones.json",
            "lines.json")
 
 
-def drawn(root: Path) -> list[str]:
-    """The pages to be read twice, of those a reading is the text of."""
+def drawn(root: Path, nth: int = 2) -> list[str]:
+    """The pages to be read twice, of those a reading is the text of; or, for a third
+    reading, those of them read twice."""
     share, held = read_twice(root), set(all_refs(root, GT_STORE))
-    return [r for r in all_refs(root, LLM_STORE)
-            if r not in held and draw(r, "read twice", root) < share]
+    pages = [r for r in all_refs(root, LLM_STORE) if r not in held]
+    if nth > 2:
+        return [r for r in pages if nth_path(r, root, nth - 1).exists()]
+    return [r for r in pages if draw(r, "read twice", root) < share]
 
 
-def second_path(ref: str, root: Path) -> Path:
-    return review_dir(ref, root) / SECOND
+def nth_path(ref: str, root: Path, nth: int = 2) -> Path:
+    return review_dir(ref, root) / NTH[nth]
 
 
 def copy_of(root: Path, what: str = "pages") -> Path:
@@ -79,7 +88,7 @@ def link(src: Path, dst: Path, skip=lambda name: False) -> None:
             (dst / p.name).symlink_to(p.resolve())
 
 
-def lay(refs: list[str], root: Path) -> Path:
+def lay(refs: list[str], root: Path, nth: int = 2) -> Path:
     """Lay out the copy for these pages, and return its root. What the first reading of
     them left anywhere is not in it."""
     from . import rulings_db as db
@@ -89,44 +98,50 @@ def lay(refs: list[str], root: Path) -> Path:
         raise ValueError(f"{top} is laid out already")
     if ws:
         link(ws, top, lambda n: n in (root.resolve().name, db.DIR))
-    link(root, copy, lambda n: n in ("review", "llm", "mz", db.DIR))
+    link(root, copy, lambda n: n in ("review", "llm", "mz", "tei", db.DIR))
     # The names of the book's words, gathered from its text: the copy's text is another.
     link(root / "mz", copy / "mz", lambda n: n.endswith(".json"))
     link(root / "llm", copy / "llm", lambda n: n == "ocr")
     hidden = {f"{stem_for(r, root)}.xml" for r in out}
     link(root / LLM_STORE, copy / LLM_STORE, hidden.__contains__)
+    link(root / "tei", copy / "tei", hidden.__contains__)
     link(root / "review", copy / "review", lambda n: n in out or n.startswith("_"))
     for r in refs:
         link(review_dir(r, root), review_dir(r, copy), lambda n: n not in _BEFORE)
     if db.exists(root):
         db.copy_without(root, copy, out)
-    (copy / PAGES).write_text(json.dumps({r: _digest(r, root) for r in refs}, indent=1),
-                              encoding="utf-8")
+    (copy / PAGES).write_text(json.dumps(
+        {"nth": nth, "pages": {r: _digest(r, root) for r in refs}}, indent=1), encoding="utf-8")
     return copy
 
 
-def laid(root: Path) -> list[str]:
-    """The pages the copy was laid out for, if there is one."""
+def _laid(root: Path) -> dict:
     p = copy_of(root) / PAGES
-    return sorted(json.loads(p.read_text(encoding="utf-8"))) if p.exists() else []
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"nth": 0, "pages": {}}
+
+
+def laid(root: Path, nth: int = 2) -> list[str]:
+    """The pages the copy was laid out for, if there is one for this reading."""
+    have = _laid(root)
+    return sorted(have["pages"]) if have["nth"] == nth else []
 
 
 def take(root: Path, store: str = "mz/ocr") -> list[dict]:
-    """Bring each finished second reading home: `{ref, state, why}`, `state` `read twice`
-    or `being read`. The copy goes once every page of it is in."""
+    """Bring each finished reading home, whichever the copy is for: `{ref, state, why}`,
+    `state` `read twice` or `being read`. The copy goes once every page of it is in."""
     from .accept import accept
-    copy, out = copy_of(root), []
-    for ref in laid(root):
-        why = ""
-        if not second_path(ref, root).exists():
-            if json.loads((copy / PAGES).read_text())[ref] != _digest(ref, root):
+    copy, have, out = copy_of(root), _laid(root), []
+    for ref in sorted(have["pages"]):
+        why, home = "", nth_path(ref, root, have["nth"])
+        if not home.exists():
+            if have["pages"][ref] != _digest(ref, root):
                 raise ValueError(
                     f"{ref}: its first reading has changed since the copy was laid out, so the "
-                    f"two may not be two readings. If a second reader wrote to {root} and "
+                    f"two may not be two readings. If a later reader wrote to {root} and "
                     f"not to {copy}, put review/{ref}/proposal.json back from git")
             try:
                 accept(ref, copy, store)
-                shutil.copyfile(proposal_path(ref, copy), second_path(ref, root))
+                shutil.copyfile(proposal_path(ref, copy), home)
             except ValueError as e:
                 why = str(e)
         out.append({"ref": ref, "state": "being read" if why else "read twice", "why": why})
@@ -138,12 +153,22 @@ def take(root: Path, store: str = "mz/ocr") -> list[dict]:
     return out
 
 
-def differ(ref: str, root: Path) -> list[dict]:
+def _said(ref: str, root: Path) -> dict[int, str]:
+    """The editor's answers on the page, by line."""
+    from .review import load_decisions
+    return {i: unicodedata.normalize("NFD", v["text"])
+            for i, v in load_decisions(ref, root).items()}
+
+
+def differ(ref: str, root: Path, nth: int = 2) -> list[dict]:
     """The lines two readers read differently: `{line, first, second, to}`, the words that
-    differ and the second's whole line. Nothing for a page read once."""
-    if not second_path(ref, root).exists():
+    differ and the later one's whole line. Nothing for a page not read again. A third
+    reading's `first` is the text with the editor's answers in it."""
+    if not nth_path(ref, root, nth).exists():
         return []
-    a, b = _texts(proposal_path(ref, root)), _texts(second_path(ref, root))
+    a, b = _texts(proposal_path(ref, root)), _texts(nth_path(ref, root, nth))
+    if nth > 2:
+        a |= _said(ref, root)
     out = []
     for i in sorted({*a, *b}):
         x, y = a.get(i, "").split(), b.get(i, "").split()
@@ -163,14 +188,11 @@ def _wrong(said: str, truth: str) -> int:
         None, said, truth, autojunk=False).get_opcodes() if tag != "equal")
 
 
-def measure(ref: str, root: Path) -> dict:
-    """One page read twice: its lines and letters, how many lines `differ`, how many of
+def measure(ref: str, root: Path, nth: int = 2) -> dict:
+    """One page read again: its lines and letters, how many lines `differ`, how many of
     those are still `open`, and what the editor's answers found wrong in the first reading."""
-    from .review import load_decisions
-    first = _texts(proposal_path(ref, root))
-    said = {i: unicodedata.normalize("NFD", v["text"])
-            for i, v in load_decisions(ref, root).items()}
-    apart = {d["line"] for d in differ(ref, root)}
+    first, said = _texts(proposal_path(ref, root)), _said(ref, root)
+    apart = {d["line"] for d in differ(ref, root, nth)}
     wrong = {i: _wrong(first.get(i, ""), t) for i, t in said.items() if t != first.get(i, "")}
     return {"ref": norm_ref(ref), "lines": sum(1 for t in first.values() if t),
             "letters": sum(map(len, first.values())), "differ": len(apart),

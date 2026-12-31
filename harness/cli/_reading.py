@@ -566,6 +566,8 @@ def register(cli):
         "none is outstanding, lay out a copy of the book for the pages still to be read, "
         "with nothing of their first reading in it, and print the prompt to send. Report "
         "otherwise")
+    opt(p, "--third", is_flag=True, help="the same for a third reading, of every page read "
+        "twice, set beside the text as the editor's answers left it")
 
     p = refs_arg(add("doubts", help="what is still asked of the editor: `letters`, where a "
                 "second reader told nothing read a word otherwise; `read twice`, a line "
@@ -962,17 +964,18 @@ def run_accept(a) -> int:
 def run_twice(a) -> int:
     from ..dispatch import Unready, queue_refs, reading_track
     from ..readings import wilson
-    from ..twice import drawn, laid, lay, measure, second_path, take
+    from ..twice import drawn, laid, lay, measure, nth_path, take
+    nth = 3 if a.third else 2
     if a.commit:
-        with progress("bringing the second readings in"):
+        with progress("bringing the readings in"):
             held = {r["ref"]: r for r in take(a.root, _store_dir(a))}
     else:
-        held = {r: {"state": "being read", "why": ""} for r in laid(a.root)}
-    pages, rows = drawn(a.root), []
-    done = [r for r in pages if second_path(r, a.root).exists()]
-    got = {r: measure(r, a.root) for r in done}
+        held = {r: {"state": "being read", "why": ""} for r in laid(a.root, nth)}
+    pages, rows = drawn(a.root, nth), []
+    done = [r for r in pages if nth_path(r, a.root, nth).exists()]
+    got = {r: measure(r, a.root, nth) for r in done}
     for r in pages:
-        state = "read twice" if r in got else held.get(r, {}).get("state", "to be read")
+        state = ("read again" if a.third else "read twice") if r in got else held.get(r, {}).get("state", "to be read")
         m = got.get(r, {})
         rows.append({"ref": r, "state": state, "lines": m.get("lines", ""),
                      "differ": m.get("differ", ""), "open": m.get("open", ""),
@@ -980,14 +983,14 @@ def run_twice(a) -> int:
     n = {k: sum(m[k] for m in got.values())
          for k in ("lines", "letters", "differ", "open", "lines_wrong", "letters_wrong")}
     lo, hi = wilson(n["lines_wrong"], n["lines"])
-    out(a, {"drawn": len(pages), "read_twice": len(done), **n,
+    out(a, {"drawn": len(pages), "read_again" if a.third else "read_twice": len(done), **n,
             "lines_wrong_per_1000": round(1000 * n["lines_wrong"] / n["lines"], 1)
             if done else "", "between": f"{1000 * lo:.1f} and {1000 * hi:.1f}" if done else ""})
     out(a, rows, "pages", heading=True)
     todo = [r["ref"] for r in rows if r["state"] == "to be read"]
     if not a.commit or not todo or any(r["state"] == "being read" for r in rows):
         return 0
-    copy = lay(todo, a.root)
+    copy = lay(todo, a.root, nth)
     try:
         prompt = queue_refs(todo, copy, track=reading_track(copy))["prompt"]
     except Unready as e:

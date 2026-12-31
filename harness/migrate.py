@@ -3,10 +3,14 @@
 When `harness scans swap` replaces `scans/`, a page's master may sit elsewhere in its page
 box, and every coordinate in `STORES` has to follow. `docs/rasters.md` has the geometry.
 
-**TRANSLATE, NEVER SCALE.** Every master is placed at scale 1.0 and is exactly 300 dpi, so
-the operation is `x - dx`, `y - dy`, with one shift per page:
+**TRANSLATE; SCALE ONLY WHERE THE TEXT'S RESOLUTION CHANGED.** Every master is placed at
+scale 1.0 and is exactly its text's dpi, so between two cuts at one resolution the operation is
+`x - dx`, `y - dy`, with one shift per page. Where a book is cut again from a finer scan, every
+number is first multiplied by the whole number of times the new resolution holds the old
+(`factor`), one for the text and never one a page; nothing else is a scale.
 
-  - **extents never move**, which is what the structural digest checks.
+  - **extents change by the factor and nothing else**, which is what the structural digest
+    checks.
   - **the shift is a single rounded integer per page**, not a per-coordinate rounding: the
     true offsets are fractional (part 1's is 21.375 px), and rounding each coordinate would
     spread that as drift.
@@ -37,12 +41,22 @@ from .layout import page_files, ref_of
 from .refs import norm_ref, parse_ref, ref_in
 
 #: Stores holding raster-pixel coordinates.
-STORES = ("gt/zones", "gt/ocr", "gt/fig", "gt/lines", "mz/zones", "mz/ocr")
+STORES = ("gt/zones", "gt/ocr", "gt/fig", "gt/lines", "llm/zones", "llm/ocr", "llm/fig",
+          "mz/zones", "mz/ocr", "mz/fig")
 
-#: Band ledgers: bare `{y0, y1}` with no page box anywhere in the file, matched by
-#: midpoint. They carry no x, so only the y shift applies.
+#: Line fixes (`harness/fixes.py`): JSON, a page a file, with the `page` size its boxes are in.
+FIX_STORES = ("gt/lines", "llm/lines")
+#: What of a fix is a box.
+FIX_BOXES = ("line", "box", "to", "before", "after")
+
+#: `review/PP-NNN/` files with boxes and no page size anywhere, so the receipt has to say
+#: which space each is in, as for the band ledgers.
+REVIEW_FILES = ("lines.json", "zones_second.json")
+
+#: Band ledgers: `{y0, y1}`, and `{x0, x1}` where the ruling has them, with no page box
+#: anywhere in the file, matched by midpoint.
 BAND_FILES = ("gt/zones/_para_exempt.json", "gt/zones/_ink_exempt.json",
-              "gt/lines/_ink_exempt.json")
+              "gt/lines/_ink_exempt.json", "llm/lines/_ink_exempt.json")
 
 #: The receipt's record of them.
 BANDS_KEY = "_bands"
@@ -79,13 +93,14 @@ def render_space(manifest: dict[str, dict]) -> dict[str, dict]:
     return out
 
 
-def plan(old: dict[str, dict], new: dict[str, dict]) -> dict[str, dict]:
-    """Per ref: the page boxes either side, the shift between them, and `scaled`.
+def plan(old: dict[str, dict], new: dict[str, dict], factor: int = 1) -> dict[str, dict]:
+    """Per ref: the page boxes either side, the shift between them, `factor` and `scaled`.
 
     **The shift is the difference of two placements, not either manifest's `offset`**: a
     coordinate at `x` in the old master is at `x + old_offset` in the page space both
     manifests describe, and at `x + old_offset - new_offset` in the new one. Reading
-    `offset` directly would re-apply a shift already applied.
+    `offset` directly would re-apply a shift already applied. With a `factor` the old
+    numbers are multiplied first, so the shift is in the new space's pixels.
 
     `scaled` marks the pages where the two spaces differ by a **ratio**: the masterless RGB
     leaves, taken at the photograph's own ppi. `migrate_file` refuses such a page if it
@@ -99,7 +114,7 @@ def plan(old: dict[str, dict], new: dict[str, dict]) -> dict[str, dict]:
         if o is None:
             # A page the old manifest never had: nothing to translate, and marked `new`.
             out[ref] = {"from": to, "to": to, "shift": (0, 0), "scaled": False,
-                        "new": True}
+                        "factor": factor, "new": True}
             continue
         om = o.get("master") or {}
         frm = (om.get("w", 0), om.get("h", 0))
@@ -108,8 +123,8 @@ def plan(old: dict[str, dict], new: dict[str, dict]) -> dict[str, dict]:
         # A scale when either side is a page taken at its own ppi and the sizes disagree.
         scaled = ((bool(om.get("rendered")) or bool(nm.get("rendered")))
                   and frm != to)
-        out[ref] = {"from": frm, "to": to, "shift": (nx - ox, ny - oy),
-                    "scaled": scaled, "new": False}
+        out[ref] = {"from": frm, "to": to, "shift": (nx - factor * ox, ny - factor * oy),
+                    "scaled": scaled, "factor": factor, "new": False}
     return out
 
 
@@ -128,8 +143,9 @@ def text_digest(tree) -> str:
     return h.hexdigest()
 
 
-def structural_digest(tree) -> str:
-    """SHA-256 over what a translation cannot change: ids, labels, and extents.
+def structural_digest(tree, factor: int = 1) -> str:
+    """SHA-256 over what a move cannot change: ids, labels, and extents, these `factor`
+    times over.
 
     The gate for the geometry-only stores, where `text_digest` hashes nothing. Sorted, so
     it does not check document order.
@@ -146,7 +162,7 @@ def structural_digest(tree) -> str:
             continue
         w, h = el.get("WIDTH"), el.get("HEIGHT")
         if w is not None and h is not None and el.get("HPOS") is not None:
-            ext.append(f"{float(w):.1f}x{float(h):.1f}")
+            ext.append(f"{float(w) * factor:.1f}x{float(h) * factor:.1f}")
     h = hashlib.sha256()
     for part in (sorted(ids), sorted(labels), sorted(ext)):
         for s in part:
@@ -156,7 +172,8 @@ def structural_digest(tree) -> str:
     return h.hexdigest()
 
 
-def _shift_pairs(raw: str, dx: int, dy: int, w: int, h: int) -> tuple[str, int]:
+def _shift_pairs(raw: str, dx: int, dy: int, w: int, h: int,
+                 factor: int = 1) -> tuple[str, int]:
     """`POINTS`/`BASELINE`: whitespace-separated alternating x y."""
     out, clamped = [], 0
     for i, t in enumerate(raw.split()):
@@ -166,17 +183,20 @@ def _shift_pairs(raw: str, dx: int, dy: int, w: int, h: int) -> tuple[str, int]:
             out.append(t)
             continue
         limit = w if i % 2 == 0 else h
-        moved = v - (dx if i % 2 == 0 else dy)
+        moved = v * factor - (dx if i % 2 == 0 else dy)
         fixed = min(max(moved, 0.0), float(limit))
         clamped += fixed != moved
         out.append(_fmt(fixed, t))
     return " ".join(out), clamped
 
 
-def _shift_box(el, dx: int, dy: int, w: int, h: int) -> int:
-    """Move an origin; never touch its extent (`structural_digest` refuses a change).
-    Returns how many values clamped."""
+def _shift_box(el, dx: int, dy: int, w: int, h: int, factor: int = 1) -> int:
+    """Move an origin; an extent changes by the factor alone (`structural_digest` refuses
+    any other change). Returns how many values clamped."""
     clamped = 0
+    for attr in EXTENTS if factor != 1 else ():
+        if (raw := el.get(attr)) is not None:
+            el.set(attr, _fmt(float(raw) * factor, raw))
     for attr, d, limit in (("HPOS", dx, w), ("VPOS", dy, h)):
         raw = el.get(attr)
         if raw is None:
@@ -185,7 +205,7 @@ def _shift_box(el, dx: int, dy: int, w: int, h: int) -> int:
             v = float(raw)
         except ValueError:
             continue
-        moved = v - d
+        moved = v * factor - d
         # A box drawn into a margin the master does not include is clamped and counted.
         ext = float(el.get(EXTENTS[0 if attr == "HPOS" else 1]) or 0)
         fixed = min(max(moved, 0.0), max(0.0, float(limit) - ext))
@@ -194,8 +214,8 @@ def _shift_box(el, dx: int, dy: int, w: int, h: int) -> int:
     return clamped
 
 
-def migrate_tree(tree, dx: int, dy: int, size: tuple[int, int]) -> dict:
-    """Translate one parsed ALTO in place. Returns a per-file record."""
+def migrate_tree(tree, dx: int, dy: int, size: tuple[int, int], factor: int = 1) -> dict:
+    """Move one parsed ALTO in place. Returns a per-file record."""
     w, h = size
     clamped = 0
     for el in tree.iter():
@@ -203,11 +223,11 @@ def migrate_tree(tree, dx: int, dy: int, size: tuple[int, int]) -> dict:
         if tag in ("Page", "PrintSpace"):
             continue
         if el.get("HPOS") is not None or el.get("VPOS") is not None:
-            clamped += _shift_box(el, dx, dy, w, h)
+            clamped += _shift_box(el, dx, dy, w, h, factor)
         for attr in ("POINTS", "BASELINE"):
             raw = el.get(attr)
             if raw:
-                moved, n = _shift_pairs(raw, dx, dy, w, h)
+                moved, n = _shift_pairs(raw, dx, dy, w, h, factor)
                 el.set(attr, moved)
                 clamped += n
     # The page box is *set* from the manifest, never translated.
@@ -282,8 +302,9 @@ def migrate_file(path: Path, step: dict, commit: bool) -> dict:
                       "differ by a scale and this migration only translates")
         return rec
 
-    before = (text_digest(tree), structural_digest(tree))
-    out = migrate_tree(tree, step["shift"][0], step["shift"][1], step["to"])
+    by = step.get("factor", 1)
+    before = (text_digest(tree), structural_digest(tree, by))
+    out = migrate_tree(tree, step["shift"][0], step["shift"][1], step["to"], by)
     after = (text_digest(tree), structural_digest(tree))
     if before != after:
         rec["action"] = "ABORTED"
@@ -299,6 +320,73 @@ def migrate_file(path: Path, step: dict, commit: bool) -> dict:
                    standalone=None)
         tmp.replace(path)
     return rec
+
+
+def _moved(box: list, step: dict) -> list:
+    """`[x0, y0, x1, y1]` in the new space."""
+    by, (dx, dy) = step["factor"], step["shift"]
+    return [v * by - (dy if i % 2 else dx) for i, v in enumerate(box)]
+
+
+def migrate_fixes(path: Path, step: dict, commit: bool, ref: str) -> dict:
+    """One page's line fixes. The `page` they state is the witness of their space, as an
+    ALTO's page box is. An `id` is a key and stays."""
+    from . import fixes
+    rec = {"ref": ref, "path": str(path), "action": "", "clamped": 0, "why": ""}
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    size = tuple(doc.get("page") or ())
+    if step["from"] == step["to"] and step["shift"] != (0, 0):
+        return rec | {"action": "ABORTED", "why": "the old page and the new are one size, so "
+                      "nothing says which its boxes are on"}
+    if size == step["to"]:
+        return rec | {"action": "already"}
+    if size != step["from"] or step["scaled"]:
+        return rec | {"action": "ABORTED", "why": f"its page is {size}, neither the source "
+                      f"{step['from']} nor the target {step['to']}, or no scan of type"}
+    rows = [{**r, **{k: _moved(r[k], step) for k in FIX_BOXES if k in r},
+             **({"at": _moved([r["at"]], step)[0]} if "at" in r else {}),
+             "page": list(step["to"])} for r in doc["fixes"]]
+    if commit:
+        by = fixes.ED if path.parent.parent.name == "gt" else "model"
+        fixes.write(ref, rows, path.parents[2], by)
+    return rec | {"action": "migrated"}
+
+
+def migrate_reviews(root: Path, steps: dict, commit: bool, space: str) -> list[dict]:
+    """The boxes of `REVIEW_FILES`, under the receipt as the band ledgers are."""
+    out, recorded = [], read_receipt(root).get(BANDS_KEY, {})
+    for name in REVIEW_FILES:
+        for p in sorted((root / "review").glob(f"*/{name}")):
+            rel, ref = str(p.relative_to(root)), p.parent.name
+            rec = {"path": rel, "ref": ref, "action": "already", "why": ""}
+            step, was = steps.get(ref), recorded.get(rel, {})
+            if step is None or (step["factor"] == 1 and step["shift"] == (0, 0)) or (
+                    was.get("space") == space and was.get("from") != _sha(p)):
+                out.append(rec)
+                continue
+            src = p.read_text(encoding="utf-8")
+            doc = json.loads(src)
+            # A line is `[id, x0, y0, x1, y1]` in the one and `[x0, y0, x1, y1]` in the other;
+            # one that has gone from the page is all noughts, and stays so.
+            doc["lines"] = [[*r[:-4], *(_moved(r[-4:], step) if any(r[-4:]) else r[-4:])]
+                            for r in doc.get("lines") or []]
+            for z in doc.get("zones") or []:
+                z["y0"], z["y1"] = _moved([0, z["y0"], 0, z["y1"]], step)[1::2]
+            out.append(rec | {"action": "migrated"})
+            if commit:
+                got = read_receipt(root)
+                got.setdefault(BANDS_KEY, {})[rel] = {"space": space, "from": _sha(p)}
+                _write_receipt(root, got)
+                if name == "lines.json":
+                    body = ('{"lines": [\n' + ",\n".join(" " + json.dumps(r)
+                                                         for r in doc["lines"]) + "\n]}\n")
+                else:
+                    body = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+                    body += "\n" if src.endswith("\n") else ""
+                tmp = p.with_suffix(p.suffix + ".tmp")
+                tmp.write_text(body, encoding="utf-8")
+                tmp.replace(p)
+    return out
 
 
 def _alto_files(root: Path, store: str) -> list[Path]:
@@ -333,9 +421,9 @@ def _write_receipt(root: Path, doc: dict) -> Path:
     return p
 
 
-def migrate_bands(root: Path, shifts_by_ref: dict, commit: bool,
+def migrate_bands(root: Path, steps: dict, commit: bool,
                   space: str) -> list[dict]:
-    """The `{y0, y1}` ledgers, which record no page box and so cannot self-check.
+    """The band ledgers, which record no page box and so cannot self-check.
 
     **The receipt says it for them** (`_bands`), or a swap stopped partway and run
     again would move them twice: before a ledger is replaced, the `space` it is moving
@@ -368,14 +456,15 @@ def migrate_bands(root: Path, shifts_by_ref: dict, commit: bool,
         for ref, bands in data.items():
             if ref.startswith("_") or not isinstance(bands, list):
                 continue
-            dy = (shifts_by_ref.get(norm_ref(ref)) or (0, 0))[1]
+            step = steps.get(norm_ref(ref)) or {"factor": 1, "shift": (0, 0)}
+            (dx, dy), by = step["shift"], step["factor"]
             for b in bands:
                 if not isinstance(b, dict):
                     continue
-                if dy:
-                    for k in ("y0", "y1"):
+                if dy or by != 1 or (dx and "x0" in b):
+                    for k, d in (("x0", dx), ("y0", dy), ("x1", dx), ("y1", dy)):
                         if isinstance(b.get(k), (int, float)):
-                            b[k] = max(0, b[k] - dy)
+                            b[k] = max(0, b[k] * by - d)
                     moved += 1
                 if "px" in str(b.get("note", "")):
                     notes.append(f"{ref}: {b.get('note', '')[:60]}")
@@ -408,8 +497,8 @@ def read_receipt(root: Path) -> dict:
 
 def run(root: Path = Path("."), stores: tuple[str, ...] = STORES,
         refs: list[str] | None = None, commit: bool = False,
-        old: dict | None = None, new: dict | None = None) -> dict:
-    """Translate every store from one manifest's space into another's.
+        old: dict | None = None, new: dict | None = None, factor: int = 1) -> dict:
+    """Move every store from one manifest's space into another's, `factor` times as fine.
 
     The default pair is the legacy render space into the committed manifest's masters.
     `scans swap` passes the committed manifest as `old` and the cut tree's as `new`.
@@ -420,7 +509,7 @@ def run(root: Path = Path("."), stores: tuple[str, ...] = STORES,
                          "--commit`",
                 "files": [], "bands": [], "dropped": [], "receipt": ""}
     source = render_space(manifest) if old is None else old
-    steps = plan(source, manifest)
+    steps = plan(source, manifest, factor)
     want = {norm_ref(r) for r in refs} if refs else None
 
     files, corr_pages = [], []
@@ -438,9 +527,20 @@ def run(root: Path = Path("."), stores: tuple[str, ...] = STORES,
             files.append(rec)
             if store == "gt/lines" and rec["action"] == "migrated":
                 corr_pages.append(ref)
+    for store in FIX_STORES if stores is STORES else ():
+        for p in sorted(page_files(root / store, ".json", root)) if (root / store).is_dir() else ():
+            ref = ref_of(p.stem, root)
+            if want is not None and ref not in want:
+                continue
+            rec = (migrate_fixes(p, steps[ref], commit, ref) if ref in steps else
+                   {"ref": ref, "path": str(p), "action": "ABORTED", "clamped": 0,
+                    "why": "no manifest entry"})
+            files.append(rec | {"store": store})
+            if rec["action"] == "migrated":
+                corr_pages.append(ref)
 
-    sh = {ref: s["shift"] for ref, s in steps.items()}
-    bands = migrate_bands(root, sh, commit, _space(manifest))
+    bands = migrate_bands(root, steps, commit, _space(manifest))
+    reviews = migrate_reviews(root, steps, commit, _space(manifest))
 
     dropped = []
     for rel in DROP_FILES:
@@ -464,6 +564,7 @@ def run(root: Path = Path("."), stores: tuple[str, ...] = STORES,
         for f in files:
             if f["action"] in ("migrated", "already"):
                 doc[f["ref"]] = {"shift": list(steps[f["ref"]]["shift"]),
+                                 **({"factor": factor} if factor != 1 else {}),
                                  "size": list(steps[f["ref"]]["to"])}
         rec_path = str(_write_receipt(root, doc))
 
@@ -478,6 +579,7 @@ def run(root: Path = Path("."), stores: tuple[str, ...] = STORES,
         "clamped_gt": sum(f["clamped"] for f in files
                           if f.get("store", "").startswith("gt/")),
         "bands": bands,
+        "reviews": reviews,
         "dropped": dropped,
         "correction_pages_with_y_in_ids": sorted(set(corr_pages),
                                                  key=parse_ref),

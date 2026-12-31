@@ -35,13 +35,16 @@ bands it yields may not overlap another's. A `split` or an `absorb` names one, `
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from . import fixes, line_review, provenance, zone_answers, zone_questions
 from . import zones as zmod
 from . import zones_config as zc
+from .atomic import write_atomic
 from .lines import alto_for_lines, line_band, page_lines
-from .paths import verdict_path
+from .paths import all_refs, verdict_path
+from .readings import LLM_ZONES
 from .refs import norm_ref
 
 OPS = ("relabel", "merge", "split", "absorb", "add", *line_review.FIELDS)
@@ -599,6 +602,54 @@ def applied(ref: str, root: Path = Path("."), cfg: dict | None = None) -> dict:
             "stale": any(e["rule"] == "stale" for e in rec["errors"]),
             "errors": rec["errors"],
             "present": verdict_path(norm_ref(ref), root).exists()}
+
+
+#: A number of an edit that is a place on the page.
+_PLACE = re.compile(r'"(x0|x1|y0|y1|at)":(\s*)(\d+)')
+
+
+def over(root: Path = Path(".")) -> dict[str, int]:
+    """Each page whose verdict still stands, and which of its `fixes.states` that was made
+    over. Asked before the rasters move, for `carry`."""
+    out = {}
+    for ref in all_refs(root, zmod.MZDIR):
+        try:
+            rev = load(ref, root)["reviewed"]
+            base = baseline(ref, root, rev)
+            if all(rev.get(k, base[k]) == base[k] for k in ("bands_sha256", "lines_sha256")):
+                out[ref] = fixes.states(ref, root).index(base["rows"])
+        except (KeyError, TypeError, ValueError, Missing):
+            continue
+    return out
+
+
+def carry(steps: dict[str, dict], stood: dict[str, int], root: Path) -> list[str]:
+    """After the rasters moved (`scans swap`): the verdicts that stood (`over`) say the same
+    of the same bands and lines in their new place, and the zones accepted from one still
+    name it. Returns their refs."""
+    done = []
+    for ref, state in stood.items():
+        path, step = verdict_path(ref, root), steps[ref]
+        src, was = path.read_text(encoding="utf-8"), provenance.digest(path)
+        then = _over(zmod.read_zones(ref, root, store=zmod.MZDIR), page_lines(
+            alto_for_lines(ref, root, OCR_STORE), root, ref=ref,
+            rows=fixes.states(ref, root)[state]))
+
+        def put(m, step=step) -> str:
+            d = step["shift"][m[1] in ("y0", "y1")]
+            return f'"{m[1]}":{m[2]}{int(m[3]) * step["factor"] - d}'
+        new, rev = _PLACE.sub(put, src), json.loads(src)["reviewed"]
+        swaps = {rev[k]: then[k] for k in ("bands_sha256", "lines_sha256") if k in rev}
+        for a, b in swaps.items():
+            new = new.replace(a, b)
+        write_atomic(path, new)
+        took = zmod.alto_for(ref, root, LLM_ZONES)
+        if took.exists() and was in (text := took.read_text(encoding="utf-8")):
+            for a, b in {**swaps, was: provenance.digest(path)}.items():
+                text = text.replace(a, b)
+            write_atomic(took, text)
+        done.append(ref)
+    return done
 
 
 def fresh(ref: str, root: Path = Path(".")) -> bool:

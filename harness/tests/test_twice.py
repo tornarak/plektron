@@ -12,7 +12,7 @@ from harness import twice
 from harness.accept import accept, land
 from harness.cli import main
 from harness.doubts import answer, asked
-from harness.layout import ProjectError, _project, project
+from harness.layout import ProjectError, _project, project, stem_for
 from harness.tests.conftest import write_project
 from harness.tests.test_landing import LINES, REF, M, say
 from harness.tests.test_lookup import nfd
@@ -123,3 +123,60 @@ def test_the_books_of_a_workspace_are_out_at_once(root):
     assert copies[0].parent != copies[1].parent
     twice.lay([REF], root)
     assert (copies[0].parent / "other").exists() and not copies[1].exists()
+
+
+def test_the_copy_holds_no_generated_page_of_what_is_read_again(root):
+    (root / "tei").mkdir(exist_ok=True)
+    page, header = root / "tei" / f"{stem_for(REF, root)}.xml", root / "tei/corpus-header.xml"
+    page.write_text("<TEI/>")
+    header.write_text("<teiHeader/>")
+    copy = twice.lay([REF], root)
+    assert [p.name for p in (copy / "tei").iterdir()] == [header.name]
+    assert page.exists()
+
+
+def test_a_third_reading_is_set_beside_the_text_as_the_editor_left_it(root):
+    assert twice.drawn(root, 3) == []                       # nobody has read it twice yet
+    twice.lay([REF], root)
+    read_again(root, _2="set above its fellow")
+    twice.take(root)
+    answer(REF, 2, root, "set above its fellow", commit=True)
+    assert twice.drawn(root, 3) == [REF]
+    twice.lay([REF], root, 3)
+    read_again(root, _2="set above its fellow", _3="and a ward br")
+    twice.take(root)
+    assert twice.nth_path(REF, root, 3).exists()
+    assert [d["line"] for d in twice.differ(REF, root)] == [2]      # the second is as it was
+    assert twice.differ(REF, root, 3) == [
+        {"line": 3, "first": "word", "second": "ward", "to": "and a ward br"}]
+    assert [(q["line"], q["second"]) for q in asked(REF, root)
+            if q["ask"] == "read twice"] == [("3", "ward")]
+    answer(REF, 3, root, "and a ward br", commit=True)
+    assert not [q for q in asked(REF, root) if q["ask"] == "read twice"]
+    m = twice.measure(REF, root, 3)
+    assert (m["differ"], m["open"], m["lines_wrong"]) == (0, 0, 2)
+
+
+def test_what_two_later_readers_both_say_is_asked_once(root):
+    for nth in (2, 3):
+        twice.lay([REF], root, nth)
+        read_again(root, _3="and a ward br")
+        twice.take(root)
+    assert len([q for q in asked(REF, root) if q["ask"] == "read twice"]) == 1
+
+
+def test_the_verb_lays_out_a_third_round_only_when_asked(root, capsys):
+    def run(*more) -> str:
+        capsys.readouterr()
+        assert main(["reading", "twice", "--root", str(root), *more]) == 0
+        return "".join(capsys.readouterr())
+    run("--commit")
+    read_again(root)
+    run("--commit")
+    assert not twice.copy_of(root).exists()
+    assert "to be read" in run("--third") and not twice.copy_of(root).exists()
+    assert f"--root {twice.copy_of(root)}" in run("--third", "--commit")
+    assert "being read" in run("--third")
+    read_again(root)
+    assert "read" in run("--third", "--commit")
+    assert twice.nth_path(REF, root, 3).exists() and not twice.copy_of(root).exists()

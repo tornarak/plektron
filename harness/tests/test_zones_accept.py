@@ -12,6 +12,7 @@ from conftest import (
     write_zone_config,
     write_zones,
 )
+from lxml import etree
 from test_accept import _mz_page
 from test_line_fixes import BOXES, SIZE, machine
 from test_line_fixes import REF as LREF
@@ -448,3 +449,22 @@ def test_pages_taken_in_at_once_all_keep_their_record(tmp_path):
         list(ex.map(lambda r: Z.zmod.write_opens([{"ref": r, "opens": "indented", "indent": 90,
                     "welded": False}], tmp_path, {}, replace=False), refs))
     assert sorted(Z.zmod.load_opens(tmp_path)["pages"]) == refs
+
+
+def test_a_review_stands_when_its_book_is_cut_again_twice_as_fine(root):  # noqa: F811
+    """Its numbers and its digests move with the page, and the zones taken from it name it."""
+    from harness import migrate
+    _verdict(root, [ABSORB])
+    P.accept(REF, root, A, commit=True)
+    w, h = migrate.page_box(etree.parse(str(root / "mz/zones" / f"chukchi-{REF}.xml")))
+    old = {REF: {"master": {"w": w, "h": h}, "offset": [0, 0]}}
+    new = {REF: {"master": {"w": 2 * w, "h": 2 * h}, "offset": [0, 0]}}
+    was, stood = _bands(root), Z.over(root)
+    assert stood == {REF: 0}
+    migrate.run(root, commit=True, old=old, new=new, factor=2)
+    assert not Z.fresh(REF, root)
+    assert Z.carry(migrate.plan(old, new, 2), stood, root) == [REF]
+    assert Z.fresh(REF, root) and P.accepted(REF, root)
+    assert _bands(root) == [(n, 2 * a, 2 * b) for n, a, b in was]
+    assert Z.over(root) == stood
+

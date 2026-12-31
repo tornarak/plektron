@@ -24,7 +24,7 @@ from .readings import text_source
 from .refs import norm_ref
 from .review import load_decisions, load_proposal, save_decisions
 from .strips import kept
-from .twice import differ
+from .twice import NTH, differ
 
 #: What is asked, most pressing first. `native misprint` holds the print until answered.
 ASKS = ("letters", "read twice", "native misprint", "misprint")
@@ -57,7 +57,8 @@ def asked(ref: str, root: Path = Path(".")) -> list[dict]:
         if w["agrees"] is False and i not in done:
             ask("letters", i, w["form"], second=w["second"], why=w["why"],
                 to=as_second(lines[i].get("text", ""), w["form"], w["second"]))
-    for d in differ(ref, root):
+    again = {(d["line"], d["to"]): d for nth in NTH for d in differ(ref, root, nth)}
+    for d in again.values():
         if d["line"] not in done and d["line"] in lines:
             ask("read twice", d["line"], d["first"], second=d["second"], to=d["to"])
     ruled = _ruled(ref, root)

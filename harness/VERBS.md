@@ -346,7 +346,7 @@ against itself. `audit` re-reads the PDFs and makes a fuss if one changed.
 **Note** the PDF's subject names the DjVu and its sha256, and two runs give one file, so the digest every raster records stands for the DjVu too.
 
 ### scans swap DIR
-**Does** install a cut tree, and move everything keyed to its geometry with it: the six coordinate stores translated, the band ledgers y-shifted, the ink cache dropped, the painted farms and the review working set discarded. Reports by default; the report is the per-page shift between the two manifests, what each store would do, and what would be discarded.
+**Does** install a cut tree, and move everything keyed to its geometry with it: the zones, lines and figures of every store, the line fixes, the band ledgers, the boxes and the zone reviews under `review/`; the ink cache is dropped, and the painted farms and the review working set discarded. Reports by default; the report is the per-page shift between the two manifests, what each store would do, and what would be discarded.
 **Reads** `DIR/`, `DIR/pdf_images.json`, `data/pdf_images.json`, the stores. **Writes** on `--commit`: `scans/`, the stores, `data/pdf_images.json`, `data/_migrated.json`. **Exit** 0 clean · 1 refused, nothing moved.
 ```
 --commit  perform it
@@ -354,6 +354,8 @@ against itself. `audit` re-reads the PDFs and makes a fuss if one changed.
 ```
 **Emits** `swap` (the headline: rasters to install, pages shifted, stored files rewritten, derived files discarded), `shifts` (pages whose space changed), `stores`, `dependents`, `touched_up`, and `refusals` where there are any.
 **Note** **the `dependents` table counts this run, not the dependency graph.** It listed every store as `translated` and every farm as `discarded` — true of what *depends on* the geometry, and printed directly above a `stores` block reading `migrated: 0`. A reader asking what a `--commit` would do got two answers in one report and the confident-looking one was wrong. Every row now carries `files` and `changes`, and `response` reads `—` where the answer is none; the `swap` block sums them so a no-op is legible without adding up a table. On a re-cut from the same PDFs the honest answer is 832 rasters installed, 0 pages shifted, 0 stored files rewritten.
+**Note** **a book can be cut again from a finer scan.** Say the new `dpi` in `project.json`, cut with `scans extract --all --rasters DIR` and **no `--commit`** (which would write the new geometry down before anything has moved), and swap: every number is multiplied by the times the new resolution holds the old, `factor`, which must be whole. The pixel settings in `config/zones.json` are the text's own and are doubled by hand; then `zones opens --all --commit` and `tei generate`.
+**Note** **a zone review that stood still stands** (`reviews_carried`): it names the bands and lines it was made over by their digest, so its numbers move and the digest with them, and the zones accepted from it still name it. One already stale stays so.
 **Note** **the shift is manifest-to-manifest, not the manifest's `offset`.** That field records where a master sat in the legacy pdftoppm space and is *spent* — the stores left that space and `data/_migrated.json` is the receipt. What a re-cut needs is `new placement − old placement`, per page. Reading `offset` would re-apply a shift already applied once.
 **Note** **what "atomic" can honestly mean across six trees.** Not one syscall. Every translation is computed and digest-checked before anything is written, any refusal aborts the whole run with nothing moved, and the receipt records which manifest the stores are now in. That last is not ceremony: a zero shift leaves a page byte-identical, so "correctly untouched" and "not yet reached" cannot be told apart by looking. It is part 2's lesson — 2550x3525 before and after — generalised.
 **Note** **where the two spaces are the same size and the shift is not zero, the run aborts.** No page box can say which side of the shift a file is on, and both guesses are wrong: "already" leaves every coordinate stale, "source" may shift a page twice. The render→master migration never met this because every page that moved also changed size.
@@ -1657,14 +1659,16 @@ Exit 1 if any ref's source resolves to the ground truth that proposal produced �
 
 ### reading twice
 **Does** the pages drawn to be read twice, by a second reader told nothing of the first (`harness/twice.py`): how far each has got, the lines its two readings differ on and how many of those are `open`, and over them all what the editor's answers found wrong in the first readings, `lines_wrong_per_1000` with its 95% interval (`between`).
-**Reads** `read_twice` in `project.json` (the share of the pages a model read, 0.05 unless the book says otherwise), `llm/ocr/`, `review/PP-NNN/`. **Writes** under `--commit`, `review/PP-NNN/second.json` and the second readers' copy of the book, `scratch/pages/`.
+**Reads** `read_twice` in `project.json` (the share of the pages a model read, 0.05 unless the book says otherwise), `llm/ocr/`, `review/PP-NNN/`. **Writes** under `--commit`, `review/PP-NNN/second.json` (`third.json` with `--third`) and the second readers' copy of the book, `scratch/pages/`.
 **Exit** always 0, or 1 where a page cannot be queued. It holds nothing up: the first reading is the page's, accepted already.
 **Note** **`--commit` does what is next.** It brings home each second reading that `accept` would take; when none is outstanding it removes the copy, lays out another for the pages still to be read, queues them, and prints the text to send, which names the copy as the root. Run it before a batch of readers and again after.
 **Note** **the copy holds nothing of the first reading**: links to everything the book has, but for the drawn pages' proposals, their text in `llm/ocr/`, and every ruling about a place on them. A page whose first reading changed while the copy was out is refused, since the two may be one reader's.
 **Note** **which pages is not anyone's to choose**: a hash of the page's name, the same on every run. The lines two readers read two ways go to the editor (`reading doubts`, `read twice`), and a mistake both made is not seen, so the rate is a floor.
+**Note** **`--third` is the same round once more**, for a book worth it: every page read twice, by a reader told nothing of either reading, into `review/PP-NNN/third.json`. `differ` then counts lines apart from the text as the editor's answers left it. A line they have answered is not asked again; one the third reader has otherwise still counts in `differ`, and not in `open`. Send another model than read the first two: what both misread alike is what is left.
 ```
 --store {gt,mz}  which store supplies the line geometry [mz]
 --commit         bring in what is done, then lay out what is left; report otherwise
+--third          a third reading, of the pages read twice [the second]
 --root --json --toon --pager
 ```
 

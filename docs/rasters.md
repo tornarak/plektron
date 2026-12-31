@@ -67,9 +67,22 @@ clamped and every one of them in `mz/`. `data/_migrated.json` is the receipt, an
 exists because part 2's dimensions are identical before and after — no size check
 can tell "correctly untouched" from "not yet reached".
 
+## Look for the publisher's own file first
+
+*The Eskimo of Siberia* was cut from a DjVu, and read whole, before anybody saw that the DjVu
+was made from the AMNH's own PDF at half its resolution (2026-12-31). Its metadata said so: the
+producer was still the PDF's, `Apex PDFWriter`. The original (`M12Pt03.pdf`) is 600 dpi. Its 48
+type leaves lie exactly under the old ones at twice the size, no pixel of shift, and the book was
+cut again with every coordinate doubled (`scans swap`). At 600 dpi `ɪ̆` and `ĭ` can be told apart,
+which nobody could at 300. The AMNH's digital library has the originals of the other DjVus too.
+
+**A strip as wide as the page gains nothing from 600 dpi**: it is some 3,900 px across, and an
+image is shrunk to about 1,900 before a model sees it. `reading sheets` makes such strips. Halved,
+they are shown as they are.
+
 ## A source that is a DjVu
 
-Five volumes of the series are DjVus here (Koryak II, *The Eskimo of Siberia*, Yukaghir I–III). A
+Four volumes of the series are DjVus here (Koryak II, Yukaghir I–III). A
 DjVu page is the same thing in another wrapper: a one-bit type layer over a background picture.
 `harness scans import-djvu FILE --out PDF` puts those layers into a PDF, and everything after it
 is as for any book. The type layer comes over pixel for pixel, a leaf that is only a picture at

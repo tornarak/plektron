@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 from pathlib import Path
 
 import pytest
@@ -649,6 +650,58 @@ def test_swap_commits_the_whole_transaction(tmp_path, capsys):
     assert scans.pdf_images(tmp_path)["2-001"]["offset"] == [31, 15]
 
 
+def _finer(root: Path) -> None:
+    """The swap corpus, and a tree of its pages cut from a scan twice as fine."""
+    _swap_corpus(root)
+    old = scans.pdf_images(root)
+    shutil.rmtree(root / "cut")
+    _tree(root, "cut", {ref: (tuple(2 * v for v in (e["master"]["w"], e["master"]["h"])),
+                              tuple(2 * v for v in e["render"]),
+                              tuple(2 * v for v in e["offset"]), []) for ref, e in old.items()})
+    m = root / "cut" / scans.TREE_MANIFEST
+    m.write_text(json.dumps({"_dpi": 600, **json.loads(m.read_text())}), encoding="utf-8")
+    _say(root, dpi=600)
+
+
+def test_a_book_cut_again_twice_as_fine_has_every_coordinate_doubled(tmp_path, capsys):
+    from lxml import etree
+    _finer(tmp_path)
+    w, h = scans.pdf_images(tmp_path)["2-001"]["master"]["w"], 600
+    _alto(tmp_path, "llm/zones", "2-001", (w, h))
+    fixes, seen = tmp_path / "llm/lines/chukchi-2-001.json", tmp_path / "review/2-001/lines.json"
+    fixes.parent.mkdir(parents=True)
+    fixes.write_text(json.dumps({"page": [w, h], "fixes": [
+        {"op": "split", "line": [10, 20, 200, 40], "at": 90, "id": "corr_2-001-20-90",
+         "by": "model:m"}]}), encoding="utf-8")
+    seen.write_text('{"lines": [["mz_2-001_l1", 10, 20, 200, 40], ["gone", 0, 0, 0, 0]]}')
+    args = ("--root", str(tmp_path), "scans", "swap", str(tmp_path / "cut"))
+    code, doc = _run(capsys, *args)
+    assert code == 0 and doc["swap"]["factor"] == 2 and '"at": 90' in fixes.read_text()
+    code, doc = _run(capsys, *args, "--commit")
+    assert code == 0 and doc["swap"]["committed"] is True
+    for store in ("gt/zones", "llm/zones"):
+        tree = etree.parse(str(tmp_path / store / "chukchi-2-001.xml"))
+        b = tree.find(".//{*}TextBlock")
+        assert (b.get("HPOS"), b.get("WIDTH")) == ("200", "100")
+        assert tree.find(".//{*}Page").get("WIDTH") == str(2 * w)
+    got = json.loads(fixes.read_text())
+    assert got["page"] == [2 * w, 2 * h]
+    assert got["fixes"][0] == {"op": "split", "line": [20, 40, 400, 80], "at": 180,
+                               "id": "corr_2-001-20-90", "by": "model:m"}
+    assert json.loads(seen.read_text())["lines"] == [["mz_2-001_l1", 20, 40, 400, 80],
+                                                     ["gone", 0, 0, 0, 0]]
+    assert scans.manifest_meta(tmp_path / scans.PDF_IMAGES)["_dpi"] == 600
+
+
+def test_a_resolution_the_old_does_not_go_into_is_refused(tmp_path, capsys):
+    _finer(tmp_path)
+    m = tmp_path / "cut" / scans.TREE_MANIFEST
+    m.write_text(json.dumps(json.loads(m.read_text()) | {"_dpi": 400}), encoding="utf-8")
+    _say(tmp_path, dpi=400)
+    code, doc = _run(capsys, "--root", str(tmp_path), "scans", "swap", str(tmp_path / "cut"))
+    assert code == 1 and "whole number of times" in doc["refusals"][0]["why"]
+
+
 def test_a_tree_missing_a_ref_aborts_with_nothing_moved(tmp_path, capsys):
     _swap_corpus(tmp_path)
     (tmp_path / "cut" / "chukchi-2-002.png").unlink()
@@ -803,7 +856,7 @@ def test_the_dependents_table_counts_this_run_and_not_the_graph(tmp_path, capsys
                   str(tmp_path / "cut"))
     by = {d["dependent"]: d for d in doc["dependents"]}
     assert (by["gt/zones"]["files"], by["gt/zones"]["changes"]) == (2, 1)
-    assert by["gt/zones"]["response"] == "translated"
+    assert by["gt/zones"]["response"] == "moved"
     # An empty store.
     assert by["gt/ocr"]["changes"] == 0 and by["gt/ocr"]["response"] == "—"
     # The painted farm holds one raster and loses it.

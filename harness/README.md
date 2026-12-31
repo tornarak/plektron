@@ -894,7 +894,7 @@ changes the picture.
 
 **`twice.py`** — the pages read twice (`reading twice`): which they are, the copy of the
 book the second reader works in, the lines the two readings differ on, and the error rate
-the editor's answers show. The second reading is `review/<ref>/second.json`, tracked.
+the editor's answers show. The second reading is `review/<ref>/second.json`, tracked; a third (`--third`), `third.json`.
 
 **`intertext.py`** — links from one text of the workspace into another. An entity
 card's `link: text:NAME` says which sibling text is a source's edition (and
@@ -1337,7 +1337,10 @@ manifest, and `swap` installs it with everything that has to move with it.
 render's space into the extracted master's. A **translation**, taken as one rounded
 integer per page from `data/pdf_images.json`, and that is what makes it checkable:
 extents do not move, so a width that changed means the operation was not the one
-this module claims. Two gates, because the obvious one is vacuous here —
+this module claims. Where a text's `dpi` has gone up, everything is first multiplied by one
+whole `factor`, extents too, and the digests are held to that. ALTOs, and the line fixes, say
+their page's size and so their space; the band ledgers and the boxes under `review/` do not,
+and the receipt says it for them. Two gates, because the obvious one is vacuous here —
 `content_digest` hashes `String/@CONTENT`, which `gt/zones/`, `gt/fig/` and
 `mz/zones/` have none of, so a **structural** digest carries them: the block-id set,
 the label multiset, and every box's extent. Ids are never re-minted (395 captions

@@ -937,7 +937,7 @@ def geometry_dependents(root: Path = Path("."), dry: dict | None = None
     `swap` separately (`TOUCHED_UP`): a geometry change makes them stale, but nothing
     mechanical may rewrite an authored image.
     """
-    from .migrate import BAND_FILES, DROP_FILES, STORES
+    from .migrate import BAND_FILES, DROP_FILES, FIX_STORES, REVIEW_FILES, STORES
 
     files = (dry or {}).get("files") or []
     moved: dict[str, int] = {}
@@ -952,14 +952,19 @@ def geometry_dependents(root: Path = Path("."), dry: dict | None = None
         return {"dependent": dep, "kind": kind, "files": n, "changes": changes,
                 "response": verb if changes else "—", "rebuild": rebuild}
 
-    out = [row(st, "coordinates", held.get(st, 0), moved.get(st, 0), "translated")
-           for st in STORES]
+    out = [row(st, "coordinates", held.get(st, 0), moved.get(st, 0), "moved")
+           for st in dict.fromkeys((*STORES, *FIX_STORES))]
+    reviews = (dry or {}).get("reviews") or []
+    for name in REVIEW_FILES:
+        mine = [r for r in reviews if r["path"].endswith(f"/{name}")]
+        out.append(row(f"review/*/{name}", "coordinates", len(mine),
+                       sum(r["action"] == "migrated" for r in mine), "moved"))
 
     bands = {b["path"]: b for b in (dry or {}).get("bands") or []}
     for b in BAND_FILES:
         got = bands.get(b)
         out.append(row(b, "bands", 1 if got else 0,
-                       (got or {}).get("bands", 0), "y-shifted"))
+                       (got or {}).get("bands", 0), "moved"))
 
     dropped = set((dry or {}).get("dropped") or [])
     for d in DROP_FILES:
@@ -1015,8 +1020,8 @@ def swap(tree: Path, root: Path = Path("."), commit: bool = False) -> dict:
                                 "why": "no manifest; a tree of rasters with no "
                                        "geometry cannot be placed"})
         return rep
-    # A shift plan cannot express a change of scale, so a tree cut at another resolution
-    # is refused first. A tree with no `_dpi` predates the field and was cut at `DPI`.
+    # A tree must be cut at what the text's manifest says. A tree with no `_dpi` predates the
+    # field and was cut at `DPI`, as were the rasters in place where they do not say.
     tree_dpi = manifest_meta(tree / TREE_MANIFEST).get("_dpi", DPI)
     if tree_dpi != text_dpi(root):
         rep["refusals"].append({"what": str(tree / TREE_MANIFEST),
@@ -1025,7 +1030,17 @@ def swap(tree: Path, root: Path = Path("."), commit: bool = False) -> dict:
         return rep
 
     old = pdf_images(root)
-    plan = migrate.plan(old, new)
+    # The text may be cut finer than it was: every coordinate is then so many times itself.
+    # Never coarser, which would throw away what the finer scan was measured on.
+    was = manifest_meta(root / PDF_IMAGES).get("_dpi", DPI) if old else tree_dpi
+    factor, left = divmod(tree_dpi, was)
+    if left:
+        rep["refusals"].append({"what": str(tree / TREE_MANIFEST),
+                                "why": f"cut at {tree_dpi} dpi over rasters at {was}, which "
+                                       "does not go into it a whole number of times"})
+        return rep
+    rep["swap"]["factor"] = factor
+    plan = migrate.plan(old, new, factor)
     rep["shifts"] = [{"ref": r, "shift": f"{p['shift'][0]},{p['shift'][1]}",
                       "from": "x".join(str(v) for v in p["from"]),
                       "to": "x".join(str(v) for v in p["to"]),
@@ -1041,7 +1056,7 @@ def swap(tree: Path, root: Path = Path("."), commit: bool = False) -> dict:
                                     "why": f"{f['finding']}: {f['detail']}"})
 
     # Always dry-run the migration first: its refusals must stop the move.
-    dry = migrate.run(root, refs=None, commit=False, old=old, new=new)
+    dry = migrate.run(root, refs=None, commit=False, old=old, new=new, factor=factor)
     rep["stores"] = {k: dry.get(k, 0) for k in
                      ("migrated", "already", "aborted", "clamped", "clamped_gt")}
     rep["files"] = [f for f in dry["files"] if f["action"] == "ABORTED"]
@@ -1072,7 +1087,10 @@ def swap(tree: Path, root: Path = Path("."), commit: bool = False) -> dict:
         return rep
 
     # --- past this line the stage has been verified; what follows is the move ----
-    migrate.run(root, refs=None, commit=True, old=old, new=new)
+    from . import zones_review
+    stood = zones_review.over(root)
+    migrate.run(root, refs=None, commit=True, old=old, new=new, factor=factor)
+    rep["swap"]["reviews_carried"] = len(zones_review.carry(plan, stood, root))
     # `read_manifest` strips the underscore keys, so `_sources` must be put back: without
     # it `audit` silently loses its check on what the rasters were cut from. Taken from
     # the tree, never recomputed: the digests belong to the run that cut those pixels.
