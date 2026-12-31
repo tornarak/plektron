@@ -216,7 +216,9 @@ def apply(zones: list[dict], lines: list[dict], edits: list[dict]) -> list[dict]
         head = dict(out[g[0]])
         head["y1"] = out[g[-1]]["y1"]
         reasons = list(why[g[0]]) + [merged[i] for i in g[1:]]
-        mine = sorted((by_idx[k] for k, i in member.items() if i in g), key=_cy)
+        # A loose line the merge spans is in the band too, and a split may fall on it.
+        mine = sorted((r for k, r in by_idx.items() if member.get(k) in g
+                       or (k not in member and head["y0"] <= _cy(r) <= head["y1"])), key=_cy)
         cuts = []
         for pos, r in enumerate(mine):
             e = splits.get(int(r["index"]))
@@ -351,6 +353,13 @@ def _edit_errors(v: dict, base: dict, cfg: dict, added: list[dict]) -> list[dict
     for r in lines:
         i = line_band(r, base["zones"])
         member[int(r["index"])] = i
+    centre = {int(r["index"]): _cy(r) for r in lines}
+    across = {e.get("band") for e in (v.get("edits") or ()) if isinstance(e, dict) and e.get("op") == "merge"}
+
+    def spanned(ln: int) -> bool:
+        """Whether a loose line lies between two bands this verdict merges."""
+        return any(b in across and base["zones"][b - 2]["y1"] < centre[ln]
+                   < base["zones"][b - 1]["y0"] for b in range(2, n + 1))
     openers = set()
     for i in range(n):
         mine = sorted((r for r in lines if member[int(r["index"])] == i), key=_cy)
@@ -422,7 +431,7 @@ def _edit_errors(v: dict, base: dict, cfg: dict, added: list[dict]) -> list[dict
                 err("conflict", f"{at}: band {b} is merged twice")
             merged.add(b)
         elif op == "split":
-            if member[ln] is None:
+            if member[ln] is None and not spanned(ln):
                 err("conflict", f"{at}: line {ln} is in no band; absorb it instead")
             elif ln in openers:
                 err("conflict", f"{at}: line {ln} already opens band {member[ln] + 1}")

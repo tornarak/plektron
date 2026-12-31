@@ -39,7 +39,7 @@ from . import paths as P
 from . import provenance, train
 from . import zones as Z
 from .atomic import tmp_for
-from .layout import page_files, ref_of, shared, shared_rel, stem, stem_for
+from .layout import page_files, px, ref_of, shared, shared_rel, stem, stem_for
 from .parallel import capture_stderr as _capture_stderr
 from .parallel import failed, gpu_workers, worker_output
 from .refs import norm_ref, parse_ref
@@ -260,6 +260,99 @@ def flatten_page(alto, ref: str) -> bool:
     return True
 
 
+# Type in no line, for a book whose rows are joined: `missed_words`. Pixels at 300 dpi.
+# A letter's height and width; the most that can stand between two letters of a word; what
+# a lone mark must measure to be a letter (`I`) and no comma or speck, which reach 21; and
+# the air a line's own box carries, so that a word's centre is its row's.
+_LETTER_H, _LETTER_W, _LETTER_GAP, _LONE_H, _WORD_PAD = (12, 70), (5, 80), 22, 22, 8
+
+
+def missed_words(ink, lines: list, x0: int, x1: int, scale: float = 1.0) -> list[tuple]:
+    """The boxes of words between `x0` and `x1` that no line's outline holds.
+
+    The segmenter misses a short word set alone (`it`, `is`, `my` in a row of gloss), and
+    `lines gaps` cannot say so: the lines above and below leave less of it bare than
+    `MIN_BAND_H`.
+    """
+    import numpy as np
+    from PIL import Image, ImageDraw
+    from scipy import ndimage
+    held = Image.new("1", (ink.shape[1], ink.shape[0]))
+    pen = ImageDraw.Draw(held)
+    for ln in lines:
+        if ln.boundary and len(ln.boundary) > 2:
+            pen.polygon([tuple(p) for p in ln.boundary], fill=1)
+    marks, n = ndimage.label(ink, structure=np.ones((3, 3)))
+    every = range(1, n + 1)
+    total = ndimage.sum(ink, marks, every)
+    inside = ndimage.sum(np.asarray(held) & ink, marks, every)
+    words: list[list] = []
+    for (ys, xs), a, b in sorted(zip(ndimage.find_objects(marks), total, inside, strict=True),
+                                 key=lambda m: m[0][1].start):
+        h, w = ys.stop - ys.start, xs.stop - xs.start
+        if (b >= 0.3 * a or not _LETTER_H[0] * scale <= h <= _LETTER_H[1] * scale
+                or not _LETTER_W[0] * scale <= w <= _LETTER_W[1] * scale
+                or xs.start < x0 or xs.stop > x1):
+            continue
+        for q in words:
+            if xs.start - q[2] < _LETTER_GAP * scale and ys.start < q[3] and ys.stop > q[1]:
+                q[1:] = min(q[1], ys.start), max(q[2], xs.stop), max(q[3], ys.stop), q[4] + 1
+                break
+        else:
+            words.append([xs.start, ys.start, xs.stop, ys.stop, 1])
+    pad = round(_WORD_PAD * scale)
+    return [(a - pad, b - pad, c + pad, d + pad) for a, b, c, d, letters in words
+            if letters > 1 or d - b >= _LONE_H * scale]
+
+
+def _outline(row: list) -> list[tuple[int, int]]:
+    """One closed outline round a row's pieces, a thread across each gap."""
+    from itertools import pairwise
+
+    from shapely import LineString, Polygon, make_valid, unary_union
+    parts = [make_valid(Polygon([tuple(p) for p in ln.boundary])) for ln in row]
+    # From inside one piece to inside the next: a thread that only met their edges could
+    # part from them when the corners are rounded.
+    threads = [LineString([a.representative_point(), b.representative_point()]).buffer(3)
+               for a, b in pairwise(parts)]
+    whole = unary_union([*parts, *threads])
+    return [(round(x), round(y)) for x, y in whole.exterior.coords]
+
+
+def box_line(box: tuple[int, int, int, int]):
+    """A line the size of a box, for a word the segmenter missed."""
+    from kraken.containers import BaselineLine
+    a, b, c, d = box
+    return BaselineLine(id="", baseline=[(a, d - _WORD_PAD), (c, d - _WORD_PAD)],
+                        boundary=[(a, b), (c, b), (c, d), (a, d), (a, b)])
+
+
+def join_rows(lines: list, x0: int) -> list:
+    """The lines with each printed row's pieces made one, for a book that asks for it
+    (`zones_config.joins_rows`): the segmenter ends a line at a wide gap, and a gloss is
+    set under its words with little else.
+
+    What stands in the margin, its middle left of the column's edge `x0`, joins no row.
+    """
+    from .textlayer import row_groups
+    frags, out = [], []
+    for ln in lines:
+        if not ln.boundary or not ln.baseline:
+            out.append(ln)
+            continue
+        xs, ys = zip(*ln.boundary, strict=True)
+        if (min(xs) + max(xs)) / 2 < x0:
+            out.append(ln)
+        else:
+            frags.append({"line": ln, "box": (min(xs), min(ys), max(xs), max(ys))})
+    for group in row_groups(frags):
+        row = [f["line"] for f in group]
+        out.append(row[0] if len(row) == 1 else dataclasses.replace(
+            row[0], baseline=[tuple(p) for ln in row for p in ln.baseline],
+            boundary=_outline(row)))
+    return out
+
+
 def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
             rec_net=None, rec_sha: str = "",
             seg_model: str | Path = DEFAULT_SEG_MODEL,
@@ -302,6 +395,17 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
 
     seg = blla.segment(page, model=seg_net, device=dev)
 
+    found, joined = list(seg.lines or []), None
+    cfg = Z.zc.load_config(root)
+    if Z.zc.joins_rows(cfg):
+        columns = Z.measure_frame(ref, root, cfg)["columns"]
+        # A page set in columns has rows that are not one line.
+        if len(columns) == 1:
+            from .lines import ink_mask
+            window, scale = columns[0], px(root, 1000) / 1000
+            missed = missed_words(ink_mask(page), found, window["x0"], window["x1"], scale)
+            joined = join_rows(found + [box_line(w) for w in missed], window["x0"])
+
     # Document order is geometric: down the page, then across. It is *not* reading order
     # on a two-column or footnoted page, and nothing downstream may assume it is, of
     # either store; `page_lines` sorts by `reading_order`.
@@ -310,7 +414,7 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
         return (min(p[1] for p in pts), min(p[0] for p in pts))
 
     lines = [dataclasses.replace(ln, regions=[], id=f"{ID_PREFIX}{ref}_l{i}")
-             for i, ln in enumerate(sorted(seg.lines or [], key=sort_key), 1)]
+             for i, ln in enumerate(sorted(found if joined is None else joined, key=sort_key), 1)]
 
     bound = dataclasses.replace(seg, lines=lines, regions={},
                                 imagename=f"{stem_for(ref, root)}.png")
@@ -321,10 +425,10 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
     #
     # `no_legacy_polygons` must be set: by default the config takes the slow polygon path.
     accel, devices = _fabric_placement(dev)
-    cfg = RecognitionInferenceConfig(
+    how = RecognitionInferenceConfig(
         batch_size=batch_size, num_line_workers=line_workers,
         no_legacy_polygons=True, accelerator=accel, device=devices)
-    records = list(rec_net.predict(page, bound, cfg))
+    records = list(rec_net.predict(page, bound, how))
     text = [r.prediction or "" for r in records]
 
     # Two models, so two producers, in the order they acted.
@@ -336,6 +440,11 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
             device=dev,
             inputs={"raster": f"{Z.BLOTDIR}/{stem_for(ref, root)}.png"}),
             ident="harness-ocr-predict-lines"),
+        *([] if joined is None else [provenance.kraken_step(provenance.Producer(
+            step="harness lines predict", label="rows joined", kind="rule", version="1",
+            inputs={"lines_found": len(found), "words_missed": len(missed),
+                    "lines_joined": len(joined)}),
+            ident="harness-ocr-predict-rows")]),
         provenance.kraken_step(provenance.Producer(
             step="harness lines predict", label=REC_LABEL,
             kind="model", version=kv, model=str(rec_model), sha256=rec_sha,

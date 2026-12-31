@@ -197,6 +197,22 @@ def test_an_absorb_inside_a_merge_stretches_no_other_band(root):
     assert got[2]["why"] == ["b", "a"]
 
 
+def test_a_split_may_fall_on_a_loose_line_a_merge_spans(root):
+    """1-043: a passage's first line stood in no band, the one above having run down over it.
+    Merged across, the line is in the band, and the cut goes above it."""
+    _verdict(root, [{"op": "merge", "band": 4, "why": "a"},
+                    {"op": "split", "line": 6, "label": "MainZone-Other", "why": "b"}])
+    assert rules(root) == []
+    got = applied(root)
+    assert [z["label"] for z in got[2:]] == ["MainZone-Continued", "MainZone-Other"]
+    assert 762 + 25 < got[2]["y1"] == got[3]["y0"] < 824 + 25
+
+
+def test_a_split_on_a_loose_line_no_merge_spans_is_refused(root):
+    _verdict(root, [{"op": "split", "line": 6, "label": "MainZone-Other", "why": "b"}])
+    assert "conflict" in rules(root)
+
+
 def test_bands_no_edit_touched_come_back_exactly(root):
     before = zones_review.baseline(REF, root)["zones"]
     _verdict(root, [{"op": "relabel", "band": 3, "label": "MainZone-P", "why": "a"}])

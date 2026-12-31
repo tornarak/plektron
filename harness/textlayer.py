@@ -113,8 +113,8 @@ def fragments(page) -> list[dict]:
     return out
 
 
-def rows(frags: list[dict], overlap: float = ROW_OVERLAP) -> list[dict]:
-    """Fragments on one baseline as one row, rows down the page then across.
+def row_groups(frags: list[dict], overlap: float = ROW_OVERLAP) -> list[list[dict]]:
+    """The fragments of each printed row together, left to right in it.
 
     A fragment joins a row when its centre lies within `overlap` × the smaller height
     of every member's and it overlaps no member horizontally. So two fragments stacked
@@ -136,9 +136,15 @@ def rows(frags: list[dict], overlap: float = ROW_OVERLAP) -> list[dict]:
                 break
         else:
             built.append([f])
-    out = []
     for row in built:
         row.sort(key=lambda f: f["box"][0])
+    return built
+
+
+def rows(frags: list[dict], overlap: float = ROW_OVERLAP) -> list[dict]:
+    """Fragments on one baseline as one row (`row_groups`), rows down the page then across."""
+    out = []
+    for row in row_groups(frags, overlap):
         xs0, ys0, xs1, ys1 = zip(*(f["box"] for f in row), strict=True)
         out.append({"text": " ".join(f["text"].strip() for f in row),
                     "box": (min(xs0), min(ys0), max(xs1), max(ys1)),

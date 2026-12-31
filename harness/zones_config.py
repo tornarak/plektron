@@ -267,7 +267,28 @@ def load_config(root: Path = Path(".")) -> dict:
             if isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0:
                 raise ConfigError(f"{p}: text_rule.{k} must be a non-negative number")
     _check_generate(cfg.get("generate"), p)
+    _check_lines(cfg.get("lines"), p)
     return cfg
+
+
+def _check_lines(block, p: Path) -> None:
+    """Refuse a malformed `lines` block at load: what `lines predict` reads of a book."""
+    if block is None:
+        return
+    if not isinstance(block, dict):
+        raise ConfigError(f"{p}: lines must be an object")
+    unknown = sorted(k for k in block if not k.startswith("_") and k != "join_rows")
+    if unknown:
+        raise ConfigError(f"{p}: lines names {', '.join(unknown)}, which `lines predict` "
+                          "does not read")
+    if not isinstance(block.get("join_rows", False), bool):
+        raise ConfigError(f"{p}: lines.join_rows must be true or false")
+
+
+def joins_rows(cfg: dict) -> bool:
+    """Whether `lines predict` makes each printed row of this book one line. Off unless
+    the book says so: it would join two columns set side by side."""
+    return bool((cfg.get("lines") or {}).get("join_rows", False))
 
 
 def _check_generate(block, p: Path) -> None:
