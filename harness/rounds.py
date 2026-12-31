@@ -313,7 +313,7 @@ def _doubtful(root: Path, rows: list[tuple[str, dict]]) -> dict[tuple[str, str],
     for t, r in rows:
         if r.get("lang") == "und":
             say(t, r["form"], "undetermined")
-        if r.get("word"):
+        if t == "dictionary" and r["word"]:
             say(t, r["form"], "tied to another word as its spelling")
     return out
 

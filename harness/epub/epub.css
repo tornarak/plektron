@@ -1,7 +1,7 @@
 /* A link's colour says what it leads to, as on the site's light theme (`edition.css`), whose
-   values these are: a test holds the two together. A place in the book is underlined and
-   takes the text's colour, as there. No dark set: a reading app that darkens the page
-   recolours its links. */
+   values these are: a test holds the two together. **Nothing is underlined** (the editor,
+   2026-12-30): a page has too many links for it. No dark set: a reading app that darkens the
+   page recolours its links. */
 
 @font-face { font-family: "Charis SIL"; src: url("fonts/charissil-regular.ttf"); }
 @font-face { font-family: "Charis SIL"; font-weight: bold;
@@ -25,9 +25,7 @@ section > p.headed, h1 + p.headed, h2 + p.headed, h3 + p.headed, h4 + p.headed {
   text-indent: 1.2em; }
 blockquote { margin: 1em 1.5em; }
 
-/* Underlined too: a colour alone says nothing on a grey screen or to some eyes. */
-a { color: #076b28; text-decoration: underline; text-decoration-thickness: 1px;
-    text-underline-offset: .15em; }
+a { color: #076b28; text-decoration: none; }
 a.person, a.people { color: #076b28; }
 a.place, a.land { color: #a04200; }
 a.water, a.river { color: #0853a0; }
@@ -35,9 +33,8 @@ a.animal, a.taxon { color: #506400; }
 a.being, a.event, a.sky, a.institution, a.source { color: #8f2496; }
 a.disambig { color: #463b28; }
 a.word { color: #b8104e; }
-a.xref { color: inherit; }
-sup a { text-decoration: none; }
-a.back { text-decoration: none; }
+/* A list of links needs no mark on each. */
+.contents a, nav a { color: inherit; }
 sup { line-height: 0; font-size: .75em; }
 
 .runin { font-weight: bold; }

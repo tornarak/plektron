@@ -222,9 +222,11 @@ def _beside(root: Path) -> Callable[[str, str], str]:
 
 
 def _scan(ref: str, root: Path, tmp: Path) -> Path:
-    """A leaf's whole scan."""
+    """A leaf's whole scan, or the editor's copy of it, at the scan's size."""
     from PIL import Image
+
+    from ..edition_ui import leaf_source
     path = raster_path(ref, root)
     with Image.open(path) as im:
         size = im.size
-    return light(path, tmp / "scans", *size).relative_to(tmp)
+    return light(leaf_source(ref, root)[0] or path, tmp / "scans", *size).relative_to(tmp)

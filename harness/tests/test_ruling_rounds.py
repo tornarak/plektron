@@ -116,6 +116,14 @@ def test_coordinators_share_a_round_between_them(book, capsys):
 DOUBT = "| about | named | answer | note |\n| language | Uwe'len | ypk | the Eskimo live there |"
 
 
+def test_a_hyphens_word_is_no_word_of_the_lexicon(book):
+    """`rulings/hyphen` is keyed by a `word`, and has no form to be a spelling of it."""
+    rows_ = [("hyphen", {"word": "foot-hold", "ruling": "keep"}),
+             ("dictionary", {"form": "tala", "word": "tale"})]
+    assert R._doubtful(book, rows_) == {
+        ("dictionary", "tala"): "tied to another word as its spelling"}
+
+
 def test_a_doubt_waits_for_the_editor_and_goes_with_the_answer(book, capsys):
     assert run(book, "add", batch(book, UWELEN), "--by", A, "--commit") == 0
     assert run(book, "add", batch(book, DOUBT), "--by", "model:b", "--commit") == 0

@@ -468,8 +468,8 @@ What the EPUB does with it (`harness/epub/`); a site offers the file where the t
   Wikimedia Commons is a copy in `jesup/cache/commons/`, which git ignores:
   `tools/entity_images.py --keep` fetches those not there yet. The maps are painted as the
   site's previews are, which needs Node and a Chromium.
-- **A link's colour says what it leads to**, in the values of the site's light theme, and it is
-  underlined, so that it is a link in grey too. **The title a library files it by ends on
+- **A link's colour says what it leads to**, in the values of the site's light theme, and
+  nothing is underlined (the editor, 2026-12-30). **The title a library files it by ends on
   "(Annotated)" or "(Translated)"**, which Kindle asks of a book in the public domain.
 - **A rank shows where it is `#llm`**, as on the site, but in the lexicon, whose head says it
   of every meaning.

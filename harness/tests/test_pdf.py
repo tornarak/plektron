@@ -205,3 +205,22 @@ def test_a_translated_book_is_set_in_its_own_words_with_its_english_opposite(
     ours, english = map(text, e.value.args)
     assert "Жилъ" in ours and "He was old." not in ours
     assert "He was old." in english and "Жилъ" not in english
+
+
+def test_a_leaf_with_the_editors_copy_is_shown_by_it(tmp_path, monkeypatch):
+    """The folded map, mended, in place of its scan and at the scan's size."""
+    from PIL import Image
+
+    from harness import edition_ui
+    scan, mended = tmp_path / "scan.png", tmp_path / "mended.png"
+    Image.new("RGB", (300, 200), "blue").save(scan)
+    Image.new("RGB", (600, 400), "red").save(mended)
+    monkeypatch.setattr(make, "raster_path", lambda ref, root: scan)
+    monkeypatch.setattr(edition_ui, "leaf_source", lambda ref, root: (
+        (mended, "ed") if ref == "1-361" else (None, "scan")))
+    seen = {}
+    for ref in ("1-361", "1-007"):
+        with Image.open(tmp_path / make._scan(ref, tmp_path, tmp_path)) as im:
+            r, _, b = im.convert("RGB").getpixel((5, 5))
+            seen[ref] = ("red" if r > b else "blue", im.width <= 300)
+    assert seen == {"1-361": ("red", True), "1-007": ("blue", True)}
