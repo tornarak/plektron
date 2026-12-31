@@ -59,8 +59,9 @@ How far each page has got is `harness corpus state --all --tally --root jesup/jo
   1-017), 287, the same in both. Works cited (1-021 to 1-029), 95, four small differences. Letters
   (1-030), 64, ruled and in force.
 
-- **Museum numbers** are kept (the editor): to be read by themselves, twice, into
-  `llm/fig/_catalogue.json` (`docs/decisions.md`, "A catalogue number is read twice").
+- **Museum numbers** are kept (the editor), in `llm/fig/_catalogue.json`, 2026-12-31: 349, each read
+  twice. The two agreed on 2,027 digits of 2,093, one declined 61, and they differ on five. Whole:
+  269 of Part II's 272, and 33 of Part I's 77, which was scanned at 300 dpi.
 
 ## Waiting on the editor
 

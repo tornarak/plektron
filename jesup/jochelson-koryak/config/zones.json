@@ -1,0 +1,76 @@
+{
+  "_about": "Page-zone segmentation, *The Koryak*'s tier: this book's column and tolerances, laid key by key over the workspace's ../config/zones.json (types, keys, actions, figure track). The book is at 600 dpi, Part I shown there from scans at 300. The values measured here say so in _provenance; the rest are The Chukchee's for 300 dpi, doubled, as The Eskimo of Siberia's are.",
+
+  "_provenance": {
+    "measure": "3534 px: the ink's own width, 3490 px, with the pads below. Median of 194 pages of text with no picture, every third of them (2026-12-31): 3488 in Part I and 3494 in Part II, and nine pages in ten between 3384 and 3504. The narrow ones are the List of Episodes, 1-407 to 1-426, which hangs its entries: 3330 to 3380.",
+    "fallback_x0": "The median left edge of the ink, 1333 px in Part I and 1221 in Part II, less the pad. The edge itself runs 1106 to 1590 and 1090 to 1308, so every page is measured.",
+    "unmeasured": "The pads, the anchor's other fields, the view, the paragraph split and the three tolerances."
+  },
+
+  "view": {
+    "column_margin": 0.15,
+    "edge_band_px": 80,
+    "edge_overlap_px": 140,
+    "content_pad_px": 110,
+    "content_ink_fraction": 0.004
+  },
+
+  "columns": {
+    "parts": {
+      "1": {"measure": 3534, "fallback_x0": 1305},
+      "2": {"measure": 3534, "fallback_x0": 1193}
+    },
+    "anchor": {
+      "band_top": 0.12,
+      "band_bottom": 0.88,
+      "ink_row_share": 0.02,
+      "max_run_gap_px": 60,
+      "min_run_px": 80,
+      "min_run_share": 0.6,
+      "ink_pad_left": 28,
+      "ink_pad_right": 16
+    },
+    "overrides": {
+      "_about": "Per-ref column windows for pages the anchor cannot serve. 1-407 to 1-426 are the List of Episodes, which hangs its entries: the numbers stand out to the left of the block the anchor measures. 1-141 is mostly glossed lines, set in from the margin. Each is placed by its own leftmost type (1-424 is set a little askew, and is 51 px wider for it), and the rest are 3471 to 3515 px of ink wide, as the rest of the book is (2026-12-31).",
+      "1-141": {"columns": [{"x0": 1302, "x1": 4836}]},
+      "1-407": {"columns": [{"x0": 1308, "x1": 4842}]},
+      "1-408": {"columns": [{"x0": 1212, "x1": 4746}]},
+      "1-409": {"columns": [{"x0": 1324, "x1": 4858}]},
+      "1-410": {"columns": [{"x0": 1208, "x1": 4742}]},
+      "1-411": {"columns": [{"x0": 1264, "x1": 4798}]},
+      "1-412": {"columns": [{"x0": 1222, "x1": 4756}]},
+      "1-413": {"columns": [{"x0": 1244, "x1": 4778}]},
+      "1-414": {"columns": [{"x0": 1220, "x1": 4754}]},
+      "1-415": {"columns": [{"x0": 1278, "x1": 4812}]},
+      "1-416": {"columns": [{"x0": 1186, "x1": 4720}]},
+      "1-417": {"columns": [{"x0": 1224, "x1": 4758}]},
+      "1-418": {"columns": [{"x0": 1266, "x1": 4800}]},
+      "1-419": {"columns": [{"x0": 1246, "x1": 4780}]},
+      "1-420": {"columns": [{"x0": 1192, "x1": 4726}]},
+      "1-421": {"columns": [{"x0": 1204, "x1": 4738}]},
+      "1-422": {"columns": [{"x0": 1156, "x1": 4690}]},
+      "1-423": {"columns": [{"x0": 1294, "x1": 4828}]},
+      "1-424": {"columns": [{"x0": 1190, "x1": 4775}]},
+      "1-425": {"columns": [{"x0": 1276, "x1": 4810}]},
+      "1-426": {"columns": [{"x0": 1230, "x1": 4764}]}
+    }
+  },
+
+  "paragraph_split": {
+    "indent_px": 80,
+    "labels": ["MainZone-P"],
+    "min_line_h_px": 12,
+    "min_line_w_px": 100,
+    "margin_pct": 25,
+    "consolidate": "down"
+  },
+
+  "lines": {
+    "join_rows": ["1-073", "1-076", "1-084", "1-085", "1-086", "1-087", "1-088", "1-105", "1-141"],
+    "_join_rows": "The pages with glossed text, where a row of gloss is small words with wide gaps and the segmenter ends a line at each. Not the whole book: its tables, and its notes, stand side by side in a row."
+  },
+
+  "width_tolerance_px": 80,
+  "min_zone_h_px": 60,
+  "max_overlap_px": 16
+}

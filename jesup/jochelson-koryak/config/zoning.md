@@ -1,0 +1,31 @@
+# Zoning *The Koryak*
+
+What this book sets and *The Chukchee* does not. The rulings on glossed text are the editor's on *The
+Eskimo of Siberia* (2026-12-30), which sets it the same way; what is proposed here and not yet the
+editor's says so.
+
+- **A glossed passage is one `MainZone-Other` band**: the Koryak lines and the small English under
+  each, together, however many rows there are. It runs from the first Koryak line to the last row of
+  gloss, one band for each incantation (1-084 to 1-088) and for each saying set into the prose
+  (1-073, 1-105, 1-141). One running on from the page before is `MainZone-Other` too.
+- **Each printed row is one line**, a row of gloss included, however wide its gaps. A second row of
+  gloss under the first, or a single word under it, is a line of its own. Which gloss belongs to
+  which word is not asked here.
+- **An incantation's title, `Text.` and `Free Translation.` are each a `MainZone-Other` band of its
+  own**, as any heading is (proposed).
+- **A free translation is paragraphs**, though it is in small type: `MainZone-P` where the first line is
+  set in, a band for each (proposed, after the editor's ruling on the songs' English).
+- **"Told by …" under a tale is a `MainZone-Other` band of its own**, its second line with it, and so is
+  a tale's title, `46. The Daughter of Floating-Island.`, and the line of villages under a
+  chapter's title.
+- **The List of Episodes, 1-407 to 1-426, is one `MainZone-Other` band a page**, under its headings: the
+  numbers hang out to the left, and no entry in it is a paragraph (proposed).
+- **A table is one `MainZone-Other` band whole**: its heads, its rules, its rows and its total, with any
+  title over it.
+
+## What the machine gets wrong here
+
+- It cuts a table and a glossed passage into many bands, some of them `MainZone-P`. Expect to merge.
+- It takes `EXPLANATORY NOTE.` (1-427) for a running title. The running title is
+  `JOCHELSON, THE KORYAK.` with the page number, and a page that opens a chapter has none.
+- A title at the head of the text in large type may stand partly outside its band (1-019).
