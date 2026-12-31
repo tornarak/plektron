@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from html import escape
 from itertools import groupby
 from pathlib import Path
@@ -1372,6 +1373,57 @@ def _halves(el) -> list | None:
     return None if parts is None else [parts[0][0], parts[1]]
 
 
+def _inward(el, end: int) -> list:
+    """`el` and what it holds at one end (0 its first, -1 its last), down through a
+    quotation and the frame round a proposed one to the paragraph a page turn can cut."""
+    path = [el]
+    while len(path[-1]) and (path[-1].tag == "blockquote" or "proposed-band"
+                             in (path[-1].get("class") or "").split()):
+        path.append(path[-1][end])
+    return path
+
+
+def _same_frames(a: list, b: list) -> bool:
+    """Do two `_inward` paths go through the same frames? A quotation joins a quotation of
+    its own kind."""
+    def frames(path):
+        return [(e.tag, e.get("class")) for e in path[:-1]]
+    return frames(a) == frames(b)
+
+
+def _to_box(path: list) -> list:
+    """An `_inward` path as far as the list, table or quotation on it, or `[]`."""
+    n = next((i for i, e in enumerate(path) if e is not None
+              and e.tag in ("ul", "ol", "table", "blockquote")), None)
+    return [] if n is None else path[:n + 1]
+
+
+def _join_boxes(into: list, frm: list, mark: str) -> None:
+    """Join the block at the end of `frm` onto the one at the end of `into` (`_to_box`
+    paths), which the page turn parted between two items, rows or paragraphs. The leaf's
+    mark stands before a paragraph, and in the first item or cell, where HTML admits it."""
+    a, b, marked = into[-1], frm[-1], LH.fragment_fromstring(mark)
+    unit = None if b.tag == "blockquote" else next(b.iter("li", "td", "th"), None)
+    if unit is None:
+        a.append(marked)
+    else:
+        marked.tail, unit.text = unit.text, None
+        unit.insert(0, marked)
+    for child in list(b):
+        a.append(child)
+
+
+def _join_frames(into: list, frm: list) -> None:
+    """What follows the joined part inside each frame, innermost first; and the frame says
+    whose work both halves are."""
+    for a, b, done in zip(into[-2::-1], frm[-2::-1], frm[:0:-1], strict=True):
+        for child in list(b):
+            if child is not done:
+                a.append(child)
+        if (said := b.get("title")) and said not in (had := a.get("title") or ""):
+            a.set("title", f"{had}\n{said}" if had else said)
+
+
 def _join_translated(into, frm, mark: str) -> None:
     """Join translated block `frm`, the next leaf's continuation, onto `into`.
 
@@ -1400,7 +1452,13 @@ def _chapter_body(leaves: list[dict]) -> str:
     `opens-continued` on its first paragraph. That is the whole test; nothing here judges
     a sentence end.
 
-    The page mark goes inside the joined paragraph, exactly where the leaf turned.
+    The page mark goes inside the joined paragraph, exactly where the leaf turned. **A
+    quotation the break cut is one quotation again** by the same test on the paragraph it
+    opens with, and its further paragraphs follow inside it.
+
+    **So is a list, a table or a quotation parted between two of its items, rows or
+    paragraphs**, where the page it starts on says it goes on (`runs_on`, the TEI's
+    `@next`).
 
     **What stood between the halves moves above the joined paragraph** (a figure, a flag,
     a plate on a leaf of its own), as `tei generate` does with a figure the prose runs
@@ -1408,9 +1466,10 @@ def _chapter_body(leaves: list[dict]) -> str:
     """
     m = _chapter_macro()
     items: list = []          # lxml elements, or strings for macro output
-    #: The previous text leaf's last paragraph, while it may still be continued:
-    #: only floats and plates have been appended since.
-    open_p = None
+    #: The previous text leaf's last paragraph, or the block it ends on, while it may
+    #: still be continued: only floats and plates have been appended since. `runs_on` is
+    #: whether that leaf says its last block goes on.
+    open_p, runs_on = None, False
     for leaf in leaves:
         mark = str(m.leafmark(leaf))
         if leaf["kind"] == "exempt":
@@ -1430,25 +1489,33 @@ def _chapter_body(leaves: list[dict]) -> str:
         lead = 0
         while lead < len(blocks) and _is_float(blocks[lead]):
             lead += 1
-        first = blocks[lead] if lead < len(blocks) else None
-        continues = (open_p is not None and first is not None
-                     and _halves(first) is not None
-                     and len(_halves(first)) == len(_halves(open_p))
+        # The two paragraphs that meet at the turn, each at the end of its frames.
+        frames = _inward(blocks[lead], 0) if lead < len(blocks) else [None]
+        ends = _inward(open_p, -1) if open_p is not None else [None]
+        first, cut = frames[-1], ends[-1]
+        continues = (cut is not None and first is not None
+                     and _same_frames(ends, frames)
+                     and _halves(first) is not None and _halves(cut) is not None
+                     and len(_halves(first)) == len(_halves(cut))
                      and "opens-continued" in " ".join(
                          (e.get("class") or "") for e in (_halves(first)[0], first)).split()
                      # A note joins a note, a paragraph a paragraph.
                      and ("commentary" in (first.get("class") or "").split())
-                     == ("commentary" in (open_p.get("class") or "").split()))
+                     == ("commentary" in (cut.get("class") or "").split()))
+        # Or the two blocks that do, parted between their parts.
+        box, onto = _to_box(frames), _to_box(ends)
+        linked = (not continues and runs_on and bool(box) and bool(onto)
+                  and _same_frames([*onto, None], [*box, None]))
         if continues and first.tag != "p":
             at = items.index(open_p)
             between = items[at + 1:]
             del items[at:]
             items.extend(between)
             items.extend(blocks[:lead])
-            _join_translated(open_p, first, mark)
+            _join_translated(cut, first, mark)
             items.append(open_p)
             rest = blocks[lead + 1:]
-        elif continues:
+        elif continues or linked:
             # The floats at the head of this leaf join everything else that came
             # between, above the paragraph: out of `items` and back in after it. A note on
             # its first half goes below.
@@ -1458,22 +1525,30 @@ def _chapter_body(leaves: list[dict]) -> str:
             del items[at:]
             items.extend(between)
             items.extend(blocks[:lead])
-            marked = LH.fragment_fromstring(mark)
-            marked.tail = " " + (first.text or "")
-            open_p.append(marked)
-            for child in list(first):
-                open_p.append(child)
+            if linked:
+                _join_boxes(onto, box, mark)
+            else:
+                marked = LH.fragment_fromstring(mark)
+                marked.tail = " " + (first.text or "")
+                cut.append(marked)
+                for child in list(first):
+                    cut.append(child)
             items += [open_p, *noted]
             rest = blocks[lead + 1:]
         else:
             items.append(mark)
             rest = blocks
+        if continues or linked:
+            _join_frames(*((onto, box) if linked else (ends, frames)))
         items.extend(rest)
         last = next((i for i in range(len(items) - 1, -1, -1)
                      if not (not isinstance(items[i], str) and _is_float(items[i]))),
                     None)
-        open_p = (items[last] if last is not None and not isinstance(items[last], str)
-                  and _halves(items[last]) is not None else None)
+        runs_on = bool(leaf["doc"].get("runs_on"))
+        ends = (_inward(items[last], -1) if last is not None
+                and not isinstance(items[last], str) else [])
+        open_p = (items[last] if ends and (_halves(ends[-1]) is not None
+                                           or runs_on and _to_box(ends)) else None)
         if leaf.get("after"):
             items.append(str(m.other(leaf["after"], leaf, "after")))
             open_p = None
@@ -2010,6 +2085,44 @@ def _text_link_html(row: str, root: Path) -> str:
             f"{escape(label)}</a></div>")
 
 
+def _lexicon_form(root: Path) -> Callable[[dict], str]:
+    """Of an alias or a card's form, the lexicon headword it is, or `""`.
+
+    **A Tier-1 alias links to its lexicon card**: in the page text the entity link wins, so
+    a card's row is where the form's own entry is reachable. **Only where the lexicon holds
+    the form**: an alias the corpus never attests (`Vanker`; `kavraˊlɪn` where the page sets
+    `Kavraˊlɪn`) has no card."""
+    held, native = stores.lexicon_addresses(root), layout.native_langs(root)
+
+    def lex(t: dict) -> str:
+        if not langs.is_tier1(t["lang"], native):
+            return ""
+        form = lookup.norm_form(t["form"])
+        return form if held.get(addresses.form_hash(form)) == form else ""
+    return lex
+
+
+def _card_spellings(card: dict | None, held: dict, idx: dict, root: Path) -> list[dict]:
+    """A disambiguation's spellings by language, `[{lang_name, forms: [{form, lex}]}]`: the
+    card file's in its order, then whatever else the claims reach it by, one row for the
+    cases of a word."""
+    lex = _lexicon_form(root)
+    rows = [dict(f) for f in (card or {}).get("forms", [])]
+    seen = {f["form"].casefold() for f in rows}
+    rest = [{"form": f, "lang": next((c["lang"] for c in idx.get(f, []) if c["lang"]), "")}
+            for f in held["forms"]]
+    # Of two cases the one the lexicon has stands.
+    for f in sorted(rest, key=lambda f: not lex(f)):
+        if f["form"].casefold() not in seen:
+            seen.add(f["form"].casefold())
+            rows.append(f)
+    by: dict[str, list[dict]] = {}
+    for f in rows:
+        by.setdefault(f["lang"], []).append({"form": f["form"], "lex": lex(f)})
+    return [{"lang_name": langs.name(lang) if lang else "", "forms": forms}
+            for lang, forms in by.items()]
+
+
 def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
                 assets: str = ui.ASSETS) -> dict:
     store = stores.load(root)
@@ -2025,19 +2138,7 @@ def _entity_ctx(ident: str, refs: list[str], root: Path, base: str = ui.BASE,
             if c["id"] != ident
         }
     )
-    # **A Tier-1 alias links to its lexicon card**: in the page text the entity link wins,
-    # so this row is where the form's own entry is reachable. **Only where the lexicon
-    # holds the form**: an alias the corpus never attests (`Vanker`; `kavraˊlɪn` where
-    # the page sets `Kavraˊlɪn`) has no card.
-    held, native = stores.lexicon_addresses(root), layout.native_langs(root)
-    cite = stores.citer(root, base)
-
-    def lex(t: dict) -> str:
-        if not langs.is_tier1(t["lang"], native):
-            return ""
-        form = lookup.norm_form(t["form"])
-        return form if held.get(addresses.form_hash(form)) == form else ""
-
+    lex, cite = _lexicon_form(root), stores.citer(root, base)
     aliases = [
         {**t, "note_html": ui.inline_html(t["note"], store, base, cite),
          "lang_name": langs.name(t["lang"]) if t["lang"] else "",
@@ -2140,11 +2241,12 @@ def entity(request: Request, cls: str, slug: str):
 
 def _disambig_card(request: Request, ident: str, root: Path):
     """A contested form's card: the entries claiming it, each with its gloss's opening
-    paragraph. Never mentions, a map or a Contents tab, which are each member's own.
+    paragraph, and the word's spellings. Never mentions, a map or a Contents tab, which are each member's own.
     """
     base = _base(request)
     store = stores.load(root)
-    held = disambiguations(alias_index(store)).get(ident)
+    idx = alias_index(store)
+    held = disambiguations(idx).get(ident)
     cite = stores.citer(root, base)
     # The editor's account of the word, and the senses in its order, primary first, where
     # a card file gives them (`entities.parse_card`).
@@ -2163,6 +2265,7 @@ def _disambig_card(request: Request, ident: str, root: Path):
     ctx = {"held": held, "ident": ident, "title": title, "members": members,
            "lore": lore, "drafted": bool(card) and not entities.approved(card),
            "ranked": bool(card),
+           "spellings": _card_spellings(card, held, idx, root) if held else [],
            "base": base, "static": _static(request)}
     if _partial(request):
         return templates.TemplateResponse(request, "edition/_disambig.html", ctx)

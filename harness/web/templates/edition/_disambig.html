@@ -19,6 +19,18 @@
   {%- if m.gloss %}<div class='gloss'>{{ m.gloss | safe }}</div>{% endif %}</li>
 {% endfor %}
 </ul>
+{# Every spelling that leads here, by language; one the lexicon holds is a link to its page. #}
+{% if spellings %}
+<table class='props spellings'>
+{% for g in spellings %}
+<tr><th>{{ g.lang_name or 'spelled' }}</th><td>
+{%- for f in g.forms %}{% if f.lex %}<a class='tier1 lex' data-key='{{ f.lex }}'
+  href='{{ base }}/{{ addr.lexicon(f.lex) }}'>{{ f.form }}</a>{% else %}{{ f.form }}{% endif %}
+  {%- if not loop.last %}, {% endif %}{% endfor -%}
+</td></tr>
+{% endfor %}
+</table>
+{% endif %}
 {% if lore and drafted and not static %}
 <div class='ratify-row'><button data-entry='approve' data-id='{{ ident }}'
 title="the edition then shows the account as the editor's">approve</button></div>

@@ -648,8 +648,10 @@ function card(id, title, meta, html, extra) {
   return el;
 }
 
-/* Through the preview section's memo, so a card rested on is already fetched. */
+/* Through the preview section's memo, so a card rested on is already fetched. A card already
+   there from the same address is the one raised, whatever it was opened by. */
 async function fill(id, url, title) {
+  id = [...STACK.children].find(c => c.dataset.src === url)?.dataset.id ?? id;
   const c = push(id, () => card(id, title, 'loading…', ''));
   c.dataset.src = url;
   const html = await window.CARDS.get(url);
@@ -671,7 +673,15 @@ const openEntity = (ref, href) =>
 /* `openEntity` is for `map.js`, when a click turns out to want a card: that file owns the
    pane and this one the stack, and neither reaches into the other's DOM. `figureCard` is
    for the preview section above, which looks it up at hover time. */
+/* A card by its address alone, into the stack: from the omnibar's row or the window, which
+   are in front of the page until it is put there. */
+function toSidebar(href) {
+  const url = window.CARDS.partialOf(href);
+  SIDEBAR.show('entities');
+  return fill('at:' + url, url, '');
+}
 window.EDITION = {openEntity: (ref, href) => openEntity(ref, href),
+                  toSidebar: STACK && (href => toSidebar(href)),
                   openCard: href => openModal(window.CARDS.partialOf(href), href),
                   figureCard: (p, l, c) => figureCard(p, l, c)};
 
@@ -1105,12 +1115,15 @@ async function openModal(src, href, on = []) {
     modal = document.createElement('dialog');
     modal.id = 'modal';
     modal.innerHTML = `<div class="modal-tools"><button class="modal-back" title="the card before"
-      aria-label="back">←</button><a class="modal-page">open its page</a><button class="modal-close"
+      aria-label="back">←</button><a class="modal-page btn" title="open its page"
+      aria-label="open its page">&para;</a><button class="modal-aside to-side" title="put it in the sidebar"
+      aria-label="put it in the sidebar"></button><button class="modal-close"
       title="close (Esc)" aria-label="close">×</button></div><div class="modal-body body" tabindex="-1"></div>`;
     /* The dialog has no padding of its own, so a click whose target is the dialog
        itself landed on the backdrop. */
     modal.addEventListener('click', ev => {
       if (ev.target === modal || ev.target.closest('.modal-close')) return modal.close();
+      if (ev.target.closest('.modal-aside')) { modal.close(); return toSidebar(trail.at(-1)[1]); }
       if (ev.target.closest('.modal-back')) {
         const [src, href] = trail.at(-2);
         return openModal(src, href, trail.slice(0, -2));
@@ -1132,6 +1145,7 @@ async function openModal(src, href, on = []) {
   trail = card ? [...on, [src, href]] : [];
   modal.querySelector('.modal-back').hidden = trail.length < 2;
   modal.querySelector('.modal-page').hidden = !card;
+  modal.querySelector('.modal-aside').hidden = !card || !STACK;
   modal.querySelector('.modal-page').href = href;
   modal.classList.toggle('one-card', card);
   if (!modal.open) modal.showModal();

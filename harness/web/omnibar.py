@@ -170,8 +170,10 @@ def places(root: Path) -> list[list[str]]:
     for ident, rec in store.items():
         row(rec["class"], rec["canonical"], "", f"/{addresses.entity(ident)}",
             *(a["form"] for a in rec["aliases"] if a["text"] in ("", stem)))
+    # A card goes by its one name and is found by every spelling, as an entry is.
+    named = stores.cards(root)
     for ident, card in disambiguations(alias_index(store)).items():
-        row("several meanings", " / ".join(card["forms"]),
+        row("ambiguous term", (named.get(ident) or {}).get("title") or card["forms"][0],
             ", ".join(store[i]["canonical"] for i in card["ids"]),
             f"/{addresses.entity(ident)}", *card["forms"])
 

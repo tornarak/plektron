@@ -26,7 +26,7 @@ CLASSES = {"person": "Persons", "people": "Peoples", "place": "Places",
            "animal": "Animals by name", "being": "Spirits and beings",
            "event": "Expeditions and events", "sky": "The sky",
            "taxon": "Animals and plants", "institution": "Institutions",
-           "source": "Works cited", "disambig": "Names with more than one meaning"}
+           "source": "Works cited", "disambig": "Ambiguous terms"}
 GEO = ("place", "land", "river", "water")
 
 #: The size, in TEI, at which the lexicon goes on in another file.

@@ -786,7 +786,10 @@ the paragraph before it is what that leaf already says — `tei_html.page_opens`
 label — and that is the whole test. Whatever stood between the halves, a figure, a
 flag or a plate on a leaf of its own, moves to the top of the joined paragraph:
 `tei generate`'s rule for a figure the prose runs past, one level up. A gap leaf
-never joins, since nothing says what its text did. **A word the page turn cut is
+never joins, since nothing says what its text did. A quotation joins by the paragraph it
+opens with; **a list, a table or a quotation parted between two of its items, rows or
+paragraphs joins too**, where the TEI links the halves (`@next`, the render's `runs_on`).
+**A word the page turn cut is
 whole already**, on the page it starts on (`docs/text.md`), so the view joins none and
 the mark goes after it. **The page number is set where
 the leaf turns, inside the sentence if that is where it turned, and drawn in the
@@ -852,7 +855,12 @@ move what a link led to.
 **An entry or a word opens as its card, over the page** (`EDITION.openCard`, the window the Key
 opens in): the reader stays where they were. Another entry followed in it takes its place, with a
 way back; a page, a picture or the map closes it first, since it would stand in front. Ctrl-Enter,
-and *open its page*, go to the page itself; `/` goes back to the bar.
+and the window's `¶`, go to the page itself; `/` goes back to the bar. **Either puts the card in the
+sidebar instead** (`EDITION.toSidebar`): the arrow on the row, or Shift-Enter, and the arrow in the
+window. A page with no sidebar has neither.
+
+**A name is one line**, cut where it is longer. An ambiguous term goes by its card's title,
+and is found by all its spellings, which its card lists by language (`_card_spellings`).
 
 **A page's row says how the page begins** (`omnibar.opens`): its first words, after `…` where they
 go on from the page before; a plate's caption; of a translated page the English.

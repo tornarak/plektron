@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import pytest
+from test_entities import entry
 
 from harness import folios
 from harness.tests.test_edition_runs import _app, _write
@@ -53,6 +54,18 @@ def test_a_name_is_found_by_plain_letters_and_in_its_own_alphabet():
     assert omnibar.found_by("Tale", "Сказка") == "skazka\nсказка"
     assert omnibar.found_by("Кэ́lэ") == "kele\nкэlэ"
     assert omnibar.found_by("Velikaya", "velikaya", "") == ""       # the bar has the name
+
+
+def test_a_word_of_several_meanings_goes_by_one_name(book: Path):
+    """By its card's title, and is found by every spelling."""
+    for slug in ("koryak", "russians"):
+        entry(book, f"people:{slug}", canonical=slug.title())
+    _write(book, "edition/entities/disambig/tannit.md",
+           "# disambig:tannit\n\n- by: ed\n- review: ed\n- title: Tannit\n"
+           "- members: people:koryak people:russians\n\n## forms\n\n| form | lang |\n|---|---|\n"
+           "| Tannit | ckt |\n| Aannitan | ckt |\n| таньги | ru |\n")
+    [(said, found)] = [(r[1], r[4]) for r in omnibar.places(book) if r[0] == "ambiguous term"]
+    assert said == "Tannit" and {"aannitan", "таньги"} <= set(found.split("\n"))
 
 
 def test_the_list_is_sent_small_and_not_twice(book: Path):
@@ -111,7 +124,7 @@ ROWS = [["page", "p. 28", "I. Names", "/a", "28\n1-048"],
         ["chapter", "XIII. Charms", "", "/f", "xiii\n13\ncharms"],
         ["plate", "Plate XII", "facing p. 169", "/g", "xii"],
         ["people", "Koryak", "", "/h", "tannin\ntannitan"],
-        ["several meanings", "Taˊn˙ñɪn", "Koryak, Chuvans", "/i", "tannin"],
+        ["ambiguous term", "Taˊn˙ñɪn", "Koryak, Chuvans", "/i", "tannin"],
         ["people", "Reindeer Chukchi", "", "/j", ""],
         ["taxon", "Lichenes", "", "/k", "reindeer moss"]]
 

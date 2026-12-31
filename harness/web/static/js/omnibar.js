@@ -22,7 +22,7 @@ const ASKS = [
 /* An exact number is a page before a figure, a figure before a plate or a chapter. */
 const FIRST = ['page', 'figure', 'plate', 'chapter', 'part', 'text'];
 const NUMBER = new Set(FIRST);
-const ORDER = ['book', 'chapter', 'part', 'text', 'page of the book', 'page of the edition', 'several meanings'];
+const ORDER = ['book', 'chapter', 'part', 'text', 'page of the book', 'page of the edition', 'ambiguous term'];
 const LAST = ['section', 'figure', 'word', 'page', 'plate', 'leaf'];
 
 const HAVE = {};
@@ -166,6 +166,7 @@ function make() {
     if (ev.target === box) return box.close();
     const i = [...list.children].indexOf(ev.target.closest('li'));
     if (i < 0) return;
+    if (ev.target.closest('.to-side')) { box.close(); return shown[i].aside(); }
     const held = ev.ctrlKey || ev.metaKey || ev.shiftKey;
     if (shown[i].card && !held) { ev.preventDefault(); box.close(); shown[i].card(); }
     else if (shown[i].act) { ev.preventDefault(); shown[i].act(); input.focus(); } else if (!newTab(ev)) box.close();
@@ -190,6 +191,7 @@ function keys(ev) {
   } else if (ev.key === 'Enter' && shown[at]) {
     ev.preventDefault();
     if (shown[at].act) return shown[at].act();
+    if (shown[at].aside && ev.shiftKey) { box.close(); return shown[at].aside(); }
     const url = shown[at].href;
     box.close();
     if (shown[at].card && !ev.ctrlKey && !ev.metaKey) return shown[at].card();
@@ -213,11 +215,20 @@ function line(kind, said, about, to) {
   a.href = act ? '#' : to; a.tabIndex = -1;
   const said2 = el('span', 'omni-about');
   said2.append(...[about].flat());
-  a.append(el('span', 'omni-said', said), said2, el('span', 'omni-kind', kind));
+  const name = el('span', 'omni-said', said);
+  name.title = said;                          // a long one is cut
+  a.append(name, said2, el('span', 'omni-kind', kind));
   li.append(a);
   list.append(li);
-  const card = !act && CARD.test(to.slice(conf.base.length)) && window.EDITION?.openCard;
-  shown.push({href: a.href, act, card: card && (() => card(a.href))});
+  const is = !act && CARD.test(to.slice(conf.base.length)) && window.EDITION;
+  const card = is && is.openCard, aside = is && is.toSidebar;
+  if (aside) {
+    const b = el('button', 'to-side');
+    b.type = 'button'; b.tabIndex = -1; b.title = 'put it in the sidebar (Shift-Enter)';
+    b.setAttribute('aria-label', 'put it in the sidebar');
+    li.append(b);
+  }
+  shown.push({href: a.href, act, card: card && (() => card(a.href)), aside: aside && (() => aside(a.href))});
 }
 const say = typed => () => { input.value = typed; at = 0; most = SHOWN; draw(); };
 

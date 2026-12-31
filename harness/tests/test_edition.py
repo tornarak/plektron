@@ -143,6 +143,73 @@ def test_only_the_leafs_own_first_paragraph_is_marked(tmp_path):
     assert got["html"].count("opens-") == 1
 
 
+def test_a_quotation_the_turn_cut_opens_its_leaf_with_its_own_paragraph(tmp_path):
+    """3-123: the seam is on the quotation's first `<p>`, so the class is too."""
+    got = render(tmp_path, '<quote><p part="F">to St. Lawrence Island.</p>'
+                           "<p>“After four years</p></quote><p>This is</p>")
+    assert '<p class="opens-continued">to St. Lawrence Island.</p>' in got["html"]
+    assert got["html"].count("opens-") == 1
+
+
+@pytest.mark.parametrize("resp", ["", ' resp="#llm"'])
+def test_a_quotation_the_turn_cut_is_one_quotation_again(tmp_path, resp):
+    """3-122 to 3-123: the cut paragraph closes, the next stays its own, and a
+    quotation that only follows another stays a second one."""
+    from lxml import html as LH
+
+    from harness.page_names import Name
+    from harness.web import edition
+
+    def chapter(second: str) -> list:
+        htmls = [render(tmp_path, f"<p>Tale.</p><quote{resp}><p part='I'>“They sailed</p></quote>"),
+                 render(tmp_path, f"<quote{resp}>{second}<p>“After four years</p></quote>"
+                                  "<p>This is</p>")]
+        body = edition._chapter_body([
+            {"kind": "text", "ref": r, "name": Name("", r, r, ""), "doc": h}
+            for r, h in zip(("1-021", "1-022"), htmls, strict=True)])
+        return LH.fragment_fromstring(body, create_parent="div").findall(".//blockquote")
+
+    [quote_] = chapter('<p part="F">to the island.</p>')
+    cut, after = quote_.findall("p")
+    assert cut.text_content().startswith("“They sailed")
+    assert cut.text_content().endswith(" to the island.")
+    assert after.text_content() == "“After four years"
+    assert len(chapter("<!-- opens: indented --><p>Another.</p>")) == 2
+
+
+@pytest.mark.parametrize("tag,one,two", [
+    ("list", "<item>14. White-eyed.</item>", "<item>15. One leg.</item>"),
+    ("table", "<head>Kin.</head><row><cell>a</cell><cell>b</cell></row>",
+     "<row><cell>c</cell><cell>d</cell></row>"),
+    ("quote", "<p>“He ran on.</p>", "<p>“Then they came.”</p>")])
+def test_a_block_that_goes_on_over_the_turn_is_one_block(tmp_path, tag, one, two):
+    """1-100 to 1-101, 3-004 to 3-005, 3-115 to 3-116: cut between two items, rows or
+    paragraphs, and linked by `@next`. With no link they are two."""
+    from lxml import html as LH
+
+    from harness.page_names import Name
+    from harness.web import edition
+
+    def chapter(link: str):
+        band = 'resp="#llm" source="patches/{}.xml"'
+        docs = [render(tmp_path, f"<{tag} {band.format('a')}{link}>{one}</{tag}><note n='1'>n</note>"),
+                render(tmp_path, f"<{tag} {band.format('b')} xml:id='x'>{two}</{tag}><p>After.</p>")]
+        return LH.fragment_fromstring(edition._chapter_body([
+            {"kind": "text", "ref": r, "name": Name("", r, r, ""), "doc": d}
+            for r, d in zip(("1-021", "1-022"), docs, strict=True)]), create_parent="div")
+
+    html = {"list": "ul", "table": "table", "quote": "blockquote"}[tag]
+    whole = chapter(' next="#x"')
+    [block] = whole.iter(html)
+    unit = {"list": "li", "table": "tr", "quote": "p"}[tag]
+    assert len(list(block.iter(unit))) == 2
+    _, mark = whole.find_class("leaf-at")
+    assert block in mark.iterancestors()
+    [frame] = whole.find_class("proposed-band")          # and it names both patches
+    assert "patches/a.xml" in frame.get("title") and "patches/b.xml" in frame.get("title")
+    assert len(list(chapter("").iter(html))) == 2
+
+
 def test_the_folio_is_reported(tmp_path):
     assert render(tmp_path, "<p>x</p>")["folio"] == "1"
 
@@ -1962,7 +2029,8 @@ def test_a_card_sets_the_editors_account_and_the_senses_in_its_order(tmp_path):
     card.parent.mkdir(parents=True)
     card.write_text("# disambig:tannit\n\n- by: ed\n- review: mz\n- title: Tannit\n"
                     "- members: people:koryak people:russians people:americans\n\n"
-                    "## forms\n\n| form | lang |\n|---|---|\n| Tannit | ckt |\n\n"
+                    "## forms\n\n| form | lang |\n|---|---|\n| Tannit | ckt |\n"
+                    "| таньги | ru |\n| Tannitan | ckt |\n\n"
                     "## gloss\n\nFirst the [[people:koryak]], then others.\n",
                     encoding="utf-8")
     from starlette.testclient import TestClient
@@ -1976,6 +2044,9 @@ def test_a_card_sets_the_editors_account_and_the_senses_in_its_order(tmp_path):
                                                               "americans")]
     assert order == sorted(order)
     assert "the usual sense first" in bare
+    # And every spelling, under its language.
+    assert re.search(r"<th>Chukchi</th><td>Tannit, Tannitan</td>", bare)
+    assert re.search(r"<th>Russian</th><td>таньги</td>", bare)
     # The member's own card names the word and points to its card.
     own = c.get("/edition/partial/entity/people/americans").text
     assert "one sense of" in own and "data-ref='disambig:tannit'" in own

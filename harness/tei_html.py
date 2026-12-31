@@ -290,6 +290,23 @@ def first_flow(body):
     return None
 
 
+def first_block(body):
+    """The element that carries the page's `opens-` class: the first of the flow, or, where
+    a quotation opens the page, the paragraph the quotation opens on."""
+    el = first_flow(body)
+    if el is None or etree.QName(el).localname != "quote":
+        return el
+    kid = next((k for k in el if isinstance(k.tag, str)), None)
+    return kid if kid is not None and kid is part_bearer(el, "first") else el
+
+
+def _runs_on(body) -> bool:
+    """Is the last of the page's flow, its footnotes apart, linked to the next page's first?"""
+    last = next((k for k in reversed(body) if isinstance(k.tag, str)
+                 and etree.QName(k).localname not in {*_NOT_FLOW, "note"}), None)
+    return last is not None and bool(last.get("next"))
+
+
 def page_opens(body) -> str:
     """`fresh`, `continued` or `unwitnessed` — does a paragraph *begin* on this page?
 
@@ -616,9 +633,9 @@ class Renderer:
         #: Reindeer-Harness` is the figure's own name, not a pointer at it.
         self.in_figdesc = False
         #: How the page opens, and the element that opens it — set by `render`
-        #: from the page's own witnesses. `page_first` is identity-compared, so a
-        #: paragraph nested in a `<quote>` can never be mistaken for the one that
-        #: opens the leaf.
+        #: from the page's own witnesses. A quotation's is its first paragraph
+        #: (`first_block`). `page_first` is identity-compared, so no later paragraph
+        #: can be mistaken for the one that opens the leaf.
         self.opens = "unwitnessed"
         self.page_first = None
         #: The block's plain text so far, which `figrefs` looks back through for the
@@ -1794,7 +1811,7 @@ def render(path: Path, titles: dict[str, dict] | None = None,
     r.transposed_segs = {seg.get(XML_ID): seg for seg in body.iter(f"{{{TEI_NS}}}seg")
                          if seg.get(XML_ID) in r.transposed}
     r.opens = page_opens(body)
-    r.page_first = first_flow(body)
+    r.page_first = first_block(body)
     html = r.blocks(body)
     pb = body.find(f".//{{{TEI_NS}}}pb")
     return {
@@ -1810,6 +1827,9 @@ def render(path: Path, titles: dict[str, dict] | None = None,
         "figrefs": r.figrefs,
         "folio": (pb.get("n") if pb is not None else None),
         # Blocks set with their English: what puts the translation's notice
+        # The page's last list, table or quotation goes on over the turn (`@next`, which
+        # `generate` writes): the chapter view joins it to the next page's first.
+        "runs_on": _runs_on(body),
         # on a view, which carries it exactly where it shows a translation.
         "translated": r.translated_n,
         # The page's text is a model's reading nobody has reviewed (`readings`).
