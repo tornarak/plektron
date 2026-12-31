@@ -1524,7 +1524,7 @@ out the wrong ones and accepts the rest at once. The list is in the page's addre
 **Agents go over the edition in rounds** (`issue_rounds.py`, `/proofread-edition`), and what
 they write is issues, with an `as_printed` ruling for each odd word that is good. What a list over the whole book shows is settled on the list: a link to the
 wrong place reads well on its page and stands out among the entry's other links. So the words no
-dictionary has, the links and the pictures go first, and whoever reads the pages afterwards is
+dictionary has, the links, what the lexicon says and the pictures go first, and whoever reads the pages afterwards is
 told not to look for those. Wrong punctuation and a missing link are no list's: a search finds
 only the mark that breaks a pattern, and whether a name wants a link is the sentence's to say
 (the editor, 2026-12-28). What an issue says of the print is read a second time by somebody told

@@ -680,6 +680,17 @@ def test_only_the_layout_agent_looks_at_a_zoom():
 PICTURE = (RULINGS_GUARD, "picture")
 
 
+def test_a_picture_agent_files_the_wrong_picture_of_an_entry():
+    new = "uv run harness issue new taxon:raven --kind picture --says 'it is a crow'"
+    allowed(PICTURE, "Bash", command=f"{new} --by model:x --commit {ROOT}")
+    allowed(PICTURE, "Bash", command=f"{new} --by model:x {ROOT}")
+    for cmd in (f"{new} --by ed --commit", new.replace("picture", "card") + " --by model:x --commit",
+                "uv run harness issue answer 4 --fixed x --by model:x --commit",
+                "uv run harness issue new taxon:raven --says 'x --kind picture' --by model:x --commit"):
+        blocked(PICTURE, "Bash", command=f"{cmd} {ROOT}")
+    blocked((RULINGS_GUARD, "word"), "Bash", command=f"{new} --by model:x --commit {ROOT}")
+
+
 def test_a_picture_agent_looks_at_its_pictures_and_files_its_rows():
     allowed(PICTURE, "Bash", command=f"uv run harness ruling claim p1 picture {ROOT}")
     allowed(PICTURE, "Bash", command="uv run harness ruling add scratch/rulings/p1-picture-01.md "

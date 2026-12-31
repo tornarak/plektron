@@ -309,6 +309,60 @@ def test_pictures_are_set_on_sheets_beside_their_captions(book, monkeypatch, tmp
     assert "- 1-021/001: Fig. 4. A lamp." in text and "- 1-021/002: no caption" in text
 
 
+# --- the lexicon ----------------------------------------------------------------------------
+
+@pytest.fixture
+def worded(book):  # noqa: F811
+    """Two villages said alike, a note, a word that says nothing, and a Russian one."""
+    def row(form, description="", gloss="", remark="", note=""):
+        return {"form": nfd(form), "description": description, "gloss": gloss, "remark": remark,
+                "note": note}
+    db.write(book, {"language": [{"form": nfd(f), "lang": lang} for f, lang in (
+        ("Uweˊlen", "ckt"), ("keˊlet", "ckt"), ("Veˊrkan", "ckt"), ("Ñaˊu", "ckt"),
+        ("Hälfte", "none"))]}, M)
+    got = db.write(book, {"dictionary": [
+        row("Uweˊlen", "a village"), row("keˊlet", 'the "spirits"', "ghosts", "A longer note."),
+        row("Veˊrkan", "a village"), row("Ñaˊu", note="a bare list"), row("Hälfte", "half")]}, M)
+    assert not got["errors"], got
+    return book
+
+
+def test_the_lexicon_is_dealt_with_what_is_said_alike_together(worded):
+    batch, = queued(worded, "lexicon")
+    assert batch["agent"] == "list-reader"
+    assert batch["asks"] == [nfd(f) for f in ("Uweˊlen", "Veˊrkan", "keˊlet")]
+    text = given(worded)[1]
+    assert "- `{Uwe'len}` a village\n- `{Ve'rkan}` a village\n" in text
+    assert "- `{ke'let}` “ghosts” — the “spirits”\n  - note: A longer note.\n" in text
+
+
+def test_a_long_lexicon_is_cut(worded, monkeypatch):
+    monkeypatch.setattr(R, "CHARS", 1)
+    assert [len(b["asks"]) for b in queued(worded, "lexicon")] == [1, 1, 1]
+
+
+def test_an_issue_is_filed_on_a_word_by_its_key(worded, capsys):
+    queued(worded, "lexicon")
+    file = ("--kind", "card", "--says", "of where", "--by", M, "--round", "r1/lexicon-01",
+            "--commit")
+    assert cli(worded, "new", "{Uwe'len}", *file) == 0
+    x, = I.load(worded)
+    assert (x["on"], x["target"], x["round"]) == ("word", nfd("Uweˊlen"), "r1/lexicon-01")
+    capsys.readouterr()
+    assert cli(worded, "new", "{Uwe'len} {Uwe'len}", *file) == 2
+    assert "no such word in the lexicon" in capsys.readouterr().err
+    got = said(capsys, worded, "review", "--by", C)["out"]["issues"]
+    assert [r["settles"] for r in got] == ["you"]
+
+
+def test_a_word_the_editor_approved_is_the_editors_to_settle(worded, capsys):
+    db.write(worded, {"dictionary": [{"form": nfd("Uweˊlen"), "description": "a cape"}]}, "ed",
+             change=True)
+    I.file(worded, "word", nfd("Uweˊlen"), "a village", M, kind="card")
+    got = said(capsys, worded, "review", "--by", C)["out"]["issues"]
+    assert [r["settles"] for r in got] == ["the editor"]
+
+
 # --- the second reader, told nothing --------------------------------------------------------
 
 def test_a_claim_about_the_print_goes_to_a_second_reader_who_is_told_nothing(book, capsys):  # noqa: F811

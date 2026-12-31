@@ -2679,7 +2679,7 @@ ID[:KIND][=TEXT]  the issue's number, its kind and what it should read, where th
 ```
 
 ### issue new ON
-**Does** file an issue. ON is a page, `PP-NNN`; a picture of it, `PP-NNN/001`; a block of its English, `PP-NNN.N`; or an entry or an annotation, its `class:slug`. With `--words` it is on those words of the page, found by their letters whether or not they run over a line end or a page turn.
+**Does** file an issue. ON is a page, `PP-NNN`; a picture of it, `PP-NNN/001`; a block of its English, `PP-NNN.N`; an entry or an annotation, its `class:slug`; or a word of the lexicon, its key in braces, `"{ke'let}"`. With `--words` it is on those words of the page, found by their letters whether or not they run over a line end or a page turn.
 **Reads** the text, the store of what it is on. **Writes** the rulings database under `--commit`. **Exit** 1 where the page does not say the words, there is no such thing, or an open issue says the same already.
 **Note** the kinds: `unsure`, `misprint` (the book's own slip), `misreading` (the book prints something else), `link`, `language`, `join` (a paragraph at a page turn), `english`, `picture`, `note`, `card`, `layout`.
 ```
@@ -2729,11 +2729,11 @@ ID             the issue's number
 ```
 
 ### issue queue ROUND WHAT [PP-NNN ...]
-**Does** cut one of the lists over the book, or its pages, into batches for a new round of agents, and print the prompt to send to each. WHAT is `spelling`, the words no dictionary has and the native ones the text has in two spellings; `links`, every link by its entry; `names`, the links that stop short of a longer name, and the names that are a link elsewhere or an entry's title and stand on a page with no link to it; `pictures`, on sheets with their captions; or `pages`, cut where a section of the Contents opens. In a translated book `names` goes through the English, and `pages` has each paragraph's English under it. The lists go first: the readers of the pages are told not to look for what is on them.
+**Does** cut one of the lists over the book, or its pages, into batches for a new round of agents, and print the prompt to send to each. WHAT is `spelling`, the words no dictionary has and the native ones the text has in two spellings; `links`, every link by its entry; `names`, the links that stop short of a longer name, and the names that are a link elsewhere or an entry's title and stand on a page with no link to it; `lexicon`, what is said of each native word, those said alike together, whatever pages are named; `pictures`, on sheets with their captions; or `pages`, cut where a section of the Contents opens. In a translated book `names` goes through the English, and `pages` has each paragraph's English under it. The lists go first: the readers of the pages are told not to look for what is on them.
 **Reads** the text, `tei/`, `edition/entities/`, `gt/fig/`, `.claude/skills/proofread-edition/dispatch.md`. **Writes** `review/_rounds/issues/ROUND/` and the round in the rulings database under `--commit`. **Exit** 1 where the round is queued already.
 ```
 ROUND            a name for the round, new to this book
-WHAT             spelling, links, names, pictures, pages
+WHAT             spelling, links, names, lexicon, pictures, pages
 PP-NNN           page refs, any number
 --all            every page of the edition
 --by model:NAME  what the agents run on

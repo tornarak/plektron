@@ -80,7 +80,8 @@ def register(cli):
     p = action(g, "new", run_new,
                help="file an issue"
                "\n\nON: a page, `PP-NNN`; a picture of it, `PP-NNN/001`; a block of its English, "
-               "`PP-NNN.N`; or an entry or an annotation, its `class:slug`")
+               "`PP-NNN.N`; an entry or an annotation, its `class:slug`; or a word of the "
+               "lexicon, its key in braces")
     arg(p, "on", metavar="ON")
     opt(p, "--says", metavar="TEXT", default="", help="what is wrong")
     opt(p, "--words", metavar="TEXT", default="",
@@ -129,8 +130,8 @@ def register(cli):
                "\n\nROUND: a name for the round, new to this book."
                "\n\nWHAT: `spelling`, the words no dictionary has and those the text has in two "
                "spellings; `links`, every link by its entry; `names`, the links that stop short of "
-               "a longer name and the names left with none; `pictures`, on sheets with their "
-               "captions; or `pages`, cut where a section opens.")
+               "a longer name and the names left with none; `lexicon`, what is said of each word, "
+               "those said alike together; `pictures`, on sheets with their captions; or `pages`, cut where a section opens.")
     arg(p, "round_", metavar="ROUND")
     arg(p, "what", type=click.Choice(tuple(R.WHAT)))
     refs_arg(p, all_="every page of the edition")
@@ -229,6 +230,12 @@ def _on(a) -> tuple[str, str]:
     """What the ON of a command names: `(what it is, its target)`."""
     from ..annotations import ANNOTATION_CLASSES
     on = a.on.strip()
+    if on.startswith("{"):
+        from ..rulings import dictionary
+        form = prose(a, on, "ON")
+        if form not in dictionary(a.root):
+            raise I.IssueError(f"{on}: no such word in the lexicon")
+        return "word", form
     if re.fullmatch(r"[\w-]+:[\w-]+", on):
         return ("annotation" if on.split(":")[0] in ANNOTATION_CLASSES else "entry"), on
     if "/" in on:

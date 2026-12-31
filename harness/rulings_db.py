@@ -1076,6 +1076,10 @@ def _bad_words(rows: dict[tuple, dict], touched: set[tuple], ruled: set[str] | N
         elif not (any(r[c] for c in (*TABLES["dictionary"].answer, "note")) or r["form"] in named):
             out[k] = ("the row says nothing: give a word, a tag, a gloss or a description, or, "
                       "where the book says nothing of the word, a note of what it does say")
+        elif (re.search("[а-яѣіѳѵ]{2}", r["gloss"])
+              and not (r["description"] or r["word"] or r["same_as"])):
+            out[k] = ("its gloss is Russian, which a reader may not know: begin description with "
+                      'the English of it, in "straight quotes"')
         elif r["word"] == r["form"]:
             out[k] = "its word is itself: leave word blank"
         elif r["word"] and head is None:

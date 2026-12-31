@@ -37,8 +37,8 @@ case "$WHO" in
           SAID='text show|grep, reading lookup, entity list|show, ruling claim|add|change|query|about|list, verbs show' ;;
   entry)  VERBS='(text (show|grep)|reading lookup|apparatus authority|entity (list|show|add)|ruling (claim|query|about|list)|verbs show)'
           SAID='text show|grep, reading lookup, apparatus authority, entity list|show|add, ruling claim|query|about|list, verbs show' ;;
-  picture) VERBS='(text (show|grep)|ruling (claim|add|about|list)|verbs show)'
-          SAID='text show|grep, ruling claim|add|about|list, verbs show' ;;
+  picture) VERBS='(text (show|grep)|ruling (claim|add|about|list)|issue new|verbs show)'
+          SAID='text show|grep, ruling claim|add|about|list, issue new --kind picture, verbs show' ;;
   *) echo "Blocked: this guard is called as 'rulings-agent-guard.sh layout', '… word', '… entry' or '… picture'." >&2; exit 2 ;;
 esac
 ADDS='ruling add'; [ "$WHO" = entry ] && ADDS='entity add'
@@ -108,6 +108,16 @@ if printf '%s' "$COMMAND" | grep -qE "^uv run harness $VERBS( |\$)"; then
   if printf '%s' "$COMMAND" | grep -qE -- "--by[= ]*[\"']?ed([\"' ]|\$)"; then
     echo "Blocked: a model names itself, --by model:NAME. 'ed' is the editor's act." >&2
     exit 2
+  fi
+  # A picture that is the wrong one is filed, and an issue is all this agent may file besides
+  # its rows. What stands in quotes is what the issue says, and is no option.
+  if printf '%s' "$COMMAND" | grep -qE '^uv run harness issue '; then
+    BARE=$(printf '%s' "$COMMAND" | tr '\n' ' ' | sed "s/'[^']*'//g; s/\"[^\"]*\"//g")
+    [ "$(printf '%s' "$BARE" | grep -oE -- '--(kind|by)' | wc -l)" = 2 ] \
+      && printf '%s' "$BARE" | grep -qE -- '--kind[= ]picture( |$)' \
+      && printf '%s' "$BARE" | grep -qE -- '--by[= ]model:[A-Za-z0-9._-]+( |$)' \
+      || { echo "Blocked: you file one kind of issue, a wrong picture: issue new class:slug --kind picture --says '…' --by model:NAME --commit --root ROOT." >&2; exit 2; }
+    allow "picture agent filing a wrong picture"
   fi
   case "$COMMAND" in
     *--commit*)

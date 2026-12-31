@@ -2,8 +2,9 @@
 
 **What a list over the whole book can show is no page reader's to spot**: alone on its page a
 link to the wrong place reads well, and beside the entry's other links it does not. So a round
-is one of five things (`WHAT`): the spellings no dictionary has, every link by its entry, the
-names the links miss, the pictures on sheets, or a run of pages read through, which goes last.
+is one of six things (`WHAT`): the spellings no dictionary has, every link by its entry, the
+names the links miss, what the lexicon says of each word, the pictures on sheets, or a run of
+pages read through, which goes last.
 
 A round is kept and claimed as a round of rulings is (`rounds.py`), under a folder of its own,
 and a batch is a file to read (`FILES`). What came of it is in the issues, each naming its
@@ -32,11 +33,11 @@ DIR = Path("review/_rounds/issues")
 FILES = Path("scratch/issues")
 #: `{what a round goes through: the agent it is for}`.
 WHAT = {"spelling": "list-reader", "links": "list-reader", "names": "list-reader",
-        "pictures": "list-reader", "pages": "proofreader"}
+        "lexicon": "list-reader", "pictures": "list-reader", "pages": "proofreader"}
 #: Words in a batch; pages, after which the next section opens a new one, and at most; and
 #: pictures on a sheet and in a batch.
 WORDS, PAGES, MOST, SHEET, PICTURES = 330, 10, 16, 12, 180
-#: Letters of links in a batch: a file an agent reads in a few goes.
+#: Letters of links, names or the lexicon in a batch: a file an agent reads in a few goes.
 CHARS = 90_000
 #: How many of its places a word is given with; and a name the links miss.
 PLACES, MISSED = 3, 8
@@ -138,6 +139,24 @@ def pictures(root: Path, refs: list[str]) -> list[dict]:
     return out
 
 
+def lexicon(root: Path) -> list[tuple[str, str]]:
+    """What the lexicon says of each word it says anything of, `(form, as a reader has it)`,
+    **those said alike together**: the odd one out is then plain. A word of the book's own
+    prose has a row and is in no lexicon."""
+    from . import rulings as U
+    ruled, prose = U.languages(root), U.not_native(root)
+    out = []
+    for form, m in U.dictionary(root).items():
+        if form in prose or not (form in ruled or U.is_phrase(form)):
+            continue
+        says = " — ".join(p for p in (U.in_quotes(m.gloss), U.described(m.description)) if p)
+        if says or m.remark:
+            of = f"{m.tags} of {m.word}: " if m.tags and m.word else ""
+            out.append((m.description, form, of + says
+                        + (f"\n  - note: {' '.join(m.remark.split())}" if m.remark else "")))
+    return [(form, says) for _, form, says in sorted(out)]
+
+
 def _linked(root: Path, refs: list[str], tick=None) -> list[tuple[str, list[dict]]]:
     from .entities import load as entries
     from .entities import occurrences
@@ -184,6 +203,15 @@ def cut(root: Path, id_: str, what: str, refs: list[str], by: str, full: bool = 
             b = batches[-1]
             b["asks"].append(r["said"])
             b["names"].append(r)
+            b["letters"] += size
+    elif what == "lexicon":
+        for form, says in lexicon(root):
+            size = len(form) + len(says)
+            if not batches or batches[-1]["letters"] + size > CHARS:
+                batches.append({"asks": [], "says": [], "letters": 0})
+            b = batches[-1]
+            b["asks"].append(form)
+            b["says"].append(says)
             b["letters"] += size
     else:
         rows = pictures(root, refs)
@@ -371,6 +399,13 @@ def _names_file(root: Path, round_: dict, b: dict, _stem: str) -> tuple[str, lis
     return "\n".join(out) + "\n", []
 
 
+def _lexicon_file(root: Path, _round: dict, b: dict, _stem: str) -> tuple[str, list[str]]:
+    out = [f"# {len(b['asks'])} words of the lexicon, those said alike together\n"]
+    out += [f"- `{keyed(form, root)}` {keyed(says, root)}"
+            for form, says in zip(b["asks"], b["says"], strict=True)]
+    return "\n".join(out) + "\n", []
+
+
 def _pictures_file(root: Path, _round: dict, b: dict, stem: str) -> tuple[str, list[str]]:
     rows, out, look = b["pictures"], ["# Pictures and their captions\n"], []
     for n in range(0, len(rows), SHEET):
@@ -411,8 +446,7 @@ def _sheet(rows: list[dict], path: Path) -> None:
 
 
 _WRITTEN = {"pages": _pages_file, "spelling": _spelling_file, "links": _links_file,
-            "names": _names_file,
-            "pictures": _pictures_file}
+            "names": _names_file, "lexicon": _lexicon_file, "pictures": _pictures_file}
 
 
 # --- a batch come back -------------------------------------------------------------------
@@ -527,12 +561,16 @@ def _around(book: I.Book, x: dict) -> str:
 
 def _whose(book: I.Book, x: dict) -> str:
     """Who may settle it. The editor's: a misreading, a picture, how a native word is spelled,
-    the editor's own notes, and an entry the editor approved."""
+    the editor's own notes, and an entry or a word's card the editor approved."""
     if x["kind"] in ("misreading", "picture") or x["on"] in ("figure", "annotation"):
         return "the editor"
     if x["on"] == "entry":
         e = book.entries.get(x["target"])
         return "the editor" if e and e["review"] == "ed" else "you"
+    if x["on"] == "word":
+        from .rulings import dictionary
+        row = dictionary(book.root).get(x["target"])
+        return "the editor" if row and row.approved else "you"
     if x["kind"] in I.PRINTED and x["on"] == "words":
         from .doubts import is_native, page_line
         at = I.find(book.root, x["ref"], x["quote"], x["before"], x["after"], book)

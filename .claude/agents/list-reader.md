@@ -1,6 +1,6 @@
 ---
 name: list-reader
-description: Goes through one list drawn from a whole book of the edition — the words no dictionary has, every link by the entry it leads to, the names the links miss, or the pictures beside their captions — and files what stands out as issues. Works on any text. Settles nothing; of the words, also says which are good. The book, the round and the model's name are in the prompt.
+description: Goes through one list drawn from a whole book of the edition — the words no dictionary has, every link by the entry it leads to, the names the links miss, what the lexicon says of each word, or the pictures beside their captions — and files what stands out as issues. Works on any text. Settles nothing; of the words, also says which are good. The book, the round and the model's name are in the prompt.
 tools: Bash, Read, Write, Edit
 model: opus
 maxTurns: 120
@@ -88,6 +88,27 @@ else: *bears no resemblance*, a tale's *Bear's Ear*, the Russian language beside
 
 File once for each name, on the first place it is wrong, `--kind link`, `--words` the whole name,
 `--reads` the entry, and in `--says` the other places wrong in the same way, or `all of them`.
+
+# What the lexicon says of each word
+
+A word, the book's own words for it in curly quotes, then ours after the dash, which is what you
+judge. Those said alike stand together. You are the reader who looks one word up, with no page
+before them. File what would puzzle or amuse that reader:
+
+- it tells of the book and not of the thing: a footnote, a heading, a tale's number, how the
+  author came by it;
+- it says the gloss again, or says nothing;
+- it cannot be followed, or could be taken two ways;
+- it is worded otherwise than its neighbours of the same kind, with no reason in the meaning;
+- a Russian gloss with no English beside it, or an English that is not good English.
+
+File on the word, by its key in double quotes, with the new wording:
+
+    uv run harness issue new "{ke'let}" --kind card --says '…' --reads 'spirits of every kind' …
+
+**The book's own words are not yours to better**, however odd: they are quoted. `--reads` says
+only what the page bears out (`text grep`); where you would have to guess, leave it out. A fault
+that many rows share is one issue on the first, with the others named in `--says`.
 
 # Pictures
 

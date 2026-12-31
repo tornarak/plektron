@@ -139,6 +139,20 @@ def test_a_meaning_is_the_books_and_points_at_a_word(book, capsys, row, why):
     assert why in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("cells,why", [
+    ({"gloss": "вселенная"}, "gloss is Russian"),
+    ({"gloss": "вселенная", "description": '"the universe"'}, ""),
+    ({"gloss": "вселенная", "same_as": "other:x"}, ""),     # the other book says it
+    ({"gloss": "вселенная", "word": "head", "tags": "plural"}, ""),
+    ({"gloss": "the universe"}, "")])
+def test_a_russian_gloss_has_its_english(cells, why):
+    blank = dict.fromkeys((*db.columns("dictionary"),), "")
+    rows = {(f,): {**blank, "form": f, "gloss": "a word"} for f in ("head",)}
+    rows["x",] = {**blank, "form": "x", **cells}
+    got = db._bad_words(rows, {("x",)}).get(("x",), "")
+    assert why in got if why else not got
+
+
 def test_a_spelling_that_repeats_its_words_gloss_is_blanked_without_a_word(book, capsys):
     head = "| form | word | gloss | description | note |\n"
     both = head + "| Ke'let | ke'let | spirits | | |\n| ke'let | | spirits | | |"

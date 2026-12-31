@@ -78,7 +78,20 @@ One table in the file the claim names, a row to each picture:
     | fig:chukchi-1-118/001 | … | | |
 
 `note` is for whoever reads you over: what you could not make out, or a caption that does not fit
-its picture. **That last is worth more than any row**: say it in your report too. No `|` in a cell.
+its picture. No `|` in a cell.
+
+# A picture that is the wrong one
+
+**File it. That is worth more than any row**, and a note is easily passed over:
+
+    uv run harness issue new taxon:raven --kind picture --says 'it shows a crow, the bill too slight' --by model:NAME --commit --root ROOT
+
+- on an entry, one that shows another thing than the entry is, or a thing so far from it that a
+  reader would take the wrong idea: an American black bear on the bears of this country, a
+  cactus on its plants, a map of another village;
+- in the book, `1-118/001`, one whose caption tells of something else.
+
+A poor picture of the right thing is no fault. Describe what is there all the same.
 
 Try the file with the `then` command without `--commit`, put right what it refuses, then run
 it as printed. Report in a few lines: how many rows, which pictures you were unsure of and why,

@@ -1,6 +1,6 @@
 ---
 name: proofread-edition
-description: Go over a finished edition for what is still wrong — lists over the whole book first (words no dictionary has, links by entry, pictures with their captions), then agents reading pages as a reader sees them — and settle what they file, or leave it for the editor. Use when pages are generated and ruled, when asked to proofread, or on /proofread-edition. Not for reading a page off its scan the first time (/rebuild-groundtruth), nor for ruling words (/rule-pages).
+description: Go over a finished edition for what is still wrong — lists over the whole book first (words no dictionary has, links by entry, what the lexicon says, pictures with their captions), then agents reading pages as a reader sees them — and settle what they file, or leave it for the editor. Use when pages are generated and ruled, when asked to proofread, or on /proofread-edition. Not for reading a page off its scan the first time (/rebuild-groundtruth), nor for ruling words (/rule-pages).
 ---
 
 # Go over the finished edition
@@ -15,7 +15,7 @@ first and are settled before the pages go out: the readers are given what is fil
 
 ## A round
 
-    uv run harness issue queue ROUND spelling|links|names|pictures|pages --all --by model:NAME --root ROOT
+    uv run harness issue queue ROUND spelling|links|names|lexicon|pictures|pages --all --by model:NAME --root ROOT
 
 shows the batches; `--commit` keeps them and prints the prompt. Send as many agents as there are
 batches, each the prompt unedited. `pages` takes a run of pages as well as `--all`. If the agent
@@ -46,6 +46,11 @@ pictures it names. Their answers are kept under the issues.
 lists them with the words round each, what the second reader saw and **who settles it**. You
 never settle one you filed. Read every one. Where it is about more than a few words, or the
 second reader saw something else, open the scan yourself.
+
+**What the lexicon says** has no `--accept`: put the new wordings you agree with in one table,
+`ruling change FILE --by model:NAME`, try it, read every row beside the old one, then `--commit`
+and close the issues with `--fixed`. A wording that is new still needs a reader who did not write
+it (`ruling review`).
 
 **Yours**, at `#llm`: a misprint in an ordinary word, a link on its line, a spelling added to an
 entry, a language, a page join, English. Dismiss a comma or a wording the author may have

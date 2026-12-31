@@ -207,14 +207,27 @@ is what a reader meeting the bare form needs and the gloss alone does not give:
 - **a person's name is a name, and that is all** (the editor, 2026-12-27): `a male name`,
   `a female name`, `a personal name` where the book does not say which. Never who bore it: not
   the hero of which tale, nor the teller, nor whose father. A person who matters has an entity,
-  and the name leads to it. What the book says of the name itself stays: `a male name, one
-  of those referring to the return of the deceased from another world`;
+  and the name leads to it. What the book says of the name itself stays: `a male name, for
+  one of the dead, returned from another world`;
 - what a literal gloss means: `eñeˊñɪlɪn`, `having eˊñeñ`, is `shaman`;
 - whose word it is, or which form of it: `the female pronunciation of
   Ñauʟoˊo-tɵˊmg̣ɪn`, `a root, the same as liñ`; a plural or a case is a tag, below;
 - what the gloss leaves to its context: `Imlɪˊrɪlɪn` — `[month] of the waters`
   needs `the fifth month of the Chukchee year`; `Keliˊlhu`, with no gloss, is `a
   man-eating beast of legend`.
+
+**It is about the thing, never about the book** (the editor, 2026-12-30). A reader of the card
+has no page before them and does not know what a note is. One row in five had to be written
+again, most for these:
+
+- where the word stands or how it is explained: `footnoted at`, `heads a note`, `the title of
+  tale No. 3`, `the page does not say`, `Mr. Jochelson's name for`. Say what it is: `the title
+  of a tale`, `a name of the constellation Orion`;
+- the gloss again in other words, or a kind the gloss already shows: beside `driver`, not `a
+  dog-driving term: the driver of a dog-team` but `of a dog-team`;
+- what a word is in grammar where what it means was wanted: `said for “chastity”`;
+- two wordings for one kind of thing. Look at how the rows already there say it
+  (`ruling list dictionary`), and say it so.
 
 Everything in it comes from the page, said plainly; a guess is worse than a blank.
 Do not repeat the gloss, do not summarize what Bogoras goes on to say, and do not
