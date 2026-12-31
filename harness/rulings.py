@@ -820,7 +820,7 @@ def in_quotes(gloss: str) -> str:
 def described(description: str) -> str:
     """A description as a reader is shown it: its marks curly, which the store keeps straight
     (`_ENGLISH`), and a word the book has in a phrase alone led there, "in X"."""
-    said = re.sub(r"^a word of (?!(?:the|an?|tale)\b)", "in ", description)
+    said = re.sub(r"^a word of (?!(?:the|an?|tale)\b)(?=[^,;]*[^\x00-\x7f])", "in ", description)
     if said.count('"') % 2 == 0:
         said = re.sub(r'"([^"]*)"', r"“\1”", said)
     return re.sub(r"(?<=[A-Za-z])'(?=[a-z]\b|\s|$)", "’", said)

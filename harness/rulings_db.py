@@ -923,6 +923,13 @@ def _parse(root: Path, paths: list[Path], reading: bool, but: str) -> tuple[dict
     return rows, errors
 
 
+def _listed(root: Path, name: str) -> str:
+    """The form of the dictionary's row that is listed as `name`, or `""`."""
+    name = " ".join(_unbraced(name).split())
+    return next((r["form"] for r in stored(root, "dictionary")
+                 if row_name(root, "dictionary", r) == name), "")
+
+
 def name_forms(root: Path, table: str, r: dict) -> None:
     """Make each form a batch's row names by key the form it names."""
     from .names import expand, form, on_line
@@ -936,8 +943,15 @@ def name_forms(root: Path, table: str, r: dict) -> None:
     if "line" in r and not page and (r["line"] or table not in BOOKWIDE):
         raise ValueError(f"line {r['line']!r} does not say its page")
     if "form" in r:
-        r["form"] = (on_line(root, page, r["line"], r["form"]) if page
-                     else form(root, r["form"]))
+        try:
+            r["form"] = (on_line(root, page, r["line"], r["form"]) if page
+                         else form(root, r["form"]))
+        except ValueError:
+            # A Russian phrase is a row of the dictionary though no page prints it so.
+            held = _listed(root, r["form"]) if table == "dictionary" else ""
+            if not held:
+                raise
+            r["form"] = held
     if table == "picture_text":
         r["picture"] = image_value(r["picture"])
     if table == "dictionary" and r.get("word"):

@@ -82,6 +82,8 @@ def test_several_languages_are_said_by_name():
     ("a word of am-g\u026ano\u02cat ne\u02calyi\u1d4b", "in am-g\u026ano\u02cat ne\u02calyi\u1d4b"),
     ("a word of the song of the dance", "a word of the song of the dance"),
     ("a word of tale 25", "a word of tale 25"),
+    ("a word of unknown meaning, said of keˊlet", "a word of unknown meaning, said of keˊlet"),
+    ("a word of yep ayaaˊkᴇlên", "in yep ayaaˊkᴇlên"),
     ('"owner"; also the "master"', "\u201cowner\u201d; also the \u201cmaster\u201d"),
     ("a listener's cry, the Chukchis' own", "a listener\u2019s cry, the Chukchis\u2019 own"),
     ('a stray " is left', 'a stray " is left')])

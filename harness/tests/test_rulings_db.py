@@ -153,6 +153,20 @@ def test_a_russian_gloss_has_its_english(cells, why):
     assert why in got if why else not got
 
 
+def test_a_row_is_named_as_it_is_listed_whether_or_not_a_page_prints_it_so(book):
+    """`товарищъ скуки` stands in another case on every page: the row is there all the same."""
+    phrase = unicodedata.normalize("NFD", "товарищъ скуки")
+    got = db.write(book, {"language": [{"form": phrase, "lang": "ckt"}],
+                          "dictionary": [{"form": phrase, "description": "a dull one"}]}, "model:a")
+    assert not got["errors"], got
+    named = db.row_name(book, "dictionary", {"form": phrase})
+    r = {"form": f"{{{named}}}"}
+    db.name_forms(book, "dictionary", r)
+    assert r["form"] == phrase
+    with pytest.raises(ValueError, match="names no word"):
+        db.name_forms(book, "dictionary", {"form": "{tovaris_2q}"})
+
+
 def test_a_spelling_that_repeats_its_words_gloss_is_blanked_without_a_word(book, capsys):
     head = "| form | word | gloss | description | note |\n"
     both = head + "| Ke'let | ke'let | spirits | | |\n| ke'let | | spirits | | |"
