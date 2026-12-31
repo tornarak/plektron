@@ -1272,6 +1272,13 @@ every case of its word").
 `as_printed`, `language` …): their spelling, each held against the line, and which of them
 are rulings (`rulings`).
 
+**`glossed.py`** — a book that prints a translation in small type under each word of a text
+(`interlinear` in its manifest): `under` is the gloss a word stands over, by place on the scan,
+which the word agents are handed with each line, and `printed` every gloss whole, for the check
+that a gloss is the book's own words. Evidence for a ruling, never one. `native_rows` tells
+`text` which rows a broken word goes on over, and `structure` sets a whole block as a structure
+patch, each gloss pointing at its word (`ruling patch --by`).
+
 **`strips.py`** — one word cut out of its line. `write_pairs` sets a new word over the known
 one it is close to, and shows back an ordinary word the reader changed from the draft
 and a line's end given a mark the draft lacks (`reading check`); `write_blind` and `record` are the second reading of a

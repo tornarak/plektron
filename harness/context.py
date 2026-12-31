@@ -13,6 +13,7 @@ recorded one.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -30,7 +31,7 @@ from .refs import (
     _window_folio,
     norm_ref,
 )
-from .state import entry_state, foreign_terms_nearby, load_toc, toc_window
+from .state import NOTE_MARKERS, entry_state, foreign_terms_nearby, load_toc, toc_window
 
 if TYPE_CHECKING:
     from .text import Book
@@ -178,6 +179,9 @@ def _ocr_lines(ocr_path: Path, root: Path = Path("."),
             if r["zone"] not in APPARATUS_ZONES]
 
 
+_MARKS = re.compile(rf"(?<=\w)[{NOTE_MARKERS}]+(?=-?\w)|(?<=ˊ)[{NOTE_MARKERS}]+(?=-?\w)")
+
+
 def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
                 printed: bool = False,
                 text: Book | None = None) -> list[dict]:
@@ -235,7 +239,9 @@ def tier1_terms(ref: str, root: Path = Path("."), keys: bool = True,
     for (line_id, f) in text.languages_here:
         overridden.setdefault(line_id, set()).add(f)
     for index, line in text.body(ref) if keyed else ():
-        for printed_tok in TOKEN.findall(line):
+        # A note's mark inside a word ends the form it hangs on (`taˊṛu³-ñuk`: the note is
+        # on `taˊṛu`), and what follows is a form of its own.
+        for printed_tok in TOKEN.findall(_MARKS.sub(" ", line)):
             tok = printed_tok.strip(EDGE_PUNCT)
             # `tier2` is `native_corpus`'s exclusion, shared so that page and frequency
             # tables agree. Russian `й` is и + U+0306 under NFD, an inventory member, so

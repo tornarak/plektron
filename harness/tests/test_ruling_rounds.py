@@ -200,12 +200,20 @@ def test_a_word_is_ruled_twice_by_an_agent_that_sees_nothing_of_the_first(
     from harness import rulings_twice as W
     monkeypatch.setattr(W, "read_twice", lambda root: 1.0)
     assert run(book, "add", batch(book, UWELEN, SPIRITS), "--by", A, "--commit") == 0
+    assert run(book, "add", batch(book, "| about | named | answer | note |\n"
+                                  "| language | Uwe'len | ypk | it may be |"),
+               "--by", A, "--commit") == 0
     names = ["Uwe'len", "ke'let", "Ke'let"]
     assert run(book, "review", "--by", C, "--commit", "--answers", answers(
         book, *(f"| language | {n} | right |" for n in names))) == 0
+    (book / "tei").mkdir(exist_ok=True)
+    (book / "tei" / f"{W.stem(book)}-1-021.xml").write_text("<foreign xml:lang='ckt'/>")
+    (book / "tei" / "corpus-header.xml").write_text("<teiHeader/>")
     assert run(book, "twice", "--by", "model:b", "--commit") == 0
     copy, id_ = W.copy_of(book), W.laid(book)
+    assert [p.name for p in (copy / "tei").iterdir()] == ["corpus-header.xml"]
     assert db.read(copy, "language") == [] and len(db.read(book, "language")) == 3
+    assert db.read(copy, "doubt") == []
     assert run(copy, "claim", id_, "word") == 0
     f = batch(book, UWELEN.replace("| ckt", "| ypk"), SPIRITS, name=f"{id_}-word-01.md")
     assert run(copy, "add", f, "--by", "model:b", "--round", id_, "--commit") == 0

@@ -66,11 +66,16 @@ def lay(words: list[str], root: Path, by: str, tick=None) -> tuple[Path, str]:
         raise ValueError(f"{top} is laid out already")
     if ws:
         T.link(ws, top, lambda n: n in (root.resolve().name, db.DIR))
-    T.link(root, copy, lambda n: n in ("review", db.DIR))
+    T.link(root, copy, lambda n: n in ("review", "tei", db.DIR))
+    # A page as built says what language its words were ruled.
+    T.link(root / "tei", copy / "tei", lambda n: n.startswith(f"{stem(root)}-"))
     T.link(root / "review", copy / "review", lambda n: n.startswith("_"))
+    names = {db.row_name(root, t, {"form": w}) for w in out for t in ("language", "dictionary")}
     db.copy_less(root, copy, [(t, r) for t in ("language", "language_here", "dictionary")
                               for r in db.stored(root, t)
-                              if r["form"] in out or r.get("word") in out])
+                              if r["form"] in out or r.get("word") in out]
+                 # A doubt says how its word was first ruled.
+                 + [(db.DOUBT, r) for r in db.stored(root, db.DOUBT) if r["named"] in names])
     id_ = f"twice-{root.resolve().name}-{len(load(root))}"
     db.set_round(copy, id_, what="words ruled a second time")
     cut = R.cut(copy, id_, Q.pages(copy), by, tick, only=out)
@@ -127,7 +132,7 @@ def take(root: Path) -> dict:
     top = T.top_of(copy, root)
     shutil.rmtree(top)                              # links and all; nothing they point at
     if workspace_root(root):
-        top.parent.rmdir()
+        shutil.rmtree(top.parent)                   # the copy's own folder, strays and all
     return {"state": "ruled twice", "words": len(new), "differ": len({d["named"]
                                                                       for d in doubts})}
 

@@ -126,6 +126,9 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
     if "zones_publish" in rec:
         _refuse(p, "`zones_publish` is retired: agents' zones go in with `harness zones "
                    "accept`, and the share reviewed twice is `read_twice`")
+    if not isinstance(rec.get("interlinear", False), bool):
+        _refuse(p, "`interlinear` is true where the book glosses its texts word by word, or "
+                   f"absent; got {rec['interlinear']!r}")
     again = rec.get("read_twice", DEFAULT_READ_TWICE)
     if isinstance(again, bool) or not isinstance(again, (int, float)) or not 0 <= again <= 1:
         _refuse(p, "`read_twice` is the share of the pages a model reads that a second reader "
@@ -237,6 +240,12 @@ def hyphen_leads(root: Path) -> bool:
     it continues on (`тен` / `-ко́јӈын`, the *Materials* `1-091`)? Declared, because in
     *The Chukchee* a hyphen there opens a suffix (`the word` / `-ret`, `3-005`)."""
     return project(root).get("hyphen_leads", False)
+
+
+def interlinear(root: Path) -> bool:
+    """Does this book set a native text with its translation in small type under each word
+    (`glossed.under`)? Declared, because rows of gloss look like any others to a rule."""
+    return project(root).get("interlinear", False)
 
 
 def reader(root: Path) -> str:

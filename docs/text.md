@@ -36,6 +36,9 @@ the line or in a ruling.
 - **The text reads the correction.** The print is kept on the word, and a reader is
   shown it in a generated erratum, in the original and beside the English alike. A
   correction does not take the English down (the editor, 2026-12-26).
+- **In a text glossed word by word** (`interlinear` in the manifest) a word broken at a row's
+  end goes on in the next native row, over the small type between; a word of the small type
+  carries `gloss`.
 - **Captions are blocks of the text**, off `gt/fig/`.
 - **The spelling census counts only words nothing cut**, so no join feeds the evidence
   for another.

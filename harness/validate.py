@@ -1418,7 +1418,10 @@ def _rule_lang_and_glyphs(root, q, ctx, r: Report) -> tuple[int, int]:
                 f"MARK LICENCE: {h['mark']} on {h['base']} — licensed only on "
                 f"{h['licensed_on']} (keying spec 2.6) in {h['context']!r}")
         if not is_tier1(lang, _native(ctx)):
-            bad = sorted({c for c in own_text if c in FORBIDDEN_PROSE})
+            # A letter of the book's notation standing alone is one it speaks of
+            # (`ʻ aspiration`, *The Eskimo of Siberia* 1-050), not a quotation mark.
+            bad = sorted({c for w in own_text.split() if w not in rules.inventory
+                          for c in w if c in FORBIDDEN_PROSE})
             if bad:
                 r.errors.append(
                     f"non-ASCII quote/apostrophe {[f'U+{ord(c):04X}' for c in bad]} "

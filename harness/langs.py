@@ -29,6 +29,10 @@ LANGS: dict[str, str] = {
     "ckt": "Chukchi",
     "kpy": "Koryak",
     "ypk": "Yupik (the book's “Eskimo”)",
+    # The words a shaman's spirits use, "the so-called language of the to'rnaraks" (*The Eskimo
+    # of Siberia*, 1-031): a vocabulary inside Yupik and no language of its own, so it is a
+    # private-use tag on Yupik's (the editor, 2026-12-31).
+    "ypk-x-spirit": "Yupik, the spirits' words",
     "xcv": "Chuvan",
     "eve": "Lamut (Even)",
     "ipk": "Inupiat",
@@ -42,6 +46,8 @@ LANGS: dict[str, str] = {
     "krk": "Kerek",
     # The neighbouring languages the book names peoples by.
     "ale": "Aleut",
+    # One word, cited for comparison: "cf. Labrador igdlo" (*The Eskimo of Siberia*, 1-047).
+    "ike": "Eastern Canadian Inuktitut (the book's “Labrador”)",
     "evn": "Evenki (the book's “Tungus”)",
     "niv": "Nivkh (the book's “Gilyak”)",
     "sah": "Sakha (Yakut)",
@@ -75,7 +81,7 @@ ALIAS_LANGS = frozenset(LANGS)
 #: `[lɪˊê-oraˊwêʟ̣at](#lang-ckt)`. Written, never detected, because the inventory fires on
 #: German and French too (`Müller`, `rôle`). The text is the form, the lexicon's identity.
 #: One pattern for the renderer and the two store gates.
-LANG_LINK = re.compile(r"\[([^\]\n]+)\]\(#lang-([A-Za-z]+(?:-[A-Za-z]+)?)\)")
+LANG_LINK = re.compile(r"\[([^\]\n]+)\]\(#lang-([A-Za-z]+(?:-[A-Za-z]+)*)\)")
 
 
 # --- a tag is a language and, sometimes, a script ---------------------------

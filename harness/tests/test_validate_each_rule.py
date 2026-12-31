@@ -18,6 +18,7 @@ from harness.validate import (
     _rule_figures,
     _rule_folio,
     _rule_foreign_lang,
+    _rule_lang_and_glyphs,
     _rule_line_and_division,
     _rule_milestones,
     _rule_notes,
@@ -497,6 +498,22 @@ class TestFigures:
         _rule_figures(page("<pb n='1'/><figure n='87'/>"), q,
                       {"figures_on_page": [{"n": "87"}]}, r)
         assert not r.errors
+
+
+def test_a_letter_of_the_notation_may_be_spoken_of_in_english(monkeypatch):
+    """`ʻ aspiration` (*The Eskimo of Siberia*, 1-050); in a word it is still a stray mark."""
+    import dataclasses
+
+    from conftest import jesup_rules
+
+    from harness import keying
+    book = jesup_rules()
+    book = dataclasses.replace(book, inventory=book.inventory | {"ʻ"})
+    monkeypatch.setattr(keying, "rules", lambda root: book)
+    for said, wrong in (("ʻ aspiration", 0), ("donʻt", 1)):
+        r = Report()
+        _rule_lang_and_glyphs(page(f"<p xml:lang='en'>{said}</p>"), q, {}, r)
+        assert len(r.errors) == wrong, r.errors
 
 
 def test_every_rule_has_a_test_here():

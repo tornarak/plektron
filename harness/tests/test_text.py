@@ -421,3 +421,31 @@ def _forget(monkeypatch):
     from harness import kept, text
     monkeypatch.setattr(text, "_BOOKS", {})
     monkeypatch.setattr(kept, "_HERE", {})
+
+
+def test_a_word_broken_over_a_row_of_gloss_goes_on_in_the_next_native_row(tmp_path, monkeypatch):
+    """What stands in small type between the two rows is no part of the word (*The Eskimo of
+    Siberia*, 1-040, where `unaˊ-` took the first word of its gloss)."""
+    from harness import text
+    ids = []
+
+    def native(root, ref):
+        from harness.lines import page_lines
+        from harness.readings import text_source
+        ids[:] = [r["line_id"] for r in page_lines(text_source(ref, root)[0], root, ref=ref)]
+        return frozenset(ids[::2])
+    monkeypatch.setattr(text, "native_rows", native)
+    page = _page(tmp_path, ["kiyu una-", "this neck", "nuk tawa", "one here"],
+                 label="MainZone-Other").page(REF)
+    assert _words(page) == ["kiyu", "una-nuk", "this", "neck", "tawa", "one", "here"]
+    assert [bool(w.get("gloss")) for w in page["blocks"][0]["words"]] == [
+        False, False, True, True, False, True, True]
+
+
+def test_a_notes_mark_inside_a_word_ends_the_form_it_hangs_on(tmp_path):
+    """*The Eskimo of Siberia*, 1-031, `taˊṛu³-ñuk`: the note is on `taˊṛu`."""
+    from harness.context import tier1_terms
+    _page(tmp_path, [nfd("Kinaˊwa taˊṛu³-ñuk tana,")])
+    assert [t["text"] for t in tier1_terms(REF, tmp_path, keys=False)] == [
+        nfd("Kinaˊwa"), nfd("taˊṛu"), nfd("-ñuk")]
+

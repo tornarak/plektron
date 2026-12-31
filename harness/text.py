@@ -14,6 +14,7 @@ runs_on, words}`; `runs_on` says it goes on in the next page's. A word is:
     join    why a broken word reads as it does (`detectors.resolve_break_hyphens`' verdict)
     sic     what the print has, where an erratum corrected it
     moved   true on the words of two lines the print sets the wrong way round
+    gloss   true on the words printed under a native row as its gloss (`glossed`)
 
 **A word a page turn cuts belongs to the page it starts on**, its later piece carrying
 that page's ref as a fourth member; the page it ends on says so in `turns`.
@@ -62,8 +63,9 @@ from .generate import (
     margin_numbers,
     seam_verdict,
 )
+from .glossed import native_rows
 from .kept import gathered
-from .layout import hyphen_leads, stem_for
+from .layout import hyphen_leads, interlinear, stem_for
 from .lines import page_lines
 from .readings import text_refs, text_source, zone_source
 from .refs import APPARATUS_ZONES, DISCARD_ZONES, norm_ref
@@ -75,6 +77,11 @@ FLOW = ("prose", "quote", "other")
 
 def _word(line: str, at: int, chars: str) -> dict:
     return {"text": chars, "at": [[line, at, chars]]}
+
+
+def _last(words: list[dict]) -> dict | None:
+    """The last word of a run, not counting what is printed under a word as its gloss."""
+    return next((w for w in reversed(words) if not w.get("gloss")), None)
 
 
 def _tokens(line: str, text: str, at: int = 0) -> list[dict]:
@@ -226,8 +233,16 @@ class Book:
                     out.append((r, text, at))
             return out
 
+        # In a text glossed word by word, a native row goes on in the next native one.
+        native = native_rows(self.root, ref)
+
         def words(rs) -> list[list[dict]]:
-            return [_tokens(r["line_id"], t, at) for r, t, at in rs]
+            out = [_tokens(r["line_id"], t, at) for r, t, at in rs]
+            if native & {r["line_id"] for r, *_ in rs}:
+                for (r, *_), row in zip(rs, out, strict=True):
+                    for w in row if r["line_id"] not in native else ():
+                        w["gloss"] = True
+            return out
 
         buckets = _assign(recs, bands)
         for band, bucket in zip([*bands, None], buckets, strict=True):
@@ -322,11 +337,13 @@ class Book:
         return True
 
     def _joined(self, rows: list[list[dict]]) -> list[dict]:
-        """One block's words, those a line end broke made one."""
+        """One block's words, those a line end broke made one. A row of gloss (`gloss` on its
+        words) is passed over: what it stands between is one line of the text."""
         out: list[dict] = []
         for row in rows:
             row = [dict(w, at=list(w["at"])) for w in row]
-            if out and row and self._join(out[-1], row[0]):
+            if row and not row[0].get("gloss") and (end := _last(out)) and self._join(
+                    end, row[0]):
                 row = row[1:]
             out += row
         return out
@@ -359,7 +376,7 @@ class Book:
         ends, opens = self._flow(self.cut(ref)["blocks"]), self._flow(self.cut(nxt)["blocks"])
         if not ends or not opens:
             return None
-        a, b = ends[-1]["words"][-1], opens[0]["words"][0]
+        a, b = _last(ends[-1]["words"]), opens[0]["words"][0]
         # Where no measurement settles the gap, the print and the editor do: a hyphen at
         # the foot, and a block labelled as going on.
         if self.gap(nxt) not in RUNS_ON and not (
@@ -715,7 +732,9 @@ def _files(root: Path) -> str:
     from .layout import workspace_root
     seen = []
     for base in {root, workspace_root(root) or root}:
-        for pattern in _SOURCES:
+        # What a page's reader called native says which rows of a glossed text are.
+        for pattern in (*_SOURCES, *(("review/*/proposal.json",) if base == root and interlinear(
+                root) else ())):
             for at in base.glob(pattern):
                 files = [at] if at.is_file() else os.scandir(at)
                 seen += [(str(f.name), st.st_size, st.st_mtime_ns, str(at))

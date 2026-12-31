@@ -197,7 +197,9 @@ def claim(root: Path, id_: str, agent: str) -> dict | None:
         if b["agent"] == agent and take(folder(root, id_) / "claims" / b["id"]):
             if rows := b["questions"].get("picture_text"):
                 b = {**b, "questions": {"picture_text": _copies(id_, b["id"], rows)}}
-            return {**b, "round": id_, "by": round_["by"], "file": str(file_of(id_, b["id"]))}
+            return {**b, "round": id_, "by": round_["by"],
+                    # Whole: a second ruling's book is a copy with a `scratch` of its own.
+                    "file": str(file_of(id_, b["id"]).absolute())}
     return None
 
 

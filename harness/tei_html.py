@@ -483,14 +483,15 @@ def _interlinear(lg) -> list[tuple[object, list]] | None:
                 continue
             if etree.QName(seg).localname != "seg" or (seg.tail or "").strip():
                 return None
-            if seg.get(XML_ID):
+            # A word with nothing under it has a column of its own all the same.
+            if seg.get(XML_ID) or not seg.get("corresp"):
                 sources.append(seg)
             for tok in (seg.get("corresp") or "").split():
                 glosses.setdefault(tok.lstrip("#"), []).append(seg)
-    known = {s.get(XML_ID) for s in sources}
-    if not sources or set(glosses) - known:
+    known = {i for s in sources if (i := s.get(XML_ID))}
+    if not known or set(glosses) - known:
         return None
-    return [(s, glosses.get(s.get(XML_ID), [])) for s in sources]
+    return [(s, glosses.get(s.get(XML_ID) or "", [])) for s in sources]
 
 
 def _lang_title(tag: str) -> str:

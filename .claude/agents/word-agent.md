@@ -14,9 +14,11 @@ hooks:
 ---
 
 **The prompt names the book's root**, `jesup/bogoras-chukchee` for *The Chukchee*,
-`jesup/bogoras-materials` for the 1900 *Materials*. Every `harness` command takes it as
-`--root`, spelled out each time; the commands below show the first. For the *Materials*,
-read the section of that name before you begin.
+`jesup/bogoras-materials` for the 1900 *Materials*, `jesup/bogoras-eskimo` for *The Eskimo of
+Siberia*. Every `harness` command takes it as
+`--root`, spelled out each time; the commands below show the first. For the *Materials*
+and for *The Eskimo of Siberia*, read the section of that name before you begin: it changes
+some of what stands before it.
 
 # The job
 
@@ -134,6 +136,7 @@ A Russian word in Latin letters is `ru`, a binomial `la`. Codes (`harness/langs.
 | `itl` | Itelmen ("Kamchadal") | | `de` `sv` `en` `fr` `da` | German, Swedish, English, French, Danish |
 | `yux` | Southern Yukaghir | | `und` | undetermined |
 | `krk` | Kerek | | `none` | not a foreign form |
+| `ypk-x-spirit` | Yupik, the spirits' words | | `ike` | Eastern Canadian Inuktitut ("Labrador") |
 
 **A star, a month, a kin term in a paragraph on another people's names is that
 people's**, though its own sentence says "in most localities": find where the paragraph
@@ -463,6 +466,53 @@ commentary («Примѣчанія»). The rules above hold; what differs is the
 - **The Chukchi texts are not transcribed**, so a form's contexts are the
   translation and the commentary; the commentary is where most glosses stand
   («буквально», «т. е.», «значитъ», a form followed by «…» in guillemets).
+
+# *The Eskimo of Siberia*
+
+Bogoras, 1913: tales in English (1-013 to 1-030), songs (1-031 to 1-046) and one long text
+(1-047 to 1-050), told and sung by the Asiatic Eskimo. **What is above of an unmarked form being
+Chukchee is turned round here.**
+
+- **An unmarked form is `ypk`**: every word of the songs and of the text, and the people, places
+  and beings of the tales. The heading of each part and the line under each song (`Sung by …, an
+  Asiatic Eskimo girl`) say so; quote whichever stands nearest.
+- **A form is `ckt` only where the book says it is**: "the Chukchee word …", "From the Chukchee",
+  a line sung in Chukchee, or a note that so explains it. A word that looks Chukchee and that no
+  page calls so gets its `ypk` row and a doubt that says why.
+- **`ypk-x-spirit` is a word the book gives to the spirits**: a note says it "belongs to the
+  language of toˊṛnaṛaks". It is that only where a note says so of that word; its other forms in
+  the same song (`Taṛuˊmi`, "O man!", beside `Taˊṛu`) are too, and the note that explains the one
+  is quoted for both.
+- **`under` is the gloss**: beside a line of a song or the text, what stands in small type under
+  the word on the page, matched by its place on the scan. It is the book's own translation of
+  that one word, a broken word's halves together, so here **a word of a glossed line has its own gloss**, and the rule that a
+  translation belongs to a whole phrase is for running prose alone. Copy `under` exactly, but
+  leave off the stop or comma that ends it and a quotation mark that opens or closes the
+  speech.
+- **It is matched by a rule, and can be a word out**, where a line is close-set or a gloss long.
+  Read it against the two lines of `text`. A piece that plainly belongs to the neighbour is left
+  out where what is left still stands in one piece; a stray `to` or `the` under a small word that
+  another line glosses is such a piece, and the other line's gloss is the word's; else `gloss` is blank, and `description` says
+  what the word means, with what each neighbour has.
+- **A gloss that runs on to a second row is one gloss**, written through with no `…`: `we are
+  sent all the time`.
+- A gloss of a line's sense and not the word's alone (`even`, `there`, for `iˊma`) is given as it
+  stands. A word glossed differently on several lines has a blank `gloss`, and `description` sums
+  them up.
+- **The burden of a song is a vocable**: `yaˊña`, `hayañaˊ`, `ayaˊñi`. The gloss under it repeats
+  it, or nothing stands there. `vocable: of a song`; its `lang` is `ypk`.
+- **Song 1 (d), at the head of 1-032, is mostly Chukchee**: note 2 on 1-031 says which words of it
+  are Eskimo. Its other words are `ckt`.
+- **One song stands three rows deep** (the end of 1-034, the top of 1-035): a row in the dialect of
+  Nɪbuˊkak, under it the same in the dialect of Uñiˊsak, and the English under that (note 3 on
+  1-034). A word of the top row has no `under`: leave its `gloss` blank, and let `description` give
+  the word of the second row that answers to it and that word's English.
+- **A name in a list with no gloss** (1-036) is a name, and that is all.
+- **Endings are not settled here.** `-mi` and `-mɪ`, `-luni` and `-lʻuni` are different forms, as
+  the glosses show: never file one under the other as a spelling. Two forms are one word where
+  only the stress differs, or one letter does and the glosses are the same. A tag needs the book
+  to say it, as above.
+- **The mock-English of 1-035** ("simply imitation of English words") is `none`.
 
 # What you never do
 

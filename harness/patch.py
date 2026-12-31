@@ -293,9 +293,15 @@ def draft_dir(ref: str, root) -> Path:
     return review_dir(ref, root) / DRAFTS
 
 
-def skeleton(ref: str, first: str, last: str, seen: str, inner: str, by: str) -> str:
+#: What a glossed block's draft says of itself.
+GLOSSED = "each gloss under the word it is printed under, by its place on the scan"
+
+
+def skeleton(ref: str, first: str, last: str, seen: str, inner: str, by: str,
+             glossed: str = "") -> str:
     """A draft for one band: its anchor, and its text as one `<p>` — which the
-    store refuses (no structure), so an unedited draft cannot be installed."""
+    store refuses (no structure), so an unedited draft cannot be installed. With `glossed`,
+    a block a rule could set whole (`glossed.structure`), which is ready to install."""
     from xml.sax.saxutils import escape, quoteattr
     status = "ratified" if by == "ed" else "proposed"
     return (
@@ -307,8 +313,8 @@ def skeleton(ref: str, first: str, last: str, seen: str, inner: str, by: str) ->
         "it. -->\n"
         f'<patch xmlns="{TEI_NS}" ref={quoteattr(ref)} first={quoteattr(first)} '
         f"last={quoteattr(last)} seen={quoteattr(seen)} status={quoteattr(status)} "
-        f'by={quoteattr(by)} note="">\n'
-        f"  <p>{escape(plain(inner))}</p>\n"
+        f'by={quoteattr(by)} note="{GLOSSED if glossed else ""}">\n'
+        f"  {glossed or f'<p>{escape(plain(inner))}</p>'}\n"
         "</patch>\n")
 
 
@@ -363,6 +369,7 @@ def report(root, refs: list[str], by: str | None = None, commit: bool = False,
     it from `review/`; a model's draft enters at `proposed` only."""
     import shutil
 
+    from .glossed import structure
     from .rulings import _consult, load_patch, patch_dir, patches
     root = Path(root)
     used, _ = _consult(root, refs, tick)
@@ -389,8 +396,8 @@ def report(root, refs: list[str], by: str | None = None, commit: bool = False,
             if key in store and installed.exists():
                 shutil.copyfile(installed, draft)
             else:
-                draft.write_text(skeleton(ref, first, last, seen, inner, by),
-                                 encoding="utf-8")
+                draft.write_text(skeleton(ref, first, last, seen, inner, by, structure(
+                    root, ref, first, last)), encoding="utf-8")
         check = stale or (_check(draft, key, inner) if draft.exists() else "")
         if draft.exists() and not check and commit:
             _, p = load_patch(draft, str(draft))

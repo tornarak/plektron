@@ -287,6 +287,7 @@ def full(kind: str, rows: list[dict], root: Path) -> list[dict]:
     if kind != "word":
         return [short(kind, r, root) for r in rows]
     from .evidence import Book
+    from .glossed import under
     from .names import key_of, keyed
     from .rulings import alike
     book = Book(root)
@@ -300,7 +301,9 @@ def full(kind: str, rows: list[dict], root: Path) -> list[dict]:
         "spellings": [f"{f} {{{key(f)}}}" for f in r["spellings"]],
         "occurrences": [
             {**o, "text": keyed(o["text"], root), "spelling": key(o["spelling"]),
-             "said": "; ".join(f"{f}: {keyed(v, root)}" for f, v in o["said"].items())}
+             "said": "; ".join(f"{f}: {keyed(v, root)}" for f, v in o["said"].items()),
+             **({"under": keyed(low, root)} if (low := under(
+                 root, o["line"], o["spelling"])) else {})}
             for o in r["occurrences"]],
         "called": [{"gloss": keyed(x["text"], root), "pages": _pages_of(x)}
                    for x in book.called(*r["spellings"])],
