@@ -988,9 +988,12 @@ Two caller invariants are this module's alone, and both are silent when broken:
 
 - **A block id's last field keys the caption on it**, so `save_figs` preserves ids
   where `save_zones` re-mints them by position — and refuses outright a save that
-  would drop a block still holding ratified text. The mint
-  floor is the union of the incoming ids and the ids on disk — the batch alone
-  cannot see an ordinal a reading still names. Re-minting produces a well-formed
+  would drop a block still holding ratified text. A new box
+  is numbered past the highest the page ever had (`figures.highest`), a model's
+  page counted: a picture's description, its issues and the entries that show it
+  are kept by its number. Where no box has that number any more, the store's
+  `_spent.json` does, tracked. A leaf read anew by a model is numbered afresh
+  down the page. Re-minting produces a well-formed
   file with the same counts and the same *set* of suffixes, so `leaf check --all`
   still reconciles; only the pairing moves.
 - **An empty figure ALTO is never written.** Absence of the file is how this store

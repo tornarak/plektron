@@ -107,6 +107,41 @@ def test_removing_the_highest_block_does_not_free_its_number(root):
     assert "fig_1-191_004" in set(_by_id(root))
 
 
+def test_a_number_given_up_in_one_save_is_not_given_again_in_the_next(root):
+    """What a picture shows is kept by its number (`rulings/picture_text`), so a new picture
+    under an old number would be described as the one that is gone."""
+    F.save_figs("1-191", [*EXISTING, PHOTOGRAPH], root)      # 001 002 003
+    F.save_figs("1-191", EXISTING, root)
+    F.save_figs("1-191", [*EXISTING, PHOTOGRAPH], root)
+    assert set(_by_id(root)) == {"fig_1-191_001", "fig_1-191_002", "fig_1-191_004"}
+
+
+def test_a_page_emptied_and_boxed_again_starts_past_its_old_numbers(root):
+    F.save_figs("1-191", EXISTING, root)
+    F.rule_none("1-191", root)
+    F.save_figs("1-191", [dict(PHOTOGRAPH)], root)
+    assert set(_by_id(root)) == {"fig_1-191_003"}
+
+
+def test_the_numbers_of_a_models_page_are_taken_too(root):
+    """The editor's first save of a page a model boxed: what the model's third picture is
+    said to show is not the new one's."""
+    F.save_figs("1-191", [*EXISTING, PHOTOGRAPH], root)
+    models = F.alto_for("1-191", root, "llm/fig")
+    models.parent.mkdir(parents=True)
+    F.alto_for("1-191", root).rename(models)
+    F.save_figs("1-191", [*EXISTING, PHOTOGRAPH], root)
+    assert set(_by_id(root)) == {"fig_1-191_001", "fig_1-191_002", "fig_1-191_004"}
+
+
+def test_only_a_page_that_gave_up_its_last_number_is_on_file(root):
+    F.save_figs("1-191", [*EXISTING, PHOTOGRAPH], root)
+    F.save_figs("1-191", [EXISTING[1], {**PHOTOGRAPH, "id": "fig_1-191_003"}], root)
+    assert not (root / "gt/fig/_spent.json").exists()
+    F.save_figs("1-191", [EXISTING[1]], root)
+    assert json.loads((root / "gt/fig/_spent.json").read_text()) == {"1-191": 3}
+
+
 def test_a_mixed_page_mints_past_the_highest_supplied(root):
     """Legacy ids read as ordinal 0, so a fresh mint cannot collide with hex."""
     F.save_figs("1-191", [

@@ -87,6 +87,22 @@ def test_an_accepted_leaf_is_llm_and_gt_fig_never_sees_it(root):
     assert f["caption"].startswith("Fig. 12. Snow")
 
 
+def test_a_picture_added_after_one_is_gone_has_a_number_of_its_own(root):
+    _human(root, (F.GRAPHIC, PIC), (F.GRAPHIC, CAP))
+    L.answer(REF, "002", root, gone=True, commit=True)
+    assert L.answer(REF, "+picture", root, box=CAP, commit=True)["item"] == "003"
+    assert [F.zone_suffix(b["id"]) for b in F.zones(REF, root)] == ["001", "003"]
+
+
+def test_a_number_given_up_on_a_models_page_is_not_the_editors_to_give(root):
+    _verdict(root)                                        # the picture 001, its caption 002
+    L.accept(REF, root, commit=True)
+    L.answer(REF, "002", root, gone=True, commit=True)
+    assert json.loads((root / "llm/fig/_spent.json").read_text()) == {REF: 2}
+    _human(root, (F.GRAPHIC, PIC))
+    assert [F.zone_suffix(b["id"]) for b in F.zones(REF, root)] == ["003"]
+
+
 def test_a_leaf_leaves_the_text_only_once_a_second_reader_agrees(root):
     _verdict(root, kind="plate")
     row = L.accept(REF, root, commit=True)

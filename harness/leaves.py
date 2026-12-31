@@ -526,8 +526,7 @@ def answer(ref: str, item: str, root: Path = Path("."), box: list[int] | None = 
 
 
 def _free(ref: str, root: Path, have: list[dict], said: dict) -> int:
-    return max((int(i) for i in {*(b["id"] for b in have), *(a["id"] for a in said["blocks"])}),
-               default=0) + 1
+    return max(F.highest(ref, root), *(int(b["id"]) for b in [*have, *said["blocks"]])) + 1
 
 
 def typed(line: str, root: Path) -> str:
@@ -622,11 +621,12 @@ def accept(ref: str, root: Path = Path("."), commit: bool = False) -> dict:
 def _lay(ref: str, root: Path, rec: dict, blocks: list[dict]) -> bool:
     """Write `llm/fig/`'s page, or its name in the list of leaves with no picture. False
     where the page already said so."""
-    dest = F.alto_for(ref, root, LLM_FIGS)
+    dest, highest = F.alto_for(ref, root, LLM_FIGS), F.highest(ref, root)
     F.set_none(ref, root, LLM_FIGS, not blocks)
     if not blocks:
         had = dest.exists()
         dest.unlink(missing_ok=True)
+        F.spend(ref, root, highest, LLM_FIGS)
         return had
     blocks = [b | {"id": f"fig_{ref}_{b['id']}"} for b in blocks]
     by = {b["id"]: b for b in blocks}
@@ -654,6 +654,7 @@ def _lay(ref: str, root: Path, rec: dict, blocks: list[dict]) -> bool:
     tmp = zmod.tmp_for(dest)
     tmp.write_bytes(doc)
     tmp.replace(dest)
+    F.spend(ref, root, highest, LLM_FIGS)
     return True
 
 

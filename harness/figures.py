@@ -363,7 +363,7 @@ def fig_dir(root: Path = Path("."), store: str = FIGDIR) -> Path:
 
 # --- the store's own sidecars ----------------------------------------------
 #
-# All four live in `gt/fig/` and none may be shared with `gt/zones/`: an exemption filed
+# All five live in `gt/fig/` and none may be shared with `gt/zones/`: an exemption filed
 # against one store says nothing about the other, and one file for both would silence a
 # check nobody ruled on.
 TRAIN_LST = "_train.lst"
@@ -374,12 +374,44 @@ EVAL_LST = "_eval.lst"
 FIG_SPLITS = ("train", "eval")
 
 RULE_EXEMPT_JSON = "_rule_exempt.json"
+#: The highest box number a page has had, where no box of it has that any more. `llm/fig/`
+#: keeps its own, and both are read (`highest`).
+SPENT_JSON = "_spent.json"
 JOURNAL = "_journal.jsonl"
 DEFAULT_SPLIT = "train"
 
 
 def _lst_path(root: Path, split: str, store: str = FIGDIR) -> Path:
     return fig_dir(root, store) / {"train": TRAIN_LST, "eval": EVAL_LST}[split]
+
+
+def _spent(root: Path, store: str) -> dict[str, int]:
+    p = fig_dir(root, store) / SPENT_JSON
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def highest(ref: str, root: Path = Path("."), had: bool = True) -> int:
+    """The highest number any box of the page has, the editor's page or a model's, or `had`.
+    **A new box is numbered past it**: what a picture shows, the issues on it and the entries
+    that show it are kept by its number, and would pass to a new picture under an old one."""
+    from .readings import LLM_FIGS
+    from .zones import _id_ordinal
+    ref, out = norm_ref(ref), [0]
+    for store in (FIGDIR, LLM_FIGS):
+        if (p := alto_for(ref, root, store)).exists():
+            out += [_id_ordinal(b["id"]) for b in read_blocks(p)]
+        if had:
+            out.append(_spent(root, store).get(ref, 0))
+    return max(out)
+
+
+def spend(ref: str, root: Path, was: int, store: str = FIGDIR) -> None:
+    """Keep `was`, the page's `highest` before a write to `store`, where no box has it after."""
+    held = _spent(root, store)
+    if was > max(highest(ref, root, had=False), held.get(ref, 0)):
+        held[ref] = was
+        write_atomic(fig_dir(root, store) / SPENT_JSON, json.dumps(
+            {r: held[r] for r in sorted(held, key=parse_ref)}, indent=1) + "\n")
 
 
 def _read_lst(p: Path) -> list[str]:
@@ -1206,14 +1238,10 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
 
     p = alto_for(ref, root)
 
-    # Mint the missing ids here and not in `build_alto`, counting up from the highest on
-    # disk as well as in this batch: a number freed by this very save must not be reused,
-    # or whatever is keyed by it would attach to a new picture. Across saves this is no
-    # guarantee: a block deleted in one and another added in the next can share a number.
+    # Mint the missing ids here and not in `build_alto`, which knows only this batch.
     from .zones import _id_ordinal
-    on_disk = [b["id"] for b in read_blocks(p)] if p.exists() else []
-    nxt = max((_id_ordinal(i) for i in
-               on_disk + [b.get("id") or "" for b in blocks]), default=0) + 1
+    had = highest(ref, root)
+    nxt = max(had, *(_id_ordinal(b.get("id") or "") for b in blocks)) + 1
     blocks = [dict(b) for b in blocks]
     for b in sorted(blocks, key=lambda b: (b["y0"], b["x0"])):
         if not b.get("id"):
@@ -1267,6 +1295,7 @@ def save_figs(ref: str, blocks: list[dict], root: Path = Path("."),
     tree.write(str(tmp), xml_declaration=True, encoding="UTF-8",
                standalone=None, pretty_print=True)
     tmp.replace(p)
+    spend(ref, root, had)
     set_none(ref, root, none=False)
 
     if rules is not None:
@@ -1320,8 +1349,10 @@ def delete_figs(ref: str, root: Path = Path("."), commit: bool = False,
         return out
 
     stamp = stamp or time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    had = highest(ref, root)
     p.with_suffix(".xml.prev").write_bytes(p.read_bytes())
     p.unlink()
+    spend(ref, root, had)
     for which in FIG_SPLITS:
         lst = _lst_path(root, which)
         entries = [e for e in _read_lst(lst) if e != f"{stem_for(ref, root)}.xml"]
