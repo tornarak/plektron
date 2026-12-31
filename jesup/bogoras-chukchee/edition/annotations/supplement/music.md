@@ -120,11 +120,17 @@ from shamanic ceremony.
 
 **Anna Alexandrovna Kaulgina** (*Kerginan*, "light"), born August 1943 in the
 tundra, reindeer breeder. Kolymskoe, 11 November 1992. — [[t01]], [[t02]] (a
-wordless song), [[t03]].
+wordless song), [[t03]]. The first is a song by {=Dečkov}, who was recorded the next
+day.
 
 **Nikolaï {=Andreevič} {=Dečkov}** (*Peneteun*), born late summer 1929 in the {=Khalerča}
 tundra, reindeer breeder. Kolymskoe, 12 November 1992. — [[t04]], [[t05]],
-[[t06]].
+[[t06]]. In the last he knows Chukchi from far off by their walk: "They are pigeon
+toed." The book has older remarks of the kind. The Lamut describe Chukchee women
+"as walking with legs spread apart", and are answered in kind (1-314); and a
+Chukchee war party, in a legend of the local Russians, is given away by the
+square-shaped insoles it had thrown into the river, since the neighboring tribes
+wear their boots pointed (1-307).
 
 **Innokenti {=Jakovlevič} Goruline** (*Turkekeu*), born in {=Khalerča}, master breeder.
 Kolymskoe, 12 November 1992. — [[t07]]. He is **Even and sings only in Chukchi**,
