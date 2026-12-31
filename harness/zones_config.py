@@ -16,7 +16,7 @@ from itertools import pairwise
 from pathlib import Path
 
 from .look import once
-from .refs import norm_ref, parse_ref
+from .refs import REF_RE, norm_ref, parse_ref
 
 CONFIG = "config/zones.json"
 
@@ -281,14 +281,19 @@ def _check_lines(block, p: Path) -> None:
     if unknown:
         raise ConfigError(f"{p}: lines names {', '.join(unknown)}, which `lines predict` "
                           "does not read")
-    if not isinstance(block.get("join_rows", False), bool):
-        raise ConfigError(f"{p}: lines.join_rows must be true or false")
+    said = block.get("join_rows", False)
+    if not isinstance(said, bool) and not (isinstance(said, list) and all(
+            isinstance(r, str) and REF_RE.match(r) for r in said)):
+        raise ConfigError(f"{p}: lines.join_rows must be true, false or the pages it holds on, "
+                          "PP-NNN")
 
 
-def joins_rows(cfg: dict) -> bool:
-    """Whether `lines predict` makes each printed row of this book one line. Off unless
-    the book says so: it would join two columns set side by side."""
-    return bool((cfg.get("lines") or {}).get("join_rows", False))
+def joins_rows(cfg: dict, ref: str = "") -> bool:
+    """Whether `lines predict` makes each printed row of this page one line. Off unless the
+    book says so, of the whole of it or of pages it names: it would join two columns, and two
+    notes, set side by side."""
+    said = (cfg.get("lines") or {}).get("join_rows", False)
+    return ref in said if isinstance(said, list) else said
 
 
 def _check_generate(block, p: Path) -> None:

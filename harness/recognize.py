@@ -397,7 +397,7 @@ def predict(ref: str, root: Path = Path("."), seg_net=None, seg_sha: str = "",
 
     found, joined = list(seg.lines or []), None
     cfg = Z.zc.load_config(root)
-    if Z.zc.joins_rows(cfg):
+    if Z.zc.joins_rows(cfg, ref):
         columns = Z.measure_frame(ref, root, cfg)["columns"]
         # A page set in columns has rows that are not one line.
         if len(columns) == 1:

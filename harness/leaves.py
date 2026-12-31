@@ -44,7 +44,7 @@ SECOND, ANSWERS = "leaf_second.json", "leaf_answers.json"
 #: at 0, none at 8 (2026-12-26).
 CAPTION_PAD = 10
 #: A museum's catalogue number, `(70/5637 b)`: a stacked fraction a few pixels high.
-_CATALOGUE = re.compile(r"\d{2,3}/\d{3,5}(?!\d)")
+_CATALOGUE = re.compile(r"[\d?]{2,3}/[\d?]{3,5}(?![\d?])")
 _SCALE = re.compile(r"(?<![\d/?])\d{1,2}/\d{1,2}(?![\d/?])")
 _FRACTIONS = {"1/2": "½", "1/3": "⅓", "2/3": "⅔", "1/4": "¼", "3/4": "¾", "1/5": "⅕",
               "2/5": "⅖", "3/5": "⅗", "4/5": "⅘", "1/6": "⅙", "5/6": "⅚", "1/7": "⅐",

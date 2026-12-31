@@ -59,6 +59,7 @@ from .layout import (
     shared_rel,
     stem,
     stem_for,
+    workspace_root,
 )
 
 if TYPE_CHECKING:
@@ -3698,9 +3699,28 @@ def _write_merged(src: Path, dest: Path, merges: dict[str, str]) -> bool:
     return hit
 
 
+def _lent(name: str, share: float, root: Path) -> tuple[Path, list[str], dict[str, str]]:
+    """`(book, refs, folds)`: this share of the pages another book of the workspace trains
+    on, the same ones on every run. None of its held-out pages, whatever the share."""
+    from .readings import draw
+    book = (workspace_root(root) or Path(root)) / name
+    if book.resolve() == Path(root).resolve() or not (book / "project.json").is_file():
+        raise ValueError(f"no book {name!r} beside this one")
+    splits = own_splits(book)
+    try:
+        merges = zc.train_merges(zc.load_config(book))
+    except (FileNotFoundError, ValueError):
+        merges = {}
+    return book, [r for r in zone_refs(book) if splits.get(r, DEFAULT_SPLIT) == "train"
+                  and draw(r, "zones lent", book) < share], merges
+
+
 def assemble(root: Path = Path("."), scratch: bool = False,
-             tick: Callable | None = None) -> dict:
+             tick: Callable | None = None, also: dict[str, float] | None = None) -> dict:
     """Lay out `train/zones-seg/` for `ketos segtrain`, and report the invocation.
+
+    `also` is a share of other books' training pages, by the book's folder, for a book with
+    too few of its own. **Only this book's pages are held out**: the model is for it.
 
     ketos resolves a page's image through the ALTO's own
     `sourceImageInformation/fileName`, relative to the XML, so the zone file and its
@@ -3748,6 +3768,19 @@ def assemble(root: Path = Path("."), scratch: bool = False,
     # Counted from the marks, not in the loop below: a ruled leaf holds no zone file, so
     # the loop never meets it.
     exempted = sum(1 for v in splits.values() if v in LEAF_KINDS)
+
+    def lay(name: str, alto: Path, blot: Path, folds: dict[str, str]) -> bool:
+        """One page's two files into the work directory; whether its ALTO is a folded copy."""
+        folded = False
+        for target, link in ((alto, work / f"{name}.xml"), (blot, work / f"{name}.png")):
+            if link.is_symlink() or link.exists():
+                link.unlink()
+            if folds and target is alto and _write_merged(target, link, folds):
+                folded = True
+            else:
+                link.symlink_to(os.path.relpath(target.resolve(), work.resolve()))
+        return folded
+
     for ref in ptrack(zone_refs(root), tick):
         split = splits.get(ref, DEFAULT_SPLIT)
         # A page holding both a ruling and a file (`zones check`'s `exempt-holds-zones`)
@@ -3761,21 +3794,29 @@ def assemble(root: Path = Path("."), scratch: bool = False,
             continue
         # The ALTO is a copy **only on a page the fold changes**. Unlinked first: writing
         # through a symlink would edit the ground truth.
-        for target, name in ((alto, f"{stem_for(ref, root)}.xml"),
-                             (blot, f"{stem_for(ref, root)}.png")):
-            link = work / name
-            if link.is_symlink() or link.exists():
-                link.unlink()
-            if merges and target is alto and _write_merged(target, link, merges):
-                merged_pages += 1
-            else:
-                link.symlink_to(os.path.relpath(target.resolve(), work.resolve()))
+        merged_pages += lay(stem_for(ref, root), alto, blot, merges)
         # The work-dir path, **unresolved and relative to the root**. `.resolve()` would
         # follow the symlink back to `gt/zones/`, and kraken would look for the raster
         # beside the real ALTO and never read the blot. Relative, because these lists are
         # copied beside the installed model and the command assumes the root as cwd.
         listed[split].append(f"{DATADIR}/{stem_for(ref, root)}.xml")
         counts[split] += 1
+
+    lent, theirs = [], set()
+    for name, share in (also or {}).items():
+        book, refs, folds = _lent(name, share, root)
+        held = 0
+        for ref in refs:
+            page, blot = stem_for(ref, book), blot_dir(book) / f"{stem_for(ref, book)}.png"
+            if not blot.exists():
+                missing.append(page)
+                continue
+            merged_pages += lay(page, alto_for(ref, book), blot, folds)
+            listed["train"].append(f"{DATADIR}/{page}.xml")
+            theirs |= {folds.get(z["label"], z["label"]) for z in read_zones(ref, book)}
+            held += 1
+        counts["train"] += held
+        lent.append(f"{name} {held}")
 
     for split in ("train", "eval"):
         (work / f"{split}.lst").write_text(
@@ -3784,7 +3825,7 @@ def assemble(root: Path = Path("."), scratch: bool = False,
     classes = sorted({merges.get(z["label"], z["label"])
                       for ref in zone_refs(root)
                       if splits.get(ref, DEFAULT_SPLIT) not in LEAF_KINDS
-                      for z in read_zones(ref, root)})
+                      for z in read_zones(ref, root)} | theirs)
     _dev, _wrk = _runtime_flags()
     if scratch:
         # No `-i`, so `ketos segtrain` builds the network from its default VGSL spec with
@@ -3797,6 +3838,7 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         base, resize, why = _base_and_resize(root, classes)
     return {"dir": str(work),
             "train": counts["train"], "eval": counts["eval"],
+            "also": " ".join(lent),
             "exempt_skipped": exempted,
             "missing_blot": " ".join(missing),
             "merged": " ".join(f"{k}->{v}" for k, v in sorted(merges.items())),

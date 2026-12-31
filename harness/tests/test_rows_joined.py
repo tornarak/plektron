@@ -100,3 +100,17 @@ def test_a_book_says_whether_its_rows_are_joined(cfg, joins):
 def test_a_malformed_lines_block_is_refused(block, tmp_path):
     with pytest.raises(zc.ConfigError, match="lines"):
         zc._check_lines(block, tmp_path / "zones.json")
+
+
+def test_single_pages_can_be_named():
+    """A book glossed on a few pages, with tables and notes side by side on the others."""
+    from harness.zones_config import joins_rows
+    cfg = {"lines": {"join_rows": ["1-085"]}}
+    assert joins_rows(cfg, "1-085") and not joins_rows(cfg, "2-012")
+
+
+@pytest.mark.parametrize("said", [["85"], "1-085", [True]])
+def test_what_is_no_page_is_refused(said, tmp_path):
+    from harness.zones_config import ConfigError, _check_lines
+    with pytest.raises(ConfigError, match="join_rows"):
+        _check_lines({"join_rows": said}, tmp_path)

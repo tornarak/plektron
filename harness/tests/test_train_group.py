@@ -158,3 +158,12 @@ def test_the_moved_actions_are_gone_from_their_old_groups():
     for group, act in RENAMED_ACTIONS:
         if group in ("zones", "fig", "ocr"):
             assert (group, act) not in live, f"{group} {act} still exists"
+
+
+def test_a_repeatable_flag_not_given_stops_no_track():
+    from types import SimpleNamespace
+
+    from harness.cli._train import _track_only
+    _track_only(SimpleNamespace(track="ocr", also=()), {"also": ("--also", "zones")})
+    with pytest.raises(ValueError, match="--also does not apply"):
+        _track_only(SimpleNamespace(track="ocr", also=("x=1",)), {"also": ("--also", "zones")})

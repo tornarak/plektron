@@ -736,8 +736,17 @@ def run_score(a) -> int:
 
 def run_assemble(a) -> int:
     zmod, _ = _mod()
+    also = {}
+    for said in a.also or ():
+        book, _, share = said.partition("=")
+        try:
+            also[book] = float(share)
+        except ValueError:
+            also[book] = 0.0
+        if not 0 < also[book] <= 1:
+            raise click.UsageError(f"--also {said}: say BOOK=SHARE, a share over 0 and up to 1")
     with progress("assembling") as tick:
-        rep = zmod.assemble(a.root, scratch=a.scratch, tick=tick)
+        rep = zmod.assemble(a.root, scratch=a.scratch, tick=tick, also=also)
     out(a, rep)
     return 1 if rep["missing_blot"] else 0
 

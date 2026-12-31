@@ -3099,6 +3099,8 @@ TRACK         which model. One of: zones, fig, ocr
 TRACK      which model. One of: zones, fig, ocr
 --scratch  train from random init: no -i, kraken's default spec — the one configuration
            in which the class-map permutation cannot arise [off]
+--also BOOK=SHARE  *zones only* — train on this share of another book's training pages too,
+           the same ones every time; only this book's pages are held out. Repeatable
 --batch N  *ocr only* — lines per forward pass in the reported command [8] — the first
            thing to lower if the run runs out of VRAM
 --right-lines N  *ocr only* — train on every line the draft in mz/ocr/ got wrong and on N

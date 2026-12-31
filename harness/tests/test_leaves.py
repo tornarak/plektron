@@ -426,7 +426,8 @@ def test_the_rulers_numbers_grow_with_the_resolution(root, monkeypatch):
     ("Fig. 55, a (70/5637 b), b (60/790)", "Fig. 55, a (??/???? b), b (??/???)"),
     ("1/7 nat. size", "⅐ nat. size"), ("70\u20445637", "??/????"),
     ("3/11 nat. size", "3/11 nat. size"), ("Kere\u2032tkun", "Kere\u02catkun"),
-    ("124 cm.; 1903", "124 cm.; 1903"), ("(??/????)", "(??/????)")])
+    ("124 cm.; 1903", "124 cm.; 1903"), ("(??/????)", "(??/????)"),
+    ("(70/?028), (70/???? a)", "(??/????), (??/???? a)")])
 def test_a_models_catalogue_digits_never_publish(said, keyed):
     assert L.as_keyed(said) == keyed
 

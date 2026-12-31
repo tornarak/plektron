@@ -9,9 +9,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from PIL import Image
 
 from harness import zones as zn
+from harness.layout import stem
 
 
 def make_scan(tmp_path: Path, ref: str, size=(600, 800), mode="RGB"):
@@ -20,7 +22,7 @@ def make_scan(tmp_path: Path, ref: str, size=(600, 800), mode="RGB"):
     im = Image.new(mode, size, "white" if mode == "RGB" else 255)
     # A black block where the "figure" will be, so blotting is observable.
     im.paste(Image.new(mode, (200, 150), "black" if mode == "RGB" else 0), (100, 300))
-    im.save(d / f"chukchi-{ref}.png")
+    im.save(d / f"{stem(tmp_path)}-{ref}.png")
 
 
 def make_fig_alto(tmp_path: Path, ref: str, size=(600, 800),
@@ -120,6 +122,47 @@ def keyed(tmp_path: Path, ref: str, split: str = "train"):
     make_scan(tmp_path, ref)
     zn.save_zones(ref, [{"label": "MainZone-P", "x0": 100, "y0": 100,
                          "x1": 500, "y1": 700}], tmp_path, split=split)
+
+
+def _two_books(tmp_path):
+    """The book a model is for, and one beside it with ten pages to train on and one held out."""
+    from conftest import write_project
+    (tmp_path / "workspace.json").write_text("{}")
+    new, old = write_project(tmp_path / "new", "koryak"), write_project(tmp_path / "old")
+    keyed(new, "1-010")
+    keyed(new, "1-011", split="eval")
+    for n in range(10):
+        keyed(old, f"1-{n + 100}")
+    keyed(old, "1-200", split="eval")
+    zn.blot_all(new)
+    zn.blot_all(old)
+    return new
+
+
+def test_a_share_of_another_books_pages_trains_with_this_ones(tmp_path):
+    new = _two_books(tmp_path)
+    rep = zn.assemble(new, also={"old": 0.5})
+    listed = (Path(rep["dir"]) / "train.lst").read_text().split()
+    theirs = [p for p in listed if "chukchi-" in p]
+    assert 1 < len(theirs) < 10 and rep["train"] == len(theirs) + 1
+    assert rep["also"] == f"old {len(theirs)}"
+    assert all((new / p).with_suffix(e).exists() for p in listed for e in (".xml", ".png"))
+    zn.assemble(new, also={"old": 0.5})                     # the same pages each time
+    assert (Path(rep["dir"]) / "train.lst").read_text().split() == listed
+
+
+def test_only_this_books_pages_are_held_out(tmp_path):
+    new = _two_books(tmp_path)
+    rep = zn.assemble(new, also={"old": 1.0})
+    assert rep["eval"] == 1 and rep["train"] == 11
+    assert "chukchi" not in (Path(rep["dir"]) / "eval.lst").read_text()
+    assert "1-200" not in (Path(rep["dir"]) / "train.lst").read_text()
+
+
+def test_a_book_that_is_not_there_is_refused(tmp_path):
+    new = _two_books(tmp_path)
+    with pytest.raises(ValueError, match="no book"):
+        zn.assemble(new, also={"elsewhere": 0.5})
 
 
 def test_assembly_pairs_each_alto_with_its_blotted_raster(tmp_path):
