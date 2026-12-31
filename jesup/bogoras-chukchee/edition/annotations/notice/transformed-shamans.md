@@ -1,4 +1,4 @@
-# notice:transformed-shamans — The transformed shamans, and the words for them
+# notice:transformed-shamans — Transformed shamans
 
 - status: approved
 - attaches: toc:chXV.14

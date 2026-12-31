@@ -16,11 +16,12 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Yukaghir | | once | |
-| Omoki | | yes | the old Russian name for the Yukaghir |
-| Russo-Yukaghir | | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Yukaghir | | once | | | |
+| Omoki | | yes | the old Russian name for the Yukaghir | | |
+| Russo-Yukaghir | | yes | | | |
+| {Ve'emi_li_t} | ckt | yes | the Chukchee name, “river-settlers” | ed | ed |
 
 ## aliases: chukchi-materials
 

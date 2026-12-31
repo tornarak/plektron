@@ -1,4 +1,4 @@
-# supplement:other-hands — The other hands: Sofia Bogoras, Alexander Axelrod, and the rest
+# supplement:other-hands — Sofia Bogoras, Alexander Axelrod and other collaborators
 
 - status: approved
 - attaches: toc:front.introductory

@@ -1,4 +1,4 @@
-# supplement:henrietta — {Kuva'r}'s schooner, from the other side's papers
+# supplement:henrietta — {Kuva'r}'s schooner
 
 - status: approved
 - attaches: page:1-088

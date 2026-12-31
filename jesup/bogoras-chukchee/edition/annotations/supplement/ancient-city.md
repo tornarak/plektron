@@ -1,4 +1,4 @@
-# supplement:ancient-city — Hearth, heir and the dead: Fustel's Ancient City
+# supplement:ancient-city — Fustel de Coulanges, The Ancient City
 
 - status: approved
 - attaches: toc:chXIII.6

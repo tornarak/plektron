@@ -1,4 +1,4 @@
-# notice:physical-anthropology — Race, skull measurement, and what replaced them
+# notice:physical-anthropology — Physical anthropology
 
 - status: approved
 - attaches: toc:chII.1
