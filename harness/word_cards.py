@@ -10,7 +10,7 @@ import re
 from collections.abc import Iterable, Set
 from functools import lru_cache
 
-from .rulings import SEVERAL, Meaning, headword, in_quotes, in_short, meaning
+from .rulings import SEVERAL, Meaning, described, headword, in_quotes, in_short, meaning
 
 
 def reading(rows: dict[str, Meaning], form: str, carded: Set[str]) -> dict:
@@ -25,7 +25,7 @@ def reading(rows: dict[str, Meaning], form: str, carded: Set[str]) -> dict:
     own = rows.get(form)
     return {
         "remark": {"text": own.remark, "approved": own.approved} if own and own.remark else None,
-        "reading": {"gloss": in_quotes(m.gloss), "note": m.description}
+        "reading": {"gloss": in_quotes(m.gloss), "note": described(m.description)}
                     if m and (m.gloss or m.description) else None,
         "word": head if head != form and (tags or head in carded) else "",
         "word_carded": head in carded, "tags": tags,

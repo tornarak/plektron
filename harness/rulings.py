@@ -810,15 +810,28 @@ def meaning(rows: dict[str, Meaning], form: str) -> Meaning | None:
 
 
 def in_quotes(gloss: str) -> str:
-    """The book's words in curly quotes, unless they carry the page's own."""
-    return gloss if not gloss or "“" in gloss else f"“{gloss}”"
+    """The book's words in curly quotes, unless they carry the page's own. Beside those, `…`
+    stands between glosses from two places, each a quotation."""
+    if "“" not in gloss:
+        return gloss and f"“{gloss}”"
+    return "; ".join(g if "“" in g else f"“{g}”" for g in gloss.split(" … "))
+
+
+def described(description: str) -> str:
+    """A description as a reader is shown it: its marks curly, which the store keeps straight
+    (`_ENGLISH`), and a word the book has in a phrase alone led there, "in X"."""
+    said = re.sub(r"^a word of ", "in ", description)
+    if said.count('"') % 2 == 0:
+        said = re.sub(r'"([^"]*)"', r"“\1”", said)
+    return re.sub(r"(?<=[A-Za-z])'(?=[a-z]\b|\s|$)", "’", said)
 
 
 def _said(row: Meaning) -> str:
     """The row's own cells, then the same word in another book with what it means there."""
     t = row.there
     also = "" if t is None else f"{t.form} in {t.title}" + (f" ({t.means})" if t.means else "")
-    return " — ".join(p for p in (in_quotes(row.gloss), row.description, also) if p)
+    return " — ".join(p for p in (in_quotes(row.gloss), described(row.description), also)
+                      if p)
 
 
 #: The English a description opens with where the gloss is Russian.
@@ -848,8 +861,8 @@ def in_short(row: Meaning) -> str:
         head = row.description[:m.start()]
         if all(head.count(a) == head.count(b) for a, b in ("()", "“”")) \
                 and head.count('"') % 2 == 0 and head not in _KINDS:
-            return head
-    return row.description
+            return described(head)
+    return described(row.description)
 
 
 def gloss_line(rows: dict[str, Meaning], row: Meaning) -> str:

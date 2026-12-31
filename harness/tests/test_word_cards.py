@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import unicodedata
 
-from harness.rulings import Meaning
+import pytest
+
+from harness.rulings import Meaning, gloss_line, in_quotes
 from harness.word_cards import parts, reading, tongues
 
 
@@ -74,3 +76,25 @@ def test_several_languages_are_said_by_name():
     assert tongues({"ckt", "mul"}, "ckt ypk") == ["ckt", "ypk"]
     assert tongues({"mul"}, "mul") == tongues({"mul"}, "") == ["mul"]
     assert tongues({"ypk", "ckt"}, "") == ["ckt", "ypk"]
+
+
+@pytest.mark.parametrize("stored, shown", [
+    ("a word of am-g\u026ano\u02cat ne\u02calyi\u1d4b", "in am-g\u026ano\u02cat ne\u02calyi\u1d4b"),
+    ('"owner"; also the "master"', "\u201cowner\u201d; also the \u201cmaster\u201d"),
+    ("a listener's cry, the Chukchis' own", "a listener\u2019s cry, the Chukchis\u2019 own"),
+    ('a stray " is left', 'a stray " is left')])
+def test_a_description_is_shown_as_a_reader_wants_it(stored, shown):
+    """A word the book has in a phrase alone only leads there. The store keeps its straight
+    marks, which tell the English of a Russian gloss (`rulings.in_short`)."""
+    row = Meaning(WORD, "", "", _n(stored))
+    assert reading({WORD: row}, WORD, {WORD})["reading"]["note"] == _n(shown)
+    assert gloss_line({WORD: row}, row) == _n(shown)
+
+
+@pytest.mark.parametrize("gloss, shown", [
+    ("\u201celder sister-mate\u201d \u2026 Elder sister (said by female)",
+     "\u201celder sister-mate\u201d; \u201cElder sister (said by female)\u201d"),
+    ("\u201cvery weak,\u201d \u201cgood for nothing\u201d", "\u201cvery weak,\u201d \u201cgood for nothing\u201d"),
+    ("he sat \u2026 and died", "\u201che sat \u2026 and died\u201d")])
+def test_glosses_from_two_places_are_two_quotations(gloss, shown):
+    assert in_quotes(gloss) == shown

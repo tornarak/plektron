@@ -359,3 +359,11 @@ def test_the_whole_book_is_set_and_every_link_lands(name):
                 ref.text = ""
         assert words(box) - words(out[f"entities-{box.get('type')}.xhtml"]) == set()
     assert all(o.get(XML_LANG) for o in doc.iter(T + "orth"))
+
+
+@pytest.mark.parametrize("gloss, shown", [
+    ("“mammoth ivory.”", "“mammoth ivory”"),
+    ("“very weak,” “good for nothing.”", "“very weak”, “good for nothing”"),
+    ("“a tusk” “a tooth”; “ivory”", "“a tusk”, “a tooth”; “ivory”")])
+def test_a_gloss_loses_the_stop_of_its_line_and_two_keep_apart(gloss, shown):
+    assert back._unstopped(gloss) == shown

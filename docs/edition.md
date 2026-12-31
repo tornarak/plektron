@@ -2150,7 +2150,8 @@ of one word, however plainly the two line up. No token is a phrase, so the row r
 order, across a line too but never in a caption (TEI takes no `<phr>` in a `<figDesc>`), with each word's own `<foreign>` inside, and the rank
 re-derives from the row as an erratum's does. `<phr>` carries no `xml:lang`: the
 words carry theirs. A word the book uses only inside a phrase says so, "a word of {the phrase}", and nothing
-else. `ruling open --kind word` asks about an unglossed phrase row,
+else; a reader is shown that as "in" and a link to the phrase, whose own entry has what it means
+(`rulings.described`, which also turns a description's straight marks). `ruling open --kind word` asks about an unglossed phrase row,
 found by its words in order over the page's lines, on the line it opens.
 
 **The reading view shows what the dictionary says, as a model's reading.** A form's

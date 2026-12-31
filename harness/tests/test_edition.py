@@ -1896,17 +1896,17 @@ def test_a_plural_says_of_which_word_and_what_that_means(server):
 
 @pytest.mark.parametrize("gloss, description, says", [
     ("master", "the principal man of a camp", "“master”"),
-    ("“spirits” … monster", "on the Pacific side", "“spirits” … monster"),
+    ("“spirits” … monster", "on the Pacific side", "“spirits”; “monster”"),
     ("бурый медвѣдь", '"brown bear"; in the tales a woman\'s suitor', "“brown bear”"),
     ("духъ", '"spirit", "ghost"; it kills', "“spirit”, “ghost”"),
     ("", "a man’s name: the hero of a tale", "a man’s name"),
     ("", "a word of taˊn˙ñɪn vaˊɪrg̣ɪn", "")])
 def test_what_a_plurals_word_means_is_said_shortly(gloss, description, says):
     """Its own card has the rest."""
-    from harness.rulings import Meaning, gloss_line
+    from harness.rulings import Meaning, described, gloss_line
     rows = {"a": Meaning("a", "", gloss, description), "b": Meaning("b", "a", "", "", "plural")}
     assert gloss_line(rows, rows["b"]) == "plural of a" + (f" ({says})" if says else "")
-    assert description.partition(";")[0] in gloss_line(rows, rows["a"])
+    assert described(description.partition(";")[0]) in gloss_line(rows, rows["a"])
 
 
 def test_a_form_and_a_phrase_show_their_gloss_on_hover(tmp_path):

@@ -257,6 +257,11 @@ def _filed(entries: dict[str, etree._Element]) -> dict[str, list[tuple[str, str]
     return out
 
 
+def _unstopped(gloss: str) -> str:
+    """The book's words without the stop of the line they were in, and a comma between two."""
+    return re.sub(r"[.,;]?”(?=\s+“)", "”,", re.sub(r"[.,;]”(?!\s+“)", "”", gloss))
+
+
 def _worded(entries: dict, ident: str, others: list[tuple[str, str]], said: dict,
             names: dict) -> etree._Element:
     """A word's entry with its spellings and forms in it, and the pages any of them is on."""
@@ -265,8 +270,8 @@ def _worded(entries: dict, ident: str, others: list[tuple[str, str]], said: dict
     for k in list(el):
         if name_of(k) == "xr" and (means or k.get("type") not in ("names", "in-phrase")):
             el.remove(k)
-    for gloss in el.iterfind(f"{_T}sense/{_T}gloss"):      # the stop of the line it was in
-        gloss.text = re.sub("[.,;]”", "”", gloss.text or "")
+    for gloss in el.iterfind(f"{_T}sense/{_T}gloss"):
+        gloss.text = _unstopped(gloss.text or "")
     for pron in el.iterfind(f"{_T}form/{_T}pron"):
         pron.getparent().remove(pron)
     groups: dict[str, list[str]] = {}
