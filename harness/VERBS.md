@@ -1272,8 +1272,18 @@ Exit 0: a measurement. Emits `summary` (unread, occurrences, distinct, already_s
 **Note** **re-derived on every call, so the next batch is the next rows after each accepted one**: a page's forms join the seen set, and what was third may no longer buy anything.
 **Note** **an order's evidence, never a census.** An inflected form is its own token and a confusion class folds two words together; and a block whose native column is not read (the oath, no. 47, keyed Russian column only) counts as if it were.
 
+### reading brief
+**Does** prints what is true of the book for a reader of any of its pages: its own `config/reading.md`; its letters and marks, each with its codepoint and key, and what may never stand for one; which recognizer made its drafts, and which of the book's letters that recognizer cannot write; and the use of each command a reader has.
+**Reads** `config/reading.md`, `config/keying.json`, `config/handle.json`, `edition/alphabet.json`, the record in each `mz/ocr/` file, the recognizer's own file, this reference.
+**Writes** nothing. Plain text to stdout.
+**Exit** 0; 1 where the book has no `config/reading.md`, or no draft that says what made it.
+**Note** a Claude reader gets it from `claim`, above its page, so that none can take a page and miss it; a reader of another program has the same text in its system prompt. Nothing in it is about a page, so every reader of a batch gets the same bytes.
+```
+--root --json --toon --pager
+```
+
 ### reading claim
-**Does** takes the next unclaimed ref off `review/_queue.txt` and prints that page's block — the ref, what the four-store survey found (line and zone counts, and which of the two things a `gaps` band means on this page), this page's own crop geometry, and the forms the pages just before it were adjudicated to hold, from between `<!-- prompt:begin -->` and `<!-- prompt:end -->`. The *Materials* track's block says what copy A's text layer holds instead of what a segmenter found, and offers the same nearby forms.
+**Does** takes the next unclaimed ref off `review/_queue.txt` and prints the book's brief (`reading brief`), where the book has a `config/reading.md`, and under it that page's block — the ref, what the four-store survey found (line and zone counts, and which of the two things a `gaps` band means on this page), this page's own crop geometry, and the forms the pages just before it were adjudicated to hold, from between `<!-- prompt:begin -->` and `<!-- prompt:end -->`. The *Materials* track's block says what copy A's text layer holds instead of what a segmenter found, and offers the same nearby forms.
 **Reads** `review/_queue.txt`, `review/_claims/`, `dispatch.md`, the four stores, `gt/ocr/` for the nearby forms.
 **Writes** `review/_claims/PP-NNN`, stamped with the local time. Block to stdout as plain text.
 **Exit** 0 with a block; 1 when the queue is empty or every ref on it is taken.
@@ -1285,6 +1295,7 @@ Exit 0: a measurement. Emits `summary` (unread, occurrences, distinct, already_s
 
 **A word the book sets more than one way is shown as both spellings with their counts, and keyed as neither.** Refusing to pick a side is not a reason to conceal that there are two — a reader shown nothing reads its own page as though the word were settled. No row of such a bucket carries a key, so the block still cannot resolve an ambiguity, and the cap is per bucket rather than per row because half a contested pair read as a lone form is worse than showing none of it. What the list is *for* is standing text and lives in the agent body, not here — the block carries only the list.
 ```
+--page-only  leave out the brief, for a reader that has it already [off]
 --root --json --toon --pager
 ```
 

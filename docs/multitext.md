@@ -29,7 +29,7 @@ so the first text's manifest needed no edit. `layout._project` checks them all.
 | `publish` | not published | the public site includes the text (`docs/edition.md`, "The public site is those builds under one page") |
 | `hyphen_leads` | false | the printer sets a compound broken at its own hyphen with the hyphen opening the next line (`тен` / `-ко́јӈын`), so the line join takes the `-`-opened token whole and records no cut (`detectors.joined_words`), `tier1_terms` offers the compound on the line it starts on, and a hyphen at both ends is one printed twice (`Чело-` / `-вѣкъ`). The *Materials*' print, read off `1-091`'s scan: 20 compounds, each given a language row and its readers' `native` lists rejoined when it was set (2026-12-23). The Chukchee sets a cited suffix there instead (`the word` / `-ret`) |
 | `read_twice` | 0.05 | the share of the pages a model reads that a second reader reads too, told nothing of the first (`reading twice`), of the leaves (`leaf twice`), the reviewed zones (`zones twice`) and the ruled words (`ruling twice`): what the book's error rate is measured on. It stops nothing |
-| `reader` | `groundtruth-reader` | the agent `reading queue`, `reading claim` and `reading reconcile` dispatch for this text, which a pass's own `dispatch.md` names in a `<!-- reader: NAME -->` line (`dispatch.reading_tracks`) |
+| `reader` | `groundtruth-reader` | the agent `reading queue`, `reading claim` and `reading reconcile` dispatch for this text, which a pass's own `dispatch.md` names in a `<!-- reader: NAME -->` line (`dispatch.reading_tracks`); `page-reader` is the one for any book, below |
 
 `omit` and `masterless` are two rules, not one with two names. A QR code or a
 Google usage notice is no part of the book or of the copy, so it is never read.
@@ -129,6 +129,22 @@ rulings of whichever text happened to run the scan. `keying.rules_for` decides.
 
 The manifest's `notation` field is retired and refused: the rules *are* the
 notation, and a name beside them would be the same fact stated twice.
+
+### A reader for any book, and the book's brief
+
+`.claude/agents/page-reader.md` is a reading contract that names no book. What is true of the
+book is its **brief**, `reading brief` (`harness/brief.py`):
+
+- **`config/reading.md`**, by hand: how the book prints what others print otherwise, and the
+  editor's rulings on it.
+- **The letters**, made from the keying tables and the lexicon key and written nowhere.
+- **What its drafts cannot write**, off the recognizer's own file. A letter it was never trained
+  on comes out as another, clean and plausible.
+- **The use of each command**, cut from `VERBS.md`.
+
+`config/places.json` is the list of what the drafts are known to get wrong, as patterns.
+`reading claim` finds them on the page and gives them as places to look at, never with the
+answer: two readers told the same answer are one witness.
 
 ### The lexicon key, a table of its own
 

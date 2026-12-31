@@ -1,6 +1,6 @@
 #!/bin/bash
-# PreToolUse guard for the two page readers, groundtruth-reader (The Chukchee)
-# and materials-reader (the 1900 Materials), named by $1: the standing rules made
+# PreToolUse guard for the page readers, groundtruth-reader (The Chukchee),
+# materials-reader (the 1900 Materials) and page-reader (any other book), named by $1: the standing rules made
 # mechanical. A checkable rule beats a prohibition — it does not depend on the
 # pass behaving. Frontmatter hook, so nothing here constrains the main session
 # or any other agent.
@@ -44,7 +44,7 @@ TOOL=$(printf '%s' "$INPUT" | jq -r '.tool_name // empty')
 . "$(dirname "$0")/tool-name.sh" || exit 2
 
 PROPOSAL='proposal.json'
-# Which reader this is: its agent file passes its own name. The two differ in
+# Which reader this is: its agent file passes its own name. They differ in
 # their memory, their pass doc, and two verbs (`reading witness`, the Materials'
 # second copy, and `reading counterpart`, its matches in The Chukchee); every
 # refusal below is the same for both.
@@ -52,6 +52,7 @@ AGENT="${1:-groundtruth-reader}"
 case "$AGENT" in
   groundtruth-reader) SKILL='rebuild-groundtruth'; EXTRA='' ;;
   materials-reader) SKILL='read-materials-page'; EXTRA='|witness|counterpart' ;;
+  page-reader) SKILL='read-pages'; EXTRA='|brief' ;;
   *) echo "Blocked: the reader guard knows no agent '$AGENT'." >&2; exit 2 ;;
 esac
 MEMORY=".claude/agent-memory/$AGENT/"

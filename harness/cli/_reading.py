@@ -204,11 +204,17 @@ def register(cli):
              "next rows after each acceptance. With no refs, every unread page")
     opt(p, "--limit", type=int, default=None, help="with --order, only the first N pages [all]")
 
-    add("claim", help="take the next unclaimed ref off the queue and print that "
-        "page's block — the ref, and what the four-store survey found. Takes no "
+    add("brief", help="what is true of this book for a reader of any of its pages: "
+        "its own config/reading.md, its letters, which of them its drafts cannot "
+        "write, and the use of each command a reader has")
+    p = add("claim", help="take the next unclaimed ref off the queue and print the "
+        "book's brief, where it has one, and that page's block — the ref, and what "
+        "the four-store survey found. Takes no "
         "ref: that is the point, the page arriving from a tool call rather than "
         "from a prompt that would then differ between siblings. Exit 1 when the "
         "queue is empty")
+    opt(p, "--page-only", is_flag=True,
+        help="leave out the brief, for a reader that has it already")
 
     p = refs_arg(add("reconcile", help="what the batch came back with — each named "
               "ref keyed, claimed with no proposal, or never claimed at all. Exit "
@@ -621,12 +627,27 @@ def register(cli):
                    help="drop changes seen fewer than N times [1]")
 
 
+def run_brief(a) -> int:
+    from ..brief import BriefError, brief
+    try:
+        click.echo(brief(a.root))
+    except BriefError as e:
+        raise click.ClickException(str(e)) from None
+    return 0
+
+
 def run_claim(a) -> int:
     """One ref off the queue, rendered. Exit 1 when there is nothing left.
 
     Never an empty success, which would invite the reader to pick a page for itself.
     """
+    from ..brief import BOOK, BriefError, brief
     from ..dispatch import claim, reading_track
+    try:
+        # Made before a page is taken: a reader with no brief must not hold one.
+        told = brief(a.root) if (Path(a.root) / BOOK).exists() else ""
+    except BriefError as e:
+        raise click.ClickException(str(e)) from None
     rec = claim(a.root, reading_track(a.root))
     if rec is None:
         click.echo(
@@ -635,8 +656,10 @@ def run_claim(a) -> int:
         return 1
     if getattr(a, "json", False):
         out(a, [rec])
-    else:
-        click.echo(rec["page_block"])
+        return 0
+    if told and not a.page_only:
+        click.echo(f"{told}\n# Your page\n")
+    click.echo(rec["page_block"])
     return 0
 
 

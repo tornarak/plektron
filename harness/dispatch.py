@@ -226,6 +226,13 @@ def _refuse_unreadable(s: dict, r: str, root: Path) -> None:
             f"harness lines add {r}`, then queue it.")
 
 
+def _drafted(ref: str, root: Path) -> dict[int, str]:
+    """`{line index: what the machine read}`, by the numbers a reader keys against."""
+    from .lines import alto_for_lines, page_lines
+    return {x["index"]: x["text"] or "" for x in
+            page_lines(alto_for_lines(ref, root, "mz/ocr"), root)}
+
+
 def build(ref: str, root: Path = Path("."), note: str | None = None) -> dict:
     """The page block for one page, or `Unready` naming the command that fixes it.
 
@@ -241,9 +248,11 @@ def build(ref: str, root: Path = Path("."), note: str | None = None) -> dict:
         stem=stem_for(r, root), figs=fig_source(r, root)[0])
     zoom = _zoom_lines(s)
     near = _nearby_lines(r, root)
+    from .brief import places_text
+    look = places_text(_drafted(r, root), root)
     body = template(repo_root(), doc_path=reading_track(root).doc)
     text = body.format(
-        ref=r, stem=stem_for(r, root), lines=s["lines"], zones=s["blocks"], zoom=zoom, nearby=near,
+        ref=r, stem=stem_for(r, root), lines=s["lines"], zones=s["blocks"], zoom=zoom, nearby=near, places=look,
         figures=figs, note=f" {note.strip()}" if note else "")
     left = sorted(set(re.findall(r"\{(\w+)\}", body)))
     return {**s, "page_block": text, "placeholders": " ".join(left)}
@@ -550,7 +559,8 @@ def queue_refs(refs: list[str], root: Path = Path("."),
             "so until the output came back wrong.")
     return {"queued": ordered,
             "prompt": (track.prompt(root) if track.prompt else
-                       template(repo_root(), (CLAIM_BEGIN, CLAIM_END), track.doc)),
+                       template(repo_root(), (CLAIM_BEGIN, CLAIM_END), track.doc)
+                       .replace("{root}", str(Path(root).resolve()))),
             "resynced": synced["updated"]}
 
 

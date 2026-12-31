@@ -20,6 +20,7 @@ BLIND_GUARD = REPO / ".claude/hooks/blind-reader-guard.sh"
 MOLL_GUARD = REPO / ".claude/hooks/moll-reader-guard.sh"
 #: The same script, told which reader it guards (the agent file passes its name).
 MAT_GUARD = (GT_GUARD, "materials-reader")
+PAGE_GUARD = (GT_GUARD, "page-reader")
 
 
 def run(guard: Path, tool: str, **tool_input):
@@ -923,3 +924,20 @@ def test_an_apparatus_reader_is_shown_no_answer(cmd):
 def test_an_apparatus_reader_opens_and_writes_nothing_else(path):
     for tool in ("Read", "Write"):
         blocked(APPARATUS_GUARD, tool, file_path=str(REPO / path))
+
+
+# --- page-reader: any other book's, with its brief ---------------------------
+
+def test_the_general_reader_may_ask_for_its_brief_and_no_other_reader_may():
+    brief = "uv run harness reading brief --root jesup/bogoras-eskimo"
+    allowed(PAGE_GUARD, "Bash", command=brief)
+    allowed(PAGE_GUARD, "Bash", command=f"{brief} && uv run harness reading claim --root jesup/x")
+    blocked(GT_GUARD, "Bash", command=brief)
+
+
+@pytest.mark.parametrize("cmd", ["uv run harness reading accept 1-014 --commit",
+                                 "uv run harness reading queue 1-014",
+                                 "uv run harness lines list 1-014 --store gt"])
+def test_the_general_reader_is_held_as_the_others_are(cmd):
+    blocked(PAGE_GUARD, "Bash", command=cmd)
+    blocked(PAGE_GUARD, "Read", file_path="/r/jesup/b/llm/ocr/eskimo-1-014.xml")

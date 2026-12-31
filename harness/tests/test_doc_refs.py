@@ -51,6 +51,8 @@ DOCS = [
     ".claude/agents/apparatus-reader.md",
     ".claude/skills/read-apparatus/dispatch.md",
     ".claude/agents/materials-reader.md",
+    ".claude/agents/page-reader.md",
+    ".claude/skills/read-pages/dispatch.md",
     ".claude/agents/english-editor.md",
     ".claude/agents/translator.md",
     ".claude/agents/layout-agent.md",
