@@ -1,4 +1,4 @@
-{"ref": "1-032", "reviewed": {"file": "mz/zones/eskimo-1-032.xml", "bands_sha256": "8c985836d15c8b2dead82ab9885edf81314593b98841a96116741705a038cca5", "lines_sha256": "e988ed9d93a69a6f8b46829c6999a05f157284bbf699d84e41700d4059168467"}, "bands": 32,
+{"ref": "1-032", "reviewed": {"file": "mz/zones/eskimo-1-032.xml", "bands_sha256": "17346d0381fb632c0e7c451c0fc776269472d55e57d7a4fc4350a2c98de46ab5", "lines_sha256": "a94c2b313f0f3157a3b844551314baab7875dfb32511aa283f2e96d0d005d545"}, "bands": 32,
  "edits": [
   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "line 1 is the centred song number 1 (d). under the running title; a song's number is a MainZone-Other band of its own"},
   {"op": "relabel", "band": 3, "label": "MainZone-P", "why": "line 2 is the flush first line of the translation over song 1 (d), which begins on this page under its number: MainZone-P by the hanging-indent ruling"},

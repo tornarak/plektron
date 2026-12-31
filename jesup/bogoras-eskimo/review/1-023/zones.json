@@ -1,7 +1,7 @@
 {"ref": "1-023",
  "reviewed": {"file": "mz/zones/eskimo-1-023.xml",
-  "bands_sha256": "e9c9329971d4f7bb104bfd03d61d9eaf1a0fb157841e8b17108a1f4c14f8c9dd",
-  "lines_sha256": "018e3acce9657cd82c1ed9680edaf48b6c34a7bdafdecfc0a5bf240d8168d5a9"},
+  "bands_sha256": "94fc76d107a315a7ca180dfd719173d0778a85acee5ed0452f34b32238d728f5",
+  "lines_sha256": "1951124556f2e3274a335678d2d68c2e1fc24b5b491ad8fc88c113371cf2f20f"},
  "bands": 7,
  "edits": [
   {"op": "split", "line": 14, "label": "MainZone-P", "why": "line 14 ('The Upper Beings ate') is indented like lines 3 and 30, after line 13 ends short: a paragraph start, MainZone-P"}

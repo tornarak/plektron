@@ -3,7 +3,7 @@
  "producer": {
   "step": "harness zones opens",
   "kind": "rule",
-  "indent_px": 40,
+  "indent_px": 80,
   "speck_max_w": 4,
   "speck_min_gap": 70
  },
@@ -12,235 +12,235 @@
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "1cd99c331156a818"
+   "zones": "59fcfc884dc45cd2"
   },
   "1-013": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "588e2d962d03e592"
+   "zones": "273c3712bffad36f"
   },
   "1-014": {
    "opens": "flush to the measure",
-   "indent": 1,
+   "indent": 3,
    "welded": false,
-   "zones": "6afa4d3eda29a21c"
+   "zones": "7193f51b0a2fa8a9"
   },
   "1-015": {
    "opens": "flush to the measure",
-   "indent": -1,
+   "indent": -2,
    "welded": false,
-   "zones": "dba8cdd6c3c71690"
+   "zones": "796a3e23c3568016"
   },
   "1-016": {
    "opens": "flush to the measure",
    "indent": 1,
    "welded": false,
-   "zones": "79c19e9f8643075b"
+   "zones": "f4783f031dd57fdd"
   },
   "1-017": {
    "opens": "flush to the measure",
-   "indent": 1,
+   "indent": 2,
    "welded": false,
-   "zones": "84ea6fe65b170103"
+   "zones": "0d4d67e3705baaf0"
   },
   "1-018": {
    "opens": "flush to the measure",
-   "indent": -1,
+   "indent": -3,
    "welded": false,
-   "zones": "c7c39a89b1224445"
+   "zones": "f08d696232d18546"
   },
   "1-019": {
    "opens": "flush to the measure",
    "indent": -1,
    "welded": false,
-   "zones": "414a7421e3a1ff4b"
+   "zones": "b239db413b66e6ed"
   },
   "1-020": {
    "opens": "indented",
-   "indent": 40,
+   "indent": 228,
    "welded": false,
-   "zones": "e589beadaa1a4a0f"
+   "zones": "22878e8061a47d69"
   },
   "1-021": {
    "opens": "flush to the measure",
-   "indent": -5,
+   "indent": -10,
    "welded": false,
-   "zones": "b244b010d91f8219"
+   "zones": "6decd82275dd57cc"
   },
   "1-022": {
    "opens": "flush to the measure",
-   "indent": -5,
+   "indent": -9,
    "welded": false,
-   "zones": "df20453968d9d22f"
+   "zones": "04ad6928c6d8cbdc"
   },
   "1-023": {
    "opens": "flush to the measure",
-   "indent": 0,
+   "indent": -1,
    "welded": false,
-   "zones": "502b16dc21bce505"
+   "zones": "5d2c35df79e62798"
   },
   "1-024": {
    "opens": "flush to the measure",
-   "indent": -2,
+   "indent": -4,
    "welded": false,
-   "zones": "964a45d897d61672"
+   "zones": "e736b28bda043a47"
   },
   "1-025": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "b4933161341fe0f4"
+   "zones": "17c671a7e2cfc1cc"
   },
   "1-026": {
    "opens": "flush to the measure",
    "indent": -1,
    "welded": false,
-   "zones": "ec94837caf0f59d4"
+   "zones": "eec0bc8ad808b9cb"
   },
   "1-027": {
    "opens": "flush to the measure",
-   "indent": 4,
+   "indent": 8,
    "welded": false,
-   "zones": "339b6715f8a2bb51"
+   "zones": "aeff8b7130ded3e8"
   },
   "1-028": {
    "opens": "flush to the measure",
-   "indent": -6,
+   "indent": -12,
    "welded": false,
-   "zones": "4f84b3dd43c7a1f4"
+   "zones": "324ab4c69208903d"
   },
   "1-029": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "6f658dce13a937cb"
+   "zones": "7f7a1f3bf1b7ad0a"
   },
   "1-030": {
    "opens": "indented",
-   "indent": 110,
+   "indent": 221,
    "welded": false,
-   "zones": "b1ab6664dfd459e5"
+   "zones": "a994cce8ee978c5b"
   },
   "1-031": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "afee00564f66682a"
+   "zones": "d771ccf39eb3a359"
   },
   "1-032": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "d796b866db352406"
+   "zones": "b9a9a87d9b566db3"
   },
   "1-033": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "c62e070d38a7ad35"
+   "zones": "7d95c93d328d2e02"
   },
   "1-034": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "1d1ae2436a2790fd"
+   "zones": "83b8f7abe7ad8e6d"
   },
   "1-035": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "a50c59603d59c16c"
+   "zones": "ecdd8f0b60a38d47"
   },
   "1-036": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "0a0ec24e42e55852"
+   "zones": "a2baeae2503ef3af"
   },
   "1-037": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "0fce07f50753228f"
+   "zones": "aebde06398f76ba2"
   },
   "1-038": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "2f09915ebb6fa559"
+   "zones": "7c0ed2a6c532dcb0"
   },
   "1-039": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "4193daeccd1acf7a"
+   "zones": "138643c07d9b5ac9"
   },
   "1-040": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "61342fe9a73ab528"
+   "zones": "5c33c627a549e86a"
   },
   "1-041": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "c19966049bbb43c2"
+   "zones": "26d523e679db2ea1"
   },
   "1-042": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "9ee79b32d9148378"
+   "zones": "522cd7d6f7214287"
   },
   "1-043": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "50943617c2d710f7"
+   "zones": "7f9a70cef3449fad"
   },
   "1-044": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "cc81d53753e4b556"
+   "zones": "29fd52a922f86c23"
   },
   "1-045": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "16040e5742ba0aef"
+   "zones": "070086d10d3e130c"
   },
   "1-046": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "42e0a3e2e2d8b5ed"
+   "zones": "69e29a3114bdabf8"
   },
   "1-047": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "bcd1ad7977e33ff2"
+   "zones": "3bf9edc1220b82e0"
   },
   "1-048": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "89ded165680130dd"
+   "zones": "9230a89eb112804a"
   },
   "1-049": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "abf74bbf99aed552"
+   "zones": "84617461fa9091e7"
   },
   "1-050": {
    "opens": "no witness",
    "indent": null,
    "welded": false,
-   "zones": "f1591d9b43087086"
+   "zones": "b1d7d1a08e5dc428"
   }
  }
 }

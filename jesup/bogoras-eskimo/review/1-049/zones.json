@@ -1,7 +1,7 @@
 {"ref": "1-049",
  "reviewed": {"file": "mz/zones/eskimo-1-049.xml",
-  "bands_sha256": "9b43e66d7feb7c4d9f90a45a7b3a83cdc80f47bf0f369bf1f4179511f91d0758",
-  "lines_sha256": "19d91216ea0a8d3d0eb4e87c462928dde18e8abec01cf29771ed182a5036df0d"},
+  "bands_sha256": "cef2782af974f05789bf40032e701cddde8f1759c6415c138179e66160e36480",
+  "lines_sha256": "bec9fe6285956b80ec1f428887bd7704ee912f23c6dc955286eb2624853b009b"},
  "bands": 19,
  "edits": [
   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "the page is part III's glossed text, one MainZone-Other band"},
@@ -22,5 +22,5 @@
   {"op": "merge", "band": 16, "why": "same glossed text"},
   {"op": "merge", "band": 17, "why": "same glossed text"},
   {"op": "merge", "band": 18, "why": "same glossed text"},
-  {"op": "split-line", "line": 12, "at": 355, "why": "the margin number 478, a page of Nelson's book, is a line of its own, read before the Eskimo line beside it"}
+  {"op": "split-line", "line": 12, "at": 710, "why": "the margin number 478, a page of Nelson's book, is a line of its own, read before the Eskimo line beside it"}
  ]}

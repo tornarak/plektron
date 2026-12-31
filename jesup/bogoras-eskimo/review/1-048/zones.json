@@ -1,5 +1,5 @@
 {"ref":"1-048",
- "reviewed":{"file":"mz/zones/eskimo-1-048.xml","bands_sha256":"cdebe526fbe4e3e4a7d2ad851ef9c7560a52bc79cea39392b7a6f6e45cfd7b51","lines_sha256":"24b08c243d9f2adac47ff94fdf9a97495a60100872b8590cbcb39ef0c75092c1"},
+ "reviewed":{"file":"mz/zones/eskimo-1-048.xml","bands_sha256":"de1b310929250aa66f017c646c4761414a54eb8895bcc6e5eebe18cd1dc13c3f","lines_sha256":"4c54f1f7df41fe753d0acde77f1ffe97e5f3006cd683744087ba19b018da07ce"},
  "bands":25,
  "edits":[
   {"op":"merge","band":3,"why":"part III: the page's whole glossed text is one MainZone-Other band"},
@@ -29,8 +29,8 @@
   {"op":"absorb","line":10,"into":"above","why":"a second row of gloss, left in no band"},
   {"op":"absorb","line":13,"into":"above","why":"a second row of gloss, left in no band"},
   {"op":"absorb","line":28,"into":"above","why":"a second row of gloss, left in no band"},
-  {"op":"split-line","line":19,"at":415,"why":"477 in the margin is Nelson's page number: a line of its own, read before the Eskimo line it stands beside"},
-  {"op":"box-line","line":6,"x0":390,"y0":622,"x1":2200,"y1":677,"why":"'his', 'coming' and 'not,' are one printed row of gloss; the box clips 'his'"},
+  {"op":"split-line","line":19,"at":830,"why":"477 in the margin is Nelson's page number: a line of its own, read before the Eskimo line it stands beside"},
+  {"op":"box-line","line":6,"x0":780,"y0":1244,"x1":4400,"y1":1354,"why":"'his', 'coming' and 'not,' are one printed row of gloss; the box clips 'his'"},
   {"op":"drop-line","line":7,"why":"a second number on 'his', a word of line 6's row"}
  ],
  "notes":[],"questions":[]}

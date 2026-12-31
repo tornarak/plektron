@@ -6,8 +6,10 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 ## The book
 
 - Memoirs of the Museum XII, Part III, which reprints Jesup Expedition VIII, Part III. Pages
-  417 to 456, from a **DjVu** of 52 leaves, 300 dpi (`docs/rasters.md`, "A source that is a
-  DjVu"). The PDF in `pdfs/` is made from it.
+  417 to 456, from the AMNH's PDF of 52 leaves, 600 dpi (`pdfs/M12Pt03.pdf`). Until
+  2026-12-31 it was read from a DjVu made of that PDF at half its resolution (`docs/rasters.md`,
+  "Look for the publisher's own file first"); pixel figures under Stages before that date are
+  at 300 dpi.
 - I. Folk-Tales, 1-013 to 1-030, in English only. II. Songs, 1-031 to 1-046: an English
   translation, then the Eskimo with a small English word under each of its own, often two lines
   deep. III. Text, 1-047 to 1-050: glossed throughout, with numbers in the margin and in
@@ -87,6 +89,19 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   - The editor answered 20 questions on the first readings. Of seven misprints readers reported, three were misreadings of a
     worn or specked letter (`tho`, `tke`, `Uppeṛ`). A blind reader twice read the word beside the
     one asked about, which looks like a difference and is none.
+
+- **A third reading**, 2026-12-31, by Opus, every page (`reading twice --third`): it differs from
+  the text as the editor had left it on 2 of 1,550 lines. The readers had seen that `tho` and `tke`
+  were once misread, so on 1-030 and 1-047 they are no fresh witness to those two words.
+- **Cut again at 600 dpi**, 2026-12-31: each of the 48 type leaves lies under the old one at twice
+  the size, with no shift, so every coordinate was doubled (`scans swap`).
+- **The native words read again at 600 dpi**, the same day, blind, off strips of 306 lines (1,311
+  words): two were wrong, both `Īˊyum` on 1-049, whose macron the 300 dpi scan had run into the
+  capital. `ɪ̆` is told from `ĭ` there, and is a letter of this book again (1-042).
+- **Five misprints** the editor ruled the same day, from how the endings go over the whole book:
+  1-033, 1-035, 1-045, 1-047, 1-049. `-mɪ` is "with, from" and `-mi` "in, at": two endings, not
+  two spellings. `x` stands before t p k č c s˙, `ṛ` before n m ñ y; `-luni` after x ṛ k g̣, `-lʻuni`
+  elsewhere.
 
 ## Waiting on the editor
 

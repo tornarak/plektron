@@ -1,0 +1,225 @@
+{
+ "contamination": {
+  "blind": false,
+  "note": "Background passed to this reader said earlier readers misread `tho` and `tke`, naming no page and not saying what is printed. It may bear on `the` in line 3, which is keyed from the scan with a doubt. Nothing else was told."
+ },
+ "lines": {
+  "0": {
+   "text": "III. — TEXT."
+  },
+  "1": {
+   "text": "The-One-who-finds-Nothing."
+  },
+  "2": {
+   "text": "[Translated from E. W. Nelson’s “The Eskimo about Bering Strait thin”¹",
+   "as_printed": {
+    "thin": "thin, clear italic letters, before the closing quote"
+   }
+  },
+  "3": {
+   "text": "into the dialect of Uñiˊsak by Čeˊlhat.]",
+   "native": "Uñiˊsak Čeˊlhat",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | Č = C+U+030C",
+   "doubt": {
+    "the": "tke; the right side of the middle letter is broken in two, and reads as a worn h"
+   }
+  },
+  "4": {
+   "text": "475"
+  },
+  "5": {
+   "text": "(1) Amčaˊkɪlṛi hiˊnax-luˊlṛi yuk ɪs˙xiˊyatuk, kofčaˊxtuṛmɪ kamis˙tuˊman",
+   "native": "Amčaˊkɪlṛi hiˊnax-luˊlṛi yuk ɪs˙xiˊyatuk kofčaˊxtuṛmɪ kamis˙tuˊman",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ɪ = U+026A | ṛ = r+U+0323 | ˙ = U+02D9"
+  },
+  "6": {
+   "text": "A small face-ugly man he is not seeing in his going for with a sled"
+  },
+  "7": {
+   "text": "(anything), wood"
+  },
+  "8": {
+   "text": "(2) kuˊuk tahis˙ixtuˊṛa, ɪs˙xanṛiˊlʻuni uˊtaxtuk. (3) Kuˊuk ɪsxaxpinaˊni uˊtaxtuk.",
+   "native": "kuˊuk tahis˙ixtuˊṛa ɪs˙xanṛiˊlʻuni uˊtaxtuk Kuˊuk ɪsxaxpinaˊni uˊtaxtuk",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ṛ = r+U+0323 | ɪ = U+026A | ʻ = U+02BB"
+  },
+  "9": {
+   "text": "the wood he went to upon his not he returned. The wood upon his not he returned."
+  },
+  "10": {
+   "text": "bring, seeing seeing it"
+  },
+  "11": {
+   "text": "476",
+   "note": "The box also takes in the U that opens the next line's first word; it is keyed there.",
+   "class": "layout"
+  },
+  "12": {
+   "text": "Uˊkfik abaˊñituk (1) uˊtaxtuk abamčuxwituˊlʻuni. Kaihiˊmun iˊtɪxtuk, aˊmium",
+   "native": "Uˊkfik abaˊñituk uˊtaxtuk abamčuxwituˊlʻuni Kaihiˊmun iˊtɪxtuk aˊmium",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C | ʻ = U+02BB | ɪ = U+026A",
+   "note": "The box begins inside the U of the first word; the word is keyed whole here.",
+   "class": "layout"
+  },
+  "13": {
+   "text": "Woody was not he came nothing being. To the kashim² he went of the door"
+  },
+  "14": {
+   "text": "place back house into,",
+   "as_printed": {
+    "back": "back, no y"
+   }
+  },
+  "15": {
+   "text": "kolʻaˊñani (2) akoˊmuk. Akomṛaˊnɪṛmi tawaˊni kiyaˊxtuk. Tunɪˊxkaña tuˊnlin",
+   "native": "kolʻaˊñani akoˊmuk Akomṛaˊnɪṛmi tawaˊni kiyaˊxtuk Tunɪˊxkaña tuˊnlin",
+   "resolved": "ʻ = U+02BB | ˊ = U+02CA | ñ = n+U+0303 | ṛ = r+U+0323 | ɪ = U+026A"
+  },
+  "16": {
+   "text": "at the its he sat down. In his sitting down there he remained. When given it by the"
+  },
+  "17": {
+   "text": "part above next one"
+  },
+  "18": {
+   "text": "(3) mᴜk, mᴜṛaˊ. Taˊkluni tawaˊtɪn tawaˊnakuk. (4) Kamg̣iˊni tuˊumi, aˊtuk,",
+   "native": "mᴜk mᴜṛaˊ Taˊkluni tawaˊtɪn tawaˊnakuk Kamg̣iˊni tuˊumi aˊtuk",
+   "resolved": "ᴜ = U+1D1C | ṛ = r+U+0323 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323"
+  },
+  "19": {
+   "text": "water, he drank it. On his thus there he remained. Boots his he took he put"
+  },
+  "20": {
+   "text": "finishing them, on,",
+   "as_printed": {
+    "them": "them, then a comma, no p"
+   }
+  },
+  "21": {
+   "text": "aˊnuk. S˙lʻaˊmi anaˊxtuk, (5) oxoˊlʻuni-lʻo iˊtɪxtuk. Iˊtᴀṛluni akoˊmuk.",
+   "native": "aˊnuk S˙lʻaˊmi anaˊxtuk oxoˊlʻuni-lʻo iˊtɪxtuk Iˊtᴀṛluni akoˊmuk",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʻ = U+02BB | ɪ = U+026A | ᴀ = U+1D00 | ṛ = r+U+0323"
+  },
+  "22": {
+   "text": "he went Outside he defecated, on his urinating he entered. On his he sat down."
+  },
+  "23": {
+   "text": "out. coming in"
+  },
+  "24": {
+   "text": "(6) Akomṛaˊnɪṛmi tawaˊnakuk. Mᴜkcuˊlʻuni aˊnuk, laˊkamun (7) alʻaˊxtuk,",
+   "native": "Akomṛaˊnɪṛmi tawaˊnakuk Mᴜkcuˊlʻuni aˊnuk laˊkamun alʻaˊxtuk",
+   "resolved": "ṛ = r+U+0323 | ˊ = U+02CA | ɪ = U+026A | ᴜ = U+1D1C | ʻ = U+02BB"
+  },
+  "25": {
+   "text": "In his sitting down there he remained. On his being he went to the water- he went,"
+  },
+  "26": {
+   "text": "thirsty out, hole"
+  },
+  "27": {
+   "text": "kāˊlʻuni taˊnɪm laˊkituk, mṛɪxpinaˊni (8) uˊtaxtuk. Kaihiˊmun kāˊlʻuni, nunaˊmi-",
+   "native": "kāˊlʻuni taˊnɪm laˊkituk mṛɪxpinaˊni uˊtaxtuk Kaihiˊmun kāˊlʻuni nunaˊmi-",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʻ = U+02BB | ɪ = U+026A | ṛ = r+U+0323"
+  },
+  "28": {
+   "text": "on his again water-hole without his he returned. To the kashim on his to place"
+  },
+  "29": {
+   "text": "coming was not (there), drinking house reaching,"
+  },
+  "30": {
+   "text": "nun³ akoˊmlʻuni (9) tawaˊnakuk. Tunliˊn tuˊnka mᴜk mᴜṛaˊ, (10) taˊwa tawaˊ-",
+   "native": "nun akoˊmlʻuni tawaˊnakuk Tunliˊn tuˊnka mᴜk mᴜṛaˊ taˊwa tawaˊ-",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB | ᴜ = U+1D1C | ṛ = r+U+0323"
+  },
+  "31": {
+   "text": "his on sitting down, there he remained. By the given his water he drank thus there he"
+  },
+  "32": {
+   "text": "next one it,",
+   "as_printed": {
+    "it,": "a comma"
+   }
+  },
+  "33": {
+   "text": "nakuk. Unuˊwmi kabaxpinaˊni aˊnuk, (11) anɪñaˊn mantṛaˊnun⁴ mᴜkcuˊlʻuni",
+   "native": "nakuk Unuˊwmi kabaxpinaˊni aˊnuk anɪñaˊn mantṛaˊnun mᴜkcuˊlʻuni",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ṛ = r+U+0323 | ᴜ = U+1D1C | ʻ = U+02BB"
+  },
+  "34": {
+   "text": "remained. At night on his not sleeping he went his elder to house his on his being"
+  },
+  "35": {
+   "text": "out, brother’s thirsty"
+  },
+  "36": {
+   "text": "¹ 18th Annual Report of the Bureau of American Ethnology, Part I, pp. 475-479. The marginal numbers"
+  },
+  "37": {
+   "text": "refer to pages in Nelson’s text. Each new line in Nelson’s text is indicated by its number in parentheses."
+  },
+  "38": {
+   "text": "² The Eskimo of Asia have no kashim. Still they have a word kaiˊhik for the kashim houses of the",
+   "native": "kaiˊhik",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "kaiˊhik": "ypk"
+   },
+   "meaning": {
+    "kaiˊhik": "the kashim houses of the American Eskimo"
+   },
+   "doubt": {
+    "kaiˊhik": "kaïˊhik; the dot of the first i is ragged and runs into the stress mark"
+   }
+  },
+  "39": {
+   "text": "American Eskimo."
+  },
+  "40": {
+   "text": "³ Nuˊna, in Asiatic Eskimo, signifies “country,” “land.” However, it may be used also to signify “ground,”",
+   "native": "Nuˊna",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Nuˊna": "ypk"
+   },
+   "meaning": {
+    "Nuˊna": "“country,” “land.” However, it may be used also to signify “ground,” “place,”"
+   }
+  },
+  "41": {
+   "text": "“place,” though more properly kiyaˊxpik, “staying-place” (from kiyax- the root of the verb kiyaˊṛnakuña “I am;”",
+   "native": "kiyaˊxpik kiyax- kiyaˊṛnakuña",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323 | ñ = n+U+0303",
+   "meaning": {
+    "kiyaˊxpik": "staying-place",
+    "kiyaˊṛnakuña": "I am"
+   },
+   "breakdown": {
+    "kiyaˊxpik": "from kiyax- the root of the verb kiyaˊṛnakuña “I am;” -pik “place of”"
+   }
+  },
+  "42": {
+   "text": "-pik “place of”), is used to express this idea.",
+   "native": "-pik",
+   "meaning": {
+    "-pik": "place of"
+   }
+  },
+  "43": {
+   "text": "⁴ There is another, more ancient word for “house,” niˊñlu, which means, properly speaking, “an under-",
+   "native": "niˊñlu",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "niˊñlu": "“house,” which means, properly speaking, “an underground house”"
+   }
+  },
+  "44": {
+   "text": "ground house” (cf. Labrador igdlo).",
+   "native": "igdlo"
+  },
+  "45": {
+   "text": "[453]"
+  }
+ }
+}

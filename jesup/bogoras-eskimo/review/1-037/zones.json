@@ -1,10 +1,10 @@
 {"ref": "1-037",
  "reviewed": {"file": "mz/zones/eskimo-1-037.xml",
-  "bands_sha256": "d17964e27f848454aa905bda8b2da44cea7b64ef0adc44e7a40015ed045cd791",
-  "lines_sha256": "6c781bbe648537919aa65e324aa146ebe321bdea8a37d94ca2215a9cb55f12a7"},
+  "bands_sha256": "0787772b43aeb7a867d0d5e90ef217586245e9caeea6534d86e710cd9fdeac8b",
+  "lines_sha256": "f3122003d59eefbcc3b3bc180f1dc2510ec6b0328025c1cdfceddd3c0225c8f7"},
  "bands": 23,
  "edits": [
-  {"op": "add", "y0": 409, "y1": 471, "label": "MainZone-Other", "why": "line 1, '7 (b).', is a song's number: a band of its own, held by no band"},
+  {"op": "add", "y0": 818, "y1": 942, "label": "MainZone-Other", "why": "line 1, '7 (b).', is a song's number: a band of its own, held by no band"},
   {"op": "relabel", "band": 2, "label": "MainZone-P", "why": "the English translation over song 7 (b) begins on this page under its number: MainZone-P, not Continued"},
   {"op": "relabel", "band": 3, "label": "MainZone-Other", "why": "line 5 opens the glossed passage under the full-width rule"},
   {"op": "merge", "band": 4, "why": "gloss of line 5: same glossed passage"},

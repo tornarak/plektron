@@ -1,7 +1,7 @@
 {
  "ref": "1-034",
  "proposal": "review/1-034/proposal.json",
- "saved_at": "2026-12-31T00:46:59-0500",
+ "saved_at": "2026-12-31T03:02:46-0500",
  "lines": {
   "1": {
    "text": "Iluˊwa aliyaˊñaxinaˊxtuk pamaˊbuk-ka Kakmaˊlinun-ka iˊma, atuyuṛuˊwaṛnun-ka,",
@@ -10,6 +10,11 @@
   "6": {
    "text": "ka yamṛaˊtaña uñiypaˊtaña akoziˊtaña. Aˊṛnat maˊkut aṛyuˊṛnaṛut,",
    "edited": false
+  },
+  "10": {
+   "text": "Caˊñami akiˊmna atus˙iyuˊwʻaka Kaˊlmik, akiˊmna atus˙iyuˊwʻaka, uwiyñunaˊni,",
+   "edited": true,
+   "note": "an i whose dot has gone, not a small capital; read on the AMNH's 600 dpi scan (the editor, 2026-12-31)"
   }
  }
 }

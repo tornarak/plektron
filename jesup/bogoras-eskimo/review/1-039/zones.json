@@ -1,5 +1,5 @@
 {"ref":"1-039",
- "reviewed":{"file":"mz/zones/eskimo-1-039.xml","bands_sha256":"c179da687af628b2cfb282b82d9fcf93b1f35199a30aeb407b25eb911b942047","lines_sha256":"77817ff0c6eb59473605c917ac6dc8525a2426bc087bc24f3b05e32d93a0bc44"},
+ "reviewed":{"file":"mz/zones/eskimo-1-039.xml","bands_sha256":"832c3646b83e9969e3e94c3c244a1da21449e73aab0c125889c44b8a6d7b659e","lines_sha256":"84f15cf1d6b0a6a26e1877f5b9a0bdde58ab889e103ed12530b6ec18a4821c21"},
  "bands":27,
  "edits":[
   {"op":"relabel","band":2,"label":"MainZone-Other","why":"the band at the song number 12 (b). is no running title; a song's number is a MainZone-Other band of its own"},

@@ -1,4 +1,4 @@
-{"page": [2550, 3525], "fixes": [
-  {"op": "drop", "line": [1705, 503, 1755, 536], "note": "a second number on 'its', a word of line 3's row", "by": "model:claude-sonnet-5-6"},
-  {"op": "box", "line": [1182, 489, 1737, 542], "to": [1140, 489, 1820, 536], "note": "'there.' and 'its' are one printed row of gloss; the row is one line", "by": "model:claude-sonnet-5-6"}
+{"page": [5100, 7050], "fixes": [
+  {"op": "drop", "line": [3410, 1006, 3510, 1072], "note": "a second number on 'its', a word of line 3's row", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [2364, 978, 3474, 1084], "to": [2280, 978, 3640, 1072], "note": "'there.' and 'its' are one printed row of gloss; the row is one line", "by": "model:claude-sonnet-5-6"}
 ]}

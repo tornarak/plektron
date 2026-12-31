@@ -1,7 +1,7 @@
 {"ref": "1-034",
  "reviewed": {"file": "mz/zones/eskimo-1-034.xml",
-  "bands_sha256": "97fde81fc369e19b79f38543e97e97057c10f729749e716ba51cad15c0954ec0",
-  "lines_sha256": "35b05b2c2b4a39640f9667c8593c84a042e8115480f7ded0fd9bbcacc1d52a00"},
+  "bands_sha256": "29db5d0c427b43cd3752fc4dd95ec78ccdcf26a21ca53704fe12cd3efd9f3ba5",
+  "lines_sha256": "d83874ed8b932fbd60e2d4d52a3240d4aca6f1e983e3a5cf61ae86b95b9699c9"},
  "bands": 27,
  "edits": [
   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "lines 1-5 are Eskimo with small gloss under each, running on from the page before: a glossed passage is MainZone-Other"},

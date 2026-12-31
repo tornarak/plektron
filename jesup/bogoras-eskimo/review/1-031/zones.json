@@ -1,7 +1,7 @@
 {"ref": "1-031",
  "reviewed": {"file": "mz/zones/eskimo-1-031.xml",
-   "bands_sha256": "b8b73920cfe144c318b1756a91cc012fa2b93d1ee009d00e31cc6b92bdb9bc41",
-   "lines_sha256": "1d2effde8c483a0bc727503c3a5b95b4eccedc2d230a6ded27bae92665d69337"},
+   "bands_sha256": "ad757c8b1e304bfd12f08638de12fea44f20b9bdcae78c2c42e6302a0f590db4",
+   "lines_sha256": "2aba1c43dd6829575f5404862c4576d5e513713428f8c33671fc882f7fdfd972"},
  "bands": 23,
  "edits": [
   {"op": "relabel", "band": 1, "label": "MainZone-Other", "why": "line 0, 'II. — SONGS.', is the part's title on a page with no running head: MainZone-Other"},
@@ -22,8 +22,8 @@
   {"op": "merge", "band": 18, "why": "same glossed passage"},
   {"op": "merge", "band": 19, "why": "same glossed passage"},
   {"op": "absorb", "line": 22, "into": "above", "why": "line 22 ('sister') is the second row of gloss under line 20"},
-  {"op": "add", "y0": 2336, "y1": 2494, "label": "MainZone-Other", "why": "lines 25-27 under the rule are the glossed passage of song 1 (c), in no band"},
-  {"op": "box-line", "line": 15, "x0": 1180, "y0": 1590, "x1": 1310, "y1": 1656, "why": "the song number '1 (b).' is boxed from right of its figure 1, which is in no line"}
+  {"op": "add", "y0": 4672, "y1": 4988, "label": "MainZone-Other", "why": "lines 25-27 under the rule are the glossed passage of song 1 (c), in no band"},
+  {"op": "box-line", "line": 15, "x0": 2360, "y0": 3180, "x1": 2620, "y1": 3312, "why": "the song number '1 (b).' is boxed from right of its figure 1, which is in no line"}
  ],
  "notes": [],
  "questions": []}

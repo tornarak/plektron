@@ -1,6 +1,6 @@
-{"page": [2550, 3525], "fixes": [
-  {"op": "drop", "line": [1245, 431, 1274, 471], "note": "a second number on the figure 1 of '17.'", "by": "model:claude-sonnet-5-6"},
-  {"op": "drop", "line": [1245, 2036, 1278, 2093], "note": "a second number on the figure 1 of '19.'", "by": "model:claude-sonnet-5-6"},
-  {"op": "box", "line": [1261, 424, 1306, 477], "to": [1240, 424, 1345, 477], "note": "the printed '17.' has two numbers: box line 1 round all of it, the figure 1 and the period included", "by": "model:claude-sonnet-5-6"},
-  {"op": "box", "line": [1268, 2046, 1306, 2095], "to": [1240, 2036, 1345, 2095], "note": "the printed '19.' has two numbers: box line 28 round all of it", "by": "model:claude-sonnet-5-6"}
+{"page": [5100, 7050], "fixes": [
+  {"op": "drop", "line": [2490, 862, 2548, 942], "note": "a second number on the figure 1 of '17.'", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [2490, 4072, 2556, 4186], "note": "a second number on the figure 1 of '19.'", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [2522, 848, 2612, 954], "to": [2480, 848, 2690, 954], "note": "the printed '17.' has two numbers: box line 1 round all of it, the figure 1 and the period included", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [2536, 4092, 2612, 4190], "to": [2480, 4072, 2690, 4190], "note": "the printed '19.' has two numbers: box line 28 round all of it", "by": "model:claude-sonnet-5-6"}
 ]}

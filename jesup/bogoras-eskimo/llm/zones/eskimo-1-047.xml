@@ -7,7 +7,7 @@
     </sourceImageInformation>
     <Processing ID="OCR_0">
       <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
-      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/eskimo-1-047.xml; in.bands_sha256: b34ddbd9f15863f9549c0fd8f96240c5bc1b7b7d9f1b11e04cc1418e40ff4d3c; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-047/zones.json; in.verdict_sha256: 7def2a166decd5a7a239b91e35de0481b17bc143f31401e6cb2401f73733664a; in.verdict_by: model:claude-sonnet-5-6</processingStepSettings>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/eskimo-1-047.xml; in.bands_sha256: 12a29bd8e44a5d1bdf0a7a0d2f487c29d02671681c7d75c88245cb5bec39eb19; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-047/zones.json; in.verdict_sha256: c2fd145e1776e4f593b9e3c1a00a449ff4fed10a47fca4b20453281998417a9e; in.verdict_by: model:claude-sonnet-5-6</processingStepSettings>
       <processingSoftware>
         <softwareName>harness</softwareName>
       </processingSoftware>
@@ -19,36 +19,36 @@
     <OtherTag ID="BT3" LABEL="QuireMarksZone" DESCRIPTION="block type QuireMarksZone"/>
   </Tags>
   <Layout>
-    <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
-      <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
-        <TextBlock HPOS="350" VPOS="683" WIDTH="1773" HEIGHT="30" ID="dp_1-047_001" TAGREFS="BT1">
+    <Page WIDTH="5100" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7050">
+        <TextBlock HPOS="700" VPOS="1366" WIDTH="3546" HEIGHT="60" ID="dp_1-047_001" TAGREFS="BT1">
           <Shape>
-            <Polygon POINTS="350 683 2123 683 2123 713 350 713"/>
+            <Polygon POINTS="700 1366 4246 1366 4246 1426 700 1426"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="350" VPOS="791" WIDTH="1773" HEIGHT="60" ID="llm1-047_015" TAGREFS="BT1">
+        <TextBlock HPOS="700" VPOS="1582" WIDTH="3546" HEIGHT="120" ID="llm1-047_015" TAGREFS="BT1">
           <Shape>
-            <Polygon POINTS="350 791 2123 791 2123 851 350 851"/>
+            <Polygon POINTS="700 1582 4246 1582 4246 1702 700 1702"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="350" VPOS="906" WIDTH="1773" HEIGHT="116" ID="llm1-047_016" TAGREFS="BT1">
+        <TextBlock HPOS="700" VPOS="1812" WIDTH="3546" HEIGHT="232" ID="llm1-047_016" TAGREFS="BT1">
           <Shape>
-            <Polygon POINTS="350 906 2123 906 2123 1022 350 1022"/>
+            <Polygon POINTS="700 1812 4246 1812 4246 2044 700 2044"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="350" VPOS="1065" WIDTH="1773" HEIGHT="1395" ID="dp_1-047_002" TAGREFS="BT1">
+        <TextBlock HPOS="700" VPOS="2130" WIDTH="3546" HEIGHT="2790" ID="dp_1-047_002" TAGREFS="BT1">
           <Shape>
-            <Polygon POINTS="350 1065 2123 1065 2123 2460 350 2460"/>
+            <Polygon POINTS="700 2130 4246 2130 4246 4920 700 4920"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="350" VPOS="2507" WIDTH="1773" HEIGHT="407" ID="dp_1-047_013" TAGREFS="BT2">
+        <TextBlock HPOS="700" VPOS="5014" WIDTH="3546" HEIGHT="814" ID="dp_1-047_013" TAGREFS="BT2">
           <Shape>
-            <Polygon POINTS="350 2507 2123 2507 2123 2914 350 2914"/>
+            <Polygon POINTS="700 5014 4246 5014 4246 5828 700 5828"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="350" VPOS="2922" WIDTH="1773" HEIGHT="55" ID="dp_1-047_014" TAGREFS="BT3">
+        <TextBlock HPOS="700" VPOS="5844" WIDTH="3546" HEIGHT="110" ID="dp_1-047_014" TAGREFS="BT3">
           <Shape>
-            <Polygon POINTS="350 2922 2123 2922 2123 2977 350 2977"/>
+            <Polygon POINTS="700 5844 4246 5844 4246 5954 700 5954"/>
           </Shape>
         </TextBlock>
       </PrintSpace>

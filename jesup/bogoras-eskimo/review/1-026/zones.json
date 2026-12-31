@@ -1,7 +1,7 @@
 {"ref": "1-026",
  "reviewed": {"file": "mz/zones/eskimo-1-026.xml",
-   "bands_sha256": "a3384fe0f79f558b8945c4477ed8533bbfad295e5dc1d627d0fd0c60d99537b8",
-   "lines_sha256": "23daaa1035529b39e5fbb395a46655d4bbab197b3b6c2b420406317dfb659cec"},
+   "bands_sha256": "c3d88beed2ebaf95a9fc95e7b5253aed848c232ece11dd3322f808712c802275",
+   "lines_sha256": "c2cff39dba901c46d6afd2cc3ec3a9c20f29da75098181d79a93f22aea7d9c80"},
  "bands": 10,
  "edits": [
   {"op": "split", "line": 34, "label": "MainZone-P", "why": "line 34 ('He left the sled') is indented like lines 7, 13 and 25: a paragraph start"}

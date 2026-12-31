@@ -1,5 +1,5 @@
 {"ref":"1-035",
- "reviewed":{"file":"mz/zones/eskimo-1-035.xml","bands_sha256":"0ecf739d900e9a109332344c933b32fd00c3075dab11f83b45e7b40bb947490d","lines_sha256":"8614ffe987a31a68302ab81f4fbe8cc7b67bf9b64491a485ac73838377158104"},
+ "reviewed":{"file":"mz/zones/eskimo-1-035.xml","bands_sha256":"e90441d09ab18624c03905174316244a7cae269c4cc0e802ab7bfe10590288ba","lines_sha256":"02f8b89ad541442ec7d94358105cc9b5458213298ef9bfdec68dfca494bde3c5"},
  "bands":25,
  "edits":[
   {"op":"relabel","band":2,"label":"MainZone-Other","why":"lines 1-4 are Eskimo rows with gloss, a glossed passage running on from the page before"},

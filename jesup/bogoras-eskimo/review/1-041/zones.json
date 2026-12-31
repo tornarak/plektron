@@ -1,7 +1,7 @@
 {"ref": "1-041",
  "reviewed": {"file": "mz/zones/eskimo-1-041.xml",
-   "bands_sha256": "100a7d80fcf24c8320994375d0a550dc267609b58e13990798918da165443d17",
-   "lines_sha256": "ee639dd677dd97d2d5b0d0f4e4742f5ea32dd37bc2305b8706a277492c4947af"},
+   "bands_sha256": "c50cf3fa907f9a93d05d405ffb09ef915ca32840382e17b9cd6bf0a2c02ab02c",
+   "lines_sha256": "81cd9883cc6ecf7fc1ba0782f83279f43ad6667373e53192606bf36668be27cf"},
  "bands": 20,
  "edits": [
   {"op": "relabel", "band": 2, "label": "MainZone-P", "why": "lines 2-5 are the English translation over song (d), which begins on this page: first line flush, the rest set in, one MainZone-P"},
@@ -18,8 +18,8 @@
   {"op": "merge", "band": 17, "why": "line 28 is a later line of the hanging-indent translation over song (f): it opens no paragraph"},
   {"op": "merge", "band": 18, "why": "same translation paragraph"},
   {"op": "merge", "band": 19, "why": "same translation paragraph"},
-  {"op": "add", "y0": 407, "y1": 481, "label": "MainZone-Other", "why": "line 1, '(d).', is the song's letter, in no band"},
-  {"op": "add", "y0": 2436, "y1": 2859, "label": "MainZone-Other", "why": "lines 31-39 under the rule are the glossed passage of song (f), in no band"},
+  {"op": "add", "y0": 814, "y1": 962, "label": "MainZone-Other", "why": "line 1, '(d).', is the song's letter, in no band"},
+  {"op": "add", "y0": 4872, "y1": 5718, "label": "MainZone-Other", "why": "lines 31-39 under the rule are the glossed passage of song (f), in no band"},
   {"op": "relabel", "band": 20, "label": "MainZone-Other", "why": "line 40, '14 (a-f) Sung by Ca'plak...', is an attribution, not a publisher mark: a MainZone-Other band of its own"}
  ],
  "notes": [],

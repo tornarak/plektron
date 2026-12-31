@@ -1,7 +1,7 @@
 {"ref": "1-013",
  "reviewed": {"file": "mz/zones/eskimo-1-013.xml",
-   "bands_sha256": "0eeff71879ce19c88853300956bb8e7e9c615d218c2668afd4f472cb02a7164c",
-   "lines_sha256": "8ac0074316e807f2db1386f6571e97de97b25f21bfd8a78c887adc27bae76c22"},
+   "bands_sha256": "811c85a9d6f9e704eade81e041a7a52b0a3a1059e6e2931ea9add86827136cf0",
+   "lines_sha256": "640a4525a8037fe101b4cd5be167d709fddacf275d5f15a00f559111b4509617"},
  "bands": 10,
  "edits": [
   {"op": "merge", "band": 2, "why": "line 0, 'I. — FOLK-TALES.', is the part's title on a page with no running head: MainZone-Other, not a running title. It joins the empty MainZone-Other band 1 above, which holds no line."},

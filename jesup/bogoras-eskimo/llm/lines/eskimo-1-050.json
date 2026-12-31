@@ -1,4 +1,4 @@
-{"page": [2550, 3525], "fixes": [
-  {"op": "split", "line": [348, 677, 2220, 750], "at": 444, "id": "corr_1-050-677-444", "by": "model:claude-sonnet-5-6"},
-  {"op": "box", "line": [918, 501, 1555, 550], "to": [900, 518, 1600, 550], "note": "the box stops inside the 'e' of 'home' in the gloss row", "by": "model:claude-sonnet-5-6"}
+{"page": [5100, 7050], "fixes": [
+  {"op": "split", "line": [696, 1354, 4440, 1500], "at": 888, "id": "corr_1-050-677-444", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1836, 1002, 3110, 1100], "to": [1800, 1036, 3200, 1100], "note": "the box stops inside the 'e' of 'home' in the gloss row", "by": "model:claude-sonnet-5-6"}
 ]}

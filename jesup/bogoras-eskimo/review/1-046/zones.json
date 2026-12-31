@@ -1,10 +1,10 @@
 {"ref": "1-046",
  "reviewed": {"file": "mz/zones/eskimo-1-046.xml",
-  "bands_sha256": "83937f6d4b55ffe8859de32cae0c7fd9e7663c7c84ebdded0a4b5b2e43b60298",
-  "lines_sha256": "494c069a80ec36ea8b650ccc0e36543d7995a9d689f0b1a52a9c3f6702d601b2"},
+  "bands_sha256": "193cc7b2b08eb42158aed69b3dec4e73af286503dc5bb7e3e0dc204bc3dd390e",
+  "lines_sha256": "92849bda49f3a9a5c1b856d0ff5c52710f0dd04e1dce7322580bf0584388ef7d"},
  "bands": 18,
  "edits": [
-  {"op": "add", "y0": 424, "y1": 493, "label": "MainZone-Other", "why": "line 1 is the song's title '23. Shaman's Song.', a band of its own"},
+  {"op": "add", "y0": 848, "y1": 986, "label": "MainZone-Other", "why": "line 1 is the song's title '23. Shaman's Song.', a band of its own"},
   {"op": "relabel", "band": 2, "label": "MainZone-P", "why": "top of the English translation of song 23, which begins on this page: not a continuation"},
   {"op": "merge", "band": 3, "why": "the empty band above takes line 2, the first line of the translation"},
   {"op": "merge", "band": 4, "why": "hanging indent of the English translation: one MainZone-P to the rule"},

@@ -7,7 +7,7 @@
     </sourceImageInformation>
     <Processing ID="OCR_0">
       <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
-      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/eskimo-1-024.xml; in.bands_sha256: 39fb9217b96d32e34987a0156daa5c2dabd9208f0e9f24a78820cdcf0bf4d423; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-024/zones.json; in.verdict_sha256: 3483f8a35d3161626e8ffe4124b2a35516407ac62a2c30ec53c3c4e06d109cc5; in.verdict_by: model:claude-sonnet-5-6</processingStepSettings>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/eskimo-1-024.xml; in.bands_sha256: 07f3576cbb5124ae091b26df08cd50ff8e781adf89706bd9c6aa40b6adb2611b; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-024/zones.json; in.verdict_sha256: 3b4db7e1000c99233f5008adc0c58c3e472901136d4b209f94e201f2d5adaf41; in.verdict_by: model:claude-sonnet-5-6</processingStepSettings>
       <processingSoftware>
         <softwareName>harness</softwareName>
       </processingSoftware>
@@ -21,56 +21,56 @@
     <OtherTag ID="BT5" LABEL="MarginTextZone-Notes" DESCRIPTION="block type MarginTextZone-Notes"/>
   </Tags>
   <Layout>
-    <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
-      <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
-        <TextBlock HPOS="466" VPOS="282" WIDTH="1773" HEIGHT="94" ID="dp_1-024_001" TAGREFS="BT1">
+    <Page WIDTH="5100" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7050">
+        <TextBlock HPOS="932" VPOS="564" WIDTH="3546" HEIGHT="188" ID="dp_1-024_001" TAGREFS="BT1">
           <Shape>
-            <Polygon POINTS="466 282 2239 282 2239 376 466 376"/>
+            <Polygon POINTS="932 564 4478 564 4478 752 932 752"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="466" VPOS="400" WIDTH="1773" HEIGHT="125" ID="dp_1-024_002" TAGREFS="BT2">
+        <TextBlock HPOS="932" VPOS="800" WIDTH="3546" HEIGHT="250" ID="dp_1-024_002" TAGREFS="BT2">
           <Shape>
-            <Polygon POINTS="466 400 2239 400 2239 525 466 525"/>
+            <Polygon POINTS="932 800 4478 800 4478 1050 932 1050"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="466" VPOS="525" WIDTH="1773" HEIGHT="310" ID="dp_1-024_003" TAGREFS="BT3">
+        <TextBlock HPOS="932" VPOS="1050" WIDTH="3546" HEIGHT="620" ID="dp_1-024_003" TAGREFS="BT3">
           <Shape>
-            <Polygon POINTS="466 525 2239 525 2239 835 466 835"/>
+            <Polygon POINTS="932 1050 4478 1050 4478 1670 932 1670"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="466" VPOS="835" WIDTH="1773" HEIGHT="301" ID="dp_1-024_004" TAGREFS="BT3">
+        <TextBlock HPOS="932" VPOS="1670" WIDTH="3546" HEIGHT="602" ID="dp_1-024_004" TAGREFS="BT3">
           <Shape>
-            <Polygon POINTS="466 835 2239 835 2239 1136 466 1136"/>
+            <Polygon POINTS="932 1670 4478 1670 4478 2272 932 2272"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="466" VPOS="1144" WIDTH="1773" HEIGHT="117" ID="dp_1-024_005" TAGREFS="BT4">
+        <TextBlock HPOS="932" VPOS="2288" WIDTH="3546" HEIGHT="234" ID="dp_1-024_005" TAGREFS="BT4">
           <Shape>
-            <Polygon POINTS="466 1144 2239 1144 2239 1261 466 1261"/>
+            <Polygon POINTS="932 2288 4478 2288 4478 2522 932 2522"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="466" VPOS="1316" WIDTH="1773" HEIGHT="86" ID="dp_1-024_006" TAGREFS="BT4">
+        <TextBlock HPOS="932" VPOS="2632" WIDTH="3546" HEIGHT="172" ID="dp_1-024_006" TAGREFS="BT4">
           <Shape>
-            <Polygon POINTS="466 1316 2239 1316 2239 1402 466 1402"/>
+            <Polygon POINTS="932 2632 4478 2632 4478 2804 932 2804"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="466" VPOS="1441" WIDTH="1773" HEIGHT="432" ID="dp_1-024_007" TAGREFS="BT3">
+        <TextBlock HPOS="932" VPOS="2882" WIDTH="3546" HEIGHT="864" ID="dp_1-024_007" TAGREFS="BT3">
           <Shape>
-            <Polygon POINTS="466 1441 2239 1441 2239 1873 466 1873"/>
+            <Polygon POINTS="932 2882 4478 2882 4478 3746 932 3746"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="466" VPOS="1873" WIDTH="1773" HEIGHT="657" ID="dp_1-024_008" TAGREFS="BT3">
+        <TextBlock HPOS="932" VPOS="3746" WIDTH="3546" HEIGHT="1314" ID="dp_1-024_008" TAGREFS="BT3">
           <Shape>
-            <Polygon POINTS="466 1873 2239 1873 2239 2530 466 2530"/>
+            <Polygon POINTS="932 3746 4478 3746 4478 5060 932 5060"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="466" VPOS="2546" WIDTH="1773" HEIGHT="102" ID="dp_1-024_009" TAGREFS="BT4">
+        <TextBlock HPOS="932" VPOS="5092" WIDTH="3546" HEIGHT="204" ID="dp_1-024_009" TAGREFS="BT4">
           <Shape>
-            <Polygon POINTS="466 2546 2239 2546 2239 2648 466 2648"/>
+            <Polygon POINTS="932 5092 4478 5092 4478 5296 932 5296"/>
           </Shape>
         </TextBlock>
-        <TextBlock HPOS="466" VPOS="2687" WIDTH="1773" HEIGHT="109" ID="dp_1-024_010" TAGREFS="BT5">
+        <TextBlock HPOS="932" VPOS="5374" WIDTH="3546" HEIGHT="218" ID="dp_1-024_010" TAGREFS="BT5">
           <Shape>
-            <Polygon POINTS="466 2687 2239 2687 2239 2796 466 2796"/>
+            <Polygon POINTS="932 5374 4478 5374 4478 5592 932 5592"/>
           </Shape>
         </TextBlock>
       </PrintSpace>

@@ -1,4 +1,4 @@
-{"ref": "1-043", "reviewed": {"file": "mz/zones/eskimo-1-043.xml", "bands_sha256": "ede005a2f54a497539b244287f060ec892addc8e44d46095b53d29734cf88342", "lines_sha256": "5a966c03428f7f33926527d717837bd7ab46378c685ef846913a8f164a852c35"}, "bands": 16,
+{"ref": "1-043", "reviewed": {"file": "mz/zones/eskimo-1-043.xml", "bands_sha256": "63fba5137909097d1a733300c506e40fec640f20d88e2c16e7bd8d0065acb41a", "lines_sha256": "a129cabd93c5d51c7a56df3d9db106c681fdfaf2afdaa4d6198e2c4d6f8a377a"}, "bands": 16,
  "edits": [
   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "lines 1-9 are a glossed passage running on from the page before: MainZone-Other"},
   {"op": "absorb", "line": 8, "into": "above", "why": "line 8 is gloss of the passage and was in no band"},

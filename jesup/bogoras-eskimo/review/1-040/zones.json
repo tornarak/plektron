@@ -1,5 +1,5 @@
 {"ref":"1-040",
- "reviewed":{"file":"mz/zones/eskimo-1-040.xml","bands_sha256":"c30551042c5b46cc6ae76df314d26349d0c0572c434f5b95b39081946a30ba03","lines_sha256":"5cbcc6c7d0e83fb595ff12b71f1a3961e8e0c0eb5d9dd66577f8ad61f65ac5bf"},
+ "reviewed":{"file":"mz/zones/eskimo-1-040.xml","bands_sha256":"6ecbe085858cca56554bd0f8cac122b00cfbed25103373d7b32d17c56622026a","lines_sha256":"8f78900781631d8ca31fb3baf9c97e1daaf60e17b2085790c969e272975e23b0"},
  "bands":27,
  "edits":[
   {"op":"relabel","band":2,"label":"MainZone-Other","why":"lines 1-13 are Eskimo rows with gloss under no translation, a glossed passage running on from the page before: one MainZone-Other band"},
@@ -25,7 +25,7 @@
   {"op":"merge","band":25,"why":"same glossed passage"},
   {"op":"merge","band":26,"why":"same glossed passage"},
   {"op":"split","line":30,"label":"MainZone-Other","why":"lines 30-37 under the rule are the glossed passage of song (c): one MainZone-Other band"},
-  {"op":"box-line","line":3,"x0":1140,"y0":489,"x1":1820,"y1":536,"why":"'there.' and 'its' are one printed row of gloss; the row is one line"},
+  {"op":"box-line","line":3,"x0":2280,"y0":978,"x1":3640,"y1":1072,"why":"'there.' and 'its' are one printed row of gloss; the row is one line"},
   {"op":"drop-line","line":4,"why":"a second number on 'its', a word of line 3's row"}
  ],
  "notes":[],"questions":[]}

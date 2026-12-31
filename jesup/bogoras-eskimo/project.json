@@ -2,8 +2,9 @@
   "stem": "eskimo",
   "prose_langs": ["en"],
   "native_langs": ["ypk", "ckt"],
-  "parts": [{"n": 1, "pdf": "bogoras-eskimo-of-siberia"}],
+  "parts": [{"n": 1, "pdf": "M12Pt03"}],
   "masterless": ["1-001", "1-002", "1-051", "1-052"],
+  "dpi": 600,
   "reader": "page-reader",
   "read_twice": 1.0
 }

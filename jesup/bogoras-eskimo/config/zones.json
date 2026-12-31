@@ -1,5 +1,5 @@
 {
-  "_about": "Page-zone segmentation, *The Eskimo of Siberia*'s tier: this book's column and tolerances, laid key by key over the workspace's ../config/zones.json (types, keys, actions, figure track). The scans are 300 dpi, as The Chukchee's are, and its settings carry over wherever nothing here says it was measured.",
+  "_about": "Page-zone segmentation, *The Eskimo of Siberia*'s tier: this book's column and tolerances, laid key by key over the workspace's ../config/zones.json (types, keys, actions, figure track). The scans are 600 dpi. Everything here was measured on rasters at 300, or is The Chukchee's value for 300, and was doubled when the book was cut again (2026-12-31); the figures under _provenance are as they were measured, at 300.",
 
   "_provenance": {
     "measure": "1773 px: the median width of the 471 full lines of prose on 1-013 to 1-029, as `lines predict` boxed them (1749-1784; 2026-12-30). It is also the ink's own width, 1751 px, with the pads below. The ink runs 1743-1759 px on every page from 1-013 to 1-050, the glossed pages included.",
@@ -13,38 +13,38 @@
     "column_margin": 0.15,
     "edge_band_px": 80,
     "edge_overlap_px": 140,
-    "content_pad_px": 55,
+    "content_pad_px": 110,
     "content_ink_fraction": 0.004
   },
 
   "columns": {
     "parts": {
-      "1": {"measure": 1773, "fallback_x0": 414}
+      "1": {"measure": 3546, "fallback_x0": 828}
     },
     "anchor": {
       "band_top": 0.12,
       "band_bottom": 0.88,
       "ink_row_share": 0.02,
-      "max_run_gap_px": 30,
-      "min_run_px": 40,
+      "max_run_gap_px": 60,
+      "min_run_px": 80,
       "min_run_share": 0.6,
-      "ink_pad_left": 14,
-      "ink_pad_right": 8
+      "ink_pad_left": 28,
+      "ink_pad_right": 16
     },
     "overrides": {
       "_about": "Per-ref column windows for pages the anchor cannot serve. A ref listed here replaces the measured column for that page entirely.",
       "1-007": {
-        "_why": "The volume's Contents: five lines, too little ink to measure. Its lines' boxes run 323 to 2081 px, so the column is the book's measure from 323.",
-        "columns": [{"x0": 323, "x1": 2096}]
+        "_why": "The volume's Contents: five lines, too little ink to measure. Its lines' boxes run 646 to 4162 px, so the column is the book's measure from 646.",
+        "columns": [{"x0": 646, "x1": 4192}]
       }
     }
   },
 
   "paragraph_split": {
-    "indent_px": 40,
+    "indent_px": 80,
     "labels": ["MainZone-P"],
-    "min_line_h_px": 6,
-    "min_line_w_px": 50,
+    "min_line_h_px": 12,
+    "min_line_w_px": 100,
     "margin_pct": 25,
     "consolidate": "down"
   },
@@ -61,7 +61,7 @@
     }
   },
 
-  "width_tolerance_px": 40,
-  "min_zone_h_px": 30,
-  "max_overlap_px": 8
+  "width_tolerance_px": 80,
+  "min_zone_h_px": 60,
+  "max_overlap_px": 16
 }

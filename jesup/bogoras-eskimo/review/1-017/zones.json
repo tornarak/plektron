@@ -1,7 +1,7 @@
 {"ref": "1-017",
  "reviewed": {"file": "mz/zones/eskimo-1-017.xml",
-   "bands_sha256": "a95d74da20d05fd6fd7c5a8ad934194f06eb6f379c185aa2d6d475d837546f52",
-   "lines_sha256": "4e9bc8ed07de80ea572546f5cf3843de4c2c73d6e152b601785a7d6066652947"},
+   "bands_sha256": "c7c9b7783f1cc1ae7b223b1bf799b6c48163910f50f0e91273bafe5d207943e1",
+   "lines_sha256": "3e9736a32e6a1f9d39286f9e94223141f58b4424a9ae8336f97740b9438cee87"},
  "bands": 6,
  "edits": [
   {"op": "split", "line": 20, "label": "MainZone-P", "why": "line 20 ('Ah, ah, ah!') is indented like lines 6, 14 and 29: a paragraph start"}

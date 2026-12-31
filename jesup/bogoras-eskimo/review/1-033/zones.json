@@ -1,6 +1,6 @@
-{"ref": "1-033", "reviewed": {"file": "mz/zones/eskimo-1-033.xml", "bands_sha256": "35279ff59bfdbf8ab89f008961a327d8645e3b2944c0c17a21a7f1bbf3f75282", "lines_sha256": "d7fe03784d142a961531ebbdb59ac3bd47e2bde10c2d5fe51a6dae71cdea4e44"}, "bands": 27,
+{"ref": "1-033", "reviewed": {"file": "mz/zones/eskimo-1-033.xml", "bands_sha256": "ae3cebef4782355ec1876524055e29ca16661212b030ee0ffffb1cb6b0b84977", "lines_sha256": "1f9c11ff14b396eaa7b1719c00cd4ee14f439a9622ad9f7d347d4a4dc1ab6948"}, "bands": 27,
  "edits": [
-  {"op": "add", "y0": 391, "y1": 466, "label": "MainZone-Other", "why": "line 1 is the song's number '2 (b).', a MainZone-Other band of its own"},
+  {"op": "add", "y0": 782, "y1": 932, "label": "MainZone-Other", "why": "line 1 is the song's number '2 (b).', a MainZone-Other band of its own"},
   {"op": "relabel", "band": 2, "label": "MainZone-P", "why": "lines 2-4 open the English translation of song 2 (b), under its number on this page: it begins here, so it is not a continuation"},
   {"op": "merge", "band": 4, "why": "line 6 is a later line of the translation; line 7 under the rule is split off below"},
   {"op": "merge", "band": 5, "why": "glossed passage of song 2 (b), lines 7-18: one band a song"},

@@ -1,5 +1,5 @@
 {"ref":"1-030",
- "reviewed":{"file":"mz/zones/eskimo-1-030.xml","bands_sha256":"3bffdd43a281dee79f87f0b7f40971effda8a3660d45a46f569f5129760f9e12","lines_sha256":"dba5bdef7ad3b657bad82b057c27e91f59707b78e76e7d2ac28b972cb2b021db"},
+ "reviewed":{"file":"mz/zones/eskimo-1-030.xml","bands_sha256":"c56754aeb4fbc4e0cfbcdfdfb50b2f45df4f0904a433923cee7c95b6086c257d","lines_sha256":"b3a70aeab6cfa3c6884679f926f7379a3afd0a7acc359d05d139a509e3c80fb3"},
  "bands":4,
  "edits":[{"op":"relabel","band":3,"label":"MainZone-Other","why":"line 13 is the 'Told by...' attribution in small type, a MainZone-Other band of its own, not a paragraph"}],
  "notes":[],"questions":[]}

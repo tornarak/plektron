@@ -1,5 +1,5 @@
 {"ref":"1-036",
- "reviewed":{"file":"mz/zones/eskimo-1-036.xml","bands_sha256":"b885698bb0313a88e537415ff751e2f669fba509b3fe9961c29dea7dc1703d64","lines_sha256":"c39f58ba75c17de7bc231a1aff5e86f3676ab1115a6c38e3ecbb473474c0b80e"},
+ "reviewed":{"file":"mz/zones/eskimo-1-036.xml","bands_sha256":"8ac4cd780b1e70a7c703578beb7582f570014d7c63a07160c5c89f2189a8b76a","lines_sha256":"bea424d46bbcd9aa6f54cf9ed9701408ea62cf2b3b09768a99117f5dcf93ddcf"},
  "bands":22,
  "edits":[
   {"op":"relabel","band":2,"label":"MainZone-P","why":"lines 2-5 are the translation over song 5 (c), which begins on this page under its number: one hanging-indent paragraph, MainZone-P"},
@@ -18,6 +18,6 @@
   {"op":"merge","band":20,"why":"line 31 is the second line of the hanging-indent translation over song 7 (a): it opens no paragraph"},
   {"op":"relabel","band":21,"label":"MainZone-Other","why":"line 33 is the gloss row of the song above the footnote rule, not a footnote"},
   {"op":"absorb","line":32,"into":"below","why":"line 32 is the Eskimo row of song 7 (a), in no band; it belongs with its gloss, line 33"},
-  {"op":"add","y0":424,"y1":489,"label":"MainZone-Other","why":"line 1 is the song number '5 (c).', printed and in no band"}
+  {"op":"add","y0":848,"y1":978,"label":"MainZone-Other","why":"line 1 is the song number '5 (c).', printed and in no band"}
  ],
  "notes":[],"questions":[]}

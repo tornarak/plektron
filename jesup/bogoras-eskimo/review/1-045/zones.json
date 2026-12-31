@@ -1,10 +1,10 @@
 {"ref": "1-045",
  "reviewed": {"file": "mz/zones/eskimo-1-045.xml",
-  "bands_sha256": "09463cd0331727c36b8d10775873582c7aa38dd3cd7e25bd3713a1759996dbcf",
-  "lines_sha256": "a3439b75f44311e30fe6685d6ebf3527f4e18d27dfb3a7c7a228ac5115c18636"},
+  "bands_sha256": "dc07354323fefc01e507cb57d6569fa28bc6b69ef1d32d354b42bbaaff6b7500",
+  "lines_sha256": "ae36bfe79fc8bd3c9760ff6b64ba4e297d535301e0feb85511b58a9a87a0ade7"},
  "bands": 27,
  "edits": [
-  {"op": "add", "y0": 424, "y1": 481, "label": "MainZone-Other", "why": "line 1 is the song's number '20.', a band of its own"},
+  {"op": "add", "y0": 848, "y1": 962, "label": "MainZone-Other", "why": "line 1 is the song's number '20.', a band of its own"},
   {"op": "relabel", "band": 2, "label": "MainZone-P", "why": "line 2 is the English translation of song 20, which begins on this page"},
   {"op": "merge", "band": 3, "why": "empty band over the full-width rule: no paragraph"},
   {"op": "relabel", "band": 4, "label": "MainZone-Other", "why": "line 3 under the full-width rule opens the glossed passage of song 20, lines 3-7: one glossed band"},
