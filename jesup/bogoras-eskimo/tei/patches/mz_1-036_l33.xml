@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-036_l33…mz_1-036_l34 on 1-036. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-036` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-036" first="mz_1-036_l33" last="mz_1-036_l34" seen="6945fb41d5" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Kiˊtum</seg> <seg xml:id="w2">ïˊkna</seg> <seg xml:id="w3">paniˊkahu?</seg> <seg xml:id="w4">Ukaˊṛutam,</seg> <seg xml:id="w5">itikxiˊlñuk,</seg> <seg xml:id="w6">nalʻus˙uwniˊlñuk.</seg> <seg xml:id="w7">Ka,</seg> <seg xml:id="w8">ka,</seg> <seg xml:id="w9">ka!</seg></l>
+    <l><seg corresp="#w1">Whose</seg> <seg corresp="#w2">this here</seg> <seg corresp="#w3">girl here?</seg> <seg corresp="#w4">Of Ukaˊṛutak,</seg> <seg corresp="#w5">fingerless,</seg> <seg corresp="#w6">work not knowing.</seg> <seg corresp="#w7">Ka,</seg> <seg corresp="#w8">ka,</seg> <seg corresp="#w9">ka!</seg></l>
+  </lg>
+</patch>

@@ -103,10 +103,32 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   two spellings. `x` stands before t p k č c s˙, `ṛ` before n m ñ y; `-luni` after x ṛ k g̣, `-lʻuni`
   elsewhere.
 
+- **Glossed blocks set by rule**, 2026-12-31: 50 blocks of songs and text, each English gloss
+  pointing at the word it is printed under (`harness/glossed.py`, `tei/patches/`), all proposed. A
+  sung row is told from a gloss by the size of its type (44 to 46 dots against 30 to 33), a gloss's
+  word by its place on the scan. 1-038 and 1-040, and parts of 1-031 to 1-035, 1-047, 1-048 and
+  1-049, were looked at beside the scan. The end of 1-034 and the top of 1-035 stand three rows
+  deep: the dialect of Nɪbuˊkak, that of Uñiˊsak, and English.
+- **Words and layout ruled**, 2026-12-31, by Sonnet, every row read over by Opus: 878 words, 88
+  bands, 8 page turns, the line-end hyphens. `ypk-x-spirit` is the spirits' language and `ike`
+  Labrador (the editor). Song 1 (d), 1-032, is mostly Chukchee. About 75 meanings were put right in the
+  reading over, most of them where the agent had been handed the gloss of the word beside.
+- **Every word ruled twice**, the same day, the second time blind: the language is the same on all
+  878; 68 differ otherwise, none in what the word means. They are in where a capitalised word is
+  filed, a tag, a hyphen a row's end left, or which of two printed glosses is given. Settled by
+  Opus; both rulings are in `data/rulings_twice.json`.
+- **Words in plain letters**, which no rule finds (`yuk`, `kam`, `tok`, `igdlo`): 26 places ruled one by
+  one by Opus, read over by nobody yet. The mock-English on 1-034 and 1-035 is left as English.
+- **The editor's answers**, the same day: `Aiˊvanên ñeˊwänti niˊuqinet` (1-032) is Chukchi (Moll 1957
+  has айван, н'эвъэнти and ивык). Undetermined (`und`): `Kakmaˊlik`, `Nuˊyak` and `Haiˊtɪ`, of the
+  American side; `Kaaraˊmkak` and `Wʻoi-wʻoˊwminun`, taken from Chukchee; `Yuwuˊsik` and
+  `yuwuˊs˙ika`, set against "usual speech".
+- All 39 pages generate and pass.
+
 ## Waiting on the editor
 
+- Filed as issues: "Bering Strait thin" (1-047), and `awalaˊxpiya` (1-049), glossed "the one nearest to
+  him" where `awalaˊxpiyan` is twice "the one farthest from him".
+- The 50 glossed blocks and the Contents table (1-007), proposed in `tei/patches/`.
 - What readers doubted or read two ways: `reading doubts --all`.
 - The bibliography in `tei/corpus-header.xml` is a model's reading of 1-005, 1-009 and 1-011.
-- What to call two languages the book names: "the so-called language of the to'rnaraks" (the
-  spirits; note on 1-031), and Labrador Eskimo (one word, note on 1-047). Asked when the words
-  are ruled.

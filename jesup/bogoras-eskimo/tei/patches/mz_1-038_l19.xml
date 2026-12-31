@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-038_l19…mz_1-038_l25 on 1-038. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-038` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-038" first="mz_1-038_l19" last="mz_1-038_l25" seen="b0980bbbb1" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Kupuˊma¹</seg> <seg xml:id="w2">uˊna</seg> <seg xml:id="w3">tinñaˊkuk</seg> <seg xml:id="w4">malṛuwyaˊɪg̣nɪ.</seg> <seg xml:id="w5">Aˊlxa</seg> <seg xml:id="w6">taˊna</seg> <seg xml:id="w7">xatmoṛowmiˊkluku</seg></l>
+    <l><seg corresp="#w1">Woman</seg> <seg corresp="#w2">this</seg> <seg corresp="#w3">she has grown</seg> <seg corresp="#w4">with two.</seg> <seg corresp="#w5">The other</seg> <seg corresp="#w6">that</seg> <seg corresp="#w7">to a nape</seg></l>
+    <l><seg corresp="#w3">for herself</seg> <seg corresp="#w5">of it</seg></l>
+    <l><seg corresp="#w3">buttocks</seg></l>
+    <l><seg xml:id="w8">ɪṛlaṛuˊnaka,</seg> <seg xml:id="w9">piñaiˊa</seg> <seg xml:id="w10">taˊna</seg> <seg xml:id="w11">camataˊkluku.²</seg> <seg xml:id="w12">ɪṛlaṛuˊnaka</seg> <seg xml:id="w13">yuwaˊmun</seg> <seg xml:id="w14">Añañtiˊ-mun-ka.</seg></l>
+    <l><seg corresp="#w8">she carries it</seg> <seg corresp="#w9">the third</seg> <seg corresp="#w10">that</seg> <seg corresp="#w11">to the forehead</seg> <seg corresp="#w12">She carries it</seg> <seg corresp="#w13">for her man</seg> <seg corresp="#w14">for Añaˊñtɪ.</seg></l>
+    <l><seg corresp="#w8">around,</seg> <seg corresp="#w9">one</seg> <seg corresp="#w11">ornament.</seg> <seg corresp="#w12">around</seg></l>
+  </lg>
+</patch>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-031_l6…mz_1-031_l15 on 1-031. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-031` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-031" first="mz_1-031_l6" last="mz_1-031_l15" seen="00fcb6fddc" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg>Yañɪyaˊ,</seg> <seg>ha</seg> <seg>taˊna,</seg> <seg>hɪyañaˊ,</seg> <seg>yahɪyaˊ,</seg> <seg>ya</seg> <seg>taˊna,</seg> <seg>hayañaˊ.</seg> <seg xml:id="w9">“Kinaˊwa</seg> <seg xml:id="w10">taˊṛu³-ñuk</seg></l>
+    <l><seg corresp="#w9">“Who is</seg> <seg corresp="#w10">man</seg></l>
+    <l><seg xml:id="w11">taˊna,</seg> <seg xml:id="w12">natuˊña</seg> <seg xml:id="w13">taˊṛu-ñuk</seg> <seg xml:id="w14">taˊna?”</seg> <seg>—</seg> <seg xml:id="w16">“Alakaˊlɪ</seg> <seg xml:id="w17">nalʻuˊkaka,</seg> <seg xml:id="w18">ya</seg> <seg xml:id="w19">xwaˊña,</seg></l>
+    <l><seg corresp="#w11">this,</seg> <seg corresp="#w12">where from</seg> <seg corresp="#w13">man</seg> <seg corresp="#w14">this?”</seg> <seg corresp="#w16">— “Alakaˊlɪ</seg> <seg corresp="#w17">I did not know</seg> <seg corresp="#w18">ya</seg> <seg corresp="#w19">I,</seg></l>
+    <l><seg corresp="#w12">is</seg> <seg corresp="#w17">him,</seg></l>
+    <l><seg xml:id="w20">hañayaˊ.”</seg> <seg>—</seg> <seg xml:id="w22">“Alakaˊlɪ</seg> <seg xml:id="w23">nalʻuknaˊksiu,</seg> <seg xml:id="w24">ha</seg> <seg xml:id="w25">ña</seg> <seg xml:id="w26">ña?</seg> <seg xml:id="w27">Taˊlva</seg> <seg xml:id="w28">maˊkut</seg> <seg xml:id="w29">naṛoiˊan-ñuk,</seg></l>
+    <l><seg corresp="#w20">hañayaˊ.”</seg> <seg corresp="#w22">— “Alakaˊlɪ</seg> <seg corresp="#w23">thou didst not know</seg> <seg corresp="#w24">ha</seg> <seg corresp="#w25">ña</seg> <seg corresp="#w26">ña?</seg> <seg corresp="#w27">Merely</seg> <seg corresp="#w28">those</seg> <seg corresp="#w29">gulls</seg></l>
+    <l><seg corresp="#w23">him,</seg></l>
+    <l><seg xml:id="w30">maˊkut</seg> <seg xml:id="w31">taˊlva,</seg> <seg xml:id="w32">hañañaˊ.</seg> <seg xml:id="w33">Naṛoiˊat,</seg> <seg xml:id="w34">yañɪyaˊ,</seg> <seg xml:id="w35">kalṛitkakɪˊxkañat.”</seg></l>
+    <l><seg corresp="#w30">those</seg> <seg corresp="#w31">merely,</seg> <seg corresp="#w32">hañañaˊ.</seg> <seg corresp="#w33">Gulls,</seg> <seg corresp="#w34">yañɪyaˊ,</seg> <seg corresp="#w35">they screech just like them.”</seg></l>
+  </lg>
+</patch>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-043_l2…mz_1-043_l10 on 1-043. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-043` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-043" first="mz_1-043_l2" last="mz_1-043_l10" seen="426eec8a60" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Aṛnaˊmi,</seg> <seg xml:id="w2">ɪyuˊṛmi,</seg> <seg xml:id="w3">apɪxtuˊṛlakɪn</seg> <seg xml:id="w4">ilaṛaˊtmɪ</seg> <seg xml:id="w5">aṛolas˙iˊxkamɪ.</seg> <seg xml:id="w6">Uñiˊliṛnak</seg> <seg xml:id="w7">tuˊtakluku.</seg></l>
+    <l><seg corresp="#w1">O woman!</seg> <seg corresp="#w2">O human</seg> <seg corresp="#w3">I will teach thee</seg> <seg corresp="#w4">to a song</seg> <seg corresp="#w5">to one destined for</seg> <seg corresp="#w6">One with the</seg> <seg corresp="#w7">in trampling</seg></l>
+    <l><seg corresp="#w2">being!</seg> <seg corresp="#w5">moving around.</seg> <seg corresp="#w6">itching</seg> <seg corresp="#w7">it down.</seg></l>
+    <l><seg xml:id="w8">Ilaṛaṛakiˊ.</seg> <seg xml:id="w9">Naˊni</seg> <seg xml:id="w10">xwaˊña</seg> <seg xml:id="w11">atuˊtʻiña.</seg> <seg xml:id="w12">Tutaˊkluku</seg> <seg xml:id="w13">nuˊna</seg> <seg xml:id="w14">maˊna.</seg> <seg xml:id="w15">ɪs˙xaṛaˊkluku</seg></l>
+    <l><seg corresp="#w8">Thou sing</seg> <seg corresp="#w9">Where</seg> <seg corresp="#w10">I</seg> <seg corresp="#w11">sing to me.</seg> <seg corresp="#w12">In trampling</seg> <seg corresp="#w13">ground</seg> <seg corresp="#w14">this.</seg> <seg corresp="#w15">On looking on it</seg></l>
+    <l><seg corresp="#w8">them.</seg> <seg corresp="#w12">it down</seg></l>
+    <l><seg xml:id="w16">aṛoˊlalʻaña.</seg> <seg xml:id="w17">ɪntaˊṛ-yuk,</seg> <seg xml:id="w18">kobʻutikiˊ,</seg> <seg xml:id="w19">uñkliṛutikiˊ.</seg></l>
+    <l><seg corresp="#w16">I shall move</seg> <seg corresp="#w17">There human</seg> <seg corresp="#w18">scratch them,</seg> <seg corresp="#w19">give them</seg></l>
+    <l><seg corresp="#w16">around.</seg> <seg corresp="#w17">being,</seg> <seg corresp="#w19">cramps!</seg></l>
+  </lg>
+</patch>

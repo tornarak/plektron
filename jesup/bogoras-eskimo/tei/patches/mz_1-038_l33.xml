@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-038_l33…mz_1-038_l38 on 1-038. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-038` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-038" first="mz_1-038_l33" last="mz_1-038_l38" seen="6db6360fbe" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Kaiuˊxlak</seg> <seg xml:id="w2">tok</seg> <seg xml:id="w3">mumixlaṛuˊlʻuni,</seg> <seg xml:id="w4">s˙lʻa</seg> <seg xml:id="w5">iˊmna</seg> <seg xml:id="w6">mumixlaṛuˊlʻuni,</seg> <seg xml:id="w7">oˊmun-ka</seg></l>
+    <l><seg corresp="#w1">How</seg> <seg corresp="#w2">then</seg> <seg corresp="#w3">in its turning to the</seg> <seg corresp="#w4">outer</seg> <seg corresp="#w5">that there</seg> <seg corresp="#w6">in its turning to the</seg> <seg corresp="#w7">to this here</seg></l>
+    <l><seg corresp="#w3">other side,</seg> <seg corresp="#w4">world</seg> <seg corresp="#w6">other side,</seg> <seg corresp="#w7">one</seg></l>
+    <l><seg xml:id="w8">ikiˊbʻaṛmun-ka</seg> <seg xml:id="w9">Caxcuṛaˊmnun-ka</seg> <seg xml:id="w10">kaṛuˊmikun</seg> <seg xml:id="w11">taṛnakcaliˊṛnun.</seg></l>
+    <l><seg corresp="#w8">to the southern here</seg> <seg corresp="#w9">to Caˊxcu here</seg> <seg corresp="#w10">upon the fore-</seg> <seg corresp="#w11">to one having a</seg></l>
+    <l><seg corresp="#w8">wind</seg> <seg corresp="#w10">head</seg> <seg corresp="#w11">black spot.</seg></l>
+  </lg>
+</patch>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-042_l6…mz_1-042_l10 on 1-042. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-042` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-042" first="mz_1-042_l6" last="mz_1-042_l10" seen="4907c90a72" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Naˊtum</seg> <seg xml:id="w2">kuraˊkahu¹</seg> <seg xml:id="w3">iˊṛna,</seg> <seg xml:id="w4">kɪyaˊlṛi</seg> <seg xml:id="w5">iˊṛna?</seg> <seg xml:id="w6">Aṛnaˊṛani,</seg> <seg xml:id="w7">ilaṛaˊt˙ña,</seg> <seg xml:id="w8">xwaˊña</seg> <seg xml:id="w9">aṛoˊlalʻaña.</seg></l>
+    <l><seg corresp="#w1">Whose</seg> <seg corresp="#w2">child his</seg> <seg corresp="#w3">that you,</seg> <seg corresp="#w4">crying</seg> <seg corresp="#w5">that you?</seg> <seg corresp="#w6">O women</seg> <seg corresp="#w7">sing for me,</seg> <seg corresp="#w8">I</seg> <seg corresp="#w9">will move</seg></l>
+    <l><seg corresp="#w6">small!</seg> <seg corresp="#w9">around.</seg></l>
+    <l><seg xml:id="w10">Hu,</seg> <seg xml:id="w11">xwai,</seg> <seg xml:id="w12">xwaˊña</seg> <seg xml:id="w13">čaˊlʻuni</seg> <seg xml:id="w14">aˊnaiaxta</seg> <seg xml:id="w15">kaˊmna,</seg> <seg xml:id="w16">hu,</seg> <seg xml:id="w17">xwai,</seg> <seg xml:id="w18">xwaˊña</seg> <seg xml:id="w19">yuwuˊs˙ika.</seg></l>
+    <l><seg corresp="#w10">Oh,</seg> <seg corresp="#w11">there!</seg> <seg corresp="#w12">I</seg> <seg corresp="#w13">just like</seg> <seg corresp="#w14">I went out</seg> <seg corresp="#w15">that within,</seg> <seg corresp="#w16">oh,</seg> <seg corresp="#w17">there!</seg> <seg corresp="#w18">my</seg> <seg corresp="#w19">soul my.²</seg></l>
+  </lg>
+</patch>

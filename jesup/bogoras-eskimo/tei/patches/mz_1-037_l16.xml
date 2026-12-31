@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-037_l16…mz_1-037_l20 on 1-037. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-037` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-037" first="mz_1-037_l16" last="mz_1-037_l20" seen="4c1a161c2b" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Aˊñyat</seg> <seg xml:id="w2">ataˊzit</seg> <seg xml:id="w3">kïˊxkam-paˊunṛa</seg> <seg xml:id="w4">inṛupiˊṛluku,</seg> <seg xml:id="w5">kaiˊña-lʻo,</seg> <seg xml:id="w6">kiˊwataña-lʻo,</seg> <seg xml:id="w7">pamyuṛaˊ-lʻo,</seg></l>
+    <l><seg corresp="#w1">Boats</seg> <seg corresp="#w2">single</seg> <seg corresp="#w3">of an island berry its</seg> <seg corresp="#w4">on their picking</seg> <seg corresp="#w5">upper (part)</seg> <seg corresp="#w6">hind (part)</seg> <seg corresp="#w7">buttocks their,</seg></l>
+    <l><seg corresp="#w2">ones</seg> <seg corresp="#w4">it,</seg> <seg corresp="#w5">their</seg> <seg corresp="#w6">their,</seg></l>
+    <l><seg>qaˊqa</seg> <seg xml:id="w9">qaˊps˙ik,</seg> <seg>nananas˙uˊ,</seg> <seg>qapinas˙uˊ,</seg> <seg>qapihohuˊ.¹</seg></l>
+    <l><seg corresp="#w9">wolverene.</seg></l>
+  </lg>
+</patch>

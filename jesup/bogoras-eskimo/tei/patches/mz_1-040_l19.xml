@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-040_l19…mz_1-040_l25 on 1-040. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-040` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-040" first="mz_1-040_l19" last="mz_1-040_l25" seen="d7861aa75e" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Aṛnaˊni-lʻi,</seg> <seg xml:id="w2">nɪñlʻaˊṛyuxtɪk,</seg> <seg xml:id="w3">čanininaˊṛmun.</seg> <seg xml:id="w4">Uˊkañ</seg> <seg xml:id="w5">uˊkna</seg> <seg xml:id="w6">talʻaˊxtuk</seg> <seg xml:id="w7">aiñaˊmikun.</seg></l>
+    <l><seg corresp="#w1">O women there!</seg> <seg corresp="#w2">laugh one time,</seg> <seg corresp="#w3">to this approaching</seg> <seg corresp="#w4">Oh,</seg> <seg corresp="#w5">this one</seg> <seg corresp="#w6">came to land</seg> <seg corresp="#w7">with a roar.</seg></l>
+    <l><seg corresp="#w3">one sideways.</seg></l>
+    <l><seg xml:id="w8">Puˊtuñuṛ</seg> <seg xml:id="w9">uˊkna</seg> <seg xml:id="w10">čayuxtaxlɪkaˊxs˙i?</seg></l>
+    <l><seg corresp="#w8">The hole (in</seg> <seg corresp="#w9">this one</seg> <seg corresp="#w10">will you pull it?</seg></l>
+    <l><seg corresp="#w8">the walrus-</seg></l>
+    <l><seg corresp="#w8">meat)</seg></l>
+  </lg>
+</patch>

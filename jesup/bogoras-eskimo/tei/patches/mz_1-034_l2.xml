@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-034_l2…mz_1-034_l19 on 1-034. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-034` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-034" first="mz_1-034_l2" last="mz_1-034_l19" seen="4bb724d578" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Iluˊwa</seg> <seg xml:id="w2">aliyaˊñaxinaˊxtuk</seg> <seg xml:id="w3">pamaˊbuk-ka</seg> <seg xml:id="w4">Kakmaˊlinun-ka</seg> <seg>iˊma,</seg> <seg xml:id="w6">atuyuṛuˊwaṛnun-ka,</seg></l>
+    <l><seg corresp="#w1">Interior my</seg> <seg corresp="#w2">only desires</seg> <seg corresp="#w3">back there</seg> <seg corresp="#w4">to Kakmaˊlik,¹</seg> <seg corresp="#w6">to that singing well,</seg></l>
+    <l><seg xml:id="w7">cayuyukaˊnun-ka.</seg> <seg xml:id="w8">Iluˊṛma</seg> <seg xml:id="w9">yamṛaˊtaña</seg> <seg xml:id="w10">uñiypaˊtaña</seg> <seg xml:id="w11">aṛnaˊminɪ-ka.</seg> <seg xml:id="w12">Iluˊṛma-ka</seg></l>
+    <l><seg corresp="#w7">to that moving around</seg> <seg corresp="#w8">By my</seg> <seg corresp="#w9">he showed me</seg> <seg corresp="#w10">he informed me</seg> <seg corresp="#w11">of his woman.</seg> <seg corresp="#w12">By my</seg></l>
+    <l><seg corresp="#w7">well.</seg> <seg corresp="#w8">cousin</seg> <seg corresp="#w12">cousin</seg></l>
+    <l><seg xml:id="w13">yamṛaˊtaña</seg> <seg xml:id="w14">uñiypaˊtaña</seg> <seg xml:id="w15">akoziˊtaña.</seg> <seg xml:id="w16">Aˊṛnat</seg> <seg xml:id="w17">maˊkut</seg> <seg xml:id="w18">aṛyuˊṛnaṛut,</seg></l>
+    <l><seg corresp="#w13">he showed me</seg> <seg corresp="#w14">he informed me</seg> <seg corresp="#w15">he narrated me.</seg> <seg corresp="#w16">Women</seg> <seg corresp="#w17">these</seg> <seg corresp="#w18">they asked much,</seg></l>
+    <l><seg xml:id="w19">alʻpaˊkanṛut,</seg> <seg xml:id="w20">tunutaṛñaˊmtɪñ</seg> <seg xml:id="w21">xwaˊtɪn</seg> <seg xml:id="w22">pïˊkut,</seg> <seg xml:id="w23">“Ukaˊbuk</seg> <seg xml:id="w24">caˊṛi,</seg> <seg xml:id="w25">ukaˊbuk</seg> <seg xml:id="w26">caˊṛi!”</seg></l>
+    <l><seg corresp="#w19">they spoke much,</seg> <seg corresp="#w20">on his turning back</seg> <seg corresp="#w21">thus</seg> <seg corresp="#w22">they spoke,</seg> <seg corresp="#w23">“Here</seg> <seg corresp="#w24">come,</seg> <seg corresp="#w25">here</seg> <seg corresp="#w26">come!”</seg></l>
+    <l><seg xml:id="w27">Caˊñami</seg> <seg xml:id="w28">akiˊmna</seg> <seg xml:id="w29">atus˙iyuˊwʻaka</seg> <seg xml:id="w30">Kaˊlmik,</seg> <seg xml:id="w31">akiˊmna</seg> <seg xml:id="w32">atus˙iyuˊwʻaka,</seg> <seg xml:id="w33">uwiyñunaˊni,</seg></l>
+    <l><seg corresp="#w27">Why</seg> <seg corresp="#w28">that there</seg> <seg corresp="#w29">she sang well</seg> <seg corresp="#w30">Kaˊlmik,</seg> <seg corresp="#w31">that there</seg> <seg corresp="#w32">she sang well,</seg> <seg corresp="#w33">with one not</seg></l>
+    <l><seg corresp="#w33">married,</seg></l>
+    <l><seg xml:id="w34">taˊlva</seg> <seg xml:id="w35">pïlʻuˊt˙hu</seg> <seg xml:id="w36">atus˙iyaṛaluˊt˙hu.</seg> <seg xml:id="w37">Yakaˊkamkin</seg> <seg xml:id="w38">lʻam!</seg> <seg xml:id="w39">Huk,</seg> <seg xml:id="w40">ñam,</seg> <seg xml:id="w41">taˊkuña,</seg></l>
+    <l><seg corresp="#w34">only</seg> <seg corresp="#w35">we shall be</seg> <seg corresp="#w36">we shall sing it all</seg> <seg corresp="#w37">I could not surpass</seg> <seg corresp="#w38">there!</seg> <seg corresp="#w39">Oh,</seg> <seg corresp="#w40">there,</seg> <seg corresp="#w41">I cease,</seg></l>
+    <l><seg corresp="#w36">the time.</seg> <seg corresp="#w37">thee</seg></l>
+    <l><seg xml:id="w42">iṛlaṛiˊtuña.</seg> <seg xml:id="w43">Nalʻiraxaˊlik,</seg> <seg xml:id="w44">kiyaxs˙itɪpiˊs˙ta,</seg> <seg>God</seg> <seg>damn!</seg> <seg>Son</seg> <seg>of</seg> <seg>a</seg> <seg>bitch!</seg></l>
+    <l><seg corresp="#w42">I became voice-</seg> <seg corresp="#w43">O strange one!</seg> <seg corresp="#w44">vainly living one!</seg></l>
+    <l><seg corresp="#w42">less.²</seg></l>
+  </lg>
+</patch>

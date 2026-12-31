@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-035_l14…mz_1-035_l18 on 1-035. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-035` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-035" first="mz_1-035_l14" last="mz_1-035_l18" seen="bfcde3c3ff" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Iluˊwa</seg> <seg>ñuk</seg> <seg xml:id="w3">kaˊmna</seg> <seg xml:id="w4">aliyañuˊṛakuk</seg> <seg xml:id="w5">uwaˊbuk-ka</seg> <seg>iˊma</seg> <seg xml:id="w7">iluṛaˊmnun</seg> <seg xml:id="w8">s˙ibuyaˊṛmimun,</seg></l>
+    <l><seg corresp="#w1">Interior</seg> <seg corresp="#w3">that within</seg> <seg corresp="#w4">strongly desires</seg> <seg corresp="#w5">there yon</seg> <seg corresp="#w7">to my cousin</seg> <seg corresp="#w8">to that of the boat’s</seg></l>
+    <l><seg corresp="#w1">my</seg> <seg corresp="#w8">prow,</seg></l>
+    <l><seg xml:id="w9">hayañaˊ,</seg> <seg xml:id="w10">Haiˊtɪmun-ka</seg> <seg xml:id="w11">iṛakaiuˊwmun.</seg></l>
+    <l><seg corresp="#w9">hayañaˊ,</seg> <seg corresp="#w10">to Haiˊtɪ</seg> <seg corresp="#w11">to the writing one.</seg></l>
+  </lg>
+</patch>

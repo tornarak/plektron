@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-046_l8…mz_1-046_l18 on 1-046. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-046` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-046" first="mz_1-046_l8" last="mz_1-046_l18" seen="f5b3d4f405" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Qaˊkun</seg> <seg xml:id="w2">naṛas˙uˊwnak</seg> <seg xml:id="w3">apalʻixtukunaˊks˙iu?</seg> <seg xml:id="w4">Čibukamyuˊña.¹</seg> <seg xml:id="w5">Iˊmna</seg> <seg xml:id="w6">tuˊnlit˙hu</seg></l>
+    <l><seg corresp="#w1">When</seg> <seg corresp="#w2">one well to be</seg> <seg corresp="#w3">shall I tell it?</seg> <seg corresp="#w4">I am a man of</seg> <seg corresp="#w5">That</seg> <seg corresp="#w6">let them give</seg></l>
+    <l><seg corresp="#w2">listened</seg> <seg corresp="#w4">St. Lawrence.</seg> <seg corresp="#w5">yonder</seg> <seg corresp="#w6">to him</seg></l>
+    <l><seg xml:id="w7">tamaˊxaṛmɪ</seg> <seg xml:id="w8">tɪˊs˙kaˊṛum,</seg> <seg xml:id="w9">miluˊṛlit˙hu,</seg> <seg xml:id="w10">akomṛaˊlʻi</seg> <seg xml:id="w11">nɪˊmɪni.</seg> <seg xml:id="w12">Imaˊni,</seg> <seg xml:id="w13">aṛnaˊni,</seg></l>
+    <l><seg corresp="#w7">by all</seg> <seg corresp="#w8">those being</seg> <seg corresp="#w9">let them throw</seg> <seg corresp="#w10">let him sit</seg> <seg corresp="#w11">in his place.</seg> <seg corresp="#w12">O you,</seg> <seg corresp="#w13">O women!</seg></l>
+    <l><seg corresp="#w8">outside,</seg> <seg corresp="#w9">it to him,</seg> <seg corresp="#w12">those there!</seg></l>
+    <l><seg xml:id="w14">aṛaˊxtiña!</seg> <seg xml:id="w15">Apalʻixtukunaˊks˙iu.</seg> <seg xml:id="w16">Kuwaiukaxlakuˊs˙i</seg> <seg xml:id="w17">kanaˊkɪn-ka,</seg> <seg xml:id="w18">nɪñlaṛyukaxlakuˊs˙i</seg></l>
+    <l><seg corresp="#w14">shout with me!</seg> <seg corresp="#w15">Shall I tell it?</seg> <seg corresp="#w16">You will rejoice</seg> <seg corresp="#w17">from that one</seg> <seg corresp="#w18">you</seg></l>
+    <l><seg corresp="#w17">below,²</seg></l>
+    <l><seg xml:id="w19">imaˊni.</seg> <seg xml:id="w20">Naˊñuk.</seg></l>
+    <l><seg corresp="#w18">will laugh</seg> <seg corresp="#w19">there.</seg> <seg corresp="#w20">Finished.</seg></l>
+  </lg>
+</patch>

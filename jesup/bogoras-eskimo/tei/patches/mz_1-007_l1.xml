@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-007_l1…mz_1-007_l5 on 1-007. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-007` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-007" first="mz_1-007_l1" last="mz_1-007_l5" seen="d9e148c1ed" status="proposed" by="model:claude-opus-5-6" note="the volume's contents, a page number against each part; PAGE stands over the numbers">
+  <table>
+    <head>CONTENTS.</head>
+    <row role="label"><cell cols="3">PAGE</cell></row>
+    <row><cell>I.</cell> <cell>CHUKCHEE MYTHOLOGY. BY WALDEMAR BOGORAS</cell> <cell>1</cell></row>
+    <row><cell>II.</cell> <cell>MYTHOLOGY OF THE THOMPSON INDIANS. BY JAMES TEIT</cell> <cell>199</cell></row>
+    <row><cell>III.</cell> <cell>THE ESKIMO OF SIBERIA. BY WALDEMAR BOGORAS</cell> <cell>417</cell></row>
+  </table>
+</patch>

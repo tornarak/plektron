@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-040_l2…mz_1-040_l14 on 1-040. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-040` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-040" first="mz_1-040_l2" last="mz_1-040_l14" seen="ea4cbfe6f1" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Taṛuˊni,</seg> <seg xml:id="w2">makuˊni,¹</seg> <seg xml:id="w3">naṛaˊtixu</seg> <seg xml:id="w4">paˊmna.</seg> <seg xml:id="w5">Nunaˊbaṛɪm-kukaˊni</seg> <seg xml:id="w6">Kaaraˊmkak²</seg></l>
+    <l><seg corresp="#w1">O men!</seg> <seg corresp="#w2">O these!</seg> <seg corresp="#w3">listen to him</seg> <seg corresp="#w4">one back</seg> <seg corresp="#w5">Of land big on middle</seg> <seg corresp="#w6">a Tungus</seg></l>
+    <l><seg corresp="#w4">there.</seg> <seg corresp="#w5">its</seg></l>
+    <l><seg xml:id="w7">ɪlʻaˊxlᴀki</seg> <seg xml:id="w8">aum-kaiˊñanun.</seg> <seg xml:id="w9">Taṛuˊni,</seg> <seg xml:id="w10">makuˊni,</seg> <seg xml:id="w11">naṛaˊtixu</seg> <seg xml:id="w12">paˊmna.</seg> <seg xml:id="w13">Iyaxtuˊmalṛi</seg></l>
+    <l><seg corresp="#w7">moving on</seg> <seg corresp="#w8">of blood on its upper</seg> <seg corresp="#w9">O men!</seg> <seg corresp="#w10">O these!</seg> <seg corresp="#w11">listen to him</seg> <seg corresp="#w12">one back</seg> <seg corresp="#w13">He having</seg></l>
+    <l><seg corresp="#w8">(part).</seg> <seg corresp="#w12">there.</seg></l>
+    <l><seg xml:id="w14">kanuṛmiˊlñuṛmɪ.</seg> <seg xml:id="w15">Taṛuˊni,</seg> <seg xml:id="w16">makuˊni,</seg> <seg xml:id="w17">ɪs˙xaˊxtixu</seg> <seg xml:id="w18">čaˊmna.³</seg> <seg xml:id="w19">Kaiuutaˊni</seg></l>
+    <l><seg corresp="#w13">been</seg> <seg corresp="#w14">with coagulated blood.</seg> <seg corresp="#w15">O men!</seg> <seg corresp="#w16">O these!</seg> <seg corresp="#w17">look at her</seg> <seg corresp="#w18">this one</seg> <seg corresp="#w19">Dish her</seg></l>
+    <l><seg corresp="#w13">painted</seg> <seg corresp="#w18">(below in the sea).</seg></l>
+    <l><seg xml:id="w20">aiaˊṛa</seg> <seg xml:id="w21">imaxtumayiˊñalṛi,</seg> <seg xml:id="w22">koianaxaˊṛma</seg> <seg xml:id="w23">nunaˊma</seg> <seg xml:id="w24">yuˊwa</seg> <seg xml:id="w25">kaˊṛna.</seg></l>
+    <l><seg corresp="#w20">she shoved</seg> <seg corresp="#w21">being filled,</seg> <seg corresp="#w22">she has gladdened</seg> <seg corresp="#w23">of our land</seg> <seg corresp="#w24">man its</seg> <seg corresp="#w25">that close</seg></l>
+    <l><seg corresp="#w20">it out</seg> <seg corresp="#w22">him</seg> <seg corresp="#w25">(living).</seg></l>
+  </lg>
+</patch>

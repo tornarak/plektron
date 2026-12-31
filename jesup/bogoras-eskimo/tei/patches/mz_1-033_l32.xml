@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-033_l32…mz_1-033_l36 on 1-033. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-033` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-033" first="mz_1-033_l32" last="mz_1-033_l36" seen="72a1c7f8e7" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Nalʻiraxaˊlik,</seg> <seg xml:id="w2">yuˊum</seg> <seg xml:id="w3">oˊom</seg> <seg xml:id="w4">lilʻawaṛakiˊn˙kut</seg> <seg xml:id="w5">apixtiṛus˙kalʻuˊta,</seg> <seg xml:id="w6">kanveˊt</seg> <seg xml:id="w7">akluyaṛuˊ-tukut</seg></l>
+    <l><seg corresp="#w1">O strange one!</seg> <seg corresp="#w2">by man</seg> <seg corresp="#w3">by this</seg> <seg corresp="#w4">we are sent all the</seg> <seg corresp="#w5">to be the teachers for him,</seg> <seg corresp="#w6">so that</seg> <seg corresp="#w7">we grew</seg></l>
+    <l><seg corresp="#w3">one</seg> <seg corresp="#w4">time</seg></l>
+    <l><seg xml:id="w8">ilaṛaˊtmɪ,</seg> <seg xml:id="w9">maˊtɪn</seg> <seg xml:id="w10">akluˊṛnaṛma</seg> <seg xml:id="w11">pïˊnakuña.</seg></l>
+    <l><seg corresp="#w7">poor</seg> <seg corresp="#w8">of song,</seg> <seg corresp="#w9">now</seg> <seg corresp="#w10">in my being poor</seg> <seg corresp="#w11">I am.</seg></l>
+  </lg>
+</patch>

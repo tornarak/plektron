@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-039_l5…mz_1-039_l9 on 1-039. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-039` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-039" first="mz_1-039_l5" last="mz_1-039_l9" seen="c36d2cfea2" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Nunaˊbʻaṛmi</seg> <seg xml:id="w2">uwïˊxtuk,</seg> <seg xml:id="w3">čaˊma</seg> <seg xml:id="w4">aiˊbʻoṛnɪ</seg> <seg xml:id="w5">uwïˊxtuk,</seg> <seg xml:id="w6">čaˊma</seg> <seg xml:id="w7">oˊmɪñ</seg> <seg xml:id="w8">Aiuṛaˊmɪ,</seg> <seg xml:id="w9">aiˊbʻoṛ-ñuk</seg></l>
+    <l><seg corresp="#w1">On the big land</seg> <seg corresp="#w2">she was</seg> <seg corresp="#w3">even</seg> <seg corresp="#w4">to a walrus</seg> <seg corresp="#w5">she was</seg> <seg corresp="#w6">even</seg> <seg corresp="#w7">to this</seg> <seg corresp="#w8">to Aiuˊṛa,</seg> <seg corresp="#w9">the walrus</seg></l>
+    <l><seg corresp="#w2">married,</seg> <seg corresp="#w5">married,</seg> <seg corresp="#w7">one</seg></l>
+    <l><seg xml:id="w10">kalṛiˊxtut.</seg></l>
+    <l><seg corresp="#w10">roared.</seg></l>
+  </lg>
+</patch>

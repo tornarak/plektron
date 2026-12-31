@@ -266,7 +266,11 @@
       <language ident="en">English — the text as printed.</language>
       <language ident="ypk">Yupik (the book's "Eskimo"). Tier-1: keyed character by
         character, never normalized, always carrying a rank in @resp.</language>
+      <language ident="ypk-x-spirit">Yupik, the words a shaman's spirits use: "the so-called
+        language of the to'rnaraks" (1-031). Tier-1, as above.</language>
       <language ident="ckt">Chukchi. Tier-1, as above.</language>
+      <language ident="ike">Eastern Canadian Inuktitut (the book's "Labrador"), one word on
+        1-047. Tier-1, as above.</language>
     </langUsage>
   </profileDesc>
   <revisionDesc>

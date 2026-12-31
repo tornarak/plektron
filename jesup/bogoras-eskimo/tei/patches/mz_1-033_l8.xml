@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-033_l8…mz_1-033_l19 on 1-033. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-033` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-033" first="mz_1-033_l8" last="mz_1-033_l19" seen="8802e7bb67" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Taˊwa-lʻo,</seg> <seg xml:id="w2">maˊtɪn,</seg> <seg xml:id="w3">natuñaˊwa-lʻo,</seg> <seg xml:id="w4">taˊkna</seg> <seg xml:id="w5">atuˊnɪṛmɪ</seg> <seg xml:id="w6">axtoˊṛaka.</seg> <seg xml:id="w7">Alʻaˊmɪ</seg> <seg xml:id="w8">ᴜˊbṛanɪ</seg></l>
+    <l><seg corresp="#w1">However,</seg> <seg corresp="#w2">now,</seg> <seg corresp="#w3">where is it then,</seg> <seg corresp="#w4">this one</seg> <seg corresp="#w5">to use</seg> <seg corresp="#w6">I could not it.</seg> <seg corresp="#w7">Again</seg> <seg corresp="#w8">from the</seg></l>
+    <l><seg corresp="#w8">beginning</seg></l>
+    <l><seg xml:id="w9">apaˊlʻa</seg> <seg xml:id="w10">atuˊṛnakaka.²</seg> <seg xml:id="w11">Kaiuṛaˊm,</seg> <seg xml:id="w12">apalʻiˊṛnakaka.</seg> <seg xml:id="w13">ɪntaˊṛam,</seg> <seg xml:id="w14">taˊkuña</seg> <seg xml:id="w15">ilaˊṛanɪṛmi,</seg></l>
+    <l><seg corresp="#w9">word its</seg> <seg corresp="#w10">I will use it.</seg> <seg corresp="#w11">Well, now</seg> <seg corresp="#w12">I shall tell it.</seg> <seg corresp="#w13">Enough,</seg> <seg corresp="#w14">I cease</seg> <seg corresp="#w15">to sing,</seg></l>
+    <l><seg xml:id="w16">ilaxluxtaˊña.</seg> <seg xml:id="w17">Akluyaṛutuˊña</seg> <seg xml:id="w18">ilaṛaˊtmɪ.</seg></l>
+    <l><seg corresp="#w16">I have bad singing.</seg> <seg corresp="#w17">I became poor</seg> <seg corresp="#w18">of song.</seg></l>
+    <l><seg xml:id="w19">Taṛuˊmi</seg> <seg xml:id="w20">ɪyuˊk,</seg> <seg xml:id="w21">ilaṛaṛnakuˊña</seg> <seg xml:id="w22">kɪyaṛibiˊxpinun</seg> <seg xml:id="w23">maxkatus˙iˊxkamɪ.</seg> <seg xml:id="w24">ɪntaˊṛamɪñ,</seg></l>
+    <l><seg corresp="#w19">O man,</seg> <seg corresp="#w20">man!</seg> <seg corresp="#w21">I sing shaman</seg> <seg corresp="#w22">to thy living-place</seg> <seg corresp="#w23">with bolts (protecting</seg> <seg corresp="#w24">Enough,</seg></l>
+    <l><seg corresp="#w21">songs</seg> <seg corresp="#w23">against toˊṛnaṛaks).</seg></l>
+    <l><seg xml:id="w25">taˊkuña</seg> <seg>ñam</seg> <seg xml:id="w27">ilaṛaˊnɪṛmɪ.</seg></l>
+    <l><seg corresp="#w25">I cease</seg> <seg corresp="#w27">to sing.</seg></l>
+  </lg>
+</patch>

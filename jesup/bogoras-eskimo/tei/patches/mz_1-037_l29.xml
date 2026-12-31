@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-037_l29…mz_1-037_l38 on 1-037. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-037` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-037" first="mz_1-037_l29" last="mz_1-037_l38" seen="74e61452b8" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Yukcʻuˊpaṛak</seg> <seg xml:id="w2">piyikis˙taˊxtuk</seg> <seg xml:id="w3">kuˊtuxluni</seg> <seg xml:id="w4">čakfiˊtuxluni,</seg> <seg xml:id="w5">paˊma-ñuk,</seg> <seg xml:id="w6">paˊma-ñuk.</seg></l>
+    <l><seg corresp="#w1">Man weak small</seg> <seg corresp="#w2">walked badly</seg> <seg corresp="#w3">on his being</seg> <seg corresp="#w4">on his being club-</seg> <seg corresp="#w5">back there,</seg> <seg corresp="#w6">back there.</seg></l>
+    <l><seg corresp="#w3">bow-legged inward</seg> <seg corresp="#w4">footed outward,</seg></l>
+    <l><seg xml:id="w7">Kɪluˊlɪm-taruˊwa</seg> <seg xml:id="w8">aṛnaˊkaṛluni</seg> <seg xml:id="w9">čaṛlis˙taxiˊnak.</seg> <seg xml:id="w10">Čam-aṛnaṛnaˊkahu?</seg> <seg xml:id="w11">imaˊm-k-aṛnaṛnaˊkahu.</seg></l>
+    <l><seg corresp="#w7">Of the rear-side-man its</seg> <seg corresp="#w8">on his having a</seg> <seg corresp="#w9">(both) quite bad</seg> <seg corresp="#w10">Of what woman bad its?</seg> <seg corresp="#w11">Of the sea</seg></l>
+    <l><seg corresp="#w7">of the sleeping-</seg> <seg corresp="#w8">bad wife</seg> <seg corresp="#w9">ones (dual).</seg></l>
+    <l><seg corresp="#w7">room</seg></l>
+    <l><seg xml:id="w12">Čaˊlaku</seg> <seg xml:id="w13">kiˊbʻaku.</seg></l>
+    <l><seg corresp="#w11">woman bad its.</seg> <seg corresp="#w12">On either</seg> <seg corresp="#w13">she glanced</seg></l>
+    <l><seg corresp="#w12">side</seg> <seg corresp="#w13">on it.</seg></l>
+  </lg>
+</patch>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-032_l6…mz_1-032_l12 on 1-032. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-032` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-032" first="mz_1-032_l6" last="mz_1-032_l12" seen="371b4e94c5" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Raˊwtačhaw</seg> <seg xml:id="w2">kaiñačhaˊti</seg> <seg xml:id="w3">qlaˊulɪg̣-paˊačɪ</seg> <seg xml:id="w4">tuˊṛɪg̣-paˊačɪ.</seg> <seg xml:id="w5">Kaiñakačɪlñaˊta</seg> <seg xml:id="w6">nɪnpelkuˊw-tuˊri</seg></l>
+    <l><seg corresp="#w1">Raˊwtačhaw</seg> <seg corresp="#w2">exerted himself</seg> <seg corresp="#w3">of man-superior</seg> <seg corresp="#w4">of you superior.</seg> <seg corresp="#w5">On his exerting himself</seg> <seg corresp="#w6">he vanquished</seg></l>
+    <l><seg xml:id="w7">kayalkaˊtiu.</seg> <seg xml:id="w8">Aiˊvanên</seg> <seg xml:id="w9">ñeˊwänti</seg> <seg xml:id="w10">niˊuqinet,</seg> <seg xml:id="w11">“Iˊtig̣-ṛaˊmawa</seg> <seg xml:id="w12">taxluweiuˊwa</seg></l>
+    <l><seg corresp="#w6">you</seg> <seg corresp="#w7">he will vanquish</seg> <seg corresp="#w8">Eskimo</seg> <seg corresp="#w9">women</seg> <seg corresp="#w10">were saying,</seg> <seg corresp="#w11">“Indeed, cutting</seg> <seg corresp="#w12">taxluweiuˊwa</seg></l>
+    <l><seg corresp="#w7">him.</seg> <seg corresp="#w11">small,</seg></l>
+    <l><seg xml:id="w13">nᴀkaṛnaˊṛmɪñ-ka</seg> <seg xml:id="w14">maˊtumɪñ-ka.”</seg></l>
+    <l><seg corresp="#w13">with crab-meat</seg> <seg corresp="#w14">with this one.”</seg></l>
+  </lg>
+</patch>

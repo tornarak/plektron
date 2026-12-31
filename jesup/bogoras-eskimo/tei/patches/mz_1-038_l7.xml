@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-038_l7…mz_1-038_l13 on 1-038. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-038` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-038" first="mz_1-038_l7" last="mz_1-038_l13" seen="0eb8609c4c" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Atañum</seg> <seg xml:id="w2">čaˊmum,</seg> <seg xml:id="w3">čaˊtɪmnɪ</seg> <seg xml:id="w4">atus˙ikaˊña</seg> <seg xml:id="w5">uˊtaxtaˊkluni</seg> <seg xml:id="w6">maṛlaus˙aˊni?</seg> <seg xml:id="w7">Kaiñuyaṛuˊlʻuku,</seg></l>
+    <l><seg corresp="#w1">By Aˊtañ</seg> <seg corresp="#w2">by that one</seg> <seg corresp="#w3">what for</seg> <seg corresp="#w4">he makes me</seg> <seg corresp="#w5">on his coming</seg> <seg corresp="#w6">giving for the present</seg> <seg corresp="#w7">In feeling</seg></l>
+    <l><seg corresp="#w2">(below)</seg> <seg corresp="#w4">sing,</seg> <seg corresp="#w5">back</seg> <seg corresp="#w6">of the trading-dance?</seg></l>
+    <l><seg xml:id="w8">ayaˊñi</seg> <seg xml:id="w9">yaˊñi,</seg> <seg xml:id="w10">akpaˊtani</seg> <seg xml:id="w11">kinxoˊṛni</seg> <seg xml:id="w12">kanaˊni</seg> <seg xml:id="w13">maṛlaus˙aˊni</seg> <seg xml:id="w14">čarliˊyak.</seg></l>
+    <l><seg corresp="#w7">shame,</seg> <seg corresp="#w8">ayaˊñi</seg> <seg corresp="#w9">yaˊñi,</seg> <seg corresp="#w10">with the per-</seg> <seg corresp="#w11">near the lamp</seg> <seg corresp="#w12">near this</seg> <seg corresp="#w13">for the present</seg> <seg corresp="#w14">a bitch.</seg></l>
+    <l><seg corresp="#w10">formance of the</seg> <seg corresp="#w11">in the outer</seg> <seg corresp="#w12">one</seg> <seg corresp="#w13">of the trading-</seg></l>
+    <l><seg corresp="#w10">ceremonial</seg> <seg corresp="#w11">house</seg> <seg corresp="#w13">dance</seg></l>
+  </lg>
+</patch>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-047_l6…mz_1-047_l35 on 1-047. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-047` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-047" first="mz_1-047_l6" last="mz_1-047_l35" seen="b125ea85dd" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg>475</seg></l>
+    <l><seg>(1)</seg> <seg xml:id="w3">Amčaˊkɪlṛi</seg> <seg xml:id="w4">hiˊnax-luˊlṛi</seg> <seg xml:id="w5">yuk</seg> <seg xml:id="w6">ɪs˙xiˊyatuk,</seg> <seg xml:id="w7">kofčaˊxtuṛmɪ</seg> <seg xml:id="w8">kamis˙tuˊman</seg></l>
+    <l><seg corresp="#w3">A small</seg> <seg corresp="#w4">face-ugly</seg> <seg corresp="#w5">man</seg> <seg corresp="#w6">he is not seeing</seg> <seg corresp="#w7">in his going for</seg> <seg corresp="#w8">with a sled</seg></l>
+    <l><seg corresp="#w6">(anything),</seg> <seg corresp="#w7">wood</seg></l>
+    <l><seg>(2)</seg> <seg xml:id="w10">kuˊuk</seg> <seg xml:id="w11">tahis˙ixtuˊṛa,</seg> <seg xml:id="w12">ɪs˙xanṛiˊlʻuni</seg> <seg xml:id="w13">uˊtaxtuk.</seg> <seg>(3)</seg> <seg xml:id="w15">Kuˊuk</seg> <seg xml:id="w16">ɪsxaxpinaˊni</seg> <seg xml:id="w17">uˊtaxtuk.</seg></l>
+    <l><seg corresp="#w10">the wood</seg> <seg corresp="#w11">he went to</seg> <seg corresp="#w12">upon his not</seg> <seg corresp="#w13">he returned.</seg> <seg corresp="#w15">The wood</seg> <seg corresp="#w16">upon his not</seg> <seg corresp="#w17">he returned.</seg></l>
+    <l><seg corresp="#w11">bring,</seg> <seg corresp="#w12">seeing</seg> <seg corresp="#w16">seeing it</seg></l>
+    <l><seg>476</seg></l>
+    <l><seg xml:id="w19">Uˊkfik</seg> <seg xml:id="w20">abaˊñituk</seg> <seg>(1)</seg> <seg xml:id="w22">uˊtaxtuk</seg> <seg xml:id="w23">abamčuxwituˊlʻuni.</seg> <seg xml:id="w24">Kaihiˊmun</seg> <seg xml:id="w25">iˊtɪxtuk,</seg> <seg xml:id="w26">aˊmium</seg></l>
+    <l><seg corresp="#w19">Woody</seg> <seg corresp="#w20">was not</seg> <seg corresp="#w22">he came</seg> <seg corresp="#w23">nothing being.</seg> <seg corresp="#w24">To the kashim²</seg> <seg corresp="#w25">he went</seg> <seg corresp="#w26">of the door</seg></l>
+    <l><seg corresp="#w19">place</seg> <seg corresp="#w22">back</seg> <seg corresp="#w24">house</seg> <seg corresp="#w25">into,</seg></l>
+    <l><seg xml:id="w27">kolʻaˊñani</seg> <seg>(2)</seg> <seg xml:id="w29">akoˊmuk.</seg> <seg xml:id="w30">Akomṛaˊnɪṛmi</seg> <seg xml:id="w31">tawaˊni</seg> <seg xml:id="w32">kiyaˊxtuk.</seg> <seg xml:id="w33">Tunɪˊxkaña</seg> <seg xml:id="w34">tuˊnlin</seg></l>
+    <l><seg corresp="#w27">at the its</seg> <seg corresp="#w29">he sat down.</seg> <seg corresp="#w30">In his sitting down</seg> <seg corresp="#w31">there</seg> <seg corresp="#w32">he remained.</seg> <seg corresp="#w33">When given it</seg> <seg corresp="#w34">by the</seg></l>
+    <l><seg corresp="#w27">part above</seg> <seg corresp="#w34">next one</seg></l>
+    <l><seg>(3)</seg> <seg xml:id="w36">mᴜk,</seg> <seg xml:id="w37">mᴜṛaˊ.</seg> <seg xml:id="w38">Taˊkluni</seg> <seg xml:id="w39">tawaˊtɪn</seg> <seg xml:id="w40">tawaˊnakuk.</seg> <seg>(4)</seg> <seg xml:id="w42">Kamg̣iˊni</seg> <seg xml:id="w43">tuˊumi,</seg> <seg xml:id="w44">aˊtuk,</seg></l>
+    <l><seg corresp="#w36">water,</seg> <seg corresp="#w37">he drank it.</seg> <seg corresp="#w38">On his</seg> <seg corresp="#w39">thus</seg> <seg corresp="#w40">there he remained.</seg> <seg corresp="#w42">Boots his</seg> <seg corresp="#w43">he took</seg> <seg corresp="#w44">he put</seg></l>
+    <l><seg corresp="#w38">finishing</seg> <seg corresp="#w43">them,</seg> <seg corresp="#w44">on,</seg></l>
+    <l><seg xml:id="w45">aˊnuk.</seg> <seg xml:id="w46">S˙lʻaˊmi</seg> <seg xml:id="w47">anaˊxtuk,</seg> <seg>(5)</seg> <seg xml:id="w49">oxoˊlʻuni-lʻo</seg> <seg xml:id="w50">iˊtɪxtuk.</seg> <seg xml:id="w51">Iˊtᴀṛluni</seg> <seg xml:id="w52">akoˊmuk.</seg></l>
+    <l><seg corresp="#w45">he went</seg> <seg corresp="#w46">Outside</seg> <seg corresp="#w47">he defecated,</seg> <seg corresp="#w49">on his urinating</seg> <seg corresp="#w50">he entered.</seg> <seg corresp="#w51">On his</seg> <seg corresp="#w52">he sat down.</seg></l>
+    <l><seg corresp="#w45">out.</seg> <seg corresp="#w51">coming in</seg></l>
+    <l><seg>(6)</seg> <seg xml:id="w54">Akomṛaˊnɪṛmi</seg> <seg xml:id="w55">tawaˊnakuk.</seg> <seg xml:id="w56">Mᴜkcuˊlʻuni</seg> <seg xml:id="w57">aˊnuk,</seg> <seg xml:id="w58">laˊkamun</seg> <seg>(7)</seg> <seg xml:id="w60">alʻaˊxtuk,</seg></l>
+    <l><seg corresp="#w54">In his sitting down</seg> <seg corresp="#w55">there he remained.</seg> <seg corresp="#w56">On his being</seg> <seg corresp="#w57">he went</seg> <seg corresp="#w58">to the water-</seg> <seg corresp="#w60">he went,</seg></l>
+    <l><seg corresp="#w56">thirsty</seg> <seg corresp="#w57">out,</seg> <seg corresp="#w58">hole</seg></l>
+    <l><seg xml:id="w61">kāˊlʻuni</seg> <seg xml:id="w62">taˊnɪm</seg> <seg xml:id="w63">laˊkituk,</seg> <seg xml:id="w64">mṛɪxpinaˊni</seg> <seg>(8)</seg> <seg xml:id="w66">uˊtaxtuk.</seg> <seg xml:id="w67">Kaihiˊmun</seg> <seg xml:id="w68">kāˊlʻuni,</seg> <seg xml:id="w69">nunaˊminun³</seg></l>
+    <l><seg corresp="#w61">on his</seg> <seg corresp="#w62">again</seg> <seg corresp="#w63">water-hole</seg> <seg corresp="#w64">without his</seg> <seg corresp="#w66">he returned.</seg> <seg corresp="#w67">To the kashim</seg> <seg corresp="#w68">on his</seg> <seg corresp="#w69">to place</seg></l>
+    <l><seg corresp="#w61">coming</seg> <seg corresp="#w63">was not (there),</seg> <seg corresp="#w64">drinking</seg> <seg corresp="#w67">house</seg> <seg corresp="#w68">reaching,</seg></l>
+    <l><seg xml:id="w70">akoˊmlʻuni</seg> <seg>(9)</seg> <seg xml:id="w72">tawaˊnakuk.</seg> <seg xml:id="w73">Tunliˊn</seg> <seg xml:id="w74">tuˊnka</seg> <seg xml:id="w75">mᴜk</seg> <seg xml:id="w76">mᴜṛaˊ,</seg> <seg>(10)</seg> <seg xml:id="w78">taˊwa</seg> <seg xml:id="w79">tawaˊnakuk.</seg></l>
+    <l><seg corresp="#w69">his</seg> <seg corresp="#w70">on sitting down,</seg> <seg corresp="#w72">there he remained.</seg> <seg corresp="#w73">By the</seg> <seg corresp="#w74">given his</seg> <seg corresp="#w75">water</seg> <seg corresp="#w76">he drank</seg> <seg corresp="#w78">thus</seg> <seg corresp="#w79">there he</seg></l>
+    <l><seg corresp="#w73">next one</seg> <seg corresp="#w76">it,</seg></l>
+    <l><seg xml:id="w80">Unuˊwmi</seg> <seg xml:id="w81">kabaxpinaˊni</seg> <seg xml:id="w82">aˊnuk,</seg> <seg>(11)</seg> <seg xml:id="w84">anɪñaˊn</seg> <seg xml:id="w85">mantṛaˊnun⁴</seg> <seg xml:id="w86">mᴜkcuˊlʻuni</seg></l>
+    <l><seg corresp="#w79">remained.</seg> <seg corresp="#w80">At night</seg> <seg corresp="#w81">on his not sleeping</seg> <seg corresp="#w82">he went</seg> <seg corresp="#w84">his elder</seg> <seg corresp="#w85">to house his</seg> <seg corresp="#w86">on his being</seg></l>
+    <l><seg corresp="#w82">out,</seg> <seg corresp="#w84">brother’s</seg> <seg corresp="#w86">thirsty</seg></l>
+  </lg>
+</patch>

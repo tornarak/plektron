@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-044_l32…mz_1-044_l34 on 1-044. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-044` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-044" first="mz_1-044_l32" last="mz_1-044_l34" seen="62fb685f08" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Xwaˊni</seg> <seg xml:id="w2">naˊlʻkutuña</seg> <seg xml:id="w3">aṛnamɪ,</seg> <seg xml:id="w4">ɪlʻaˊxlᴀxi</seg> <seg xml:id="w5">kiypaṛaˊlik,</seg> <seg xml:id="w6">kabiˊlñuṛnɪ</seg> <seg xml:id="w7">pinilṛiˊmɪ.</seg></l>
+    <l><seg corresp="#w1">Here</seg> <seg corresp="#w2">I found (for</seg> <seg corresp="#w3">with a</seg> <seg corresp="#w4">walking</seg> <seg corresp="#w5">having an over-</seg> <seg corresp="#w6">with a ruddy</seg> <seg corresp="#w7">with a pretty</seg></l>
+    <l><seg corresp="#w2">myself)</seg> <seg corresp="#w3">woman,</seg> <seg corresp="#w4">(much)</seg> <seg corresp="#w5">coat of calico,</seg> <seg corresp="#w6">one</seg> <seg corresp="#w7">one.</seg></l>
+  </lg>
+</patch>

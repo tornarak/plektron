@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-031_l19…mz_1-031_l23 on 1-031. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-031` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-031" first="mz_1-031_l19" last="mz_1-031_l23" seen="0a3c148e74" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg>Vareraˊ,</seg> <seg>yaˊña,</seg> <seg>varereˊra,</seg> <seg>yahañaˊ.</seg> <seg xml:id="w5">Iluˊwa</seg> <seg xml:id="w6">aliyañaxinaˊxtuk</seg> <seg xml:id="w7">kaˊtumun-ka</seg> <seg xml:id="w8">iˊma</seg></l>
+    <l><seg corresp="#w5">Interior my</seg> <seg corresp="#w6">only desired</seg> <seg corresp="#w7">to that yonder</seg> <seg corresp="#w8">even</seg></l>
+    <l><seg xml:id="w9">ačaṛaˊmnun</seg> <seg xml:id="w10">atĭṛoˊyunuxtukamun,</seg> <seg>vareraˊ</seg> <seg>yaˊña</seg> <seg>varereˊra</seg> <seg>yañayaˊ.</seg></l>
+    <l><seg corresp="#w9">to my father’s</seg> <seg corresp="#w10">to that singing always.</seg></l>
+    <l><seg corresp="#w9">sister</seg></l>
+  </lg>
+</patch>

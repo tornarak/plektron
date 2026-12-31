@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-039_l16…mz_1-039_l19 on 1-039. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-039` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-039" first="mz_1-039_l16" last="mz_1-039_l19" seen="1a38bc2e99" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">“Yuˊwmɪ</seg> <seg xml:id="w2">tɪñluwniˊṛnakuña.”</seg> <seg>—</seg> <seg xml:id="w4">“Nulixluṛaˊṛma</seg> <seg xml:id="w5">uñiypatakaˊña.</seg> <seg xml:id="w6">Xwaˊña-lʻo</seg></l>
+    <l><seg corresp="#w1">“With a man</seg> <seg corresp="#w2">I am quarrelling.”</seg> <seg corresp="#w4">— “By wife bad my</seg> <seg corresp="#w5">she speaks about me.</seg> <seg corresp="#w6">I</seg></l>
+    <l><seg xml:id="w7">uñiypakaˊxlakun,</seg> <seg xml:id="w8">aˊwun</seg> <seg xml:id="w9">iˊwlɪ</seg> <seg xml:id="w10">atɪnpʻlawaˊṛakuk.”</seg></l>
+    <l><seg corresp="#w7">I will speak about her,</seg> <seg corresp="#w8">all the</seg> <seg corresp="#w9">time</seg> <seg corresp="#w10">she is calling (to men).”</seg></l>
+  </lg>
+</patch>

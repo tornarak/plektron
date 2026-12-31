@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-041_l32…mz_1-041_l40 on 1-041. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-041` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-041" first="mz_1-041_l32" last="mz_1-041_l40" seen="b8eff96621" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">“Naˊtɪn-mi</seg> <seg xml:id="w2">kiyaxtak˙siˊña,</seg> <seg xml:id="w3">Apaˊmun</seg> <seg xml:id="w4">kakmaˊbuk</seg> <seg xml:id="w5">ɪs˙xarnañunaˊña.</seg> <seg xml:id="w6">Apaˊmun</seg></l>
+    <l><seg corresp="#w1">“Where</seg> <seg corresp="#w2">did I live,</seg> <seg corresp="#w3">to the Grand-</seg> <seg corresp="#w4">to the outside</seg> <seg corresp="#w5">I was invisible.</seg> <seg corresp="#w6">To the Grand-</seg></l>
+    <l><seg corresp="#w3">father</seg> <seg corresp="#w6">father</seg></l>
+    <l><seg xml:id="w7">kakmaˊbuk</seg> <seg xml:id="w8">lihitñañunaˊña.”</seg> <seg>—</seg> <seg xml:id="w10">“Kaiˊvo</seg> <seg xml:id="w11">nalʻukunṛitaˊtɪn</seg> <seg xml:id="w12">Aˊpam</seg> <seg>ñu</seg> <seg xml:id="w14">kaˊkmɪm,</seg></l>
+    <l><seg corresp="#w7">to the outside</seg> <seg corresp="#w8">I was unknown.”</seg> <seg corresp="#w10">— “Indeed,</seg> <seg corresp="#w11">he is not ignorant of</seg> <seg corresp="#w12">by Grand-</seg> <seg corresp="#w14">by the outside</seg></l>
+    <l><seg corresp="#w11">thee;</seg> <seg corresp="#w12">father</seg> <seg corresp="#w14">one,</seg></l>
+    <l><seg xml:id="w15">lihis˙imakaˊtɪn,</seg> <seg xml:id="w16">iˊwurña</seg> <seg xml:id="w17">abʻilṛaṛluˊtɪn</seg> <seg xml:id="w18">kɪyaṛutakaˊtɪn.”</seg></l>
+    <l><seg corresp="#w15">he has known thee,</seg> <seg corresp="#w16">however</seg> <seg corresp="#w17">he feigning</seg> <seg corresp="#w18">he remained toward</seg></l>
+    <l><seg corresp="#w17">ignorance of thee</seg> <seg corresp="#w18">thee.”</seg></l>
+  </lg>
+</patch>

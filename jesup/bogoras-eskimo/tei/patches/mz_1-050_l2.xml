@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-050_l2…mz_1-050_l19 on 1-050. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-050` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-050" first="mz_1-050_l2" last="mz_1-050_l19" seen="dc5ef15113" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">pïlʻanṛituˊña.”</seg> <seg xml:id="w2">Iˊma</seg> <seg xml:id="w3">iˊyna</seg> <seg>(19)</seg> <seg xml:id="w5">mɪˊtaxluk,</seg> <seg xml:id="w6">“Aṛlaˊkubuk</seg> <seg xml:id="w7">kiyaṛibiˊxpinun,</seg> <seg xml:id="w8">uˊtaxis˙kubuk</seg></l>
+    <l><seg corresp="#w1">I will get nothing.”</seg> <seg corresp="#w2">And</seg> <seg corresp="#w3">that</seg> <seg corresp="#w5">raven,</seg> <seg corresp="#w6">“When thy going</seg> <seg corresp="#w7">to place thy,</seg> <seg corresp="#w8">when thy</seg></l>
+    <l><seg corresp="#w3">yonder</seg> <seg corresp="#w6">home</seg></l>
+    <l><seg>(20)</seg> <seg xml:id="w10">kānṛiˊtutɪn;”</seg> <seg xml:id="w11">akiˊta,</seg> <seg xml:id="w12">“Čabiˊituña.”</seg> <seg xml:id="w13">Wʻuˊne</seg> <seg xml:id="w14">taˊna</seg> <seg xml:id="w15">mɪˊtaxluk</seg></l>
+    <l><seg corresp="#w8">coming</seg> <seg corresp="#w10">thou wilt not</seg> <seg corresp="#w11">he an-</seg> <seg corresp="#w12">“I have no knife.”</seg> <seg corresp="#w13">Indeed</seg> <seg corresp="#w14">there</seg> <seg corresp="#w15">the raven</seg></l>
+    <l><seg corresp="#w8">back</seg> <seg corresp="#w10">come;”</seg> <seg corresp="#w11">swered him,</seg></l>
+    <l><seg>479</seg></l>
+    <l><seg>(21)</seg> <seg xml:id="w18">kïˊyixtuk</seg> <seg xml:id="w19">ikuˊlʻuni.</seg> <seg xml:id="w20">“Xwaˊtin</seg> <seg xml:id="w21">pïlʻaˊkutɪn</seg> <seg xml:id="w22">čabiˊka</seg> <seg xml:id="w23">ɪlʻpixkuˊbṛu.”</seg> <seg>(1)</seg> <seg xml:id="w25">Tiñuˊk.</seg></l>
+    <l><seg corresp="#w18">coughed</seg> <seg corresp="#w19">falling.</seg> <seg corresp="#w20">“Thus</seg> <seg corresp="#w21">thou wilt do</seg> <seg corresp="#w22">knife my</seg> <seg corresp="#w23">if thy keeping it.”</seg> <seg corresp="#w25">He flew up.</seg></l>
+    <l><seg xml:id="w26">Nɪkɪˊblʻuni</seg> <seg xml:id="w27">taˊakut</seg> <seg xml:id="w28">uxkaˊxkani</seg> <seg xml:id="w29">katoˊxluki,</seg> <seg>(2)</seg> <seg xml:id="w31">iˊma</seg> <seg xml:id="w32">iˊyna</seg> <seg xml:id="w33">čaˊbik</seg> <seg xml:id="w34">tuuˊmika,</seg> <seg xml:id="w35">uˊtaxtuk.</seg></l>
+    <l><seg corresp="#w26">On his standing</seg> <seg corresp="#w27">those</seg> <seg corresp="#w28">scattered about</seg> <seg corresp="#w29">on his gathering</seg> <seg corresp="#w31">and</seg> <seg corresp="#w32">that one</seg> <seg corresp="#w33">knife</seg> <seg corresp="#w34">he kept it,</seg> <seg corresp="#w35">he came back.</seg></l>
+    <l><seg corresp="#w26">up</seg> <seg corresp="#w27">(things)</seg> <seg corresp="#w28">his</seg> <seg corresp="#w29">them up,</seg></l>
+    <l><seg xml:id="w36">Utaxs˙imaˊlʻuku</seg> <seg xml:id="w37">iṛlaˊg̣a</seg> <seg>(3)</seg> <seg xml:id="w39">kɪlʻuˊxtuk,</seg> <seg xml:id="w40">koˊka</seg> <seg xml:id="w41">apakiˊxs˙imak</seg> <seg xml:id="w42">čihiˊs˙kum</seg> <seg xml:id="w43">kaiˊñani,</seg></l>
+    <l><seg corresp="#w36">On his having come</seg> <seg corresp="#w37">throat his</seg> <seg corresp="#w39">contracted itself,</seg> <seg corresp="#w40">back his</seg> <seg corresp="#w41">has curved</seg> <seg corresp="#w42">of knees</seg> <seg corresp="#w43">on their</seg></l>
+    <l><seg corresp="#w36">back</seg> <seg corresp="#w43">upper (side)</seg></l>
+    <l><seg xml:id="w44">tunaˊṛi</seg> <seg xml:id="w45">lʻiˊxtut,</seg> <seg>(4)</seg> <seg xml:id="w47">kiiˊmani</seg> <seg xml:id="w48">piyuunṛiˊtuk</seg> <seg xml:id="w49">nanɪˊbṛaxtuk,</seg> <seg xml:id="w50">kiiˊmani</seg> <seg xml:id="w51">čiklaˊtakuk</seg></l>
+    <l><seg corresp="#w44">wrists his</seg> <seg corresp="#w45">became,</seg> <seg corresp="#w47">so that</seg> <seg corresp="#w48">he could not walk</seg> <seg corresp="#w49">he became old man,</seg> <seg corresp="#w50">so that</seg> <seg corresp="#w51">he fell face down,</seg></l>
+    <l><seg>(5)</seg> <seg xml:id="w53">aṛolaˊnṛituk</seg> <seg xml:id="w54">tawaˊni</seg> <seg xml:id="w55">takoˊlʻuni.</seg></l>
+    <l><seg corresp="#w53">he did not stir</seg> <seg corresp="#w54">and there</seg> <seg corresp="#w55">on his dying.</seg></l>
+  </lg>
+</patch>

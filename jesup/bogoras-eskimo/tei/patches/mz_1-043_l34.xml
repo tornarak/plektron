@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-043_l34…mz_1-043_l42 on 1-043. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-043` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-043" first="mz_1-043_l34" last="mz_1-043_l42" seen="d6e66b2418" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Kituˊm-ñuk</seg> <seg xml:id="w2">taṛuˊña</seg> <seg xml:id="w3">mᴜṛbʻinlʻaˊṛnaku</seg> <seg xml:id="w4">akimliñlʻaˊṛnaku.</seg> <seg xml:id="w5">Yuˊwa</seg> <seg>ñuk,</seg> <seg xml:id="w7">čaˊma</seg></l>
+    <l><seg corresp="#w1">Whose then</seg> <seg corresp="#w2">human</seg> <seg corresp="#w3">I am giving liquor to</seg> <seg corresp="#w4">I am giving brandy to</seg> <seg corresp="#w5">Human</seg> <seg corresp="#w7">also</seg></l>
+    <l><seg corresp="#w2">being his</seg> <seg corresp="#w3">this one,</seg> <seg corresp="#w4">that one.</seg> <seg corresp="#w5">being his</seg></l>
+    <l><seg xml:id="w8">nuˊnam-as˙iˊñani</seg> <seg xml:id="w9">mɪg̣ṛuxpalʻaxtaˊxtuk,</seg> <seg xml:id="w10">kayig̣ruxpalʻaxtaˊxtuk.</seg> <seg xml:id="w11">Taˊṛu,</seg> <seg xml:id="w12">ɪs˙xaˊxu</seg></l>
+    <l><seg corresp="#w8">of ground below it</seg> <seg corresp="#w9">he was again left there,</seg> <seg corresp="#w10">he was again forsaken there.</seg> <seg corresp="#w11">O human</seg> <seg corresp="#w12">look at</seg></l>
+    <l><seg corresp="#w11">being!</seg> <seg corresp="#w12">him</seg></l>
+    <l><seg xml:id="w13">awʻaˊlñik⁴</seg> <seg xml:id="w14">čanixtaˊkluni</seg> <seg xml:id="w15">aṛɪxtaˊkluni.</seg></l>
+    <l><seg corresp="#w13">at the dog</seg> <seg corresp="#w14">on its standing</seg> <seg corresp="#w15">on its looking</seg></l>
+    <l><seg corresp="#w14">crosswise</seg> <seg corresp="#w15">back.</seg></l>
+  </lg>
+</patch>

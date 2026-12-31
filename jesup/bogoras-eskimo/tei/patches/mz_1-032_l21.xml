@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-032_l21…mz_1-032_l37 on 1-032. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-032` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-032" first="mz_1-032_l21" last="mz_1-032_l37" seen="e638b660bf" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Uñaˊzimun,¹</seg> <seg xml:id="w2">tikiṛaˊmun,</seg> <seg xml:id="w3">pinilṛiˊmun,</seg> <seg xml:id="w4">aˊṛnaṛaṛni-lʻi,</seg> <seg>ya</seg> <seg>yiˊya</seg> <seg>ñaˊya,</seg> <seg xml:id="w8">naˊlʻkutuña</seg></l>
+    <l><seg corresp="#w1">To (the village of)</seg> <seg corresp="#w2">to the cape,</seg> <seg corresp="#w3">to the pretty one,</seg> <seg corresp="#w4">O women there!</seg> <seg corresp="#w8">I knew (for</seg></l>
+    <l><seg corresp="#w1">Uñisak,</seg> <seg corresp="#w8">myself)</seg></l>
+    <l><seg xml:id="w9">atuˊtmɪñ-ka,</seg> <seg xml:id="w10">atuṛyuṛnaˊlṛimɪ,</seg> <seg xml:id="w11">piniˊlṛimɪ.</seg> <seg xml:id="w12">Añyaˊxpaṛit</seg> <seg xml:id="w13">kāˊcaxtuxtut</seg></l>
+    <l><seg corresp="#w9">with a song,</seg> <seg corresp="#w10">with one good for</seg> <seg corresp="#w11">with a pretty</seg> <seg corresp="#w12">Big boats</seg> <seg corresp="#w13">began to come</seg></l>
+    <l><seg corresp="#w10">singing,</seg> <seg corresp="#w11">one.</seg></l>
+    <l><seg xml:id="w14">maˊbuk</seg> <seg>ka.</seg></l>
+    <l><seg corresp="#w14">here.</seg></l>
+    <l><seg xml:id="w16">Uñaˊzimun,</seg> <seg xml:id="w17">tikiˊṛamun,</seg> <seg xml:id="w18">pinilṛiˊmun,</seg> <seg xml:id="w19">mikilṛiˊṛni-lʻi,</seg> <seg xml:id="w20">naˊlʻkutuña</seg> <seg xml:id="w21">atuˊtmɪñ-ka,</seg> <seg xml:id="w22">atuṛyuṛnalṛiˊmun,</seg></l>
+    <l><seg corresp="#w16">To (the village of)</seg> <seg corresp="#w17">to the cape,</seg> <seg corresp="#w18">to the pretty one,</seg> <seg corresp="#w19">O boys there!</seg> <seg corresp="#w20">I knew (for</seg> <seg corresp="#w21">with a song,</seg> <seg corresp="#w22">with</seg></l>
+    <l><seg corresp="#w16">Uñiˊsak,</seg> <seg corresp="#w20">myself)</seg></l>
+    <l><seg xml:id="w23">pinilṛiˊmun.</seg> <seg xml:id="w24">Mikilṛiˊṛni,</seg> <seg xml:id="w25">kɪbṛaxnakaˊmsi,</seg> <seg xml:id="w26">ïxčaniñiyaˊlñuṛni,</seg></l>
+    <l><seg corresp="#w22">one good for</seg> <seg corresp="#w23">with a pretty</seg> <seg corresp="#w24">O boys!</seg> <seg corresp="#w25">I have you for</seg> <seg corresp="#w26">O you not refusing,</seg></l>
+    <l><seg corresp="#w22">singing,</seg> <seg corresp="#w23">one.</seg> <seg corresp="#w25">assistants,</seg></l>
+    <l><seg xml:id="w27">čamaˊbuk-ka</seg> <seg xml:id="w28">Ukibaṛmiˊmun</seg> <seg xml:id="w29">aṛnaṛaˊṛmun</seg> <seg xml:id="w30">Ačaˊkamun.</seg></l>
+    <l><seg corresp="#w27">there (to the sea)</seg> <seg corresp="#w28">to (the island of)</seg> <seg corresp="#w29">to the woman</seg> <seg corresp="#w30">to Ačaˊka.</seg></l>
+    <l><seg corresp="#w27">below</seg> <seg corresp="#w28">Ukiˊbak²</seg></l>
+  </lg>
+</patch>
