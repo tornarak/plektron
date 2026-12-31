@@ -1,0 +1,217 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "line 19 opens with a full-size figure 2 on the baseline: the song number of '2 (a-c)', not a footnote mark"
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "440 BOGORAS, THE ESKIMO OF SIBERIA."
+  },
+  "1": {
+   "text": "Iluˊwa aliyaˊñaxinaˊxtuk pamaˊbuk-ka Kakmaˊlinun-ka iˊma, atuyuṛuˊwaṛnun-ka,",
+   "native": "Iluˊwa aliyaˊñaxinaˊxtuk pamaˊbuk-ka Kakmaˊlinun-ka iˊma atuyuṛuˊwaṛnun-ka",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ṛ = r+U+0323"
+  },
+  "2": {
+   "text": "Interior my only desires back there to Kakmaˊlik,¹ to that singing well,",
+   "native": "Kakmaˊlik",
+   "resolved": "ˊ = U+02CA"
+  },
+  "3": {
+   "text": "cayuyukaˊnun-ka. Iluˊṛma yamṛaˊtaña uñiypaˊtaña aṛnaˊminɪ-ka. Iluˊṛma-",
+   "native": "cayuyukaˊnun-ka Iluˊṛma yamṛaˊtaña uñiypaˊtaña aṛnaˊminɪ-ka Iluˊṛma-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ṛ = r+U+0323 | ɪ = U+026A"
+  },
+  "4": {
+   "text": "to that moving around By my he showed me he informed me of his woman. By my"
+  },
+  "5": {
+   "text": "well. cousin cousin"
+  },
+  "6": {
+   "text": "ka yamṛaˊtaña uñiypaˊtaña akoziˊtaña. Aˊṛnat maˊkut aṛyuˊṛnaṛut,",
+   "native": "ka yamṛaˊtaña uñiypaˊtaña akoziˊtaña Aˊṛnat maˊkut aṛyuˊṛnaṛut",
+   "doubt": {
+    "yamṛaˊtaña": "a small ragged mark sits under the t, taken as a speck; else yamṛaˊṭaña"
+   },
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ṛ = r+U+0323",
+   "second": {
+    "12": {
+     "read": "yamṛaˊṭaña",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "he showed me he informed me he narrated me. Women these they asked much,"
+  },
+  "8": {
+   "text": "alʻpaˊkanṛut, tunutaṛñaˊmtɪñ xwaˊtɪn pïˊkut, “Ukaˊbuk caˊṛi, ukaˊbuk caˊṛi!”",
+   "native": "alʻpaˊkanṛut tunutaṛñaˊmtɪñ xwaˊtɪn pïˊkut Ukaˊbuk caˊṛi ukaˊbuk caˊṛi",
+   "resolved": "ʻ = U+02BB | ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ï = i+U+0308 | ṛ = r+U+0323"
+  },
+  "9": {
+   "text": "they spoke much, on his turning back thus they spoke, “Here come, here come!”"
+  },
+  "10": {
+   "text": "Caˊñami akiˊmna atus˙iyuˊwʻaka Kaˊlmik, akiˊmna atus˙iyuˊwʻaka, uwiyñunaˊnɪ,",
+   "native": "Caˊñami akiˊmna atus˙iyuˊwʻaka Kaˊlmik akiˊmna atus˙iyuˊwʻaka uwiyñunaˊnɪ",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "11": {
+   "text": "Why that there she sang well Kaˊlmik, that there she sang well, with one not",
+   "native": "Kaˊlmik",
+   "resolved": "ˊ = U+02CA"
+  },
+  "12": {
+   "text": "married,"
+  },
+  "13": {
+   "text": "taˊlva pïlʻuˊt˙hu atus˙iyaṛaluˊt˙hu. Yakaˊkamkin lʻam! Huk, ñam, taˊkuña,",
+   "native": "taˊlva pïlʻuˊt˙hu atus˙iyaṛaluˊt˙hu Yakaˊkamkin lʻam Huk ñam taˊkuña",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB | ˙ = U+02D9 | ñ = n+U+0303 | ï = i+U+0308 | ṛ = r+U+0323"
+  },
+  "14": {
+   "text": "only we shall be we shall sing it all I could not surpass there! Oh, there, I cease,"
+  },
+  "15": {
+   "text": "the time. thee"
+  },
+  "16": {
+   "text": "iṛlaṛiˊtuña. Nalʻiraxaˊlik, kiyaxs˙itɪpiˊs˙ta, God damn! Son of a bitch!",
+   "native": "iṛlaṛiˊtuña Nalʻiraxaˊlik kiyaxs˙itɪpiˊs˙ta",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A | ṛ = r+U+0323"
+  },
+  "17": {
+   "text": "I became voice- O strange one! vainly living one!"
+  },
+  "18": {
+   "text": "less.²"
+  },
+  "19": {
+   "text": "2 (a-c) Sung by Čeˊlhat, an Asiatic Eskimo man, in the village of Uñiˊsak, at",
+   "native": "Čeˊlhat Uñiˊsak",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C",
+   "as_printed": {
+    "2": "a full-size figure, the song number, not a footnote mark"
+   },
+   "note": "full-size figure 2 on the baseline, the song number; not a footnote mark",
+   "class": "print",
+   "second": {
+    "1": {
+     "read": "2 (a-c)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "Indian Point, May, 1901."
+  },
+  "21": {
+   "text": "3.",
+   "as_printed": {
+    "3.": "a period at the baseline after the old-style figure"
+   },
+   "second": {
+    "50": {
+     "read": "3.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "Where is this song of the village of Uñiˊsak? I could not find it. So I",
+   "native": "Uñiˊsak",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "23": {
+   "text": "will sing the song of the village Nɪbuˊkak. What are its words? Oh,",
+   "native": "Nɪbuˊkak",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "24": {
+   "text": "there repeat them to me!"
+  },
+  "25": {
+   "text": "How is it, my own ears heard the report of that rifle. I should like to eat"
+  },
+  "26": {
+   "text": "of that reindeer-buck (i. e., killed with a shot). I have consumed the"
+  },
+  "27": {
+   "text": "whole of it. Now where shall I eat some seaweed? I came too late,"
+  },
+  "28": {
+   "text": "and missed seaweed at the cape of Ukiˊṛalwak, though I hurried there.",
+   "native": "Ukiˊṛalwak",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323"
+  },
+  "29": {
+   "text": "Natuˊña xwa-lʻi Uñaˊziṛmik atutᴀñiˊtʻnɪ axtuˊxtuña ibʻaṛiˊnᴀṛmɪ. Nɪbuˊkaxmit",
+   "native": "Natuˊña xwa-lʻi Uñaˊziṛmik atutᴀñiˊtʻnɪ axtuˊxtuña ibʻaṛiˊnᴀṛmɪ Nɪbuˊkaxmit",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB | ñ = n+U+0303 | ɪ = U+026A | ṛ = r+U+0323 | ᴀ = U+1D00"
+  },
+  "30": {
+   "text": "Where is there now of Uñiˊsak with the song I could not find for myself. Of Nɪbuˊkak",
+   "native": "Uñiˊsak Nɪbuˊkak",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "31": {
+   "text": "atutᴀñiˊtʻnɪ atuˊṛnakuña. Natuˊña xwa-lʻi apaˊlʻa, ɪnt-apalʻikaˊxtixu!³",
+   "native": "atutᴀñiˊtʻnɪ atuˊṛnakuña Natuˊña xwa-lʻi apaˊlʻa ɪnt-apalʻikaˊxtixu",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB | ñ = n+U+0303 | ɪ = U+026A | ṛ = r+U+0323 | ᴀ = U+1D00"
+  },
+  "32": {
+   "text": "with the song I am singing. Where is there now words its, there you say it!"
+  },
+  "33": {
+   "text": "Kanuˊktuk, citiˊka-lʻi tiˊs˙ak iyuṛaˊxtuk umuˊṛaka cuputikcaˊmnun. Kanuˊktuk,",
+   "native": "Kanuˊktuk citiˊka-lʻi tiˊs˙ak iyuṛaˊxtuk umuˊṛaka cuputikcaˊmnun Kanuˊktuk",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB | ˙ = U+02D9 | ṛ = r+U+0323"
+  },
+  "34": {
+   "text": "Kaiuˊxlak, čiuˊtixka tus˙aˊkuk naṛakuṛataˊxtuk oˊmɪñ čufluṛaˊmnɪ. Kaiuˊxlak,",
+   "native": "Kaiuˊxlak čiuˊtixka tus˙aˊkuk naṛakuṛataˊxtuk oˊmɪñ čufluṛaˊmnɪ Kaiuˊxlak",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | č = c+U+030C | ɪ = U+026A | ṛ = r+U+0323"
+  },
+  "35": {
+   "text": "How, ears my (dual) heard listened of that of a rifle. How,"
+  },
+  "36": {
+   "text": "kaˊña, iˊma nᴀṛinayaṛmiˊñwa umuˊṛaka aṛhiˊmɪ, naˊñtaka, naˊki-s˙u kaˊña,",
+   "native": "kaˊña iˊma nᴀṛinayaṛmiˊñwa umuˊṛaka aṛhiˊmɪ naˊñtaka naˊki-s˙u kaˊña",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A | ṛ = r+U+0323 | ᴀ = U+1D00"
+  },
+  "37": {
+   "text": "kaˊña, iˊma nᴀṛnayaks˙iˊna oˊmɪñ čumñaˊmɪ, naˊñtaka, naˊkɪn-tok kaˊña,",
+   "native": "kaˊña iˊma nᴀṛnayaks˙iˊna oˊmɪñ čumñaˊmɪ naˊñtaka naˊkɪn-tok kaˊña",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | č = c+U+030C | ɪ = U+026A | ṛ = r+U+0323 | ᴀ = U+1D00"
+  },
+  "38": {
+   "text": "kaˊña, even would I eat of that reindeer-buck, I consumed it, where from kaˊña,",
+   "native": "kaˊña kaˊña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "39": {
+   "text": "¹ A village on the American side. ² Literally, iˊṛlak (“throat”).",
+   "native": "iˊṛlak",
+   "meaning": {
+    "iˊṛlak": "throat"
+   },
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323"
+  },
+  "40": {
+   "text": "³ The following part of this song is in the dialect of Nɪbuˊkak, and has been translated literally into the",
+   "native": "Nɪbuˊkak",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "41": {
+   "text": "dialect of Uñiˊsak.",
+   "native": "Uñiˊsak",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  }
+ }
+}

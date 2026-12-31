@@ -1,0 +1,255 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "446 BOGORAS, THE ESKIMO OF SIBERIA."
+  },
+  "1": {
+   "text": "Taṛuˊni, makuˊni,¹ naṛaˊtixu paˊmna. Nunaˊbaṛɪm-kukaˊni Kaaraˊmkak²",
+   "native": "Taṛuˊni makuˊni naṛaˊtixu paˊmna Nunaˊbaṛɪm-kukaˊni Kaaraˊmkak",
+   "resolved": "ṛ = r+U+0323 | ˊ = U+02CA | ɪ = U+026A",
+   "as_printed": {
+    "Taṛuˊni": "ends ni with a comma, not mi",
+    "paˊmna": "begins with p, a descender and bowl, not k"
+   },
+   "second": {
+    "5": {
+     "read": "Taṛuˊni,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "48": {
+     "read": "paˊmna.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "O men! O these! listen to him one back Of land big on middle a Tungus"
+  },
+  "3": {
+   "text": "there. its"
+  },
+  "4": {
+   "text": "ɪlʻaˊxlᴀki aum-kaiˊñanun. Taṛuˊni, makuˊni, naṛaˊtixu paˊmna. Iyaxtuˊ-",
+   "native": "ɪlʻaˊxlᴀki aum-kaiˊñanun Taṛuˊni makuˊni naṛaˊtixu paˊmna Iyaxtuˊ-",
+   "resolved": "ɪ = U+026A | ʻ = U+02BB | ˊ = U+02CA | ᴀ = U+1D00 | ñ = n+U+0303 | ṛ = r+U+0323"
+  },
+  "5": {
+   "text": "moving on of blood on its upper O men! O these! listen to him one back He having"
+  },
+  "6": {
+   "text": "(part). there."
+  },
+  "7": {
+   "text": "malṛi kanuṛmiˊlñuṛmɪ. Taṛuˊni, makuˊni, ɪs˙xaˊxtixu čaˊmna.³ Kaiuutaˊni",
+   "native": "malṛi kanuṛmiˊlñuṛmɪ Taṛuˊni makuˊni ɪs˙xaˊxtixu čaˊmna Kaiuutaˊni",
+   "resolved": "ṛ = r+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ˙ = U+02D9 | č = c+U+030C",
+   "as_printed": {
+    "čaˊmna": "has m then n before a"
+   },
+   "second": {
+    "77": {
+     "read": "čaˊmna.³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "been with coagulated blood. O men! O these! look at her this one Dish her"
+  },
+  "9": {
+   "text": "painted (below in the sea)."
+  },
+  "10": {
+   "text": "aiaˊṛa imaxtumayiˊñalṛi, koianaxaˊṛma nunaˊma yuˊwa kaˊṛna.",
+   "native": "aiaˊṛa imaxtumayiˊñalṛi koianaxaˊṛma nunaˊma yuˊwa kaˊṛna",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323 | ñ = n+U+0303",
+   "as_printed": {
+    "aiaˊṛa": "a stands before the accent, not u"
+   },
+   "second": {
+    "5": {
+     "read": "aiaˊṛa",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "she shoved being filled, she has gladdened of our land man its that close"
+  },
+  "12": {
+   "text": "it out him (living)."
+  },
+  "13": {
+   "text": "(b)."
+  },
+  "14": {
+   "text": "Oh, you women there! laugh this time, because he⁴ is approaching sideways."
+  },
+  "15": {
+   "text": "This one came to land with a roar. Will you haul the walrus-meat by"
+  },
+  "16": {
+   "text": "the holes cut through it?⁵"
+  },
+  "17": {
+   "text": "Aṛnaˊni-lʻi, nɪñlʻaˊṛyuxtɪk, čanininaˊṛmun. Uˊkañ uˊkna talʻaˊxtuk aiñaˊmikun.",
+   "native": "Aṛnaˊni-lʻi nɪñlʻaˊṛyuxtɪk čanininaˊṛmun Uˊkañ uˊkna talʻaˊxtuk aiñaˊmikun",
+   "resolved": "ṛ = r+U+0323 | ˊ = U+02CA | ʻ = U+02BB | ɪ = U+026A | ñ = n+U+0303 | č = c+U+030C",
+   "as_printed": {
+    "talʻaˊxtuk": "begins with t"
+   },
+   "second": {
+    "78": {
+     "read": "uˊkna talʻaˊxtuk",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "O women there! laugh one time, to this approaching Oh, this one came to land with a roar."
+  },
+  "19": {
+   "text": "one sideways."
+  },
+  "20": {
+   "text": "Puˊtuñuṛ uˊkna čayuxtaxlɪkaˊxs˙i?",
+   "native": "Puˊtuñuṛ uˊkna čayuxtaxlɪkaˊxs˙i",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ṛ = r+U+0323 | č = c+U+030C | ɪ = U+026A | ˙ = U+02D9"
+  },
+  "21": {
+   "text": "The hole (in this one will you pull it?",
+   "note": "a tiny speck after 'one', far smaller than the page's full stops; not keyed",
+   "class": "artifact"
+  },
+  "22": {
+   "text": "the walrus-"
+  },
+  "23": {
+   "text": "meat)"
+  },
+  "24": {
+   "text": "(c)."
+  },
+  "25": {
+   "text": "Oh, you man! this neck of mine cut into pieces, and carry it to that one (in"
+  },
+  "26": {
+   "text": "the sea). Let it turn to food near the walrus. Oh, you man! this head"
+  },
+  "27": {
+   "text": "of mine cut to pieces, and carry it to that one (in the sea). Then let"
+  },
+  "28": {
+   "text": "it be brought back by the walrus."
+  },
+  "29": {
+   "text": "Taṛuˊmi, ɪyuˊṛmi, unaˊ-ñuk unaˊ-ñuk. Uiaˊkuka uˊna tawaˊni kipiyuˊ, kaˊtumun",
+   "native": "Taṛuˊmi ɪyuˊṛmi unaˊ-ñuk unaˊ-ñuk Uiaˊkuka uˊna tawaˊni kipiyuˊ kaˊtumun",
+   "resolved": "ṛ = r+U+0323 | ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "30": {
+   "text": "O man! O man! this one this one. Neck my this one here cut it, to that one"
+  },
+  "31": {
+   "text": "kanaˊbuk atxaˊtiu akuˊṛutɪm⁶ kaˊtumcaˊwʻanun. Taṛuˊmi, ɪyuˊṛmi, unaˊ-",
+   "native": "kanaˊbuk atxaˊtiu akuˊṛutɪm kaˊtumcaˊwʻanun Taṛuˊmi ɪyuˊṛmi unaˊ-",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323 | ɪ = U+026A | ʻ = U+02BB"
+  },
+  "32": {
+   "text": "yonder carry it of food of this one close to him. O man! O man! this one,"
+  },
+  "33": {
+   "text": "ñuk, unaˊ-ñuk, naˊs˙kuka uˊna tawaˊni kipiyuˊ, kaˊtumun kanaˊbuk atxaˊtiu.",
+   "native": "ñuk unaˊ-ñuk naˊs˙kuka uˊna tawaˊni kipiyuˊ kaˊtumun kanaˊbuk atxaˊtiu",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ˙ = U+02D9"
+  },
+  "34": {
+   "text": "this one, head my this one here cut it, to that one yonder carry it."
+  },
+  "35": {
+   "text": "Tuwuˊtilhum⁷ talʻaˊlʻiu.",
+   "native": "Tuwuˊtilhum talʻaˊlʻiu",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB"
+  },
+  "36": {
+   "text": "By a walrus let it bring it to land."
+  },
+  "37": {
+   "text": "¹ Taˊṛu is the word of the language of toˊṛnaṛaks for “man,” Taṛuˊni makuˊni is vocative plural.",
+   "native": "Taˊṛu toˊṛnaṛaks Taṛuˊni makuˊni",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323",
+   "meaning": {
+    "Taˊṛu": "man"
+   },
+   "as_printed": {
+    "Taˊṛu": "a raised accent stands after a"
+   },
+   "second": {
+    "5": {
+     "read": "¹ Taˊṛu is the",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "² From the Chukchee Qaˊa-raˊmkin (literally “Reindeer People”). Compare Bogoras (Vol. VII of this",
+   "native": "Qaˊa-raˊmkin",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Qaˊa-raˊmkin": "ckt"
+   },
+   "meaning": {
+    "Qaˊa-raˊmkin": "Reindeer People"
+   }
+  },
+  "39": {
+   "text": "series, p. 19). The Eskimo never meet the Tungus. This is the only mention of the Tungus in Eskimo folk-lore."
+  },
+  "40": {
+   "text": "³ The narrator speaks here of a sea-deity, which, according to his explanations, is a female, like the well-"
+  },
+  "41": {
+   "text": "known Sedna of all the Eskimo."
+  },
+  "42": {
+   "text": "⁴ That is, the walrus."
+  },
+  "43": {
+   "text": "⁵ The hunter who kills walrus on the ice, cuts the carcass to pieces, and hauls every piece upon the ice,"
+  },
+  "44": {
+   "text": "holding it by the holes that are cut through the meat. In stretching the walrus-hide for drying, similar holes"
+  },
+  "45": {
+   "text": "are cut all around the edge. They are also called puˊtuñuk (the Chukchee word “pɵttɪñaˊlhin” is borrowed",
+   "native": "puˊtuñuk pɵttɪñaˊlhin",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɵ = U+0275 | ɪ = U+026A",
+   "language": {
+    "pɵttɪñaˊlhin": "ckt"
+   }
+  },
+  "46": {
+   "text": "from the Eskimo)."
+  },
+  "47": {
+   "text": "⁶ Akuˊṛum, “food,” in the language of toˊṛnaṛaks.",
+   "native": "Akuˊṛum toˊṛnaṛaks",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323",
+   "meaning": {
+    "Akuˊṛum": "food"
+   }
+  },
+  "48": {
+   "text": "⁷ Tuwuˊtilʻik, “walrus” (literally, “that with tusks”), in the language of toˊṛnaṛaks.",
+   "native": "Tuwuˊtilʻik toˊṛnaṛaks",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB | ṛ = r+U+0323",
+   "meaning": {
+    "Tuwuˊtilʻik": "walrus"
+   }
+  }
+ }
+}

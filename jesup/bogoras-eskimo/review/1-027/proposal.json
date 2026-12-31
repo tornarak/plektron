@@ -1,0 +1,166 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, THE ESKIMO OF SIBERIA. 433"
+  },
+  "1": {
+   "text": "“He threatened to kill me.” — “Ah, but I will go and get back the meat!”"
+  },
+  "2": {
+   "text": "She went, and soon overtook the strong man, who was hauling the meat."
+  },
+  "3": {
+   "text": "“You there! Why have you taken the food from my little children?” — “Go"
+  },
+  "4": {
+   "text": "away!” — “Give me my meat.” — “Let me alone, or I shall kill you!” —"
+  },
+  "5": {
+   "text": "“Will you?” She caught him by the arms a little below the shoulders, and"
+  },
+  "6": {
+   "text": "broke the humerus of either arm. “Ah, ah, ah! Please do not tell our"
+  },
+  "7": {
+   "text": "neighbors! They will kill me. Do not bring such shame upon me! I have"
+  },
+  "8": {
+   "text": "plenty of meat and peltries. I will give you everything. Let me escape with"
+  },
+  "9": {
+   "text": "just my bare life!” And, indeed, she did not tell what had happened. He"
+  },
+  "10": {
+   "text": "gave her everything he had, and they lived in wealth and joy. From that"
+  },
+  "11": {
+   "text": "stock came the family of Kuvaˊr.¹",
+   "native": "Kuvaˊr",
+   "as_typed": "stock came the family of {?Kuva'r}.¹",
+   "resolved": "ˊ = U+02CA"
+  },
+  "12": {
+   "text": "Told by Miluˊtaṛak, an Asiatic Eskimo man, on St. Lawrence Island, May, 1901.",
+   "native": "Miluˊtaṛak",
+   "as_typed": "Told by {?Milu'tar.ak}, an Asiatic Eskimo man, on St. Lawrence Island, May, 1901.",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323"
+  },
+  "13": {
+   "text": "14. Creation of St. Lawrence Island."
+  },
+  "14": {
+   "text": "When Creator was creating the earth, he made at first the shore of"
+  },
+  "15": {
+   "text": "Uñiˊsak; then he made the Russian land, after that the American land. Then",
+   "native": "Uñiˊsak",
+   "as_typed": "{Un~i'sak}; then he made the Russian land, after that the American land. Then",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "16": {
+   "text": "he felt tired, and lay down to have a rest. The sun, however, had not set,"
+  },
+  "17": {
+   "text": "and he said, “It is still light. Let me create something small. So he stretched",
+   "misprint": {
+    "small.": "small.”"
+   }
+  },
+  "18": {
+   "text": "out his hand, and took from the bottom of the sea a handful of sand. He"
+  },
+  "19": {
+   "text": "pressed the water out of it, — and therefore our island is called Čibuˊkak",
+   "native": "Čibuˊkak",
+   "meaning": {
+    "Čibuˊkak": "“pressed out,” “wrung out”"
+   },
+   "as_typed": "pressed the water out of it, — and therefore our island is called {?C^ibu'kak}",
+   "resolved": "ˊ = U+02CA | Č = C+U+030C"
+  },
+  "20": {
+   "text": "(“pressed out,” “wrung out”), — and put it upon the ground before himself."
+  },
+  "21": {
+   "text": "Then he picked up a few small pebbles and put them in various places on"
+  },
+  "22": {
+   "text": "this mound of sand. These were men. They were weak and without enterprise."
+  },
+  "23": {
+   "text": "He said to them, “You must take your food out of the water. I shall"
+  },
+  "24": {
+   "text": "not give you reindeer. They are too good for you.” They sought food, and"
+  },
+  "25": {
+   "text": "found a walrus, a thong-seal, and a ringed-seal. Still it was not enough, and"
+  },
+  "26": {
+   "text": "they were starving. All the people died of starvation; only an orphan was"
+  },
+  "27": {
+   "text": "left alive. He was covered with scabs; his skin had large ulcers, and in some"
+  },
+  "28": {
+   "text": "places hung down in tatters. He had no food for nearly a month. So he"
+  },
+  "29": {
+   "text": "lay in the cold sleeping-room, unable to rise. His body was covered with"
+  },
+  "30": {
+   "text": "an old coat of bird-skins without feathers. He lay shaking with cold, and"
+  },
+  "31": {
+   "text": "asking for a speedy death."
+  },
+  "32": {
+   "text": "He wanted to sleep, but could not. So he prayed to the Sea-God,² if"
+  },
+  "33": {
+   "text": "not for food, at least for a little sleep. But the sleep did not come."
+  },
+  "34": {
+   "text": "Then he prayed to the Upper God for a little sleep. The sleep did not"
+  },
+  "35": {
+   "text": "come. But the Sea-God had compassion on him, and sent a walrus. The"
+  },
+  "36": {
+   "text": "walrus came roaring, and emerged out of the ground near the house. Then"
+  },
+  "37": {
+   "text": "it plunged back, but left behind a few jelly-fish. Some of them were right"
+  },
+  "38": {
+   "text": "¹ A rich Eskimo of the village of Čibuˊkak, on St. Lawrence Island. There was another Kuvaˊr much",
+   "native": "Čibuˊkak Kuvaˊr",
+   "note": "a small irregular speck under the a of the second name; not a dot below",
+   "class": "artifact",
+   "as_typed": "¹ A rich Eskimo of the village of {?C^ibu'kak}, on St. Lawrence Island. There was another {?Kuva'r} much",
+   "resolved": "ˊ = U+02CA | Č = C+U+030C"
+  },
+  "39": {
+   "text": "richer, in the village Uñiˊsak, on the mainland of Asia.",
+   "native": "Uñiˊsak",
+   "as_typed": "richer, in the village {Un~i'sak}, on the mainland of Asia.",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "40": {
+   "text": "² Imaˊm Kɪyaˊṛnaṛak. Kɪyaˊṛnaṛak fully corresponds to the Chukchee Vaˊɪrg̣ɪn, and signifies “(Good) Being.”",
+   "native": "Imaˊm Kɪyaˊṛnaṛak Kɪyaˊṛnaṛak Vaˊɪrg̣ɪn",
+   "meaning": {
+    "Kɪyaˊṛnaṛak": "(Good) Being"
+   },
+   "language": {
+    "Vaˊɪrg̣ɪn": "ckt"
+   },
+   "as_typed": "² {?Ima'm} {?Ki_ya'r.nar.ak}. {?Ki_ya'r.nar.ak} fully corresponds to the Chukchee {?Va'i_rg.i_n}, and signifies “(Good) Being.”",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323 | g̣ = g+U+0323 | ɪ = U+026A"
+  }
+ }
+}

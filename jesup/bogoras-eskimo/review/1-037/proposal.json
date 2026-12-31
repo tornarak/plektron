@@ -1,0 +1,169 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, THE ESKIMO OF SIBERIA. 443"
+  },
+  "1": {
+   "text": "7 (b)."
+  },
+  "2": {
+   "text": "Who is that girl there? I will tell you about her. It is a small, bad, pricking"
+  },
+  "3": {
+   "text": "louse, of just the size of a louse-egg. She has pointed arms, she has"
+  },
+  "4": {
+   "text": "pointed legs."
+  },
+  "5": {
+   "text": "Uˊkna kiˊna taˊna? Atiˊṛlakun taˊna. Kumamčeṛaˊxṛuxak iñkaˊs˙tun aˊñkalṛi,",
+   "native": "Uˊkna kiˊna taˊna Atiˊṛlakun taˊna Kumamčeṛaˊxṛuxak iñkaˊs˙tun aˊñkalṛi",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323 | č = c+U+030C | ñ = n+U+0303 | ˙ = U+02D9"
+  },
+  "6": {
+   "text": "This who that? I will tell that. Louse picking bad small like louse-egg being large,"
+  },
+  "7": {
+   "text": "about her"
+  },
+  "8": {
+   "text": "čipuxtaˊnɪ talʻiˊlik, čipuxtaˊnɪ iṛuˊlik.",
+   "native": "čipuxtaˊnɪ talʻiˊlik čipuxtaˊnɪ iṛuˊlik",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ɪ = U+026A | ʻ = U+02BB | ṛ = r+U+0323"
+  },
+  "9": {
+   "text": "with pointed arms having, with pointed legs having."
+  },
+  "10": {
+   "text": "7 (a, b) Sung by Čaˊn˙au, an Asiatic Eskimo girl, in the village of Uñiˊsak, at",
+   "native": "Čaˊn˙au Uñiˊsak",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303"
+  },
+  "11": {
+   "text": "Indian Point, May, 1901."
+  },
+  "12": {
+   "text": "8."
+  },
+  "13": {
+   "text": "Men of one boat were picking berries upon an island. Their upper parts,"
+  },
+  "14": {
+   "text": "their hind parts, their buttocks, are like those of a wolverene."
+  },
+  "15": {
+   "text": "Aˊñyat ataˊzit kïˊxkam-paˊunṛa inṛupiˊṛluku, kaiˊña-lʻo, kiˊwataña-lʻo, pamyuṛaˊ-",
+   "native": "Aˊñyat ataˊzit kïˊxkam-paˊunṛa inṛupiˊṛluku kaiˊña-lʻo kiˊwataña-lʻo pamyuṛaˊ-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ï = i+U+0308 | ṛ = r+U+0323 | ʻ = U+02BB"
+  },
+  "16": {
+   "text": "Boats single of an island berry its on their picking upper (part) hind (part) buttocks their,"
+  },
+  "17": {
+   "text": "ones it, their their,"
+  },
+  "18": {
+   "text": "lʻo, qaˊqa qaˊps˙ik, nananas˙uˊ, qapinas˙uˊ, qapihohuˊ.¹",
+   "native": "lʻo qaˊqa qaˊps˙ik nananas˙uˊ qapinas˙uˊ qapihohuˊ",
+   "resolved": "ʻ = U+02BB | ˊ = U+02CA | ˙ = U+02D9"
+  },
+  "19": {
+   "text": "wolverene."
+  },
+  "20": {
+   "text": "Sung by Kaiˊuwa, an Asiatic Eskimo girl, in the village of Uñiˊsak, at",
+   "native": "Kaiˊuwa Uñiˊsak",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "21": {
+   "text": "Indian Point, May, 1901."
+  },
+  "22": {
+   "text": "9."
+  },
+  "23": {
+   "text": "A small, weak man was walking very awkwardly. He was bow-legged, he"
+  },
+  "24": {
+   "text": "was club-footed. There he is, there he is! He sits in the sleeping-room"
+  },
+  "25": {
+   "text": "on the rear side, with his bad wife. Both are quite bad. From where"
+  },
+  "26": {
+   "text": "is that woman? She is from the seacoast. She casts swift glances to"
+  },
+  "27": {
+   "text": "either side."
+  },
+  "28": {
+   "text": "Yukcʻuˊpaṛak piyikis˙taˊxtuk kuˊtuxluni čakfiˊtuxluni, paˊma-ñuk, paˊma-ñuk.",
+   "native": "Yukcʻuˊpaṛak piyikis˙taˊxtuk kuˊtuxluni čakfiˊtuxluni paˊma-ñuk paˊma-ñuk",
+   "resolved": "ʻ = U+02BB | ˊ = U+02CA | ṛ = r+U+0323 | ˙ = U+02D9 | č = c+U+030C | ñ = n+U+0303",
+   "doubt": {
+    "paˊma-ñuk": "in the first of the two the mark over n is broken, a dot and a cupped stroke; keyed ñ as the second prints it, it may be another mark over n"
+   },
+   "second": {
+    "78": {
+     "read": "paˊma-ñuk,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "Man weak small walked badly on his being on his being club- back there, back there."
+  },
+  "30": {
+   "text": "bow-legged inward footed outward,"
+  },
+  "31": {
+   "text": "Kɪluˊlɪm-taruˊwa aṛnaˊkaṛluni čaṛlis˙taxiˊnak. Čam-aṛnaṛnaˊkahu? imaˊm-k-",
+   "native": "Kɪluˊlɪm-taruˊwa aṛnaˊkaṛluni čaṛlis˙taxiˊnak Čam-aṛnaṛnaˊkahu imaˊm-k-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ṛ = r+U+0323 | č = c+U+030C | ˙ = U+02D9 | Č = C+U+030C"
+  },
+  "32": {
+   "text": "Of the rear-side-man its on his having a (both) quite bad Of what woman bad its? Of the sea"
+  },
+  "33": {
+   "text": "of the sleeping- bad wife ones (dual)."
+  },
+  "34": {
+   "text": "room"
+  },
+  "35": {
+   "text": "aṛnaṛnaˊkahu. Čaˊlaku kiˊbʻaku.",
+   "native": "aṛnaṛnaˊkahu Čaˊlaku kiˊbʻaku",
+   "resolved": "ṛ = r+U+0323 | ˊ = U+02CA | Č = C+U+030C | ʻ = U+02BB"
+  },
+  "36": {
+   "text": "woman bad its. On either she glanced"
+  },
+  "37": {
+   "text": "side on it."
+  },
+  "38": {
+   "text": "Sung by Kaiˊuwa, an Asiatic Eskimo girl, in the village of Uñiˊsak, at",
+   "native": "Kaiˊuwa Uñiˊsak",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "39": {
+   "text": "Indian Point, May, 1901."
+  },
+  "40": {
+   "text": "¹ The last words could not be explained by the singer. They either belong to the ancient, now disused"
+  },
+  "41": {
+   "text": "forms of speech, or, what is more probable, represent a series of casual sounds, having no meaning. This latter"
+  },
+  "42": {
+   "text": "happens quite frequently in the Eskimo songs."
+  },
+  "43": {
+   "text": "56—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+  }
+ }
+}

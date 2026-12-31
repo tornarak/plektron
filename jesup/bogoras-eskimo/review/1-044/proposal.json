@@ -1,0 +1,190 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "450 BOGORAS, THE ESKIMO OF SIBERIA."
+  },
+  "1": {
+   "text": "17."
+  },
+  "2": {
+   "text": "My stomach is yearning for my cousin. I would leave Cimcaiˊva here; but",
+   "native": "Cimcaiˊva",
+   "resolved": "ˊ = U+02CA"
+  },
+  "3": {
+   "text": "I wish he would give me in his storehouse a drink of molasses mixed"
+  },
+  "4": {
+   "text": "with hard bread-crumbs, a liquor not stupefying."
+  },
+  "5": {
+   "text": "Iluˊka kaˊmna aliyaˊtakuk iluṛaˊmnɪ. Milus˙iwaˊmkin Cʻimcʻaiˊva uˊna. Wʻoi-",
+   "native": "Iluˊka kaˊmna aliyaˊtakuk iluṛaˊmnɪ Milus˙iwaˊmkin Cʻimcʻaiˊva uˊna Wʻoi-",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323 | ɪ = U+026A | ˙ = U+02D9 | ʻ = U+02BB",
+   "as_printed": {
+    "Iluˊka": "Iluˊka: k with ascender and arm, not w"
+   },
+   "second": {
+    "4": {
+     "read": "Iluˊka",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "Interior this one is desiring to my cousin. I would leave him Cʻimcʻaiˊva this. In",
+   "native": "Cʻimcʻaiˊva",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB"
+  },
+  "7": {
+   "text": "my"
+  },
+  "8": {
+   "text": "wʻoˊwminun¹ ka čaˊmɪñ tuṛ-iˊma ka kobutnaiaˊxpɪña koṛlaˊmɪ akomlaˊliṛmɪ",
+   "native": "wʻoˊwminun ka čaˊmɪñ tuṛ-iˊma ka kobutnaiaˊxpɪña koṛlaˊmɪ akomlaˊliṛmɪ",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB | ɪ = U+026A | ñ = n+U+0303 | č = c+U+030C | ṛ = r+U+0323",
+   "as_printed": {
+    "čaˊmɪñ": "čaˊmɪñ: caron stands over the c"
+   },
+   "second": {
+    "25": {
+     "read": "ka čaˊmɪñ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "his storehouse with what indeed he would pour for me with with mixed one"
+  },
+  "10": {
+   "text": "molasses"
+  },
+  "11": {
+   "text": "nakɪkṛaˊṛmɪ uniraniˊlñuṛmɪ.²",
+   "native": "nakɪkṛaˊṛmɪ uniraniˊlñuṛmɪ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ṛ = r+U+0323"
+  },
+  "12": {
+   "text": "with hard bread with one not robbing force."
+  },
+  "13": {
+   "text": "Sung by Qalʻuˊwak, an Asiatic Eskimo man, on St. Lawrence Island, May, 1901.",
+   "native": "Qalʻuˊwak",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB"
+  },
+  "14": {
+   "text": "18."
+  },
+  "15": {
+   "text": "From whom shall I have tea to drink? I shall have it from the North-"
+  },
+  "16": {
+   "text": "westerner, from the Russian, my cousin. He will give me his brick-tea"
+  },
+  "17": {
+   "text": "of good quality. My stomach will feel well. Drinking tea, I shall laugh."
+  },
+  "18": {
+   "text": "Naˊkɪn-mi kaiuṛnaiaˊxs˙iña? Aivaˊxtamɪ, Rusiˊxtamɪ, iluˊṛaṛma kiṛpičiñanɪ³",
+   "native": "Naˊkɪn-mi kaiuṛnaiaˊxs˙iña Aivaˊxtamɪ Rusiˊxtamɪ iluˊṛaṛma kiṛpičiñanɪ",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ɪ = U+026A | ñ = n+U+0303 | č = c+U+030C | ṛ = r+U+0323"
+  },
+  "19": {
+   "text": "Wherefrom shall I drink (tea)? From that to the from the my cousin’s with brick-tea"
+  },
+  "20": {
+   "text": "northwest, Russian, his"
+  },
+  "21": {
+   "text": "piniˊlṛimɪ. Iluˊka piniˊṛyuxtuk, kaiuṛnilʻuˊña nɪñlaṛyuˊxtuña.",
+   "native": "piniˊlṛimɪ Iluˊka piniˊṛyuxtuk kaiuṛnilʻuˊña nɪñlaṛyuˊxtuña",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB | ɪ = U+026A | ñ = n+U+0303 | ṛ = r+U+0323"
+  },
+  "22": {
+   "text": "with the Interior felt well, on my drinking I laughed.⁴"
+  },
+  "23": {
+   "text": "good one. my"
+  },
+  "24": {
+   "text": "Sung by Ñɪpeˊwg̣i, an Asiatic Eskimo man, a native of Uñiˊsak, on",
+   "native": "Ñɪpeˊwg̣i Uñiˊsak",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | Ñ = N+U+0303 | ñ = n+U+0303 | g̣ = g+U+0323"
+  },
+  "25": {
+   "text": "St. Lawrence Island, May, 1901."
+  },
+  "26": {
+   "text": "19."
+  },
+  "27": {
+   "text": "I found here for myself a woman. She walks much in an overcoat of calico."
+  },
+  "28": {
+   "text": "She is a ruddy one, she is a pretty one."
+  },
+  "29": {
+   "text": "Xwaˊni naˊlʻkutuña aṛnamɪ, ɪlʻaˊxlᴀxi kiypaṛaˊlik, kabiˊlñuṛnɪ pinilṛiˊmɪ.",
+   "native": "Xwaˊni naˊlʻkutuña aṛnamɪ ɪlʻaˊxlᴀxi kiypaṛaˊlik kabiˊlñuṛnɪ pinilṛiˊmɪ",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB | ɪ = U+026A | ᴀ = U+1D00 | ñ = n+U+0303 | ṛ = r+U+0323",
+   "as_printed": {
+    "pinilṛiˊmɪ": "pinilṛiˊmɪ: the raised mark stands after the second i of ri, i before l carries none"
+   },
+   "second": {
+    "92": {
+     "read": "pinilṛiˊmɪ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "Here I found (for with a walking having an over- with a ruddy with a pretty"
+  },
+  "31": {
+   "text": "myself) woman, (much) coat of calico, one one."
+  },
+  "32": {
+   "text": "Sung by Ñɪpeˊwg̣i, an Asiatic Eskimo man, on St. Lawrence Island, May, 1901.",
+   "native": "Ñɪpeˊwg̣i",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | Ñ = N+U+0303 | g̣ = g+U+0323"
+  },
+  "33": {
+   "text": "¹ From the Chukchee wuiˊwun (“log house”).",
+   "native": "wuiˊwun",
+   "language": {
+    "wuiˊwun": "ckt"
+   },
+   "meaning": {
+    "wuiˊwun": "log house"
+   },
+   "resolved": "ˊ = U+02CA"
+  },
+  "34": {
+   "text": "² This word, in the Asiatic villages, is contracted to uniˊlñuṛmɪ. A few more words appear on the main-",
+   "native": "uniˊlñuṛmɪ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ṛ = r+U+0323"
+  },
+  "35": {
+   "text": "land of Asia in the contracted form, and on St. Lawrence Island in a fuller form."
+  },
+  "36": {
+   "text": "³ From the Russian кирпичъ (kirpich), “brick.”"
+  },
+  "37": {
+   "text": "⁴ This song was not composed for my own benefit, as one might suppose. It originated a year before"
+  },
+  "38": {
+   "text": "my arrival, when the missionary of St. Lawrence, an American, bought a few pieces of brick-tea of Japanese"
+  },
+  "39": {
+   "text": "make from the Russian steamer “Progress.” The Japanese brick-tea is inferior in quality to that made in China"
+  },
+  "40": {
+   "text": "and brought by the Russian traders by land from the west."
+  }
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, THE ESKIMO OF SIBERIA. 445"
+  },
+  "1": {
+   "text": "12 (b)."
+  },
+  "2": {
+   "text": "She was married on the big land, she was married to a walrus, even to this"
+  },
+  "3": {
+   "text": "one, Aiuˊṛa. The walrus roared.",
+   "native": "Aiuˊṛa",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323"
+  },
+  "4": {
+   "text": "Nunaˊbʻaṛmi uwïˊxtuk, čaˊma aiˊbʻoṛnɪ uwïˊxtuk, čaˊma oˊmɪñ Aiuṛaˊmɪ, aiˊbʻoṛ-",
+   "native": "Nunaˊbʻaṛmi uwïˊxtuk čaˊma aiˊbʻoṛnɪ uwïˊxtuk čaˊma oˊmɪñ Aiuṛaˊmɪ aiˊbʻoṛ-",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB | ṛ = r+U+0323 | ï = i+U+0308 | č = c+U+030C | ɪ = U+026A | ñ = n+U+0303",
+   "doubt": {
+    "Nunaˊbʻaṛmi": "an ink blot covers the third letter and the a; its width is that of one arch (n), Numaˊbʻaṛmi possible"
+   },
+   "second": {
+    "7": {
+     "read": "Nunaˊbʻaṛṁi",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "On the big land she was even to a walrus she was even to this to Aiuˊṛa, the walrus",
+   "native": "Aiuˊṛa",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323"
+  },
+  "6": {
+   "text": "married, married, one"
+  },
+  "7": {
+   "text": "ñuk kalṛiˊxtut.",
+   "native": "ñuk kalṛiˊxtut",
+   "resolved": "ñ = n+U+0303 | ṛ = r+U+0323 | ˊ = U+02CA"
+  },
+  "8": {
+   "text": "roared."
+  },
+  "9": {
+   "text": "12 (a, b) Sung by Iṛuˊlik, an Asiatic Eskimo girl, in the village of Uñiˊsak, at",
+   "native": "Iṛuˊlik Uñiˊsak",
+   "resolved": "ṛ = r+U+0323 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "10": {
+   "text": "Indian Point, June, 1901."
+  },
+  "11": {
+   "text": "13. Dialogues.¹"
+  },
+  "12": {
+   "text": "(a)."
+  },
+  "13": {
+   "text": "“I am quarrelling with my husband.” — “My bad wife speaks evil about me."
+  },
+  "14": {
+   "text": "I will tell you about her. All the time she is calling to other men.”"
+  },
+  "15": {
+   "text": "“Yuˊwmɪ tɪñluwniˊṛnakuña.” — “Nulixluṛaˊṛma uñiypatakaˊña. Xwaˊña-lʻo",
+   "native": "Yuˊwmɪ tɪñluwniˊṛnakuña Nulixluṛaˊṛma uñiypatakaˊña Xwaˊña-lʻo",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ṛ = r+U+0323 | ʻ = U+02BB"
+  },
+  "16": {
+   "text": "“With a man I am quarrelling.” — “By wife bad my she speaks about me. I"
+  },
+  "17": {
+   "text": "uñiypakaˊxlakun, aˊwun iˊwlɪ atɪnpʻlawaˊṛakuk.”",
+   "native": "uñiypakaˊxlakun aˊwun iˊwlɪ atɪnpʻlawaˊṛakuk",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | ʻ = U+02BB | ṛ = r+U+0323"
+  },
+  "18": {
+   "text": "I will speak about her, all the time she is calling (to men).”"
+  },
+  "19": {
+   "text": "(b)."
+  },
+  "20": {
+   "text": "“Who will carry my pretty sister?” — “What is this? I will haul her. Enough,"
+  },
+  "21": {
+   "text": "I cease to sing. I constructed this sled for her.”"
+  },
+  "22": {
+   "text": "“Kiˊtum iˊma akmaˊṛliu naiawṛaṛaˊka?” — “Čaˊñwa maˊna čaiuˊxlaˊkun.",
+   "native": "Kiˊtum iˊma akmaˊṛliu naiawṛaṛaˊka Čaˊñwa maˊna čaiuˊxlaˊkun",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323 | Č = C+U+030C | ñ = n+U+0303 | č = c+U+030C",
+   "as_printed": {
+    "maˊna": "m of two arches, a, acute, n, a; a different word from taˊna and maˊni"
+   },
+   "second": {
+    "75": {
+     "read": "maˊna",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "“By whom even he will carry sister good my?” — “What this? I will haul her."
+  },
+  "24": {
+   "text": "ɪntaˊram, taˊkuña, kinonapixtaˊkaka uˊna.”",
+   "native": "ɪntaˊram taˊkuña kinonapixtaˊkaka uˊna",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303",
+   "as_printed": {
+    "uˊna": "u with its own right foot, acute, n of one arch, a; no capital N before it"
+   },
+   "second": {
+    "90": {
+     "read": "uˊna.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "Enough, I ceased, I was making a sled this.”"
+  },
+  "26": {
+   "text": "for her"
+  },
+  "27": {
+   "text": "13(a, b) Sung by Maˊṛla, an Asiatic Eskimo girl, in the village of Uñiˊsak, at",
+   "native": "Maˊṛla Uñiˊsak",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323 | ñ = n+U+0303"
+  },
+  "28": {
+   "text": "Indian Point, June, 1901."
+  },
+  "29": {
+   "text": "14. Shaman’s Songs.²"
+  },
+  "30": {
+   "text": "(a)."
+  },
+  "31": {
+   "text": "Oh, you men, listen to this one! In the middle of the mainland a Tungus"
+  },
+  "32": {
+   "text": "is walking in blood. Oh, you men, listen to this one! He is all bedaubed"
+  },
+  "33": {
+   "text": "with coagulated blood. Oh, you men, look at this one, deep in the sea!"
+  },
+  "34": {
+   "text": "She shoved out a dish filled with every kind of food. People of our"
+  },
+  "35": {
+   "text": "land, and all the others living around, rejoiced."
+  },
+  "36": {
+   "text": "¹ These two songs, according to the explanations of the singer and her companions, are of ancient origin."
+  },
+  "37": {
+   "text": "When they are sung, the listeners clap their palms in time."
+  },
+  "38": {
+   "text": "² These shamanistic songs represent incantations connected with the walrus-hunt. Others are sung in the"
+  },
+  "39": {
+   "text": "great winter ceremonials. Some were inherited by the old man who sang them, from his father. Others belong"
+  },
+  "40": {
+   "text": "to his son, his daughter, etc. The six songs have no connection one with another."
+  }
+ }
+}

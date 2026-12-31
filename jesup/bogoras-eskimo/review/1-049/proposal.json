@@ -1,0 +1,300 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:claude-sonnet-5-6",
+  "lines": {
+    "0": {
+      "text": "BOGORAS, THE ESKIMO OF SIBERIA. 455"
+    },
+    "1": {
+      "text": "wʻuˊne taˊna iˊma aˊlxa naṛaˊkuṛa alʻaˊmɪ. Kopcaˊnṛituk (17) tawaˊnakuk.",
+      "native": "wʻuˊne taˊna iˊma aˊlxa naṛaˊkuṛa alʻaˊmɪ Kopcaˊnṛituk tawaˊnakuk",
+      "note": "a speck under the K of Kopcaˊnṛituk, a tick above the a of taˊna, specks at the line head and before alʻaˊmɪ",
+      "class": "artifact",
+      "resolved": "ɪ = U+026A | ʻ = U+02BB | ˊ = U+02CA | ṛ = r+U+0323"
+    },
+    "2": {
+      "text": "and then even compan- he heard him again. He did not stir, he remained there."
+    },
+    "3": {
+      "text": "ion his"
+    },
+    "4": {
+      "text": "Taˊwa naluˊxtuk awaliˊnun, wʻuˊne taˊna iˊma aˊlxa awaliˊnun (18) naluˊxtuk.",
+      "native": "Taˊwa naluˊxtuk awaliˊnun wʻuˊne taˊna iˊma aˊlxa awaliˊnun naluˊxtuk",
+      "resolved": "ʻ = U+02BB | ˊ = U+02CA"
+    },
+    "5": {
+      "text": "Then he alighted beyond him, indeed there even compan- beyond it alighted he."
+    },
+    "6": {
+      "text": "ion his"
+    },
+    "7": {
+      "text": "Taˊwa kopcaˊnṛituk, tawaˊnakuk. Tuñlaˊxpiya (19) pïˊk, “Taˊwa-lʻo nᴀṛyaˊxkak",
+      "native": "Taˊwa kopcaˊnṛituk tawaˊnakuk Tuñlaˊxpiya pïˊk Taˊwa-lʻo nᴀṛyaˊxkak",
+      "resolved": "ʻ = U+02BB | ˊ = U+02CA | ñ = n+U+0303 | ï = i+U+0308 | ṛ = r+U+0323 | ᴀ = U+1D00"
+    },
+    "8": {
+      "text": "Then he did not stir, he remained there. The nearest one said, “There now destined for food"
+    },
+    "9": {
+      "text": "uˊna” nṛaˊkuk, (20) utaxpinaˊkuk. “Is˙tuˊlʻta.” Iˊyna aˊlxan awalaˊxpiyan akiˊta,",
+      "native": "uˊna nṛaˊkuk utaxpinaˊkuk Is˙tuˊlʻta Iˊyna aˊlxan awalaˊxpiyan akiˊta",
+      "as_printed": {
+        "uˊna": "u with its own right foot, n, a; not Nuˊna"
+      },
+      "resolved": "ʻ = U+02BB | ˊ = U+02CA | ˙ = U+02D9 | ṛ = r+U+0323",
+      "second": {
+        "2": {
+          "read": "uˊna”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "that he ate, he did not wait. “Let us have That by com- by the one farthest he an-"
+    },
+    "11": {
+      "text": "one” eyes.”¹ yonder panion his from him swered him,",
+      "as_printed": {
+        "eyes": "the draft's J is not on the scan"
+      },
+      "second": {
+        "13": {
+          "read": "one”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "478"
+    },
+    "13": {
+      "text": "(1) “Naˊkan tokomanṛiˊtuk.” Iˊyum tuñlaˊxpiyan akiˊta, “Čaˊnaka (2) maˊni,",
+      "native": "Naˊkan tokomanṛiˊtuk Iˊyum tuñlaˊxpiyan akiˊta Čaˊnaka maˊni",
+      "resolved": "ˊ = U+02CA | ñ = n+U+0303 | Č = C+U+030C | ṛ = r+U+0323"
+    },
+    "14": {
+      "text": "“No, he is not dead.” By that by the one nearest he an- “What is he here,"
+    },
+    "15": {
+      "text": "yonder to him swered him, doing"
+    },
+    "16": {
+      "text": "miluˊtakat?” Iˊyum awalaˊxpiyan, “Naˊkan tokomanṛiˊtuk, (3) aˊmɪnam ɪs˙xaˊxu,",
+      "native": "miluˊtakat Iˊyum awalaˊxpiyan Naˊkan tokomanṛiˊtuk aˊmɪnam ɪs˙xaˊxu",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ṛ = r+U+0323"
+    },
+    "17": {
+      "text": "they threw him By that by the one farthest “No, he is not dead, and look at him,"
+    },
+    "18": {
+      "text": "out?” yonder from him,"
+    },
+    "19": {
+      "text": "čawʻaˊni abaˊñituk poyiˊtuk.” Iˊma iˊyna (4) awalaˊxpiya pïˊk, “Čaˊka?” Taˊwa",
+      "native": "čawʻaˊni abaˊñituk poyiˊtuk Iˊma iˊyna awalaˊxpiya pïˊk Čaˊka Taˊwa",
+      "resolved": "ʻ = U+02BB | ˊ = U+02CA | ñ = n+U+0303 | ï = i+U+0308 | č = c+U+030C"
+    },
+    "20": {
+      "text": "near him there is not smoke is none.” And that the one nearest said, “What is Then",
+      "note": "a speck after Then, apart from the word and not keyed as a full stop",
+      "class": "artifact"
+    },
+    "21": {
+      "text": "yonder to him he doing?”"
+    },
+    "22": {
+      "text": "čukuyuˊxluni (5) katxaˊmalṛi, “Aˊmɪnam ɪs˙xaˊxu, čañwat uziˊmun miluˊtakit.”",
+      "native": "čukuyuˊxluni katxaˊmalṛi Aˊmɪnam ɪs˙xaˊxu čañwat uziˊmun miluˊtakit",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | č = c+U+030C | ṛ = r+U+0323"
+    },
+    "23": {
+      "text": "on his becoming he having sprung “And look, some things around they threw"
+    },
+    "24": {
+      "text": "enraged forth, them.”",
+      "note": "a speck between enraged and forth",
+      "class": "artifact"
+    },
+    "25": {
+      "text": "(6) Iˊyna aˊlxa pïk, “Xwaˊña ïxčaˊña, uninakaˊmkɪn, aˊmɪnam (7) ɪs˙xaˊxu:",
+      "native": "Iˊyna aˊlxa pïk Xwaˊña ïxčaˊña uninakaˊmkɪn aˊmɪnam ɪs˙xaˊxu",
+      "doubt": {
+        "uninakaˊmkɪn": "the n and the dotted i after u touch; may be uminakaˊmkɪn"
+      },
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ï = i+U+0308 | č = c+U+030C",
+      "second": {
+        "60": {
+          "read": "uminakaˊmkɪn,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "That compan- said, “I refuse, I am leaving thee, and look there:"
+    },
+    "27": {
+      "text": "yonder ion his"
+    },
+    "28": {
+      "text": "čawʻaˊni poyiˊtuk.” Tiñuˊk “Kaiˊvᴇ tiñiˊ.” (8) Aˊlxa pïk, “Xwaˊña iˊyik",
+      "native": "čawʻaˊni poyiˊtuk Tiñuˊk Kaiˊvᴇ tiñiˊ Aˊlxa pïk Xwaˊña iˊyik",
+      "resolved": "ʻ = U+02BB | ˊ = U+02CA | ñ = n+U+0303 | ï = i+U+0308 | č = c+U+030C | ᴇ = U+1D07"
+    },
+    "29": {
+      "text": "by his side there is no He flew “All right, fly up!” Compan- said, “I eyes"
+    },
+    "30": {
+      "text": "smoke.” up. ion his his (dual)"
+    },
+    "31": {
+      "text": "nucuuˊlʻtiki.” Iˊyna yuk iyiˊni (9) kalpubyiˊxti, taṛuˊyaṛa, amčaˊkilṛi hiˊnax-luˊlṛi",
+      "native": "nucuuˊlʻtiki Iˊyna yuk iyiˊni kalpubyiˊxti taṛuˊyaṛa amčaˊkilṛi hiˊnax-luˊlṛi",
+      "as_printed": {
+        "amčaˊkilṛi": "both i are dotted, no bar across head and foot"
+      },
+      "resolved": "ʻ = U+02BB | ˊ = U+02CA | č = c+U+030C | ṛ = r+U+0323",
+      "second": {
+        "77": {
+          "read": "amčaˊkilṛi",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "I shall draw them That man eyes he opened them he looked small face-ugly"
+    },
+    "33": {
+      "text": "out.” yonder his a little, sidewise,"
+    },
+    "34": {
+      "text": "yuk. Tahiˊlṛi iˊyna nɪkɪˊbṛakuk, (10) tuˊumiṛa čabiˊxpak, kanliˊñiṛa. Kās˙iˊmalṛi,",
+      "native": "yuk Tahiˊlṛi iˊyna nɪkɪˊbṛakuk tuˊumiṛa čabiˊxpak kanliˊñiṛa Kās˙iˊmalṛi",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ā = a+U+0304 | č = c+U+030C | ṛ = r+U+0323"
+    },
+    "35": {
+      "text": "man. Coming that he stood, he held it knife big, he approached He having come,"
+    },
+    "36": {
+      "text": "yonder him.",
+      "as_printed": {
+        "yonder": "the draft's t is not on the scan"
+      },
+      "second": {
+        "27": {
+          "read": "yonder",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "(11) tawaˊtɪn apliñaˊkluku kamaˊṛyam iluˊñanɪ, ɪs˙xabyixluˊni, (12) tahiˊmalṛi",
+      "native": "tawaˊtɪn apliñaˊkluku kamaˊṛyam iluˊñanɪ ɪs˙xabyixluˊni tahiˊmalṛi",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ṛ = r+U+0323"
+    },
+    "38": {
+      "text": "thus on his watching of eyelashes from its on his looking a he having"
+    },
+    "39": {
+      "text": "him interior little, come here"
+    },
+    "40": {
+      "text": "okliˊtaka čabiˊya piniˊlṛi. Umyuˊwixtuk, (13) “Cabiˊituña.” Wʻuˊne xwa",
+      "native": "okliˊtaka čabiˊya piniˊlṛi Umyuˊwixtuk Cabiˊituña Wʻuˊne xwa",
+      "doubt": {
+        "Cabiˊituña": "no caron is printed on the C; may be Čabiˊituña"
+      },
+      "as_printed": {
+        "čabiˊya": "y with a descender, not k",
+        "Cabiˊituña": "plain C with no caron above it, unlike lines 43, 46 and 48"
+      },
+      "resolved": "ʻ = U+02BB | ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C | ṛ = r+U+0323",
+      "second": {
+        "19": {
+          "read": "čabiˊya",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "74": {
+          "read": "“Cabiˊituña.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "he raised it knife his fine. He thought, “I have no knife.” Indeed here"
+    },
+    "42": {
+      "text": "by the hilt"
+    },
+    "43": {
+      "text": "kapuˊxta, umyuˊwixtuk, (14) “Čabiˊituña.” Tuhuˊs˙kata alʻoˊkluku akaˊxtuk.",
+      "native": "kapuˊxta umyuˊwixtuk Čabiˊituña Tuhuˊs˙kata alʻoˊkluku akaˊxtuk",
+      "as_printed": {
+        "akaˊxtuk": "k with an ascender, not n"
+      },
+      "resolved": "ʻ = U+02BB | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | Č = C+U+030C",
+      "second": {
+        "93": {
+          "read": "akaˊxtuk.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "44": {
+      "text": "the point came he thought, “I have no knife.” After his catching on his snatch- he jumped"
+    },
+    "45": {
+      "text": "close to him, it ing it back."
+    },
+    "46": {
+      "text": "Iˊma iˊyna akoˊmuk. (15) “Čabiˊka tahiˊxu,” pïk mɪˊtaxluk. Iˊyna akoˊmuk.",
+      "native": "Iˊma iˊyna akoˊmuk Čabiˊka tahiˊxu pïk mɪˊtaxluk Iˊyna akoˊmuk",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ï = i+U+0308 | Č = C+U+030C"
+    },
+    "47": {
+      "text": "And that one sat down. “My knife thou bring it,” said the raven. That one sat down."
+    },
+    "48": {
+      "text": "(16) “Čabiˊituña, čabiˊknakaka.” Iˊma iˊyna pïk, (17) “Nabuxlaxlakaˊmkɪn",
+      "native": "Čabiˊituña čabiˊknakaka Iˊma iˊyna pïk Nabuxlaxlakaˊmkɪn",
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ï = i+U+0308 | Č = C+U+030C | č = c+U+030C"
+    },
+    "49": {
+      "text": "“I have no knife, I will have this for And that one said, “I will pay thee"
+    },
+    "50": {
+      "text": "a knife.”"
+    },
+    "51": {
+      "text": "trikus˙aˊmɪ tamaˊxanɪ.” — “Naˊka,” (18) iˊma iˊya uˊna. “Tunṛiˊtaka, moṛoˊkuma",
+      "native": "trikus˙aˊmɪ tamaˊxanɪ Naˊka iˊma iˊya uˊna Tunṛiˊtaka moṛoˊkuma",
+      "note": "a speck under the m of trikus˙aˊmɪ, not keyed",
+      "class": "artifact",
+      "doubt": {
+        "iˊya": "may be a misprint for iˊyna; no n is printed"
+      },
+      "as_printed": {
+        "iˊya": "i, y, a; no n"
+      },
+      "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ṛ = r+U+0323",
+      "second": {
+        "60": {
+          "read": ",” (18)iˊma iˊya uˊna. “Tunṛiˊ",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "52": {
+      "text": "with game with all kinds.” — “No,” and that this “I will not give it, when my going"
+    },
+    "53": {
+      "text": "one one. out into the sea"
+    },
+    "54": {
+      "text": "¹ The grammatical construction of this phrase, as given in Nelson, remains rather obscure."
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, THE ESKIMO OF SIBERIA. 451"
+  },
+  "1": {
+   "text": "20.",
+   "as_printed": {
+    "20.": "a full stop is printed after the figures"
+   },
+   "second": {
+    "50": {
+     "read": "20.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "I will go and look for game. I shall also throw at the birds my throwing-balls.¹"
+  },
+  "3": {
+   "text": "Naˊni xwaˊña ɪs˙xapiṛlʻaˊña, kawaˊṛmɪñ iˊma miluṛmilʻaˊña, xwaˊña miluṛmilʻaˊña,",
+   "native": "Naˊni xwaˊña ɪs˙xapiṛlʻaˊña kawaˊṛmɪñ iˊma miluṛmilʻaˊña xwaˊña miluṛmilʻaˊña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ˙ = U+02D9 | ṛ = r+U+0323 | ʻ = U+02BB",
+   "as_printed": {
+    "Naˊni": "the scan shows a capital N, not m or nothing, before aˊni"
+   },
+   "second": {
+    "3": {
+     "read": "Naˊni",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "Where I shall look at it for at the birds also I shall throw, I shall throw,"
+  },
+  "5": {
+   "text": "myself,"
+  },
+  "6": {
+   "text": "añaiaˊ!",
+   "native": "añaiaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "7": {
+   "text": "ah!"
+  },
+  "8": {
+   "text": "Sung by Kaˊlʻi, an Asiatic Eskimo man, on St. Lawrence Island, May, 1901.",
+   "native": "Kaˊlʻi",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB"
+  },
+  "9": {
+   "text": "21."
+  },
+  "10": {
+   "text": "I wounded a seal which is always escaping. I could not find it. With what"
+  },
+  "11": {
+   "text": "shall I stab it? With my small whip."
+  },
+  "12": {
+   "text": "Nᴀxcaliṛluˊña kimaṛyuwumaˊmɪñ, ibʻaṛilʻuña axtuṛyuˊwumaka. Čaˊmɪ unṛiˊṛlaña,",
+   "native": "Nᴀxcaliṛluˊña kimaṛyuwumaˊmɪñ ibʻaṛilʻuña axtuṛyuˊwumaka Čaˊmɪ unṛiˊṛlaña",
+   "resolved": "ᴀ = U+1D00 | ṛ = r+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ʻ = U+02BB | Č = C+U+030C",
+   "as_printed": {
+    "Čaˊmɪ": "the scan ends it in small capital i, with serif bars and no dot, not a"
+   },
+   "second": {
+    "81": {
+     "read": "Čaˊmɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "On my procuring with one always running on my seeking I have not been able With what shall I stab,"
+  },
+  "14": {
+   "text": "a seal for myself off, (to find) it."
+  },
+  "15": {
+   "text": "kakcawuxaˊṛmɪ unṛiˊṛlana.",
+   "native": "kakcawuxaˊṛmɪ unṛiˊṛlana",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323 | ɪ = U+026A",
+   "doubt": {
+    "unṛiˊṛlana": "unṛiˊṛlaña"
+   },
+   "second": {
+    "76": {
+     "read": "unṛiˊṛlana.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "with a whip small I shall stab."
+  },
+  "17": {
+   "text": "Sung by Čiˊmpak, an Asiatic Eskimo man, on St. Lawrence Island, May, 1901.",
+   "native": "Čiˊmpak",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA"
+  },
+  "18": {
+   "text": "22 (a)."
+  },
+  "19": {
+   "text": "I am singing here at the trading-dance. O young man! this one makes me"
+  },
+  "20": {
+   "text": "perform the trading-dance in the outer tent. Let him himself also dance."
+  },
+  "21": {
+   "text": "Xwaˊña atuṛnayaˊxtuña maˊni maṛlaˊṛni. Nukaˊlpiyai, maṛlaṛiyarliˊña čaˊmani.",
+   "native": "Xwaˊña atuṛnayaˊxtuña maˊni maṛlaˊṛni Nukaˊlpiyai maṛlaṛiyarliˊña čaˊmani",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ṛ = r+U+0323 | č = c+U+030C"
+  },
+  "22": {
+   "text": "I sang one time here at the trading- O young man! he makes me perform there (in the"
+  },
+  "23": {
+   "text": "dance. the trading-dance outer tent)."
+  },
+  "24": {
+   "text": "Iˊma aṛoˊlalʻi uˊna.",
+   "native": "Iˊma aṛoˊlalʻi uˊna",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323 | ʻ = U+02BB"
+  },
+  "25": {
+   "text": "Also let him this"
+  },
+  "26": {
+   "text": "move around one."
+  },
+  "27": {
+   "text": "22 (b)."
+  },
+  "28": {
+   "text": "What shall I ask for? I will ask for a walrus-hide, for a new one, for a"
+  },
+  "29": {
+   "text": "large one without patches."
+  },
+  "30": {
+   "text": "Čaˊmɪ tuñxčïˊṛlaña? Tɪˊnpɪxaṛnɪ iˊma, nutaṛaˊṛnɪ iˊma, lʻkukaṛnilñuˊwnɪ añilṛiˊṛnɪ.",
+   "native": "Čaˊmɪ tuñxčïˊṛlaña Tɪˊnpɪxaṛnɪ iˊma nutaṛaˊṛnɪ iˊma lʻkukaṛnilñuˊwnɪ añilṛiˊṛnɪ",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | č = c+U+030C | ï = i+U+0308 | ṛ = r+U+0323 | ʻ = U+02BB"
+  },
+  "31": {
+   "text": "About shall I ask? About walrus- there, about a fresh there, about one without about a"
+  },
+  "32": {
+   "text": "what hide one patches large one."
+  },
+  "33": {
+   "text": "22 (a, b) Sung by Kuˊpuña, an Asiatic Eskimo woman, on St. Lawrence",
+   "native": "Kuˊpuña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "34": {
+   "text": "Island, May, 1901."
+  },
+  "35": {
+   "text": "¹ Compare Vol. VII of this series, p. 145."
+  },
+  "36": {
+   "text": "57—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+  }
+ }
+}

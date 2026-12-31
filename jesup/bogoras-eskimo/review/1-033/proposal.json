@@ -1,0 +1,211 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, THE ESKIMO OF SIBERIA. 439"
+  },
+  "1": {
+   "text": "2 (b)."
+  },
+  "2": {
+   "text": "Where is it, this song? I was not able to use it. But I will begin it again."
+  },
+  "3": {
+   "text": "Well, now I shall sing it. Enough, I cease to sing. My singing has"
+  },
+  "4": {
+   "text": "spoiled itself.¹ So I became poor of song."
+  },
+  "5": {
+   "text": "O man! I sing shaman songs which are destined to give protection from"
+  },
+  "6": {
+   "text": "evil spirits to your living-place. Enough, I cease to sing."
+  },
+  "7": {
+   "text": "Taˊwa-lʻo, maˊtɪn, natuñaˊwa-lʻo, taˊkna atuˊnɪṛmɪ axtoˊṛaka. Alʻaˊmɪ ᴜˊbṛanɪ",
+   "native": "Taˊwa-lʻo maˊtɪn natuñaˊwa-lʻo taˊkna atuˊnɪṛmɪ axtoˊṛaka Alʻaˊmɪ ᴜˊbṛanɪ",
+   "as_typed": "{?Ta'wa-la_1o}, {?ma'ti_n}, {?natun~a'wa-la_1o}, {?ta'kna} {?atu'ni_r.mi_} {?axto'r.aka}. {?Ala_1a'mi_} {?u_'br.ani_}",
+   "resolved": "ɪ = U+026A | ʻ = U+02BB | ˊ = U+02CA | ñ = n+U+0303 | ṛ = r+U+0323 | ᴜ = U+1D1C",
+   "as_printed": {
+    "taˊkna": "scan shows ta, acute mark, k with its tall stem, na"
+   },
+   "second": {
+    "48": {
+     "read": "taˊkna",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "However, now, where is it then, this one to use I could not it. Again from the"
+  },
+  "9": {
+   "text": "beginning"
+  },
+  "10": {
+   "text": "apaˊlʻa atuˊṛnakaka.² Kaiuṛaˊm, apalʻiˊṛnakaka. ɪntaˊṛam, taˊkuña ilaˊṛanɪṛmi,",
+   "native": "apaˊlʻa atuˊṛnakaka Kaiuṛaˊm apalʻiˊṛnakaka ɪntaˊṛam taˊkuña ilaˊṛanɪṛmi",
+   "note": "speck above the n of the last word, not type",
+   "class": "artifact",
+   "as_typed": "{?apa'la_1a} {?atu'r.nakaka}.² {?Kaiur.a'm}, {?apala_1i'r.nakaka}. {?i_nta'r.am}, {?ta'kun~a} {?ila'r.ani_r.mi},",
+   "resolved": "ɪ = U+026A | ʻ = U+02BB | ˊ = U+02CA | ñ = n+U+0303 | ṛ = r+U+0323"
+  },
+  "11": {
+   "text": "word its I will use it. Well, now I shall tell it. Enough, I cease to sing,"
+  },
+  "12": {
+   "text": "ilaxluxtaˊña. Akluyaṛutuˊña ilaṛaˊtmɪ.",
+   "native": "ilaxluxtaˊña Akluyaṛutuˊña ilaṛaˊtmɪ",
+   "as_typed": "{?ilaxluxta'n~a}. {?Akluyar.utu'n~a} {?ilar.a'tmi_}.",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ṛ = r+U+0323"
+  },
+  "13": {
+   "text": "I have bad singing. I became poor of song."
+  },
+  "14": {
+   "text": "Taṛuˊmi ɪyuˊk, ilaṛaṛnakuˊña kɪyaṛibiˊxpinun maxkatus˙iˊxkamɪ. ɪntaˊṛamɪñ,",
+   "native": "Taṛuˊmi ɪyuˊk ilaṛaṛnakuˊña kɪyaṛibiˊxpinun maxkatus˙iˊxkamɪ ɪntaˊṛamɪñ",
+   "note": "small speck under the m of the first word, not type",
+   "class": "artifact",
+   "as_typed": "{?Tar.u'mi} {?i_yu'k}, {?ilar.ar.naku'n~a} {?ki_yar.ibi'xpinun} {?maxkatus*i'xkami_}. {?i_nta'r.ami_n~},",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ṛ = r+U+0323",
+   "as_printed": {
+    "kɪyaṛibiˊxpinun": "first vowel has a bar at head and foot and no dot, unlike the dotted i later in the word"
+   },
+   "second": {
+    "49": {
+     "read": "kɪyaṛibiˊxpinun",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "O man, man! I sing shaman to thy living-place with bolts (protecting Enough,"
+  },
+  "16": {
+   "text": "songs against toˊṛnaṛaks).",
+   "native": "toˊṛnaṛaks",
+   "as_typed": "songs against {?to'r.nar.aks}).",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323"
+  },
+  "17": {
+   "text": "taˊkuña ñam ilaṛaˊnɪṛmɪ.",
+   "native": "taˊkuña ñam ilaṛaˊnɪṛmɪ",
+   "as_typed": "{?ta'kun~a} {?n~am} {?ilar.a'ni_r.mi_}.",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ṛ = r+U+0323"
+  },
+  "18": {
+   "text": "I cease to sing."
+  },
+  "19": {
+   "text": "2 (c)."
+  },
+  "20": {
+   "text": "Oh, it is strange! This man all the time induces us to be his teachers in"
+  },
+  "21": {
+   "text": "singing, so that we grew poor in songs. I have no more new songs."
+  },
+  "22": {
+   "text": "My heart yearns only there to the village of Kakmaˊlik, to the woman who",
+   "native": "Kakmaˊlik",
+   "as_typed": "My heart yearns only there to the village of {?Kakma'lik}, to the woman who",
+   "resolved": "ˊ = U+02CA"
+  },
+  "23": {
+   "text": "sings well, who dances well. My cousin showed me, he informed me of"
+  },
+  "24": {
+   "text": "this woman of his. My cousin showed me, informed me, told me of it:"
+  },
+  "25": {
+   "text": "These women ask much; they speak too much. And when one turns"
+  },
+  "26": {
+   "text": "away, they say to another man, “Come here, come here!”"
+  },
+  "27": {
+   "text": "Why, Kaˊlmik here sang quite well, and she was not married. Oh, we two",
+   "native": "Kaˊlmik",
+   "as_typed": "Why, {?Ka'lmik} here sang quite well, and she was not married. Oh, we two",
+   "resolved": "ˊ = U+02CA"
+  },
+  "28": {
+   "text": "shall have a singing-match! But I cannot surpass you. Oh, there, I cease!"
+  },
+  "29": {
+   "text": "I lost my voice.³ Oh, it is strange! This idle man!⁴ God damn! Son"
+  },
+  "30": {
+   "text": "of a bitch!"
+  },
+  "31": {
+   "text": "Nalʻiraxaˊlik, yuˊum oˊom lilʻawaṛakiˊn˙kut apixtiṛus˙kalʻuˊta, kanveˊt akluyaṛuˊ-",
+   "native": "Nalʻiraxaˊlik yuˊum oˊom lilʻawaṛakiˊn˙kut apixtiṛus˙kalʻuˊta kanveˊt akluyaṛuˊ-",
+   "doubt": {
+    "lilʻawaṛakiˊn˙kut": "the mark after the second i has a small tail to the right, a blemish or another mark"
+   },
+   "as_typed": "{?Nala_1iraxa'lik}, {?yu'um} {?o'om} {?lila_1awar.aki'n*kut} {?apixtir.us*kala_1u'ta}, {?kanve't} {?akluyar.u'}-",
+   "resolved": "ʻ = U+02BB | ˊ = U+02CA | ˙ = U+02D9 | ṛ = r+U+0323",
+   "second": {
+    "42": {
+     "read": "oˊom lilʻawaṛakiˊn˙kut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "O strange one! by man by this we are sent all the to be the teachers for him, so that we grew"
+  },
+  "33": {
+   "text": "one time"
+  },
+  "34": {
+   "text": "tukut ilaṛaˊtmɪ, maˊtɪn akluˊṛnaṛma pïˊnakuña.",
+   "native": "tukut ilaṛaˊtmɪ maˊtɪn akluˊṛnaṛma pïˊnakuña",
+   "as_typed": "tukut {?ilar.a'tmi_}, {?ma'ti_n} {?aklu'r.nar.ma} {?pi:'nakun~a}.",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ï = i+U+0308 | ṛ = r+U+0323"
+  },
+  "35": {
+   "text": "poor of song, now in my being poor I am."
+  },
+  "36": {
+   "text": "¹ The singing person was hoarse at that time."
+  },
+  "37": {
+   "text": "² Atuˊṛnakaka (“I use it”), atuˊṛnakuña (“I use” [intran.]), and all derivatives, are used; in the same way,",
+   "native": "Atuˊṛnakaka atuˊṛnakuña",
+   "meaning": {
+    "Atuˊṛnakaka": "I use it",
+    "atuˊṛnakuña": "I use"
+   },
+   "as_typed": "² {?Atu'r.nakaka} (“I use it”), {?atu'r.nakun~a} (“I use” [intran.]), and all derivatives, are used; in the same way,",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ṛ = r+U+0323"
+  },
+  "38": {
+   "text": "“I sing it,” “I sing” (compare 2 a). This refers, however, to usual singing. Ilaˊṛnakuña (“I sing”) refers mostly",
+   "native": "Ilaˊṛnakuña",
+   "meaning": {
+    "Ilaˊṛnakuña": "I sing"
+   },
+   "as_typed": "“I sing it,” “I sing” (compare 2 a). This refers, however, to usual singing. {?Ila'r.nakun~a} (“I sing”) refers mostly",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ṛ = r+U+0323"
+  },
+  "39": {
+   "text": "to shamanistic singing."
+  },
+  "40": {
+   "text": "³ Literally, iˊṛlak (“throat”). ⁴ That is, the writer of these lines.",
+   "native": "iˊṛlak",
+   "meaning": {
+    "iˊṛlak": "throat"
+   },
+   "as_typed": "³ Literally, {?i'r.lak} (“throat”). ⁴ That is, the writer of these lines.",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323"
+  }
+ }
+}

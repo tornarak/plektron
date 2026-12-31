@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>eskimo-1-007.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/eskimo-1-007.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-rows">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>rows joined, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: rule; step: harness lines predict; label: rows joined; version: 1; in.lines_found: 12; in.words_missed: 0; in.lines_joined: 5</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
+                <TextBlock ID="text_1-007" HPOS="323" VPOS="1196" WIDTH="1758" HEIGHT="392"><TextLine ID="mz_1-007_l1" HPOS="1036" VPOS="1196" WIDTH="323" HEIGHT="55" BASELINE="1036 1239 1359 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1036 1216 1036 1239 1036 1251 1357 1251 1359 1235 1353 1196 1043 1196 1036 1216"/>
+                        </Shape>
+                        <String CONTENT="CONTENTS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l2" HPOS="1997" VPOS="1361" WIDTH="84" HEIGHT="43" BASELINE="1999 1388 2081 1384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2036 1363 2017 1366 1997 1372 1999 1388 1999 1404 2081 1404 2081 1384 2076 1361 2036 1361 2036 1363"/>
+                        </Shape>
+                        <String CONTENT="PAGE"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l3" HPOS="358" VPOS="1394" WIDTH="1732" HEIGHT="57" BASELINE="358 1435 2090 1435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="358 1394 2090 1394 2090 1451 358 1451"/>
+                        </Shape>
+                        <String CONTENT="I. CHUKCHEE MYTHOLOGY. BY WALDEMAR BOGORAS 1"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l4" HPOS="336" VPOS="1458" WIDTH="1730" HEIGHT="63" BASELINE="338 1500 1686 1496 1701 1496 1737 1498 1813 1498 1831 1498 1915 1498 2066 1500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1684 1481 1682 1468 1012 1458 1010 1458 1008 1458 987 1470 336 1470 338 1500 338 1509 1008 1519 1010 1519 1159 1509 1668 1517 1670 1517 1672 1517 1674 1517 1686 1507 1686 1496 1685 1487 1701 1487 1701 1496 1700 1509 1705 1515 1705 1517 1707 1517 1709 1517 1711 1517 1713 1517 1735 1507 1737 1498 1736 1487 1813 1489 1813 1498 1813 1515 1831 1513 1831 1498 1831 1489 1915 1488 1915 1498 1913 1513 1950 1507 1966 1519 1968 1519 1970 1519 1972 1519 1974 1519 2007 1507 2060 1521 2066 1500 2064 1466 1915 1470 1915 1482 1831 1483 1831 1474 1813 1474 1813 1483 1736 1481 1735 1472 1701 1470 1701 1481 1684 1481"/>
+                        </Shape>
+                        <String CONTENT="II. MYTHOLOGY OF THE THOMPSON INDIANS. BY JAMES TEIT 199"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-007_l5" HPOS="323" VPOS="1525" WIDTH="1749" HEIGHT="63" BASELINE="325 1566 1531 1564 1558 1566 1572 1564 1997 1568 2072 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 1548 1527 1537 904 1525 902 1525 851 1535 730 1525 728 1525 726 1525 724 1525 724 1527 714 1537 650 1537 522 1525 520 1525 519 1525 517 1525 505 1535 432 1525 430 1525 428 1525 389 1535 332 1525 330 1525 329 1525 327 1525 327 1527 325 1527 323 1527 325 1566 325 1580 1531 1574 1531 1564 1530 1554 1556 1554 1558 1566 1560 1580 1570 1582 1572 1564 1569 1555 1996 1555 1997 1568 1997 1580 2072 1588 2072 1564 2066 1533 1995 1541 1996 1549 1567 1549 1564 1539 1553 1539 1555 1548 1529 1548"/>
+                        </Shape>
+                        <String CONTENT="III. THE ESKIMO OF SIBERIA. BY WALDEMAR BOGORAS 417"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

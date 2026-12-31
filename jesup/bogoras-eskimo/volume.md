@@ -64,13 +64,27 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   is where it was. It is close to right in the English and most of the Eskimo. It cannot write
   `ʻ` or `ᴜ`, writes `ï` as `i`, and drops dots under `ṛ`.
 - **Reading**: a trial by a cheaper model on five pages was thrown away (`docs/decisions.md`, "It
-  cannot see a letter the recognizer does not know"). Claude reads this book, by `page-reader`;
-  no page is read yet. `config/reading.md` has the editor's rulings for readers, and
-  `config/places.json` what the drafts get wrong. After the reading: list the words with two
-  stress marks, and the long ones with none (the editor).
+  cannot see a letter the recognizer does not know"). Claude reads this book, by `page-reader`.
+  `config/reading.md` has the editor's rulings for readers, and `config/places.json` what the
+  drafts get wrong.
+- **All 39 pages read**, 2026-12-31, by Sonnet, five unlike ones first. On their 38 native lines (273
+  words) the first four glossed pages agree in every word with another Claude session's own reading.
+  Opened beside the scan: 1-007 and 1-014 whole, the lines of 1-031, 1-034 and 1-047, the native
+  lines of 1-033, 1-038 and 1-050, and single lines of sixteen more. What came of it:
+  - `accept` refused a page whose review had dropped a line, and `check` took a song's number,
+    `1 (a).`, for a footnote's. Both put right.
+  - 1-007's first row was boxed short of its page number.
+  - Words with two stress marks (6) and long ones with none (6), looked at on the scan: all are
+    printed so but `aiaˊbikunakiˊ` (1-043), whose first mark was a fleck (the editor).
+  - The breve stands on small capitals, `ᴜ̆`, `ᴀ̆` (1-048) and `ɪ̆` (1-042): allowed by the editor for
+    this book (`config/keying.json`).
+  - The editor answered 20 questions. Of seven misprints readers reported, three were misreadings of a
+    worn or specked letter (`tho`, `tke`, `Uppeṛ`). A blind reader twice read the word beside the
+    one asked about, which looks like a difference and is none.
 
 ## Waiting on the editor
 
+- What readers doubted or read two ways: `reading doubts --all`.
 - The bibliography in `tei/corpus-header.xml` is a model's reading of 1-005, 1-009 and 1-011.
 - What to call two languages the book names: "the so-called language of the to'rnaraks" (the
   spirits; note on 1-031), and Labrador Eskimo (one word, note on 1-047). Asked when the words
