@@ -18,6 +18,8 @@ With `--root <text>` on each:
 
     uv run harness leaf queue --all             gives each leaf the pictures its PDF places,
                                                 writes the queue, prints THE prompt
+                                                (a page with no picture placed and no mark
+                                                taller than type is left out: nobody need read it)
     …spawn ceil(n/8) leaf-reader agents with that prompt, unedited and identical,
       staggering the first launch about ten seconds…
     uv run harness leaf reconcile PP-NNN ...    what came back
@@ -31,6 +33,11 @@ With `--root <text>` on each:
 
 Nothing waits for the second readers but the leaves they were sent: go on to `lines predict`,
 `zones predict` and `/review-zones`.
+
+**Look over the leaves nobody was sent**, `leaf sheet --all`: a cover, a list or a blank among
+them goes to a reader by name (`leaf queue PP-NNN ...`) or to the editor, and so does a picture made of
+small marks, a star chart or a family tree, which the rule cannot see. The book's own list of
+illustrations is the other check: every figure in it has a caption on some leaf that was read.
 
 **Then bring the editor what is left**, together and with your own reading of each:
 

@@ -418,6 +418,7 @@ What is on each leaf, before anything is read: its kind, its pictures and its ca
 **Writes** `mz/fig/`, `review/_leaf_queue.txt`, and clears `review/_leaf_claims/`. Prompt to stdout, everything operational to stderr.
 **Exit** 0 with a prompt; 1 when a named leaf is refused, or `--all` leaves nothing.
 **Note** refuses a leaf the editor has saved, one with no raster, and one already holding a verdict against the boxes `mz/fig/` holds now. Under `--all` a refused leaf is left out and listed.
+**Note** `--all` also leaves out, and counts, the leaves with no picture placed by the PDF and no mark taller than type (kept in `mz/fig/`): they wait for no reader. Two pictures made of small marks passed it in 1,076 leaves of two books, and it says nothing of a cover or a list, so look the sheets over and name what should be read.
 ```
 --all        every leaf a human has neither boxed nor ruled blank, a cover or apparatus
 --note TEXT  a sentence appended to every page block in this batch
@@ -535,7 +536,7 @@ What is on each leaf, before anything is read: its kind, its pictures and its ca
 ```
 
 ### leaf edit [REF ...]
-**Does** every leaf by hand, in the browser, with no agent needed before it. The book opens as a contact sheet: the arrows move from leaf to leaf, a letter chooses a type, and Enter marks the leaf as that type and moves to the next. With shift the arrows pick a run, space picks one leaf, and Enter on a picked leaf marks all of them; by mouse, click leaves (shift-click for a run) and then the type. `o`, or a double click, opens a leaf. It opens on its reader's boxes and captions, or on the pictures its PDF sets where nobody has read it; draw and move boxes, turn a picture, type what a caption says, a printed line to a line.
+**Does** every leaf by hand, in the browser, with no agent needed before it. The book opens as a contact sheet: the arrows move from leaf to leaf, a letter chooses a type, and Enter marks the leaf as that type and moves to the next. With shift the arrows pick a run, space picks one leaf, and Enter on a picked leaf marks all of them; by mouse, click leaves (shift-click for a run) and then the type. A mark that no reader of the leaf agrees with stops, says what the reader called it, and marks nothing in the run until you say so. `o`, or a double click, opens a leaf. It opens on its reader's boxes and captions, or on the pictures its PDF sets where nobody has read it; draw and move boxes, turn a picture, type what a caption says, a printed line to a line.
 **Reads** `scans/`, `gt/fig/`, `llm/fig/`, `review/PP-NNN/`, `data/pdf_images.json`, `config/zones.json`.
 **Writes** on save, with no `--commit`: a kind as `leaf answer --kind` does, a page number as `--folio` does; a changed box or caption as `leaf answer --item` does, the rest of the leaf staying the reader's. **This leaf is done** makes the whole leaf the editor's: `gt/fig/`, or `gt/fig/_none.lst` where it has no picture, and its kind. A reason typed at a finding goes to `gt/fig/_rule_exempt.json`.
 **Exit** 1 when the book has no scans; otherwise 0, on ctrl-c.

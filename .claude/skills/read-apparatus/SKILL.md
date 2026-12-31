@@ -37,6 +37,8 @@ With `--root <text>` on each, for each list the book has (`contents`, `illustrat
     …send each prompt, unedited, to one apparatus-reader, the first alone and every other
       about ten seconds after it, all the book's lists together…
     uv run harness apparatus reconcile LIST          brings both home, once both are sound
+                                                     (and removes their copies: run it only when both
+                                                     agents have reported, or one still at work loses its own)
     uv run harness apparatus check LIST              the gate; its warnings are worth reading
     uv run harness apparatus doubts LIST             what the editor is asked
     uv run harness apparatus accept LIST --commit    into its store, a model's; an open question

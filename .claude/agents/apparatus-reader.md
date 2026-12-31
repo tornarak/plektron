@@ -30,7 +30,7 @@ top, y down the left). It reaches you scaled down, so use it only to see how the
     uv run harness leaf look PP-NNN X0,Y0,X1,Y1 --root ROOT
 
 prints the path of the crop, which is the same file every time: **make one crop, read it, then make
-the next**, never two at once. About 1200 by 500 pixels shows eight to ten lines well. Go down the
+the next**, never two at once. Your prompt says how large a crop shows eight to ten lines. Go down the
 leaf crop by crop with a little overlap, so no line falls between two.
 
 ## Type what is printed

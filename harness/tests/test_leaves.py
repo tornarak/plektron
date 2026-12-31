@@ -297,6 +297,46 @@ def test_zones_wait_for_the_leaf_and_for_no_question(root):
     assert L.unready(REF, root) == ""
 
 
+def _type(root, *marks, size=(800, 1000)):
+    """A bitonal leaf with these marks on it."""
+    im = Image.new("1", size, 1)
+    for m in marks:
+        im.paste(0, m)
+    im.save(scan_for(REF, root))
+
+
+LETTERS = [(100 + 30 * i, 300, 118 + 30 * i, 330) for i in range(15)]
+
+
+def test_a_leaf_with_no_picture_waits_for_nobody(root):
+    """The PDF sets no picture and no mark is taller than type."""
+    _photos(root)
+    _type(root, *LETTERS)
+    assert L.find_plain([REF], root) == [REF] and L.unready(REF, root) == ""
+
+
+def test_a_leaf_that_may_hold_a_picture_waits_for_a_reader(root):
+    _photos(root)
+    _type(root, *LETTERS, (300, 500, 420, 700))             # a drawing in the type layer
+    assert L.find_plain([REF], root) == []
+    _type(root, *LETTERS, (0, 500, 420, 700))               # and one run off the paper
+    assert L.find_plain([REF], root) == []
+    _type(root, *LETTERS)
+    _photos(root, PIC)                                      # the PDF places one
+    assert L.find_plain([REF], root) == []
+    (root / "data/pdf_images.json").write_text("{}")        # nothing says what the PDF holds
+    assert L.find_plain([REF], root) == []
+    assert "nobody has looked" in L.unready(REF, root)
+
+
+def test_a_leaf_that_was_read_waits_for_its_reading_all_the_same(root):
+    _photos(root)
+    _type(root, *LETTERS)
+    L.find_plain([REF], root)
+    _verdict(root)
+    assert "not accepted" in L.unready(REF, root)
+
+
 def test_accepting_says_which_lines_were_read_off_the_old_picture(root):
     _mz_page(root, REF)
     _verdict(root)
@@ -360,6 +400,26 @@ def test_the_grid_and_a_look_at_it(root):
     assert Image.open(L.look(REF, [100, 100, 300, 250], root)).size == (200, 150)
     with pytest.raises(ValueError, match="not on the"):
         L.look(REF, [900, 100, 950, 250], root)
+
+
+def test_the_ruler_is_drawn_under_the_ink(root):
+    """A line across a digit hid whether it was a 3 or an 8."""
+    src = scan_for(REF, root)
+    Image.new("1", Image.open(src).size, 0).save(src)
+    with Image.open(L.write_grid(REF, root)) as im:
+        assert im.getpixel((200, 500)) == (0, 0, 0)
+
+
+def test_the_rulers_numbers_grow_with_the_resolution(root, monkeypatch):
+    """The reader sees the leaf scaled to one size, so a number drawn the same height on a
+    600-dpi leaf comes out half as high."""
+    from PIL import ImageFont
+    real, sizes = ImageFont.truetype, []
+    monkeypatch.setattr(ImageFont, "truetype", lambda f, n: sizes.append(n) or real(f, n))
+    for dpi in (300, 600):
+        monkeypatch.setattr("harness.layout.dpi", lambda _, d=dpi: d)
+        L.write_grid(REF, root)
+    assert sizes == [34, 68]
 
 
 @pytest.mark.parametrize("said,keyed", [

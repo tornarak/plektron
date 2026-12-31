@@ -26,7 +26,7 @@ from . import folios
 from . import twice as T
 from .atomic import write_atomic
 from .langs import is_known
-from .layout import repo_root, workspace_root
+from .layout import px, repo_root, workspace_root
 from .paths import review_dir, scan_for
 from .refs import norm_ref
 from .three_way import merge
@@ -102,10 +102,12 @@ def lay(name: str, refs: list[str], root: Path = Path(".")) -> list[Path]:
 
 
 def prompts(name: str, refs: list[str], root: Path = Path(".")) -> list[str]:
-    """What each reader is sent: the same words but for whose copy it is."""
+    """What each reader is sent: the same words but for whose copy it is. The crop is in it
+    because it is the one size of the contract's that a book's resolution changes."""
     from .dispatch import template
     said = template(repo_root(), MARKERS, DOC)
-    return [said.format(root=c, list=name, leaves=" ".join(map(norm_ref, refs)))
+    crop = f"{px(root, 1200)} by {px(root, 500)}"
+    return [said.format(root=c, list=name, leaves=" ".join(map(norm_ref, refs)), crop=crop)
             for c in copies(name, root)]
 
 

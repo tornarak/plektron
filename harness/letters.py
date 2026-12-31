@@ -87,8 +87,9 @@ def turned_down(root: Path = Path(".")) -> dict[str, str]:
         said = have.get(str(i + 1) if i is not None else f"+{j + 1}", {})
         took = said.get("codepoints") or read[0]
         for codes in read:
-            if len(codes) == len(took) == 1 and codes != took and not said.get("gone"):
-                out[chars(codes)] = chars(took)
+            if len(codes) == len(took) and not said.get("gone"):    # a letter, and its marks
+                out |= {chars([c]): chars([to]) for c, to in zip(codes, took, strict=True)
+                        if c != to}
     return out
 
 
@@ -130,8 +131,10 @@ def notation(rows: list[dict], root: Path = Path("."),
                     because=because)
     own = {c for e in rows for c in chars(e["codepoints"])}
     for c, to in (instead or {}).items():
-        # One that is a letter of the notation, here or in every book, is never a slip.
-        if c.isascii() or c in own or c in ws.inventory or ws.tier1_traps.get(c) == to:
+        # One that is a letter of the notation, here or in every book, is never a slip. Nor does
+        # a plain character ruled in its place say what it is in a word: the workspace does.
+        if (c.isascii() or to.isascii() or c in own or c in ws.inventory
+                or ws.tier1_traps.get(c) == to):
             continue
         because = f"read by one reader for {to}, which the editor ruled"
         put("tier1_traps", c, value=to, because=because)

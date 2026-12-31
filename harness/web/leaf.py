@@ -44,15 +44,19 @@ def _ref(request: Request, raw: str) -> str:
 @router.get("/")
 def sheet(request: Request):
     return templates.TemplateResponse(request, "leaf/sheet.html", {
-        "rows": ui.standing(_queue(request), _root(request)), "base": base_of(request, "leaf"), "kinds": KINDS})
+        "rows": ui.standing(_queue(request), _root(request)), "base": base_of(request, "leaf"),
+        "kinds": KINDS})
+
+
+def _asked(refs: list[str], root: Path) -> dict[str, int]:
+    return {r: len(q) for r in refs if (q := L.asked(r, root))}
 
 
 @router.get("/asked")
 @fetched
 def asked(request: Request):
     """How many questions each leaf still has, apart from the sheet, which opens at once."""
-    root = _root(request)
-    return {r: len(q) for r in _queue(request) if (q := L.asked(r, root))}
+    return _asked(_queue(request), _root(request))
 
 
 @router.get("/thumb/{ref}.png")
@@ -107,6 +111,9 @@ def kinds(request: Request, body: Kinds):
     root, refs = _root(request), [_ref(request, r) for r in body.refs]
     if body.kind not in L.KINDS:
         raise HTTPException(400, f"{body.kind!r} is no kind of leaf")
+    if not body.sure and (said := L.contradicted(refs, body.kind, root)):
+        return {"ask": f"{said}. Mark {'it' if len(refs) == 1 else f'all {len(refs)}'} "
+                       f"{body.kind} all the same? Nothing is marked yet."}
     lost = [r for r in L.answer_kind(refs, body.kind, root) if r["dropped"]]
     if lost and not body.sure:
         return {"ask": f"{', '.join(r['ref'] for r in lost)}: {sum(r['dropped'] for r in lost)} "
@@ -114,7 +121,7 @@ def kinds(request: Request, body: Kinds):
                        "and clear the zones?"}
     L.answer_kind(refs, body.kind, root, commit=True)
     print(f"{body.kind}: {' '.join(refs)}")
-    return {"rows": ui.standing(refs, root)}
+    return {"rows": ui.standing(refs, root), "asked": _asked(refs, root)}
 
 
 class Box(BaseModel):

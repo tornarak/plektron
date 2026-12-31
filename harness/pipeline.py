@@ -86,12 +86,16 @@ EDITORS = {s: f"{s} (editor)" for s in ("zones edit",)}
 def _next(ref: str, root: Path, row: dict, has: dict) -> str:
     """The first step this page's files do not show done; `""` where it is finished."""
     from .figures import accepted, saved
+    from .leaves import plain
     if not row["scan"]:
         return "scans extract"
     if row["built"] == "current":
         return ""
     if row["zones"] in ("", "mz") and not (saved(ref, root) or accepted(ref, root)):
-        return "leaf accept" if leaf_path(ref, root).exists() else "leaf queue"
+        if leaf_path(ref, root).exists():
+            return "leaf accept"
+        if ref not in plain(root):
+            return "leaf queue"
     if not has["ocr-mz"] and row["ocr"] not in ("gt", "llm"):
         return "lines predict"
     if row["zones"] == "":

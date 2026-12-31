@@ -23,11 +23,13 @@ import hashlib
 import json
 import re
 import unicodedata
+from functools import partial
 from pathlib import Path
 
 from . import figures as F
 from . import folios, provenance
 from . import zones as zmod
+from .atomic import write_atomic
 from .layout import px, stem_for
 from .paths import all_refs, all_scans, leaf_path, review_dir, scan_for
 from .readings import LLM_FIGS
@@ -69,17 +71,19 @@ def boxes_sha(ref: str, root: Path = Path(".")) -> str:
 
 
 def write_grid(ref: str, root: Path = Path(".")) -> Path:
-    """The leaf as the reader sees it: a ruler every 200 px, the machine's boxes in red."""
-    from PIL import Image, ImageDraw, ImageFont
+    """The leaf as the reader sees it: a ruler every 200 px, the machine's boxes in red. Its
+    numbers grow with the resolution, since the reader sees every leaf scaled to one size."""
+    from PIL import Image, ImageChops, ImageDraw, ImageFont
 
     from .lines import NUMBER_FONT_PATH
     ref = norm_ref(ref)
     src = scan_for(ref, root)
     with Image.open(src) as im:
         img = im.convert("RGB")
-    d = ImageDraw.Draw(img)
+    ruler = Image.new("RGB", img.size, "white")
+    d = ImageDraw.Draw(ruler)
     try:
-        font = ImageFont.truetype(NUMBER_FONT_PATH, 34)
+        font = ImageFont.truetype(NUMBER_FONT_PATH, px(root, 34))
     except OSError:
         font = ImageFont.load_default()
     w, h = img.size
@@ -88,9 +92,11 @@ def write_grid(ref: str, root: Path = Path(".")) -> Path:
         d.text((x + 4, 2), str(x), fill=(20, 100, 160), font=font)
     for y in range(200, h, 200):
         d.line([(0, y), (w, y)], fill=(168, 200, 226))
-        d.text((4, y - 40), str(y), fill=(20, 100, 160), font=font)
+        d.text((4, y - px(root, 40)), str(y), fill=(20, 100, 160), font=font)
+    img = ImageChops.darker(img, ruler)         # under the ink, so no line hides a stroke
+    d = ImageDraw.Draw(img)
     for i, b in enumerate(machine_boxes(ref, root), 1):
-        d.rectangle([b["x0"], b["y0"], b["x1"], b["y1"]], outline=(220, 0, 0), width=5)
+        d.rectangle([b["x0"], b["y0"], b["x1"], b["y1"]], outline=(220, 0, 0), width=px(root, 5))
         d.text((b["x0"] + 12, b["y0"] + 8), f"P{i}", fill=(220, 0, 0), font=font)
     out = review_dir(ref, root) / "grid.png"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -333,6 +339,62 @@ def no_ink(ref: str, root: Path = Path(".")) -> bool:
                    for i, (y, x) in enumerate(ndimage.find_objects(marks)))
 
 
+#: The leaves a rule finds no picture on, `{by, refs}`.
+PLAIN = Path(F.MZFIGDIR) / "_plain.json"
+#: Taller than any type, in px at 300 dpi: 0.3 inch. So are a table's lines, a brace, a scratch on
+#: the paper and a blot that joins two lines of type, and those leaves go to a reader for nothing.
+TALL = 90
+
+
+def tall_mark(ref: str, root: Path = Path(".")) -> bool:
+    """Is there a connected mark on the scan taller than type, or no telling? The scanner's own
+    marks in the margin (`EDGE`) are no picture; one that reaches in from it may be."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+
+    from .layout import dpi
+    with Image.open(scan_for(norm_ref(ref), root)) as im:
+        if im.mode != "1":
+            return True
+        dark = ~np.asarray(im)
+    k = max(1, dpi(root) // 150)                    # any ink in the square: no stroke is lost
+    h, w = (n // k * k for n in dark.shape)
+    dark = dark[:h, :w].reshape(h // k, k, w // k, k).any((1, 3))
+    h, w = dark.shape
+    m, marks = int(EDGE * min(h, w)), ndimage.label(dark, structure=np.ones((3, 3)))[0]
+    return any((y.stop - y.start) * k > px(root, TALL)
+               and y.stop > m and x.stop > m and y.start < h - m and x.start < w - m
+               for y, x in ndimage.find_objects(marks))
+
+
+def plain(root: Path = Path(".")) -> set[str]:
+    p = Path(root) / PLAIN
+    return set(json.loads(p.read_text(encoding="utf-8"))["refs"]) if p.exists() else set()
+
+
+def find_plain(refs: list[str], root: Path = Path("."), tick=None) -> list[str]:
+    """The leaves of these that hold no picture by two tests nobody need rule on: the PDF sets
+    none, and no mark is taller than type. Kept in `mz/fig/`, and they wait for no reader.
+
+    **It cannot see a picture made of small marks.** Of the 1,076 leaves of *The Chukchee* and
+    the *Materials* whose PDFs set none it passes two that have one, a chart of stars and a
+    family tree in type (2026-12-31), so a book's contact sheets are still looked over."""
+    from .parallel import pmap
+    placed = F.pdf_images(root)
+    todo = [r for r in map(norm_ref, refs) if (e := placed.get(r)) and e.get("master")
+            and not e.get("images") and scan_for(r, root).exists()]
+    tall = pmap(partial(tall_mark, root=root), todo, tick=tick)
+    got = [r for r, t in zip(todo, tall, strict=True) if not t]
+    p = Path(root) / PLAIN
+    p.parent.mkdir(parents=True, exist_ok=True)
+    write_atomic(p, json.dumps({"by": provenance.encode(provenance.Producer(
+        step="harness leaf queue", label="no picture placed and no mark taller than type",
+        kind="rule", version="1", inputs={"manifest": F.PDF_IMAGES})),
+        "refs": sorted(plain(root) - set(refs) | set(got))}, indent=1) + "\n")
+    return got
+
+
 def agents_say(ref: str, root: Path = Path(".")) -> tuple[str, str]:
     """`(kind, why)`: what agents make of this leaf. **Anything but text takes two**: a
     second reader told nothing of the first (`leaves_twice`), or, for a blank, a scan with no
@@ -416,7 +478,6 @@ def items(ref: str, root: Path = Path("."), rec: dict | None = None) -> list[dic
 
 
 def _keep(ref: str, root: Path, said: dict) -> None:
-    from .atomic import write_atomic
     write_atomic(review_dir(ref, root) / ANSWERS,
                  json.dumps(said, ensure_ascii=False, indent=1) + "\n")
 
@@ -432,6 +493,21 @@ def answer_kind(refs: list[str], kind: str, root: Path = Path("."),
     if commit:
         zmod.rule_text(refs, root)
     return [{"ref": r, "was": was.get(r, ""), "now": "text", "dropped": 0} for r in refs]
+
+
+def contradicted(refs: list[str], kind: str, root: Path = Path(".")) -> str:
+    """What readers called these leaves, where `kind` is what none of them said and the editor
+    has not said already; or `""`. A leaf two readers call differently is the editor's to
+    settle, so either word is no contradiction."""
+    own, text, said = zmod.own_splits(root), zmod.text_ruled(root), {}
+    for ref in map(norm_ref, refs):
+        if (own.get(ref) or ("text" if ref in text else "")) == kind:
+            continue
+        read = [v["kind"] for n in ("leaf.json", SECOND) if (v := load(ref, root, n))]
+        if read and kind not in read:
+            said.setdefault(read[0], []).append(ref)
+    return "; ".join(f"{', '.join(rs)}: a reader called {'it' if len(rs) == 1 else 'them'} {k}"
+                     for k, rs in said.items())
 
 
 def answer_folio(ref: str, n: str, printed: bool, root: Path = Path("."),
@@ -666,8 +742,9 @@ def unready(ref: str, root: Path = Path(".")) -> str:
     if (F.saved(ref, root) or F.accepted(ref, root)
             or zmod.alto_for(ref, root, "llm/zones").exists()):
         return ""
-    return ("its leaf is read and not accepted (`harness leaf accept`)"
-            if leaf_path(ref, root).exists() else
+    if leaf_path(ref, root).exists():
+        return "its leaf is read and not accepted (`harness leaf accept`)"
+    return ("" if ref in plain(root) else
             "nobody has looked for pictures on it (`harness leaf queue`)")
 
 

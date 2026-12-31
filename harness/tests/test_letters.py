@@ -181,6 +181,27 @@ def test_a_character_turned_down_is_a_slip_for_the_one_chosen(root):  # noqa: F8
     assert keying.workspace_rules(root).tier1_traps["‘"] == "ˊ"
 
 
+def test_a_mark_ruled_plain_ascii_leaves_what_the_workspace_makes_of_the_others(root):  # noqa: F811
+    """*The Koryak* rules its pause mark `'`, which both readers proposed as `’`. A `’` in a
+    native word is still the stress mark, as in every book of the notation."""
+    pause = letter("’", "U+2019", gloss="a full pause between two vowels")
+    read(root, pause)
+    assert rule(root, "1", "--as", "U+0027") == 0
+    assert accept(root) == 0
+    assert keying.rules(root).tier1_traps["’"] == "ˊ"
+
+
+def test_a_mark_turned_down_after_its_letter_is_a_slip_too(root):  # noqa: F811
+    """*The Koryak* explains its aspiration on the letters that take it, `b‘ p‘`, where *The
+    Eskimo of Siberia* prints the mark alone."""
+    read(root, letter("b‘", "U+0062", "U+2018", gloss="have a spirant added"))
+    assert rule(root, "1", "--as", "U+0062+U+02BB") == 0
+    assert L.turned_down(root) == {"‘": "ʻ"}
+    assert accept(root) == 0
+    rules = keying.rules(root)
+    assert rules.tier1_traps["‘"] == "ʻ" and "ʻ" not in rules.tier1_traps
+
+
 def test_accept_counts_the_letters(root, capsys):  # noqa: F811
     read(root, ASPIRATE, PLAIN)
     rule(root, "1")

@@ -16,7 +16,7 @@ from harness import leaves_ui as ui
 from harness import readings as R
 from harness import zones
 from harness.tests.conftest import PROJECT, write_zone_config
-from harness.tests.test_leaves import CAP, PIC, REF, _human, _photos, _verdict
+from harness.tests.test_leaves import CAP, PIC, REF, _human, _photos, _second, _verdict
 from harness.tests.test_leaves import root as _root
 from harness.web import Sessions, create_app
 
@@ -149,7 +149,8 @@ def test_the_routes_serve_the_sheet_the_leaf_and_the_saves(root):
     assert web.get("/leaf/asked").json() == {}
     assert web.get("/leaf/page/1-099").status_code == 404
     body = json.loads(json.dumps(_body(root, whole=True)))
-    assert web.post("/leaf/save", json=body).json()["done"]
+    assert "a reader called it plate" in web.post("/leaf/save", json=body).json()["ask"]
+    assert web.post("/leaf/save", json=body | {"sure": True}).json()["done"]
     stale = web.post("/leaf/save", json=body)
     assert stale.status_code == 409
     row, = web.post("/leaf/kind", json={"refs": [REF], "kind": "text"}).json()["rows"]
@@ -161,6 +162,44 @@ def test_the_routes_serve_the_sheet_the_leaf_and_the_saves(root):
 def test_a_kind_alone_settles_a_leaf_that_holds_no_picture_as_a_rule(root, kind, done):
     L.answer_kind([REF], kind, root, commit=True)
     assert ui.standing([REF], root)[0]["done"] is done
+
+
+def _mark(root, kind, **kw):
+    web = TestClient(create_app(root, Sessions("leaf", {"queue": [REF]})))
+    return web.post("/leaf/kind", json={"refs": [REF], "kind": kind, **kw}).json()
+
+
+def test_a_mark_that_contradicts_a_reader_stops_and_says_so(root):
+    _verdict(root)                                          # called text
+    got = _mark(root, "blank")
+    assert "rows" not in got and f"{REF}: a reader called it text" in got["ask"]
+    assert REF not in zones.own_splits(root)
+    assert _mark(root, "blank", sure=True)["rows"][0]["kind"] == "blank"
+    assert "rows" in _mark(root, "blank")                   # said already
+
+
+def test_a_mark_one_of_two_readers_gives_contradicts_nobody(root):
+    _verdict(root)
+    _second(root, kind="plate")
+    assert _mark(root, "plate")["rows"][0]["kind"] == "plate"
+
+
+def test_a_mark_says_what_is_still_asked_of_its_own_leaves(root):
+    """The sheet counted the whole book again after every mark, 25 s each on *The Koryak*, and
+    the leaves' pictures waited behind."""
+    _verdict(root, notes=["a smudge"])
+    assert _mark(root, "text")["asked"] == {REF: 1}
+    src = (Path(ui.__file__).parent / "web/static/js/leaf-sheet.js").read_text(encoding="utf-8")
+    assert src.count("count()") == 2                        # what it is, and once on opening
+
+
+def test_a_mark_on_a_leaf_nobody_read_stops_for_nothing(root):
+    assert _mark(root, "blank")["rows"][0]["done"]
+
+
+def test_the_leafs_own_page_stops_too(root):
+    _verdict(root)
+    assert "a reader called it text" in ui.save(_body(root, kind="plate"), root)["ask"]
 
 
 def test_a_caption_deleted_from_a_finished_leaf_is_gone(root):

@@ -115,6 +115,8 @@ def save(body: dict, root: Path) -> dict:
         L.answer_folio(ref, number["n"].strip(), number["printed"], root)
     new_kind = kind != was["kind"] or (whole and was["by"] != "editor")
     if new_kind and not body.get("sure"):
+        if said := L.contradicted([ref], kind, root):
+            return {"ask": f"{said}. Call it {kind} all the same?"}
         lost = sum(r["dropped"] for r in L.answer_kind([ref], kind, root))
         if lost:
             return {"ask": f"{ref} has {lost} zones, and a leaf that is not text holds none. "

@@ -98,11 +98,9 @@ function pick(ref, more) {
 }
 
 // One at a time and in order, so that Enter held down loses none.
-let queue = Promise.resolve(), waiting = 0;
+let queue = Promise.resolve();
 function send(refs, kind) {
-  waiting++;
-  queue = queue.then(() => post(refs, kind)).catch(e => say(`${refs.join(' ')}: ${e.message}`, 'bad'))
-    .then(() => { if (!--waiting) count(); });
+  queue = queue.then(() => post(refs, kind)).catch(e => say(`${refs.join(' ')}: ${e.message}`, 'bad'));
 }
 async function post(refs, kind, sure) {
   const r = await fetch(B + '/kind', {method: 'POST',
@@ -115,12 +113,12 @@ async function post(refs, kind, sure) {
     else say(`${refs.join(' ')}: left as before`);
     return;
   }
-  got.rows.forEach(x => { rows[x.ref] = x; });
+  got.rows.forEach(x => { rows[x.ref] = x; asked[x.ref] = got.asked[x.ref] || 0; });
   draw(); say(`${kind}: ${refs.join(' ')}`, 'ok');
 }
 async function count() {
   const r = await fetch(B + '/asked');
-  if (r.ok) { asked = await r.json(); draw(); }
+  if (r.ok) { asked = {...await r.json(), ...asked}; draw(); }
 }
 
 tiles.forEach(t => {

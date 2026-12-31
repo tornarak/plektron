@@ -147,6 +147,14 @@ def run_queue(a) -> int:
     if not refs:
         left = []
         wanted = leaves.candidates(a.root)
+        with progress("looking for pictures") as tick:
+            plain = set(leaves.find_plain(wanted, a.root, tick))
+        wanted = [r for r in wanted if r not in plain]
+        if plain:
+            click.echo(f"{len(plain)} leaves have no picture placed and no mark taller than "
+                       "type, and wait for no reader. Look them over (`leaf sheet --all`), and "
+                       "name any that is not a page of the text, or draws in small marks, to "
+                       "have it read.", err=True)
         leaves.propose(wanted, a.root)
         with progress("selecting") as tick:
             for r in ptrack(wanted, tick):

@@ -9,6 +9,7 @@ the book of its own, laid out under `scratch/`, which holds the scans and no ans
 <!-- prompt:begin -->
 
     ROOT is `{root}`. Read the list `{list}`, which stands on these leaves: {leaves}.
+    A crop of about {crop} pixels shows eight to ten of this book's lines.
     If you have no apparatus-reader contract, stop and say so.
 
 <!-- prompt:end -->
