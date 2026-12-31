@@ -214,6 +214,89 @@ def test_the_master_scale_is_the_manifests_dpi_not_a_constant(tmp_path):
     assert records[0]["master"]["w"] == 800 and manifest["_dpi"] == 600
 
 
+def _coarse_part(root: Path, scan_dpi: int = 300, **fields) -> None:
+    """Make part 2 a part scanned at `scan_dpi` in a 600-dpi text."""
+    _say(root, dpi=600, parts=[{"n": 2, "pdf": " Part II ", "scan_dpi": scan_dpi}], **fields)
+
+
+def test_a_part_scanned_coarser_than_its_text_has_each_pixel_repeated(tmp_path):
+    """The master and its photograph both stand at the text's resolution, every sample an
+    exact block, and the geometry is in the raster's own pixels."""
+    from PIL import Image
+    _one_page(tmp_path, master=(400, 600), box=(440, 640), at=(21, 15),
+              photos=[(50, 40, 121, 215, 2.0)])
+    _coarse_part(tmp_path)
+    manifest, records = scans.extract(tmp_path, rasters=tmp_path / "cut")
+    assert records[0]["refuse"] == ""
+    e = manifest["2-001"]
+    assert (e["master"]["w"], e["master"]["h"], e["master"]["repeat"]) == (800, 1200, 2)
+    assert e["offset"] == [42, 30]
+    assert e["images"][0]["rect"] == [200, 400, 400, 560]
+    assert (e["images"][0]["w"], e["images"][0]["h"]) == (50, 40)
+    with Image.open(tmp_path / "cut" / "chukchi-2-001.png") as im:
+        assert im.size == (800, 1200)
+        # The master's 8x8 ink corner is 16x16, and the photograph's is 32x32.
+        assert im.getpixel((15, 15)) == 0 and im.getpixel((16, 16)) != 0
+        assert im.getpixel((231, 431)) == 0 and im.getpixel((233, 433)) != 0
+
+
+def test_a_repeated_bitonal_page_is_the_master_and_nothing_else(tmp_path):
+    """Every pixel a 300-dpi text would have cut, twice across and twice down."""
+    import numpy as np
+    from PIL import Image
+    _one_page(tmp_path)
+    scans.extract(tmp_path, rasters=tmp_path / "once")
+    _coarse_part(tmp_path)
+    scans.extract(tmp_path, rasters=tmp_path / "twice")
+    with Image.open(tmp_path / "once" / "chukchi-2-001.png") as a, \
+            Image.open(tmp_path / "twice" / "chukchi-2-001.png") as b:
+        assert (a.mode, b.mode) == ("1", "1")
+        once, twice = np.asarray(a), np.asarray(b)
+    assert not once.all()                  # there is ink to misplace
+    assert (twice == once.repeat(2, axis=0).repeat(2, axis=1)).all()
+
+
+def test_repeating_a_page_refuses_no_photograph_it_would_have_taken(tmp_path):
+    """*The Koryak*'s `1-151`: a photograph a hair out of square, 0.016 of a 300-dpi pixel a
+    sample. That is the scan's own, and no more of a stretch for being shown twice."""
+    _one_page(tmp_path, photos=[(200, 300, 0, 0, (1.9989, 1.9828))])
+    assert scans.extract(tmp_path)[1][0]["refuse"] == ""
+    _coarse_part(tmp_path)
+    assert scans.extract(tmp_path)[1][0]["refuse"] == ""
+
+
+def test_a_part_at_the_texts_resolution_records_no_repeat(tmp_path):
+    """So a manifest made before the field existed is made again byte for byte."""
+    _one_page(tmp_path)
+    assert "repeat" not in scans.extract(tmp_path)[0]["2-001"]["master"]
+
+
+def test_a_coarse_part_is_still_held_to_the_resolution_it_names(tmp_path):
+    """A 600-dpi master in a part that says 300 is refused, never doubled."""
+    _corpus(tmp_path, [{"box": (400, 600),
+                        "images": [("bitonal", (800, 1200, 0, 0, 0.5))]}])
+    _coarse_part(tmp_path)
+    assert "not at scale 1.0 at 300 dpi" in scans.extract(tmp_path)[1][0]["refuse"]
+
+
+def test_a_masterless_leaf_of_a_coarse_part_keeps_its_own_size(tmp_path):
+    _corpus(tmp_path, [{"box": (400, 600),
+                        "images": [("grey", (200, 300, 0, 0, 2.0))]}])
+    _coarse_part(tmp_path, masterless=["2-001"])
+    manifest, records = scans.extract(tmp_path, rasters=tmp_path / "cut")
+    assert records[0]["refuse"] == ""
+    assert (manifest["2-001"]["master"]["w"], manifest["2-001"]["master"]["h"]) == (200, 300)
+
+
+@pytest.mark.parametrize("bad", [0, 400, 1200, 300.0, "300", True])
+def test_a_parts_scan_goes_a_whole_number_of_times_into_the_texts(tmp_path, bad):
+    from harness.layout import ProjectError
+    _one_page(tmp_path)
+    _coarse_part(tmp_path, scan_dpi=bad)
+    with pytest.raises(ProjectError, match="scan_dpi"):
+        scans.extract(tmp_path)
+
+
 def test_an_omitted_leaf_is_counted_not_refused(tmp_path):
     """A digitizer's leaf is not the book's: never read, so it cannot be refused."""
     _corpus(tmp_path, [{"box": (400, 600),

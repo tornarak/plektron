@@ -30,7 +30,7 @@ from pathlib import Path
 
 from . import keying, provenance
 from .atomic import tmp_for
-from .layout import at_dpi, stem_for
+from .layout import at_dpi, repeat, stem_for
 from .layout import dpi as text_dpi
 from .ns import ALTO_NS
 from .recognize import ID_PREFIX, MZDIR, alto_for, block_id, mz_dir
@@ -427,6 +427,8 @@ def import_page(ref: str, root: Path = Path("."), force: bool = False,
         if index > len(doc):
             raise TextLayerError(f"{ref}: {pdf.name} has {len(doc)} pages")
         row_px, size = page_rows(doc[index - 1], text_dpi(root), overlap)
+    by = repeat(root, parse_ref(ref)[0])     # the raster's size, as `scans` cuts it
+    size = (size[0] * by, size[1] * by)
     row_px, fit = _aligned(ref, root, row_px, size)
     rules = keying.rules(root)
     row_px = [{**r, "text": rules.fold(r["text"])} for r in row_px]

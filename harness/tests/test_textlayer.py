@@ -123,6 +123,28 @@ def test_the_imported_page_is_one_bare_block_like_predicts(tmp_path):
     assert all(len(tl.findall("{*}String")) == 1 for tl in tree.iter("{*}TextLine"))
 
 
+def test_a_part_scanned_coarser_is_imported_at_its_rasters_size(tmp_path):
+    """`scans` repeats such a master's pixels, so the page is the raster's size, not the
+    master's own, and the rows stand where a 600-dpi scan would have them."""
+    from lxml import etree
+
+    from harness.layout import _project
+    _text(tmp_path, [("оленя", 100, 600)])
+    textlayer.import_page("1-001", tmp_path)
+    fine = _lines(tmp_path)
+
+    p = tmp_path / "project.json"
+    rec = json.loads(p.read_text(encoding="utf-8"))
+    p.write_text(json.dumps({**rec, "dpi": 2 * DPI, "parts": [
+        {"n": 1, "pdf": "copy", "scan_dpi": DPI}]}), encoding="utf-8")
+    _project.cache_clear()
+    textlayer.import_page("1-001", tmp_path, force=True)
+    page = next(etree.parse(str(tmp_path / "mz/ocr/chukchi-1-001.xml")).iter("{*}Page"))
+    assert (page.get("WIDTH"), page.get("HEIGHT")) == ("2400", "3600")
+    for once, twice in zip(fine, _lines(tmp_path), strict=True):
+        assert all(abs(2 * a - b) <= 2 for a, b in zip(once["box"], twice["box"], strict=True))
+
+
 def test_the_recognizer_passes_over_an_imported_page(tmp_path):
     from harness.recognize import predict_skip
     _text(tmp_path, [("а", 100, 300)])

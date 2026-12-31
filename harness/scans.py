@@ -32,6 +32,7 @@ from pathlib import Path
 from . import farms, parallel, paths, provenance
 from .layout import dpi as text_dpi
 from .layout import page_files, project, ref_of, stem, stem_for
+from .layout import repeat as text_repeat
 from .refs import norm_ref, parse_ref
 
 #: The source PDFs' own embedded-image geometry. **Derived but tracked**: `pdfs/` are
@@ -271,8 +272,11 @@ def page_images(page) -> list[dict]:
 
 
 def page_record(page, ref: str, masterless: frozenset[str] = frozenset(),
-                dpi: int = DPI) -> dict:
-    """One page's manifest entry, or a refusal, for masters placed at `dpi`.
+                dpi: int = DPI, repeat: int = 1) -> dict:
+    """One page's manifest entry, or a refusal, for masters placed at `dpi / repeat`.
+
+    The entry is in the pixels of the raster `cut_page` writes, at `dpi`: a coarser
+    master's size is given as it stands once each pixel is repeated.
 
     The geometry is derived **per page**, never from a per-part table: `1-303`'s
     master is the whole media box, 2824x3897 at (0, 0), among neighbours at 2781x3866
@@ -290,7 +294,7 @@ def page_record(page, ref: str, masterless: frozenset[str] = frozenset(),
     PT = dpi / 72.0  # noqa: N806 — the module's name, at this text's resolution
     sx = m["w"] / (mx1 - mx0) if mx1 > mx0 else 0.0
     sy = m["h"] / (my1 - my0) if my1 > my0 else 0.0
-    at_scale = abs(sx - PT) <= SCALE_TOL and abs(sy - PT) <= SCALE_TOL
+    at_scale = abs(sx - PT / repeat) <= SCALE_TOL and abs(sy - PT / repeat) <= SCALE_TOL
 
     # `masterless` is `project.json`'s: pages that carry no JBIG2 master, to which the
     # scale-1.0 refusal below does not apply.
@@ -318,12 +322,15 @@ def page_record(page, ref: str, masterless: frozenset[str] = frozenset(),
         return rec
 
     if not at_scale:
-        rec["refuse"] = (f"master not at scale 1.0 at {dpi} dpi "
-                         f"({sx * 72 / dpi:.5f}, {sy * 72 / dpi:.5f})")
+        at = dpi // repeat
+        rec["refuse"] = (f"master not at scale 1.0 at {at} dpi "
+                         f"({sx * 72 / at:.5f}, {sy * 72 / at:.5f})")
         return rec
 
-    rec["master"] = {"w": m["w"], "h": m["h"], "bpc": m["bpc"], "cs": m["cs"],
-                     "xref": m["xref"], "rendered": False}
+    w, h = m["w"] * repeat, m["h"] * repeat
+    rec["master"] = {"w": w, "h": h, "bpc": m["bpc"], "cs": m["cs"],
+                     "xref": m["xref"], "rendered": False,
+                     **({"repeat": repeat} if repeat > 1 else {})}
     # render -> master is `master = render - offset`. The render sampled the media
     # box at 300 dpi from (0, 0); the master starts at its own bbox origin.
     rec["offset"] = [round(mx0 * PT), round(my0 * PT)]
@@ -341,12 +348,14 @@ def page_record(page, ref: str, masterless: frozenset[str] = frozenset(),
         rect = [_out((x0 - mx0) * PT, False), _out((y0 - my0) * PT, False),
                 _out((x1 - mx0) * PT, True), _out((y1 - my0) * PT, True)]
         if (rect[0] < 0 or rect[1] < 0
-                or rect[2] > m["w"] or rect[3] > m["h"]):
+                or rect[2] > w or rect[3] > h):
             rec["refuse"] = f"image xref {im['xref']} falls outside the master"
             return rec
         across = (x1 - x0) * PT / max(1, im["w"])
         down = (y1 - y0) * PT / max(1, im["h"])
-        if abs(across - down) > max(PASTE_TOL, PASTE_SLACK / max(1, min(im["w"], im["h"]))):
+        # In the scan's own pixels: showing each one twice makes nothing more stretched.
+        if (abs(across - down) / repeat
+                > max(PASTE_TOL, PASTE_SLACK / max(1, min(im["w"], im["h"])))):
             rec["refuse"] = (f"image xref {im['xref']} is stretched: "
                              f"{across:.4f}x across, {down:.4f}x down")
             return rec
@@ -397,6 +406,9 @@ def cut_page(doc, rec: dict, out_dir: Path, source: dict | None = None,
     img = _pil(pix)
     if img.mode != "L":
         img = img.convert("L")
+    if (by := m.get("repeat", 1)) > 1:
+        # A part scanned coarser than its text: each pixel an exact block, none invented.
+        img = img.resize((img.width * by, img.height * by), Image.NEAREST)
     if (img.width, img.height) != (m["w"], m["h"]):
         return {"ref": ref, "mode": "", "photos": 0,
                 "refuse": f"master decoded {img.width}x{img.height}, "
@@ -436,7 +448,7 @@ def _read_chunk(chunk: tuple) -> list[dict]:
     Module-level and taking only plain data, because `ProcessPoolExecutor` pickles
     both. The `Document` is opened **here**, one per chunk: PyMuPDF's may not be shared.
     """
-    pdf, part, pages, rasters, source, stem, masterless, dpi = chunk
+    pdf, part, pages, rasters, source, stem, masterless, dpi, repeat = chunk
     import pymupdf
 
     out = []
@@ -444,7 +456,7 @@ def _read_chunk(chunk: tuple) -> list[dict]:
     with pymupdf.open(pdf) as doc:
         for i in pages:
             ref = f"{part}-{i:03d}"
-            rec = page_record(doc[i - 1], ref, masterless, dpi)
+            rec = page_record(doc[i - 1], ref, masterless, dpi, repeat)
             if not rec["refuse"] and dest is not None:
                 cut = cut_page(doc, rec, dest, source, stem=stem)
                 rec["mode"] = cut.get("mode", "")
@@ -509,7 +521,8 @@ def extract(root: Path = Path("."), refs: list[str] | None = None,
             chunks.append((str(pdf), part, tuple(pages[lo:lo + CHUNK]),
                            str(rasters) if rasters else "", src.get(str(part), {}),
                            stem(root),
-                           frozenset(project(root).get("masterless", ())), dpi))
+                           frozenset(project(root).get("masterless", ())), dpi,
+                           text_repeat(root, part)))
 
     # The bar counts pages and names one, where the pool counts chunks and hands back
     # the whole tuple.

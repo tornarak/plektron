@@ -1,9 +1,10 @@
 # More than one text
 
-The workspace `jesup/` holds three texts: *The Chukchee* (`bogoras-chukchee/`,
+The workspace `jesup/` holds four texts: *The Chukchee* (`bogoras-chukchee/`,
 stem `chukchi`), Bogoras's 1900 Kolyma *Materials* (`bogoras-materials/`, stem
-`chukchi-materials`) and his *The Eskimo of Siberia*, 1913 (`bogoras-eskimo/`, stem `eskimo`),
-which is in progress: how far it has got is its `volume.md`'s. The plumbing that composes a text over its workspace —
+`chukchi-materials`), his *The Eskimo of Siberia*, 1913 (`bogoras-eskimo/`, stem `eskimo`),
+and Jochelson's *The Koryak*, 1905–1908 (`jochelson-koryak/`, stem `koryak`). The last two
+are in progress: how far each has got is its `volume.md`'s. The plumbing that composes a text over its workspace —
 `layout.shared`, per-text ratification, stem-qualified citations, `site build` —
 is `layout.py`'s and `docs/edition.md`'s. This file owns what a second text
 added.
@@ -19,6 +20,7 @@ so the first text's manifest needed no edit. `layout._project` checks them all.
 | `prose_langs` | English alone | the languages the book is written and cited in, by code (`harness/langs.py`) |
 | `native_langs` | none | the languages the book transcribes: its Tier-1, ranked, held to the inventory, given lexicon cards. **A ruling in a language on neither list is refused**, and `validate` fails a page that holds one. `tei/corpus-header.xml` declares the same two sets (`test_tier1_scope.py`) (`docs/decisions.md`, "Which languages are native is each book's to say") |
 | `dpi` | 300 | the resolution the PDFs place their masters at |
+| `scan_dpi`, on one of `parts` | the text's `dpi` | what that part's PDF was scanned at, where it is coarser than the rest ("Resolution", below) |
 | `witnesses` | none | second copies, `{id, pdf, label}`, under `pdfs/witness/` |
 | `omit` | none | leaves the *digitizer* added, never cut |
 | `masterless` | none | leaves taken at their own size; the copy's, not the digitizer's |
@@ -50,6 +52,14 @@ kept at 600 dpi rather than decimated: a 2:1 resample of a bitonal master is a
 render, and `scans/` is cut, never rendered. `layout.px(root, n)` scales a
 300-dpi-calibrated pixel threshold to the text, and a raster-reading check goes
 through it.
+
+**A text has one resolution, the finest of its parts'.** *The Koryak*'s Part I was scanned at
+300 dpi and its Part II at 600, so the text is at 600 and Part I says `"scan_dpi": 300`. The cut
+shows each of that part's pixels as an exact 2×2 block, as a photograph's are, and the manifest's
+sizes and rects are in the raster's own pixels, with `repeat` beside them. Nothing is lost
+or invented, and nothing sharpened: a zoom of such a page shows no more than half the zoom
+would have. A resolution for each part would have had to reach every pixel threshold in the
+code and every pixel setting in `config/zones.json` (the editor, 2026-12-31).
 
 ## The text layer
 

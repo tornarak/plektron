@@ -98,6 +98,12 @@ def _check_texts_fields(p: Path, rec: dict) -> None:
     dpi = rec.get("dpi", DEFAULT_DPI)
     if not isinstance(dpi, int) or isinstance(dpi, bool) or dpi <= 0:
         _refuse(p, f"`dpi` must be a positive integer; got {dpi!r}")
+    for part in rec.get("parts", ()):
+        at = part.get("scan_dpi", dpi)
+        if not isinstance(at, int) or isinstance(at, bool) or at <= 0 or dpi % at:
+            _refuse(p, f"part {part.get('n')}: `scan_dpi` is what that part's PDF was scanned "
+                       f"at, going a whole number of times into the text's {dpi}, or absent "
+                       f"where the two are one; got {at!r}")
     seen = set()
     for w in rec.get("witnesses", ()):
         if not (isinstance(w, dict) and isinstance(w.get("id"), str)
@@ -246,6 +252,15 @@ def read_twice(root: Path) -> float:
 def dpi(root: Path) -> int:
     """The resolution this text's masters are placed at in its PDFs."""
     return project(root).get("dpi", DEFAULT_DPI)
+
+
+def repeat(root: Path, part: int) -> int:
+    """How many times each pixel of this part's scan is shown, across and down, for the part
+    to stand at the text's resolution: 1 but where the part was scanned coarser."""
+    for p in project(root).get("parts", ()):
+        if p["n"] == part:
+            return dpi(root) // p.get("scan_dpi", dpi(root))
+    return 1
 
 
 def px(root: Path, n: int) -> int:

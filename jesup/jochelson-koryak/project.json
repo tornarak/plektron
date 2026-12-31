@@ -1,0 +1,12 @@
+{
+  "stem": "koryak",
+  "prose_langs": ["en", "ru", "de", "fr", "la"],
+  "native_langs": ["kpy", "ckt", "itl", "krk", "yux", "eve", "evn", "sah", "ypk", "niv"],
+  "dpi": 600,
+  "parts": [
+    {"n": 1, "pdf": "M10Pt01", "scan_dpi": 300},
+    {"n": 2, "pdf": "M10Pt02"}
+  ],
+  "masterless": ["1-001", "1-429"],
+  "reader": "page-reader"
+}
