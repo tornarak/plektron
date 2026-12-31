@@ -21,6 +21,8 @@ from hashlib import sha1
 from pathlib import Path
 
 LOG = "session.v*.jsonl.zstd"
+#: How a guard's refusal reaches the model: every guard opens with the word.
+REFUSED = "Error: Blocked:"
 #: DSH's tools under the names the tables class a request's growth by.
 TOOLS = {"bash": "Bash", "read": "Read", "read_image": "Read", "write": "Write", "edit": "Edit"}
 
@@ -103,7 +105,7 @@ def read(path: Path) -> tuple[list[dict], dict]:
     """
     reqs: list[dict] = []
     meta: dict = {"pre": [], "refused": 0, "unmetered": 0, "auto_cache": True}
-    denied = False
+    calls: dict[str, dict] = {}
 
     def arrived(label: str, text: str) -> None:
         meta["pre"].append({"chars": len(text), "label": label, "after": len(reqs),
@@ -140,29 +142,32 @@ def read(path: Path) -> tuple[list[dict], dict]:
                 arrived(label, text)
                 meta.setdefault("task", label)
             elif kind == "hook/result":
-                # `block` is exit 2; `deny` the same said in JSON.
-                denied = data.get("decision") in ("block", "deny")
-                meta["refused"] += denied
-            elif kind == "tool/result" and reqs:
-                failed = (data.get("message") or {}).get("isError")
-                reqs[-1]["outcome"] = "refused" if denied else "failed" if failed else ""
-                denied = False
+                # `block` is exit 2; `deny` the same said in JSON. It names no call, and the
+                # result of the one it stopped says so itself.
+                meta["refused"] += data.get("decision") in ("block", "deny")
+            elif kind == "tool/result":
+                message = data.get("message") or {}
+                if message.get("isError") and (c := calls.get(message.get("toolCallId"))):
+                    c["outcome"] = "refused" if _text(message).startswith(REFUSED) else "failed"
             elif kind == "assistant/message":
                 message = data.get("message") or {}
                 u = data.get("usage")
                 if not u:
                     meta["unmetered"] += 1
                     continue
-                tool, detail = "", ""
+                made = []
                 for b in message.get("content") or []:
                     if b.get("type") == "tool-call":
-                        tool = TOOLS.get(b.get("name", ""), b.get("name", ""))
                         try:
                             args = json.loads(b.get("arguments") or "{}")
                         except json.JSONDecodeError:
                             args = {}
-                        detail = (Path(args["file_path"]).name if args.get("file_path")
-                                  else str(args.get("command", ""))[:60])
+                        c = {"tool": TOOLS.get(b.get("name", ""), b.get("name", "")),
+                             "detail": (Path(args["file_path"]).name if args.get("file_path")
+                                        else str(args.get("command", ""))[:60]),
+                             "id": b.get("id", ""), "outcome": ""}
+                        made.append(c)
+                        calls[c["id"]] = c
                 reqs.append({
                     "in": 0,
                     "read": u.get("cacheReadTokens") or 0,
@@ -171,6 +176,6 @@ def read(path: Path) -> tuple[list[dict], dict]:
                     "out": u.get("outputTokens") or 0,
                     "model": _model((message.get("source") or {}).get("model") or ""),
                     "at": _stamp(rec.get("time") or 0),
-                    "tool": tool, "detail": detail, "outcome": "",
+                    "calls": made,
                 })
     return reqs, meta

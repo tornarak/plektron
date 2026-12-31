@@ -803,11 +803,14 @@ def _dsh(home, cwd, sid="aaaa1111", preset="groundtruth-reader", reqs=((14756, 1
         recs += [
             {"type": "assistant/message", "time": 1798681894948 + i * 1000, "data": {
                 "message": {"source": {"model": model}, "content": [
-                    {"type": "tool-call", "name": "read_image",
+                    {"type": "tool-call", "name": "read_image", "id": f"c{i}",
                      "arguments": json.dumps({"file_path": "/x/review/1-031/numbered.png"})}]},
                 "usage": use}},
             {"type": "hook/result", "data": {"decision": decision}},
-            {"type": "tool/result", "data": {"message": {"isError": decision != "allow"}}}]
+            {"type": "tool/result", "data": {"message": {
+                "toolCallId": f"c{i}", "isError": decision != "allow", "content": [
+                    {"type": "text", "text": "Error: Blocked: no" if decision != "allow"
+                     else "a picture"}]}}}]
     slug = str(cwd).replace("/", "-")
     d = home / "sessions" / f"-{slug}--" / sid
     d.mkdir(parents=True)
@@ -866,6 +869,42 @@ def test_a_dsh_call_the_guard_stopped_is_refused(dsh_home):
     assert [r["class"] for r in a["walk"]] == ["opening", "refused"]
     assert [r["class"] for r in _agent(_dsh(home, repo, sid="ok000000", reqs=(
         (0, 100), (100, 10))))["walk"]] == ["opening", "raster"]
+
+
+def test_what_several_calls_brought_back_is_not_laid_to_the_last(dsh_home, tmp_path):
+    """One refused `ls` after a long read made a refusal look as dear as the read."""
+    home, repo = dsh_home
+    from compression import zstd
+    log = _dsh(home, repo, reqs=((0, 100), (100, 900)))
+    recs = [json.loads(x) for x in zstd.decompress(log.read_bytes()).splitlines()]
+    first = next(r for r in recs if r["type"] == "assistant/message")
+    first["data"]["message"]["content"].append(
+        {"type": "tool-call", "name": "bash", "id": "x", "arguments": '{"command": "ls"}'})
+    recs.insert(recs.index(first) + 1, {"type": "tool/result", "data": {"message": {
+        "toolCallId": "x", "isError": True,
+        "content": [{"type": "text", "text": "Error: Blocked: no"}]}}})
+    log.write_bytes(zstd.compress("".join(json.dumps(r) + "\n" for r in recs).encode()))
+    assert [r["class"] for r in _agent(log)["walk"]] == ["opening", "mixed"]
+
+    # Claude Code's: a record a block, one request, the results by id.
+    def use(ident, name, **inp):
+        rec = json.loads(_tool_line(0, 100, name, inp, rid="r1"))
+        rec["message"]["content"][0]["id"] = ident
+        return json.dumps(rec)
+
+    def back(ident, payload):
+        return json.dumps({"type": "user", "toolUseResult": payload, "message": {
+            "role": "user", "content": [{"type": "tool_result", "tool_use_id": ident}]}})
+    refusal = "Error: PreToolUse:Bash hook error: Blocked: no"
+    p = tmp_path / "abcdef01.output"
+    for second, want in ((refusal, "mixed"), ({"stdout": "x"}, "command")):
+        p.write_text("\n".join([
+            use("a", "Bash", command="one"), use("b", "Bash", command="two"),
+            back("a", {"stdout": "long"}), back("b", second),
+            _tool_line(100, 900, "Bash", {"command": "three"}, rid="r2")]) + "\n")
+        walk = transcript(p)
+        assert [r["class"] for r in walk] == ["opening", want]
+        assert walk[1]["note"] == "2 calls"
 
 
 def test_a_dsh_log_cut_off_mid_frame_is_read_as_far_as_it_goes(dsh_home):

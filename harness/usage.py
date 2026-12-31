@@ -146,8 +146,11 @@ def find_tasks(root: Path, tasks: Path | None = None) -> list[Path]:
 # A `refused` call never ran (the guard hook stopped it), so its tokens bought nothing. A
 # `failed` one ran and exited non-zero, which includes a gate doing its job (`reading
 # check`) and is not waste. Never fold the two together.
+#
+# `mixed` is a request that made calls of more than one class: what came back is one figure,
+# and nothing in the record divides it.
 CLASSES = ("opening", "raster", "text", "command", "write", "refused", "failed",
-           "message", "none")
+           "mixed", "message", "none")
 
 
 def _outcome(result) -> str:
@@ -221,14 +224,20 @@ def _read(path: Path) -> tuple[list[dict], dict]:
             for k, field in (("type", "attributionAgent"), ("effort", "effort")):
                 if not meta.get(k) and rec.get(field):
                     meta[k] = rec[field]
-            # A tool result's fate is filed against the request that made the call, which
-            # is `order[-1]`: the result cannot arrive before that request's last usage
-            # record. `_klass` reads it for the next request's growth.
+            # A tool result's fate is filed against the call it answers, by id, and where the
+            # record names none against the last request's last call: the result cannot arrive
+            # before that request's last usage record. `_klass` reads it for the next
+            # request's growth.
             if rec.get("type") == "user" and "toolUseResult" in rec:
                 fate = _outcome(rec["toolUseResult"])
                 meta["refused"] += fate == "refused"
                 if order:
-                    by_id[order[-1]]["outcome"] = fate
+                    calls = by_id[order[-1]]["calls"]
+                    ids = {b.get("tool_use_id") for b in _blocks(rec)} - {None}
+                    if not calls:
+                        calls.append(call("", ""))
+                    next((c for r in by_id.values() for c in r["calls"] if c["id"] in ids),
+                         calls[-1])["outcome"] = fate
                 continue
             # Messages sent *to* the agent, not results coming back to it: a tool result
             # is a user-role record too. The system prompt is not in the transcript, so
@@ -247,15 +256,17 @@ def _read(path: Path) -> tuple[list[dict], dict]:
             u = (rec.get("message") or {}).get("usage")
             if not u:
                 continue
-            # The tool this request ASKED for: its result is what the next request's
-            # growth is made of.
-            tool, detail = "", ""
-            for blk in ((rec.get("message") or {}).get("content") or []):
-                if isinstance(blk, dict) and blk.get("type") == "tool_use":
-                    tool = blk.get("name", "")
+            # The calls this request made: their results are what the next request's growth is
+            # made of. A record holds one block of a reply, so they gather over its records.
+            calls = by_id.get(rec.get("requestId"), {}).get("calls", [])
+            for blk in _blocks(rec):
+                if blk.get("type") == "tool_use":
                     inp = blk.get("input") or {}
-                    detail = (Path(inp["file_path"]).name if inp.get("file_path")
-                              else str(inp.get("command", ""))[:60])
+                    c = call(blk.get("name", ""),
+                             Path(inp["file_path"]).name if inp.get("file_path")
+                             else str(inp.get("command", ""))[:60], blk.get("id", ""))
+                    if not (c["id"] and any(c["id"] == x["id"] for x in calls)):
+                        calls = [*calls, c]
             tiers = u.get("cache_creation") or {}
             rid = rec.get("requestId") or f"_{len(order)}"
             if rid not in by_id:
@@ -269,11 +280,7 @@ def _read(path: Path) -> tuple[list[dict], dict]:
                 "out": u.get("output_tokens", 0),
                 "model": rec.get("model") or (rec.get("message") or {}).get("model", ""),
                 "at": rec.get("timestamp", ""),
-                "tool": tool,
-                "detail": detail,
-                # Carried across the several usage records one request emits, so
-                # a late-streaming record cannot blank a fate already filed.
-                "outcome": by_id.get(rid, {}).get("outcome", ""),
+                "calls": calls,
             }
     return [by_id[r] for r in order], meta
 
@@ -281,12 +288,26 @@ def _read(path: Path) -> tuple[list[dict], dict]:
 RASTER = (".png", ".jpg", ".jpeg", ".gif", ".webp")
 
 
+def call(tool: str, detail: str, ident: str = "") -> dict:
+    """One tool call of a request, as both readers of a transcript record it. `outcome` is
+    `refused`, `failed`, or empty."""
+    return {"tool": tool, "detail": detail, "id": ident, "outcome": ""}
+
+
+def _blocks(rec: dict) -> list[dict]:
+    content = (rec.get("message") or {}).get("content")
+    return [b for b in content if isinstance(b, dict)] if isinstance(content, list) else []
+
+
 def _arrival(prev: dict | None) -> tuple[str, str]:
     """What arrived between the previous request and this one, and from where, named off
-    the tool the previous request called."""
+    the tools the previous request called."""
     if prev is None:
         return "system prompt + preamble", ""
-    tool, detail = prev.get("tool", ""), prev.get("detail", "")
+    calls = prev["calls"]
+    if len(calls) > 1:
+        return f"{len(calls)} calls", "; ".join(c["detail"] for c in calls)[:120]
+    tool, detail = (calls[0]["tool"], calls[0]["detail"]) if calls else ("", "")
     if not tool:
         return "reply, no tool called", ""
     if tool == "Read":
@@ -303,13 +324,19 @@ def _klass(prev: dict | None) -> str:
     """Which class the growth after `prev` belongs to.
 
     Keyed on the *previous* request, as `_arrival` is: the growth is that request's
-    result. A fate, refused or failed, outranks the tool.
+    results. Calls of one class are that class, and of several `mixed`.
     """
     if prev is None:
         return "opening"
-    if fate := prev.get("outcome"):
-        return fate
-    tool, detail = prev.get("tool", ""), prev.get("detail", "")
+    kinds = {_kind(c) for c in prev["calls"]} or {"none"}
+    return kinds.pop() if len(kinds) == 1 else "mixed"
+
+
+def _kind(c: dict) -> str:
+    """A call's class. A fate, refused or failed, outranks the tool."""
+    if c["outcome"]:
+        return c["outcome"]
+    tool, detail = c["tool"], c["detail"]
     if not tool:
         return "none"
     if tool == "Read":
