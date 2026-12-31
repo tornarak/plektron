@@ -16,7 +16,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | whale | en | once | the page names no species | | |
-| whales | en | once | | model:claude-opus-5-6/reads | mz |
+| whales | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

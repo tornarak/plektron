@@ -18,7 +18,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Sashiversk | | yes | the book's spelling | | |
-| Zashiversk | en | yes | | model:claude-opus-5-6/reads | mz |
+| Zashiversk | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

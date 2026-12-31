@@ -18,7 +18,7 @@
 | {Poqa'c^} | ckt | yes | | | |
 | Poqach | | yes | | | |
 | Похача | ru | yes | | | |
-| {Poqa'c^} River | | yes | | model:claude-opus-5-6/reads | mz |
+| {Poqa'c^} River | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

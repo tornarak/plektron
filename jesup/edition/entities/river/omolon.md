@@ -15,9 +15,9 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Omolon | | yes | | | |
-| Omolon River | en | yes | | model:claude-opus-5-6/reads | mz |
-| Middle Omolon | | yes | | model:claude-opus-5-6/reads | mz |
-| Upper Omolon | | yes | | model:claude-opus-5-6/reads | mz |
+| Omolon River | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Middle Omolon | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Upper Omolon | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

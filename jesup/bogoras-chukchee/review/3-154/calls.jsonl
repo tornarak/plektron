@@ -10,3 +10,4 @@
 {"action": "zoom", "zoom": 2, "only": "44", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[44, 516, 3049, 1139, 3131]], "reason": "a Russian word that is no word: which letters are printed"}
 {"action": "zoom", "zoom": 2, "only": "43", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 626, 3004, 2390, 3082]], "reason": "a Russian word that is no word: which letters are printed"}
 {"action": "blind", "images": 1, "boxes": [["3-154", 43, 718, 3004, 1014, 3082, 4]], "labels": ["43@9"]}
+{"action": "zoom", "zoom": 2, "only": "33@65-95", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[33, 1660, 2426, 2394, 2514]], "reason": "a spelling no dictionary has"}

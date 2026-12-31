@@ -1,7 +1,7 @@
 # place:ilir — {I'lir}
 
 - by: unrecorded
-- review: mz
+- review: model:claude-opus-5-6-coordinator
 - within: land:kamchatka
 
 ## aliases

@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | {Inn~e'rn~ik} | ypk | yes | | | |
 | {In~e'e_1en} | ckt | yes | | | |
-| {In~e'en} | ckt | yes | | model:claude-opus-5-6/reads | mz |
+| {In~e'en} | ckt | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

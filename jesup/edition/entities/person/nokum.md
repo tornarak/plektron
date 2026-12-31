@@ -13,7 +13,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Nokum | | yes | | | |
-| Noakum | en | yes | | model:claude-opus-5-6/reads | mz |
+| Noakum | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

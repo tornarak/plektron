@@ -28,8 +28,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| beetle | en | once | | model:claude-opus-5-6/reads | mz |
-| beetles | en | once | | model:claude-opus-5-6/reads | mz |
+| beetle | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| beetles | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

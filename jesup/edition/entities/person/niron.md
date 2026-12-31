@@ -1,7 +1,7 @@
 # person:niron — {N~i)ro'n}
 
 - by: model:opus-5-6
-- review: mz
+- review: model:claude-opus-5-6-coordinator
 
 ## aliases
 

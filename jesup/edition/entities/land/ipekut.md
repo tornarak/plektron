@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | {Ipe'kut} | ckt | yes | | | |
 | {Ci'r.luk} | ypk | yes | | | |
-| Ettyhren | | yes | | model:claude-opus-5-6/reads | mz |
+| Ettyhren | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

@@ -19,7 +19,7 @@
 | Erignathus barbatus | | yes | | | |
 | thong-seal | | yes | | | |
 | ground-seal | | yes | | | |
-| thong-seals | en | once | | model:claude-opus-5-6/reads | mz |
+| thong-seals | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

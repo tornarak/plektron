@@ -15,7 +15,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Kerek | | once | | | |
-| {Ke'rek} | ckt | once | | model:claude-opus-5-6/reads | mz |
+| {Ke'rek} | ckt | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

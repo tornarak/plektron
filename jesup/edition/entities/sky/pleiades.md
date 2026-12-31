@@ -14,10 +14,10 @@
 |---|---|---|---|---|---|
 | Pleiades | en | yes | | | |
 | {N~aus*qaj^o'mki_n} | ckt | yes | | | |
-| {Ka:'tma:c^} | kpy | yes | Koryak | model:claude-opus-5-6/reads | mz |
-| {Ke'rmi_s} | kpy | yes | Koryak, “little sieve” | model:claude-opus-5-6/reads | mz |
-| {Ke'tmet} | kpy | yes | Koryak, from Jochelson | model:claude-opus-5-6/reads | mz |
-| {Ar.nar.aye'i_t} | ypk | yes | Asiatic Eskimo, “group of women” | model:claude-opus-5-6/reads | mz |
+| {Ka:'tma:c^} | kpy | yes | Koryak | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| {Ke'rmi_s} | kpy | yes | Koryak, “little sieve” | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| {Ke'tmet} | kpy | yes | Koryak, from Jochelson | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| {Ar.nar.aye'i_t} | ypk | yes | Asiatic Eskimo, “group of women” | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

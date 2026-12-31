@@ -20,7 +20,7 @@
 | Kamenskoye | | yes | | | |
 | {Vai'kenan} | ckt | yes | | | |
 | Каменское | ru | yes | | | |
-| {Va'ikenan} | ckt | yes | | model:claude-opus-5-6/reads | mz |
+| {Va'ikenan} | ckt | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

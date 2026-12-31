@@ -17,7 +17,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Ayo | | yes | the book's spelling | | |
-| {A'c^on} | ckt | no | the island on chukchi-2-266; elsewhere the village [[place:achchen]] | model:claude-opus-5-6/reads | mz |
+| {A'c^on} | ckt | no | the island on chukchi-2-266; elsewhere the village [[place:achchen]] | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

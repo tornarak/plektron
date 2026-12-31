@@ -20,8 +20,8 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | St. Lawrence Island | | yes | | | |
-| {Eiwhue'n} | ckt | yes | | model:claude-opus-5-6/reads | mz |
-| St. Lawrence | en | yes | | model:claude-opus-5-6/reads | mz |
+| {Eiwhue'n} | ckt | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| St. Lawrence | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

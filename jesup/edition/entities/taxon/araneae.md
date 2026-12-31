@@ -24,7 +24,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| spider | en | once | | model:claude-opus-5-6/reads | mz |
+| spider | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

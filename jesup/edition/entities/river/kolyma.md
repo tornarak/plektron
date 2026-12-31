@@ -17,12 +17,12 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Kolyma | | yes | | | |
-| Kolyma River | en | yes | | model:claude-opus-5-6/reads | mz |
-| Lower Kolyma | | yes | | model:claude-opus-5-6/reads | mz |
-| Middle Kolyma | | yes | | model:claude-opus-5-6/reads | mz |
-| Upper Kolyma | | yes | | model:claude-opus-5-6/reads | mz |
-| Lower Kolyma River | | yes | | model:claude-opus-5-6/reads | mz |
-| Kolyma country | | yes | | model:claude-opus-5-6/reads | mz |
+| Kolyma River | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Lower Kolyma | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Middle Kolyma | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Upper Kolyma | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Lower Kolyma River | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Kolyma country | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

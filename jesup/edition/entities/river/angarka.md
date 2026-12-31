@@ -16,7 +16,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Angarka | | yes | | | |
-| Angarka River | en | yes | | model:claude-opus-5-6/reads | mz |
+| Angarka River | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

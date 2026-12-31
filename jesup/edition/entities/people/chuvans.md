@@ -34,8 +34,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| {C^a'ac^e+t} | ckt | yes | | model:claude-opus-5-6/reads | mz |
-| {E'tel} | ckt | no | | model:claude-opus-5-6/reads | mz |
+| {C^a'ac^e+t} | ckt | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| {E'tel} | ckt | no | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

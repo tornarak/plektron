@@ -16,9 +16,9 @@
 | Schrenck | | no | | | |
 | Schrenck, II | | yes | | | |
 | Schrenck II | | yes | | | |
-| Die Völker des Amur Landes | de | yes | | model:claude-opus-5-6/reads | mz |
-| Völker des Amur Landes | de | yes | | model:claude-opus-5-6/reads | mz |
-| Reisen und Forschungen im Amur-Lande | de | yes | | model:claude-opus-5-6/reads | mz |
+| Die Völker des Amur Landes | de | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Völker des Amur Landes | de | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Reisen und Forschungen im Amur-Lande | de | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

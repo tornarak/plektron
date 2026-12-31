@@ -16,9 +16,9 @@
 |---|---|---|---|---|---|
 | Large Anui | | yes | | | |
 | Big Anui | | yes | | | |
-| Large Anui River | en | yes | | model:claude-opus-5-6/reads | mz |
-| Large-Anui River | en | yes | | model:claude-opus-5-6/reads | mz |
-| Big Anui River | | yes | | model:claude-opus-5-6/reads | mz |
+| Large Anui River | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Large-Anui River | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Big Anui River | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

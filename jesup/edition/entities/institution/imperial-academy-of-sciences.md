@@ -13,7 +13,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Imperial Academy of Sciences | | yes | | | |
-| Academy of Sciences | en | yes | | model:claude-opus-5-6/reads | mz |
+| Academy of Sciences | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

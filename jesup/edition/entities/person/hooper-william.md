@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | W. H. Hooper | | yes | | | |
 | Hooper | | no | also the work, [[source:hooper-1853]] | | |
-| W. Hooper | en | yes | | model:claude-opus-5-6/reads | mz |
+| W. Hooper | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

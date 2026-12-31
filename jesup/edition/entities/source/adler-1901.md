@@ -16,7 +16,7 @@
 | Adler | | no | | | |
 | Adler, I | | yes | | | |
 | Adler I | | yes | | | |
-| Adler (I) | en | yes | | model:claude-opus-5-6/reads | mz |
+| Adler (I) | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

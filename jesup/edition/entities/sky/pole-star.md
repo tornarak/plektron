@@ -23,9 +23,9 @@
 | {Ilu'ka:lin e'n~er} | ckt | yes | | | |
 | {A:e_1lqe'p-e'n~er} | ckt | yes | | | |
 | {Unp-e'n~er} | ckt | yes | | | |
-| polar star | en | yes | | model:claude-opus-5-6/reads | mz |
-| Motionless Star | en | yes | | model:claude-opus-5-6/reads | mz |
-| {ae_1lka'p-an~a'i} | kpy | yes | Koryak, “nailed star” | model:claude-opus-5-6/reads | mz |
+| polar star | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Motionless Star | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| {ae_1lka'p-an~a'i} | kpy | yes | Koryak, “nailed star” | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

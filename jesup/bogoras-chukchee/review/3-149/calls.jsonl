@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 2, "only": "34@44", "images": 1, "reason": "verify Cossack capitalization in footnote against the print"}
 {"action": "zoom", "zoom": 2, "only": "29@48", "images": 1, "reason": "loanword mark check"}
 {"action": "zoom", "zoom": 4, "only": "29@48", "images": 1, "reason": "loanword mark check"}
+{"action": "zoom", "zoom": 2, "only": "12@30-65", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[12, 874, 1163, 2154, 1247]], "reason": "a spelling no dictionary has"}

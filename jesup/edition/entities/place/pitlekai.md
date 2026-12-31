@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | Pitlekai | | yes | | | |
 | Pitlekaj | | yes | the Swedish spelling | | |
-| {Pi'lha:qa:i} | | yes | | model:claude-opus-5-6/reads | mz |
+| {Pi'lha:qa:i} | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

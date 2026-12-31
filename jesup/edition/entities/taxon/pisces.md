@@ -16,7 +16,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | fish | en | once | the English word names no clade | | |
-| fishes | en | once | | model:claude-opus-5-6/reads | mz |
+| fishes | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

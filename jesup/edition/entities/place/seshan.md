@@ -15,7 +15,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | {C^e+c^a'n~i_n} | ckt | yes | | | |
-| {C^ec^a'n~ik} | | yes | | model:claude-opus-5-6/reads | mz |
+| {C^ec^a'n~ik} | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

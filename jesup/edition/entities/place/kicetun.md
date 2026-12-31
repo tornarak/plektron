@@ -1,7 +1,7 @@
 # place:kicetun — {Kic^e'tun}
 
 - by: unrecorded
-- review: mz
+- review: model:claude-opus-5-6-coordinator
 
 ## aliases
 
@@ -16,10 +16,10 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {chukchi-materials:Kic_1e_1'tunq} | ru | yes | |
-| Кичэтунъ | ru | yes | the same, set without the stress |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {chukchi-materials:Kic_1e_1'tunq} | ru | yes | | unrecorded | mz |
+| Кичэтунъ | ru | yes | the same, set without the stress | unrecorded | mz |
 
 ## gloss
 

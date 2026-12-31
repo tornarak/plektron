@@ -20,9 +20,9 @@
 | Anadyr | | once | | | |
 | Anadyr District | | yes | | | |
 | Anadyr country | | yes | | | |
-| Middle Anadyr | | yes | | model:claude-opus-5-6/reads | mz |
-| Upper Anadyr | | yes | | model:claude-opus-5-6/reads | mz |
-| Upper Anadyr River | | yes | | model:claude-opus-5-6/reads | mz |
+| Middle Anadyr | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Upper Anadyr | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Upper Anadyr River | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

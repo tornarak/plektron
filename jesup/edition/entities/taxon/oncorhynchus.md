@@ -16,8 +16,8 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Oncorhynchus | la | yes | | | |
-| salmon | en | once | | model:claude-opus-5-6/reads | mz |
-| red-fish | en | once | | model:claude-opus-5-6/reads | mz |
+| salmon | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| red-fish | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

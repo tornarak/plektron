@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | Small Anui | | yes | | | |
 | Dry Anui | | yes | | | |
-| Dry Anui River | en | yes | | model:claude-opus-5-6/reads | mz |
+| Dry Anui River | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

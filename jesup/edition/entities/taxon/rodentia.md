@@ -18,7 +18,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | mice | en | once | | | |
-| mouse | en | once | | model:claude-opus-5-6/reads | mz |
+| mouse | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

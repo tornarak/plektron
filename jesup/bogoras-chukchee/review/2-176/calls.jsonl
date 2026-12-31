@@ -5,3 +5,4 @@
 {"action": "zoom", "zoom": 2, "only": "3@0", "images": 1, "reason": "check 'missionary' vs 'missiopary' misread"}
 {"action": "zoom", "zoom": 2, "only": "23@87", "images": 1, "reason": "loanword mark check"}
 {"action": "blind", "images": 1, "boxes": [["2-176", 5, 1601, 745, 2071, 822, 2]], "labels": ["5@78"]}
+{"action": "zoom", "zoom": 2, "only": "2@80-100", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[2, 1527, 554, 2208, 642]], "reason": "a spelling no dictionary has"}

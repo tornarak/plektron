@@ -15,7 +15,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | The Shaman with Warts | | yes | | | |
-| Shaman with Warts | en | yes | | model:claude-opus-5-6/reads | mz |
+| Shaman with Warts | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

@@ -1,7 +1,7 @@
 # person:korawhe — {Kora'whe+}
 
 - by: model:opus-5-6
-- review: mz
+- review: model:claude-opus-5-6-coordinator
 
 ## aliases
 
@@ -17,9 +17,9 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {chukchi-materials:Kora'w_0g_1e} | ckt | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {chukchi-materials:Kora'w_0g_1e} | ckt | yes | | model:opus-5-6 | mz |
 
 ## gloss
 

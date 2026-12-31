@@ -18,8 +18,8 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Cape Prince of Wales | | yes | | | |
-| {Ki_'i_mi_n} | ckt | no | the cape on chukchi-3-072; elsewhere Alaska | model:claude-opus-5-6/reads | mz |
-| Cape {Ki_'i_mi_n} | | yes | | model:claude-opus-5-6/reads | mz |
+| {Ki_'i_mi_n} | ckt | no | the cape on chukchi-3-072; elsewhere Alaska | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Cape {Ki_'i_mi_n} | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

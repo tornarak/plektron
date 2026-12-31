@@ -15,7 +15,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Lena | | yes | | | |
-| Lena River | en | yes | | model:claude-opus-5-6/reads | mz |
+| Lena River | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

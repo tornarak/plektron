@@ -22,7 +22,7 @@
 | Marcus Bay | | yes | Krause's misreading of Marquis, per the note at chukchi-1-051 | | |
 | Чечинская губа | ru | yes | | | |
 | Заливъ Адмирала Бутакова | ru | yes | | | |
-| {C^ec^i'kin} {qu'im} | | yes | | model:claude-opus-5-6/reads | mz |
+| {C^ec^i'kin} {qu'im} | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

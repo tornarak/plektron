@@ -15,7 +15,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Yeropol | | yes | | | |
-| Yeropol River | en | yes | | model:claude-opus-5-6/reads | mz |
+| Yeropol River | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

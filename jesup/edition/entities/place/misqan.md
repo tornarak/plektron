@@ -15,7 +15,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | {Mi_'s*qa_n} | ckt | yes | | | |
-| {Mi_'s*qa:n} | ckt | yes | | model:claude-opus-5-6/reads | mz |
+| {Mi_'s*qa:n} | ckt | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

@@ -19,7 +19,7 @@
 | Fort Anuisk | | yes | the wooden fort the Russians built there | | |
 | Anuisk | | no | bare, it is as easily the fort, the fair or the river | | |
 | Anui fair | | yes | | | |
-| Anui-fair | en | yes | | model:claude-opus-5-6/reads | mz |
+| Anui-fair | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

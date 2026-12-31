@@ -16,7 +16,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Rubus chamæmorus | la | yes | | | |
-| cloud-berry | en | yes | | model:claude-opus-5-6/reads | mz |
+| cloud-berry | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

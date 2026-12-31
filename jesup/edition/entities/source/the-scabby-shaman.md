@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | The Scabby Shaman | | yes | | | |
 | Scabby-Shaman | | yes | | | |
-| Scabby Shaman | en | yes | | model:claude-opus-5-6/reads | mz |
+| Scabby Shaman | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

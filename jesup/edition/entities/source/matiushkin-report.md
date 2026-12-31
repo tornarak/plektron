@@ -14,7 +14,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Matiushkin | | yes | | | |
-| Matushkin | en | yes | | model:claude-opus-5-6/reads | mz |
+| Matushkin | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

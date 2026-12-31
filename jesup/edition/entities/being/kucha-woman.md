@@ -19,8 +19,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| {Ku'c^a:-n~e'ut} | ckt | yes | | model:claude-opus-5-6/reads | mz |
-| {Ku'c^a-n~a'ut} | ckt | yes | | model:claude-opus-5-6/reads | mz |
+| {Ku'c^a:-n~e'ut} | ckt | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| {Ku'c^a-n~a'ut} | ckt | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

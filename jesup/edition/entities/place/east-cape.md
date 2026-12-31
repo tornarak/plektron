@@ -19,8 +19,8 @@
 |---|---|---|---|---|---|
 | East Cape | | yes | | | |
 | Мысъ Дежневъ | ru | yes | | | |
-| {Pe'ek} | ckt | once | | model:claude-opus-5-6/reads | mz |
-| Cape {Pe'ek} | | yes | | model:claude-opus-5-6/reads | mz |
+| {Pe'ek} | ckt | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Cape {Pe'ek} | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

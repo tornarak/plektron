@@ -15,7 +15,7 @@
 |---|---|---|---|---|---|
 | Veniaminoff | | yes | | | |
 | Notes on the Islands of Unalashka District | | yes | | | |
-| Notes on the Islands of the Unalashka District | en | yes | | model:claude-opus-5-6/reads | mz |
+| Notes on the Islands of the Unalashka District | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

@@ -23,8 +23,8 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| ptarmigan | en | once | | model:claude-opus-5-6/reads | mz |
-| ptarmigans | en | once | | model:claude-opus-5-6/reads | mz |
+| ptarmigan | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| ptarmigans | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

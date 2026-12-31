@@ -16,7 +16,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | willow | en | yes | | | |
-| willows | en | yes | | model:claude-opus-5-6/reads | mz |
+| willows | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

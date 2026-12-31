@@ -17,9 +17,9 @@
 |---|---|---|---|---|---|
 | Phoca ochotensis macrodens | la | yes | | | |
 | ларга | ru | yes | | | |
-| spotted seal | en | yes | | model:claude-opus-5-6/reads | mz |
-| spotted seals | en | yes | | model:claude-opus-5-6/reads | mz |
-| Phoca ochotensis | la | yes | | model:claude-opus-5-6/reads | mz |
+| spotted seal | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| spotted seals | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Phoca ochotensis | la | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

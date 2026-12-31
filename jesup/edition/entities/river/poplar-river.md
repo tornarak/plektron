@@ -1,7 +1,7 @@
 # river:poplar-river — Poplar River
 
 - by: unrecorded
-- review: mz
+- review: model:claude-opus-5-6-coordinator
 - within: river:maliy-anyuy
 
 ## aliases

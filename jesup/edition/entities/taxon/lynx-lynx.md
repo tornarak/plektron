@@ -16,7 +16,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | lynx | en | yes | | | |
-| lynxes | en | yes | | model:claude-opus-5-6/reads | mz |
+| lynxes | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

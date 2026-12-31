@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 4, "only": "18@45", "images": 1, "reason": "confirm curly vs straight closing quote after 'grass.' before em dash on line 18"}
 {"action": "blind", "images": 1, "boxes": [["3-119", 4, 1396, 667, 1942, 757, 2], ["3-119", 10, 1136, 1035, 1375, 1120, 4]], "labels": ["4@74", "10@45"]}
 {"action": "zoom", "zoom": 2, "only": "24@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[24, 1510, 1864, 2246, 1948]], "reason": "words the issues name"}
+{"action": "zoom", "zoom": 2, "only": "4@60-90", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[4, 1403, 667, 2243, 758]], "reason": "a spelling no dictionary has"}

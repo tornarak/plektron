@@ -1,7 +1,7 @@
 # person:tiluwgi — {Tilu'wg.i}
 
 - by: model:opus-5-6
-- review: mz
+- review: model:claude-opus-5-6-coordinator
 - image: fig:chukchi-2-181/007
 
 ## aliases
@@ -11,9 +11,9 @@
 
 ## aliases: chukchi
 
-| form | lang | auto | note | by | review |
-|---|---|---|---|---|---|
-| {Tilu'wg.i} | ckt | yes | | | |
+| form | lang | auto | note |
+|---|---|---|---|
+| {Tilu'wg.i} | ckt | yes | |
 
 ## gloss
 

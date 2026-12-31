@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | {Utte'g.ni_c^en} | ckt | yes | | | |
 | Большая рѣка | ru | yes | | | |
-| Big Rivers | | yes | the Kanchalan and Big Rivers, chukchi-1-158 | model:claude-opus-5-6/reads | mz |
+| Big Rivers | | yes | the Kanchalan and Big Rivers, chukchi-1-158 | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

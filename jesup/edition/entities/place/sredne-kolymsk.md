@@ -19,7 +19,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Sredne-Kolymsk | | yes | | | |
-| Kolymsk | | no | | model:claude-opus-5-6/reads | mz |
+| Kolymsk | | no | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

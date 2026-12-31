@@ -15,7 +15,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Lynx | en | no | every capitalized occurrence in the book, and not one of them the animal | | |
-| Elk-Hunter | en | yes | the Chukchee constellation | model:claude-opus-5-6/reads | mz |
+| Elk-Hunter | en | yes | the Chukchee constellation | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

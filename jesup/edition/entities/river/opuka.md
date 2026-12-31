@@ -15,8 +15,8 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Opuka | | yes | | | |
-| Opuka River | en | yes | | model:claude-opus-5-6/reads | mz |
-| River Opuka | | yes | | model:claude-opus-5-6/reads | mz |
+| Opuka River | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| River Opuka | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

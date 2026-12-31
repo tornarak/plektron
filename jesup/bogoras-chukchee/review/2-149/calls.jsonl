@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 4, "only": "20@90", "images": 1, "reason": "line20 check for spurious accent on practice"}
 {"action": "zoom", "zoom": 2, "only": "20@94", "images": 1, "reason": "loanword mark check"}
 {"action": "blind", "images": 1, "boxes": [["2-149", 43, 1880, 3025, 2122, 3120, 4]], "labels": ["43@88"]}
+{"action": "zoom", "zoom": 2, "only": "43@75-100", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[43, 1536, 3033, 2235, 3120]], "reason": "a spelling no dictionary has"}

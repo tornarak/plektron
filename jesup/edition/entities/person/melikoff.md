@@ -13,8 +13,8 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Melikoff | | no | | | |
-| D. I. Melikoff | en | yes | | model:claude-opus-5-6/reads | mz |
-| D. J. Melikoff | en | yes | | model:claude-opus-5-6/reads | mz |
+| D. I. Melikoff | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| D. J. Melikoff | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

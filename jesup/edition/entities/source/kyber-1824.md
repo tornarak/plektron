@@ -16,7 +16,7 @@
 | Kyber | | no | | | |
 | Kyber, II | | yes | | | |
 | Kyber II | | yes | | | |
-| KYBER, II | en | yes | | model:claude-opus-5-6/reads | mz |
+| KYBER, II | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

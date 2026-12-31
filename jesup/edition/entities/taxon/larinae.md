@@ -23,9 +23,9 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| gull | en | once | | model:claude-opus-5-6/reads | mz |
-| gulls | en | once | | model:claude-opus-5-6/reads | mz |
-| sea-gulls | en | once | | model:claude-opus-5-6/reads | mz |
+| gull | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| gulls | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| sea-gulls | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

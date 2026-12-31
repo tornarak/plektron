@@ -16,7 +16,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | raven | en | yes | | | |
-| ravens | en | yes | | model:claude-opus-5-6/reads | mz |
+| ravens | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

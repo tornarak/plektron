@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | {=Maiˊn} | | yes | | | |
 | Maïn | | yes | | | |
-| river Main | en | yes | | model:claude-opus-5-6/reads | mz |
+| river Main | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

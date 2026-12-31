@@ -22,7 +22,7 @@
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| mammoth | en | once | | model:claude-opus-5-6/reads | mz |
+| mammoth | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

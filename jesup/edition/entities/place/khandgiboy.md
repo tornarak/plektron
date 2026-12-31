@@ -1,7 +1,7 @@
 # place:khandgiboy — Khandgiboy
 
 - by: unrecorded
-- review: mz
+- review: model:claude-opus-5-6-coordinator
 - within: river:kolyma
 
 ## aliases

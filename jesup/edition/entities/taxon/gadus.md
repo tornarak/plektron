@@ -18,7 +18,7 @@
 | Gadus | la | yes | | | |
 | Gadi | la | yes | | | |
 | Вахня | ru | yes | | | |
-| wachna | en | once | | model:claude-opus-5-6/reads | mz |
+| wachna | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

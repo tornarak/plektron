@@ -16,7 +16,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Strix nyctea | la | yes | | | |
-| polar owls | en | once | | model:claude-opus-5-6/reads | mz |
+| polar owls | en | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

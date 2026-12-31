@@ -15,7 +15,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Catharine the Second | | yes | | | |
-| Katherine the Second | en | yes | | model:claude-opus-5-6/reads | mz |
+| Katherine the Second | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

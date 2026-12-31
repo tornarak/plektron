@@ -15,10 +15,10 @@
 |---|---|---|---|---|---|
 | Reindeer Chukchee | | once | | | |
 | Reindeer people | | once | at chukchi-3-150 a reindeer-breeding people in general | | |
-| Reindeer-Chukchee | en | yes | | model:claude-opus-5-6/reads | mz |
-| Reindeer tribe | | no | | model:claude-opus-5-6/reads | mz |
-| Reindeer men | | once | | model:claude-opus-5-6/reads | mz |
-| Reindeer man | | once | | model:claude-opus-5-6/reads | mz |
+| Reindeer-Chukchee | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Reindeer tribe | | no | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Reindeer men | | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Reindeer man | | once | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

@@ -21,7 +21,7 @@
 |---|---|---|---|---|---|
 | Aldebaran | en | yes | | | |
 | {C^e+'l_o-ma'e_1qi_m} | ckt | yes | | | |
-| {Ci_ci_'lo-xma:} | kpy | yes | Koryak, “Copper-arrow-head” | model:claude-opus-5-6/reads | mz |
+| {Ci_ci_'lo-xma:} | kpy | yes | Koryak, “Copper-arrow-head” | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

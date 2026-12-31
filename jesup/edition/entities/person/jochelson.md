@@ -20,7 +20,7 @@
 | Jochelson | | no | also his books — see [[source:jochelson-yukaghir]] | | |
 | W. Jochelson | | yes | the form Bogoras uses for the man in narrative | | |
 | Mr. Jochelson | | yes | | | |
-| Waldemar Jochelson | en | yes | | model:claude-opus-5-6/reads | mz |
+| Waldemar Jochelson | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

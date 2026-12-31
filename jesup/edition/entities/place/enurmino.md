@@ -17,7 +17,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | {Enu'rmin} | ckt | yes | | | |
-| {Ano'rmik} | | yes | | model:claude-opus-5-6/reads | mz |
+| {Ano'rmik} | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

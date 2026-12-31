@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|
 | American Indians | | yes | | | |
 | Indians | | yes | | | |
-| North American Indians | | yes | | model:claude-opus-5-6/reads | mz |
+| North American Indians | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

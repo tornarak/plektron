@@ -1,7 +1,7 @@
 # place:cheitun — {C^ei'tun}
 
 - by: unrecorded
-- review: mz
+- review: model:claude-opus-5-6-coordinator
 - within: land:chukchi-peninsula
 - link: wikipedia:Chukotsky_District#Historical_sites_in_Chukotsky_District
 
@@ -19,9 +19,9 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| Чейтунъ | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Чейтунъ | ru | yes | | unrecorded | mz |
 
 ## gloss
 

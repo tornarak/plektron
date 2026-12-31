@@ -14,8 +14,8 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Murdoch | | no | | | |
-| Murdoch, Point Barrow Eskimo | en | yes | | model:claude-opus-5-6/reads | mz |
-| Murdoch (Point Barrow Eskimo | en | yes | | model:claude-opus-5-6/reads | mz |
+| Murdoch, Point Barrow Eskimo | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| Murdoch (Point Barrow Eskimo | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

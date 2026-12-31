@@ -22,9 +22,9 @@
 | Milky Way | en | yes | | | |
 | Pebbly River | en | yes | | | |
 | {C^ig.ei'-ve'em} | ckt | yes | | | |
-| {C^ehai'-va'yam} | kpy | yes | Koryak, Pebbly River | model:claude-opus-5-6/reads | mz |
-| {Aru-ve'yem} | kpy | yes | Koryak, Muddy River | model:claude-opus-5-6/reads | mz |
-| {Yae_1-ve'yem} | kpy | yes | Koryak, Clay River | model:claude-opus-5-6/reads | mz |
+| {C^ehai'-va'yam} | kpy | yes | Koryak, Pebbly River | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| {Aru-ve'yem} | kpy | yes | Koryak, Muddy River | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| {Yae_1-ve'yem} | kpy | yes | Koryak, Clay River | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

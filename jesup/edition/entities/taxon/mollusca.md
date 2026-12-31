@@ -18,7 +18,7 @@
 | oysters | en | once | | | |
 | mussels | en | once | | | |
 | shells | en | once | | | |
-| shell | | no | a real one on chukchi-2-146 | model:claude-opus-5-6/reads | mz |
+| shell | | no | a real one on chukchi-2-146 | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

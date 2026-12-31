@@ -16,7 +16,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | St. Lawrence Bay | | yes | distinct from St. Lawrence Island, [[land:st-lawrence-island]] | | |
-| St. Lawrence Bays | en | yes | | model:claude-opus-5-6/reads | mz |
+| St. Lawrence Bays | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

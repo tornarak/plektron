@@ -19,9 +19,9 @@
 |---|---|---|---|---|---|
 | {Pe'qul-n~ei} | ckt | yes | | | |
 | Чукотское нагорье | ru | no | the range's modern name; not printed in the book | | |
-| {Pe'qul-n~ei} Mountains | | yes | | model:claude-opus-5-6/reads | mz |
-| {Pe'kul-n~ei} Mountains | | yes | | model:claude-opus-5-6/reads | mz |
-| {Pe'qul-n~ei'} Mountains | | yes | | model:claude-opus-5-6/reads | mz |
+| {Pe'qul-n~ei} Mountains | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| {Pe'kul-n~ei} Mountains | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| {Pe'qul-n~ei'} Mountains | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

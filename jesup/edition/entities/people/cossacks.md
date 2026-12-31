@@ -16,8 +16,8 @@
 |---|---|---|---|---|---|
 | Cossacks | | yes | | | |
 | Cossack | | yes | | | |
-| cossacks | en | yes | | model:claude-opus-5-6/reads | mz |
-| cossack | en | yes | | model:claude-opus-5-6/reads | mz |
+| cossacks | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
+| cossack | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi-materials
 

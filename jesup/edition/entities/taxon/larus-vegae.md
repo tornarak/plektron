@@ -1,7 +1,7 @@
 # taxon:larus-vegae — Larus vegae
 
 - by: model:claude-opus-5-6
-- review: mz
+- review: model:claude-opus-5-6-coordinator
 - part-of: taxon:larinae
 
 ## aliases

@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | {Kulu'c^i} | ckt | yes | | | |
 | Колючинъ | ru | yes | | | |
-| {Kulu'sik} | | yes | | model:claude-opus-5-6/reads | mz |
+| {Kulu'sik} | | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

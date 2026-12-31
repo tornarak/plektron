@@ -16,7 +16,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Okhotsk Sea | | yes | | | |
-| Sea of Okhotsk | en | yes | | model:claude-opus-5-6/reads | mz |
+| Sea of Okhotsk | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

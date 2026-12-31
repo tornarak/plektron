@@ -14,7 +14,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | The Giliak of Saghalien | | yes | | | |
-| L. Sternberg | en | no | | model:claude-opus-5-6/reads | mz |
+| L. Sternberg | en | no | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

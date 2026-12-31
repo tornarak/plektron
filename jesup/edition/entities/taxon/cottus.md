@@ -18,7 +18,7 @@
 | Cottus | la | yes | | | |
 | Cotti | la | yes | | | |
 | быкъ рыба | ru | yes | | | |
-| sculpin | en | yes | | model:claude-opus-5-6/reads | mz |
+| sculpin | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 
