@@ -11,3 +11,6 @@
 {"action": "sheets", "only": "22", "images": 1, "store": "mz/ocr", "per_sheet": 40, "sheet_h": 1960, "boxes": [[22, 304, 1805, 2177, 1901]]}
 {"action": "sheets", "only": "4", "images": 1, "store": "mz/ocr", "per_sheet": 40, "sheet_h": 1960, "boxes": [[4, 292, 620, 2173, 709]]}
 {"action": "zoom", "zoom": 4, "only": "4@7", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[4, 292, 620, 627, 709]], "reason": "the editor's review of an open question"}
+{"action": "sheets", "only": "17", "images": 1, "store": "mz/ocr", "per_sheet": 40, "sheet_h": 1960, "boxes": [[17, 400, 1421, 1558, 1510]]}
+{"action": "sheets", "only": "3,4,5,7,9,15,17,22,24,27", "images": 1, "store": "mz/ocr", "per_sheet": 40, "sheet_h": 1960, "boxes": [[3, 392, 532, 1274, 617], [4, 292, 620, 2173, 709], [5, 292, 687, 2165, 766], [7, 396, 755, 847, 846], [9, 656, 863, 2175, 948], [15, 302, 1317, 2175, 1418], [17, 400, 1421, 1558, 1510], [22, 304, 1805, 2177, 1901], [24, 402, 1907, 1456, 1995], [27, 662, 2054, 2179, 2140]]}
+{"action": "sheets", "only": "9,27", "images": 1, "store": "mz/ocr", "per_sheet": 40, "sheet_h": 1960, "boxes": [[9, 656, 863, 2175, 948], [27, 662, 2054, 2179, 2140]]}

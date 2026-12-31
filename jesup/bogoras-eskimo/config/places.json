@@ -2,7 +2,7 @@
   "_about": "Where this book's drafts are known to go wrong, as places for a reader to look at (harness/brief.py). `find` is matched in each native word of the draft, NFD. `ask` names every letter it may be and never which: two readers given an answer would give it back.",
   "places": [
     {
-      "find": "(?<![aeiouAEIOUɪᴇᴀᴜɵ̈̂̄̆])ˊ",
+      "find": "(?<![aeiouAEIOUɪᴇᴀᴜɵ\u0308\u0302\u0304\u0306])ˊ",
       "ask": "A raised mark after a consonant. Is it `ˊ` or `ʻ`? Look at which way it leans and where it is thick.",
       "_why": "The recognizer has never seen `ʻ`. On 1-014, 1-033 and 1-047 all 20 such places looked to be `ʻ` on the scan (2026-12-30)."
     },

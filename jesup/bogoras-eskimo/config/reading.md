@@ -28,8 +28,8 @@ throughout (1-047 to 1-050). The editor's rulings, 2026-12-30.
   of its own: one that sits off the letter's middle, or under a letter that takes no dot, is not
   type.
 - **`ā` or `ä` or `a`**: a bar, two dots, or nothing.
-- **A breve stands on a small capital too**, `ᴜ̆`, `ᴀ̆`, `ɪ̆`. `ɪ̆` has a bar on both sides of its head,
-  and `ĭ` a narrow one.
+- **A breve stands on a small capital too**, `ᴜ̆`, `ᴀ̆`. Over a dotless `i` it is always `ĭ`: no
+  looking tells that from `ɪ̆`.
 - **`˙` is a raised dot after its letter**, and part of the word.
 - **Any letter keyed because it is the usual one gets a `doubt`**, with no exception.
 

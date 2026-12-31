@@ -1,0 +1,79 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "436 BOGORAS, THE ESKIMO OF SIBERIA."
+  },
+  "1": {
+   "text": "Aˊbla came to him, and asked him, “What is your name?” The boy",
+   "native": "Aˊbla",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{?A'bla} came to him, and asked him, “What is your name?” The boy"
+  },
+  "2": {
+   "text": "answered, “My name is Aˊbla.” — “Oh, oh! and what is my own name?” —",
+   "native": "Aˊbla",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "answered, “My name is {?A'bla}.” — “Oh, oh! and what is my own name?” —"
+  },
+  "3": {
+   "text": "“Your name is Aˊpɪlo.” Thus they exchanged names. Then the new Aˊpɪlo",
+   "native": "Aˊpɪlo Aˊpɪlo",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "as_typed": "“Your name is {?A'pi_lo}.” Thus they exchanged names. Then the new {?A'pi_lo}"
+  },
+  "4": {
+   "text": "sent his own son to the boy’s parents. They had shaved their hair, and were"
+  },
+  "5": {
+   "text": "sitting in the sleeping-room, mourning. The shaman’s son came, and said,"
+  },
+  "6": {
+   "text": "“My father sends for you.” — “Why? Did he kill a walrus on the shore?”"
+  },
+  "7": {
+   "text": "— “I do not know. He sends for you.” — “Perhaps he has found a stranded"
+  },
+  "8": {
+   "text": "whale.” — “I do not know. He bids you come.” They went, and saw their"
+  },
+  "9": {
+   "text": "lost boy. Then the father, full of joy, filled a large boat with skins and new"
+  },
+  "10": {
+   "text": "clothes, with beads, and with everything they had brought for sale, and gave"
+  },
+  "11": {
+   "text": "it to the shaman. He took one skin, one fur shirt, and one long bead necklace.¹"
+  },
+  "12": {
+   "text": "Everything else he gave back. Thus they lived."
+  },
+  "13": {
+   "text": "Told by Acuˊnaṛak, an Asiatic Eskimo man, on St. Lawrence Island, May, 1901.",
+   "native": "Acuˊnaṛak",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323",
+   "as_typed": "Told by {?Acu'nar.ak}, an Asiatic Eskimo man, on St. Lawrence Island, May, 1901."
+  },
+  "14": {
+   "text": "¹ The shaman Aˊbla was one of tho forefathers of Acuˊnaṛak, and the latter assured me that the necklace",
+   "native": "Aˊbla Acuˊnaṛak",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323",
+   "misprint": {
+    "tho": "the"
+   },
+   "as_typed": "¹ The shaman {?A'bla} was one of tho forefathers of {?Acu'nar.ak}, and the latter assured me that the necklace"
+  },
+  "15": {
+   "text": "in question is still kept in his family. He said that it is in the possession of his uncle, who at that time was"
+  },
+  "16": {
+   "text": "absent. He also made two toy-hatchets of sea-shells in the shape of the shell hatchets of the shaman. These"
+  },
+  "17": {
+   "text": "toy-hatchets are in the collections of the American Museum of Natural History."
+  }
+ }
+}

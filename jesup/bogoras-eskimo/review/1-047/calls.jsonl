@@ -20,3 +20,4 @@
 {"action": "blind", "images": 1, "boxes": [["1-047", 32, 1085, 2249, 1708, 2332, 2]], "labels": ["32@87"]}
 {"action": "zoom", "zoom": 4, "only": "3@14", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[3, 833, 951, 1168, 1040]], "reason": "the editor's review of an open question"}
 {"action": "zoom", "zoom": 4, "only": "3@75,3@95", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[3, 1230, 951, 1644, 1040], [3, 1283, 951, 1644, 1040]], "reason": "italic k and h beside the doubtful letter"}
+{"action": "zoom", "zoom": 4, "only": "5@73", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[5, 1516, 1055, 2126, 1142]], "reason": "a dot under the r"}

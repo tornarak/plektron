@@ -1,7 +1,7 @@
 {
   "_about": "This book's own keying rules, laid over the workspace's by harness/keying.py: the letters its key adds, as the editor ruled them (`harness apparatus accept alphabet`).",
   "orthographic_bases": {
-    "̈": {
+    "\u0308": {
       "i": {
         "_delete": "a letter of this notation"
       }
@@ -34,14 +34,13 @@
     "‘": "U+2018 traps U+02BB"
   },
   "mark_license": {
-    "̆": {
+    "\u0306": {
       "ᴜ": "ᴜ with a breve, printed in a native form",
-      "ᴀ": "ᴀ with a breve, printed in a native form",
-      "ɪ": "ɪ with a breve, printed in a native form"
+      "ᴀ": "ᴀ with a breve, printed in a native form"
     }
   },
   "_why": {
-    "orthographic_bases.̈.i": "1-050: \"long glide ie\", ruled by the editor",
+    "orthographic_bases.\u0308.i": "1-050: \"long glide ie\", ruled by the editor",
     "inventory.ᴜ": "1-050: \"like Eng. u in hut\", ruled by the editor",
     "inventory.ʻ": "1-050: \"aspiration\", ruled by the editor",
     "lookalikes.ʻ": "1-050: \"aspiration\", ruled by the editor",
@@ -50,8 +49,7 @@
     "lookalike_greps.ʻ": "1-050: \"aspiration\", ruled by the editor",
     "tier1_traps.‘": "read by one reader for ʻ, which the editor ruled",
     "lookalike_greps.‘": "read by one reader for ʻ, which the editor ruled",
-    "mark_license.̆.ᴜ": "1-048 L4 mᴜ̆ṛiˊtuk (read at 2x). Licensed by the editor for this text, 2026-12-31.",
-    "mark_license.̆.ᴀ": "1-048 L51 ᴀ̆xtɪˊkahu (read at 2x). Licensed by the editor for this text, 2026-12-31.",
-    "mark_license.̆.ɪ": "1-042 L14 ɪ̆s˙naˊmi: bars on both sides of head and foot, where the ĭ of 1-031 L20 has a narrow head (read at 4x; a second reader told nothing read the same). Licensed by the editor for this text, 2026-12-31."
+    "mark_license.\u0306.ᴜ": "1-048 L4 mᴜ̆ṛiˊtuk (read at 2x). Licensed by the editor for this text, 2026-12-31.",
+    "mark_license.\u0306.ᴀ": "1-048 L51 ᴀ̆xtɪˊkahu (read at 2x). Licensed by the editor for this text, 2026-12-31."
   }
 }

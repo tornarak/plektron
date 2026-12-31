@@ -76,9 +76,15 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   - 1-007's first row was boxed short of its page number.
   - Words with two stress marks (6) and long ones with none (6), looked at on the scan: all are
     printed so but `aiaˊbikunakiˊ` (1-043), whose first mark was a fleck (the editor).
-  - The breve stands on small capitals, `ᴜ̆`, `ᴀ̆` (1-048) and `ɪ̆` (1-042): allowed by the editor for
-    this book (`config/keying.json`).
-  - The editor answered 20 questions. Of seven misprints readers reported, three were misreadings of a
+  - The breve stands on small capitals, `ᴜ̆` and `ᴀ̆` (1-048): allowed by the editor for this book
+    (`config/keying.json`). `ɪ̆` was allowed too, for 1-042, and taken back the same day: it cannot
+    be told from `ĭ` there (the editor).
+  - **Every page read twice**, the same day, since the book is so dense (`read_twice` is 1): 10 of 1,550
+    lines read two ways, all settled by the editor (`reading twice`). Both readers misread two worn
+    English words alike (`tho`, `tke`). Every native word on 1-031 to 1-050 was set beside the scan
+    as well, with the text in view, and none was wrong. `lines strokes` and `lines reread` found
+    nothing: the recognizer cannot write `ʻ` or `ᴜ`, so its list is nearly all its own misses.
+  - The editor answered 20 questions on the first readings. Of seven misprints readers reported, three were misreadings of a
     worn or specked letter (`tho`, `tke`, `Uppeṛ`). A blind reader twice read the word beside the
     one asked about, which looks like a difference and is none.
 

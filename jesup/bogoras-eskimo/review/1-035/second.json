@@ -1,0 +1,184 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "BOGORAS, THE ESKIMO OF SIBERIA. 441"
+  },
+  "1": {
+   "text": "iˊma itkuwaˊṛmun nᴀṛiˊlʻana, yaˊñaka. Uˊkiṛalwam-ɪtkuˊwaka anoˊwaka,",
+   "native": "iˊma itkuwaˊṛmun nᴀṛiˊlʻana yaˊñaka Uˊkiṛalwam-ɪtkuˊwaka anoˊwaka",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323 | ᴀ = U+1D00 | ʻ = U+02BB | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "2": {
+   "text": "iˊma lʻkwaˊṛmɪ nᴀˊṛlaña, yaˊñaka. Ukiṛaluˊwam-lʻkwaˊṛa noˊxtoka,",
+   "native": "iˊma lʻkwaˊṛmɪ nᴀˊṛlaña yaˊñaka Ukiṛaluˊwam-lʻkwaˊṛa noˊxtoka",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB | ṛ = r+U+0323 | ɪ = U+026A | ᴀ = U+1D00 | ñ = n+U+0303"
+  },
+  "3": {
+   "text": "even of seaweed I will eat, yaˊñaka. Of the cape of seaweed its I missed it,",
+   "native": "yaˊñaka",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "4": {
+   "text": "Ukiˊṛalwak",
+   "native": "Ukiˊṛalwak",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323"
+  },
+  "5": {
+   "text": "añayaˊña iyañaˊ. Cakmaˊñaka pekpektuˊṛaka.",
+   "native": "añayaˊña iyañaˊ Cakmaˊñaka pekpektuˊṛaka",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ṛ = r+U+0323"
+  },
+  "6": {
+   "text": "añayaˊna iyañaˊ. Čamaˊbuk awaˊxkaka.",
+   "native": "añayaˊna iyañaˊ Čamaˊbuk awaˊxkaka",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | Č = C+U+030C",
+   "doubt": {
+    "añayaˊna": "añayaˊña"
+   }
+  },
+  "7": {
+   "text": "añayaˊña iyañaˊ. Yonder (below) I tried to come.",
+   "native": "añayaˊña iyañaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "8": {
+   "text": "Sung by Talʻiˊmak, an Asiatic Eskimo man, in the village of Uñiˊsak, at",
+   "native": "Talʻiˊmak Uñiˊsak",
+   "resolved": "ʻ = U+02BB | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "9": {
+   "text": "Indian Point, May, 1901."
+  },
+  "10": {
+   "text": "4."
+  },
+  "11": {
+   "text": "My heart within me yearns strongly (there) for my cousin Haiˊtɪ, who sits at",
+   "native": "Haiˊtɪ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "12": {
+   "text": "the boat’s prow,¹ and who can write."
+  },
+  "13": {
+   "text": "Iluˊwa ñuk kaˊmna aliyañuˊṛakuk uwaˊbuk-ka iˊma iluṛaˊmnun s˙ibuyaˊṛmimun,",
+   "native": "Iluˊwa ñuk kaˊmna aliyañuˊṛakuk uwaˊbuk-ka iˊma iluṛaˊmnun s˙ibuyaˊṛmimun",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ṛ = r+U+0323 | ˙ = U+02D9"
+  },
+  "14": {
+   "text": "Interior that within strongly desires there yon to my cousin to that of the boat’s"
+  },
+  "15": {
+   "text": "my prow,"
+  },
+  "16": {
+   "text": "hayañaˊ, Haiˊtɪmun-ka iṛakaiuˊwmun.",
+   "native": "hayañaˊ Haiˊtɪmun-ka iṛakaiuˊwmun",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | ṛ = r+U+0323"
+  },
+  "17": {
+   "text": "hayañaˊ, to Haiˊtɪ to the writing one.",
+   "native": "hayañaˊ Haiˊtɪ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A"
+  },
+  "18": {
+   "text": "Sung by Talʻiˊmak, an Asiatic Eskimo man, in the village of Uñiˊsak, at",
+   "native": "Talʻiˊmak Uñiˊsak",
+   "resolved": "ʻ = U+02BB | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "19": {
+   "text": "Indian Point, May, 1901."
+  },
+  "20": {
+   "text": "5 (a)."
+  },
+  "21": {
+   "text": "Oh, you who belong to my master and sit in the sleeping-room, come out!"
+  },
+  "22": {
+   "text": "You have a crooked back, you are a hump-back. Look at this whiskered"
+  },
+  "23": {
+   "text": "one (i. e., the walrus)! O people! pull him out, draw him ashore!"
+  },
+  "24": {
+   "text": "Yumaiˊ kam yuk, aˊni xwaˊbuk, ixaˊṛmixli-ñaiˊ, aṛoˊṛmixli-ñaiˊ, ɪs˙xaˊxu kaˊna",
+   "native": "Yumaiˊ kam yuk aˊni xwaˊbuk ixaˊṛmixli-ñaiˊ aṛoˊṛmixli-ñaiˊ ɪs˙xaˊxu kaˊna",
+   "resolved": "ˊ = U+02CA | ṛ = r+U+0323 | ñ = n+U+0303 | ɪ = U+026A | ˙ = U+02D9",
+   "as_printed": {
+    "kaˊna": "k, a, raised acute, then a plain n of two stems with no tilde over it, and a"
+   }
+  },
+  "25": {
+   "text": "Of my man that man, come here, oh, that crooked one, oh, that hump- look at him that one"
+  },
+  "26": {
+   "text": "within out backed one,"
+  },
+  "27": {
+   "text": "uñaˊlik, uñoˊxkutixu, čaiuˊxkutixu. Lik foss take fall English lantl han",
+   "native": "uñaˊlik uñoˊxkutixu čaiuˊxkutixu",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | č = c+U+030C"
+  },
+  "28": {
+   "text": "whiskered draw him, pull him!"
+  },
+  "29": {
+   "text": "one,"
+  },
+  "30": {
+   "text": "fall can to drinkin lik foss take full han.²"
+  },
+  "31": {
+   "text": "5 (b)."
+  },
+  "32": {
+   "text": "Of what material does this one make his new ladles? He makes them of"
+  },
+  "33": {
+   "text": "bad whalebone from a humpback whale."
+  },
+  "34": {
+   "text": "Caˊmɪñ tuṛ iˊma, hahaiˊ, kalukanlʻaˊṛli, hahaiˊ, kipukaˊm iˊma, hahaiˊ,",
+   "native": "Caˊmɪñ tuṛ iˊma hahaiˊ kalukanlʻaˊṛli hahaiˊ kipukaˊm iˊma hahaiˊ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ṛ = r+U+0323 | ʻ = U+02BB"
+  },
+  "35": {
+   "text": "Of what then even, hahaiˊ, he will make ladles, hahaiˊ, of the hump- even, hahaiˊ,",
+   "native": "hahaiˊ hahaiˊ hahaiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "36": {
+   "text": "back whale"
+  },
+  "37": {
+   "text": "cukaxluaˊnɪ, hahaiˊ. Little took first take han lantl,² etc.",
+   "native": "cukaxluaˊnɪ hahaiˊ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "38": {
+   "text": "of whalebone bad, hahaiˊ.",
+   "native": "hahaiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "39": {
+   "text": "¹ The man who sits at the prow is the first to throw the harpoon in seal and walrus hunting. This is"
+  },
+  "40": {
+   "text": "a place of honor. Haiˊtɪ, of whom the song speaks, was an Eskimo of the American shore. He was the cousin",
+   "native": "Haiˊtɪ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "41": {
+   "text": "of Talʻiˊmak on the mother’s side. He actually knew how to read and write.",
+   "native": "Talʻiˊmak",
+   "resolved": "ʻ = U+02BB | ˊ = U+02CA"
+  },
+  "42": {
+   "text": "² The words left without translation represent simply imitation of English words put in for fun."
+  }
+ }
+}
