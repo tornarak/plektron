@@ -1,0 +1,10 @@
+{"ref": "1-058",
+ "reviewed": {"file": "mz/zones/koryak-1-058.xml",
+  "bands_sha256": "493c6efdf972903c34a4e5e587d1c846b2486b4ed24af571eb3525f8e30e45c1",
+  "lines_sha256": "89d0c4368572a598411cde532f9ff9b73dc3674ed8b5816351522a8bb54ac2e3"},
+ "bands": 5,
+ "edits": [
+  {"op": "merge", "band": 3, "why": "line 14 ('made of grass') is flush with line 13 beside the figure and runs on from its sentence: no paragraph starts here"}
+ ],
+ "notes": [],
+ "questions": []}

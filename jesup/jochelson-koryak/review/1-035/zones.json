@@ -1,0 +1,10 @@
+{"ref": "1-035",
+ "reviewed": {"file": "mz/zones/koryak-1-035.xml",
+  "bands_sha256": "37a973bf45806c4cbc7b5da8948feb424649ac7d03f8035af441224cd0aa85bc",
+  "lines_sha256": "76941cdd0555f397884edbfa386e1cb3db511c60e2a2e662f4bac22e83915d58"},
+ "bands": 7,
+ "edits": [
+  {"op": "split", "line": 46, "label": "QuireMarksZone", "why": "two marks at the foot are two QuireMarksZone bands: line 45 is the page number [17], line 46 the sheet signature"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,11 @@
+{"ref": "2-147",
+ "reviewed": {"file": "mz/zones/koryak-2-147.xml",
+  "bands_sha256": "d2cb33b659a3937e0747d4778df8e5679ecf33071a66ec06e709bd589911396d",
+  "lines_sha256": "8ddd1f9e0f7aaca6318d6571cb06b4e2e52924c5a3b0ee26a5d2222de2791bc4"},
+ "bands": 5,
+ "edits": [
+  {"op": "box-line", "line": 6, "x0": 1196, "y0": 1707, "x1": 2320, "y1": 1845, "why": "one printed line, 'I may add here that', is numbered twice: line 6's box starts after the 'I'; box the whole line"},
+  {"op": "drop-line", "line": 5, "why": "line 5 is a second number on the same printed line, holding only the initial 'I', which line 6's new box takes in"}
+ ],
+ "notes": [],
+ "questions": []}

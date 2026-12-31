@@ -1,0 +1,14 @@
+{"ref": "2-425",
+ "reviewed": {"file": "mz/zones/koryak-2-425.xml",
+              "bands_sha256": "21f9e8140f2a1b2285a23f80d0df6a63481a4edeb4130a0e80ec65244c213396",
+              "lines_sha256": "0e3ff468e7e2b229149052909efbe8b124af38fd09e20c2f4f3f7c0dc7a78e70"},
+ "bands": 8,
+ "edits": [
+   {"op": "box-line", "line": 39, "x0": 1170, "y0": 5386, "x1": 3400, "y1": 5499, "why": "the last leader dot of this row has a number of its own (line 40); one box for the run"},
+   {"op": "drop-line", "line": 40, "why": "a second number on one leader dot of the row of line 39"},
+   {"op": "box-line", "line": 52, "x0": 2600, "y0": 5884, "x1": 3400, "y1": 5971, "why": "the first leader dot of this run has a number of its own (line 51)"},
+   {"op": "drop-line", "line": 51, "why": "a second number on one leader dot of the run of line 52"},
+   {"op": "omit", "x0": 2465, "y0": 5851, "x1": 2538, "y1": 6028, "why": "a printed brace, not type to be read"}
+ ],
+ "notes": [],
+ "questions": []}

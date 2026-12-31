@@ -1,0 +1,9 @@
+{"ref": "1-236",
+ "reviewed": {"file": "mz/zones/koryak-1-236.xml",
+   "bands_sha256": "09addd9281b5195f992f53f44a1dce8fb5d0501ee2757db540dad105263ef8b5",
+   "lines_sha256": "83f14ad54d9f64969b391785b9fe32a1270b69c9b2ea916291574a6dd6ceeb2e"},
+ "bands": 8,
+ "edits": [
+  {"op": "split", "line": 4, "label": "MainZone-P", "why": "line 4 (Thus they lived) is set in like lines 8 and 11: a paragraph start"}
+ ],
+ "notes": []}

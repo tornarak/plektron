@@ -1,0 +1,8 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "box", "line": [3385, 5464, 3576, 5572], "to": [3375, 5462, 3700, 5560], "note": "February 1901: the ditto mark after 19.0 is in no line", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [4001, 5447, 4070, 5559], "to": [3960, 5450, 4262, 5560], "note": "February 1902: the box holds only the 8. of 8.3; the 3 and the ditto mark are in no line", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [3949, 5546, 4127, 5642], "to": [3940, 5546, 4262, 5642], "note": "March 1902: the ditto mark after 26.2 is in no line", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [3381, 5655, 3563, 5737], "to": [3370, 5650, 3700, 5737], "note": "April 1901: the ditto mark after 10.3 is in no line", "by": "model:claude-sonnet-5-6"},
+  {"op": "add", "box": [3440, 5746, 3700, 5828], "id": "corr_2-010-5746", "by": "model:claude-sonnet-5-6"},
+  {"op": "add", "box": [3970, 5746, 4262, 5828], "id": "corr_2-010-5746-3970", "by": "model:claude-sonnet-5-6"}
+]}

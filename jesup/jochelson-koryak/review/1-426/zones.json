@@ -1,0 +1,18 @@
+{"ref": "1-426",
+ "reviewed": {"file": "mz/zones/koryak-1-426.xml",
+  "bands_sha256": "884667b96aecd571c1101059838723fcf8175ecad873a895cc79d76f2562bbdf",
+  "lines_sha256": "90532ebee9c1769a7771553f114d8d98158cc83ee66e05ce8c09583cee422c21"},
+ "bands": 10,
+ "edits": [
+  {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "the List of Episodes (1-407 to 1-426) is one MainZone-Other band a page; numbers hang left and no entry is a paragraph"},
+  {"op": "merge", "band": 3, "why": "List of Episodes: one band a page"},
+  {"op": "merge", "band": 4, "why": "List of Episodes: one band a page"},
+  {"op": "merge", "band": 5, "why": "List of Episodes: one band a page"},
+  {"op": "merge", "band": 6, "why": "List of Episodes: one band a page"},
+  {"op": "merge", "band": 7, "why": "List of Episodes: one band a page"},
+  {"op": "merge", "band": 8, "why": "List of Episodes: one band a page"},
+  {"op": "merge", "band": 9, "why": "List of Episodes: one band a page"},
+  {"op": "merge", "band": 10, "why": "List of Episodes: one band a page"}
+ ],
+ "notes": [],
+ "questions": []}

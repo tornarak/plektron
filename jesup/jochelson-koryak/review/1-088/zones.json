@@ -1,0 +1,22 @@
+{"ref": "1-088",
+ "reviewed": {"file": "mz/zones/koryak-1-088.xml",
+              "bands_sha256": "2f3e64fcdee9ef56a4b0c6b59f0e490499e8a0f3ff7e2cfcb51f83d6279f5b81",
+              "lines_sha256": "143992773d683b07252074656f38175b47dfc52855342e360ff65dc609734b7d"},
+ "bands": 15,
+ "edits": [
+   {"op": "split", "line": 7, "label": "MainZone-Other", "why": "the incantation title (line 6) and 'Text.' (line 7) are each a band of their own"},
+   {"op": "relabel", "band": 4, "label": "MainZone-Other", "why": "line 8 opens a glossed passage, one MainZone-Other band by the Koryak convention"},
+   {"op": "merge", "band": 5, "why": "same glossed passage: Koryak and gloss rows"},
+   {"op": "merge", "band": 6, "why": "same glossed passage"},
+   {"op": "merge", "band": 7, "why": "same glossed passage"},
+   {"op": "merge", "band": 8, "why": "same glossed passage"},
+   {"op": "merge", "band": 9, "why": "same glossed passage"},
+   {"op": "merge", "band": 10, "why": "same glossed passage"},
+   {"op": "merge", "band": 11, "why": "same glossed passage"},
+   {"op": "merge", "band": 12, "why": "same glossed passage"},
+   {"op": "merge", "band": 13, "why": "line 31 is the last gloss row of the passage"},
+   {"op": "split", "line": 33, "label": "MainZone-P", "why": "free translation, line 33 indented: a paragraph; line 32 'Free Translation.' stays a heading band"},
+   {"op": "split", "line": 40, "label": "MainZone-P", "why": "line 40 is indented: a second paragraph of the free translation"}
+ ],
+ "notes": [],
+ "questions": []}

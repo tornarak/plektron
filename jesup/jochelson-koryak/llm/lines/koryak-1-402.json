@@ -1,0 +1,20 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "drop", "line": [3075, 4291, 4112, 4383], "note": "second number on table row (2): its leaders and 12 are now in line 27", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3312, 4575, 3354, 4662], "note": "a fragment of the leader in row (5), a second number on line 31", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3808, 4670, 3862, 4754], "note": "a leader dot in row (6), a second number on line 33", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3925, 4670, 3950, 4762], "note": "a leader dot in row (6), a second number on line 33", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3425, 4766, 3466, 4845], "note": "a leader dot in row (7), a second number on line 36", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3525, 4766, 3550, 4854], "note": "a leader dot in row (7), a second number on line 36", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3620, 4766, 3666, 4845], "note": "a leader dot in row (7), a second number on line 36", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3708, 4766, 3770, 4841], "note": "a leader dot in row (7), a second number on line 36", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3804, 4758, 3858, 4850], "note": "a leader dot in row (7), a second number on line 36", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3545, 5404, 3604, 5487], "note": "the last ditto mark of the '25 Old-World' row, a second number on line 47", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1912, 4179, 3966, 4287], "to": [1912, 4179, 4180, 4287], "note": "table row (1): the box stops at x 3966 and leaves out the figure 8 at the end of the row", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1908, 4279, 2333, 4383], "to": [1908, 4279, 4180, 4383], "note": "table row (2) is one printed row broken into two lines; box it whole, leaders and figure 12", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1908, 4358, 2308, 4470], "to": [1908, 4358, 4180, 4471], "note": "table row (3): leaders and figure 75 are in no line (unlined row)", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1912, 4545, 3270, 4658], "to": [1912, 4545, 4180, 4660], "note": "table row (5): leaders and figure 9 are in no line (unlined row)", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1908, 4654, 3779, 4762], "to": [1908, 4654, 4180, 4762], "note": "table row (6): the box stops short of the leaders and figure 8", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1908, 4733, 3370, 4845], "to": [1908, 4733, 4180, 4850], "note": "table row (7): the box stops short of the leaders and figure 0", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [2354, 5320, 2766, 5433], "to": [2354, 5320, 3660, 5433], "note": "row '30 Eskimo': the ditto marks and 24 to its right are in no line", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [2350, 5400, 3416, 5520], "to": [2350, 5400, 3660, 5520], "note": "row '25 Old-World': the last ditto mark is outside the box, numbered apart as line 48", "by": "model:claude-sonnet-5-6"}
+]}

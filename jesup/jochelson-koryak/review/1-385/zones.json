@@ -1,0 +1,11 @@
+{"ref": "1-385",
+ "reviewed": {"file": "mz/zones/koryak-1-385.xml",
+              "bands_sha256": "d265f7103a410279c6a9739d7fdb7e85d97f114009205a26573f4d4dff9bb8fb",
+              "lines_sha256": "1ae10888fceb8a9f91fe87cbec58fb55d48ad5ab7dcff345068a53ecb9e8094d"},
+ "bands": 6,
+ "edits": [
+   {"op": "drop-line", "line": 39, "why": "line 39 is a number on a lone speck before the footnote mark 4; no printed line"},
+   {"op": "omit", "x0": 3216, "y0": 6125, "x1": 3245, "y1": 6204, "why": "a speck of dirt, not type"}
+ ],
+ "notes": [],
+ "questions": []}

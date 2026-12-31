@@ -1,0 +1,7 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "split", "line": [2137, 4016, 2757, 4168], "at": 2350, "id": "corr_2-073-4016-2350", "by": "model:claude-sonnet-5-6"},
+  {"op": "split", "line": [1335, 4810, 2358, 4953], "at": 2090, "id": "corr_2-073-4810-2090", "by": "model:claude-sonnet-5-6"},
+  {"op": "add", "box": [2175, 4545, 2270, 4600], "id": "corr_2-073-4545", "by": "model:claude-sonnet-5-6"},
+  {"op": "add", "box": [2530, 4545, 2630, 4600], "id": "corr_2-073-4545-2530", "by": "model:claude-sonnet-5-6"},
+  {"op": "add", "box": [2855, 4545, 2950, 4600], "id": "corr_2-073-4545-2855", "by": "model:claude-sonnet-5-6"}
+]}

@@ -1,0 +1,10 @@
+{"ref": "1-356",
+ "reviewed": {"file": "mz/zones/koryak-1-356.xml",
+  "bands_sha256": "11ecd1269068424026eb4e8bd3b346f1e672e1df49ad675dcac3e6b31addbb23",
+  "lines_sha256": "a0b625c762ff60f8c748bebde5d319106471546a141da7933767d5b901434f63"},
+ "bands": 5,
+ "edits": [
+  {"op": "add", "y0": 2770, "y1": 2883, "label": "MainZone-Other", "why": "line 14, 'Told in the village of Voyampolka.', is in no band; a 'Told ...' attribution under a tale is a MainZone-Other band of its own"}
+ ],
+ "notes": [],
+ "questions": []}

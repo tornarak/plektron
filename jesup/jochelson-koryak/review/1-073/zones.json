@@ -1,0 +1,13 @@
+{"ref": "1-073",
+ "reviewed": {"file": "mz/zones/koryak-1-073.xml",
+              "bands_sha256": "16dcf9a444f2d295073fb64f4db0b8899ab7ef8020bd42ba858e5ba28522336b",
+              "lines_sha256": "74311bf8a2f586764ccee4c4b6abbb275ea46741b39a0a61d57357d865e1e581"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 4, "why": "an empty band inside the glossed song (lines 12-15), which is one MainZone-Other band"},
+   {"op": "merge", "band": 5, "why": "its first line, 15, is the gloss under line 14 and belongs to the glossed band; the prose after it is split off at line 16"},
+   {"op": "split", "line": 16, "label": "MainZone-Continued", "why": "'That is,' is flush: the paragraph interrupted by the song goes on"},
+   {"op": "absorb", "line": 14, "into": "above", "why": "the second Koryak row of the song is in no band; a glossed passage is one MainZone-Other band"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,4 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "drop", "line": [4728, 1074, 4796, 1176], "note": "second number on the running head line: the last digit of the folio 77, now inside line 0", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [2429, 1054, 4737, 1179], "to": [2429, 1054, 4885, 1179], "note": "the head's box ends inside the folio '77': it holds the first 7 and line 1 the second; one printed line, boxed whole", "by": "model:claude-sonnet-5-6"}
+]}

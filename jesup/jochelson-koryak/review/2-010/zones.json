@@ -1,0 +1,13 @@
+{"ref": "2-010",
+ "reviewed": {"file": "mz/zones/koryak-2-010.xml",
+              "bands_sha256": "b1b6ee76ac5c50103aadcc555d6e2e695994162ecb5bb78b4c4e6306f918b692",
+              "lines_sha256": "fd3bda7883d7b92f24d9e07eeec351cf3a7f1d5ddb7a7843a19500ec8a298710"},
+ "bands": 6,
+ "edits": [
+   {"op": "box-line", "line": 41, "x0": 3375, "y0": 5462, "x1": 3700, "y1": 5560, "why": "February 1901: the ditto mark after 19.0 is in no line"},
+   {"op": "box-line", "line": 42, "x0": 3960, "y0": 5450, "x1": 4262, "y1": 5560, "why": "February 1902: the box holds only the 8. of 8.3; the 3 and the ditto mark are in no line"},
+   {"op": "box-line", "line": 46, "x0": 3940, "y0": 5546, "x1": 4262, "y1": 5642, "why": "March 1902: the ditto mark after 26.2 is in no line"},
+   {"op": "box-line", "line": 48, "x0": 3370, "y0": 5650, "x1": 3700, "y1": 5737, "why": "April 1901: the ditto mark after 10.3 is in no line"},
+   {"op": "add-line", "x0": 3440, "y0": 5746, "x1": 3700, "y1": 5828, "why": "May 1901: 2.8 and its ditto mark are printed and have no number"},
+   {"op": "add-line", "x0": 3970, "y0": 5746, "x1": 4262, "y1": 5828, "why": "May 1902: 7.9 and its ditto mark are printed and have no number"}
+ ]}

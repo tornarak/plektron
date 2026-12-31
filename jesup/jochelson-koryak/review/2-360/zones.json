@@ -1,0 +1,23 @@
+{"ref": "2-360",
+ "reviewed": {"file": "mz/zones/koryak-2-360.xml", "bands_sha256": "ffaede34af8a9e056a74241c2279ec2faae50d32122bd6cbb1b65e4d28128c21", "lines_sha256": "1ac439421122179a22d3b6255160fc0207a44a48e74af1cb1acf29c13a3633aa"},
+ "bands": 11,
+ "edits": [
+  {"op": "relabel", "band": 3, "label": "MainZone-Other", "why": "a displayed table of figures (Front / Back), not a paragraph"},
+  {"op": "merge", "band": 4, "why": "second row of the same table"},
+  {"op": "merge", "band": 5, "why": "the heads Front. and Back. under the figures belong to the table's band"},
+  {"op": "absorb", "line": 9, "into": "above", "why": "Front. is the table's label and was in no band"},
+  {"op": "absorb", "line": 10, "into": "above", "why": "Back. is the table's label and was in no band"},
+  {"op": "relabel", "band": 9, "label": "MainZone-Continued", "why": "line 23, 'while the back is occupied', is flush and carries on the sentence after the displayed sequence"},
+  {"op": "add-line", "x0": 2070, "y0": 2262, "x1": 3245, "y1": 2346, "why": "the Front column's first row of figures has no line"},
+  {"op": "add-line", "x0": 3520, "y0": 2262, "x1": 3835, "y1": 2346, "why": "the Back column's first row of figures has no line"},
+  {"op": "add-line", "x0": 2140, "y0": 2362, "x1": 3175, "y1": 2450, "why": "the Front column's second row of figures has no line"},
+  {"op": "add-line", "x0": 3485, "y0": 2362, "x1": 3860, "y1": 2450, "why": "the Back column's second row of figures has no line"},
+  {"op": "box-line", "line": 18, "x0": 2300, "y0": 4825, "x1": 3690, "y1": 4940, "why": "the sequence 2 3 2 1 3 1 2 3 2; is one printed row; box 18 holds one figure and the first four are in no line"},
+  {"op": "drop-line", "line": 19, "why": "second number on the sequence row, now inside line 18"},
+  {"op": "drop-line", "line": 20, "why": "second number on the sequence row, now inside line 18"},
+  {"op": "drop-line", "line": 21, "why": "second number on the sequence row, now inside line 18"},
+  {"op": "drop-line", "line": 22, "why": "second number on the sequence row, now inside line 18"},
+  {"op": "add-line", "x0": 2620, "y0": 5415, "x1": 3365, "y1": 5515, "why": "the displayed row 2 2 4 2. has no line"}
+ ],
+ "notes": [],
+ "questions": []}

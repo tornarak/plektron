@@ -1,0 +1,3 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "box", "line": [4478, 1165, 4526, 1304], "to": [4470, 1165, 4650, 1304], "note": "page number '715': line 1's box holds only the '7', and the '15' is in no line (unlined at x 4552-4635)", "by": "model:claude-sonnet-5-6"}
+]}

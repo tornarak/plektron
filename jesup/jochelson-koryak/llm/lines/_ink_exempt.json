@@ -1,0 +1,123 @@
+{
+ "_about": "Bands of ink that a human has ruled are not a dropped line, in a zone or beside one. Three dispositions: without `covered_by` the ruling says the ink is not type — a printed rule, a footnote separator, a smudge the zoning covers. With `covered_by: N` it says the ink IS type and IS keyed, in line N, whose box strangled it; a clipped folio is the standing case. With `untranscribed` it says the ink IS type and is deliberately NOT keyed, and `x0`/`x1` name its column: the Chukchi column of a parallel text (`1-203`). Each carries the reason it was ruled so, and each is scoped to its own band: exempting a whole page would hide the next dropped line on it. A matched band still reports, flagged `exempted` and carrying its note. This is the *line* layer; a ruling made during zoning lives in gt/zones/_ink_exempt.json. Keyed PP-NNN. On a page in no text yet a line is named by its box, `line`, not its number.",
+ "1-385": [
+  {
+   "x0": 3216,
+   "y0": 6125,
+   "x1": 3245,
+   "y1": 6204,
+   "note": "a speck of dirt, not type",
+   "by": "model:claude-sonnet-5-6"
+  }
+ ],
+ "2-012": [
+  {
+   "x0": 2088,
+   "y0": 2113,
+   "x1": 3203,
+   "y1": 2161,
+   "note": "printed rule at the head of the table, no type",
+   "by": "model:claude-sonnet-5-6"
+  },
+  {
+   "x0": 2449,
+   "y0": 2312,
+   "x1": 2536,
+   "y1": 2524,
+   "note": "printed column rule between table heads",
+   "by": "model:claude-sonnet-5-6"
+  },
+  {
+   "x0": 2778,
+   "y0": 2312,
+   "x1": 2921,
+   "y1": 2524,
+   "note": "printed column rule between table heads",
+   "by": "model:claude-sonnet-5-6"
+  },
+  {
+   "x0": 3151,
+   "y0": 2312,
+   "x1": 3199,
+   "y1": 2524,
+   "note": "printed double rule between table heads",
+   "by": "model:claude-sonnet-5-6"
+  },
+  {
+   "x0": 3533,
+   "y0": 2312,
+   "x1": 3628,
+   "y1": 2524,
+   "note": "printed column rule between table heads",
+   "by": "model:claude-sonnet-5-6"
+  },
+  {
+   "x0": 3871,
+   "y0": 2312,
+   "x1": 3935,
+   "y1": 2524,
+   "note": "printed column rule between table heads",
+   "by": "model:claude-sonnet-5-6"
+  },
+  {
+   "x0": 2088,
+   "y0": 2496,
+   "x1": 3935,
+   "y1": 2524,
+   "note": "printed rule under the table heads",
+   "by": "model:claude-sonnet-5-6"
+  },
+  {
+   "x0": 3874,
+   "y0": 4027,
+   "x1": 4009,
+   "y1": 4243,
+   "note": "printed column rule of the table, no type",
+   "by": "model:claude-sonnet-5-6"
+  }
+ ],
+ "2-168": [
+  {
+   "x0": 2434,
+   "y0": 2528,
+   "x1": 2537,
+   "y1": 3060,
+   "note": "the printed rule between the first and second columns",
+   "by": "model:claude-sonnet-5-6"
+  },
+  {
+   "x0": 3330,
+   "y0": 2529,
+   "x1": 3671,
+   "y1": 4657,
+   "note": "the printed rule between the second and third columns and specks by it",
+   "by": "model:claude-sonnet-5-6"
+  },
+  {
+   "x0": 2533,
+   "y0": 3971,
+   "x1": 2611,
+   "y1": 4121,
+   "note": "the column rule, no type",
+   "by": "model:claude-sonnet-5-6"
+  },
+  {
+   "x0": 1630,
+   "y0": 4843,
+   "x1": 4300,
+   "y1": 4885,
+   "note": "the printed rule closing the table",
+   "by": "model:claude-sonnet-5-6"
+  }
+ ],
+ "2-425": [
+  {
+   "x0": 2465,
+   "y0": 5851,
+   "x1": 2538,
+   "y1": 6028,
+   "note": "a printed brace, not type to be read",
+   "by": "model:claude-sonnet-5-6"
+  }
+ ]
+}

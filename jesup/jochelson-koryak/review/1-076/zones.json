@@ -1,0 +1,11 @@
+{"ref": "1-076",
+ "reviewed": {"file": "mz/zones/koryak-1-076.xml",
+              "bands_sha256": "63d4720d85e2be9fe2ece1b4fd037538609dd1ddcb8736f3a4d711f1b3fb6af6",
+              "lines_sha256": "4408769ea97365e5f971c4af003c7ce18d1d4dd0ef574f69b5dc595c49836397"},
+ "bands": 11,
+ "edits": [
+   {"op": "relabel", "band": 9, "label": "MainZone-Other", "why": "line 37 opens a glossed passage (Koryak with small English under it), one MainZone-Other band by the Koryak convention, not a paragraph"},
+   {"op": "merge", "band": 10, "why": "lines 38-40 are the gloss and second Koryak row of the same passage as line 37: one band from the first Koryak line to the last gloss row"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,11 @@
+{"ref": "1-113",
+ "reviewed": {"file": "mz/zones/koryak-1-113.xml",
+              "bands_sha256": "113869ed5cec5f41735e56e5f4b4f1ffb948d38c82a162b7c235e06eb9f2fab7",
+              "lines_sha256": "ca7b7fb9b9c24ea8f3f0861a61f7cecfcc8fcf44f46c1204a2131e8aca49b008"},
+ "bands": 5,
+ "edits": [
+   {"op": "box-line", "line": 0, "x0": 2375, "y0": 1037, "x1": 4750, "y1": 1162, "why": "the running title and the folio '81' are one printed row, so one line: boxed whole"},
+   {"op": "drop-line", "line": 1, "why": "second number on the running head row; the folio is now inside line 0"}
+ ],
+ "notes": [],
+ "questions": []}

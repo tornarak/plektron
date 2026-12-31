@@ -1,0 +1,21 @@
+{"ref": "2-009",
+ "reviewed": {"file": "mz/zones/koryak-2-009.xml", "bands_sha256": "d71c4f06221a94986c032d2cb268398a9b2350bdc0ec2039f54113413b38ace3", "lines_sha256": "0988f34b765681855b5ddbbe0ad0bca21316b88333d2594796aca5dfe0b5d5a9"},
+ "bands": 9,
+ "edits": [
+  {"op": "add-line", "x0": 3845, "y0": 3583, "x1": 3965, "y1": 3650, "why": "the 1901 value for May, 1.7, is printed and has no line"},
+  {"op": "add-line", "x0": 4305, "y0": 3678, "x1": 4440, "y1": 3755, "why": "the 1902 value for June, 9.4, is printed and has no line"},
+  {"op": "box-line", "line": 29, "x0": 4215, "y0": 3500, "x1": 4460, "y1": 3605, "why": "April 1902 is one value, -9.6; box 29 holds only the dash and box 30 cuts into the 9"},
+  {"op": "drop-line", "line": 30, "why": "second number on the April 1902 value, now boxed whole as line 29"},
+  {"op": "box-line", "line": 36, "x0": 3865, "y0": 3670, "x1": 4000, "y1": 3760, "why": "June 1901 is 7.8; the box is narrower than the figures and leaves part of them out"},
+  {"op": "box-line", "line": 33, "x0": 1565, "y0": 3680, "x1": 2095, "y1": 3795, "why": "June and its leader dots are one row entry; boxes 34 and 35 are second numbers on it"},
+  {"op": "drop-line", "line": 34, "why": "holds only a leader dot of the June row, now inside line 33"},
+  {"op": "drop-line", "line": 35, "why": "holds only a leader dot of the June row, now inside line 33"},
+  {"op": "box-line", "line": 49, "x0": 1565, "y0": 4142, "x1": 3580, "y1": 4262, "why": "November and its leader dots are one row entry; boxes 50 and 51 are second numbers on it"},
+  {"op": "drop-line", "line": 50, "why": "holds only a leader dot of the November row, now inside line 49"},
+  {"op": "drop-line", "line": 51, "why": "holds only leader dots of the November row, now inside line 49"},
+  {"op": "box-line", "line": 54, "x0": 1565, "y0": 4242, "x1": 3550, "y1": 4346, "why": "December and its leader dots are one row entry; box 55 is a second number on it"},
+  {"op": "drop-line", "line": 55, "why": "holds only a leader dot of the December row, now inside line 54"},
+  {"op": "split-line", "line": 59, "at": 4070, "why": "one number over the 1901 and 1902 columns (- 5.2 and - 8.0), which every other row has as two"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,19 @@
+{"ref": "2-127",
+ "reviewed": {"file": "mz/zones/koryak-2-127.xml",
+  "bands_sha256": "e96ece0475a33653d597a03a46ad6ecc1b0fa2d16e68d0134004c5b2f22eabdf",
+  "lines_sha256": "739db9721049e1c29b353dbac655b146d8e7776f5e03b2cc232cc2d98a27af42"},
+ "bands": 9,
+ "edits": [
+  {"op": "box-line", "line": 41, "x0": 1365, "y0": 5919, "x1": 3620, "y1": 6027, "why": "The Width row's man's figure '39 “' is in no line (unlined row at x 3076-3473); the row is boxed to hold it, as line 39 holds '216 cm.'."},
+  {"op": "box-line", "line": 42, "x0": 1365, "y0": 6019, "x1": 3620, "y1": 6105, "why": "The Height row is broken into fragments 42-49; one box holds the label, its leaders and '28 “'."},
+  {"op": "drop-line", "line": 43, "why": "A leader dot of the Height row, a second number on the printed row now held by line 42."},
+  {"op": "drop-line", "line": 44, "why": "A leader dot of the Height row, held by line 42."},
+  {"op": "drop-line", "line": 45, "why": "A leader dot of the Height row, held by line 42."},
+  {"op": "drop-line", "line": 46, "why": "Leader dots of the Height row, held by line 42."},
+  {"op": "drop-line", "line": 47, "why": "A leader dot of the Height row, held by line 42."},
+  {"op": "drop-line", "line": 48, "why": "A leader dot of the Height row, held by line 42."},
+  {"op": "drop-line", "line": 49, "why": "A sliver on the '28' of the Height row, held by line 42."},
+  {"op": "add-line", "x0": 3971, "y0": 5950, "x1": 4370, "y1": 6020, "why": "The woman's sledge width '46 “' is printed and in no line."},
+  {"op": "add-line", "x0": 3971, "y0": 6040, "x1": 4370, "y1": 6102, "why": "The woman's sledge height '37 “' is printed and in no line."}
+ ],
+ "notes": []}

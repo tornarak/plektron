@@ -1,0 +1,3 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "box", "line": [2116, 1058, 3341, 1162], "to": [2110, 1058, 4466, 1170], "note": "the folio '31' at the right of the running head is part of the same printed row and is in no line; RunningTitleZone includes the folio", "by": "model:claude-sonnet-5-6"}
+]}

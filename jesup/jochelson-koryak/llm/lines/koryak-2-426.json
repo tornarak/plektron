@@ -1,0 +1,21 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "drop", "line": [2783, 1689, 3446, 1767], "note": "second number on line 7's row: dot leaders only", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3394, 1789, 3442, 1871], "note": "second number on line 10's row: a leader dot", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [1981, 1984, 3446, 2067], "note": "second number on line 15's row: dot leaders only", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [2904, 2175, 2947, 2266], "note": "further number on line 20's row: dot leaders only", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [2956, 2179, 3147, 2249], "note": "further number on line 20's row: dot leaders read as 'hs'", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3182, 2179, 3450, 2253], "note": "further number on line 20's row: dot leaders only", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [2393, 2374, 2414, 2465], "note": "further number on line 27's row: a leader dot read as '3'", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [2887, 2370, 2947, 2452], "note": "further number on line 27's row: leader dots", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [2978, 2370, 3039, 2457], "note": "further number on line 27's row: leader dots", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3091, 2370, 3130, 2461], "note": "further number on line 27's row: leader dots", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3195, 2370, 3446, 2457], "note": "further number on line 27's row: leader dots", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [1677, 3509, 3442, 3600], "note": "second number on line 49's row: dot leaders only", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1257, 1689, 2752, 1785], "to": [1257, 1685, 3455, 1785], "note": "one printed cell, term and dot leaders, numbered twice (7 and 8)", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1257, 1785, 3238, 1871], "to": [1257, 1785, 3455, 1871], "note": "one printed cell, term and dot leaders, numbered twice (10 and 11)", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1265, 1980, 1929, 2062], "to": [1265, 1980, 3455, 2067], "note": "one printed cell, term and dot leaders, numbered twice (15 and 16)", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1421, 2179, 2236, 2257], "to": [1421, 2175, 3460, 2266], "note": "one printed cell, term and dot leaders, numbered four times (20-23)", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1257, 2370, 2328, 2457], "to": [1257, 2370, 3455, 2461], "note": "one printed cell, term and dot leaders, numbered six times (27-32)", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1261, 3505, 1625, 3596], "to": [1261, 3505, 3450, 3600], "note": "one printed cell, term and dot leaders, numbered twice (49 and 50)", "by": "model:claude-sonnet-5-6"},
+  {"op": "move", "line": [2852, 1438, 3875, 1534], "after": [1495, 1464, 2700, 1586], "note": "'Mother.' stands against the brace joining lines 2 and 4, so it is read after both", "by": "model:claude-sonnet-5-6"}
+]}

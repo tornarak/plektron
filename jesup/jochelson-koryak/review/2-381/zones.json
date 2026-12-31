@@ -1,0 +1,8 @@
+{"ref": "2-381",
+ "reviewed": {"file": "mz/zones/koryak-2-381.xml", "bands_sha256": "bbe0180acc4f70b7d15f54758956bd47e6ad1c750f065c3139c864446b969ba1", "lines_sha256": "1e9767376e26ae19547371b57434315a3251585b5d31f31bb078032c4a1c443e"},
+ "bands": 4,
+ "edits": [
+  {"op": "box-line", "line": 1, "x0": 4470, "y0": 1165, "x1": 4650, "y1": 1304, "why": "page number '715': line 1's box holds only the '7', and the '15' is in no line (unlined at x 4552-4635)"}
+ ],
+ "notes": [],
+ "questions": []}

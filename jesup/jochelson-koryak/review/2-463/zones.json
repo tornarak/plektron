@@ -1,0 +1,8 @@
+{"ref": "2-463",
+ "reviewed": {"file": "mz/zones/koryak-2-463.xml", "bands_sha256": "a76b402590723f8a10191098910b15f4705f5041f89b6a4fca505211209914ad", "lines_sha256": "b6451c5783b97983009620d4b373aa1bf9f37f275158d1f1f22043ef4e9d3c8d"},
+ "bands": 4,
+ "edits": [
+  {"op": "box-line", "line": 1, "x0": 4560, "y0": 1183, "x1": 4760, "y1": 1313, "why": "the box holds only the 7 of the page number 791; 91 is in no line"}
+ ],
+ "notes": [],
+ "questions": []}

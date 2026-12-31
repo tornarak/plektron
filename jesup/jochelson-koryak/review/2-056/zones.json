@@ -1,0 +1,9 @@
+{"ref": "2-056",
+ "reviewed": {"file": "mz/zones/koryak-2-056.xml", "bands_sha256": "b31691274ca641e8af430c7f35cd370843be5d1857e4ce8d24d3ecfd6b5bfae4", "lines_sha256": "f2dffd1d38ef7f48ba496449ccb7aab87f525f8332656d77d976a75462850dd2"},
+ "bands": 9,
+ "edits": [
+  {"op": "box-line", "line": 31, "x0": 1440, "y0": 4515, "x1": 3047, "y1": 4619, "why": "the item number 7. and its text are one printed row; the box starts after the number"},
+  {"op": "drop-line", "line": 30, "why": "a second number on the row of item 7, which every other item holds in one line"}
+ ],
+ "notes": [],
+ "questions": []}

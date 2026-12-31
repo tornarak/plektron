@@ -1,0 +1,9 @@
+{"ref": "1-291",
+ "reviewed": {"file": "mz/zones/koryak-1-291.xml",
+  "bands_sha256": "f411f458ac09c7671497a8be9cbdd4fdd027d308d2255bb45db37915c9cc702f",
+  "lines_sha256": "918ff0e50fec99cf18e73abcdb5a44f1a48e08f906d56fa44d6299f9c77766db"},
+ "bands": 6,
+ "edits": [
+  {"op": "merge", "band": 3, "why": "Band 3 is a RunningTitleZone holding no line, in the blank under the tale's title '80. Grebe-Man.'; the only running head is lines 0 and 1. It joins the title's band."}
+ ],
+ "notes": []}

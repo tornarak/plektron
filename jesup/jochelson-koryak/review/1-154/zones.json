@@ -1,0 +1,10 @@
+{"ref": "1-154",
+ "reviewed": {"file": "mz/zones/koryak-1-154.xml",
+   "bands_sha256": "351b5f2c5aa328b9413573023020c8797b891dc52b097af09d84e65ce267c0d3",
+   "lines_sha256": "980421f98dfb540198c51e73e0123c64605e561ad5cfa96253608a86d8dd2391"},
+ "bands": 3,
+ "edits": [
+  {"op": "split", "line": 36, "label": "MainZone-P", "why": "line 36 (All these actions) is set in like line 19: a paragraph start"},
+  {"op": "split", "line": 39, "label": "MainZone-P", "why": "line 39 (The question why) is set in: a paragraph start"}
+ ],
+ "notes": []}

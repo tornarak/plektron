@@ -1,0 +1,8 @@
+{"ref": "2-455",
+ "reviewed": {"file": "mz/zones/koryak-2-455.xml", "bands_sha256": "4bc4a913ba6ee09ff1a4840ca421bc6d5695e6d1457aef987c42993f13d21738", "lines_sha256": "d3910a3c3385346b6bf37191203d83a86a8ddc70e9b24cac23d5b2f839977510"},
+ "bands": 6,
+ "edits": [
+  {"op": "split", "line": 40, "label": "QuireMarksZone", "why": "two marks at the foot are two QuireMarksZone bands: the signature '99—JESUP ...' (line 39) and the bracketed page number '[783]' (line 40)"}
+ ],
+ "notes": [],
+ "questions": []}

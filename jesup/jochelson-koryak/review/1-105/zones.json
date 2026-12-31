@@ -1,0 +1,12 @@
+{"ref": "1-105",
+ "reviewed": {"file": "mz/zones/koryak-1-105.xml",
+              "bands_sha256": "f9f8d200700b0e3e9752385f937c5a71eaad044e896bd69a271680c7b0eb0b5d",
+              "lines_sha256": "42970d40d3dbd5cb23c90740e1e8e4c17dae0b159724a8a58bb34abe20b12111"},
+ "bands": 10,
+ "edits": [
+   {"op": "absorb", "line": 24, "into": "below", "why": "line 24 is the first Koryak row of the glossed saying (lines 24-27), which is one MainZone-Other band"},
+   {"op": "box-line", "line": 0, "x0": 2429, "y0": 1054, "x1": 4885, "y1": 1179, "why": "the head's box ends inside the folio '77': it holds the first 7 and line 1 the second; one printed line, boxed whole"},
+   {"op": "drop-line", "line": 1, "why": "second number on the running head line: the last digit of the folio 77, now inside line 0"}
+ ],
+ "notes": [],
+ "questions": []}

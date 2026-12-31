@@ -1,0 +1,10 @@
+{"ref": "1-051",
+ "reviewed": {"file": "mz/zones/koryak-1-051.xml",
+  "bands_sha256": "6490e0a7c44dc8810465f91026f72159133b8fc38e3f37f0a6a74d5f3f52c9df",
+  "lines_sha256": "c8d6ec6c70f599f36221a978bc106a54ed460a4ba5dfb460440fbffc3afbe609"},
+ "bands": 9,
+ "edits": [
+  {"op": "split", "line": 28, "label": "MainZone-P", "why": "line 28 ('A small bow') is set in from the margin like line 29, after line 27 ends short: a paragraph start, MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,8 @@
+{"ref": "2-217",
+ "reviewed": {"file": "mz/zones/koryak-2-217.xml",
+              "bands_sha256": "ccbffedc1b706adad040f81eff20f4168b3dcebba0159767e07007522b1e81b2",
+              "lines_sha256": "6feb46767608d810ce7ac283174505806e34dc1c8842a32a41bed304bc1da873"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 27, "label": "MainZone-P", "why": "line 27 (To a certain degree) is indented after the short line 26: a paragraph start"}
+ ]}

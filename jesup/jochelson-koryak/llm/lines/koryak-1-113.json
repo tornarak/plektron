@@ -1,0 +1,4 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "drop", "line": [4608, 1037, 4729, 1158], "note": "second number on the running head row; the folio is now inside line 0", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [2375, 1045, 3600, 1158], "to": [2375, 1037, 4750, 1162], "note": "the running title and the folio '81' are one printed row, so one line: boxed whole", "by": "model:claude-sonnet-5-6"}
+]}

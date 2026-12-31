@@ -1,0 +1,4 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "drop", "line": [1231, 1707, 1252, 1845], "note": "line 5 is a second number on the same printed line, holding only the initial 'I', which line 6's new box takes in", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1313, 1711, 2310, 1845], "to": [1196, 1707, 2320, 1845], "note": "one printed line, 'I may add here that', is numbered twice: line 6's box starts after the 'I'; box the whole line", "by": "model:claude-sonnet-5-6"}
+]}

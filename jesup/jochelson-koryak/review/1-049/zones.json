@@ -1,0 +1,10 @@
+{"ref": "1-049",
+ "reviewed": {"file": "mz/zones/koryak-1-049.xml",
+              "bands_sha256": "6f5d270f61df5d151d7e4d3bb74a13673a5da658e1eedff44c954c5e641c19b3",
+              "lines_sha256": "f459f1c94bdfe7b8fe636364cf541dc4b9a2e30e821f9516f3b3cea72dbd6df0"},
+ "bands": 6,
+ "edits": [
+   {"op": "box-line", "line": 0, "x0": 2110, "y0": 1058, "x1": 4466, "y1": 1170, "why": "the folio '31' at the right of the running head is part of the same printed row and is in no line; RunningTitleZone includes the folio"}
+ ],
+ "notes": [],
+ "questions": []}

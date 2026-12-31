@@ -1,0 +1,8 @@
+{"ref": "1-412",
+ "reviewed": {"file": "mz/zones/koryak-1-412.xml", "bands_sha256": "5cd0434220a0b237ec8f910f54329e983463c393ba5a84475f58d529fed5d880", "lines_sha256": "487b5835fda7c161652c09a59b6208a6a225ffb4dd86ca8f1b41e49ed3c76f49"},
+ "bands": 2,
+ "edits": [
+  {"op": "absorb", "line": 55, "into": "above", "why": "line 55 ('PLAEFF, p. 70).') is the last row of the List of Episodes entry begun on line 52; the List is one MainZone-Other band a page"}
+ ],
+ "notes": [],
+ "questions": []}

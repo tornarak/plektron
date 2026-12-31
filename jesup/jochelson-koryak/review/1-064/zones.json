@@ -1,0 +1,11 @@
+{"ref": "1-064",
+ "reviewed": {"file": "mz/zones/koryak-1-064.xml",
+              "bands_sha256": "02163012ae3d2cf6ea5c8c715aacb774e71fbcdccb75c2c6b1cfdd5b904067ac",
+              "lines_sha256": "e24b8d3a1d5e8ad802735bc34af4871ddce6a24364169f3c78feca943a2b2ae8"},
+ "bands": 6,
+ "edits": [
+   {"op": "box-line", "line": 0, "x0": 1420, "y0": 1054, "x1": 3830, "y1": 1185, "why": "the folio '46' and the running head are one printed row, so one line; the 71 px box also leaves out part of the folio"},
+   {"op": "drop-line", "line": 1, "why": "the running head's words are a second number on the folio's row, now boxed whole as line 0"}
+ ],
+ "notes": [],
+ "questions": []}

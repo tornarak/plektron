@@ -1,0 +1,16 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "split", "line": [2709, 4398, 4447, 4493], "at": 4070, "id": "corr_2-009-4398-4070", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [4361, 3492, 4439, 3613], "note": "second number on the April 1902 value, now boxed whole as line 29", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [1833, 3691, 1868, 3787], "note": "holds only a leader dot of the June row, now inside line 33", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [1981, 3739, 2080, 3761], "note": "holds only a leader dot of the June row, now inside line 33", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3303, 4164, 3338, 4251], "note": "holds only a leader dot of the November row, now inside line 49", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3420, 4155, 3572, 4229], "note": "holds only leader dots of the November row, now inside line 49", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [3463, 4259, 3528, 4337], "note": "holds only a leader dot of the December row, now inside line 54", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [4226, 3509, 4291, 3596], "to": [4215, 3500, 4460, 3605], "note": "April 1902 is one value, -9.6; box 29 holds only the dash and box 30 cuts into the 9", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [3897, 3670, 3962, 3791], "to": [3865, 3670, 4000, 3760], "note": "June 1901 is 7.8; the box is narrower than the figures and leaves part of them out", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1573, 3687, 1781, 3787], "to": [1565, 3680, 2095, 3795], "note": "June and its leader dots are one row entry; boxes 34 and 35 are second numbers on it", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1573, 4142, 2059, 4259], "to": [1565, 4142, 3580, 4262], "note": "November and its leader dots are one row entry; boxes 50 and 51 are second numbers on it", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1569, 4242, 2054, 4346], "to": [1565, 4242, 3550, 4346], "note": "December and its leader dots are one row entry; box 55 is a second number on it", "by": "model:claude-sonnet-5-6"},
+  {"op": "add", "box": [3845, 3583, 3965, 3650], "id": "corr_2-009-3583", "by": "model:claude-sonnet-5-6"},
+  {"op": "add", "box": [4305, 3678, 4440, 3755], "id": "corr_2-009-3678", "by": "model:claude-sonnet-5-6"}
+]}

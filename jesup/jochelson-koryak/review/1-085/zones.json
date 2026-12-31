@@ -1,0 +1,20 @@
+{"ref": "1-085",
+ "reviewed": {"file": "mz/zones/koryak-1-085.xml",
+              "bands_sha256": "dd3b7b21bb44132e882724c03e4fe37968d9a8f25070f8ece2bfee3d56ac2ba9",
+              "lines_sha256": "2267df2f8639cdea4b09cc31ec47b8c30cdce52abec0654ed6d336547cddca12"},
+ "bands": 14,
+ "edits": [
+   {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "line 16 opens a glossed passage, one MainZone-Other band by the Koryak convention"},
+   {"op": "merge", "band": 6, "why": "line 17 is the gloss under line 16, same glossed passage"},
+   {"op": "merge", "band": 7, "why": "lines 18-20 are gloss and the next Koryak row of the same incantation"},
+   {"op": "split", "line": 22, "label": "MainZone-P", "why": "lines 22-24 are the free translation, first line indented: a paragraph; line 21 'Free Translation.' stays a heading band"},
+   {"op": "split", "line": 25, "label": "MainZone-Other", "why": "incantation title, a MainZone-Other band of its own"},
+   {"op": "split", "line": 26, "label": "MainZone-Other", "why": "'Text.' is a MainZone-Other band of its own"},
+   {"op": "relabel", "band": 9, "label": "MainZone-Other", "why": "line 27 opens a glossed passage, one MainZone-Other band by the Koryak convention"},
+   {"op": "merge", "band": 10, "why": "same glossed passage: gloss and Koryak rows"},
+   {"op": "merge", "band": 11, "why": "same glossed passage: gloss and Koryak rows"},
+   {"op": "merge", "band": 12, "why": "same glossed passage: gloss and Koryak rows"},
+   {"op": "merge", "band": 13, "why": "line 35 is the last gloss row of the same passage"}
+ ],
+ "notes": [],
+ "questions": []}

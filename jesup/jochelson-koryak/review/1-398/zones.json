@@ -1,0 +1,13 @@
+{"ref": "1-398",
+ "reviewed": {"file": "mz/zones/koryak-1-398.xml",
+              "bands_sha256": "eea1db15add4a483559a716c967cab6f97bfdb3d58035efd925985c681162b1d",
+              "lines_sha256": "1fde5fe796227e2973542bc1ee107d2568687bddf622697c2e55365ba346a455"},
+ "bands": 12,
+ "edits": [
+   {"op": "split", "line": 5, "label": "MainZone-P", "why": "line 5 (item 12.) is set in like the other numbered items, its turnover flush: a paragraph start"},
+   {"op": "split", "line": 8, "label": "MainZone-P", "why": "line 8 (item 13.) is indented: a paragraph start"},
+   {"op": "split", "line": 10, "label": "MainZone-P", "why": "line 10 (item 14.) is indented: a paragraph start"},
+   {"op": "split", "line": 12, "label": "MainZone-P", "why": "line 12 (item 15.) is indented: a paragraph start"},
+   {"op": "split", "line": 14, "label": "MainZone-P", "why": "line 14 (item 16.) is indented: a paragraph start"},
+   {"op": "split", "line": 26, "label": "MainZone-P", "why": "line 26 (item 22.) is indented: a paragraph start"}
+ ]}

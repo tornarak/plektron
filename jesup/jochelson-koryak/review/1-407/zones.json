@@ -1,0 +1,19 @@
+{"ref": "1-407",
+ "reviewed": {"file": "mz/zones/koryak-1-407.xml", "bands_sha256": "a248341118ce6190ca522da94f03b17aa9da175ca14cf78d4596291476446361", "lines_sha256": "4a3e19cb11bf3b63717f6647c62cf9c26d16e367031c49cff47b51e3422cbfee"},
+ "bands": 12,
+ "edits": [
+  {"op": "relabel", "band": 1, "label": "MainZone-Other", "why": "lines 0-2 are the centred title of the List in large capitals, a chapter title: a heading, not body text"},
+  {"op": "merge", "band": 2, "why": "one title set over three lines; band 2 holds no line and is part of it"},
+  {"op": "merge", "band": 3, "why": "line 2 finishes the same title, not a paragraph"},
+  {"op": "absorb", "line": 1, "into": "above", "why": "SIMILAR OR IDENTICAL is the middle line of the title and was in no band"},
+  {"op": "merge", "band": 5, "why": "the List of Episodes is one MainZone-Other band a page, with its heading OLD-WORLD ELEMENTS"},
+  {"op": "merge", "band": 6, "why": "entry of the List: no entry is a paragraph"},
+  {"op": "merge", "band": 7, "why": "same list"},
+  {"op": "merge", "band": 8, "why": "entry of the List, numbers hanging out: not a paragraph"},
+  {"op": "merge", "band": 9, "why": "entry of the List: not a paragraph"},
+  {"op": "merge", "band": 10, "why": "ESKIMO ELEMENTS is a subheading inside the list, in the page's one band"},
+  {"op": "merge", "band": 11, "why": "same list continues under the subheading"},
+  {"op": "absorb", "line": 44, "into": "above", "why": "last printed row of the List's entry, in no band"}
+ ],
+ "notes": [],
+ "questions": []}

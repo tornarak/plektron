@@ -1,0 +1,10 @@
+{"ref": "1-089",
+ "reviewed": {"file": "mz/zones/koryak-1-089.xml",
+              "bands_sha256": "56d8d1530c61a45b7262097ad11090755bab95392e4674a01c98b47f47f0ac3f",
+              "lines_sha256": "e46a33e4af9ebc39e30db03599fa2c4be24b3d875ed2222b7c7ee969263fb498"},
+ "bands": 9,
+ "edits": [
+   {"op": "split", "line": 42, "label": "QuireMarksZone", "why": "two marks at the foot are two QuireMarksZone bands: page number '[65]' (line 41) and the sheet signature '9—JESUP NORTH PACIFIC EXPED., VOL. VI.' (line 42)"}
+ ],
+ "notes": [],
+ "questions": []}

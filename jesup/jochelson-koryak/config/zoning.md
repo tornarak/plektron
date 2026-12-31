@@ -22,6 +22,13 @@ editor's says so.
   numbers hang out to the left, and no entry in it is a paragraph (proposed).
 - **A table is one `MainZone-Other` band whole**: its heads, its rules, its rows and its total, with any
   title over it.
+- **The running head and its page number may be one line or two**: leave them as the machine has them.
+  Only a page number that is in no line, or that its box cuts, is put right (proposed; *The Chukchee*
+  has two, *The Eskimo of Siberia* one).
+- **Text that goes on under a figure set across the page is a band of its own**, `MainZone-Continued`,
+  even in the middle of a sentence. Beside a figure, it is one band (*The Chukchee* as the editor
+  keyed it: 71 such bands, and 12 that run across a figure).
+- **Notes that share a printed row** stay as the machine numbered them, a line each or one (proposed).
 
 ## What the machine gets wrong here
 

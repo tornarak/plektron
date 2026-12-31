@@ -1,0 +1,13 @@
+{"ref": "1-411",
+ "reviewed": {"file": "mz/zones/koryak-1-411.xml",
+  "bands_sha256": "6f1921f4700ecdbbd94f0a93219070c24f8de817eaaeb519798a3a3d8661a827",
+  "lines_sha256": "5a4eef604de7334b248b439926e39fa2c8fc659d946b32216d10a8712383d5a6"},
+ "bands": 5,
+ "edits": [
+  {"op": "absorb", "line": 2, "into": "below", "why": "Line 2, 'The same episode (BOAS, Chinook Texts, p. 56).', is a printed entry of the List of Episodes left in no band; the page's list is one MainZone-Other band."},
+  {"op": "absorb", "line": 14, "into": "above", "why": "Line 14, the Athapascan parallel under entry 9, is a printed line left in no band."},
+  {"op": "merge", "band": 3, "why": "The List of Episodes is one MainZone-Other band a page; entries 9 and 10 run straight on from the band above."},
+  {"op": "merge", "band": 4, "why": "'OLD-WORLD AND INDIAN ELEMENTS.' is a heading inside the list, and a heading over a list is in its band; the List of Episodes is one band a page."},
+  {"op": "merge", "band": 5, "why": "The entries under the heading belong to the page's one List of Episodes band."}
+ ],
+ "notes": []}

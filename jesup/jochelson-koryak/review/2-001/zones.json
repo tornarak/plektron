@@ -1,0 +1,12 @@
+{"ref": "2-001",
+ "reviewed": {"file": "mz/zones/koryak-2-001.xml",
+              "bands_sha256": "70b99c2a18d733961b3bea8472af8176a92e9a9b3b32b23576a0eb2b22302ff1",
+              "lines_sha256": "43b2599530f329e4d4fddd3c60b0f04e9ad882d8f43d7e267e478861c1d4b569"},
+ "bands": 8,
+ "edits": [
+   {"op": "absorb", "line": 1, "into": "above", "why": "line 1 'SOCIAL ORGANIZATION.' is the second line of the Part II title (band 1) and was in no band"},
+   {"op": "split", "line": 33, "label": "QuireMarksZone", "why": "two marks at the foot are two QuireMarksZone bands: the page number [383] and under it the sheet signature"},
+   {"op": "move-line", "line": 34, "before": 33, "why": "the page number [383] stands above the sheet signature and is read first"}
+ ],
+ "notes": [],
+ "questions": []}

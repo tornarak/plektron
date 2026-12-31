@@ -1,0 +1,10 @@
+{
+  "_about": "Where this book's drafts are known to go wrong, as places for a reader to look at (harness/brief.py). `find` is matched in each native word of the draft, NFD. `ask` names every letter it may be and never which: two readers given an answer would give it back.",
+  "places": [
+    {
+      "find": "(?<=[bpdtgkBPDTGK])[ˊ’‘]",
+      "ask": "A raised mark after b, p, d, t, g or k. Is it `ˊ`, `ʻ` or an apostrophe `’`? Look at its shape.",
+      "_why": "The recognizer has never seen `ʻ`, which the book's key prints after these letters (1-030). Of its drafts of 102 pages only a dozen have a mark after any consonant, and the six looked at on the scan are stress marks after y, v and n (2026-12-31)."
+    }
+  ]
+}

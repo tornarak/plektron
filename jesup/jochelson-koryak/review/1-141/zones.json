@@ -1,0 +1,16 @@
+{"ref": "1-141",
+ "reviewed": {"file": "mz/zones/koryak-1-141.xml",
+   "bands_sha256": "1418ed53d611f4e3dab52f1394785b9e1ff2a582c85a29851c3f746dacfe5123",
+   "lines_sha256": "262947f6fc59af01b0f7774ec235f91651a1acb3812af0ba95d768e6b7b1e65a"},
+ "bands": 11,
+ "edits": [
+  {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "lines 1-2 are a Koryak saying with small English under it: a glossed passage is one MainZone-Other band"},
+  {"op": "merge", "band": 3, "why": "line 2 is the gloss of line 1, same glossed passage"},
+  {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "lines 5-6 are a glossed saying set into the prose"},
+  {"op": "merge", "band": 6, "why": "line 6 is the gloss of line 5, same glossed passage"},
+  {"op": "relabel", "band": 8, "label": "MainZone-Other", "why": "lines 10-12 are a glossed saying set into the prose"},
+  {"op": "merge", "band": 9, "why": "line 11 is the gloss of line 10, same glossed passage"},
+  {"op": "merge", "band": 10, "why": "line 12 is the second row of gloss (mother, lookest), in the same glossed passage"},
+  {"op": "split", "line": 13, "label": "MainZone-Continued", "why": "lines 13-14 are body prose after the gloss; line 13 is flush with the margin (as lines 4 and 8), not indented"}
+ ],
+ "notes": []}

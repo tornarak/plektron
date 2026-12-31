@@ -63,6 +63,21 @@ How far each page has got is `harness corpus state --all --tally --root jesup/jo
   twice. The two agreed on 2,027 digits of 2,093, one declined 61, and they differ on five. Whole:
   269 of Part II's 272, and 33 of Part I's 77, which was scanned at 300 dpi.
 
+- **A sample of 103 pages, to train on**, 2026-12-31, chosen to be unlike each other (tales, glossed
+  text, tables, lists, text round figures, openings of chapters). The rest wait for the models made from it.
+  - **Lines and zones by machine**, with *The Chukchee*'s two models. The column is 3,490 dots of ink;
+    `lines.join_rows` is on for the nine glossed pages alone. Four workers at once run out of video
+    memory at this resolution: `--jobs 2`.
+  - **Zone review**: every page by an agent, 51 of them changed, and all of those but 1-019 looked at as
+    reviewed. Tables were the work (2-012, 2-168, 2-441). Two pages were put back, where text below a
+    figure had been joined to the band above it. Five were reviewed again by an agent told nothing,
+    and none came out different. 102 are in `llm/zones/`. 1-019 is held: the foot of its large title
+    is outside the band, and only `zones edit` can stretch one.
+  - **Zone training set**: `train assemble zones --also bogoras-chukchee=0.5 --unreviewed`, 362 pages (77
+    of this book) and 25 of this book held out. Not trained yet.
+  - **`ʻ` is the one letter of this book that *The Chukchee*'s recognizer lacks.** In its drafts of the
+    sample about a dozen native words have a mark after a consonant, and those looked at are stress.
+
 ## Waiting on the editor
 
 - The bibliography in `tei/corpus-header.xml` is a model's reading of 1-001, 1-003, 2-001 and 2-514.

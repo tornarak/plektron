@@ -1,0 +1,11 @@
+{"ref": "1-019",
+ "reviewed": {"file": "mz/zones/koryak-1-019.xml",
+              "bands_sha256": "f38ea53f9aba8cd020bf2c4504d3ba7182a6bfb353e1f9e3b83c0f33dac0ade5",
+              "lines_sha256": "e29e9df0c69e3f31b3ea06f39d0682941feb0af26586e2a615090fef1ee641c4"},
+ "bands": 7,
+ "edits": [
+   {"op": "split", "line": 9, "label": "MainZone-P", "why": "line 9, 'The Chukchee are related', is indented like lines 2 and 22: a paragraph start"},
+   {"op": "box-line", "line": 32, "x0": 2795, "y0": 6354, "x1": 2930, "y1": 6475, "why": "the foot mark is '[1]'; the 50 px box holds little more than the figure and leaves out the brackets"}
+ ],
+ "notes": [{"line": 0, "text": "The ink that check lists outside every band (y 2112-2164) is the foot of the title THE KORYAK., which line 0 boxes whole; band 1 is cut short of it. No line is missing."}],
+ "questions": []}

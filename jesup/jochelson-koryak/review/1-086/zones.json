@@ -1,0 +1,18 @@
+{"ref": "1-086",
+ "reviewed": {"file": "mz/zones/koryak-1-086.xml",
+              "bands_sha256": "b374c4ad525db3e5484363d8a18dc1971fbd6ac10b503e5d6c66599b5795bd35",
+              "lines_sha256": "367a603806597cb4734d4cc73b7039489e50305ff9fbac89f84840d55205d731"},
+ "bands": 12,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "lines 1-4 are Koryak with gloss under each, a glossed passage running on from the page before: MainZone-Other"},
+   {"op": "merge", "band": 3, "why": "lines 5 on are the same glossed passage (indent inside the Koryak text does not split it)"},
+   {"op": "merge", "band": 4, "why": "gloss row of the same passage"},
+   {"op": "merge", "band": 5, "why": "same glossed passage"},
+   {"op": "merge", "band": 6, "why": "same glossed passage"},
+   {"op": "merge", "band": 7, "why": "same glossed passage"},
+   {"op": "merge", "band": 8, "why": "line 15 is the last gloss row of the passage"},
+   {"op": "split", "line": 17, "label": "MainZone-P", "why": "free translation, line 17 indented: a paragraph; line 16 'Free Translation.' stays a heading band"},
+   {"op": "split", "line": 23, "label": "MainZone-P", "why": "line 23 is indented: a second paragraph of the free translation"}
+ ],
+ "notes": [],
+ "questions": []}
