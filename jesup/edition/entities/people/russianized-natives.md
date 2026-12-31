@@ -13,6 +13,7 @@
 |---|---|---|---|
 | Russianized natives | | once | |
 | Russianized native | | once | |
+| Russianized Yukaghir | | yes | |
 
 ## gloss
 

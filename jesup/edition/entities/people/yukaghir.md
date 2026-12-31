@@ -20,7 +20,6 @@
 |---|---|---|---|
 | Yukaghir | | once | |
 | Omoki | | yes | the old Russian name for the Yukaghir |
-| Russianized Yukaghir | | yes | |
 | Russo-Yukaghir | | yes | |
 
 ## aliases: chukchi-materials
