@@ -355,6 +355,17 @@ def test_an_issue_is_filed_on_a_word_by_its_key(worded, capsys):
     assert [r["settles"] for r in got] == ["you"]
 
 
+def test_a_russian_phrase_of_the_lexicon_is_named_as_the_list_has_it(worded):
+    """No page need print it so: `товарищъ скуки` stands in another case on every one."""
+    said_so = nfd("товарищъ скуки")
+    got = db.write(worded, {"language": [{"form": said_so, "lang": "ckt"}],
+                            "dictionary": [{"form": said_so, "description": "a companion"}]}, M)
+    assert not got["errors"], got
+    assert cli(worded, "new", "{товарищъ скуки}", "--kind", "card", "--says", "whose?", "--by",
+               M, "--commit") == 0
+    assert I.load(worded)[0]["target"] == said_so
+
+
 def test_a_word_the_editor_approved_is_the_editors_to_settle(worded, capsys):
     db.write(worded, {"dictionary": [{"form": nfd("Uweˊlen"), "description": "a cape"}]}, "ed",
              change=True)

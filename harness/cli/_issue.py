@@ -232,8 +232,12 @@ def _on(a) -> tuple[str, str]:
     on = a.on.strip()
     if on.startswith("{"):
         from ..rulings import dictionary
-        form = prose(a, on, "ON")
-        if form not in dictionary(a.root):
+        rows = dictionary(a.root)
+        # The list shows a Russian phrase in braces, though no page may print it so.
+        form = I._nfd(on[1:-1])
+        if form not in rows:
+            form = prose(a, on, "ON")
+        if form not in rows:
             raise I.IssueError(f"{on}: no such word in the lexicon")
         return "word", form
     if re.fullmatch(r"[\w-]+:[\w-]+", on):
