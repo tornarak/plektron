@@ -12,16 +12,16 @@
 
 ## aliases
 
-| form | lang | auto | note |
-|---|---|---|---|
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| St. Lawrence Island | | yes | | | |
+| St. Lawrence | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## aliases: chukchi
 
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
-| St. Lawrence Island | | yes | | | |
 | {Eiwhue'n} | ckt | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
-| St. Lawrence | en | yes | | model:claude-opus-5-6/reads | model:claude-opus-5-6-coordinator |
 
 ## gloss
 

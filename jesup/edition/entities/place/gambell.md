@@ -12,12 +12,12 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| {C^ibu'kak} | ypk | yes | |
 
 ## aliases: chukchi
 
 | form | lang | auto | note |
 |---|---|---|---|
-| {C^ibu'kak} | ypk | yes | |
 | Gambell | | yes | the modern name; Bogoras never uses it |
 | {=Čibukak} | | yes | GeoNames 5862664 heads the village under this spelling |
 

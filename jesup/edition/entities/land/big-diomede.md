@@ -1,7 +1,7 @@
 # land:big-diomede — Big Diomede
 
 - by: model:sonnet-5-6
-- review: model:opus-5-6
+- review: ed
 - within: land:diomede-islands
 
 ## aliases
@@ -11,9 +11,15 @@
 
 ## aliases: chukchi-materials
 
-| form | lang | auto | note |
-|---|---|---|---|
-| {chukchi-materials:Ime_1'line_3} | ru | yes | |
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {chukchi-materials:Ime_1'line_3} | ru | yes | | model:sonnet-5-6 | model:opus-5-6 |
+
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {eskimo:Ima'lik} | ypk | yes | | ed | ed |
 
 ## gloss
 

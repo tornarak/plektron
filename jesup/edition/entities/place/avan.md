@@ -9,13 +9,13 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| {A'vak} | ypk | yes | |
 
 ## aliases: chukchi
 
 | form | lang | auto | note |
 |---|---|---|---|
 | {Eu'nmun} | ckt | yes | |
-| {A'vak} | ypk | yes | |
 
 ## gloss
 

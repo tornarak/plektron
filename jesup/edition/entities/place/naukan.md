@@ -27,6 +27,12 @@
 | Нууканскій | ru | yes | |
 | {chukchi-materials:Nu'ukan} | ckt | yes | |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {eskimo:Ni_bu'kak} | ypk | yes | | ed | ed |
+
 ## gloss
 
 (unwritten)

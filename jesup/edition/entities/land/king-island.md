@@ -19,6 +19,12 @@
 |---|---|---|---|
 | King’s Island | | yes | the book's only form |
 
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {eskimo:Uki'bak} | ypk | yes | | model:claude-opus-5-6 | ed |
+
 ## gloss
 
 Alaska, in [[water:bering-strait]]. Named once (chukchi-1-272), as the reported source

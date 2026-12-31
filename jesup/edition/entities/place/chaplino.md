@@ -12,17 +12,23 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Indian Point | | yes | |
+| {Un~i'sak} | ypk | yes | |
 
 ## aliases: chukchi
 
 | form | lang | auto | note |
 |---|---|---|---|
 | Chaplino | | yes | |
-| Indian Point | | yes | |
 | {Un~i'in} | ckt | yes | |
-| {Un~i'sak} | ypk | yes | |
 | Мысъ Чаплинъ | ru | yes | |
 | Cape Chaplin | | yes | |
+
+## aliases: eskimo
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| {eskimo:Un~a'zik} | ypk | yes | the older pronunciation | model:claude-opus-5-6 | ed |
 
 ## gloss
 

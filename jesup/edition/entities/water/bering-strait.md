@@ -11,11 +11,6 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
-
-## aliases: chukchi
-
-| form | lang | auto | note |
-|---|---|---|---|
 | Bering Strait | | yes | |
 
 ## aliases: chukchi-materials

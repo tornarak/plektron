@@ -14,12 +14,12 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Mariinsky Post | | yes | |
 
 ## aliases: chukchi
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Mariinsky Post | | yes | |
 | {Vee_1n~} | ckt | yes | |
 
 ## gloss

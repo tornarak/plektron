@@ -12,14 +12,14 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| Diomede Islands | | yes | |
+| Diomedes | | yes | |
 
 ## aliases: chukchi
 
 | form | lang | auto | note |
 |---|---|---|---|
-| Diomede Islands | | yes | |
 | Diomede Island | | yes | |
-| Diomedes | | yes | |
 
 ## gloss
 

@@ -9,14 +9,14 @@
 
 | form | lang | auto | note |
 |---|---|---|---|
+| {Wute'en} | ckt | yes | |
+| {C^er.i'nak} | ypk | yes | |
 
 ## aliases: chukchi
 
 | form | lang | auto | note |
 |---|---|---|---|
-| {Wute'en} | ckt | yes | |
 | {Wu'turen} | ckt | yes | |
-| {C^er.i'nak} | ypk | yes | |
 | Cape Ulakhpen | | yes | |
 | Улахпенъ | ru | yes | |
 
