@@ -2488,6 +2488,20 @@ were right. Sonnet had 87 of 87, all six `ᴜ` among them, and declined three pi
 been cut wrongly. On *The Chukchee* the recognizer had supplied the letters, which is why the
 want of sight had shown only on `3-135`.
 
+**The whole book, for comparison**, once Claude had read it twice and the editor had settled what
+differed. DeepSeek read all 39 pages again in a copy without that text, by the same rules:
+
+| words wrong | the draft | DeepSeek | Claude's first reading |
+|---|---|---|---|
+| native lines, 1,151 words | 290 | 208 | 2 |
+| the same, `u` and `ᴜ` taken as one letter | 284 | 89 | 2 |
+| English lines, 15,384 words | 221 | 36 | 7 |
+
+It found none of the ten `ᴜ`, made 146 of other letters, and found two of 26 `ï`. Of its 36 in the
+English lines one is a misread English word (`afor` for `afar`), 26 are native names, and the
+rest are small words of gloss on the wrong row, or spacing. The settled text grew out of Claude's
+readings, so what both missed counts for Claude.
+
 - **A cheap reader is for a book whose letters the recognizer already writes.** Before a batch,
   cut out twenty of a new letter beside its lookalike and ask.
 - **Found where it was told to look is not seen.** `ʻ` came out right where the list of places
