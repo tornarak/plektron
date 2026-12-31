@@ -3105,7 +3105,6 @@ def _seg_worker_init(root: Path, model_path, device: str, decode: str,
     **The capture comes before the load**, as in `recognize._worker_init`: kraken and
     torch both write warnings while a model comes up.
     """
-    import os
     import warnings
 
     from .parallel import capture_stderr
@@ -3116,7 +3115,6 @@ def _seg_worker_init(root: Path, model_path, device: str, decode: str,
     # a non-empty one is worth reading.
     warnings.filterwarnings("ignore", message=POLYGON_WARNING)
 
-    os.chdir(root)
     net, _ = load_segmenter(model_path, root)
     _WORKER.update(net=net, device=device, decode=decode, root=root, cfg=cfg)
 

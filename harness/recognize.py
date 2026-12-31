@@ -473,7 +473,6 @@ POLYGON_WARNING = Z.POLYGON_WARNING
 
 def _worker_init(root: Path, seg_model, rec_model, device: str,
                  log_dir=None) -> None:
-    import os
     import warnings
 
     # **Both of these must run before the models load**: kraken and torch both write to
@@ -484,7 +483,6 @@ def _worker_init(root: Path, seg_model, rec_model, device: str,
     # capture file, which is otherwise empty.
     warnings.filterwarnings("ignore", message=POLYGON_WARNING)
 
-    os.chdir(root)
     dev = _resolve_device(device)
     seg_net, seg_sha = Z.load_segmenter(seg_model, root)
     rec_net, rec_sha = load_recognizer(rec_model, root, dev)

@@ -79,6 +79,24 @@ def test_the_guards_are_installed_before_the_models_load(monkeypatch, tmp_path):
     assert order == ["capture", "filter", "seg", "rec"]
 
 
+def test_a_worker_resolves_a_relative_root_where_its_parent_does(monkeypatch, tmp_path):
+    """`--root jesup/TEXT` from the repo root: a worker inherits the parent's cwd, so one
+    that moved into the root would look for the root inside itself."""
+    from harness import zones
+    monkeypatch.setattr(zones, "load_segmenter", lambda *a, **k: (None, "seg"))
+    monkeypatch.setattr(recognize, "load_recognizer", lambda *a, **k: (None, "rec"))
+    monkeypatch.setattr(recognize, "_resolve_device", lambda d: "cpu")
+    monkeypatch.setattr(warnings, "filterwarnings", lambda *a, **k: None)
+    root = Path("ws/text")
+    (tmp_path / root).mkdir(parents=True)
+
+    for start in (lambda: _worker_init(root, "seg.mlmodel", "rec.mlmodel", "cpu"),
+                  lambda: zones._seg_worker_init(root, "seg.mlmodel", "cpu", "dp", {})):
+        monkeypatch.chdir(tmp_path)
+        start()
+        assert root.is_dir(), f"{Path.cwd()} is not where the parent was"
+
+
 # --- the capture itself ----------------------------------------------------
 
 def test_capture_redirects_fd_2_not_the_python_object(monkeypatch, tmp_path):
