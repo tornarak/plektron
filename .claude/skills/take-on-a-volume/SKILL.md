@@ -124,6 +124,13 @@ A book is hundreds of agents, so the waste in one is multiplied (`harness agents
   the session that changed it still has the old. Two rounds of four went to waste on that.
 - **Start a step in a new session** where the last one's is long: every request sends the whole of
   it again. `volume.md` is what carries over.
+- **A cheaper model goes where something independent catches its mistakes**: a recognizer's own
+  draft, a second reader, finished pages to score it on. Where a mistake leaves no trace (a
+  smooth mistranslation, a fault not found) it is a second pair of eyes and never the only one.
+  Reading is the first step moved so (`docs/decisions.md`, "A cheaper model reads the page").
+- **What a book cost** (to 2026-12-30, in quota credits, by the files each request touched, so
+  rough): reading was 47% of *The Chukchee* and 43% of the *Materials*, over 40% of that the
+  coordinator's checking and not the readers. The *Materials*' English was 25%.
 
 ## Stop for the editor
 

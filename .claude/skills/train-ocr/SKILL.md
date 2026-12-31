@@ -63,6 +63,12 @@ corrections out. To train on corrections, train on every line.
 `lines predict` reads with CATMuS unless `--rec-model` names this one. **Do not run it over
 *The Chukchee***: it would replace the drafts `--right-lines` chooses its lines by.
 
+**As a draft, on lines it cuts for itself**, 55 of 2,864 lines were wrong on 67 of the held-out
+pages (2026-12-30, in a copy). It often gives the folio and the running title in the other
+order, so set its lines beside another reading by what they say and never by number. **It
+cannot write a letter it was not trained on**, and a reader lets the draft's guess stand: look
+for a new book's own letters in its alphabet before drafting with it.
+
 **Once a book has a model, `lines reread --all` sets it against the text** and lists where they
 part. Look at each on the scan. Over the *Materials* (2026-12-30) it listed 1,663 words; about
 130 were looked at and the text was wrong in 32, all but one on pages it was trained on:

@@ -2403,3 +2403,64 @@ save makes a model's digit the editor's, and a number the editor keys there wins
 goes on showing such a caption as a picture of itself. `leaves.as_keyed` still turns a leaf
 reader's digits into `?`. The museum's catalogue would settle the rest, and turns away
 anything but a browser.
+
+## A cheaper model reads the page, and what two readings differ on is what gets checked (2026-12-30)
+
+DeepSeek V4.1 Flash (the 1214 model, on Fireworks) read pages of *The Chukchee* under the
+Sonnet reader's own contract and guard, in a program of DeepSeek's (DSH). Each page was read
+in a copy of the book with its checked text, its first reading and its rulings left out. The
+67 pages are those the book's recognizer never saw, less five read first as a trial.
+
+| 2,864 lines, 225 with a native word | lines wrong | native lines wrong |
+|---|---|---|
+| the recognizer alone | 55 | 14 |
+| DeepSeek, starting from it | 42 | 12 |
+| Sonnet's first readings | 33 | 9 |
+| **the two set side by side, and the differences read blind** | **24** | **3** |
+
+DeepSeek mended 37 of the recognizer's lines and spoiled 24. **The two seldom make the same
+mistake**: 12 lines. So the places where they differ, 68 of them, went to blind readers
+(Sonnet, `reading blind`), who took DeepSeek's reading at 37, the recognizer's at 22 and
+neither's at 9, which are the editor's. What both got wrong nobody is asked about: specks
+read as stops, a dot missing under a letter.
+
+It cost 2.1 cents a page, and 1,700 of Claude's credits for the blind readers where a Sonnet
+reader takes 43,000. 32 at once read the 67 in 14 minutes; Sonnet's best hour was 53 pages.
+
+**What the figures do not say.** The recognizer knew this book. Sonnet had started from
+CATMuS's worse drafts, and a coordinator may have mended some of its readings before they
+were kept. 42 against 33 is too near to rank the two models.
+
+**A draft's alphabet decides a weaker reader's page.** The first page tried, `3-135`, was
+drafted by CATMuS, which has no `ɪ`. DeepSeek kept its `i` on most of them, once with the
+letter clear before it at 4×, and wrote on three lines that the book sets a full `i` there.
+Ten lines of 46 were wrong, against Sonnet's three. It had also been read with thinking off
+(below), so the page tells nothing of either cause by itself.
+
+**A rule nobody had written read as a model's mistake.** It keyed ranges with the dash, five
+lines, as its spec said of every dash, while the text keys all 65 ranges with a hyphen. The
+blind readers, who are given no spec, wrote the hyphen. The rule is in the spec now (§2.11).
+
+What went wrong in the setting up, each of it silent:
+
+- **The guards let its file tools through.** DSH says `read` and `read_image` where Claude
+  Code says `Read`, and a guard that did not know the name allowed the call. They know both
+  now, and refuse a name they do not know (`.claude/hooks/tool-name.sh`).
+- **DSH starts without a plugin that fails to load**, the one that runs the guards included.
+  So a batch opens by asking a live reader for a page of `gt/ocr/`, and sends nothing unless
+  it is refused.
+- **A setting shown as chosen was not sent.** The profile said thinking was on, and the log of
+  the requests said `off`. The log is the witness (`agents usage`, `effort`).
+- **Scored by line number, most of what looked wrong was order.** Two recognizers cut a page's
+  lines differently. Lines are paired by what they say.
+- **The undated model name is an older model at twice the price.** The date and the tier
+  (`-flex`, `-spot`) are part of the name, and `agents usage` prices by the whole of it.
+
+**Its readings are a model's like any other**, `#llm` until the editor's own act, under the
+model's dated name; none of these was accepted into the text. The blind readers stay on
+another model than the reader, since two of one model share what they cannot see.
+
+The scripts are a prototype, outside git; a verb for a batch and one for settling the
+differences wait on a second book. That is *The Eskimo of Siberia*, whose glossed half has
+`ʻ` and `ᴜ`, which no recognizer here can write, so there the second reading has to be a
+reader's and not the draft.
