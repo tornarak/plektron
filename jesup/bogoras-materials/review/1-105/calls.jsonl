@@ -3,3 +3,4 @@
 {"action": "numbered", "images": 1}
 {"action": "zoom", "zoom": 2, "only": "20@91", "images": 1, "reason": "ь or ъ at word end"}
 {"action": "zoom", "zoom": 2, "only": "20@91", "images": 1, "reason": "ь or ъ at word end"}
+{"action": "zoom", "zoom": 2, "only": "3@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[3, 1737, 1302, 2407, 1469]], "reason": "ђ or к"}

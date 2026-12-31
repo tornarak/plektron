@@ -14,3 +14,4 @@
 {"action": "zoom", "zoom": 4, "only": "11@54", "images": 1, "reason": "blind witness j055 spot"}
 {"action": "zoom", "zoom": 2, "only": "25", "images": 1, "reason": "column heads over the parallel texts"}
 {"action": "zoom", "zoom": 2, "only": "11@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[11, 2336, 1772, 3006, 1911]], "reason": "is the scraper word stressed"}
+{"action": "zoom", "zoom": 2, "only": "2@23,10@27", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[2, 1585, 750, 2865, 915], [10, 1721, 1651, 3001, 1813]], "reason": "к or ӄ"}

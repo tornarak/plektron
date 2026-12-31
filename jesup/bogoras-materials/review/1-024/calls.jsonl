@@ -12,3 +12,5 @@
 {"action": "zoom", "zoom": 2, "only": "23@68", "images": 1, "reason": "ending of сотворенія: я or и"}
 {"action": "zoom", "zoom": 4, "only": "23@63", "images": 1, "reason": "blind witness j002"}
 {"action": "zoom", "zoom": 2, "only": "23", "images": 2, "reason": "blind witness j002"}
+{"action": "zoom", "zoom": 2, "only": "21@97", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[21, 3584, 3232, 4282, 3390]], "reason": "н or ӈ"}
+{"action": "zoom", "zoom": 2, "only": "22@0-35", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[22, 1063, 3362, 2343, 3520]], "reason": "н or ӈ, second half of a word broken over the line"}

@@ -22,3 +22,4 @@
 {"action": "zoom", "zoom": 4, "only": "26@49", "images": 1, "reason": "blind witness j051 spot"}
 {"action": "zoom", "zoom": 2, "only": "21@70", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[21, 3041, 2819, 4279, 2986]], "reason": "a possible misprint, checked"}
 {"action": "zoom", "zoom": 2, "only": "21@11", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[21, 1272, 2819, 2552, 2986]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "11@33,28@45", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[11, 1894, 1720, 3174, 1883], [28, 2291, 3618, 3571, 3793]], "reason": "ў or ђ, н or ӈ"}

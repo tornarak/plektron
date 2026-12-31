@@ -14,3 +14,4 @@
 {"action": "zoom", "zoom": 4, "only": "37@82", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "14@60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[14, 2046, 2740, 3326, 2887]], "reason": "ведущей or ведушей"}
 {"action": "zoom", "zoom": 2, "only": "32@95,5@60", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[5, 2072, 1751, 3352, 1901], [32, 3022, 4749, 3701, 4909]], "reason": "a printed щ on the same page, to compare its tail"}
+{"action": "zoom", "zoom": 2, "only": "3@39", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[3, 1368, 1543, 2648, 1694]], "reason": "ђ or к"}

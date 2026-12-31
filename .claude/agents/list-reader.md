@@ -7,7 +7,7 @@ maxTurns: 120
 color: yellow
 hooks:
   PreToolUse:
-    - matcher: "Bash|Read|Write|Edit"
+    - matcher: "Bash|Read|Write|Edit|bash|read|read_image|write|edit|apply_patch"
       hooks:
         - type: command
           command: "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/issues-agent-guard.sh"
@@ -63,7 +63,7 @@ every word, look at the letter on each line given:
 with the places as the list gives them, a page's together in one call.
 
 - **The scan has the letter our text has**: write the word into the file named under `write`, by
-  its key. That is what most of them are. It is then not asked about again.
+  its key in braces. That is what most of them are. It is then not asked about again.
 - **The scan has another letter**: file it on that line, `--kind misreading`, `--words` as our
   text has it, `--reads` as the scan shows it, whatever the dictionaries have.
 - **The scan has our letter, and this book has the word with the dictionaries' letter

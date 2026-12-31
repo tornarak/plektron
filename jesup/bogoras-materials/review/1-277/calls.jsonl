@@ -18,3 +18,4 @@
 {"action": "zoom", "zoom": 4, "only": "21@43", "images": 1, "reason": "blind witness doubtful letter"}
 {"action": "zoom", "zoom": 4, "only": "21@67", "images": 1, "reason": "blind witness doubtful letter"}
 {"action": "zoom", "zoom": 4, "only": "24@63", "images": 1, "reason": "blind witness doubtful letter"}
+{"action": "zoom", "zoom": 2, "only": "39@14,41@60", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[39, 767, 5421, 2047, 5588], [41, 868, 5639, 1577, 5803]], "reason": "п or ђ, к or ӄ"}

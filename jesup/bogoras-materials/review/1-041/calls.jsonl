@@ -24,3 +24,4 @@
 {"action": "zoom", "zoom": 2, "only": "31", "images": 2, "reason": "blind witness j018"}
 {"action": "zoom", "zoom": 2, "only": "31", "images": 2, "reason": "blind witness j019"}
 {"action": "zoom", "zoom": 2, "only": "30@90,31@20", "images": 1, "reason": "между русскими и чуванцами wording"}
+{"action": "zoom", "zoom": 2, "only": "11@91", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[11, 2960, 2006, 3658, 2169]], "reason": "к or ӄ"}

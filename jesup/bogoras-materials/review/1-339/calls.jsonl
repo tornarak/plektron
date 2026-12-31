@@ -9,3 +9,4 @@
 {"action": "zoom", "zoom": 2, "only": "27@50", "images": 1, "reason": "coordinator: Russian acute on о́ставки"}
 {"action": "zoom", "zoom": 2, "only": "27@8", "images": 1, "reason": "coordinator: о́ставки near the line head"}
 {"action": "zoom", "zoom": 4, "only": "33@28", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "37@75", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[37, 1022, 5628, 1705, 5785]], "reason": "ӈ or р"}

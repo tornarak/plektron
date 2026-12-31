@@ -13,3 +13,4 @@
 {"action": "zoom", "zoom": 4, "only": "31@4", "images": 1, "reason": "blind witness j075 spot"}
 {"action": "zoom", "zoom": 2, "only": "31", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[31, 1096, 4878, 4294, 5037]], "reason": "a possible misprint, checked"}
 {"action": "zoom", "zoom": 2, "only": "31@5", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[31, 1096, 4878, 2376, 5037]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "36@9", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[36, 1303, 5518, 2583, 5683]], "reason": "н or ӈ"}

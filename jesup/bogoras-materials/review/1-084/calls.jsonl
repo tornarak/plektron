@@ -24,3 +24,5 @@
 {"action": "zoom", "zoom": 4, "only": "26@95", "images": 1, "reason": "blind witness j032"}
 {"action": "zoom", "zoom": 2, "only": "14", "images": 1, "reason": "blind witness j031"}
 {"action": "zoom", "zoom": 2, "only": "26", "images": 1, "reason": "blind witness j032"}
+{"action": "zoom", "zoom": 2, "only": "1@26,30@57,40@86,43@49", "images": 3, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[1, 1583, 778, 2863, 934], [30, 2687, 3962, 3967, 4122], [40, 3540, 5107, 4306, 5268], [43, 2288, 5431, 3568, 5599]], "reason": "к or ӄ, н or ӈ, ў or ђ"}
+{"action": "zoom", "zoom": 2, "only": "43@75-100,44@0-30", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[43, 3487, 5431, 4304, 5599], [44, 1083, 5545, 2363, 5706]], "reason": "ӈ or н, second place on the line"}

@@ -11,3 +11,5 @@
 {"action": "zoom", "zoom": 4, "only": "26@72", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "32@21", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "27@20", "images": 1, "reason": "к or ӄ in і́lђыlкӓн"}
+{"action": "zoom", "zoom": 2, "only": "27@23", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[27, 1625, 4532, 2905, 4691]], "reason": "к or ӄ"}
+{"action": "zoom", "zoom": 2, "only": "29", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 1144, 4732, 4339, 4899]], "reason": "ӄ or к in the second print of the word"}

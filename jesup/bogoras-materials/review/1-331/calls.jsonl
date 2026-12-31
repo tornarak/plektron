@@ -10,3 +10,5 @@
 {"action": "zoom", "zoom": 2, "only": "24", "images": 1, "reason": "blind witness j134, whole line"}
 {"action": "zoom", "zoom": 4, "only": "24@30", "images": 1, "reason": "editor: accent over the А of Айвана?"}
 {"action": "zoom", "zoom": 2, "only": "24@32", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[24, 1193, 3615, 2473, 3776]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "26@8", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[26, 1106, 4139, 2386, 4307]], "reason": "ђ or ч"}
+{"action": "zoom", "zoom": 4, "only": "26@5-35", "images": 3, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "q2", "d"], "boxes": [[26, 1208, 4139, 2093, 4307]], "reason": "the letter after j: ђ, or another sort"}

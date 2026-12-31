@@ -11,3 +11,4 @@
 {"action": "zoom", "zoom": 2, "only": "30@30,33@85,29@20", "images": 1, "reason": "coordinator: spaced vs tight ellipses"}
 {"action": "zoom", "zoom": 2, "only": "17@36", "images": 1, "reason": "check: Баде"}
 {"action": "zoom", "zoom": 4, "only": "39@46", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "27@93", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[27, 3575, 4044, 4306, 4198]], "reason": "к or ӄ"}

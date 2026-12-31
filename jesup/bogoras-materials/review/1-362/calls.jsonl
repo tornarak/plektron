@@ -14,3 +14,4 @@
 {"action": "zoom", "zoom": 4, "only": "19@15", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "23@98", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "31@38", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "32@0-60", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[32, 1111, 4784, 3611, 4947]], "reason": "ӄ or к in the other print of the word on 1-472"}

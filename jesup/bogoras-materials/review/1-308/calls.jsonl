@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 2, "only": "28", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[28, 1060, 3991, 4262, 4157]], "reason": "first letter of the exclamation"}
 {"action": "zoom", "zoom": 2, "only": "29", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[29, 1057, 4113, 4263, 4277]], "reason": "first letter of the exclamation Ko"}
 {"action": "zoom", "zoom": 2, "only": "10", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[10, 1055, 1746, 4253, 1902]], "reason": "preposition before svoej"}
+{"action": "zoom", "zoom": 2, "only": "38@60", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[38, 1390, 5424, 2069, 5574]], "reason": "к or ӄ"}

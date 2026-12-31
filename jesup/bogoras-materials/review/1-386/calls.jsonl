@@ -13,3 +13,4 @@
 {"action": "zoom", "zoom": 4, "only": "8@54", "images": 1, "reason": "blind witness j163"}
 {"action": "zoom", "zoom": 2, "only": "9@25", "images": 1, "reason": "Н or Ӈ in Нарђынен"}
 {"action": "zoom", "zoom": 2, "only": "8@45", "images": 1, "reason": "разбѣжалси spelling"}
+{"action": "zoom", "zoom": 2, "only": "10@62", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[10, 2716, 1902, 3996, 2102]], "reason": "н or ӈ"}

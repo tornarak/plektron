@@ -18,3 +18,4 @@
 {"action": "zoom", "zoom": 2, "only": "35@45", "images": 1, "reason": "proofreading Russian prose word"}
 {"action": "zoom", "zoom": 4, "only": "35@62", "images": 1, "reason": "blind witness j034"}
 {"action": "zoom", "zoom": 2, "only": "35", "images": 2, "reason": "blind witness j034"}
+{"action": "zoom", "zoom": 2, "only": "16@45", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[16, 2221, 2306, 3501, 2466]], "reason": "ӄ or к"}

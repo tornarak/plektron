@@ -29,3 +29,4 @@
 {"action": "zoom", "zoom": 4, "only": "37@74", "images": 1, "reason": "ь or ъ at word end, close"}
 {"action": "zoom", "zoom": 4, "only": "15@44", "images": 1, "reason": "blind witness j045"}
 {"action": "zoom", "zoom": 2, "only": "15", "images": 1, "reason": "blind witness j045"}
+{"action": "zoom", "zoom": 2, "only": "14@25", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[14, 1623, 2077, 2903, 2241]], "reason": "к or ӄ"}

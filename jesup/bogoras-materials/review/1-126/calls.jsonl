@@ -16,3 +16,4 @@
 {"action": "zoom", "zoom": 2, "only": "37@40", "images": 1, "reason": "second review: русскимъ letter"}
 {"action": "zoom", "zoom": 2, "only": "29@50", "images": 1, "reason": "spaced hyphen in а́таl - та́н̀ӈыт, and the tall l"}
 {"action": "zoom", "zoom": 2, "only": "37@55", "images": 1, "reason": "русскимъ vs русекимъ"}
+{"action": "zoom", "zoom": 2, "only": "42@6", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[42, 1063, 5184, 2343, 5352]], "reason": "н or ӈ"}

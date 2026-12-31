@@ -21,3 +21,4 @@
 {"action": "zoom", "zoom": 4, "only": "35@43", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "1-4", "images": 5, "reason": "opening indent"}
 {"action": "zoom", "zoom": 2, "only": "36@85", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[36, 2938, 4688, 3746, 4857]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "1@24,26@26,31@29", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[1, 1089, 784, 2369, 945], [26, 1200, 3540, 2480, 3706], [31, 1261, 4117, 2541, 4278]], "reason": "ӈ or н; к or ӄ"}

@@ -10,3 +10,4 @@
 {"action": "zoom", "zoom": 4, "only": "8@35", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[8, 1411, 1615, 2021, 1780]], "reason": "a possible misprint, checked"}
 {"action": "zoom", "zoom": 4, "only": "8@39", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[8, 1548, 1615, 2158, 1780]], "reason": "a possible misprint, checked"}
 {"action": "zoom", "zoom": 2, "only": "27", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[27, 1169, 4186, 3018, 4347]], "reason": "names spelled the Russian way"}
+{"action": "zoom", "zoom": 2, "only": "20@94", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[20, 3014, 3140, 3705, 3301]], "reason": "н or ӈ"}

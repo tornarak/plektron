@@ -23,3 +23,6 @@
 {"action": "zoom", "zoom": 2, "only": "17@90,18@10", "images": 1, "reason": "closing guillemet after обнаженія вымени"}
 {"action": "zoom", "zoom": 2, "only": "38@50", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[38, 2269, 4617, 3549, 4805]], "reason": "a possible misprint, checked"}
 {"action": "zoom", "zoom": 2, "only": "38@66", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[38, 2794, 4617, 4074, 4805]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "38@5", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[38, 1105, 4617, 2385, 4805]], "reason": "н or ӈ"}
+{"action": "zoom", "zoom": 2, "only": "38", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[38, 1105, 4617, 4307, 4805]], "reason": "first crop missed the word; н or ӈ"}
+{"action": "zoom", "zoom": 4, "only": "38@64-74", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 3081, 4617, 3691, 4805]], "reason": "last letter ъ or ы"}

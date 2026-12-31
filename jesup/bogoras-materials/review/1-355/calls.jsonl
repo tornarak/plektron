@@ -11,3 +11,4 @@
 {"action": "zoom", "zoom": 4, "only": "10@88", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "37", "images": 2, "reason": "blind witness j149"}
 {"action": "zoom", "zoom": 4, "only": "37@66", "images": 1, "reason": "blind witness j149"}
+{"action": "zoom", "zoom": 2, "only": "11@16,17@13", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[11, 710, 1898, 1380, 2057], [17, 1007, 2948, 2287, 3112]], "reason": "к or ӄ, ч or l"}

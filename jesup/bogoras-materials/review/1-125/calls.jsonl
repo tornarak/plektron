@@ -13,3 +13,4 @@
 {"action": "zoom", "zoom": 4, "only": "17@6", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "17@68", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 2, "only": "16@30,41@95", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[16, 997, 2392, 2277, 2534], [41, 2950, 5083, 3626, 5239]], "reason": "is the verb printed without its reflexive ending; how the stem is printed"}
+{"action": "zoom", "zoom": 2, "only": "24@24,31@28", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[24, 828, 3248, 2108, 3395], [31, 1121, 3993, 2401, 4160]], "reason": "к or ӄ"}

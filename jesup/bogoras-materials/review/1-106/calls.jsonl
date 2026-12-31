@@ -8,3 +8,4 @@
 {"action": "zoom", "zoom": 2, "only": "30@97", "images": 1, "reason": "ь or ъ at word end"}
 {"action": "zoom", "zoom": 4, "only": "29@61", "images": 1, "reason": "ь or ъ, context sweep"}
 {"action": "zoom", "zoom": 4, "only": "13@45", "images": 1, "store": "gt/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[13, 2334, 2157, 2944, 2315]], "reason": "a possible misprint, checked"}
+{"action": "zoom", "zoom": 2, "only": "28@26", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[28, 1575, 4460, 2855, 4623]], "reason": "ђ or к"}

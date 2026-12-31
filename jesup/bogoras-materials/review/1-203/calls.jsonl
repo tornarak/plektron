@@ -16,3 +16,4 @@
 {"action": "zoom", "zoom": 4, "only": "13", "images": 4, "reason": "blind witness j070"}
 {"action": "zoom", "zoom": 2, "only": "13", "images": 2, "reason": "blind witness j070"}
 {"action": "zoom", "zoom": 4, "only": "13@36", "images": 1, "reason": "blind witness j070 spot"}
+{"action": "zoom", "zoom": 2, "only": "5@80", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[5, 2796, 1609, 3781, 1765]], "reason": "l or ч"}

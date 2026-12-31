@@ -8,3 +8,4 @@
 {"action": "zoom", "zoom": 4, "only": "31@19", "images": 1, "reason": "blind witness j142"}
 {"action": "zoom", "zoom": 2, "only": "31", "images": 2, "reason": "blind witness j142, whole line"}
 {"action": "zoom", "zoom": 4, "only": "31@19", "images": 1, "reason": "blind witness doubtful letter"}
+{"action": "zoom", "zoom": 2, "only": "28@29,35@17,36@12", "images": 2, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[28, 1655, 4409, 2935, 4569], [35, 1245, 5281, 2525, 5439], [36, 1309, 5483, 1979, 5654]], "reason": "ӈ or н"}

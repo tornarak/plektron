@@ -18,3 +18,4 @@
 {"action": "zoom", "zoom": 2, "only": "34@79", "images": 1, "reason": "ь or ъ at word end"}
 {"action": "zoom", "zoom": 4, "only": "26@88", "images": 1, "reason": "ь or ъ at word end, close"}
 {"action": "zoom", "zoom": 4, "only": "9@64", "images": 1, "reason": "ь or ъ, context sweep"}
+{"action": "zoom", "zoom": 2, "only": "36@63", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[36, 1251, 5669, 1914, 5824]], "reason": "ј or l"}

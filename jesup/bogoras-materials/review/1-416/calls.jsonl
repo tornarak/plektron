@@ -11,3 +11,4 @@
 {"action": "zoom", "zoom": 4, "only": "18@6", "images": 1, "reason": "blind witness j193"}
 {"action": "zoom", "zoom": 2, "only": "18", "images": 2, "reason": "blind witness whole lines"}
 {"action": "zoom", "zoom": 4, "only": "18@90", "images": 1, "reason": "blind witness j193 end word"}
+{"action": "zoom", "zoom": 2, "only": "38@22", "images": 1, "store": "gt/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "key": ["q", "l", "a"], "boxes": [[38, 1396, 5533, 2676, 5699]], "reason": "к or ӄ"}
