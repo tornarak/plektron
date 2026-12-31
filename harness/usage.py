@@ -13,6 +13,9 @@ What comes *behind* the shared prefix (replies, the page block, rasters) is free
 and would be written anyway. So a large tail write is ordinary and a disagreeing opening
 is a defect, and the report never sums the two.
 
+An agent run on DeepSeek Harness is read off that program's own logs (`dsh.py`), into the
+same tables.
+
 Nothing here gates.
 """
 from __future__ import annotations
@@ -23,6 +26,8 @@ import re
 from datetime import UTC, datetime, timedelta, timezone
 from hashlib import sha1
 from pathlib import Path
+
+from . import dsh
 
 # Seconds per cache tier. Which one a write bought is read off the request
 # (`usage.cache_creation`), not assumed.
@@ -55,6 +60,18 @@ PLANS: dict[str, tuple[int, int, int]] = {
     "pro":   (550_000, 5_000_000, 20),
     "max5":  (3_300_000, 41_666_700, 100),
     "max20": (11_000_000, 83_333_300, 200),
+}
+
+
+#: Dollars per million tokens, `(input, cached input, output)`, for a model paid for by the
+#: token: https://fireworks.ai/pricing, 2026-12-30. The whole name, since the date and the
+#: tier in it each change the price.
+PRICES: dict[str, tuple[float, float, float]] = {
+    "deepseek-v4p1-flash-1214":           (0.15, 0.003, 0.60),
+    "deepseek-v4p1-flash-1214-flex":      (0.075, 0.0, 0.60),
+    "deepseek-v4p1-flash-1214-spot":      (0.075, 0.0015, 0.30),
+    "deepseek-v4p1-flash-1214-flex-spot": (0.0375, 0.0, 0.30),
+    "deepseek-v4p1-flash-1214-ultrafast": (0.375, 0.0075, 1.50),
 }
 
 
@@ -97,11 +114,12 @@ def _outputs(d: Path) -> list[Path]:
 
 
 def _newest(d: Path) -> float:
-    return max((f.stat().st_mtime for f in _outputs(d)), default=0)
+    return max((f.stat().st_mtime for f in (*_outputs(d), *dsh.logs(d))), default=0)
 
 
 def find_tasks(root: Path, tasks: Path | None = None) -> list[Path]:
-    """Every task-transcript directory for `root`'s project, newest last.
+    """Every task-transcript directory for `root`'s project, newest last, and every folder
+    of DSH's that holds agents run in it.
 
     Newest *by transcript*, not by directory mtime: a session that never dispatched
     anything has a `tasks/` dir too.
@@ -111,12 +129,14 @@ def find_tasks(root: Path, tasks: Path | None = None) -> list[Path]:
             raise FileNotFoundError(f"no such directory: {tasks}")
         return [tasks]
     cands = [(_newest(d), d)
-             for d in Path("/tmp").glob(f"claude-*/{_slug(root)}/*/tasks")]
+             for d in (*Path("/tmp").glob(f"claude-*/{_slug(root)}/*/tasks"),
+                       *dsh.folders(project(root)))]
     live = sorted((m, d) for m, d in cands if m)
     if not live:
         raise FileNotFoundError(
             f"no task transcripts for {project(root)} — looked in "
-            f"/tmp/claude-*/{_slug(root)}/*/tasks. Name one with --tasks.")
+            f"/tmp/claude-*/{_slug(root)}/*/tasks and {dsh.store()}. "
+            "Name one with --tasks.")
     return [d for _, d in live]
 
 
@@ -170,11 +190,13 @@ def _read(path: Path) -> tuple[list[dict], dict]:
     Read line by line and filtered before parsing: a transcript carries whole rasters as
     base64.
     """
+    if dsh.is_log(path):
+        return dsh.read(path)
     # **Keyed by `requestId`, last event wins.** A request emits several usage records as
     # it streams, the early ones with a partial `output_tokens`, so never count lines.
     by_id: dict[str, dict] = {}
     order: list[str] = []
-    meta: dict = {"pre": []}
+    meta: dict = {"pre": [], "refused": 0}
     # A shell command's output lies beside the transcripts, and may be cut inside a letter:
     # it holds no request, and must not stop the report.
     with path.open(encoding="utf-8", errors="replace") as fh:
@@ -203,8 +225,10 @@ def _read(path: Path) -> tuple[list[dict], dict]:
             # is `order[-1]`: the result cannot arrive before that request's last usage
             # record. `_klass` reads it for the next request's growth.
             if rec.get("type") == "user" and "toolUseResult" in rec:
+                fate = _outcome(rec["toolUseResult"])
+                meta["refused"] += fate == "refused"
                 if order:
-                    by_id[order[-1]]["outcome"] = _outcome(rec["toolUseResult"])
+                    by_id[order[-1]]["outcome"] = fate
                 continue
             # Messages sent *to* the agent, not results coming back to it: a tool result
             # is a user-role record too. The system prompt is not in the transcript, so
@@ -345,9 +369,10 @@ def _transcripts(d: Path) -> list[Path]:
 
     An Agent-tool dispatch leaves `tasks/<id>.output`, a symlink to
     `subagents/agent-<id>.jsonl`; a Workflow run leaves only the latter, under
-    `subagents/workflows/<run>/`, with no link in `tasks/`. Same bytes, one parser.
+    `subagents/workflows/<run>/`, with no link in `tasks/`. Same bytes, one parser. A
+    folder of DSH's holds a directory an agent.
     """
-    return sorted([*_outputs(d), *d.glob("agent-*.jsonl")])
+    return sorted([*_outputs(d), *d.glob("agent-*.jsonl"), *dsh.logs(d)])
 
 
 def gone(dirs: list[Path], agents: list[dict], session: str | None = None) -> int:
@@ -360,6 +385,8 @@ def gone(dirs: list[Path], agents: list[dict], session: str | None = None) -> in
 
 
 def _ident(path: Path) -> str:
+    if dsh.is_log(path):
+        return dsh.ident(path)
     return path.stem.removeprefix("agent-")
 
 
@@ -368,6 +395,10 @@ def _agent(path: Path) -> dict | None:
     if not reqs:
         return None
     first = reqs[0]
+    # A cache the provider keeps by itself works in blocks, so an agent that found the whole
+    # prefix there still pays for the piece after the last one.
+    warm = bool(first["read"]) and (first["read"] > first["write"] if meta.get("auto_cache")
+                                    else not first["write"])
     return {
         "session": meta.get("session", ""),
         "sid": meta.get("sid", ""),
@@ -383,7 +414,7 @@ def _agent(path: Path) -> dict | None:
         # read+write on the first request: what the context cost to establish,
         # independent of what the cache did with it.
         "opening": first["read"] + first["write"],
-        "opened": "warm" if first["read"] and not first["write"] else "COLD",
+        "opened": "warm" if warm else "COLD",
         "tail": sum(r["write"] for r in reqs[1:]),
         # What the agent carried at the end: its last request's whole input, which is the
         # figure the *harness* reports per agent (within ~0.6%, see VERBS.md). Never a
@@ -393,12 +424,17 @@ def _agent(path: Path) -> dict | None:
         "ctxs": [r["in"] + r["read"] + r["write"] for r in reqs],
         # Tokens this agent read that it would have written had it gone first.
         # Zero for the cold one, which had to write them for the others.
-        "saved": first["read"] if first["read"] and not first["write"] else 0,
+        "saved": first["read"] if warm else 0,
         "out": sum(r["out"] for r in reqs),
         # What the agent was charged input for: `in` (neither cached nor served from
         # cache) and `write`, billed at one rate. `read` is free on a subscription.
         "billed_in": sum(r["in"] + r["write"] for r in reqs),
         "read": sum(r["read"] for r in reqs),
+        # Calls the guard stopped, every one, where a class counts the requests they ended.
+        "refused": meta["refused"],
+        # Replies the log gives no token count for: the totals are short by them.
+        "unmetered": meta.get("unmetered", 0),
+        "auto_cache": meta.get("auto_cache", False),
         # The decomposed requests, kept so a cohort's breakdown is its members' joined.
         "walk": _walk(reqs, _ident(path)[:8], meta.get("type", "")),
         "first": min(r["at"] for r in reqs),
@@ -503,8 +539,9 @@ def elsewhere(root: Path, dirs: list[Path], tasks: Path | None = None,
         if age <= window:
             # `d.parent.name` is the session id, which is exactly what
             # `--session` matches on by prefix.
-            out.append({"session": d.parent.name[:8], "quiet_for_s": int(age),
-                        "agents": len(_outputs(d))})
+            runs = dsh.logs(d)
+            out.append({"session": _read(runs[0])[1]["session"] if runs else d.parent.name[:8],
+                        "quiet_for_s": int(age), "agents": len(_outputs(d)) + len(runs)})
     return sorted(out, key=lambda r: r["quiet_for_s"])
 
 
@@ -629,12 +666,12 @@ def rows(agents: list[dict]) -> list[dict]:
     """The per-agent table.
 
     `pre`, `ctxs` and `walk` are dropped: a list-valued field degrades TOON to the
-    verbose nested form. The order is `batch`'s, by `first`: who opened first is who paid
+    verbose nested form. `auto_cache` is `warmth`'s. The order is `batch`'s, by `first`: who opened first is who paid
     for the prefix.
     """
     ids = cohort_ids(agents)
     return [{"cohort": ids[_cohort_key(a)],
-             **{k: v for k, v in a.items() if k not in ("pre", "ctxs", "walk")}}
+             **{k: v for k, v in a.items() if k not in ("pre", "ctxs", "walk", "auto_cache")}}
             for a in agents]
 
 
@@ -776,6 +813,10 @@ def cost(agents: list[dict], plan: str | None = None) -> list[dict]:
     reports `credits` as None with the model named in `note`, and the `ALL` row says how
     many agents it could not price, so a total is never quietly partial.
 
+    `api_usd` is money, for a model paid for by the token (`PRICES`), whose cached input is
+    cheap and not free. The two bills are never added: a scope with both kinds of agent has a
+    total of each, over the agents that pay that way.
+
     With `plan`, three more columns: share of that plan's five-hour and weekly allowance,
     and the money that share is worth at list price. All are arithmetic on `PLANS`.
     """
@@ -797,7 +838,8 @@ def cost(agents: list[dict], plan: str | None = None) -> list[dict]:
         # The published formula takes the ceiling per request; this takes it once per
         # cohort, an imputation from aggregates.
         credits = math.ceil(billed_in * r[0] + out_ * r[1]) if r else None
-        if r is None:
+        p = PRICES.get(model)
+        if r is None and p is None:
             unpriced += len(members)
         d = {
             "cohort": name,
@@ -815,6 +857,8 @@ def cost(agents: list[dict], plan: str | None = None) -> list[dict]:
             # Output's share of the credits.
             "out_pct": (round(out_ * r[1] / credits * 100, 1)
                         if credits else None),
+            "api_usd": (round((billed_in * p[0] + read * p[1] + out_ * p[2]) / 1e6, 4)
+                        if p else None),
         }
         if allow:
             five, week, usd_month = allow
@@ -823,7 +867,7 @@ def cost(agents: list[dict], plan: str | None = None) -> list[dict]:
             # Monthly list price at 12/52 (`PLANS`).
             d["usd"] = (round(credits / week * usd_month * 12 / 52, 2)
                         if credits else None)
-        d["note"] = "" if r else f"no published rate for {model!r} — not costed"
+        d["note"] = "" if r or p else f"no published rate for {model!r} — not costed"
         return d
 
     for key, members in sorted(keyed.items(),
@@ -854,6 +898,8 @@ def cost(agents: list[dict], plan: str | None = None) -> list[dict]:
         "out_pct": (round(sum(r["out"] * (rates(r["model"]) or (0, 0))[1]
                               for r in priced) / credits * 100, 1)
                     if credits else None),
+        "api_usd": (round(sum(r["api_usd"] for r in rows if r["api_usd"] is not None), 4)
+                    if any(r["api_usd"] is not None for r in rows) else None),
     }
     if allow:
         five, week, usd_month = allow
@@ -870,8 +916,10 @@ def cost(agents: list[dict], plan: str | None = None) -> list[dict]:
 def warmth(agents: list[dict]) -> list[dict]:
     """Whether the most recent cohort's prefix is still cached, on the TTL clock.
 
-    The cache cannot be queried, so the age of the last request is all there is.
+    The cache cannot be queried, so the age of the last request is all there is. A provider
+    that caches by itself promises no lifetime, so its agents are on no clock and are left out.
     """
+    agents = [a for a in agents if not a.get("auto_cache")]
     if not agents:
         return []
     age = _age(max(a["last"] for a in agents))

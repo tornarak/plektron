@@ -1388,6 +1388,10 @@ transcripts (`agents usage`). The diagnostic is the **opening** total: siblings
 sent identical prompts must open at the same number, so a disagreement says some
 byte ahead of the shared block varied. Measurement; never gates.
 
+**`dsh.py`** — the same requests read off DeepSeek Harness's logs, for an agent run there.
+`usage` makes every table from what either reader returns, so a third program is a third
+reader and nothing else.
+
 **`rulings.py`** — reading the rulings: one function a table over `stored`, which reads
 the database (`rulings_db.py`, whose `TABLES` has each one's columns and what it says).
 Where there is none it raises: a page without its rulings is not a page. The whole database is one query and is

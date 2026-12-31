@@ -780,3 +780,115 @@ def test_a_shells_output_beside_the_transcripts_is_passed_over(tmp_path):
     _transcript(tmp_path, "alive", [(0, 100)])
     (tmp_path / "shell.output").write_bytes("Наволок".encode()[:-1] + b"\n{\"type\": 1}\n")
     assert len(usage.batch(tmp_path, tmp_path)[1]) == 1
+
+
+# --- DeepSeek Harness's logs ------------------------------------------------
+
+def _dsh(home, cwd, sid="aaaa1111", preset="groundtruth-reader", reqs=((14756, 191),),
+         model="accounts/fireworks/models/deepseek-v4p1-flash-1214", decision="allow",
+         prompt="Claim a page.", cut=0):
+    """One session's log where DSH keeps it: `reqs` are `(cached, uncached)`, each a reply
+    that opened a picture, and `decision` is what the guard said of every call."""
+    from compression import zstd
+    recs = [{"type": "session", "id": sid, "cwd": str(cwd), "agentPreset": preset},
+            {"type": "system/message", "data": {"message": {
+                "content": [{"type": "text", "text": "the contract"}]}}},
+            {"type": "user/message", "data": {"content": [{"type": "text", "text": prompt}]}},
+            {"type": "request/header", "data": {"header": {
+                "config": {"reasoningEffort": "high"}, "tools": [{"name": "read"}]}}}]
+    for i, (cached, fresh) in enumerate(reqs):
+        use = {"inputTokens": fresh, "outputTokens": 100}
+        if cached:                              # a miss has no such field
+            use["cacheReadTokens"] = cached
+        recs += [
+            {"type": "assistant/message", "time": 1798681894948 + i * 1000, "data": {
+                "message": {"source": {"model": model}, "content": [
+                    {"type": "tool-call", "name": "read_image",
+                     "arguments": json.dumps({"file_path": "/x/review/1-031/numbered.png"})}]},
+                "usage": use}},
+            {"type": "hook/result", "data": {"decision": decision}},
+            {"type": "tool/result", "data": {"message": {"isError": decision != "allow"}}}]
+    slug = str(cwd).replace("/", "-")
+    d = home / "sessions" / f"-{slug}--" / sid
+    d.mkdir(parents=True)
+    raw = zstd.compress("".join(json.dumps(r) + "\n" for r in recs).encode())
+    (d / "session.v4.jsonl.zstd").write_bytes(raw[:len(raw) - cut])
+    return d / "session.v4.jsonl.zstd"
+
+
+@pytest.fixture
+def dsh_home(tmp_path, monkeypatch):
+    """A project with one agent, and an empty DSH beside it."""
+    repo = tmp_path / "repo"
+    (repo / ".git").mkdir(parents=True)
+    (repo / ".claude/agents").mkdir(parents=True)
+    (repo / ".claude/agents/groundtruth-reader.md").write_text("---\n---\n")
+    monkeypatch.setenv("DSH_HOME", str(tmp_path / "dsh"))
+    return tmp_path / "dsh", repo
+
+
+def test_a_dsh_reader_is_found_and_costed_in_money(dsh_home):
+    home, repo = dsh_home
+    _dsh(home, repo / "run", reqs=((14756, 191), (0, 46283)))
+    _, [a] = usage.batch(repo)
+    assert (a["type"], a["model"], a["effort"]) == (
+        "groundtruth-reader", "deepseek-v4p1-flash-1214", "high")
+    assert (a["reqs"], a["read"], a["billed_in"], a["out"]) == (2, 14756, 46474, 200)
+    [_, total] = cost([a])
+    assert total["credits"] is None and total["note"] == ""
+    assert total["api_usd"] == round((46474 * .15 + 14756 * .003 + 200 * .6) / 1e6, 4)
+
+
+def test_a_dsh_opening_is_the_same_whether_the_cache_had_it(dsh_home):
+    """Its cache works in blocks, so a warm opening still pays for a tail."""
+    home, repo = dsh_home
+    _dsh(home, repo, sid="cold0000", reqs=((0, 14947),))
+    _dsh(home, repo, sid="warm0000", reqs=((14756, 191),))
+    _, agents = usage.batch(repo)
+    assert {a["agent"]: a["opened"] for a in agents} == {"cold0000": "COLD", "warm0000": "warm"}
+    [c] = cohorts(agents)
+    assert (c["agents"], c["opening"], c["missed"]) == (2, 14947, 0)
+
+
+def test_a_dsh_session_of_somebody_s_own_is_no_agent(dsh_home):
+    home, repo = dsh_home
+    _dsh(home, repo, sid="chat0000", preset="standard")
+    _dsh(home, repo.with_name("repo-two"), sid="other000")
+    with pytest.raises(FileNotFoundError):
+        usage.batch(repo)
+
+
+def test_a_dsh_call_the_guard_stopped_is_refused(dsh_home):
+    home, repo = dsh_home
+    log = _dsh(home, repo, reqs=((0, 100), (100, 10)), decision="block")
+    a = _agent(log)
+    assert a["refused"] == 2
+    assert [r["class"] for r in a["walk"]] == ["opening", "refused"]
+    assert [r["class"] for r in _agent(_dsh(home, repo, sid="ok000000", reqs=(
+        (0, 100), (100, 10))))["walk"]] == ["opening", "raster"]
+
+
+def test_a_dsh_log_cut_off_mid_frame_is_read_as_far_as_it_goes(dsh_home):
+    home, repo = dsh_home
+    _agent(_dsh(home, repo, cut=9))              # does not raise
+
+
+def test_a_dsh_tier_nobody_priced_gets_no_number(dsh_home):
+    home, repo = dsh_home
+    a = _agent(_dsh(home, repo, model="accounts/fireworks/models/deepseek-v4p1-flash"))
+    [row, total] = cost([a])
+    assert row["api_usd"] is None and "no published rate" in row["note"]
+    assert "1 of 1 agents" in total["note"]
+
+
+def test_credits_and_money_are_two_totals(dsh_home):
+    home, repo = dsh_home
+    a = _agent(_dsh(home, repo))
+    total = cost([a, _made(billed_in=1500, out=100)])[-1]
+    assert total["credits"] == 800 and total["api_usd"] == cost([a])[0]["api_usd"]
+    assert total["note"] == ""
+
+
+def test_a_cache_with_no_promised_lifetime_is_on_no_clock(dsh_home):
+    home, repo = dsh_home
+    assert warmth([_agent(_dsh(home, repo))]) == []

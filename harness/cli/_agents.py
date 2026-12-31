@@ -1,7 +1,7 @@
 """`harness agents` — what a dispatched batch paid, read off the transcripts.
 
 It touches no corpus store: it reads Claude Code's own task transcripts, whichever dispatch
-loop made them.
+loop made them, and DeepSeek Harness's logs of the agents run there.
 
 `usage` says whether the siblings shared a prefix and the ones after the first read it.
 `transcript` is what to open when the answer is no, or when a total looks wrong: it walks
@@ -132,7 +132,8 @@ def run_usage(a) -> int:
              "sessions": len(named),
              "types": ", ".join(sorted({x["type"] for x in agents if x["type"]})) or "—",
              "agents": len(agents),
-             "gone": gone(dirs, agents, a.session)}], name="scope")
+             "gone": gone(dirs, agents, a.session),
+             "unmetered": sum(x["unmetered"] for x in agents)}], name="scope")
     if others := elsewhere(a.root, dirs, Path(a.tasks) if a.tasks else None):
         out(a, others, name="also_dispatching", heading=True)
     out(a, rows(agents), name="agents", heading=True)
