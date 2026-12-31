@@ -25,7 +25,7 @@ ink; "confirmed at 4×" and "contrasted against" are not evidence.
 - [ ] Footnote markers are superscript sorts `¹²³⁴⁵⁶⁷⁸⁹`, never ASCII digits — §2.10
 - [ ] A note opener printing no marker, where the body reference is marked: the
       marker **supplied** and noted as supplied, not flagged as absent — §2.10
-- [ ] Dashes are em U+2014 — §2.11
+- [ ] Dashes are em U+2014, and a range's mark is the hyphen (`1900-01`, `a-c`) — §2.11
 - [ ] Roman numerals and folio slots plain ASCII — §2.12
 - [ ] Page number located by zone — `RunningTitleZone` (plain digits) **or**
       `QuireMarksZone` (bracketed, at the foot), never both — keyed with no interior

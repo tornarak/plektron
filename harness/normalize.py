@@ -183,8 +183,8 @@ PATH_ONLY_GLOBS = ("review/*/proposal.json",)
 # system, so never the curly quotes, which the book prints. Keep the messages in the idiom
 # "X traps Y": X is what gets typed when Y was meant.
 #
-# U+2013 traps the HYPHEN, not the em dash: §2.11 has no en dash, and what gets typed as
-# one is a numeric range (`1820–24`), a compound joiner. U+0131 traps ɪ (U+026A), the only
+# U+2013 traps the HYPHEN, not the em dash: what gets typed as one is a numeric range
+# (`1820–24`), which §2.11 keys with a hyphen. U+0131 traps ɪ (U+026A), the only
 # licensed dotless small-cap sort (§2.3). g+U+0307, which U+0121 decomposes to, traps the
 # canonical g+U+0323.
 

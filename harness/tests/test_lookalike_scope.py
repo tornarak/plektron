@@ -22,7 +22,7 @@ def nfd(s):
 
 CURLY = "‘’“”"
 # No legitimate use in English prose or in the notation. The en dash U+2013 traps the
-# hyphen, not the em dash: it gets typed in numeric ranges, and the book sets none (§2.11).
+# hyphen, not the em dash: it gets typed in numeric ranges, which take a hyphen (§2.11).
 UNIVERSAL = "´ʼʻ‐–"
 
 

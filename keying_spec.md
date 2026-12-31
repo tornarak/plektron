@@ -218,11 +218,17 @@ on the page. Where the body reference is missing too, report the page; nothing
 attests a value. The licence is the apparatus's alone — §2.14 is unchanged for
 letters. *Attested:* `1-279`.
 
-### 2.11 The dash — em, U+2014, and only that (SETTLED, measured)
+### 2.11 The dash — em, U+2014, and a range's hyphen (SETTLED, editor ruling)
 
-The book sets one dash, `—` U+2014 — no en dash, no `--`. Never `-` U+002D for
-a dash: inside Tier-1 the hyphen is load-bearing (§2.1). Spacing reproduces the
-print; three settings occur:
+Two marks are keyed, never `–` U+2013 or `--`:
+
+- **A range, of numbers or of letters, takes the hyphen** `-` U+002D, closed up:
+  `1900-01`, `pp. 25-27`, `Fig. 158, a-c`. The print sets a mark there longer than
+  a hyphen and shorter than the dash; its length is no reason to key `—`.
+- **Every other dash is `—` U+2014**, never `-`: inside Tier-1 the hyphen is
+  load-bearing (§2.1).
+
+The dash's spacing reproduces the print; three settings occur:
 
 | setting | form | example |
 |---|---|---|
