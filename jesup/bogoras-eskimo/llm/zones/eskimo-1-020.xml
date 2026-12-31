@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>eskimo-1-020.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/eskimo-1-020.xml; in.bands_sha256: 00fdafa8807d312ae54fc7643a00b15de186a3b4ede9f99ae9bdd73af3c8820a; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-020/zones.json; in.verdict_sha256: 0e2c8841cb7b8653ad348bf3275ca5f3a20d046b5fc21ca614503a7a4d48a503; in.verdict_by: model:claude-sonnet-5-6</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
+    <OtherTag ID="BT2" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
+    <OtherTag ID="BT3" LABEL="MainZone-Other" DESCRIPTION="block type MainZone-Other"/>
+    <OtherTag ID="BT4" LABEL="MarginTextZone-Notes" DESCRIPTION="block type MarginTextZone-Notes"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
+        <TextBlock HPOS="403" VPOS="282" WIDTH="1773" HEIGHT="94" ID="dp_1-020_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="403 282 2176 282 2176 376 403 376"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="403" VPOS="400" WIDTH="1773" HEIGHT="672" ID="dp_1-020_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="403 400 2176 400 2176 1072 403 1072"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="403" VPOS="1072" WIDTH="1773" HEIGHT="360" ID="dp_1-020_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="403 1072 2176 1072 2176 1432 403 1432"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="403" VPOS="1432" WIDTH="1773" HEIGHT="240" ID="dp_1-020_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="403 1432 2176 1432 2176 1672 403 1672"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="403" VPOS="1672" WIDTH="1773" HEIGHT="239" ID="dp_1-020_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="403 1672 2176 1672 2176 1911 403 1911"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="403" VPOS="1911" WIDTH="1773" HEIGHT="361" ID="dp_1-020_006" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="403 1911 2176 1911 2176 2272 403 2272"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="403" VPOS="2272" WIDTH="1773" HEIGHT="125" ID="dp_1-020_007" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="403 2272 2176 2272 2176 2397 403 2397"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="403" VPOS="2428" WIDTH="1773" HEIGHT="94" ID="dp_1-020_008" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="403 2428 2176 2428 2176 2522 403 2522"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="403" VPOS="2538" WIDTH="1773" HEIGHT="258" ID="dp_1-020_009" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="403 2538 2176 2538 2176 2796 403 2796"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="403" VPOS="2796" WIDTH="1773" HEIGHT="55" ID="dp_1-020_010" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="403 2796 2176 2796 2176 2851 403 2851"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="403" VPOS="2875" WIDTH="1773" HEIGHT="63" ID="dp_1-020_011" TAGREFS="BT4">
+          <Shape>
+            <Polygon POINTS="403 2875 2176 2875 2176 2938 403 2938"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

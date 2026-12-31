@@ -1,0 +1,10 @@
+{"ref": "1-016",
+ "reviewed": {"file": "mz/zones/eskimo-1-016.xml",
+   "bands_sha256": "5045eb5b62bedf334b40fa0d9b9921566ac5ac5461b3c992b1592458541255b8",
+   "lines_sha256": "abc3c686527d4982b60915c65a35511745f6d99f8be1655848082199f0bc89a8"},
+ "bands": 8,
+ "edits": [
+  {"op": "split", "line": 26, "label": "MainZone-P", "why": "line 26 ('Armless ordered') is indented like lines 3, 14 and 23: a paragraph start"}
+ ],
+ "notes": [],
+ "questions": []}

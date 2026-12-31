@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>eskimo-1-024.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/eskimo-1-024.xml; in.bands_sha256: 39fb9217b96d32e34987a0156daa5c2dabd9208f0e9f24a78820cdcf0bf4d423; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-024/zones.json; in.verdict_sha256: 3483f8a35d3161626e8ffe4124b2a35516407ac62a2c30ec53c3c4e06d109cc5; in.verdict_by: model:claude-sonnet-5-6</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
+    <OtherTag ID="BT2" LABEL="MainZone-Continued" DESCRIPTION="block type MainZone-Continued"/>
+    <OtherTag ID="BT3" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
+    <OtherTag ID="BT4" LABEL="MainZone-Other" DESCRIPTION="block type MainZone-Other"/>
+    <OtherTag ID="BT5" LABEL="MarginTextZone-Notes" DESCRIPTION="block type MarginTextZone-Notes"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="2550" HEIGHT="3525" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="2550" HEIGHT="3525">
+        <TextBlock HPOS="466" VPOS="282" WIDTH="1773" HEIGHT="94" ID="dp_1-024_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="466 282 2239 282 2239 376 466 376"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="466" VPOS="400" WIDTH="1773" HEIGHT="125" ID="dp_1-024_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="466 400 2239 400 2239 525 466 525"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="466" VPOS="525" WIDTH="1773" HEIGHT="310" ID="dp_1-024_003" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="466 525 2239 525 2239 835 466 835"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="466" VPOS="835" WIDTH="1773" HEIGHT="301" ID="dp_1-024_004" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="466 835 2239 835 2239 1136 466 1136"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="466" VPOS="1144" WIDTH="1773" HEIGHT="117" ID="dp_1-024_005" TAGREFS="BT4">
+          <Shape>
+            <Polygon POINTS="466 1144 2239 1144 2239 1261 466 1261"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="466" VPOS="1316" WIDTH="1773" HEIGHT="86" ID="dp_1-024_006" TAGREFS="BT4">
+          <Shape>
+            <Polygon POINTS="466 1316 2239 1316 2239 1402 466 1402"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="466" VPOS="1441" WIDTH="1773" HEIGHT="432" ID="dp_1-024_007" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="466 1441 2239 1441 2239 1873 466 1873"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="466" VPOS="1873" WIDTH="1773" HEIGHT="657" ID="dp_1-024_008" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="466 1873 2239 1873 2239 2530 466 2530"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="466" VPOS="2546" WIDTH="1773" HEIGHT="102" ID="dp_1-024_009" TAGREFS="BT4">
+          <Shape>
+            <Polygon POINTS="466 2546 2239 2546 2239 2648 466 2648"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="466" VPOS="2687" WIDTH="1773" HEIGHT="109" ID="dp_1-024_010" TAGREFS="BT5">
+          <Shape>
+            <Polygon POINTS="466 2687 2239 2687 2239 2796 466 2796"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,22 @@
+{"ref": "1-043", "reviewed": {"file": "mz/zones/eskimo-1-043.xml", "bands_sha256": "ede005a2f54a497539b244287f060ec892addc8e44d46095b53d29734cf88342", "lines_sha256": "5a966c03428f7f33926527d717837bd7ab46378c685ef846913a8f164a852c35"}, "bands": 16,
+ "edits": [
+  {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "lines 1-9 are a glossed passage running on from the page before: MainZone-Other"},
+  {"op": "absorb", "line": 8, "into": "above", "why": "line 8 is gloss of the passage and was in no band"},
+  {"op": "absorb", "line": 9, "into": "above", "why": "line 9 is the second row of that gloss and was in no band"},
+  {"op": "relabel", "band": 3, "label": "MainZone-Other", "why": "line 10 is the centred song letter (b)., a heading and no paragraph continuation"},
+  {"op": "merge", "band": 5, "why": "line 12 is a set-in later line of the hanging-indent translation over (b)"},
+  {"op": "merge", "band": 6, "why": "line 13 is a set-in later line of the same translation"},
+  {"op": "split", "line": 20, "label": "MainZone-Other", "why": "line 20 is the song letter (c)., a band of its own, not part of the glossed passage above"},
+  {"op": "merge", "band": 9, "why": "line 22 is a set-in later line of the hanging-indent translation over (c)"},
+  {"op": "merge", "band": 10, "why": "line 23 is a set-in later line of the same translation"},
+  {"op": "split", "line": 29, "label": "MainZone-Other", "why": "line 29 is the song letter (d)., a band of its own, not part of the glossed passage above"},
+  {"op": "merge", "band": 13, "why": "lines 31-32 are set-in later lines of the hanging-indent translation over (d) that line 30 opens"},
+  {"op": "relabel", "band": 14, "label": "MainZone-Other", "why": "line 33 is the first Eskimo line of the glossed passage under the rule"},
+  {"op": "merge", "band": 15, "why": "lines 34-41 are the rest of the same glossed passage"},
+  {"op": "split", "line": 42, "label": "MainZone-Other", "why": "line 42 is the 'Sung by' line, a band of its own"},
+  {"op": "merge", "band": 7, "why": "joined to the translation above only so that the cut can be put at line 14, where the glossed passage begins"},
+  {"op": "absorb", "line": 14, "into": "above", "why": "the first Eskimo line of the glossed passage, in no band"},
+  {"op": "absorb", "line": 15, "into": "above", "why": "its row of gloss, in no band"},
+  {"op": "split", "line": 14, "label": "MainZone-Other", "why": "under the full-width rule: the glossed passage, one band"}
+ ],
+ "notes": [], "questions": []}

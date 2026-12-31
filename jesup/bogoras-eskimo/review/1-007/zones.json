@@ -1,0 +1,12 @@
+{"ref": "1-007",
+ "reviewed": {"file": "mz/zones/eskimo-1-007.xml",
+  "bands_sha256": "a9d8dc924dfaed945bc6b5bbc492cd46e2c976846438c8e80a233b50c0ef6ab5",
+  "lines_sha256": "ddd9e1c83ea2846764823068ec3df2a9ec400a79e62fc52b3a39c6ec382ceb41"},
+ "bands": 3,
+ "edits": [
+  {"op": "relabel", "band": 1, "label": "MainZone-Other", "why": "line 0 is CONTENTS., no running title: it heads the list, and by the text's convention is in the list's band"},
+  {"op": "merge", "band": 2, "why": "line 2 is the first row of the list CONTENTS. heads"},
+  {"op": "merge", "band": 3, "why": "lines 3-4 are rows II and III of the same list, not a paragraph"},
+  {"op": "absorb", "line": 1, "into": "below", "why": "line 1 is the column head Page of the list, in its band"}
+ ],
+ "notes": []}

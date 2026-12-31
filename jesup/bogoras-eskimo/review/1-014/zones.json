@@ -1,0 +1,9 @@
+{"ref": "1-014",
+ "reviewed": {"file": "mz/zones/eskimo-1-014.xml",
+  "bands_sha256": "c3c5e270b78e9c31c8da405611ead5f421b84c42dff4234e7786a5d8b30a5734",
+  "lines_sha256": "cc30dad59b51053685720119a01c49f6857d3a4e323da1d0a2593a5b1e0fba1d"},
+ "bands": 9,
+ "edits": [
+  {"op": "relabel", "band": 4, "label": "MainZone-Other", "why": "lines 20-21 are the Told by attribution in small type: a MainZone-Other band by the text's convention, not a paragraph"}
+ ],
+ "notes": []}

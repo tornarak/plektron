@@ -1,0 +1,11 @@
+{"ref": "1-018",
+ "reviewed": {"file": "mz/zones/eskimo-1-018.xml",
+   "bands_sha256": "4ff5075986bb5a68be4e3b5c9c8ed0333919f259fe1f09f5cbe253baa7078ce1",
+   "lines_sha256": "d9172d2089d9a5397002ed40e341714e51f06615e14c066c142e9ffa23a1643f"},
+ "bands": 12,
+ "edits": [
+  {"op": "relabel", "band": 8, "label": "MainZone-Other", "why": "line 22 is the 'Told by...' attribution under tale 5: a band of its own, MainZone-Other, not a paragraph"},
+  {"op": "merge", "band": 9, "why": "line 23 ('Point, May, 1901.') is the attribution's second line and is in one band with line 22"}
+ ],
+ "notes": [],
+ "questions": []}

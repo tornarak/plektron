@@ -1,0 +1,246 @@
+{
+ "what": "How each page's first prose line sits, measured off the raster by `harness zones opens`; the seam's ink witness, read by `tei generate`.",
+ "producer": {
+  "step": "harness zones opens",
+  "kind": "rule",
+  "indent_px": 40,
+  "speck_max_w": 4,
+  "speck_min_gap": 70
+ },
+ "pages": {
+  "1-007": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "1cd99c331156a818"
+  },
+  "1-013": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "588e2d962d03e592"
+  },
+  "1-014": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "6afa4d3eda29a21c"
+  },
+  "1-015": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "dba8cdd6c3c71690"
+  },
+  "1-016": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "79c19e9f8643075b"
+  },
+  "1-017": {
+   "opens": "flush to the measure",
+   "indent": 1,
+   "welded": false,
+   "zones": "84ea6fe65b170103"
+  },
+  "1-018": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "c7c39a89b1224445"
+  },
+  "1-019": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "414a7421e3a1ff4b"
+  },
+  "1-020": {
+   "opens": "indented",
+   "indent": 40,
+   "welded": false,
+   "zones": "e589beadaa1a4a0f"
+  },
+  "1-021": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "b244b010d91f8219"
+  },
+  "1-022": {
+   "opens": "flush to the measure",
+   "indent": -5,
+   "welded": false,
+   "zones": "df20453968d9d22f"
+  },
+  "1-023": {
+   "opens": "flush to the measure",
+   "indent": 0,
+   "welded": false,
+   "zones": "502b16dc21bce505"
+  },
+  "1-024": {
+   "opens": "flush to the measure",
+   "indent": -2,
+   "welded": false,
+   "zones": "964a45d897d61672"
+  },
+  "1-025": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "b4933161341fe0f4"
+  },
+  "1-026": {
+   "opens": "flush to the measure",
+   "indent": -1,
+   "welded": false,
+   "zones": "ec94837caf0f59d4"
+  },
+  "1-027": {
+   "opens": "flush to the measure",
+   "indent": 4,
+   "welded": false,
+   "zones": "339b6715f8a2bb51"
+  },
+  "1-028": {
+   "opens": "flush to the measure",
+   "indent": -6,
+   "welded": false,
+   "zones": "4f84b3dd43c7a1f4"
+  },
+  "1-029": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "6f658dce13a937cb"
+  },
+  "1-030": {
+   "opens": "indented",
+   "indent": 110,
+   "welded": false,
+   "zones": "b1ab6664dfd459e5"
+  },
+  "1-031": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "afee00564f66682a"
+  },
+  "1-032": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "d796b866db352406"
+  },
+  "1-033": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "c62e070d38a7ad35"
+  },
+  "1-034": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "1d1ae2436a2790fd"
+  },
+  "1-035": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "a50c59603d59c16c"
+  },
+  "1-036": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "0a0ec24e42e55852"
+  },
+  "1-037": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "0fce07f50753228f"
+  },
+  "1-038": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "2f09915ebb6fa559"
+  },
+  "1-039": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "4193daeccd1acf7a"
+  },
+  "1-040": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "61342fe9a73ab528"
+  },
+  "1-041": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "c19966049bbb43c2"
+  },
+  "1-042": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "9ee79b32d9148378"
+  },
+  "1-043": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "50943617c2d710f7"
+  },
+  "1-044": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "cc81d53753e4b556"
+  },
+  "1-045": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "16040e5742ba0aef"
+  },
+  "1-046": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "42e0a3e2e2d8b5ed"
+  },
+  "1-047": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "bcd1ad7977e33ff2"
+  },
+  "1-048": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "89ded165680130dd"
+  },
+  "1-049": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "abf74bbf99aed552"
+  },
+  "1-050": {
+   "opens": "no witness",
+   "indent": null,
+   "welded": false,
+   "zones": "f1591d9b43087086"
+  }
+ }
+}

@@ -1,0 +1,5 @@
+{"ref":"1-021",
+ "reviewed":{"file":"mz/zones/eskimo-1-021.xml","bands_sha256":"b1ec3295742e4b0d6988ab1c989063f3c60f4a9dc436d7dc34f4faf4348d4c49","lines_sha256":"8bfb8600f345b0df2c1ac64ebed8284d909841ff7bb12fb6f64b6359a1dbeed7"},
+ "bands":7,
+ "edits":[{"op":"split","line":20,"label":"MainZone-P","why":"line 20 ('Oh, she fled') is indented as lines 14 and 27 are, after the short line 19: a paragraph start"}],
+ "notes":[],"questions":[]}

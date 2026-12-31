@@ -1,0 +1,9 @@
+{"ref": "1-028",
+ "reviewed": {"file": "mz/zones/eskimo-1-028.xml",
+  "bands_sha256": "39236f6d817299d5ed0a332fe24dea28257507e566e4a26606b0de772871a556",
+  "lines_sha256": "1fa9c3c5d577b27cf0147b8d84619f8e13eb04fb85798b44ba8a88eba260c865"},
+ "bands": 5,
+ "edits": [
+  {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "line 41 is the attribution 'Told by Ale'qat, ... May, 1901.', not a page number or sheet signature, so not QuireMarksZone; a 'Told by...' line is a MainZone-Other band of its own"}
+ ],
+ "notes": []}

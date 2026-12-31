@@ -1,0 +1,5 @@
+{"ref":"1-025",
+ "reviewed":{"file":"mz/zones/eskimo-1-025.xml","bands_sha256":"4288c8f98826d71dcc8e17feef097021dfa6f800f45b11540cb9aac154e3d509","lines_sha256":"8820877937f1253773ffb287973fa09b201febeef85adc2a80de9d166fdb1682"},
+ "bands":10,
+ "edits":[{"op":"split","line":37,"label":"MainZone-P","why":"line 37 ('Then he entered the house') is indented as line 28 is, after the short line 36: a paragraph start"}],
+ "notes":[],"questions":[]}

@@ -1,0 +1,23 @@
+{"ref": "1-047",
+ "reviewed": {"file": "mz/zones/eskimo-1-047.xml",
+  "bands_sha256": "b34ddbd9f15863f9549c0fd8f96240c5bc1b7b7d9f1b11e04cc1418e40ff4d3c",
+  "lines_sha256": "f837daac4ef3d70c9a014345fe3482e8bd8e11ad3a130dbc645a80dc611e6a15"},
+ "bands": 14,
+ "edits": [
+  {"op": "relabel", "band": 1, "label": "MainZone-Other", "why": "line 0 is the part title III. - TEXT., not a running title"},
+  {"op": "add", "y0": 791, "y1": 851, "label": "MainZone-Other", "why": "line 1 is the tale's title, a band of its own, in no band"},
+  {"op": "add", "y0": 906, "y1": 1022, "label": "MainZone-Other", "why": "lines 2-3 are the bracketed attribution (Translated from ... by Ce'lhat), a band of its own, in no band"},
+  {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "lines 4-34 are part III's glossed text: the page's whole glossed passage is one MainZone-Other"},
+  {"op": "merge", "band": 3, "why": "same glossed passage"},
+  {"op": "merge", "band": 4, "why": "same glossed passage"},
+  {"op": "merge", "band": 5, "why": "same glossed passage"},
+  {"op": "merge", "band": 6, "why": "same glossed passage"},
+  {"op": "merge", "band": 7, "why": "same glossed passage"},
+  {"op": "merge", "band": 8, "why": "same glossed passage"},
+  {"op": "merge", "band": 9, "why": "same glossed passage"},
+  {"op": "merge", "band": 10, "why": "same glossed passage"},
+  {"op": "merge", "band": 11, "why": "same glossed passage"},
+  {"op": "merge", "band": 12, "why": "same glossed passage"},
+  {"op": "split-line", "line": 11, "at": 340, "why": "the marginal number 476 (a page of Nelson's book) is joined to the Eskimo line: it is a line of its own"}
+ ],
+ "notes": []}

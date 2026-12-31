@@ -38,6 +38,28 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   two agents. The Contents' twenty entries are the same in both and were read against the scan;
   the editor approved it the same day. The letters are in force. No list of illustrations, no works cited.
 
+- **Lines and zones, by machine**, 2026-12-30: all 39 pages. The column was
+  measured for `config/zones.json`: the ink is 1743 to 1759 px wide on every page from 1-013 to
+  1-050. Twelve pages opened (1-007, 013, 014, 020, 030, 031, 035, 038, 045, 047, 049, 050):
+  - The tales are nearly right. Some "Told by…" lines come out as paragraphs (1-014, 1-030), and
+    a part's title as a running head (1-013, 1-031, 1-047).
+  - On the glossed pages no box holds both a native line and its gloss, but a row of gloss was
+    cut into several at its wide gaps. `lines.join_rows` was made for this and every page read
+    again: one line a row on all 39. It also takes in 28 short words the segmenter had put in no
+    line (`it`, `his`), which `lines gaps` had not seen. The bands are wrong all through: nearly every row a
+    paragraph, some running from one song into the next (1-035).
+  - A number in the margin is a line of its own on 1-047 (475) and joined to the native line
+    elsewhere (476 to 479).
+  - How glossed text, translations, margin numbers and rows of gloss are zoned: ruled by the
+    editor the same day, in `config/zoning.md`. Which gloss is whose is the structure patcher's.
+  - Song 3 on 1-035 sets two native lines over one line of gloss.
+
+- **Zone review**, 2026-12-30: all 39 pages by agents (`zones-reviewer`), 32 of them changed;
+  every page looked at as reviewed, and in `llm/zones/`. Put right by hand: a stanza break on
+  1-032 and 1-033, the head of 1-007's list, and 1-043, where the glossed passage began in no
+  band. Nine pages were reviewed again by agents told nothing of the first
+  review, and none came out different.
+
 ## Waiting on the editor
 
 - The bibliography in `tei/corpus-header.xml` is a model's reading of 1-005, 1-009 and 1-011.

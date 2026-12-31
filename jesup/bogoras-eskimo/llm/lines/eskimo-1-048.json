@@ -1,0 +1,5 @@
+{"page": [2550, 3525], "fixes": [
+  {"op": "split", "line": [313, 1176, 2189, 1243], "at": 415, "id": "corr_1-048-1176-415", "by": "model:claude-sonnet-5-6"},
+  {"op": "drop", "line": [500, 630, 557, 670], "note": "a second number on 'his', a word of line 6's row", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [522, 622, 2125, 677], "to": [390, 622, 2200, 677], "note": "'his', 'coming' and 'not,' are one printed row of gloss; the box clips 'his'", "by": "model:claude-sonnet-5-6"}
+]}

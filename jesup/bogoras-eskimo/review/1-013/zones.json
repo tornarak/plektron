@@ -1,0 +1,12 @@
+{"ref": "1-013",
+ "reviewed": {"file": "mz/zones/eskimo-1-013.xml",
+   "bands_sha256": "0eeff71879ce19c88853300956bb8e7e9c615d218c2668afd4f472cb02a7164c",
+   "lines_sha256": "8ac0074316e807f2db1386f6571e97de97b25f21bfd8a78c887adc27bae76c22"},
+ "bands": 10,
+ "edits": [
+  {"op": "merge", "band": 2, "why": "line 0, 'I. — FOLK-TALES.', is the part's title on a page with no running head: MainZone-Other, not a running title. It joins the empty MainZone-Other band 1 above, which holds no line."},
+  {"op": "split", "line": 6, "label": "MainZone-P", "why": "line 6 ('He placed the tips') is indented like lines 2 and 11: a paragraph start"},
+  {"op": "split", "line": 38, "label": "QuireMarksZone", "why": "two foot marks are two bands: the page number [419], and under it the sheet signature"}
+ ],
+ "notes": [],
+ "questions": []}
