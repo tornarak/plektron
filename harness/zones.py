@@ -3699,6 +3699,20 @@ def _write_merged(src: Path, dest: Path, merges: dict[str, str]) -> bool:
     return hit
 
 
+#: The share of the pages only agents have zoned that is held out, drawn by the page's name:
+#: the marks are a human's, and stand in `gt/`.
+HELD_OUT = 0.2
+
+
+def _agents_split(root: Path, splits: dict[str, str]) -> dict[str, str]:
+    """`{ref: split}` over the pages of text whose zones are agents' alone."""
+    from .readings import draw
+    known = set(zone_refs(root))
+    return {r: "eval" if draw(r, "zones held out", root) < HELD_OUT else "train"
+            for r in zone_refs(root, AGENTS)
+            if r not in known and splits.get(r) not in LEAF_KINDS and not is_exempt(r, root)}
+
+
 def _lent(name: str, share: float, root: Path) -> tuple[Path, list[str], dict[str, str]]:
     """`(book, refs, folds)`: this share of the pages another book of the workspace trains
     on, the same ones on every run. None of its held-out pages, whatever the share."""
@@ -3716,11 +3730,13 @@ def _lent(name: str, share: float, root: Path) -> tuple[Path, list[str], dict[st
 
 
 def assemble(root: Path = Path("."), scratch: bool = False,
-             tick: Callable | None = None, also: dict[str, float] | None = None) -> dict:
+             tick: Callable | None = None, also: dict[str, float] | None = None,
+             unreviewed: bool = False) -> dict:
     """Lay out `train/zones-seg/` for `ketos segtrain`, and report the invocation.
 
     `also` is a share of other books' training pages, by the book's folder, for a book with
     too few of its own. **Only this book's pages are held out**: the model is for it.
+    `unreviewed` takes in this book's pages that agents zoned and no human has saved.
 
     ketos resolves a page's image through the ALTO's own
     `sourceImageInformation/fileName`, relative to the XML, so the zone file and its
@@ -3781,13 +3797,16 @@ def assemble(root: Path = Path("."), scratch: bool = False,
                 link.symlink_to(os.path.relpath(target.resolve(), work.resolve()))
         return folded
 
-    for ref in ptrack(zone_refs(root), tick):
-        split = splits.get(ref, DEFAULT_SPLIT)
+    agents = _agents_split(root, splits) if unreviewed else {}
+    stores = {**dict.fromkeys(zone_refs(root), ZONEDIR), **dict.fromkeys(agents, AGENTS)}
+    refs = sorted(stores, key=parse_ref)
+    for ref in ptrack(refs, tick):
+        split = agents.get(ref) or splits.get(ref, DEFAULT_SPLIT)
         # A page holding both a ruling and a file (`zones check`'s `exempt-holds-zones`)
         # must not reach a training list.
         if split in LEAF_KINDS:
             continue
-        alto = alto_for(ref, root)
+        alto = alto_for(ref, root, stores[ref])
         blot = blot_dir(root) / f"{stem_for(ref, root)}.png"
         if not blot.exists():
             missing.append(ref)
@@ -3804,9 +3823,9 @@ def assemble(root: Path = Path("."), scratch: bool = False,
 
     lent, theirs = [], set()
     for name, share in (also or {}).items():
-        book, refs, folds = _lent(name, share, root)
+        book, pages, folds = _lent(name, share, root)
         held = 0
-        for ref in refs:
+        for ref in pages:
             page, blot = stem_for(ref, book), blot_dir(book) / f"{stem_for(ref, book)}.png"
             if not blot.exists():
                 missing.append(page)
@@ -3823,9 +3842,9 @@ def assemble(root: Path = Path("."), scratch: bool = False,
             "".join(p + "\n" for p in sorted(listed[split])), encoding="utf-8")
 
     classes = sorted({merges.get(z["label"], z["label"])
-                      for ref in zone_refs(root)
+                      for ref in refs
                       if splits.get(ref, DEFAULT_SPLIT) not in LEAF_KINDS
-                      for z in read_zones(ref, root)} | theirs)
+                      for z in read_zones(ref, root, store=stores[ref])} | theirs)
     _dev, _wrk = _runtime_flags()
     if scratch:
         # No `-i`, so `ketos segtrain` builds the network from its default VGSL spec with
@@ -3839,6 +3858,7 @@ def assemble(root: Path = Path("."), scratch: bool = False,
     return {"dir": str(work),
             "train": counts["train"], "eval": counts["eval"],
             "also": " ".join(lent),
+            "unreviewed": len(agents),
             "exempt_skipped": exempted,
             "missing_blot": " ".join(missing),
             "merged": " ".join(f"{k}->{v}" for k, v in sorted(merges.items())),

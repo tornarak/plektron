@@ -39,7 +39,16 @@ from . import paths as P
 from . import provenance, train
 from . import zones as Z
 from .atomic import tmp_for
-from .layout import page_files, px, ref_of, shared, shared_rel, stem, stem_for
+from .layout import (
+    page_files,
+    px,
+    ref_of,
+    shared,
+    shared_rel,
+    stem,
+    stem_for,
+    workspace_root,
+)
 from .parallel import capture_stderr as _capture_stderr
 from .parallel import failed, gpu_workers, worker_output
 from .refs import norm_ref, parse_ref
@@ -49,6 +58,8 @@ from .refs import norm_ref, parse_ref
 # The machine store and its human counterpart. There is no view over the pair:
 # every reader names one of these two.
 GTDIR = "gt/ocr"
+#: The pages accepted from a model's reading. They train only where `assemble` is asked.
+LLMDIR = "llm/ocr"
 MZDIR = "mz/ocr"
 
 # Stock blla, named explicitly rather than left to kraken's bundled default, so a
@@ -823,6 +834,65 @@ def _right_lines_dropped(refs: list[str], keep: int,
     return dropped, " ".join(sorted(models))
 
 
+#: The share of a book only a model has read that is held out, drawn by the page's name. Such
+#: a page carries no split mark: marks are in `gt/`.
+HELD_OUT = 0.15
+
+
+def _trainable(root: Path, unreviewed: bool) -> dict[str, tuple[str, str | None]]:
+    """`{ref: (store, split)}` over the pages a run may use: the checked ones by their marks
+    and, where asked for, those only a model has read."""
+    from .readings import draw
+    marks = rec_splits(root)
+    out = {r: (GTDIR, marks.get(r)) for r in ocr_refs(root, GTDIR)}
+    if unreviewed:
+        for r in ocr_refs(root, LLMDIR):
+            out.setdefault(r, (LLMDIR, "eval" if draw(r, "text held out", root) < HELD_OUT
+                               else "train"))
+    return dict(sorted(out.items(), key=lambda kv: parse_ref(kv[0])))
+
+
+def _lent(name: str, share: float, root: Path,
+          unreviewed: bool) -> tuple[Path, dict[str, str]]:
+    """`(book, {ref: store})`: this share of the pages another book of the workspace trains
+    on, the same ones on every run, and none it holds out."""
+    from .readings import draw
+    from .textlayer import LABEL as TEXT_LAYER
+    book = (workspace_root(root) or Path(root)) / name
+    if book.resolve() == Path(root).resolve() or not (book / "project.json").is_file():
+        raise ValueError(f"no book {name!r} beside this one")
+    refs = {r: st for r, (st, split) in _trainable(book, unreviewed).items()
+            if split == "train" and draw(r, "text lent", book) < share}
+    if any(s.label == TEXT_LAYER for r, st in refs.items()
+           for s in provenance.read_producers(alto_for(r, book, st))):
+        raise ValueError(f"{name}'s lines are cut as its PDF's text layer has them, and only "
+                         "its own run fits them to the ink")
+    return book, refs
+
+
+def gloss_rows(ref: str, root: Path, store: str) -> set[str]:
+    """The lines of small type that translate the row above, by id: in a band that holds a
+    line its reader called native for the most part, the lines that are not."""
+    import json
+
+    from .lines import page_lines
+    said = root / "review" / ref / "proposal.json"
+    if not said.is_file():
+        return set()
+    native = {int(i): str(x.get("native") or "").split() for i, x in
+              json.loads(said.read_text(encoding="utf-8")).get("lines", {}).items()}
+    bands = [z for z in Z.read_zones(ref, root) or Z.read_zones(ref, root, store="llm/zones")
+             if z["label"] == "MainZone-Other"]
+    held: dict[int, list[tuple[str, bool]]] = {}
+    for rec in page_lines(alto_for(ref, root, store), root, ref):
+        mid, words = rec["vpos"] + rec["height"] / 2, (rec.get("text") or "").split()
+        for n, z in enumerate(bands):
+            if words and z["y0"] <= mid < z["y1"]:
+                held.setdefault(n, []).append(
+                    (rec["line_id"], 2 * len(native.get(rec["index"], ())) >= len(words)))
+    return {i for rows in held.values() if any(n for _, n in rows) for i, n in rows if not n}
+
+
 def _write_without(src: Path, dst: Path, ids: set[str]) -> None:
     """A copy of an ALTO page less the named lines."""
     from lxml import etree
@@ -911,8 +981,13 @@ def _write_fitted(src: Path, dst: Path, out: set[str], fits: dict) -> None:
 
 def assemble(root: Path = Path("."), scratch: bool = False,
              batch: int = 8, right_lines: int | None = None,
-             epochs: int | None = None, tick=None) -> dict:
+             epochs: int | None = None, tick=None, also: dict[str, float] | None = None,
+             unreviewed: bool = False, no_gloss: tuple[str, ...] = ()) -> dict:
     """Lay out `train/text-rec/data/` for `ketos`, and report the invocations.
+
+    `also` is a share of other books' training pages, by the book's folder; **only this
+    book's pages are held out**. `unreviewed` takes the pages only a model has read as well,
+    in this book and those. `no_gloss` names books whose rows of gloss are left out.
 
     `epochs` is exactly how many to train for; `None` stops when the score does.
 
@@ -957,30 +1032,32 @@ def assemble(root: Path = Path("."), scratch: bool = False,
     # `ketos -o` creates the output directory it is given but not its parents.
     (root / RUNDIR).mkdir(parents=True, exist_ok=True)
 
-    splits = rec_splits(root)
     listed: dict[str, list[str]] = {"train": [], "eval": []}
     lines = {"train": 0, "eval": 0}
     chars = {"train": 0, "eval": 0}
     missing: list[str] = []
     unmarked: list[str] = []
-    corrections = 0
-    refs = ocr_refs(root, GTDIR)
+    corrections = glosses = 0
+    pages = _trainable(root, unreviewed)
+    refs = list(pages)
+    splits = {r: s for r, (_, s) in pages.items() if s}
     dropped: dict[str, set[str]] = {}
     drafted_by = ""
     if right_lines is not None:
         dropped, drafted_by = _right_lines_dropped(
-            [r for r in refs if splits.get(r) == "train"
+            [r for r in refs if splits.get(r) == "train" and pages[r][0] == GTDIR
              and (blot_dir(root) / f"{stem_for(r, root)}.png").exists()],
             right_lines, root)
     layered = [r for r in refs if r in splits
                and (blot_dir(root) / f"{stem_for(r, root)}.png").exists()
                and any(s.label == TEXT_LAYER
-                       for s in provenance.read_producers(alto_for(r, root, GTDIR)))]
+                       for s in provenance.read_producers(alto_for(r, root, pages[r][0])))]
     fitted = dict(zip(layered, pchunks(
-        _fit_page, [(str(alto_for(r, root, GTDIR)),
+        _fit_page, [(str(alto_for(r, root, pages[r][0])),
                      str(blot_dir(root) / f"{stem_for(r, root)}.png")) for r in layered],
         tick=tick), strict=True))
 
+    unread = 0
     for ref in ptrack(refs, tick):
         split = splits.get(ref)
         # A page nobody has marked is left out of both lists and named, never defaulted
@@ -998,9 +1075,12 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         # **`src: "corr"` lines are counted apart and do not train**: added since and not
         # read yet, they are not in the ALTO `ketos compile` reads.
         fits, astray = fitted.get(ref, ({}, []))
-        out = dropped.get(ref, set()) | {i for i, _, _ in astray}
+        store = pages[ref][0]
+        gloss = gloss_rows(ref, root, store) if Path(root).resolve().name in no_gloss else set()
+        glosses += len(gloss)
+        out = dropped.get(ref, set()) | {i for i, _, _ in astray} | gloss
         used = 0
-        for rec in page_lines(alto_for(ref, root, GTDIR), root, ref):
+        for rec in page_lines(alto_for(ref, root, store), root, ref):
             if rec.get("src") == "corr":
                 corrections += 1
                 continue
@@ -1018,12 +1098,42 @@ def assemble(root: Path = Path("."), scratch: bool = False,
             img.symlink_to(blot.resolve())
         xml = work / f"{name}.xml"
         if fits:
-            _write_fitted(alto_for(ref, root, GTDIR), xml, out, fits)
+            _write_fitted(alto_for(ref, root, store), xml, out, fits)
         elif out:
-            _write_without(alto_for(ref, root, GTDIR), xml, out)
+            _write_without(alto_for(ref, root, store), xml, out)
         elif not xml.exists():
-            xml.symlink_to(alto_for(ref, root, GTDIR).resolve())
+            xml.symlink_to(alto_for(ref, root, store).resolve())
         listed[split].append(f"{DATADIR}/{name}.xml")
+        unread += store == LLMDIR
+
+    lent = []
+    for book_name, share in (also or {}).items():
+        book, theirs = _lent(book_name, share, root, unreviewed)
+        held = 0
+        for ref, store in theirs.items():
+            name = stem_for(ref, book)
+            blot = blot_dir(book) / f"{name}.png"
+            if not blot.exists():
+                missing.append(name)
+                continue
+            out = gloss_rows(ref, book, store) if book_name in no_gloss else set()
+            glosses += len(out)
+            said = [t for rec in page_lines(alto_for(ref, book, store), book, ref)
+                    if rec.get("src") != "corr" and rec["line_id"] not in out
+                    and (t := (rec.get("text") or "").strip())]
+            if not said:
+                continue
+            lines["train"] += len(said)
+            chars["train"] += sum(map(len, said))
+            (work / f"{name}.png").symlink_to(blot.resolve())
+            if out:
+                _write_without(alto_for(ref, book, store), work / f"{name}.xml", out)
+            else:
+                (work / f"{name}.xml").symlink_to(alto_for(ref, book, store).resolve())
+            listed["train"].append(f"{DATADIR}/{name}.xml")
+            unread += store == LLMDIR
+            held += 1
+        lent.append(f"{book_name} {held}")
 
     for split, names in listed.items():
         (work / f"{split}.lst").write_text(
@@ -1071,6 +1181,9 @@ def assemble(root: Path = Path("."), scratch: bool = False,
         "train_pages": len(listed["train"]), "eval_pages": len(listed["eval"]),
         "train_lines": lines["train"], "eval_lines": lines["eval"],
         "train_chars": chars["train"], "eval_chars": chars["eval"],
+        "also": " ".join(lent),
+        "unreviewed": unread,
+        "gloss_left_out": glosses,
         "corrections_excluded": corrections,
         "right_left_out": sum(map(len, dropped.values())),
         "drafted_by": drafted_by,

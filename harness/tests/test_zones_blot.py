@@ -159,6 +159,26 @@ def test_only_this_books_pages_are_held_out(tmp_path):
     assert "1-200" not in (Path(rep["dir"]) / "train.lst").read_text()
 
 
+def test_pages_only_agents_have_zoned_train_when_asked_for(tmp_path):
+    new = _two_books(tmp_path)
+    for n in range(300, 330):
+        keyed(new, f"1-{n}")
+        kept = zn.alto_for(f"1-{n}", new)
+        (new / "llm/zones").mkdir(parents=True, exist_ok=True)
+        kept.rename(new / "llm/zones" / kept.name)
+    lst = new / "gt/zones/_train.lst"
+    lst.write_text("".join(x + "\n" for x in lst.read_text().split() if "1-3" not in x))
+    zn.blot_all(new)
+    assert zn.assemble(new)["train"] == 1
+    rep = zn.assemble(new, unreviewed=True)
+    assert rep["unreviewed"] == 30 and rep["train"] + rep["eval"] == 32
+    assert 1 < rep["eval"] < 16
+    held = (Path(rep["dir"]) / "eval.lst").read_text()
+    assert "1-011" in held
+    zn.assemble(new, unreviewed=True)
+    assert (Path(rep["dir"]) / "eval.lst").read_text() == held
+
+
 def test_a_book_that_is_not_there_is_refused(tmp_path):
     new = _two_books(tmp_path)
     with pytest.raises(ValueError, match="no book"):

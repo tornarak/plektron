@@ -213,7 +213,8 @@ def write_scan(tmp_path: Path, ref: str, size: tuple[int, int] = A4_300,
                mode: str = "L",
                ink: tuple[tuple[int, int, int, int], ...] = ()) -> Path:
     """`<tmp_path>/scans/<stem>-<ref>.png`, the layout every reader assumes."""
-    return write_png(tmp_path / "scans" / f"chukchi-{ref}.png", size, mode, ink)
+    from harness.layout import stem
+    return write_png(tmp_path / "scans" / f"{stem(tmp_path)}-{ref}.png", size, mode, ink)
 
 
 def add_lines(root: Path, ref: str, boxes: list[dict], by: str = "ed") -> None:

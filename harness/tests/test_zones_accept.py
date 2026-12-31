@@ -268,6 +268,17 @@ def test_two_reviews_that_agree_ask_nothing(lined):
     assert P.asked(LREF, lined) == []
 
 
+def test_the_copy_keeps_the_ink_excused_on_the_other_pages(lined):
+    said_of(lined, OMIT)
+    P.accept(LREF, lined, A, commit=True)
+    other = [{"hpos": 1, "vpos": 2, "width": 3, "height": 4, "note": "a speck"}]
+    corr.write_exemptions(lined / fixes.LLM_LINES, {
+        "2-009": other, **corr.load_exemptions(lined / fixes.LLM_LINES)}, corr.LINE_EXEMPT_ABOUT)
+    copy = T.lay([LREF], lined)
+    held = corr.load_exemptions(copy / fixes.LLM_LINES)
+    assert "2-009" in held and LREF not in held
+
+
 def test_the_second_reviewer_is_not_shown_the_editors_zones(lined):
     said_of(lined, OMIT)
     P.accept(LREF, lined, A, commit=True)

@@ -73,9 +73,16 @@ def register(cli):
              "class-map permutation cannot arise, there being no output layer "
              "to renumber")
     opt(p, "--also", multiple=True, metavar="BOOK=SHARE",
-        help="zones only: train on this share of another book's training pages too, "
-             "bogoras-chukchee=0.5, the same pages every time. For a book with few of its "
-             "own; only its own pages are held out")
+        help="zones and ocr: train on this share of another book's training pages too, "
+             "bogoras-chukchee=0.5, the same pages every time. Only this book's own pages "
+             "are held out")
+    opt(p, "--unreviewed", is_flag=True,
+        help="zones and ocr: train on pages no human has checked as well, the zones agents "
+             "made (llm/zones/) and the readings accepted from a model (llm/ocr/). A share of "
+             "them is held out")
+    opt(p, "--no-gloss", multiple=True, metavar="BOOK",
+        help="ocr only: leave out that book's rows of gloss, the small type that translates "
+             "the line above it")
     opt(p, "--batch", type=int, default=None, metavar="N",
         help=f"ocr only: lines per forward pass in the reported command "
              f"[{T.BATCH}]. The first thing to lower if the run runs out of VRAM")
@@ -150,7 +157,8 @@ def _track_only(a, flags: dict[str, tuple[str, ...]]) -> None:
     """
     for attr, spec in flags.items():
         spelling, tracks = spec[0], spec[1:]
-        if getattr(a, attr, None) not in (None, ()) and a.track not in tracks:
+        given = getattr(a, attr, None)
+        if given is not None and given is not False and given != () and a.track not in tracks:
             raise ValueError(
                 f"{spelling} does not apply to the {a.track} track — it is "
                 f"{'/'.join(tracks)} only. One meaning per flag name, so a flag "
@@ -223,8 +231,24 @@ def run_remark_eval(a) -> int:
     return delegate(a)
 
 
+def shares(said) -> dict[str, float]:
+    """`--also BOOK=SHARE`, as `{book: share}`."""
+    out = {}
+    for one in said or ():
+        book, _, share = one.partition("=")
+        try:
+            out[book] = float(share)
+        except ValueError:
+            out[book] = 0.0
+        if not 0 < out[book] <= 1:
+            raise click.UsageError(f"--also {one}: say BOOK=SHARE, a share over 0 and up to 1")
+    return out
+
+
 def run_assemble(a) -> int:
-    _track_only(a, {"also": ("--also", "zones"),
+    _track_only(a, {"also": ("--also", "zones", "ocr"),
+                    "unreviewed": ("--unreviewed", "zones", "ocr"),
+                    "no_gloss": ("--no-gloss", "ocr"),
                     "batch": ("--batch", "ocr"),
                     "right_lines": ("--right-lines", "ocr"),
                     "epochs": ("--epochs", "ocr")})

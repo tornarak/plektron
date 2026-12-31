@@ -17,6 +17,7 @@ from conftest import write_project, write_scan
 
 from harness import recognize as R
 from harness import zones as zn
+from harness.layout import stem
 
 ALTO = """<?xml version="1.0" encoding="UTF-8"?>
 <alto xmlns="http://www.loc.gov/standards/alto/ns-v4#">
@@ -43,14 +44,15 @@ def write_page(root: Path, ref: str, texts: list[str],
     lines = "".join(
         LINE.format(n=i, y=100 + i * 50, b=140 + i * 50, text=t)
         for i, t in enumerate(texts, 1))
-    p = root / store / f"chukchi-{ref}.xml"
+    p = root / store / f"{stem(root)}-{ref}.xml"
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(ALTO.format(ref=ref, lines=lines), encoding="utf-8")
+    p.write_text(ALTO.format(ref=ref, lines=lines).replace("chukchi-", f"{stem(root)}-"),
+                 encoding="utf-8")
     write_scan(root, ref, size=(600, 800))
-    blot = zn.blot_dir(root) / f"chukchi-{ref}.png"
+    blot = zn.blot_dir(root) / f"{stem(root)}-{ref}.png"
     blot.parent.mkdir(parents=True, exist_ok=True)
     if not blot.exists():
-        blot.symlink_to((root / "scans" / f"chukchi-{ref}.png").resolve())
+        blot.symlink_to((root / "scans" / f"{stem(root)}-{ref}.png").resolve())
     return p
 
 
@@ -444,3 +446,69 @@ def test_the_run_directory_is_made_so_the_reported_command_runs_as_printed(root)
     """kraken creates the output directory it is given, but not its parents."""
     R.assemble(root)
     assert (root / R.RUNDIR).is_dir()
+
+
+# ------------------------------------------------------- more than one book
+
+
+def _shelf(tmp_path):
+    """The book a model is for, read by a model alone; a finished one; and a glossed one."""
+    (tmp_path / "workspace.json").write_text("{}")
+    new, old, third = (write_project(tmp_path / n, t) for n, t in
+                       (("new", "koryak"), ("old", "chukchi"), ("third", "eskimo")))
+    for n in range(20):
+        write_page(new, f"1-{n + 300}", ["one line", "and another"], store="llm/ocr")
+    for n in range(10):
+        write_page(old, f"1-{n + 100}", ["one line", "and another"])
+    R.remark_eval(old, commit=True)
+    write_page(third, "1-031", ["A song.", "ta-ta xa-xa", "one two"], store="llm/ocr")
+    zn.save_zones("1-031", [{"label": "MainZone-P", "x0": 50, "y0": 90, "x1": 550, "y1": 195},
+                            {"label": "MainZone-Other", "x0": 50, "y0": 195, "x1": 550,
+                             "y1": 400}], third, split="train")
+    d = third / "review/1-031"
+    d.mkdir(parents=True)
+    (d / "proposal.json").write_text(json.dumps({"lines": {
+        "0": {"text": "A song."}, "1": {"text": "ta-ta xa-xa", "native": "ta-ta xa-xa"},
+        "2": {"text": "one two"}}}))
+    return new
+
+
+def _listed(root, split):
+    return (root / R.DATADIR / f"{split}.lst").read_text().split()
+
+
+def test_pages_only_a_model_has_read_train_when_asked_for(tmp_path):
+    new = _shelf(tmp_path)
+    assert R.assemble(new)["train_pages"] == 0
+    rep = R.assemble(new, unreviewed=True)
+    assert rep["train_pages"] + rep["eval_pages"] == 20 and 0 < rep["eval_pages"] < 10
+    assert rep["unreviewed"] == 20
+    held = _listed(new, "eval")
+    R.assemble(new, unreviewed=True)                    # the same pages held out each time
+    assert _listed(new, "eval") == held
+
+
+def test_another_books_pages_train_and_its_held_out_ones_do_not(tmp_path):
+    new = _shelf(tmp_path)
+    rep = R.assemble(new, unreviewed=True, also={"old": 1.0})
+    held = {r for r, s in R.rec_splits(tmp_path / "old").items() if s == "eval"}
+    theirs = {n[-9:-4] for n in _listed(new, "train") if "chukchi-" in n}
+    assert held and theirs and not theirs & held and len(theirs | held) == 10
+    assert not any("chukchi-" in n for n in _listed(new, "eval"))
+    assert rep["also"] == f"old {len(theirs)}"
+    assert all((new / n).exists() for n in _listed(new, "train"))
+
+
+def test_a_book_only_a_model_has_read_is_not_borrowed_unasked(tmp_path):
+    new = _shelf(tmp_path)
+    assert R.assemble(new, also={"third": 1.0})["also"] == "third 0"
+
+
+def test_the_rows_of_gloss_can_be_left_out(tmp_path):
+    new = _shelf(tmp_path)
+    before = R.assemble(new, unreviewed=True, also={"third": 1.0})
+    rep = R.assemble(new, unreviewed=True, also={"third": 1.0}, no_gloss=("third",))
+    assert before["train_lines"] - rep["train_lines"] == rep["gloss_left_out"] == 1
+    page = (new / R.DATADIR / "eskimo-1-031.xml").read_text()
+    assert "ta-ta" in page and "A song." in page and "one two" not in page
+    assert "one two" in (tmp_path / "third/llm/ocr/eskimo-1-031.xml").read_text()

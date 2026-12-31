@@ -363,9 +363,12 @@ def run_remark_eval(a) -> int:
 
 def run_assemble(a) -> int:
     from ..recognize import assemble
+    from ._train import shares
     with progress("assembling") as tick:
         rep = assemble(a.root, scratch=a.scratch, batch=a.batch,
-                       right_lines=a.right_lines, epochs=a.epochs, tick=tick)
+                       right_lines=a.right_lines, epochs=a.epochs, tick=tick,
+                       also=shares(a.also), unreviewed=a.unreviewed,
+                       no_gloss=tuple(a.no_gloss or ()))
     cmds = rep.pop("commands")
     out(a, rep)
     # Printed apart from the row so the block can be copied whole. Reported, never run: see

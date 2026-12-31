@@ -72,7 +72,7 @@ def lay(refs: list[str], root: Path) -> Path:
                lambda n: n.split(".")[0] in stems or n == corr.INK_EXEMPT_JSON)
     ink = {r: v for r, v in corr._ink_of(root, "model").items() if r not in out}
     if ink:
-        corr.write_exemptions(copy / fixes.LLM_LINES, ink)
+        corr.write_exemptions(copy / fixes.LLM_LINES, ink, corr.LINE_EXEMPT_ABOUT)
     T.link(root / "review", copy / "review", lambda n: n in out or n.startswith("_"))
     for r in refs:
         T.link(review_dir(r, root), review_dir(r, copy), lambda n: n not in _BEFORE)
