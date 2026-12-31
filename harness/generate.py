@@ -1059,8 +1059,10 @@ def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict,
         # the leaf too.
         at = index if isinstance(index, str) else line_id.get(index)
         row = f"fig:{ref}/{index.removeprefix('fig:')}" if isinstance(index, str) else at
-        e = (errata or {}).get((ref, row, form))
-        if e is not None and rulings.corrects_native(e, form, form):
+        # The row is of the word, or of the word with what the sentence hangs on it.
+        e = next((e for (page, line, printed), e in (errata or {}).items()
+                  if (page, line) == (ref, row) and rulings.corrects_native(e, printed, form)), None)
+        if e is not None:
             said = ruled(unicodedata.normalize("NFD", e.word), at)
             if said is not None:
                 return said
@@ -1431,8 +1433,8 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
             inside = [full[o[0]:o[1]] for o in tier1 if s <= o[0] and o[1] <= end]
             kept = rulings.keeps_native(e, inside) if len(inside) == len(tier1) else None
             if tier1 and kept is None and not (
-                    len(tier1) == 1 and tier1[0][:2] == (s, end)
-                              and rulings.corrects_native(e, printed, printed)):
+                    len(tier1) == 1 and tier1[0][0] == s and tier1[0][1] <= end
+                    and rulings.corrects_native(e, printed, full[s:tier1[0][1]])):
                 refused[key] = (f"{printed!r} touches the Tier-1 form "
                                 f"{text[max(0, tier1[0][0] - at):tier1[0][1] - at]!r}"
                                 ", which only the editor may correct, one whole "

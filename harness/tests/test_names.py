@@ -267,12 +267,15 @@ def test_english_is_not_taken_for_a_key_without_braces():
 @pytest.mark.parametrize("root", [CHUKCHEE, MATERIALS], ids=lambda r: r.name)
 def test_a_line_that_breaks_a_word_may_be_quoted(root):
     """A listing prints the page's lines, so a word broken across two stands in two
-    parts, each with its own key; a copied quote holds them."""
+    parts, each with its own key; a copied quote holds them. Not a line with a slip of the
+    printer's in a native word, which is a word on that line alone (`on_line`)."""
     b = book(root)
     lines = {r["line_id"]: r.get("text") or "" for ref in b.refs for r in b.lines(ref)}
-    broken = [lines[p[0]] for ref in b.refs for bl in b.page(ref)["blocks"]
-              for w in bl["words"] if len(w["at"]) > 1 and not ordinary(w["text"], root)
-              for p in w["at"] if p[0] in lines]
+    words = [w for ref in b.refs for bl in b.page(ref)["blocks"] for w in bl["words"]]
+    slips = {p[0] for w in words if w.get("sic") and not ordinary(w["sic"], root)
+             for p in w["at"]}
+    broken = [lines[p[0]] for w in words if len(w["at"]) > 1 and not ordinary(w["text"], root)
+              for p in w["at"] if p[0] in lines and p[0] not in slips]
     assert broken
     for said in broken:
         shown = keyed(said, root)

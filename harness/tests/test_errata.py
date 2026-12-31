@@ -242,6 +242,21 @@ def test_the_editor_may_correct_a_native_word_whole(tmp_path):
     assert any("only the editor may" in e for e in validate(page, ctx).errors)
 
 
+def test_a_native_word_is_corrected_under_the_ending_the_sentence_gives_it(tmp_path):
+    """`Ӈа́рђынен’а` for `На́рђынен’а` (*Materials*, 1-384): the Russian ending is no part of
+    the word, and stands as printed."""
+    from harness.text import Book
+    ids = _page(tmp_path, [("MainZone-P", lines_at(["near Perruˊner’s nest is"]))])
+    _rule(tmp_path, ids[0], printed="Perruˊner’s", corrected="Perruˊper’s", by="ed")
+    ruled(tmp_path, "language", "Perruˊper | ckt")
+    doc, rep = gen.build("1-021", tmp_path)
+    assert ('<choice><sic><foreign xml:lang="ckt" resp="#llm"><seg resp="#gt">Perruˊner</seg>'
+            '</foreign>’s</sic><corr resp="#gt"><foreign xml:lang="ckt" resp="#llm">Perruˊper'
+            '</foreign>’s</corr></choice>') in doc
+    assert rep["errata"] == 1
+    assert "Perruˊper’s" in [w["text"] for _, ws in Book(tmp_path).by_line("1-021") for w in ws]
+
+
 @pytest.mark.parametrize("by, rank", [("model:x", "#llm"), ("ed", "#gt")])
 def test_a_misprint_is_in_the_language_of_its_correction(tmp_path, by, rank):
     """It is no word, so it has no row of its own; the page's claim re-derives from the
@@ -337,9 +352,12 @@ def test_the_editor_may_set_right_what_stands_beside_a_native_word(
     ("ed", "Uweˊlen is", "Uweˊlin is"),             # a word and what stands beside it
     ("ed", "weˊlen", "weˊlin"),                     # a piece of one
     ("ed", "Uweˊlen", "Uwe len"),                   # one word made two
+    ("ed", "Uweˊlen’s", "Uweˊlin’a"),               # its ending changed with it
+    ("model:x", "Uweˊlen’s", "Uweˊlin’s"),
 ])
 def test_any_other_erratum_on_a_native_word_is_refused(tmp_path, by, printed, corrected):
-    ids = _page(tmp_path, [("MainZone-P", lines_at(["the word Uweˊlen is old."]))])
+    ending = "’s" if "’s" in printed else ""
+    ids = _page(tmp_path, [("MainZone-P", lines_at([f"the word Uweˊlen{ending} is old."]))])
     _rule(tmp_path, ids[0], printed=printed, corrected=corrected, by=by)
     doc, rep = gen.build("1-021", tmp_path)
     assert "<choice>" not in doc and rep["errata"] == 0

@@ -147,9 +147,12 @@ class Erratum:
 def corrects_native(e: Erratum, printed: str, native: str) -> bool:
     """May this erratum correct the native word `native`? Only the editor's own, one whole
     word for one whole word (the editor, 2026-12-27): a model's correction would put
-    letters in the edition that nobody has read off a page."""
-    return (e.status == "ratified" and printed == native
-            and len(e.corrected.split()) == 1)
+    letters in the edition that nobody has read off a page. What the sentence hangs on the
+    word, `’а` or `’s`, may stand in the row, the same on both sides."""
+    ending = printed.removeprefix(native)
+    return (e.status == "ratified" and len(e.corrected.split()) == 1
+            and (printed == native or (printed == native + ending and ending[0] == "’"
+                                       and e.corrected == e.word + ending)))
 
 
 def keeps_native(e: Erratum, forms: Sequence[str]) -> list[int] | None:
