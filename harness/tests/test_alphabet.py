@@ -74,15 +74,18 @@ def test_the_consonant_grid_records_his_place_names_not_ours():
     assert set(rows["Palatal"]) == n({"k", "ñ"})
 
 
-def test_the_four_gaps_are_entries_and_not_omissions():
-    """ë, ḷ, ṛ and š have a gloss in the key and no IPA value, because turning a gloss
-    into a symbol is a judgement."""
+def test_every_sign_that_is_a_sound_has_a_value():
+    """The editor, 2026-12-30. A connector is no sound."""
     chart = alphabet.chart(PROJECT)
-    gaps = {r["sort"] for r in chart["sorts"] if not r["ipa"]}
-    assert n({"ë", "ḷ", "ṛ", "š"}) <= gaps
-    for r in chart["sorts"]:
-        if not r["ipa"]:
-            assert r["why"], f"{r['sort']} is blank with no reason given"
+    assert {r["sort"] for r in chart["sorts"] if not r["ipa"]} == {"-"}
+    by = chart["by_sort"]
+    assert [by[n(sort)]["ipa"] for sort in ("š", "k'", "!")] == ["t͡s", "kʰ", "◌͈"]
+
+
+def test_every_sign_says_what_it_is_today():
+    """A sound, or in a word or two why there is none: `Today —` read as not worked out."""
+    for r in alphabet.chart(PROJECT)["sorts"]:
+        assert r["modern"] or r["today"] or r["sort"] == "-", r["sort"]
 
 
 def test_the_chart_carries_both_readings_side_by_side():
@@ -92,8 +95,8 @@ def test_the_chart_carries_both_readings_side_by_side():
     # length: his, not modern's
     assert by["a"]["ipa"].endswith("ː") and "ː" not in by["a"]["modern"]
     # a sort with no modern counterpart says so rather than going blank
-    assert by["g"]["ipa"] == "ɡ" and not by["g"]["modern"]
-    assert "loanword" in by["g"]["modern_note"]
+    assert by["b"]["ipa"] == "b" and not by["b"]["modern"]
+    assert "loanword" in by["b"]["modern_note"] and by["b"]["today"] == "borrowed words only"
 
 
 def test_a_sorts_attestation_counts_forms_and_not_occurrences():

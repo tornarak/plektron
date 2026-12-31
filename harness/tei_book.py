@@ -483,6 +483,8 @@ class _Pages:
         self.source = lambda ref: tei_html.page_source(ref, root)[0]
         self.folios = folios.recorded(root)
         self.kinds = {r: k for r, k in load_splits(root).items() if k in LEAF_KINDS}
+        self.shown = {r["refs"][0]: r["pictures"] for r in chapters.declared(root)
+                      if r["pictures"]}
         self.lang = ""
         self.last_note = None
 
@@ -547,6 +549,19 @@ class _Pages:
         return _graphic(f"{self.site}/fig/{ref}/{key}.png",
                         self.described.get(picture_text.figure(self.root, ref, key)))
 
+    def piece(self, ref: str, picture: dict):
+        """A picture the declaration names on a leaf that is one (`chapters.declared`): the
+        editor's leaf at its address on the site, or the box of it a media fragment says."""
+        from .edition_ui import leaf_source
+        path, _ = leaf_source(ref, self.root)
+        url = f"{self.site}/leaf/{ref}{path.suffix if path else '.png'}"
+        if box := picture.get("box"):
+            url += f"#xywh={','.join(map(str, box))}"
+        el = _make("figure", id=targets.figure_id(f"{ref}/{picture['key']}"))
+        el.append(_make("figDesc", picture["caption"]))
+        el.append(_graphic(url, picture_text.Said(picture["shows"], "", "#llm")))
+        return el
+
     def pictures(self, ref: str, body) -> None:
         figs = list(body.iter(_T + "figure"))
         if not figs:
@@ -593,6 +608,8 @@ class _Pages:
             pb.set("n", folios.shown(said.n))
         if not kind:
             return Leaf(ref, [pb, _make("gap", reason="not transcribed", unit="page")])
+        if ref in self.shown:
+            return Leaf(ref, [pb, *(self.piece(ref, p) for p in self.shown[ref])])
         figs = figures.in_printed_order(list(self.to.figures_on(ref)))
         if not figs:
             return Leaf(ref, [pb])
@@ -1155,7 +1172,7 @@ def lexicon_div(text, root: Path, store: dict, held: set[str], problems: list[di
     div = _make("div", type="lexicon", id="lexicon")
     div.append(_make("head", "Lexicon"))
     div.extend(entry(f) for f in sorted(words, key=lambda f: (
-        re.sub(r"[^a-z]", "", addresses.ascii_letters(f).lower()), f)))
+        addresses.sort_key(f), f)))
     return div
 
 
@@ -1380,7 +1397,9 @@ def _alphabet(run: dict, root: Path) -> tuple[list, list, list]:
     lead = [_make("p", _nfd(k["opening"])) for k in ours.values() if k.get("opening")]
     worth = {_nfd(s): f"[{out}]" + (f" ~ [{alt}]" if alt else "")
              for s, out, _grade, alt in ipa.RULES if any(map(str.isalpha, out))}
-    today = {_nfd(s): f"/{said}/" for s, (said, _note) in ipa.MODERN.items() if said}
+    today = {_nfd(s): f"/{said}/" for s, (said, _note) in ipa.MODERN.items() if said} | {
+        _nfd(s): why for s, why in ipa.NOT_TODAY.items()}
+    signs = {_nfd(s): f"[{out}]" for s, out in ipa.SIGNS.items()}
 
     def row(*cells: str, **how):
         el = _make("row", **how)
@@ -1403,9 +1422,15 @@ def _alphabet(run: dict, root: Path) -> tuple[list, list, list]:
             if not rows:
                 rows.append((e["ref"], row("Sign", "His sound", "Today", "In his words",
                                            role="label")))
-            rows.append((e["ref"], row(", ".join(group), worth.get(sign, "—"),
+            value = worth.get(sign) or ", ".join(
+                signs[_nfd(s)] for s in group if _nfd(s) in signs) or "—"
+            rows.append((e["ref"], row(", ".join(group), value,
                                        today.get(sign, "—"), g["text"])))
     tail = [_make("p", _nfd(r["text"])) for r in doc["rules"] if r["key"] in ours]
+    if rows:
+        said = {"type": "edition", "resp": "#llm", "lang": "en"}
+        lead.append(_make("ab", _nfd(ipa.HOW_TO_READ), **said))
+        tail.append(_make("ab", _nfd(ipa.UNSAID), **said))
     return lead, rows, tail
 
 

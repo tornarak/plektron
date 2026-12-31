@@ -142,7 +142,7 @@ def _pieces(div, said) -> Iterator:
         name = name_of(k)
         if name == "head":
             continue
-        if name == "p":
+        if name in ("p", "ab"):
             yield {"runs": [run(_plain(k))]}, _plain(k)
         elif name == "table":
             for row in k:

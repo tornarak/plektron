@@ -1,16 +1,15 @@
-{# The translation's disclaimer, in the editor's words: every page and run that sets
-   English, and the text's index, call this.
+{# The translation's disclaimer, in the editor's words, which are the Chukchi dictionaries'
+   too: every page and run that sets English, and the text's index, call this.
 
-   `translators` is the display name of every model the store's own producer records name
-   (`translation.disclaimer_models`), never a name typed here. None (no translation
-   store) and an empty list (nothing written yet) both show nothing. `ref` makes "the
-   original scan" open this leaf's. #}
+   `translators` is every model the store's own producer records name
+   (`translation.disclaimer_models`): None (no translation store) and an empty list
+   (nothing written yet) both show nothing. `ref` makes "the original scan" open this
+   leaf's. #}
 {% macro disclaimer(translators, ref=None) %}
 {% if translators %}
-<p class='translation-note'>This translation was done by
-{% for name in translators %}{{ name }}{% if not loop.last %}{% if loop.revindex == 2 %} and {% else %}, {% endif %}{% endif %}{% endfor %}
-and orchestrated by an individual with no working knowledge of Russian or Chukchi.
-Please consult {% if ref %}<a href='#' data-scan='{{ ref }}'>the original scan</a>{%
-else %}the original scan{% endif %} if anything looks off!</p>
+<p class='translation-note'>This is a good-faith attempt at AI transcription and translation,
+supervised by an individual with no working knowledge of Russian or Chukchi. Do NOT cite this
+in serious academic work, and consult {% if ref %}<a href='#' data-scan='{{ ref }}'>the original scan</a>{%
+else %}the original scans{% endif %} if something looks doubtful!</p>
 {% endif %}
 {% endmacro %}

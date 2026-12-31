@@ -594,8 +594,12 @@ def _gap(page: Page, el) -> str:
 def picture_name(url: str) -> str:
     """The file a `<graphic>` is in the EPUB, by the last of its address:
     `…/fig/1-049/002.png` → `img/fig-1-049-002.jpg`. A long one, as an escaped Cyrillic
-    title is, is cut and told apart by a hash: a filesystem takes 255 bytes of name."""
-    stem = "-".join(urlsplit(url).path.rpartition(".")[0].split("/")[-3:]).lower()
+    title is, is cut and told apart by a hash: a filesystem takes 255 bytes of name. A piece
+    of a picture (`#xywh=…`) has its place after the name."""
+    at = urlsplit(url)
+    stem = "-".join(at.path.rpartition(".")[0].split("/")[-3:]).lower()
+    if at.fragment.startswith("xywh="):
+        stem += "-" + at.fragment.removeprefix("xywh=").replace(",", "-")
     if len(stem) > 80:
         stem = f"{stem[:60]}-{hashlib.sha256(url.encode()).hexdigest()[:12]}"
     return "img/" + re.sub(r"[^a-z0-9_-]", "-", stem) + ".jpg"
@@ -897,7 +901,8 @@ RULES: dict[str, Callable[[Page, etree._Element], str]] = {
     **dict.fromkeys(("listPerson", "listOrg", "listPlace", "listBibl", "listEvent"), _records),
     "div": _div, "head": _head, "p": _p, "note": _note, "figure": _figure,
     "list": _list, "table": _table, "sp": _sp,
-    "quote": _box("blockquote"), "ab": _box("div", "ab"), "closer": _box("div", "closer"),
+    "quote": _box("blockquote"), "ab": lambda page, el: _box(
+        "div", f"ab {el.get('type') or ''}")(page, el), "closer": _box("div", "closer"),
     "lg": _box("div", "lg"), "l": _line("l"), "trailer": _line("trailer"),
     "signed": _line("signed"), "dateline": _line("dateline"),
 }

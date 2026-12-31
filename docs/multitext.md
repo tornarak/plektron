@@ -615,11 +615,11 @@ in `edition/translations/`. The editor reads neither Russian nor Chukchi, so a
 human Save over it would be a stamp and not a check (`docs/decisions.md`,
 "Russian prose is on English's tier"). **It stays `#llm` for good**, and every
 page and run that sets English, and the text's index, carry the editor's
-disclaimer (2026-12-01): "This translation was done by Claude Opus 5.5 and
-orchestrated by an individual with no working knowledge of Russian or Chukchi.
-Please consult the original scan if anything looks off!" The models' names are
-filled from what each block says of who made it, never typed
-(`translation.disclaimer_models`).
+disclaimer, which is the Chukchi dictionaries' (2026-12-30): "This is a good-faith
+attempt at AI transcription and translation, supervised by an individual with no
+working knowledge of Russian or Chukchi. Do NOT cite this in serious academic work, and
+consult the original scan if something looks doubtful!" It shows where a block says a
+model made it (`translation.disclaimer_models`).
 
 **A unit is a block, keyed by its source text.** Each `<p>`, `<note>` and smaller
 piece a patch sets (a cell, a list item, a line of verse, a signature) of a page's

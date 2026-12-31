@@ -311,6 +311,12 @@ def test_a_spelling_of_a_spelling_is_under_the_word():
     assert _filed(part) == {"aa": ["ab", "ac"]}
 
 
+def test_a_word_is_filed_by_its_own_first_letter_in_either_notation():
+    """The 1900 book's ӄ, ђ, ј and ӈ went unread, and Ӄаӄа́ stood under A."""
+    words = ["Ӄаӄа́", "Ја́јаӄ", "Ђо́", "-ӈ", "һу́нӓ", "ʟaˊul", "Čaˊan", "Щучья", "1-я"]
+    assert [back._key(w)[0][:1] for w in words] == ["q", "i", "g", "n", "h", "l", "c", "s", "1"]
+
+
 def test_a_long_language_is_cut_at_its_letters_and_the_short_ones_follow():
     many = [_entry(f"{c}{n:02}-1", f"{c}{chr(97 + n)}") for c in "bdk" for n in range(25)]
     parts = _lexicon(*many, _entry("z-9", "zz").replace('"ckt"', '"kpy"'), limit=5000)

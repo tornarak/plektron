@@ -385,7 +385,10 @@ def declared(root: Path) -> list[dict]:
     *Materials* is in no ToC at all. So its leaves are named, and it serves as a chapter
     does; no chapter claims them. `title` is what the page prints (empty where it prints
     none), `title_en` the English the run is listed by, `under` the first half of its
-    address, `front` unless it says otherwise.
+    address, `front` unless it says otherwise. `pictures` are what a leaf that is one
+    picture shows, for a book with no page to put its scan on: each its `key`, `caption` and
+    `shows` (what it shows, a model's words), and a `box` in pixels of the editor's leaf
+    where it is a piece of it.
     """
     import json
     p = Path(root) / "edition" / "runs.json"
@@ -400,6 +403,7 @@ def declared(root: Path) -> list[dict]:
                     "title_en": title_en,
                     "refs": [norm_ref(x) for x in r.get("refs") or []],
                     "toc_id": r.get("toc_id") or "",
+                    "pictures": r.get("pictures") or [],
                     "slug": f"{r.get('under') or 'front'}/{slugify(title_en or title)}",
                     "head_shared": False, "tail_shared": False})
     return out

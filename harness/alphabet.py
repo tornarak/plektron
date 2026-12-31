@@ -10,7 +10,7 @@ edition has since worked out about it.
     lookup.index         how often the sort actually occurs in the keyed corpus
 
 **This module only joins them.** It settles nothing: where the four disagree the chart
-shows all four, and a sort with a gloss and no IPA value appears with no IPA value.
+shows all four, and a sort that is no sound of Chukchi today says what it is.
 
 **The store and `keying_spec.md` state the codepoints twice, on purpose.** The spec owns
 the inventory and the store has to be machine-readable; `check` compares them and fails on
@@ -96,6 +96,8 @@ def chart(root: Path = Path(".")) -> dict:
     store = load(root)
     rules = {_nfd(s): (out, grade, alt) for s, out, grade, alt in I.RULES}
     modern = {_nfd(k): v for k, v in I.MODERN.items()}
+    signs = {_nfd(k): v for k, v in I.SIGNS.items()}
+    absent = {_nfd(k): v for k, v in I.NOT_TODAY.items()}
     counts = _attestations(Path(root))
 
     rows = []
@@ -103,6 +105,8 @@ def chart(root: Path = Path(".")) -> dict:
         key = _nfd(s["sort"])
         # A book whose own key gives a letter another sound says so by `ipa: false`.
         out, grade, alt = rules.get(key, ("", "", "")) if s.get("ipa") else ("", "", "")
+        if not out:
+            out = signs.get(key, "")
         phoneme, note = modern.get(key, ("", ""))
         rows.append({
             "sort": s["sort"],
@@ -112,17 +116,16 @@ def chart(root: Path = Path(".")) -> dict:
             "codepoint": s.get("codepoint", ""),
             "glosses": s.get("glosses", []),
             "note": s.get("note", ""),
-            "ipa": out,
+            "ipa": out if any(map(str.isalpha, out)) or key in signs else "",
             "grade": grade,
             "hedge": alt,
             "modern": phoneme,
             "modern_note": note,
+            "today": "" if phoneme else absent.get(key, ""),
             "forms": counts.get(key, 0),
             # Said rather than left to be inferred from an empty `ipa`, which could mean
             # "not yet worked out".
-            "why": ("" if out else
-                    "a gloss and no symbol; turning one into the other is a "
-                    "judgement rather than a lookup"),
+            "why": "" if out and out != "-" else "no sound",
         })
     return {
         "keys": store.get("keys", []),

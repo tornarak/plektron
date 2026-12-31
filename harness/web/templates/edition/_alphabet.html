@@ -59,7 +59,7 @@
         else %}<span class='none' title='{{ r.why }}'>—</span>{% endif %}</span>
       <span class='v-modern' title='what a current description of Chukchi calls
         the same sound'>{% if r.modern %}/{{ r.modern }}/{%
-        else %}<span class='none'>—</span>{% endif %}</span>
+        else %}<span class='none'>{{ r.today or '—' }}</span>{% endif %}</span>
       {% if r.modern_note %}<span class='m-note'>{{ r.modern_note }}</span>{% endif %}
     </td>
     <td class='gloss'>

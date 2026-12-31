@@ -651,9 +651,9 @@ uvular and his "palatal" what it calls velar. Reading that row label as a place
 claim is exactly what made an audit of `ipa.py` argue `g̣` was uvular, which the
 modern inventory does not support.
 
-**Three things are shown rather than smoothed.** The four sorts with a gloss and
-no IPA value (ë, ḷ, ṛ, š) keep their rows and say why — an omission would read as
-the key not having them. The hedges are marked. And every gloss carries the key
+**Three things are shown rather than smoothed.** A sort that is no sound of Chukchi
+today says what it is (`ipa.NOT_TODAY`): a dash read as not worked out. The hedges are
+marked. And every gloss carries the key
 it came from, because the two accounts are not one notation.
 
 **The store and `keying_spec.md` state every codepoint twice**, and `edition
@@ -760,7 +760,9 @@ ends at the part's last text leaf, and no chapter crosses a part.
 `text_runs`: `{id, title, refs, under}`. They are served as a chapter is, stand in the
 Contents where the binding has them, and come off the chapter before them. *The Chukchee*'s
 folded map and the note on its names are two such runs, after the last chapter of Part 1.
-A leaf with no text opens no division of the one-file edition.
+A run whose leaf is one picture names its `pictures`, the whole and any piece worth having
+large (`box`, in pixels of the editor's leaf), for the EPUB, which has no scan to show.
+A leaf with neither text nor `pictures` opens no division of the one-file edition.
 
 **Read from the pages in `tei/`.** Where a chapter is, is a fact about the text;
 whether a reader may see a leaf of it is the view's question, and the view
@@ -2298,7 +2300,7 @@ rather than skipped or carried across, and the
 speaker's tooltip says outright that espeak is reading the phonemes with no
 Chukchi voice behind it. The sketch is two guesses deep and says which two.
 
-**The table has two grades and one abstention rule.** `myth` is Bogoras's own
+**The table has three grades and one abstention rule.** `myth` is Bogoras's own
 account of his notation in the front matter to *Chukchee Mythology* (1910),
 described by the man who devised it — vowel and consonant grids on folio 3, a
 gloss per sort on folio 4. `key` is the p. 10 key, already binding apparatus
@@ -2306,11 +2308,13 @@ here, and it supplies the unmarked ASCII sorts that account does not reach (`c`
 is English *sh*, `j` is French *jour*, `x` is *Bach*) plus the seventh member of
 the palatalization series. Where a source gives two values — `ʟ` is ɬʲ ≈ ɬ — the
 **first** is emitted and the row is reported `hedged`; choosing per row by which
-value looked better would be judgement dressed as a table. Where a sort has only
-a *gloss* — "like *a* in *make*", "velar r" — there is **no row at all**, because
-turning a gloss into a symbol is a judgement and not a lookup. Same for U+0027,
-which is both the spirant and the pause mark and which `keying_spec.md` says not
-to propose.
+value looked better would be judgement dressed as a table. `read` is a sort the
+p. 10 key only *describes* — `ë` "like *a* in *make*", `ṛ` "velar", `ḷ` by where the
+tongue goes — with this edition's symbol for the description (the editor, 2026-12-30:
+the gaps are filled). `š` alone has **no row**: the key's "like German *z*" is not what
+its one word, `Poša`, Russian *пошёл*, can sound like. Same for U+0027, which is both
+the spirant and the pause mark and which `keying_spec.md` says not to propose. What the
+alphabet page says of these, and of `!`, is `ipa.SIGNS`, and no word is said by it.
 
 **The two grades are not two spellings of one notation**, which this said and
 `ipa.py` said with it. Mythology's is the *reduced* notation of a text volume:
@@ -2329,10 +2333,13 @@ together would make one of them invisible. It is a witness about *value* with no
 standing over the printed key about *glyph identity*, which is what the firewall
 governs; it is a tertiary source; and Bogoras recorded c. 1900 speech across
 dialects it does not separate, so a contrast he heard that it does not list is
-not thereby his error. Its empties are findings rather than gaps: no native
-voiced obstruents, so `b d g ǰ j z` are loanword sorts; no palatalization series;
-and several of his contrasts are one phoneme — three rhotics to /ɻ/, four
-laterals to /ɬ/, `v` and `w` to /β/.
+not thereby his error. Several of his contrasts are one phoneme — three rhotics to
+/ɻ/, the laterals to /ɬ/, `v` and `w` to /β/, `g g̣ h x` to /ɣ/. Where the descriptions
+do not say which, the letters of the words that he and the dictionary of 1957 both print
+decide (186 pairs, 2026-12-30): `h` is г in 26 places of 26, `l` л in 83 of 83, `ɵ` о in
+5 of 5. Its empties are findings rather than gaps, and `ipa.NOT_TODAY` says in a word or
+two what each is: no native voiced obstruents, so `b d ǰ j` are loanword sorts, and `ḷ`
+and `ṛ` are in Koryak and Eskimo words alone.
 
 **Length is kept where the two part hardest.** Bogoras says a, e, i, u are
 "always long" and every one of them is emitted with `ː` — 567 of 606 attested
@@ -2359,8 +2366,8 @@ keep on the way out — `au` is one diphthong and `aˊu` is two vowels, because
 longest match sees the mark standing between them.
 
 **Nearly every native form resolves completely** (`edition ipa --all` counts them;
-1,520 of 1,559 on 2026-12-26). Those that do not are a worklist, not noise: most
-want a row for a sort that has only a gloss.
+1,520 of 1,559 on 2026-12-26, before the sorts that are only described had rows). Those
+that do not are a worklist, not noise.
 
 Two losses on the way to the speaker are worth naming, since neither is a gap in
 the rule table: the connector hyphen and the short `ĭ` have no `speech.TABLE`

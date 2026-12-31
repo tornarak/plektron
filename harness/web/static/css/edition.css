@@ -609,7 +609,7 @@ span.inotes { margin:0 0 0 .4em; border:none; padding:0 }
 span.untranslated::before { content:'untranslated '; }
 .translation-note { font-family:var(--ui); font-size:.9rem; color:var(--fg);
   border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
-  margin:0 0 1rem; padding:.4rem 0; font-weight:600 }
+  margin:0 0 1rem; padding:.4rem 0; font-style:italic }
 #primary p.translation-note { text-indent:0; text-align:left }
 #primary p.gap { text-indent:0; font-family:var(--ui); font-size:.9rem; color:var(--dim);
   border:1px dashed var(--rule); padding:.4rem .6rem; margin:1rem 0 }

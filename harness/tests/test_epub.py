@@ -285,6 +285,36 @@ def test_an_entrys_picture_is_the_copy_kept_of_it_or_the_workspaces_own(annotate
     assert find(pictures.full_url("A.jpg")) == kept
 
 
+def test_a_leafs_picture_is_the_editors_leaf_and_an_inset_is_cut_from_it(tmp_path, monkeypatch):
+    from harness import edition_ui
+    leaf = tmp_path / "leaf.png"
+    im = Image.new("RGB", (400, 300), "white")
+    im.paste("red", (100, 50, 160, 90))
+    im.save(leaf)
+    monkeypatch.setattr(edition_ui, "leaf_source", lambda ref, root: (
+        (leaf, "ed") if ref == "1-361" else (None, "scan")))
+    find = make.pictures(tmp_path)
+    assert find("https://x.example/a/edition/leaf/1-361.png") == leaf
+    assert find("https://x.example/a/edition/leaf/1-007.png") is None
+    cut = find("https://x.example/a/edition/leaf/1-361.png#xywh=100,50,60,40")
+    with Image.open(io.BytesIO(cut)) as got:
+        assert got.size == (60, 40) and got.convert("RGB").getextrema() == ((255, 255), (0, 0), (0, 0))
+
+
+def test_a_leafs_picture_is_kept_large_enough_to_read(picture):
+    """A map's names are lost at the size that does for a photograph."""
+    doc = _book(SECTION)
+    url = "https://x.example/a/edition/leaf/1-361.png"
+    for u in (url, url + "#xywh=1,2,3,4"):
+        doc.find(f".//{{{TEI_NS}}}body").append(etree.fromstring(
+            f'<div xmlns="{TEI_NS}" type="section" xml:id="m{len(u)}"><head>Map</head>'
+            f'<figure><graphic url="{u}"/></figure></div>'))
+    book = _build(picture, doc)
+    sizes = {n: Image.open(io.BytesIO(book.read(n))).size for n in book.namelist() if "leaf-1-361" in n}
+    assert sizes == {"epub/img/edition-leaf-1-361.jpg": (2400, 1200),
+                     "epub/img/edition-leaf-1-361-1-2-3-4.jpg": (2400, 1200)}
+
+
 def test_a_map_is_painted_and_where_it_cannot_be_the_reason_is_given(
         annotated, monkeypatch):  # noqa: F811
     from harness.web import mapshots, stores
@@ -676,13 +706,11 @@ def test_the_english_is_under_the_russian(translated, passes):
     assert note.getprevious().get("class") == "english"
 
 
-def test_the_two_with_english_say_who_made_it_in_the_sites_words(translated, passes):
-    from harness.translation import disclaimer_models
+def test_the_two_with_english_say_what_it_is_in_the_sites_words(translated, passes):
     from harness.web.edition import templates
-    names = [*disclaimer_models(translated), "Another", "A third"]
     macro = templates.env.get_template("edition/_translation_note.html").module.disclaimer
-    site = etree.fromstring(str(macro(names)).replace("'", '"'))
-    assert _said(package._translated(names, "https://a.example/").el.find(
+    site = etree.fromstring(str(macro(["A model"])).replace("'", '"'))
+    assert _said(package._translated("https://a.example/").el.find(
         f"{{{TEI_NS}}}p")) == _said(site)
     has = {t: "epub/translation.xhtml" in _made(translated, t).namelist()
            for t in make.texts(translated)}

@@ -153,8 +153,10 @@ def _add_pages(el, said: dict[str, list[str]], names: dict[str, str]) -> None:
 
 
 def _key(text: str) -> tuple[str, str]:
-    """Where a name is filed: by its letters alone, whatever marks they carry."""
-    return re.sub(r"[^a-zа-я0-9]", "", addresses.ascii_letters(text).lower()), text
+    """Where a name is filed: by its letters alone, whatever marks they carry, the 1900
+    notation's own as the website files them (`addresses.sort_key`)."""
+    plain = addresses.ascii_letters(text.translate(addresses.ALSO_PLAIN))
+    return re.sub(r"[^a-zа-я0-9]", "", plain.lower()), text
 
 
 def _named(el) -> str:

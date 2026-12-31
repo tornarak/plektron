@@ -104,6 +104,7 @@ TABLE: dict[str, tuple[str, str]] = {
     "ɛː": ("E:", "ɛː"),
     "o̝ː": ("o:", "oː"),    # ɵ -- espeak has no raised o, so the raising is lost
     "ə": ("@", "ə"),       # ᴀ ᴇ ɪ, the obscure series, all one vowel
+    "e": ("e", "e"),
     "ʉ": ("u", "u"),       # ŭ -- espeak's en has no ʉ; nearest rounded high
 
     # -- consonants -------------------------------------------------------
@@ -126,6 +127,8 @@ TABLE: dict[str, tuple[str, str]] = {
     # comes after.
     "r": ("R", "r"),
     "r̪": ("R", "r"),         # ř -- the dental articulation is lost
+    "ʁ": ('Q"', "ʁ"),
+    "l̠": ("l", "l"),         # ḷ -- where the tongue touches is lost
     "ʃ": ("S", "ʃ"),
     "ʒ": ("Z", "ʒ"),
     "b": ("b", "b"), "d": ("d", "d"), "h": ("h", "h"), "j": ("j", "j"),

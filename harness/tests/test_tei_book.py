@@ -415,6 +415,44 @@ def test_every_entity_named_in_the_text_has_its_record(built):
     assert {entity_id(i) for i in named} <= records
 
 
+# ------------------------------------------------------------------ a leaf that is a map
+
+FOLDED = {"id": "map", "title": "Map", "under": "part-1", "refs": ["1-022"], "pictures": [
+    {"key": "whole", "caption": "Map of the tribes", "shows": "A map in colour."},
+    {"key": "mouth", "caption": "Mouth of the Kolyma", "shows": "An inset.",
+     "box": [10, 20, 30, 40]}]}
+
+
+def _folded(root: Path, run: dict) -> Path:
+    from harness.zones import set_splits
+    _page(root, "<p>Names.</p>")
+    set_splits({"1-022": "map"}, root)
+    (root / "edition").mkdir(exist_ok=True)
+    (root / "edition" / "runs.json").write_text(json.dumps({"runs": [], "text_runs": [
+        {"id": "place-names", "title": "Place Names", "refs": ["1-021"]}, run]}))
+    return root
+
+
+def test_the_folded_map_is_a_part_of_its_own_with_its_pictures(small):
+    """It stood unseen at the end of the list of its names, where two links led."""
+    doc = tei_book.build(_folded(small, FOLDED)).doc
+    part, = doc.xpath("//t:div[@xml:id='map']", namespaces=NS)
+    assert _said(part.find("t:head", NS)) == "Map"
+    assert part.find("t:pb", NS).get(XML_ID) == "leaf-1-022"
+    whole, mouth = part.findall("t:figure", NS)
+    assert _said(whole.find("t:figDesc", NS)) == "Map of the tribes"
+    urls = [f.find("t:graphic", NS).get("url") for f in (whole, mouth)]
+    assert urls[0].endswith("/leaf/1-022.png") and urls[1] == urls[0] + "#xywh=10,20,30,40"
+    said = mouth.find("t:graphic/t:desc", NS)
+    assert (said.text, said.get("type"), said.get("resp")) == ("An inset.", "alt", "#llm")
+    assert schema.check(doc, small) == []
+
+
+def test_a_map_with_no_pictures_named_heads_no_empty_part(small):
+    doc = tei_book.build(_folded(small, {k: v for k, v in FOLDED.items() if k != "pictures"})).doc
+    assert doc.xpath("//t:div[@xml:id='map']", namespaces=NS) == []
+
+
 # ---------------------------------------------------------------------- the lexicon
 
 OWNER, OWNERS, CHIEF = "êˊtɪn", "êˊtɪnvɪt", "eˊrɪm"
@@ -465,6 +503,18 @@ def test_a_native_word_points_at_its_entry(native):
     aims = [f.get("corresp") for f in doc.iter(f"{{{TEI_NS}}}foreign")
             if next(f.iterancestors(f"{{{TEI_NS}}}body"), None) is not None]
     assert aims == [f"#{word_id(_nfd(OWNERS))}", f"#{word_id(_nfd(OWNER))}"]
+
+
+def test_the_words_stand_in_the_order_the_website_has_them(native):
+    """The 1900 book's letters among the Latin ones: `ӈ` was no letter to the sorter, and
+    `ӈа́нко` stood under A."""
+    forms = ["ӈа́нко", "Ӄаӄа́", "а́ма", "ђо́lђо"]
+    _page(native, "<p>" + ", ".join(map(_ckt, forms)) + ".</p>")
+    ruled(native, "language", *(f"{f} | ckt" for f in forms))
+    doc = tei_book.build(native).doc
+    said = [_said(o) for o in doc.iterfind(f".//{{{TEI_NS}}}entry/{{{TEI_NS}}}form/{{{TEI_NS}}}orth")]
+    assert [f for f in said if f in map(_nfd, forms)] == [
+        _nfd(f) for f in ("а́ма", "ђо́lђо", "ӈа́нко", "Ӄаӄа́")]
 
 
 def test_an_entry_says_what_the_card_says(native):
@@ -1019,9 +1069,11 @@ def test_the_alphabet_is_page_tens_and_not_the_other_volumes(listed):
     assert head.get("role") == "label" and len(head) == 4
     assert [[_said(c) for c in r] for r in rows] == [
         ["a", "[aː]", "/a/", "continental"], ["e", "[eː]", "/e/", "continental"],
-        ["b', p'", "—", "—", "a spirant added"]]
+        ["b', p'", "[bʰ], [pʰ]", "none", "a spirant added"]]
     assert [c.get("resp") for c in rows[0]] == [None, "#mz", "#mz", None]
     assert [_said(p) for p in div.findall("t:p", NS)] == ["The following alphabet:", "A rule."]
+    how, unsaid = div.findall("t:ab[@type='edition']", NS)      # and never as his words
+    assert "Square brackets" in _said(how) and "ˊ" in _said(unsaid)
 
 
 # ------------------------------------------------------------ the command, the site

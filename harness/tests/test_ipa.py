@@ -94,14 +94,11 @@ def test_aspiration_attaches_to_what_precedes_it():
 
 
 @pytest.mark.parametrize("form,char", [
-    ("Ṛɪˊṛak", "̣"),      # ṛ, no row by design
-    ("nɪˊmɪḷu", "̣"),     # ḷ, likewise
-    ("Poša", "̌"),        # š, likewise
+    ("Poša", "̌"),        # š: "like German z", in a word that is Russian пошёл
     ("Kereˊtkun’s", "’"),  # a curly apostrophe, which Tier-1 forbids outright
 ])
 def test_a_sort_with_no_row_comes_back_partial_and_named(form, char):
-    """These sorts have a gloss in the p. 10 key and no IPA value, and turning a gloss
-    into a symbol is a judgement."""
+    """What the key says of the sort is not what the one word that has it can sound like."""
     r = ipa.impute(form)
     assert not r.complete
     assert char in r.unresolved
@@ -119,6 +116,15 @@ def test_a_form_in_another_notation_gets_no_ipa(form):
     assert not r.complete
     assert r.ipa == ""
     assert "н" in r.unresolved
+
+
+@pytest.mark.parametrize("form,said", [
+    ("toˊṛnak", "tɔʁnaːk"), ("kaˊḷak", "kaːl̠aːk"), ("Geëk", "ɡeːek")])
+def test_a_sort_with_only_a_description_has_the_value_it_comes_to(form, said):
+    """The editor, 2026-12-30: the gaps are filled. Such a row is graded apart."""
+    r = ipa.impute(form)
+    assert (r.complete, r.ipa) == (True, unicodedata.normalize("NFD", said))
+    assert ipa.READ in r.grades
 
 
 def test_the_undecidable_apostrophe_is_refused_rather_than_read():

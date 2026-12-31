@@ -15,7 +15,16 @@
      "refs": ["1-359", "1-360"],
      "_why": "The map's explanatory note, lists of its names with their Russian equivalents: bound after the last chapter of Part 1, and in no list of the printed Contents (the editor, 2026-12-29)."},
     {"id": "map", "title": "Map", "under": "part-1", "refs": ["1-361"],
-     "_why": "The folded map of the present distribution of tribes, apart from its note so that whoever opens it sees it first (the editor, 2026-12-29)."}
+     "_why": "The folded map of the present distribution of tribes, apart from its note so that whoever opens it sees it first (the editor, 2026-12-29).",
+     "_pictures": "What an ebook shows of it (the editor, 2026-12-30): the whole, and the two inset maps, whose names are lost on a small screen. The title over the map is damaged on the scan, so the caption is the edition's; the insets' captions are printed. `shows` is a model's.",
+     "pictures": [
+       {"key": "whole", "caption": "Map of the present distribution of tribes, by Waldemar Bogoras and Waldemar Jochelson",
+        "shows": "Colour map of northeastern Siberia and Kamchatka, with the country of each people in its own colour and Alaska at the right edge."},
+       {"key": "kolyma", "caption": "Mouth of the Kolyma", "box": [2715, 1745, 865, 720],
+        "shows": "Inset map: the lower Kolyma and its mouth, with the Russian settlements along the river in red."},
+       {"key": "peninsula", "caption": "Chukchee Peninsula", "box": [2545, 2465, 1035, 1000],
+        "shows": "Inset map: the Chukchee Peninsula, with the names of the villages, capes and bays round its coast."}
+     ]}
   ],
   "runs": [
     {

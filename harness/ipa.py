@@ -8,12 +8,14 @@ along, an unknown glyph would look like one that was handled. The table takes no
 so a 1900 *Materials* form in Cyrillic falls through letter by letter. `docs/edition.md`
 has the argument.
 
-TWO GRADES OF ROW:
+THREE GRADES OF ROW:
 
   MYTH  Bogoras's own account of his notation, in the front matter to *Chukchee
         Mythology* (1910): vowel and consonant grids on folio 3, a gloss per sort on
         folio 4.
   KEY   the printed key at Part 1, p. 10, binding apparatus here (`keying_spec.md` §2.4).
+  READ  p. 10 again, of a sort it only describes: this edition's symbol for the description
+        (the editor, 2026-12-30: the gaps are filled). `ë`, `ḷ` and `ṛ`.
 
 **The two keys are not the same notation**: Mythology's is a reduced one, without p. 10's
 `g x x˙ š c j ë ḷ ṛ` and its spirant series. `MYTH` means Bogoras described this sort, not
@@ -39,10 +41,9 @@ that this table renders *what Bogoras said his letters sound like*.
 form (`keying_spec.md` §2.1, §3), so a form carrying one is a keying error awaiting
 repair, not a sound.
 
-**Four sorts have no row**: `š` (~ German *z* [sic]), `ë` (like *a* in *make*), `ṛ`
-(velar) and `ḷ` (tongue-tip above the alveoli, back free). Each has only a *gloss* in the
-p. 10 key, and turning a gloss into an IPA symbol is a judgement, not a lookup. They fall
-through and withhold the form's IPA.
+**`š` has no row.** The p. 10 key has it "like German *z*", [t͡s], and the one word that has
+it, `Poša`, is Russian *пошёл*, with *sh*. `SIGNS` gives the alphabet page the key's value;
+no word is said by it.
 """
 
 from __future__ import annotations
@@ -52,6 +53,7 @@ from dataclasses import dataclass, field
 
 MYTH = "myth"
 KEY = "key"
+READ = "read"
 
 #: U+02CA, postposed to the stressed vowel. Dropped -- see the module docstring.
 STRESS = "ˊ"
@@ -166,7 +168,22 @@ RULES: list[tuple[str, str, str, str]] = [
     ("j", "ʒ", KEY, ""),                       # French *jour*
     ("x", "x", KEY, ""),                            # *Bach*
     ("-", "-", KEY, ""),                            # the connector hyphen
+    # -- described and no more ----------------------------------------------
+    ("ë", "e", READ, ""),        # "like *a* in *make*", the vowel without its glide
+    # "The tip of the tongue touching the palate a little above the alveoli of the upper jaw,
+    # the back of the tongue free": a plain *l*, set back. Its words are Koryak, which has one.
+    ("ḷ", "l̠", READ, ""),
+    # "Velar", which is his word for uvular (`q` is "velar *k*"). Its words are Siberian
+    # Yupik, where the sound is a uvular fricative (`kɪyaˊṛnaṛak`, now spelled with *gh*).
+    ("ṛ", "ʁ", READ, ""),
 ]
+
+#: What the alphabet page says of a sign no word is said by: a sort left without a row, a
+#: mark, and the series with "a spirant added", an aspirated release.
+SIGNS: dict[str, str] = {
+    "š": "t͡s", "!": "◌͈", "'": ".",
+    "b'": "bʰ", "p'": "pʰ", "d'": "dʰ", "g'": "ɡʰ", "k'": "kʰ",
+}
 
 #: Bogoras's sort -> `(modern phoneme, note)`, where the phoneme is `""` when
 #: current descriptions have no counterpart for it.
@@ -175,8 +192,9 @@ RULES: list[tuple[str, str, str, str]] = [
 #: of his notation, and the two disagree systematically, over length, the palatalization
 #: series and every voiced obstruent. Every row of `RULES` has an entry here.
 #:
-#: The empties are findings, not gaps: modern Chukchi has no native voiced obstruents and
-#: no palatalization series, and several of Bogoras's contrasts are one phoneme.
+#: What Bogoras tells apart and Chukchi does not is given the one phoneme. Where the
+#: descriptions say nothing, the letters of the words that both he and the dictionary of 1957
+#: print decide (186 pairs, 2026-12-30). The empties are findings, not gaps (`NOT_TODAY`).
 MODERN: dict[str, tuple[str, str]] = {
     # -- vowels. Modern: /i u e₁ e₂ o a ə/, dominant/recessive harmony.
     "a": ("a", ""),
@@ -187,17 +205,17 @@ MODERN: dict[str, tuple[str, str]] = {
     "o": ("o", ""),
     "ä": ("ə", "the long member of the obscure series"),
     "ê": ("e", "which of the two modern e's is unsettled"),
-    "ɵ": ("", "\"between o and u, long\"; o and u are harmony partners, so "
-              "whether this is one of them or a third quality is unsettled"),
-    "ŭ": ("", "no counterpart listed"),
+    "ɵ": ("o", "о in all five words the dictionary of 1957 has too"),
+    "ŭ": ("ə", "ы in both words the dictionary of 1957 has too"),
+    "ë": ("e", ""),
     "ᴀ": ("ə", ""),
     "ᴇ": ("ə", ""),
     "ɪ": ("ə", ""),
     # -- diphthongs
-    "ai": ("", "not listed as a unit in the modern inventory"),
-    "ei": ("", "not listed as a unit in the modern inventory"),
-    "oi": ("", "not listed as a unit in the modern inventory"),
-    "au": ("", "not listed as a unit in the modern inventory"),
+    "ai": ("aj", "a vowel and /j/, not a unit"),
+    "ei": ("ej", "a vowel and /j/, not a unit"),
+    "oi": ("oj", "a vowel and /j/, not a unit"),
+    "au": ("au", "two vowels, not a unit"),
     "ᵉi": ("", "not listed as a unit; the laryngeal is /ʔ/"),
     "ᵉiᵋ": ("", "not listed as a unit; the laryngeal is /ʔ/"),
     # -- consonants
@@ -205,15 +223,15 @@ MODERN: dict[str, tuple[str, str]] = {
     "g̣": ("ɣ", ""),
     "q": ("q", ""),
     "k": ("k", ""),
-    "g": ("", "no native voiced stops; loanwords only"),
-    "h": ("", "no /h/; aspiration on the preceding segment"),
+    "g": ("ɣ", "no native voiced stops: г in both words the dictionary of 1957 has too"),
+    "h": ("ɣ", "no /h/: г in all 26 places of the words the dictionary of 1957 has too"),
     "ñ": ("ŋ", ""),
     "d˙": ("", "no palatalization series in modern descriptions"),
-    "t˙": ("", "no palatalization series in modern descriptions"),
-    "s˙": ("", "no palatalization series in modern descriptions"),
-    "n˙": ("", "no palatalization series in modern descriptions"),
-    "x˙": ("", "no palatalization series in modern descriptions"),
-    "č˙": ("", "no palatalization series in modern descriptions"),
+    "t˙": ("t", "no palatalization series in modern descriptions"),
+    "s˙": ("s", "no palatalization series in modern descriptions"),
+    "n˙": ("n", "no palatalization series in modern descriptions"),
+    "x˙": ("ɣ", "no palatalization series in modern descriptions"),
+    "č˙": ("t͡ʃ", "no palatalization series in modern descriptions"),
     "ǰ˙": ("", "no palatalization series in modern descriptions"),
     "č": ("t͡ʃ", ""),
     "ǰ": ("", "no voiced affricate; loanwords only"),
@@ -229,15 +247,35 @@ MODERN: dict[str, tuple[str, str]] = {
     "m": ("m", ""),
     "v": ("β", ""),
     "w": ("β", "the same phoneme as v"),
-    "l": ("", "modern lists only the voiceless lateral"),
+    "l": ("ɬ", "the one modern lateral, voiceless: л in all 83 places of the words the "
+               "dictionary of 1957 has too"),
+    "ḷ": ("", "in Koryak words alone"),
     "ʟ": ("ɬ", "the one modern lateral; Bogoras's four collapse here"),
-    "ʟ̣": ("", "the voiced counterpart, not a modern phoneme"),
+    "ʟ̣": ("ɬ", "the voiced counterpart, not a phoneme of its own"),
     "y": ("j", ""),
     "c": ("", "no /ʃ/; what Bogoras heard here is unsettled"),
     "j": ("", "no /ʒ/; loanwords only"),
-    "x": ("", "an allophone of /ɣ/ after voiceless stops, not a phoneme -- "
+    "ṛ": ("", "in Eskimo words alone"),
+    "x": ("ɣ", "an allophone of /ɣ/ after voiceless stops, not a phoneme -- "
               "which is what \"German Bach\" was describing"),
     "-": ("", "orthographic"),
+}
+
+
+#: The edition's words over the table and under it, in the joined book.
+HOW_TO_READ = ("Square brackets give the sound he describes, in the International Phonetic "
+               "Alphabet; slashes give the sound of Chukchi today that answers to it.")
+#: The key leaves the stress mark out, the commonest in the book.
+UNSAID = ("The key does not name the mark ˊ, which follows a stressed vowel: [ˈ] in the "
+          "International Phonetic Alphabet, before the syllable. An extra long vowel is [aːː] "
+          "there, and an extra short one [ă].")
+
+#: In a word or two, why a sort is no sound of Chukchi today: every sort `MODERN` gives none.
+NOT_TODAY: dict[str, str] = {
+    **dict.fromkeys(("b", "d", "ǰ", "j"), "borrowed words only"),
+    **dict.fromkeys(("d˙", "ǰ˙", "c", "!", "'", "b'", "p'", "d'", "g'", "k'"), "none"),
+    "ᵉi": "a vowel and /ʔ/", "ᵉiᵋ": "a vowel and /ʔ/",
+    "ḷ": "a Koryak sound", "ṛ": "an Eskimo sound", "š": "one borrowed word",
 }
 
 

@@ -5,6 +5,7 @@ Imports what serves the site inside the functions: the site's stores import this
 """
 from __future__ import annotations
 
+import io
 import subprocess
 from collections.abc import Callable
 from datetime import UTC, datetime
@@ -73,12 +74,23 @@ def address(root: Path) -> str:
     return tei_book.origin(root) + layout.site_base(root)
 
 
+def _piece(path: Path, box: str) -> bytes:
+    """`X,Y,W,H` of a picture, in its pixels."""
+    from PIL import Image
+    x, y, w, h = map(int, box.split(","))
+    buf = io.BytesIO()
+    with Image.open(path) as im:
+        im.crop((x, y, x + w, y + h)).save(buf, "PNG")
+    return buf.getvalue()
+
+
 def pictures(root: Path) -> Callable[[str], Path | bytes | None]:
     """What is behind a `<graphic>`'s address: `…/fig/REF/KEY.png`, a crop, the editor's
-    over the machine's; `…/map/CLASS/SLUG.png`, a map, painted here;
+    over the machine's; `…/leaf/REF.png`, the editor's leaf, or with `#xywh=X,Y,W,H` that
+    piece of it; `…/map/CLASS/SLUG.png`, a map, painted here;
     `…/CLASS/SLUG/image-N.jpg`, an annotation's own picture or an entry's; and Commons'
     address of a file, the copy kept of it."""
-    from .. import annotations, entities, figures
+    from .. import annotations, edition_ui, entities, figures
     from .. import pictures as pics
     from ..web import mapshots, stores
     own = annotations.load(root) | entities.load(root)
@@ -94,6 +106,10 @@ def pictures(root: Path) -> Callable[[str], Path | bytes | None]:
         *_, kind, a, b = [""] * 3 + urlsplit(url).path.split("/")
         if kind == "fig":
             return figures.crop_source(a, Path(b).stem, root)[0]
+        if a == "leaf":
+            path = edition_ui.leaf_source(Path(b).stem, root)[0]
+            box = urlsplit(url).fragment.removeprefix("xywh=")
+            return _piece(path, box) if path and box else path
         if kind == "map":
             try:
                 return stores.mapshots(root).get(f"{a}:{Path(b).stem}")

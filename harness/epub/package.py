@@ -35,6 +35,8 @@ FONTS = ("Regular", "Bold", "Italic", "BoldItalic")
 MEANT = 50
 #: A picture's longest side, an entry's picture's, and the JPEG quality: what keeps it so.
 SIDE, ENTRY_SIDE, QUALITY = 1200, 640, 75
+#: A whole leaf's, the folded map: its names are to be read.
+LEAF_SIDE = 2400
 
 _TYPES = {".xhtml": "application/xhtml+xml", ".css": "text/css", ".jpg": "image/jpeg",
           ".ttf": "font/ttf", ".txt": "text/plain"}
@@ -141,15 +143,13 @@ def title_page(book: dict, address: str) -> Part:
     return page
 
 
-def _translated(names: list[str], address: str) -> Part:
-    """Who put the book into English, in the words the site says it in."""
-    *most, last = names
-    p = _make("p", "This translation was done by " + (
-        f"{', '.join(most)} and {last}" if most else last)
-        + " and orchestrated by an individual with no working knowledge of Russian or "
-          "Chukchi. Please consult ")
-    p.append(_make("ref", "the original scan", target=address))
-    p[0].tail = " if anything looks off!"
+def _translated(address: str) -> Part:
+    """What the English is, in the words the site says it in."""
+    p = _make("p", "This is a good-faith attempt at AI transcription and translation, supervised "
+                   "by an individual with no working knowledge of Russian or Chukchi. Do NOT cite "
+                   "this in serious academic work, and consult ")
+    p.append(_make("ref", "the original scans", target=address))
+    p[0].tail = " if something looks doubtful!"
     return own_page("translation", "The translation", p)
 
 
@@ -409,7 +409,8 @@ def _pictures(parts: list[Part],
             if got is None or (isinstance(got, Path) and not got.is_file()):
                 raise ValueError(f"no picture file for {url}"
                                  + (f": {got} is not there" if got else ""))
-            found[name] = got, ENTRY_SIDE if part.kind == "entities" else SIDE
+            found[name] = got, (LEAF_SIDE if "/leaf/" in url else
+                                ENTRY_SIDE if part.kind == "entities" else SIDE)
     with ThreadPoolExecutor(min(8, os.cpu_count() or 1)) as pool:
         return dict(zip(found, pool.map(lambda at: jpeg(at[0], side=at[1]), found.values()),
                         strict=True))
@@ -438,7 +439,7 @@ def build(doc, pictures: Callable[[str], Path | bytes | None], address: str, mod
     said = back.mentions(doc) if said is None else said
     names = xhtml.leaf_names(doc)
     index = back.place_index(doc, said, names)
-    said_by = [_translated(translators, address)] if translators else []
+    said_by = [_translated(address)] if translators else []
     own = {id(p) for p in parts if p.kind not in ("notice", "supplement")}
     parts = [title_page(book, address), *said_by, *parts, *back.entity_parts(doc, said, names),
              *back.lexicon_parts(doc, said, names), *([index] if index else []),

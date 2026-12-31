@@ -543,8 +543,8 @@ link ordinary German.
 **`ipa.py`** — a keyed Bogoras form to imputed IPA, by rule. Reads no scan and
 proposes no glyph, so the firewall is not what it answers to; what it answers to is
 fluent nonsense, which is why a character with no row makes the whole form
-`partial` and is *named* rather than skipped. Four sorts have a gloss in the p. 10
-key and no IPA value, and turning a gloss into a symbol is a judgement.
+`partial` and is *named* rather than skipped. A sort the p. 10 key only describes has
+this edition's symbol for it, graded `read`.
 
 **`speech.py`** — that IPA to a WAV, by shelling out to `espeak-ng`. Lifted from the
 Moll reader's `tts.py` (in gitignored `scratch/`, so absent from a fresh clone),
