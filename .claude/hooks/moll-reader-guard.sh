@@ -35,6 +35,7 @@
 
 INPUT=$(cat)
 TOOL=$(printf '%s' "$INPUT" | jq -r '.tool_name // empty')
+. "$(dirname "$0")/tool-name.sh" || exit 2
 
 ENTRIES='scratch/chukchi/moll-md/entries/'
 MEMORY='.claude/agent-memory/moll-reader/'

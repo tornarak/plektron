@@ -7,7 +7,7 @@ maxTurns: 80
 color: green
 hooks:
   PreToolUse:
-    - matcher: "Bash|Read|Write|Edit"
+    - matcher: "Bash|Read|Write|Edit|bash|read|read_image|write|edit|apply_patch"
       hooks:
         - type: command
           command: "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/english-guard.sh translator"

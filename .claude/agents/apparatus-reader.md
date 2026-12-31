@@ -7,7 +7,7 @@ maxTurns: 120
 color: cyan
 hooks:
   PreToolUse:
-    - matcher: "Bash|Read|Write|Edit"
+    - matcher: "Bash|Read|Write|Edit|bash|read|read_image|write|edit|apply_patch"
       hooks:
         - type: command
           command: "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/apparatus-reader-guard.sh"

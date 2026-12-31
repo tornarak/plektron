@@ -484,6 +484,39 @@ def test_every_agent_hook_is_anchored_at_the_project_root():
             assert cmd.startswith('\\"$CLAUDE_PROJECT_DIR\\"/'), (agent.name, cmd)
 
 
+def _agent_guards():
+    """Every agent that has a guard: its name, the guard as it is run, and its matcher."""
+    import re
+    for agent in sorted((REPO / ".claude/agents").glob("*.md")):
+        text = agent.read_text(encoding="utf-8")
+        if m := re.search(r'matcher: "(.*)"\n.*\n.*\n\s+command: "\\"\$CLAUDE_PROJECT_DIR'
+                          r'\\"/(\S+?)(?: (\S+))?"\n', text):
+            matcher, script, arg = m.groups()
+            yield pytest.param(tuple(filter(None, (REPO / script, arg))), matcher,
+                               id=agent.stem)
+
+
+@pytest.mark.parametrize("guard,matcher", list(_agent_guards()))
+def test_a_tool_is_guarded_under_either_harness_s_name_for_it(guard, matcher):
+    """DeepSeek Harness says `read` and `read_image` where Claude Code says `Read`."""
+    store = str(REPO / "jesup/bogoras-chukchee/gt/ocr/chukchi-1-048.xml")
+    for ours, theirs, call in (("Read", "read", {"file_path": store}),
+                               ("Read", "read_image", {"file_path": store}),
+                               ("Write", "write", {"file_path": store}),
+                               ("Edit", "edit", {"file_path": store}),
+                               ("Bash", "bash", {"command": "git status"})):
+        assert {ours, theirs} <= set(matcher.split("|"))
+        assert blocked(guard, theirs, **call) == blocked(guard, ours, **call)
+    assert "apply_patch" in matcher.split("|")
+    blocked(guard, "apply_patch", patch="*** Begin Patch")
+
+
+def test_every_guarded_agent_is_found():
+    n = sum("-guard.sh" in p.read_text(encoding="utf-8")
+            for p in (REPO / ".claude/agents").glob("*.md"))
+    assert len(list(_agent_guards())) == n > 0
+
+
 def test_only_the_materials_reader_asks_for_counterparts():
     cmd = "uv run harness reading counterpart 1-031 кама́к --root jesup/bogoras-materials"
     allowed(MAT_GUARD, "Bash", command=cmd)

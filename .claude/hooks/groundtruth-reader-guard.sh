@@ -41,6 +41,7 @@
 
 INPUT=$(cat)
 TOOL=$(printf '%s' "$INPUT" | jq -r '.tool_name // empty')
+. "$(dirname "$0")/tool-name.sh" || exit 2
 
 PROPOSAL='proposal.json'
 # Which reader this is: its agent file passes its own name. The two differ in

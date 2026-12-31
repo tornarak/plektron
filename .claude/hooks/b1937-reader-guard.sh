@@ -17,6 +17,7 @@
 
 INPUT=$(cat)
 TOOL=$(printf '%s' "$INPUT" | jq -r '.tool_name // empty')
+. "$(dirname "$0")/tool-name.sh" || exit 2
 
 ENTRIES='scratch/chukchi/b1937-md/entries/'
 MEMORY='.claude/agent-memory/b1937-reader/'
