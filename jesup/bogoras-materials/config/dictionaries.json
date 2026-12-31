@@ -1,0 +1,26 @@
+{
+ "_about": "The two Chukchi dictionaries as a second witness to this book's native words (harness/dictionaries.py; docs/multitext.md, \"The dictionaries\"). 1937 is Bogoraz, 1957 is Moll and Inenlikej. `table` is their joined table, from the repository's root: it is not in git. Each spelling is put into one plain alphabet, so that two can be compared; a mark that is not named is set aside, and a letter that is not named leaves the word out.",
+ "table": "scratch/chukchi/unified/combined",
+ "lang": "ckt",
+ "vowels": "aeiouy",
+ "_vowels": "Any vowel is held to match any other: the 1900 print writes the short ones every way, and what the dictionaries settle is the consonants.",
+ "confused": ["qk", "ŋn"],
+ "_confused": "ӄ and к, ӈ and н: a tail apart in the print. A word that differs from a dictionary's by one of these is asked about whether or not the meanings can be compared.",
+ "here": {
+  "а": "a", "ӓ": "e", "е": "e", "э": "e", "є": "e", "и": "i", "і": "i", "ы": "y", "ѵ": "y", "ъ": "y",
+  "о": "o", "ө": "o", "у": "u", "ў": "w", "в": "w", "w": "w", "ӈ": "ŋ", "н": "n", "ӄ": "q", "к": "k",
+  "ђ": "g", "һ": "g", "г": "g", "х": "g", "р": "r", "т": "t", "п": "p", "м": "m", "l": "l", "ł": "l",
+  "л": "l", "ð": "l", "ј": "j", "й": "j", "ч": "c", "с": "s", "ь": ""
+ },
+ "1937": {
+  "a": "a", "e": "e", "æ": "e", "ə": "y", "ƅ": "y", "i": "i", "o": "o", "u": "u", "p": "p", "t": "t",
+  "k": "k", "q": "q", "m": "m", "n": "n", "ŋ": "ŋ", "l": "l", "c": "c", "r": "r", "j": "j", "w": "w",
+  "v": "w", "g": "g", "h": "g", "x": "g", "s": "s"
+ },
+ "1957": {
+  "а": "a", "э": "e", "и": "i", "ы": "y", "о": "o", "у": "u", "в": "w", "н'": "ŋ", "н": "n", "к'": "q",
+  "к": "k", "г": "g", "х": "g", "р": "r", "т": "t", "п": "p", "м": "m", "л": "l", "й": "j", "ч": "c",
+  "с": "s", "я": "ja", "ё": "jo", "ю": "ju", "е": "je", "ля": "la", "лё": "lo", "лю": "lu", "ле": "le",
+  "чя": "ca", "чё": "co", "чю": "cu", "че": "ce", "ъ": "", "ь": "", "'": ""
+ }
+}

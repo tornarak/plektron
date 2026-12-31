@@ -1444,8 +1444,8 @@ QUERY...       any substring; several are an OR, and one call is one index
 **Note** the `floor` row is printed on every run because **an empty result is not a corpus-wide negative**: selection requires an inventory glyph, so a native token carrying no mark at all (a bare `c`, `s`, `j`, `x`, `h`) is invisible here by construction. `unkeyable` counts forms carrying something the key table does not reach, an English possessive on a native name among them.
 
 ### reading counterpart REF FORM...
-**Does** each native FORM's counterpart in the other text by the same author that the text's `config/counterpart.json` names — for the 1900 *Materials*, *The Chukchee* — with that text's pages and the first line it is printed on. `exact` where a spelling the table derives is a ratified form there; `near` where the letters agree once marks, an obscure vowel (*ᴀ ᴇ ɪ*), a hyphen or an ending of up to two letters are set aside, or where only a part of a compound matches; else `none`.
-**Reads** `config/counterpart.json`, the other text's `gt/ocr/` through its ratified index. **Writes** appends what it showed to `review/PP-NNN/counterparts.jsonl`. **Exit** 0; 2 for a text with no table.
+**Does** each native FORM's counterpart in the other text by the same author that the text's `config/counterpart.json` names — for the 1900 *Materials*, *The Chukchee* — with that text's pages and the first line it is printed on. `exact` where a spelling the table derives is a ratified form there; `near` where the letters agree once marks, an obscure vowel (*ᴀ ᴇ ɪ*), a hyphen or an ending of up to two letters are set aside, or where only a part of a compound matches; else `none`. Beside it, `dictionaries`: what the Chukchi dictionaries of 1937 and 1957 print for the word, `same` where the consonants are the same, `differs` where one is not, with both letters.
+**Reads** `config/counterpart.json`, `config/dictionaries.json` and its table, the other text's `gt/ocr/` through its ratified index. **Writes** appends what it showed to `review/PP-NNN/counterparts.jsonl`. **Exit** 0; 2 for a text with no table.
 **Note** **a witness against a misreading, never a source.** One author made both books from one set of notes, so a disagreement is where to look on the scan; a reading is still keyed off the scan, and agreement raises no rank. The editor allowed readers to see a counterpart before keying (2026-11-16) on condition that it is recorded, so the log is written by the verb, never by the reader, and `reading edit` marks every form whose counterpart the page's reader was shown: its agreement is no check. The design is `docs/multitext.md`, "Counterparts in *The Chukchee*".
 ```
 REF       the page the forms are for; its record is appended to
@@ -2729,11 +2729,11 @@ ID             the issue's number
 ```
 
 ### issue queue ROUND WHAT [PP-NNN ...]
-**Does** cut one of the lists over the book, or its pages, into batches for a new round of agents, and print the prompt to send to each. WHAT is `spelling`, the words no dictionary has and the native ones the text has in two spellings; `links`, every link by its entry; `names`, the links that stop short of a longer name, and the names that are a link elsewhere or an entry's title and stand on a page with no link to it; `lexicon`, what is said of each native word, those said alike together, whatever pages are named; `pictures`, on sheets with their captions; or `pages`, cut where a section of the Contents opens. In a translated book `names` goes through the English, and `pages` has each paragraph's English under it. The lists go first: the readers of the pages are told not to look for what is on them.
-**Reads** the text, `tei/`, `edition/entities/`, `gt/fig/`, `.claude/skills/proofread-edition/dispatch.md`. **Writes** `review/_rounds/issues/ROUND/` and the round in the rulings database under `--commit`. **Exit** 1 where the round is queued already.
+**Does** cut one of the lists over the book, or its pages, into batches for a new round of agents, and print the prompt to send to each. WHAT is `spelling`, the words no dictionary has and the native ones the text has in two spellings; `dictionaries`, the native words the Chukchi dictionaries of 1937 and 1957 have with another consonant, each with its lines to look at on the scan, whatever pages are named; `links`, every link by its entry; `names`, the links that stop short of a longer name, and the names that are a link elsewhere or an entry's title and stand on a page with no link to it; `lexicon`, what is said of each native word, those said alike together, whatever pages are named; `pictures`, on sheets with their captions; or `pages`, cut where a section of the Contents opens. In a translated book `names` goes through the English, and `pages` has each paragraph's English under it. The lists go first: the readers of the pages are told not to look for what is on them.
+**Reads** the text, `tei/`, `edition/entities/`, `gt/fig/`, `.claude/skills/proofread-edition/dispatch.md`. **Writes** `review/_rounds/issues/ROUND/` and the round in the rulings database under `--commit`. **Exit** 1 where the round is queued already; 2 for `dictionaries` where the text has no `config/dictionaries.json`, or their table is not on this machine (it is not in git).
 ```
 ROUND            a name for the round, new to this book
-WHAT             spelling, links, names, lexicon, pictures, pages
+WHAT             spelling, dictionaries, links, names, lexicon, pictures, pages
 PP-NNN           page refs, any number
 --all            every page of the edition
 --by model:NAME  what the agents run on
@@ -2750,7 +2750,7 @@ ROUND   the round's name
 ```
 
 ### issue done BATCH
-**Does** an agent's: notes that a batch is finished. Of the spellings, takes in the words its file calls good as `as_printed` rulings of the round, for the whole book.
+**Does** an agent's: notes that a batch is finished. Of the spellings and the dictionaries' words, takes in those its file calls good as `as_printed` rulings of the round, for the whole book.
 **Reads** the batch, its issues, `scratch/issues/ROUND-BATCH.good.md`. **Writes** under `--commit` the note, and the rulings. **Exit** 1, taking nothing, while a word asked about is neither good nor filed, is both, or was not asked about, and where a word the book has two ways is called good.
 ```
 BATCH      ROUND/BATCH, `r1/pages-02`

@@ -287,6 +287,11 @@ against it; `entity check` refuses an alias in a language it lacks.
 book: `plural`, `genitive`, `diminutive`. A dictionary row's `tags`; `rulings.gloss_line`
 writes "plural of X (what X means)" from it. A leaf.
 
+**`dictionaries.py`** — what the Chukchi dictionaries of 1937 and 1957 print for a
+native word: the same consonants, or one other. `config/dictionaries.json` puts the
+three alphabets into one. A witness as `counterpart.py`'s is, by the same rule; its
+table is not in git, and `NoDictionaries` says so.
+
 **`counterpart.py`** — a native form's counterpart in another text by the same
 author, by rule: `config/counterpart.json` maps the *Materials*' sequences to *The
 Chukchee*'s, matched against the other text's ratified index as `exact`, `near` or

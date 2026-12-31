@@ -129,7 +129,8 @@ def register(cli):
                "pages, which are then read without them"
                "\n\nROUND: a name for the round, new to this book."
                "\n\nWHAT: `spelling`, the words no dictionary has and those the text has in two "
-               "spellings; `links`, every link by its entry; `names`, the links that stop short of "
+               "spellings; `dictionaries`, the native words a Chukchi dictionary has with another "
+               "letter; `links`, every link by its entry; `names`, the links that stop short of "
                "a longer name and the names left with none; `lexicon`, what is said of each word, "
                "those said alike together; `pictures`, on sheets with their captions; or `pages`, cut where a section opens.")
     arg(p, "round_", metavar="ROUND")

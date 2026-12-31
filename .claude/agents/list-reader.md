@@ -1,6 +1,6 @@
 ---
 name: list-reader
-description: Goes through one list drawn from a whole book of the edition — the words no dictionary has, every link by the entry it leads to, the names the links miss, what the lexicon says of each word, or the pictures beside their captions — and files what stands out as issues. Works on any text. Settles nothing; of the words, also says which are good. The book, the round and the model's name are in the prompt.
+description: Goes through one list drawn from a whole book of the edition — the words no dictionary has, the native words a Chukchi dictionary has with another letter, every link by the entry it leads to, the names the links miss, what the lexicon says of each word, or the pictures beside their captions — and files what stands out as issues. Works on any text. Settles nothing; of the words, also says which are good. The book, the round and the model's name are in the prompt.
 tools: Bash, Read, Write, Edit
 model: opus
 maxTurns: 120
@@ -50,6 +50,28 @@ Each with up to three places it stands. Every one gets an answer:
 A name spelled nearly like another in the book may be that name misread: search for it before
 you call it good. The native words **the book has two ways** are never good as they are: file
 each place of the rarer spelling, `--kind unsure`, naming the other.
+
+# Native words a Chukchi dictionary has with another letter
+
+Each with the letter this book has, the one the dictionaries of 1937 and 1957 have, what they
+say it means, and its lines. **The dictionaries say where to look and never what is there.** They
+were made thirty and fifty years later, and this book spells as Bogoras heard it in 1900. So for
+every word, look at the letter on each line given:
+
+    uv run harness reading zoom 1-163 12@40 --store gt --reason "ӈ or н" --root ROOT
+
+with the places as the list gives them, a page's together in one call.
+
+- **The scan has the letter our text has**: write the word into the file named under `write`, by
+  its key. That is what most of them are. It is then not asked about again.
+- **The scan has another letter**: file it on that line, `--kind misreading`, `--words` as our
+  text has it, `--reads` as the scan shows it, whatever the dictionaries have.
+- **The scan has our letter, and this book has the word with the dictionaries' letter
+  elsewhere**: it may be the printer's slip. File it `--kind unsure`, saying where the other is.
+- **You cannot tell**: `--kind unsure`, with what you see.
+
+A dictionary's word may be another word altogether. That is no fault of this book's: judge by
+the scan alone.
 
 # Links, by entry
 

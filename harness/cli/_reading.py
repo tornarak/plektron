@@ -396,7 +396,8 @@ def register(cli):
                "keyed off the scan, and agreement with a counterpart raises no "
                "rank. What it shows is appended to review/PP-NNN/counterparts.jsonl, "
                "so the review page marks every form keyed after seeing one (the "
-               "editor's ruling, 2026-11-16). Exit 2 for a text with no table"
+               "editor's ruling, 2026-11-16). `dictionaries` is what those of 1937 and "
+               "1957 print for the word, and which consonant differs. Exit 2 for a text with no table"
                "\n\nPP-NNN: the page the forms are for, whose record this "
                "appends to\n\nFORM: a native form as printed; several are several "
                "rows, and a page's forms belong in one call")
@@ -1076,7 +1077,8 @@ def run_counterpart(a) -> int:
              **({"counterpart": m["form"], "part": m["part"], "pages": m["pages"],
                  "line": m["line"]} if (m := (r["matches"] or [None])[0]) else
                 {"counterpart": "", "part": False, "pages": 0, "line": ""}),
-             "gloss": "; ".join(f"{g['element']} “{g['gloss']}”" for g in r["glosses"])}
+             "gloss": "; ".join(f"{g['element']} “{g['gloss']}”" for g in r["glosses"]),
+             "dictionaries": _in_the_dictionaries(a.root, r["form"])}
             for r in rows]
     keyed_ = _counterpart_keys(a, t)
     out(a, keyed_(flat), name="forms")
@@ -1085,6 +1087,20 @@ def run_counterpart(a) -> int:
     if more:
         out(a, keyed_(more), name="also", heading=True)
     return 0
+
+
+def _in_the_dictionaries(root: Path, form: str) -> str:
+    """What the Chukchi dictionaries print for a word, or that there are none to ask."""
+    from ..dictionaries import NoDictionaries, witness
+    try:
+        w = witness(form, root)
+    except NoDictionaries:
+        return ""
+    if w.status == "none":
+        return "none"
+    said = "; ".join(f"{e.book} {e.form} “{e.russian}”" for e in w.entries[:2])
+    return (said if w.status == "same" else
+            f"differs, {w.ours} here and {w.theirs} there: {said}")
 
 
 def _counterpart_keys(a, t):

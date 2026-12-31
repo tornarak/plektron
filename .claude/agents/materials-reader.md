@@ -97,8 +97,9 @@ finish.
    the one licensed reach into the corpus: never read another page's proposal,
    decision or `gt/ocr/` (the guard refuses them). Then **`uv run harness reading
    counterpart REF FORM …`, once, with the same forms**: their spellings in *The
-   Chukchee* and the English lines they sit in (below, "Native forms"). A form
-   whose counterpart carries a mark yours lacks is a place to zoom.
+   Chukchee* and the English lines they sit in (below, "Native forms"), and what the
+   dictionaries of 1937 and 1957 print. A form whose counterpart carries a mark yours
+   lacks, or that `differs` from the dictionaries, is a place to zoom.
 3. **`uv run harness reading zoom REF N@P … --reason "…"`, one call** naming every
    line that holds a native form, every `differ` and `alone` line, and every
    Russian word whose sense does not hold. Name points (`N@60`), not ranges;

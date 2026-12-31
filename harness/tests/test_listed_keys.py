@@ -79,6 +79,7 @@ def test_the_other_books_form_carries_its_book(capsys, monkeypatch, tmp_path):
     assert rows
     assert expand("{" + rows[0]["counterpart_key"] + "}", MATERIALS).text \
         == rows[0]["counterpart"]
+    assert "dictionaries" in rows[0]
 
 
 def test_a_translators_batch_names_its_native_forms():

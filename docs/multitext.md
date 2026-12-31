@@ -345,6 +345,36 @@ uncertain (332), 407 imputed (497), 22 shown nothing (25). A running server
 reads *The Chukchee*'s index once (`stores._counterparts_once`, for
 `_known_once`'s reason), so a correction there shows after a restart.
 
+
+## The dictionaries
+
+**Built** (the editor, 2026-12-30: they are mature enough to corroborate the *Materials*' native
+readings): `harness/dictionaries.py`, `config/dictionaries.json`, a column in `reading
+counterpart`, and the list `issue queue ROUND dictionaries`.
+
+Bogoraz's dictionary of 1937 and Moll and Inenlikej's of 1957 are a second witness beside *The
+Chukchee*, and stand further off: other alphabets, and in 1957 another author, who went over the
+words with Chukchi speakers. They also explain in Russian, as the *Materials* do, so a match can be
+judged on its letters and its meaning apart.
+
+Measured on 2026-12-30 over the 1,713 single Chukchi words: 452 are in a dictionary consonant for
+consonant, and half of those share a word of the Russian too, a floor, since the two gloss in
+different words. 57 differ by one consonant and no more. The rest are in neither, or differ by more.
+
+**What is compared.** The consonants. The 1900 print writes its short vowels every way, so any
+vowel matches any other, and the last letter is an ending's. One consonant that differs is asked
+about where the meanings share a word, or where the two letters are a tail apart in the print, ӄ
+and к, ӈ and н, whether or not the meanings can be compared.
+
+**What it may do** is what a counterpart may: send somebody to the scan. It supplies no letter and
+raises no rank. 1900 is thirty and fifty years older than its witnesses, and most of what differs
+is how Bogoras then heard the word. A word the scan bears out goes into `rulings/as_printed`, and
+is not asked about again.
+
+**The table is not in git** (`scratch/chukchi/unified/`, plektron-nby), so a clone has no such
+witness: the list refuses and says why, and the column is blank. The 1900 *Materials* stay out of
+that table (the editor, 2026-12-30), which keeps the witness from being made of what it judges.
+
 ## Citations between texts
 
 *The Chukchee* cites the 1900 *Materials* 85 times, 82 of them as

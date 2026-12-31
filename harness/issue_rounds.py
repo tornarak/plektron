@@ -2,13 +2,15 @@
 
 **What a list over the whole book can show is no page reader's to spot**: alone on its page a
 link to the wrong place reads well, and beside the entry's other links it does not. So a round
-is one of six things (`WHAT`): the spellings no dictionary has, every link by its entry, the
-names the links miss, what the lexicon says of each word, the pictures on sheets, or a run of
-pages read through, which goes last.
+is one of seven things (`WHAT`): the spellings no dictionary has, the native words a Chukchi
+dictionary has with another letter (`dictionaries.py`), every link by its entry, the names the
+links miss, what the lexicon says of each word, the pictures on sheets, or a run of pages read
+through, which goes last.
 
 A round is kept and claimed as a round of rulings is (`rounds.py`), under a folder of its own,
 and a batch is a file to read (`FILES`). What came of it is in the issues, each naming its
-batch in `round`, `r1/pages-02`; and, of the spellings, in `rulings/as_printed`.
+batch in `round`, `r1/pages-02`; and, of the words that are printed so, in
+`rulings/as_printed`.
 """
 from __future__ import annotations
 
@@ -32,11 +34,15 @@ DIR = Path("review/_rounds/issues")
 #: What an agent reads and writes, from the repo's root.
 FILES = Path("scratch/issues")
 #: `{what a round goes through: the agent it is for}`.
-WHAT = {"spelling": "list-reader", "links": "list-reader", "names": "list-reader",
+WHAT = {"spelling": "list-reader", "dictionaries": "list-reader", "links": "list-reader", "names": "list-reader",
         "lexicon": "list-reader", "pictures": "list-reader", "pages": "proofreader"}
 #: Words in a batch; pages, after which the next section opens a new one, and at most; and
 #: pictures on a sheet and in a batch.
 WORDS, PAGES, MOST, SHEET, PICTURES = 330, 10, 16, 12, 180
+#: Words in a batch that each want a look at the scan.
+LOOKS = 60
+#: What asks of each word whether it is good, and has a file of those that are.
+ASKED_EACH = ("spelling", "dictionaries")
 #: Letters of links, names or the lexicon in a batch: a file an agent reads in a few goes.
 CHARS = 90_000
 #: How many of its places a word is given with; and a name the links miss.
@@ -157,6 +163,14 @@ def lexicon(root: Path) -> list[tuple[str, str]]:
     return [(form, says) for _, form, says in sorted(out)]
 
 
+def _differs(root: Path, form: str, w) -> str:
+    """What a dictionary has for a word, and which letter is not this book's."""
+    there = "; ".join(f"{e.book} `{e.form}`: “{e.russian}”" + (f" ({e.english})" if e.english else "")
+                      for e in w.entries[:3])
+    return (f"`{keyed(form, root)}`: {w.ours} here, {w.theirs} there"
+            f"{'' if w.sense else ', the meanings not compared'}. {there}")
+
+
 def _linked(root: Path, refs: list[str], tick=None) -> list[tuple[str, list[dict]]]:
     from .entities import load as entries
     from .entities import occurrences
@@ -183,6 +197,12 @@ def cut(root: Path, id_: str, what: str, refs: list[str], by: str, full: bool = 
         batches[-1]["two_ways"] = [t for t in two_ways(root)
                                    if {r for at in t["at"].values() for r in at} & {*refs}]
         batches = [b for b in batches if b["asks"] or b.get("two_ways")]
+    elif what == "dictionaries":
+        from .dictionaries import differing
+        rows = differing(root)
+        batches = [{"asks": [form for form, _ in rows[i:i + LOOKS]],
+                    "says": [_differs(root, *r) for r in rows[i:i + LOOKS]]}
+                   for i in range(0, len(rows), LOOKS)]
     elif what == "links":
         for ident, links in _linked(root, refs, tick):
             for row in links:
@@ -245,7 +265,7 @@ def claim(root: Path, id_: str) -> dict | None:
             read.write_text(I._nfd(text), encoding="utf-8")
             return {"batch": b["id"], "agent": b["agent"], "name": f"{id_}/{b['id']}",
                     "by": round_["by"], "read": str(read),
-                    **({"write": str(write)} if round_["what"] == "spelling" else {}),
+                    **({"write": str(write)} if round_["what"] in ASKED_EACH else {}),
                     "look": look}
     return None
 
@@ -318,8 +338,9 @@ def _said(root: Path, refs: list[str]) -> list[str]:
     return [*out, ""]
 
 
-def _standing(root: Path, words: set[str]) -> dict[str, list[str]]:
-    """`{word: the first places it stands at}`, each its page and the words round it."""
+def _standing(root: Path, words: set[str], lines: bool = False) -> dict[str, list[str]]:
+    """`{word: the first places it stands at}`, each its page, with `lines` its place for
+    `reading zoom` (`12@40`), and the words round it."""
     from .detectors import EDGE_PUNCT
     from .search import passages
     out: dict[str, list[str]] = {w: [] for w in words}
@@ -333,8 +354,16 @@ def _standing(root: Path, words: set[str]) -> dict[str, list[str]]:
                     break
                 n -= at[-1]
             said = [*p["words"][max(0, i - 9):i], f"**{w}**", *p["words"][i + 1:i + 9]]
-            got.append(f"{at[0]}: " + " ".join(said).replace(f"**{w}**", _bold(w)))
+            got.append(at[0] + (f" {_spot(root, *at[:2], w)}" if lines else "") + ": " + " ".join(said).replace(f"**{w}**", _bold(w)))
     return out
+
+
+def _spot(root: Path, ref: str, line: int | str, word: str) -> str:
+    from .doubts import page_line
+    from .strips import place
+    if not isinstance(line, int):
+        return str(line)                    # a caption's, which has no line of its own
+    return place(str(line), page_line(ref, line, root).get("text") or "", word)
 
 
 def _bold(word: str) -> str:
@@ -360,6 +389,14 @@ def _spelling_file(root: Path, _round: dict, b: dict, _stem: str) -> tuple[str, 
                 f"`{keyed(f, root)}` (on {', '.join(dict.fromkeys(t['at'][f]))})"
                 for f in t["forms"]))
             out += [f"  - {keyed(s, root)}" for f in t["forms"] for s in at[f]]
+    return "\n".join(out) + "\n", []
+
+
+def _dictionaries_file(root: Path, _round: dict, b: dict, _stem: str) -> tuple[str, list[str]]:
+    at = _standing(root, {*b["asks"]}, lines=True)
+    out = [f"# {len(b['asks'])} words the dictionaries have with another letter\n"]
+    for form, says in zip(b["asks"], b["says"], strict=True):
+        out += [f"- {says}", *(f"  - {keyed(s, root)}" for s in at[form])]
     return "\n".join(out) + "\n", []
 
 
@@ -445,7 +482,8 @@ def _sheet(rows: list[dict], path: Path) -> None:
         version=str(RASTER_VERSION), inputs={"first": rows[0]["on"], "last": rows[-1]["on"]})))
 
 
-_WRITTEN = {"pages": _pages_file, "spelling": _spelling_file, "links": _links_file,
+_WRITTEN = {"pages": _pages_file, "spelling": _spelling_file,
+            "dictionaries": _dictionaries_file, "links": _links_file,
             "names": _names_file, "lexicon": _lexicon_file, "pictures": _pictures_file}
 
 
@@ -457,8 +495,9 @@ def done(root: Path, name: str, commit: bool = False) -> dict:
     id_, b = batch_of(root, name)
     what, rows, wrong = load(root, id_)["what"], [], []
     mine = [x for x in I.load(root) if x["round"] == name]
-    if what == "spelling":
-        rows, wrong = _good(root, id_, b, mine)
+    if what in ASKED_EACH:
+        rows, wrong = _good(root, id_, b, mine, "a word the dictionary lacks" if what == "spelling"
+                            else "the scan shows it so, though the dictionaries have another letter")
         if wrong:
             raise NoRound("; ".join(wrong))
         got = db.write(root, {"as_printed": rows}, load(root, id_)["by"], id_,
@@ -470,13 +509,14 @@ def done(root: Path, name: str, commit: bool = False) -> dict:
     return {"batch": name, "filed": len(mine), "good": len(rows), "committed": commit}
 
 
-def _good(root: Path, id_: str, b: dict, mine: list[dict]) -> tuple[list[dict], list[str]]:
+def _good(root: Path, id_: str, b: dict, mine: list[dict], why: str
+          ) -> tuple[list[dict], list[str]]:
     path = FILES / f"{id_}-{b['id']}.good.md"
     said: dict[str, str] = {}
     for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else ():
         word, _, note = line.strip().removeprefix("- ").partition("|")
         if word := I._nfd(expand(word.strip().strip("`"), root).text):
-            said[word] = " ".join(note.split()) or "a word the dictionary lacks"
+            said[word] = " ".join(note.split()) or why
     asked = [I._nfd(w) for w in b["asks"]]
     two = [I._nfd(f) for t in b.get("two_ways") or () for f in t["forms"]]
     held = [I.letters(x["quote"]) for x in mine if x["quote"]]

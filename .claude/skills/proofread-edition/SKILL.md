@@ -15,11 +15,15 @@ first and are settled before the pages go out: the readers are given what is fil
 
 ## A round
 
-    uv run harness issue queue ROUND spelling|links|names|lexicon|pictures|pages --all --by model:NAME --root ROOT
+    uv run harness issue queue ROUND spelling|dictionaries|links|names|lexicon|pictures|pages --all --by model:NAME --root ROOT
 
 shows the batches; `--commit` keeps them and prints the prompt. Send as many agents as there are
 batches, each the prompt unedited. `pages` takes a run of pages as well as `--all`. If the agent
 type is not available, the session is older than its file: ask the editor to restart it.
+
+`dictionaries` is for a book with a `config/dictionaries.json`, the *Materials* so far: the
+Chukchi words the dictionaries of 1937 and 1957 have with another consonant. A misreading it
+finds is the editor's to accept, as any in a native word.
 
 `zones paragraphs --all` gives one more list, `set_in`: the lines the print indents as a
 paragraph's first and the edition runs on. It is short and yours to go through: look at each on

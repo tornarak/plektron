@@ -3,6 +3,7 @@ book, then pages read as a reader sees them, all of it filed as issues."""
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -372,6 +373,39 @@ def test_a_word_the_editor_approved_is_the_editors_to_settle(worded, capsys):
     I.file(worded, "word", nfd("Uweˊlen"), "a village", M, kind="card")
     got = said(capsys, worded, "review", "--by", C)["out"]["issues"]
     assert [r["settles"] for r in got] == ["the editor"]
+
+
+# --- the dictionaries -----------------------------------------------------------------------
+
+@pytest.fixture
+def doubted(book, monkeypatch):  # noqa: F811
+    """A page's word that a dictionary has with another letter."""
+    from harness import dictionaries as D
+    form = nfd("Uweˊlen")
+    monkeypatch.setattr(D, "differing", lambda root: [(form, D.Witness("differs", True, (
+        D.Entry("1937", "uwélen", "(сущ.) деревня", "(n.) a village"),), "l", "r"))])
+    return book, form
+
+
+def test_a_word_a_dictionary_has_otherwise_is_given_with_its_line(doubted):
+    root, form = doubted
+    batch, = queued(root, "dictionaries")
+    assert (batch["agent"], batch["asks"]) == ("list-reader", [form])
+    b, text = given(root)
+    assert "`{Uwe'len}`: l here, r there" in text
+    assert "a village" in text
+    assert re.search(r"- 1-021 0@\d+: They came to \*\*", text) and "write" in b
+
+
+def test_a_word_the_scan_shows_so_is_printed_so_and_not_asked_about_again(doubted, capsys):
+    root, form = doubted
+    queued(root, "dictionaries")
+    b, _ = given(root)
+    assert cli(root, "done", "r1/dictionaries-01", "--commit") == 2     # nobody has looked
+    Path(b["write"]).write_text("{Uwe'len}\n", encoding="utf-8")
+    assert cli(root, "done", "r1/dictionaries-01", "--commit") == 0
+    row, = db.stored(root, "as_printed")
+    assert row["form"] == form and "scan" in row["note"]
 
 
 # --- the second reader, told nothing --------------------------------------------------------
